@@ -26,6 +26,7 @@
 		9D20549ED0B642E0FF72315C /* QuickAddViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C5A15665FD41252FA55600 /* QuickAddViewModel.swift */; };
 		9D535C86FE9FEB318FD42823 /* NLPParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */; };
 		A4DD29055EF6742626ADE37A /* Section.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7BECF35E9B0FA1715EB260 /* Section.swift */; };
+		BD0E0FACB041B03015425B6E /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05F32C64BEF7A2A35D80366 /* HapticManager.swift */; };
 		C8950D1BF08D730731BADD06 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EBB393661F326017C829D2A /* QuickAddView.swift */; };
 		CAE9DC0666287416C53DC516 /* TodoItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA0DC60B78E975CD611716E /* TodoItem.swift */; };
 		DD412BA4ABEE795C098DC4D3 /* Color+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4846AB71B9D8B98D2C2C92 /* Color+Extensions.swift */; };
@@ -33,6 +34,7 @@
 		E1DB8F9F2F2D646000822052 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1DB8F9E2F2D646000822052 /* Assets.xcassets */; };
 		E1DB8FA32F2D646000822052 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1DB8FA22F2D646000822052 /* Preview Assets.xcassets */; };
 		E23445A8CCBFD58FDB0442CC /* LazyTaskNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3620224C35CE4DFB92DA80AC /* LazyTaskNode.swift */; };
+		F40562E55DBB61BD2203FA3A /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F3B9D6AFAFBAF5F7A1572E /* NotificationManager.swift */; };
 		F6C78368BB26E5EF7AFC9230 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8728E95E0932C42878099E3 /* SettingsView.swift */; };
 		FD917C74CF8069539A78F5CC /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CBEE37AD3C7F0E97B587B1C /* EmptyStateView.swift */; };
 /* End PBXBuildFile section */
@@ -49,6 +51,7 @@
 		59F3B448FA055FC375309693 /* TodoListApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TodoListApp.swift; path = App/TodoListApp.swift; sourceTree = "<group>"; };
 		5CBEE37AD3C7F0E97B587B1C /* EmptyStateView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EmptyStateView.swift; path = Views/Shared/EmptyStateView.swift; sourceTree = "<group>"; };
 		68AC4256A836B69DA21A292F /* Project.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Project.swift; path = Models/Project.swift; sourceTree = "<group>"; };
+		68F3B9D6AFAFBAF5F7A1572E /* NotificationManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationManager.swift; path = Services/NotificationManager.swift; sourceTree = "<group>"; };
 		6D3E66D61E095B83C30A0CF5 /* Label.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Label.swift; path = Models/Label.swift; sourceTree = "<group>"; };
 		6EBB393661F326017C829D2A /* QuickAddView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = QuickAddView.swift; path = Views/Modals/QuickAddView.swift; sourceTree = "<group>"; };
 		79633890EA3DAEE3FF6115F2 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Views/Main/ContentView.swift; sourceTree = "<group>"; };
@@ -65,6 +68,7 @@
 		E1DB8F9E2F2D646000822052 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E1DB8FA02F2D646000822052 /* TodoList.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodoList.entitlements; sourceTree = "<group>"; };
 		E1DB8FA22F2D646000822052 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		F05F32C64BEF7A2A35D80366 /* HapticManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HapticManager.swift; path = Utilities/HapticManager.swift; sourceTree = "<group>"; };
 		FB4846AB71B9D8B98D2C2C92 /* Color+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Color+Extensions.swift"; path = "../Utilities/Extensions/Color+Extensions.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -269,6 +273,7 @@
 			children = (
 				50FE8E6F77D71321051BFEE0 /* ThemeManager.swift */,
 				F1E04758C04A0D816CA19049 /* Extensions */,
+				F05F32C64BEF7A2A35D80366 /* HapticManager.swift */,
 			);
 			name = Utilities;
 			sourceTree = "<group>";
@@ -297,6 +302,7 @@
 			children = (
 				0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */,
 				07C71A06C588D6F76F48CBD8 /* SmartRecurrenceRenderer.swift */,
+				68F3B9D6AFAFBAF5F7A1572E /* NotificationManager.swift */,
 			);
 			name = Services;
 			sourceTree = "<group>";
@@ -405,6 +411,8 @@
 				1DBF8D1972EB3F929A709723 /* SmartRecurrenceRenderer.swift in Sources */,
 				F6C78368BB26E5EF7AFC9230 /* SettingsView.swift in Sources */,
 				9767007B18946C170547791E /* TaskDetailView.swift in Sources */,
+				F40562E55DBB61BD2203FA3A /* NotificationManager.swift in Sources */,
+				BD0E0FACB041B03015425B6E /* HapticManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

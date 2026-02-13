@@ -4,6 +4,7 @@ import SwiftUI
 struct TodoListApp: App {
     let persistenceController = PersistenceController.shared
     @StateObject private var themeManager = ThemeManager()
+    @StateObject private var notificationManager = NotificationManager.shared
 
     var body: some Scene {
         WindowGroup {
@@ -11,6 +12,10 @@ struct TodoListApp: App {
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environment(\.appTheme, themeManager.currentTheme)
                 .environmentObject(themeManager)
+                .environmentObject(notificationManager)
+                .onAppear {
+                    notificationManager.requestAuthorization()
+                }
         }
         .commands {
             SidebarCommands()

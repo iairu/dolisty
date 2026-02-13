@@ -9,6 +9,11 @@ struct CheckboxView: View {
         Button(action: {
             withAnimation(.spring()) {
                 isChecked.toggle()
+                if isChecked {
+                    HapticManager.shared.notification(type: .success)
+                } else {
+                    HapticManager.shared.impact(style: .light)
+                }
             }
             // Delay action slightly to allow animation to play
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {

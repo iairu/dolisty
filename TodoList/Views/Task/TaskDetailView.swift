@@ -86,6 +86,7 @@ struct TaskDetailView: View {
         }
         .onDisappear {
             try? viewContext.save()
+            NotificationManager.shared.scheduleNotification(for: task)
         }
     }
     

@@ -111,6 +111,7 @@ struct KanbanDropDelegate: DropDelegate {
                         task.section = targetSection
                         task.kanbanOrder = Date().timeIntervalSince1970 // Move to end
                         try context.save()
+                        HapticManager.shared.impact(style: .medium)
                     }
                 } catch {
                     print("Error dropping task: \(error)")

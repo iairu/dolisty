@@ -80,6 +80,9 @@ class QuickAddViewModel: ObservableObject {
         
         do {
             try context.save()
+            // Schedule notification
+            NotificationManager.shared.scheduleNotification(for: newItem)
+            
             inputText = "" // Reset
             parsedResult = nil
         } catch {

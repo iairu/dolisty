@@ -62,12 +62,43 @@ struct ProjectListView: View {
                     ForEach(items) { item in
                          // Only show top-level items (no parent) in the main list
                          if item.parent == nil {
-                             #if os(macOS)
-                             LazyTaskNode(task: item)
-                             #else
+                             #if os(iOS)
                              NavigationLink(destination: TaskDetailView(task: item)) {
                                  TaskRow(task: item)
+                                     .swipeActions(edge: .leading) {
+                                         Button {
+                                             item.isChecked.toggle()
+                                             try? item.managedObjectContext?.save()
+                                             // Haptics will be added next
+                                         } label: {
+                                             Label("Complete", systemImage: "checkmark")
+                                         }
+                                         .tint(.green)
+                                     }
+                                     .swipeActions(edge: .trailing) {
+                                         Button(role: .destructive) {
+                                             item.managedObjectContext?.delete(item)
+                                             try? item.managedObjectContext?.save()
+                                         } label: {
+                                             Label("Delete", systemImage: "trash")
+                                         }
+                                         
+                                         Button {
+                                             // Reschedule logic (simplified for now: +1 day)
+                                             if let date = item.dueDate {
+                                                 item.dueDate = Calendar.current.date(byAdding: .day, value: 1, to: date)
+                                             } else {
+                                                  item.dueDate = Date().addingTimeInterval(86400)
+                                             }
+                                             try? item.managedObjectContext?.save()
+                                         } label: {
+                                             Label("Reschedule", systemImage: "calendar")
+                                         }
+                                         .tint(.orange)
+                                     }
                              }
+                             #else
+                             LazyTaskNode(task: item)
                              #endif
                          }
                     }
