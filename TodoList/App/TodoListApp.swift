@@ -15,6 +15,7 @@ struct TodoListApp: App {
                 .environmentObject(notificationManager)
                 .onAppear {
                     notificationManager.requestAuthorization()
+                    notificationManager.startObserving(context: persistenceController.container.viewContext)
                 }
         }
         .commands {

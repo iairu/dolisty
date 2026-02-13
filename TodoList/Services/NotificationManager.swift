@@ -40,6 +40,37 @@ class NotificationManager: NSObject, ObservableObject {
         }
     }
     
+    func startObserving(context: NSManagedObjectContext) {
+        NotificationCenter.default.addObserver(self, selector: #selector(contextDidChange), name: .NSManagedObjectContextObjectsDidChange, object: context)
+    }
+    
+    @objc private func contextDidChange(_ notification: Notification) {
+        // Handle Inserts
+        if let inserted = notification.userInfo?[NSInsertedObjectsKey] as? Set<NSManagedObject> {
+            for case let task as TodoItem in inserted {
+                scheduleNotification(for: task)
+            }
+        }
+        
+        // Handle Updates
+        if let updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> {
+            for case let task as TodoItem in updated {
+                if task.isChecked {
+                    removeNotification(for: task)
+                } else {
+                    scheduleNotification(for: task)
+                }
+            }
+        }
+        
+        // Handle Deletes
+        if let deleted = notification.userInfo?[NSDeletedObjectsKey] as? Set<NSManagedObject> {
+            for case let task as TodoItem in deleted {
+                removeNotification(for: task)
+            }
+        }
+    }
+
     func scheduleNotification(for task: TodoItem) {
         guard let date = task.dueDate, let id = task.id?.uuidString else { return }
         
