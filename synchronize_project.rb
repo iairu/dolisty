@@ -90,7 +90,8 @@ files_to_add.each do |path|
     end
     
     # Now we are in the correct group
-    file_ref = current_group.new_file(File.basename(path))
+    # Use the full path so xcodeproj resolves it correct relative to the group's path (or absolute)
+    file_ref = current_group.new_file(path)
     main_target.add_file_references([file_ref])
 end
 
