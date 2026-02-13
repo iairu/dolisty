@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 
 struct QuickAddView: View {
     @StateObject private var viewModel: QuickAddViewModel

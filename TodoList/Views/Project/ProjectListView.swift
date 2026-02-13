@@ -54,7 +54,7 @@ struct ProjectListView: View {
     }
     
     var body: some View {
-        Group {
+        ZStack {
             if items.isEmpty {
                 EmptyStateView(title: "No tasks found", systemImage: "checkmark.circle")
             } else {
@@ -71,7 +71,7 @@ struct ProjectListView: View {
                                              try? item.managedObjectContext?.save()
                                              // Haptics will be added next
                                          } label: {
-                                             Label("Complete", systemImage: "checkmark")
+                                             SwiftUI.Label("Complete", systemImage: "checkmark")
                                          }
                                          .tint(.green)
                                      }
@@ -80,7 +80,7 @@ struct ProjectListView: View {
                                              item.managedObjectContext?.delete(item)
                                              try? item.managedObjectContext?.save()
                                          } label: {
-                                             Label("Delete", systemImage: "trash")
+                                             SwiftUI.Label("Delete", systemImage: "trash")
                                          }
                                          
                                          Button {
@@ -92,7 +92,7 @@ struct ProjectListView: View {
                                              }
                                              try? item.managedObjectContext?.save()
                                          } label: {
-                                             Label("Reschedule", systemImage: "calendar")
+                                             SwiftUI.Label("Reschedule", systemImage: "calendar")
                                          }
                                          .tint(.orange)
                                      }
@@ -104,7 +104,8 @@ struct ProjectListView: View {
                     }
                 }
             }
-        }
+            }
+
         .navigationTitle(project?.name ?? "Inbox")
     }
 }

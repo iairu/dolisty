@@ -26,6 +26,14 @@ guarantee robust notification system and sync between macOS 12+ and iOS 16+
 
 ---
 
+guarantee working ios build: ...
+
+---
+
+macos build works but app crashes on launch: ...
+
+---
+
 guarantee robust nested tasks, projects and nested lists
 
 ---

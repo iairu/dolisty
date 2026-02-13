@@ -56,7 +56,7 @@ struct TaskDetailView: View {
             }
             
             SwiftUI.Section(header: Text("Attachments")) {
-                if let data = task.attachmentBookmark {
+                if task.attachmentBookmark != nil {
                     HStack {
                         Image(systemName: "doc.fill")
                         Text("Attachment Present (Sandbox)")
