@@ -17,11 +17,13 @@
 		444D58A10D9D006CB6B35CE8 /* ProjectListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C573331051FD1C2FF5A508E8 /* ProjectListView.swift */; };
 		4A75D889FEDDA97848D43E7A /* TodoListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F3B448FA055FC375309693 /* TodoListApp.swift */; };
 		4E8DAD0250F3E55BE25C2FDE /* KanbanColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE529AA35208C9310A5537CA /* KanbanColumn.swift */; };
+		56625A275EDBBAFBA8C19E0C /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		69ED4D4B13025C6DAD4A64B1 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151E049F0EFBFACEAECD88A3 /* Persistence.swift */; };
 		73B2B7C100D4D369B78157DD /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68AC4256A836B69DA21A292F /* Project.swift */; };
 		78CFBCED07F325B487A5EF3A /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FE8E6F77D71321051BFEE0 /* ThemeManager.swift */; };
 		7DE1B37FD0309D7D15065DD5 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29FACAEB04516B55EC32E45 /* CalendarView.swift */; };
 		8D677E75F13A211AAF2DF1BD /* CheckboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95DB55835E624DAFA3015C53 /* CheckboxView.swift */; };
+		915B934C886C3404E0C92686 /* TodoList.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0618BB3693761BA18766BB4C /* TodoList.xcdatamodeld */; };
 		9767007B18946C170547791E /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B985EB2ACE57EC2EE9E862C2 /* TaskDetailView.swift */; };
 		9D20549ED0B642E0FF72315C /* QuickAddViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C5A15665FD41252FA55600 /* QuickAddViewModel.swift */; };
 		9D535C86FE9FEB318FD42823 /* NLPParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */; };
@@ -30,7 +32,6 @@
 		C8950D1BF08D730731BADD06 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EBB393661F326017C829D2A /* QuickAddView.swift */; };
 		CAE9DC0666287416C53DC516 /* TodoItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA0DC60B78E975CD611716E /* TodoItem.swift */; };
 		DD412BA4ABEE795C098DC4D3 /* Color+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4846AB71B9D8B98D2C2C92 /* Color+Extensions.swift */; };
-		E1DB8F9B2F2D645D00822052 /* TodoList.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = E1DB8F992F2D645D00822052 /* TodoList.xcdatamodeld */; };
 		E1DB8F9F2F2D646000822052 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1DB8F9E2F2D646000822052 /* Assets.xcassets */; };
 		E1DB8FA32F2D646000822052 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1DB8FA22F2D646000822052 /* Preview Assets.xcassets */; };
 		E23445A8CCBFD58FDB0442CC /* LazyTaskNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3620224C35CE4DFB92DA80AC /* LazyTaskNode.swift */; };
@@ -43,6 +44,7 @@
 		0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NLPParser.swift; path = Services/NLPParser.swift; sourceTree = "<group>"; };
 		07C71A06C588D6F76F48CBD8 /* SmartRecurrenceRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SmartRecurrenceRenderer.swift; path = Services/SmartRecurrenceRenderer.swift; sourceTree = "<group>"; };
 		151E049F0EFBFACEAECD88A3 /* Persistence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Persistence.swift; path = App/Persistence.swift; sourceTree = "<group>"; };
+		2B9F2EC13DA64775E9E8AC97 /* TodoList.xcdatamodel */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcdatamodel; path = TodoList.xcdatamodel; sourceTree = "<group>"; };
 		3620224C35CE4DFB92DA80AC /* LazyTaskNode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LazyTaskNode.swift; path = ../Views/Task/LazyTaskNode.swift; sourceTree = "<group>"; };
 		4B9F037489C9B3A51A950901 /* iOSCalendarView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = iOSCalendarView.swift; path = ../Views/Calendar/iOSCalendarView.swift; sourceTree = "<group>"; };
 		4EA8BDA83C7B7544F372068A /* MacCalendarGrid.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MacCalendarGrid.swift; path = ../Views/Calendar/MacCalendarGrid.swift; sourceTree = "<group>"; };
@@ -239,7 +241,6 @@
 			children = (
 				E1DB8F9E2F2D646000822052 /* Assets.xcassets */,
 				E1DB8FA02F2D646000822052 /* TodoList.entitlements */,
-				E1DB8F992F2D645D00822052 /* TodoList.xcdatamodeld */,
 				E1DB8FA12F2D646000822052 /* Preview Content */,
 				C527400FB88FE7D5158FC3DC /* ViewModels */,
 				08F19C86E14930601FA5B470 /* App */,
@@ -247,6 +248,7 @@
 				E84177EE5D2356BCD7690CDE /* Utilities */,
 				5CF6B400ECD027CAB726CE12 /* Views */,
 				EF81D04610AD2E01C82E78E9 /* Services */,
+				0618BB3693761BA18766BB4C /* TodoList.xcdatamodeld */,
 			);
 			path = TodoList;
 			sourceTree = "<group>";
@@ -381,7 +383,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E1DB8F9B2F2D645D00822052 /* TodoList.xcdatamodeld in Sources */,
 				4A75D889FEDDA97848D43E7A /* TodoListApp.swift in Sources */,
 				9D20549ED0B642E0FF72315C /* QuickAddViewModel.swift in Sources */,
 				69ED4D4B13025C6DAD4A64B1 /* Persistence.swift in Sources */,
@@ -409,6 +410,7 @@
 				9767007B18946C170547791E /* TaskDetailView.swift in Sources */,
 				F40562E55DBB61BD2203FA3A /* NotificationManager.swift in Sources */,
 				BD0E0FACB041B03015425B6E /* HapticManager.swift in Sources */,
+				915B934C886C3404E0C92686 /* TodoList.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -628,9 +630,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCVersionGroup section */
-		E1DB8F992F2D645D00822052 /* TodoList.xcdatamodeld */ = {
+		0618BB3693761BA18766BB4C /* TodoList.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (
+				2B9F2EC13DA64775E9E8AC97 /* TodoList.xcdatamodel */,
 			);
 			path = TodoList.xcdatamodeld;
 			sourceTree = "<group>";
