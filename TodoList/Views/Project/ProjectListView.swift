@@ -28,7 +28,7 @@ struct ProjectListView: View {
         
         if !searchText.isEmpty {
             // Global search if project is nil? Or search within Inbox?
-            // Todoist behavior: Search is usually global.
+            // TodoList behavior: Search is usually global.
             // If we are in "Inbox" view, commonly users expect to search Inbox.
             // BUT, usually Search is a top level mode.
             // Let's implement: Search filters the CURRENT list. 
@@ -45,16 +45,24 @@ struct ProjectListView: View {
     }
     
     var body: some View {
-        List {
-            ForEach(items) { item in
-                 // Only show top-level items (no parent) in the main list
-                 if item.parent == nil {
-                     #if os(macOS)
-                     LazyTaskNode(task: item)
-                     #else
-                     TaskRow(task: item)
-                     #endif
-                 }
+        Group {
+            if items.isEmpty {
+                EmptyStateView(title: "No tasks found", systemImage: "checkmark.circle")
+            } else {
+                List {
+                    ForEach(items) { item in
+                         // Only show top-level items (no parent) in the main list
+                         if item.parent == nil {
+                             #if os(macOS)
+                             LazyTaskNode(task: item)
+                             #else
+                             NavigationLink(destination: TaskDetailView(task: item)) {
+                                 TaskRow(task: item)
+                             }
+                             #endif
+                         }
+                    }
+                }
             }
         }
         .navigationTitle(project?.name ?? "Inbox")

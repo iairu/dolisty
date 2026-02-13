@@ -12,5 +12,12 @@ struct TodoListApp: App {
                 .environment(\.appTheme, themeManager.currentTheme)
                 .environmentObject(themeManager)
         }
+        
+        #if os(macOS)
+        Settings {
+            SettingsView()
+                .environmentObject(themeManager)
+        }
+        #endif
     }
 }

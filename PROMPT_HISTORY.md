@@ -19,3 +19,7 @@ continue implementing @FEATURE_PLAN.md
 ---
 
 finish implementing @FEATURE_PLAN.md
+
+---
+
+implement robust notification system and wifi sync between macOS 12+ and iOS 16+

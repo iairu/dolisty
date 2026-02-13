@@ -13,11 +13,15 @@ struct LazyTaskNode: View {
                         .padding(.leading, 16) // Indent children
                 }
             } label: {
-                TaskRow(task: task)
+                NavigationLink(destination: TaskDetailView(task: task)) {
+                    TaskRow(task: task)
+                }
             }
         } else {
             // Leaf node
-            TaskRow(task: task)
+            NavigationLink(destination: TaskDetailView(task: task)) {
+                TaskRow(task: task)
+            }
         }
     }
 }

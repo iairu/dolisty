@@ -7,11 +7,9 @@ struct TaskRow: View {
     var body: some View {
         HStack {
             // Priority/Checkbox
-            Button(action: toggleCompletion) {
-                Image(systemName: task.isChecked ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(priorityColor(task.priority))
+            CheckboxView(isChecked: $task.isChecked, priority: task.priority) {
+                try? viewContext.save()
             }
-            .buttonStyle(PlainButtonStyle())
             
             VStack(alignment: .leading) {
                 Text(task.title ?? "Untitled")
@@ -34,19 +32,5 @@ struct TaskRow: View {
             }
         }
         .padding(.vertical, 4)
-    }
-    
-    private func toggleCompletion() {
-        task.isChecked.toggle()
-        try? viewContext.save()
-    }
-    
-    private func priorityColor(_ p: Int16) -> Color {
-        switch p {
-        case 4: return .red
-        case 3: return .orange
-        case 2: return .blue
-        default: return .gray
-        }
     }
 }

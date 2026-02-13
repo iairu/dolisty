@@ -44,7 +44,7 @@ class QuickAddViewModel: ObservableObject {
                     newItem.project = first
                 } else {
                     // Create new project if not found? Or just ignore?
-                    // Todoist usually suggests creating. For now, let's create it to be friendly.
+                    // TodoList usually suggests creating. For now, let's create it to be friendly.
                     let newProject = Project(context: context)
                     newProject.id = UUID()
                     newProject.name = projectQuery
