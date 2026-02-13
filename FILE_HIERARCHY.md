@@ -49,7 +49,7 @@ TodoList/
 │   ├── ThemeManager.swift           // Dependency Injection for themes.
 │   └── Extensions/
 │       ├── Date+Extensions.swift    // Date formatting helpers.
-│       └── Color+Extensions.swift   // Todoist-specific colors (Red, Orange, etc.).
+│       └── Color+Extensions.swift   // Todolist-specific colors (Red, Orange, etc.).
 ├── Resources/
 │   ├── Assets.xcassets              // App Icon, Colors, Images.
 │   └── TodoList.xcdatamodeld        // Core Data Model file.

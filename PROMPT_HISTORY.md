@@ -5,3 +5,17 @@ placeholder for RESEARCH.md prompt for Google Gemini Pro Deep Learning
 rename project from animenews to todolist, remap file hierarchy to new file hierarchy in FILE_HIERARCHY.md to reflect RESEARCH.md, more specifically these features must be present for a "macOS 12 + iOS 16" swiftUI setup: nested tasks, projects and nested lists, quick add, attachments, blue/orange/red priority, recurring tasks and smart recurrence setting syntax, calendar view, seamless switch between list and kanban view, search, themes
 
 ---
+
+create FEATURE_PLAN.md based on FILE_HIERARCHY.md and RESEARCH.md: suggest feature needs for one alpha, one beta (more complex) and release (final complexity) version with short explanation for what to put into each file in a xcodeproj project that reflects the entirety of this research. map out all components, navigation and toolbar contents for both platforms, settings options, all static app text and where dynamic fields are located and from which source they're populated, more specifically these features must be present for a "macOS 12 + iOS 16" swiftUI setup: nested tasks, projects and nested lists, quick add, attachments, blue/orange/red priority, recurring tasks and smart recurrence setting syntax, calendar view, seamless switch between list and kanban view, search, themes
+
+---
+
+start implementing @FEATURE_PLAN.md 
+
+---
+
+continue implementing @FEATURE_PLAN.md
+
+---
+
+finish implementing @FEATURE_PLAN.md
