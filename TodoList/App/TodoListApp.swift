@@ -12,6 +12,24 @@ struct TodoListApp: App {
                 .environment(\.appTheme, themeManager.currentTheme)
                 .environmentObject(themeManager)
         }
+        .commands {
+            SidebarCommands()
+            
+            CommandMenu("Task") {
+                Button("New Task") {
+                    // This would ideally open QuickAdd or focus input.
+                    // For now, we rely on the UI button, or we can use a URL scheme/notification to trigger it.
+                    // Let's post a notification that ContentView listens to.
+                    NotificationCenter.default.post(name: NSNotification.Name("OpenQuickAdd"), object: nil)
+                }
+                .keyboardShortcut("n", modifiers: .command)
+                
+                Button("Sync") {
+                    PersistenceController.shared.container.viewContext.refreshAllObjects()
+                }
+                .keyboardShortcut("r", modifiers: .command)
+            }
+        }
         
         #if os(macOS)
         Settings {
@@ -21,3 +39,11 @@ struct TodoListApp: App {
         #endif
     }
 }
+
+extension TodoListApp {
+    private func sync() {
+        // Trigger sync manually if needed, mostly automatic with CloudKit
+        PersistenceController.shared.container.viewContext.refreshAllObjects()
+    }
+}
+

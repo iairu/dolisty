@@ -24,6 +24,9 @@ struct ContentView: View {
         .sheet(isPresented: $showQuickAdd) {
             QuickAddView(context: viewContext)
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OpenQuickAdd"))) { _ in
+            showQuickAdd = true
+        }
     }
 }
 

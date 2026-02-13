@@ -27,12 +27,21 @@ struct ProjectListView: View {
         }
         
         if !searchText.isEmpty {
-            // Global search if project is nil? Or search within Inbox?
-            // TodoList behavior: Search is usually global.
-            // If we are in "Inbox" view, commonly users expect to search Inbox.
-            // BUT, usually Search is a top level mode.
-            // Let's implement: Search filters the CURRENT list. 
-            predicates.append(NSPredicate(format: "title CONTAINS[cd] %@", searchText))
+            let tokens = searchText.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }
+            var tokenPredicates: [NSPredicate] = []
+            
+            for token in tokens {
+                let titleMatch = NSPredicate(format: "title CONTAINS[cd] %@", token)
+                // Assuming 'notes' attribute exists on TodoItem as per usage in TaskDetailView
+                let notesMatch = NSPredicate(format: "notes CONTAINS[cd] %@", token)
+                let orPredicate = NSCompoundPredicate(orPredicateWithSubpredicates: [titleMatch, notesMatch])
+                tokenPredicates.append(orPredicate)
+            }
+            
+            if !tokenPredicates.isEmpty {
+                 let searchPredicate = NSCompoundPredicate(andPredicateWithSubpredicates: tokenPredicates)
+                 predicates.append(searchPredicate)
+            }
         }
         
         let compoundPredicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
