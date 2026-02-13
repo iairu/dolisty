@@ -103,6 +103,29 @@ struct ProjectListView: View {
                          }
                     }
                 }
+                .onDrop(of: ["public.text"], isTargeted: nil) { providers in
+                    guard let provider = providers.first else { return false }
+                    
+                    provider.loadObject(ofClass: NSString.self) { string, error in
+                        guard let uuidString = string as? String,
+                              let uuid = UUID(uuidString: uuidString) else { return }
+                        
+                        DispatchQueue.main.async {
+                            let context = PersistenceController.shared.container.viewContext
+                            let fetchRequest = TodoItem.fetchRequest()
+                            fetchRequest.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+                            
+                            if let draggedTask = try? context.fetch(fetchRequest).first {
+                                if draggedTask.parent != nil {
+                                    draggedTask.parent = nil
+                                    try? context.save()
+                                    HapticManager.shared.notification(type: .success)
+                                }
+                            }
+                        }
+                    }
+                    return true
+                }
             }
             }
 

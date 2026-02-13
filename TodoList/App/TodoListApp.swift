@@ -5,6 +5,10 @@ struct TodoListApp: App {
     let persistenceController = PersistenceController.shared
     @StateObject private var themeManager = ThemeManager()
     @StateObject private var notificationManager = NotificationManager.shared
+    
+    init() {
+        print("DEBUG: TodoListApp initialized")
+    }
 
     var body: some Scene {
         WindowGroup {
