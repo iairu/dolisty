@@ -34,6 +34,10 @@ macos build works but app crashes on launch: ...
 
 ---
 
+still keep getting crashes on macos: ...
+
+---
+
 guarantee robust nested tasks, projects and nested lists
 
 ---

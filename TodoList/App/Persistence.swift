@@ -38,17 +38,17 @@ struct PersistenceController {
     init(inMemory: Bool = false) {
         container = NSPersistentCloudKitContainer(name: "TodoList")
         
-        guard let description = container.persistentStoreDescriptions.first else {
-            fatalError("No persistent store description found")
+        if let description = container.persistentStoreDescriptions.first {
+            // Enable persistent history tracking for robust sync
+            description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+            description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+            
+            if inMemory {
+                description.url = URL(fileURLWithPath: "/dev/null")
+            }
+        } else {
+            print("No persistent store description found")
         }
-        
-        if inMemory {
-            description.url = URL(fileURLWithPath: "/dev/null")
-        }
-        
-        // Enable persistent history tracking for robust sync
-        description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
-        description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
         
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
