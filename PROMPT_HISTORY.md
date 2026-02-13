@@ -23,3 +23,19 @@ finish implementing @FEATURE_PLAN.md
 ---
 
 guarantee robust notification system and sync between macOS 12+ and iOS 16+
+
+---
+
+guarantee robust nested tasks, projects and nested lists
+
+---
+
+guarantee robust quick add (including quick add popup on system-wide keybind)
+
+---
+
+guarantee robust attachments (including drag and drop on macOS)
+
+---
+
+add xls, csv, md, pdf export functionality to both macOS and iOS
