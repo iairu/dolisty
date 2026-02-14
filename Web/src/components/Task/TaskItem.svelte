@@ -13,7 +13,7 @@
   $: priorityColor = `var(--color-priority-${task.priority})`;
 </script>
 
-<div class="task-item">
+<div class="task-item" on:click={() => dispatch('edit', task)}>
   <button class="checkbox" 
           class:checked={task.isChecked} 
           style="--priority-color: {priorityColor}"
@@ -49,6 +49,11 @@
       padding: var(--spacing-sm) 0;
       border-bottom: 1px solid var(--color-divider);
       gap: var(--spacing-sm);
+      cursor: pointer;
+  }
+  
+  .task-item:hover {
+      background-color: var(--color-bg-hover);
   }
 
   .checkbox {

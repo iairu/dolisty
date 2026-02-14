@@ -17,15 +17,23 @@
   let viewMode: 'list' | 'board' | 'calendar' = 'list';
   let isSidebarOpen = window.innerWidth > 768; // Default open on desktop
   let loading = true;
+  let searchQuery = '';
+  let editingTask: TodoItem | null = null;
 
   $: filteredTasks = tasks.filter(t => {
+      if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          return t.title.toLowerCase().includes(q) || (t.notes && t.notes.toLowerCase().includes(q));
+      }
       if (activeProjectId === null) return !t.isChecked; // Inbox/Active
       return t.projectId === activeProjectId && !t.isChecked;
   });
   
-  $: activeProjectName = activeProjectId 
-      ? projects.find(p => p.id === activeProjectId)?.name ?? "Unknown" 
-      : "Inbox";
+  $: activeProjectName = searchQuery 
+      ? "Search Results" 
+      : (activeProjectId 
+          ? projects.find(p => p.id === activeProjectId)?.name ?? "Unknown" 
+          : "Inbox");
 
   onMount(async () => {
     await loadData();
@@ -57,6 +65,8 @@
   import ListView from './components/Views/ListView.svelte';
   import KanbanView from './components/Views/KanbanView.svelte';
   import CalendarView from './components/Views/CalendarView.svelte';
+  import TaskDetailModal from './components/Task/TaskDetailModal.svelte';
+  import ThemeSwitcher from './components/Layout/ThemeSwitcher.svelte';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
   import type { Section } from './lib/types';
 
@@ -98,6 +108,15 @@
       }
   }
 
+  function handleEditTask(event: CustomEvent<TodoItem>) {
+      editingTask = event.detail;
+  }
+  
+  async function saveTaskDetails(event: CustomEvent<TodoItem>) {
+      await updateTask(event);
+      editingTask = null;
+  }
+
   async function toggleTask(event: CustomEvent<TodoItem>) {
     const task = event.detail;
     task.isChecked = !task.isChecked;
@@ -111,7 +130,15 @@
   
   function setActiveProject(event: CustomEvent<string | null>) {
       activeProjectId = event.detail;
+      searchQuery = ''; // Clear search when switching projects
       if (window.innerWidth <= 768) isSidebarOpen = false; // Close on mobile selection
+  }
+
+  function handleSearch(event: CustomEvent<string>) {
+      searchQuery = event.detail;
+      if (searchQuery) activeProjectId = null; // Optional: Deselect project to show "Search Results" context?
+      // Actually, let's keep activeProjectId but filter overrides it.
+      // But clearing activeProjectId might be better UI feedback if we had a "Search" header.
   }
 </script>
 
@@ -120,7 +147,8 @@
       {projects} 
       {activeProjectId} 
       isOpen={isSidebarOpen} 
-      on:select={setActiveProject} 
+      on:select={setActiveProject}
+      on:search={handleSearch} 
   />
   
   <!-- Overlay for mobile when sidebar is open -->
@@ -161,6 +189,10 @@
           >
               📅
           </button>
+          
+          <div class="divider"></div>
+          
+          <ThemeSwitcher />
       </div>
 
       <div slot="default" class="task-view" class:board-mode={viewMode === 'board'}>
@@ -178,18 +210,20 @@
                   </div>
               {:else}
                   {#if viewMode === 'list'}
-                      <ListView tasks={filteredTasks} on:toggle={toggleTask} />
+                      <ListView tasks={filteredTasks} on:toggle={toggleTask} on:edit={handleEditTask} />
                   {:else if viewMode === 'board'}
                       <KanbanView 
                           tasks={filteredTasks} 
                           {sections} 
                           on:toggle={toggleTask} 
                           on:update={updateTask}
+                          on:edit={handleEditTask}
                       />
                   {:else}
                       <CalendarView 
                           tasks={filteredTasks} 
                           on:toggle={toggleTask}
+                          on:edit={handleEditTask}
                       />
                   {/if}
               {/if}
@@ -200,6 +234,14 @@
           </div>
       </div>
   </MainView>
+  
+  {#if editingTask}
+      <TaskDetailModal 
+          task={editingTask} 
+          on:save={saveTaskDetails} 
+          on:close={() => editingTask = null} 
+      />
+  {/if}
 </div>
 
 <style>
@@ -265,6 +307,14 @@
   .view-actions {
       display: flex;
       gap: 8px;
+      align-items: center;
+  }
+  
+  .divider {
+      width: 1px;
+      height: 24px;
+      background: var(--color-divider);
+      margin: 0 4px;
   }
   
   .icon-btn {

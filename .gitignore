@@ -3,3 +3,4 @@ build.log
 build_ios.log
 build_mac.log
 .DS_Store
+build_*.md

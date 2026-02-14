@@ -10,6 +10,9 @@ export interface DataAdapter {
 
     getSections(): Promise<Section[]>;
     saveSection(section: Section): Promise<void>;
+
+    saveAttachment(file: File): Promise<string>; // Returns path/ID
+    getAttachment(id: string): Promise<string | null>; // Returns Base64 or URL
 }
 
 class WebAdapter implements DataAdapter {
@@ -79,6 +82,26 @@ class WebAdapter implements DataAdapter {
         else sections.push(section);
         localStorage.setItem('sections', JSON.stringify(sections));
     }
+
+    async saveAttachment(file: File): Promise<string> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const base64 = reader.result as string;
+                const id = crypto.randomUUID();
+                localStorage.setItem(`file_${id}`, base64);
+                resolve(id);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async getAttachment(id: string): Promise<string | null> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        return localStorage.getItem(`file_${id}`);
+    }
 }
 
 class NativeIOSAdapter implements DataAdapter {
@@ -133,6 +156,33 @@ class NativeIOSAdapter implements DataAdapter {
 
     async saveSection(section: Section): Promise<void> {
         return this.postMessage('saveSection', section);
+    }
+
+    async saveAttachment(file: File): Promise<string> {
+        // We'll need to convert File to Base64 to send over bridge, or handle natively?
+        // Bridge usually handles strings.
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = async () => {
+                const base64 = reader.result as string;
+                // Remove data URL prefix for native?
+                // const content = base64.split(',')[1]; 
+                // actually native might want full data url or raw bytes. 
+                // sending as is for now.
+                const result = await this.postMessage('saveAttachment', {
+                    name: file.name,
+                    type: file.type,
+                    data: base64
+                });
+                resolve(result); // Should return ID/Path
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async getAttachment(id: string): Promise<string | null> {
+        return this.postMessage('getAttachment', { id });
     }
 }
 

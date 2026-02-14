@@ -64,7 +64,7 @@
 <div class="list-view">
     {#each tree as node (node.id)}
         <div animate:flip={{duration: 200}}>
-            <TaskNode {node} on:toggle={handleToggle} />
+            <TaskNode {node} on:toggle={handleToggle} on:edit />
         </div>
     {/each}
 </div>

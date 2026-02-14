@@ -19,6 +19,13 @@
           <span class="avatar">IA</span>
           <span class="name">My TodoList</span>
       </div>
+      <div class="search-box">
+          <input 
+              type="text" 
+              placeholder="Search" 
+              on:input={(e) => dispatch('search', e.currentTarget.value)}
+          />
+      </div>
   </div>
 
   <nav>
@@ -85,7 +92,27 @@
   .header {
       padding: var(--spacing-md);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: var(--spacing-md);
+  }
+
+  .search-box {
+      width: 100%;
+  }
+
+  .search-box input {
+      width: 100%;
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-base);
+      color: var(--color-text-primary);
+      font-size: 13px;
+  }
+  
+  .search-box input:focus {
+      outline: none;
+      border-color: var(--color-primary);
   }
 
   .user-profile {

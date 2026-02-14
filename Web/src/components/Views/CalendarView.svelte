@@ -78,7 +78,11 @@
                     <div class="day-number">{day}</div>
                     <div class="day-tasks">
                         {#each tasksByDate.get(getKey(day)) || [] as task (task.id)}
-                             <div class="mini-task" class:completed={task.isChecked}>
+                             <div 
+                                class="mini-task" 
+                                class:completed={task.isChecked}
+                                on:click={() => dispatch('edit', task)}
+                             >
                                  <span class="dot" style="background-color: var(--color-priority-{task.priority})"></span>
                                  <span class="title">{task.title}</span>
                              </div>
@@ -161,6 +165,7 @@
         display: flex;
         align-items: center;
         gap: 4px;
+        cursor: pointer;
     }
     
     .mini-task.completed {

@@ -20,13 +20,13 @@
 </script>
 
 <div class="task-node">
-    <TaskItem task={node} on:toggle={handleToggle} />
+    <TaskItem task={node} on:toggle={handleToggle} on:edit />
     
     {#if node.children && node.children.length > 0}
         <div class="nested">
             {#each node.children as child (child.id)}
                 <div animate:flip={{duration: 200}}>
-                    <svelte:self node={child} level={level + 1} on:toggle={handleToggle} />
+                    <svelte:self node={child} level={level + 1} on:toggle={handleToggle} on:edit />
                 </div>
             {/each}
         </div>

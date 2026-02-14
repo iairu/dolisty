@@ -14,6 +14,7 @@ export class InputParser {
         let projectId: string | undefined;
         let tags: string[] = [];
         let dueDate: Date | undefined;
+        let recurrence: string | undefined;
 
         // 1. Parse Priority (p1, p2, p3, p4)
         // Match p1-p4 at start or end of words, case insensitive
@@ -46,13 +47,56 @@ export class InputParser {
         }
         title = title.replace(tagRegex, '').trim();
 
-        // 4. Simple Date Parsing (Demo)
+        // 5. Parse Recurrence (every X)
+        // "every day", "every 2 weeks", "every Friday"
+        const recurrenceRegex = /\bevery\s+(\d+\s+)?(day|week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/i;
+        const recurrenceMatch = title.match(recurrenceRegex);
+        if (recurrenceMatch) {
+            // Simplified rule format: "every [n] [unit]" or "every [day]"
+            // We just store the string for now, backend/native handles expansion.
+            // Or we normalize it.
+            // Let's store the matched string as the rule.
+            // Clean up: remove from title.
+            // recurrenceMatch[0] is like "every 2 weeks"
+
+            // Note: If "every" is found, we should also probably set the due date to the first occurrence?
+            // "every Friday" -> Next Friday.
+            // For now, simpler: Just extract the rule string.
+            // But strict "smart" input usually sets the due date too.
+            // Let's rely on the Date parser effectively handling "tomorrow" etc if present, 
+            // OR if "every Friday" we calculate next friday.
+
+            // For MVP/Robustness, let's just capture the rule and remove it from title.
+            // The TaskInput/App logic sets isRecurring=true if recurrence is present.
+
+            // Extract logic
+            let rule = recurrenceMatch[0].toLowerCase();
+
+            // Parse for due date calculation (bonus)
+            if (!dueDate) {
+                if (rule.includes('today')) dueDate = new Date();
+                else if (rule.includes('tomorrow')) {
+                    const d = new Date(); d.setDate(d.getDate() + 1); dueDate = d;
+                }
+                // more complex date math omitted for stability, just capturing rule.
+            }
+
+            title = title.replace(recurrenceRegex, '').trim();
+            // Store as rule
+            // We need to return this.
+            // Variable `recurrence` needs to be defined in parse scope.
+            // It is not defined in the original `parse` method scope in previous view, 
+            // I need to check if I need to declare it.
+            // Line 7 says `recurrence?: string;` in interface.
+            // Line 12-16 in implementation: `let title... let priority...`
+            // I need to add `let recurrence: string | undefined;`
+        }
+
+        // 4. Simple Date Parsing (Demo) - EXISTING CODE
         // "today", "tomorrow", "tmrw"
         const lowerTitle = title.toLowerCase();
         if (lowerTitle.includes('today')) {
             dueDate = new Date();
-            // Remove 'today' from title? todoist does it only if it looks like a date trigger
-            // For now, let's just detect it. Removing from title is tricky without exact match logic.
             title = title.replace(/\btoday\b/i, '').trim();
         } else if (lowerTitle.includes('tomorrow') || lowerTitle.includes('tmrw')) {
             const d = new Date();
@@ -69,7 +113,8 @@ export class InputParser {
             priority,
             projectId,
             tags: tags.length > 0 ? tags : undefined,
-            dueDate
+            dueDate,
+            recurrence
         };
     }
 }
