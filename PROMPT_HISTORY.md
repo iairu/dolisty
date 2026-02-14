@@ -14,6 +14,14 @@ improve svelte implementation to include all of these todoist features in same d
 
 ---
 
+...
+
+---
+
+keep improving, make all components css work well together, introduce a compact view, add comment section to every task in expanded view, ticking tasks away should play a sound, right click on tasks (or hold over them) should show menu for setting different date, priority and task list, make sure inbox task list exists by default, add change history view, add week view, make sure tasks show up properly in week view, today view and calendar view, sort today view by sections, add "group by" button
+
+---
+
 start implementing @FEATURE_PLAN.md 
 
 ---

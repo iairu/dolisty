@@ -13,7 +13,11 @@
   $: priorityColor = `var(--color-priority-${task.priority})`;
 </script>
 
-<div class="task-item" on:click={() => dispatch('edit', task)}>
+<div 
+    class="task-item" 
+    on:click={() => dispatch('edit', task)}
+    on:contextmenu|preventDefault={(e) => dispatch('contextmenu', { task, x: e.clientX, y: e.clientY })}
+>
   <button class="checkbox" 
           class:checked={task.isChecked} 
           style="--priority-color: {priorityColor}"

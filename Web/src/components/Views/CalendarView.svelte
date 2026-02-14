@@ -82,6 +82,7 @@
                                 class="mini-task" 
                                 class:completed={task.isChecked}
                                 on:click={() => dispatch('edit', task)}
+                                on:contextmenu|preventDefault={(e) => dispatch('contextmenu', { task, x: e.clientX, y: e.clientY })}
                              >
                                  <span class="dot" style="background-color: var(--color-priority-{task.priority})"></span>
                                  <span class="title">{task.title}</span>

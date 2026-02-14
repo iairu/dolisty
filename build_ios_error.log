@@ -1,0 +1,21 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme TodoList -configuration Release -destination generic/platform=iOS clean build
+
+User defaults from command line:
+    IDEPackageSupportUseBuiltinSCM = YES
+
+
+** CLEAN SUCCEEDED **
+
+Prepare packages
+
+Computing target dependency graph and provisioning inputs
+
+Create build description
+Build description signature: f1ea3ce22bb69d5b586124cd745fd97a
+Build description path: /Users/iairu/Library/Developer/Xcode/DerivedData/TodoList-fsseteuhlapvbmhgyaojeeulkivc/Build/Intermediates.noindex/XCBuildData/f1ea3ce22bb69d5b586124cd745fd97a-desc.xcbuild
+
+note: Building targets in dependency order
+/Users/iairu/Desktop/SWIFT/todolist/TodoList.xcodeproj: error: Signing for "TodoList" requires a development team. Select a development team in the Signing & Capabilities editor. (in target 'TodoList' from project 'TodoList')
+** BUILD FAILED **
+

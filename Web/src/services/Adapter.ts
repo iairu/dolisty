@@ -1,4 +1,4 @@
-import type { TodoItem, Project, Section } from '../lib/types';
+import type { TodoItem, Project, Section, Comment } from '../lib/types';
 
 export interface DataAdapter {
     getTasks(): Promise<TodoItem[]>;
@@ -13,6 +13,8 @@ export interface DataAdapter {
 
     saveAttachment(file: File): Promise<string>; // Returns path/ID
     getAttachment(id: string): Promise<string | null>; // Returns Base64 or URL
+
+    addComment(taskId: string, comment: string): Promise<Comment>;
 }
 
 class WebAdapter implements DataAdapter {
@@ -102,6 +104,26 @@ class WebAdapter implements DataAdapter {
         await new Promise(r => setTimeout(r, this.debugDelay));
         return localStorage.getItem(`file_${id}`);
     }
+
+    async addComment(taskId: string, text: string): Promise<Comment> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const tasks = await this.getTasks();
+        const task = tasks.find(t => t.id === taskId);
+        if (!task) throw new Error("Task not found");
+
+        const newComment: Comment = {
+            id: crypto.randomUUID(),
+            text,
+            createdAt: new Date(),
+            author: "User"
+        };
+
+        if (!task.comments) task.comments = [];
+        task.comments.push(newComment);
+
+        await this.saveTask(task);
+        return newComment;
+    }
 }
 
 class NativeIOSAdapter implements DataAdapter {
@@ -183,6 +205,10 @@ class NativeIOSAdapter implements DataAdapter {
 
     async getAttachment(id: string): Promise<string | null> {
         return this.postMessage('getAttachment', { id });
+    }
+
+    async addComment(taskId: string, text: string): Promise<Comment> {
+        return this.postMessage('addComment', { taskId, text });
     }
 }
 

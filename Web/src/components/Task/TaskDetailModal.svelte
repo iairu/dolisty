@@ -232,4 +232,57 @@
     .btn.primary:hover {
         background: var(--color-primary-hover);
     }
+    .tabs {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--color-divider);
+    }
+    
+    .tabs button {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 8px 0;
+        cursor: pointer;
+        color: var(--color-text-secondary);
+        font-weight: 500;
+    }
+    
+    .tabs button.active {
+        color: var(--color-priority-1); /* Use primary color */
+        border-bottom-color: var(--color-priority-1);
+    }
+    
+    .comments-section, .history-section {
+        max-height: 200px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .comment, .log-entry {
+        background: var(--color-bg-sidebar);
+        padding: 8px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    
+    .comment-header, .log-entry {
+        display: flex;
+        justify-content: space-between;
+        color: var(--color-text-secondary);
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+    
+    .comment-input input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+    }
 </style>

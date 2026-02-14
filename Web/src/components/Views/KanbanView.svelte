@@ -99,7 +99,7 @@
                         on:dragstart={(e) => handleDragStart(e, task)}
                         animate:flip={{duration: 200}}
                     >
-                        <TaskItem {task} on:toggle={handleToggle} on:edit />
+                        <TaskItem {task} on:toggle={handleToggle} on:edit on:contextmenu />
                     </div>
                 {/each}
             </div>

@@ -13,6 +13,24 @@ export interface TodoItem {
     sectionId?: string;
     parentId?: string; // For nested tasks
     attachments: string[]; // List of file paths or identifiers
+    comments?: Comment[];
+    history?: ChangeLog[];
+}
+
+export interface Comment {
+    id: string;
+    text: string;
+    createdAt: Date;
+    author: string; // "User" for now
+}
+
+export interface ChangeLog {
+    id: string;
+    field: string;
+    oldValue: any;
+    newValue: any;
+    timestamp: Date;
+    author: string;
 }
 
 export interface Project {

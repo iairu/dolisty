@@ -58,6 +58,12 @@
               </li>
           {/each}
       </ul>
+      
+      <div class="footer-actions">
+          <button class="settings-btn" on:click={() => dispatch('settings')}>
+              ⚙️ Settings
+          </button>
+      </div>
   </nav>
 </aside>
 
@@ -203,5 +209,34 @@
       border-radius: 50%;
       margin-left: 7px; /* Align with icons */
       margin-right: 7px;
+  }
+  
+  .footer-actions {
+      margin-top: auto;
+      padding: var(--spacing-md) var(--spacing-sm);
+      border-top: 1px solid var(--color-border);
+  }
+  
+  .settings-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 4px;
+  }
+  
+  .settings-btn:hover {
+      background-color: var(--color-bg-hover);
+      color: var(--color-text-primary);
+  }
+  
+  @media print {
+      aside { display: none !important; }
   }
 </style>
