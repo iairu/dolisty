@@ -214,6 +214,9 @@
         if (found) targetProjectId = found.id;
     }
 
+    // Fix: If target is strictly 'inbox' (string), convert to undefined for data model
+    const startProject = (targetProjectId === 'inbox' || targetProjectId === null) ? undefined : targetProjectId;
+
     const newTask: TodoItem = {
       id: crypto.randomUUID(),
       title: parsed.title,
@@ -224,7 +227,7 @@
       dueDate: parsed.dueDate,
       kanbanOrder: 0,
       createdDate: new Date(),
-      projectId: targetProjectId || undefined,
+      projectId: startProject,
       attachments: []
     };
 
@@ -244,6 +247,8 @@
           
           // Helper to check fields
           const checkField = (field: keyof TodoItem) => {
+              // Compare primitives or simple objects
+              // JSON.stringify is a bit heavy but safe for now
               if (JSON.stringify(original[field]) !== JSON.stringify(updated[field])) {
                   // Ignore history array itself to avoid recursion/noise?
                   // And ignore createdDate
@@ -252,8 +257,8 @@
                   history.push({
                       id: crypto.randomUUID(),
                       field: String(field),
-                      oldValue: original[field],
-                      newValue: updated[field],
+                      oldValue: original[field] as any, // Cast for simplicity
+                      newValue: updated[field] as any,
                       timestamp: new Date(),
                       author: "User"
                   });
@@ -286,7 +291,14 @@
     const task = event.detail;
     task.isChecked = !task.isChecked;
     if (task.isChecked) SoundService.playCompletion();
-    tasks = tasks; // Trigger reactivity
+    
+    // Force reactivity update for the specific task in the array
+    const idx = tasks.findIndex(t => t.id === task.id);
+    if (idx !== -1) {
+        tasks[idx] = task;
+        tasks = [...tasks];
+    }
+    
     await activeAdapter.saveTask(task);
   }
   
@@ -334,7 +346,13 @@
   
   function setActiveProject(event: CustomEvent<string | null>) {
       activeProjectId = event.detail;
-      if (activeProjectId === null) activeProjectId = 'inbox'; // Normalize
+      // if (activeProjectId === null) activeProjectId = 'inbox'; // Normalize
+      // Wait, let's keep it null if Sidebar emits null? 
+      // Sidebar now emits 'inbox', 'today', 'upcoming' or project ID.
+      // So no need to normalize null to 'inbox' if Sidebar handles it.
+      // But if Sidebar emits null (from old code), we catch it?
+      if (!activeProjectId) activeProjectId = 'inbox'; 
+
       searchQuery = ''; // Clear search when switching projects
       if (window.innerWidth <= 768) isSidebarOpen = false; // Close on mobile selection
   }
@@ -350,6 +368,7 @@
 <div class="app-container">
   <Sidebar 
       {projects} 
+      {tasks}
       {activeProjectId} 
       isOpen={isSidebarOpen} 
       on:select={setActiveProject}
@@ -425,43 +444,9 @@
           <div class="task-list">
               {#if loading}
                   <div class="loading">Loading tasks...</div>
-              {:else if filteredTasks.length === 0}
-                  <div class="empty-state">
-                      <p>All clear! Relax and recharge.</p>
-                      <img src="https://todoist.b-cdn.net/assets/images/4424eb281c3a697669ac.png" alt="Relaxing" width="200" style="opacity: 0.5">
-                  </div>
               {:else}
-                  {#if activeProjectId === 'upcoming'}
-                      <UpcomingView 
-                          tasks={filteredTasks} 
-                          projects={projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask}
-                          on:contextmenu={handleContextMenu}
-                      />
-                  {:else if groupBy !== 'none' && viewMode === 'list'}
-                      <GroupedListView 
-                          groups={groupedTasks} 
-                          projects={projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask}
-                          on:contextmenu={handleContextMenu}
-                      />
-                  {:else if viewMode === 'list'}
-                      <!-- ListView also needs projects if we want to show tags in lists? 
-                           Generic ListView might not strictly need it if it's single project. 
-                           But "Inbox" view might want to see if items were moved?
-                           Actually Inbox usually doesn't have projects.
-                           But Global Search needs it!
-                      -->
-                      <ListView 
-                          tasks={filteredTasks} 
-                          projects={projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask} 
-                          on:contextmenu={handleContextMenu}
-                      />
-                  {:else if viewMode === 'board'}
+                  <!-- Views that handle their own empty states or don't need tasks -->
+                  {#if viewMode === 'board'}
                       <KanbanView 
                           tasks={filteredTasks} 
                           {sections} 
@@ -470,11 +455,39 @@
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                       />
-                  {:else}
+                  {:else if viewMode === 'calendar'}
                       <CalendarView 
                           tasks={filteredTasks} 
                           on:toggle={toggleTask}
                           on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                      />
+                  {:else if filteredTasks.length === 0}
+                      <div class="empty-state">
+                          <p>All clear! Relax and recharge.</p>
+                      </div>
+                  {:else if activeProjectId === 'upcoming'}
+                      <UpcomingView 
+                          tasks={filteredTasks} 
+                          projects={projects}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                      />
+                  {:else if groupBy !== 'none'}
+                      <GroupedListView 
+                          groups={groupedTasks} 
+                          projects={projects}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                      />
+                  {:else}
+                      <ListView 
+                          tasks={filteredTasks} 
+                          projects={projects}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask} 
                           on:contextmenu={handleContextMenu}
                       />
                   {/if}

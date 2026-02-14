@@ -1,10 +1,21 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import type { Project } from '../../lib/types';
+  import type { Project, TodoItem } from '../../lib/types';
   
   export let projects: Project[] = [];
+  export let tasks: TodoItem[] = []; // Receive all tasks for counting
   export let activeProjectId: string | null = null;
   export let isOpen = true;
+
+  $: inboxCount = tasks.filter(t => !t.projectId && !t.isChecked).length;
+  $: todayCount = tasks.filter(t => {
+      if (!t.dueDate || t.isChecked) return false;
+      const today = new Date();
+      const d = new Date(t.dueDate);
+      return d.getDate() === today.getDate() && 
+             d.getMonth() === today.getMonth() && 
+             d.getFullYear() === today.getFullYear();
+  }).length;
 
   const dispatch = createEventDispatcher();
 
@@ -30,16 +41,17 @@
 
   <nav>
       <ul class="section">
-          <li class:active={activeProjectId === null} on:click={() => selectProject(null)}>
+          <li class:active={activeProjectId === null || activeProjectId === 'inbox'} on:click={() => selectProject('inbox')}>
               <span class="icon">📥</span>
               <span class="label">Inbox</span>
-              <span class="count">4</span>
+              <span class="count">{inboxCount}</span>
           </li>
-          <li on:click={() => console.log('Today')}>
+          <li class:active={activeProjectId === 'today'} on:click={() => selectProject('today')}>
               <span class="icon">📅</span>
               <span class="label">Today</span>
+              <span class="count">{todayCount}</span>
           </li>
-          <li on:click={() => console.log('Upcoming')}>
+          <li class:active={activeProjectId === 'upcoming'} on:click={() => selectProject('upcoming')}>
               <span class="icon">🗓️</span>
               <span class="label">Upcoming</span>
           </li>
