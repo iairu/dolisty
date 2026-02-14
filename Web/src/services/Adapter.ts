@@ -18,71 +18,91 @@ export interface DataAdapter {
 }
 
 class WebAdapter implements DataAdapter {
-    private debugDelay = 500; // Simulate network/disk latency
+    private readonly TASKS_KEY = 'todolist_tasks_v1';
+    private readonly PROJECTS_KEY = 'todolist_projects_v1';
+    private readonly SECTIONS_KEY = 'todolist_sections_v1';
+    private debugDelay = 0; // Simulate network latency
 
     async getTasks(): Promise<TodoItem[]> {
         await new Promise(r => setTimeout(r, this.debugDelay));
-        const tasks = localStorage.getItem('tasks');
-        return tasks ? JSON.parse(tasks) : [];
+        const json = localStorage.getItem(this.TASKS_KEY);
+        // Default tasks if empty? Nah, just empty array
+        return json ? JSON.parse(json) : [];
     }
 
     async saveTask(task: TodoItem): Promise<void> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         const tasks = await this.getTasks();
         const index = tasks.findIndex(t => t.id === task.id);
+
+        task.updatedAt = new Date(); // Update timestamp
+
         if (index >= 0) {
             tasks[index] = task;
         } else {
             tasks.push(task);
         }
-        localStorage.setItem('tasks', JSON.stringify(tasks));
+        localStorage.setItem(this.TASKS_KEY, JSON.stringify(tasks));
     }
 
     async deleteTask(id: string): Promise<void> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         let tasks = await this.getTasks();
         tasks = tasks.filter(t => t.id !== id);
-        localStorage.setItem('tasks', JSON.stringify(tasks));
+        localStorage.setItem(this.TASKS_KEY, JSON.stringify(tasks));
     }
 
     async getProjects(): Promise<Project[]> {
         await new Promise(r => setTimeout(r, this.debugDelay));
-        const projects = localStorage.getItem('projects');
+        const json = localStorage.getItem(this.PROJECTS_KEY);
         // Return default InMemory project if none
-        if (!projects) {
+        if (!json) {
             return [{
                 id: "inbox",
                 name: "Inbox",
-                color: "#D1453B",
+                color: "#808080",
                 viewStyle: 'list',
-                isFavorite: false
+                isFavorite: false,
+                updatedAt: new Date()
             }];
         }
-        return JSON.parse(projects);
+        return JSON.parse(json);
     }
 
     async saveProject(project: Project): Promise<void> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         const projects = await this.getProjects();
         const index = projects.findIndex(p => p.id === project.id);
-        if (index >= 0) projects[index] = project;
-        else projects.push(project);
-        localStorage.setItem('projects', JSON.stringify(projects));
+
+        project.updatedAt = new Date();
+
+        if (index >= 0) {
+            projects[index] = project;
+        } else {
+            projects.push(project);
+        }
+        localStorage.setItem(this.PROJECTS_KEY, JSON.stringify(projects));
     }
 
     async getSections(): Promise<Section[]> {
         await new Promise(r => setTimeout(r, this.debugDelay));
-        const sections = localStorage.getItem('sections');
-        return sections ? JSON.parse(sections) : [];
+        const json = localStorage.getItem(this.SECTIONS_KEY);
+        return json ? JSON.parse(json) : [];
     }
 
     async saveSection(section: Section): Promise<void> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         const sections = await this.getSections();
         const index = sections.findIndex(s => s.id === section.id);
-        if (index >= 0) sections[index] = section;
-        else sections.push(section);
-        localStorage.setItem('sections', JSON.stringify(sections));
+
+        section.updatedAt = new Date();
+
+        if (index >= 0) {
+            sections[index] = section;
+        } else {
+            sections.push(section);
+        }
+        localStorage.setItem(this.SECTIONS_KEY, JSON.stringify(sections));
     }
 
     async saveAttachment(file: File): Promise<string> {

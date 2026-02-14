@@ -22,6 +22,10 @@ keep improving, make all components css work well together, introduce a compact 
 
 ---
 
+keep improving, make all components css work even better together, improve the compact view and all views, make sure cloud sync over localStorage db works even with comment section handling conflicts by timestamps, right click on tasks (or hold over them) shows a more advanced menu with priority for setting different date, priority and task list, make sure inbox task list always exists, improve change history view, improve week view, make sure relevant tasks from all projects and task lists show up properly in week view, today view and calendar view, sort today view by task list name, improve "group by" button and "sort by" buttons present in all views, improve search functionality by supporting optional regex filter, search works over all tasks in all projects, make sure right click menu is always handled by the app regardless of where the user right clicks, add drag area to top toolbar on desktop (macos build) without disabling functionality underneath (like search)
+
+---
+
 start implementing @FEATURE_PLAN.md 
 
 ---

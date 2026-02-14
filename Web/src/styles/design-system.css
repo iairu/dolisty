@@ -23,6 +23,8 @@
   /* Typography */
   --font-family-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --font-size-base: 14px;
+  --font-size-sm: 12px;
+  --font-size-xs: 11px;
   --font-size-lg: 16px;
   --font-size-xl: 20px;
 
@@ -51,6 +53,8 @@
   --spacing-lg: 12px;
   --spacing-xl: 16px;
   --font-size-base: 13px;
+  --font-size-sm: 11px;
+  --font-size-xs: 10px;
   --font-size-lg: 16px;
   --font-size-xl: 20px;
 }

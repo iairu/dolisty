@@ -15,6 +15,7 @@ export interface TodoItem {
     attachments: string[]; // List of file paths or identifiers
     comments?: Comment[];
     history?: ChangeLog[];
+    updatedAt: Date; // For sync conflict resolution
 }
 
 export interface Comment {
@@ -39,6 +40,7 @@ export interface Project {
     color: string;
     viewStyle: 'list' | 'board';
     isFavorite: boolean;
+    updatedAt: Date;
 }
 
 export interface Section {
@@ -46,4 +48,5 @@ export interface Section {
     name: string;
     projectId: string;
     sortOrder: number;
+    updatedAt: Date;
 }

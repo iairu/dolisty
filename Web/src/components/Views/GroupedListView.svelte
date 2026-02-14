@@ -5,10 +5,24 @@
     import { flip } from 'svelte/animate';
 
     export let groups: { name: string, tasks: TodoItem[] }[] = [];
+    export let projects: any[] = [];
 
     const dispatch = createEventDispatcher();
 
     function handleToggle(event: CustomEvent<TodoItem>) {
+// ...
+// Template
+            {#each group.tasks as task (task.id)}
+                <div animate:flip={{duration: 200}}>
+                     <TaskItem 
+                        {task} 
+                        projectName={projects.find(p => p.id === task.projectId)?.name || (task.projectId ? 'Unknown' : 'Inbox')}
+                        on:toggle 
+                        on:edit 
+                        on:contextmenu
+                    />
+                </div>
+            {/each}
         dispatch('toggle', event.detail);
     }
 </script>
@@ -21,6 +35,7 @@
                 <div animate:flip={{duration: 200}}>
                      <TaskItem 
                         {task} 
+                        projectName={projects.find(p => p.id === task.projectId)?.name || (task.projectId ? 'Unknown' : 'Inbox')}
                         on:toggle 
                         on:edit 
                         on:contextmenu

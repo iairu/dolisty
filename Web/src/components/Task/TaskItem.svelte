@@ -3,6 +3,7 @@
   import type { TodoItem } from '../../lib/types';
 
   export let task: TodoItem;
+  export let projectName: string | undefined = undefined; // Optional project name context
   
   const dispatch = createEventDispatcher();
   
@@ -35,6 +36,9 @@
           <div class="notes">{task.notes}</div>
       {/if}
       <div class="meta">
+          {#if projectName}
+              <span class="project-tag">#{projectName}</span>
+          {/if}
           {#if task.dueDate}
               <span class="date" class:overdue={new Date(task.dueDate) < new Date()}>
                   📅 {new Date(task.dueDate).toLocaleDateString()}
@@ -112,7 +116,7 @@
   .meta {
       display: flex;
       gap: var(--spacing-md);
-      font-size: 12px;
+      font-size: var(--font-size-sm);
       align-items: center;
   }
 
@@ -125,7 +129,15 @@
   }
   
   .recurring {
-      font-size: 10px;
+      font-size: var(--font-size-xs);
       color: var(--color-text-secondary);
+  }
+  
+  .project-tag {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      background: var(--color-bg-sidebar);
+      padding: 2px 4px;
+      border-radius: 4px;
   }
 </style>

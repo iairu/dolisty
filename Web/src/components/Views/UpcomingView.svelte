@@ -5,11 +5,32 @@
     import { flip } from 'svelte/animate';
 
     export let tasks: TodoItem[] = [];
+    export let projects: any[] = []; // Pass projects
 
     const dispatch = createEventDispatcher();
+    
+    function getProjectName(id: string | null) {
+        if (!id) return 'Inbox';
+        return projects.find(p => p.id === id)?.name || 'Unknown';
+    }
 
-    // Group by Date
+    // Group by Date ... (Logic unchanged)
     $: groups = groupTasksByDate(tasks);
+    
+    // ...
+
+// (Template)
+            {#each group.tasks as task (task.id)}
+                <div animate:flip={{duration: 200}}>
+                     <TaskItem 
+                        {task} 
+                        projectName={getProjectName(task.projectId)}
+                        on:toggle 
+                        on:edit 
+                        on:contextmenu
+                    />
+                </div>
+            {/each}
 
     interface DateGroup {
         date: string; // Header title
@@ -66,12 +87,13 @@
 
             result.push({
                 date: header,
-                tasks: groupTasks.sort((a,b) => a.priority - b.priority), // Sort by priority inside day
+                tasks: groupTasks, // Trust input order? (App sorts by kanban/priority etc)
                 sortKey: d.getTime()
             });
         });
 
-        return result.sort((a,b) => a.sortKey - b.sortKey);
+        return result.sort((a,b) => a.sortKey - b.sortKey); // Keep date groups sorted by date
+    }
     }
 </script>
 
@@ -79,10 +101,11 @@
     {#each groups as group (group.date)}
         <div class="day-group">
             <div class="group-header">{group.date} <span>{new Date(group.sortKey).toLocaleDateString()}</span></div>
-            {#each group.tasks as task (task.id)}
+             {#each group.tasks as task (task.id)}
                 <div animate:flip={{duration: 200}}>
                      <TaskItem 
                         {task} 
+                        projectName={projects.find(p => p.id === task.projectId)?.name || (task.projectId ? 'Unknown' : 'Inbox')}
                         on:toggle 
                         on:edit 
                         on:contextmenu

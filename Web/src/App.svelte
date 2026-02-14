@@ -24,29 +24,43 @@
   let isSettingsOpen = false;
   let contextMenuData: { x: number, y: number, task: TodoItem } | null = null;
   let groupBy: 'none' | 'priority' | 'project' = 'none';
+  let sortBy: 'kanban' | 'date' | 'priority' | 'name' = 'kanban';
   let groupBy: 'none' | 'priority' | 'project' = 'none';
 
   $: filteredTasks = tasks.filter(t => {
-      // ... existing filter logic ...
-      // I will copy existing logic in next step or use multi_replace if context matches.
-      // But here I'm replacing lines 21-25. wait lines 21-25 is state declaration?
-      // "let editingTask... contextMenuData..." is my previous edit.
-      // I will append groupBy state.
-  // Actually, I should use insert/replace carefully.
-  // I will replace "let contextMenuData..." and add groupBy.
-  
-  // And I need groupedTasks derived store.
-  
-  }); 
-  // Wait, I can't put `$: groupedTasks` inside `$: filteredTasks` block.
-  // I need separate block.
 
+  // Regex helper
+  function safeRegex(q: string) {
+      try { return new RegExp(q, 'i'); } catch { return null; }
+  }
 
   $: filteredTasks = tasks.filter(t => {
+      // 1. Global Search (Regex support)
       if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          return t.title.toLowerCase().includes(q) || (t.notes && t.notes.toLowerCase().includes(q));
+          const q = searchQuery.trim();
+          // Check if it looks like a regex? e.g. /pattern/
+          // Or just always try regex if valid, else substring?
+          // User asked for "optional regex filter".
+          // Let's assume if it starts with /, we try regex.
+          let matched = false;
+          // Regex check: starts with /
+          if (q.startsWith('/') && q.length > 1) {
+               try {
+                   const pattern = q.substring(1);
+                   const re = new RegExp(pattern, 'i');
+                   matched = re.test(t.title) || (t.notes && re.test(t.notes)) || false;
+               } catch {
+                   matched = false;
+               }
+          } else {
+             const lowerQ = q.toLowerCase();
+             matched = t.title.toLowerCase().includes(lowerQ) || (t.notes && t.notes.toLowerCase().includes(lowerQ));
+          }
+          
+          return matched && !t.isChecked;
       }
+      
+      // ... rest of filters (Smart Views) ...
       
       // Smart Views
       if (activeProjectId === 'today') {
@@ -76,6 +90,42 @@
       }
       
       return t.projectId === activeProjectId && !t.isChecked;
+  }).sort((a,b) => {
+      // Apply Sorting
+      if (activeProjectId === 'today' && sortBy === 'kanban') { 
+          // Default Today sort: By Priority or Project? 
+          // User asked: "sort today view by task list name".
+          // So if No Sort selected, Default for Today = Project Name?
+          // Or should we make 'kanban' (Default) be Project for Today?
+          // Let's defer to user request: "sort today view by task list name".
+          const pA = projects.find(p => p.id === a.projectId)?.name || 'Inbox';
+          const pB = projects.find(p => p.id === b.projectId)?.name || 'Inbox';
+          return pA.localeCompare(pB);
+      }
+
+      if (sortBy === 'date') {
+          // Null dates last
+          if (!a.dueDate) return 1;
+          if (!b.dueDate) return -1;
+          return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+      }
+      if (sortBy === 'priority') return a.priority - b.priority; // P1(1) < P4(4) ? Wait, P1 is high.
+      // Todoist: P1(High) -> P4(Low).
+      // If we want High first: 
+      // Actually my model usage: P1(Red)=1, P4(Grey)=4?
+      // Let's check InputParser: `pMap: { 'p1': 4, ... }`. Wait.
+      // InputParser: `p1: 4`. So P1 is 4? 
+      // ContextMenu: `handleAction('setPriority', 1)` -> Class `priority-1` (Red).
+      // So P1 = 1.
+      // If P1=1 is High, we sort Ascending (1, 2, 3, 4).
+      if (sortBy === 'priority') return a.priority - b.priority; 
+      
+      if (sortBy === 'name') return a.title.localeCompare(b.title);
+      
+      // Default / Kanban order
+      // Fallback to Created Date if orders equal
+      return (a.kanbanOrder - b.kanbanOrder) || 
+             (new Date(a.createdDate).getTime() - new Date(b.createdDate).getTime());
   });
 
   $: groupedTasks = ((): { name: string, tasks: TodoItem[] }[] => {
@@ -372,6 +422,13 @@
               <option value="priority">Group: Priority</option>
               <option value="project">Group: Project</option>
           </select>
+
+          <select bind:value={sortBy} class="group-select" title="Sort By">
+              <option value="kanban">Sort: Default</option>
+              <option value="date">Sort: Date</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="name">Sort: Name</option>
+          </select>
           
           <div class="divider"></div>
           
@@ -395,6 +452,7 @@
                   {#if activeProjectId === 'upcoming'}
                       <UpcomingView 
                           tasks={filteredTasks} 
+                          projects={projects}
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
@@ -402,13 +460,21 @@
                   {:else if groupBy !== 'none' && viewMode === 'list'}
                       <GroupedListView 
                           groups={groupedTasks} 
+                          projects={projects}
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                       />
                   {:else if viewMode === 'list'}
+                      <!-- ListView also needs projects if we want to show tags in lists? 
+                           Generic ListView might not strictly need it if it's single project. 
+                           But "Inbox" view might want to see if items were moved?
+                           Actually Inbox usually doesn't have projects.
+                           But Global Search needs it!
+                      -->
                       <ListView 
                           tasks={filteredTasks} 
+                          projects={projects}
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask} 
                           on:contextmenu={handleContextMenu}
@@ -456,6 +522,7 @@
           x={contextMenuData.x} 
           y={contextMenuData.y} 
           task={contextMenuData.task}
+          projects={projects}
           on:action={handleContextAction}
           on:close={() => contextMenuData = null}
       />
@@ -559,6 +626,63 @@
       opacity: 0.8;
   }
   
+  .app-container {
+      display: flex;
+      height: 100vh;
+      background-color: var(--color-bg-base);
+      color: var(--color-text-primary);
+      transition: background-color 0.2s, color 0.2s;
+  }
+  
+  /* MacOS Drag Region */
+  .macos-drag-region {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40px; /* Toolbar height */
+      -webkit-app-region: drag;
+      z-index: 9999;
+      pointer-events: none; /* Let clicks pass through */
+  }
+  /* But wait, pointer-events: none disables dragging? 
+     No, -webkit-app-region: drag works even with pointer-events: none? 
+     Actually, usually elements with 'drag' consume mouse events so you can't click buttons under them.
+     The user asked: "add drag area... without disabling functionality underneath".
+     The standard way is to have a draggable container, and buttons inside it have `-webkit-app-region: no-drag`.
+     So I should apply `drag` to the Sidebar/Main header areas, 
+     and `no-drag` to interactive elements.
+     
+     Alternatively, I can put a div at top that is draggable, but it might block clicks if it overlays.
+     If I use `pointer-events: none`, the drag might not work? 
+     "frameless window" electron docs say: "If you set -webkit-app-region: drag on an element, it will become a caption... clickable elements inside it must be marked as no-drag".
+     
+     If I overlay a div, I block clicks.
+     The request implies modifying the toolbar.
+     Let's look at `Sidebar.svelte` (it has header?) and `App.svelte` (it has `main-content` padding?).
+     Actually `App.svelte` structure is Sidebar + Main.
+     Main has `top-bar`?
+     Let's check `App.svelte` template.
+     Line 173: `<main class="main-content" class:expanded={!isSidebarOpen}>`.
+     Then header: `<header class="view-header">`.
+     
+     Strategy: Add `app-drag` class to `view-header` and `sidebar-header`. 
+     Then in CSS:
+     .view-header, .sidebar-header { -webkit-app-region: drag; }
+     button, input, .clickable { -webkit-app-region: no-drag; }
+     
+     I'll add this to global CSS or App.svelte styles.
+  */
+  
+  :global(.view-header), :global(.sidebar-header) {
+       -webkit-app-region: drag;
+  }
+  :global(.view-header button), :global(.view-header input), 
+  :global(.sidebar-header button), :global(.sidebar-header input),
+  :global(.clickable), :global(.search-box) {
+       -webkit-app-region: no-drag;
+  }
+
   .icon-btn.active {
       opacity: 1;
       background-color: var(--color-bg-hover);

@@ -6,6 +6,7 @@
     export let y: number;
     // Context data (task info)
     export let task: any; 
+    export let projects: any[] = []; // Pass projects for "Move to" 
 
     const dispatch = createEventDispatcher();
     let menuElement: HTMLElement;
@@ -49,6 +50,23 @@
     </div>
 
     <div class="divider"></div>
+
+    <!-- Move to Project -->
+    <div class="menu-section">
+        <div class="submenu-trigger">
+            📂 Move to Project
+            <div class="submenu">
+                 <button on:click={() => handleAction('moveToProject', null)} class="menu-item">
+                    📥 Inbox
+                </button>
+                {#each projects as proj}
+                    <button on:click={() => handleAction('moveToProject', proj.id)} class="menu-item">
+                        {proj.name}
+                    </button>
+                {/each}
+            </div>
+        </div>
+    </div>
 
     <!-- Due Date Shortcuts -->
     <div class="menu-section">
@@ -122,6 +140,41 @@
         margin: 4px 0;
     }
 
+    .submenu-trigger {
+        position: relative;
+        padding: 6px 12px;
+        font-size: 13px;
+        color: var(--color-text-primary);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .submenu-trigger:hover {
+        background-color: var(--color-bg-hover);
+    }
+    .submenu-trigger::after {
+        content: '›';
+        font-size: 16px;
+    }
+    .submenu {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: 0;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        border-radius: 4px;
+        padding: 4px 0;
+        min-width: 150px;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    .submenu-trigger:hover .submenu, .submenu:hover {
+        display: block;
+    }
+    
     .priority-1 { color: #d1453b; }
     .priority-2 { color: #eb8909; }
     .priority-3 { color: #246fe0; }
