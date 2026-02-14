@@ -10,6 +10,7 @@ echo "Building iOS App..."
 xcodebuild -scheme TodoList \
     -configuration Release \
     -destination 'platform=iOS Simulator,name=iPhone 14 Pro' \
+    -derivedDataPath ./build/ios \
     clean build \
     CODE_SIGN_IDENTITY="" \
     CODE_SIGNING_REQUIRED=NO \
