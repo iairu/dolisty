@@ -8,25 +8,29 @@ struct WebViewContainer: NSViewRepresentable {
     
     func makeNSView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
+        config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
         
         // Add Script Message Handler
         config.userContentController.add(context.coordinator, name: "nativeApp")
         
         let webView = WKWebView(frame: .zero, configuration: config)
         
-        // Debugging
-        // isInspectable requires macOS 13.3+ SDK which might not be available
-        // if #available(macOS 13.3, iOS 16.4, *) {
-        //    webView.isInspectable = true
-        // }
+        // Enable Developer Extras for debugging
+        // Enable Developer Extras for debugging
+        config.preferences.setValue(true, forKey: "developerExtrasEnabled")
         
         return webView
     }
     
     func updateNSView(_ nsView: WKWebView, context: Context) {
-        let request = URLRequest(url: url)
         if nsView.url == nil {
-            nsView.load(request)
+            if url.isFileURL {
+                // Allow read access to the parent directory (so it can load css/js)
+                nsView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+            } else {
+                let request = URLRequest(url: url)
+                nsView.load(request)
+            }
         }
     }
     
