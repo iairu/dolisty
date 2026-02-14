@@ -17,13 +17,28 @@ public class TodoItem: NSManagedObject, Identifiable {
     @NSManaged public var notes: String?
     @NSManaged public var priority: Int16
     @NSManaged public var title: String?
-    @NSManaged public var attachmentBookmark: Data?
     
+    @NSManaged public var attachments: Set<Attachment>?
     @NSManaged public var children: Set<TodoItem>?
     @NSManaged public var labels: Set<Label>?
     @NSManaged public var parent: TodoItem?
     @NSManaged public var project: Project?
     @NSManaged public var section: Section?
+}
+
+// Generated accessors for attachments
+extension TodoItem {
+    @objc(addAttachmentsObject:)
+    @NSManaged public func addToAttachments(_ value: Attachment)
+
+    @objc(removeAttachmentsObject:)
+    @NSManaged public func removeFromAttachments(_ value: Attachment)
+
+    @objc(addAttachments:)
+    @NSManaged public func addToAttachments(_ values: NSSet)
+
+    @objc(removeAttachments:)
+    @NSManaged public func removeFromAttachments(_ values: NSSet)
 }
 
 extension TodoItem {

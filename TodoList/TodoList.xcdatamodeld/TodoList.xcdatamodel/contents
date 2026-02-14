@@ -12,7 +12,7 @@
         <attribute name="priority" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
         <attribute name="recurrenceRule" optional="YES" attributeType="String"/>
         <attribute name="title" optional="YES" attributeType="String"/>
-        <attribute name="attachmentBookmark" optional="YES" attributeType="Binary" usesScalarValueType="NO"/>
+        <relationship name="attachments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Attachment" inverseName="item" inverseEntity="Attachment"/>
         <relationship name="children" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TodoItem" inverseName="parent" inverseEntity="TodoItem"/>
         <relationship name="labels" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Label" inverseName="items" inverseEntity="Label"/>
         <relationship name="parent" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="children" inverseEntity="TodoItem"/>
@@ -41,5 +41,12 @@
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <relationship name="items" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="labels" inverseEntity="TodoItem"/>
+    </entity>
+    <entity name="Attachment" representedClassName="Attachment" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="filePath" optional="YES" attributeType="String"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <attribute name="createdDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="item" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="attachments" inverseEntity="TodoItem"/>
     </entity>
 </model>

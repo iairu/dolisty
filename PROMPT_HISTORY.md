@@ -10,6 +10,10 @@ create FEATURE_PLAN.md based on FILE_HIERARCHY.md and RESEARCH.md: suggest featu
 
 ---
 
+improve svelte implementation to include all of these todoist features in same design: nested tasks, projects and nested lists, quick add, attachments, blue/orange/red priority, recurring tasks and smart recurrence setting syntax, calendar view, seamless switch between list and kanban view, search, themes
+
+---
+
 start implementing @FEATURE_PLAN.md 
 
 ---
@@ -35,6 +39,10 @@ macos build works but app crashes on launch: ...
 ---
 
 still keep getting crashes on macos: ...
+
+---
+
+refactor the entire xcode project to fully embed a svelte frontend so we can code in unified codebase for iOS + macOS + website and include website deployment of the todolist, start with .md files in root of the project
 
 ---
 

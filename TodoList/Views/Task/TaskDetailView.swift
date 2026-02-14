@@ -55,6 +55,7 @@ struct TaskDetailView: View {
                 }
             }
             
+            /*
             SwiftUI.Section(header: Text("Attachments")) {
                 if task.attachmentBookmark != nil {
                     HStack {
@@ -75,15 +76,16 @@ struct TaskDetailView: View {
                     }
                 }
             }
+            */
         }
         .navigationTitle("Details")
-        .fileImporter(
+        /*.fileImporter(
             isPresented: $showFileImporter,
             allowedContentTypes: [.item],
             allowsMultipleSelection: false
         ) { result in
             handleFileImport(result)
-        }
+        }*/
         .onDisappear {
             try? viewContext.save()
             NotificationManager.shared.scheduleNotification(for: task)
@@ -106,6 +108,7 @@ struct TaskDetailView: View {
         offsets.map { sorted[$0] }.forEach(viewContext.delete)
     }
     
+    /*
     private func handleFileImport(_ result: Result<[URL], Error>) {
         do {
             let urls = try result.get()
@@ -114,7 +117,7 @@ struct TaskDetailView: View {
             if url.startAccessingSecurityScopedResource() {
                 defer { url.stopAccessingSecurityScopedResource() }
                 let bookmark = try url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
-                task.attachmentBookmark = bookmark
+                // task.attachmentBookmark = bookmark
             }
         } catch {
             print("File import failed: \(error.localizedDescription)")
@@ -132,7 +135,7 @@ struct TaskDetailView: View {
             if response == .OK, let url = panel.url {
                 do {
                     let bookmark = try url.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil)
-                    task.attachmentBookmark = bookmark
+                    // task.attachmentBookmark = bookmark
                 } catch {
                     print("Bookmark creation failed: \(error)")
                 }
@@ -140,4 +143,5 @@ struct TaskDetailView: View {
         }
     }
     #endif
+    */
 }

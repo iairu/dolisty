@@ -1,0 +1,180 @@
+<script lang="ts">
+  import { createEventDispatcher } from 'svelte';
+  import type { Project } from '../../lib/types';
+  
+  export let projects: Project[] = [];
+  export let activeProjectId: string | null = null;
+  export let isOpen = true;
+
+  const dispatch = createEventDispatcher();
+
+  function selectProject(id: string | null) {
+      dispatch('select', id);
+  }
+</script>
+
+<aside class:open={isOpen}>
+  <div class="header">
+      <div class="user-profile">
+          <span class="avatar">IA</span>
+          <span class="name">My TodoList</span>
+      </div>
+  </div>
+
+  <nav>
+      <ul class="section">
+          <li class:active={activeProjectId === null} on:click={() => selectProject(null)}>
+              <span class="icon">📥</span>
+              <span class="label">Inbox</span>
+              <span class="count">4</span>
+          </li>
+          <li on:click={() => console.log('Today')}>
+              <span class="icon">📅</span>
+              <span class="label">Today</span>
+          </li>
+          <li on:click={() => console.log('Upcoming')}>
+              <span class="icon">🗓️</span>
+              <span class="label">Upcoming</span>
+          </li>
+      </ul>
+
+      <div class="projects-header">
+          <span>Projects</span>
+          <button class="add-btn">+</button>
+      </div>
+
+      <ul class="projects-list">
+          {#each projects as project (project.id)}
+              <li class:active={activeProjectId === project.id} on:click={() => selectProject(project.id)}>
+                  <span class="project-dot" style="background-color: {project.color}"></span>
+                  <span class="label">{project.name}</span>
+              </li>
+          {/each}
+      </ul>
+  </nav>
+</aside>
+
+<style>
+  aside {
+      width: var(--sidebar-width);
+      background-color: var(--color-bg-sidebar);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--color-border);
+      transition: transform 0.3s ease;
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      padding-top: var(--safe-area-top);
+      padding-bottom: var(--safe-area-bottom);
+  }
+
+  aside:not(.open) {
+      transform: translateX(-100%);
+  }
+
+  @media (min-width: 768px) {
+      aside {
+          position: relative;
+          transform: none !important;
+      }
+  }
+
+  .header {
+      padding: var(--spacing-md);
+      display: flex;
+      align-items: center;
+  }
+
+  .user-profile {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-weight: 600;
+  }
+  
+  .avatar {
+      width: 24px;
+      height: 24px;
+      background: var(--color-priority-1);
+      color: white;
+      border-radius: 50%;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 var(--spacing-sm);
+  }
+
+  ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+  }
+
+  li {
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-sm) var(--spacing-sm);
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--color-text-primary);
+      gap: var(--spacing-sm);
+  }
+
+  li:hover {
+      background-color: var(--color-bg-hover);
+  }
+
+  li.active {
+      background-color: #ffeef0; /* Light Red tint */
+      color: var(--color-primary);
+  }
+
+  :global(body.dark-mode) li.active {
+       background-color: #2c1a1a;
+  }
+
+  .icon {
+      width: 24px;
+      text-align: center;
+      font-size: 18px;
+  }
+
+  .count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+  }
+
+  .projects-header {
+      padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm);
+      display: flex;
+      justify-content: space-between;
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+  }
+
+  .add-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+  }
+
+  .project-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-left: 7px; /* Align with icons */
+      margin-right: 7px;
+  }
+</style>
