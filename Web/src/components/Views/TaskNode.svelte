@@ -107,7 +107,7 @@
         padding-left: 28px;
         border-left: 1px solid var(--color-divider);
         margin-left: 12px;
-    }
+    } */
     :global(.task-node:last-child > .nested) {
         border-left: none; /* Optional: Don't show line if last child? Preference. */
     }

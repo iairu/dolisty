@@ -19,19 +19,6 @@
     
     // ...
 
-// (Template)
-            {#each group.tasks as task (task.id)}
-                <div animate:flip={{duration: 200}}>
-                     <TaskItem 
-                        {task} 
-                        projectName={getProjectName(task.projectId)}
-                        on:toggle 
-                        on:edit 
-                        on:contextmenu
-                    />
-                </div>
-            {/each}
-
     interface DateGroup {
         date: string; // Header title
         tasks: TodoItem[];
@@ -91,9 +78,7 @@
                 sortKey: d.getTime()
             });
         });
-
         return result.sort((a,b) => a.sortKey - b.sortKey); // Keep date groups sorted by date
-    }
     }
 </script>
 

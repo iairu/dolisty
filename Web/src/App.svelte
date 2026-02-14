@@ -20,14 +20,9 @@
   let searchQuery = '';
   let editingTask: TodoItem | null = null;
   let isSettingsOpen = false;
-  let editingTask: TodoItem | null = null;
-  let isSettingsOpen = false;
   let contextMenuData: { x: number, y: number, task: TodoItem } | null = null;
   let groupBy: 'none' | 'priority' | 'project' = 'none';
   let sortBy: 'kanban' | 'date' | 'priority' | 'name' = 'kanban';
-  let groupBy: 'none' | 'priority' | 'project' = 'none';
-
-  $: filteredTasks = tasks.filter(t => {
 
   // Regex helper
   function safeRegex(q: string) {
@@ -206,21 +201,8 @@
   import ContextMenu from './components/Task/ContextMenu.svelte';
   import { SoundService } from './services/SoundService';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
-  import type { Section } from './lib/types';
 
-  async function addTask(event: CustomEvent<ParsedInput>) {
-    // ... existing addTask logic ...
-    // Since I'm replacing a huge chunk, I should be careful. 
-    // Actually, I should use multiple chunks or smaller replace.
-    // I will split this into imports and handlers.
-    // This tool call is "Integrating ContextMenu and Sound in App.svelte"
-    // I will just add imports here, and do handlers in next call to be safe?
-    // "Instruction: Add imports, state, and handlers." -> I can try to find a safe insertion point.
-    // I'll assume I can replace the imports block first.
-  }
-  // WAIT, I shouldn't replace existing code if I can avoid it.
-  // I'll stick to replacing lines 66-73.
-  // And then add state/handlers in another call.
+
 
   async function addTask(event: CustomEvent<ParsedInput>) {
     const parsed = event.detail;

@@ -26,6 +26,10 @@ keep improving, make all components css work even better together, improve the c
 
 ---
 
+launch the xcode built app directly, add script to launch macos ios and web versions to scripts
+
+---
+
 start implementing @FEATURE_PLAN.md 
 
 ---
