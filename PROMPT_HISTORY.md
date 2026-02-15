@@ -47,3 +47,7 @@ convert FILE_HIERARCHY.md into FEATURE_PLAN.md feature plan of individual LLM pr
 ---
 
 make the app more robust based on @RESEARCH.md 
+
+keep improving the @FEATURE_PLAN.md based on @RESEARCH.md 
+
+once more keep improving the @FEATURE_PLAN.md based on @RESEARCH.md 
