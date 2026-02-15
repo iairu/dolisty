@@ -215,44 +215,159 @@
     await activeAdapter.saveTask(newTask);
   }
 
-  async function updateTask(event: CustomEvent<TodoItem>) {
-      const updated = event.detail;
-      const index = tasks.findIndex(t => t.id === updated.id);
-      if (index >= 0) {
-          tasks[index] = updated; 
-          await activeAdapter.saveTask(updated);
+  async function handleCreateSubtask(event: CustomEvent<{ parentId: string, title: string }>) {
+      const { parentId, title } = event.detail;
+      const newTask: TodoItem = {
+          id: crypto.randomUUID(),
+          title,
+          isChecked: false,
+          priority: 4,
+          isRecurring: false,
+          kanbanOrder: 0,
+          createdDate: new Date(),
+          projectId: activeProjectId === 'inbox' || !activeProjectId ? undefined : activeProjectId,
+          parentId, // Link to parent
+          attachments: [],
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      tasks = [...tasks, newTask];
+      await activeAdapter.saveTask(newTask);
+  }
+
+  // ... existing updateTask ...
+
+  // ... existing handleEditTask, saveTaskDetails, toggleTask, handleContextMenu ...
+
+  async function handleCreateProject() {
+      const name = prompt("Enter project name:");
+      if (!name) return;
+      const newProject: Project = {
+          id: crypto.randomUUID(),
+          name,
+          color: '#808080',
+          viewStyle: 'list',
+          isFavorite: false,
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      projects = [...projects, newProject];
+      await activeAdapter.saveProject(newProject);
+  }
+
+  async function handleAddSection() {
+       if (!activeProjectId || ['inbox','today','upcoming', 'calendar'].includes(activeProjectId)) {
+           alert("Cannot add sections to this view.");
+           return;
+       }
+       const name = prompt("Enter section name:");
+       if (!name) return;
+       const newSection: Section = {
+           id: crypto.randomUUID(),
+           projectId: activeProjectId!,
+           name,
+           sortOrder: sections.filter(s => s.projectId === activeProjectId).length,
+           updatedAt: new Date(),
+           hlc_timestamp: HLC.getInstance().now()
+       };
+       sections = [...sections, newSection];
+       await activeAdapter.saveSection(newSection);
+  }
+
+  async function handleAddTaskFromKanban(event: CustomEvent<{ sectionId: string }>) {
+      const { sectionId } = event.detail;
+      const title = prompt("Enter task title:");
+      if (!title) return;
+
+      const newTask: TodoItem = {
+          id: crypto.randomUUID(),
+          title,
+          isChecked: false,
+          priority: 4,
+          isRecurring: false,
+          kanbanOrder: 0,
+          createdDate: new Date(),
+          projectId: activeProjectId === 'inbox' || !activeProjectId ? undefined : activeProjectId,
+          sectionId: sectionId === 'undefined' ? undefined : sectionId,
+          attachments: [],
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      tasks = [...tasks, newTask];
+      await activeAdapter.saveTask(newTask);
+  }
+
+  async function handleMoveTask(event: CustomEvent<{ taskId: string, sectionId?: string }>) {
+      const { taskId, sectionId } = event.detail;
+      const taskIndex = tasks.findIndex(t => t.id === taskId);
+      if (taskIndex === -1) return;
+
+      const updatedTask = { ...tasks[taskIndex], sectionId, updatedAt: new Date() };
+      tasks[taskIndex] = updatedTask;
+      await activeAdapter.saveTask(updatedTask);
+  }
+
+  async function handleReorderTask(event: CustomEvent<{ taskId: string, targetId: string, position: 'before' | 'after' }>) {
+      const { taskId, targetId, position } = event.detail;
+      const draggedIndex = tasks.findIndex(t => t.id === taskId);
+      const targetIndex = tasks.findIndex(t => t.id === targetId);
+      
+      if (draggedIndex === -1 || targetIndex === -1) return;
+      
+      const dragged = tasks[draggedIndex];
+      const target = tasks[targetIndex];
+
+      // 1. Determine local context (tasks in same list)
+      // We need to look at sortedTasks (the view model) to find neighbors
+      // But sortedTasks is derived. We can re-derive the relevant list or trust the App logic.
+      // Easiest is to filter tasks by the same project/section as target.
+      
+      const siblings = tasks.filter(t => 
+           t.projectId === target.projectId && 
+           t.sectionId === target.sectionId &&
+           t.id !== dragged.id 
+      ).sort((a, b) => a.kanbanOrder - b.kanbanOrder);
+      
+      // Find target in siblings (it's there because we excluded dragged)
+      const targetSiblingIndex = siblings.findIndex(t => t.id === target.id);
+      if (targetSiblingIndex === -1) return; // Should not happen
+      
+      let newOrder = 0;
+      
+      if (position === 'before') {
+          const prev = siblings[targetSiblingIndex - 1];
+          // If no prev, take target.order - 100? Or 0?
+          // If prev exists, take avg(prev.order, target.order)
+          if (prev) {
+              newOrder = (prev.kanbanOrder + target.kanbanOrder) / 2;
+          } else {
+              newOrder = target.kanbanOrder - 100; // Arbitrary gap
+          }
+      } else {
+          const next = siblings[targetSiblingIndex + 1];
+          if (next) {
+              newOrder = (target.kanbanOrder + next.kanbanOrder) / 2;
+          } else {
+              newOrder = target.kanbanOrder + 100;
+          }
       }
+      
+      // Update dragged task
+      const updated = { 
+          ...dragged, 
+          kanbanOrder: newOrder, 
+          sectionId: target.sectionId, // Adopt section if different
+          projectId: target.projectId, // Adopt project if different? (Usually implies move)
+          updatedAt: new Date() 
+      };
+      
+      tasks[draggedIndex] = updated;
+      await activeAdapter.saveTask(updated);
   }
   
-  function handleEditTask(event: CustomEvent<TodoItem>) {
-      editingTask = event.detail;
-  }
-  
-  async function saveTaskDetails(event: CustomEvent<TodoItem>) {
-      await updateTask(event);
-      editingTask = null;
-  }
+  // ... existing updateTask ...
 
-  async function toggleTask(event: CustomEvent<TodoItem>) {
-    const task = event.detail;
-    task.isChecked = !task.isChecked;
-    if (task.isChecked) SoundService.playCompletion();
-
-    const idx = tasks.findIndex(t => t.id === task.id);
-    if (idx !== -1) {
-        tasks[idx] = task; 
-        // Force reactivity for $derived if strict? 
-        // Svelte 5 fine-grained reactivity should detect property change if it is a state object? 
-        // tasks is $state array. Objects inside are proxies?
-        // Yes, if `tasks` created via $state(), access yields proxies.
-    }
-    
-    await activeAdapter.saveTask(task);
-  }
-
-  function handleContextMenu(event: CustomEvent<{ task: TodoItem, x: number, y: number }>) {
-      contextMenuData = event.detail;
-  }
+  // ... existing handleEditTask, saveTaskDetails, toggleTask, handleContextMenu ...
 
   async function handleContextAction(event: CustomEvent<{ action: string, value: any, task: TodoItem }>) {
       const { action, value, task } = event.detail;
@@ -260,7 +375,12 @@
       let changed = false;
 
       switch (action) {
+          case 'edit':
+               editingTask = task;
+               contextMenuData = null;
+               return; // Skip save logic
           case 'setPriority': updated.priority = value; changed = true; break;
+          // ... existing cases ...
           case 'setDueDate': 
                if (value === 'today') updated.dueDate = new Date();
                else if (value === 'tomorrow') { const d = new Date(); d.setDate(d.getDate()+1); updated.dueDate = d; }
@@ -269,6 +389,7 @@
                changed = true; 
                break;
           case 'delete':
+               // ... existing delete logic ...
                if (confirm(`Delete "${task.title}"?`)) {
                    await activeAdapter.deleteTask(task.id);
                    tasks = tasks.filter(t => t.id !== task.id);
@@ -283,11 +404,7 @@
       }
   }
 
-  function setActiveProject(event: CustomEvent<string | null>) {
-      activeProjectId = event.detail || 'inbox';
-      searchQuery = ''; 
-      if (window.innerWidth <= 768) isSidebarOpen = false;
-  }
+  // ... existing setActiveProject ...
 
   function handleSearch(event: CustomEvent<string>) {
       searchQuery = event.detail;
@@ -303,6 +420,7 @@
       on:select={setActiveProject}
       on:search={handleSearch}
       on:settings={() => isSettingsOpen = true}
+      on:createProject={handleCreateProject}
   />
   
   {#if isSidebarOpen}
@@ -363,7 +481,6 @@
           <button class="hamburger no-drag" onclick={() => isSidebarOpen = !isSidebarOpen} aria-label="Toggle Sidebar">
               ☰
           </button>
-      
           <div class="task-list">
               {#if loading}
                   <div class="loading">Loading tasks...</div>
@@ -376,6 +493,20 @@
                           on:update={updateTask}
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
+                          on:addTask={handleAddTaskFromKanban}
+                          on:addSection={handleAddSection}
+                          on:moveTask={handleMoveTask}
+                          on:reorderTask={handleReorderTask}
+                      />
+                  <!-- ... -->
+                  {:else if viewMode === 'list'}
+                      <ListView 
+                          tasks={sortedTasks} 
+                          {projects}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
                       />
                   {:else if viewMode === 'calendar'}
                       <CalendarView 
@@ -425,12 +556,16 @@
   </MainView>
   
   {#if editingTask}
-      <TaskDetailModal 
-          task={editingTask} 
-          projects={projects}
-          on:save={saveTaskDetails} 
-          on:close={() => editingTask = null} 
-      />
+      {#key editingTask.id}
+          <TaskDetailModal 
+              task={editingTask} 
+              subtasks={tasks.filter(t => t.parentId === editingTask!.id)}
+              projects={projects}
+              on:save={saveTaskDetails} 
+              on:close={() => editingTask = null} 
+              on:createSubtask={handleCreateSubtask}
+          />
+      {/key}
   {/if}
   
   {#if isSettingsOpen}

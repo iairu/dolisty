@@ -50,6 +50,7 @@
 
   <nav>
       <!-- svelte-ignore a11y_click_events_have_key_events -->
+      <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
       <ul class="section">
           <li 
             class:active={activeProjectId === null || activeProjectId === 'inbox'} 
@@ -62,45 +63,54 @@
                   <span class="count">{inboxCount}</span>
               {/if}
           </li>
+          <!-- svelte-ignore a11y_click_events_have_key_events -->
+          <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li 
             class:active={activeProjectId === 'today'} 
             onclick={() => selectProject('today')}
             role="button" tabindex="0"
           >
-              <span class="icon">📅</span>
+              <span class="icon">☀️</span>
               <span class="label">Today</span>
               {#if todayCount > 0}
-                   <span class="count">{todayCount}</span>
+                  <span class="count">{todayCount}</span>
               {/if}
           </li>
+          
+          <!-- svelte-ignore a11y_click_events_have_key_events -->
+          <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li 
             class:active={activeProjectId === 'upcoming'} 
             onclick={() => selectProject('upcoming')}
             role="button" tabindex="0"
           >
-              <span class="icon">🗓️</span>
+              <span class="icon">📅</span>
               <span class="label">Upcoming</span>
           </li>
+
+          <!-- svelte-ignore a11y_click_events_have_key_events -->
+          <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li
             class:active={activeProjectId === 'calendar'}
             onclick={() => dispatch('select', 'calendar')} 
             role="button" tabindex="0"
           >
-               <!-- Calendar View Shortcut in Sidebar? App.svelte handles click on button, but maybe sidebar item too? -->
-               <!-- App.svelte sidebar logic: activeProjectId=calendar is not standard but ViewMode='calendar'. -->
-               <!-- Let's stick to project filtering here. -->
-               <!-- Note: Logic above uses 'calendar' string. Handled by App? -->
+               <span class="icon">🗓️</span>
+               <span class="label">Calendar</span>
           </li>
       </ul>
-
+      
+      <div class="divider"></div>
+      
       <div class="projects-header">
           <span>Projects</span>
-          <button class="add-btn" aria-label="Add Project">+</button>
+          <button class="add-btn" aria-label="Add Project" onclick={() => dispatch('createProject')}>+</button>
       </div>
-
+      
       <ul class="projects-list">
           {#each projects as project (project.id)}
               <!-- svelte-ignore a11y_click_events_have_key_events -->
+              <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
               <li 
                 class:active={activeProjectId === project.id} 
                 onclick={() => selectProject(project.id)}

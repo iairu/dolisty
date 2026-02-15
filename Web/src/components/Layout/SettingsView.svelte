@@ -55,16 +55,21 @@
     }
 </script>
 
-<div class="modal-backdrop" on:click={close} transition:fade={{duration: 150}}>
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="modal-backdrop" onclick={close} transition:fade={{duration: 150}}>
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div 
         class="modal" 
-        on:click|stopPropagation 
+        onclick={(e) => e.stopPropagation()}
         transition:fly={{y: 20, duration: 200}}
         role="dialog"
+        tabindex="-1"
     >
         <div class="modal-header">
             <h2>Settings</h2>
-            <button class="close-btn" on:click={close}>×</button>
+            <button class="close-btn" onclick={close}>×</button>
         </div>
         
         <div class="modal-body">
@@ -74,13 +79,6 @@
                     <span>Theme</span>
                     <ThemeSwitcher />
                 </div>
-                <div class="setting-row" style="margin-top: 12px;">
-                    <span>Compact Mode</span>
-                    <label class="switch">
-                        <input type="checkbox" bind:checked={isCompact} on:change={toggleCompact}>
-                        <span class="slider round"></span>
-                    </label>
-                </div>
             </section>
             
             <div class="divider"></div>
@@ -88,16 +86,16 @@
             <section>
                 <h3>Data Management</h3>
                 <div class="actions">
-                    <button class="btn" on:click={handleExportJSON}>Export JSON</button>
-                    <button class="btn" on:click={handleExportCSV}>Export CSV (Excel)</button>
+                    <button class="btn" onclick={handleExportJSON}>Export JSON</button>
+                    <button class="btn" onclick={handleExportCSV}>Export CSV (Excel)</button>
                     
                     <div class="file-input-wrapper">
                         <button class="btn">Import JSON</button>
-                        <input type="file" accept=".json" on:change={handleImport} />
+                        <input type="file" accept=".json" onchange={handleImport} />
                     </div>
                 </div>
                 <div class="actions" style="margin-top: 8px;">
-                     <button class="btn" on:click={() => window.print()}>Print / Save as PDF</button>
+                     <button class="btn" onclick={() => window.print()}>Print / Save as PDF</button>
                 </div>
             </section>
             
@@ -105,7 +103,7 @@
             
             <section>
                 <h3 class="danger">Danger Zone</h3>
-                <button class="btn danger" on:click={handleReset}>Reset All Data</button>
+                <button class="btn danger" onclick={handleReset}>Reset All Data</button>
             </section>
         </div>
         
@@ -233,36 +231,4 @@
         font-size: 12px;
     }
 
-    /* Toggle Switch */
-    .switch {
-        position: relative;
-        display: inline-block;
-        width: 40px;
-        height: 24px;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        transition: .4s;
-    }
-    .slider:before {
-        position: absolute;
-        content: "";
-        height: 16px;
-        width: 16px;
-        left: 4px;
-        bottom: 4px;
-        background-color: white;
-        transition: .4s;
-    }
-    input:checked + .slider { background-color: var(--color-priority-1); }
-    input:checked + .slider:before { transform: translateX(16px); }
-    .slider.round { border-radius: 24px; }
-    .slider.round:before { border-radius: 50%; }
 </style>

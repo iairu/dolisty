@@ -30,27 +30,71 @@
       });
       
       return cols;
+      return cols;
   });
+
+  function handleDragStart(e: DragEvent, task: TodoItem) {
+      if (!e.dataTransfer) return;
+      e.dataTransfer.setData('text/plain', task.id);
+      e.dataTransfer.effectAllowed = 'move';
+  }
+
+  function handleColumnDrop(e: DragEvent, sectionId: string) {
+      e.preventDefault();
+      // If drop target was a task, stopPropagation would have prevented this.
+      // So this is for dropping in empty space
+      const taskId = e.dataTransfer?.getData('text/plain');
+      if (taskId) {
+          dispatch('moveTask', { taskId, sectionId: sectionId === 'undefined' ? undefined : sectionId });
+      }
+  }
+
+  function handleTaskDrop(e: DragEvent, targetTask: TodoItem) {
+      e.preventDefault();
+      e.stopPropagation();
+      const taskId = e.dataTransfer?.getData('text/plain');
+      if (!taskId || taskId === targetTask.id) return;
+      
+      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const midY = rect.top + rect.height / 2;
+      const position = e.clientY < midY ? 'before' : 'after';
+      
+      dispatch('reorderTask', { taskId, targetId: targetTask.id, position });
+  }
 </script>
 
 <div class="kanban-view">
     <div class="board">
         {#each columns as col (col.id)}
-            <div class="column">
+            <div 
+                class="column"
+                role="list"
+                ondragover={(e) => e.preventDefault()}
+                ondrop={(e) => handleColumnDrop(e, col.id)}
+            >
                 <div class="column-header">
                     <span class="column-title">{col.title}</span>
                     <span class="count">{col.tasks.length}</span>
                 </div>
                 <div class="column-content">
                     {#each col.tasks as task (task.id)}
-                        <TaskItem 
-                            {task} 
-                            on:toggle={(e) => dispatch('toggle', e.detail)}
-                            on:edit={(e) => dispatch('edit', e.detail)}
-                            on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
-                        />
+                        <!-- svelte-ignore a11y_no_static_element_interactions -->
+                        <div 
+                            class="draggable-wrapper"
+                            draggable="true"
+                            ondragstart={(e) => handleDragStart(e, task)}
+                            ondrop={(e) => handleTaskDrop(e, task)}
+                            ondragover={(e) => e.preventDefault()}
+                        >
+                            <TaskItem 
+                                {task} 
+                                on:toggle={(e) => dispatch('toggle', e.detail)}
+                                on:edit={(e) => dispatch('edit', e.detail)}
+                                on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                            />
+                        </div>
                     {/each}
-                    <button class="add-task-ghost">
+                    <button class="add-task-ghost" onclick={() => dispatch('addTask', { sectionId: col.id })}>
                         + Add Task
                     </button>
                 </div>
@@ -59,7 +103,7 @@
         
         <!-- Add Section Button? -->
         <div class="column add-section-column">
-             <button class="add-section-btn">+ Add Section</button>
+             <button class="add-section-btn" onclick={() => dispatch('addSection')}>+ Add Section</button>
         </div>
     </div>
 </div>

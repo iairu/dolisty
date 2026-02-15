@@ -1,17 +1,41 @@
 <script lang="ts">
   import { createEventDispatcher, onMount } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
+  import { activeAdapter } from '../../services/Adapter';
 
   const dispatch = createEventDispatcher();
 
-  let { task, projects = [] } = $props<{ task: TodoItem, projects: Project[] }>();
+  let { task, subtasks = [], projects = [] } = $props<{ 
+      task: TodoItem, 
+      subtasks: TodoItem[],
+      projects: Project[] 
+  }>();
 
   // Local state for editing
+  // svelte-ignore state_referenced_locally
   let title = $state(task.title);
+  // svelte-ignore state_referenced_locally
   let notes = $state(task.notes || '');
+  // svelte-ignore state_referenced_locally
   let priority = $state(task.priority);
+  // svelte-ignore state_referenced_locally
   let dueDateStr = $state(task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '');
-  let projectId = $state(task.projectId || 'inbox'); // Use inbox if null
+  // svelte-ignore state_referenced_locally
+  let projectId = $state(task.projectId || 'inbox');
+  // svelte-ignore state_referenced_locally
+  let attachments = $state(task.attachments || []);
+  
+  let newSubtaskTitle = $state('');
+
+  // Sync state when task prop changes (even with keying, this is good practice)
+  $effect(() => {
+      title = task.title;
+      notes = task.notes || '';
+      priority = task.priority;
+      dueDateStr = task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '';
+      projectId = task.projectId || 'inbox';
+      attachments = task.attachments || [];
+  });
   
   function save() {
       const updatedTask: TodoItem = {
@@ -21,6 +45,7 @@
           priority,
           projectId: projectId === 'inbox' ? undefined : projectId,
           dueDate: dueDateStr ? new Date(dueDateStr) : undefined,
+          attachments,
           updatedAt: new Date()
       };
       
@@ -29,6 +54,26 @@
   
   function close() {
       dispatch('close');
+  }
+
+  function addSubtask() {
+      if (!newSubtaskTitle.trim()) return;
+      dispatch('createSubtask', { parentId: task.id, title: newSubtaskTitle });
+      newSubtaskTitle = '';
+  }
+
+  async function handleFileUpload(e: Event) {
+      const input = e.target as HTMLInputElement;
+      if (!input.files || input.files.length === 0) return;
+      
+      const file = input.files[0];
+      try {
+          const id = await activeAdapter.saveAttachment(file);
+          attachments = [...attachments, id];
+      } catch (err) {
+          console.error("Upload failed", err);
+          alert("Upload failed");
+      }
   }
 </script>
 
@@ -79,6 +124,48 @@
                  <div class="form-group">
                      <label for="dueDate">Due Date</label>
                      <input type="date" id="dueDate" bind:value={dueDateStr} />
+                 </div>
+             </div>
+
+             <!-- Subtasks Section -->
+             <div class="section">
+                 <div class="section-header">Subtasks</div>
+                 <ul class="subtask-list">
+                     {#each subtasks as sub (sub.id)}
+                         <li class="subtask-item">
+                             <div class="circle" class:checked={sub.isChecked}></div>
+                             <span class:checked={sub.isChecked}>{sub.title}</span>
+                         </li>
+                     {/each}
+                 </ul>
+                 <div class="add-subtask-row">
+                     <input 
+                        type="text" 
+                        bind:value={newSubtaskTitle} 
+                        placeholder="Add a subtask..." 
+                        onkeydown={(e) => e.key === 'Enter' && addSubtask()}
+                     />
+                     <button onclick={addSubtask}>+</button>
+                 </div>
+             </div>
+
+             <!-- Attachments Section -->
+             <div class="section">
+                 <div class="section-header">Attachments</div>
+                 <ul class="attachment-list">
+                     {#each attachments as attId}
+                         <li class="attachment-item">
+                             <span class="icon">📎</span>
+                             <span class="name">Attachment {attId.substring(0,6)}...</span>
+                             <!-- In real app, we'd fetch name metadata -->
+                         </li>
+                     {/each}
+                 </ul>
+                 <div class="file-upload">
+                     <label class="btn secondary small">
+                         Add File
+                         <input type="file" onchange={handleFileUpload} style="display: none;" />
+                     </label>
                  </div>
              </div>
         </div>
@@ -215,5 +302,78 @@
     }
     .btn.primary:hover {
         background-color: var(--color-primary-hover);
+    }
+
+    .section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .section-header {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--color-text-primary);
+        border-bottom: 1px solid var(--color-divider);
+        padding-bottom: 4px;
+        margin-bottom: 4px;
+    }
+
+    .subtask-list, .attachment-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .subtask-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        padding: 4px;
+    }
+    .circle {
+        width: 14px; height: 14px;
+        border: 1px solid var(--color-text-secondary);
+        border-radius: 50%;
+    }
+    .circle.checked { background: var(--color-text-secondary); }
+    .subtask-item span.checked { text-decoration: line-through; color: var(--color-text-secondary); }
+
+    .add-subtask-row {
+        display: flex;
+        gap: 8px;
+    }
+    .add-subtask-row input {
+        flex: 1;
+        padding: 6px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        font-size: 13px;
+    }
+    .add-subtask-row button {
+        padding: 0 12px;
+        background: var(--color-bg-sidebar);
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .attachment-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--color-primary);
+        padding: 4px;
+        background: var(--color-bg-hover);
+        border-radius: 4px;
+    }
+    
+    .btn.small {
+        font-size: 12px;
+        padding: 4px 8px;
     }
 </style>

@@ -18,6 +18,7 @@
 		444D58A10D9D006CB6B35CE8 /* ProjectListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C573331051FD1C2FF5A508E8 /* ProjectListView.swift */; };
 		4A75D889FEDDA97848D43E7A /* TodoListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F3B448FA055FC375309693 /* TodoListApp.swift */; };
 		4E8DAD0250F3E55BE25C2FDE /* KanbanColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE529AA35208C9310A5537CA /* KanbanColumn.swift */; };
+		64B7832AEDA96F019F6AF2A1 /* HLC.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD2A45EA9E2F90EDB8007222 /* HLC.swift */; };
 		69ED4D4B13025C6DAD4A64B1 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151E049F0EFBFACEAECD88A3 /* Persistence.swift */; };
 		73B2B7C100D4D369B78157DD /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68AC4256A836B69DA21A292F /* Project.swift */; };
 		78CFBCED07F325B487A5EF3A /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FE8E6F77D71321051BFEE0 /* ThemeManager.swift */; };
@@ -33,6 +34,7 @@
 		C8950D1BF08D730731BADD06 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EBB393661F326017C829D2A /* QuickAddView.swift */; };
 		CAE9DC0666287416C53DC516 /* TodoItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA0DC60B78E975CD611716E /* TodoItem.swift */; };
 		D3F61DFA83B37FE376E7CA71 /* WebViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB232C284D8E427317BA9DA /* WebViewContainer.swift */; };
+		D7BF1108B3913AA290402EAF /* HistoryEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0563D138C62F199C27658692 /* HistoryEvent.swift */; };
 		DD412BA4ABEE795C098DC4D3 /* Color+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4846AB71B9D8B98D2C2C92 /* Color+Extensions.swift */; };
 		E1DB8F9F2F2D646000822052 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1DB8F9E2F2D646000822052 /* Assets.xcassets */; };
 		E1DB8FA32F2D646000822052 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E1DB8FA22F2D646000822052 /* Preview Assets.xcassets */; };
@@ -45,6 +47,7 @@
 
 /* Begin PBXFileReference section */
 		0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NLPParser.swift; path = Services/NLPParser.swift; sourceTree = "<group>"; };
+		0563D138C62F199C27658692 /* HistoryEvent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HistoryEvent.swift; path = Models/HistoryEvent.swift; sourceTree = "<group>"; };
 		07C71A06C588D6F76F48CBD8 /* SmartRecurrenceRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SmartRecurrenceRenderer.swift; path = Services/SmartRecurrenceRenderer.swift; sourceTree = "<group>"; };
 		151E049F0EFBFACEAECD88A3 /* Persistence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Persistence.swift; path = App/Persistence.swift; sourceTree = "<group>"; };
 		2B9F2EC13DA64775E9E8AC97 /* TodoList.xcdatamodel */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcdatamodel; path = TodoList.xcdatamodel; sourceTree = "<group>"; };
@@ -73,6 +76,7 @@
 		BD7BECF35E9B0FA1715EB260 /* Section.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Section.swift; path = Models/Section.swift; sourceTree = "<group>"; };
 		C573331051FD1C2FF5A508E8 /* ProjectListView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProjectListView.swift; path = ../Views/Project/ProjectListView.swift; sourceTree = "<group>"; };
 		DB84E7ACB20432094643D96C /* Attachment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Attachment.swift; path = Models/Attachment.swift; sourceTree = "<group>"; };
+		DD2A45EA9E2F90EDB8007222 /* HLC.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HLC.swift; path = Utilities/HLC.swift; sourceTree = "<group>"; };
 		DE241A9DE9B5A498AE6560C4 /* JSBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JSBridge.swift; path = Services/JSBridge.swift; sourceTree = "<group>"; };
 		E1DB8F9E2F2D646000822052 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E1DB8FA02F2D646000822052 /* TodoList.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TodoList.entitlements; sourceTree = "<group>"; };
@@ -187,6 +191,7 @@
 				68AC4256A836B69DA21A292F /* Project.swift */,
 				BD7BECF35E9B0FA1715EB260 /* Section.swift */,
 				DB84E7ACB20432094643D96C /* Attachment.swift */,
+				0563D138C62F199C27658692 /* HistoryEvent.swift */,
 			);
 			name = Models;
 			sourceTree = "<group>";
@@ -293,6 +298,7 @@
 				50FE8E6F77D71321051BFEE0 /* ThemeManager.swift */,
 				F1E04758C04A0D816CA19049 /* Extensions */,
 				F05F32C64BEF7A2A35D80366 /* HapticManager.swift */,
+				DD2A45EA9E2F90EDB8007222 /* HLC.swift */,
 			);
 			name = Utilities;
 			sourceTree = "<group>";
@@ -341,7 +347,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E1DB8FA62F2D646000822052 /* Build configuration list for PBXNativeTarget "TodoList" */;
 			buildPhases = (
-				1144B84FCA3959D775A6D336 /* Build Web App */,
+				F9EB71F2F8D4B2F0F395FA58 /* Build Web App */,
 				E1DB8F8E2F2D645D00822052 /* Sources */,
 				E1DB8F8F2F2D645D00822052 /* Frameworks */,
 				E1DB8F902F2D645D00822052 /* Resources */,
@@ -436,6 +442,8 @@
 				D3F61DFA83B37FE376E7CA71 /* WebViewContainer.swift in Sources */,
 				A7A3EC0D2136AB00A3CCEC20 /* JSBridge.swift in Sources */,
 				3CD7AA00C6606F7CA2D6C796 /* Attachment.swift in Sources */,
+				D7BF1108B3913AA290402EAF /* HistoryEvent.swift in Sources */,
+				64B7832AEDA96F019F6AF2A1 /* HLC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
