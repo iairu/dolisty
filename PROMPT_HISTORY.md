@@ -31,3 +31,19 @@ launch the xcode built app directly, add script to launch macos ios and web vers
 ---
 
 relaxing image does not exist remove it from code, clicking inbox/today/upcoming in sidebar does nothing, adding a task by add button and by enter both seem to not always add it to active list (inbox in this case), inbox in sidebar is showing number "4" but there are no tasks in it, calendar view button in top bar does nothing, top bar board view button gets highlighted on click but doesnt show a real board view out of existing tasks, clicking tiny plus button next to projects does not add a new project nor task list, clicking list view in top bar after clicking board view does not move the highlight from board view to list view button, no right click menu shows up when right clicking existing tasks, group by and sort by does not properly visualize the grouping/sorting, after playing with controls in top bar the icon for theme change in top bar stops changing but button still works, similarly search in sidebar stops working after using the app for a while, update: the board and list view switch eventually happened but there was a massive delay that froze rest of interface (app likely waiting for some additional mouse click trigger)
+
+---
+
+clean FILE_HIERARCHY.md up from built/release files to keep code files and add comments to each code file about what its main intent is and how to guarantee robust code for it, what features specifically those files could contain, make sure to not leave out any code file, make sure to not leave out any potential feature 
+
+---
+
+convert FILE_HIERARCHY.md into FEATURE_PLAN.md feature plan of individual LLM prompts by copying all file hierarchy contents and extending them with what exactly needs to be done/added including DOM tests by running within LLM itself until fixed
+
+---
+
+... make compact mode default any only option, make compact mode more compact, remove unnecessary padding from most of the app to increase productivity, add keybindings to each feature, improve css, improve responsivity, improve task addition, add subtle animations, add quick add popup from Todoist into macOS app specifically, remove unnecessary margins, improve right click menu, add smart features that actually work, improve search functionality
+
+---
+
+make the app more robust based on @RESEARCH.md 
