@@ -1,4 +1,5 @@
 import type { TodoItem, Project, Section, Comment } from '../lib/types';
+import { HLC } from '../lib/HLC';
 
 export interface DataAdapter {
     getTasks(): Promise<TodoItem[]>;
@@ -31,11 +32,13 @@ class WebAdapter implements DataAdapter {
     }
 
     async saveTask(task: TodoItem): Promise<void> {
+        // HLC & Timestamping
+        task.updatedAt = new Date();
+        task.hlc_timestamp = HLC.getInstance().now();
+
         await new Promise(r => setTimeout(r, this.debugDelay));
         const tasks = await this.getTasks();
         const index = tasks.findIndex(t => t.id === task.id);
-
-        task.updatedAt = new Date(); // Update timestamp
 
         if (index >= 0) {
             tasks[index] = task;
@@ -63,18 +66,20 @@ class WebAdapter implements DataAdapter {
                 color: "#808080",
                 viewStyle: 'list',
                 isFavorite: false,
-                updatedAt: new Date()
+                updatedAt: new Date(),
+                hlc_timestamp: HLC.getInstance().now()
             }];
         }
         return JSON.parse(json);
     }
 
     async saveProject(project: Project): Promise<void> {
+        project.updatedAt = new Date();
+        project.hlc_timestamp = HLC.getInstance().now();
+
         await new Promise(r => setTimeout(r, this.debugDelay));
         const projects = await this.getProjects();
         const index = projects.findIndex(p => p.id === project.id);
-
-        project.updatedAt = new Date();
 
         if (index >= 0) {
             projects[index] = project;
@@ -91,11 +96,12 @@ class WebAdapter implements DataAdapter {
     }
 
     async saveSection(section: Section): Promise<void> {
+        section.updatedAt = new Date();
+        section.hlc_timestamp = HLC.getInstance().now();
+
         await new Promise(r => setTimeout(r, this.debugDelay));
         const sections = await this.getSections();
         const index = sections.findIndex(s => s.id === section.id);
-
-        section.updatedAt = new Date();
 
         if (index >= 0) {
             sections[index] = section;
@@ -141,35 +147,45 @@ class WebAdapter implements DataAdapter {
         if (!task.comments) task.comments = [];
         task.comments.push(newComment);
 
+        // HLC update handled in saveTask
         await this.saveTask(task);
         return newComment;
     }
 }
 
 class NativeIOSAdapter implements DataAdapter {
-    private postMessage(name: string, body: any): Promise<any> {
-        // ... (truncated helper) 
-        // We reuse the existing postMessage implementation via `this` context or full class structure. 
-        // Since I'm replacing the block, I must preserve previous code. 
-        // But replace_file_content replaces a chunk.
-        // I'll assume the postMessage helper is stable and I only need to add methods at the end of class or in the chunk.
-        return new Promise((resolve, reject) => {
-            const callbackId = crypto.randomUUID();
-            (window as any)['callback_' + callbackId] = (response: any) => {
-                resolve(response);
-                delete (window as any)['callback_' + callbackId];
-            };
-            if ((window as any).webkit?.messageHandlers?.nativeApp) {
-                (window as any).webkit.messageHandlers.nativeApp.postMessage({
-                    name: name,
-                    body: body,
-                    callbackId: callbackId
+    private async postMessage(name: string, body: any, retries = 3): Promise<any> {
+        for (let i = 0; i < retries; i++) {
+            try {
+                return await new Promise((resolve, reject) => {
+                    const callbackId = crypto.randomUUID();
+                    const timeoutId = setTimeout(() => {
+                        delete (window as any)['callback_' + callbackId];
+                        reject(new Error("Bridge timeout"));
+                    }, 5000); // 5s timeout
+
+                    (window as any)['callback_' + callbackId] = (response: any) => {
+                        clearTimeout(timeoutId);
+                        resolve(response);
+                        delete (window as any)['callback_' + callbackId];
+                    };
+                    if ((window as any).webkit && (window as any).webkit.messageHandlers && (window as any).webkit.messageHandlers.nativeApp) {
+                        (window as any).webkit.messageHandlers.nativeApp.postMessage({
+                            name: name,
+                            body: body,
+                            callbackId: callbackId
+                        });
+                    } else {
+                        clearTimeout(timeoutId);
+                        reject(new Error(`Native bridge not found. Webkit: ${typeof (window as any).webkit}`));
+                    }
                 });
-            } else {
-                console.error("Native bridge not found");
-                reject("Native bridge not found");
+            } catch (e) {
+                console.warn(`Bridge call ${name} failed (attempt ${i + 1}/${retries}):`, e);
+                if (i === retries - 1) throw e;
+                await new Promise(r => setTimeout(r, 500 * Math.pow(2, i))); // Exponential backoff
             }
-        });
+        }
     }
 
     async getTasks(): Promise<TodoItem[]> {
@@ -177,6 +193,9 @@ class NativeIOSAdapter implements DataAdapter {
     }
 
     async saveTask(task: TodoItem): Promise<void> {
+        // HLC & Timestamping
+        task.updatedAt = new Date();
+        task.hlc_timestamp = HLC.getInstance().now();
         return this.postMessage('saveTask', task);
     }
 
@@ -189,6 +208,8 @@ class NativeIOSAdapter implements DataAdapter {
     }
 
     async saveProject(project: Project): Promise<void> {
+        project.updatedAt = new Date();
+        project.hlc_timestamp = HLC.getInstance().now();
         return this.postMessage('saveProject', project);
     }
 
@@ -197,26 +218,28 @@ class NativeIOSAdapter implements DataAdapter {
     }
 
     async saveSection(section: Section): Promise<void> {
+        section.updatedAt = new Date();
+        section.hlc_timestamp = HLC.getInstance().now();
         return this.postMessage('saveSection', section);
     }
 
     async saveAttachment(file: File): Promise<string> {
-        // We'll need to convert File to Base64 to send over bridge, or handle natively?
-        // Bridge usually handles strings.
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = async () => {
                 const base64 = reader.result as string;
-                // Remove data URL prefix for native?
-                // const content = base64.split(',')[1]; 
-                // actually native might want full data url or raw bytes. 
-                // sending as is for now.
-                const result = await this.postMessage('saveAttachment', {
-                    name: file.name,
-                    type: file.type,
-                    data: base64
-                });
-                resolve(result); // Should return ID/Path
+                // Native expects just the base64 string usually? Or data URL?
+                // Aligning with WebAdapter: sends full Data URL
+                try {
+                    const result = await this.postMessage('saveAttachment', {
+                        name: file.name,
+                        type: file.type,
+                        data: base64
+                    });
+                    resolve(result); // Should return ID/Path
+                } catch (e) {
+                    reject(e);
+                }
             };
             reader.onerror = reject;
             reader.readAsDataURL(file);

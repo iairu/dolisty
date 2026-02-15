@@ -23,7 +23,11 @@ public class TodoItem: NSManagedObject, Identifiable {
     @NSManaged public var labels: Set<Label>?
     @NSManaged public var parent: TodoItem?
     @NSManaged public var project: Project?
+
     @NSManaged public var section: Section?
+
+    @NSManaged public var hlc_timestamp: Int64
+    @NSManaged public var updatedAt: Date?
 }
 
 // Generated accessors for attachments

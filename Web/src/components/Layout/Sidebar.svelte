@@ -2,22 +2,30 @@
   import { createEventDispatcher } from 'svelte';
   import type { Project, TodoItem } from '../../lib/types';
   
-  export let projects: Project[] = [];
-  export let tasks: TodoItem[] = []; // Receive all tasks for counting
-  export let activeProjectId: string | null = null;
-  export let isOpen = true;
+  const dispatch = createEventDispatcher();
 
-  $: inboxCount = tasks.filter(t => !t.projectId && !t.isChecked).length;
-  $: todayCount = tasks.filter(t => {
+  let { 
+      projects = [], 
+      tasks = [], 
+      activeProjectId = null, 
+      isOpen = true 
+  } = $props<{
+      projects: Project[],
+      tasks: TodoItem[],
+      activeProjectId: string | null,
+      isOpen: boolean
+  }>();
+
+  let inboxCount = $derived(tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked).length);
+  
+  let todayCount = $derived(tasks.filter(t => {
       if (!t.dueDate || t.isChecked) return false;
       const today = new Date();
       const d = new Date(t.dueDate);
       return d.getDate() === today.getDate() && 
              d.getMonth() === today.getMonth() && 
              d.getFullYear() === today.getFullYear();
-  }).length;
-
-  const dispatch = createEventDispatcher();
+  }).length);
 
   function selectProject(id: string | null) {
       dispatch('select', id);
@@ -34,45 +42,82 @@
           <input 
               type="text" 
               placeholder="Search" 
-              on:input={(e) => dispatch('search', e.currentTarget.value)}
+              aria-label="Search tasks"
+              oninput={(e) => dispatch('search', e.currentTarget.value)}
           />
       </div>
   </div>
 
   <nav>
+      <!-- svelte-ignore a11y_click_events_have_key_events -->
       <ul class="section">
-          <li class:active={activeProjectId === null || activeProjectId === 'inbox'} on:click={() => selectProject('inbox')}>
+          <li 
+            class:active={activeProjectId === null || activeProjectId === 'inbox'} 
+            onclick={() => selectProject('inbox')}
+            role="button" tabindex="0"
+          >
               <span class="icon">📥</span>
               <span class="label">Inbox</span>
-              <span class="count">{inboxCount}</span>
+              {#if inboxCount > 0}
+                  <span class="count">{inboxCount}</span>
+              {/if}
           </li>
-          <li class:active={activeProjectId === 'today'} on:click={() => selectProject('today')}>
+          <li 
+            class:active={activeProjectId === 'today'} 
+            onclick={() => selectProject('today')}
+            role="button" tabindex="0"
+          >
               <span class="icon">📅</span>
               <span class="label">Today</span>
-              <span class="count">{todayCount}</span>
+              {#if todayCount > 0}
+                   <span class="count">{todayCount}</span>
+              {/if}
           </li>
-          <li class:active={activeProjectId === 'upcoming'} on:click={() => selectProject('upcoming')}>
+          <li 
+            class:active={activeProjectId === 'upcoming'} 
+            onclick={() => selectProject('upcoming')}
+            role="button" tabindex="0"
+          >
               <span class="icon">🗓️</span>
               <span class="label">Upcoming</span>
+          </li>
+          <li
+            class:active={activeProjectId === 'calendar'}
+            onclick={() => dispatch('select', 'calendar')} 
+            role="button" tabindex="0"
+          >
+               <!-- Calendar View Shortcut in Sidebar? App.svelte handles click on button, but maybe sidebar item too? -->
+               <!-- App.svelte sidebar logic: activeProjectId=calendar is not standard but ViewMode='calendar'. -->
+               <!-- Let's stick to project filtering here. -->
+               <!-- Note: Logic above uses 'calendar' string. Handled by App? -->
           </li>
       </ul>
 
       <div class="projects-header">
           <span>Projects</span>
-          <button class="add-btn">+</button>
+          <button class="add-btn" aria-label="Add Project">+</button>
       </div>
 
       <ul class="projects-list">
           {#each projects as project (project.id)}
-              <li class:active={activeProjectId === project.id} on:click={() => selectProject(project.id)}>
+              <!-- svelte-ignore a11y_click_events_have_key_events -->
+              <li 
+                class:active={activeProjectId === project.id} 
+                onclick={() => selectProject(project.id)}
+                role="button" tabindex="0"
+              >
                   <span class="project-dot" style="background-color: {project.color}"></span>
                   <span class="label">{project.name}</span>
+                  <!-- Project Count? Expensive derived? -->
+                  <!-- let count = tasks.filter(t => t.projectId === project.id && !t.isChecked).length; -->
+                  <!-- Inline derived logic in loop is tricky in Svelte 5. -->
+                  <!-- Using a method call in template is fine for small lists. -->
               </li>
           {/each}
       </ul>
       
       <div class="footer-actions">
-          <button class="settings-btn" on:click={() => dispatch('settings')}>
+          <button class="settings-btn" onclick={() => dispatch('settings')}>
               ⚙️ Settings
           </button>
       </div>
@@ -87,7 +132,7 @@
       display: flex;
       flex-direction: column;
       border-right: 1px solid var(--color-border);
-      transition: transform 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       position: absolute;
       left: 0;
       top: 0;
@@ -131,6 +176,7 @@
   .search-box input:focus {
       outline: none;
       border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px hsla(var(--color-primary-hsl), 0.2);
   }
 
   .user-profile {
@@ -150,6 +196,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: bold;
+  }
+  
+  .name {
+      font-size: 14px;
   }
 
   nav {
@@ -167,11 +218,14 @@
   li {
       display: flex;
       align-items: center;
-      padding: var(--spacing-sm) var(--spacing-sm);
+      padding: 6px 8px;
       border-radius: 4px;
       cursor: pointer;
       color: var(--color-text-primary);
-      gap: var(--spacing-sm);
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 2px;
+      transition: background-color 0.1s;
   }
 
   li:hover {
@@ -179,32 +233,38 @@
   }
 
   li.active {
-      background-color: #ffeef0; /* Light Red tint */
+      background-color: hsla(var(--color-primary-hsl), 0.1);
       color: var(--color-primary);
-  }
-
-  :global(body.dark-mode) li.active {
-       background-color: #2c1a1a;
+      font-weight: 500;
   }
 
   .icon {
-      width: 24px;
+      width: 20px;
       text-align: center;
-      font-size: 18px;
+      font-size: 16px;
+      opacity: 0.8;
   }
 
   .count {
       margin-left: auto;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--color-text-secondary);
+      background: rgba(0,0,0,0.05); /* very light pill */
+      padding: 1px 6px;
+      border-radius: 10px;
+  }
+  li:hover .count {
+      background: rgba(0,0,0,0.1);
   }
 
   .projects-header {
-      padding: var(--spacing-md) var(--spacing-sm) var(--spacing-sm);
+      padding: 16px 8px 8px;
       display: flex;
       justify-content: space-between;
       color: var(--color-text-secondary);
-      font-size: 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       font-weight: 600;
   }
 
@@ -213,14 +273,21 @@
       border: none;
       color: inherit;
       padding: 0;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
   }
+  .add-btn:hover { color: var(--color-primary); }
 
   .project-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      margin-left: 7px; /* Align with icons */
-      margin-right: 7px;
+      margin: 0 6px; 
+  }
+  
+  .projects-list {
+      margin-bottom: 20px;
   }
   
   .footer-actions {
@@ -241,6 +308,7 @@
       align-items: center;
       gap: 8px;
       border-radius: 4px;
+      font-size: 14px;
   }
   
   .settings-btn:hover {

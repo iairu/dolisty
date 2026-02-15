@@ -65,6 +65,8 @@ class JSBridge: ObservableObject {
     
     // MARK: - Core Data Operations
     
+    // MARK: - Core Data Operations
+    
     private func fetchTasks() throws -> [[String: Any]] {
         let request = NSFetchRequest<TodoItem>(entityName: "TodoItem")
         request.sortDescriptors = [NSSortDescriptor(keyPath: \TodoItem.createdDate, ascending: true)]
@@ -77,7 +79,9 @@ class JSBridge: ObservableObject {
                 "isChecked": item.isChecked,
                 "priority": Int(item.priority),
                 "isRecurring": item.isRecurring,
-                "kanbanOrder": item.kanbanOrder
+                "kanbanOrder": item.kanbanOrder,
+                "hlc_timestamp": String(item.hlc_timestamp), // Send as string to avoid precision loss in JS? JS handles 53-bit integers. Int64 fits? No, Int64 is 64-bit. JS Number is Double.
+                // Web uses string for HLC usually to be safe.
             ]
             
             if let created = item.createdDate {
@@ -86,11 +90,17 @@ class JSBridge: ObservableObject {
             if let due = item.dueDate {
                 dict["dueDate"] = ISO8601DateFormatter().string(from: due)
             }
+            if let updated = item.updatedAt {
+                dict["updatedAt"] = ISO8601DateFormatter().string(from: updated)
+            }
             if let notes = item.notes {
                 dict["notes"] = notes
             }
             if let rule = item.recurrenceRule {
                 dict["recurrenceRule"] = rule
+            }
+            if let pid = item.project?.id?.uuidString {
+                dict["projectId"] = pid
             }
             
             return dict
@@ -104,18 +114,39 @@ class JSBridge: ObservableObject {
             throw NSError(domain: "Bridge", code: 400, userInfo: [NSLocalizedDescriptionKey: "Invalid task data"])
         }
         
+        // Incoming HLC
+        let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
+        
         // Find existing or create new
         let request = NSFetchRequest<TodoItem>(entityName: "TodoItem")
         request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
         
         let item: TodoItem
+        var isNew = false
+        
         if let existing = try context.fetch(request).first {
+             // Conflict Resolution: LWW based on HLC
+             if existing.hlc_timestamp > incomingHLC {
+                 print("Native version is newer (Native: \(existing.hlc_timestamp), Incoming: \(incomingHLC)). Ignoring update.")
+                 return
+             }
             item = existing
         } else {
             item = TodoItem(context: context)
             item.id = uuid
             item.createdDate = Date()
+            isNew = true
         }
+        
+        // Update HLC
+        // We accept the incoming HLC as the new state version. 
+        // We should also tick our local HLC to ensure we are causally linked?
+        // Actually, if we just accept the state, we accept the HLC.
+        // But if we merge, we might generate a new HLC. 
+        // Here we assume "Full Object Replacement" from Web, so we take incoming HLC.
+        item.hlc_timestamp = incomingHLC
+        item.updatedAt = Date() // Local modify time? Or incoming? Incoming usually.
+        // Using local time for 'updatedAt' reflects when it was persisted here.
         
         item.title = title
         item.notes = data["notes"] as? String
@@ -124,6 +155,23 @@ class JSBridge: ObservableObject {
         item.isRecurring = data["isRecurring"] as? Bool ?? false
         item.recurrenceRule = data["recurrenceRule"] as? String
         item.kanbanOrder = data["kanbanOrder"] as? Double ?? 0.0
+        
+        // Handle dates
+        let formatter = ISO8601DateFormatter()
+        if let dueStr = data["dueDate"] as? String, let date = formatter.date(from: dueStr) {
+            item.dueDate = date
+        } else {
+            item.dueDate = nil
+        }
+        
+        // Handle Project Rel
+        if let pid = data["projectId"] as? String, let pUUID = UUID(uuidString: pid) {
+             let pReq: NSFetchRequest<Project> = Project.fetchRequest()
+             pReq.predicate = NSPredicate(format: "id == %@", pUUID as CVarArg)
+             if let p = try context.fetch(pReq).first {
+                 item.project = p
+             }
+        }
         
         saveContext()
     }
@@ -151,7 +199,8 @@ class JSBridge: ObservableObject {
                 "name": project.name ?? "Untitled",
                 "color": project.color ?? "#000000",
                 "viewStyle": project.viewStyle ?? "list",
-                "isFavorite": project.isFavorite
+                "isFavorite": project.isFavorite,
+                "hlc_timestamp": String(project.hlc_timestamp)
             ]
         }
     }
@@ -164,16 +213,22 @@ class JSBridge: ObservableObject {
              return
          }
          
+         let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
+         
          let request = NSFetchRequest<Project>(entityName: "Project")
          request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
          
          let project: Project
          if let existing = try context.fetch(request).first {
+             if existing.hlc_timestamp > incomingHLC { return }
              project = existing
          } else {
              project = Project(context: context)
              project.id = uuid
          }
+         
+         project.hlc_timestamp = incomingHLC
+         project.updatedAt = Date()
          
          project.name = name
          project.color = data["color"] as? String

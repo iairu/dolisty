@@ -1,182 +1,161 @@
 <script lang="ts">
-    import { createEventDispatcher, onMount } from 'svelte';
-    import { fly } from 'svelte/transition';
-
-    export let x: number;
-    export let y: number;
-    // Context data (task info)
-    export let task: any; 
-    export let projects: any[] = []; // Pass projects for "Move to" 
-
-    const dispatch = createEventDispatcher();
-    let menuElement: HTMLElement;
-
-    onMount(() => {
-        // Adjust position if out of bounds
-        if (menuElement) {
-            const rect = menuElement.getBoundingClientRect();
-            if (x + rect.width > window.innerWidth) x -= rect.width;
-            if (y + rect.height > window.innerHeight) y -= rect.height;
-        }
-    });
-
-    function handleAction(action: string, value?: any) {
-        dispatch('action', { action, value, task });
-        dispatch('close');
-    }
+  import { createEventDispatcher, onMount } from 'svelte';
+  import type { TodoItem, Project } from '../../lib/types';
+  
+  const dispatch = createEventDispatcher();
+  
+  let { x, y, task, projects = [] } = $props<{ 
+      x: number, 
+      y: number, 
+      task: TodoItem,
+      projects: Project[]
+  }>();
+  
+  let menuEl: HTMLDivElement;
+  
+  function handleClickOutside(e: MouseEvent) {
+      if (menuEl && !menuEl.contains(e.target as Node)) {
+          dispatch('close');
+      }
+  }
+  
+  onMount(() => {
+      // Adjust position if out of bounds
+      const rect = menuEl.getBoundingClientRect();
+      let safeX = x;
+      let safeY = y;
+      
+      if (x + rect.width > window.innerWidth) safeX = window.innerWidth - rect.width - 10;
+      if (y + rect.height > window.innerHeight) safeY = window.innerHeight - rect.height - 10;
+      
+      menuEl.style.left = `${safeX}px`;
+      menuEl.style.top = `${safeY}px`;
+      
+      document.addEventListener('click', handleClickOutside);
+      return () => document.removeEventListener('click', handleClickOutside);
+  });
+  
+  function action(act: string, val: any = null) {
+      dispatch('action', { action: act, value: val, task });
+  }
 </script>
 
-<div 
-    class="context-menu" 
-    style="top: {y}px; left: {x}px;"
-    bind:this={menuElement}
-    transition:fly={{y: -5, duration: 100}}
-    on:click|stopPropagation
->
-    <!-- Priority -->
-    <div class="menu-section">
-        <button on:click={() => handleAction('setPriority', 1)} class="menu-item priority-1">
-            🔴 Priority 1
-        </button>
-        <button on:click={() => handleAction('setPriority', 2)} class="menu-item priority-2">
-            🟠 Priority 2
-        </button>
-        <button on:click={() => handleAction('setPriority', 3)} class="menu-item priority-3">
-            🔵 Priority 3
-        </button>
-        <button on:click={() => handleAction('setPriority', 4)} class="menu-item priority-4">
-            ⚪ Priority 4
-        </button>
+<div class="context-menu" bind:this={menuEl}>
+    <div class="menu-item header">
+        {task.title.substring(0, 20)}{task.title.length > 20 ? '...' : ''}
     </div>
-
     <div class="divider"></div>
-
-    <!-- Move to Project -->
-    <div class="menu-section">
-        <div class="submenu-trigger">
-            📂 Move to Project
-            <div class="submenu">
-                 <button on:click={() => handleAction('moveToProject', null)} class="menu-item">
-                    📥 Inbox
-                </button>
-                {#each projects as proj}
-                    <button on:click={() => handleAction('moveToProject', proj.id)} class="menu-item">
-                        {proj.name}
-                    </button>
-                {/each}
-            </div>
-        </div>
+    
+    <button class="menu-item" onclick={() => action('edit')}>Edit Task</button>
+    
+    <div class="submenu-label">Priority</div>
+    <div class="priority-grid">
+        <button class="p-btn p1" onclick={() => action('setPriority', 1)}>P1</button>
+        <button class="p-btn p2" onclick={() => action('setPriority', 2)}>P2</button>
+        <button class="p-btn p3" onclick={() => action('setPriority', 3)}>P3</button>
+        <button class="p-btn p4" onclick={() => action('setPriority', 4)}>P4</button>
     </div>
-
-    <!-- Due Date Shortcuts -->
-    <div class="menu-section">
-        <button on:click={() => handleAction('setDueDate', 'today')} class="menu-item">
-            📅 Today
-        </button>
-        <button on:click={() => handleAction('setDueDate', 'tomorrow')} class="menu-item">
-            🌅 Tomorrow
-        </button>
-         <button on:click={() => handleAction('setDueDate', 'next_week')} class="menu-item">
-            🗓️ Next Week
-        </button>
-        <button on:click={() => handleAction('setDueDate', null)} class="menu-item">
-            🚫 No Date
-        </button>
-    </div>
-
+    
+    <div class="submenu-label">Schedule</div>
+    <button class="menu-item" onclick={() => action('setDueDate', 'today')}>
+        <span>📅 Today</span>
+    </button>
+    <button class="menu-item" onclick={() => action('setDueDate', 'tomorrow')}>
+        <span>☀️ Tomorrow</span>
+    </button>
+    <button class="menu-item" onclick={() => action('setDueDate', 'next_week')}>
+        <span>🗓️ Next Week</span>
+    </button>
+    <button class="menu-item" onclick={() => action('setDueDate', null)}>
+        <span>🚫 No Date</span>
+    </button>
+    
     <div class="divider"></div>
-
-    <!-- Actions -->
-    <div class="menu-section">
-        <button on:click={() => handleAction('delete')} class="menu-item delete">
-            🗑️ Delete Task
-        </button>
-    </div>
+    
+    <button class="menu-item delete" onclick={() => action('delete')}>
+        <span>🗑️ Delete Task</span>
+    </button>
 </div>
 
-<div class="backdrop" on:click={() => dispatch('close')}></div>
-
 <style>
-    .backdrop {
-        position: fixed;
-        top: 0; 
-        left: 0; 
-        width: 100%; 
-        height: 100%; 
-        z-index: 999;
-        background: transparent;
-    }
-
     .context-menu {
         position: fixed;
-        z-index: 1000;
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        border-radius: 6px;
+        z-index: 1000;
+        min-width: 180px;
         padding: 4px 0;
-        min-width: 150px;
+        color: var(--color-text-primary);
+        font-size: 13px;
     }
-
+    
     .menu-item {
-        display: block;
+        display: flex;
+        align-items: center;
         width: 100%;
-        text-align: left;
         padding: 6px 12px;
         background: none;
         border: none;
-        color: var(--color-text-primary);
-        font-size: 13px;
+        text-align: left;
         cursor: pointer;
+        color: inherit;
+        gap: 8px;
     }
-
     .menu-item:hover {
         background-color: var(--color-bg-hover);
     }
-
+    
+    .menu-item.header {
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        cursor: default;
+        background: none;
+        font-size: 12px;
+        padding-bottom: 4px;
+    }
+    
     .divider {
         height: 1px;
         background: var(--color-divider);
         margin: 4px 0;
     }
-
-    .submenu-trigger {
-        position: relative;
-        padding: 6px 12px;
-        font-size: 13px;
-        color: var(--color-text-primary);
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    .submenu-trigger:hover {
-        background-color: var(--color-bg-hover);
-    }
-    .submenu-trigger::after {
-        content: '›';
-        font-size: 16px;
-    }
-    .submenu {
-        display: none;
-        position: absolute;
-        left: 100%;
-        top: 0;
-        background: var(--color-bg-base);
-        border: 1px solid var(--color-border);
-        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        border-radius: 4px;
-        padding: 4px 0;
-        min-width: 150px;
-        max-height: 300px;
-        overflow-y: auto;
-    }
-    .submenu-trigger:hover .submenu, .submenu:hover {
-        display: block;
+    
+    .submenu-label {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        padding: 4px 12px;
+        font-weight: 600;
     }
     
-    .priority-1 { color: #d1453b; }
-    .priority-2 { color: #eb8909; }
-    .priority-3 { color: #246fe0; }
-    .delete { color: #d1453b; }
+    .priority-grid {
+        display: flex;
+        padding: 0 8px;
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+    
+    .p-btn {
+        flex: 1;
+        border: 1px solid transparent;
+        background: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        padding: 2px 0;
+    }
+    .p-btn.p1 { color: var(--color-priority-1); border-color: var(--color-priority-1); }
+    .p-btn.p2 { color: var(--color-priority-2); border-color: var(--color-priority-2); }
+    .p-btn.p3 { color: var(--color-priority-3); border-color: var(--color-priority-3); }
+    .p-btn.p4 { color: var(--color-text-secondary); border-color: var(--color-text-secondary); }
+    
+    .p-btn:hover { background-color: var(--color-bg-hover); }
+    
+    .menu-item.delete {
+        color: var(--color-priority-1);
+    }
+    .menu-item.delete:hover {
+        background-color: rgba(209, 69, 59, 0.1);
+    }
 </style>

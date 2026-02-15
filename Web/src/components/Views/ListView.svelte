@@ -1,63 +1,47 @@
 <script lang="ts">
-    import { createEventDispatcher } from 'svelte';
-    import TaskNode from './TaskNode.svelte';
-    import type { TodoItem } from '../../lib/types';
-    import { flip } from 'svelte/animate';
+  import { createEventDispatcher } from 'svelte';
+  import type { TodoItem, Project } from '../../lib/types';
+  import TaskItem from '../Task/TaskItem.svelte';
 
-    export let tasks: TodoItem[] = [];
-    export let projects: any[] = []; // Pass projects logic
-    
-    // Convert flat list to tree using Map
-    $: taskMap = new Map(tasks.map(t => [t.id, t]));
-    
-    // Build children map
-    $: childrenMap = ((): Map<string, TodoItem[]> => {
-        const map = new Map<string, TodoItem[]>();
-        tasks.forEach(t => {
-            if (t.parentId) {
-                if (!map.has(t.parentId)) map.set(t.parentId, []);
-                map.get(t.parentId)!.push(t);
-            }
-        });
-        // Sort children? No, App sorts them.
-        // But App sorts the flat list.
-        // If parent A comes before parent B, simple.
-        // But children of A need to be sorted amongst themselves.
-        // "tasks" is sorted. So items in "tasks" are in order C, B, A... 
-        // If we push to array in that order, they remain sorted?
-        // Yes. `tasks.forEach` iterates in sorted order.
-        // So children arrays will be sorted correctly.
-        return map;
-    })();
-    
-    // Find roots - preserve order from input (which is sorted by App)
-    $: rootTasks = tasks.filter(t => !t.parentId);
-
-    const dispatch = createEventDispatcher();
-
-    function handleToggle(event: CustomEvent<TodoItem>) {
-        dispatch('toggle', event.detail);
-    }
+  const dispatch = createEventDispatcher();
+  
+  let { tasks = [], projects = [] } = $props<{ tasks: TodoItem[], projects: Project[] }>();
+  
+  function getProjectName(projectId?: string) {
+      if (!projectId || projectId === 'inbox') return undefined; // Inbox usually doesn't show tag in list unless mixed?
+      return projects.find(p => p.id === projectId)?.name;
+  }
 </script>
 
 <div class="list-view">
-    {#each rootTasks as task (task.id)}
-        <div animate:flip={{duration: 200}}>
-            <TaskNode 
+    {#if tasks.length === 0}
+        <div class="empty-state">No tasks to show</div>
+    {:else}
+        {#each tasks as task (task.id)}
+            <TaskItem 
                 {task} 
-                {childrenMap}
-                {projects}
-                on:toggle={handleToggle} 
-                on:edit 
-                on:contextmenu 
+                projectName={getProjectName(task.projectId)}
+                on:toggle={(e) => dispatch('toggle', e.detail)}
+                on:edit={(e) => dispatch('edit', e.detail)}
+                on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
             />
-        </div>
-    {/each}
+        {/each}
+    {/if}
 </div>
 
 <style>
     .list-view {
-        display: flex;
-        flex-direction: column;
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 var(--spacing-md);
+        padding-bottom: 80px; /* Space for input / FAB */
+    }
+    
+    .empty-state {
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 40px;
+        font-size: 14px;
+        opacity: 0.6;
     }
 </style>

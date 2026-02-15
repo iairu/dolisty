@@ -28,35 +28,41 @@ class QuickAddViewModel: ObservableObject {
         newItem.isChecked = false
         newItem.priority = result.priority ?? 4 // Default to P4 (Grey)
         
+        // HLC & Sync Fields
+        let now = Date()
+        newItem.updatedAt = now
+        newItem.hlc_timestamp = HLC.shared.now()
+        
         if let date = result.date {
             newItem.dueDate = date
         }
         
         // Handle Project finding/creation
         if let projectQuery = result.projectQuery {
-            // Fetch request logic to find project by name
             let request: NSFetchRequest<Project> = Project.fetchRequest()
-            request.predicate = NSPredicate(format: "name CONTAINS[cd] %@", projectQuery)
+            request.predicate = NSPredicate(format: "name ==[cd] %@", projectQuery) // Exact match preferred for creation? Or CONTAINS? NLPParser extracts exact string.
             
             do {
                 let projects = try context.fetch(request)
                 if let first = projects.first {
                     newItem.project = first
                 } else {
-                    // Create new project if not found? Or just ignore?
-                    // TodoList usually suggests creating. For now, let's create it to be friendly.
                     let newProject = Project(context: context)
                     newProject.id = UUID()
                     newProject.name = projectQuery
                     newProject.viewStyle = "List"
+                    newProject.isFavorite = false
+                    newProject.sortOrder = 0
+                    
+                    // Sync fields
+                    newProject.updatedAt = now
+                    newProject.hlc_timestamp = HLC.shared.now() // Separate HLC tick or same? Same is fine, distinct entities.
+                    
                     newItem.project = newProject
                 }
             } catch {
                 print("Error fetching project: \(error)")
             }
-        } else {
-             // Assign to "Inbox" if no project specified.
-             // Implemented later: fetch Inbox project.
         }
         
         // Handle Labels
@@ -71,6 +77,7 @@ class QuickAddViewModel: ObservableObject {
                     let newLabel = Label(context: context)
                     newLabel.id = UUID()
                     newLabel.name = labelQuery
+                    // Label sync not fully implemented in types.ts yet.
                     newItem.addToLabels(newLabel)
                 }
             } catch {

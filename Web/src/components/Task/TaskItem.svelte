@@ -2,50 +2,63 @@
   import { createEventDispatcher } from 'svelte';
   import type { TodoItem } from '../../lib/types';
 
-  export let task: TodoItem;
-  export let projectName: string | undefined = undefined; // Optional project name context
-  
   const dispatch = createEventDispatcher();
+
+  let { task, projectName } = $props<{ 
+      task: TodoItem, 
+      projectName?: string 
+  }>();
   
-  function toggle() {
+  // Derived state
+  let priorityColor = $derived(`var(--color-priority-${task.priority})`);
+  let isOverdue = $derived(task.dueDate ? new Date(task.dueDate) < new Date() : false);
+  
+  function toggle(e: MouseEvent) {
+      e.stopPropagation();
       dispatch('toggle', task);
   }
-  
-  $: priorityColor = `var(--color-priority-${task.priority})`;
 </script>
 
+<!-- svelte-ignore a11y_click_events_have_key_events -->
 <div 
     class="task-item" 
-    on:click={() => dispatch('edit', task)}
-    on:contextmenu|preventDefault={(e) => dispatch('contextmenu', { task, x: e.clientX, y: e.clientY })}
+    role="button"
+    tabindex="0"
+    onclick={() => dispatch('edit', task)}
+    oncontextmenu={(e) => { e.preventDefault(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
 >
   <button class="checkbox" 
           class:checked={task.isChecked} 
           style="--priority-color: {priorityColor}"
-          on:click|stopPropagation={toggle}>
+          onclick={toggle}
+          aria-label="Toggle task completion"
+  >
       {#if task.isChecked}
-          <svg width="24" height="24" viewBox="0 0 24 24">
+          <svg width="16" height="16" viewBox="0 0 24 24">
               <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
           </svg>
       {/if}
   </button>
   
   <div class="content">
-      <div class="title" class:checked={task.isChecked}>{task.title}</div>
-      {#if task.notes}
-          <div class="notes">{task.notes}</div>
-      {/if}
-      <div class="meta">
-          {#if projectName}
-              <span class="project-tag">#{projectName}</span>
+      <div class="title-row">
+          <span class="title" class:checked={task.isChecked}>{task.title}</span>
+          {#if task.isRecurring}
+              <span class="recurring" title={task.recurrenceRule || 'Recurring'}>🔁</span>
           {/if}
+          {#if projectName}
+               <span class="project-tag">#{projectName}</span>
+          {/if}
+      </div>
+      
+      <div class="meta-row">
           {#if task.dueDate}
-              <span class="date" class:overdue={new Date(task.dueDate) < new Date()}>
-                  📅 {new Date(task.dueDate).toLocaleDateString()}
+              <span class="date" class:overdue={isOverdue}>
+                  📅 {new Date(task.dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', weekday: 'short' })}
               </span>
           {/if}
-          {#if task.isRecurring}
-              <span class="recurring">🔁</span>
+          {#if task.notes}
+               <span class="notes-preview">{task.notes}</span>
           {/if}
       </div>
   </div>
@@ -54,10 +67,12 @@
 <style>
   .task-item {
       display: flex;
-      padding: var(--spacing-sm) 0;
+      padding: 6px 12px; /* Compact padding */
       border-bottom: 1px solid var(--color-divider);
-      gap: var(--spacing-sm);
+      gap: 12px;
       cursor: pointer;
+      align-items: flex-start;
+      transition: background-color 0.1s;
   }
   
   .task-item:hover {
@@ -65,8 +80,8 @@
   }
 
   .checkbox {
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       border: 2px solid var(--priority-color);
       background: transparent;
@@ -75,20 +90,20 @@
       align-items: center;
       justify-content: center;
       color: white;
-      transition: background-color 0.2s, border-color 0.2s;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      margin-top: 2px; /* Align with text */
+      cursor: pointer;
   }
 
   .checkbox.checked {
       background-color: var(--priority-color);
       border-color: var(--priority-color);
-      color: white;
   }
   
-  /* Hover effect for unchecked */
-  .checkbox:not(.checked):hover::after {
-      content: '✓';
-      color: var(--priority-color);
-      opacity: 0.5;
+  /* Hover check effect */
+  .checkbox:not(.checked):hover {
+      background-color: hsla(var(--priority-color-hsl), 0.1);
   }
 
   .content {
@@ -96,11 +111,19 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0; /* Truncation */
+  }
+  
+  .title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
   }
 
   .title {
-      font-size: var(--font-size-base);
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--color-text-primary);
   }
 
   .title.checked {
@@ -108,36 +131,41 @@
       color: var(--color-text-secondary);
   }
 
-  .notes {
+  .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 12px;
       color: var(--color-text-secondary);
+      min-height: 16px;
   }
-
-  .meta {
-      display: flex;
-      gap: var(--spacing-md);
-      font-size: var(--font-size-sm);
-      align-items: center;
+  
+  .notes-preview {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+      opacity: 0.8;
   }
 
   .date {
       color: var(--color-text-secondary);
   }
-  
   .date.overdue {
-      color: var(--color-priority-1); /* Red */
+      color: var(--color-priority-1);
   }
   
   .recurring {
-      font-size: var(--font-size-xs);
-      color: var(--color-text-secondary);
+      font-size: 10px;
+      opacity: 0.7;
   }
   
   .project-tag {
-      font-size: var(--font-size-xs);
+      font-size: 10px;
       color: var(--color-text-secondary);
-      background: var(--color-bg-sidebar);
-      padding: 2px 4px;
+      background: var(--color-bg-sidebar); /* Subtle bg */
+      padding: 1px 4px;
       border-radius: 4px;
+      opacity: 0.8;
   }
 </style>

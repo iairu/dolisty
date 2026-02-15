@@ -1,70 +1,77 @@
 <script lang="ts">
-    import { createEventDispatcher } from 'svelte';
-    import TaskItem from '../Task/TaskItem.svelte';
-    import type { TodoItem } from '../../lib/types';
-    import { flip } from 'svelte/animate';
+  import { createEventDispatcher } from 'svelte';
+  import type { TodoItem, Project } from '../../lib/types';
+  import TaskItem from '../Task/TaskItem.svelte';
 
-    export let groups: { name: string, tasks: TodoItem[] }[] = [];
-    export let projects: any[] = [];
-
-    const dispatch = createEventDispatcher();
-
-    function handleToggle(event: CustomEvent<TodoItem>) {
-        dispatch('toggle', event.detail);
-    }
+  const dispatch = createEventDispatcher();
+  
+  // Received pre-grouped data from App.svelte
+  let { groups = [], projects = [] } = $props<{ groups: { name: string, tasks: TodoItem[] }[], projects: Project[] }>();
+  
+  function getProjectName(projectId?: string) {
+      if (!projectId || projectId === 'inbox') return undefined;
+      return projects.find(p => p.id === projectId)?.name;
+  }
 </script>
 
-<div class="grouped-list-view">
+<div class="grouped-view">
     {#each groups as group (group.name)}
         <div class="group-section">
-            <div class="group-header">{group.name} <span class="count">{group.tasks.length}</span></div>
-            {#each group.tasks as task (task.id)}
-                <div animate:flip={{duration: 200}}>
+            <h3 class="group-header">{group.name} <span class="count">{group.tasks.length}</span></h3>
+            <div class="group-list">
+                {#each group.tasks as task (task.id)}
                      <TaskItem 
                         {task} 
-                        projectName={projects.find(p => p.id === task.projectId)?.name || (task.projectId ? 'Unknown' : 'Inbox')}
-                        on:toggle 
-                        on:edit 
-                        on:contextmenu
+                        projectName={getProjectName(task.projectId)}
+                        on:toggle={(e) => dispatch('toggle', e.detail)}
+                        on:edit={(e) => dispatch('edit', e.detail)}
+                        on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
                     />
-                </div>
-            {/each}
+                {/each}
+            </div>
         </div>
     {/each}
-    {#if groups.length === 0}
-        <div class="empty-state">No tasks to group!</div>
+     {#if groups.length === 0}
+        <div class="empty-state">No tasks in current view</div>
     {/if}
 </div>
 
 <style>
-    .grouped-list-view {
-        padding-bottom: 50px;
+    .grouped-view {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 var(--spacing-md);
+        padding-bottom: 80px;
     }
+    
     .group-section {
-        margin-bottom: 24px;
+        margin-bottom: var(--spacing-lg);
     }
+    
     .group-header {
-        font-size: var(--font-size-md);
+        font-size: 14px;
         font-weight: 600;
-        border-bottom: 1px solid var(--color-divider);
-        padding-bottom: 8px;
-        margin-bottom: 12px;
         color: var(--color-text-primary);
+        border-bottom: 1px solid var(--color-divider);
+        padding-bottom: 4px;
+        margin-bottom: 8px;
         display: flex;
         gap: 8px;
         align-items: center;
     }
+    
     .count {
-        font-size: 12px;
+        font-size: 11px;
         color: var(--color-text-secondary);
-        font-weight: 400;
+        font-weight: normal;
         background: var(--color-bg-sidebar);
-        padding: 2px 6px;
+        padding: 1px 6px;
         border-radius: 10px;
     }
-    .empty-state {
+    
+     .empty-state {
         text-align: center;
-        color: var(--color-text-secondary);
         margin-top: 40px;
+        color: var(--color-text-secondary);
     }
 </style>

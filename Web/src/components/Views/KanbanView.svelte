@@ -1,173 +1,145 @@
 <script lang="ts">
-    import { createEventDispatcher } from 'svelte';
-    import TaskItem from '../Task/TaskItem.svelte';
-    import type { TodoItem, Project, Section } from '../../lib/types';
-    import { flip } from 'svelte/animate';
+  import { createEventDispatcher } from 'svelte';
+  import type { TodoItem, Section } from '../../lib/types';
+  import TaskItem from '../Task/TaskItem.svelte';
 
-    export let tasks: TodoItem[] = [];
-    export let sections: Section[] = []; // We need sections passed down
-    
-    // If no sections exist, we might just show one column "No Section"
-    // or we might grouping by Project if this is a "Look at all projects" view?
-    // Usually Kanban is per-project. 
-
-    const dispatch = createEventDispatcher();
-
-    // Group tasks by section
-    $: columns = buildColumns(tasks, sections);
-
-    interface KanbanColumn {
-        id: string | null; // null for "No Section"
-        name: string;
-        tasks: TodoItem[];
-    }
-
-    function buildColumns(items: TodoItem[], sectionList: Section[]): KanbanColumn[] {
-        const cols: KanbanColumn[] = [];
-        
-        // 1. Create "No Section" column (always first?)
-        const noSectionTasks = items.filter(t => !t.sectionId);
-        if (noSectionTasks.length > 0 || sectionList.length === 0) {
-            cols.push({
-                id: null,
-                name: 'No Section',
-                tasks: noSectionTasks
-            });
-        }
-
-        // 2. Create columns for each section
-        // Sort sections by order
-        const sortedSections = [...sectionList].sort((a, b) => a.order - b.order);
-        
-        sortedSections.forEach(sec => {
-            cols.push({
-                id: sec.id,
-                name: sec.name,
-                tasks: items.filter(t => t.sectionId === sec.id)
-            });
-        });
-
-        return cols;
-    }
-
-    // Drag and Drop Logic
-    function handleDragStart(event: DragEvent, task: TodoItem) {
-        if (!event.dataTransfer) return;
-        event.dataTransfer.setData('text/plain', task.id);
-        event.dataTransfer.effectAllowed = 'move';
-    }
-
-    function handleDragOver(event: DragEvent) {
-        event.preventDefault(); // Allow drop
-        if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
-    }
-
-    function handleDrop(event: DragEvent, targetSectionId: string | null) {
-        event.preventDefault();
-        const taskId = event.dataTransfer?.getData('text/plain');
-        if (!taskId) return;
-        
-        // Find task
-        const task = tasks.find(t => t.id === taskId);
-        if (task && task.sectionId !== targetSectionId) {
-            dispatch('update', { ...task, sectionId: targetSectionId });
-        }
-    }
-
-    function handleToggle(event: CustomEvent<TodoItem>) {
-        dispatch('toggle', event.detail);
-    }
+  const dispatch = createEventDispatcher();
+  
+  let { tasks = [], sections = [] } = $props<{ tasks: TodoItem[], sections: Section[] }>();
+  
+  // Derived columns
+  // 1. Unsectioned
+  // 2. Sections in order
+  let columns = $derived.by(() => {
+      const cols: { id: string, title: string, tasks: TodoItem[] }[] = [];
+      
+      // Unsectioned
+      const unsectioned = tasks.filter(t => !t.sectionId);
+      if (unsectioned.length > 0 || sections.length === 0) {
+          cols.push({ id: 'undefined', title: 'No Section', tasks: unsectioned });
+      }
+      
+      // Sections
+      // Sort sections by order? Assuming sections array is ordered or has 'order' field.
+      // Type 'Section' has 'order'.
+      const sortedSections = [...sections].sort((a,b) => a.order - b.order);
+      
+      sortedSections.forEach(s => {
+          const sectionTasks = tasks.filter(t => t.sectionId === s.id);
+          cols.push({ id: s.id, title: s.name, tasks: sectionTasks });
+      });
+      
+      return cols;
+  });
 </script>
 
-<div class="kanban-board">
-    {#each columns as column (column.id || 'no-section')}
-        <div 
-            class="column" 
-            on:dragover={handleDragOver}
-            on:drop={(e) => handleDrop(e, column.id)}
-        >
-            <div class="column-header">
-                <h3>{column.name}</h3>
-                <span class="count">{column.tasks.length}</span>
+<div class="kanban-view">
+    <div class="board">
+        {#each columns as col (col.id)}
+            <div class="column">
+                <div class="column-header">
+                    <span class="column-title">{col.title}</span>
+                    <span class="count">{col.tasks.length}</span>
+                </div>
+                <div class="column-content">
+                    {#each col.tasks as task (task.id)}
+                        <TaskItem 
+                            {task} 
+                            on:toggle={(e) => dispatch('toggle', e.detail)}
+                            on:edit={(e) => dispatch('edit', e.detail)}
+                            on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                        />
+                    {/each}
+                    <button class="add-task-ghost">
+                        + Add Task
+                    </button>
+                </div>
             </div>
-            
-            <div class="column-content">
-                {#each column.tasks as task (task.id)}
-                    <div 
-                        class="draggable-task"
-                        draggable="true"
-                        on:dragstart={(e) => handleDragStart(e, task)}
-                        animate:flip={{duration: 200}}
-                    >
-                        <TaskItem {task} on:toggle={handleToggle} on:edit on:contextmenu />
-                    </div>
-                {/each}
-            </div>
+        {/each}
+        
+        <!-- Add Section Button? -->
+        <div class="column add-section-column">
+             <button class="add-section-btn">+ Add Section</button>
         </div>
-    {/each}
+    </div>
 </div>
 
 <style>
-    .kanban-board {
-        display: flex;
-        overflow-x: auto;
-        height: 100%;
-        gap: var(--spacing-md);
-        padding: var(--spacing-md);
-        align-items: flex-start;
-    }
-
-    .column {
-        min-width: 280px;
-        max-width: 320px;
-        background: var(--color-bg-sidebar); /* Slightly diff bg */
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        max-height: 100%;
-    }
-
-    .column-header {
-        padding: var(--spacing-md);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--color-divider);
-    }
-
-    .column-header h3 {
-        margin: 0;
-        font-size: var(--font-size-md);
-        font-weight: 600;
-    }
-
-    .count {
-        font-size: 12px;
-        color: var(--color-text-secondary);
-        background: var(--color-bg-base);
-        padding: 2px 6px;
-        border-radius: 10px;
-    }
-
-    .column-content {
-        padding: var(--spacing-sm);
+    .kanban-view {
         flex: 1;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-sm);
-        min-height: 50px; /* Drop target area */
-    }
-
-    .draggable-task {
-        background: var(--color-bg-base);
-        border-radius: 6px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        padding-left: var(--spacing-xs); /* Offset for TaskItem */
-        cursor: grab;
+        overflow-x: auto;
+        overflow-y: hidden;
+        height: 100%;
+        padding: 0 var(--spacing-md);
     }
     
-    .draggable-task:active {
-        cursor: grabbing;
+    .board {
+        display: flex;
+        height: 100%;
+        gap: var(--spacing-md);
+        padding-bottom: var(--spacing-sm);
+    }
+    
+    .column {
+        min-width: 280px;
+        max-width: 280px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        /* background: var(--color-bg-sidebar); rounded? */
+    }
+    
+    .column-header {
+        padding: var(--spacing-sm) 0;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        color: var(--color-text-primary);
+        border-bottom: 2px solid transparent; /* Highlight on drag? */
+    }
+    
+    .count {
+        color: var(--color-text-secondary);
+        font-size: 12px;
+    }
+    
+    .column-content {
+        flex: 1;
+        overflow-y: auto;
+        padding-right: 4px; /* Scrollbar space */
+        display: flex;
+        flex-direction: column;
+        gap: 8px; /* Gap between cards */
+    }
+    
+    .add-task-ghost {
+        margin-top: 8px;
+        text-align: left;
+        background: none;
+        border: none;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+    }
+    .add-task-ghost:hover {
+        background: var(--color-bg-hover);
+        color: var(--color-primary);
+    }
+    
+    .add-section-column {
+        min-width: 100px;
+        border: none;
+    }
+    
+    .add-section-btn {
+        margin-top: var(--spacing-sm);
+        background: none;
+        border: none;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+    }
+    .add-section-btn:hover {
+        color: var(--color-primary);
     }
 </style>

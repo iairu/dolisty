@@ -12,7 +12,11 @@ public class Section: NSManagedObject, Identifiable {
     @NSManaged public var id: UUID?
     
     @NSManaged public var items: Set<TodoItem>?
+
     @NSManaged public var project: Project?
+    
+    @NSManaged public var hlc_timestamp: Int64
+    @NSManaged public var updatedAt: Date?
 }
 
 // Generated accessors for items

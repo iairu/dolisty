@@ -51,3 +51,8 @@ make the app more robust based on @RESEARCH.md
 keep improving the @FEATURE_PLAN.md based on @RESEARCH.md 
 
 once more keep improving the @FEATURE_PLAN.md based on @RESEARCH.md 
+
+---
+
+start work on FEATURE_PLAN.md
+

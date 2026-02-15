@@ -1,97 +1,91 @@
 <script lang="ts">
-    import { createEventDispatcher } from 'svelte';
-    import { fade, fly } from 'svelte/transition';
-    import type { TodoItem } from '../../lib/types';
-    import AttachmentList from './AttachmentList.svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
+  import type { TodoItem, Project } from '../../lib/types';
 
-    export let task: TodoItem;
-    
-    // Clone task to avoid immediate mutation
-    let editedTask = { ...task };
-    
-    const dispatch = createEventDispatcher();
+  const dispatch = createEventDispatcher();
 
-    function save() {
-        dispatch('save', editedTask);
-        dispatch('close');
-    }
-    
-    function close() {
-        dispatch('close');
-    }
-    
-    function handleKeydown(e: KeyboardEvent) {
-        if (e.key === 'Escape') close();
-    }
-    
-    function addAttachment(event: CustomEvent<string>) {
-        editedTask.attachments = [...(editedTask.attachments || []), event.detail];
-    }
-    
-    function removeAttachment(event: CustomEvent<number>) {
-        const index = event.detail;
-        const newAtt = [...(editedTask.attachments || [])];
-        newAtt.splice(index, 1);
-        editedTask.attachments = newAtt;
-    }
+  let { task, projects = [] } = $props<{ task: TodoItem, projects: Project[] }>();
+
+  // Local state for editing
+  let title = $state(task.title);
+  let notes = $state(task.notes || '');
+  let priority = $state(task.priority);
+  let dueDateStr = $state(task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '');
+  let projectId = $state(task.projectId || 'inbox'); // Use inbox if null
+  
+  function save() {
+      const updatedTask: TodoItem = {
+          ...task,
+          title,
+          notes,
+          priority,
+          projectId: projectId === 'inbox' ? undefined : projectId,
+          dueDate: dueDateStr ? new Date(dueDateStr) : undefined,
+          updatedAt: new Date()
+      };
+      
+      dispatch('save', updatedTask);
+  }
+  
+  function close() {
+      dispatch('close');
+  }
 </script>
 
-<div class="modal-backdrop" on:click={close} transition:fade={{duration: 150}}>
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<div 
+    class="modal-backdrop"
+    role="button"
+    tabindex="0"
+    onclick={close}
+    aria-label="Close modal"
+>
     <div 
-        class="modal" 
-        on:click|stopPropagation 
-        on:keydown={handleKeydown}
-        transition:fly={{y: 20, duration: 200}}
+        class="modal-content"
         role="dialog"
+        aria-modal="true"
+        onclick={(e) => e.stopPropagation()}
+        tabindex="-1"
     >
         <div class="modal-header">
-            <input 
-                type="text" 
-                class="title-input" 
-                bind:value={editedTask.title} 
-                on:keydown={(e) => e.key === 'Enter' && save()}
-            />
-            <button class="close-btn" on:click={close}>×</button>
+             <input type="text" class="title-input" bind:value={title} placeholder="Task Title" />
+             <button class="close-btn" onclick={close}>&times;</button>
         </div>
         
         <div class="modal-body">
-            <textarea 
-                class="notes-input" 
-                placeholder="Description" 
-                bind:value={editedTask.notes}
-            ></textarea>
-            
-            <div class="controls">
-                <div class="control-group">
-                    <label>Priority</label>
-                    <select bind:value={editedTask.priority}>
-                        <option value={4}>P4 (Grey)</option>
-                        <option value={3}>P3 (Blue)</option>
-                        <option value={2}>P2 (Orange)</option>
-                        <option value={1}>P1 (Red)</option>
-                    </select>
-                </div>
-                
-                <div class="control-group">
-                    <label>Due Date</label>
-                    <input 
-                        type="date" 
-                        value={editedTask.dueDate ? new Date(editedTask.dueDate).toISOString().split('T')[0] : ''} 
-                        on:change={(e) => editedTask.dueDate = e.currentTarget.value ? new Date(e.currentTarget.value) : undefined}
-                    />
-                </div>
-            </div>
-            
-            <AttachmentList 
-                attachments={editedTask.attachments || []} 
-                on:add={addAttachment}
-                on:remove={removeAttachment}
-            />
+             <textarea class="notes-input" bind:value={notes} placeholder="Notes..."></textarea>
+             
+             <div class="form-group">
+                 <label for="project">Project</label>
+                 <select id="project" bind:value={projectId}>
+                     <option value="inbox">Inbox</option>
+                     {#each projects as p}
+                         <option value={p.id}>{p.name}</option>
+                     {/each}
+                 </select>
+             </div>
+             
+             <div class="row">
+                 <div class="form-group">
+                     <label for="priority">Priority</label>
+                     <select id="priority" bind:value={priority}>
+                         <option value={1}>P1 (Highest)</option>
+                         <option value={2}>P2</option>
+                         <option value={3}>P3</option>
+                         <option value={4}>P4 (Lowest)</option>
+                     </select>
+                 </div>
+                 
+                 <div class="form-group">
+                     <label for="dueDate">Due Date</label>
+                     <input type="date" id="dueDate" bind:value={dueDateStr} />
+                 </div>
+             </div>
         </div>
         
         <div class="modal-footer">
-            <button class="btn secondary" on:click={close}>Cancel</button>
-            <button class="btn primary" on:click={save}>Save</button>
+            <button class="btn secondary" onclick={close}>Cancel</button>
+            <button class="btn primary" onclick={save}>Save</button>
         </div>
     </div>
 </div>
@@ -99,95 +93,83 @@
 <style>
     .modal-backdrop {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
+        top: 0; left: 0; right: 0; bottom: 0;
         background: rgba(0,0,0,0.5);
-        z-index: 100;
         display: flex;
-        align-items: center;
         justify-content: center;
+        align-items: flex-start;
+        padding-top: 100px;
+        z-index: 2000;
+        backdrop-filter: blur(2px);
     }
     
-    .modal {
+    .modal-content {
         background: var(--color-bg-base);
-        width: 100%;
+        width: 90%;
         max-width: 600px;
-        max-height: 90vh;
         border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        border: 1px solid var(--color-border);
     }
     
     .modal-header {
         padding: var(--spacing-md);
         display: flex;
-        align-items: flex-start;
         gap: var(--spacing-md);
-        border-bottom: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-divider);
+        align-items: center;
     }
     
     .title-input {
         flex: 1;
         font-size: 18px;
-        font-weight: 600;
         border: none;
         background: transparent;
         color: var(--color-text-primary);
+        font-weight: 600;
     }
-    
-    .title-input:focus {
-        outline: none;
-    }
+    .title-input:focus { outline: none; }
     
     .close-btn {
         background: none;
         border: none;
-        font-size: 24px;
-        line-height: 1;
+        font-size: 20px;
         cursor: pointer;
-        padding: 0;
         color: var(--color-text-secondary);
     }
     
     .modal-body {
         padding: var(--spacing-md);
-        flex: 1;
-        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
     }
     
     .notes-input {
         width: 100%;
         min-height: 100px;
-        border: 1px solid transparent;
+        border: 1px solid var(--color-border);
         border-radius: 4px;
-        padding: var(--spacing-sm);
-        resize: vertical;
+        padding: 8px;
         font-family: inherit;
-        background: var(--color-bg-sidebar);
-        color: var(--color-text-primary);
-        margin-bottom: var(--spacing-md);
-    }
-    
-    .notes-input:focus {
-        border-color: var(--color-border);
         background: var(--color-bg-base);
-        outline: none;
+        color: var(--color-text-primary);
+        resize: vertical;
     }
     
-    .controls {
+    .row {
         display: flex;
-        gap: var(--spacing-lg);
-        margin-bottom: var(--spacing-md);
+        gap: var(--spacing-md);
     }
     
-    .control-group {
+    .form-group {
         display: flex;
         flex-direction: column;
         gap: 4px;
+        flex: 1;
     }
     
     label {
@@ -198,91 +180,40 @@
     
     select, input[type="date"] {
         padding: 6px;
-        border-radius: 4px;
         border: 1px solid var(--color-border);
+        border-radius: 4px;
         background: var(--color-bg-base);
         color: var(--color-text-primary);
     }
     
     .modal-footer {
         padding: var(--spacing-md);
-        border-top: 1px solid var(--color-border);
+        border-top: 1px solid var(--color-divider);
         display: flex;
         justify-content: flex-end;
-        gap: var(--spacing-sm);
+        gap: var(--spacing-md);
+        background: var(--color-bg-sidebar);
     }
     
     .btn {
-        padding: 8px 16px;
+        padding: 6px 16px;
         border-radius: 4px;
+        cursor: pointer;
         font-weight: 600;
-        border: none;
+        border: 1px solid transparent;
     }
     
     .btn.secondary {
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
+        border-color: var(--color-border);
     }
     
     .btn.primary {
-        background: var(--color-primary);
+        background: var(--color-priority-1);
         color: white;
     }
-    
     .btn.primary:hover {
-        background: var(--color-primary-hover);
-    }
-    .tabs {
-        display: flex;
-        gap: 16px;
-        margin-bottom: 12px;
-        border-bottom: 1px solid var(--color-divider);
-    }
-    
-    .tabs button {
-        background: none;
-        border: none;
-        border-bottom: 2px solid transparent;
-        padding: 8px 0;
-        cursor: pointer;
-        color: var(--color-text-secondary);
-        font-weight: 500;
-    }
-    
-    .tabs button.active {
-        color: var(--color-priority-1); /* Use primary color */
-        border-bottom-color: var(--color-priority-1);
-    }
-    
-    .comments-section, .history-section {
-        max-height: 200px;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-    
-    .comment, .log-entry {
-        background: var(--color-bg-sidebar);
-        padding: 8px;
-        border-radius: 4px;
-        font-size: 13px;
-    }
-    
-    .comment-header, .log-entry {
-        display: flex;
-        justify-content: space-between;
-        color: var(--color-text-secondary);
-        font-size: 11px;
-        margin-bottom: 4px;
-    }
-    
-    .comment-input input {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid var(--color-border);
-        border-radius: 4px;
-        background: var(--color-bg-base);
-        color: var(--color-text-primary);
+        background-color: var(--color-primary-hover);
     }
 </style>

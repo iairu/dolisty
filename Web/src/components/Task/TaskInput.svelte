@@ -2,24 +2,21 @@
   import { createEventDispatcher } from 'svelte';
   import { InputParser, type ParsedInput } from '../../lib/SmartInput/InputParser';
 
-  export let placeholder = "Add a task (e.g., 'Buy milk tmrw p1 #Personal')";
-  
-  let value = "";
-  let isFocused = false;
-  let parsed: ParsedInput | null = null;
-
   const dispatch = createEventDispatcher();
 
-  $: parsed = value ? InputParser.parse(value) : null;
+  let { placeholder = "Add a task (e.g., 'Buy milk tmrw p1 #Personal')" } = $props<{ placeholder?: string }>();
+  
+  let value = $state("");
+  let isFocused = $state(false);
+  
+  // Derived parsed input
+  let parsed = $derived(value ? InputParser.parse(value) : null);
 
   function handleSubmit() {
       if (parsed && parsed.title) {
           dispatch('submit', parsed);
           value = "";
       } else if (value.trim()) {
-           // Fallback if parser returns empty title but value exists? 
-           // Parser keeps title as is if no match.
-           // Should be covered by parsed check.
            dispatch('submit', { title: value });
            value = "";
       }
@@ -37,14 +34,14 @@
       <div class="icon">+</div>
       <input 
           type="text" 
-          bind:value 
+          bind:value={value} 
           {placeholder} 
-          on:focus={() => isFocused = true}
-          on:blur={() => isFocused = false}
-          on:keydown={handleKeydown}
+          onfocus={() => isFocused = true}
+          onblur={() => isFocused = false}
+          onkeydown={handleKeydown}
       />
       {#if value.trim()}
-          <button class="add-btn" on:click={handleSubmit}>Add</button>
+          <button class="add-btn" onclick={handleSubmit}>Add</button>
       {/if}
     </div>
 
@@ -82,7 +79,7 @@
       align-items: center;
       gap: var(--spacing-sm);
       padding: var(--spacing-sm) 0;
-      border-bottom: 1px solid transparent; /* Placeholder for layout stability */
+      border-bottom: 1px solid transparent; 
       cursor: text;
   }
   
@@ -124,6 +121,7 @@
       border-radius: 4px;
       font-weight: 600;
       font-size: 13px;
+      cursor: pointer;
   }
   
   .add-btn:hover {
@@ -133,7 +131,7 @@
   .smart-preview {
       display: flex;
       gap: 8px;
-      padding-left: 32px; /* Align with text */
+      padding-left: 32px; 
       margin-top: -4px;
       margin-bottom: 8px;
       font-size: 12px;

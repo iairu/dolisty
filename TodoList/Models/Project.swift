@@ -15,7 +15,11 @@ public class Project: NSManagedObject, Identifiable {
     @NSManaged public var sortOrder: Int16
     
     @NSManaged public var items: Set<TodoItem>?
+
     @NSManaged public var sections: Set<Section>?
+
+    @NSManaged public var hlc_timestamp: Int64
+    @NSManaged public var updatedAt: Date?
 }
 
 // Generated accessors for items

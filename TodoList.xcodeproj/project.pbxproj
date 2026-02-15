@@ -341,7 +341,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E1DB8FA62F2D646000822052 /* Build configuration list for PBXNativeTarget "TodoList" */;
 			buildPhases = (
-				248B861608EAD9B0EE3D5A87 /* Build Web App */,
+				1144B84FCA3959D775A6D336 /* Build Web App */,
 				E1DB8F8E2F2D645D00822052 /* Sources */,
 				E1DB8F8F2F2D645D00822052 /* Frameworks */,
 				E1DB8F902F2D645D00822052 /* Resources */,

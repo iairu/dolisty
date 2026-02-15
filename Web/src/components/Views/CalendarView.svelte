@@ -1,191 +1,229 @@
 <script lang="ts">
-    import { createEventDispatcher } from 'svelte';
-    import TaskItem from '../Task/TaskItem.svelte';
-    import type { TodoItem } from '../../lib/types';
-    
-    export let tasks: TodoItem[] = [];
+  import { createEventDispatcher } from 'svelte';
+  import type { TodoItem } from '../../lib/types';
 
-    const dispatch = createEventDispatcher();
+  const dispatch = createEventDispatcher();
+  
+  let { tasks = [] } = $props<{ tasks: TodoItem[] }>();
+  
+  let currentDate = $state(new Date());
 
-    // Calendar Logic
-    let currentDate = new Date();
-    
-    $: monthStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-    $: monthEnd = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
-    $: daysInMonth = monthEnd.getDate();
-    $: startDayOfWeek = monthStart.getDay(); // 0 = Sunday
-
-    $: calendarGrid = buildCalendarGrid(daysInMonth, startDayOfWeek);
-    $: tasksByDate = groupTasksByDate(tasks);
-
-    function buildCalendarGrid(days: number, startDay: number) {
-        const grid: (number | null)[] = [];
-        // Pad empty days
-        for (let i = 0; i < startDay; i++) {
-            grid.push(null);
-        }
-        // Fill days
-        for (let i = 1; i <= days; i++) {
-            grid.push(i);
-        }
-        return grid;
-    }
-
-    function groupTasksByDate(items: TodoItem[]) {
-        const map = new Map<string, TodoItem[]>();
-        items.forEach(task => {
-            if (task.dueDate) {
-                const dateKey = new Date(task.dueDate).toDateString();
-                if (!map.has(dateKey)) map.set(dateKey, []);
-                map.get(dateKey)!.push(task);
-            }
-        });
-        return map;
-    }
-
-    function getKey(day: number) {
-        return new Date(currentDate.getFullYear(), currentDate.getMonth(), day).toDateString();
-    }
-
-    function handleToggle(event: CustomEvent<TodoItem>) {
-        dispatch('toggle', event.detail);
-    }
-    
-    function prevMonth() {
-        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
-    }
-    
-    function nextMonth() {
-        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
-    }
+  // Derived: Calendar Grid
+  let calendarGrid = $derived.by(() => {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      
+      const firstDayOfMonth = new Date(year, month, 1);
+      const lastDayOfMonth = new Date(year, month + 1, 0);
+      
+      const startDay = firstDayOfMonth.getDay(); // 0=Sunday
+      const endDay = lastDayOfMonth.getDate();
+      
+      const days: { date: Date | null, tasks: TodoItem[], isToday: boolean }[] = [];
+      
+      // Padding for previous month
+      // Monday start? Let's assume Sunday start for simplicity or locale? 
+      // Todoist uses Monday usually. Let's stick to Sunday start (standard JS 0). 
+      // If Monday start (1), need offset adjustment.
+      // Let's do Monday start for "Productivity" feels.
+      // Sunday=0. Monday=1.
+      // Offset = (startDay + 6) % 7? 
+      // If start is Sun(0), we need 6 empty slots? NO.
+      // If start is Mon(1), 0 empty slots.
+      const mondayOffset = (startDay + 6) % 7;
+      
+      for (let i = 0; i < mondayOffset; i++) {
+          days.push({ date: null, tasks: [], isToday: false });
+      }
+      
+      for (let i = 1; i <= endDay; i++) {
+          const d = new Date(year, month, i);
+          const dayTasks = tasks.filter(t => {
+              if (!t.dueDate) return false;
+              const td = new Date(t.dueDate);
+              return td.getDate() === i && td.getMonth() === month && td.getFullYear() === year;
+          });
+          const isToday = new Date().toDateString() === d.toDateString();
+          days.push({ date: d, tasks: dayTasks, isToday });
+      }
+      
+      // Padding end? Not strictly needed for grid flow but looks nicer.
+      return days;
+  });
+  
+  function prevMonth() {
+      currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+  }
+  
+  function nextMonth() {
+      currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+  }
+  
+  function goToday() {
+      currentDate = new Date();
+  }
+  
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 </script>
 
 <div class="calendar-view">
-    <div class="header">
-        <button class="icon-btn" on:click={prevMonth}>&lt;</button>
-        <h3>{currentDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h3>
-        <button class="icon-btn" on:click={nextMonth}>&gt;</button>
+    <div class="cal-header">
+        <div class="nav-group">
+            <button class="nav-btn" onclick={prevMonth}>&lt;</button>
+            <span class="month-label">{monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}</span>
+            <button class="nav-btn" onclick={nextMonth}>&gt;</button>
+        </div>
+        <button class="today-btn" onclick={goToday}>Today</button>
     </div>
     
-    <div class="grid-header">
-        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-    </div>
-    
-    <div class="grid">
-        {#each calendarGrid as day, i}
-             <div class="cell" class:empty={day === null}>
-                 {#if day !== null}
-                    <div class="day-number">{day}</div>
+    <div class="cal-grid">
+        {#each weekDays as day}
+            <div class="day-header">{day}</div>
+        {/each}
+        
+        {#each calendarGrid as cell}
+            <div class="day-cell" class:today={cell.isToday} class:empty={!cell.date}>
+                {#if cell.date}
+                    <div class="day-number">{cell.date.getDate()}</div>
                     <div class="day-tasks">
-                        {#each tasksByDate.get(getKey(day)) || [] as task (task.id)}
-                             <div 
-                                class="mini-task" 
+                        {#each cell.tasks as task}
+                            <!-- svelte-ignore a11y_click_events_have_key_events -->
+                            <div 
+                                class="cal-task priority-{task.priority}" 
+                                role="button"
+                                tabindex="0"
+                                onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
+                                oncontextmenu={(e) => { e.preventDefault(); e.stopPropagation(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
                                 class:completed={task.isChecked}
-                                on:click={() => dispatch('edit', task)}
-                                on:contextmenu|preventDefault={(e) => dispatch('contextmenu', { task, x: e.clientX, y: e.clientY })}
-                             >
-                                 <span class="dot" style="background-color: var(--color-priority-{task.priority})"></span>
-                                 <span class="title">{task.title}</span>
-                             </div>
+                            >
+                                {task.title}
+                            </div>
                         {/each}
                     </div>
-                 {/if}
-             </div>
+                {/if}
+            </div>
         {/each}
     </div>
 </div>
 
 <style>
     .calendar-view {
+        flex: 1;
         display: flex;
         flex-direction: column;
+        padding: 0 var(--spacing-md);
         height: 100%;
         overflow: hidden;
     }
-
-    .header {
+    
+    .cal-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: var(--spacing-sm) var(--spacing-md);
-        border-bottom: 1px solid var(--color-divider);
-    }
-
-    .header h3 {
-        margin: 0;
-        font-size: var(--font-size-lg);
-    }
-
-    .grid-header {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        text-align: center;
         padding: var(--spacing-sm) 0;
-        font-weight: 600;
-        border-bottom: 1px solid var(--color-divider);
-        background: var(--color-bg-sidebar);
     }
-
-    .grid {
+    
+    .nav-group {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+    
+    .month-label {
+        font-weight: 600;
+        font-size: 16px;
+        min-width: 140px;
+        text-align: center;
+    }
+    
+    .nav-btn, .today-btn {
+        background: none;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        padding: 2px 8px;
+        cursor: pointer;
+        color: var(--color-text-primary);
+    }
+    .nav-btn:hover, .today-btn:hover {
+        background: var(--color-bg-hover);
+    }
+    
+    .cal-grid {
+        flex: 1;
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        flex: 1;
+        grid-template-rows: auto repeat(auto-fill, 1fr); /* Header + days */
+        gap: 1px;
+        background: var(--color-divider);
         overflow-y: auto;
+        border: 1px solid var(--color-divider);
     }
-
-    .cell {
-        border-right: 1px solid var(--color-divider);
-        border-bottom: 1px solid var(--color-divider);
-        min-height: 100px;
+    
+    .day-header {
+        background: var(--color-bg-base);
+        padding: 4px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
+    
+    .day-cell {
+        background: var(--color-bg-base);
+        min-height: 80px;
         padding: 4px;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        overflow: hidden;
     }
     
-    .cell.empty {
-        background: var(--color-bg-sidebar);
+    .day-cell.empty {
+        background: var(--color-bg-alt);
     }
-
+    
+    .day-cell.today {
+        background: hsla(var(--color-primary-hsl), 0.05);
+    }
+    
     .day-number {
         font-size: 12px;
-        font-weight: 600;
         color: var(--color-text-secondary);
-        text-align: right;
         margin-bottom: 4px;
     }
-
-    .mini-task {
+    .day-cell.today .day-number {
+        color: var(--color-primary);
+        font-weight: bold;
+    }
+    
+    .day-tasks {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow-y: auto;
+    }
+    
+    .cal-task {
         font-size: 10px;
-        background: var(--color-bg-hover);
         padding: 2px 4px;
-        border-radius: 4px;
+        border-radius: 2px;
+        background: var(--color-bg-sidebar);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        display: flex;
-        align-items: center;
-        gap: 4px;
         cursor: pointer;
+        border-left: 2px solid transparent;
+    }
+    .cal-task:hover {
+        filter: brightness(0.95);
     }
     
-    .mini-task.completed {
-        opacity: 0.5;
+    .cal-task.priority-1 { border-left-color: var(--color-priority-1); background: rgba(209, 69, 59, 0.1); }
+    .cal-task.priority-2 { border-left-color: var(--color-priority-2); background: rgba(235, 137, 9, 0.1); }
+    .cal-task.priority-3 { border-left-color: var(--color-priority-3); background: rgba(36, 111, 224, 0.1); }
+    
+    .cal-task.completed {
         text-decoration: line-through;
-    }
-    
-    .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
-    
-    .icon-btn {
-        background: none;
-        border: none;
-        font-size: 18px;
-        cursor: pointer;
-        padding: 4px 8px;
+        opacity: 0.5;
     }
 </style>

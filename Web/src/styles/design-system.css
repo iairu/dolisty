@@ -20,24 +20,25 @@
   --color-priority-3: #246fe0;
   --color-priority-4: #808080;
 
-  /* Typography */
+  /* Typography - Ultra Compact by default */
   --font-family-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-size-base: 14px;
-  --font-size-sm: 12px;
-  --font-size-xs: 11px;
-  --font-size-lg: 16px;
-  --font-size-xl: 20px;
+  --font-size-base: 13px; /* Reduced from 14px */
+  --font-size-sm: 11px;  /* Reduced from 12px */
+  --font-size-xs: 10px;  /* Reduced from 11px */
+  --font-size-lg: 15px;  /* Reduced from 16px */
+  --font-size-xl: 18px;  /* Reduced from 20px */
 
-  /* Spacing */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
+  /* Spacing - Ultra Compact by default */
+  --spacing-xs: 2px; /* Reduced from 4px */
+  --spacing-sm: 4px; /* Reduced from 8px */
+  --spacing-md: 8px; /* Reduced from 16px */
+  --spacing-lg: 12px; /* Reduced from 24px */
+  --spacing-xl: 16px; /* Reduced from 32px */
 
   /* Layout */
-  --sidebar-width: 280px;
-  --header-height: 44px;
+  --sidebar-width: 250px; /* Slightly reduced */
+  --header-height: 40px; /* Reduced from 44px */
+  --row-height: 28px; /* Ultra-compact row height */
 
   /* Safe Area (injected by WebView) */
   --safe-area-top: env(safe-area-inset-top, 0px);
@@ -46,18 +47,7 @@
   --safe-area-right: env(safe-area-inset-right, 0px);
 }
 
-:root[data-compact="true"] {
-  --spacing-xs: 2px;
-  --spacing-sm: 4px;
-  --spacing-md: 8px;
-  --spacing-lg: 12px;
-  --spacing-xl: 16px;
-  --font-size-base: 13px;
-  --font-size-sm: 11px;
-  --font-size-xs: 10px;
-  --font-size-lg: 16px;
-  --font-size-xl: 20px;
-}
+/* Remove data-compact override since it's now default */
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

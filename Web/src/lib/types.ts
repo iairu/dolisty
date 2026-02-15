@@ -16,6 +16,13 @@ export interface TodoItem {
     comments?: Comment[];
     history?: ChangeLog[];
     updatedAt: Date; // For sync conflict resolution
+
+    // RESEARCH 3.2: Field-Level Conflict Resolution
+    title_modified_at?: Date;
+    status_modified_at?: Date;
+
+    // RESEARCH 3.4: Hybrid Logical Clock
+    hlc_timestamp?: string;
 }
 
 export interface Comment {
@@ -32,6 +39,9 @@ export interface ChangeLog {
     newValue: any;
     timestamp: Date;
     author: string;
+    // RESEARCH 7.1: Audit Log
+    changeType?: 'create' | 'update' | 'delete';
+    entityID?: string;
 }
 
 export interface Project {
@@ -41,6 +51,9 @@ export interface Project {
     viewStyle: 'list' | 'board';
     isFavorite: boolean;
     updatedAt: Date;
+
+    // RESEARCH 3.4: Hybrid Logical Clock
+    hlc_timestamp?: string;
 }
 
 export interface Section {
@@ -49,4 +62,7 @@ export interface Section {
     projectId: string;
     sortOrder: number;
     updatedAt: Date;
+
+    // RESEARCH 3.4: Hybrid Logical Clock
+    hlc_timestamp?: string;
 }
