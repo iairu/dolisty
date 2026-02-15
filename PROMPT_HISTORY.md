@@ -59,3 +59,9 @@ start work on FEATURE_PLAN.md
 ---
 
 do complete implementation for all of these: adding project does not do anything, adding section and task both in kanban view does not do anything, grouping and sorting works really well, there is no point having compact mode toggle anymore in settings now that it is the default mode, dragging tasks around manually for manual sort does not work, clicking edit task in right click menu does not do anything, creating subtasks and adding attachments is missing
+
+---
+
+adding task through kanban view, or adding project only shows popup but the ui doesnt react, even after refreshing the newly added task and newly added project do not appear, also make the task addition inline in kanban and same for adding new project make it work inline, right click menu on tasks no longer works
+
+---

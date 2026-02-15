@@ -239,8 +239,8 @@
 
   // ... existing handleEditTask, saveTaskDetails, toggleTask, handleContextMenu ...
 
-  async function handleCreateProject() {
-      const name = prompt("Enter project name:");
+  async function handleCreateProject(event: CustomEvent<{ name: string }>) {
+      const { name } = event.detail;
       if (!name) return;
       const newProject: Project = {
           id: crypto.randomUUID(),
@@ -254,6 +254,8 @@
       projects = [...projects, newProject];
       await activeAdapter.saveProject(newProject);
   }
+
+
 
   async function handleAddSection() {
        if (!activeProjectId || ['inbox','today','upcoming', 'calendar'].includes(activeProjectId)) {
@@ -274,9 +276,8 @@
        await activeAdapter.saveSection(newSection);
   }
 
-  async function handleAddTaskFromKanban(event: CustomEvent<{ sectionId: string }>) {
-      const { sectionId } = event.detail;
-      const title = prompt("Enter task title:");
+  async function handleAddTaskFromKanban(event: CustomEvent<{ sectionId: string, title: string }>) {
+      const { sectionId, title } = event.detail;
       if (!title) return;
 
       const newTask: TodoItem = {
@@ -365,9 +366,39 @@
       await activeAdapter.saveTask(updated);
   }
   
-  // ... existing updateTask ...
+  async function updateTask(event: CustomEvent<TodoItem>) {
+      const updated = event.detail;
+      const index = tasks.findIndex(t => t.id === updated.id);
+      if (index !== -1) {
+          tasks[index] = { ...updated, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() };
+          await activeAdapter.saveTask(tasks[index]);
+      }
+  }
 
-  // ... existing handleEditTask, saveTaskDetails, toggleTask, handleContextMenu ...
+  function handleEditTask(event: CustomEvent<TodoItem>) {
+      editingTask = event.detail;
+  }
+
+  async function saveTaskDetails(event: CustomEvent<TodoItem>) {
+      const updated = event.detail;
+      await updateTask({ detail: updated } as CustomEvent);
+      editingTask = null;
+  }
+
+  async function toggleTask(event: CustomEvent<TodoItem>) {
+      const task = event.detail;
+      const updated = { ...task, isChecked: !task.isChecked, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() };
+      await updateTask({ detail: updated } as CustomEvent);
+      
+      if (updated.isChecked) {
+           SoundService.getInstance().playSound('complete');
+      }
+  }
+
+  function handleContextMenu(event: CustomEvent<{ task: TodoItem, x: number, y: number }>) {
+      const { task, x, y } = event.detail;
+      contextMenuData = { task, x, y };
+  }
 
   async function handleContextAction(event: CustomEvent<{ action: string, value: any, task: TodoItem }>) {
       const { action, value, task } = event.detail;
@@ -378,9 +409,8 @@
           case 'edit':
                editingTask = task;
                contextMenuData = null;
-               return; // Skip save logic
+               return; 
           case 'setPriority': updated.priority = value; changed = true; break;
-          // ... existing cases ...
           case 'setDueDate': 
                if (value === 'today') updated.dueDate = new Date();
                else if (value === 'tomorrow') { const d = new Date(); d.setDate(d.getDate()+1); updated.dueDate = d; }
@@ -389,18 +419,17 @@
                changed = true; 
                break;
           case 'delete':
-               // ... existing delete logic ...
                if (confirm(`Delete "${task.title}"?`)) {
                    await activeAdapter.deleteTask(task.id);
                    tasks = tasks.filter(t => t.id !== task.id);
-                   contextMenuData = null; // Close menu
+                   contextMenuData = null;
                    return;
                }
                break;
       }
       if (changed) {
           await updateTask({ detail: updated } as CustomEvent);
-          contextMenuData = null; // Close menu
+          contextMenuData = null;
       }
   }
 

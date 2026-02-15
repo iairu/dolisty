@@ -30,6 +30,9 @@
   function selectProject(id: string | null) {
       dispatch('select', id);
   }
+
+  let isAddingProject = $state(false);
+  let newProjectName = $state('');
 </script>
 
 <aside class:open={isOpen}>
@@ -104,7 +107,7 @@
       
       <div class="projects-header">
           <span>Projects</span>
-          <button class="add-btn" aria-label="Add Project" onclick={() => dispatch('createProject')}>+</button>
+          <button class="add-btn" aria-label="Add Project" onclick={() => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); }}>+</button>
       </div>
       
       <ul class="projects-list">
@@ -118,12 +121,34 @@
               >
                   <span class="project-dot" style="background-color: {project.color}"></span>
                   <span class="label">{project.name}</span>
-                  <!-- Project Count? Expensive derived? -->
-                  <!-- let count = tasks.filter(t => t.projectId === project.id && !t.isChecked).length; -->
-                  <!-- Inline derived logic in loop is tricky in Svelte 5. -->
-                  <!-- Using a method call in template is fine for small lists. -->
               </li>
           {/each}
+          {#if isAddingProject}
+              <li>
+                  <span class="project-dot" style="background-color: #808080"></span>
+                  <input 
+                      id="new-project-input"
+                      type="text" 
+                      bind:value={newProjectName} 
+                      placeholder="Project Name"
+                      onkeydown={(e) => {
+                          if (e.key === 'Enter') {
+                              if (newProjectName.trim()) dispatch('createProject', { name: newProjectName });
+                              isAddingProject = false;
+                              newProjectName = '';
+                          } else if (e.key === 'Escape') {
+                              isAddingProject = false;
+                              newProjectName = '';
+                          }
+                      }}
+                      onblur={() => {
+                          if (newProjectName.trim()) dispatch('createProject', { name: newProjectName });
+                          isAddingProject = false;
+                          newProjectName = '';
+                      }}
+                  />
+              </li>
+          {/if}
       </ul>
       
       <div class="footer-actions">

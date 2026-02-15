@@ -7,6 +7,8 @@
   
   let { tasks = [], sections = [] } = $props<{ tasks: TodoItem[], sections: Section[] }>();
   
+  let addingToSectionId = $state<string | null>(null);
+
   // Derived columns
   // 1. Unsectioned
   // 2. Sections in order
@@ -94,9 +96,38 @@
                             />
                         </div>
                     {/each}
-                    <button class="add-task-ghost" onclick={() => dispatch('addTask', { sectionId: col.id })}>
-                        + Add Task
-                    </button>
+                    
+                    {#if addingToSectionId === col.id}
+                        <div class="add-task-input-wrapper">
+                             <input 
+                                id="new-task-input-{col.id}"
+                                type="text"
+                                class="new-task-input"
+                                placeholder="Task title"
+                                onkeydown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        const target = e.currentTarget;
+                                        if (target.value.trim()) {
+                                            dispatch('addTask', { sectionId: col.id, title: target.value.trim() });
+                                            target.value = ''; // Clear for next one? Or close?
+                                            // Keep open for multiple entry? Let's close for now to match behavior.
+                                            addingToSectionId = null; 
+                                        }
+                                    } else if (e.key === 'Escape') {
+                                        addingToSectionId = null;
+                                    }
+                                }}
+                                onblur={() => addingToSectionId = null}
+                             />
+                        </div>
+                    {:else}
+                        <button class="add-task-ghost" onclick={() => { 
+                            addingToSectionId = col.id; 
+                            setTimeout(() => document.getElementById(`new-task-input-${col.id}`)?.focus(), 0);
+                        }}>
+                            + Add Task
+                        </button>
+                    {/if}
                 </div>
             </div>
         {/each}
