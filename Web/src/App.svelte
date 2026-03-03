@@ -15,10 +15,12 @@
   import CalendarView from './components/Views/CalendarView.svelte';
   import UpcomingView from './components/Views/UpcomingView.svelte';
   import GroupedListView from './components/Views/GroupedListView.svelte';
+  import ProjectView from './components/Views/ProjectView.svelte';
   import TaskDetailModal from './components/Task/TaskDetailModal.svelte';
   import ThemeSwitcher from './components/Layout/ThemeSwitcher.svelte';
   import SettingsView from './components/Layout/SettingsView.svelte';
   import ContextMenu from './components/Task/ContextMenu.svelte';
+  import GlobalQuickAdd from './components/Modals/GlobalQuickAdd.svelte';
 
   // Svelte 5 Runes State
   let tasks = $state<TodoItem[]>([]);
@@ -31,6 +33,7 @@
   let searchQuery = $state('');
   let editingTask = $state<TodoItem | null>(null);
   let isSettingsOpen = $state(false);
+  let isQuickAddOpen = $state(false);
   let contextMenuData = $state<{ x: number, y: number, task: TodoItem } | null>(null);
   let groupBy = $state<'none' | 'priority' | 'project'>('none');
   let sortBy = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
@@ -164,6 +167,16 @@
   function handleGlobalKeydown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === 'p') {
           e.preventDefault();
+      }
+      
+      if (e.key === 'q' && !e.metaKey && !e.ctrlKey) {
+          const activeEl = document.activeElement;
+          const isInput = activeEl?.tagName === 'INPUT' || activeEl?.tagName === 'TEXTAREA' || activeEl?.getAttribute('contenteditable') === 'true';
+          
+          if (!isInput) {
+              e.preventDefault();
+              isQuickAddOpen = true;
+          }
       }
   }
 
@@ -366,6 +379,29 @@
       await activeAdapter.saveTask(updated);
   }
   
+  async function handleNestedReorder(event: CustomEvent<{ parentId: string, items: TodoItem[] }>) {
+      const { parentId, items } = event.detail;
+      
+      // Update each item in the reordered list
+      const updates = items.map((item, index) => {
+          return {
+              ...item,
+              parentId, // Assign to new parent (or keep same parent if just reordering)
+              kanbanOrder: index, // Use exact array index for strict vertical explicit ordering
+              updatedAt: new Date()
+          };
+      });
+
+      // Merge updates into the main tasks array
+      tasks = tasks.map(t => {
+          const updated = updates.find(u => u.id === t.id);
+          return updated ? updated : t;
+      });
+
+      // Persist to DB
+      await Promise.all(updates.map(u => activeAdapter.saveTask(u)));
+  }
+
   async function updateTask(event: CustomEvent<TodoItem>) {
       const updated = event.detail;
       const index = tasks.findIndex(t => t.id === updated.id);
@@ -536,6 +572,7 @@
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                           on:reorderTask={handleReorderTask}
+                          on:nestedReorder={handleNestedReorder}
                       />
                   {:else if viewMode === 'calendar'}
                       <CalendarView 
@@ -564,6 +601,21 @@
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                        />
+                  {:else if !['inbox', 'today', 'upcoming'].includes(activeProjectId) && activeProjectId && projects.find(p => p.id === activeProjectId)}
+                       <ProjectView 
+                          tasks={sortedTasks} 
+                          projects={projects}
+                          {sections}
+                          activeProject={projects.find(p => p.id === activeProjectId)!}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask} 
+                          on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
+                          on:moveTask={handleMoveTask}
+                          on:addTask={handleAddTaskFromKanban}
+                          on:addSection={handleAddSection}
+                          on:nestedReorder={handleNestedReorder}
+                       />
                   {:else}
                        <ListView 
                           tasks={sortedTasks} 
@@ -571,6 +623,7 @@
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask} 
                           on:contextmenu={handleContextMenu}
+                          on:nestedReorder={handleNestedReorder}
                        />
                   {/if}
               {/if}
@@ -611,6 +664,12 @@
           on:close={() => contextMenuData = null}
       />
   {/if}
+
+  <GlobalQuickAdd 
+      isOpen={isQuickAddOpen} 
+      onclose={() => isQuickAddOpen = false} 
+      onsubmit={(detail) => addTask({ detail } as CustomEvent)}
+  />
 </div>
 
 <style>

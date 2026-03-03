@@ -2,17 +2,12 @@
     import { createEventDispatcher } from 'svelte';
     import TaskItem from '../Task/TaskItem.svelte';
     import type { TodoItem } from '../../lib/types';
-    import { flip } from 'svelte/animate';
-
-    // Defined locally since we can't import the interface easily if not exported from types
-    // interface TreeItem extends TodoItem {
-    //     children: TreeItem[];
-    // }
+    import { dndzone, type DndEvent } from 'svelte-dnd-action';
 
     export let task: TodoItem;
     export let childrenMap: Map<string, TodoItem[]>;
     export let level: number = 0;
-    export let projects: any[] = []; // Prop
+    export let projects: any[] = [];
     
     const dispatch = createEventDispatcher();
     let isExpanded = true;
@@ -21,18 +16,29 @@
         isExpanded = !isExpanded;
     }
     
-    // Helper
+    // Reactive derived children
     $: children = childrenMap.get(task.id) || [];
     $: hasChildren = children.length > 0;
     $: projectName = projects.find(p => p.id === task.projectId)?.name || (task.projectId ? 'Unknown' : undefined);
-    // Note: 'undefined' so it doesn't show ID if not found, or show nothing if Inbox?
-    // User wants "Inbox always exists". 
-    // If task.projectId is null, it's Inbox.
-    // Should we show #Inbox tag? Maybe only if context is generic (Search)?
-    // Let's pass it.
 
     function handleToggle(event: CustomEvent<TodoItem>) {
         dispatch('toggle', event.detail);
+    }
+
+    function handleConsider(e: CustomEvent<DndEvent<TodoItem>>) {
+        children = e.detail.items;
+    }
+
+    function handleFinalize(e: CustomEvent<DndEvent<TodoItem>>) {
+        children = e.detail.items;
+        // Dispatch an event to let the parent/App know a drag finalized in this zone
+        // For deep nesting, we need the task ID of the moved item and the new parent ID.
+        // We'll dispatch a generic 'reorder' or 'move' that App can catch.
+        // We actually need to figure out WHICH item dropped. For now, we'll just dispatch a nested reorder event.
+        dispatch('nestedReorder', {
+             parentId: task.id,
+             items: children
+        });
     }
 </script>
 
@@ -56,19 +62,27 @@
      </div>
      
      {#if isExpanded && hasChildren}
-        {#each children as child (child.id)}
-            <div animate:flip={{duration: 200}}>
-                <svelte:self 
-                    task={child} 
-                    {childrenMap} 
-                    {projects}
-                    level={level + 1}
-                    on:toggle={handleToggle} 
-                    on:edit 
-                    on:contextmenu
-                />
-            </div>
-        {/each}
+        <section 
+            use:dndzone={{ items: children, dropTargetStyle: {} }} 
+            on:consider={handleConsider} 
+            on:finalize={handleFinalize}
+            class="nested-zone"
+        >
+            {#each children as child (child.id)}
+                <div class="draggable-child">
+                    <svelte:self 
+                        task={child} 
+                        {childrenMap} 
+                        {projects}
+                        level={level + 1}
+                        on:toggle={handleToggle} 
+                        on:edit 
+                        on:contextmenu
+                        on:nestedReorder
+                    />
+                </div>
+            {/each}
+        </section>
      {/if}
 </div>
 

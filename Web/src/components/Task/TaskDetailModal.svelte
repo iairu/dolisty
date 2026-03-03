@@ -1,14 +1,25 @@
 <script lang="ts">
-  import { createEventDispatcher, onMount } from 'svelte';
+  import { onMount } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
   import { activeAdapter } from '../../services/Adapter';
+  import DatePicker from './DatePicker.svelte';
 
-  const dispatch = createEventDispatcher();
+  let isDatePickerOpen = $state(false);
 
-  let { task, subtasks = [], projects = [] } = $props<{ 
+  let { 
+      task, 
+      subtasks = [], 
+      projects = [],
+      onsave,
+      oncreateSubtask,
+      onclose
+  } = $props<{ 
       task: TodoItem, 
       subtasks: TodoItem[],
-      projects: Project[] 
+      projects: Project[],
+      onsave: (updatedTask: TodoItem) => void,
+      oncreateSubtask: (detail: { parentId: string, title: string }) => void,
+      onclose: () => void
   }>();
 
   // Local state for editing
@@ -27,7 +38,7 @@
   
   let newSubtaskTitle = $state('');
 
-  // Sync state when task prop changes (even with keying, this is good practice)
+  // Sync state when task prop changes
   $effect(() => {
       title = task.title;
       notes = task.notes || '';
@@ -48,17 +59,12 @@
           attachments,
           updatedAt: new Date()
       };
-      
-      dispatch('save', updatedTask);
-  }
-  
-  function close() {
-      dispatch('close');
+      onsave(updatedTask);
   }
 
   function addSubtask() {
       if (!newSubtaskTitle.trim()) return;
-      dispatch('createSubtask', { parentId: task.id, title: newSubtaskTitle });
+      oncreateSubtask({ parentId: task.id, title: newSubtaskTitle });
       newSubtaskTitle = '';
   }
 
@@ -82,96 +88,107 @@
     class="modal-backdrop"
     role="button"
     tabindex="0"
-    onclick={close}
+    onclick={onclose}
     aria-label="Close modal"
 >
+    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div 
         class="modal-content"
         role="dialog"
         aria-modal="true"
         onclick={(e) => e.stopPropagation()}
-        tabindex="-1"
     >
         <div class="modal-header">
-             <input type="text" class="title-input" bind:value={title} placeholder="Task Title" />
-             <button class="close-btn" onclick={close}>&times;</button>
+             <input type="text" class="title-input" bind:value={title} placeholder="Task Name" />
+             <button class="close-btn" onclick={onclose}>&times;</button>
         </div>
         
         <div class="modal-body">
-             <textarea class="notes-input" bind:value={notes} placeholder="Notes..."></textarea>
-             
-             <div class="form-group">
-                 <label for="project">Project</label>
-                 <select id="project" bind:value={projectId}>
-                     <option value="inbox">Inbox</option>
-                     {#each projects as p}
-                         <option value={p.id}>{p.name}</option>
-                     {/each}
-                 </select>
-             </div>
-             
-             <div class="row">
+            <!-- Left Column: Meat -->
+            <div class="modal-main">
+                 <textarea class="notes-input" bind:value={notes} placeholder="Description"></textarea>
+                 
+                 <!-- Subtasks Section -->
+                 <div class="section">
+                     <div class="section-header">Sub-tasks</div>
+                     <ul class="subtask-list">
+                         {#each subtasks as sub (sub.id)}
+                             <li class="subtask-item">
+                                 <div class="circle" class:checked={sub.isChecked}></div>
+                                 <span class:checked={sub.isChecked}>{sub.title}</span>
+                             </li>
+                         {/each}
+                     </ul>
+                     <div class="add-subtask-row">
+                         <input 
+                            type="text" 
+                            bind:value={newSubtaskTitle} 
+                            placeholder="Add sub-task" 
+                            onkeydown={(e) => e.key === 'Enter' && addSubtask()}
+                         />
+                         <button onclick={addSubtask} class="add-btn">Add</button>
+                     </div>
+                 </div>
+            </div>
+
+            <!-- Right Column: Metadata Sidebar -->
+            <div class="modal-sidebar">
                  <div class="form-group">
-                     <label for="priority">Priority</label>
-                     <select id="priority" bind:value={priority}>
-                         <option value={1}>P1 (Highest)</option>
-                         <option value={2}>P2</option>
-                         <option value={3}>P3</option>
-                         <option value={4}>P4 (Lowest)</option>
+                     <label for="project">Project</label>
+                     <select id="project" bind:value={projectId}>
+                         <option value="inbox">Inbox</option>
+                         {#each projects as p}
+                             <option value={p.id}>{p.name}</option>
+                         {/each}
                      </select>
                  </div>
                  
-                 <div class="form-group">
-                     <label for="dueDate">Due Date</label>
-                     <input type="date" id="dueDate" bind:value={dueDateStr} />
-                 </div>
-             </div>
-
-             <!-- Subtasks Section -->
-             <div class="section">
-                 <div class="section-header">Subtasks</div>
-                 <ul class="subtask-list">
-                     {#each subtasks as sub (sub.id)}
-                         <li class="subtask-item">
-                             <div class="circle" class:checked={sub.isChecked}></div>
-                             <span class:checked={sub.isChecked}>{sub.title}</span>
-                         </li>
-                     {/each}
-                 </ul>
-                 <div class="add-subtask-row">
-                     <input 
-                        type="text" 
-                        bind:value={newSubtaskTitle} 
-                        placeholder="Add a subtask..." 
-                        onkeydown={(e) => e.key === 'Enter' && addSubtask()}
+                 <div class="form-group date-group">
+                     <label>Due Date</label>
+                     <button class="date-trigger" onclick={() => isDatePickerOpen = true}>
+                         {dueDateStr ? new Date(dueDateStr).toLocaleDateString() : 'Add Due Date'}
+                     </button>
+                     <DatePicker 
+                         value={dueDateStr} 
+                         isOpen={isDatePickerOpen}
+                         onclose={() => isDatePickerOpen = false}
+                         on:select={(e) => dueDateStr = e.detail}
                      />
-                     <button onclick={addSubtask}>+</button>
                  </div>
-             </div>
+                 
+                 <div class="form-group">
+                     <label for="priority">Priority</label>
+                     <select id="priority" bind:value={priority}>
+                         <option value={1}>Priority 1</option>
+                         <option value={2}>Priority 2</option>
+                         <option value={3}>Priority 3</option>
+                         <option value={4}>Priority 4</option>
+                     </select>
+                 </div>
 
-             <!-- Attachments Section -->
-             <div class="section">
-                 <div class="section-header">Attachments</div>
-                 <ul class="attachment-list">
-                     {#each attachments as attId}
-                         <li class="attachment-item">
-                             <span class="icon">📎</span>
-                             <span class="name">Attachment {attId.substring(0,6)}...</span>
-                             <!-- In real app, we'd fetch name metadata -->
-                         </li>
-                     {/each}
-                 </ul>
-                 <div class="file-upload">
-                     <label class="btn secondary small">
-                         Add File
-                         <input type="file" onchange={handleFileUpload} style="display: none;" />
-                     </label>
+                 <!-- Attachments Section -->
+                 <div class="section attachments-section">
+                     <label>Attachments</label>
+                     <ul class="attachment-list">
+                         {#each attachments as attId}
+                             <li class="attachment-item">
+                                 📎 {attId.substring(0,8)}
+                             </li>
+                         {/each}
+                     </ul>
+                     <div class="file-upload">
+                         <label class="btn secondary small">
+                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                             Add File
+                             <input type="file" onchange={handleFileUpload} style="display: none;" />
+                         </label>
+                     </div>
                  </div>
-             </div>
+            </div>
         </div>
         
         <div class="modal-footer">
-            <button class="btn secondary" onclick={close}>Cancel</button>
+            <button class="btn secondary" onclick={onclose}>Cancel</button>
             <button class="btn primary" onclick={save}>Save</button>
         </div>
     </div>
@@ -185,115 +202,188 @@
         display: flex;
         justify-content: center;
         align-items: flex-start;
-        padding-top: 100px;
+        padding-top: 5vh;
         z-index: 2000;
         backdrop-filter: blur(2px);
     }
     
     .modal-content {
         background: var(--color-bg-base);
-        width: 90%;
-        max-width: 600px;
-        border-radius: 8px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        width: 95%;
+        max-width: 800px;
+        border-radius: 12px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.2);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        border: 1px solid var(--color-border);
+        border: 1px solid var(--color-divider);
+        max-height: 90vh;
     }
     
     .modal-header {
-        padding: var(--spacing-md);
+        padding: 16px 24px;
         display: flex;
-        gap: var(--spacing-md);
+        gap: 16px;
         border-bottom: 1px solid var(--color-divider);
         align-items: center;
+        background: var(--color-bg-base);
+        z-index: 2;
     }
     
     .title-input {
         flex: 1;
-        font-size: 18px;
+        font-size: 20px;
         border: none;
         background: transparent;
         color: var(--color-text-primary);
-        font-weight: 600;
+        font-weight: 700;
     }
     .title-input:focus { outline: none; }
     
     .close-btn {
-        background: none;
+        background: var(--color-bg-hover);
         border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
         font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
         color: var(--color-text-secondary);
+        transition: background 0.2s;
+    }
+    .close-btn:hover {
+        background: var(--color-border);
+        color: var(--color-text-primary);
     }
     
     .modal-body {
-        padding: var(--spacing-md);
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+        overflow-y: auto;
+    }
+
+    @media (max-width: 768px) {
+        .modal-body {
+            grid-template-columns: 1fr;
+            padding: 16px;
+        }
+    }
+    
+    .modal-main {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-md);
+        gap: 24px;
+    }
+
+    .modal-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: var(--color-bg-sidebar);
+        padding: 16px;
+        border-radius: 8px;
     }
     
     .notes-input {
         width: 100%;
-        min-height: 100px;
+        min-height: 120px;
         border: 1px solid var(--color-border);
-        border-radius: 4px;
-        padding: 8px;
+        border-radius: 8px;
+        padding: 12px;
         font-family: inherit;
-        background: var(--color-bg-base);
+        background: transparent;
         color: var(--color-text-primary);
         resize: vertical;
+        font-size: 14px;
+        line-height: 1.5;
+        transition: border-color 0.2s;
     }
-    
-    .row {
-        display: flex;
-        gap: var(--spacing-md);
+    .notes-input:focus {
+        outline: none;
+        border-color: var(--color-text-secondary);
     }
     
     .form-group {
         display: flex;
         flex-direction: column;
-        gap: 4px;
-        flex: 1;
+        gap: 8px;
     }
     
-    label {
+    .form-group label {
         font-size: 12px;
         color: var(--color-text-secondary);
         font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
     
-    select, input[type="date"] {
-        padding: 6px;
+    .form-group.date-group {
+        position: relative;
+    }
+
+    .date-trigger {
+        padding: 8px 12px;
         border: 1px solid var(--color-border);
-        border-radius: 4px;
+        border-radius: 6px;
         background: var(--color-bg-base);
         color: var(--color-text-primary);
+        font-size: 14px;
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+        transition: border-color 0.2s;
+    }
+    
+    .date-trigger:hover {
+        border-color: var(--color-text-secondary);
+    }
+    
+    select {
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        cursor: pointer;
+    }
+    select:hover {
+        border-color: var(--color-text-secondary);
     }
     
     .modal-footer {
-        padding: var(--spacing-md);
+        padding: 16px 24px;
         border-top: 1px solid var(--color-divider);
         display: flex;
         justify-content: flex-end;
-        gap: var(--spacing-md);
-        background: var(--color-bg-sidebar);
+        gap: 12px;
+        background: var(--color-bg-base);
     }
     
     .btn {
-        padding: 6px 16px;
-        border-radius: 4px;
+        padding: 8px 16px;
+        border-radius: 6px;
         cursor: pointer;
         font-weight: 600;
+        font-size: 13px;
         border: 1px solid transparent;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
     
     .btn.secondary {
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
-        border-color: var(--color-border);
+    }
+    .btn.secondary:hover {
+        background: var(--color-border);
     }
     
     .btn.primary {
@@ -301,46 +391,53 @@
         color: white;
     }
     .btn.primary:hover {
-        background-color: var(--color-primary-hover);
+        filter: brightness(0.9);
     }
 
     .section {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
     }
     .section-header {
-        font-size: 13px;
+        font-size: 16px;
         font-weight: 600;
         color: var(--color-text-primary);
-        border-bottom: 1px solid var(--color-divider);
-        padding-bottom: 4px;
-        margin-bottom: 4px;
     }
 
-    .subtask-list, .attachment-list {
+    .subtask-list {
         list-style: none;
         padding: 0;
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 8px;
     }
 
     .subtask-item {
         display: flex;
         align-items: center;
-        gap: 8px;
-        font-size: 13px;
-        padding: 4px;
+        gap: 12px;
+        font-size: 14px;
+        padding: 8px 12px;
+        border: 1px solid var(--color-divider);
+        border-radius: 6px;
+        background: var(--color-bg-base);
     }
     .circle {
-        width: 14px; height: 14px;
+        width: 16px; height: 16px;
         border: 1px solid var(--color-text-secondary);
         border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.2s;
     }
-    .circle.checked { background: var(--color-text-secondary); }
-    .subtask-item span.checked { text-decoration: line-through; color: var(--color-text-secondary); }
+    .circle.checked { 
+        background: var(--color-text-secondary); 
+    }
+    .subtask-item span.checked { 
+        text-decoration: line-through; 
+        color: var(--color-text-secondary); 
+    }
 
     .add-subtask-row {
         display: flex;
@@ -348,32 +445,60 @@
     }
     .add-subtask-row input {
         flex: 1;
-        padding: 6px;
+        padding: 8px 12px;
         border: 1px solid var(--color-border);
-        border-radius: 4px;
-        font-size: 13px;
+        border-radius: 6px;
+        font-size: 14px;
+        background: transparent;
+        color: var(--color-text-primary);
     }
-    .add-subtask-row button {
-        padding: 0 12px;
-        background: var(--color-bg-sidebar);
+    .add-subtask-row input:focus {
+        outline: none;
+        border-color: var(--color-text-secondary);
+    }
+    .add-btn {
+        padding: 0 16px;
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+        font-weight: 600;
         border: 1px solid var(--color-border);
-        border-radius: 4px;
+        border-radius: 6px;
         cursor: pointer;
+    }
+
+    .attachments-section label {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .attachment-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
     }
 
     .attachment-item {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         font-size: 13px;
-        color: var(--color-primary);
-        padding: 4px;
-        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+        padding: 6px 10px;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
         border-radius: 4px;
     }
     
     .btn.small {
         font-size: 12px;
-        padding: 4px 8px;
+        padding: 6px 12px;
+        width: 100%;
+        justify-content: center;
     }
 </style>

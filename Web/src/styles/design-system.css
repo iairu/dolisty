@@ -51,16 +51,36 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg-base: #1e1e1e;
-    --color-bg-sidebar: #262626;
-    --color-bg-hover: #2f2f2f;
+    --color-bg-base: #282828;
+    --color-bg-sidebar: #1f1f1f;
+    --color-bg-hover: #363636;
 
     --color-text-primary: #ffffff;
     --color-text-secondary: #a3a3a3;
 
     --color-border: #363636;
     --color-divider: #363636;
+
+    /* Depth constraints for modals/widgets on dark background */
+    --shadow-modal: 0 15px 50px rgba(0, 0, 0, 0.5);
+    --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
+}
+
+:root[data-theme="dark"] {
+  --color-bg-base: #282828;
+  --color-bg-sidebar: #1f1f1f;
+  --color-bg-hover: #363636;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a3a3a3;
+
+  --color-border: #363636;
+  --color-divider: #363636;
+
+  /* Depth constraints for modals/widgets on dark background */
+  --shadow-modal: 0 15px 50px rgba(0, 0, 0, 0.5);
+  --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 :root[data-theme="dark"] {

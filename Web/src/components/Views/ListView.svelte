@@ -1,7 +1,7 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
-  import TaskItem from '../Task/TaskItem.svelte';
+  import TaskNode from './TaskNode.svelte';
 
   const dispatch = createEventDispatcher();
   
@@ -12,26 +12,18 @@
       return projects.find(p => p.id === projectId)?.name;
   }
 
-  function handleDragStart(e: DragEvent, task: TodoItem) {
-      if (!e.dataTransfer) return;
-      e.dataTransfer.setData('text/plain', task.id);
-      e.dataTransfer.effectAllowed = 'move';
-  }
+  let childrenMap = $derived.by(() => {
+      const map = new Map<string, TodoItem[]>();
+      for (const t of tasks) {
+          if (t.parentId) {
+              if (!map.has(t.parentId)) map.set(t.parentId, []);
+              map.get(t.parentId)!.push(t);
+          }
+      }
+      return map;
+  });
 
-  function handleTaskDrop(e: DragEvent, targetTask: TodoItem) {
-      e.preventDefault();
-      e.stopPropagation();
-      const taskId = e.dataTransfer?.getData('text/plain');
-      if (!taskId || taskId === targetTask.id) return;
-      
-      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-      const midY = rect.top + rect.height / 2;
-      const position = e.clientY < midY ? 'before' : 'after';
-      
-      dispatch('reorderTask', { taskId, targetId: targetTask.id, position });
-  }
-
-  // Group tasks by relative date
+  // Group tasks by relative date, but only consider ROOT tasks (no parentId)
   let groupedTasks = $derived(() => {
       const groups: Record<string, TodoItem[]> = {
           'Overdue': [],
@@ -47,7 +39,10 @@
       const tomorrow = new Date(now);
       tomorrow.setDate(tomorrow.getDate() + 1);
 
-      for (const t of tasks) {
+      // Only root tasks go into groups. Subtasks are rendered inside their parent's TaskNode
+      const rootTasks = tasks.filter(t => !t.parentId);
+
+      for (const t of rootTasks) {
           if (!t.dueDate) {
               groups['No Date'].push(t);
               continue;
@@ -67,7 +62,6 @@
           }
       }
       
-      // Only return groups that have tasks
       return [
           { title: 'Overdue', tasks: groups['Overdue'], color: 'var(--color-priority-1)' },
           { title: 'Today', tasks: groups['Today'], color: 'var(--color-text-primary)' },
@@ -96,22 +90,16 @@
                     {/if}
                     <div class="group-tasks">
                         {#each group.tasks as task (task.id)}
-                            <!-- svelte-ignore a11y_no_static_element_interactions -->
-                            <div 
-                                class="draggable-wrapper"
-                                draggable="true"
-                                ondragstart={(e) => handleDragStart(e, task)}
-                                ondrop={(e) => handleTaskDrop(e, task)}
-                                ondragover={(e) => e.preventDefault()}
-                            >
-                                <TaskItem 
-                                    {task} 
-                                    projectName={getProjectName(task.projectId)}
-                                    on:toggle={(e) => dispatch('toggle', e.detail)}
-                                    on:edit={(e) => dispatch('edit', e.detail)}
-                                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
-                                />
-                            </div>
+                            <TaskNode 
+                                {task} 
+                                {childrenMap} 
+                                {projects}
+                                level={0}
+                                on:toggle={(e) => dispatch('toggle', e.detail)}
+                                on:edit={(e) => dispatch('edit', e.detail)}
+                                on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                                on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
+                            />
                         {/each}
                     </div>
                 </div>
