@@ -138,3 +138,26 @@ implement project groups, add circular progress to each section and task group a
 
 drag and dropping a task onto project in sidebar will move it to that project, add support for tags, add support for karma and achievements, add activity log to sidebar, add more options into settings
 
+---
+
+add animated skeleton on app load, proper drag handle, different color schemes into settings, make sure that the app is robust and does not crash, add unit tests for all features, make css responsive for mobile view
+
+---
+
+make task addition more like todoist plus button on right bottom on mobile view only, add keyboard shortcuts for all features alongside keyboard shortcut cheatsheet button, add support for natural language input for task creation, add support for quick add popup from todoist into macOS app specifically
+
+---
+
+group by does nothing, context menu pick date button does nothing, add project group does nothing, karma and activity page does not count completed tasks at all and shows unrelated buttons on top and heading on top, add button to show completed tasks in task list with state saved per project, show overdue tasks in today view as well
+
+---
+
+force search to show non-empty sections from all projects, make sure tasks in task list view are always full-width, clicking buttons after clicking "add due date" in modal does nothing, subtasks shown in modal sometimes show subtasks of another task as well, ticking of subtasks in modal does not work, hamburger menu button is improperly overlaying existing elements - clear space for it on smaller views
+
+---
+
+every button, modal button, and interactive element should have a unique keyboard shortcut with hint shown in the element itself (like in todoist)
+
+---
+
+add ability to drag and drop projects between project groups, show project progress in sidebar, add project group progress in sidebar, activity log total completed tasks is still not updating on task completion

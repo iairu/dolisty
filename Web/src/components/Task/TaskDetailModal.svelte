@@ -4,6 +4,7 @@
   import { activeAdapter } from '../../services/Adapter';
   import DatePicker from './DatePicker.svelte';
   import CommentThread from './CommentThread.svelte';
+  import ShortcutHint from '../UI/ShortcutHint.svelte';
 
   let isDatePickerOpen = $state(false);
 
@@ -86,7 +87,29 @@
   }
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && !isDatePickerOpen && onclose()} />
+<svelte:window onkeydown={(e) => {
+    if (e.key === 'Escape' && !isDatePickerOpen) {
+        onclose();
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        save();
+    }
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    
+    if (e.key.toLowerCase() === 'd') {
+        isDatePickerOpen = true;
+    }
+    if (e.key.toLowerCase() === 'p') {
+        // Focus priority? Or just cycle?
+        document.getElementById('priority')?.focus();
+    }
+    if (e.key.toLowerCase() === 's') {
+        document.getElementById('new-subtask-input')?.focus();
+    }
+    if (e.key.toLowerCase() === 'a') {
+        document.querySelector<HTMLInputElement>('input[type="file"]')?.click();
+    }
+}} />
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <div 
@@ -119,7 +142,7 @@
                      <div class="section-header">Sub-tasks</div>
                      <ul class="subtask-list">
                          {#each subtasks as sub (sub.id)}
-                             <li class="subtask-item" onclick={() => ontoggleSubtask?.(sub)} style="cursor:pointer">
+                             <li class="subtask-item" onclick={() => ontoggleSubtask(sub)} style="cursor:pointer">
                                  <div class="circle" class:checked={sub.isChecked}>
                                      {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
                                  </div>
@@ -131,10 +154,10 @@
                          <input 
                             type="text" 
                             bind:value={newSubtaskTitle} 
-                            placeholder="Add sub-task" 
+                            placeholder="Add sub-task" id="new-subtask-input" 
                             onkeydown={(e) => e.key === 'Enter' && addSubtask()}
                          />
-                         <button onclick={addSubtask} class="add-btn">Add</button>
+                         <button onclick={addSubtask} class="add-btn">Add <ShortcutHint key="S" /></button>
                      </div>
                  </div>
 
@@ -164,20 +187,20 @@
                  </div>
                  
                  <div class="form-group date-group">
-                     <label for="due-date-btn">Due Date</label>
+                     <label for="due-date-btn">Due Date <ShortcutHint key="D" /></label>
                      <button id="due-date-btn" class="date-trigger" onclick={() => isDatePickerOpen = true}>
                          {dueDateStr ? new Date(dueDateStr).toLocaleDateString() : 'Add Due Date'}
                      </button>
                      <DatePicker 
                          value={dueDateStr} 
                          isOpen={isDatePickerOpen}
+                         onselect={(e) => { dueDateStr = e.detail.date; isDatePickerOpen = false; }}
                          onclose={() => isDatePickerOpen = false}
-                         onselect={(e: any) => { dueDateStr = e.detail; isDatePickerOpen = false; }}
                      />
                  </div>
                  
                  <div class="form-group">
-                     <label for="priority">Priority</label>
+                     <label for="priority">Priority <ShortcutHint key="P" /></label>
                      <select id="priority" bind:value={priority}>
                          <option value={1}>Priority 1</option>
                          <option value={2}>Priority 2</option>
@@ -199,7 +222,7 @@
                      <div class="file-upload">
                          <label class="btn secondary small">
                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
-                             Add File
+                             Add File <ShortcutHint key="A" />
                              <input type="file" onchange={handleFileUpload} style="display: none;" />
                          </label>
                      </div>
@@ -208,8 +231,8 @@
         </div>
         
         <div class="modal-footer">
-            <button class="btn secondary" onclick={onclose}>Cancel</button>
-            <button class="btn primary" onclick={save}>Save</button>
+            <button class="btn secondary" onclick={onclose}>Cancel <ShortcutHint key="Esc" /></button>
+            <button class="btn primary" onclick={save}>Save <ShortcutHint key="⌘ Enter" /></button>
         </div>
     </div>
 </div>

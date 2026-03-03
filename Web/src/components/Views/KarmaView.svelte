@@ -12,9 +12,17 @@
     let loading = $state(true);
 
     onMount(async () => {
-        logs = await activeAdapter.getActionLogs();
+        await refreshLogs();
         loading = false;
+        // Listen for task toggle events to keep logs live
+        const refreshHandler = async () => { logs = await activeAdapter.getActionLogs(); };
+        window.addEventListener('taskToggled', refreshHandler);
+        return () => window.removeEventListener('taskToggled', refreshHandler);
     });
+
+    async function refreshLogs() {
+        logs = await activeAdapter.getActionLogs();
+    }
 
     function toDateStr(d: Date | string): string {
         const date = new Date(d);
@@ -36,7 +44,7 @@
         return days;
     });
 
-    let todayCount = $derived(() => {
+    let todayCount = $derived.by(() => {
         const today = toDateStr(new Date());
         return completedLogs.filter(l => toDateStr(l.timestamp) === today).length;
     });
@@ -73,18 +81,6 @@
 </script>
 
 <div class="karma-view">
-    <div class="karma-header">
-        <div class="karma-title">
-            <h1>Productivity</h1>
-            <p class="subtitle">Your completion stats and karma points</p>
-        </div>
-        <div class="karma-badge" style="--badge-color: {karmaLevel.color}">
-            <span class="karma-points">{karmaPoints.toLocaleString()}</span>
-            <span class="karma-label">Karma points</span>
-            <span class="level-title">{karmaLevel.title}</span>
-        </div>
-    </div>
-
     {#if loading}
         <div class="loading">Loading your productivity data…</div>
     {:else}
@@ -105,10 +101,10 @@
             <div class="goal-card">
                 <div class="goal-label">Today</div>
                 <div class="goal-bar-track">
-                    <div class="goal-bar-fill" style="width: {Math.min((todayCount() / DAILY_GOAL) * 100, 100)}%; --bar-color: var(--color-primary)"></div>
+                    <div class="goal-bar-fill" style="width: {Math.min((todayCount / DAILY_GOAL) * 100, 100)}%; --bar-color: var(--color-primary)"></div>
                 </div>
                 <div class="goal-fraction">
-                    <span class="goal-done">{todayCount()}</span> / {DAILY_GOAL} tasks
+                    <span class="goal-done">{todayCount}</span> / {DAILY_GOAL} tasks
                 </div>
             </div>
             <div class="goal-card">

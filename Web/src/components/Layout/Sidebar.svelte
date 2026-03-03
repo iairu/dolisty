@@ -1,6 +1,8 @@
 <script lang="ts">
   import { createEventDispatcher, onMount } from 'svelte';
   import type { Project, TodoItem, ProjectGroup } from '../../lib/types';
+  import CircularProgress from '../UI/CircularProgress.svelte';
+  import ShortcutHint from '../UI/ShortcutHint.svelte';
   
   const dispatch = createEventDispatcher();
 
@@ -22,11 +24,9 @@
   
   let todayCount = $derived(tasks.filter(t => {
       if (!t.dueDate || t.isChecked) return false;
-      const today = new Date();
-      const d = new Date(t.dueDate);
-      return d.getDate() === today.getDate() && 
-             d.getMonth() === today.getMonth() && 
-             d.getFullYear() === today.getFullYear();
+      const todayEnd = new Date();
+      todayEnd.setHours(23, 59, 59, 999);
+      return new Date(t.dueDate) <= todayEnd;
   }).length);
 
   function selectProject(id: string | null) {
@@ -48,6 +48,17 @@
       if (storedWidth) {
           sidebarWidth = parseInt(storedWidth, 10);
       }
+
+      const handleAddProject = () => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); };
+      const handleAddGroup = () => { isAddingGroup = true; setTimeout(() => document.getElementById('new-group-input')?.focus(), 0); };
+      
+      window.addEventListener('triggerAddProject', handleAddProject);
+      window.addEventListener('triggerAddGroup', handleAddGroup);
+
+      return () => {
+          window.removeEventListener('triggerAddProject', handleAddProject);
+          window.removeEventListener('triggerAddGroup', handleAddGroup);
+      };
   });
 
   function startResize(e: MouseEvent) {
@@ -83,6 +94,28 @@
 
   // Derived flat project list (ordered by group, then sortOrder if it existed)
   let ungroupedProjects = $derived(projects.filter(p => !p.parentId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox'));
+
+  // Project progress helpers
+  function projectProgress(projectId: string): number {
+      const projectTasks = tasks.filter(t => t.projectId === projectId && !t.parentId);
+      if (projectTasks.length === 0) return 0;
+      return (projectTasks.filter(t => t.isChecked).length / projectTasks.length) * 100;
+  }
+
+  function groupProgress(groupId: string): number {
+      const groupProjectIds = projects.filter(p => p.parentId === groupId).map(p => p.id);
+      const groupTasks = tasks.filter(t => t.projectId && groupProjectIds.includes(t.projectId) && !t.parentId);
+      if (groupTasks.length === 0) return 0;
+      return (groupTasks.filter(t => t.isChecked).length / groupTasks.length) * 100;
+  }
+
+  function handleProjectDrop(e: DragEvent, targetGroupId?: string) {
+      e.preventDefault();
+      const projectId = e.dataTransfer?.getData('text/project-id');
+      if (projectId) {
+          dispatch('moveProjectToGroup', { projectId, parentId: targetGroupId });
+      }
+  }
 
   function handleTaskDrop(e: DragEvent, targetProjectId: string) {
       e.preventDefault();
@@ -121,6 +154,7 @@
           >
               <span class="icon" style="color: var(--color-priority-3)">📥</span>
               <span class="label">Inbox</span>
+              <ShortcutHint key="G I" />
               {#if inboxCount > 0}
                   <span class="count">{inboxCount}</span>
               {/if}
@@ -134,6 +168,7 @@
           >
               <span class="icon" style="color: var(--color-priority-2)">☀️</span>
               <span class="label">Today</span>
+              <ShortcutHint key="G T" />
               {#if todayCount > 0}
                   <span class="count">{todayCount}</span>
               {/if}
@@ -148,24 +183,34 @@
           >
               <span class="icon" style="color: var(--color-priority-1)">📅</span>
               <span class="label">Upcoming</span>
+              <ShortcutHint key="G U" />
           </li>
 
       </ul>
       
       <div class="divider"></div>
       
-      <div class="projects-header">
+      <div 
+          class="projects-header"
+          ondragover={(e) => e.preventDefault()}
+          ondrop={(e) => handleProjectDrop(e, undefined)}
+      >
           <span>Projects</span>
           <div class="header-actions">
-              <button class="add-btn" aria-label="Add Group" title="Add Project Group" onclick={() => { isAddingGroup = true; setTimeout(() => document.getElementById('new-group-input')?.focus(), 0); }}>📁+</button>
-              <button class="add-btn" aria-label="Add Project" title="Add Project" onclick={() => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); }}>+</button>
+              <button class="add-btn" aria-label="Add Group" title="Add Project Group" onclick={() => { isAddingGroup = true; setTimeout(() => document.getElementById('new-group-input')?.focus(), 0); }}>📁+ <ShortcutHint key="C G" /></button>
+              <button class="add-btn" aria-label="Add Project" title="Add Project" onclick={() => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); }}>+ <ShortcutHint key="C P" /></button>
           </div>
       </div>
       
       <ul class="projects-list">
           {#each groups as group}
-              <li class="group-header">
-                  <span class="label">{group.name}</span>
+              <li 
+                class="group-header"
+                ondragover={(e) => e.preventDefault()}
+                ondrop={(e) => handleProjectDrop(e, group.id)}
+              >
+                  <span class="label" style="flex:1">{group.name}</span>
+                  <CircularProgress progress={groupProgress(group.id)} size={14} strokeWidth={2} />
               </li>
               {#each projects.filter(p => p.parentId === group.id) as project (project.id)}
                   <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -176,10 +221,13 @@
                     onclick={() => selectProject(project.id)}
                     ondragover={(e) => e.preventDefault()}
                     ondrop={(e) => handleTaskDrop(e, project.id)}
+                    draggable="true"
+                    ondragstart={(e) => e.dataTransfer?.setData('text/project-id', project.id)}
                     role="button" tabindex="0"
                   >
                       <span class="project-dot" style="background-color: {project.color}"></span>
                       <span class="label" style="flex: 1">{project.name}</span>
+                      <CircularProgress progress={projectProgress(project.id)} size={14} strokeWidth={2} />
                   </li>
               {/each}
           {/each}
@@ -193,10 +241,13 @@
                 onclick={() => selectProject(project.id)}
                 ondragover={(e) => e.preventDefault()}
                 ondrop={(e) => handleTaskDrop(e, project.id)}
+                draggable="true"
+                ondragstart={(e) => e.dataTransfer?.setData('text/project-id', project.id)}
                 role="button" tabindex="0"
               >
                   <span class="project-dot" style="background-color: {project.color}"></span>
                   <span class="label" style="flex: 1">{project.name}</span>
+                  <CircularProgress progress={projectProgress(project.id)} size={14} strokeWidth={2} />
               </li>
           {/each}
           {#if isAddingProject}
@@ -256,10 +307,10 @@
       
       <div class="footer-actions">
           <button class="settings-btn" onclick={() => dispatch('karma')}>
-              ✨ Karma & Activity
+              ✨ Karma & Activity <ShortcutHint key="G K" />
           </button>
           <button class="settings-btn" onclick={() => dispatch('settings')}>
-              ⚙️ Settings
+              ⚙️ Settings <ShortcutHint key="," />
           </button>
       </div>
   </nav>
@@ -391,6 +442,24 @@
 
   li:hover {
       background-color: var(--color-bg-hover);
+  }
+
+  .shortcut-hint {
+      font-size: 10px;
+      color: var(--color-text-secondary);
+      background: var(--color-bg-hover);
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid var(--color-border);
+      opacity: 0.6;
+      margin-left: 4px;
+      font-family: var(--font-family-system);
+      font-weight: 500;
+      white-space: nowrap;
+  }
+
+  li:hover .shortcut-hint, .settings-btn:hover .shortcut-hint {
+      opacity: 1;
   }
 
   li.active {

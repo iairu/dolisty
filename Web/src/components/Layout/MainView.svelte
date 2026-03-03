@@ -57,9 +57,7 @@
       flex: 1;
       overflow-y: auto;
       padding: var(--spacing-md) var(--spacing-xl);
-      max-width: 800px;
       width: 100%;
-      margin: 0 auto; /* Center content on large screens */
   }
 
   .icon-btn {

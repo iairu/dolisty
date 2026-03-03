@@ -26,6 +26,9 @@
   import ContextMenu from './components/Task/ContextMenu.svelte';
   import GlobalQuickAdd from './components/Modals/GlobalQuickAdd.svelte';
   import CircularProgress from './components/UI/CircularProgress.svelte';
+  import SkeletonLoader from './components/UI/SkeletonLoader.svelte';
+  import KeyboardCheatsheet from './components/Modals/KeyboardCheatsheet.svelte';
+  import ShortcutHint from './components/UI/ShortcutHint.svelte';
   import { shortcutManager } from './lib/ShortcutManager';
 
   // Svelte 5 Runes State
@@ -41,6 +44,7 @@
   let editingTask = $state<TodoItem | null>(null);
   let isSettingsOpen = $state(false);
   let isQuickAddOpen = $state(false);
+  let isCheatsheetOpen = $state(false);
   let contextMenuData = $state<{ x: number, y: number, task: TodoItem } | null>(null);
   let groupBy = $state<'none' | 'date' | 'priority' | 'project' | 'section'>('date');
   let sortBy = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
@@ -48,6 +52,7 @@
   let showKarmaView = $state(false);
   let showActivityLog = $state(false);
   let showLabelsFilters = $state(false);
+  let showCompletedMap = $state<Record<string, boolean>>({});
 
   function setSpecialView(view: 'karma' | 'activity' | 'labels' | null) {
       showKarmaView = view === 'karma';
@@ -55,12 +60,20 @@
       showLabelsFilters = view === 'labels';
   }
 
+  function toggleShowCompleted() {
+      const key = activeProjectId || 'inbox';
+      showCompletedMap[key] = !showCompletedMap[key];
+      localStorage.setItem('showCompletedMap', JSON.stringify(showCompletedMap));
+  }
+
   // Derived State (Performance Critical)
   let filteredTasks = $derived.by(() => {
+    const isShowingCompleted = activeProjectId ? showCompletedMap[activeProjectId] : showCompletedMap['inbox'];
+
     // 1. Search Query
     if (searchQuery.trim()) {
         const foundTasks = SearchIndex.getInstance().search(searchQuery);
-        return foundTasks.filter(t => !t.isChecked);
+        return foundTasks.filter(t => isShowingCompleted || !t.isChecked);
     }
 
     // 2. Project/View Filtering
@@ -68,7 +81,7 @@
         const today = new Date();
         today.setHours(23, 59, 59, 999);
         return tasks.filter(t => {
-            if (t.isChecked) return false;
+            if (!isShowingCompleted && t.isChecked) return false;
             if (!t.dueDate) return false;
             return new Date(t.dueDate) <= today;
         });
@@ -77,15 +90,15 @@
     if (activeProjectId === 'upcoming') {
         const today = new Date();
         today.setHours(0,0,0,0);
-        return tasks.filter(t => t.dueDate && new Date(t.dueDate) >= today && !t.isChecked);
+        return tasks.filter(t => t.dueDate && new Date(t.dueDate) >= today && (isShowingCompleted || !t.isChecked));
     }
 
     if (activeProjectId === 'inbox' || !activeProjectId) {
          // Inbox = No Project
-         return tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked);
+         return tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && (isShowingCompleted || !t.isChecked));
     }
 
-    return tasks.filter(t => t.projectId === activeProjectId && !t.isChecked);
+    return tasks.filter(t => t.projectId === activeProjectId && (isShowingCompleted || !t.isChecked));
   });
 
   // Apply Sorting to filteredTasks
@@ -123,10 +136,18 @@
   });
 
   // Derived active sections
-  let activeSections = $derived(sections
+  let activeSections = $derived.by(() => {
+    if (searchQuery.trim()) {
+        // Show all sections that belong to any project that has search results
+        // or any section that itself matches? Actually if we search, we want 
+        // to see the sections for the found tasks.
+        const foundTaskSectionIds = filteredTasks.map(t => t.sectionId).filter(id => !!id);
+        return sections.filter(s => foundTaskSectionIds.includes(s.id));
+    }
+    return sections
        .filter(s => s.projectId === (activeProjectId || 'inbox'))
-       .sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-  );
+       .sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  });
 
   // Grouping
   let groupedTasks = $derived.by(() => {
@@ -205,13 +226,22 @@
     shortcutManager.init();
     shortcutManager
         .on('q', () => { isQuickAddOpen = true; })
-        .on('?', () => { isSettingsOpen = true; })
+        .on('?', () => { isCheatsheetOpen = true; })
+        .on('m', () => { isSidebarOpen = !isSidebarOpen; })
+        .on('/', (e) => { e.preventDefault(); document.querySelector<HTMLInputElement>('.search-input')?.focus(); })
+        .on(',', () => { isSettingsOpen = true; })
         .onGSequence('i', () => { activeProjectId = 'inbox'; setSpecialView(null); })
         .onGSequence('t', () => { activeProjectId = 'today'; setSpecialView(null); })
         .onGSequence('u', () => { activeProjectId = 'upcoming'; setSpecialView(null); })
         .onGSequence('k', () => setSpecialView('karma'))
         .onGSequence('a', () => setSpecialView('activity'))
-        .onGSequence('l', () => setSpecialView('labels'));
+        .onGSequence('l', () => setSpecialView('labels'))
+        .onVSequence('l', () => viewMode = 'list')
+        .onVSequence('b', () => viewMode = 'board')
+        .onVSequence('c', () => viewMode = 'calendar')
+        .onCSequence('p', () => { isSidebarOpen = true; window.dispatchEvent(new CustomEvent('triggerAddProject')); })
+        .onCSequence('g', () => { isSidebarOpen = true; window.dispatchEvent(new CustomEvent('triggerAddGroup')); })
+        .on('h', () => toggleShowCompleted());
 
     const handleNavigateProject = (e: any) => setActiveProject({ detail: e.detail } as CustomEvent);
     window.addEventListener('navigateProject', handleNavigateProject);
@@ -236,6 +266,7 @@
       if (e.key === 'Escape') {
           if (isQuickAddOpen) isQuickAddOpen = false;
           if (isSettingsOpen) isSettingsOpen = false;
+          if (isCheatsheetOpen) isCheatsheetOpen = false;
       }
       // q, g+X etc. are handled by ShortcutManager
   }
@@ -253,6 +284,9 @@
       projects = fetchedProjects;
       projectGroups = fetchedGroups;
       sections = fetchedSections;
+      
+      const storedCompleted = localStorage.getItem('showCompletedMap');
+      if (storedCompleted) showCompletedMap = JSON.parse(storedCompleted);
     } catch (e) {
       console.error("Failed to load data", e);
     } finally {
@@ -313,6 +347,21 @@
   }
 
 
+
+  async function handleMoveProjectToGroup(event: CustomEvent<{ projectId: string, parentId?: string }>) {
+      const { projectId, parentId } = event.detail;
+      const projIndex = projects.findIndex(p => p.id === projectId);
+      if (projIndex === -1) return;
+
+      const updatedProject = {
+          ...projects[projIndex],
+          parentId,
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      projects[projIndex] = updatedProject;
+      await activeAdapter.saveProject(updatedProject);
+  }
 
   async function handleCreateProject(event: CustomEvent<{ name: string }>) {
       const { name } = event.detail;
@@ -541,22 +590,33 @@
   async function toggleTask(event: CustomEvent<TodoItem>) {
       const task = event.detail;
       const updated = { ...task, isChecked: !task.isChecked, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() };
-      await updateTask({ detail: updated } as CustomEvent);
+      
+      // Update local state first for immediate UI response
+      const idx = tasks.findIndex(t => t.id === task.id);
+      if (idx !== -1) tasks[idx] = updated;
+
+      await activeAdapter.saveTask(updated);
       
       if (updated.isChecked) {
            SoundService.getInstance().playSound('complete');
            // Log for Karma / Activity tracking
            activeAdapter.logAction({ 
+               id: crypto.randomUUID(),
                taskId: task.id, 
                actionType: 'completed',
-               projectId: task.projectId
-           }).catch(console.warn);
+               projectId: task.projectId,
+               timestamp: new Date(),
+               hlc_timestamp: HLC.getInstance().now()
+           }).then(() => window.dispatchEvent(new Event('taskToggled'))).catch(console.warn);
       } else {
            activeAdapter.logAction({ 
+               id: crypto.randomUUID(),
                taskId: task.id, 
                actionType: 'uncompleted',
-               projectId: task.projectId
-           }).catch(console.warn);
+               projectId: task.projectId,
+               timestamp: new Date(),
+               hlc_timestamp: HLC.getInstance().now()
+           }).then(() => window.dispatchEvent(new Event('taskToggled'))).catch(console.warn);
       }
   }
 
@@ -632,6 +692,7 @@
       on:createProject={handleCreateProject}
       on:createProjectGroup={handleCreateProjectGroup}
       on:moveTaskToProject={handleMoveTaskToProject}
+      on:moveProjectToGroup={handleMoveProjectToGroup}
   />
   
   {#if isSidebarOpen}
@@ -654,22 +715,33 @@
 
       <div slot="actions" class="view-actions titlebar-drag-region">
            <!-- No-drag for interactive elements -->
+           {#if !showKarmaView && !showActivityLog && !showLabelsFilters}
+               <button 
+                 class="icon-btn { (activeProjectId ? showCompletedMap[activeProjectId] : showCompletedMap['inbox']) ? 'active' : '' }" 
+                 onclick={toggleShowCompleted}
+                 title="Toggle Completed Tasks"
+               >
+                 { (activeProjectId ? showCompletedMap[activeProjectId] : showCompletedMap['inbox']) ? '👁️' : '👁️‍🗨️' }
+                 <ShortcutHint key="H" position="bottom" />
+               </button>
+               <div class="divider"></div>
+           {/if}
            <div class="action-group no-drag">
                 <button 
                   class="icon-btn {viewMode === 'list' ? 'active' : ''}"
                   onclick={() => viewMode = 'list'}
                   title="List View"
-                >📄</button>
+                >📄 <ShortcutHint key="V L" /> </button>
                 <button 
                   class="icon-btn {viewMode === 'board' ? 'active' : ''}" 
                   onclick={() => viewMode = 'board'}
                   title="Board View"
-                >📊</button>
+                >📊 <ShortcutHint key="V B" /> </button>
                 <button 
                   class="icon-btn {viewMode === 'calendar' ? 'active' : ''}"
                   onclick={() => viewMode = 'calendar'}
                   title="Calendar View"
-                >📅</button>
+                >📅 <ShortcutHint key="V C" /> </button>
            </div>
            
            <div class="divider"></div>
@@ -697,12 +769,10 @@
       </div>
 
       <div slot="default" class="task-view {viewMode === 'board' ? 'board-mode' : ''}">
-          <button class="hamburger no-drag" onclick={() => isSidebarOpen = !isSidebarOpen} aria-label="Toggle Sidebar">
-              ☰
-          </button>
+          <button class="hamburger no-drag" onclick={() => isSidebarOpen = !isSidebarOpen} aria-label="Toggle Sidebar">☰</button>
           <div class="task-list">
               {#if loading}
-                  <div class="loading">Loading tasks...</div>
+                  <SkeletonLoader rows={7} />
               {:else}
                   {#if viewMode === 'board'}
                       <KanbanView 
@@ -835,6 +905,21 @@
       onclose={() => isQuickAddOpen = false} 
       onsubmit={(detail) => addTask({ detail } as CustomEvent)}
   />
+  {#if isCheatsheetOpen}
+      <KeyboardCheatsheet onclose={() => isCheatsheetOpen = false} />
+  {/if}
+  <!-- Mobile FAB: only shown on narrow screens -->
+  <!-- svelte-ignore a11y_consider_explicit_label -->
+  <button 
+      class="fab no-drag" 
+      onclick={() => isQuickAddOpen = true}
+      title="Add Task (Q)"
+      aria-label="Add Task"
+  >
+      +
+      <ShortcutHint key="Q" position="bottom" />
+  </button>
+
 </div>
 
 <style>
@@ -858,15 +943,28 @@
   @media (min-width: 768px) { .overlay { display: none; } }
   
   .hamburger {
+      display: none;
       position: absolute;
-      top: calc(var(--safe-area-top) + 8px);
-      left: 16px;
+      top: calc(var(--safe-area-top) + 12px);
+      left: 12px;
       z-index: 20;
-      background: none;
-      border: none;
-      font-size: 20px;
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border);
+      font-size: 18px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
-  @media (min-width: 768px) { .hamburger { display: none; } }
+  .hamburger:hover { background: var(--color-bg-hover); }
+  @media (max-width: 768px) { .hamburger { display: flex; } }
+  
+  .task-view {
+      padding-top: 0;
+  }
+  
+  @media (max-width: 768px) {
+      .task-view { padding-top: 48px; }
+  }
   
   .task-list {
       margin-top: var(--spacing-sm);
@@ -937,5 +1035,46 @@
   }
   .no-drag {
       -webkit-app-region: no-drag;
+  }
+  
+  /* Mobile FAB */
+  .fab {
+      display: none;
+      position: fixed;
+      bottom: calc(var(--safe-area-bottom) + 24px);
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background-color: var(--color-primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1000;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      line-height: 1;
+      padding: 0;
+      -webkit-app-region: no-drag;
+  }
+  
+  .fab .shortcut-hint {
+      font-size: 9px;
+      margin-top: -2px;
+      opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+      .fab { display: flex; }
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+      .view-actions .group-select { display: none; }
+      .view-actions .divider:not(:first-child) { display: none; }
+      .action-group { gap: 0; }
   }
 </style>

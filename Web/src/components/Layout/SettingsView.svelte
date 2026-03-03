@@ -5,16 +5,30 @@
     import { DataService } from '../../services/DataService';
 
     let { onclose } = $props<{ onclose: () => void }>();
-    let isCompact = false;
-    let isSoundEnabled = true;
-    let showCompleted = false;
+    let isCompact = $state(false);
+    let isSoundEnabled = $state(true);
+    let showCompleted = $state(false);
+    let colorTheme = $state('light');
 
     onMount(() => {
         isCompact = localStorage.getItem('compactMode') === 'true';
         isSoundEnabled = localStorage.getItem('soundEnabled') !== 'false';
         showCompleted = localStorage.getItem('showCompleted') === 'true';
+        colorTheme = localStorage.getItem('colorTheme') || 'light';
         applyCompact(isCompact);
+        applyTheme(colorTheme);
     });
+
+    function applyTheme(theme: string) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('colorTheme', theme);
+    }
+
+    function handleThemeChange(e: Event) {
+        const val = (e.target as HTMLSelectElement).value;
+        colorTheme = val;
+        applyTheme(val);
+    }
 
     function handleToggleCompact() {
         isCompact = !isCompact;
@@ -91,8 +105,16 @@
             <section>
                 <h3>Appearance</h3>
                 <div class="setting-row">
-                    <span>Theme</span>
-                    <ThemeSwitcher />
+                    <span>Color Theme</span>
+                    <select class="theme-select" value={colorTheme} onchange={handleThemeChange}>
+                        <option value="light">Default Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="nord">Nord</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="solarized">Solarized</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="sepia">Sepia</option>
+                    </select>
                 </div>
                 <div class="setting-row">
                     <span>Compact Mode</span>
@@ -188,6 +210,17 @@
     h2 { margin: 0; font-size: 18px; }
     h3 { margin: 0 0 var(--spacing-sm) 0; font-size: 14px; color: var(--color-text-secondary); text-transform: uppercase; }
     h3.danger { color: var(--color-priority-1); }
+    
+    .theme-select {
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .theme-select:hover { border-color: var(--color-primary); }
     
     .close-btn {
         background: none;

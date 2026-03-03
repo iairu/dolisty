@@ -13,9 +13,15 @@
     let filterAction = $state('');
     let filterDate = $state('');
 
-    onMount(async () => {
+    async function refreshLogs() {
         logs = await activeAdapter.getActionLogs();
+    }
+
+    onMount(async () => {
+        await refreshLogs();
         loading = false;
+        window.addEventListener('taskToggled', refreshLogs);
+        return () => window.removeEventListener('taskToggled', refreshLogs);
     });
 
     const actionLabels: Record<string, string> = {
@@ -83,9 +89,7 @@
 </script>
 
 <div class="activity-log">
-    <div class="log-header">
-        <h1>Activity Log</h1>
-        <div class="filters">
+    <div class="filters">
             <select bind:value={filterAction}>
                 <option value="">All Actions</option>
                 {#each Object.entries(actionLabels) as [key, label]}
@@ -105,8 +109,6 @@
                 </button>
             {/if}
         </div>
-    </div>
-
     {#if loading}
         <div class="empty-state">Loading activity…</div>
     {:else if groupedLogs.length === 0}

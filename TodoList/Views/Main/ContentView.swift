@@ -4,6 +4,8 @@ import WebKit
 struct ContentView: View {
     @StateObject private var bridge = JSBridge()
     
+    @Environment(\.openWindow) private var openWindow
+    
     var body: some View {
         Group {
             if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "WebDist") {
@@ -25,6 +27,11 @@ struct ContentView: View {
                         }
                     }
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OpenQuickAdd"))) { _ in
+            #if os(macOS)
+            openWindow(id: "quick-add")
+            #endif
         }
     }
 }

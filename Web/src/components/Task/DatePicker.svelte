@@ -1,17 +1,14 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
-  import { fade, fly } from 'svelte/transition';
-
-  const dispatch = createEventDispatcher();
-
   let { 
       value = '', 
       isOpen = false,
-      onclose
+      onclose,
+      onselect
   } = $props<{ 
       value?: string, 
       isOpen: boolean,
-      onclose: () => void 
+      onclose: () => void,
+      onselect?: (event: { detail: { date: string } }) => void
   }>();
 
   let currentDate = $state(new Date());
@@ -53,13 +50,13 @@
       const offset = d.getTimezoneOffset();
       const localDate = new Date(d.getTime() - (offset*60*1000));
       const str = localDate.toISOString().split('T')[0];
-      dispatch('select', str);
+      onselect?.({ detail: { date: str } });
       onclose();
   }
 
   function selectShortcut(type: 'today' | 'tomorrow' | 'next_week' | 'clear') {
       if (type === 'clear') {
-          dispatch('select', '');
+          onselect?.({ detail: { date: '' } });
           onclose();
           return;
       }
@@ -72,7 +69,7 @@
       const localDate = new Date(d.getTime() - (offset*60*1000));
       const str = localDate.toISOString().split('T')[0];
       
-      dispatch('select', str);
+      onselect?.({ detail: { date: str } });
       onclose();
   }
 
@@ -113,7 +110,7 @@
 {#if isOpen}
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="popover-overlay" onclick={onclose}></div>
+<div class="popover-overlay" onclick={() => onclose()} aria-label="Close date picker" role="button" tabindex="-1"></div>
 
 <div 
     class="datepicker-popover"

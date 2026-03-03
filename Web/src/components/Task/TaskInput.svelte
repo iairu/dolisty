@@ -63,7 +63,9 @@
           />
       </div>
       {#if value.trim()}
-          <button class="add-btn" onclick={handleSubmit}>Add</button>
+          <button class="add-btn" onclick={handleSubmit}>
+              Add <span class="shortcut-hint" style="color: white; border-color: rgba(255,255,255,0.3); opacity: 0.8; margin-left: 2px;">↵</span>
+          </button>
       {/if}
     </div>
 
@@ -215,4 +217,14 @@
   
   .date { color: var(--color-text-primary); }
   .project { color: var(--color-text-secondary); }
+
+  .shortcut-hint {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-left: 4px;
+      font-family: inherit;
+  }
 </style>

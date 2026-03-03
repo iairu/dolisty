@@ -50,8 +50,10 @@
 <div class="context-menu" bind:this={menuEl}>
     {#if showDatePicker}
         <DatePicker 
+            isOpen={showDatePicker}
             value={task.dueDate} 
-            onselect={(e: any) => action('setCustomDate', e.detail.date)} 
+            onselect={(e) => action('setCustomDate', e.detail.date)} 
+            onclose={() => showDatePicker = false}
         />
         <div class="divider"></div>
         <button class="menu-item" onclick={() => showDatePicker = false}>

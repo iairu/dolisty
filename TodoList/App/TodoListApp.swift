@@ -42,6 +42,29 @@ struct TodoListApp: App {
         }
         
         #if os(macOS)
+        MenuBarExtra("Quick Add", systemImage: "plus.circle.fill") {
+            Button("Quick Add...") {
+                // Post notification to open the dedicated Quick Add window or the in-app modal
+                NotificationCenter.default.post(name: NSNotification.Name("OpenQuickAdd"), object: nil)
+            }
+            .keyboardShortcut("q", modifiers: [.command, .shift])
+            
+            Divider()
+            
+            Button("Quit TodoList") {
+                NSApplication.shared.terminate(nil)
+            }
+        }
+        
+        Window("Quick Add", id: "quick-add") {
+            QuickAddView(context: persistenceController.container.viewContext)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .commands {
+            CommandGroup(replacing: .newItem) { } // Remove default new item if needed
+        }
+        
         Settings {
             SettingsView()
                 .environmentObject(themeManager)

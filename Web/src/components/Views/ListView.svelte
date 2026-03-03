@@ -43,7 +43,7 @@
   }
 
   // Group tasks by relative date, but only consider ROOT tasks (no parentId)
-  let groupedTasks = $derived(() => {
+  let groupedTasks = $derived.by(() => {
       const groups: Record<string, TodoItem[]> = {
           'Overdue': [],
           'Today': [],
@@ -101,7 +101,7 @@
     {:else if groupByDate}
         <!-- Date-bucketed view (opt-in) -->
         <div class="groups-container">
-            {#each groupedTasks() as group}
+            {#each groupedTasks as group}
                 <div class="task-group">
                     {#if group.title}
                         <h3 class="group-header" style="color: {group.color}">
