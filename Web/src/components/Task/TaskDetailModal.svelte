@@ -3,6 +3,7 @@
   import type { TodoItem, Project } from '../../lib/types';
   import { activeAdapter } from '../../services/Adapter';
   import DatePicker from './DatePicker.svelte';
+  import CommentThread from './CommentThread.svelte';
 
   let isDatePickerOpen = $state(false);
 
@@ -129,7 +130,18 @@
                          <button onclick={addSubtask} class="add-btn">Add</button>
                      </div>
                  </div>
-            </div>
+
+                  <!-- Comments Section -->
+                  <div class="section">
+                       <CommentThread
+                           comments={task.comments ?? []}
+                           taskId={task.id}
+                           on:addComment={async (e) => {
+                               const c = await activeAdapter.addComment(e.detail.taskId, e.detail.text);
+                               task = { ...task, comments: [...(task.comments ?? []), c] };
+                           }}
+                       />
+                  </div>            </div>
 
             <!-- Right Column: Metadata Sidebar -->
             <div class="modal-sidebar">

@@ -16,11 +16,15 @@
   import UpcomingView from './components/Views/UpcomingView.svelte';
   import GroupedListView from './components/Views/GroupedListView.svelte';
   import ProjectView from './components/Views/ProjectView.svelte';
+  import KarmaView from './components/Views/KarmaView.svelte';
+  import ActivityLog from './components/Views/ActivityLog.svelte';
+  import LabelsFiltersView from './components/Views/LabelsFiltersView.svelte';
   import TaskDetailModal from './components/Task/TaskDetailModal.svelte';
   import ThemeSwitcher from './components/Layout/ThemeSwitcher.svelte';
   import SettingsView from './components/Layout/SettingsView.svelte';
   import ContextMenu from './components/Task/ContextMenu.svelte';
   import GlobalQuickAdd from './components/Modals/GlobalQuickAdd.svelte';
+  import { shortcutManager } from './lib/ShortcutManager';
 
   // Svelte 5 Runes State
   let tasks = $state<TodoItem[]>([]);
@@ -37,6 +41,16 @@
   let contextMenuData = $state<{ x: number, y: number, task: TodoItem } | null>(null);
   let groupBy = $state<'none' | 'priority' | 'project'>('none');
   let sortBy = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
+  // Phase 11-15: extended view routing
+  let showKarmaView = $state(false);
+  let showActivityLog = $state(false);
+  let showLabelsFilters = $state(false);
+
+  function setSpecialView(view: 'karma' | 'activity' | 'labels' | null) {
+      showKarmaView = view === 'karma';
+      showActivityLog = view === 'activity';
+      showLabelsFilters = view === 'labels';
+  }
 
   // Derived State (Performance Critical)
   let filteredTasks = $derived.by(() => {
@@ -154,9 +168,23 @@
     await loadData();
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleGlobalKeydown);
+
+    // Attach ShortcutManager (lazy, safe for JSDOM)
+    shortcutManager.init();
+    shortcutManager
+        .on('q', () => { isQuickAddOpen = true; })
+        .on('?', () => { isSettingsOpen = true; })
+        .onGSequence('i', () => { activeProjectId = 'inbox'; setSpecialView(null); })
+        .onGSequence('t', () => { activeProjectId = 'today'; setSpecialView(null); })
+        .onGSequence('u', () => { activeProjectId = 'upcoming'; setSpecialView(null); })
+        .onGSequence('k', () => setSpecialView('karma'))
+        .onGSequence('a', () => setSpecialView('activity'))
+        .onGSequence('l', () => setSpecialView('labels'));
+
     return () => {
         window.removeEventListener('resize', handleResize);
         window.removeEventListener('keydown', handleGlobalKeydown);
+        shortcutManager.destroy();
     };
   });
   
@@ -168,16 +196,12 @@
       if ((e.metaKey || e.ctrlKey) && e.key === 'p') {
           e.preventDefault();
       }
-      
-      if (e.key === 'q' && !e.metaKey && !e.ctrlKey) {
-          const activeEl = document.activeElement;
-          const isInput = activeEl?.tagName === 'INPUT' || activeEl?.tagName === 'TEXTAREA' || activeEl?.getAttribute('contenteditable') === 'true';
-          
-          if (!isInput) {
-              e.preventDefault();
-              isQuickAddOpen = true;
-          }
+      // Escape closes modals
+      if (e.key === 'Escape') {
+          if (isQuickAddOpen) isQuickAddOpen = false;
+          if (isSettingsOpen) isSettingsOpen = false;
       }
+      // q, g+X etc. are handled by ShortcutManager
   }
 
   async function loadData() {
@@ -428,6 +452,18 @@
       
       if (updated.isChecked) {
            SoundService.getInstance().playSound('complete');
+           // Log for Karma / Activity tracking
+           activeAdapter.logAction({ 
+               taskId: task.id, 
+               actionType: 'completed',
+               projectId: task.projectId
+           }).catch(console.warn);
+      } else {
+           activeAdapter.logAction({ 
+               taskId: task.id, 
+               actionType: 'uncompleted',
+               projectId: task.projectId
+           }).catch(console.warn);
       }
   }
 
@@ -563,7 +599,12 @@
                           on:moveTask={handleMoveTask}
                           on:reorderTask={handleReorderTask}
                       />
-                  <!-- ... -->
+                  {:else if showKarmaView}
+                       <KarmaView />
+                  {:else if showActivityLog}
+                       <ActivityLog projects={projects} />
+                  {:else if showLabelsFilters}
+                       <LabelsFiltersView projects={projects} />
                   {:else if viewMode === 'list'}
                       <ListView 
                           tasks={sortedTasks} 

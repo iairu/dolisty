@@ -14,7 +14,7 @@ export interface TodoItem {
     parentId?: string; // For nested tasks
     attachments: string[]; // List of file paths or identifiers
     comments?: Comment[];
-    history?: ChangeLog[];
+    history?: ActionLog[];
     updatedAt: Date; // For sync conflict resolution
 
     // RESEARCH 3.2: Field-Level Conflict Resolution
@@ -32,17 +32,21 @@ export interface Comment {
     author: string; // "User" for now
 }
 
-export interface ChangeLog {
-    id: string;
-    field: string;
-    oldValue: any;
-    newValue: any;
+export interface ActionLog {
+    id: string; // UUID
+    taskId: string;
+    actionType: 'created' | 'completed' | 'uncompleted' | 'deleted' | 'updated';
     timestamp: Date;
-    author: string;
-    // RESEARCH 7.1: Audit Log
-    changeType?: 'create' | 'update' | 'delete';
-    entityID?: string;
+    projectId?: string;
+
+    // Optional metadata for "Updated"
+    fieldChanged?: string;
+    oldValue?: any;
+    newValue?: any;
 }
+
+// Legacy alias for backward compat
+export type ChangeLog = ActionLog;
 
 export interface Project {
     id: string;

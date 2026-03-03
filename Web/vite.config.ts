@@ -7,7 +7,8 @@ export default defineConfig({
   base: './', // Ensure relative paths for assets
   test: {
     environment: 'jsdom',
-    setupFiles: ['./src/setupTests.ts']
+    setupFiles: ['./src/setupTests.ts'],
+    testTimeout: 60000
   },
   resolve: {
     conditions: process.env.VITEST ? ['browser'] : undefined

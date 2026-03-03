@@ -1,4 +1,4 @@
-import type { TodoItem, Project, Section, Comment } from '../lib/types';
+import type { TodoItem, Project, Section, Comment, ActionLog } from '../lib/types';
 import { HLC } from '../lib/HLC';
 
 export interface DataAdapter {
@@ -16,9 +16,13 @@ export interface DataAdapter {
     getAttachment(id: string): Promise<string | null>; // Returns Base64 or URL
 
     addComment(taskId: string, comment: string): Promise<Comment>;
+
+    getActionLogs(): Promise<ActionLog[]>;
+    logAction(log: Omit<ActionLog, 'id' | 'timestamp'>): Promise<ActionLog>;
 }
 
 class WebAdapter implements DataAdapter {
+    private readonly LOGS_KEY = 'todolist_action_logs_v1';
     private readonly TASKS_KEY = 'todolist_tasks_v1';
     private readonly PROJECTS_KEY = 'todolist_projects_v1';
     private readonly SECTIONS_KEY = 'todolist_sections_v1';
@@ -151,6 +155,25 @@ class WebAdapter implements DataAdapter {
         await this.saveTask(task);
         return newComment;
     }
+
+    async getActionLogs(): Promise<ActionLog[]> {
+        const json = localStorage.getItem(this.LOGS_KEY);
+        return json ? JSON.parse(json) : [];
+    }
+
+    async logAction(log: Omit<ActionLog, 'id' | 'timestamp'>): Promise<ActionLog> {
+        const entry: ActionLog = {
+            ...log,
+            id: crypto.randomUUID(),
+            timestamp: new Date()
+        };
+        const logs = await this.getActionLogs();
+        logs.push(entry);
+        // Keep only last 500 events to avoid storage bloat
+        const trimmed = logs.slice(-500);
+        localStorage.setItem(this.LOGS_KEY, JSON.stringify(trimmed));
+        return entry;
+    }
 }
 
 class NativeIOSAdapter implements DataAdapter {
@@ -252,6 +275,14 @@ class NativeIOSAdapter implements DataAdapter {
 
     async addComment(taskId: string, text: string): Promise<Comment> {
         return this.postMessage('addComment', { taskId, text });
+    }
+
+    async getActionLogs(): Promise<ActionLog[]> {
+        return this.postMessage('getActionLogs', {});
+    }
+
+    async logAction(log: Omit<ActionLog, 'id' | 'timestamp'>): Promise<ActionLog> {
+        return this.postMessage('logAction', log);
     }
 }
 
