@@ -122,3 +122,8 @@ remove calendar button from sidebar as it is redundant and does not work properl
 
 added sections should not be global over all projects, but only for the specific project, also support adding sections to index and do not show index as a project in sidebar (but keep showing it as a project in projects dropdown)
 
+---
+
+group by no longer works (default is now group by date but that is not shown) also add group by section and allow drag and drop of subtasks between tasks including turning task into subtask and subtask into task on drag and drop
+
+---

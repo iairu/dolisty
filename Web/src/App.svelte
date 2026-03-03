@@ -40,7 +40,7 @@
   let isSettingsOpen = $state(false);
   let isQuickAddOpen = $state(false);
   let contextMenuData = $state<{ x: number, y: number, task: TodoItem } | null>(null);
-  let groupBy = $state<'none' | 'priority' | 'project' | 'section'>('none');
+  let groupBy = $state<'none' | 'date' | 'priority' | 'project' | 'section'>('date');
   let sortBy = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
   // Phase 11-15: extended view routing
   let showKarmaView = $state(false);
@@ -121,9 +121,15 @@
       return base.sort((a,b) => (a.kanbanOrder - b.kanbanOrder) || (new Date(a.createdDate).getTime() - new Date(b.createdDate).getTime()));
   });
 
+  // Derived active sections
+  let activeSections = $derived(sections
+       .filter(s => s.projectId === (activeProjectId || 'inbox'))
+       .sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+  );
+
   // Grouping
   let groupedTasks = $derived.by(() => {
-      if (groupBy === 'none') return [];
+      if (groupBy === 'none' || groupBy === 'date') return [];
       
       const groups: { name: string, tasks: TodoItem[] }[] = [];
       const map = new Map<string, TodoItem[]>();
@@ -148,13 +154,8 @@
            map.forEach((ts, name) => groups.push({ name, tasks: ts }));
            groups.sort((a,b) => a.name.localeCompare(b.name));
       } else if (groupBy === 'section') {
-           // Get sections scoped to the current project
-           const projectSections = sections
-               .filter(s => s.projectId === (activeProjectId || 'inbox'))
-               .sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
-           
            // First: tasks with a section
-           projectSections.forEach(sec => {
+           activeSections.forEach(sec => {
                const secTasks = sortedTasks.filter(t => t.sectionId === sec.id);
                if (secTasks.length > 0) {
                    groups.push({ name: sec.name, tasks: secTasks });
@@ -201,9 +202,13 @@
         .onGSequence('a', () => setSpecialView('activity'))
         .onGSequence('l', () => setSpecialView('labels'));
 
+    const handleNavigateProject = (e: any) => setActiveProject({ detail: e.detail } as CustomEvent);
+    window.addEventListener('navigateProject', handleNavigateProject);
+
     return () => {
         window.removeEventListener('resize', handleResize);
         window.removeEventListener('keydown', handleGlobalKeydown);
+        window.removeEventListener('navigateProject', handleNavigateProject);
         shortcutManager.destroy();
     };
   });
@@ -585,6 +590,7 @@
 
            <select bind:value={groupBy} class="group-select no-drag" title="Group By">
               <option value="none">Group: None</option>
+              <option value="date">Group: Date</option>
               <option value="priority">Group: Priority</option>
               <option value="project">Group: Project</option>
               <option value="section">Group: Section</option>
@@ -615,7 +621,7 @@
                   {#if viewMode === 'board'}
                       <KanbanView 
                           tasks={sortedTasks} 
-                          {sections} 
+                          sections={activeSections} 
                           on:toggle={toggleTask} 
                           on:update={updateTask}
                           on:edit={handleEditTask}
@@ -631,6 +637,17 @@
                        <ActivityLog projects={projects} />
                   {:else if showLabelsFilters}
                        <LabelsFiltersView projects={projects} />
+                  {:else if viewMode === 'list' && groupBy === 'date'}
+                      <ListView 
+                          tasks={sortedTasks} 
+                          {projects}
+                          groupByDate={true}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
+                          on:nestedReorder={handleNestedReorder}
+                      />
                   {:else if viewMode === 'list'}
                       <ListView 
                           tasks={sortedTasks} 
@@ -660,7 +677,7 @@
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                        />
-                  {:else if groupBy !== 'none'}
+                  {:else if groupBy !== 'none' && groupBy !== 'date'}
                        <GroupedListView 
                           groups={groupedTasks} 
                           projects={projects}
@@ -672,7 +689,7 @@
                        <ProjectView 
                           tasks={sortedTasks} 
                           projects={projects}
-                          {sections}
+                          sections={activeSections}
                           activeProject={projects.find(p => p.id === activeProjectId)!}
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask} 

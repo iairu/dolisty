@@ -54,7 +54,12 @@
               <span class="recurring" title={task.recurrenceRule || 'Recurring'}>🔁</span>
           {/if}
           {#if projectName}
-               <span class="project-tag">#{projectName}</span>
+               <button 
+                  class="project-tag" 
+                  onclick={(e) => { 
+                      e.stopPropagation(); 
+                      window.dispatchEvent(new CustomEvent('navigateProject', { detail: task.projectId })); 
+                  }}>#{projectName}</button>
           {/if}
       </div>
       
@@ -229,5 +234,10 @@
       background: var(--color-bg-sidebar);
       padding: 2px 6px;
       border-radius: 4px;
+      border: none;
+      cursor: pointer;
+  }
+  .project-tag:hover {
+      background: var(--color-border);
   }
 </style>

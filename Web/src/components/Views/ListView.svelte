@@ -2,6 +2,7 @@
   import { createEventDispatcher } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
   import TaskNode from './TaskNode.svelte';
+  import { dndzone, type DndEvent } from 'svelte-dnd-action';
 
   const dispatch = createEventDispatcher();
   
@@ -26,6 +27,20 @@
       }
       return map;
   });
+
+  let rootTasks = $state<TodoItem[]>([]);
+  $effect(() => {
+      rootTasks = tasks.filter(t => !t.parentId).sort((a,b) => a.kanbanOrder - b.kanbanOrder);
+  });
+
+  function handleConsiderRoot(e: CustomEvent<DndEvent<TodoItem>>) {
+      rootTasks = e.detail.items;
+  }
+
+  function handleFinalizeRoot(e: CustomEvent<DndEvent<TodoItem>>) {
+      rootTasks = e.detail.items;
+      dispatch('nestedReorder', { parentId: undefined, items: rootTasks });
+  }
 
   // Group tasks by relative date, but only consider ROOT tasks (no parentId)
   let groupedTasks = $derived(() => {
@@ -113,19 +128,24 @@
         </div>
     {:else}
         <!-- Flat view (default) -->
-        <div class="group-tasks flat">
-            {#each tasks.filter(t => !t.parentId) as task (task.id)}
-                <TaskNode 
-                    {task} 
-                    {childrenMap} 
-                    {projects}
-                    level={0}
-                    on:toggle={(e) => dispatch('toggle', e.detail)}
-                    on:edit={(e) => dispatch('edit', e.detail)}
-                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
-                    on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
-                    on:reparent={(e) => dispatch('reparent', e.detail)}
-                />
+        <div class="group-tasks flat" 
+             use:dndzone={{ items: rootTasks, dropTargetStyle: {} }} 
+             on:consider={handleConsiderRoot} 
+             on:finalize={handleFinalizeRoot}>
+            {#each rootTasks as task (task.id)}
+                <div class="draggable-root-item">
+                    <TaskNode 
+                        {task} 
+                        {childrenMap} 
+                        {projects}
+                        level={0}
+                        on:toggle={(e) => dispatch('toggle', e.detail)}
+                        on:edit={(e) => dispatch('edit', e.detail)}
+                        on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                        on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
+                        on:reparent={(e) => dispatch('reparent', e.detail)}
+                    />
+                </div>
             {/each}
         </div>
     {/if}

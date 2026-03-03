@@ -40,6 +40,8 @@
   function handleKeydown(e: KeyboardEvent) {
       if (e.key === 'Enter') {
           handleSubmit();
+      } else if (e.key === 'Escape') {
+          (e.target as HTMLElement).blur();
       }
   }
 </script>

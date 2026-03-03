@@ -61,7 +61,7 @@
         />
      </div>
      
-     {#if isExpanded && hasChildren}
+     {#if isExpanded}
         <section 
             use:dndzone={{ items: children, dropTargetStyle: {} }} 
             on:consider={handleConsider} 
@@ -124,5 +124,10 @@
     } */
     :global(.task-node:last-child > .nested) {
         border-left: none; /* Optional: Don't show line if last child? Preference. */
+    }
+    .nested-zone {
+        min-height: 10px;
+        padding-bottom: 4px;
+        margin-left: 24px;
     }
 </style>
