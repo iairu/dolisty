@@ -45,7 +45,7 @@
 <div class="task-node" style="padding-left: {level * 20}px">
      <div class="node-content">
         {#if hasChildren}
-            <button class="expand-btn" on:click={toggleExpanded}>
+            <button class="expand-btn" onclick={toggleExpanded}>
                 {isExpanded ? '▼' : '▶'}
             </button>
         {:else}
@@ -64,8 +64,8 @@
      {#if isExpanded}
         <section 
             use:dndzone={{ items: children, dropTargetStyle: {} }} 
-            on:consider={handleConsider} 
-            on:finalize={handleFinalize}
+            onconsider={handleConsider} 
+            onfinalize={handleFinalize}
             class="nested-zone"
         >
             {#each children as child (child.id)}

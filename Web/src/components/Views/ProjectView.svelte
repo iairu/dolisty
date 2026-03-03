@@ -2,6 +2,8 @@
   import { createEventDispatcher } from 'svelte';
   import type { TodoItem, Project, Section } from '../../lib/types';
   import TaskNode from './TaskNode.svelte';
+  import CircularProgress from '../UI/CircularProgress.svelte';
+  import { dndzone, type DndEvent } from 'svelte-dnd-action';
 
   const dispatch = createEventDispatcher();
   
@@ -53,23 +55,38 @@
       return groups;
   });
 
-  function handleDragStart(e: DragEvent, task: TodoItem) {
-      if (!e.dataTransfer) return;
-      e.dataTransfer.setData('text/plain', task.id);
-      e.dataTransfer.effectAllowed = 'move';
+  // Since DnD action requires mutable arrays, we create local state for dragged items
+  // Unfortunately runes vs derived doesn't play super well with dndzone mutating arrays directly if they are derived.
+  // We'll dispatch a nestedReorder immediately instead of maintaining local mutable copies if possible, or maintain a local map.
+  let localGroups = $state<Record<string, TodoItem[]>>({});
+  
+  $effect(() => {
+      // Sync localGroups from sectionGroups whenever tasks change fundamentally,
+      // but we have to be careful not to overwrite during a drag.
+      // Svelte 5 pattern: if not dragging, sync.
+      // Simplification: just derive it but let dndzone temporarily mutate.
+      for (const group of sectionGroups) {
+          if (!localGroups[group.id] || localGroups[group.id].length !== group.tasks.length) {
+              localGroups[group.id] = [...group.tasks];
+          }
+      }
+  });
+
+  function handleDndConsider(e: CustomEvent<DndEvent<TodoItem>>, groupId: string) {
+      localGroups[groupId] = e.detail.items;
   }
 
-  function handleTaskDrop(e: DragEvent, targetTask: TodoItem) {
-      e.preventDefault();
-      e.stopPropagation();
-      const taskId = e.dataTransfer?.getData('text/plain');
-      if (!taskId || taskId === targetTask.id) return;
+  function handleDndFinalize(e: CustomEvent<DndEvent<TodoItem>>, groupId: string) {
+      localGroups[groupId] = e.detail.items;
+      // We are reordering inside a section (which is effectively a parent/container)
+      // The parentId for root tasks is undefined, but they belong to a section.
       
-      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-      const midY = rect.top + rect.height / 2;
-      const position = e.clientY < midY ? 'before' : 'after';
+      // We can use the nestedReorder event since it just needs parentId and items.
+      // Wait, nestedReorder sets `parentId`. If these are root tasks, parentId should be undefined.
+      // Easiest is to dispatch a custom event or map it.
       
-      dispatch('reorderTask', { taskId, targetId: targetTask.id, position });
+      // Let's create an event `reorderTasksVector` that takes items and a sectionId
+      dispatch('reorderTasksVector', { sectionId: groupId === 'undefined' ? undefined : groupId, items: e.detail.items });
   }
 
   function handleSectionDrop(e: DragEvent, sectionId: string) {
@@ -102,31 +119,39 @@
                 >
                     <div class="section-header">
                         <h3 class="section-title">{group.name}</h3>
-                        <span class="count">{group.tasks.length}</span>
+                        <span class="count">{group.tasks.length} {group.tasks.length === 1 ? 'task' : 'tasks'}</span>
+                        <div class="header-progress">
+                            <CircularProgress 
+                                progress={tasks.filter(t => t.sectionId === group.id).length > 0 
+                                    ? (tasks.filter(t => t.sectionId === group.id && t.isChecked).length / tasks.filter(t => t.sectionId === group.id).length) * 100 
+                                    : 0} 
+                                size={18} 
+                                strokeWidth={2}
+                            />
+                        </div>
                     </div>
 
-                    <div class="section-tasks">
-                        {#each group.tasks as task (task.id)}
-                            <div 
-                                class="draggable-wrapper"
-                                draggable="true"
-                                ondragstart={(e) => handleDragStart(e, task)}
-                                ondrop={(e) => handleTaskDrop(e, task)}
-                                ondragover={(e) => e.preventDefault()}
-                            >
+                    <section 
+                        class="section-tasks"
+                        use:dndzone={{ items: localGroups[group.id] || group.tasks, dropTargetStyle: {} }} 
+                        onconsider={(e) => handleDndConsider(e, group.id)} 
+                        onfinalize={(e) => handleDndFinalize(e, group.id)}
+                    >
+                        {#each (localGroups[group.id] || group.tasks) as task (task.id)}
+                            <div class="draggable-wrapper">
                                 <TaskNode 
                                     {task} 
                                     {childrenMap} 
                                     {projects}
                                     level={0}
-                                    on:toggle={(e) => dispatch('toggle', e.detail)}
-                                    on:edit={(e) => dispatch('edit', e.detail)}
-                                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
-                                    on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
+                                    ontoggle={(e: any) => dispatch('toggle', e.detail)}
+                                    onedit={(e: any) => dispatch('edit', e.detail)}
+                                    oncontextmenu={(e: any) => dispatch('contextmenu', e.detail)}
+                                    onnestedReorder={(e: any) => dispatch('nestedReorder', e.detail)}
                                 />
                             </div>
                         {/each}
-                    </div>
+                    </section>
 
                     <div class="section-footer">
                         {#if addingToSectionId === group.id}
@@ -215,6 +240,12 @@
         background: var(--color-bg-sidebar);
         padding: 2px 8px;
         border-radius: 12px;
+    }
+
+    .header-progress {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
     }
 
     .section-tasks {

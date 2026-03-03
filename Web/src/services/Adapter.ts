@@ -1,4 +1,4 @@
-import type { TodoItem, Project, Section, Comment, ActionLog } from '../lib/types';
+import type { TodoItem, Project, Section, Comment, ActionLog, ProjectGroup } from '../lib/types';
 import { HLC } from '../lib/HLC';
 
 export interface DataAdapter {
@@ -8,6 +8,9 @@ export interface DataAdapter {
 
     getProjects(): Promise<Project[]>;
     saveProject(project: Project): Promise<void>;
+
+    getProjectGroups(): Promise<ProjectGroup[]>;
+    saveProjectGroup(group: ProjectGroup): Promise<void>;
 
     getSections(): Promise<Section[]>;
     saveSection(section: Section): Promise<void>;
@@ -25,6 +28,7 @@ class WebAdapter implements DataAdapter {
     private readonly LOGS_KEY = 'todolist_action_logs_v1';
     private readonly TASKS_KEY = 'todolist_tasks_v1';
     private readonly PROJECTS_KEY = 'todolist_projects_v1';
+    private readonly PROJECT_GROUPS_KEY = 'todolist_project_groups_v1';
     private readonly SECTIONS_KEY = 'todolist_sections_v1';
     private debugDelay = 0; // Simulate network latency
 
@@ -91,6 +95,28 @@ class WebAdapter implements DataAdapter {
             projects.push(project);
         }
         localStorage.setItem(this.PROJECTS_KEY, JSON.stringify(projects));
+    }
+
+    async getProjectGroups(): Promise<ProjectGroup[]> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const json = localStorage.getItem(this.PROJECT_GROUPS_KEY);
+        return json ? JSON.parse(json) : [];
+    }
+
+    async saveProjectGroup(group: ProjectGroup): Promise<void> {
+        group.updatedAt = new Date();
+        group.hlc_timestamp = HLC.getInstance().now();
+
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const groups = await this.getProjectGroups();
+        const index = groups.findIndex(g => g.id === group.id);
+
+        if (index >= 0) {
+            groups[index] = group;
+        } else {
+            groups.push(group);
+        }
+        localStorage.setItem(this.PROJECT_GROUPS_KEY, JSON.stringify(groups));
     }
 
     async getSections(): Promise<Section[]> {
@@ -234,6 +260,16 @@ class NativeIOSAdapter implements DataAdapter {
         project.updatedAt = new Date();
         project.hlc_timestamp = HLC.getInstance().now();
         return this.postMessage('saveProject', project);
+    }
+
+    async getProjectGroups(): Promise<ProjectGroup[]> {
+        return this.postMessage('getProjectGroups', {});
+    }
+
+    async saveProjectGroup(group: ProjectGroup): Promise<void> {
+        group.updatedAt = new Date();
+        group.hlc_timestamp = HLC.getInstance().now();
+        return this.postMessage('saveProjectGroup', group);
     }
 
     async getSections(): Promise<Section[]> {

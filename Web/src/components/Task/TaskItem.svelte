@@ -61,6 +61,13 @@
                       window.dispatchEvent(new CustomEvent('navigateProject', { detail: task.projectId })); 
                   }}>#{projectName}</button>
           {/if}
+          {#if task.tags && task.tags.length > 0}
+              <div class="tags-container">
+                  {#each task.tags as tag}
+                      <span class="tag">@{tag}</span>
+                  {/each}
+              </div>
+          {/if}
       </div>
       
       <div class="meta-row">
@@ -194,6 +201,23 @@
   .title.checked {
       text-decoration: line-through;
       color: var(--color-text-secondary);
+  }
+
+  .tags-container {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+  }
+
+  .tag {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0 4px;
+      font-size: 10px;
+      color: var(--color-priority-2);
+      font-family: var(--font-family-mono);
+      background: color-mix(in srgb, var(--color-priority-2) 10%, transparent);
   }
 
   .meta-row {

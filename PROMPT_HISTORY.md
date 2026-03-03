@@ -127,3 +127,14 @@ added sections should not be global over all projects, but only for the specific
 group by no longer works (default is now group by date but that is not shown) also add group by section and allow drag and drop of subtasks between tasks including turning task into subtask and subtask into task on drag and drop
 
 ---
+
+add support for esc on expanded task modal to close it, also add support for esc on task input to close it, when clicking on project name in task title jump to the project, adding new section should only add it and show it for the given project (sections should not be global)
+
+---
+
+implement project groups, add circular progress to each section and task group and project group, add option to choose date and time using a calendar in right click menu just like todoist, add ability to move tasks within task list not just between sections
+
+---
+
+drag and dropping a task onto project in sidebar will move it to that project, add support for tags, add support for karma and achievements, add activity log to sidebar, add more options into settings
+

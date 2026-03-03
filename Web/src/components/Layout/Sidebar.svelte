@@ -1,17 +1,19 @@
 <script lang="ts">
   import { createEventDispatcher, onMount } from 'svelte';
-  import type { Project, TodoItem } from '../../lib/types';
+  import type { Project, TodoItem, ProjectGroup } from '../../lib/types';
   
   const dispatch = createEventDispatcher();
 
   let { 
       projects = [], 
+      projectGroups = [],
       tasks = [], 
       activeProjectId = null, 
       isOpen = true 
   } = $props<{
       projects: Project[],
       tasks: TodoItem[],
+      projectGroups?: ProjectGroup[],
       activeProjectId: string | null,
       isOpen: boolean
   }>();
@@ -33,6 +35,9 @@
 
   let isAddingProject = $state(false);
   let newProjectName = $state('');
+
+  let isAddingGroup = $state(false);
+  let newGroupName = $state('');
 
   // Resizable Sidebar Logic
   let sidebarWidth = $state(280);
@@ -69,6 +74,24 @@
       document.addEventListener('mousemove', onMouseMove);
       document.addEventListener('mouseup', onMouseUp);
   }
+
+  // Derived groups
+  let groups = $derived.by(() => {
+      const gList = projectGroups ? [...projectGroups] : [];
+      return gList.sort((a,b) => a.sortOrder - b.sortOrder);
+  });
+
+  // Derived flat project list (ordered by group, then sortOrder if it existed)
+  let ungroupedProjects = $derived(projects.filter(p => !p.parentId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox'));
+
+  function handleTaskDrop(e: DragEvent, targetProjectId: string) {
+      e.preventDefault();
+      const taskId = e.dataTransfer?.getData('text/plain');
+      if (taskId) {
+          dispatch('moveTaskToProject', { taskId, projectId: targetProjectId });
+      }
+  }
+
 </script>
 
 <aside class:open={isOpen} style="width: {sidebarWidth}px">
@@ -133,16 +156,43 @@
       
       <div class="projects-header">
           <span>Projects</span>
-          <button class="add-btn" aria-label="Add Project" onclick={() => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); }}>+</button>
+          <div class="header-actions">
+              <button class="add-btn" aria-label="Add Group" title="Add Project Group" onclick={() => { isAddingGroup = true; setTimeout(() => document.getElementById('new-group-input')?.focus(), 0); }}>📁+</button>
+              <button class="add-btn" aria-label="Add Project" title="Add Project" onclick={() => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); }}>+</button>
+          </div>
       </div>
       
       <ul class="projects-list">
-          {#each projects.filter(p => p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox') as project (project.id)}
+          {#each groups as group}
+              <li class="group-header">
+                  <span class="label">{group.name}</span>
+              </li>
+              {#each projects.filter(p => p.parentId === group.id) as project (project.id)}
+                  <!-- svelte-ignore a11y_click_events_have_key_events -->
+                  <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+                  <!-- svelte-ignore a11y_no_static_element_interactions -->
+                  <li 
+                    class="nested {activeProjectId === project.id ? 'active' : ''}" 
+                    onclick={() => selectProject(project.id)}
+                    ondragover={(e) => e.preventDefault()}
+                    ondrop={(e) => handleTaskDrop(e, project.id)}
+                    role="button" tabindex="0"
+                  >
+                      <span class="project-dot" style="background-color: {project.color}"></span>
+                      <span class="label" style="flex: 1">{project.name}</span>
+                  </li>
+              {/each}
+          {/each}
+
+          {#each ungroupedProjects as project (project.id)}
               <!-- svelte-ignore a11y_click_events_have_key_events -->
               <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
+              <!-- svelte-ignore a11y_no_static_element_interactions -->
               <li 
                 class:active={activeProjectId === project.id} 
                 onclick={() => selectProject(project.id)}
+                ondragover={(e) => e.preventDefault()}
+                ondrop={(e) => handleTaskDrop(e, project.id)}
                 role="button" tabindex="0"
               >
                   <span class="project-dot" style="background-color: {project.color}"></span>
@@ -179,6 +229,9 @@
       </ul>
       
       <div class="footer-actions">
+          <button class="settings-btn" onclick={() => dispatch('karma')}>
+              ✨ Karma & Activity
+          </button>
           <button class="settings-btn" onclick={() => dispatch('settings')}>
               ⚙️ Settings
           </button>
@@ -320,6 +373,23 @@
       font-weight: 500;
   }
 
+  li.group-header {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      padding-top: 12px;
+      padding-bottom: 4px;
+      cursor: default;
+  }
+  
+  li.group-header:hover { background-color: transparent; }
+
+  li.nested {
+      padding-left: 20px;
+  }
+
   .icon {
       width: 20px;
       text-align: center;
@@ -337,11 +407,17 @@
       padding: 16px 8px 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       color: var(--color-text-secondary);
       font-size: var(--font-size-xs);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       font-weight: 600;
+  }
+
+  .header-actions {
+      display: flex;
+      gap: 12px;
   }
 
   .add-btn {

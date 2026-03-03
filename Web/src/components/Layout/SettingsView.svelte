@@ -7,15 +7,31 @@
 
     const dispatch = createEventDispatcher();
     let isCompact = false;
+    let isSoundEnabled = true;
+    let showCompleted = false;
 
     onMount(() => {
         isCompact = localStorage.getItem('compactMode') === 'true';
+        isSoundEnabled = localStorage.getItem('soundEnabled') !== 'false';
+        showCompleted = localStorage.getItem('showCompleted') === 'true';
         applyCompact(isCompact);
     });
 
-    function toggleCompact() {
+    function handleToggleCompact() {
+        isCompact = !isCompact;
         localStorage.setItem('compactMode', String(isCompact));
         applyCompact(isCompact);
+    }
+    
+    function handleToggleSound() {
+        isSoundEnabled = !isSoundEnabled;
+        localStorage.setItem('soundEnabled', String(isSoundEnabled));
+    }
+    
+    function handleToggleCompleted() {
+        showCompleted = !showCompleted;
+        localStorage.setItem('showCompleted', String(showCompleted));
+        window.dispatchEvent(new CustomEvent('settingChanged')); // App.svelte would listen to this if needed
     }
 
     function applyCompact(compact: boolean) {
@@ -78,6 +94,30 @@
                 <div class="setting-row">
                     <span>Theme</span>
                     <ThemeSwitcher />
+                </div>
+                <div class="setting-row">
+                    <span>Compact Mode</span>
+                    <button class="toggle-btn" class:active={isCompact} onclick={handleToggleCompact} aria-label="Toggle compact mode">
+                        <div class="knob"></div>
+                    </button>
+                </div>
+            </section>
+            
+            <div class="divider"></div>
+
+            <section>
+                <h3>Preferences</h3>
+                <div class="setting-row">
+                    <span>Task Completion Sound</span>
+                    <button class="toggle-btn" class:active={isSoundEnabled} onclick={handleToggleSound} aria-label="Toggle task completion sound">
+                        <div class="knob"></div>
+                    </button>
+                </div>
+                <div class="setting-row">
+                    <span>Show Completed Tasks</span>
+                    <button class="toggle-btn" class:active={showCompleted} onclick={handleToggleCompleted} aria-label="Toggle show completed tasks">
+                        <div class="knob"></div>
+                    </button>
                 </div>
             </section>
             

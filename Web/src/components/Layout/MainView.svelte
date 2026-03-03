@@ -4,7 +4,10 @@
 
 <main>
   <header>
-      <h1>{title}</h1>
+      <div class="title-area">
+          <h1>{title}</h1>
+          <slot name="title-append"></slot>
+      </div>
       <div class="actions">
           <slot name="actions">
               <button class="icon-btn">⚙️</button>
@@ -36,6 +39,12 @@
       padding: 0 var(--spacing-xl);
       border-bottom: 1px solid transparent; 
       /* Sticky header behavior if scrolled? */
+  }
+
+  .title-area {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
   }
 
   h1 {

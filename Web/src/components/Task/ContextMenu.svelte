@@ -1,6 +1,7 @@
 <script lang="ts">
   import { createEventDispatcher, onMount } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
+  import DatePicker from './DatePicker.svelte';
   
   const dispatch = createEventDispatcher();
   
@@ -12,6 +13,7 @@
   }>();
   
   let menuEl: HTMLDivElement;
+  let showDatePicker = $state(false);
   
   function handleClickOutside(e: MouseEvent) {
       if (menuEl && !menuEl.contains(e.target as Node)) {
@@ -37,12 +39,26 @@
   });
   
   function action(act: string, val: any = null) {
+      if (act === 'toggleDatePicker') {
+          showDatePicker = !showDatePicker;
+          return;
+      }
       dispatch('action', { action: act, value: val, task });
   }
 </script>
 
 <div class="context-menu" bind:this={menuEl}>
-    <div class="menu-item header">
+    {#if showDatePicker}
+        <DatePicker 
+            value={task.dueDate} 
+            on:select={(e) => action('setCustomDate', e.detail.date)} 
+        />
+        <div class="divider"></div>
+        <button class="menu-item" onclick={() => showDatePicker = false}>
+            <span class="icon">⬅️</span> Back
+        </button>
+    {:else}
+        <div class="menu-item header">
         {task.title.substring(0, 30)}{task.title.length > 30 ? '...' : ''}
     </div>
     <div class="divider"></div>
@@ -75,6 +91,9 @@
     <button class="menu-item" onclick={() => action('setDueDate', 'next_week')}>
         <span class="icon" style="color: var(--color-priority-3)">🗓️</span> Next Week
     </button>
+    <button class="menu-item" onclick={() => action('toggleDatePicker')}>
+        <span class="icon" style="color: var(--color-primary)">📌</span> Pick Date
+    </button>
     <button class="menu-item" onclick={() => action('setDueDate', null)}>
         <span class="icon" style="color: var(--color-text-secondary)">🚫</span> No Date
     </button>
@@ -84,6 +103,7 @@
     <button class="menu-item delete" onclick={() => action('delete')}>
         <span class="icon">🗑️</span> Delete Task
     </button>
+    {/if}
 </div>
 
 <style>

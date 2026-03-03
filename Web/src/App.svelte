@@ -4,7 +4,7 @@
   import { SearchIndex } from './services/SearchIndex';
   import { SoundService } from './services/SoundService';
   import { HLC } from './lib/HLC';
-  import type { TodoItem, Project, Section } from './lib/types';
+  import type { TodoItem, Project, Section, ProjectGroup } from './lib/types';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
   
   // Components
@@ -25,11 +25,13 @@
   import SettingsView from './components/Layout/SettingsView.svelte';
   import ContextMenu from './components/Task/ContextMenu.svelte';
   import GlobalQuickAdd from './components/Modals/GlobalQuickAdd.svelte';
+  import CircularProgress from './components/UI/CircularProgress.svelte';
   import { shortcutManager } from './lib/ShortcutManager';
 
   // Svelte 5 Runes State
   let tasks = $state<TodoItem[]>([]);
   let projects = $state<Project[]>([]);
+  let projectGroups = $state<ProjectGroup[]>([]);
   let sections = $state<Section[]>([]);
   let activeProjectId = $state<string | null>('inbox');
   let viewMode = $state<'list' | 'board' | 'calendar'>('list');
@@ -179,6 +181,16 @@
        return projects.find(p => p.id === activeProjectId)?.name ?? "Unknown";
   });
 
+  let projectProgress = $derived.by(() => {
+      // Only show progress for actual projects
+      if (!activeProjectId || ['inbox','today','upcoming','calendar'].includes(activeProjectId)) return null;
+      if (searchQuery || showKarmaView || showActivityLog || showLabelsFilters) return null;
+      
+      const pTasks = tasks.filter(t => t.projectId === activeProjectId);
+      if (pTasks.length === 0) return 0;
+      return (pTasks.filter(t => t.isChecked).length / pTasks.length) * 100;
+  });
+
   // Side Effects
   $effect(() => {
       // Keep Search Index in sync
@@ -232,13 +244,15 @@
   async function loadData() {
     loading = true;
     try {
-      const [fetchedTasks, fetchedProjects, fetchedSections] = await Promise.all([
+      const [fetchedTasks, fetchedProjects, fetchedGroups, fetchedSections] = await Promise.all([
           activeAdapter.getTasks(),
           activeAdapter.getProjects(),
+          activeAdapter.getProjectGroups(),
           activeAdapter.getSections()
       ]);
       tasks = fetchedTasks;
       projects = fetchedProjects;
+      projectGroups = fetchedGroups;
       sections = fetchedSections;
     } catch (e) {
       console.error("Failed to load data", e);
@@ -269,8 +283,10 @@
       kanbanOrder: 0,
       createdDate: new Date(),
       projectId: startProject,
+      tags: parsed.tags,
       attachments: [],
-      updatedAt: new Date()
+      updatedAt: new Date(),
+      hlc_timestamp: HLC.getInstance().now()
     };
     
     tasks = [...tasks, newTask];
@@ -313,6 +329,21 @@
       };
       projects = [...projects, newProject];
       await activeAdapter.saveProject(newProject);
+  }
+
+  async function handleCreateProjectGroup(event: CustomEvent<{ name: string }>) {
+      const { name } = event.detail;
+      if (!name) return;
+      const newGroup: ProjectGroup = {
+          id: crypto.randomUUID(),
+          name,
+          isCollapsed: false,
+          sortOrder: projectGroups.length,
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      projectGroups = [...projectGroups, newGroup];
+      await activeAdapter.saveProjectGroup(newGroup);
   }
 
 
@@ -367,6 +398,22 @@
       if (taskIndex === -1) return;
 
       const updatedTask = { ...tasks[taskIndex], sectionId, updatedAt: new Date() };
+      tasks[taskIndex] = updatedTask;
+      await activeAdapter.saveTask(updatedTask);
+  }
+
+  async function handleMoveTaskToProject(event: CustomEvent<{ taskId: string, projectId: string }>) {
+      const { taskId, projectId } = event.detail;
+      const taskIndex = tasks.findIndex(t => t.id === taskId);
+      if (taskIndex === -1) return;
+
+      const updatedTask = {
+          ...tasks[taskIndex],
+          projectId: projectId === 'inbox' ? undefined : projectId,
+          sectionId: undefined, // Clear section when moving projects
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
       tasks[taskIndex] = updatedTask;
       await activeAdapter.saveTask(updatedTask);
   }
@@ -427,6 +474,27 @@
       
       tasks[draggedIndex] = updated;
       await activeAdapter.saveTask(updated);
+  }
+
+  async function handleReorderTasksVector(event: CustomEvent<{ sectionId?: string, items: TodoItem[] }>) {
+      const { sectionId, items } = event.detail;
+      
+      const updates = items.map((item, index) => {
+          return {
+              ...item,
+              sectionId, // Assign to target section
+              kanbanOrder: index, // Use exact array index
+              updatedAt: new Date(),
+              hlc_timestamp: HLC.getInstance().now()
+          };
+      });
+
+      tasks = tasks.map(t => {
+          const updated = updates.find(u => u.id === t.id);
+          return updated ? updated : t;
+      });
+
+      await Promise.all(updates.map(u => activeAdapter.saveTask(u)));
   }
   
   async function handleNestedReorder(event: CustomEvent<{ parentId: string, items: TodoItem[] }>) {
@@ -516,6 +584,15 @@
                else if (value === null) updated.dueDate = undefined;
                changed = true; 
                break;
+          case 'setCustomDate':
+               // value is YYYY-MM-DD
+               // parse as local to prevent timezone jumps
+               const parts = value.split('-');
+               if (parts.length === 3) {
+                   updated.dueDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                   changed = true;
+               }
+               break;
           case 'delete':
                if (confirm(`Delete "${task.title}"?`)) {
                    await activeAdapter.deleteTask(task.id);
@@ -545,13 +622,17 @@
 <div class="app-container">
   <Sidebar 
       {projects} 
+      {projectGroups}
       {tasks}
       {activeProjectId} 
       isOpen={isSidebarOpen} 
       on:select={setActiveProject}
       on:search={handleSearch}
       on:settings={() => isSettingsOpen = true}
+      on:karma={() => setSpecialView('karma')}
       on:createProject={handleCreateProject}
+      on:createProjectGroup={handleCreateProjectGroup}
+      on:moveTaskToProject={handleMoveTaskToProject}
   />
   
   {#if isSidebarOpen}
@@ -566,6 +647,12 @@
   {/if}
 
   <MainView title={activeProjectName}>
+      <div slot="title-append">
+          {#if projectProgress !== null}
+              <CircularProgress progress={projectProgress} size={24} strokeWidth={3} />
+          {/if}
+      </div>
+
       <div slot="actions" class="view-actions titlebar-drag-region">
            <!-- No-drag for interactive elements -->
            <div class="action-group no-drag">
@@ -630,6 +717,7 @@
                           on:addSection={handleAddSection}
                           on:moveTask={handleMoveTask}
                           on:reorderTask={handleReorderTask}
+                          on:reorderTasksVector={handleReorderTasksVector}
                       />
                   {:else if showKarmaView}
                        <KarmaView />
@@ -699,6 +787,7 @@
                           on:addTask={handleAddTaskFromKanban}
                           on:addSection={handleAddSection}
                           on:nestedReorder={handleNestedReorder}
+                          on:reorderTasksVector={handleReorderTasksVector}
                        />
                   {:else}
                        <ListView 

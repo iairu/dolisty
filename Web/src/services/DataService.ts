@@ -3,9 +3,10 @@ import type { TodoItem, Project, Section } from '../lib/types';
 
 export class DataService {
     static async exportJSON(): Promise<void> {
-        const [tasks, projects, sections] = await Promise.all([
+        const [tasks, projects, projectGroups, sections] = await Promise.all([
             activeAdapter.getTasks(),
             activeAdapter.getProjects(),
+            activeAdapter.getProjectGroups(),
             activeAdapter.getSections()
         ]);
 
@@ -14,6 +15,7 @@ export class DataService {
             timestamp: new Date().toISOString(),
             tasks,
             projects,
+            projectGroups,
             sections
         };
 
@@ -66,6 +68,9 @@ export class DataService {
                     }
                     if (json.projects && Array.isArray(json.projects)) {
                         for (const p of json.projects) await activeAdapter.saveProject(p);
+                    }
+                    if (json.projectGroups && Array.isArray(json.projectGroups)) {
+                        for (const g of json.projectGroups) await activeAdapter.saveProjectGroup(g);
                     }
                     if (json.sections && Array.isArray(json.sections)) {
                         for (const s of json.sections) await activeAdapter.saveSection(s);

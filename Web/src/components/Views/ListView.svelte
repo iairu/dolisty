@@ -130,8 +130,8 @@
         <!-- Flat view (default) -->
         <div class="group-tasks flat" 
              use:dndzone={{ items: rootTasks, dropTargetStyle: {} }} 
-             on:consider={handleConsiderRoot} 
-             on:finalize={handleFinalizeRoot}>
+             onconsider={handleConsiderRoot} 
+             onfinalize={handleFinalizeRoot}>
             {#each rootTasks as task (task.id)}
                 <div class="draggable-root-item">
                     <TaskNode 

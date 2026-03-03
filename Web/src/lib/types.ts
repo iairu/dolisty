@@ -12,6 +12,7 @@ export interface TodoItem {
     projectId?: string;
     sectionId?: string;
     parentId?: string; // For nested tasks
+    tags?: string[];
     attachments: string[]; // List of file paths or identifiers
     comments?: Comment[];
     history?: ActionLog[];
@@ -54,9 +55,19 @@ export interface Project {
     color: string;
     viewStyle: 'list' | 'board';
     isFavorite: boolean;
+    parentId?: string; // Optional: ID for nesting in Project Groups
     updatedAt: Date;
 
     // RESEARCH 3.4: Hybrid Logical Clock
+    hlc_timestamp?: string;
+}
+
+export interface ProjectGroup {
+    id: string;
+    name: string;
+    isCollapsed?: boolean;
+    sortOrder: number;
+    updatedAt: Date;
     hlc_timestamp?: string;
 }
 
