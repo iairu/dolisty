@@ -11,6 +11,7 @@
   
   // Derived state
   let priorityColor = $derived(`var(--color-priority-${task.priority})`);
+  let priorityBg = $derived(`color-mix(in srgb, var(--color-priority-${task.priority}) 15%, transparent)`);
   let isOverdue = $derived(task.dueDate ? new Date(task.dueDate) < new Date() : false);
   
   function toggle(e: MouseEvent) {
@@ -27,17 +28,23 @@
     onclick={() => dispatch('edit', task)}
     oncontextmenu={(e) => { e.preventDefault(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
 >
+  <button class="drag-handle" aria-label="Drag task">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="drag-icon">
+          <path d="M10 8c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm0 8c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z" fill="currentColor"/>
+      </svg>
+  </button>
+
   <button class="checkbox" 
           class:checked={task.isChecked} 
-          style="--priority-color: {priorityColor}"
+          style="--priority-color: {priorityColor}; --priority-bg: {priorityBg}"
           onclick={toggle}
           aria-label="Toggle task completion"
   >
-      {#if task.isChecked}
-          <svg width="16" height="16" viewBox="0 0 24 24">
+      <div class="checkbox-inner">
+          <svg width="12" height="12" viewBox="0 0 24 24" class="check-icon">
               <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
           </svg>
-      {/if}
+      </div>
   </button>
   
   <div class="content">
@@ -54,7 +61,7 @@
       <div class="meta-row">
           {#if task.dueDate}
               <span class="date" class:overdue={isOverdue}>
-                  📅 {new Date(task.dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', weekday: 'short' })}
+                  📅 {new Date(task.dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric'})}
               </span>
           {/if}
           {#if task.notes}
@@ -67,63 +74,116 @@
 <style>
   .task-item {
       display: flex;
-      padding: 6px 12px; /* Compact padding */
+      padding: var(--spacing-sm) 0;
       border-bottom: 1px solid var(--color-divider);
-      gap: 12px;
+      gap: 0;
       cursor: pointer;
       align-items: flex-start;
-      transition: background-color 0.1s;
+      transition: background-color 0.15s ease;
+      position: relative;
   }
   
   .task-item:hover {
       background-color: var(--color-bg-hover);
   }
 
+  .drag-handle {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-top: -2px;
+      cursor: grab;
+      flex-shrink: 0;
+  }
+
+  .task-item:hover .drag-handle {
+      opacity: 1;
+  }
+
   .checkbox {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      border: 2px solid var(--priority-color);
+      border: 1.5px solid var(--priority-color);
       background: transparent;
       padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
-      transition: all 0.2s;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       flex-shrink: 0;
-      margin-top: 2px; /* Align with text */
+      margin-top: 1px;
+      margin-right: var(--spacing-sm);
       cursor: pointer;
+      position: relative;
+  }
+
+  .checkbox-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+  }
+
+  .checkbox:not(.checked):hover .checkbox-inner {
+      background-color: var(--priority-bg);
   }
 
   .checkbox.checked {
       background-color: var(--priority-color);
       border-color: var(--priority-color);
   }
-  
-  /* Hover check effect */
-  .checkbox:not(.checked):hover {
-      background-color: hsla(var(--priority-color-hsl), 0.1);
+
+  .check-icon {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  .checkbox:not(.checked):hover .check-icon {
+      opacity: 1;
+      color: var(--priority-color);
+      transform: scale(1);
+  }
+
+  .checkbox.checked .check-icon {
+      opacity: 1;
+      color: white;
+      transform: scale(1);
+  }
+  
   .content {
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      min-width: 0; /* Truncation */
+      min-width: 0;
+      padding-right: var(--spacing-md);
   }
   
   .title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
   }
 
   .title {
-      font-size: 14px;
-      line-height: 1.4;
+      font-size: var(--font-size-base);
       color: var(--color-text-primary);
+      transition: color 0.2s ease;
   }
 
   .title.checked {
@@ -134,25 +194,28 @@
   .meta-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      gap: 12px;
+      font-size: var(--font-size-sm);
       color: var(--color-text-secondary);
-      min-height: 16px;
+      min-height: 18px;
   }
   
   .notes-preview {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 200px;
-      opacity: 0.8;
+      max-width: 250px;
   }
 
   .date {
       color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
   }
   .date.overdue {
       color: var(--color-priority-1);
+      font-weight: 500;
   }
   
   .recurring {
@@ -161,11 +224,10 @@
   }
   
   .project-tag {
-      font-size: 10px;
+      font-size: var(--font-size-xs);
       color: var(--color-text-secondary);
-      background: var(--color-bg-sidebar); /* Subtle bg */
-      padding: 1px 4px;
+      background: var(--color-bg-sidebar);
+      padding: 2px 6px;
       border-radius: 4px;
-      opacity: 0.8;
   }
 </style>

@@ -9,21 +9,17 @@
   
   let addingToSectionId = $state<string | null>(null);
 
-  // Derived columns
-  // 1. Unsectioned
-  // 2. Sections in order
+  let draggingTaskId = $state<string | null>(null);
+  let dragOverSectionId = $state<string | null>(null);
+
   let columns = $derived.by(() => {
       const cols: { id: string, title: string, tasks: TodoItem[] }[] = [];
       
-      // Unsectioned
       const unsectioned = tasks.filter(t => !t.sectionId);
       if (unsectioned.length > 0 || sections.length === 0) {
           cols.push({ id: 'undefined', title: 'No Section', tasks: unsectioned });
       }
       
-      // Sections
-      // Sort sections by order? Assuming sections array is ordered or has 'order' field.
-      // Type 'Section' has 'order'.
       const sortedSections = [...sections].sort((a,b) => a.order - b.order);
       
       sortedSections.forEach(s => {
@@ -32,19 +28,35 @@
       });
       
       return cols;
-      return cols;
   });
 
   function handleDragStart(e: DragEvent, task: TodoItem) {
       if (!e.dataTransfer) return;
       e.dataTransfer.setData('text/plain', task.id);
       e.dataTransfer.effectAllowed = 'move';
+      
+      setTimeout(() => draggingTaskId = task.id, 0); // Hide original immediately
+  }
+
+  function handleDragEnd() {
+      draggingTaskId = null;
+      dragOverSectionId = null;
+  }
+
+  function handleDragOver(e: DragEvent, sectionId: string) {
+      e.preventDefault();
+      dragOverSectionId = sectionId;
+  }
+
+  function handleDragLeave(e: DragEvent, sectionId: string) {
+      if (dragOverSectionId === sectionId) {
+          dragOverSectionId = null;
+      }
   }
 
   function handleColumnDrop(e: DragEvent, sectionId: string) {
       e.preventDefault();
-      // If drop target was a task, stopPropagation would have prevented this.
-      // So this is for dropping in empty space
+      dragOverSectionId = null;
       const taskId = e.dataTransfer?.getData('text/plain');
       if (taskId) {
           dispatch('moveTask', { taskId, sectionId: sectionId === 'undefined' ? undefined : sectionId });
@@ -54,6 +66,7 @@
   function handleTaskDrop(e: DragEvent, targetTask: TodoItem) {
       e.preventDefault();
       e.stopPropagation();
+      dragOverSectionId = null;
       const taskId = e.dataTransfer?.getData('text/plain');
       if (!taskId || taskId === targetTask.id) return;
       
@@ -70,23 +83,28 @@
         {#each columns as col (col.id)}
             <div 
                 class="column"
+                class:drag-over={dragOverSectionId === col.id}
                 role="list"
-                ondragover={(e) => e.preventDefault()}
+                ondragover={(e) => handleDragOver(e, col.id)}
+                ondragleave={(e) => handleDragLeave(e, col.id)}
                 ondrop={(e) => handleColumnDrop(e, col.id)}
             >
                 <div class="column-header">
                     <span class="column-title">{col.title}</span>
                     <span class="count">{col.tasks.length}</span>
                 </div>
+                
                 <div class="column-content">
                     {#each col.tasks as task (task.id)}
                         <!-- svelte-ignore a11y_no_static_element_interactions -->
                         <div 
                             class="draggable-wrapper"
+                            class:is-dragging={draggingTaskId === task.id}
                             draggable="true"
                             ondragstart={(e) => handleDragStart(e, task)}
+                            ondragend={handleDragEnd}
                             ondrop={(e) => handleTaskDrop(e, task)}
-                            ondragover={(e) => e.preventDefault()}
+                            ondragover={(e) => { e.preventDefault(); handleDragOver(e, col.id); }}
                         >
                             <TaskItem 
                                 {task} 
@@ -96,6 +114,10 @@
                             />
                         </div>
                     {/each}
+                    
+                    {#if dragOverSectionId === col.id && draggingTaskId}
+                        <div class="drop-indicator"></div>
+                    {/if}
                     
                     {#if addingToSectionId === col.id}
                         <div class="add-task-input-wrapper">
@@ -108,9 +130,8 @@
                                     if (e.key === 'Enter') {
                                         const target = e.currentTarget;
                                         if (target.value.trim()) {
-                                            dispatch('addTask', { sectionId: col.id, title: target.value.trim() });
-                                            target.value = ''; // Clear for next one? Or close?
-                                            // Keep open for multiple entry? Let's close for now to match behavior.
+                                            dispatch('addTask', { sectionId: col.id === 'undefined' ? undefined : col.id, title: target.value.trim() });
+                                            target.value = ''; 
                                             addingToSectionId = null; 
                                         }
                                     } else if (e.key === 'Escape') {
@@ -120,21 +141,22 @@
                                 onblur={() => addingToSectionId = null}
                              />
                         </div>
-                    {:else}
+                    {:else if !draggingTaskId}
                         <button class="add-task-ghost" onclick={() => { 
                             addingToSectionId = col.id; 
                             setTimeout(() => document.getElementById(`new-task-input-${col.id}`)?.focus(), 0);
                         }}>
-                            + Add Task
+                            <span class="plus-icon">+</span> Add Task
                         </button>
                     {/if}
                 </div>
             </div>
         {/each}
         
-        <!-- Add Section Button? -->
         <div class="column add-section-column">
-             <button class="add-section-btn" onclick={() => dispatch('addSection')}>+ Add Section</button>
+             <button class="add-section-btn" onclick={() => dispatch('addSection')}>
+                 <span>+</span> Add Section
+             </button>
         </div>
     </div>
 </div>
@@ -145,46 +167,94 @@
         overflow-x: auto;
         overflow-y: hidden;
         height: 100%;
-        padding: 0 var(--spacing-md);
+        padding: var(--spacing-md);
+        background-color: var(--color-bg-base);
+        /* Smooth scrolling */
+        scroll-behavior: smooth;
     }
     
     .board {
         display: flex;
         height: 100%;
-        gap: var(--spacing-md);
-        padding-bottom: var(--spacing-sm);
+        gap: var(--spacing-lg);
+        padding-bottom: var(--spacing-md);
     }
     
     .column {
-        min-width: 280px;
-        max-width: 280px;
+        min-width: 290px;
+        max-width: 290px;
         display: flex;
         flex-direction: column;
         height: 100%;
-        /* background: var(--color-bg-sidebar); rounded? */
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+    }
+
+    .column.drag-over {
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    :root[data-theme="dark"] .column.drag-over {
+        background-color: rgba(255, 255, 255, 0.03);
     }
     
     .column-header {
-        padding: var(--spacing-sm) 0;
+        padding: var(--spacing-sm);
         font-weight: 600;
         display: flex;
         justify-content: space-between;
+        align-items: center;
         color: var(--color-text-primary);
-        border-bottom: 2px solid transparent; /* Highlight on drag? */
+    }
+
+    .column-title {
+        font-size: var(--font-size-base);
     }
     
     .count {
         color: var(--color-text-secondary);
-        font-size: 12px;
+        font-size: var(--font-size-xs);
+        font-weight: normal;
+        background: var(--color-bg-sidebar);
+        padding: 2px 8px;
+        border-radius: 12px;
     }
     
     .column-content {
         flex: 1;
         overflow-y: auto;
-        padding-right: 4px; /* Scrollbar space */
+        padding: 0 var(--spacing-sm);
         display: flex;
         flex-direction: column;
-        gap: 8px; /* Gap between cards */
+        gap: 6px; 
+    }
+
+    /* Drag wrapper */
+    .draggable-wrapper {
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        cursor: grab;
+        transition: box-shadow 0.2s, opacity 0.2s;
+        /* For the task item inside to look correct */
+        overflow: hidden;
+    }
+
+    .draggable-wrapper:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .draggable-wrapper.is-dragging {
+        opacity: 0.4;
+        border: 1px dashed var(--color-primary);
+    }
+
+    .drop-indicator {
+        height: 2px;
+        background-color: var(--color-primary);
+        border-radius: 2px;
+        margin: 4px 0;
     }
     
     .add-task-ghost {
@@ -194,25 +264,57 @@
         border: none;
         color: var(--color-text-secondary);
         cursor: pointer;
-        padding: 4px;
-        border-radius: 4px;
+        padding: 8px;
+        border-radius: 6px;
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
     }
+
+    .plus-icon {
+        color: var(--color-primary);
+        font-size: var(--font-size-lg);
+        font-weight: 300;
+    }
+
     .add-task-ghost:hover {
         background: var(--color-bg-hover);
-        color: var(--color-primary);
+        color: var(--color-text-primary);
     }
-    
+
+    .add-task-input-wrapper {
+        margin-top: 8px;
+    }
+
+    .new-task-input {
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--color-primary);
+        font-size: var(--font-size-sm);
+        outline: none;
+    }
+
     .add-section-column {
-        min-width: 100px;
+        min-width: 290px;
         border: none;
     }
     
     .add-section-btn {
-        margin-top: var(--spacing-sm);
+        margin-top: var(--spacing-xs);
         background: none;
         border: none;
         color: var(--color-text-secondary);
         cursor: pointer;
+        font-weight: 600;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.2s;
     }
     .add-section-btn:hover {
         color: var(--color-primary);

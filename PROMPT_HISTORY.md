@@ -65,3 +65,5 @@ do complete implementation for all of these: adding project does not do anything
 adding task through kanban view, or adding project only shows popup but the ui doesnt react, even after refreshing the newly added task and newly added project do not appear, also make the task addition inline in kanban and same for adding new project make it work inline, right click menu on tasks no longer works
 
 ---
+
+instead add and turn components and frontend features into robust detail oriented todo list application, make long lengthy plans for features, feature testing and feature precision, make as close to todoist as possible, then execute

@@ -1,23 +1,38 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { tick } from 'svelte';
   import { InputParser, type ParsedInput } from '../../lib/SmartInput/InputParser';
 
-  const dispatch = createEventDispatcher();
-
-  let { placeholder = "Add a task (e.g., 'Buy milk tmrw p1 #Personal')" } = $props<{ placeholder?: string }>();
+  let { 
+      placeholder = "Add a task (e.g., 'Buy milk tmrw p1 #Personal')",
+      onsubmit
+  } = $props<{ 
+      placeholder?: string;
+      onsubmit?: (detail: ParsedInput | { title: string }) => void; 
+  }>();
   
   let value = $state("");
   let isFocused = $state(false);
   
-  // Derived parsed input
-  let parsed = $derived(value ? InputParser.parse(value) : null);
+  // Derived parsed input logic for preview pills
+  let parsed = $derived(value.trim() ? InputParser.parse(value) : null);
+
+  // Live Syntax Highlighting string
+  let highlightedHTML = $derived(
+    value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/(^|\s)(#[a-zA-Z0-9_\-]+)/g, '$1<span class="hl-project">$2</span>')
+      .replace(/(^|\s)(@[a-zA-Z0-9_\-]+)/g, '$1<span class="hl-tag">$2</span>')
+      .replace(/\b(p[1-4])\b/gi, (m) => `<span class="hl-${m.toLowerCase()}">${m}</span>`)
+  );
 
   function handleSubmit() {
       if (parsed && parsed.title) {
-          dispatch('submit', parsed);
+          onsubmit?.(parsed);
           value = "";
       } else if (value.trim()) {
-           dispatch('submit', { title: value });
+           onsubmit?.({ title: value });
            value = "";
       }
   }
@@ -32,14 +47,19 @@
 <div class="input-wrapper">
     <div class="input-container" class:focused={isFocused}>
       <div class="icon">+</div>
-      <input 
-          type="text" 
-          bind:value={value} 
-          {placeholder} 
-          onfocus={() => isFocused = true}
-          onblur={() => isFocused = false}
-          onkeydown={handleKeydown}
-      />
+      <div class="input-stack">
+          {#if value}
+              <div class="highlights">{@html highlightedHTML}</div>
+          {/if}
+          <input 
+              type="text" 
+              bind:value={value} 
+              {placeholder} 
+              onfocus={() => isFocused = true}
+              onblur={() => isFocused = false}
+              onkeydown={handleKeydown}
+          />
+      </div>
       {#if value.trim()}
           <button class="add-btn" onclick={handleSubmit}>Add</button>
       {/if}
@@ -104,15 +124,56 @@
       transition: all 0.2s;
   }
   
+  .input-stack {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+  }
+
+  /* Must perfectly match input font properties */
+  .highlights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      white-space: pre;
+      color: var(--color-text-primary);
+      font-size: var(--font-size-base);
+      font-family: var(--font-family-system);
+      z-index: 1;
+      overflow: hidden;
+  }
+  
   input {
       border: none;
       outline: none;
       font-size: var(--font-size-base);
-      flex: 1;
+      font-family: var(--font-family-system);
+      width: 100%;
       background: transparent;
-      color: var(--color-text-primary);
+      color: transparent;
+      caret-color: var(--color-text-primary);
+      z-index: 2;
   }
-  
+
+  /* When empty, we need the placeholder to show up in normal color. Input handles this inherently but since color is transparent, the placeholder becomes transparent too! */
+  input::placeholder {
+      color: var(--color-text-secondary);
+  }
+
+  /* Highlight token styling */
+  :global(.hl-project) { font-weight: 500; color: var(--color-priority-3); }
+  :global(.hl-tag) { font-weight: 500; color: var(--color-priority-2); }
+  :global(.hl-p1) { font-weight: 600; color: var(--color-priority-1); }
+  :global(.hl-p2) { font-weight: 600; color: var(--color-priority-2); }
+  :global(.hl-p3) { font-weight: 600; color: var(--color-priority-3); }
+  :global(.hl-p4) { font-weight: 600; color: var(--color-text-secondary); }
+
   .add-btn {
       background-color: var(--color-priority-1);
       color: white;
@@ -132,7 +193,7 @@
       display: flex;
       gap: 8px;
       padding-left: 32px; 
-      margin-top: -4px;
+      margin-top: 4px;
       margin-bottom: 8px;
       font-size: 12px;
   }

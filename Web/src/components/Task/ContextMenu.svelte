@@ -25,8 +25,9 @@
       let safeX = x;
       let safeY = y;
       
-      if (x + rect.width > window.innerWidth) safeX = window.innerWidth - rect.width - 10;
-      if (y + rect.height > window.innerHeight) safeY = window.innerHeight - rect.height - 10;
+      // Add extra margin for bounds checking
+      if (x + rect.width > window.innerWidth - 8) safeX = window.innerWidth - rect.width - 8;
+      if (y + rect.height > window.innerHeight - 8) safeY = window.innerHeight - rect.height - 8;
       
       menuEl.style.left = `${safeX}px`;
       menuEl.style.top = `${safeY}px`;
@@ -42,12 +43,19 @@
 
 <div class="context-menu" bind:this={menuEl}>
     <div class="menu-item header">
-        {task.title.substring(0, 20)}{task.title.length > 20 ? '...' : ''}
+        {task.title.substring(0, 30)}{task.title.length > 30 ? '...' : ''}
     </div>
     <div class="divider"></div>
     
-    <button class="menu-item" onclick={() => action('edit')}>Edit Task</button>
+    <button class="menu-item" onclick={() => action('edit')}>
+        <span class="icon">✏️</span> Edit Task
+    </button>
     
+    <button class="menu-item" onclick={() => action('duplicate')}>
+        <span class="icon">📑</span> Duplicate
+    </button>
+    
+    <div class="divider"></div>
     <div class="submenu-label">Priority</div>
     <div class="priority-grid">
         <button class="p-btn p1" onclick={() => action('setPriority', 1)}>P1</button>
@@ -56,24 +64,25 @@
         <button class="p-btn p4" onclick={() => action('setPriority', 4)}>P4</button>
     </div>
     
+    <div class="divider"></div>
     <div class="submenu-label">Schedule</div>
     <button class="menu-item" onclick={() => action('setDueDate', 'today')}>
-        <span>📅 Today</span>
+        <span class="icon" style="color: var(--color-priority-1)">📅</span> Today
     </button>
     <button class="menu-item" onclick={() => action('setDueDate', 'tomorrow')}>
-        <span>☀️ Tomorrow</span>
+        <span class="icon" style="color: var(--color-priority-2)">☀️</span> Tomorrow
     </button>
     <button class="menu-item" onclick={() => action('setDueDate', 'next_week')}>
-        <span>🗓️ Next Week</span>
+        <span class="icon" style="color: var(--color-priority-3)">🗓️</span> Next Week
     </button>
     <button class="menu-item" onclick={() => action('setDueDate', null)}>
-        <span>🚫 No Date</span>
+        <span class="icon" style="color: var(--color-text-secondary)">🚫</span> No Date
     </button>
     
     <div class="divider"></div>
     
     <button class="menu-item delete" onclick={() => action('delete')}>
-        <span>🗑️ Delete Task</span>
+        <span class="icon">🗑️</span> Delete Task
     </button>
 </div>
 
@@ -82,58 +91,70 @@
         position: fixed;
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 8px; /* Elegant Todoist rounding */
         z-index: 1000;
-        min-width: 180px;
-        padding: 4px 0;
+        min-width: 220px;
+        padding: 4px;
         color: var(--color-text-primary);
-        font-size: 13px;
+        font-size: var(--font-size-base);
+        margin: 0;
     }
     
     .menu-item {
         display: flex;
         align-items: center;
         width: 100%;
-        padding: 6px 12px;
+        padding: 8px 12px;
         background: none;
         border: none;
+        border-radius: 4px; /* Internal rounding on hover */
         text-align: left;
         cursor: pointer;
         color: inherit;
-        gap: 8px;
+        gap: 12px;
+        transition: background-color 0.1s;
     }
+
+    .icon {
+        width: 16px;
+        display: inline-flex;
+        justify-content: center;
+    }
+
     .menu-item:hover {
         background-color: var(--color-bg-hover);
     }
     
     .menu-item.header {
-        font-weight: 600;
-        color: var(--color-text-secondary);
+        font-weight: 500;
+        color: var(--color-text-primary);
         cursor: default;
         background: none;
-        font-size: 12px;
-        padding-bottom: 4px;
+        font-size: var(--font-size-sm);
+        padding-top: 8px;
+        padding-bottom: 8px;
     }
     
     .divider {
         height: 1px;
         background: var(--color-divider);
-        margin: 4px 0;
+        margin: 4px -4px; /* Stretch to edges despite padding */
     }
     
     .submenu-label {
-        font-size: 11px;
+        font-size: var(--font-size-xs);
         color: var(--color-text-secondary);
-        padding: 4px 12px;
+        padding: 6px 12px 4px 12px;
         font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
     
     .priority-grid {
         display: flex;
-        padding: 0 8px;
-        gap: 4px;
-        margin-bottom: 4px;
+        padding: 4px 8px;
+        gap: 6px;
     }
     
     .p-btn {
@@ -142,13 +163,16 @@
         background: none;
         border-radius: 4px;
         cursor: pointer;
-        font-size: 12px;
-        padding: 2px 0;
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        padding: 4px 0;
+        transition: background-color 0.1s;
     }
-    .p-btn.p1 { color: var(--color-priority-1); border-color: var(--color-priority-1); }
-    .p-btn.p2 { color: var(--color-priority-2); border-color: var(--color-priority-2); }
-    .p-btn.p3 { color: var(--color-priority-3); border-color: var(--color-priority-3); }
-    .p-btn.p4 { color: var(--color-text-secondary); border-color: var(--color-text-secondary); }
+
+    .p-btn.p1 { color: var(--color-priority-1); }
+    .p-btn.p2 { color: var(--color-priority-2); }
+    .p-btn.p3 { color: var(--color-priority-3); }
+    .p-btn.p4 { color: var(--color-text-secondary); }
     
     .p-btn:hover { background-color: var(--color-bg-hover); }
     
@@ -156,6 +180,6 @@
         color: var(--color-priority-1);
     }
     .menu-item.delete:hover {
-        background-color: rgba(209, 69, 59, 0.1);
+        background-color: rgb(from var(--color-priority-1) r g b / 0.1);
     }
 </style>

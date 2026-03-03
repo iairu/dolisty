@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
   import type { Project, TodoItem } from '../../lib/types';
   
   const dispatch = createEventDispatcher();
@@ -33,13 +33,49 @@
 
   let isAddingProject = $state(false);
   let newProjectName = $state('');
+
+  // Resizable Sidebar Logic
+  let sidebarWidth = $state(280);
+  let isResizing = $state(false);
+
+  onMount(() => {
+      const storedWidth = localStorage.getItem('sidebarWidth');
+      if (storedWidth) {
+          sidebarWidth = parseInt(storedWidth, 10);
+      }
+  });
+
+  function startResize(e: MouseEvent) {
+      isResizing = true;
+      e.preventDefault();
+      document.body.style.cursor = 'col-resize';
+      
+      const onMouseMove = (moveEvent: MouseEvent) => {
+          if (!isResizing) return;
+          let newWidth = moveEvent.clientX;
+          if (newWidth < 200) newWidth = 200;
+          if (newWidth > 400) newWidth = 400;
+          sidebarWidth = newWidth;
+      };
+      
+      const onMouseUp = () => {
+          isResizing = false;
+          document.body.style.cursor = 'default';
+          localStorage.setItem('sidebarWidth', sidebarWidth.toString());
+          document.removeEventListener('mousemove', onMouseMove);
+          document.removeEventListener('mouseup', onMouseUp);
+      };
+
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+  }
 </script>
 
-<aside class:open={isOpen}>
+<aside class:open={isOpen} style="width: {sidebarWidth}px">
   <div class="header">
       <div class="user-profile">
-          <span class="avatar">IA</span>
-          <span class="name">My TodoList</span>
+          <span class="avatar">TD</span>
+          <span class="name">My Todoist Clone</span>
       </div>
       <div class="search-box">
           <input 
@@ -60,7 +96,7 @@
             onclick={() => selectProject('inbox')}
             role="button" tabindex="0"
           >
-              <span class="icon">📥</span>
+              <span class="icon" style="color: var(--color-priority-3)">📥</span>
               <span class="label">Inbox</span>
               {#if inboxCount > 0}
                   <span class="count">{inboxCount}</span>
@@ -73,7 +109,7 @@
             onclick={() => selectProject('today')}
             role="button" tabindex="0"
           >
-              <span class="icon">☀️</span>
+              <span class="icon" style="color: var(--color-priority-2)">☀️</span>
               <span class="label">Today</span>
               {#if todayCount > 0}
                   <span class="count">{todayCount}</span>
@@ -87,7 +123,7 @@
             onclick={() => selectProject('upcoming')}
             role="button" tabindex="0"
           >
-              <span class="icon">📅</span>
+              <span class="icon" style="color: var(--color-priority-1)">📅</span>
               <span class="label">Upcoming</span>
           </li>
 
@@ -120,7 +156,7 @@
                 role="button" tabindex="0"
               >
                   <span class="project-dot" style="background-color: {project.color}"></span>
-                  <span class="label">{project.name}</span>
+                  <span class="label" style="flex: 1">{project.name}</span>
               </li>
           {/each}
           {#if isAddingProject}
@@ -130,7 +166,8 @@
                       id="new-project-input"
                       type="text" 
                       bind:value={newProjectName} 
-                      placeholder="Project Name"
+                      placeholder="Name"
+                      class="inline-input"
                       onkeydown={(e) => {
                           if (e.key === 'Enter') {
                               if (newProjectName.trim()) dispatch('createProject', { name: newProjectName });
@@ -157,11 +194,13 @@
           </button>
       </div>
   </nav>
+
+  <!-- Drag handle for resizing -->
+  <div class="resizer" onmousedown={startResize} role="separator" aria-orientation="vertical"></div>
 </aside>
 
 <style>
   aside {
-      width: var(--sidebar-width);
       background-color: var(--color-bg-sidebar);
       height: 100vh;
       display: flex;
@@ -174,6 +213,7 @@
       z-index: 10;
       padding-top: var(--safe-area-top);
       padding-bottom: var(--safe-area-bottom);
+      flex-shrink: 0;
   }
 
   aside:not(.open) {
@@ -185,6 +225,22 @@
           position: relative;
           transform: none !important;
       }
+  }
+
+  .resizer {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      width: 6px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 20;
+      transition: background-color 0.2s ease;
+  }
+
+  .resizer:hover, .resizer:active {
+      background-color: var(--color-primary);
+      opacity: 0.5;
   }
 
   .header {
@@ -201,17 +257,17 @@
   .search-box input {
       width: 100%;
       padding: 6px 12px;
-      border-radius: 4px;
+      border-radius: 6px;
       border: 1px solid var(--color-border);
       background: var(--color-bg-base);
       color: var(--color-text-primary);
-      font-size: 13px;
+      font-size: var(--font-size-base);
   }
   
   .search-box input:focus {
       outline: none;
       border-color: var(--color-primary);
-      box-shadow: 0 0 0 2px hsla(var(--color-primary-hsl), 0.2);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
   }
 
   .user-profile {
@@ -222,12 +278,12 @@
   }
   
   .avatar {
-      width: 24px;
-      height: 24px;
-      background: var(--color-priority-1);
+      width: 26px;
+      height: 26px;
+      background: var(--color-primary);
       color: white;
       border-radius: 50%;
-      font-size: 10px;
+      font-size: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -235,7 +291,7 @@
   }
   
   .name {
-      font-size: 14px;
+      font-size: var(--font-size-base);
   }
 
   nav {
@@ -254,11 +310,11 @@
       display: flex;
       align-items: center;
       padding: 6px 8px;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
       color: var(--color-text-primary);
       gap: 10px;
-      font-size: 14px;
+      font-size: var(--font-size-base);
       margin-bottom: 2px;
       transition: background-color 0.1s;
   }
@@ -268,7 +324,7 @@
   }
 
   li.active {
-      background-color: hsla(var(--color-primary-hsl), 0.1);
+      background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
       color: var(--color-primary);
       font-weight: 500;
   }
@@ -277,19 +333,13 @@
       width: 20px;
       text-align: center;
       font-size: 16px;
-      opacity: 0.8;
+      opacity: 0.9;
   }
 
   .count {
       margin-left: auto;
       font-size: 11px;
       color: var(--color-text-secondary);
-      background: rgba(0,0,0,0.05); /* very light pill */
-      padding: 1px 6px;
-      border-radius: 10px;
-  }
-  li:hover .count {
-      background: rgba(0,0,0,0.1);
   }
 
   .projects-header {
@@ -297,7 +347,7 @@
       display: flex;
       justify-content: space-between;
       color: var(--color-text-secondary);
-      font-size: 11px;
+      font-size: var(--font-size-xs);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       font-weight: 600;
@@ -312,22 +362,31 @@
       font-size: 16px;
       line-height: 1;
   }
-  .add-btn:hover { color: var(--color-primary); }
+  .add-btn:hover { color: var(--color-text-primary); }
 
   .project-dot {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      margin: 0 6px; 
+      margin: 0 4px; 
   }
   
+  .inline-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      width: 100%;
+  }
+
   .projects-list {
       margin-bottom: 20px;
   }
   
   .footer-actions {
       margin-top: auto;
-      padding: var(--spacing-md) var(--spacing-sm);
+      padding: var(--spacing-md) var(--spacing-xs);
       border-top: 1px solid var(--color-border);
   }
   
@@ -342,8 +401,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      border-radius: 4px;
-      font-size: 14px;
+      border-radius: 6px;
+      font-size: var(--font-size-base);
   }
   
   .settings-btn:hover {
