@@ -66,12 +66,11 @@
     // 2. Project/View Filtering
     if (activeProjectId === 'today') {
         const today = new Date();
+        today.setHours(23, 59, 59, 999);
         return tasks.filter(t => {
-            if (!t.dueDate || t.isChecked) return false;
-            const d = new Date(t.dueDate);
-            return d.getDate() === today.getDate() && 
-                   d.getMonth() === today.getMonth() && 
-                   d.getFullYear() === today.getFullYear();
+            if (t.isChecked) return false;
+            if (!t.dueDate) return false;
+            return new Date(t.dueDate) <= today;
         });
     }
 
@@ -725,6 +724,30 @@
                        <ActivityLog projects={projects} />
                   {:else if showLabelsFilters}
                        <LabelsFiltersView projects={projects} />
+                  {:else if viewMode === 'calendar'}
+                      <CalendarView 
+                          tasks={sortedTasks} 
+                          on:toggle={toggleTask}
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                      />
+                  {:else if activeProjectId === 'upcoming'}
+                       <UpcomingView 
+                          tasks={sortedTasks} 
+                          projects={projects}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                       />
+                  {:else if groupBy !== 'none' && groupBy !== 'date'}
+                       <!-- GroupBy overrides project view -->
+                       <GroupedListView 
+                          groups={groupedTasks} 
+                          projects={projects}
+                          on:toggle={toggleTask} 
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                       />
                   {:else if viewMode === 'list' && groupBy === 'date'}
                       <ListView 
                           tasks={sortedTasks} 
@@ -736,44 +759,7 @@
                           on:reorderTask={handleReorderTask}
                           on:nestedReorder={handleNestedReorder}
                       />
-                  {:else if viewMode === 'list'}
-                      <ListView 
-                          tasks={sortedTasks} 
-                          {projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask}
-                          on:contextmenu={handleContextMenu}
-                          on:reorderTask={handleReorderTask}
-                          on:nestedReorder={handleNestedReorder}
-                      />
-                  {:else if viewMode === 'calendar'}
-                      <CalendarView 
-                          tasks={sortedTasks} 
-                          on:toggle={toggleTask}
-                          on:edit={handleEditTask}
-                          on:contextmenu={handleContextMenu}
-                      />
-                  {:else if filteredTasks.length === 0 && !searchQuery}
-                       <div class="empty-state">
-                           <p>All clear! Relax and recharge.</p>
-                       </div>
-                  {:else if activeProjectId === 'upcoming'}
-                       <UpcomingView 
-                          tasks={sortedTasks} 
-                          projects={projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask}
-                          on:contextmenu={handleContextMenu}
-                       />
-                  {:else if groupBy !== 'none' && groupBy !== 'date'}
-                       <GroupedListView 
-                          groups={groupedTasks} 
-                          projects={projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask}
-                          on:contextmenu={handleContextMenu}
-                       />
-                  {:else if !['inbox', 'today', 'upcoming'].includes(activeProjectId) && activeProjectId && projects.find(p => p.id === activeProjectId)}
+                  {:else if !searchQuery && !['inbox', 'today', 'upcoming'].includes(activeProjectId ?? '') && activeProjectId && projects.find(p => p.id === activeProjectId)}
                        <ProjectView 
                           tasks={sortedTasks} 
                           projects={projects}
@@ -789,13 +775,18 @@
                           on:nestedReorder={handleNestedReorder}
                           on:reorderTasksVector={handleReorderTasksVector}
                        />
+                  {:else if filteredTasks.length === 0 && !searchQuery}
+                       <div class="empty-state">
+                           <p>All clear! Relax and recharge.</p>
+                       </div>
                   {:else}
                        <ListView 
                           tasks={sortedTasks} 
-                          projects={projects}
+                          {projects}
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask} 
                           on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
                           on:nestedReorder={handleNestedReorder}
                        />
                   {/if}
@@ -819,12 +810,13 @@
               onsave={(updatedTask: TodoItem) => saveTaskDetails({ detail: updatedTask } as CustomEvent<TodoItem>)}
               onclose={() => editingTask = null}
               oncreateSubtask={(detail: {parentId: string, title: string}) => handleCreateSubtask({ detail } as CustomEvent<{parentId: string, title: string}>)}
+              ontoggleSubtask={(sub: TodoItem) => toggleTask({ detail: sub } as CustomEvent<TodoItem>)}
           />
       {/key}
   {/if}
   
   {#if isSettingsOpen}
-      <SettingsView on:close={() => isSettingsOpen = false} />
+      <SettingsView onclose={() => isSettingsOpen = false} />
   {/if}
 
   {#if contextMenuData}

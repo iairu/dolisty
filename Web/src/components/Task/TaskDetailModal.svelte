@@ -13,6 +13,7 @@
       projects = [],
       onsave,
       oncreateSubtask,
+      ontoggleSubtask,
       onclose
   } = $props<{ 
       task: TodoItem, 
@@ -20,6 +21,7 @@
       projects: Project[],
       onsave: (updatedTask: TodoItem) => void,
       oncreateSubtask: (detail: { parentId: string, title: string }) => void,
+      ontoggleSubtask: (sub: TodoItem) => void,
       onclose: () => void
   }>();
 
@@ -117,8 +119,10 @@
                      <div class="section-header">Sub-tasks</div>
                      <ul class="subtask-list">
                          {#each subtasks as sub (sub.id)}
-                             <li class="subtask-item">
-                                 <div class="circle" class:checked={sub.isChecked}></div>
+                             <li class="subtask-item" onclick={() => ontoggleSubtask?.(sub)} style="cursor:pointer">
+                                 <div class="circle" class:checked={sub.isChecked}>
+                                     {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
+                                 </div>
                                  <span class:checked={sub.isChecked}>{sub.title}</span>
                              </li>
                          {/each}
@@ -139,12 +143,13 @@
                        <CommentThread
                            comments={task.comments ?? []}
                            taskId={task.id}
-                           on:addComment={async (e) => {
+                           onaddComment={async (e: any) => {
                                const c = await activeAdapter.addComment(e.detail.taskId, e.detail.text);
                                task = { ...task, comments: [...(task.comments ?? []), c] };
                            }}
                        />
-                  </div>            </div>
+                  </div>
+            </div>
 
             <!-- Right Column: Metadata Sidebar -->
             <div class="modal-sidebar">
@@ -167,7 +172,7 @@
                          value={dueDateStr} 
                          isOpen={isDatePickerOpen}
                          onclose={() => isDatePickerOpen = false}
-                         on:select={(e) => dueDateStr = e.detail}
+                         onselect={(e: any) => { dueDateStr = e.detail; isDatePickerOpen = false; }}
                      />
                  </div>
                  

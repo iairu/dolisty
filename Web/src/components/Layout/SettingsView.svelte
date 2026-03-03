@@ -1,11 +1,10 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { createEventDispatcher } from 'svelte';
     import { fly, fade } from 'svelte/transition';
     import ThemeSwitcher from './ThemeSwitcher.svelte';
     import { DataService } from '../../services/DataService';
 
-    const dispatch = createEventDispatcher();
+    let { onclose } = $props<{ onclose: () => void }>();
     let isCompact = false;
     let isSoundEnabled = true;
     let showCompleted = false;
@@ -40,7 +39,7 @@
     }
 
     function close() {
-        dispatch('close');
+        onclose();
     }
 
     async function handleExportJSON() {

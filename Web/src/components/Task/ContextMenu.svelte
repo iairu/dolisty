@@ -51,7 +51,7 @@
     {#if showDatePicker}
         <DatePicker 
             value={task.dueDate} 
-            on:select={(e) => action('setCustomDate', e.detail.date)} 
+            onselect={(e: any) => action('setCustomDate', e.detail.date)} 
         />
         <div class="divider"></div>
         <button class="menu-item" onclick={() => showDatePicker = false}>

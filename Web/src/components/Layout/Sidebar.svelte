@@ -226,6 +226,32 @@
                   />
               </li>
           {/if}
+          {#if isAddingGroup}
+              <li class="group-header-input">
+                  <input 
+                      id="new-group-input"
+                      type="text" 
+                      bind:value={newGroupName} 
+                      placeholder="Group Name"
+                      class="inline-input"
+                      onkeydown={(e) => {
+                          if (e.key === 'Enter') {
+                              if (newGroupName.trim()) dispatch('createProjectGroup', { name: newGroupName });
+                              isAddingGroup = false;
+                              newGroupName = '';
+                          } else if (e.key === 'Escape') {
+                              isAddingGroup = false;
+                              newGroupName = '';
+                          }
+                      }}
+                      onblur={() => {
+                          if (newGroupName.trim()) dispatch('createProjectGroup', { name: newGroupName });
+                          isAddingGroup = false;
+                          newGroupName = '';
+                      }}
+                  />
+              </li>
+          {/if}
       </ul>
       
       <div class="footer-actions">
