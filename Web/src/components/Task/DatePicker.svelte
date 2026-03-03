@@ -15,8 +15,8 @@
   }>();
 
   let currentDate = $state(new Date());
-  let currentMonth = $state(currentDate.getMonth());
-  let currentYear = $state(currentDate.getFullYear());
+  let currentMonth = $state(new Date().getMonth());
+  let currentYear = $state(new Date().getFullYear());
 
   $effect(() => {
       if (isOpen) {

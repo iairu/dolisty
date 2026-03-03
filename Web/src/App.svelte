@@ -3,6 +3,7 @@
   import { activeAdapter } from './services/Adapter';
   import { SearchIndex } from './services/SearchIndex';
   import { SoundService } from './services/SoundService';
+  import { HLC } from './lib/HLC';
   import type { TodoItem, Project, Section } from './lib/types';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
   
@@ -39,7 +40,7 @@
   let isSettingsOpen = $state(false);
   let isQuickAddOpen = $state(false);
   let contextMenuData = $state<{ x: number, y: number, task: TodoItem } | null>(null);
-  let groupBy = $state<'none' | 'priority' | 'project'>('none');
+  let groupBy = $state<'none' | 'priority' | 'project' | 'section'>('none');
   let sortBy = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
   // Phase 11-15: extended view routing
   let showKarmaView = $state(false);
@@ -146,6 +147,25 @@
            });
            map.forEach((ts, name) => groups.push({ name, tasks: ts }));
            groups.sort((a,b) => a.name.localeCompare(b.name));
+      } else if (groupBy === 'section') {
+           // Get sections scoped to the current project
+           const projectSections = sections
+               .filter(s => s.projectId === (activeProjectId || 'inbox'))
+               .sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+           
+           // First: tasks with a section
+           projectSections.forEach(sec => {
+               const secTasks = sortedTasks.filter(t => t.sectionId === sec.id);
+               if (secTasks.length > 0) {
+                   groups.push({ name: sec.name, tasks: secTasks });
+               }
+           });
+           
+           // Then: tasks with no section
+           const unsectioned = sortedTasks.filter(t => !t.sectionId);
+           if (unsectioned.length > 0) {
+               groups.push({ name: 'No Section', tasks: unsectioned });
+           }
       }
       return groups;
   });
@@ -272,9 +292,7 @@
       await activeAdapter.saveTask(newTask);
   }
 
-  // ... existing updateTask ...
 
-  // ... existing handleEditTask, saveTaskDetails, toggleTask, handleContextMenu ...
 
   async function handleCreateProject(event: CustomEvent<{ name: string }>) {
       const { name } = event.detail;
@@ -295,17 +313,20 @@
 
 
   async function handleAddSection() {
-       if (!activeProjectId || ['inbox','today','upcoming', 'calendar'].includes(activeProjectId)) {
+       // Sections are allowed for real projects AND inbox, but not for virtual views
+       if (!activeProjectId || ['today','upcoming', 'calendar'].includes(activeProjectId)) {
            alert("Cannot add sections to this view.");
            return;
        }
        const name = prompt("Enter section name:");
        if (!name) return;
+       // For inbox, use 'inbox' as the projectId
+       const targetProjectId = activeProjectId === 'inbox' ? 'inbox' : activeProjectId!;
        const newSection: Section = {
            id: crypto.randomUUID(),
-           projectId: activeProjectId!,
+           projectId: targetProjectId,
            name,
-           sortOrder: sections.filter(s => s.projectId === activeProjectId).length,
+           sortOrder: sections.filter(s => s.projectId === targetProjectId).length,
            updatedAt: new Date(),
            hlc_timestamp: HLC.getInstance().now()
        };
@@ -505,7 +526,11 @@
       }
   }
 
-  // ... existing setActiveProject ...
+  function setActiveProject(event: CustomEvent<string | null>) {
+      activeProjectId = event.detail;
+      setSpecialView(null); // Clear special views when navigating
+      searchQuery = ''; // Clear search on nav
+  }
 
   function handleSearch(event: CustomEvent<string>) {
       searchQuery = event.detail;
@@ -562,6 +587,7 @@
               <option value="none">Group: None</option>
               <option value="priority">Group: Priority</option>
               <option value="project">Group: Project</option>
+              <option value="section">Group: Section</option>
            </select>
 
            <select bind:value={sortBy} class="group-select no-drag" title="Sort By">
@@ -669,9 +695,9 @@
                   {/if}
               {/if}
               
-              {#if viewMode === 'list' && !searchQuery && activeProjectId !== 'calendar'}
+              {#if viewMode === 'list' && !searchQuery && activeProjectId !== 'calendar' && !showKarmaView && !showActivityLog && !showLabelsFilters}
                   <div class="task-input-container">
-                       <TaskInput on:submit={addTask} />
+                       <TaskInput onsubmit={(d: any) => addTask({ detail: d } as CustomEvent<any>)} />
                   </div>
               {/if}
           </div>
@@ -684,9 +710,9 @@
               task={editingTask} 
               subtasks={tasks.filter(t => t.parentId === editingTask!.id)}
               projects={projects}
-              on:save={saveTaskDetails} 
-              on:close={() => editingTask = null} 
-              on:createSubtask={handleCreateSubtask}
+              onsave={(updatedTask: TodoItem) => saveTaskDetails({ detail: updatedTask } as CustomEvent<TodoItem>)}
+              onclose={() => editingTask = null}
+              oncreateSubtask={(detail: {parentId: string, title: string}) => handleCreateSubtask({ detail } as CustomEvent<{parentId: string, title: string}>)}
           />
       {/key}
   {/if}

@@ -5,7 +5,11 @@
 
   const dispatch = createEventDispatcher();
   
-  let { tasks = [], projects = [] } = $props<{ tasks: TodoItem[], projects: Project[] }>();
+  let { tasks = [], projects = [], groupByDate = false } = $props<{ 
+      tasks: TodoItem[], 
+      projects: Project[],
+      groupByDate?: boolean 
+  }>();
   
   function getProjectName(projectId?: string) {
       if (!projectId || projectId === 'inbox') return undefined;
@@ -79,7 +83,8 @@
             <div class="empty-title">You're all done</div>
             <div class="empty-subtitle">Enjoy the rest of your day!</div>
         </div>
-    {:else}
+    {:else if groupByDate}
+        <!-- Date-bucketed view (opt-in) -->
         <div class="groups-container">
             {#each groupedTasks() as group}
                 <div class="task-group">
@@ -99,10 +104,28 @@
                                 on:edit={(e) => dispatch('edit', e.detail)}
                                 on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
                                 on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
+                                on:reparent={(e) => dispatch('reparent', e.detail)}
                             />
                         {/each}
                     </div>
                 </div>
+            {/each}
+        </div>
+    {:else}
+        <!-- Flat view (default) -->
+        <div class="group-tasks flat">
+            {#each tasks.filter(t => !t.parentId) as task (task.id)}
+                <TaskNode 
+                    {task} 
+                    {childrenMap} 
+                    {projects}
+                    level={0}
+                    on:toggle={(e) => dispatch('toggle', e.detail)}
+                    on:edit={(e) => dispatch('edit', e.detail)}
+                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                    on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
+                    on:reparent={(e) => dispatch('reparent', e.detail)}
+                />
             {/each}
         </div>
     {/if}

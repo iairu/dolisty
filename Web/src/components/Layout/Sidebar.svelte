@@ -127,16 +127,6 @@
               <span class="label">Upcoming</span>
           </li>
 
-          <!-- svelte-ignore a11y_click_events_have_key_events -->
-          <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-          <li
-            class:active={activeProjectId === 'calendar'}
-            onclick={() => dispatch('select', 'calendar')} 
-            role="button" tabindex="0"
-          >
-               <span class="icon">🗓️</span>
-               <span class="label">Calendar</span>
-          </li>
       </ul>
       
       <div class="divider"></div>
@@ -147,7 +137,7 @@
       </div>
       
       <ul class="projects-list">
-          {#each projects as project (project.id)}
+          {#each projects.filter(p => p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox') as project (project.id)}
               <!-- svelte-ignore a11y_click_events_have_key_events -->
               <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
               <li 
@@ -196,6 +186,7 @@
   </nav>
 
   <!-- Drag handle for resizing -->
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div class="resizer" onmousedown={startResize} role="separator" aria-orientation="vertical"></div>
 </aside>
 

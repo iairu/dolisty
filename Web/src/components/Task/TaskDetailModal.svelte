@@ -97,6 +97,7 @@
         class="modal-content"
         role="dialog"
         aria-modal="true"
+        tabindex="-1"
         onclick={(e) => e.stopPropagation()}
     >
         <div class="modal-header">
@@ -149,15 +150,15 @@
                      <label for="project">Project</label>
                      <select id="project" bind:value={projectId}>
                          <option value="inbox">Inbox</option>
-                         {#each projects as p}
+                         {#each projects.filter(p => p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox') as p}
                              <option value={p.id}>{p.name}</option>
                          {/each}
                      </select>
                  </div>
                  
                  <div class="form-group date-group">
-                     <label>Due Date</label>
-                     <button class="date-trigger" onclick={() => isDatePickerOpen = true}>
+                     <label for="due-date-btn">Due Date</label>
+                     <button id="due-date-btn" class="date-trigger" onclick={() => isDatePickerOpen = true}>
                          {dueDateStr ? new Date(dueDateStr).toLocaleDateString() : 'Add Due Date'}
                      </button>
                      <DatePicker 
@@ -180,7 +181,7 @@
 
                  <!-- Attachments Section -->
                  <div class="section attachments-section">
-                     <label>Attachments</label>
+                     <span class="form-label">Attachments</span>
                      <ul class="attachment-list">
                          {#each attachments as attId}
                              <li class="attachment-item">

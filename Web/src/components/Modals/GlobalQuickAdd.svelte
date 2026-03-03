@@ -10,7 +10,7 @@
        onsubmit: (task: ParsedInput | { title: string }) => void;
    }>();
 
-   let modalContainer: HTMLDivElement;
+   let modalContainer = $state<HTMLDivElement | null>(null);
 
    function handleKeydown(e: KeyboardEvent) {
        if (e.key === 'Escape' && isOpen) {
@@ -48,6 +48,7 @@
        bind:this={modalContainer}
        onclick={handleBackdropClick}
        transition:fade={{ duration: 150 }}
+       tabindex="-1"
        role="dialog"
        aria-modal="true"
    >

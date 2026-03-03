@@ -67,3 +67,58 @@ adding task through kanban view, or adding project only shows popup but the ui d
 ---
 
 instead add and turn components and frontend features into robust detail oriented todo list application, make long lengthy plans for features, feature testing and feature precision, make as close to todoist as possible, then execute
+
+---
+
+when running using solely npm run dev (which should work):
+- adding task doesnt add task in all existing views
+- clicking buttons in sidebar does nothing
+- adding new project does nothing
+- adding section does nothing
+- etc
+
+---
+
+adding tasks and projects still does not work in web (npm run dev) view, add unit tests for this as well, also adding tasks in kanban view causes following error:
+Uncaught (in promise) ReferenceError: HLC is not defined
+    handleAddTaskFromKanban App.svelte:330
+    createEventDispatcher index-client.js:178
+    __keydown KanbanView.svelte:133
+    handle_event_propagation events.js:261
+    event_handle render.js:194
+    _mount render.js:203
+    mount render.js:68
+    <anonymous> main.ts:12
+
+same for adding a project
+make sure that if using web-only view all additions and changes are reflected in localStorage only (different from using Swift view, where the changes should be reflected over iCloud)
+
+---
+
+Uncaught TypeError: $$props.oncreateSubtask is not a function
+    addSubtask TaskDetailModal.svelte:150
+    handle_event_propagation events.js:261
+    event_handle render.js:194
+    _mount render.js:203
+    mount render.js:68
+    <anonymous> main.ts:12
+
+x, cancel and save on expanded task modal does nothing, also:
+Uncaught TypeError: $$props.onsave is not a function
+    save TaskDetailModal.svelte:144
+    handle_event_propagation events.js:261
+    event_handle render.js:194
+    _mount render.js:203
+    mount render.js:68
+    <anonymous> main.ts:12
+
+adding tasks works only in kanban view, but not on normal view
+
+inbox is showed twice in projects dropdown
+
+remove calendar button from sidebar as it is redundant and does not work properly (the other calendar button next to kanban view button works well)
+
+---
+
+added sections should not be global over all projects, but only for the specific project, also support adding sections to index and do not show index as a project in sidebar (but keep showing it as a project in projects dropdown)
+
