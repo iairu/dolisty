@@ -188,6 +188,23 @@ button[data-primary] .shortcut-hint,
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* ── .plain-btn — Opt out of glass for icon / ghost buttons ─────────────── */
+/* Add class="plain-btn" to any button that should look completely transparent */
+.plain-btn,
+.plain-btn::before,
+.plain-btn::after {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.plain-btn:hover {
+  background-color: var(--color-bg-hover) !important;
+}
+
+
 /* Utility Classes for Robustness & Performance */
 
 /* RESEARCH 2.3: Layout Thrashing Prevention */

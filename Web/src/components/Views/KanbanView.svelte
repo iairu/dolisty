@@ -14,13 +14,15 @@
 
   let columns = $derived.by(() => {
       const cols: { id: string, title: string, tasks: TodoItem[] }[] = [];
+      const sectionIds = new Set(sections.map(s => s.id));
       
-      const unsectioned = tasks.filter(t => !t.sectionId);
+      // Tasks with no sectionId OR an sectionId that no longer exists → 'No Section'
+      const unsectioned = tasks.filter(t => !t.sectionId || !sectionIds.has(t.sectionId));
       if (unsectioned.length > 0 || sections.length === 0) {
           cols.push({ id: 'undefined', title: 'No Section', tasks: unsectioned });
       }
       
-      const sortedSections = [...sections].sort((a,b) => a.order - b.order);
+      const sortedSections = [...sections].sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
       
       sortedSections.forEach(s => {
           const sectionTasks = tasks.filter(t => t.sectionId === s.id);
@@ -222,11 +224,13 @@
     
     .column-content {
         flex: 1;
+        min-height: 0; /* Required for overflow:auto to work in flex child */
         overflow-y: auto;
         padding: 0 var(--spacing-sm);
+        padding-bottom: var(--spacing-md);
         display: flex;
         flex-direction: column;
-        gap: 6px; 
+        gap: 6px;
     }
 
     /* Drag wrapper */

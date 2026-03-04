@@ -173,3 +173,17 @@ make the macos window fully resizeable, adjust css so that buttons have a highli
 ---
 
 adjust glass border and highlight animation to be more subtle, make sure that keyboard hints are always visible by adjusting the color on primary buttons to be more contrasted against the background of the button, make sure tasks in task list view are full width always, make it more clear projects can be dropped onto project groups and add default group (project always has to belong to a group from now on), karma is still not being counted on task completion and has useless header leftover from last opened view
+
+---
+
+add xcode compilation test and adjust .github pipeline to work with latest versions of the app targeting macos 12 and ios 15, make the app buildable on ios, improve icloud sync and data persistence, add support for tags, .task-item needs to have width: 100%, some buttons are missing the glass effect, .drag-icon no longer works in task list (.list-view) for dragging, board view shows some tasks not visible in list view, in board view .column-content improperly resizes height of tasks when they do not fit on screen instead make the column(s) scrollable
+
+pick date from calendar is still broken:
+Uncaught TypeError: can't access property "task", $.get(...) is null
+    get task App.svelte:1607
+    action ContextMenu.svelte:46
+    onselect ContextMenu.svelte:55
+    selectDate DatePicker.svelte:106
+    __click DatePicker.svelte:157
+
+opening settings improperly resets theme to default (e.g. if dark theme was toggled using .theme-btn settings turns it back to light theme)

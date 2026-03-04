@@ -16,6 +16,7 @@
   let showDatePicker = $state(false);
   
   function handleClickOutside(e: MouseEvent) {
+      if (showDatePicker) return; // Don't close while datepicker is open
       if (menuEl && !menuEl.contains(e.target as Node)) {
           dispatch('close');
       }
@@ -44,6 +45,10 @@
           return;
       }
       dispatch('action', { action: act, value: val, task });
+      // Close menu after dispatching (except for toggleDatePicker which is handled above)
+      if (act !== 'toggleDatePicker') {
+          dispatch('close');
+      }
   }
 </script>
 

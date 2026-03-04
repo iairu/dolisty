@@ -39,6 +39,9 @@
   let projectId = $state(task.projectId || 'inbox');
   // svelte-ignore state_referenced_locally
   let attachments = $state(task.attachments || []);
+  // svelte-ignore state_referenced_locally
+  let tags = $state<string[]>(task.tags || []);
+  let newTagInput = $state('');
   
   let newSubtaskTitle = $state('');
 
@@ -50,6 +53,7 @@
       dueDateStr = task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '';
       projectId = task.projectId || 'inbox';
       attachments = task.attachments || [];
+      tags = task.tags || [];
   });
   
   function save() {
@@ -61,9 +65,20 @@
           projectId: projectId === 'inbox' ? undefined : projectId,
           dueDate: dueDateStr ? new Date(dueDateStr) : undefined,
           attachments,
+          tags,
           updatedAt: new Date()
       };
       onsave(updatedTask);
+  }
+
+  function addTag() {
+      const t = newTagInput.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (t && !tags.includes(t)) tags = [...tags, t];
+      newTagInput = '';
+  }
+
+  function removeTag(tag: string) {
+      tags = tags.filter(t => t !== tag);
   }
 
   function addSubtask() {
@@ -100,11 +115,13 @@
         isDatePickerOpen = true;
     }
     if (e.key.toLowerCase() === 'p') {
-        // Focus priority? Or just cycle?
         document.getElementById('priority')?.focus();
     }
     if (e.key.toLowerCase() === 's') {
         document.getElementById('new-subtask-input')?.focus();
+    }
+    if (e.key.toLowerCase() === 't') {
+        document.getElementById('tag-input')?.focus();
     }
     if (e.key.toLowerCase() === 'a') {
         document.querySelector<HTMLInputElement>('input[type="file"]')?.click();
@@ -207,6 +224,29 @@
                          <option value={3}>Priority 3</option>
                          <option value={4}>Priority 4</option>
                      </select>
+                 </div>
+
+                 <!-- Tags Section -->
+                 <div class="form-group">
+                     <label for="tag-input">Tags <ShortcutHint key="T" /></label>
+                     <div class="tags-editor">
+                         {#each tags as tag}
+                             <span class="tag-pill">
+                                 @{tag}
+                                 <button class="plain-btn tag-remove" onclick={() => removeTag(tag)} aria-label="Remove tag">
+                                     ×
+                                 </button>
+                             </span>
+                         {/each}
+                         <input
+                             id="tag-input"
+                             type="text"
+                             class="tag-input"
+                             bind:value={newTagInput}
+                             placeholder="Add tag…"
+                             onkeydown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
+                         />
+                     </div>
                  </div>
 
                  <!-- Attachments Section -->
@@ -544,4 +584,56 @@
         width: 100%;
         justify-content: center;
     }
+
+    /* ── Tags editor ──────────────────────────────────────────────────────── */
+    .tags-editor {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        min-height: 36px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        padding: 6px 8px;
+        background: var(--color-bg-base);
+    }
+
+    .tag-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px 2px 8px;
+        border-radius: 20px;
+        background: color-mix(in srgb, var(--color-priority-2) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--color-priority-2) 30%, transparent);
+        font-size: 12px;
+        color: var(--color-priority-2);
+        font-family: var(--font-family-mono);
+    }
+
+    .tag-remove {
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--color-text-secondary);
+        padding: 0;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+    .tag-remove:hover { color: var(--color-priority-1); background: none !important; }
+
+    .tag-input {
+        flex: 1;
+        min-width: 80px;
+        border: none;
+        background: transparent;
+        font-size: 13px;
+        color: var(--color-text-primary);
+        padding: 0;
+    }
+    .tag-input:focus { outline: none; }
 </style>

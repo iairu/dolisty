@@ -1,4 +1,5 @@
 import CoreData
+import CloudKit
 
 struct PersistenceController {
     static let shared = PersistenceController()
@@ -36,43 +37,110 @@ struct PersistenceController {
     let container: NSPersistentCloudKitContainer
 
     init(inMemory: Bool = false) {
-        print("DEBUG: Initializing PersistenceController...")
         container = NSPersistentCloudKitContainer(name: "TodoList")
-        print("DEBUG: Container initialized. Name: \(container.name)")
         
         if let description = container.persistentStoreDescriptions.first {
-            print("DEBUG: Found store description: \(description)")
-            // Enable persistent history tracking for robust sync
+            // Enable persistent history tracking for CloudKit sync
             description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+            // Receive remote change notifications for real-time sync
             description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
             
             if inMemory {
                 description.url = URL(fileURLWithPath: "/dev/null")
+            } else {
+                // Ensure CloudKit is configured for the correct container
+                // (set in entitlements; this is automatic with NSPersistentCloudKitContainer)
             }
-        } else {
-            print("DEBUG: No persistent store description found!")
         }
         
-        container.loadPersistentStores(completionHandler: { (storeDescription, error) in
+        container.loadPersistentStores { storeDescription, error in
             if let error = error as NSError? {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-
-                /*
-                 Typical reasons for an error here include:
-                 * The parent directory does not exist, cannot be created, or disallows writing.
-                 * The persistent store is not accessible, due to permissions or data protection when the device is locked.
-                 * The device is out of space.
-                 * The store could not be migrated to the current model version.
-                 Check the error message to determine what the actual problem is.
-                 */
-                // fatalError("Unresolved error \(error), \(error.userInfo)")
-                print("Unresolved error \(error), \(error.userInfo)")
+                // Log error but don't crash — CloudKit fails gracefully (e.g. no network)
+                print("⚠️ PersistenceController: failed to load store: \(error), \(error.userInfo)")
+                // Post a notification so UI can show an offline badge if desired
+                NotificationCenter.default.post(
+                    name: .persistentStoreLoadFailed,
+                    object: error
+                )
             }
-        })
+        }
         
-        // Automerge changes from parent context or cloud
+        // Auto-merge changes that arrive from CloudKit or other contexts
         container.viewContext.automaticallyMergesChangesFromParent = true
+        // Last-write-wins per property (safest for concurrent edits)
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        
+        // Listen for remote CloudKit changes and refresh UI
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleRemoteChange(_:)),
+            name: .NSPersistentStoreRemoteChange,
+            object: container.persistentStoreCoordinator
+        )
     }
+    
+    /// Called when CloudKit pushes a remote change. Merges history into the view context.
+    @objc private func handleRemoteChange(_ notification: Notification) {
+        container.viewContext.perform {
+            self.mergeCloudKitHistory()
+        }
+    }
+
+    /// Processes persistent history transactions from CloudKit and merges them into the view context.
+    func mergeCloudKitHistory() {
+        let context = container.newBackgroundContext()
+        context.performAndWait {
+            let request = NSPersistentHistoryChangeRequest.fetchHistory(after: lastHistoryToken)
+            guard
+                let result = try? context.execute(request) as? NSPersistentHistoryResult,
+                let transactions = result.result as? [NSPersistentHistoryTransaction],
+                !transactions.isEmpty
+            else { return }
+            
+            // Merge into the view context on the main queue
+            let objectIDs = transactions.flatMap { $0.changes?.compactMap { $0.changedObjectID } ?? [] }
+            DispatchQueue.main.async {
+                objectIDs.forEach { self.container.viewContext.refresh(
+                    self.container.viewContext.object(with: $0),
+                    mergeChanges: true
+                )}
+            }
+            
+            // Advance our history token
+            lastHistoryToken = transactions.last?.token
+        }
+    }
+
+    // MARK: - History Token persistence
+    
+    private let historyTokenKey = "persistentHistoryToken"
+    
+    private var lastHistoryToken: NSPersistentHistoryToken? {
+        get {
+            guard let data = UserDefaults.standard.data(forKey: historyTokenKey) else { return nil }
+            return try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSPersistentHistoryToken.self, from: data)
+        }
+        set {
+            guard let token = newValue,
+                  let data = try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: true)
+            else { return }
+            UserDefaults.standard.set(data, forKey: historyTokenKey)
+        }
+    }
+
+    // MARK: - Save Helper
+
+    func save(context: NSManagedObjectContext? = nil) {
+        let ctx = context ?? container.viewContext
+        guard ctx.hasChanges else { return }
+        do {
+            try ctx.save()
+        } catch {
+            print("⚠️ CoreData save error: \(error)")
+        }
+    }
+}
+
+extension Notification.Name {
+    static let persistentStoreLoadFailed = Notification.Name("PersistentStoreLoadFailed")
 }

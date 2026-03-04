@@ -9,7 +9,7 @@
     let isCompact      = $state(false);
     let isSoundEnabled = $state(true);
     let showCompleted  = $state(false);
-    let colorTheme     = $state('light');
+    let colorTheme     = $state<'system' | 'light' | 'dark'>('system');
     let defaultView    = $state<'list' | 'board' | 'calendar'>('list');
     let defaultSort    = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
     let firstDayOfWeek = $state<'sunday' | 'monday'>('monday');
@@ -22,7 +22,7 @@
         isCompact           = localStorage.getItem('compactMode') === 'true';
         isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
         showCompleted       = localStorage.getItem('showCompleted') === 'true';
-        colorTheme          = localStorage.getItem('colorTheme') || 'light';
+        colorTheme          = (localStorage.getItem('theme') as any) || 'system';
         defaultView         = (localStorage.getItem('defaultView') as any) || 'list';
         defaultSort         = (localStorage.getItem('defaultSort') as any) || 'kanban';
         firstDayOfWeek      = (localStorage.getItem('firstDayOfWeek') as any) || 'monday';
@@ -42,8 +42,11 @@
 
     // ── Apply helpers ────────────────────────────────────────────────────────
     function applyTheme(theme: string) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('colorTheme', theme);
+        const root = document.documentElement;
+        if (theme === 'light') root.setAttribute('data-theme', 'light');
+        else if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        localStorage.setItem('theme', theme);
     }
 
     function applyCompact(compact: boolean) {

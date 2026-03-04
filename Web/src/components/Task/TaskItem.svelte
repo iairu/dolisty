@@ -86,6 +86,7 @@
 <style>
   .task-item {
       display: flex;
+      width: 100%;
       padding: var(--spacing-sm) 0;
       border-bottom: 1px solid var(--color-divider);
       gap: 0;
@@ -93,6 +94,7 @@
       align-items: flex-start;
       transition: background-color 0.15s ease;
       position: relative;
+      box-sizing: border-box;
   }
   
   .task-item:hover {
