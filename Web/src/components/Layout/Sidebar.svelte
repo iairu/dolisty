@@ -155,8 +155,8 @@
 <aside class:open={isOpen} style="width: {sidebarWidth}px">
   <div class="header">
       <div class="user-profile">
-          <span class="avatar">TD</span>
-          <span class="name">My Todoist Clone</span>
+          <img src="/assets/logo.png" alt="2dolisty Logo" class="avatar-img" />
+          <span class="name">2dolisty</span>
       </div>
       <div class="search-box">
           <input 
@@ -427,17 +427,11 @@
       font-weight: 600;
   }
   
-  .avatar {
-      width: 26px;
-      height: 26px;
-      background: var(--color-primary);
-      color: white;
-      border-radius: 50%;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
+  .avatar-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px; /* match the new squarer UI */
+      object-fit: contain;
   }
   
   .name {

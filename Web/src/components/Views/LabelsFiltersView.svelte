@@ -8,7 +8,7 @@
     type Label = { id: string; name: string; color: string };
     type FilterDef = { id: string; name: string; query: string; isValid: boolean };
 
-    const TODOIST_COLORS = [
+    const DOLISTY_COLORS = [
         { name: 'Berry Red',    value: '#b8256f' },
         { name: 'Red',          value: '#db4035' },
         { name: 'Orange',       value: '#ff9933' },
@@ -39,7 +39,7 @@
 
     // New label form
     let newLabelName = $state('');
-    let newLabelColor = $state(TODOIST_COLORS[0].value);
+    let newLabelColor = $state(DOLISTY_COLORS[0].value);
 
     // New filter form
     let newFilterName = $state('');
@@ -78,7 +78,7 @@
         saveLabels();
         dispatch('labelsChanged', labels);
         newLabelName = '';
-        newLabelColor = TODOIST_COLORS[0].value;
+        newLabelColor = DOLISTY_COLORS[0].value;
     }
 
     function deleteLabel(id: string) {
@@ -148,7 +148,7 @@
 
                     {#if editingLabelId === label.id}
                         <div class="color-picker-popover" transition:fly={{y: 4, duration: 150}}>
-                            {#each TODOIST_COLORS as c}
+                            {#each DOLISTY_COLORS as c}
                                 <button
                                     class="color-chip"
                                     style="background: {c.value}"
@@ -173,7 +173,7 @@
                 onkeydown={(e) => e.key === 'Enter' && addLabel()}
             />
             <select class="color-select" bind:value={newLabelColor}>
-                {#each TODOIST_COLORS as c}
+                {#each DOLISTY_COLORS as c}
                     <option value={c.value}>{c.name}</option>
                 {/each}
             </select>

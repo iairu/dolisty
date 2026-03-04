@@ -23,7 +23,7 @@
       
       // Padding for previous month
       // Monday start? Let's assume Sunday start for simplicity or locale? 
-      // Todoist uses Monday usually. Let's stick to Sunday start (standard JS 0). 
+      // 2dolisty uses Monday usually. Let's stick to Sunday start (standard JS 0). 
       // If Monday start (1), need offset adjustment.
       // Let's do Monday start for "Productivity" feels.
       // Sunday=0. Monday=1.
