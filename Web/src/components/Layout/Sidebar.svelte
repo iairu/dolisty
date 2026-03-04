@@ -39,14 +39,25 @@
   let isAddingGroup = $state(false);
   let newGroupName = $state('');
 
+  /** Which group ID is currently being dragged over (for visual feedback) */
+  let dragOverGroupId = $state<string | null>(null);
+
   // Resizable Sidebar Logic
   let sidebarWidth = $state(280);
   let isResizing = $state(false);
+
+  /** The implicit default group — created on first load if none exists */
+  const DEFAULT_GROUP_ID = '__default__';
 
   onMount(() => {
       const storedWidth = localStorage.getItem('sidebarWidth');
       if (storedWidth) {
           sidebarWidth = parseInt(storedWidth, 10);
+      }
+
+      // Ensure a default group exists
+      if (projectGroups && projectGroups.length === 0) {
+          dispatch('createProjectGroup', { name: 'Projects', id: DEFAULT_GROUP_ID });
       }
 
       const handleAddProject = () => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); };
@@ -92,8 +103,16 @@
       return gList.sort((a,b) => a.sortOrder - b.sortOrder);
   });
 
-  // Derived flat project list (ordered by group, then sortOrder if it existed)
-  let ungroupedProjects = $derived(projects.filter(p => !p.parentId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox'));
+  // Projects in a specific group — ungrouped projects show under the first/default group
+  function projectsInGroup(groupId: string): Project[] {
+      const inGroup = projects.filter(p => p.parentId === groupId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox');
+      // If this is the first group, also include ungrouped projects
+      if (groups.length > 0 && groups[0].id === groupId) {
+          const ungrouped = projects.filter(p => !p.parentId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox');
+          return [...inGroup, ...ungrouped];
+      }
+      return inGroup;
+  }
 
   // Project progress helpers
   function projectProgress(projectId: string): number {
@@ -109,8 +128,14 @@
       return (groupTasks.filter(t => t.isChecked).length / groupTasks.length) * 100;
   }
 
+  function handleProjectDragOver(e: DragEvent, groupId: string) {
+      e.preventDefault();
+      dragOverGroupId = groupId;
+  }
+
   function handleProjectDrop(e: DragEvent, targetGroupId?: string) {
       e.preventDefault();
+      dragOverGroupId = null;
       const projectId = e.dataTransfer?.getData('text/project-id');
       if (projectId) {
           dispatch('moveProjectToGroup', { projectId, parentId: targetGroupId });
@@ -204,15 +229,21 @@
       
       <ul class="projects-list">
           {#each groups as group}
+              <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
               <li 
                 class="group-header"
-                ondragover={(e) => e.preventDefault()}
+                class:drag-over={dragOverGroupId === group.id}
+                ondragover={(e) => handleProjectDragOver(e, group.id)}
+                ondragleave={() => dragOverGroupId = null}
                 ondrop={(e) => handleProjectDrop(e, group.id)}
+                role="group"
+                aria-label={group.name}
               >
+                  <span class="group-drop-hint">↓</span>
                   <span class="label" style="flex:1">{group.name}</span>
                   <CircularProgress progress={groupProgress(group.id)} size={14} strokeWidth={2} />
               </li>
-              {#each projects.filter(p => p.parentId === group.id) as project (project.id)}
+              {#each projectsInGroup(group.id) as project (project.id)}
                   <!-- svelte-ignore a11y_click_events_have_key_events -->
                   <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
                   <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -232,24 +263,6 @@
               {/each}
           {/each}
 
-          {#each ungroupedProjects as project (project.id)}
-              <!-- svelte-ignore a11y_click_events_have_key_events -->
-              <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-              <!-- svelte-ignore a11y_no_static_element_interactions -->
-              <li 
-                class:active={activeProjectId === project.id} 
-                onclick={() => selectProject(project.id)}
-                ondragover={(e) => e.preventDefault()}
-                ondrop={(e) => handleTaskDrop(e, project.id)}
-                draggable="true"
-                ondragstart={(e) => e.dataTransfer?.setData('text/project-id', project.id)}
-                role="button" tabindex="0"
-              >
-                  <span class="project-dot" style="background-color: {project.color}"></span>
-                  <span class="label" style="flex: 1">{project.name}</span>
-                  <CircularProgress progress={projectProgress(project.id)} size={14} strokeWidth={2} />
-              </li>
-          {/each}
           {#if isAddingProject}
               <li>
                   <span class="project-dot" style="background-color: #808080"></span>
@@ -477,9 +490,32 @@
       padding-top: 12px;
       padding-bottom: 4px;
       cursor: default;
+      border-radius: 6px;
+      border: 1px dashed transparent;
+      transition: border-color 0.15s, background-color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
   }
   
   li.group-header:hover { background-color: transparent; }
+
+  li.group-header.drag-over {
+      border-color: var(--color-primary);
+      background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+      color: var(--color-primary);
+  }
+
+  .group-drop-hint {
+      font-size: 10px;
+      opacity: 0;
+      transition: opacity 0.15s;
+      color: var(--color-primary);
+  }
+
+  li.group-header.drag-over .group-drop-hint {
+      opacity: 1;
+  }
 
   li.nested {
       padding-left: 20px;

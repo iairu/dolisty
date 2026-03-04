@@ -170,7 +170,7 @@
         font-size: var(--font-size-base);
         font-weight: 600;
         margin: 0;
-        padding: 0 var(--spacing-md);
+        padding: 0 var(--spacing-lg);
         padding-bottom: var(--spacing-sm);
         border-bottom: 1px solid var(--color-divider);
         display: flex;
@@ -185,7 +185,7 @@
     }
 
     .group-tasks {
-        padding: 0 var(--spacing-md);
+        padding: 0 var(--spacing-lg);
     }
 
     .empty-state {

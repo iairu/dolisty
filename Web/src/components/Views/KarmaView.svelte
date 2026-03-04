@@ -181,55 +181,6 @@
         gap: var(--spacing-lg);
     }
 
-    .karma-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: var(--spacing-md);
-    }
-
-    h1 {
-        margin: 0;
-        font-size: 28px;
-        font-weight: 700;
-    }
-
-    .subtitle {
-        margin: 4px 0 0;
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-sm);
-    }
-
-    .karma-badge {
-        text-align: center;
-        padding: var(--spacing-md) var(--spacing-lg);
-        border-radius: 16px;
-        background: color-mix(in srgb, var(--badge-color) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--badge-color) 30%, transparent);
-        display: flex;
-        flex-direction: column;
-        min-width: 120px;
-    }
-
-    .karma-points {
-        font-size: 28px;
-        font-weight: 800;
-        color: var(--badge-color);
-        line-height: 1;
-    }
-
-    .karma-label {
-        font-size: 11px;
-        color: var(--color-text-secondary);
-        margin: 4px 0 2px;
-    }
-
-    .level-title {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--badge-color);
-    }
-
     .loading {
         color: var(--color-text-secondary);
         padding: 40px;

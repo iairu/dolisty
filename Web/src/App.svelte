@@ -195,6 +195,9 @@
   });
 
   let activeProjectName = $derived.by(() => {
+       if (showKarmaView) return "✨ Karma & Activity";
+       if (showActivityLog) return "📋 Activity Log";
+       if (showLabelsFilters) return "🏷️ Labels & Filters";
        if (searchQuery) return "Search Results";
        if (activeProjectId === 'today') return "Today";
        if (activeProjectId === 'upcoming') return "Upcoming";
@@ -602,24 +605,24 @@
       
       if (updated.isChecked) {
            SoundService.getInstance().playSound('complete');
-           // Log for Karma / Activity tracking
-           activeAdapter.logAction({ 
-               id: crypto.randomUUID(),
-               taskId: task.id, 
-               actionType: 'completed',
-               projectId: task.projectId,
-               timestamp: new Date(),
-               hlc_timestamp: HLC.getInstance().now()
-           }).then(() => window.dispatchEvent(new Event('taskToggled'))).catch(console.warn);
+           // Log for Karma / Activity tracking — only pass the fields the adapter expects
+           try {
+               await activeAdapter.logAction({ 
+                   taskId: task.id, 
+                   actionType: 'completed',
+                   projectId: task.projectId,
+               });
+           } catch(e) { console.warn('logAction failed', e); }
+           window.dispatchEvent(new Event('taskToggled'));
       } else {
-           activeAdapter.logAction({ 
-               id: crypto.randomUUID(),
-               taskId: task.id, 
-               actionType: 'uncompleted',
-               projectId: task.projectId,
-               timestamp: new Date(),
-               hlc_timestamp: HLC.getInstance().now()
-           }).then(() => window.dispatchEvent(new Event('taskToggled'))).catch(console.warn);
+           try {
+               await activeAdapter.logAction({ 
+                   taskId: task.id, 
+                   actionType: 'uncompleted',
+                   projectId: task.projectId,
+               });
+           } catch(e) { console.warn('logAction failed', e); }
+           window.dispatchEvent(new Event('taskToggled'));
       }
   }
 

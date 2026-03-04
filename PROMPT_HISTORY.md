@@ -171,3 +171,5 @@ finish work on settings, make sure that all buttons and interactive elements hav
 make the macos window fully resizeable, adjust css so that buttons have a highlight animation when hovered over and liquid glass like border
 
 ---
+
+adjust glass border and highlight animation to be more subtle, make sure that keyboard hints are always visible by adjusting the color on primary buttons to be more contrasted against the background of the button, make sure tasks in task list view are full width always, make it more clear projects can be dropped onto project groups and add default group (project always has to belong to a group from now on), karma is still not being counted on task completion and has useless header leftover from last opened view
