@@ -21,7 +21,9 @@ struct TodoListApp: App {
                     notificationManager.requestAuthorization()
                     notificationManager.startObserving(context: persistenceController.container.viewContext)
                 }
+                .frame(minWidth: 600, minHeight: 400)
         }
+        .windowResizability(.contentMinSize)
         .commands {
             SidebarCommands()
             
