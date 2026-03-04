@@ -242,6 +242,14 @@
                   <span class="group-drop-hint">↓</span>
                   <span class="label" style="flex:1">{group.name}</span>
                   <CircularProgress progress={groupProgress(group.id)} size={14} strokeWidth={2} />
+                  {#if group.id !== '__default__'}
+                      <!-- svelte-ignore a11y_click_events_have_key_events -->
+                      <button 
+                          class="plain-btn delete-btn"
+                          title="Delete group"
+                          onclick={(e) => { e.stopPropagation(); dispatch('deleteProjectGroup', { id: group.id, name: group.name }); }}
+                      >×</button>
+                  {/if}
               </li>
               {#each projectsInGroup(group.id) as project (project.id)}
                   <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -259,6 +267,14 @@
                       <span class="project-dot" style="background-color: {project.color}"></span>
                       <span class="label" style="flex: 1">{project.name}</span>
                       <CircularProgress progress={projectProgress(project.id)} size={14} strokeWidth={2} />
+                      {#if project.id !== 'inbox'}
+                          <!-- svelte-ignore a11y_click_events_have_key_events -->
+                          <button
+                              class="plain-btn delete-btn"
+                              title="Delete project"
+                              onclick={(e) => { e.stopPropagation(); dispatch('deleteProject', { id: project.id, name: project.name }); }}
+                          >×</button>
+                      {/if}
                   </li>
               {/each}
           {/each}
@@ -444,17 +460,18 @@
       display: flex;
       align-items: center;
       padding: 6px 8px;
-      border-radius: 6px;
+      border-radius: 4px;
       cursor: pointer;
       color: var(--color-text-primary);
       gap: 10px;
       font-size: var(--font-size-base);
       margin-bottom: 2px;
-      transition: background-color 0.1s;
+      transition: background-color 0.15s, box-shadow 0.15s;
   }
 
   li:hover {
-      background-color: var(--color-bg-hover);
+      background-color: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .shortcut-hint {
@@ -476,7 +493,8 @@
   }
 
   li.active {
-      background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-primary) 20%, transparent);
       color: var(--color-primary);
       font-weight: 500;
   }
@@ -561,6 +579,25 @@
       line-height: 1;
   }
   .add-btn:hover { color: var(--color-text-primary); }
+
+  /* Delete (×) button — hidden until row hovered */
+  .delete-btn {
+      opacity: 0;
+      font-size: 14px;
+      line-height: 1;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      border-radius: 3px;
+      flex-shrink: 0;
+      transition: opacity 0.15s, color 0.15s, background-color 0.15s;
+  }
+  li:hover .delete-btn,
+  li.group-header:hover .delete-btn { opacity: 1; }
+  .delete-btn:hover { color: var(--color-priority-1) !important; background: color-mix(in srgb, var(--color-priority-1) 12%, transparent) !important; }
 
   .project-dot {
       width: 10px;

@@ -8,9 +8,11 @@ export interface DataAdapter {
 
     getProjects(): Promise<Project[]>;
     saveProject(project: Project): Promise<void>;
+    deleteProject(id: string): Promise<void>;
 
     getProjectGroups(): Promise<ProjectGroup[]>;
     saveProjectGroup(group: ProjectGroup): Promise<void>;
+    deleteProjectGroup(id: string): Promise<void>;
 
     getSections(): Promise<Section[]>;
     saveSection(section: Section): Promise<void>;
@@ -103,6 +105,12 @@ class WebAdapter implements DataAdapter {
         return json ? JSON.parse(json) : [];
     }
 
+    async deleteProject(id: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const projects = await this.getProjects();
+        localStorage.setItem(this.PROJECTS_KEY, JSON.stringify(projects.filter(p => p.id !== id)));
+    }
+
     async saveProjectGroup(group: ProjectGroup): Promise<void> {
         group.updatedAt = new Date();
         group.hlc_timestamp = HLC.getInstance().now();
@@ -117,6 +125,12 @@ class WebAdapter implements DataAdapter {
             groups.push(group);
         }
         localStorage.setItem(this.PROJECT_GROUPS_KEY, JSON.stringify(groups));
+    }
+
+    async deleteProjectGroup(id: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const groups = await this.getProjectGroups();
+        localStorage.setItem(this.PROJECT_GROUPS_KEY, JSON.stringify(groups.filter(g => g.id !== id)));
     }
 
     async getSections(): Promise<Section[]> {
@@ -262,6 +276,10 @@ class NativeIOSAdapter implements DataAdapter {
         return this.postMessage('saveProject', project);
     }
 
+    async deleteProject(id: string): Promise<void> {
+        return this.postMessage('deleteProject', { id });
+    }
+
     async getProjectGroups(): Promise<ProjectGroup[]> {
         return this.postMessage('getProjectGroups', {});
     }
@@ -270,6 +288,10 @@ class NativeIOSAdapter implements DataAdapter {
         group.updatedAt = new Date();
         group.hlc_timestamp = HLC.getInstance().now();
         return this.postMessage('saveProjectGroup', group);
+    }
+
+    async deleteProjectGroup(id: string): Promise<void> {
+        return this.postMessage('deleteProjectGroup', { id });
     }
 
     async getSections(): Promise<Section[]> {

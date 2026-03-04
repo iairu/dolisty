@@ -392,7 +392,7 @@
         width: 100%;
         max-width: 540px;
         max-height: 90vh;
-        border-radius: 12px;
+        border-radius: 6px;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         display: flex;
         flex-direction: column;
@@ -491,7 +491,7 @@
     .toggle-btn {
         width: 44px;
         height: 24px;
-        border-radius: 12px;
+        border-radius: 6px;
         background: var(--color-border);
         border: none;
         cursor: pointer;

@@ -47,6 +47,51 @@
       if (!projectId || projectId === 'inbox') return undefined;
       return projects.find(p => p.id === projectId)?.name;
   }
+
+  let draggingTaskId = $state<string | null>(null);
+  let dragOverTaskId = $state<string | null>(null);
+
+  function getTask(id: string): TodoItem | undefined {
+      for (const t of tasks) {
+          if (t.id === id) return t;
+      }
+      return undefined;
+  }
+
+  function handleDragStart(e: DragEvent, task: TodoItem) {
+      if (!e.dataTransfer) return;
+      draggingTaskId = task.id;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', task.id);
+  }
+
+  function handleDragOver(e: DragEvent, taskId: string) {
+      e.preventDefault();
+      dragOverTaskId = taskId;
+  }
+
+  function handleDragEnd() {
+      draggingTaskId = null;
+      dragOverTaskId = null;
+  }
+
+  function handleTaskDrop(e: DragEvent, targetTask: TodoItem) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      if (!draggingTaskId || draggingTaskId === targetTask.id) return;
+      
+      const draggedTask = getTask(draggingTaskId);
+      if (!draggedTask) return;
+      
+      dispatch('reorderTask', {
+          dragged: draggedTask,
+          target: targetTask,
+          position: 'after'
+      });
+      
+      handleDragEnd();
+  }
 </script>
 
 <div class="upcoming-view">
@@ -55,13 +100,25 @@
             <h3 class="group-header">{group.label} <span class="count">{group.tasks.length}</span></h3>
             <div class="group-list">
                 {#each group.tasks as task (task.id)}
-                     <TaskItem 
-                        {task} 
-                        projectName={getProjectName(task.projectId)}
-                        on:toggle={(e) => dispatch('toggle', e.detail)}
-                        on:edit={(e) => dispatch('edit', e.detail)}
-                        on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
-                    />
+                     <!-- svelte-ignore a11y_no_static_element_interactions -->
+                     <div 
+                         class="draggable-wrapper"
+                         class:is-dragging={draggingTaskId === task.id}
+                         class:drag-over={dragOverTaskId === task.id}
+                         draggable="true"
+                         ondragstart={(e) => handleDragStart(e, task)}
+                         ondragend={handleDragEnd}
+                         ondrop={(e) => handleTaskDrop(e, task)}
+                         ondragover={(e) => handleDragOver(e, task.id)}
+                     >
+                         <TaskItem 
+                            {task} 
+                            projectName={getProjectName(task.projectId)}
+                            on:toggle={(e) => dispatch('toggle', e.detail)}
+                            on:edit={(e) => dispatch('edit', e.detail)}
+                            on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                        />
+                     </div>
                 {/each}
             </div>
         </div>
@@ -108,5 +165,21 @@
         text-align: center;
         margin-top: 40px;
         color: var(--color-text-secondary);
+    }
+    
+    .draggable-wrapper {
+        transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .draggable-wrapper.is-dragging {
+        opacity: 0.4;
+        transform: scale(0.98);
+        z-index: 10;
+    }
+
+    .draggable-wrapper.drag-over {
+        border-bottom: 2px solid var(--color-primary);
+        padding-bottom: 2px;
+        margin-bottom: -4px;
     }
 </style>

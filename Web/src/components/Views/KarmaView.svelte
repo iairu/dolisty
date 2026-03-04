@@ -192,7 +192,7 @@
         align-items: center;
         gap: var(--spacing-md);
         padding: var(--spacing-md);
-        border-radius: 12px;
+        border-radius: 6px;
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
     }
@@ -226,7 +226,7 @@
     .goal-card {
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
-        border-radius: 12px;
+        border-radius: 6px;
         padding: var(--spacing-md);
         display: flex;
         flex-direction: column;
@@ -268,7 +268,7 @@
     .chart-card {
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
-        border-radius: 12px;
+        border-radius: 6px;
         padding: var(--spacing-md);
     }
 
@@ -321,7 +321,7 @@
     .stat-card {
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
-        border-radius: 12px;
+        border-radius: 6px;
         padding: var(--spacing-md);
         text-align: center;
         display: flex;

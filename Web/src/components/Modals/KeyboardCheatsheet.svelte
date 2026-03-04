@@ -89,7 +89,7 @@
     .panel {
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        border-radius: 12px;
+        border-radius: 6px;
         box-shadow: 0 20px 60px rgba(0,0,0,0.25);
         width: 100%;
         max-width: 480px;

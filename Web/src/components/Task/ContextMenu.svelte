@@ -119,7 +119,7 @@
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        border-radius: 8px; /* Elegant Todoist rounding */
+        border-radius: 6px; /* Squarer rounding */
         z-index: 1000;
         min-width: 220px;
         padding: 4px;
@@ -135,12 +135,13 @@
         padding: 8px 12px;
         background: none;
         border: none;
-        border-radius: 4px; /* Internal rounding on hover */
+        border-radius: 4px; /* Internal rounding */
         text-align: left;
         cursor: pointer;
-        color: inherit;
+        color: var(--color-text-primary);
+        font-size: var(--font-size-base);
         gap: 12px;
-        transition: background-color 0.1s;
+        transition: background-color 0.15s, box-shadow 0.15s;
     }
 
     .icon {

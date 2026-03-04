@@ -294,7 +294,7 @@
         background: var(--color-bg-base);
         width: 95%;
         max-width: 800px;
-        border-radius: 12px;
+        border-radius: 6px;
         box-shadow: 0 15px 50px rgba(0,0,0,0.2);
         display: flex;
         flex-direction: column;
@@ -369,14 +369,14 @@
         gap: 20px;
         background: var(--color-bg-sidebar);
         padding: 16px;
-        border-radius: 8px;
+        border-radius: 4px;
     }
     
     .notes-input {
         width: 100%;
         min-height: 120px;
         border: 1px solid var(--color-border);
-        border-radius: 8px;
+        border-radius: 4px;
         padding: 12px;
         font-family: inherit;
         background: transparent;

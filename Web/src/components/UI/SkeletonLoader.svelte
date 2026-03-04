@@ -46,7 +46,7 @@
 
     .skeleton-title {
         height: 14px;
-        border-radius: 8px;
+        border-radius: 4px;
         background: var(--color-border);
     }
 

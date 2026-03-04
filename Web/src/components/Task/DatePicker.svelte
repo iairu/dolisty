@@ -180,7 +180,7 @@
         width: 260px;
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        border-radius: 8px;
+        border-radius: 4px;
         box-shadow: var(--shadow-floating);
         display: flex;
         flex-direction: column;

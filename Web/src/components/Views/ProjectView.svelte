@@ -239,7 +239,7 @@
         font-weight: normal;
         background: var(--color-bg-sidebar);
         padding: 2px 8px;
-        border-radius: 12px;
+        border-radius: 6px;
     }
 
     .header-progress {

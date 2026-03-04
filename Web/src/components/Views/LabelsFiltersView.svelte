@@ -244,7 +244,7 @@
     .card {
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
-        border-radius: 12px;
+        border-radius: 6px;
         padding: var(--spacing-lg);
     }
 
@@ -369,7 +369,7 @@
         gap: 4px;
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        border-radius: 8px;
+        border-radius: 4px;
         box-shadow: var(--shadow-floating);
         padding: 8px;
     }

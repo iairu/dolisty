@@ -187,3 +187,7 @@ Uncaught TypeError: can't access property "task", $.get(...) is null
     __click DatePicker.svelte:157
 
 opening settings improperly resets theme to default (e.g. if dark theme was toggled using .theme-btn settings turns it back to light theme)
+
+---
+
+add ability to remove project group (move existing projects to default group when this happens), add ability to remove project with confirmation, dragging tasks in list view still only works when group by is set to none (for reordering), when group by none is set i am unable to open the task modal in list view, make sure that every clickable element has the liquid glass effect and also adjust borders to not be rounded for all elements anymore

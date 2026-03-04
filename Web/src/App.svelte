@@ -400,6 +400,53 @@
       await activeAdapter.saveProjectGroup(newGroup);
   }
 
+  async function handleDeleteProject(event: CustomEvent<{ id: string, name: string }>) {
+      const { id, name } = event.detail;
+      if (!confirm(`Delete project "${name}" and all its tasks?`)) return;
+      // Delete all tasks belonging to this project
+      const toDelete = tasks.filter(t => t.projectId === id);
+      await Promise.all(toDelete.map(t => activeAdapter.deleteTask(t.id)));
+      tasks = tasks.filter(t => t.projectId !== id);
+      await activeAdapter.deleteProject(id);
+      projects = projects.filter(p => p.id !== id);
+      // Return to inbox if deleted the active project
+      if (activeProjectId === id) activeProjectId = 'inbox';
+  }
+
+  async function handleDeleteProjectGroup(event: CustomEvent<{ id: string, name: string }>) {
+      const { id, name } = event.detail;
+      if (!confirm(`Delete group "${name}"? Its projects will be moved to the default group.`)) return;
+      // Find or create a default group to adopt orphaned projects
+      let defaultGroup = projectGroups.find(g => g.id !== id && g.name === 'Default');
+      if (!defaultGroup) {
+          // Use first remaining group, or create a new one
+          defaultGroup = projectGroups.find(g => g.id !== id);
+      }
+      if (!defaultGroup) {
+          // Create a Default group when deleting the last named group
+          defaultGroup = {
+              id: '__default__',
+              name: 'Default',
+              isCollapsed: false,
+              sortOrder: 0,
+              updatedAt: new Date(),
+              hlc_timestamp: HLC.getInstance().now()
+          };
+          projectGroups = [...projectGroups, defaultGroup];
+          await activeAdapter.saveProjectGroup(defaultGroup);
+      }
+      // Move all projects in the deleted group to the default group
+      const moved = projects
+          .filter(p => p.parentId === id)
+          .map(p => ({ ...p, parentId: defaultGroup!.id, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() }));
+      if (moved.length > 0) {
+          projects = projects.map(p => moved.find(m => m.id === p.id) ?? p);
+          await Promise.all(moved.map(p => activeAdapter.saveProject(p)));
+      }
+      // Delete the group
+      await activeAdapter.deleteProjectGroup(id);
+      projectGroups = projectGroups.filter(g => g.id !== id);
+  }
 
 
   async function handleAddSection() {
@@ -697,6 +744,8 @@
       on:karma={() => setSpecialView('karma')}
       on:createProject={handleCreateProject}
       on:createProjectGroup={handleCreateProjectGroup}
+      on:deleteProject={handleDeleteProject}
+      on:deleteProjectGroup={handleDeleteProjectGroup}
       on:moveTaskToProject={handleMoveTaskToProject}
       on:moveProjectToGroup={handleMoveProjectToGroup}
   />
@@ -814,6 +863,7 @@
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
                        />
                   {:else if groupBy !== 'none' && groupBy !== 'date'}
                        <!-- GroupBy overrides project view -->
@@ -823,6 +873,7 @@
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
                        />
                   {:else if viewMode === 'list' && groupBy === 'date'}
                       <ListView 
@@ -958,7 +1009,7 @@
       border: 1px solid var(--color-border);
       font-size: 18px;
       padding: 6px 10px;
-      border-radius: 8px;
+      border-radius: 4px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   .hamburger:hover { background: var(--color-bg-hover); }

@@ -188,7 +188,7 @@
         display: flex;
         flex-direction: column;
         height: 100%;
-        border-radius: 8px;
+        border-radius: 4px;
         transition: background-color 0.2s ease;
     }
 
@@ -219,7 +219,7 @@
         font-weight: normal;
         background: var(--color-bg-sidebar);
         padding: 2px 8px;
-        border-radius: 12px;
+        border-radius: 6px;
     }
     
     .column-content {
@@ -237,7 +237,7 @@
     .draggable-wrapper {
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        border-radius: 8px;
+        border-radius: 4px;
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         cursor: grab;
         transition: box-shadow 0.2s, opacity 0.2s;

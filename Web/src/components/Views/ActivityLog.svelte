@@ -241,7 +241,7 @@
         align-items: flex-start;
         gap: var(--spacing-sm);
         padding: 8px var(--spacing-sm);
-        border-radius: 8px;
+        border-radius: 4px;
         transition: background 0.15s;
     }
 

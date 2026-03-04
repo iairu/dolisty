@@ -164,7 +164,7 @@
         flex: 1;
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
-        border-radius: 8px;
+        border-radius: 4px;
         padding: 8px 12px;
     }
 
@@ -216,7 +216,7 @@
     .composer-box {
         flex: 1;
         border: 1px solid var(--color-border);
-        border-radius: 8px;
+        border-radius: 4px;
         overflow: hidden;
         background: var(--color-bg-base);
         transition: border-color 0.2s;

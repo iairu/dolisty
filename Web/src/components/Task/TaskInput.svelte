@@ -206,7 +206,7 @@
       background: var(--color-bg-hover);
       color: var(--color-text-secondary);
       padding: 2px 8px;
-      border-radius: 12px;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
   }

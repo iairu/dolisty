@@ -56,8 +56,8 @@
             {task} 
             projectName={projectName}
             on:toggle={handleToggle} 
-            on:edit 
-            on:contextmenu
+            on:edit={(e) => dispatch('edit', e.detail)}
+            on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
         />
      </div>
      
@@ -76,8 +76,8 @@
                         {projects}
                         level={level + 1}
                         on:toggle={handleToggle} 
-                        on:edit 
-                        on:contextmenu
+                        on:edit={(e) => dispatch('edit', e.detail)}
+                        on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
                         on:nestedReorder
                     />
                 </div>

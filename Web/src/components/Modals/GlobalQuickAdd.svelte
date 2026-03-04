@@ -84,7 +84,7 @@
        width: 100%;
        max-width: 600px;
        background: var(--color-bg-primary, #ffffff);
-       border-radius: 8px;
+       border-radius: 4px;
        box-shadow: 0 15px 50px rgba(0,0,0,0.2);
        padding: 8px 16px;
    }
@@ -96,7 +96,7 @@
             padding-right: 12px;
         }
         .modal-content {
-            border-radius: 12px;
+            border-radius: 6px;
         }
     }
 </style>
