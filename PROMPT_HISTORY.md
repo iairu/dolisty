@@ -161,3 +161,9 @@ every button, modal button, and interactive element should have a unique keyboar
 ---
 
 add ability to drag and drop projects between project groups, show project progress in sidebar, add project group progress in sidebar, activity log total completed tasks is still not updating on task completion
+
+---
+
+finish work on settings, make sure that all buttons and interactive elements have unique keyboard shortcuts with hints shown in the elements themselves, add more options into settings, make sure that the app is robust and does not crash, add unit tests for all features, make css responsive for mobile view
+
+---

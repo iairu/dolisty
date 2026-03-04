@@ -1,50 +1,49 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { fly, fade } from 'svelte/transition';
-    import ThemeSwitcher from './ThemeSwitcher.svelte';
     import { DataService } from '../../services/DataService';
 
     let { onclose } = $props<{ onclose: () => void }>();
-    let isCompact = $state(false);
+
+    // ── State ──────────────────────────────────────────────────────────────────
+    let isCompact      = $state(false);
     let isSoundEnabled = $state(true);
-    let showCompleted = $state(false);
-    let colorTheme = $state('light');
+    let showCompleted  = $state(false);
+    let colorTheme     = $state('light');
+    let defaultView    = $state<'list' | 'board' | 'calendar'>('list');
+    let defaultSort    = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
+    let firstDayOfWeek = $state<'sunday' | 'monday'>('monday');
+    let sidebarAutoCollapse = $state(true);
+    let animationsEnabled   = $state(true);
+    let fontSize       = $state<'small' | 'medium' | 'large'>('medium');
+    let confirmDelete  = $state(true);
 
     onMount(() => {
-        isCompact = localStorage.getItem('compactMode') === 'true';
-        isSoundEnabled = localStorage.getItem('soundEnabled') !== 'false';
-        showCompleted = localStorage.getItem('showCompleted') === 'true';
-        colorTheme = localStorage.getItem('colorTheme') || 'light';
+        isCompact           = localStorage.getItem('compactMode') === 'true';
+        isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
+        showCompleted       = localStorage.getItem('showCompleted') === 'true';
+        colorTheme          = localStorage.getItem('colorTheme') || 'light';
+        defaultView         = (localStorage.getItem('defaultView') as any) || 'list';
+        defaultSort         = (localStorage.getItem('defaultSort') as any) || 'kanban';
+        firstDayOfWeek      = (localStorage.getItem('firstDayOfWeek') as any) || 'monday';
+        sidebarAutoCollapse = localStorage.getItem('sidebarAutoCollapse') !== 'false';
+        animationsEnabled   = localStorage.getItem('animationsEnabled') !== 'false';
+        fontSize            = (localStorage.getItem('fontSize') as any) || 'medium';
+        confirmDelete       = localStorage.getItem('confirmDelete') !== 'false';
+
         applyCompact(isCompact);
         applyTheme(colorTheme);
+        applyFontSize(fontSize);
+        applyAnimations(animationsEnabled);
+
+        // Focus the dialog for keyboard nav
+        document.getElementById('settings-dialog')?.focus();
     });
 
+    // ── Apply helpers ────────────────────────────────────────────────────────
     function applyTheme(theme: string) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('colorTheme', theme);
-    }
-
-    function handleThemeChange(e: Event) {
-        const val = (e.target as HTMLSelectElement).value;
-        colorTheme = val;
-        applyTheme(val);
-    }
-
-    function handleToggleCompact() {
-        isCompact = !isCompact;
-        localStorage.setItem('compactMode', String(isCompact));
-        applyCompact(isCompact);
-    }
-    
-    function handleToggleSound() {
-        isSoundEnabled = !isSoundEnabled;
-        localStorage.setItem('soundEnabled', String(isSoundEnabled));
-    }
-    
-    function handleToggleCompleted() {
-        showCompleted = !showCompleted;
-        localStorage.setItem('showCompleted', String(showCompleted));
-        window.dispatchEvent(new CustomEvent('settingChanged')); // App.svelte would listen to this if needed
     }
 
     function applyCompact(compact: boolean) {
@@ -52,61 +51,127 @@
         else document.documentElement.removeAttribute('data-compact');
     }
 
-    function close() {
-        onclose();
+    function applyFontSize(size: string) {
+        document.documentElement.setAttribute('data-font-size', size);
+        localStorage.setItem('fontSize', size);
     }
 
+    function applyAnimations(enabled: boolean) {
+        if (enabled) document.documentElement.removeAttribute('data-no-animations');
+        else document.documentElement.setAttribute('data-no-animations', 'true');
+        localStorage.setItem('animationsEnabled', String(enabled));
+    }
+
+    // ── Handlers ──────────────────────────────────────────────────────────────
+    function handleThemeChange(e: Event) {
+        colorTheme = (e.target as HTMLSelectElement).value;
+        applyTheme(colorTheme);
+    }
+
+    function handleDefaultViewChange(e: Event) {
+        defaultView = (e.target as HTMLSelectElement).value as any;
+        localStorage.setItem('defaultView', defaultView);
+        window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'defaultView', value: defaultView } }));
+    }
+
+    function handleDefaultSortChange(e: Event) {
+        defaultSort = (e.target as HTMLSelectElement).value as any;
+        localStorage.setItem('defaultSort', defaultSort);
+        window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'defaultSort', value: defaultSort } }));
+    }
+
+    function handleFirstDayChange(e: Event) {
+        firstDayOfWeek = (e.target as HTMLSelectElement).value as any;
+        localStorage.setItem('firstDayOfWeek', firstDayOfWeek);
+    }
+
+    function handleFontSizeChange(e: Event) {
+        fontSize = (e.target as HTMLSelectElement).value as any;
+        applyFontSize(fontSize);
+    }
+
+    function toggle(key: string, current: boolean, setter: (v: boolean) => void, cb?: (v: boolean) => void) {
+        const next = !current;
+        setter(next);
+        localStorage.setItem(key, String(next));
+        cb?.(next);
+        if (key === 'showCompleted') {
+            window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'showCompleted', value: next } }));
+        }
+    }
+
+    function close() { onclose(); }
+
     async function handleExportJSON() {
-        await DataService.exportJSON();
+        try { await DataService.exportJSON(); }
+        catch (e) { alert('Export failed. Check console for details.'); console.error(e); }
     }
 
     async function handleExportCSV() {
-        await DataService.exportCSV();
+        try { await DataService.exportCSV(); }
+        catch (e) { alert('Export failed. Check console for details.'); console.error(e); }
     }
-    
+
     async function handleImport(e: Event) {
         const input = e.target as HTMLInputElement;
         if (input.files && input.files.length > 0) {
-            const success = await DataService.importJSON(input.files[0]);
-            if (success) {
-                alert("Data imported successfully! Reloading...");
-                window.location.reload();
-            } else {
-                alert("Failed to import data.");
+            try {
+                const success = await DataService.importJSON(input.files[0]);
+                if (success) {
+                    alert('Data imported successfully! Reloading...');
+                    window.location.reload();
+                } else {
+                    alert('Failed to import data. Make sure it is a valid JSON export.');
+                }
+            } catch (err) {
+                alert('Import error: ' + (err instanceof Error ? err.message : String(err)));
             }
+            input.value = ''; // Reset file input
         }
     }
 
     function handleReset() {
-        if (confirm("Are you sure you want to delete all data? This cannot be undone.")) {
+        if (confirm('Are you sure you want to delete ALL data? This cannot be undone.')) {
             DataService.clearAllData();
         }
+    }
+
+    // ── Keyboard handler ────────────────────────────────────────────────────
+    function handleKeydown(e: KeyboardEvent) {
+        if (e.key === 'Escape') close();
     }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="modal-backdrop" onclick={close} transition:fade={{duration: 150}}>
+<div class="modal-backdrop" onclick={close} transition:fade={{ duration: 150 }} onkeydown={handleKeydown}>
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div 
-        class="modal" 
+    <div
+        id="settings-dialog"
+        class="modal"
         onclick={(e) => e.stopPropagation()}
-        transition:fly={{y: 20, duration: 200}}
+        transition:fly={{ y: 20, duration: 200 }}
         role="dialog"
-        tabindex="-1"
+        aria-label="Settings"
+        tabindex="0"
     >
         <div class="modal-header">
-            <h2>Settings</h2>
-            <button class="close-btn" onclick={close}>×</button>
+            <h2>⚙️ Settings</h2>
+            <button class="close-btn" onclick={close} title="Close (Esc)" aria-label="Close settings">
+                × <kbd class="hint">Esc</kbd>
+            </button>
         </div>
-        
+
         <div class="modal-body">
+
+            <!-- ── APPEARANCE ─────────────────────────────────────────────── -->
             <section>
                 <h3>Appearance</h3>
+
                 <div class="setting-row">
-                    <span>Color Theme</span>
-                    <select class="theme-select" value={colorTheme} onchange={handleThemeChange}>
+                    <label for="theme-select">Color Theme</label>
+                    <select id="theme-select" class="select" value={colorTheme} onchange={handleThemeChange}>
                         <option value="light">Default Light</option>
                         <option value="dark">Dark</option>
                         <option value="nord">Nord</option>
@@ -116,102 +181,296 @@
                         <option value="sepia">Sepia</option>
                     </select>
                 </div>
+
+                <div class="setting-row">
+                    <label for="font-size-select">Font Size</label>
+                    <select id="font-size-select" class="select" value={fontSize} onchange={handleFontSizeChange}>
+                        <option value="small">Small</option>
+                        <option value="medium">Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+
                 <div class="setting-row">
                     <span>Compact Mode</span>
-                    <button class="toggle-btn" class:active={isCompact} onclick={handleToggleCompact} aria-label="Toggle compact mode">
+                    <button
+                        class="toggle-btn"
+                        class:active={isCompact}
+                        onclick={() => toggle('compactMode', isCompact, v => isCompact = v, applyCompact)}
+                        aria-label="Toggle compact mode"
+                        aria-pressed={isCompact}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+
+                <div class="setting-row">
+                    <span>Animations</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={animationsEnabled}
+                        onclick={() => toggle('animationsEnabled', animationsEnabled, v => animationsEnabled = v, applyAnimations)}
+                        aria-label="Toggle animations"
+                        aria-pressed={animationsEnabled}
+                    >
                         <div class="knob"></div>
                     </button>
                 </div>
             </section>
-            
+
             <div class="divider"></div>
 
+            <!-- ── PREFERENCES ────────────────────────────────────────────── -->
             <section>
                 <h3>Preferences</h3>
+
+                <div class="setting-row">
+                    <label for="default-view-select">Default View</label>
+                    <select id="default-view-select" class="select" value={defaultView} onchange={handleDefaultViewChange}>
+                        <option value="list">📄 List</option>
+                        <option value="board">📊 Board</option>
+                        <option value="calendar">📅 Calendar</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <label for="default-sort-select">Default Sort</label>
+                    <select id="default-sort-select" class="select" value={defaultSort} onchange={handleDefaultSortChange}>
+                        <option value="kanban">Default Order</option>
+                        <option value="date">By Date</option>
+                        <option value="priority">By Priority</option>
+                        <option value="name">By Name</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <label for="first-day-select">First Day of Week</label>
+                    <select id="first-day-select" class="select" value={firstDayOfWeek} onchange={handleFirstDayChange}>
+                        <option value="monday">Monday</option>
+                        <option value="sunday">Sunday</option>
+                    </select>
+                </div>
+
                 <div class="setting-row">
                     <span>Task Completion Sound</span>
-                    <button class="toggle-btn" class:active={isSoundEnabled} onclick={handleToggleSound} aria-label="Toggle task completion sound">
+                    <button
+                        class="toggle-btn"
+                        class:active={isSoundEnabled}
+                        onclick={() => toggle('soundEnabled', isSoundEnabled, v => isSoundEnabled = v)}
+                        aria-label="Toggle task completion sound"
+                        aria-pressed={isSoundEnabled}
+                    >
                         <div class="knob"></div>
                     </button>
                 </div>
+
                 <div class="setting-row">
-                    <span>Show Completed Tasks</span>
-                    <button class="toggle-btn" class:active={showCompleted} onclick={handleToggleCompleted} aria-label="Toggle show completed tasks">
+                    <span>Show Completed Tasks by Default</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={showCompleted}
+                        onclick={() => toggle('showCompleted', showCompleted, v => showCompleted = v)}
+                        aria-label="Toggle show completed tasks"
+                        aria-pressed={showCompleted}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+
+                <div class="setting-row">
+                    <span>Sidebar Auto-Collapse on Mobile</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={sidebarAutoCollapse}
+                        onclick={() => toggle('sidebarAutoCollapse', sidebarAutoCollapse, v => sidebarAutoCollapse = v)}
+                        aria-label="Toggle sidebar auto-collapse"
+                        aria-pressed={sidebarAutoCollapse}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+
+                <div class="setting-row">
+                    <span>Confirm Before Deleting Tasks</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={confirmDelete}
+                        onclick={() => toggle('confirmDelete', confirmDelete, v => confirmDelete = v)}
+                        aria-label="Toggle delete confirmation"
+                        aria-pressed={confirmDelete}
+                    >
                         <div class="knob"></div>
                     </button>
                 </div>
             </section>
-            
+
             <div class="divider"></div>
 
+            <!-- ── DATA MANAGEMENT ────────────────────────────────────────── -->
             <section>
                 <h3>Data Management</h3>
                 <div class="actions">
-                    <button class="btn" onclick={handleExportJSON}>Export JSON</button>
-                    <button class="btn" onclick={handleExportCSV}>Export CSV (Excel)</button>
-                    
+                    <button class="btn" onclick={handleExportJSON} title="Export all data as JSON">
+                        📥 Export JSON
+                    </button>
+                    <button class="btn" onclick={handleExportCSV} title="Export tasks as CSV for Excel">
+                        📊 Export CSV
+                    </button>
+
                     <div class="file-input-wrapper">
-                        <button class="btn">Import JSON</button>
-                        <input type="file" accept=".json" onchange={handleImport} />
+                        <button class="btn" title="Import a JSON backup">📤 Import JSON</button>
+                        <input type="file" accept=".json" onchange={handleImport} aria-label="Import JSON file" />
                     </div>
-                </div>
-                <div class="actions" style="margin-top: 8px;">
-                     <button class="btn" onclick={() => window.print()}>Print / Save as PDF</button>
+
+                    <button class="btn" onclick={() => window.print()} title="Print or save as PDF">
+                        🖨️ Print / PDF
+                    </button>
                 </div>
             </section>
-            
+
             <div class="divider"></div>
-            
+
+            <!-- ── KEYBOARD SHORTCUTS ─────────────────────────────────────── -->
+            <section>
+                <h3>Keyboard Shortcuts</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item"><kbd>Q</kbd><span>Quick Add Task</span></div>
+                    <div class="shortcut-item"><kbd>?</kbd><span>Show Shortcut Cheatsheet</span></div>
+                    <div class="shortcut-item"><kbd>,</kbd><span>Open Settings</span></div>
+                    <div class="shortcut-item"><kbd>M</kbd><span>Toggle Sidebar</span></div>
+                    <div class="shortcut-item"><kbd>/</kbd><span>Focus Search</span></div>
+                    <div class="shortcut-item"><kbd>H</kbd><span>Toggle Completed</span></div>
+                    <div class="shortcut-item"><kbd>G</kbd> <kbd>I</kbd><span>Go → Inbox</span></div>
+                    <div class="shortcut-item"><kbd>G</kbd> <kbd>T</kbd><span>Go → Today</span></div>
+                    <div class="shortcut-item"><kbd>G</kbd> <kbd>U</kbd><span>Go → Upcoming</span></div>
+                    <div class="shortcut-item"><kbd>G</kbd> <kbd>K</kbd><span>Go → Karma</span></div>
+                    <div class="shortcut-item"><kbd>G</kbd> <kbd>A</kbd><span>Go → Activity Log</span></div>
+                    <div class="shortcut-item"><kbd>G</kbd> <kbd>L</kbd><span>Go → Labels</span></div>
+                    <div class="shortcut-item"><kbd>V</kbd> <kbd>L</kbd><span>View: List</span></div>
+                    <div class="shortcut-item"><kbd>V</kbd> <kbd>B</kbd><span>View: Board</span></div>
+                    <div class="shortcut-item"><kbd>V</kbd> <kbd>C</kbd><span>View: Calendar</span></div>
+                    <div class="shortcut-item"><kbd>C</kbd> <kbd>P</kbd><span>Create Project</span></div>
+                    <div class="shortcut-item"><kbd>C</kbd> <kbd>G</kbd><span>Create Group</span></div>
+                    <div class="shortcut-item"><kbd>Esc</kbd><span>Close Modal / Dialog</span></div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- ── DANGER ZONE ─────────────────────────────────────────────── -->
             <section>
                 <h3 class="danger">Danger Zone</h3>
-                <button class="btn danger" onclick={handleReset}>Reset All Data</button>
+                <p class="danger-desc">This will permanently delete all your tasks, projects, and settings.</p>
+                <button class="btn danger" onclick={handleReset}>🗑️ Reset All Data</button>
             </section>
         </div>
-        
+
         <div class="modal-footer">
-            <small>Todoist Clone v1.0</small>
+            <small>Todolist App · Press <kbd>Esc</kbd> to close</small>
         </div>
     </div>
 </div>
 
 <style>
+    /* ── Layout ─────────────────────────────────────────────────────────────── */
     .modal-backdrop {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0,0,0,0.5);
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
         z-index: 100;
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 16px;
     }
-    
+
     .modal {
         background: var(--color-bg-base);
         width: 100%;
-        max-width: 500px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        max-width: 540px;
+        max-height: 90vh;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        outline: none;
     }
-    
+
+    /* ── Header ─────────────────────────────────────────────────────────────── */
     .modal-header {
-        padding: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-lg);
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-bottom: 1px solid var(--color-border);
+        flex-shrink: 0;
     }
-    
-    h2 { margin: 0; font-size: 18px; }
-    h3 { margin: 0 0 var(--spacing-sm) 0; font-size: 14px; color: var(--color-text-secondary); text-transform: uppercase; }
+
+    h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    h3 {
+        margin: 0 0 var(--spacing-sm) 0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+    }
+
     h3.danger { color: var(--color-priority-1); }
-    
-    .theme-select {
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        padding: 4px 8px;
+        color: var(--color-text-secondary);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: background 0.15s;
+    }
+    .close-btn:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
+
+    /* ── Body (scrollable) ──────────────────────────────────────────────────── */
+    .modal-body {
+        padding: var(--spacing-lg);
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    section { margin-bottom: var(--spacing-lg); }
+
+    .setting-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        gap: 12px;
+    }
+
+    .setting-row span,
+    .setting-row label {
+        font-size: 14px;
+        color: var(--color-text-primary);
+        flex: 1;
+        min-width: 0;
+    }
+
+    .divider {
+        height: 1px;
+        background: var(--color-border);
+        margin: var(--spacing-md) 0;
+    }
+
+    /* ── Controls ───────────────────────────────────────────────────────────── */
+    .select {
         padding: 4px 8px;
         border-radius: 6px;
         border: 1px solid var(--color-border);
@@ -219,88 +478,176 @@
         color: var(--color-text-primary);
         font-size: 13px;
         cursor: pointer;
+        flex-shrink: 0;
+        max-width: 160px;
     }
-    .theme-select:hover { border-color: var(--color-primary); }
-    
-    .close-btn {
-        background: none;
+    .select:hover { border-color: var(--color-primary); }
+    .select:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+
+    /* Toggle switch */
+    .toggle-btn {
+        width: 44px;
+        height: 24px;
+        border-radius: 12px;
+        background: var(--color-border);
         border: none;
-        font-size: 24px;
         cursor: pointer;
+        position: relative;
+        transition: background 0.2s;
+        flex-shrink: 0;
         padding: 0;
-        color: var(--color-text-secondary);
     }
-    
-    .modal-body {
-        padding: var(--spacing-lg);
+    .toggle-btn.active { background: var(--color-primary); }
+    .toggle-btn:focus { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+    .knob {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        transition: left 0.2s;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
     }
-    
-    section { margin-bottom: var(--spacing-lg); }
-    
-    .setting-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    
-    .divider {
-        height: 1px;
-        background: var(--color-divider);
-        margin: var(--spacing-lg) 0;
-    }
-    
+    .toggle-btn.active .knob { left: 22px; }
+
+    /* Action buttons */
     .actions {
         display: flex;
         gap: var(--spacing-sm);
         flex-wrap: wrap;
     }
-    
+
     .btn {
-        padding: 8px 16px;
-        border-radius: 4px;
+        padding: 7px 14px;
+        border-radius: 6px;
         border: 1px solid var(--color-border);
         background: var(--color-bg-sidebar);
         color: var(--color-text-primary);
         cursor: pointer;
-        font-size: 14px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: background 0.15s, border-color 0.15s;
+        white-space: nowrap;
     }
-    
-    .btn:hover {
-        background: var(--color-bg-hover);
-    }
-    
+    .btn:hover { background: var(--color-bg-hover); border-color: var(--color-primary); }
+    .btn:focus { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
     .btn.danger {
         border-color: var(--color-priority-1);
         color: var(--color-priority-1);
-        background: white;
+        background: transparent;
     }
-    
-    .btn.danger:hover {
-        background: #fff5f5;
+    .btn.danger:hover { background: rgba(255, 0, 0, 0.06); }
+
+    .danger-desc {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        margin: 0 0 var(--spacing-sm) 0;
     }
-    
+
+    /* File input overlay */
     .file-input-wrapper {
         position: relative;
         overflow: hidden;
         display: inline-block;
     }
-    
     .file-input-wrapper input[type=file] {
         position: absolute;
-        left: 0;
-        top: 0;
+        inset: 0;
         opacity: 0;
-        min-width: 100%;
-        min-height: 100%;
         cursor: pointer;
+        font-size: 999px; /* prevent browser native UI showing */
     }
-    
-    .modal-footer {
-        padding: var(--spacing-md);
-        background: var(--color-bg-sidebar);
-        text-align: center;
+
+    /* ── Shortcuts grid ─────────────────────────────────────────────────────── */
+    .shortcuts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+    }
+
+    .shortcut-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+    }
+
+    .shortcut-item span {
         color: var(--color-text-secondary);
         font-size: 12px;
     }
 
+    /* ── kbd hints ──────────────────────────────────────────────────────────── */
+    kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1px 5px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        background: var(--color-bg-hover);
+        border: 1px solid var(--color-border);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        color: var(--color-text-secondary);
+        line-height: 1.4;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    kbd.hint {
+        font-size: 10px;
+        padding: 0 4px;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────────────────── */
+    .modal-footer {
+        padding: var(--spacing-sm) var(--spacing-md);
+        background: var(--color-bg-sidebar);
+        border-top: 1px solid var(--color-border);
+        text-align: center;
+        color: var(--color-text-secondary);
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    .modal-footer kbd {
+        font-size: 10px;
+    }
+
+    /* ── Mobile ─────────────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+        .modal {
+            max-height: 95vh;
+            border-radius: 12px 12px 0 0;
+            align-self: flex-end;
+            margin: 0;
+        }
+
+        .modal-backdrop {
+            align-items: flex-end;
+            padding: 0;
+        }
+
+        .shortcuts-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .setting-row {
+            flex-wrap: wrap;
+        }
+
+        .select {
+            max-width: 100%;
+            width: 100%;
+        }
+    }
 </style>

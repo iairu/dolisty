@@ -1,6 +1,19 @@
 import { activeAdapter } from './Adapter';
 import type { TodoItem, Project, Section } from '../lib/types';
 
+/** All localStorage keys used by the app */
+export const STORAGE_KEYS = {
+    tasks: 'todolist_tasks_v1',
+    projects: 'todolist_projects_v1',
+    projectGroups: 'todolist_project_groups_v1',
+    sections: 'todolist_sections_v1',
+    actionLogs: 'todolist_action_logs_v1',
+    showCompletedMap: 'showCompletedMap',
+    compactMode: 'compactMode',
+    soundEnabled: 'soundEnabled',
+    colorTheme: 'colorTheme',
+};
+
 export class DataService {
     static async exportJSON(): Promise<void> {
         const [tasks, projects, projectGroups, sections] = await Promise.all([
@@ -87,12 +100,24 @@ export class DataService {
     }
 
     static async clearAllData(): Promise<void> {
-        localStorage.removeItem('tasks');
-        localStorage.removeItem('projects');
-        localStorage.removeItem('sections');
-        // Also clear attachments?
-        // Implementation dependent.
-        // For now, let's keep it simple.
+        // Clear all v1 keys used by the app
+        Object.values(STORAGE_KEYS).forEach(key => {
+            try {
+                localStorage.removeItem(key);
+            } catch (e) {
+                console.warn('Failed to remove localStorage key:', key, e);
+            }
+        });
         window.location.reload();
+    }
+
+    /** Safe JSON parse with fallback */
+    static safeParseJSON<T>(raw: string | null, fallback: T): T {
+        if (raw === null) return fallback;
+        try {
+            return JSON.parse(raw) as T;
+        } catch {
+            return fallback;
+        }
     }
 }

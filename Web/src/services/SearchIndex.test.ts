@@ -77,4 +77,25 @@ describe('SearchIndex', () => {
         const results = searchIndex.search('');
         expect(results).toEqual([]);
     });
+
+    it('does not return duplicate results after multiple updateIndex calls', () => {
+        searchIndex.updateIndex(mockTasks);
+        searchIndex.updateIndex(mockTasks);
+
+        const results = searchIndex.search('milk');
+        const milkMatches = results.filter(r => r.id === '1');
+        expect(milkMatches.length).toBe(1);
+    });
+
+    it('add() makes a task searchable', () => {
+        const newTask: any = {
+            id: 'new-99',
+            title: 'Completely unique phrase zork',
+            isChecked: false, priority: 4, isRecurring: false,
+            kanbanOrder: 0, createdDate: new Date(), updatedAt: new Date(), attachments: []
+        };
+        searchIndex.add(newTask);
+        const results = searchIndex.search('zork');
+        expect(results.some(r => r.id === 'new-99')).toBe(true);
+    });
 });

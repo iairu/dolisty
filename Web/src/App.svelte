@@ -4,6 +4,7 @@
   import { SearchIndex } from './services/SearchIndex';
   import { SoundService } from './services/SoundService';
   import { HLC } from './lib/HLC';
+  import { DataService } from './services/DataService';
   import type { TodoItem, Project, Section, ProjectGroup } from './lib/types';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
   
@@ -286,7 +287,9 @@
       sections = fetchedSections;
       
       const storedCompleted = localStorage.getItem('showCompletedMap');
-      if (storedCompleted) showCompletedMap = JSON.parse(storedCompleted);
+      if (storedCompleted) {
+        showCompletedMap = DataService.safeParseJSON<Record<string, boolean>>(storedCompleted, {});
+      }
     } catch (e) {
       console.error("Failed to load data", e);
     } finally {
