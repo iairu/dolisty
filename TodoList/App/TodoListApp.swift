@@ -10,28 +10,29 @@ struct TodoListApp: App {
         print("DEBUG: TodoListApp initialized")
     }
 
+    @ViewBuilder
+    private var mainContentView: some View {
+        ContentView()
+            .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            .environment(\.appTheme, themeManager.currentTheme)
+            .environmentObject(themeManager)
+            .environmentObject(notificationManager)
+            .onAppear {
+                notificationManager.requestAuthorization()
+                notificationManager.startObserving(context: persistenceController.container.viewContext)
+            }
+            .frame(minWidth: 600, minHeight: 400)
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
-                .environment(\.appTheme, themeManager.currentTheme)
-                .environmentObject(themeManager)
-                .environmentObject(notificationManager)
-                .onAppear {
-                    notificationManager.requestAuthorization()
-                    notificationManager.startObserving(context: persistenceController.container.viewContext)
-                }
-                .frame(minWidth: 600, minHeight: 400)
+            mainContentView
         }
-        .windowResizability(.contentMinSize)
         .commands {
             SidebarCommands()
             
             CommandMenu("Task") {
                 Button("New Task") {
-                    // This would ideally open QuickAdd or focus input.
-                    // For now, we rely on the UI button, or we can use a URL scheme/notification to trigger it.
-                    // Let's post a notification that ContentView listens to.
                     NotificationCenter.default.post(name: NSNotification.Name("OpenQuickAdd"), object: nil)
                 }
                 .keyboardShortcut("n", modifiers: .command)
@@ -44,25 +45,10 @@ struct TodoListApp: App {
         }
         
         #if os(macOS)
-        MenuBarExtra("Quick Add", systemImage: "plus.circle.fill") {
-            Button("Quick Add...") {
-                // Post notification to open the dedicated Quick Add window or the in-app modal
-                NotificationCenter.default.post(name: NSNotification.Name("OpenQuickAdd"), object: nil)
-            }
-            .keyboardShortcut("q", modifiers: [.command, .shift])
-            
-            Divider()
-            
-            Button("Quit TodoList") {
-                NSApplication.shared.terminate(nil)
-            }
-        }
-        
-        Window("Quick Add", id: "quick-add") {
+        WindowGroup("Quick Add") {
             QuickAddView(context: persistenceController.container.viewContext)
         }
-        .windowStyle(.hiddenTitleBar)
-        .windowResizability(.contentSize)
+        .handlesExternalEvents(matching: Set(arrayLiteral: "quick-add"))
         .commands {
             CommandGroup(replacing: .newItem) { } // Remove default new item if needed
         }
