@@ -347,7 +347,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E1DB8FA62F2D646000822052 /* Build configuration list for PBXNativeTarget "TodoList" */;
 			buildPhases = (
-				F9EB71F2F8D4B2F0F395FA58 /* Build Web App */,
+				834F6AE67FF8112D2C266E86 /* Build Web App */,
 				E1DB8F8E2F2D645D00822052 /* Sources */,
 				E1DB8F8F2F2D645D00822052 /* Frameworks */,
 				E1DB8F902F2D645D00822052 /* Resources */,
@@ -405,6 +405,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		834F6AE67FF8112D2C266E86 /* Build Web App */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Web App";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "${SRCROOT}/scripts/build_web.sh";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		E1DB8F8E2F2D645D00822052 /* Sources */ = {

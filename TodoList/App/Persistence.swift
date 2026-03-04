@@ -1,7 +1,7 @@
 import CoreData
 import CloudKit
 
-struct PersistenceController {
+final class PersistenceController {
     static let shared = PersistenceController()
 
     static var preview: PersistenceController = {

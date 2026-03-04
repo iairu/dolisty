@@ -152,12 +152,10 @@ if todo_group
         puts "Adding 'Build Web App' run script phase..."
         unless dry_run
             phase = main_target.new_shell_script_build_phase(build_phase_name)
-            phase.shell_path = "/bin/sh"
             phase.shell_script = "${SRCROOT}/scripts/build_web.sh"
             
             # Move to top of build phases (before Compile Sources)
-            main_target.build_phases.insert(0, phase)
-            main_target.build_phases.delete_at(main_target.build_phases.length - 1)
+            main_target.build_phases.unshift(phase)
         end
     else
         puts "'Build Web App' phase already exists."
