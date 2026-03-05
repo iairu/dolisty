@@ -91,4 +91,25 @@ final class DataHandlingTests: XCTestCase {
         // Assert deletion
         XCTAssertEqual(try context.fetch(request).count, 0)
     }
+
+    func testCreateSection() throws {
+        let project = Project(context: context)
+        project.id = UUID()
+        project.name = "Section Project"
+        
+        let section = Section(context: context)
+        section.id = UUID()
+        section.name = "Test Section"
+        section.project = project
+        section.sortOrder = 0
+        
+        try context.save()
+        
+        let request: NSFetchRequest<Section> = Section.fetchRequest()
+        let fetchedSections = try context.fetch(request)
+        
+        XCTAssertEqual(fetchedSections.count, 1)
+        XCTAssertEqual(fetchedSections.first?.name, "Test Section")
+        XCTAssertEqual(fetchedSections.first?.project?.name, "Section Project")
+    }
 }

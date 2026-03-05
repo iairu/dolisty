@@ -213,13 +213,16 @@ class JSBridge: ObservableObject {
         
         let sections = try context.fetch(request)
         return sections.map { section in
-            [
+            var dict: [String: Any] = [
                 "id": section.id?.uuidString ?? UUID().uuidString,
                 "name": section.name ?? "",
-                "projectId": section.project?.id?.uuidString ?? "",
                 "sortOrder": Int(section.sortOrder),
                 "hlc_timestamp": String(section.hlc_timestamp)
             ]
+            if let pid = section.project?.id?.uuidString {
+                dict["projectId"] = pid
+            }
+            return dict
         }
     }
     
@@ -252,12 +255,12 @@ class JSBridge: ObservableObject {
         section.sortOrder = Int16(data["sortOrder"] as? Int ?? 0)
         
         // Relationship
-        if let pUUID = UUID(uuidString: projectId) {
+        if let pid = data["projectId"] as? String, let pUUID = UUID(uuidString: pid) {
              let pReq: NSFetchRequest<Project> = Project.fetchRequest()
              pReq.predicate = NSPredicate(format: "id == %@", pUUID as CVarArg)
-             if let p = try context.fetch(pReq).first {
-                 section.project = p
-             }
+             section.project = try context.fetch(pReq).first
+        } else {
+             section.project = nil
         }
         
         saveContext()

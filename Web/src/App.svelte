@@ -458,8 +458,6 @@
        let name = '';
        if (event && event.detail && event.detail.name) {
            name = event.detail.name;
-       } else {
-           name = prompt("Enter section name:") || '';
        }
 
        if (!name) return;
