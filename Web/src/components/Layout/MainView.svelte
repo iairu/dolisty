@@ -32,13 +32,35 @@
   }
 
   header {
-      height: 56px;
+      height: var(--header-height);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 var(--spacing-xl);
-      border-bottom: 1px solid transparent; 
-      /* Sticky header behavior if scrolled? */
+      padding: 0 var(--spacing-md);
+      border-bottom: 1px solid var(--color-divider);
+      background: var(--color-bg-base);
+  }
+
+  :root[data-theme="win98"] header {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: white;
+      height: 24px;
+      padding: 0 6px;
+      margin: 2px;
+  }
+  
+  :root[data-theme="winxp"] header {
+      background: linear-gradient(0deg, #0055e5 0%, #0a66f2 10%, #0a66f2 90%, #0055e5 100%);
+      color: white;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px 8px 0 0;
+  }
+
+  :root[data-theme="fb2012"] header {
+      background: #3b5998;
+      border-bottom: 1px solid #29487d;
+      color: white;
   }
 
   .title-area {
@@ -48,9 +70,19 @@
   }
 
   h1 {
-      font-size: 20px;
+      font-size: var(--font-size-lg);
       font-weight: 700;
       margin: 0;
+  }
+
+  :root[data-theme="win98"] h1 {
+      font-size: 11px;
+      font-weight: bold;
+  }
+
+  :root[data-theme="winxp"] h1 {
+      font-size: 13px;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
   }
 
   .content {

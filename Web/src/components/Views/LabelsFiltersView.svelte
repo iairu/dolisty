@@ -243,9 +243,15 @@
 
     .card {
         background: var(--color-bg-sidebar);
-        border: 1px solid var(--color-divider);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
         padding: var(--spacing-lg);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="win98"] .card {
+        border: var(--border-outset);
+        background: #c0c0c0;
     }
 
     .card-header {
@@ -263,11 +269,17 @@
 
     .badge {
         background: var(--color-bg-hover);
-        border: 1px solid var(--color-divider);
-        border-radius: 10px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         font-size: 11px;
         padding: 1px 8px;
         color: var(--color-text-secondary);
+    }
+    :root[data-theme="win98"] .badge {
+        border: var(--border-inset);
+        background: white;
+        color: black;
+        border-radius: 0;
     }
 
     .description {
@@ -414,12 +426,17 @@
     .text-input {
         flex: 1;
         padding: 8px 12px;
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
         transition: border-color 0.2s, background-color 0.2s;
+    }
+    :root[data-theme="win98"] .text-input {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
     .text-input.mono {
         font-family: monospace;
@@ -432,12 +449,17 @@
 
     .color-select {
         padding: 8px 12px;
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
         transition: border-color 0.2s, background-color 0.2s;
+    }
+    :root[data-theme="win98"] .color-select {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
     .color-select:focus {
         outline: 2px solid var(--color-primary);
@@ -446,15 +468,24 @@
     }
 
     .add-btn {
-        background: var(--color-primary);
-        color: white;
-        border: none;
-        border-radius: 6px;
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         padding: 7px 16px;
         font-size: var(--font-size-sm);
         font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
+        transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+        opacity: 0.9;
+    }
+    
+    :root[data-theme="win98"] .add-btn:active {
+        border: var(--border-inset);
     }
 
     .add-btn:disabled {

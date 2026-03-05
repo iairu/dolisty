@@ -170,12 +170,21 @@
         font-size: var(--font-size-base);
         font-weight: 600;
         margin: 0;
-        padding: 0 var(--spacing-lg);
-        padding-bottom: var(--spacing-sm);
+        padding: 8px var(--spacing-lg);
         border-bottom: 1px solid var(--color-divider);
         display: flex;
         align-items: center;
         gap: 8px;
+        background: var(--color-bg-sidebar);
+    }
+    
+    :root[data-theme="win98"] .group-header {
+        border-bottom: var(--border-inset);
+        background: #c0c0c0;
+        color: black !important;
+        font-family: var(--font-family-system);
+        text-transform: uppercase;
+        font-size: 11px;
     }
     
     .group-count {

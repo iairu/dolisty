@@ -13,7 +13,7 @@
   let draggingTaskId = $state<string | null>(null);
   let dragOverSectionId = $state<string | null>(null);
 
-  let columns = $derived.by(() => {
+  let columnData = $derived.by(() => {
       const cols: { id: string, title: string, tasks: TodoItem[] }[] = [];
       const sectionIds = new Set(sections.map(s => s.id));
       
@@ -29,9 +29,21 @@
           const sectionTasks = tasks.filter(t => t.sectionId === s.id);
           cols.push({ id: s.id, title: s.name, tasks: sectionTasks });
       });
+
+      // Child mapping for nested views
+      const childrenMap = new Map<string, TodoItem[]>();
+      for (const t of tasks) {
+          if (t.parentId) {
+              if (!childrenMap.has(t.parentId)) childrenMap.set(t.parentId, []);
+              childrenMap.get(t.parentId)!.push(t);
+          }
+      }
       
-      return cols;
+      return { cols, childrenMap };
   });
+
+  let columns = $derived(columnData.cols);
+  let childrenMap = $derived(columnData.childrenMap);
 
   function handleDragStart(e: DragEvent, task: TodoItem) {
       if (!e.dataTransfer) return;
@@ -98,7 +110,7 @@
                 </div>
                 
                 <div class="column-content">
-                    {#each col.tasks as task (task.id)}
+                    {#each col.tasks.filter(t => !t.parentId) as task (task.id)}
                         <!-- svelte-ignore a11y_no_static_element_interactions -->
                         <div 
                             class="draggable-wrapper"
@@ -109,12 +121,28 @@
                             ondrop={(e) => handleTaskDrop(e, task)}
                             ondragover={(e) => { e.preventDefault(); handleDragOver(e, col.id); }}
                         >
-                            <TaskItem 
-                                {task} 
-                                on:toggle={(e) => dispatch('toggle', e.detail)}
-                                on:edit={(e) => dispatch('edit', e.detail)}
-                                on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
-                            />
+                            <div class="card-root">
+                                <TaskItem 
+                                    {task} 
+                                    on:toggle={(e) => dispatch('toggle', e.detail)}
+                                    on:edit={(e) => dispatch('edit', e.detail)}
+                                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                                />
+                                {#if childrenMap.has(task.id)}
+                                    <div class="subtasks-nest">
+                                        {#each childrenMap.get(task.id)! as subtask (subtask.id)}
+                                            <div class="subtask-card">
+                                                <TaskItem 
+                                                    task={subtask} 
+                                                    on:toggle={(e) => dispatch('toggle', e.detail)}
+                                                    on:edit={(e) => dispatch('edit', e.detail)}
+                                                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                                                />
+                                            </div>
+                                        {/each}
+                                    </div>
+                                {/if}
+                            </div>
                         </div>
                     {/each}
                     
@@ -213,8 +241,14 @@
         display: flex;
         flex-direction: column;
         height: 100%;
-        border-radius: 4px;
+        border-radius: var(--border-radius-base);
+        border: var(--button-border);
+        background: var(--color-bg-sidebar);
         transition: background-color 0.2s ease;
+    }
+
+    :root[data-theme="win98"] .column {
+        border: var(--border-inset);
     }
 
     .column.drag-over {
@@ -239,12 +273,18 @@
     }
     
     .count {
-        color: var(--color-text-secondary);
         font-size: var(--font-size-xs);
+        color: var(--color-text-secondary);
         font-weight: normal;
-        background: var(--color-bg-sidebar);
+        background: var(--color-bg-hover);
         padding: 2px 8px;
-        border-radius: 6px;
+        border-radius: var(--button-radius);
+        border: var(--button-border);
+    }
+    :root[data-theme="win98"] .count {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
     
     .column-content {
@@ -261,13 +301,17 @@
     /* Drag wrapper */
     .draggable-wrapper {
         background: var(--color-bg-base);
-        border: 1px solid var(--color-border);
-        border-radius: 4px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        border: var(--button-border);
+        border-radius: var(--button-radius);
+        box-shadow: var(--card-shadow);
         cursor: grab;
         transition: box-shadow 0.2s, opacity 0.2s;
         /* For the task item inside to look correct */
         overflow: hidden;
+    }
+
+    :root[data-theme="win98"] .draggable-wrapper {
+        border: var(--border-outset);
     }
 
     .draggable-wrapper:hover {
@@ -289,18 +333,25 @@
     .add-task-ghost {
         margin-top: 8px;
         text-align: left;
-        background: none;
-        border: none;
+        background: transparent;
+        border: 1px dashed var(--color-divider);
         color: var(--color-text-secondary);
         cursor: pointer;
         padding: 8px;
-        border-radius: 6px;
+        border-radius: var(--button-radius);
         font-size: var(--font-size-sm);
         font-weight: 500;
         display: flex;
         align-items: center;
         gap: 8px;
         transition: all 0.2s;
+    }
+    
+    :root[data-theme="win98"] .add-task-ghost {
+        border: 1px dashed black;
+        border-radius: 0;
+        background: transparent;
+        color: black;
     }
 
     .plus-icon {
@@ -321,12 +372,17 @@
     .new-task-input {
         width: 100%;
         padding: 8px 12px;
-        border-radius: 6px;
-        border: 1px solid var(--color-primary);
+        border-radius: var(--button-radius);
+        border: var(--button-border);
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
         transition: border-color 0.2s, background-color 0.2s;
+    }
+    :root[data-theme="win98"] .new-task-input {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
     .new-task-input:focus {
         outline: none;
@@ -340,8 +396,8 @@
     
     .add-section-btn {
         margin-top: var(--spacing-xs);
-        background: none;
-        border: none;
+        background: var(--color-bg-sidebar);
+        border: 1px dashed var(--color-divider);
         color: var(--color-text-secondary);
         cursor: pointer;
         font-weight: 600;
@@ -349,9 +405,36 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        transition: color 0.2s;
+        transition: all 0.2s;
+        border-radius: var(--button-radius);
     }
     .add-section-btn:hover {
-        color: var(--color-primary);
+        opacity: 0.8;
+        background: var(--color-bg-hover);
+    }
+    :root[data-theme="win98"] .add-section-btn {
+        border: var(--border-outset);
+        background: #c0c0c0;
+        color: black;
+        border-radius: 0;
+    }
+    :root[data-theme="win98"] .add-section-btn:active {
+        border: var(--border-inset);
+    }
+    .subtasks-nest {
+        margin-left: 12px;
+        border-left: 1px solid var(--color-divider);
+        padding-left: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        background: rgba(0,0,0,0.02);
+    }
+    :root[data-theme="dark"] .subtasks-nest {
+        background: rgba(255,255,255,0.02);
+    }
+    .subtask-card {
+        transform: scale(0.98);
+        transform-origin: left;
     }
 </style>

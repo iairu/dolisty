@@ -85,10 +85,14 @@
         width: 100%;
         max-width: 600px;
         background: var(--color-bg-base);
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
         padding: 8px 16px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="win98"] .modal-content {
+        border: var(--border-outset);
     }
 
     @media (max-width: 600px) {

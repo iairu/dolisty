@@ -244,12 +244,21 @@
         font-size: var(--font-size-base);
         font-weight: 600;
         margin: 0;
-        padding: 0 var(--spacing-md);
-        padding-bottom: var(--spacing-sm);
+        padding: 8px var(--spacing-md);
         border-bottom: 1px solid var(--color-divider);
         display: flex;
         align-items: center;
         gap: 8px;
+        background: var(--color-bg-sidebar);
+    }
+    
+    :root[data-theme="win98"] .section-header {
+        border-bottom: var(--border-inset);
+        background: #c0c0c0;
+        color: black !important;
+        font-family: var(--font-family-system);
+        text-transform: uppercase;
+        font-size: 11px;
     }
 
     .section-title {
@@ -262,9 +271,15 @@
         font-size: var(--font-size-xs);
         color: var(--color-text-secondary);
         font-weight: normal;
-        background: var(--color-bg-sidebar);
+        background: var(--color-bg-hover);
         padding: 2px 8px;
-        border-radius: 6px;
+        border-radius: var(--button-radius);
+        border: var(--button-border);
+    }
+    :root[data-theme="win98"] .count {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
 
     .header-progress {
@@ -360,10 +375,10 @@
     }
 
     .add-section-global-btn {
-        background: none;
+        background: var(--color-bg-sidebar);
         border: 1px dashed var(--color-divider);
         color: var(--color-text-secondary);
-        border-radius: 6px;
+        border-radius: var(--button-radius);
         padding: 8px 16px;
         cursor: pointer;
         font-weight: 500;
@@ -375,6 +390,17 @@
     .add-section-global-btn:hover {
         border-color: var(--color-primary);
         color: var(--color-primary);
+        background: var(--color-bg-hover);
+    }
+
+    :root[data-theme="win98"] .add-section-global-btn {
+        border: var(--border-outset);
+        background: #c0c0c0;
+        color: black;
+        border-radius: 0;
+    }
+    :root[data-theme="win98"] .add-section-global-btn:active {
+        border: var(--border-inset);
     }
     
     .section-input {

@@ -206,9 +206,14 @@
         align-items: center;
         gap: var(--spacing-md);
         padding: var(--spacing-md);
-        border-radius: 6px;
+        border-radius: var(--border-radius-base);
         background: var(--color-bg-sidebar);
-        border: 1px solid var(--color-divider);
+        border: var(--button-border);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="win98"] .streak-banner {
+        border: var(--border-outset);
     }
 
     .streak-banner.active {
@@ -239,12 +244,17 @@
 
     .goal-card {
         background: var(--color-bg-sidebar);
-        border: 1px solid var(--color-divider);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
         padding: var(--spacing-md);
         display: flex;
         flex-direction: column;
         gap: var(--spacing-sm);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="win98"] .goal-card {
+        border: var(--border-outset);
     }
 
     .goal-label {
@@ -258,8 +268,15 @@
     .goal-bar-track {
         height: 8px;
         background: var(--color-divider);
-        border-radius: 4px;
+        border-radius: var(--button-radius);
         overflow: hidden;
+        border: var(--button-border);
+    }
+
+    :root[data-theme="win98"] .goal-bar-track {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
 
     .goal-bar-fill {
@@ -281,9 +298,14 @@
 
     .chart-card {
         background: var(--color-bg-sidebar);
-        border: 1px solid var(--color-divider);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
         padding: var(--spacing-md);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="win98"] .chart-card {
+        border: var(--border-outset);
     }
 
     .chart-title {
@@ -334,13 +356,18 @@
 
     .stat-card {
         background: var(--color-bg-sidebar);
-        border: 1px solid var(--color-divider);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
         padding: var(--spacing-md);
         text-align: center;
         display: flex;
         flex-direction: column;
         gap: var(--spacing-xs);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="win98"] .stat-card {
+        border: var(--border-outset);
     }
 
     .stat-number {

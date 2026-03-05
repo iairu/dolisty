@@ -139,7 +139,7 @@
 >
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div 
-        class="modal-content"
+        class="modal-container"
         role="dialog"
         aria-modal="true"
         tabindex="-1"
@@ -292,17 +292,21 @@
         backdrop-filter: blur(2px);
     }
     
-    .modal-content {
-        background: var(--color-bg-base);
-        width: 95%;
+    .modal-container {
+        width: 100%;
         max-width: 800px;
-        border-radius: 6px;
-        box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        max-height: 90vh;
+        background: var(--color-bg-base);
+        border-radius: var(--border-radius-base);
+        box-shadow: var(--shadow-modal);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        border: 1px solid var(--color-divider);
-        max-height: 90vh;
+        animation: scaleIn 0.2s ease-out;
+    }
+
+    :root[data-theme="win98"] .modal-container {
+        border: var(--border-outset);
     }
     
     .modal-header {
@@ -334,21 +338,37 @@
     
     .close-btn {
         background: var(--color-bg-hover);
-        border: none;
-        width: 32px;
-        height: 32px;
-        border-radius: 4px;
+        background: transparent;
+        border: var(--button-border);
         font-size: 20px;
+        cursor: pointer;
+        padding: 4px 10px;
+        color: var(--color-text-secondary);
+        border-radius: var(--button-radius);
         display: flex;
         align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--color-text-secondary);
-        transition: background 0.2s;
+        gap: 4px;
+        transition: all 0.15s;
     }
     .close-btn:hover {
-        background: var(--color-border);
+        background: var(--color-bg-hover);
         color: var(--color-text-primary);
+    }
+    
+    :root[data-theme="win98"] .close-btn {
+        border: var(--border-outset);
+        border-radius: 0;
+        background: #c0c0c0;
+        color: black;
+        width: 18px;
+        height: 18px;
+        font-size: 14px;
+        justify-content: center;
+        padding: 0;
+        font-weight: bold;
+    }
+    :root[data-theme="win98"] .close-btn:active {
+        border: var(--border-inset);
     }
     
     .modal-body {
@@ -378,7 +398,12 @@
         gap: 20px;
         background: var(--color-bg-sidebar);
         padding: 16px;
-        border-radius: 4px;
+        border-radius: var(--button-radius);
+        border: var(--button-border);
+    }
+    
+    :root[data-theme="win98"] .modal-sidebar {
+        border: var(--border-inset);
     }
     
     .notes-input {
@@ -422,8 +447,8 @@
 
     .date-trigger {
         padding: 8px 12px;
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         background: var(--color-bg-base);
         color: var(--color-text-primary);
         font-size: 14px;
@@ -433,6 +458,11 @@
         transition: border-color 0.2s;
     }
     
+    :root[data-theme="win98"] .date-trigger {
+        border: var(--border-inset);
+        background: white;
+    }
+
     .date-trigger:hover {
         border-color: var(--color-text-secondary);
     }
@@ -461,11 +491,13 @@
     
     .btn {
         padding: 8px 16px;
-        border-radius: 6px;
+        border-radius: var(--button-radius);
         cursor: pointer;
         font-weight: 600;
         font-size: 13px;
-        border: 1px solid transparent;
+        border: var(--button-border);
+        background: var(--button-bg);
+        color: var(--button-text);
         transition: all 0.2s;
         display: inline-flex;
         align-items: center;
@@ -475,9 +507,10 @@
     .btn.secondary {
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
+        border-color: var(--color-border);
     }
     .btn.secondary:hover {
-        background: var(--color-border);
+        opacity: 0.8;
     }
     
     .btn.primary {
@@ -514,9 +547,12 @@
         gap: 12px;
         font-size: 14px;
         padding: 8px 12px;
-        border: 1px solid var(--color-divider);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         background: var(--color-bg-base);
+    }
+    :root[data-theme="win98"] .subtask-item {
+        border: var(--border-inset);
     }
     .circle {
         width: 16px; height: 16px;
@@ -540,12 +576,15 @@
     .add-subtask-row input {
         flex: 1;
         padding: 8px 12px;
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         font-size: 14px;
         background: var(--color-bg-sidebar);
         color: var(--color-text-primary);
         transition: border-color 0.2s, background-color 0.2s;
+    }
+    :root[data-theme="win98"] .add-subtask-row input {
+        border: var(--border-inset);
     }
     .add-subtask-row input:focus {
         outline: 2px solid var(--color-primary);

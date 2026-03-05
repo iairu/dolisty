@@ -83,14 +83,14 @@
                 placeholder="Add a comment… (supports **bold**, *italic*, `code`)"
                 rows="2"
                 onkeydown={(e) => {
-                    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                    if (e.key === 'Enter' && e.shiftKey) {
                         e.preventDefault();
                         postComment();
                     }
                 }}
             ></textarea>
             <div class="composer-actions">
-                <span class="hint">⌘↵ to post</span>
+                <span class="hint">⇧↵ to post</span>
                 <button class="post-btn" onclick={postComment} disabled={!newCommentText.trim() || posting}>
                     {posting ? '…' : 'Post'}
                 </button>

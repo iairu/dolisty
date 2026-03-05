@@ -42,17 +42,24 @@
 
 <style>
     .theme-btn {
-        background: none;
-        border: none;
+        background: var(--button-bg);
+        border: var(--button-border);
+        color: var(--button-text);
         font-size: 18px;
         cursor: pointer;
-        padding: 4px;
-        border-radius: 4px;
-        opacity: 0.6;
+        padding: 4px 8px;
+        border-radius: var(--button-radius);
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     
     .theme-btn:hover {
-        background-color: var(--color-bg-hover);
-        opacity: 1;
+        opacity: 0.9;
+    }
+
+    :root[data-theme="win98"] .theme-btn:active {
+        border: var(--border-inset);
     }
 </style>

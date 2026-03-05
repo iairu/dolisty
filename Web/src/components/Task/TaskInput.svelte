@@ -122,10 +122,14 @@
       gap: var(--spacing-sm);
       padding: 8px 12px;
       background-color: var(--color-bg-sidebar);
-      border: 1px solid var(--color-border);
-      border-radius: 6px;
+      border: var(--button-border);
+      border-radius: var(--button-radius);
       cursor: text;
       transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  :root[data-theme="win98"] .input-container {
+      border: var(--border-inset);
+      background: white;
   }
   
   .input-container:hover .icon {
@@ -141,13 +145,18 @@
   .icon {
       width: 24px;
       height: 24px;
-      border-radius: 50%;
+      border-radius: var(--button-radius);
       color: var(--color-primary);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
       transition: all 0.2s;
+  }
+  :root[data-theme="win98"] .icon {
+      border: var(--button-border);
+      background: #c0c0c0;
+      color: black;
   }
   
   .input-stack {
@@ -201,18 +210,21 @@
   :global(.hl-p4) { font-weight: 600; color: var(--color-text-secondary); }
 
   .add-btn {
-      background-color: var(--color-priority-1);
-      color: white;
-      border: none;
+      background-color: var(--button-bg);
+      color: var(--button-text);
+      border: var(--button-border);
       padding: 4px 12px;
-      border-radius: 4px;
+      border-radius: var(--button-radius);
       font-weight: 600;
       font-size: 13px;
       cursor: pointer;
   }
   
   .add-btn:hover {
-      background-color: var(--color-primary-hover);
+      opacity: 0.9;
+  }
+  :root[data-theme="win98"] .add-btn:active {
+      border: var(--border-inset);
   }
 
   .smart-preview {
@@ -228,9 +240,13 @@
       background: var(--color-bg-hover);
       color: var(--color-text-secondary);
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: var(--button-radius);
       display: inline-flex;
       align-items: center;
+      border: var(--button-border);
+  }
+  :root[data-theme="win98"] .pill {
+      border: var(--border-outset);
   }
   
   .priority-p1 { color: var(--color-priority-1); background: rgba(209, 69, 59, 0.1); }

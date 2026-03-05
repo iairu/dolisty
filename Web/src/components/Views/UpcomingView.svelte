@@ -145,20 +145,38 @@
         font-weight: 600;
         color: var(--color-text-primary);
         border-bottom: 1px solid var(--color-divider);
-        padding-bottom: 4px;
+        padding: 8px var(--spacing-md);
         margin-bottom: 8px;
         display: flex;
         gap: 8px;
         align-items: center;
+        background: var(--color-bg-sidebar);
+    }
+    
+    :root[data-theme="win98"] .group-header {
+        border-bottom: var(--border-inset);
+        background: #c0c0c0;
+        text-transform: uppercase;
+        font-size: 11px;
+    }
+    
+    :root[data-theme="win98"] .upcoming-view {
+        padding: 0;
     }
     
     .count {
         font-size: 11px;
         color: var(--color-text-secondary);
         font-weight: normal;
-        background: var(--color-bg-sidebar);
+        background: var(--color-bg-hover);
         padding: 1px 6px;
-        border-radius: 10px;
+        border-radius: var(--button-radius);
+        border: var(--button-border);
+    }
+    :root[data-theme="win98"] .count {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
     
     .empty-state {

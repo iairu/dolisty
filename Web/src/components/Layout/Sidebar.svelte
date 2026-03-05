@@ -465,8 +465,12 @@
   }
 
   li:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background-color: var(--color-bg-hover);
+  }
+
+  :root[data-theme="win98"] li:hover {
+      border: 1px dotted #808080;
+      background-color: transparent;
   }
 
   .shortcut-hint {
@@ -488,9 +492,8 @@
   }
 
   li.active {
-      background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
-      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-primary) 20%, transparent);
-      color: var(--color-primary);
+      background-color: var(--color-bg-active);
+      color: var(--color-text-active);
       font-weight: 500;
   }
 
@@ -602,19 +605,23 @@
   }
   
   .inline-input {
-      border: 1px solid var(--color-border);
-      border-radius: 4px;
-      background: var(--color-bg-base);
-      outline: none;
-      font-size: var(--font-size-base);
-      color: var(--color-text-primary);
-      width: 100%;
-      padding: 4px 8px;
-      transition: border-color 0.2s;
-  }
-  .inline-input:focus {
-      border-color: var(--color-primary);
-  }
+       border: var(--button-border);
+       border-radius: var(--button-radius);
+       background: var(--color-bg-base);
+       outline: none;
+       font-size: var(--font-size-base);
+       color: var(--color-text-primary);
+       width: 100%;
+       padding: 4px 8px;
+       transition: border-color 0.2s;
+   }
+   .inline-input:focus {
+       border-color: var(--color-primary);
+   }
+   :root[data-theme="win98"] .inline-input {
+       border: var(--border-inset);
+       background: white;
+   }
 
   .projects-list {
       margin-bottom: 20px;
@@ -627,24 +634,28 @@
   }
   
   .settings-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      text-align: left;
-      padding: 8px;
-      cursor: pointer;
-      color: var(--color-text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: 6px;
-      font-size: var(--font-size-base);
-  }
-  
-  .settings-btn:hover {
-      background-color: var(--color-bg-hover);
-      color: var(--color-text-primary);
-  }
+       width: 100%;
+       background: none;
+       border: none;
+       text-align: left;
+       padding: 8px;
+       cursor: pointer;
+       color: var(--color-text-secondary);
+       display: flex;
+       align-items: center;
+       gap: 8px;
+       border-radius: var(--button-radius);
+       font-size: var(--font-size-base);
+   }
+   
+   .settings-btn:hover {
+       background-color: var(--color-bg-hover);
+       color: var(--color-text-primary);
+   }
+   :root[data-theme="win98"] .settings-btn:hover {
+       border: var(--border-inset);
+       background-color: var(--color-bg-sidebar);
+   }
   
   @media print {
       aside { display: none !important; }

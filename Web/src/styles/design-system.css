@@ -23,6 +23,17 @@
   /* Typography - Todoist Default */
   --font-family-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple Color Emoji", Helvetica, Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
   --font-size-base: 14px;
+
+  /* Defaults for themes */
+  --button-radius: 6px;
+  --button-border: 1px solid transparent;
+  --button-bg: var(--color-primary);
+  --button-text: var(--color-text-on-primary);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --border-radius-base: 8px;
+
+  --color-bg-active: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-text-active: var(--color-primary);
   --font-size-sm: 12px;
   --font-size-xs: 11px;
   --font-size-lg: 16px;
@@ -77,6 +88,8 @@
   --color-border: #363636;
   --color-divider: #363636;
   --shadow-modal: 0 15px 50px rgba(0, 0, 0, 0.5);
+  --color-bg-active: #363636;
+  --color-text-active: #ffffff;
 }
 
 /* Nord theme */
@@ -168,7 +181,7 @@
 :root[data-theme="winxp"] {
   --color-primary: #004ecc;
   --color-primary-hover: #003db3;
-  --color-bg-base: #f0f0f0;
+  --color-bg-base: #ece9d8;
   --color-bg-sidebar: #d6dff7;
   --color-bg-hover: #ffffff;
   --color-text-primary: #000000;
@@ -182,8 +195,15 @@
   --color-priority-4: #666666;
 
   --font-family-system: "Tahoma", "Segoe UI", sans-serif;
-  --border-radius-base: 2px;
-  /* XP was more squared except top-level windows */
+  --border-radius-base: 4px;
+
+  --button-radius: 4px;
+  --button-border: 1px solid #003db3;
+  --button-bg: linear-gradient(180deg, #76a5ff 0%, #4083ff 50%, #004ecc 50%, #004ecc 100%);
+  --button-text: white;
+  --card-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+  --color-bg-active: #316ac5;
+  --color-text-active: #ffffff;
 }
 
 /* ── Windows 98 ────────────────────────────────────────────────────────── */
@@ -191,7 +211,7 @@
   --color-primary: #000080;
   --color-primary-hover: #101090;
   --color-bg-base: #c0c0c0;
-  --color-bg-sidebar: #dfdfdf;
+  --color-bg-sidebar: #c0c0c0;
   --color-bg-hover: #ffffff;
   --color-text-primary: #000000;
   --color-text-secondary: #404040;
@@ -205,26 +225,41 @@
 
   --font-family-system: "MS Sans Serif", "Tahoma", sans-serif;
   --border-radius-base: 0;
-  /* Classic Win98 rects */
+
+  --button-radius: 0;
+  --button-border: 2px outset #ffffff;
+  --button-bg: #c0c0c0;
+  --button-text: black;
+  --card-shadow: none;
+  --border-inset: 2px inset #ffffff;
+  --border-outset: 2px outset #ffffff;
+  --color-bg-active: #000080;
+  --color-text-active: #ffffff;
 }
 
 /* Facebook 2012 theme */
 :root[data-theme="fb2012"] {
   --color-primary: #3b5998;
-  --color-primary-hover: #4b70ba;
-  --color-bg-base: #e9ebee;
-  --color-bg-sidebar: #f7f7f7;
-  --color-bg-hover: #f0f2f5;
-  --color-text-primary: #1c1e21;
-  --color-text-secondary: #606770;
-  --color-text-on-primary: #ffffff;
-  --color-border: #dddfe2;
-  --color-divider: #dddfe2;
+  --color-primary-hover: #2d4373;
+  --color-bg-base: #ffffff;
+  --color-bg-sidebar: #f2f2f2;
+  --color-bg-hover: #eff2f7;
+  --color-text-primary: #333333;
+  --color-text-secondary: #919494;
+  --color-border: #e9eaed;
+  --color-divider: #e5e5e5;
   --color-priority-1: #fa3e3e;
-  --color-priority-2: #ff9d00;
+  --color-priority-2: #ff9900;
   --color-priority-3: #3b5998;
-  --color-priority-4: #919499;
+  --color-priority-4: #919494;
+
+  --border-radius-base: 0;
+  --button-radius: 2px;
+  --button-border: 1px solid #ced0d4;
+  --button-bg: linear-gradient(0deg, #f6f7f8, #edeeef);
   --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --color-bg-active: #dce3ee;
+  --color-text-active: #3b5998;
 }
 
 body {
@@ -254,6 +289,52 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
+  border-radius: var(--button-radius);
+  border: var(--button-border);
+  background: var(--button-bg);
+  color: var(--button-text);
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+:root[data-theme="win98"] button:active {
+  border: var(--border-inset);
+  transform: none;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  border-radius: var(--button-radius);
+  border: var(--button-border);
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  padding: 4px 8px;
+}
+
+:root[data-theme="win98"] input,
+:root[data-theme="win98"] select {
+  border: var(--border-inset);
+  background: white;
+  border-radius: 0;
+}
+
+.toggle-btn {
+  border-radius: calc(var(--button-radius) + 2px);
+  border: var(--button-border);
+  background: var(--color-border);
+  position: relative;
+  transition: background 0.2s;
+}
+
+:root[data-theme="win98"] .toggle-btn {
+  border: var(--border-inset);
+  border-radius: 0;
+  background: white;
 }
 
 /* Scrollbar styling */
@@ -273,4 +354,41 @@ button {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(128, 128, 128, 0.4);
+}
+
+/* ── Theme Scrollbars ── */
+:root[data-theme="win98"] ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-theme="win98"] ::-webkit-scrollbar-track {
+  background: #dfdfdf;
+  background-image: linear-gradient(45deg, #c0c0c0 25%, transparent 25%, transparent 75%, #c0c0c0 75%, #c0c0c0),
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%, transparent 75%, #c0c0c0 75%, #c0c0c0);
+  background-size: 2px 2px;
+  background-position: 0 0, 1px 1px;
+}
+
+:root[data-theme="win98"] ::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  border-radius: 0;
+}
+
+:root[data-theme="winxp"] ::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-theme="winxp"] ::-webkit-scrollbar-track {
+  background: #ebe9ed;
+  border: 1px solid #b1b1b1;
+}
+
+:root[data-theme="winxp"] ::-webkit-scrollbar-thumb {
+  background: #d6dff7;
+  border: 1px solid #718cc1;
+  border-radius: 4px;
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.5);
 }

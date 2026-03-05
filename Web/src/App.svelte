@@ -514,6 +514,16 @@
       const updatedTask = { ...tasks[taskIndex], sectionId, updatedAt: new Date() };
       tasks[taskIndex] = updatedTask;
       await activeAdapter.saveTask(updatedTask);
+      
+      // Update children to same section
+      const children = tasks.filter(t => t.parentId === taskId);
+      for (const child of children) {
+          const idx = tasks.findIndex(t => t.id === child.id);
+          if (idx !== -1) {
+              tasks[idx] = { ...tasks[idx], sectionId, updatedAt: new Date() };
+              await activeAdapter.saveTask(tasks[idx]);
+          }
+      }
   }
 
   async function handleMoveTaskToProject(event: CustomEvent<{ taskId: string, projectId: string }>) {
@@ -521,74 +531,101 @@
       const taskIndex = tasks.findIndex(t => t.id === taskId);
       if (taskIndex === -1) return;
 
+      const finalProjectId = projectId === 'inbox' ? undefined : projectId;
+
       const updatedTask = {
           ...tasks[taskIndex],
-          projectId: projectId === 'inbox' ? undefined : projectId,
+          projectId: finalProjectId,
           sectionId: undefined, // Clear section when moving projects
           updatedAt: new Date(),
           hlc_timestamp: HLC.getInstance().now()
       };
       tasks[taskIndex] = updatedTask;
       await activeAdapter.saveTask(updatedTask);
-  }
-
-  async function handleReorderTask(event: CustomEvent<{ taskId: string, targetId: string, position: 'before' | 'after' }>) {
-      const { taskId, targetId, position } = event.detail;
-      const draggedIndex = tasks.findIndex(t => t.id === taskId);
-      const targetIndex = tasks.findIndex(t => t.id === targetId);
       
-      if (draggedIndex === -1 || targetIndex === -1) return;
-      
-      const dragged = tasks[draggedIndex];
-      const target = tasks[targetIndex];
-
-      // 1. Determine local context (tasks in same list)
-      // We need to look at sortedTasks (the view model) to find neighbors
-      // But sortedTasks is derived. We can re-derive the relevant list or trust the App logic.
-      // Easiest is to filter tasks by the same project/section as target.
-      
-      const siblings = tasks.filter(t => 
-           t.projectId === target.projectId && 
-           t.sectionId === target.sectionId &&
-           t.id !== dragged.id 
-      ).sort((a, b) => a.kanbanOrder - b.kanbanOrder);
-      
-      // Find target in siblings (it's there because we excluded dragged)
-      const targetSiblingIndex = siblings.findIndex(t => t.id === target.id);
-      if (targetSiblingIndex === -1) return; // Should not happen
-      
-      let newOrder = 0;
-      
-      if (position === 'before') {
-          const prev = siblings[targetSiblingIndex - 1];
-          // If no prev, take target.order - 100? Or 0?
-          // If prev exists, take avg(prev.order, target.order)
-          if (prev) {
-              newOrder = (prev.kanbanOrder + target.kanbanOrder) / 2;
-          } else {
-              newOrder = target.kanbanOrder - 100; // Arbitrary gap
-          }
-      } else {
-          const next = siblings[targetSiblingIndex + 1];
-          if (next) {
-              newOrder = (target.kanbanOrder + next.kanbanOrder) / 2;
-          } else {
-              newOrder = target.kanbanOrder + 100;
+      // Move children too
+      const children = tasks.filter(t => t.parentId === taskId);
+      for (const child of children) {
+          const idx = tasks.findIndex(t => t.id === child.id);
+          if (idx !== -1) {
+              tasks[idx] = { 
+                  ...tasks[idx], 
+                  projectId: finalProjectId, 
+                  sectionId: undefined, 
+                  updatedAt: new Date() 
+              };
+              await activeAdapter.saveTask(tasks[idx]);
           }
       }
-      
-      // Update dragged task
-      const updated = { 
-          ...dragged, 
-          kanbanOrder: newOrder, 
-          sectionId: target.sectionId, // Adopt section if different
-          projectId: target.projectId, // Adopt project if different? (Usually implies move)
-          updatedAt: new Date() 
-      };
-      
-      tasks[draggedIndex] = updated;
-      await activeAdapter.saveTask(updated);
   }
+
+   async function handleReorderTask(event: CustomEvent<{ taskId: string, targetId: string, position: 'before' | 'after' }>) {
+       const { taskId, targetId, position } = event.detail;
+       const draggedIndex = tasks.findIndex(t => t.id === taskId);
+       const targetIndex = tasks.findIndex(t => t.id === targetId);
+       
+       if (draggedIndex === -1 || targetIndex === -1) return;
+       
+       const dragged = tasks[draggedIndex];
+       const target = tasks[targetIndex];
+
+       // 1. Determine local context (tasks in same list AFTER move)
+       const siblings = tasks.filter(t => 
+            t.projectId === target.projectId && 
+            t.sectionId === target.sectionId &&
+            t.id !== dragged.id 
+       ).sort((a, b) => a.kanbanOrder - b.kanbanOrder);
+       
+       const targetSiblingIndex = siblings.findIndex(t => t.id === target.id);
+       if (targetSiblingIndex === -1) return; 
+       
+       let newOrder = 0;
+       if (position === 'before') {
+           const prev = siblings[targetSiblingIndex - 1];
+           newOrder = prev ? (prev.kanbanOrder + target.kanbanOrder) / 2 : target.kanbanOrder - 100;
+       } else {
+           const next = siblings[targetSiblingIndex + 1];
+           newOrder = next ? (target.kanbanOrder + next.kanbanOrder) / 2 : target.kanbanOrder + 100;
+       }
+       
+       // Detect changes for child inheritance
+       const projectChanged = dragged.projectId !== target.projectId;
+       const sectionChanged = dragged.sectionId !== target.sectionId;
+       const priorityChanged = dragged.priority !== target.priority;
+       
+       // Update dragged task
+       const updated = { 
+           ...dragged, 
+           kanbanOrder: newOrder, 
+           sectionId: target.sectionId,
+           projectId: target.projectId,
+           priority: target.priority, // Adopt priority if grouped by priority
+           updatedAt: new Date(),
+           hlc_timestamp: HLC.getInstance().now()
+       };
+       
+       tasks[draggedIndex] = updated;
+       await activeAdapter.saveTask(updated);
+
+       // Inherit changes to children
+       if (projectChanged || sectionChanged || priorityChanged) {
+           const children = tasks.filter(t => t.parentId === taskId);
+           for (const child of children) {
+               const idx = tasks.findIndex(t => t.id === child.id);
+               if (idx !== -1) {
+                   tasks[idx] = { 
+                       ...tasks[idx], 
+                       projectId: target.projectId, 
+                       sectionId: target.sectionId, 
+                       priority: target.priority,
+                       updatedAt: new Date(),
+                       hlc_timestamp: HLC.getInstance().now()
+                   };
+                   await activeAdapter.saveTask(tasks[idx]);
+               }
+           }
+       }
+   }
 
   async function handleReorderTasksVector(event: CustomEvent<{ sectionId?: string, items: TodoItem[] }>) {
       const { sectionId, items } = event.detail;
@@ -1045,12 +1082,17 @@
       top: calc(var(--safe-area-top) + 12px);
       left: 12px;
       z-index: 20;
-      background: var(--color-bg-base);
-      border: 1px solid var(--color-border);
+      background: var(--button-bg);
+      border: var(--button-border);
+      color: var(--button-text);
       font-size: 18px;
       padding: 6px 10px;
-      border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border-radius: var(--button-radius);
+      box-shadow: var(--card-shadow);
+  }
+  
+  :root[data-theme="win98"] .hamburger {
+      border: var(--border-outset);
   }
   .hamburger:hover { background: var(--color-bg-hover); }
   @media (max-width: 768px) { .hamburger { display: flex; } }
@@ -1093,17 +1135,26 @@
       background: var(--color-divider);
       margin: 0 4px;
   }
-  
-  .icon-btn {
-      opacity: 0.6;
-      border-radius: 4px;
-      padding: 2px 6px;
-  }
-  .icon-btn.active {
-      opacity: 1;
-      background-color: var(--color-bg-hover);
-      color: var(--color-primary);
-  }
+    .icon-btn {
+       opacity: 0.8;
+       border-radius: var(--button-radius);
+       border: var(--button-border);
+       padding: 2px 6px;
+       background: transparent;
+       color: var(--color-text-secondary);
+   }
+   .icon-btn.active {
+       opacity: 1;
+       background-color: var(--button-bg);
+       color: var(--button-text);
+       border: var(--button-border);
+   }
+   :root[data-theme="win98"] .icon-btn.active {
+       border: var(--border-inset);
+   }
+   :root[data-theme="win98"] .icon-btn:not(.active) {
+       border: 1px solid transparent;
+   }
   .icon-btn:hover {
       opacity: 1;
       background-color: var(--color-bg-hover);
@@ -1113,21 +1164,24 @@
       height: 100%;
       padding: 0;
   }
-  
-  .group-select {
-      background: var(--color-bg-hover);
-      border: 1px solid transparent;
-      border-radius: 4px;
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-      cursor: pointer;
-      padding: 4px 8px;
-      transition: all 0.2s;
-  }
-  .group-select:hover {
-      color: var(--color-text-primary);
-      border-color: var(--color-border);
-  }
+    .group-select {
+       background: var(--button-bg);
+       border: var(--button-border);
+       border-radius: var(--button-radius);
+       font-size: var(--font-size-sm);
+       color: var(--button-text);
+       cursor: pointer;
+       padding: 4px 8px;
+       transition: all 0.2s;
+   }
+   .group-select:hover {
+       opacity: 0.9;
+   }
+   :root[data-theme="win98"] .group-select {
+       border: var(--border-outset);
+       background: var(--color-bg-base);
+       color: black;
+   }
   .group-select:focus {
       outline: 2px solid var(--color-primary);
       outline-offset: 0;
@@ -1150,12 +1204,12 @@
       right: 24px;
       width: 56px;
       height: 56px;
-      background-color: var(--color-primary);
-      color: white;
-      border: none;
-      border-radius: 50%;
+      background: var(--button-bg);
+      color: var(--button-text);
+      border: var(--button-border);
+      border-radius: var(--button-radius);
       font-size: 24px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      box-shadow: var(--card-shadow);
       z-index: 1000;
       cursor: pointer;
       align-items: center;
@@ -1164,6 +1218,19 @@
       line-height: 1;
       padding: 0;
       -webkit-app-region: no-drag;
+      transition: all 0.2s;
+  }
+  
+  :root[data-theme="win98"] .fab {
+      border: var(--border-outset);
+      border-radius: 0;
+      background: #c0c0c0;
+      color: black;
+      width: 48px;
+      height: 48px;
+  }
+  :root[data-theme="win98"] .fab:active {
+      border: var(--border-inset);
   }
   
   .fab .shortcut-hint {

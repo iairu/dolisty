@@ -138,15 +138,30 @@
     }
     
     .nav-btn, .today-btn {
-        background: none;
-        border: 1px solid var(--color-border);
-        border-radius: 4px;
-        padding: 2px 8px;
+        background: var(--button-bg);
+        border: var(--button-border);
+        border-radius: var(--button-radius);
+        padding: 4px 12px;
         cursor: pointer;
-        color: var(--color-text-primary);
+        color: var(--button-text);
+        transition: all 0.2s;
+        font-weight: 500;
+        font-size: var(--font-size-sm);
     }
     .nav-btn:hover, .today-btn:hover {
+        opacity: 0.9;
         background: var(--color-bg-hover);
+    }
+    :root[data-theme="win98"] .nav-btn,
+    :root[data-theme="win98"] .today-btn {
+        border: var(--border-outset);
+        background: #c0c0c0;
+        color: black;
+        border-radius: 0;
+    }
+    :root[data-theme="win98"] .nav-btn:active,
+    :root[data-theme="win98"] .today-btn:active {
+        border: var(--border-inset);
     }
     
     .cal-grid {
@@ -158,6 +173,12 @@
         background: var(--color-divider);
         overflow-y: auto;
         border: 1px solid var(--color-divider);
+        box-shadow: var(--card-shadow);
+    }
+    
+    :root[data-theme="win98"] .cal-grid {
+        background: #808080;
+        border: var(--border-inset);
     }
     
     .day-header {
@@ -179,11 +200,21 @@
     }
     
     .day-cell.empty {
-        background: var(--color-bg-alt);
+        background: var(--color-bg-sidebar);
     }
     
     .day-cell.today {
-        background: hsla(var(--color-primary-hsl), 0.05);
+        background: var(--color-bg-hover);
+    }
+    
+    :root[data-theme="win98"] .day-cell.today {
+        background: white;
+    }
+    :root[data-theme="win98"] .day-cell.today .day-number {
+        background: #000080;
+        color: white;
+        padding: 0 4px;
+        width: fit-content;
     }
     
     .day-number {
@@ -206,16 +237,24 @@
     .cal-task {
         font-size: 10px;
         padding: 2px 4px;
-        border-radius: 2px;
+        border-radius: var(--button-radius);
         background: var(--color-bg-sidebar);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         cursor: pointer;
-        border-left: 2px solid transparent;
+        border: var(--button-border);
+        border-left-width: 3px;
     }
     .cal-task:hover {
-        filter: brightness(0.95);
+        background: var(--color-bg-hover);
+    }
+    
+    :root[data-theme="win98"] .cal-task {
+        border: 1px solid #808080;
+        border-radius: 0;
+        background: white;
+        color: black;
     }
     
     .cal-task.priority-1 { border-left-color: var(--color-priority-1); background: rgba(209, 69, 59, 0.1); }

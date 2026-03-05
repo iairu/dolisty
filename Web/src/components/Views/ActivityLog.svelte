@@ -158,15 +158,7 @@
         padding-bottom: 80px;
     }
 
-    .log-header {
-        margin-bottom: var(--spacing-lg);
-    }
 
-    h1 {
-        margin: 0 0 var(--spacing-md);
-        font-size: 28px;
-        font-weight: 700;
-    }
 
     .filters {
         display: flex;
@@ -177,13 +169,19 @@
 
     select, input[type="date"] {
         padding: 8px 12px;
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
         cursor: pointer;
         transition: border-color 0.2s, background-color 0.2s;
+    }
+    :root[data-theme="win98"] select, 
+    :root[data-theme="win98"] input[type="date"] {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
     }
     select:focus, input[type="date"]:focus {
         outline: 2px solid var(--color-primary);
@@ -193,12 +191,26 @@
 
     .clear-filters {
         font-size: var(--font-size-sm);
-        border: 1px solid var(--color-border);
-        border-radius: 6px;
+        border: var(--button-border);
+        border-radius: var(--button-radius);
         padding: 6px 12px;
         background: var(--color-bg-hover);
         color: var(--color-text-secondary);
         cursor: pointer;
+        transition: all 0.2s;
+    }
+    .clear-filters:hover {
+        opacity: 0.8;
+        background: var(--color-border);
+    }
+    :root[data-theme="win98"] .clear-filters {
+        border: var(--border-outset);
+        background: #c0c0c0;
+        border-radius: 0;
+        color: black;
+    }
+    :root[data-theme="win98"] .clear-filters:active {
+        border: var(--border-inset);
     }
 
     .empty-state {
@@ -232,8 +244,15 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: var(--spacing-sm);
-        padding-bottom: var(--spacing-xs);
+        padding: 8px var(--spacing-md);
         border-bottom: 1px solid var(--color-divider);
+        background: var(--color-bg-sidebar);
+    }
+    :root[data-theme="win98"] .group-date {
+        border-bottom: var(--border-inset);
+        background: #c0c0c0;
+        color: black;
+        font-size: 11px;
     }
 
     .group-entries {
@@ -279,10 +298,16 @@
     .entry-project {
         font-size: var(--font-size-xs);
         color: var(--color-text-secondary);
-        background: var(--color-bg-sidebar);
-        border: 1px solid var(--color-divider);
+        background: var(--color-bg-hover);
+        border: var(--button-border);
         padding: 1px 6px;
-        border-radius: 10px;
+        border-radius: var(--button-radius);
+    }
+    :root[data-theme="win98"] .entry-project {
+        border: var(--border-inset);
+        background: white;
+        color: black;
+        border-radius: 0;
     }
 
     .entry-time {

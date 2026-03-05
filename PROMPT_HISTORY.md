@@ -225,7 +225,12 @@ add facebook 2012 style theme
 add windows xp style theme
 
 add windows 98 style theme
+
 none of the color schemes except dark and default light do anything (all other seem to just trigger default light)
+
+for facebook and windows themes make sure to adjust all button shapes and borders and icons, not just colors
+
+make sure that all buttons, button highlights, padding, margins, borders and gradients are correctly set for both windows themes and the facebook theme
 quick task add (Q button) does not automatically focus input
 newly added project should be assigned to default group on addition
 subtasks are not shown as subtasks when grouped by project or section

@@ -397,12 +397,17 @@
         width: 100%;
         max-width: 540px;
         max-height: 90vh;
-        border-radius: 6px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        border-radius: var(--border-radius-base);
+        border: var(--button-border);
+        box-shadow: var(--card-shadow);
         display: flex;
         flex-direction: column;
         overflow: hidden;
         outline: none;
+    }
+
+    :root[data-theme="win98"] .modal {
+        border: var(--border-outset);
     }
 
     /* ── Header ─────────────────────────────────────────────────────────────── */
@@ -432,19 +437,36 @@
     h3.danger { color: var(--color-priority-1); }
 
     .close-btn {
-        background: none;
-        border: none;
-        font-size: 22px;
+        background: transparent;
+        border: var(--button-border);
+        font-size: 20px;
         cursor: pointer;
-        padding: 4px 8px;
+        padding: 4px 10px;
         color: var(--color-text-secondary);
-        border-radius: 6px;
+        border-radius: var(--button-radius);
         display: flex;
         align-items: center;
         gap: 4px;
-        transition: background 0.15s;
+        transition: all 0.15s;
     }
     .close-btn:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
+    
+    :root[data-theme="win98"] .close-btn {
+        border: var(--border-outset);
+        border-radius: 0;
+        background: #c0c0c0;
+        color: black;
+        width: 20px;
+        height: 20px;
+        font-size: 14px;
+        justify-content: center;
+        padding: 0;
+        font-weight: bold;
+    }
+    :root[data-theme="win98"] .close-btn .hint { display: none; }
+    :root[data-theme="win98"] .close-btn:active {
+        border: var(--border-inset);
+    }
 
     /* ── Body (scrollable) ──────────────────────────────────────────────────── */
     .modal-body {
@@ -519,10 +541,17 @@
         left: 2px;
         width: 20px;
         height: 20px;
-        border-radius: 50%;
+        border-radius: var(--button-radius);
         background: white;
         transition: left 0.2s;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        border: var(--button-border);
+    }
+
+    :root[data-theme="win98"] .knob {
+        border: var(--border-outset);
+        border-radius: 0;
+        background: #c0c0c0;
     }
     .toggle-btn.active .knob { left: 22px; }
 

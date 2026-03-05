@@ -101,6 +101,11 @@
       background-color: var(--color-bg-hover);
   }
 
+  :root[data-theme="win98"] .task-item:hover {
+      border-bottom: 1px dotted #808080 !important;
+      background-color: transparent;
+  }
+
   .drag-handle {
       width: 24px;
       height: 24px;
@@ -125,7 +130,7 @@
   .checkbox {
       width: 20px;
       height: 20px;
-      border-radius: 50%;
+      border-radius: var(--button-radius);
       border: 1.5px solid var(--priority-color);
       background: transparent;
       padding: 0;
@@ -141,10 +146,16 @@
       position: relative;
   }
 
+  :root[data-theme="win98"] .checkbox {
+      border: var(--border-inset);
+      background: white;
+      border-radius: 0;
+  }
+
   .checkbox-inner {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      border-radius: var(--button-radius);
       background-color: transparent;
       display: flex;
       align-items: center;
@@ -256,11 +267,11 @@
   
   .project-tag {
       font-size: var(--font-size-xs);
-      color: var(--color-text-secondary);
-      background: var(--color-bg-sidebar);
+      color: var(--button-text);
+      background: var(--button-bg);
+      border: var(--button-border);
       padding: 2px 6px;
-      border-radius: 4px;
-      border: none;
+      border-radius: var(--button-radius);
       cursor: pointer;
   }
   .project-tag:hover {
