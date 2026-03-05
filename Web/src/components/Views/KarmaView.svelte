@@ -12,10 +12,24 @@
     let loading = $state(true);
 
     onMount(async () => {
-        await refreshLogs();
-        loading = false;
+        try {
+            // Add a timeout fallback so we don't hang forever if the adapter/bridge stalls
+            await Promise.race([
+                refreshLogs(),
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout loading karma')), 3000))
+            ]);
+        } catch (e) {
+            console.error("Karma loading failed:", e);
+            // Fallback to empty if it times out
+            if (logs.length === 0) logs = [];
+        } finally {
+            loading = false;
+        }
+        
         // Listen for task toggle events to keep logs live
-        const refreshHandler = async () => { logs = await activeAdapter.getActionLogs(); };
+        const refreshHandler = async () => { 
+            try { logs = await activeAdapter.getActionLogs(); } catch(e) {}
+        };
         window.addEventListener('taskToggled', refreshHandler);
         return () => window.removeEventListener('taskToggled', refreshHandler);
     });

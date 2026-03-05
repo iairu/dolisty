@@ -1,10 +1,15 @@
 <script lang="ts">
-    import { createEventDispatcher } from 'svelte';
     import type { Comment } from '../../lib/types';
 
-    const dispatch = createEventDispatcher();
-
-    let { comments = [], taskId } = $props<{ comments: Comment[], taskId: string }>();
+    let { 
+        comments = [], 
+        taskId, 
+        onaddComment 
+    } = $props<{ 
+        comments: Comment[], 
+        taskId: string,
+        onaddComment: (detail: { taskId: string, text: string }) => void
+    }>();
 
     let newCommentText = $state('');
     let posting = $state(false);
@@ -37,7 +42,7 @@
     async function postComment() {
         if (!newCommentText.trim() || posting) return;
         posting = true;
-        dispatch('addComment', { taskId, text: newCommentText.trim() });
+        onaddComment({ taskId, text: newCommentText.trim() });
         newCommentText = '';
         posting = false;
     }

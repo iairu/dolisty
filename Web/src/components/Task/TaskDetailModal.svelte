@@ -69,6 +69,7 @@
           updatedAt: new Date()
       };
       onsave(updatedTask);
+      onclose(); // Close after saving
   }
 
   function addTag() {
@@ -183,9 +184,10 @@
                        <CommentThread
                            comments={task.comments ?? []}
                            taskId={task.id}
-                           onaddComment={async (e: any) => {
-                               const c = await activeAdapter.addComment(e.detail.taskId, e.detail.text);
+                           onaddComment={async (detail: { taskId: string, text: string }) => {
+                               const c = await activeAdapter.addComment(detail.taskId, detail.text);
                                task = { ...task, comments: [...(task.comments ?? []), c] };
+                               window.dispatchEvent(new Event('taskToggled')); // Refresh views if needed
                            }}
                        />
                   </div>

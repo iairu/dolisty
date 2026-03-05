@@ -215,3 +215,19 @@ data does not persist app quit and relaunch in macos app specifically (likely io
 add task context menu calendar date assignment test and make sure it passes
 
 make sure all input fields have reasonable padding and background color, no text shadow nor box shadow
+
+---
+
+right click menu does not register left clicks properly within it (priority P1 P2 P3 no longer shows it actually being set for any task, clicking today, tomorrow, next week and any date in calendar does not do anything for right click context menu, same for clicking edit task and duplicate), but due date menu in modal works properly
+clicking save in modal does not close the modal anymore after saving
+add facebook 2012 style theme
+
+add windows xp style theme
+
+add windows 98 style theme
+none of the color schemes except dark and default light do anything (all other seem to just trigger default light)
+quick task add (Q button) does not automatically focus input
+newly added project should be assigned to default group on addition
+subtasks are not shown as subtasks when grouped by project or section
+dragging tasks no longer works when grouped by project or section
+adding comments in modal no longer works

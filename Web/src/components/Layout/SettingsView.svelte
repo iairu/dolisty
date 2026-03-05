@@ -43,9 +43,11 @@
     // ── Apply helpers ────────────────────────────────────────────────────────
     function applyTheme(theme: string) {
         const root = document.documentElement;
-        if (theme === 'light') root.setAttribute('data-theme', 'light');
-        else if (theme === 'dark') root.setAttribute('data-theme', 'dark');
-        else root.removeAttribute('data-theme');
+        if (theme === 'system') {
+            root.removeAttribute('data-theme');
+        } else {
+            root.setAttribute('data-theme', theme);
+        }
         localStorage.setItem('theme', theme);
     }
 
@@ -182,6 +184,9 @@
                         <option value="solarized">Solarized</option>
                         <option value="ocean">Ocean</option>
                         <option value="sepia">Sepia</option>
+                        <option value="fb2012">Facebook 2012</option>
+                        <option value="winxp">Windows XP</option>
+                        <option value="win98">Windows 98</option>
                     </select>
                 </div>
 

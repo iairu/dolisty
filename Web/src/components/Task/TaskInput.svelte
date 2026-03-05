@@ -1,12 +1,14 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { InputParser, type ParsedInput } from '../../lib/SmartInput/InputParser';
 
   let { 
       placeholder = "Add a task (e.g., 'Buy milk tmrw p1 #Personal')",
+      autofocus = false,
       onsubmit
   } = $props<{ 
       placeholder?: string;
+      autofocus?: boolean;
       onsubmit?: (detail: ParsedInput | { title: string }) => void; 
   }>();
   
@@ -36,15 +38,30 @@
            value = "";
       }
   }
-  
-  function handleKeydown(e: KeyboardEvent) {
-      if (e.key === 'Enter') {
-          handleSubmit();
-      } else if (e.key === 'Escape') {
-          (e.target as HTMLElement).blur();
-      }
-  }
+    let inputEl: HTMLInputElement;
+
+    onMount(() => {
+        if (autofocus) {
+            inputEl?.focus();
+        }
+    });
+
+    function handleKeydown(e: KeyboardEvent) {
+        if (e.key === 'Enter') {
+            handleSubmit();
+        } else if (e.key === 'Escape') {
+            (e.target as HTMLElement).blur();
+        }
+    }
 </script>
+
+<svelte:window onkeydown={(e) => {
+    // Global shortcut to focus THIS input if 'I' is pressed and not in another input
+    if (e.key.toLowerCase() === 'i' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
+        e.preventDefault();
+        inputEl?.focus();
+    }
+}} />
 
 <div class="input-wrapper">
     <div class="input-container" class:focused={isFocused}>
@@ -54,6 +71,7 @@
               <div class="highlights">{@html highlightedHTML}</div>
           {/if}
           <input 
+              bind:this={inputEl}
               type="text" 
               bind:value={value} 
               {placeholder} 

@@ -22,9 +22,11 @@
 
     function applyTheme(t: string) {
         const root = document.documentElement;
-        if (t === 'light') root.setAttribute('data-theme', 'light');
-        else if (t === 'dark') root.setAttribute('data-theme', 'dark');
-        else root.removeAttribute('data-theme');
+        if (t === 'system') {
+            root.removeAttribute('data-theme');
+        } else {
+            root.setAttribute('data-theme', t);
+        }
     }
 </script>
 

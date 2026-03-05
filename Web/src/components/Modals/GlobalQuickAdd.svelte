@@ -57,6 +57,7 @@
            transition:fly={{ y: -20, duration: 200 }}
        >
            <TaskInput 
+               autofocus={true}
                placeholder="Add a task (e.g., 'Buy milk tmrw p1 #Personal')" 
                onsubmit={handleTaskSubmit} 
            />

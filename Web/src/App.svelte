@@ -222,6 +222,12 @@
   });
 
   onMount(async () => {
+    // Initialize Theme
+    const storedTheme = localStorage.getItem('theme') || 'system';
+    if (storedTheme !== 'system') {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+    }
+
     await loadData();
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleGlobalKeydown);
@@ -372,12 +378,14 @@
   async function handleCreateProject(event: CustomEvent<{ name: string }>) {
       const { name } = event.detail;
       if (!name) return;
+      const defaultGroup = projectGroups.find(g => g.name === 'Default' || g.id === '__default__');
       const newProject: Project = {
           id: crypto.randomUUID(),
           name,
           color: '#808080',
           viewStyle: 'list',
           isFavorite: false,
+          parentId: defaultGroup?.id,
           updatedAt: new Date(),
           hlc_timestamp: HLC.getInstance().now()
       };
@@ -683,8 +691,8 @@
       contextMenuData = { task, x, y };
   }
 
-  async function handleContextAction(event: CustomEvent<{ action: string, value: any, task: TodoItem }>) {
-      const { action, value, task } = event.detail;
+  async function handleContextAction(detail: { action: string, value: any, task: TodoItem }) {
+      const { action, value, task } = detail;
       const updated = { ...task };
       let changed = false;
 
@@ -693,20 +701,46 @@
                editingTask = task;
                contextMenuData = null;
                return; 
+          case 'duplicate':
+               const dup = { 
+                   ...task, 
+                   id: crypto.randomUUID(), 
+                   createdDate: new Date(), 
+                   updatedAt: new Date(),
+                   title: task.title + ' (copy)'
+               };
+               tasks = [...tasks, dup];
+               await activeAdapter.saveTask(dup);
+               contextMenuData = null;
+               return;
           case 'setPriority': updated.priority = value; changed = true; break;
           case 'setDueDate': 
-               if (value === 'today') updated.dueDate = new Date();
-               else if (value === 'tomorrow') { const d = new Date(); d.setDate(d.getDate()+1); updated.dueDate = d; }
-               else if (value === 'next_week') { const d = new Date(); d.setDate(d.getDate()+7); updated.dueDate = d; }
+               if (value === 'today') {
+                   const d = new Date();
+                   d.setHours(23, 59, 59, 999);
+                   updated.dueDate = d;
+               }
+               else if (value === 'tomorrow') { 
+                   const d = new Date(); 
+                   d.setDate(d.getDate()+1); 
+                   d.setHours(23, 59, 59, 999);
+                   updated.dueDate = d; 
+               }
+               else if (value === 'next_week') { 
+                   const d = new Date(); 
+                   d.setDate(d.getDate()+7); 
+                   d.setHours(23, 59, 59, 999);
+                   updated.dueDate = d; 
+               }
                else if (value === null) updated.dueDate = undefined;
                changed = true; 
                break;
           case 'setCustomDate':
-               // value is YYYY-MM-DD
-               // parse as local to prevent timezone jumps
-               const parts = value.split('-');
-               if (parts.length === 3) {
-                   updated.dueDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+               // value is Date object or ISO string from DatePicker
+               if (value) {
+                   const d = new Date(value);
+                   d.setHours(23, 59, 59, 999);
+                   updated.dueDate = d;
                    changed = true;
                }
                break;
@@ -875,6 +909,7 @@
                        <GroupedListView 
                           groups={groupedTasks} 
                           projects={projects}
+                          tasks={tasks}
                           on:toggle={toggleTask} 
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}

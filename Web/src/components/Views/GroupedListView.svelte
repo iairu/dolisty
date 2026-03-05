@@ -1,12 +1,27 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
-  import TaskItem from '../Task/TaskItem.svelte';
+  import TaskNode from './TaskNode.svelte';
 
   const dispatch = createEventDispatcher();
   
   // Received pre-grouped data from App.svelte
-  let { groups = [], projects = [] } = $props<{ groups: { name: string, tasks: TodoItem[] }[], projects: Project[] }>();
+  let { groups = [], projects = [], tasks = [] } = $props<{ 
+      groups: { name: string, tasks: TodoItem[] }[], 
+      projects: Project[],
+      tasks: TodoItem[] // All tasks for children mapping
+  }>();
+
+  let childrenMap = $derived.by(() => {
+      const map = new Map<string, TodoItem[]>();
+      for (const t of tasks) {
+          if (t.parentId) {
+              if (!map.has(t.parentId)) map.set(t.parentId, []);
+              map.get(t.parentId)!.push(t);
+          }
+      }
+      return map;
+  });
   
   function getProjectName(projectId?: string) {
       if (!projectId || projectId === 'inbox') return undefined;
@@ -47,12 +62,9 @@
       
       if (!draggingTaskId || draggingTaskId === targetTask.id) return;
       
-      const draggedTask = getTask(draggingTaskId);
-      if (!draggedTask) return;
-      
       dispatch('reorderTask', {
-          dragged: draggedTask,
-          target: targetTask,
+          taskId: draggingTaskId,
+          targetId: targetTask.id,
           position: 'after'
       });
       
@@ -65,7 +77,7 @@
         <div class="group-section">
             <h3 class="group-header">{group.name} <span class="count">{group.tasks.length}</span></h3>
             <div class="group-list">
-                {#each group.tasks as task (task.id)}
+                {#each group.tasks.filter(t => !t.parentId) as task (task.id)}
                      <!-- svelte-ignore a11y_no_static_element_interactions -->
                      <div 
                          class="draggable-wrapper"
@@ -77,12 +89,16 @@
                          ondrop={(e) => handleTaskDrop(e, task)}
                          ondragover={(e) => handleDragOver(e, task.id)}
                      >
-                         <TaskItem 
+                         <TaskNode 
                             {task} 
-                            projectName={getProjectName(task.projectId)}
+                            {childrenMap}
+                            {projects}
+                            level={0}
                             on:toggle={(e) => dispatch('toggle', e.detail)}
                             on:edit={(e) => dispatch('edit', e.detail)}
                             on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
+                            on:reorderTask={(e) => dispatch('reorderTask', e.detail)}
+                            on:nestedReorder={(e) => dispatch('nestedReorder', e.detail)}
                         />
                      </div>
                 {/each}

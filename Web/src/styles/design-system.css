@@ -164,6 +164,69 @@
   --color-priority-4: #8B5E3C;
 }
 
+/* ── Windows XP ────────────────────────────────────────────────────────── */
+:root[data-theme="winxp"] {
+  --color-primary: #004ecc;
+  --color-primary-hover: #003db3;
+  --color-bg-base: #f0f0f0;
+  --color-bg-sidebar: #d6dff7;
+  --color-bg-hover: #ffffff;
+  --color-text-primary: #000000;
+  --color-text-secondary: #4d4d4d;
+  --color-divider: #b1c3f9;
+  --color-border: #718cc1;
+
+  --color-priority-1: #d1453b;
+  --color-priority-2: #eb8909;
+  --color-priority-3: #246fe0;
+  --color-priority-4: #666666;
+
+  --font-family-system: "Tahoma", "Segoe UI", sans-serif;
+  --border-radius-base: 2px;
+  /* XP was more squared except top-level windows */
+}
+
+/* ── Windows 98 ────────────────────────────────────────────────────────── */
+:root[data-theme="win98"] {
+  --color-primary: #000080;
+  --color-primary-hover: #101090;
+  --color-bg-base: #c0c0c0;
+  --color-bg-sidebar: #dfdfdf;
+  --color-bg-hover: #ffffff;
+  --color-text-primary: #000000;
+  --color-text-secondary: #404040;
+  --color-divider: #808080;
+  --color-border: #808080;
+
+  --color-priority-1: #800000;
+  --color-priority-2: #008000;
+  --color-priority-3: #000080;
+  --color-priority-4: #404040;
+
+  --font-family-system: "MS Sans Serif", "Tahoma", sans-serif;
+  --border-radius-base: 0;
+  /* Classic Win98 rects */
+}
+
+/* Facebook 2012 theme */
+:root[data-theme="fb2012"] {
+  --color-primary: #3b5998;
+  --color-primary-hover: #4b70ba;
+  --color-bg-base: #e9ebee;
+  --color-bg-sidebar: #f7f7f7;
+  --color-bg-hover: #f0f2f5;
+  --color-text-primary: #1c1e21;
+  --color-text-secondary: #606770;
+  --color-text-on-primary: #ffffff;
+  --color-border: #dddfe2;
+  --color-divider: #dddfe2;
+  --color-priority-1: #fa3e3e;
+  --color-priority-2: #ff9d00;
+  --color-priority-3: #3b5998;
+  --color-priority-4: #919499;
+  --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
 body {
   margin: 0;
   padding: 0;
