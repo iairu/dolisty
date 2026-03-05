@@ -2,6 +2,7 @@ import SwiftUI
 #if os(iOS)
 import UIKit
 
+@available(iOS 16.0, *)
 struct iOSCalendarView: UIViewRepresentable {
     func makeUIView(context: Context) -> UICalendarView {
         let calendarView = UICalendarView()
