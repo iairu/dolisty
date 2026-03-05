@@ -155,7 +155,7 @@
 <aside class:open={isOpen} style="width: {sidebarWidth}px">
   <div class="header">
       <div class="user-profile">
-          <img src="/assets/logo.png" alt="2dolisty Logo" class="avatar-img" />
+          <img src="assets/logo.png" alt="2dolisty Logo" class="avatar-img" />
           <span class="name">2dolisty</span>
       </div>
       <div class="search-box">
