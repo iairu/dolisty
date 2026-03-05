@@ -415,6 +415,7 @@
 
   async function handleDeleteProjectGroup(event: CustomEvent<{ id: string, name: string }>) {
       const { id, name } = event.detail;
+      if (id === '__default__') return;
       if (!confirm(`Delete group "${name}"? Its projects will be moved to the default group.`)) return;
       // Find or create a default group to adopt orphaned projects
       let defaultGroup = projectGroups.find(g => g.id !== id && g.name === 'Default');

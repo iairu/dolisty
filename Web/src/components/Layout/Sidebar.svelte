@@ -57,7 +57,7 @@
 
       // Ensure a default group exists
       if (projectGroups && projectGroups.length === 0) {
-          dispatch('createProjectGroup', { name: 'Projects', id: DEFAULT_GROUP_ID });
+          dispatch('createProjectGroup', { name: 'Default', id: DEFAULT_GROUP_ID });
       }
 
       const handleAddProject = () => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); };

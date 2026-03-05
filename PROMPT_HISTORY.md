@@ -201,3 +201,7 @@ remove all mentions of todoist, use 2dolisty instead (real app name), also in si
 add due date is still broken (all clicks do nothing after the context menu opens after clicking add due date in modal)
 
 in macos app: add section does nothing (make the section addition always inline input field instead of using window)
+
+---
+
+default project group in projects is not supposed to be called projects but default
