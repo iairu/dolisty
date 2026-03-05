@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fly } from 'svelte/transition';
   let { 
       value = '', 
       isOpen = false,
@@ -17,9 +18,10 @@
 
   $effect(() => {
       if (isOpen) {
-          currentDate = value ? new Date(value) : new Date();
-          currentMonth = currentDate.getMonth();
-          currentYear = currentDate.getFullYear();
+          const d = value ? new Date(value) : new Date();
+          currentDate = d;
+          currentMonth = d.getMonth();
+          currentYear = d.getFullYear();
       }
   });
 
@@ -51,13 +53,13 @@
       const localDate = new Date(d.getTime() - (offset*60*1000));
       const str = localDate.toISOString().split('T')[0];
       onselect?.({ detail: { date: str } });
-      onclose();
+      console.log("onclose called"); onclose();
   }
 
   function selectShortcut(type: 'today' | 'tomorrow' | 'next_week' | 'clear') {
       if (type === 'clear') {
           onselect?.({ detail: { date: '' } });
-          onclose();
+          console.log("onclose called"); onclose();
           return;
       }
       
@@ -70,7 +72,7 @@
       const str = localDate.toISOString().split('T')[0];
       
       onselect?.({ detail: { date: str } });
-      onclose();
+      console.log("onclose called"); onclose();
   }
 
   function prevMonth() {

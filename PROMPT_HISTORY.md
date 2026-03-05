@@ -195,3 +195,7 @@ add ability to remove project group (move existing projects to default group whe
 ---
 
 remove all mentions of todoist, use 2dolisty instead (real app name), also in sidebar use assets/logo.png instead of "my todoist clone"
+
+---
+
+add due date is still broken (all clicks do nothing after the context menu opens after clicking add due date in modal)

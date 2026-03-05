@@ -98,6 +98,7 @@
   }
 
   let addingToSectionId = $state<string | null>(null);
+  let isAddingSection = $state(false);
 
 </script>
 
@@ -189,9 +190,33 @@
     {/if}
 
     <div class="add-section-container">
-        <button class="add-section-global-btn" onclick={() => dispatch('addSection')}>
-            Add Section
-        </button>
+        {#if isAddingSection}
+            <input 
+                id="new-global-section-input"
+                type="text"
+                class="new-task-input section-input"
+                placeholder="Section name"
+                onkeydown={(e) => {
+                    if (e.key === 'Enter') {
+                        const val = e.currentTarget.value.trim();
+                        if (val) {
+                            dispatch('addSection', { name: val });
+                            isAddingSection = false;
+                        }
+                    } else if (e.key === 'Escape') {
+                        isAddingSection = false;
+                    }
+                }}
+                onblur={() => isAddingSection = false}
+             />
+        {:else}
+            <button class="add-section-global-btn" onclick={() => {
+                isAddingSection = true;
+                setTimeout(() => document.getElementById('new-global-section-input')?.focus(), 0);
+            }}>
+                Add Section
+            </button>
+        {/if}
     </div>
 </div>
 
@@ -346,5 +371,11 @@
     .add-section-global-btn:hover {
         border-color: var(--color-primary);
         color: var(--color-primary);
+    }
+    
+    .section-input {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
     }
 </style>

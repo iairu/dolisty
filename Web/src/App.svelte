@@ -449,13 +449,19 @@
   }
 
 
-  async function handleAddSection() {
-       // Sections are allowed for real projects AND inbox, but not for virtual views
+  async function handleAddSection(event?: CustomEvent<{ name: string }>) {
        if (!activeProjectId || ['today','upcoming', 'calendar'].includes(activeProjectId)) {
            alert("Cannot add sections to this view.");
            return;
        }
-       const name = prompt("Enter section name:");
+       
+       let name = '';
+       if (event && event.detail && event.detail.name) {
+           name = event.detail.name;
+       } else {
+           name = prompt("Enter section name:") || '';
+       }
+
        if (!name) return;
        // For inbox, use 'inbox' as the projectId
        const targetProjectId = activeProjectId === 'inbox' ? 'inbox' : activeProjectId!;

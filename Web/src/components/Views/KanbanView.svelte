@@ -8,6 +8,7 @@
   let { tasks = [], sections = [] } = $props<{ tasks: TodoItem[], sections: Section[] }>();
   
   let addingToSectionId = $state<string | null>(null);
+  let isAddingSection = $state(false);
 
   let draggingTaskId = $state<string | null>(null);
   let dragOverSectionId = $state<string | null>(null);
@@ -156,9 +157,33 @@
         {/each}
         
         <div class="column add-section-column">
-             <button class="add-section-btn" onclick={() => dispatch('addSection')}>
-                 <span>+</span> Add Section
-             </button>
+             {#if isAddingSection}
+                 <input 
+                     id="new-global-section-input-kanban"
+                     type="text"
+                     class="new-task-input section-input"
+                     placeholder="Section name"
+                     onkeydown={(e) => {
+                         if (e.key === 'Enter') {
+                             const val = e.currentTarget.value.trim();
+                             if (val) {
+                                 dispatch('addSection', { name: val });
+                                 isAddingSection = false;
+                             }
+                         } else if (e.key === 'Escape') {
+                             isAddingSection = false;
+                         }
+                     }}
+                     onblur={() => isAddingSection = false}
+                  />
+             {:else}
+                 <button class="add-section-btn" onclick={() => {
+                     isAddingSection = true;
+                     setTimeout(() => document.getElementById('new-global-section-input-kanban')?.focus(), 0);
+                 }}>
+                     <span>+</span> Add Section
+                 </button>
+             {/if}
         </div>
     </div>
 </div>
