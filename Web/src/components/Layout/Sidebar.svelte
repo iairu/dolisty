@@ -406,18 +406,19 @@
 
   .search-box input {
       width: 100%;
-      padding: 6px 12px;
+      padding: 8px 12px;
       border-radius: 6px;
       border: 1px solid var(--color-border);
       background: var(--color-bg-base);
       color: var(--color-text-primary);
       font-size: var(--font-size-base);
+      transition: border-color 0.2s, background-color 0.2s;
   }
   
   .search-box input:focus {
-      outline: none;
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+      outline: 2px solid var(--color-primary);
+      outline-offset: 0;
+      background-color: var(--color-bg-base);
   }
 
   .user-profile {
@@ -601,12 +602,18 @@
   }
   
   .inline-input {
-      border: none;
-      background: transparent;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: var(--color-bg-base);
       outline: none;
       font-size: var(--font-size-base);
       color: var(--color-text-primary);
       width: 100%;
+      padding: 4px 8px;
+      transition: border-color 0.2s;
+  }
+  .inline-input:focus {
+      border-color: var(--color-primary);
   }
 
   .projects-list {

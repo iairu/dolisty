@@ -413,30 +413,36 @@
 
     .text-input {
         flex: 1;
-        padding: 7px 10px;
+        padding: 8px 12px;
         border: 1px solid var(--color-border);
         border-radius: 6px;
-        background: var(--color-bg-base);
+        background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
+        transition: border-color 0.2s, background-color 0.2s;
     }
-
     .text-input.mono {
         font-family: monospace;
     }
-
     .text-input:focus {
-        outline: none;
-        border-color: var(--color-primary);
+        outline: 2px solid var(--color-primary);
+        outline-offset: 0;
+        background-color: var(--color-bg-base);
     }
 
     .color-select {
-        padding: 7px;
+        padding: 8px 12px;
         border: 1px solid var(--color-border);
         border-radius: 6px;
-        background: var(--color-bg-base);
+        background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+    .color-select:focus {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 0;
+        background-color: var(--color-bg-base);
     }
 
     .add-btn {

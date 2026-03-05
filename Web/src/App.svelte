@@ -1080,15 +1080,23 @@
   }
   
   .group-select {
-      background: none;
-      border: none;
+      background: var(--color-bg-hover);
+      border: 1px solid transparent;
+      border-radius: 4px;
       font-size: var(--font-size-sm);
       color: var(--color-text-secondary);
       cursor: pointer;
-      padding: 2px;
+      padding: 4px 8px;
+      transition: all 0.2s;
   }
   .group-select:hover {
       color: var(--color-text-primary);
+      border-color: var(--color-border);
+  }
+  .group-select:focus {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 0;
+      background-color: var(--color-bg-base);
   }
 
   /* MacOS Drag */

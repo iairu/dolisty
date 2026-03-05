@@ -316,12 +316,19 @@
     .title-input {
         flex: 1;
         font-size: 20px;
-        border: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 4px 8px;
         background: transparent;
         color: var(--color-text-primary);
         font-weight: 700;
+        transition: border-color 0.2s, background-color 0.2s;
     }
-    .title-input:focus { outline: none; }
+    .title-input:focus { 
+        outline: none;
+        border-color: var(--color-border);
+        background-color: var(--color-bg-hover);
+    }
     
     .close-btn {
         background: var(--color-bg-hover);
@@ -379,16 +386,18 @@
         border-radius: 4px;
         padding: 12px;
         font-family: inherit;
-        background: transparent;
+        background: var(--color-bg-hover);
         color: var(--color-text-primary);
         resize: vertical;
         font-size: 14px;
         line-height: 1.5;
-        transition: border-color 0.2s;
+        transition: border-color 0.2s, background-color 0.2s;
+        box-shadow: none;
     }
     .notes-input:focus {
-        outline: none;
-        border-color: var(--color-text-secondary);
+        outline: 2px solid var(--color-primary);
+        outline-offset: 0;
+        background-color: var(--color-bg-base);
     }
     
     .form-group {
@@ -532,12 +541,14 @@
         border: 1px solid var(--color-border);
         border-radius: 6px;
         font-size: 14px;
-        background: transparent;
+        background: var(--color-bg-sidebar);
         color: var(--color-text-primary);
+        transition: border-color 0.2s, background-color 0.2s;
     }
     .add-subtask-row input:focus {
-        outline: none;
-        border-color: var(--color-text-secondary);
+        outline: 2px solid var(--color-primary);
+        outline-offset: 0;
+        background-color: var(--color-bg-base);
     }
     .add-btn {
         padding: 0 16px;
@@ -633,7 +644,7 @@
         background: transparent;
         font-size: 13px;
         color: var(--color-text-primary);
-        padding: 0;
+        padding: 4px 0;
     }
     .tag-input:focus { outline: none; }
 </style>

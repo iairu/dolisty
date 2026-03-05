@@ -320,11 +320,17 @@
 
     .new-task-input {
         width: 100%;
-        padding: 8px;
+        padding: 8px 12px;
         border-radius: 6px;
         border: 1px solid var(--color-primary);
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
         font-size: var(--font-size-sm);
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+    .new-task-input:focus {
         outline: none;
+        background-color: var(--color-bg-base);
     }
 
     .add-section-column {

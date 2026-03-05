@@ -102,9 +102,12 @@
       display: flex;
       align-items: center;
       gap: var(--spacing-sm);
-      padding: var(--spacing-sm) 0;
-      border-bottom: 1px solid transparent; 
+      padding: 8px 12px;
+      background-color: var(--color-bg-sidebar);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
       cursor: text;
+      transition: border-color 0.2s, box-shadow 0.2s;
   }
   
   .input-container:hover .icon {
@@ -113,7 +116,8 @@
   }
   
   .input-container.focused {
-      border-bottom: 1px solid var(--color-border);
+      border-color: var(--color-primary);
+      background-color: var(--color-bg-base);
   }
 
   .icon {

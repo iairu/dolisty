@@ -216,14 +216,15 @@
     .composer-box {
         flex: 1;
         border: 1px solid var(--color-border);
-        border-radius: 4px;
+        border-radius: 6px;
         overflow: hidden;
-        background: var(--color-bg-base);
-        transition: border-color 0.2s;
+        background: var(--color-bg-sidebar);
+        transition: border-color 0.2s, background-color 0.2s;
     }
 
     .composer-box:focus-within {
-        border-color: var(--color-text-secondary);
+        border-color: var(--color-primary);
+        background-color: var(--color-bg-base);
     }
 
     .composer-input {

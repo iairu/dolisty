@@ -176,13 +176,19 @@
     }
 
     select, input[type="date"] {
-        padding: 6px 10px;
+        padding: 8px 12px;
         border: 1px solid var(--color-border);
         border-radius: 6px;
-        background: var(--color-bg-base);
+        background: var(--color-bg-hover);
         color: var(--color-text-primary);
         font-size: var(--font-size-sm);
         cursor: pointer;
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+    select:focus, input[type="date"]:focus {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 0;
+        background-color: var(--color-bg-base);
     }
 
     .clear-filters {

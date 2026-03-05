@@ -474,7 +474,7 @@
 
     /* ── Controls ───────────────────────────────────────────────────────────── */
     .select {
-        padding: 4px 8px;
+        padding: 8px 12px;
         border-radius: 6px;
         border: 1px solid var(--color-border);
         background: var(--color-bg-hover);
@@ -483,9 +483,14 @@
         cursor: pointer;
         flex-shrink: 0;
         max-width: 160px;
+        transition: border-color 0.15s, background-color 0.15s;
     }
     .select:hover { border-color: var(--color-primary); }
-    .select:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+    .select:focus { 
+        outline: 2px solid var(--color-primary); 
+        outline-offset: 0;
+        background-color: var(--color-bg-base);
+    }
 
     /* Toggle switch */
     .toggle-btn {
