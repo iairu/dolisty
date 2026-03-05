@@ -46,6 +46,7 @@ final class PersistenceController {
         container = NSPersistentCloudKitContainer(name: "TodoList", managedObjectModel: model)
         
         if let description = container.persistentStoreDescriptions.first {
+            print("DEBUG: Core Data Store URL: \(description.url?.absoluteString ?? "unknown")")
             // Enable persistent history tracking for CloudKit sync
             description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
             // Receive remote change notifications for real-time sync
@@ -53,9 +54,7 @@ final class PersistenceController {
             
             if inMemory {
                 description.url = URL(fileURLWithPath: "/dev/null")
-            } else {
-                // Ensure CloudKit is configured for the correct container
-                // (set in entitlements; this is automatic with NSPersistentCloudKitContainer)
+                print("DEBUG: Using in-memory store")
             }
         }
         
@@ -141,6 +140,7 @@ final class PersistenceController {
         guard ctx.hasChanges else { return }
         do {
             try ctx.save()
+            print("DEBUG: Core Data saved successfully")
         } catch {
             print("⚠️ CoreData save error: \(error)")
         }

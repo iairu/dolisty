@@ -5,6 +5,7 @@ struct TodoListApp: App {
     let persistenceController = PersistenceController.shared
     @StateObject private var themeManager = ThemeManager()
     @StateObject private var notificationManager = NotificationManager.shared
+    @Environment(\.scenePhase) private var scenePhase
     
     init() {
         print("DEBUG: TodoListApp initialized")
@@ -27,6 +28,11 @@ struct TodoListApp: App {
     var body: some Scene {
         WindowGroup {
             mainContentView
+                .onChange(of: scenePhase) { newPhase in
+                    if newPhase == .background || newPhase == .inactive {
+                        persistenceController.save()
+                    }
+                }
         }
         .commands {
             SidebarCommands()

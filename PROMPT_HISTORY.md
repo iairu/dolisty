@@ -207,3 +207,7 @@ in macos app: add section does nothing (make the section addition always inline 
 default project group in projects is not supposed to be called projects but default
 
 logo in sidebar is not showing in macos app specifically
+
+---
+
+data does not persist app quit and relaunch in macos app specifically (likely ios as well)

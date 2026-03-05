@@ -40,6 +40,21 @@ class JSBridge: ObservableObject {
                 case "saveSection":
                     try saveSection(payload)
                     response = ["success": true]
+                case "deleteProject":
+                    if let id = payload["id"] as? String {
+                        try deleteProject(id)
+                    }
+                    response = ["success": true]
+                case "getProjectGroups":
+                    response = try fetchProjectGroups()
+                case "saveProjectGroup":
+                    try saveProjectGroup(payload)
+                    response = ["success": true]
+                case "deleteProjectGroup":
+                    if let id = payload["id"] as? String {
+                        try deleteProjectGroup(id)
+                    }
+                    response = ["success": true]
                 default:
                     response = ["error": "Unknown method: \(name)"]
                 }
@@ -205,6 +220,51 @@ class JSBridge: ObservableObject {
          project.isFavorite = data["isFavorite"] as? Bool ?? false
          
          saveContext()
+    }
+    
+    private func deleteProject(_ id: String) throws {
+        guard let uuid = UUID(uuidString: id) else { return }
+        let request = NSFetchRequest<Project>(entityName: "Project")
+        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+        if let project = try context.fetch(request).first {
+            context.delete(project)
+            saveContext()
+        }
+    }
+    
+    private func fetchProjectGroups() throws -> [[String: Any]] {
+        if let data = UserDefaults.standard.data(forKey: "project_groups"),
+           let groups = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
+            return groups
+        }
+        return []
+    }
+    
+    private func saveProjectGroup(_ data: [String: Any]) throws {
+        var groups = try fetchProjectGroups()
+        guard let id = data["id"] as? String else { return }
+        
+        let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
+        
+        if let index = groups.firstIndex(where: { $0["id"] as? String == id }) {
+            let existingHLC = Int64(groups[index]["hlc_timestamp"] as? String ?? "0") ?? 0
+            if existingHLC > incomingHLC { return }
+            groups[index] = data
+        } else {
+            groups.append(data)
+        }
+        
+        if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
+            UserDefaults.standard.set(encoded, forKey: "project_groups")
+        }
+    }
+    
+    private func deleteProjectGroup(_ id: String) throws {
+        var groups = try fetchProjectGroups()
+        groups.removeAll { $0["id"] as? String == id }
+        if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
+            UserDefaults.standard.set(encoded, forKey: "project_groups")
+        }
     }
     
     private func fetchSections() throws -> [[String: Any]] {
