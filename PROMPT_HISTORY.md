@@ -211,3 +211,5 @@ logo in sidebar is not showing in macos app specifically
 ---
 
 data does not persist app quit and relaunch in macos app specifically (likely ios as well)
+
+add task context menu calendar date assignment test and make sure it passes

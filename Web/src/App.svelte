@@ -957,8 +957,8 @@
           y={contextMenuData.y} 
           task={contextMenuData.task}
           projects={projects}
-          on:action={handleContextAction}
-          on:close={() => contextMenuData = null}
+          onaction={handleContextAction}
+          onclose={() => contextMenuData = null}
       />
   {/if}
 

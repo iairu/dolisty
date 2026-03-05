@@ -1,15 +1,22 @@
 <script lang="ts">
-  import { createEventDispatcher, onMount } from 'svelte';
+  import { onMount } from 'svelte';
   import type { TodoItem, Project } from '../../lib/types';
   import DatePicker from './DatePicker.svelte';
-  
-  const dispatch = createEventDispatcher();
-  
-  let { x, y, task, projects = [] } = $props<{ 
+
+  let { 
+      x, 
+      y, 
+      task, 
+      projects = [],
+      onaction,
+      onclose
+  } = $props<{ 
       x: number, 
       y: number, 
       task: TodoItem,
-      projects: Project[]
+      projects: Project[],
+      onaction?: (detail: { action: string, value: any, task: TodoItem }) => void,
+      onclose?: () => void
   }>();
   
   let menuEl: HTMLDivElement;
@@ -18,7 +25,7 @@
   function handleClickOutside(e: MouseEvent) {
       if (showDatePicker) return; // Don't close while datepicker is open
       if (menuEl && !menuEl.contains(e.target as Node)) {
-          dispatch('close');
+          onclose?.();
       }
   }
   
@@ -44,10 +51,10 @@
           showDatePicker = !showDatePicker;
           return;
       }
-      dispatch('action', { action: act, value: val, task });
+      onaction?.({ action: act, value: val, task });
       // Close menu after dispatching (except for toggleDatePicker which is handled above)
       if (act !== 'toggleDatePicker') {
-          dispatch('close');
+          onclose?.();
       }
   }
 </script>
