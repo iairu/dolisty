@@ -2,6 +2,7 @@ import Foundation
 import WebKit
 import CoreData
 
+@MainActor
 class JSBridge: ObservableObject {
     let context = PersistenceController.shared.container.viewContext
     
@@ -15,7 +16,7 @@ class JSBridge: ObservableObject {
         
         let payload = body["body"] as? [String: Any] ?? [:]
         
-        Task {
+        Task { @MainActor in
             let response: Any
             do {
                 switch name {
@@ -43,11 +44,11 @@ class JSBridge: ObservableObject {
                     response = ["error": "Unknown method: \(name)"]
                 }
                 
-                await sendResponse(callbackId: callbackId, data: response, webView: webView)
+                self.sendResponse(callbackId: callbackId, data: response, webView: webView)
                 
             } catch {
                 print("Bridge Error: \(error)")
-                await sendResponse(callbackId: callbackId, data: ["error": error.localizedDescription], webView: webView)
+                self.sendResponse(callbackId: callbackId, data: ["error": error.localizedDescription], webView: webView)
             }
         }
     }
@@ -160,15 +161,13 @@ class JSBridge: ObservableObject {
         }
     }
 
-    private func sendResponse(callbackId: String, data: Any, webView: WKWebView?) async {
+    private func sendResponse(callbackId: String, data: Any, webView: WKWebView?) {
         guard let webView = webView else { return }
         do {
             let jsonData = try JSONSerialization.data(withJSONObject: data, options: [])
             if let jsonString = String(data: jsonData, encoding: .utf8) {
                 let js = "window.JSBridge.callbacks['\(callbackId)'] && window.JSBridge.callbacks['\(callbackId)'](\(jsonString)); delete window.JSBridge.callbacks['\(callbackId)'];"
-                await MainActor.run {
-                    webView.evaluateJavaScript(js)
-                }
+                webView.evaluateJavaScript(js)
             }
         } catch {
             print("Serialization error: \(error)")

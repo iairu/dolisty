@@ -37,7 +37,13 @@ final class PersistenceController {
     let container: NSPersistentCloudKitContainer
 
     init(inMemory: Bool = false) {
-        container = NSPersistentCloudKitContainer(name: "TodoList")
+        let bundle = Bundle(for: PersistenceController.self)
+        guard let modelURL = bundle.url(forResource: "TodoList", withExtension: "momd") ?? bundle.url(forResource: "TodoList", withExtension: "mom"),
+              let model = NSManagedObjectModel(contentsOf: modelURL) else {
+            fatalError("Failed to find data model in bundle: \(bundle)")
+        }
+        
+        container = NSPersistentCloudKitContainer(name: "TodoList", managedObjectModel: model)
         
         if let description = container.persistentStoreDescriptions.first {
             // Enable persistent history tracking for CloudKit sync

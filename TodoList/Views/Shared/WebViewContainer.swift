@@ -47,7 +47,9 @@ struct WebViewContainer: NSViewRepresentable {
         
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             if message.name == "nativeApp", let body = message.body as? [String: Any] {
-                parent.bridge.handleMessage(body, webView: message.webView)
+                Task { @MainActor in
+                    parent.bridge.handleMessage(body, webView: message.webView)
+                }
             }
         }
     }
@@ -91,7 +93,9 @@ struct WebViewContainerIOS: UIViewRepresentable {
         
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             if message.name == "nativeApp", let body = message.body as? [String: Any] {
-                parent.bridge.handleMessage(body, webView: message.webView)
+                Task { @MainActor in
+                    parent.bridge.handleMessage(body, webView: message.webView)
+                }
             }
         }
     }
