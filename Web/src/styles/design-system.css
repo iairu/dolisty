@@ -739,3 +739,9 @@ select {
   width: 12px;
   height: 12px;
 }
+
+/* ── Keyboard Hints Toggle ───────────────────────────────────────────────── */
+:root[data-no-hints="true"] .shortcut-hint,
+:root[data-no-hints="true"] kbd.hint {
+  display: none !important;
+}

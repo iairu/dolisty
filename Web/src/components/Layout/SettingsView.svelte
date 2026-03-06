@@ -18,6 +18,7 @@
     let firstDayOfWeek = $state<'sunday' | 'monday'>('monday');
     let sidebarAutoCollapse = $state(true);
     let animationsEnabled   = $state(true);
+    let keyboardHintsEnabled = $state(true);
     let fontSize       = $state<'small' | 'medium' | 'large'>('medium');
     let confirmDelete  = $state(true);
 
@@ -37,6 +38,7 @@
         firstDayOfWeek      = (localStorage.getItem('firstDayOfWeek') as any) || 'monday';
         sidebarAutoCollapse = localStorage.getItem('sidebarAutoCollapse') !== 'false';
         animationsEnabled   = localStorage.getItem('animationsEnabled') !== 'false';
+        keyboardHintsEnabled = localStorage.getItem('keyboardHintsEnabled') !== 'false';
         fontSize            = (localStorage.getItem('fontSize') as any) || 'medium';
         confirmDelete       = localStorage.getItem('confirmDelete') !== 'false';
 
@@ -44,6 +46,7 @@
         applyTheme(colorTheme);
         applyFontSize(fontSize);
         applyAnimations(animationsEnabled);
+        applyKeyboardHints(keyboardHintsEnabled);
 
         // Focus the dialog for keyboard nav
         document.getElementById('settings-dialog')?.focus();
@@ -75,6 +78,12 @@
         if (enabled) document.documentElement.removeAttribute('data-no-animations');
         else document.documentElement.setAttribute('data-no-animations', 'true');
         localStorage.setItem('animationsEnabled', String(enabled));
+    }
+
+    function applyKeyboardHints(enabled: boolean) {
+        if (enabled) document.documentElement.removeAttribute('data-no-hints');
+        else document.documentElement.setAttribute('data-no-hints', 'true');
+        localStorage.setItem('keyboardHintsEnabled', String(enabled));
     }
 
     // ── Handlers ──────────────────────────────────────────────────────────────
@@ -277,6 +286,19 @@
                         onclick={() => toggle('animationsEnabled', animationsEnabled, v => animationsEnabled = v, applyAnimations)}
                         aria-label="Toggle animations"
                         aria-pressed={animationsEnabled}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+
+                <div class="setting-row">
+                    <span>Keyboard Hints</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={keyboardHintsEnabled}
+                        onclick={() => toggle('keyboardHintsEnabled', keyboardHintsEnabled, v => keyboardHintsEnabled = v, applyKeyboardHints)}
+                        aria-label="Toggle keyboard hints"
+                        aria-pressed={keyboardHintsEnabled}
                     >
                         <div class="knob"></div>
                     </button>
