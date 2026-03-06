@@ -265,6 +265,20 @@ the problem is still happening, make sure to also add and run a unit test for:
 4. check if identical theme is set
 5. when switching to karma page it does not get highlighted in sidebar the same as other pages (e.g. inbox or upcoming) and the highlight stays on the previous page in sidebar, make sure to unhighlight the previous page when switching to karma page
 
+---
+
+1. windows 98 theme does not properly show task priority in checkbox color, similar issue may be happening with other themes
+
+2. completed tasks do not properly appear as checked off in windows 98 theme, similar issue may be happening with other themes
+
+3. add a single unit test for both of these which checks this in all themes
+
+4. run all unit tests
+
+5. windows 98 theme (and likely other themes) breaks when i navigate away from inbox into settings then refresh the page, add a new unit test for this too
+
+6. make the checkbox color also a background color of the checkbox itself in lighter color
+
 add facebook 2012 style theme
 
 add windows xp style theme

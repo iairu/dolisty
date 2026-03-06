@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import { fly, fade } from 'svelte/transition';
     import { DataService } from '../../services/DataService';
+    import { CloudStorage } from '../../services/CloudStorage';
 
     let { onclose } = $props<{ onclose: () => void }>();
 
@@ -9,7 +10,7 @@
     let isCompact      = $state(false);
     let isSoundEnabled = $state(true);
     let showCompleted  = $state(false);
-    let colorTheme     = $state<'system' | 'light' | 'dark'>('system');
+    let colorTheme     = $state<'system' | 'light' | 'dark' | string>('system');
     let defaultView    = $state<'list' | 'board' | 'calendar'>('list');
     let defaultSort    = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
     let firstDayOfWeek = $state<'sunday' | 'monday'>('monday');
@@ -18,11 +19,13 @@
     let fontSize       = $state<'small' | 'medium' | 'large'>('medium');
     let confirmDelete  = $state(true);
 
-    onMount(() => {
+    onMount(async () => {
         isCompact           = localStorage.getItem('compactMode') === 'true';
         isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
         showCompleted       = localStorage.getItem('showCompleted') === 'true';
-        colorTheme          = (localStorage.getItem('theme') as any) || 'system';
+        // Use CloudStorage for theme to stay in sync with App.svelte
+        await CloudStorage.syncKey('theme');
+        colorTheme          = (CloudStorage.getItem('theme') as any) || 'system';
         defaultView         = (localStorage.getItem('defaultView') as any) || 'list';
         defaultSort         = (localStorage.getItem('defaultSort') as any) || 'kanban';
         firstDayOfWeek      = (localStorage.getItem('firstDayOfWeek') as any) || 'monday';
@@ -41,14 +44,15 @@
     });
 
     // ── Apply helpers ────────────────────────────────────────────────────────
-    function applyTheme(theme: string) {
+    async function applyTheme(theme: string) {
         const root = document.documentElement;
         if (theme === 'system') {
             root.removeAttribute('data-theme');
         } else {
             root.setAttribute('data-theme', theme);
         }
-        localStorage.setItem('theme', theme);
+        // Use CloudStorage for consistency with App.svelte
+        await CloudStorage.setItem('theme', theme);
     }
 
     function applyCompact(compact: boolean) {

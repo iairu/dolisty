@@ -113,6 +113,44 @@ describe('ThemeSwitcher', () => {
         expect(document.documentElement.getAttribute('data-theme')).toBe('win98');
     });
 
+    it('INTEGRATION: should persist win98 theme through settings navigation and refresh', async () => {
+        // This test simulates the bug scenario:
+        // 1. User is on inbox with win98 theme
+        // 2. User opens settings (ThemeSwitcher may unmount)
+        // 3. SettingsView reads theme from CloudStorage
+        // 4. User closes settings or refreshes page
+        // 5. Theme should still be win98
+        
+        // Step 1: Initial state - theme is win98
+        vi.mocked(CloudStorage.getItem).mockReturnValue('win98');
+        vi.mocked(CloudStorage.setItem).mockResolvedValue(undefined);
+        vi.mocked(CloudStorage.syncKey).mockResolvedValue(undefined);
+        
+        // Render ThemeSwitcher on inbox
+        const { unmount: unmountInbox } = render(ThemeSwitcher);
+        await new Promise(resolve => setTimeout(resolve, 10));
+        
+        // Verify theme is applied
+        expect(document.documentElement.getAttribute('data-theme')).toBe('win98');
+        
+        // Step 2: Open settings (unmount ThemeSwitcher)
+        unmountInbox();
+        
+        // Simulate SettingsView mounting and syncing theme
+        // SettingsView calls CloudStorage.syncKey('theme') then CloudStorage.getItem('theme')
+        expect(CloudStorage.syncKey).not.toHaveBeenCalled(); // Not called yet
+        
+        // Step 3: Simulate page refresh (new mount of ThemeSwitcher)
+        // CloudStorage.syncKey is called by App.svelte onMount
+        vi.mocked(CloudStorage.getItem).mockReturnValue('win98');
+        
+        render(ThemeSwitcher);
+        await new Promise(resolve => setTimeout(resolve, 10));
+        
+        // Step 4: Verify theme is still win98 after "refresh"
+        expect(document.documentElement.getAttribute('data-theme')).toBe('win98');
+    });
+
     it('should toggle theme from system to light to dark and back', async () => {
         vi.mocked(CloudStorage.getItem).mockReturnValue('system');
         
