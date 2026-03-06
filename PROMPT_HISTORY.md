@@ -252,6 +252,9 @@ make sure every sidebar element has at least a transparent border so that the ho
 
 have the ability to rename a group and project group (add context menu for both)
 
+group renaming does not rename the group
+
+karma page does not show if kanban view is active in any project or inbox
 add facebook 2012 style theme
 
 add windows xp style theme

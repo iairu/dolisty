@@ -501,6 +501,36 @@
       );
   }
 
+  async function handleRenameProject(event: CustomEvent<{ id: string, name: string }>) {
+      const { id, name } = event.detail;
+      const projIndex = projects.findIndex(p => p.id === id);
+      if (projIndex === -1) return;
+
+      const updatedProject = {
+          ...projects[projIndex],
+          name,
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      projects[projIndex] = updatedProject;
+      await activeAdapter.saveProject(updatedProject);
+  }
+
+  async function handleRenameProjectGroup(event: CustomEvent<{ id: string, name: string }>) {
+      const { id, name } = event.detail;
+      const groupIndex = projectGroups.findIndex(g => g.id === id);
+      if (groupIndex === -1) return;
+
+      const updatedGroup = {
+          ...projectGroups[groupIndex],
+          name,
+          updatedAt: new Date(),
+          hlc_timestamp: HLC.getInstance().now()
+      };
+      projectGroups[groupIndex] = updatedGroup;
+      await activeAdapter.saveProjectGroup(updatedGroup);
+  }
+
 
   async function handleDeleteSection(event: CustomEvent<{ id: string }>) {
        const { id } = event.detail;
@@ -896,6 +926,8 @@
       on:createProjectGroup={handleCreateProjectGroup}
       on:deleteProject={handleDeleteProject}
       on:deleteProjectGroup={handleDeleteProjectGroup}
+      on:renameProject={handleRenameProject}
+      on:renameProjectGroup={handleRenameProjectGroup}
       on:moveTaskToProject={handleMoveTaskToProject}
       on:moveProjectToGroup={handleMoveProjectToGroup}
   />
@@ -931,55 +963,65 @@
                </button>
                <div class="divider"></div>
            {/if}
-           <div class="action-group no-drag">
-                <button 
-                  class="icon-btn {viewMode === 'list' ? 'active' : ''}"
-                  onclick={() => viewMode = 'list'}
-                  title="List View"
-                >📄 <ShortcutHint key="V L" /> </button>
-                <button 
-                  class="icon-btn {viewMode === 'board' ? 'active' : ''}" 
-                  onclick={() => viewMode = 'board'}
-                  title="Board View"
-                >📊 <ShortcutHint key="V B" /> </button>
-                <button 
-                  class="icon-btn {viewMode === 'calendar' ? 'active' : ''}"
-                  onclick={() => viewMode = 'calendar'}
-                  title="Calendar View"
-                >📅 <ShortcutHint key="V C" /> </button>
-           </div>
+           {#if !showKarmaView && !showActivityLog && !showLabelsFilters}
+               <div class="action-group no-drag">
+                    <button 
+                      class="icon-btn {viewMode === 'list' ? 'active' : ''}"
+                      onclick={() => viewMode = 'list'}
+                      title="List View"
+                    >📄 <ShortcutHint key="V L" /> </button>
+                    <button 
+                      class="icon-btn {viewMode === 'board' ? 'active' : ''}" 
+                      onclick={() => viewMode = 'board'}
+                      title="Board View"
+                    >📊 <ShortcutHint key="V B" /> </button>
+                    <button 
+                      class="icon-btn {viewMode === 'calendar' ? 'active' : ''}"
+                      onclick={() => viewMode = 'calendar'}
+                      title="Calendar View"
+                    >📅 <ShortcutHint key="V C" /> </button>
+               </div>
+           {/if}
            
            <div class="divider"></div>
 
-           <select bind:value={groupBy} class="group-select no-drag" title="Group By">
-              <option value="none">Group: None</option>
-              <option value="date">Group: Date</option>
-              <option value="priority">Group: Priority</option>
-              <option value="project">Group: Project</option>
-              <option value="section">Group: Section</option>
-           </select>
+           {#if !showKarmaView && !showActivityLog && !showLabelsFilters}
+               <select bind:value={groupBy} class="group-select no-drag" title="Group By">
+                  <option value="none">Group: None</option>
+                  <option value="date">Group: Date</option>
+                  <option value="priority">Group: Priority</option>
+                  <option value="project">Group: Project</option>
+                  <option value="section">Group: Section</option>
+               </select>
 
-           <select bind:value={sortBy} class="group-select no-drag" title="Sort By">
-              <option value="kanban">Sort: Default</option>
-              <option value="date">Sort: Date</option>
-              <option value="priority">Sort: Priority</option>
-              <option value="name">Sort: Name</option>
-           </select>
-           
-           <div class="divider"></div>
+               <select bind:value={sortBy} class="group-select no-drag" title="Sort By">
+                  <option value="kanban">Sort: Default</option>
+                  <option value="date">Sort: Date</option>
+                  <option value="priority">Sort: Priority</option>
+                  <option value="name">Sort: Name</option>
+               </select>
+               
+               <div class="divider"></div>
+           {/if}
            
            <div class="no-drag">
                <ThemeSwitcher />
            </div>
       </div>
 
-      <div slot="default" class="task-view {viewMode === 'board' ? 'board-mode' : ''}">
+      <div slot="default" class="task-view {(viewMode === 'board' && !showKarmaView && !showActivityLog && !showLabelsFilters) ? 'board-mode' : ''}">
           <button class="hamburger no-drag" onclick={() => isSidebarOpen = !isSidebarOpen} aria-label="Toggle Sidebar">☰</button>
           <div class="task-list">
               {#if loading}
                   <SkeletonLoader rows={7} />
               {:else}
-                  {#if viewMode === 'board'}
+                  {#if showKarmaView}
+                       <KarmaView />
+                  {:else if showActivityLog}
+                       <ActivityLog projects={projects} />
+                  {:else if showLabelsFilters}
+                       <LabelsFiltersView projects={projects} />
+                  {:else if viewMode === 'board'}
                       <KanbanView 
                           tasks={sortedTasks} 
                           sections={activeSections} 
@@ -993,12 +1035,6 @@
                           on:reorderTask={handleReorderTask}
                           on:reorderTasksVector={handleReorderTasksVector}
                       />
-                  {:else if showKarmaView}
-                       <KarmaView />
-                  {:else if showActivityLog}
-                       <ActivityLog projects={projects} />
-                  {:else if showLabelsFilters}
-                       <LabelsFiltersView projects={projects} />
                   {:else if viewMode === 'calendar'}
                       <CalendarView 
                           tasks={sortedTasks} 
