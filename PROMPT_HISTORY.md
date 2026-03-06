@@ -301,6 +301,12 @@ make font size customization work in settings currently it does nothing, add a u
 make animations work in settings currently it does nothing, add a unit test for animations
 
 add more animations to the app
+
+make compact mode work in settings currently it does nothing (move date and description into same row as task title), add a unit test for compact mode
+
+make .title-row and .meta-row in the same row during compact mode
+
+---
 add facebook 2012 style theme
 
 add windows xp style theme

@@ -658,3 +658,84 @@ select {
     box-shadow: 0 0 0 4px rgba(219, 76, 63, 0.1);
   }
 }
+
+/* ── Compact Mode ─────────────────────────────────────────────────────────── */
+:root[data-compact="true"] {
+  --spacing-xs: 3px;
+  --spacing-sm: 6px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --row-height: 28px;
+}
+
+:root[data-compact="true"] body {
+  font-size: 13px;
+}
+
+:root[data-compact="true"] .header {
+  height: 40px;
+}
+
+:root[data-compact="true"] h1 {
+  font-size: var(--font-size-base);
+}
+
+:root[data-compact="true"] .sidebar nav li {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+:root[data-compact="true"] .sidebar .section li {
+  padding: 4px 8px;
+}
+
+:root[data-compact="true"] .sidebar .projects-header {
+  padding: 8px 8px 4px;
+}
+
+:root[data-compact="true"] .sidebar .footer-actions {
+  padding: var(--spacing-sm) var(--spacing-xs);
+}
+
+:root[data-compact="true"] .sidebar .shortcut-hint {
+  font-size: 9px;
+  padding: 1px 3px;
+}
+
+:root[data-compact="true"] .modal-container {
+  max-width: 90vw;
+}
+
+:root[data-compact="true"] .modal-body {
+  padding: 12px;
+}
+
+:root[data-compact="true"] .setting-row {
+  padding: 4px 0;
+}
+
+:root[data-compact="true"] .select,
+:root[data-compact="true"] input,
+:root[data-compact="true"] button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+:root[data-compact="true"] .task-input {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+:root[data-compact="true"] .icon-btn {
+  padding: 2px 4px;
+  font-size: 16px;
+}
+
+:root[data-compact="true"] .count {
+  font-size: 10px;
+}
+
+:root[data-compact="true"] .circular-progress {
+  width: 12px;
+  height: 12px;
+}

@@ -309,6 +309,72 @@
       background: var(--color-border);
   }
   
+  /* ── Compact Mode ───────────────────────────────────────────────────────── */
+  :root[data-compact="true"] .task-item {
+    padding: var(--spacing-xs) 0;
+    align-items: center;
+  }
+  
+  :root[data-compact="true"] .task-item .content {
+    gap: 0;
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  :root[data-compact="true"] .task-item .title-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    align-items: center;
+    flex: 0 1 auto;
+  }
+  
+  :root[data-compact="true"] .task-item .title {
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  :root[data-compact="true"] .task-item .meta-row {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: 8px;
+    min-height: auto;
+    align-items: center;
+  }
+  
+  :root[data-compact="true"] .task-item .meta-row .date,
+  :root[data-compact="true"] .task-item .meta-row .notes-preview {
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+  
+  :root[data-compact="true"] .task-item .checkbox {
+    width: 16px;
+    height: 16px;
+    margin-top: 0;
+  }
+  
+  :root[data-compact="true"] .task-item .drag-handle {
+    width: 20px;
+  }
+  
+  :root[data-compact="true"] .task-item .recurring {
+    font-size: 9px;
+  }
+  
+  :root[data-compact="true"] .task-item .tag {
+    font-size: 9px;
+    padding: 0 2px;
+  }
+  
+  :root[data-compact="true"] .task-item .project-tag {
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+  
   /* ── Animations ─────────────────────────────────────────────────────────── */
   @keyframes checkboxCheck {
     0% {
