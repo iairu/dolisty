@@ -4,13 +4,33 @@
 
     // Support all theme values: system, light, dark, and custom themes (retro98, retroXP, classic2012, etc.)
     let theme = $state<string>('system');
+    let lastLightTheme = $state<string>('light');
+    let lastDarkTheme = $state<string>('dark');
     let initialized = $state(false);
 
-    onMount(() => {
+    // Light themes: system, light, classic2012, retroXP, retro98, solarized, sepia
+    // Dark themes: dark, nord, dracula, ocean
+    const lightThemes = ['system', 'light', 'classic2012', 'retroXP', 'retro98', 'solarized', 'sepia'];
+    const darkThemes = ['dark', 'nord', 'dracula', 'ocean'];
+
+    function isDarkTheme(t: string): boolean {
+        return darkThemes.includes(t);
+    }
+
+    onMount(async () => {
         // App.svelte already syncs theme on initial load, just read from localStorage
         const stored = CloudStorage.getItem('theme');
+        const storedLastLight = CloudStorage.getItem('lastLightTheme');
+        const storedLastDark = CloudStorage.getItem('lastDarkTheme');
+        
         if (stored) {
             theme = stored;
+        }
+        if (storedLastLight) {
+            lastLightTheme = storedLastLight;
+        }
+        if (storedLastDark) {
+            lastDarkTheme = storedLastDark;
         }
         applyTheme(theme);
         initialized = true;
@@ -24,12 +44,38 @@
     });
 
     function toggleTheme() {
-        // Cycle through: system -> light -> dark -> system
-        if (theme === 'system') theme = 'light';
-        else if (theme === 'light') theme = 'dark';
-        else theme = 'system';
+        // Re-read from CloudStorage to get latest values (in case Settings changed them)
+        const storedLastLight = CloudStorage.getItem('lastLightTheme');
+        const storedLastDark = CloudStorage.getItem('lastDarkTheme');
+        if (storedLastLight) lastLightTheme = storedLastLight;
+        if (storedLastDark) lastDarkTheme = storedLastDark;
         
+        const currentlyDark = isDarkTheme(theme);
+        let newTheme: string;
+        
+        if (currentlyDark) {
+            // Switch to last light theme
+            newTheme = lastLightTheme;
+        } else {
+            // Switch to last dark theme
+            newTheme = lastDarkTheme;
+        }
+        
+        // Update the last used theme for the category we're switching TO
+        if (currentlyDark) {
+            // Going from dark to light - save the new light theme
+            lastLightTheme = newTheme;
+        } else {
+            // Going from light to dark - save the new dark theme
+            lastDarkTheme = newTheme;
+        }
+        
+        theme = newTheme;
+        
+        // Persist all values
         CloudStorage.setItem('theme', theme);
+        CloudStorage.setItem('lastLightTheme', lastLightTheme);
+        CloudStorage.setItem('lastDarkTheme', lastDarkTheme);
         applyTheme(theme);
     }
 
@@ -44,12 +90,10 @@
 </script>
 
 <button class="theme-btn" onclick={toggleTheme} title="Toggle Theme: {theme}">
-    {#if theme === 'light'}
-        ☀️
-    {:else if theme === 'dark'}
+    {#if isDarkTheme(theme)}
         🌙
     {:else}
-        🖥️
+        ☀️
     {/if}
 </button>
 

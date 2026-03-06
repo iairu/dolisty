@@ -290,6 +290,11 @@ rename "windows" and "facebook" themes to a more neutral nonbranded wording (e.g
 
 2012 theme should have blue checkmarks instead of white
 
+make theme switch in top right corner automatically remember last dark and light theme used so that it switches between those two themes, adjust settings to have separate theme options for dark and light mode
+
+the theme toggle does not properly remember dark theme, remove .hint from settings as elements no longer fit into a row, also 2012 theme should have blue checkmarks instead of white
+
+dark theme set in settings still gets reset when using the toggle, window refresh was neccessary for it to remember the last selected dark theme
 add facebook 2012 style theme
 
 add windows xp style theme

@@ -207,6 +207,11 @@
       transform: scale(1);
   }
   
+  /* Classic 2012 theme - blue checkmarks to match Facebook 2012 style */
+  :root[data-theme="classic2012"] .checkbox.checked .check-icon {
+      color: #3b5998;
+  }
+  
   .content {
       flex: 1;
       display: flex;

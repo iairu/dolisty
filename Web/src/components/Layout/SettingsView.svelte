@@ -10,7 +10,9 @@
     let isCompact      = $state(false);
     let isSoundEnabled = $state(true);
     let showCompleted  = $state(false);
-    let colorTheme     = $state<'system' | 'light' | 'dark' | string>('system');
+    let colorTheme     = $state<string>('system');
+    let lastLightTheme = $state<string>('light');
+    let lastDarkTheme  = $state<string>('dark');
     let defaultView    = $state<'list' | 'board' | 'calendar'>('list');
     let defaultSort    = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
     let firstDayOfWeek = $state<'sunday' | 'monday'>('monday');
@@ -25,7 +27,11 @@
         showCompleted       = localStorage.getItem('showCompleted') === 'true';
         // Use CloudStorage for theme to stay in sync with App.svelte
         await CloudStorage.syncKey('theme');
-        colorTheme          = (CloudStorage.getItem('theme') as any) || 'system';
+        await CloudStorage.syncKey('lastLightTheme');
+        await CloudStorage.syncKey('lastDarkTheme');
+        colorTheme          = CloudStorage.getItem('theme') || 'system';
+        lastLightTheme      = CloudStorage.getItem('lastLightTheme') || 'light';
+        lastDarkTheme       = CloudStorage.getItem('lastDarkTheme') || 'dark';
         defaultView         = (localStorage.getItem('defaultView') as any) || 'list';
         defaultSort         = (localStorage.getItem('defaultSort') as any) || 'kanban';
         firstDayOfWeek      = (localStorage.getItem('firstDayOfWeek') as any) || 'monday';
@@ -75,6 +81,30 @@
     function handleThemeChange(e: Event) {
         colorTheme = (e.target as HTMLSelectElement).value;
         applyTheme(colorTheme);
+    }
+
+    async function handleLightThemeChange(e: Event) {
+        lastLightTheme = (e.target as HTMLSelectElement).value;
+        await CloudStorage.setItem('lastLightTheme', lastLightTheme);
+        // If currently on a light theme, apply the change immediately
+        const currentTheme = CloudStorage.getItem('theme') || 'system';
+        const lightThemes = ['system', 'light', 'classic2012', 'retroXP', 'retro98', 'solarized', 'sepia'];
+        if (lightThemes.includes(currentTheme)) {
+            applyTheme(lastLightTheme);
+            colorTheme = lastLightTheme;
+        }
+    }
+
+    async function handleDarkThemeChange(e: Event) {
+        lastDarkTheme = (e.target as HTMLSelectElement).value;
+        await CloudStorage.setItem('lastDarkTheme', lastDarkTheme);
+        // If currently on a dark theme, apply the change immediately
+        const currentTheme = CloudStorage.getItem('theme') || 'system';
+        const darkThemes = ['dark', 'nord', 'dracula', 'ocean'];
+        if (darkThemes.includes(currentTheme)) {
+            applyTheme(lastDarkTheme);
+            colorTheme = lastDarkTheme;
+        }
     }
 
     function handleDefaultViewChange(e: Event) {
@@ -179,10 +209,11 @@
                 <h3>Appearance</h3>
 
                 <div class="setting-row">
-                    <label for="theme-select">Color Theme</label>
+                    <label for="theme-select">Current Theme</label>
                     <select id="theme-select" class="select" value={colorTheme} onchange={handleThemeChange}>
+                        <option value="system">System</option>
                         <option value="light">Default Light</option>
-                        <option value="dark">Dark</option>
+                        <option value="dark">Default Dark</option>
                         <option value="nord">Nord</option>
                         <option value="dracula">Dracula</option>
                         <option value="solarized">Solarized</option>
@@ -191,6 +222,28 @@
                         <option value="classic2012">Classic 2012</option>
                         <option value="retroXP">Retro XP</option>
                         <option value="retro98">Retro 98</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <label for="light-theme-select">Light Theme Toggle</label>
+                    <select id="light-theme-select" class="select" value={lastLightTheme} onchange={handleLightThemeChange}>
+                        <option value="light">Default Light</option>
+                        <option value="classic2012">Classic 2012</option>
+                        <option value="retroXP">Retro XP</option>
+                        <option value="retro98">Retro 98</option>
+                        <option value="solarized">Solarized</option>
+                        <option value="sepia">Sepia</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <label for="dark-theme-select">Dark Theme Toggle</label>
+                    <select id="dark-theme-select" class="select" value={lastDarkTheme} onchange={handleDarkThemeChange}>
+                        <option value="dark">Default Dark</option>
+                        <option value="nord">Nord</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="ocean">Ocean</option>
                     </select>
                 </div>
 
