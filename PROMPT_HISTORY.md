@@ -255,6 +255,16 @@ have the ability to rename a group and project group (add context menu for both)
 group renaming does not rename the group
 
 karma page does not show if kanban view is active in any project or inbox
+
+switching from karma page back to index breaks the theme selection and defaults to default theme
+
+the problem is still happening, make sure to also add and run a unit test for:
+1. set theme to windows 98
+2. go to karma page from inbox
+3. go back to inbox from karma page
+4. check if identical theme is set
+5. when switching to karma page it does not get highlighted in sidebar the same as other pages (e.g. inbox or upcoming) and the highlight stays on the previous page in sidebar, make sure to unhighlight the previous page when switching to karma page
+
 add facebook 2012 style theme
 
 add windows xp style theme

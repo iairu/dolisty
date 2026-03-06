@@ -916,7 +916,9 @@
       {projects} 
       {projectGroups}
       {tasks}
-      {activeProjectId} 
+      {activeProjectId}
+      {showKarmaView}
+      {isSettingsOpen}
       isOpen={isSidebarOpen} 
       on:select={setActiveProject}
       on:search={handleSearch}

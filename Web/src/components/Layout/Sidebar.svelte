@@ -11,13 +11,17 @@
       projects = [], 
       projectGroups = [],
       tasks = [], 
-      activeProjectId = null, 
+      activeProjectId = null,
+      showKarmaView = false,
+      isSettingsOpen = false,
       isOpen = true 
   } = $props<{
       projects: Project[],
       tasks: TodoItem[],
       projectGroups?: ProjectGroup[],
       activeProjectId: string | null,
+      showKarmaView?: boolean,
+      isSettingsOpen?: boolean,
       isOpen: boolean
   }>();
 
@@ -225,7 +229,7 @@
       <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
       <ul class="section">
           <li 
-            class:active={activeProjectId === null || activeProjectId === 'inbox'} 
+            class:active={!showKarmaView && !isSettingsOpen && (activeProjectId === null || activeProjectId === 'inbox')} 
             onclick={() => selectProject('inbox')}
             role="button" tabindex="0"
           >
@@ -239,7 +243,7 @@
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li 
-            class:active={activeProjectId === 'today'} 
+            class:active={!showKarmaView && !isSettingsOpen && activeProjectId === 'today'} 
             onclick={() => selectProject('today')}
             role="button" tabindex="0"
           >
@@ -254,7 +258,7 @@
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li 
-            class:active={activeProjectId === 'upcoming'} 
+            class:active={!showKarmaView && !isSettingsOpen && activeProjectId === 'upcoming'} 
             onclick={() => selectProject('upcoming')}
             role="button" tabindex="0"
           >
@@ -323,7 +327,7 @@
                   <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
                   <!-- svelte-ignore a11y_no_static_element_interactions -->
                   <li 
-                    class="nested {activeProjectId === project.id ? 'active' : ''}" 
+                    class="nested {!showKarmaView && !isSettingsOpen && activeProjectId === project.id ? 'active' : ''}" 
                     onclick={() => selectProject(project.id)}
                     ondragover={(e) => e.preventDefault()}
                     ondrop={(e) => handleTaskDrop(e, project.id)}
@@ -417,10 +421,10 @@
       </ul>
       
       <div class="footer-actions">
-          <button class="settings-btn" onclick={() => dispatch('karma')}>
+          <button class="settings-btn" class:active={showKarmaView} onclick={() => dispatch('karma')}>
               ✨ Karma & Activity <ShortcutHint key="G K" />
           </button>
-          <button class="settings-btn" onclick={() => dispatch('settings')}>
+          <button class="settings-btn" class:active={isSettingsOpen} onclick={() => dispatch('settings')}>
               ⚙️ Settings <ShortcutHint key="," />
           </button>
       </div>
@@ -771,6 +775,17 @@
    :root[data-theme="win98"] .settings-btn:hover {
        border: var(--border-inset);
        background-color: var(--color-bg-sidebar);
+   }
+   
+   .settings-btn.active {
+       background-color: var(--color-bg-active);
+       color: var(--color-text-active);
+       font-weight: 500;
+   }
+   :root[data-theme="win98"] .settings-btn.active {
+       background: linear-gradient(90deg, #000080, #1084d0);
+       border: 2px outset #ffffff;
+       color: white;
    }
   
   @media print {

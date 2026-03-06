@@ -2,17 +2,29 @@
     import { onMount } from 'svelte';
     import { CloudStorage } from '../../services/CloudStorage';
 
-    let theme: 'system' | 'light' | 'dark' = 'system';
+    // Support all theme values: system, light, dark, and custom themes (win98, winxp, fb2012, etc.)
+    let theme = $state<string>('system');
+    let initialized = $state(false);
 
     onMount(() => {
+        // App.svelte already syncs theme on initial load, just read from localStorage
         const stored = CloudStorage.getItem('theme');
-        if (stored === 'light' || stored === 'dark') {
-            theme = (stored as 'light' | 'dark');
+        if (stored) {
+            theme = stored;
         }
         applyTheme(theme);
+        initialized = true;
+    });
+
+    $effect(() => {
+        // Only apply theme changes after initial mount
+        if (initialized) {
+            applyTheme(theme);
+        }
     });
 
     function toggleTheme() {
+        // Cycle through: system -> light -> dark -> system
         if (theme === 'system') theme = 'light';
         else if (theme === 'light') theme = 'dark';
         else theme = 'system';
@@ -31,7 +43,7 @@
     }
 </script>
 
-<button class="theme-btn" on:click={toggleTheme} title="Toggle Theme: {theme}">
+<button class="theme-btn" onclick={toggleTheme} title="Toggle Theme: {theme}">
     {#if theme === 'light'}
         ☀️
     {:else if theme === 'dark'}
