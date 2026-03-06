@@ -177,8 +177,8 @@
   --color-priority-4: #8B5E3C;
 }
 
-/* ── Windows XP ────────────────────────────────────────────────────────── */
-:root[data-theme="winxp"] {
+/* ── Retro XP ────────────────────────────────────────────────────────── */
+:root[data-theme="retroXP"] {
   --color-primary: #004ecc;
   --color-primary-hover: #003db3;
   --color-bg-base: #ece9d8;
@@ -206,8 +206,8 @@
   --color-text-active: #ffffff;
 }
 
-/* ── Windows 98 ────────────────────────────────────────────────────────── */
-:root[data-theme="win98"] {
+/* ── Retro 98 ────────────────────────────────────────────────────────── */
+:root[data-theme="retro98"] {
   --color-primary: #000080;
   --color-primary-hover: #101090;
   --color-bg-base: #c0c0c0;
@@ -238,39 +238,39 @@
   --color-text-active: #ffffff;
 }
 
-:root[data-theme="win98"] * {
+:root[data-theme="retro98"] * {
   border-radius: 0 !important;
 }
 
 
 
-:root[data-theme="win98"] .modal-container input,
-:root[data-theme="win98"] .modal-container textarea {
+:root[data-theme="retro98"] .modal-container input,
+:root[data-theme="retro98"] .modal-container textarea {
   border: var(--border-inset);
 }
 
-:root[data-theme="win98"] .view-actions button:not(.active),
-:root[data-theme="win98"] .view-actions a:not(.active) {
+:root[data-theme="retro98"] .view-actions button:not(.active),
+:root[data-theme="retro98"] .view-actions a:not(.active) {
   border: 2px outset #ffffff !important;
   background: #c0c0c0 !important;
   color: black !important;
   border-radius: 0 !important;
 }
 
-:root[data-theme="win98"] .search-box>input {
+:root[data-theme="retro98"] .search-box>input {
   border: var(--border-inset);
 }
 
-/* Facebook 2012 theme */
-:root[data-theme="fb2012"] {
+/* Facebook 2012 theme - Classic social media look with gradients and subtle noise */
+:root[data-theme="classic2012"] {
   --color-primary: #3b5998;
   --color-primary-hover: #2d4373;
   --color-bg-base: #ffffff;
-  --color-bg-sidebar: #f2f2f2;
+  --color-bg-sidebar: #e9eaed;
   --color-bg-hover: #eff2f7;
   --color-text-primary: #333333;
   --color-text-secondary: #919494;
-  --color-border: #e9eaed;
+  --color-border: #bdc2c9;
   --color-divider: #e5e5e5;
   --color-priority-1: #fa3e3e;
   --color-priority-2: #ff9900;
@@ -279,19 +279,58 @@
 
   --border-radius-base: 0;
   --button-radius: 2px;
-  --button-border: 1px solid #ced0d4;
-  --button-bg: linear-gradient(0deg, #f6f7f8, #edeeef);
+  --button-border: 1px solid #bdc2c9;
+  --button-bg: linear-gradient(to bottom, #f6f7f8 0%, #edeeef 50%, #e3e6ea 51%, #edeeef 100%);
   --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.2);
   --color-bg-active: #dce3ee;
   --color-text-active: #3b5998;
+  
+  /* Classic 2012 subtle noise texture overlay */
+  --noise-overlay: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
-:root[data-theme="fb2012"] .group-select {
+:root[data-theme="classic2012"] body,
+:root[data-theme="classic2012"] .app-container {
+  background-image: linear-gradient(to bottom, #ffffff 0%, #f5f6f7 100%);
+}
+
+:root[data-theme="classic2012"] .header,
+:root[data-theme="classic2012"] header {
+  background: linear-gradient(to bottom, #627aad 0%, #3b5998 100%);
+  border-bottom: 1px solid #29487d;
+}
+
+:root[data-theme="classic2012"] .task-item:hover {
+  background: linear-gradient(to right, #eff2f7 0%, #f5f6f7 100%);
+}
+
+:root[data-theme="classic2012"] .sidebar,
+:root[data-theme="classic2012"] aside {
+  background: linear-gradient(to right, #f5f6f7 0%, #e9eaed 100%);
+}
+
+:root[data-theme="classic2012"] .modal-container {
+  background: linear-gradient(to bottom, #ffffff 0%, #f7f8fa 100%);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.15);
+}
+
+:root[data-theme="classic2012"] button:not(.icon-btn):not(.theme-btn):not(.add-btn):not(.delete-btn):not(.plain-btn) {
+  background: linear-gradient(to bottom, #f6f7f8 0%, #edeeef 50%, #e3e6ea 51%, #edeeef 100%);
+  border: 1px solid #bdc2c9;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+:root[data-theme="classic2012"] button:not(.icon-btn):not(.theme-btn):not(.add-btn):not(.delete-btn):not(.plain-btn):hover {
+  background: linear-gradient(to bottom, #edeeef 0%, #e3e6ea 50%, #d9dde3 51%, #e3e6ea 100%);
+  border-color: #8492a6;
+}
+
+:root[data-theme="classic2012"] .group-select {
   background: transparent !important;
 }
 
-:root[data-theme="fb2012"] .icon-btn>.shortcut-hint,
-:root[data-theme="winxp"] .icon-btn>.shortcut-hint {
+:root[data-theme="classic2012"] .icon-btn>.shortcut-hint,
+:root[data-theme="retroXP"] .icon-btn>.shortcut-hint {
   color: white !important;
 }
 
@@ -346,7 +385,7 @@ button:active {
   transform: translateY(1px);
 }
 
-:root[data-theme="win98"] button:active {
+:root[data-theme="retro98"] button:active {
   border: var(--border-inset);
   transform: none;
 }
@@ -362,8 +401,8 @@ select {
   padding: 4px 8px;
 }
 
-:root[data-theme="win98"] input,
-:root[data-theme="win98"] select {
+:root[data-theme="retro98"] input,
+:root[data-theme="retro98"] select {
   border: var(--border-inset);
   background: white;
   border-radius: 0;
@@ -377,7 +416,7 @@ select {
   transition: background 0.2s;
 }
 
-:root[data-theme="win98"] .toggle-btn {
+:root[data-theme="retro98"] .toggle-btn {
   border: var(--border-inset);
   border-radius: 0;
   background: white;
@@ -403,12 +442,12 @@ select {
 }
 
 /* ── Theme Scrollbars ── */
-:root[data-theme="win98"] ::-webkit-scrollbar {
+:root[data-theme="retro98"] ::-webkit-scrollbar {
   width: 16px;
   height: 16px;
 }
 
-:root[data-theme="win98"] ::-webkit-scrollbar-track {
+:root[data-theme="retro98"] ::-webkit-scrollbar-track {
   background: #dfdfdf;
   background-image: linear-gradient(45deg, #c0c0c0 25%, transparent 25%, transparent 75%, #c0c0c0 75%, #c0c0c0),
     linear-gradient(45deg, #c0c0c0 25%, transparent 25%, transparent 75%, #c0c0c0 75%, #c0c0c0);
@@ -416,23 +455,23 @@ select {
   background-position: 0 0, 1px 1px;
 }
 
-:root[data-theme="win98"] ::-webkit-scrollbar-thumb {
+:root[data-theme="retro98"] ::-webkit-scrollbar-thumb {
   background: #c0c0c0;
   border: 2px outset #ffffff;
   border-radius: 0;
 }
 
-:root[data-theme="winxp"] ::-webkit-scrollbar {
+:root[data-theme="retroXP"] ::-webkit-scrollbar {
   width: 16px;
   height: 16px;
 }
 
-:root[data-theme="winxp"] ::-webkit-scrollbar-track {
+:root[data-theme="retroXP"] ::-webkit-scrollbar-track {
   background: #ebe9ed;
   border: 1px solid #b1b1b1;
 }
 
-:root[data-theme="winxp"] ::-webkit-scrollbar-thumb {
+:root[data-theme="retroXP"] ::-webkit-scrollbar-thumb {
   background: #d6dff7;
   border: 1px solid #718cc1;
   border-radius: 4px;

@@ -253,7 +253,7 @@
         background: var(--color-bg-sidebar);
     }
     
-    :root[data-theme="win98"] .section-header {
+    :root[data-theme="retro98"] .section-header {
         border-bottom: var(--border-inset);
         background: #c0c0c0;
         color: black !important;
@@ -277,7 +277,7 @@
         border-radius: var(--button-radius);
         border: var(--button-border);
     }
-    :root[data-theme="win98"] .count {
+    :root[data-theme="retro98"] .count {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -418,13 +418,13 @@
         background: var(--color-bg-hover);
     }
 
-    :root[data-theme="win98"] .add-section-global-btn {
+    :root[data-theme="retro98"] .add-section-global-btn {
         border: var(--border-outset);
         background: #c0c0c0;
         color: black;
         border-radius: 0;
     }
-    :root[data-theme="win98"] .add-section-global-btn:active {
+    :root[data-theme="retro98"] .add-section-global-btn:active {
         border: var(--border-inset);
     }
     

@@ -178,7 +178,7 @@
         background: var(--color-bg-sidebar);
     }
     
-    :root[data-theme="win98"] .group-header {
+    :root[data-theme="retro98"] .group-header {
         border-bottom: var(--border-inset);
         background: #c0c0c0;
         color: black !important;

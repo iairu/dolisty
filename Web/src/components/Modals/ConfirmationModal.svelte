@@ -78,7 +78,7 @@
         overflow: hidden;
     }
 
-    :root[data-theme="win98"] .modal-container {
+    :root[data-theme="retro98"] .modal-container {
         border: var(--border-outset);
         background: #c0c0c0;
     }
@@ -92,7 +92,7 @@
         background: var(--color-bg-sidebar);
     }
     
-    :root[data-theme="win98"] .modal-header {
+    :root[data-theme="retro98"] .modal-header {
         background: var(--win98-blue);
         color: white;
         padding: 4px 6px;
@@ -113,7 +113,7 @@
         align-items: center;
     }
     
-    :root[data-theme="win98"] .close-btn {
+    :root[data-theme="retro98"] .close-btn {
         border: var(--border-outset);
         background: #c0c0c0;
         width: 16px; height: 16px;

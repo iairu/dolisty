@@ -127,7 +127,7 @@
       cursor: text;
       transition: border-color 0.2s, box-shadow 0.2s;
   }
-  :root[data-theme="win98"] .input-container {
+  :root[data-theme="retro98"] .input-container {
       border: var(--border-inset);
       background: white;
   }
@@ -153,7 +153,7 @@
       font-size: 18px;
       transition: all 0.2s;
   }
-  :root[data-theme="win98"] .icon {
+  :root[data-theme="retro98"] .icon {
       border: var(--button-border);
       background: #c0c0c0;
       color: black;
@@ -223,7 +223,7 @@
   .add-btn:hover {
       opacity: 0.9;
   }
-  :root[data-theme="win98"] .add-btn:active {
+  :root[data-theme="retro98"] .add-btn:active {
       border: var(--border-inset);
   }
 
@@ -245,7 +245,7 @@
       align-items: center;
       border: var(--button-border);
   }
-  :root[data-theme="win98"] .pill {
+  :root[data-theme="retro98"] .pill {
       border: var(--border-outset);
   }
   

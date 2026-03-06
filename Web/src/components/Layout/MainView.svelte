@@ -44,7 +44,7 @@
       background: var(--color-bg-base);
   }
 
-  :root[data-theme="win98"] header {
+  :root[data-theme="retro98"] header {
       background: linear-gradient(90deg, #000080, #1084d0);
       color: white;
       height: 24px;
@@ -52,7 +52,7 @@
       margin: 2px;
   }
   
-  :root[data-theme="winxp"] header {
+  :root[data-theme="retroXP"] header {
       background: linear-gradient(0deg, #0055e5 0%, #0a66f2 10%, #0a66f2 90%, #0055e5 100%);
       color: white;
       height: 30px;
@@ -60,7 +60,7 @@
       border-radius: 8px 8px 0 0;
   }
 
-  :root[data-theme="fb2012"] header {
+  :root[data-theme="classic2012"] header {
       background: #3b5998;
       border-bottom: 1px solid #29487d;
       color: white;
@@ -78,12 +78,12 @@
       margin: 0;
   }
 
-  :root[data-theme="win98"] h1 {
+  :root[data-theme="retro98"] h1 {
       font-size: 11px;
       font-weight: bold;
   }
 
-  :root[data-theme="winxp"] h1 {
+  :root[data-theme="retroXP"] h1 {
       font-size: 13px;
       text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
   }

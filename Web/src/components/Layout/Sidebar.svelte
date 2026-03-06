@@ -563,7 +563,7 @@
       transition: background-color 0.15s, box-shadow 0.15s, border-color 0.15s, border-width 0.15s;
   }
 
-  :root[data-theme="win98"] li {
+  :root[data-theme="retro98"] li {
       border-width: 2px;
   }
 
@@ -571,19 +571,19 @@
       background-color: var(--color-bg-hover);
   }
 
-  :root[data-theme="win98"] li:hover {
+  :root[data-theme="retro98"] li:hover {
       border-style: dotted;
       border-color: #808080;
       background-color: transparent;
   }
 
-  :root[data-theme="win98"] li.active {
+  :root[data-theme="retro98"] li.active {
       background: linear-gradient(90deg, #000080, #1084d0);
       border: 2px outset #ffffff;
   }
 
-  :root[data-theme="win98"] li.active .shortcut-hint,
-  :root[data-theme="win98"] li.active .count {
+  :root[data-theme="retro98"] li.active .shortcut-hint,
+  :root[data-theme="retro98"] li.active .count {
       color: white !important;
   }
 
@@ -733,7 +733,7 @@
    .inline-input:focus {
        border-color: var(--color-primary);
    }
-   :root[data-theme="win98"] .inline-input {
+   :root[data-theme="retro98"] .inline-input {
        border: var(--border-inset);
        background: white;
    }
@@ -764,7 +764,7 @@
        transition: background-color 0.15s, color 0.15s, border-color 0.15s, border-width 0.15s;
    }
 
-   :root[data-theme="win98"] .settings-btn {
+   :root[data-theme="retro98"] .settings-btn {
        border-width: 2px;
    }
    
@@ -772,7 +772,7 @@
        background-color: var(--color-bg-hover);
        color: var(--color-text-primary);
    }
-   :root[data-theme="win98"] .settings-btn:hover {
+   :root[data-theme="retro98"] .settings-btn:hover {
        border: var(--border-inset);
        background-color: var(--color-bg-sidebar);
    }
@@ -782,7 +782,7 @@
        color: var(--color-text-active);
        font-weight: 500;
    }
-   :root[data-theme="win98"] .settings-btn.active {
+   :root[data-theme="retro98"] .settings-btn.active {
        background: linear-gradient(90deg, #000080, #1084d0);
        border: 2px outset #ffffff;
        color: white;

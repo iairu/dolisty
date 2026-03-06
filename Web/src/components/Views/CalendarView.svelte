@@ -152,15 +152,15 @@
         opacity: 0.9;
         background: var(--color-bg-hover);
     }
-    :root[data-theme="win98"] .nav-btn,
-    :root[data-theme="win98"] .today-btn {
+    :root[data-theme="retro98"] .nav-btn,
+    :root[data-theme="retro98"] .today-btn {
         border: var(--border-outset);
         background: #c0c0c0;
         color: black;
         border-radius: 0;
     }
-    :root[data-theme="win98"] .nav-btn:active,
-    :root[data-theme="win98"] .today-btn:active {
+    :root[data-theme="retro98"] .nav-btn:active,
+    :root[data-theme="retro98"] .today-btn:active {
         border: var(--border-inset);
     }
     
@@ -176,7 +176,7 @@
         box-shadow: var(--card-shadow);
     }
     
-    :root[data-theme="win98"] .cal-grid {
+    :root[data-theme="retro98"] .cal-grid {
         background: #808080;
         border: var(--border-inset);
     }
@@ -207,10 +207,10 @@
         background: var(--color-bg-hover);
     }
     
-    :root[data-theme="win98"] .day-cell.today {
+    :root[data-theme="retro98"] .day-cell.today {
         background: white;
     }
-    :root[data-theme="win98"] .day-cell.today .day-number {
+    :root[data-theme="retro98"] .day-cell.today .day-number {
         background: #000080;
         color: white;
         padding: 0 4px;
@@ -250,7 +250,7 @@
         background: var(--color-bg-hover);
     }
     
-    :root[data-theme="win98"] .cal-task {
+    :root[data-theme="retro98"] .cal-task {
         border: 1px solid #808080;
         border-radius: 0;
         background: white;

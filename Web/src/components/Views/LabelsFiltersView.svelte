@@ -249,7 +249,7 @@
         box-shadow: var(--card-shadow);
     }
 
-    :root[data-theme="win98"] .card {
+    :root[data-theme="retro98"] .card {
         border: var(--border-outset);
         background: #c0c0c0;
     }
@@ -275,7 +275,7 @@
         padding: 1px 8px;
         color: var(--color-text-secondary);
     }
-    :root[data-theme="win98"] .badge {
+    :root[data-theme="retro98"] .badge {
         border: var(--border-inset);
         background: white;
         color: black;
@@ -433,7 +433,7 @@
         font-size: var(--font-size-sm);
         transition: border-color 0.2s, background-color 0.2s;
     }
-    :root[data-theme="win98"] .text-input {
+    :root[data-theme="retro98"] .text-input {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -456,7 +456,7 @@
         font-size: var(--font-size-sm);
         transition: border-color 0.2s, background-color 0.2s;
     }
-    :root[data-theme="win98"] .color-select {
+    :root[data-theme="retro98"] .color-select {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -484,7 +484,7 @@
         opacity: 0.9;
     }
     
-    :root[data-theme="win98"] .add-btn:active {
+    :root[data-theme="retro98"] .add-btn:active {
         border: var(--border-inset);
     }
 

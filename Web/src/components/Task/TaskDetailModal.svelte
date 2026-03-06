@@ -305,7 +305,7 @@
         animation: scaleIn 0.2s ease-out;
     }
 
-    :root[data-theme="win98"] .modal-container {
+    :root[data-theme="retro98"] .modal-container {
         border: var(--border-outset);
     }
     
@@ -355,7 +355,7 @@
         color: var(--color-text-primary);
     }
     
-    :root[data-theme="win98"] .close-btn {
+    :root[data-theme="retro98"] .close-btn {
         border: var(--border-outset);
         border-radius: 0;
         background: #c0c0c0;
@@ -367,7 +367,7 @@
         padding: 0;
         font-weight: bold;
     }
-    :root[data-theme="win98"] .close-btn:active {
+    :root[data-theme="retro98"] .close-btn:active {
         border: var(--border-inset);
     }
     
@@ -402,7 +402,7 @@
         border: var(--button-border);
     }
     
-    :root[data-theme="win98"] .modal-sidebar {
+    :root[data-theme="retro98"] .modal-sidebar {
         border: var(--border-inset);
     }
     
@@ -458,7 +458,7 @@
         transition: border-color 0.2s;
     }
     
-    :root[data-theme="win98"] .date-trigger {
+    :root[data-theme="retro98"] .date-trigger {
         border: var(--border-inset);
         background: white;
     }
@@ -551,7 +551,7 @@
         border-radius: var(--button-radius);
         background: var(--color-bg-base);
     }
-    :root[data-theme="win98"] .subtask-item {
+    :root[data-theme="retro98"] .subtask-item {
         border: var(--border-inset);
     }
     .circle {
@@ -583,7 +583,7 @@
         color: var(--color-text-primary);
         transition: border-color 0.2s, background-color 0.2s;
     }
-    :root[data-theme="win98"] .add-subtask-row input {
+    :root[data-theme="retro98"] .add-subtask-row input {
         border: var(--border-inset);
     }
     .add-subtask-row input:focus {

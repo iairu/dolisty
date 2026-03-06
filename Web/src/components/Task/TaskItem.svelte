@@ -101,7 +101,7 @@
       background-color: var(--color-bg-hover);
   }
 
-  :root[data-theme="win98"] .task-item:hover {
+  :root[data-theme="retro98"] .task-item:hover {
       border-bottom: 1px dotted #808080 !important;
       background-color: transparent;
   }
@@ -146,7 +146,7 @@
       position: relative;
   }
 
-  :root[data-theme="win98"] .checkbox {
+  :root[data-theme="retro98"] .checkbox {
       border: 2px inset #ffffff;
       background: color-mix(in srgb, var(--priority-color) 15%, white);
       border-radius: 0;
@@ -154,17 +154,17 @@
       height: 18px;
   }
   
-  :root[data-theme="win98"] .checkbox.checked {
+  :root[data-theme="retro98"] .checkbox.checked {
       background: var(--priority-color);
       border-style: inset;
   }
   
-  :root[data-theme="win98"] .checkbox.checked .check-icon {
+  :root[data-theme="retro98"] .checkbox.checked .check-icon {
       color: white;
   }
   
   /* Win98 priority colors on checkbox border */
-  :root[data-theme="win98"] .checkbox:not(.checked) {
+  :root[data-theme="retro98"] .checkbox:not(.checked) {
       border-left-color: var(--priority-color);
       border-top-color: var(--priority-color);
   }
@@ -234,7 +234,7 @@
   }
   
   /* Win98 completed task visibility */
-  :root[data-theme="win98"] .title.checked {
+  :root[data-theme="retro98"] .title.checked {
       text-decoration: line-through;
       color: #404040;
       opacity: 0.7;

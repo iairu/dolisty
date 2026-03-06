@@ -282,6 +282,14 @@ the problem is still happening, make sure to also add and run a unit test for:
 ---
 
 add a unit test for complex task and subtask addition into custom projects, inbox, with custom dates and descriptions for each task and subtask, then check if they're properly displayed and ordered in both list view and kanban view by different group by and sort by combinations even if some parent tasks are checked off, then run the test
+---
+
+add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)
+
+rename "windows" and "facebook" themes to a more neutral nonbranded wording (e.g. retro and 2012)
+
+2012 theme should have blue checkmarks instead of white
+
 add facebook 2012 style theme
 
 add windows xp style theme

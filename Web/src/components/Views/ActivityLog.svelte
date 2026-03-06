@@ -177,8 +177,8 @@
         cursor: pointer;
         transition: border-color 0.2s, background-color 0.2s;
     }
-    :root[data-theme="win98"] select, 
-    :root[data-theme="win98"] input[type="date"] {
+    :root[data-theme="retro98"] select, 
+    :root[data-theme="retro98"] input[type="date"] {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -203,13 +203,13 @@
         opacity: 0.8;
         background: var(--color-border);
     }
-    :root[data-theme="win98"] .clear-filters {
+    :root[data-theme="retro98"] .clear-filters {
         border: var(--border-outset);
         background: #c0c0c0;
         border-radius: 0;
         color: black;
     }
-    :root[data-theme="win98"] .clear-filters:active {
+    :root[data-theme="retro98"] .clear-filters:active {
         border: var(--border-inset);
     }
 
@@ -248,7 +248,7 @@
         border-bottom: 1px solid var(--color-divider);
         background: var(--color-bg-sidebar);
     }
-    :root[data-theme="win98"] .group-date {
+    :root[data-theme="retro98"] .group-date {
         border-bottom: var(--border-inset);
         background: #c0c0c0;
         color: black;
@@ -303,7 +303,7 @@
         padding: 1px 6px;
         border-radius: var(--button-radius);
     }
-    :root[data-theme="win98"] .entry-project {
+    :root[data-theme="retro98"] .entry-project {
         border: var(--border-inset);
         background: white;
         color: black;

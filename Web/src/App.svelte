@@ -1212,7 +1212,7 @@
       box-shadow: var(--card-shadow);
   }
   
-  :root[data-theme="win98"] .hamburger {
+  :root[data-theme="retro98"] .hamburger {
       border: var(--border-outset);
   }
   .hamburger:hover { background: var(--color-bg-hover); }
@@ -1270,10 +1270,10 @@
        color: var(--button-text);
        border: var(--button-border);
    }
-   :root[data-theme="win98"] .icon-btn.active {
+   :root[data-theme="retro98"] .icon-btn.active {
        border: var(--border-inset);
    }
-   :root[data-theme="win98"] .icon-btn:not(.active) {
+   :root[data-theme="retro98"] .icon-btn:not(.active) {
        border: 1px solid transparent;
    }
   .icon-btn:hover {
@@ -1298,7 +1298,7 @@
    .group-select:hover {
        opacity: 0.9;
    }
-   :root[data-theme="win98"] .group-select {
+   :root[data-theme="retro98"] .group-select {
        border: var(--border-outset);
        background: var(--color-bg-base);
        color: black;
@@ -1342,7 +1342,7 @@
       transition: all 0.2s;
   }
   
-  :root[data-theme="win98"] .fab {
+  :root[data-theme="retro98"] .fab {
       border: var(--border-outset);
       border-radius: 0;
       background: #c0c0c0;
@@ -1350,7 +1350,7 @@
       width: 48px;
       height: 48px;
   }
-  :root[data-theme="win98"] .fab:active {
+  :root[data-theme="retro98"] .fab:active {
       border: var(--border-inset);
   }
   

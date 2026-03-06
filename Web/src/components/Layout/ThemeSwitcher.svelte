@@ -2,7 +2,7 @@
     import { onMount } from 'svelte';
     import { CloudStorage } from '../../services/CloudStorage';
 
-    // Support all theme values: system, light, dark, and custom themes (win98, winxp, fb2012, etc.)
+    // Support all theme values: system, light, dark, and custom themes (retro98, retroXP, classic2012, etc.)
     let theme = $state<string>('system');
     let initialized = $state(false);
 
@@ -72,7 +72,7 @@
         opacity: 0.9;
     }
 
-    :root[data-theme="win98"] .theme-btn:active {
+    :root[data-theme="retro98"] .theme-btn:active {
         border: var(--border-inset);
     }
 </style>

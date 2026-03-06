@@ -91,7 +91,7 @@
         box-shadow: var(--card-shadow);
     }
 
-    :root[data-theme="win98"] .modal-content {
+    :root[data-theme="retro98"] .modal-content {
         border: var(--border-outset);
     }
 

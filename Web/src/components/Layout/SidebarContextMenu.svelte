@@ -136,17 +136,17 @@
         background-color: rgb(from var(--color-priority-1) r g b / 0.1);
     }
 
-    :root[data-theme="win98"] .context-menu {
+    :root[data-theme="retro98"] .context-menu {
         border: var(--border-outset);
         background: #c0c0c0;
         color: black;
         box-shadow: none;
     }
-    :root[data-theme="win98"] .menu-item:hover {
+    :root[data-theme="retro98"] .menu-item:hover {
         background-color: #000080;
         color: white;
     }
-    :root[data-theme="win98"] .divider {
+    :root[data-theme="retro98"] .divider {
         border-top: 1px solid #808080;
         border-bottom: 1px solid #ffffff;
         background: none;

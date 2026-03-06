@@ -258,7 +258,7 @@
         transition: background-color 0.2s ease;
     }
 
-    :root[data-theme="win98"] .column {
+    :root[data-theme="retro98"] .column {
         border: var(--border-inset);
     }
 
@@ -322,7 +322,7 @@
         border-radius: var(--button-radius);
         border: var(--button-border);
     }
-    :root[data-theme="win98"] .count {
+    :root[data-theme="retro98"] .count {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -351,7 +351,7 @@
         overflow: hidden;
     }
 
-    :root[data-theme="win98"] .draggable-wrapper {
+    :root[data-theme="retro98"] .draggable-wrapper {
         border: var(--border-outset);
     }
 
@@ -388,7 +388,7 @@
         transition: all 0.2s;
     }
     
-    :root[data-theme="win98"] .add-task-ghost {
+    :root[data-theme="retro98"] .add-task-ghost {
         border: 1px dashed black;
         border-radius: 0;
         background: transparent;
@@ -420,7 +420,7 @@
         font-size: var(--font-size-sm);
         transition: border-color 0.2s, background-color 0.2s;
     }
-    :root[data-theme="win98"] .new-task-input {
+    :root[data-theme="retro98"] .new-task-input {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -453,13 +453,13 @@
         opacity: 0.8;
         background: var(--color-bg-hover);
     }
-    :root[data-theme="win98"] .add-section-btn {
+    :root[data-theme="retro98"] .add-section-btn {
         border: var(--border-outset);
         background: #c0c0c0;
         color: black;
         border-radius: 0;
     }
-    :root[data-theme="win98"] .add-section-btn:active {
+    :root[data-theme="retro98"] .add-section-btn:active {
         border: var(--border-inset);
     }
     .subtasks-nest {

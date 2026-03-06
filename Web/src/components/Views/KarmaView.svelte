@@ -212,7 +212,7 @@
         box-shadow: var(--card-shadow);
     }
 
-    :root[data-theme="win98"] .streak-banner {
+    :root[data-theme="retro98"] .streak-banner {
         border: var(--border-outset);
     }
 
@@ -253,7 +253,7 @@
         box-shadow: var(--card-shadow);
     }
 
-    :root[data-theme="win98"] .goal-card {
+    :root[data-theme="retro98"] .goal-card {
         border: var(--border-outset);
     }
 
@@ -273,7 +273,7 @@
         border: var(--button-border);
     }
 
-    :root[data-theme="win98"] .goal-bar-track {
+    :root[data-theme="retro98"] .goal-bar-track {
         border: var(--border-inset);
         background: white;
         border-radius: 0;
@@ -304,7 +304,7 @@
         box-shadow: var(--card-shadow);
     }
 
-    :root[data-theme="win98"] .chart-card {
+    :root[data-theme="retro98"] .chart-card {
         border: var(--border-outset);
     }
 
@@ -366,7 +366,7 @@
         box-shadow: var(--card-shadow);
     }
 
-    :root[data-theme="win98"] .stat-card {
+    :root[data-theme="retro98"] .stat-card {
         border: var(--border-outset);
     }
 

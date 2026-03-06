@@ -188,9 +188,9 @@
                         <option value="solarized">Solarized</option>
                         <option value="ocean">Ocean</option>
                         <option value="sepia">Sepia</option>
-                        <option value="fb2012">Facebook 2012</option>
-                        <option value="winxp">Windows XP</option>
-                        <option value="win98">Windows 98</option>
+                        <option value="classic2012">Classic 2012</option>
+                        <option value="retroXP">Retro XP</option>
+                        <option value="retro98">Retro 98</option>
                     </select>
                 </div>
 
@@ -410,7 +410,7 @@
         outline: none;
     }
 
-    :root[data-theme="win98"] .modal {
+    :root[data-theme="retro98"] .modal {
         border: var(--border-outset);
     }
 
@@ -455,7 +455,7 @@
     }
     .close-btn:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
     
-    :root[data-theme="win98"] .close-btn {
+    :root[data-theme="retro98"] .close-btn {
         border: var(--border-outset);
         border-radius: 0;
         background: #c0c0c0;
@@ -467,8 +467,8 @@
         padding: 0;
         font-weight: bold;
     }
-    :root[data-theme="win98"] .close-btn .hint { display: none; }
-    :root[data-theme="win98"] .close-btn:active {
+    :root[data-theme="retro98"] .close-btn .hint { display: none; }
+    :root[data-theme="retro98"] .close-btn:active {
         border: var(--border-inset);
     }
 
@@ -552,7 +552,7 @@
         border: var(--button-border);
     }
 
-    :root[data-theme="win98"] .knob {
+    :root[data-theme="retro98"] .knob {
         border: var(--border-outset);
         border-radius: 0;
         background: #c0c0c0;
