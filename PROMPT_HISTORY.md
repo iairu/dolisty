@@ -313,6 +313,13 @@ add toggle to settings to enable/disable keyboard hints
 default view and default sort in settings are not respected and default group by is missing
 
 compact mode and keyboard hints are not respected on window refresh, only got restored after settings opened
+
+first day of the week in settings is not respected in calendar (sunday doesnt change the calendar view properly), also add the ability to view calendar in week view
+
+the mon - sun headers remain unchanged when first day of the week is sunday, this should be corrected
+
+the mon - sun change should not require window refresh
+
 add facebook 2012 style theme
 
 add windows xp style theme

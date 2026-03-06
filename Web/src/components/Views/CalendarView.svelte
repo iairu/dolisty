@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
   import type { TodoItem } from '../../lib/types';
 
   const dispatch = createEventDispatcher();
@@ -7,8 +7,31 @@
   let { tasks = [] } = $props<{ tasks: TodoItem[] }>();
   
   let currentDate = $state(new Date());
+  let viewMode = $state<'month' | 'week'>('month');
+  let firstDayOfWeek = $state<'monday' | 'sunday'>('monday');
+  
+  onMount(() => {
+      // Load saved first day of week preference
+      const stored = localStorage.getItem('firstDayOfWeek');
+      if (stored === 'sunday' || stored === 'monday') {
+          firstDayOfWeek = stored;
+      }
+      
+      // Listen for setting changes (no refresh needed)
+      const handleSettingChanged = (e: any) => {
+          if (e.detail.key === 'firstDayOfWeek') {
+              firstDayOfWeek = e.detail.value;
+          }
+      };
+      
+      window.addEventListener('settingChanged', handleSettingChanged);
+      
+      return () => {
+          window.removeEventListener('settingChanged', handleSettingChanged);
+      };
+  });
 
-  // Derived: Calendar Grid
+  // Derived: Calendar Grid for Month View
   let calendarGrid = $derived.by(() => {
       const year = currentDate.getFullYear();
       const month = currentDate.getMonth();
@@ -16,23 +39,20 @@
       const firstDayOfMonth = new Date(year, month, 1);
       const lastDayOfMonth = new Date(year, month + 1, 0);
       
-      const startDay = firstDayOfMonth.getDay(); // 0=Sunday
+      let startDay = firstDayOfMonth.getDay(); // 0=Sunday
+      
+      // Adjust for first day of week preference
+      if (firstDayOfWeek === 'monday') {
+          // Monday start: Sunday(0) becomes 6, Monday(1) becomes 0, etc.
+          startDay = (startDay + 6) % 7;
+      }
+      
       const endDay = lastDayOfMonth.getDate();
       
       const days: { date: Date | null, tasks: TodoItem[], isToday: boolean }[] = [];
       
       // Padding for previous month
-      // Monday start? Let's assume Sunday start for simplicity or locale? 
-      // 2dolisty uses Monday usually. Let's stick to Sunday start (standard JS 0). 
-      // If Monday start (1), need offset adjustment.
-      // Let's do Monday start for "Productivity" feels.
-      // Sunday=0. Monday=1.
-      // Offset = (startDay + 6) % 7? 
-      // If start is Sun(0), we need 6 empty slots? NO.
-      // If start is Mon(1), 0 empty slots.
-      const mondayOffset = (startDay + 6) % 7;
-      
-      for (let i = 0; i < mondayOffset; i++) {
+      for (let i = 0; i < startDay; i++) {
           days.push({ date: null, tasks: [], isToday: false });
       }
       
@@ -47,34 +67,98 @@
           days.push({ date: d, tasks: dayTasks, isToday });
       }
       
-      // Padding end? Not strictly needed for grid flow but looks nicer.
       return days;
   });
   
-  function prevMonth() {
-      currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+  // Derived: Week View
+  let weekGrid = $derived.by(() => {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      const date = currentDate.getDate();
+      
+      // Get the start of the week (Sunday or Monday)
+      const currentDay = new Date(year, month, date);
+      let dayOfWeek = currentDay.getDay();
+      
+      if (firstDayOfWeek === 'monday') {
+          // Monday start: Sunday(0) becomes 6
+          dayOfWeek = (dayOfWeek + 6) % 7;
+      }
+      
+      const weekStart = new Date(currentDay);
+      weekStart.setDate(currentDay.getDate() - dayOfWeek);
+      
+      const days: { date: Date, tasks: TodoItem[], isToday: boolean }[] = [];
+      
+      for (let i = 0; i < 7; i++) {
+          const d = new Date(weekStart);
+          d.setDate(weekStart.getDate() + i);
+          
+          const dayTasks = tasks.filter(t => {
+              if (!t.dueDate) return false;
+              const td = new Date(t.dueDate);
+              return td.getDate() === d.getDate() && 
+                     td.getMonth() === d.getMonth() && 
+                     td.getFullYear() === d.getFullYear();
+          });
+          
+          const isToday = new Date().toDateString() === d.toDateString();
+          days.push({ date: d, tasks: dayTasks, isToday });
+      }
+      
+      return days;
+  });
+  
+  function prevPeriod() {
+      if (viewMode === 'week') {
+          currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() - 7);
+      } else {
+          currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+      }
   }
   
-  function nextMonth() {
-      currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+  function nextPeriod() {
+      if (viewMode === 'week') {
+          currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 7);
+      } else {
+          currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+      }
   }
   
   function goToday() {
       currentDate = new Date();
   }
   
+  function toggleView() {
+      viewMode = viewMode === 'month' ? 'week' : 'month';
+  }
+  
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  
+  let weekDays = $derived(firstDayOfWeek === 'monday' 
+      ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
 </script>
 
 <div class="calendar-view">
     <div class="cal-header">
         <div class="nav-group">
-            <button class="nav-btn" onclick={prevMonth}>&lt;</button>
-            <span class="month-label">{monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}</span>
-            <button class="nav-btn" onclick={nextMonth}>&gt;</button>
+            <button class="nav-btn" onclick={prevPeriod}>&lt;</button>
+            <span class="month-label">
+                {#if viewMode === 'month'}
+                    {monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}
+                {:else}
+                    Week of {weekGrid[0].date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                {/if}
+            </span>
+            <button class="nav-btn" onclick={nextPeriod}>&gt;</button>
         </div>
-        <button class="today-btn" onclick={goToday}>Today</button>
+        <div class="action-group">
+            <button class="view-toggle" onclick={toggleView}>
+                {viewMode === 'month' ? '📅 Week' : '📆 Month'}
+            </button>
+            <button class="today-btn" onclick={goToday}>Today</button>
+        </div>
     </div>
     
     <div class="cal-grid">
@@ -82,9 +166,9 @@
             <div class="day-header">{day}</div>
         {/each}
         
-        {#each calendarGrid as cell}
-            <div class="day-cell" class:today={cell.isToday} class:empty={!cell.date}>
-                {#if cell.date}
+        {#if viewMode === 'week'}
+            {#each weekGrid as cell}
+                <div class="day-cell" class:today={cell.isToday}>
                     <div class="day-number">{cell.date.getDate()}</div>
                     <div class="day-tasks">
                         {#each cell.tasks as task}
@@ -101,9 +185,32 @@
                             </div>
                         {/each}
                     </div>
-                {/if}
-            </div>
-        {/each}
+                </div>
+            {/each}
+        {:else}
+            {#each calendarGrid as cell}
+                <div class="day-cell" class:today={cell.isToday} class:empty={!cell.date}>
+                    {#if cell.date}
+                        <div class="day-number">{cell.date.getDate()}</div>
+                        <div class="day-tasks">
+                            {#each cell.tasks as task}
+                                <!-- svelte-ignore a11y_click_events_have_key_events -->
+                                <div 
+                                    class="cal-task priority-{task.priority}" 
+                                    role="button"
+                                    tabindex="0"
+                                    onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
+                                    oncontextmenu={(e) => { e.preventDefault(); e.stopPropagation(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
+                                    class:completed={task.isChecked}
+                                >
+                                    {task.title}
+                                </div>
+                            {/each}
+                        </div>
+                    {/if}
+                </div>
+            {/each}
+        {/if}
     </div>
 </div>
 
@@ -135,6 +242,28 @@
         font-size: 16px;
         min-width: 140px;
         text-align: center;
+    }
+    
+    .action-group {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+    
+    .view-toggle {
+        background: var(--button-bg);
+        border: var(--button-border);
+        border-radius: var(--button-radius);
+        padding: 4px 12px;
+        cursor: pointer;
+        color: var(--button-text);
+        transition: all 0.2s;
+        font-weight: 500;
+        font-size: var(--font-size-sm);
+    }
+    .view-toggle:hover {
+        opacity: 0.9;
+        background: var(--color-bg-hover);
     }
     
     .nav-btn, .today-btn {
