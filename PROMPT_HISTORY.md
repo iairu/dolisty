@@ -220,7 +220,11 @@ make sure all input fields have reasonable padding and background color, no text
 
 right click menu does not register left clicks properly within it (priority P1 P2 P3 no longer shows it actually being set for any task, clicking today, tomorrow, next week and any date in calendar does not do anything for right click context menu, same for clicking edit task and duplicate), but due date menu in modal works properly
 clicking save in modal does not close the modal anymore after saving
+
 completely remove header from karma page
+
+---
+
 add facebook 2012 style theme
 
 add windows xp style theme
@@ -234,11 +238,17 @@ for facebook and windows themes make sure to adjust all button shapes and border
 make sure that all buttons, button highlights, padding, margins, borders and gradients are correctly set for both windows themes and the facebook theme
 
 add a button to remove a section (move existing tasks to no section)
+
 make sure no project group is shown more times than once in the sidebar
 
+---
+
 quick task add (Q button) does not automatically focus input
+
 newly added project should be assigned to default group on addition
+
 subtasks are not shown as subtasks when grouped by project or section
+
 dragging tasks no longer works when grouped by project or section
 
 subtasks should move to the same section as parent task when it is moved, adjust kanban view so subtasks are shown as subtasks
@@ -246,3 +256,8 @@ subtasks should move to the same section as parent task when it is moved, adjust
 change keyboard shortcut for comment addition because it conflicts with save button
 
 adding comments in modal no longer works
+
+removing a project group no longer works due to confirmation dialog not showing in macos app specifically
+
+---
+

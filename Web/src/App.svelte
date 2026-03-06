@@ -29,6 +29,7 @@
   import CircularProgress from './components/UI/CircularProgress.svelte';
   import SkeletonLoader from './components/UI/SkeletonLoader.svelte';
   import KeyboardCheatsheet from './components/Modals/KeyboardCheatsheet.svelte';
+  import ConfirmationModal from './components/Modals/ConfirmationModal.svelte';
   import ShortcutHint from './components/UI/ShortcutHint.svelte';
   import { shortcutManager } from './lib/ShortcutManager';
 
@@ -54,6 +55,11 @@
   let showActivityLog = $state(false);
   let showLabelsFilters = $state(false);
   let showCompletedMap = $state<Record<string, boolean>>({});
+  let confirmData = $state<{ title: string, message: string, onConfirm: () => void, type?: 'danger' | 'info' } | null>(null);
+
+  function showConfirm(title: string, message: string, onConfirm: () => void, type: 'danger' | 'info' = 'danger') {
+      confirmData = { title, message, onConfirm, type };
+  }
 
   function setSpecialView(view: 'karma' | 'activity' | 'labels' | null) {
       showKarmaView = view === 'karma';
@@ -431,77 +437,95 @@
 
   async function handleDeleteProject(event: CustomEvent<{ id: string, name: string }>) {
       const { id, name } = event.detail;
-      if (!confirm(`Delete project "${name}" and all its tasks?`)) return;
-      // Delete all tasks belonging to this project
-      const toDelete = tasks.filter(t => t.projectId === id);
-      await Promise.all(toDelete.map(t => activeAdapter.deleteTask(t.id)));
-      tasks = tasks.filter(t => t.projectId !== id);
-      await activeAdapter.deleteProject(id);
-      projects = projects.filter(p => p.id !== id);
-      // Return to inbox if deleted the active project
-      if (activeProjectId === id) activeProjectId = 'inbox';
+      showConfirm(
+          'Delete Project',
+          `Delete project "${name}" and all its tasks?`,
+          async () => {
+              // Delete all tasks belonging to this project
+              const toDelete = tasks.filter(t => t.projectId === id);
+              await Promise.all(toDelete.map(t => activeAdapter.deleteTask(t.id)));
+              tasks = tasks.filter(t => t.projectId !== id);
+              await activeAdapter.deleteProject(id);
+              projects = projects.filter(p => p.id !== id);
+              // Return to inbox if deleted the active project
+              if (activeProjectId === id) activeProjectId = 'inbox';
+              confirmData = null;
+          }
+      );
   }
 
   async function handleDeleteProjectGroup(event: CustomEvent<{ id: string, name: string }>) {
       const { id, name } = event.detail;
       if (id === '__default__') return;
-      if (!confirm(`Delete group "${name}"? Its projects will be moved to the default group.`)) return;
-      // Find or create a default group to adopt orphaned projects
-      let defaultGroup = projectGroups.find(g => g.id !== id && g.name === 'Default');
-      if (!defaultGroup) {
-          // Use first remaining group, or create a new one
-          defaultGroup = projectGroups.find(g => g.id !== id);
-      }
-      if (!defaultGroup) {
-          // Create a Default group when deleting the last named group
-          defaultGroup = {
-              id: '__default__',
-              name: 'Default',
-              isCollapsed: false,
-              sortOrder: 0,
-              updatedAt: new Date(),
-              hlc_timestamp: HLC.getInstance().now()
-          };
-          projectGroups = [...projectGroups, defaultGroup];
-          await activeAdapter.saveProjectGroup(defaultGroup);
-      }
-      // Move all projects in the deleted group to the default group
-      const moved = projects
-          .filter(p => p.parentId === id)
-          .map(p => ({ ...p, parentId: defaultGroup!.id, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() }));
-      if (moved.length > 0) {
-          projects = projects.map(p => moved.find(m => m.id === p.id) ?? p);
-          await Promise.all(moved.map(p => activeAdapter.saveProject(p)));
-      }
-      // Delete the group
-      await activeAdapter.deleteProjectGroup(id);
-      projectGroups = projectGroups.filter(g => g.id !== id);
+      
+      showConfirm(
+          'Delete Group',
+          `Delete group "${name}"? Its projects will be moved to the default group.`,
+          async () => {
+              // Find or create a default group to adopt orphaned projects
+              let defaultGroup = projectGroups.find(g => g.id !== id && g.name === 'Default');
+              if (!defaultGroup) {
+                  // Use first remaining group, or create a new one
+                  defaultGroup = projectGroups.find(g => g.id !== id);
+              }
+              if (!defaultGroup) {
+                  // Create a Default group when deleting the last named group
+                  defaultGroup = {
+                      id: '__default__',
+                      name: 'Default',
+                      isCollapsed: false,
+                      sortOrder: 0,
+                      updatedAt: new Date(),
+                      hlc_timestamp: HLC.getInstance().now()
+                  };
+                  projectGroups = [...projectGroups, defaultGroup];
+                  await activeAdapter.saveProjectGroup(defaultGroup);
+              }
+              // Move all projects in the deleted group to the default group
+              const moved = projects
+                  .filter(p => p.parentId === id)
+                  .map(p => ({ ...p, parentId: defaultGroup!.id, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() }));
+              if (moved.length > 0) {
+                  projects = projects.map(p => moved.find(m => m.id === p.id) ?? p);
+                  await Promise.all(moved.map(p => activeAdapter.saveProject(p)));
+              }
+              // Delete the group
+              await activeAdapter.deleteProjectGroup(id);
+              projectGroups = projectGroups.filter(g => g.id !== id);
+              confirmData = null;
+          }
+      );
   }
 
 
   async function handleDeleteSection(event: CustomEvent<{ id: string }>) {
        const { id } = event.detail;
-       if (!confirm("Are you sure you want to remove this section? Tasks will be moved to 'No Section'.")) return;
+       showConfirm(
+           'Remove Section',
+           "Are you sure you want to remove this section? Tasks will be moved to 'No Section'.",
+           async () => {
+               // 1. Migrate tasks
+               const affectedTasks = tasks.filter(t => t.sectionId === id);
+               const updates = affectedTasks.map(t => ({
+                   ...t,
+                   sectionId: undefined,
+                   updatedAt: new Date(),
+                   hlc_timestamp: HLC.getInstance().now()
+               }));
 
-       // 1. Migrate tasks
-       const affectedTasks = tasks.filter(t => t.sectionId === id);
-       const updates = affectedTasks.map(t => ({
-           ...t,
-           sectionId: undefined,
-           updatedAt: new Date(),
-           hlc_timestamp: HLC.getInstance().now()
-       }));
+               tasks = tasks.map(t => {
+                   const up = updates.find(u => u.id === t.id);
+                   return up ? up : t;
+               });
 
-       tasks = tasks.map(t => {
-           const up = updates.find(u => u.id === t.id);
-           return up ? up : t;
-       });
-
-       await Promise.all(updates.map(u => activeAdapter.saveTask(u)));
-
-       // 2. Delete section
-       await activeAdapter.deleteSection(id);
-       sections = sections.filter(s => s.id !== id);
+               await Promise.all(updates.map(u => activeAdapter.saveTask(u)));
+               
+               // 2. Delete section
+               await activeAdapter.deleteSection(id);
+               sections = sections.filter(s => s.id !== id);
+               confirmData = null;
+           }
+       );
   }
 
   async function handleAddSection(event?: CustomEvent<{ name: string }>) {
@@ -828,13 +852,13 @@
                }
                break;
           case 'delete':
-               if (confirm(`Delete "${task.title}"?`)) {
+               showConfirm("Delete Task", `Delete "${task.title}"?`, async () => {
                    await activeAdapter.deleteTask(task.id);
                    tasks = tasks.filter(t => t.id !== task.id);
-                   contextMenuData = null;
-                   return;
-               }
-               break;
+                    confirmData = null;
+                });
+                contextMenuData = null;
+                return; 
       }
       if (changed) {
           await updateTask({ detail: updated } as CustomEvent);
@@ -1087,6 +1111,15 @@
   />
   {#if isCheatsheetOpen}
       <KeyboardCheatsheet onclose={() => isCheatsheetOpen = false} />
+  {/if}
+  {#if confirmData}
+      <ConfirmationModal 
+          title={confirmData.title}
+          message={confirmData.message}
+          type={confirmData.type}
+          onconfirm={confirmData.onConfirm}
+          oncancel={() => confirmData = null}
+      />
   {/if}
   <!-- Mobile FAB: only shown on narrow screens -->
   <!-- svelte-ignore a11y_consider_explicit_label -->
