@@ -396,6 +396,14 @@
 
     const startProject = (targetProjectId === 'inbox' || targetProjectId === null || targetProjectId === 'today' || targetProjectId === 'upcoming') ? undefined : targetProjectId;
 
+    // Auto-assign due date for Today/Upcoming views if not explicitly set
+    let dueDate = parsed.dueDate;
+    if (!dueDate && (activeProjectId === 'today' || activeProjectId === 'upcoming')) {
+        const today = new Date();
+        today.setHours(23, 59, 59, 999);
+        dueDate = today;
+    }
+
     const newTask: TodoItem = {
       id: crypto.randomUUID(),
       title: parsed.title,
@@ -403,7 +411,7 @@
       priority: parsed.priority ?? 4,
       isRecurring: !!parsed.recurrence,
       recurrenceRule: parsed.recurrence,
-      dueDate: parsed.dueDate,
+      dueDate,
       kanbanOrder: 0,
       createdDate: new Date(),
       projectId: startProject,
@@ -647,6 +655,14 @@
       const { sectionId, title } = event.detail;
       if (!title) return;
 
+      // Auto-assign due date for Today/Upcoming views
+      let dueDate: Date | undefined = undefined;
+      if (activeProjectId === 'today' || activeProjectId === 'upcoming') {
+          const today = new Date();
+          today.setHours(23, 59, 59, 999);
+          dueDate = today;
+      }
+
       const newTask: TodoItem = {
           id: crypto.randomUUID(),
           title,
@@ -657,6 +673,7 @@
           createdDate: new Date(),
           projectId: activeProjectId === 'inbox' || !activeProjectId ? undefined : activeProjectId,
           sectionId: sectionId === 'undefined' ? undefined : sectionId,
+          dueDate,
           attachments: [],
           updatedAt: new Date(),
           hlc_timestamp: HLC.getInstance().now()
