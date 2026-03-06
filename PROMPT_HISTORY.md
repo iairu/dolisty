@@ -295,6 +295,8 @@ make theme switch in top right corner automatically remember last dark and light
 the theme toggle does not properly remember dark theme, remove .hint from settings as elements no longer fit into a row, also 2012 theme should have blue checkmarks instead of white
 
 dark theme set in settings still gets reset when using the toggle, window refresh was neccessary for it to remember the last selected dark theme
+
+make font size customization work in settings currently it does nothing, add a unit test for font size customization
 add facebook 2012 style theme
 
 add windows xp style theme

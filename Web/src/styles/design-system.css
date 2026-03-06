@@ -343,6 +343,31 @@
   color: var(--icon-btn-active-shortcut-color, inherit);
 }
 
+/* ── Font Size Customization ───────────────────────────────────────────── */
+:root[data-font-size="small"] {
+  --font-size-base: 12px;
+  --font-size-sm: 10px;
+  --font-size-xs: 9px;
+  --font-size-lg: 14px;
+  --font-size-xl: 18px;
+}
+
+:root[data-font-size="medium"] {
+  --font-size-base: 14px;
+  --font-size-sm: 12px;
+  --font-size-xs: 11px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+}
+
+:root[data-font-size="large"] {
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-xs: 12px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+}
+
 .user-profile {
   display: none !important;
 }
