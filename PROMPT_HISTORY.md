@@ -322,6 +322,7 @@ the mon - sun change should not require window refresh
 
 adding a task within today view and upcoming view should assign it to the current day, add unit test
 
+section delete button does nothing, add unit test
 add facebook 2012 style theme
 
 add windows xp style theme

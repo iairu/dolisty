@@ -1096,15 +1096,16 @@
                   {:else if showLabelsFilters}
                        <LabelsFiltersView projects={projects} />
                   {:else if viewMode === 'board'}
-                      <KanbanView 
-                          tasks={sortedTasks} 
-                          sections={activeSections} 
-                          on:toggle={toggleTask} 
+                      <KanbanView
+                          tasks={sortedTasks}
+                          sections={activeSections}
+                          on:toggle={toggleTask}
                           on:update={updateTask}
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                           on:addTask={handleAddTaskFromKanban}
                           on:addSection={handleAddSection}
+                          on:deleteSection={handleDeleteSection}
                           on:moveTask={handleMoveTask}
                           on:reorderTask={handleReorderTask}
                           on:reorderTasksVector={handleReorderTasksVector}
