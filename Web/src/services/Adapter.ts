@@ -16,6 +16,7 @@ export interface DataAdapter {
 
     getSections(): Promise<Section[]>;
     saveSection(section: Section): Promise<void>;
+    deleteSection(id: string): Promise<void>;
 
     saveAttachment(file: File): Promise<string>; // Returns path/ID
     getAttachment(id: string): Promise<string | null>; // Returns Base64 or URL
@@ -153,6 +154,12 @@ class WebAdapter implements DataAdapter {
             sections.push(section);
         }
         localStorage.setItem(this.SECTIONS_KEY, JSON.stringify(sections));
+    }
+
+    async deleteSection(id: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const sections = await this.getSections();
+        localStorage.setItem(this.SECTIONS_KEY, JSON.stringify(sections.filter(s => s.id !== id)));
     }
 
     async saveAttachment(file: File): Promise<string> {
@@ -302,6 +309,10 @@ class NativeIOSAdapter implements DataAdapter {
         section.updatedAt = new Date();
         section.hlc_timestamp = HLC.getInstance().now();
         return this.postMessage('saveSection', section);
+    }
+
+    async deleteSection(id: string): Promise<void> {
+        return this.postMessage('deleteSection', { id });
     }
 
     async saveAttachment(file: File): Promise<string> {

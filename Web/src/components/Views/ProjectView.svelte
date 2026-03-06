@@ -121,15 +121,17 @@
                     <div class="section-header">
                         <h3 class="section-title">{group.name}</h3>
                         <span class="count">{group.tasks.length} {group.tasks.length === 1 ? 'task' : 'tasks'}</span>
-                        <div class="header-progress">
-                            <CircularProgress 
-                                progress={tasks.filter(t => t.sectionId === group.id).length > 0 
-                                    ? (tasks.filter(t => t.sectionId === group.id && t.isChecked).length / tasks.filter(t => t.sectionId === group.id).length) * 100 
-                                    : 0} 
-                                size={18} 
-                                strokeWidth={2}
                             />
                         </div>
+                        {#if group.id !== 'undefined'}
+                            <button 
+                                class="delete-section-btn" 
+                                onclick={() => dispatch('deleteSection', { id: group.id })}
+                                title="Remove Section"
+                            >
+                                🗑️
+                            </button>
+                        {/if}
                     </div>
 
                     <section 
@@ -286,6 +288,30 @@
         margin-left: auto;
         display: flex;
         align-items: center;
+    }
+
+    .delete-section-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.2s, transform 0.2s;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+    }
+
+    .section-group:hover .delete-section-btn {
+        opacity: 0.6;
+    }
+
+    .delete-section-btn:hover {
+        opacity: 1 !important;
+        background: var(--color-bg-hover);
+        transform: scale(1.1);
     }
 
     .section-tasks {

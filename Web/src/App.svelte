@@ -458,6 +458,31 @@
   }
 
 
+  async function handleDeleteSection(event: CustomEvent<{ id: string }>) {
+       const { id } = event.detail;
+       if (!confirm("Are you sure you want to remove this section? Tasks will be moved to 'No Section'.")) return;
+
+       // 1. Migrate tasks
+       const affectedTasks = tasks.filter(t => t.sectionId === id);
+       const updates = affectedTasks.map(t => ({
+           ...t,
+           sectionId: undefined,
+           updatedAt: new Date(),
+           hlc_timestamp: HLC.getInstance().now()
+       }));
+
+       tasks = tasks.map(t => {
+           const up = updates.find(u => u.id === t.id);
+           return up ? up : t;
+       });
+
+       await Promise.all(updates.map(u => activeAdapter.saveTask(u)));
+
+       // 2. Delete section
+       await activeAdapter.deleteSection(id);
+       sections = sections.filter(s => s.id !== id);
+  }
+
   async function handleAddSection(event?: CustomEvent<{ name: string }>) {
        if (!activeProjectId || ['today','upcoming', 'calendar'].includes(activeProjectId)) {
            alert("Cannot add sections to this view.");

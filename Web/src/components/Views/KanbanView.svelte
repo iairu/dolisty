@@ -105,8 +105,19 @@
                 ondrop={(e) => handleColumnDrop(e, col.id)}
             >
                 <div class="column-header">
-                    <span class="column-title">{col.title}</span>
-                    <span class="count">{col.tasks.length}</span>
+                    <div class="header-left">
+                        <span class="column-title">{col.title}</span>
+                        <span class="count">{col.tasks.length}</span>
+                    </div>
+                    {#if col.id !== 'undefined'}
+                        <button 
+                            class="delete-column-btn" 
+                            onclick={() => dispatch('deleteSection', { id: col.id })}
+                            title="Remove Section"
+                        >
+                            🗑️
+                        </button>
+                    {/if}
                 </div>
                 
                 <div class="column-content">
@@ -266,6 +277,36 @@
         justify-content: space-between;
         align-items: center;
         color: var(--color-text-primary);
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .delete-column-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.2s, transform 0.2s;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+    }
+
+    .column:hover .delete-column-btn {
+        opacity: 0.6;
+    }
+
+    .delete-column-btn:hover {
+        opacity: 1 !important;
+        background: var(--color-bg-hover);
+        transform: scale(1.1);
     }
 
     .column-title {
