@@ -3,6 +3,7 @@
   import type { Project, TodoItem, ProjectGroup } from '../../lib/types';
   import CircularProgress from '../UI/CircularProgress.svelte';
   import ShortcutHint from '../UI/ShortcutHint.svelte';
+  import SidebarContextMenu from './SidebarContextMenu.svelte';
   
   const dispatch = createEventDispatcher();
 
@@ -45,6 +46,11 @@
   // Resizable Sidebar Logic
   let sidebarWidth = $state(280);
   let isResizing = $state(false);
+
+  // Context Menu and Renaming State
+  let contextMenu = $state<{ x: number, y: number, type: 'project' | 'group', id: string, name: string } | null>(null);
+  let renamingId = $state<string | null>(null);
+  let renamingValue = $state('');
 
   /** The implicit default group — created on first load if none exists */
   const DEFAULT_GROUP_ID = '__default__';
@@ -153,6 +159,49 @@
       }
   }
 
+  function handleContextMenu(e: MouseEvent, type: 'project' | 'group', item: Project | ProjectGroup) {
+      e.preventDefault();
+      e.stopPropagation();
+      contextMenu = {
+          x: e.clientX,
+          y: e.clientY,
+          type,
+          id: item.id,
+          name: item.name
+      };
+  }
+
+  function handleContextAction(detail: { action: 'rename' | 'delete', type: 'project' | 'group', id: string, name: string }) {
+      if (detail.action === 'rename') {
+          renamingId = detail.id;
+          renamingValue = detail.name;
+          setTimeout(() => document.getElementById('rename-input')?.focus(), 0);
+      } else if (detail.action === 'delete') {
+          if (detail.type === 'project') {
+              dispatch('deleteProject', { id: detail.id, name: detail.name });
+          } else {
+              dispatch('deleteProjectGroup', { id: detail.id, name: detail.name });
+          }
+      }
+  }
+
+  function submitRename() {
+      if (!renamingId) return;
+      const newName = renamingValue.trim();
+      if (newName) {
+          const isGroup = projectGroups.some(g => g.id === renamingId);
+          const isProject = projects.some(p => p.id === renamingId);
+          
+          if (isGroup) {
+              dispatch('renameProjectGroup', { id: renamingId, name: newName });
+          } else if (isProject) {
+              dispatch('renameProject', { id: renamingId, name: newName });
+          }
+      }
+      renamingId = null;
+      renamingValue = '';
+  }
+
 </script>
 
 <aside class:open={isOpen} style="width: {sidebarWidth}px">
@@ -239,11 +288,26 @@
                 ondragover={(e) => handleProjectDragOver(e, group.id)}
                 ondragleave={() => dragOverGroupId = null}
                 ondrop={(e) => handleProjectDrop(e, group.id)}
+                oncontextmenu={(e) => handleContextMenu(e, 'group', group)}
                 role="group"
                 aria-label={group.name}
               >
                   <span class="group-drop-hint">↓</span>
-                  <span class="label" style="flex:1">{group.name}</span>
+                  {#if renamingId === group.id}
+                      <input 
+                          id="rename-input"
+                          type="text" 
+                          bind:value={renamingValue} 
+                          class="inline-input"
+                          onkeydown={(e) => {
+                              if (e.key === 'Enter') submitRename();
+                              else if (e.key === 'Escape') renamingId = null;
+                          }}
+                          onblur={submitRename}
+                      />
+                  {:else}
+                      <span class="label" style="flex:1">{group.name}</span>
+                  {/if}
                   <CircularProgress progress={groupProgress(group.id)} size={14} strokeWidth={2} />
                   {#if group.id !== '__default__'}
                       <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -265,10 +329,25 @@
                     ondrop={(e) => handleTaskDrop(e, project.id)}
                     draggable="true"
                     ondragstart={(e) => e.dataTransfer?.setData('text/project-id', project.id)}
+                    oncontextmenu={(e) => handleContextMenu(e, 'project', project)}
                     role="button" tabindex="0"
                   >
                       <span class="project-dot" style="background-color: {project.color}"></span>
-                      <span class="label" style="flex: 1">{project.name}</span>
+                      {#if renamingId === project.id}
+                          <input 
+                              id="rename-input"
+                              type="text" 
+                              bind:value={renamingValue} 
+                              class="inline-input"
+                              onkeydown={(e) => {
+                                  if (e.key === 'Enter') submitRename();
+                                  else if (e.key === 'Escape') renamingId = null;
+                              }}
+                              onblur={submitRename}
+                          />
+                      {:else}
+                          <span class="label" style="flex: 1">{project.name}</span>
+                      {/if}
                       <CircularProgress progress={projectProgress(project.id)} size={14} strokeWidth={2} />
                       {#if project.id !== 'inbox'}
                           <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -351,6 +430,18 @@
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div class="resizer" onmousedown={startResize} role="separator" aria-orientation="vertical"></div>
 </aside>
+
+{#if contextMenu}
+    <SidebarContextMenu 
+        x={contextMenu.x} 
+        y={contextMenu.y} 
+        type={contextMenu.type}
+        id={contextMenu.id}
+        name={contextMenu.name}
+        onaction={(e) => handleContextAction(e)}
+        onclose={() => contextMenu = null}
+    />
+{/if}
 
 <style>
   aside {

@@ -250,6 +250,8 @@ make sure every sidebar element has at least a transparent border so that the ho
 
 ---
 
+have the ability to rename a group and project group (add context menu for both)
+
 add facebook 2012 style theme
 
 add windows xp style theme
