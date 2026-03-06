@@ -187,6 +187,7 @@
   .checkbox.checked {
       background-color: var(--priority-color);
       border-color: var(--priority-color);
+      animation: checkboxCheck 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 
   .check-icon {
@@ -205,6 +206,7 @@
       opacity: 1;
       color: white;
       transform: scale(1);
+      animation: checkmarkPop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.1s both;
   }
   
   /* Classic 2012 theme - blue checkmarks to match Facebook 2012 style */
@@ -305,5 +307,65 @@
   }
   .project-tag:hover {
       background: var(--color-border);
+  }
+  
+  /* ── Animations ─────────────────────────────────────────────────────────── */
+  @keyframes checkboxCheck {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes checkmarkPop {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes taskComplete {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  
+  .task-item.completed {
+    animation: taskComplete 0.3s ease-out;
+  }
+  
+  @keyframes priorityPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(209, 69, 59, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(209, 69, 59, 0);
+    }
+  }
+  
+  :root:not([data-no-animations="true"]) .checkbox.checked {
+    animation: checkboxCheck 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  :root:not([data-no-animations="true"]) .checkbox.checked .check-icon {
+    animation: checkmarkPop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.1s both;
   }
 </style>

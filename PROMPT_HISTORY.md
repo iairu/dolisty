@@ -297,6 +297,10 @@ the theme toggle does not properly remember dark theme, remove .hint from settin
 dark theme set in settings still gets reset when using the toggle, window refresh was neccessary for it to remember the last selected dark theme
 
 make font size customization work in settings currently it does nothing, add a unit test for font size customization
+
+make animations work in settings currently it does nothing, add a unit test for animations
+
+add more animations to the app
 add facebook 2012 style theme
 
 add windows xp style theme

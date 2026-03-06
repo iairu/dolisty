@@ -368,6 +368,18 @@
   --font-size-xl: 22px;
 }
 
+/* ── Animations Toggle ───────────────────────────────────────────────────── */
+:root[data-no-animations="true"] * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+:root[data-no-animations="true"] .skeleton-row .skeleton-pulse {
+  animation: none !important;
+}
+
 .user-profile {
   display: none !important;
 }
@@ -501,4 +513,148 @@ select {
   border: 1px solid #718cc1;
   border-radius: 4px;
   box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+/* ── Global Animations ───────────────────────────────────────────────────── */
+:root:not([data-no-animations="true"]) {
+  /* Button hover lift effect */
+  --button-lift: translateY(-2px);
+  
+  /* Badge pulse for notifications */
+  --badge-pulse: 0 0 0 0 rgba(219, 76, 63, 0.4);
+}
+
+/* Button press animation */
+:root:not([data-no-animations="true"]) button:active {
+  transform: scale(0.97);
+}
+
+:root[data-theme="retro98"]:not([data-no-animations="true"]) button:active {
+  transform: none;
+}
+
+/* Badge/notification count pulse */
+:root:not([data-no-animations="true"]) .count:not(:empty) {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Sidebar item slide in */
+:root:not([data-no-animations="true"]) aside nav li {
+  animation: slideInLeft 0.3s ease-out both;
+}
+
+:root:not([data-no-animations="true"]) aside nav li:nth-child(1) { animation-delay: 0.05s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(2) { animation-delay: 0.1s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(3) { animation-delay: 0.15s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(4) { animation-delay: 0.2s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(5) { animation-delay: 0.25s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(6) { animation-delay: 0.3s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(7) { animation-delay: 0.35s; }
+:root:not([data-no-animations="true"]) aside nav li:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Progress bar fill animation */
+:root:not([data-no-animations="true"]) .goal-bar-fill,
+:root:not([data-no-animations="true"]) .progress-fill {
+  animation: progressFill 0.5s ease-out;
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Icon rotate on hover for refresh/settings */
+:root:not([data-no-animations="true"]) .icon-btn:hover .icon {
+  animation: iconWiggle 0.5s ease-in-out;
+}
+
+@keyframes iconWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+/* Task item fade in */
+:root:not([data-no-animations="true"]) .task-item {
+  animation: fadeInUp 0.3s ease-out both;
+}
+
+:root:not([data-no-animations="true"]) .task-item:nth-child(1) { animation-delay: 0.02s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(2) { animation-delay: 0.04s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(3) { animation-delay: 0.06s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(4) { animation-delay: 0.08s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(5) { animation-delay: 0.1s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(6) { animation-delay: 0.12s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(7) { animation-delay: 0.14s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(8) { animation-delay: 0.16s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(9) { animation-delay: 0.18s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(10) { animation-delay: 0.2s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal backdrop fade */
+:root:not([data-no-animations="true"]) .modal-backdrop {
+  animation: backdropFade 0.2s ease-out;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Settings toggle switch animation */
+:root:not([data-no-animations="true"]) .toggle-btn {
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Search input focus glow */
+:root:not([data-no-animations="true"]) .search-box input:focus {
+  animation: searchGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes searchGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(219, 76, 63, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(219, 76, 63, 0.1);
+  }
 }
