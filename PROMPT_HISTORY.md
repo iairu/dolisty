@@ -240,4 +240,9 @@ quick task add (Q button) does not automatically focus input
 newly added project should be assigned to default group on addition
 subtasks are not shown as subtasks when grouped by project or section
 dragging tasks no longer works when grouped by project or section
+
+subtasks should move to the same section as parent task when it is moved, adjust kanban view so subtasks are shown as subtasks
+
+change keyboard shortcut for comment addition because it conflicts with save button
+
 adding comments in modal no longer works
