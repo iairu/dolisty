@@ -226,6 +226,7 @@ clicking save in modal does not close the modal anymore after saving
 
 completely remove header from karma page
 
+data persistence still does not work for macos and ios app specifically, make sure localstorage is always saved (cloned into icloud) and repopulated when app is opened (read from icloud)
 ---
 
 add facebook 2012 style theme

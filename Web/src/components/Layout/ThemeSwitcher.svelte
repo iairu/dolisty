@@ -1,12 +1,13 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { CloudStorage } from '../../services/CloudStorage';
 
     let theme: 'system' | 'light' | 'dark' = 'system';
 
     onMount(() => {
-        const stored = localStorage.getItem('theme');
+        const stored = CloudStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') {
-            theme = stored;
+            theme = (stored as 'light' | 'dark');
         }
         applyTheme(theme);
     });
@@ -16,7 +17,7 @@
         else if (theme === 'light') theme = 'dark';
         else theme = 'system';
         
-        localStorage.setItem('theme', theme);
+        CloudStorage.setItem('theme', theme);
         applyTheme(theme);
     }
 

@@ -55,11 +55,23 @@ class JSBridge: ObservableObject {
                         try deleteProjectGroup(id)
                     }
                     response = ["success": true]
-                case "getActionLogs":
-                    response = try fetchActionLogs()
                 case "logAction":
                     try saveActionLog(payload)
                     response = ["success": true]
+                case "getCloudValue":
+                    if let key = payload["key"] as? String {
+                        response = ["value": NSUbiquitousKeyValueStore.default.string(forKey: key) ?? ""]
+                    } else {
+                        response = ["error": "Missing key"]
+                    }
+                case "setCloudValue":
+                    if let key = payload["key"] as? String, let value = payload["value"] as? String {
+                        NSUbiquitousKeyValueStore.default.set(value, forKey: key)
+                        NSUbiquitousKeyValueStore.default.synchronize()
+                        response = ["success": true]
+                    } else {
+                        response = ["error": "Missing key or value"]
+                    }
                 default:
                     response = ["error": "Unknown method: \(name)"]
                 }
@@ -238,7 +250,7 @@ class JSBridge: ObservableObject {
     }
     
     private func fetchProjectGroups() throws -> [[String: Any]] {
-        if let data = UserDefaults.standard.data(forKey: "project_groups"),
+        if let data = NSUbiquitousKeyValueStore.default.data(forKey: "project_groups") ?? UserDefaults.standard.data(forKey: "project_groups"),
            let groups = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
             return groups
         }
@@ -260,6 +272,8 @@ class JSBridge: ObservableObject {
         }
         
         if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
+            NSUbiquitousKeyValueStore.default.set(encoded, forKey: "project_groups")
+            NSUbiquitousKeyValueStore.default.synchronize()
             UserDefaults.standard.set(encoded, forKey: "project_groups")
         }
     }
@@ -268,6 +282,8 @@ class JSBridge: ObservableObject {
         var groups = try fetchProjectGroups()
         groups.removeAll { $0["id"] as? String == id }
         if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
+            NSUbiquitousKeyValueStore.default.set(encoded, forKey: "project_groups")
+            NSUbiquitousKeyValueStore.default.synchronize()
             UserDefaults.standard.set(encoded, forKey: "project_groups")
         }
     }
@@ -332,7 +348,7 @@ class JSBridge: ObservableObject {
     }
     
     private func fetchActionLogs() throws -> [[String: Any]] {
-        if let data = UserDefaults.standard.data(forKey: "action_logs"),
+        if let data = NSUbiquitousKeyValueStore.default.data(forKey: "action_logs") ?? UserDefaults.standard.data(forKey: "action_logs"),
            let logs = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
             return logs
         }
@@ -360,6 +376,8 @@ class JSBridge: ObservableObject {
         }
         
         if let encoded = try? JSONSerialization.data(withJSONObject: logs) {
+            NSUbiquitousKeyValueStore.default.set(encoded, forKey: "action_logs")
+            NSUbiquitousKeyValueStore.default.synchronize()
             UserDefaults.standard.set(encoded, forKey: "action_logs")
         }
     }
