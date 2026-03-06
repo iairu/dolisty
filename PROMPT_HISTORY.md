@@ -279,6 +279,9 @@ the problem is still happening, make sure to also add and run a unit test for:
 
 6. make the checkbox color also a background color of the checkbox itself in lighter color
 
+---
+
+add a unit test for complex task and subtask addition into custom projects, inbox, with custom dates and descriptions for each task and subtask, then check if they're properly displayed and ordered in both list view and kanban view by different group by and sort by combinations even if some parent tasks are checked off, then run the test
 add facebook 2012 style theme
 
 add windows xp style theme
