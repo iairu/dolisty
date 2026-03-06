@@ -55,6 +55,11 @@ class JSBridge: ObservableObject {
                         try deleteProjectGroup(id)
                     }
                     response = ["success": true]
+                case "getActionLogs":
+                    response = try fetchActionLogs()
+                case "logAction":
+                    try saveActionLog(payload)
+                    response = ["success": true]
                 default:
                     response = ["error": "Unknown method: \(name)"]
                 }
@@ -324,6 +329,39 @@ class JSBridge: ObservableObject {
         }
         
         saveContext()
+    }
+    
+    private func fetchActionLogs() throws -> [[String: Any]] {
+        if let data = UserDefaults.standard.data(forKey: "action_logs"),
+           let logs = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
+            return logs
+        }
+        return []
+    }
+    
+    private func saveActionLog(_ data: [String: Any]) throws {
+        var logs = try fetchActionLogs()
+        var entry = data
+        
+        // Ensure ID and Timestamp exist if not provided by JS
+        if entry["id"] == nil {
+            entry["id"] = UUID().uuidString
+        }
+        if entry["timestamp"] == nil {
+            let formatter = ISO8601DateFormatter()
+            entry["timestamp"] = formatter.string(from: Date())
+        }
+        
+        logs.append(entry)
+        
+        // Keep last 500 entries to match WebAdapter and avoid bloat
+        if logs.count > 500 {
+            logs = Array(logs.suffix(500))
+        }
+        
+        if let encoded = try? JSONSerialization.data(withJSONObject: logs) {
+            UserDefaults.standard.set(encoded, forKey: "action_logs")
+        }
     }
     
     private func saveContext() {
