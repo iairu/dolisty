@@ -299,6 +299,20 @@
       if (storedCompleted) {
         showCompletedMap = DataService.safeParseJSON<Record<string, boolean>>(storedCompleted, {});
       }
+
+      // Ensure a default group exists if none are found after load
+      if (projectGroups.length === 0) {
+          const defaultGroup: ProjectGroup = {
+              id: '__default__',
+              name: 'Default',
+              isCollapsed: false,
+              sortOrder: 0,
+              updatedAt: new Date(),
+              hlc_timestamp: HLC.getInstance().now()
+          };
+          projectGroups = [defaultGroup];
+          await activeAdapter.saveProjectGroup(defaultGroup);
+      }
     } catch (e) {
       console.error("Failed to load data", e);
     } finally {
@@ -393,11 +407,18 @@
       await activeAdapter.saveProject(newProject);
   }
 
-  async function handleCreateProjectGroup(event: CustomEvent<{ name: string }>) {
-      const { name } = event.detail;
+  async function handleCreateProjectGroup(event: CustomEvent<{ name: string, id?: string }>) {
+      const { name, id } = event.detail;
       if (!name) return;
+      
+      // Prevent duplicates by name or ID
+      if (projectGroups.some(g => g.name === name || (id && g.id === id))) {
+          console.warn(`Project group with name "${name}" or ID "${id}" already exists.`);
+          return;
+      }
+
       const newGroup: ProjectGroup = {
-          id: crypto.randomUUID(),
+          id: id || crypto.randomUUID(),
           name,
           isCollapsed: false,
           sortOrder: projectGroups.length,

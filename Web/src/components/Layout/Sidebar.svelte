@@ -55,11 +55,6 @@
           sidebarWidth = parseInt(storedWidth, 10);
       }
 
-      // Ensure a default group exists
-      if (projectGroups && projectGroups.length === 0) {
-          dispatch('createProjectGroup', { name: 'Default', id: DEFAULT_GROUP_ID });
-      }
-
       const handleAddProject = () => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); };
       const handleAddGroup = () => { isAddingGroup = true; setTimeout(() => document.getElementById('new-group-input')?.focus(), 0); };
       
@@ -100,7 +95,15 @@
   // Derived groups
   let groups = $derived.by(() => {
       const gList = projectGroups ? [...projectGroups] : [];
-      return gList.sort((a,b) => a.sortOrder - b.sortOrder);
+      
+      // Deduplicate by ID and Name as a safeguard
+      const unique = gList.reduce((acc, current) => {
+          const isDuplicate = acc.find(g => g.id === current.id || g.name === current.name);
+          if (!isDuplicate) acc.push(current);
+          return acc;
+      }, [] as ProjectGroup[]);
+
+      return unique.sort((a,b) => a.sortOrder - b.sortOrder);
   });
 
   // Projects in a specific group — ungrouped projects show under the first/default group

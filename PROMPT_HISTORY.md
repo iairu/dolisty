@@ -234,6 +234,8 @@ for facebook and windows themes make sure to adjust all button shapes and border
 make sure that all buttons, button highlights, padding, margins, borders and gradients are correctly set for both windows themes and the facebook theme
 
 add a button to remove a section (move existing tasks to no section)
+make sure no project group is shown more times than once in the sidebar
+
 quick task add (Q button) does not automatically focus input
 newly added project should be assigned to default group on addition
 subtasks are not shown as subtasks when grouped by project or section
