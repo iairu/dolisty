@@ -309,6 +309,9 @@ make .title-row and .meta-row in the same row during compact mode
 add toggle to settings to enable/disable keyboard hints
 
 ---
+
+default view and default sort in settings are not respected and default group by is missing
+
 add facebook 2012 style theme
 
 add windows xp style theme

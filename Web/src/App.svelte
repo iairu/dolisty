@@ -238,9 +238,19 @@
         document.documentElement.setAttribute('data-theme', storedTheme);
     }
 
+    // Load default view, sort, and group settings
+    const storedView = localStorage.getItem('defaultView');
+    const storedSort = localStorage.getItem('defaultSort');
+    const storedGroup = localStorage.getItem('defaultGroupBy');
+    
+    if (storedView) viewMode = storedView as 'list' | 'board' | 'calendar';
+    if (storedSort) sortBy = storedSort as 'kanban' | 'date' | 'priority' | 'name';
+    if (storedGroup) groupBy = storedGroup as 'none' | 'date' | 'priority' | 'project' | 'section';
+
     await loadData();
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleGlobalKeydown);
+    window.addEventListener('settingChanged', handleSettingChanged);
 
     // Attach ShortcutManager (lazy, safe for JSDOM)
     shortcutManager.init();
@@ -270,9 +280,21 @@
         window.removeEventListener('resize', handleResize);
         window.removeEventListener('keydown', handleGlobalKeydown);
         window.removeEventListener('navigateProject', handleNavigateProject);
+        window.removeEventListener('settingChanged', handleSettingChanged);
         shortcutManager.destroy();
     };
   });
+  
+  function handleSettingChanged(e: any) {
+      const { key, value } = e.detail;
+      if (key === 'defaultView') {
+          viewMode = value;
+      } else if (key === 'defaultSort') {
+          sortBy = value;
+      } else if (key === 'defaultGroupBy') {
+          groupBy = value;
+      }
+  }
   
   function handleResize() {
       if (window.innerWidth > 768) isSidebarOpen = true;

@@ -15,6 +15,7 @@
     let lastDarkTheme  = $state<string>('dark');
     let defaultView    = $state<'list' | 'board' | 'calendar'>('list');
     let defaultSort    = $state<'kanban' | 'date' | 'priority' | 'name'>('kanban');
+    let defaultGroupBy = $state<'none' | 'date' | 'priority' | 'project' | 'section'>('date');
     let firstDayOfWeek = $state<'sunday' | 'monday'>('monday');
     let sidebarAutoCollapse = $state(true);
     let animationsEnabled   = $state(true);
@@ -35,6 +36,7 @@
         lastDarkTheme       = CloudStorage.getItem('lastDarkTheme') || 'dark';
         defaultView         = (localStorage.getItem('defaultView') as any) || 'list';
         defaultSort         = (localStorage.getItem('defaultSort') as any) || 'kanban';
+        defaultGroupBy      = (localStorage.getItem('defaultGroupBy') as any) || 'date';
         firstDayOfWeek      = (localStorage.getItem('firstDayOfWeek') as any) || 'monday';
         sidebarAutoCollapse = localStorage.getItem('sidebarAutoCollapse') !== 'false';
         animationsEnabled   = localStorage.getItem('animationsEnabled') !== 'false';
@@ -126,6 +128,12 @@
         defaultSort = (e.target as HTMLSelectElement).value as any;
         localStorage.setItem('defaultSort', defaultSort);
         window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'defaultSort', value: defaultSort } }));
+    }
+
+    function handleDefaultGroupByChange(e: Event) {
+        defaultGroupBy = (e.target as HTMLSelectElement).value as any;
+        localStorage.setItem('defaultGroupBy', defaultGroupBy);
+        window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'defaultGroupBy', value: defaultGroupBy } }));
     }
 
     function handleFirstDayChange(e: Event) {
@@ -327,6 +335,17 @@
                         <option value="date">By Date</option>
                         <option value="priority">By Priority</option>
                         <option value="name">By Name</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <label for="default-group-select">Default Group By</label>
+                    <select id="default-group-select" class="select" value={defaultGroupBy} onchange={handleDefaultGroupByChange}>
+                        <option value="none">None</option>
+                        <option value="date">By Date</option>
+                        <option value="priority">By Priority</option>
+                        <option value="project">By Project</option>
+                        <option value="section">By Section</option>
                     </select>
                 </div>
 
