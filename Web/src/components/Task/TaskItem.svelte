@@ -23,6 +23,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <div 
     class="task-item" 
+    class:completed={task.isChecked}
     role="button"
     tabindex="0"
     onclick={() => dispatch('edit', task)}
@@ -425,6 +426,22 @@
     50% {
       box-shadow: 0 0 0 4px rgba(209, 69, 59, 0);
     }
+  }
+  
+  @keyframes taskComplete {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  
+  :root:not([data-no-animations="true"]) .task-item.completed {
+    animation: taskComplete 0.3s ease-out;
   }
   
   :root:not([data-no-animations="true"]) .checkbox.checked {
