@@ -37,7 +37,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <div class="modal-backdrop" role="button" tabindex="0" onclick={oncancel}>
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div class="modal-container" role="dialog" aria-modal="true" onclick={(e) => e.stopPropagation()}>
+    <div class="modal-container" role="dialog" aria-modal="true" tabindex="-1" onclick={(e) => e.stopPropagation()}>
         <div class="modal-header">
             <span class="title">{title}</span>
             <button class="close-btn" onclick={oncancel}>&times;</button>

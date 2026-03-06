@@ -464,7 +464,12 @@
       gap: 10px;
       font-size: var(--font-size-base);
       margin-bottom: 2px;
-      transition: background-color 0.15s, box-shadow 0.15s;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, box-shadow 0.15s, border-color 0.15s, border-width 0.15s;
+  }
+
+  :root[data-theme="win98"] li {
+      border-width: 2px;
   }
 
   li:hover {
@@ -472,8 +477,19 @@
   }
 
   :root[data-theme="win98"] li:hover {
-      border: 1px dotted #808080;
+      border-style: dotted;
+      border-color: #808080;
       background-color: transparent;
+  }
+
+  :root[data-theme="win98"] li.active {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      border: 2px outset #ffffff;
+  }
+
+  :root[data-theme="win98"] li.active .shortcut-hint,
+  :root[data-theme="win98"] li.active .count {
+      color: white !important;
   }
 
   .shortcut-hint {
@@ -498,6 +514,7 @@
       background-color: var(--color-bg-active);
       color: var(--color-text-active);
       font-weight: 500;
+      border-color: transparent;
   }
 
   li.group-header {
@@ -639,7 +656,7 @@
   .settings-btn {
        width: 100%;
        background: none;
-       border: none;
+       border: 1px solid transparent;
        text-align: left;
        padding: 8px;
        cursor: pointer;
@@ -649,6 +666,11 @@
        gap: 8px;
        border-radius: var(--button-radius);
        font-size: var(--font-size-base);
+       transition: background-color 0.15s, color 0.15s, border-color 0.15s, border-width 0.15s;
+   }
+
+   :root[data-theme="win98"] .settings-btn {
+       border-width: 2px;
    }
    
    .settings-btn:hover {

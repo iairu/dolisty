@@ -121,8 +121,7 @@
                     <div class="section-header">
                         <h3 class="section-title">{group.name}</h3>
                         <span class="count">{group.tasks.length} {group.tasks.length === 1 ? 'task' : 'tasks'}</span>
-                            />
-                        </div>
+                        
                         {#if group.id !== 'undefined'}
                             <button 
                                 class="delete-section-btn" 

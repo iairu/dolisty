@@ -227,6 +227,27 @@ clicking save in modal does not close the modal anymore after saving
 completely remove header from karma page
 
 data persistence still does not work for macos and ios app specifically, make sure localstorage is always saved (cloned into icloud) and repopulated when app is opened (read from icloud)
+
+---
+
+update the app with the following css adjustments:
+
+set .user-profile to have display: none in all themes
+
+li.active.s-XLdS5vaubRah (active sidebar item in windows 98 theme) should be:
+  background: linear-gradient(90deg, #000080, #1084d0); with white color .shortcut-hint and .count and a windows 98 button style border
+all windows 98 theme elements should have border-radius set to 0
+all windows 98 modal input and textarea elements should have inset border
+all windows 98 buttons and anchors in .view-actions that are not active should have windows 98 button styling
+in windows 98 theme .search-box>input should have inset border
+
+in facebook theme .group-select should have transparent bg
+in facebook theme .icon-btn>.shortcut-hint should have white colors, same for windows xp theme
+
+in default light theme .icon-btn.active should have white colors for .shortcut-hint
+
+make sure every sidebar element has at least a transparent border so that the hover border does not have to force rescaling
+
 ---
 
 add facebook 2012 style theme

@@ -231,10 +231,34 @@
   --button-bg: #c0c0c0;
   --button-text: black;
   --card-shadow: none;
+  /* Windows 98 specific elements */
   --border-inset: 2px inset #ffffff;
   --border-outset: 2px outset #ffffff;
   --color-bg-active: #000080;
   --color-text-active: #ffffff;
+}
+
+:root[data-theme="win98"] * {
+  border-radius: 0 !important;
+}
+
+
+
+:root[data-theme="win98"] .modal-container input,
+:root[data-theme="win98"] .modal-container textarea {
+  border: var(--border-inset);
+}
+
+:root[data-theme="win98"] .view-actions button:not(.active),
+:root[data-theme="win98"] .view-actions a:not(.active) {
+  border: 2px outset #ffffff !important;
+  background: #c0c0c0 !important;
+  color: black !important;
+  border-radius: 0 !important;
+}
+
+:root[data-theme="win98"] .search-box>input {
+  border: var(--border-inset);
 }
 
 /* Facebook 2012 theme */
@@ -260,6 +284,28 @@
   --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.2);
   --color-bg-active: #dce3ee;
   --color-text-active: #3b5998;
+}
+
+:root[data-theme="fb2012"] .group-select {
+  background: transparent !important;
+}
+
+:root[data-theme="fb2012"] .icon-btn>.shortcut-hint,
+:root[data-theme="winxp"] .icon-btn>.shortcut-hint {
+  color: white !important;
+}
+
+:root:not([data-theme]),
+:root[data-theme="light"] {
+  --icon-btn-active-shortcut-color: white;
+}
+
+.icon-btn.active .shortcut-hint {
+  color: var(--icon-btn-active-shortcut-color, inherit);
+}
+
+.user-profile {
+  display: none !important;
 }
 
 body {
