@@ -312,6 +312,7 @@ add toggle to settings to enable/disable keyboard hints
 
 default view and default sort in settings are not respected and default group by is missing
 
+compact mode and keyboard hints are not respected on window refresh, only got restored after settings opened
 add facebook 2012 style theme
 
 add windows xp style theme

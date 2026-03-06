@@ -247,6 +247,21 @@
     if (storedSort) sortBy = storedSort as 'kanban' | 'date' | 'priority' | 'name';
     if (storedGroup) groupBy = storedGroup as 'none' | 'date' | 'priority' | 'project' | 'section';
 
+    // Load compact mode and keyboard hints settings
+    const storedCompact = localStorage.getItem('compactMode');
+    const storedHints = localStorage.getItem('keyboardHintsEnabled');
+    const storedAnimations = localStorage.getItem('animationsEnabled');
+    
+    if (storedCompact === 'true') {
+        document.documentElement.setAttribute('data-compact', 'true');
+    }
+    if (storedHints === 'false') {
+        document.documentElement.setAttribute('data-no-hints', 'true');
+    }
+    if (storedAnimations === 'false') {
+        document.documentElement.setAttribute('data-no-animations', 'true');
+    }
+
     await loadData();
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleGlobalKeydown);
@@ -293,6 +308,24 @@
           sortBy = value;
       } else if (key === 'defaultGroupBy') {
           groupBy = value;
+      } else if (key === 'compactMode') {
+          if (value === 'true') {
+              document.documentElement.setAttribute('data-compact', 'true');
+          } else {
+              document.documentElement.removeAttribute('data-compact');
+          }
+      } else if (key === 'keyboardHintsEnabled') {
+          if (value === 'false') {
+              document.documentElement.setAttribute('data-no-hints', 'true');
+          } else {
+              document.documentElement.removeAttribute('data-no-hints');
+          }
+      } else if (key === 'animationsEnabled') {
+          if (value === 'false') {
+              document.documentElement.setAttribute('data-no-animations', 'true');
+          } else {
+              document.documentElement.removeAttribute('data-no-animations');
+          }
       }
   }
   
