@@ -220,6 +220,7 @@ make sure all input fields have reasonable padding and background color, no text
 
 right click menu does not register left clicks properly within it (priority P1 P2 P3 no longer shows it actually being set for any task, clicking today, tomorrow, next week and any date in calendar does not do anything for right click context menu, same for clicking edit task and duplicate), but due date menu in modal works properly
 clicking save in modal does not close the modal anymore after saving
+completely remove header from karma page
 add facebook 2012 style theme
 
 add windows xp style theme

@@ -1,19 +1,22 @@
 <script lang="ts">
   export let title = "Inbox";
+  export let showHeader = true;
 </script>
 
 <main>
-  <header>
-      <div class="title-area">
-          <h1>{title}</h1>
-          <slot name="title-append"></slot>
-      </div>
-      <div class="actions">
-          <slot name="actions">
-              <button class="icon-btn">⚙️</button>
-          </slot>
-      </div>
-  </header>
+  {#if showHeader}
+    <header>
+        <div class="title-area">
+            <h1>{title}</h1>
+            <slot name="title-append"></slot>
+        </div>
+        <div class="actions">
+            <slot name="actions">
+                <button class="icon-btn">⚙️</button>
+            </slot>
+        </div>
+    </header>
+  {/if}
   
   <div class="content">
       <slot></slot>
