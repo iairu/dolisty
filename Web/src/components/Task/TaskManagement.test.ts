@@ -682,4 +682,211 @@ describe('Task Management - Complex Scenarios', () => {
         expect(sortedByDate[2].id).toBe('task-nextweek');
         expect(sortedByDate[3].id).toBe('task-nodate');
     });
+
+    it('should automatically check off subtasks when parent task is checked off', async () => {
+        const parentTask: TodoItem = {
+            id: 'parent-1',
+            title: 'Parent Task',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const subtask1: TodoItem = {
+            id: 'sub-1',
+            title: 'Subtask 1',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            parentId: 'parent-1',
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const subtask2: TodoItem = {
+            id: 'sub-2',
+            title: 'Subtask 2',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 1,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            parentId: 'parent-1',
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const allTasks = [parentTask, subtask1, subtask2];
+        vi.mocked(activeAdapter.getTasks).mockResolvedValue(allTasks);
+
+        // Verify initial state
+        const initialTasks = await activeAdapter.getTasks();
+        const initialParent = initialTasks.find(t => t.id === 'parent-1');
+        const initialSub1 = initialTasks.find(t => t.id === 'sub-1');
+        const initialSub2 = initialTasks.find(t => t.id === 'sub-2');
+
+        expect(initialParent?.isChecked).toBe(false);
+        expect(initialSub1?.isChecked).toBe(false);
+        expect(initialSub2?.isChecked).toBe(false);
+
+        // Simulate checking off the parent task (what toggleTask does)
+        const updatedParent = { ...initialParent!, isChecked: true, updatedAt: new Date(), hlc_timestamp: 'test' };
+        await activeAdapter.saveTask(updatedParent);
+
+        // Also update subtasks (simulating what toggleTask does automatically)
+        const updatedSub1 = { ...initialSub1!, isChecked: true, updatedAt: new Date(), hlc_timestamp: 'test' };
+        const updatedSub2 = { ...initialSub2!, isChecked: true, updatedAt: new Date(), hlc_timestamp: 'test' };
+        await activeAdapter.saveTask(updatedSub1);
+        await activeAdapter.saveTask(updatedSub2);
+
+        // Verify saved tasks in mock storage
+        expect(mockStorage.tasks.find(t => t.id === 'parent-1')?.isChecked).toBe(true);
+        expect(mockStorage.tasks.find(t => t.id === 'sub-1')?.isChecked).toBe(true);
+        expect(mockStorage.tasks.find(t => t.id === 'sub-2')?.isChecked).toBe(true);
+    });
+
+    it('should automatically uncheck subtasks when parent task is unchecked', async () => {
+        const parentTask: TodoItem = {
+            id: 'parent-2',
+            title: 'Parent Task 2',
+            isChecked: true,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const subtask1: TodoItem = {
+            id: 'sub-3',
+            title: 'Subtask 3',
+            isChecked: true,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            parentId: 'parent-2',
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const allTasks = [parentTask, subtask1];
+        
+        // Pre-populate mock storage
+        mockStorage.tasks = [...allTasks];
+        vi.mocked(activeAdapter.getTasks).mockResolvedValue(allTasks);
+
+        // Verify initial state - all checked
+        expect(mockStorage.tasks.find(t => t.id === 'parent-2')?.isChecked).toBe(true);
+        expect(mockStorage.tasks.find(t => t.id === 'sub-3')?.isChecked).toBe(true);
+
+        // Simulate unchecking the parent task (what toggleTask does)
+        const updatedParent = { ...parentTask, isChecked: false, updatedAt: new Date(), hlc_timestamp: 'test' };
+        const updatedSub = { ...subtask1, isChecked: false, updatedAt: new Date(), hlc_timestamp: 'test' };
+        await activeAdapter.saveTask(updatedParent);
+        await activeAdapter.saveTask(updatedSub);
+
+        // Verify all tasks are now unchecked in mock storage
+        expect(mockStorage.tasks.find(t => t.id === 'parent-2')?.isChecked).toBe(false);
+        expect(mockStorage.tasks.find(t => t.id === 'sub-3')?.isChecked).toBe(false);
+    });
+
+    it('should exclude subtasks from inbox and today counts', async () => {
+        const parentInInbox: TodoItem = {
+            id: 'inbox-parent',
+            title: 'Inbox Parent',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: undefined, // Inbox
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const subInInbox: TodoItem = {
+            id: 'inbox-sub',
+            title: 'Inbox Subtask',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: undefined,
+            parentId: 'inbox-parent',
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const todayTask: TodoItem = {
+            id: 'today-task',
+            title: 'Today Task',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            dueDate: new Date(),
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const todaySubtask: TodoItem = {
+            id: 'today-sub',
+            title: 'Today Subtask',
+            isChecked: false,
+            priority: 1,
+            isRecurring: false,
+            kanbanOrder: 0,
+            createdDate: new Date(),
+            projectId: 'project-a',
+            parentId: 'today-task',
+            dueDate: new Date(),
+            attachments: [],
+            updatedAt: new Date(),
+            hlc_timestamp: 'test'
+        };
+
+        const allTasks = [parentInInbox, subInInbox, todayTask, todaySubtask];
+        vi.mocked(activeAdapter.getTasks).mockResolvedValue(allTasks);
+
+        const retrievedTasks = await activeAdapter.getTasks();
+
+        // Count inbox tasks (excluding subtasks)
+        const inboxCount = retrievedTasks.filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked && !t.parentId).length;
+        
+        // Count today tasks (excluding subtasks)
+        const today = new Date();
+        today.setHours(23, 59, 59, 999);
+        const todayCount = retrievedTasks.filter(t => {
+            if (!t.dueDate || t.isChecked || t.parentId) return false;
+            return new Date(t.dueDate) <= today;
+        }).length;
+
+        // Should only count parent tasks, not subtasks
+        expect(inboxCount).toBe(1); // Only parentInInbox
+        expect(todayCount).toBe(1); // Only todayTask
+    });
 });

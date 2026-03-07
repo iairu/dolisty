@@ -81,7 +81,7 @@
     // 1. Search Query
     if (searchQuery.trim()) {
         const foundTasks = SearchIndex.getInstance().search(searchQuery);
-        return foundTasks.filter(t => isShowingCompleted || !t.isChecked);
+        return foundTasks.filter(t => (isShowingCompleted || !t.isChecked) && !t.parentId);
     }
 
     // 2. Project/View Filtering
@@ -91,6 +91,7 @@
         return tasks.filter(t => {
             if (!isShowingCompleted && t.isChecked) return false;
             if (!t.dueDate) return false;
+            if (t.parentId) return false; // Exclude subtasks
             return new Date(t.dueDate) <= today;
         });
     }
@@ -98,15 +99,15 @@
     if (activeProjectId === 'upcoming') {
         const today = new Date();
         today.setHours(0,0,0,0);
-        return tasks.filter(t => t.dueDate && new Date(t.dueDate) >= today && (isShowingCompleted || !t.isChecked));
+        return tasks.filter(t => t.dueDate && new Date(t.dueDate) >= today && (isShowingCompleted || !t.isChecked) && !t.parentId);
     }
 
     if (activeProjectId === 'inbox' || !activeProjectId) {
          // Inbox = No Project
-         return tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && (isShowingCompleted || !t.isChecked));
+         return tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && (isShowingCompleted || !t.isChecked) && !t.parentId);
     }
 
-    return tasks.filter(t => t.projectId === activeProjectId && (isShowingCompleted || !t.isChecked));
+    return tasks.filter(t => t.projectId === activeProjectId && (isShowingCompleted || !t.isChecked) && !t.parentId);
   });
 
   // Apply Sorting to filteredTasks
@@ -868,20 +869,44 @@
 
   async function toggleTask(event: CustomEvent<TodoItem>) {
       const task = event.detail;
-      const updated = { ...task, isChecked: !task.isChecked, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() };
+      const newCheckState = !task.isChecked;
+      const now = new Date();
       
+      // Update the parent task
+      const updated = { ...task, isChecked: newCheckState, updatedAt: now, hlc_timestamp: HLC.getInstance().now() };
+
       // Update local state first for immediate UI response
       const idx = tasks.findIndex(t => t.id === task.id);
       if (idx !== -1) tasks[idx] = updated;
 
       await activeAdapter.saveTask(updated);
-      
+
+      // If this is a parent task (has subtasks), automatically check/uncheck all subtasks
+      const subtasks = tasks.filter(t => t.parentId === task.id);
+      if (subtasks.length > 0) {
+          const updatedSubtasks = subtasks.map(sub => ({
+              ...sub,
+              isChecked: newCheckState,
+              updatedAt: now,
+              hlc_timestamp: HLC.getInstance().now()
+          }));
+          
+          // Update local state
+          updatedSubtasks.forEach(sub => {
+              const subIdx = tasks.findIndex(t => t.id === sub.id);
+              if (subIdx !== -1) tasks[subIdx] = sub;
+          });
+          
+          // Save all subtasks
+          await Promise.all(updatedSubtasks.map(sub => activeAdapter.saveTask(sub)));
+      }
+
       if (updated.isChecked) {
            SoundService.getInstance().playSound('complete');
            // Log for Karma / Activity tracking — only pass the fields the adapter expects
            try {
-               await activeAdapter.logAction({ 
-                   taskId: task.id, 
+               await activeAdapter.logAction({
+                   taskId: task.id,
                    actionType: 'completed',
                    projectId: task.projectId,
                });
@@ -889,8 +914,8 @@
            window.dispatchEvent(new Event('taskToggled'));
       } else {
            try {
-               await activeAdapter.logAction({ 
-                   taskId: task.id, 
+               await activeAdapter.logAction({
+                   taskId: task.id,
                    actionType: 'uncompleted',
                    projectId: task.projectId,
                });

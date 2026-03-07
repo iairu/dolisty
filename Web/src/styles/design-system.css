@@ -533,20 +533,6 @@ select {
   transform: none;
 }
 
-/* Badge/notification count pulse */
-:root:not([data-no-animations="true"]) .count:not(:empty) {
-  animation: badgePulse 2s ease-in-out infinite;
-}
-
-@keyframes badgePulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
 /* Sidebar item slide in */
 :root:not([data-no-animations="true"]) aside nav li {
   animation: slideInLeft 0.3s ease-out both;

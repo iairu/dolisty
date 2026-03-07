@@ -107,11 +107,11 @@
                 <div class="column-header">
                     <div class="header-left">
                         <span class="column-title">{col.title}</span>
-                        <span class="count">{col.tasks.length}</span>
+                        <span class="count">{col.tasks.filter(t => !t.parentId).length}</span>
                     </div>
                     {#if col.id !== 'undefined'}
-                        <button 
-                            class="delete-column-btn" 
+                        <button
+                            class="delete-column-btn"
                             onclick={() => dispatch('deleteSection', { id: col.id })}
                             title="Remove Section"
                         >

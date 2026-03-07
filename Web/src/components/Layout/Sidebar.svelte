@@ -25,10 +25,10 @@
       isOpen: boolean
   }>();
 
-  let inboxCount = $derived(tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked).length);
-  
+  let inboxCount = $derived(tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked && !t.parentId).length);
+
   let todayCount = $derived(tasks.filter(t => {
-      if (!t.dueDate || t.isChecked) return false;
+      if (!t.dueDate || t.isChecked || t.parentId) return false;
       const todayEnd = new Date();
       todayEnd.setHours(23, 59, 59, 999);
       return new Date(t.dueDate) <= todayEnd;

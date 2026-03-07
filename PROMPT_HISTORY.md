@@ -323,6 +323,10 @@ the mon - sun change should not require window refresh
 adding a task within today view and upcoming view should assign it to the current day, add unit test
 
 section delete button does nothing, add unit test
+
+inbox, today and section counters are wrong likely due to parent task being checked off but subtasks not, automatically check off subtasks if parent task is checked off
+
+remove animation from task counters
 add facebook 2012 style theme
 
 add windows xp style theme
