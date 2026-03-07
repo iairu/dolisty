@@ -286,6 +286,7 @@
         .on('?', () => { isCheatsheetOpen = true; })
         .on('m', () => { isSidebarOpen = !isSidebarOpen; })
         .on('/', (e) => { e.preventDefault(); document.querySelector<HTMLInputElement>('.search-input')?.focus(); })
+        .on('Tab', (e) => { handleTabFocus(); })
         .on(',', () => { isSettingsOpen = true; })
         .onModifier('z', () => { handleUndo(); })
         .onModifier('y', () => { handleRedo(); })
@@ -1049,6 +1050,54 @@
               showNotification('Redo: Task deleted', 'info');
           }
       }
+  }
+
+  /**
+   * Handle Tab key to focus task creation input
+   * Focuses the main input in list view, or first section input in board/project views
+   */
+  function handleTabFocus() {
+      // In board view or project view with sections, focus the first section's add task input
+      if (viewMode === 'board' || (activeProjectId && projects.find(p => p.id === activeProjectId))) {
+          // Try to focus the first "Add Task" button in sections
+          const addTaskButtons = document.querySelectorAll('.add-task-ghost');
+          if (addTaskButtons.length > 0) {
+              // Click the button to open the input
+              (addTaskButtons[0] as HTMLElement).click();
+              // Wait for the input to appear and focus it
+              setTimeout(() => {
+                  const input = document.querySelector('input.new-task-input') as HTMLInputElement;
+                  if (input) {
+                      input.focus();
+                  }
+              }, 50);
+              showNotification('Focus: First section task input', 'info');
+              return;
+          }
+      }
+      
+      // In list view or inbox, focus the main task input at bottom
+      const taskInputContainer = document.querySelector('.task-input-container');
+      if (taskInputContainer) {
+          const taskInput = taskInputContainer.querySelector('input') as HTMLInputElement;
+          if (taskInput) {
+              taskInput.focus();
+              showNotification('Focus: Task creation input', 'info');
+              return;
+          }
+      }
+      
+      // Fallback: try to find any task input in the DOM (for Kanban/Project views)
+      const anyTaskInput = document.querySelector('input.new-task-input') as HTMLInputElement;
+      if (anyTaskInput) {
+          anyTaskInput.focus();
+          showNotification('Focus: Task input', 'info');
+          return;
+      }
+      
+      // Last resort: open quick add
+      isQuickAddOpen = true;
+      showNotification('Focus: Quick Add', 'info');
   }
 
   function handleContextMenu(event: CustomEvent<{ task: TodoItem, x: number, y: number }>) {

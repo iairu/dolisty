@@ -336,6 +336,10 @@ show a small undo/redo notification banner overlay for a second when that action
 
 add "no task to delete" and "no task to restore" notifications as well
 
+make the tab keybind autofocus task creation input (or creation inputs per section if sections are visible)
+
+when in kanban view quick add gets improperly triggered on top of proper task creation focus within "no section" column
+
 add facebook 2012 style theme
 
 add windows xp style theme

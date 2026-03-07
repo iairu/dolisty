@@ -49,7 +49,7 @@ class ShortcutManager {
         // These work even in input fields for better UX
         if (e.metaKey || e.ctrlKey) {
             if (!e.altKey) { // Don't trigger if Alt is also pressed
-                const modifierHandler = this.modifierHandlers.find(h => 
+                const modifierHandler = this.modifierHandlers.find(h =>
                     h.key === key && h.requiresCmdOrCtrl
                 );
                 if (modifierHandler) {
@@ -61,7 +61,17 @@ class ShortcutManager {
             return; // Don't process other shortcuts with modifiers
         }
 
-        // Don't process single-key shortcuts while typing (but modifiers work)
+        // Tab key always works (for input focus navigation)
+        if (key === 'tab' && !e.shiftKey) {
+            const tabHandler = this.singleHandlers['tab'];
+            if (tabHandler) {
+                e.preventDefault();
+                tabHandler(e);
+                return;
+            }
+        }
+
+        // Don't process single-key shortcuts while typing (but modifiers and tab work)
         if (this.isTypingTarget(e)) return;
 
         if (this.pendingPrefix) {

@@ -7,6 +7,7 @@
             items: [
                 { key: '⌘/Ctrl+Z', description: 'Undo' },
                 { key: '⌘/Ctrl+Y', description: 'Redo' },
+                { key: 'Tab', description: 'Focus Task Input' },
                 { key: 'Q', description: 'Quick Add task' },
                 { key: 'M', description: 'Toggle Sidebar' },
                 { key: '/', description: 'Focus Search' },
