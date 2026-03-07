@@ -1,5 +1,6 @@
 /**
  * ShortcutManager — Composed keyboard shortcuts (e.g., g+i, v+l, c+p).
+ * Also handles Cmd/Ctrl+Z (undo) and Cmd/Ctrl+Y (redo).
  */
 
 type ShortcutHandler = (e: KeyboardEvent) => void;
@@ -8,9 +9,16 @@ interface ShortcutMap {
     [key: string]: ShortcutHandler;
 }
 
+interface ModifierShortcut {
+    key: string;
+    handler: ShortcutHandler;
+    requiresCmdOrCtrl: boolean;
+}
+
 class ShortcutManager {
     private singleHandlers: ShortcutMap = {};
     private sequenceHandlers: { [prefix: string]: ShortcutMap } = {};
+    private modifierHandlers: ModifierShortcut[] = [];
     private pendingPrefix: string | null = null;
     private sequenceTimeout: ReturnType<typeof setTimeout> | null = null;
     private enabled = true;
@@ -33,10 +41,28 @@ class ShortcutManager {
     }
 
     private handleKeyDown(e: KeyboardEvent) {
-        if (!this.enabled || this.isTypingTarget(e)) return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (!this.enabled) return;
 
         const key = e.key.toLowerCase();
+
+        // Check for Cmd/Ctrl+Z (undo) and Cmd/Ctrl+Y (redo)
+        // These work even in input fields for better UX
+        if (e.metaKey || e.ctrlKey) {
+            if (!e.altKey) { // Don't trigger if Alt is also pressed
+                const modifierHandler = this.modifierHandlers.find(h => 
+                    h.key === key && h.requiresCmdOrCtrl
+                );
+                if (modifierHandler) {
+                    e.preventDefault();
+                    modifierHandler.handler(e);
+                    return;
+                }
+            }
+            return; // Don't process other shortcuts with modifiers
+        }
+
+        // Don't process single-key shortcuts while typing (but modifiers work)
+        if (this.isTypingTarget(e)) return;
 
         if (this.pendingPrefix) {
             if (this.sequenceTimeout) clearTimeout(this.sequenceTimeout);
@@ -49,7 +75,7 @@ class ShortcutManager {
                 handler(e);
                 return;
             }
-            // If no sequence handler, fallback to checking if the prefix was a single handler? 
+            // If no sequence handler, fallback to checking if the prefix was a single handler?
             // Usually we want to treat the 2nd key as a new start if it's not a valid sequence.
         }
 
@@ -72,6 +98,18 @@ class ShortcutManager {
 
     on(key: string, handler: ShortcutHandler) {
         this.singleHandlers[key.toLowerCase()] = handler;
+        return this;
+    }
+
+    /**
+     * Register a shortcut that requires Cmd/Ctrl (e.g., Cmd+Z for undo)
+     */
+    onModifier(key: string, handler: ShortcutHandler) {
+        this.modifierHandlers.push({
+            key: key.toLowerCase(),
+            handler,
+            requiresCmdOrCtrl: true
+        });
         return this;
     }
 

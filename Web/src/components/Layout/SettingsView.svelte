@@ -440,6 +440,8 @@
             <section>
                 <h3>Keyboard Shortcuts</h3>
                 <div class="shortcuts-grid">
+                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Z</kbd><span>Undo</span></div>
+                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Y</kbd><span>Redo</span></div>
                     <div class="shortcut-item"><kbd>Q</kbd><span>Quick Add Task</span></div>
                     <div class="shortcut-item"><kbd>?</kbd><span>Show Shortcut Cheatsheet</span></div>
                     <div class="shortcut-item"><kbd>,</kbd><span>Open Settings</span></div>

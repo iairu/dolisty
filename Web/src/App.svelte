@@ -33,6 +33,7 @@
   import ConfirmationModal from './components/Modals/ConfirmationModal.svelte';
   import ShortcutHint from './components/UI/ShortcutHint.svelte';
   import { shortcutManager } from './lib/ShortcutManager';
+  import { historyManager } from './lib/HistoryManager';
 
   // Svelte 5 Runes State
   let tasks = $state<TodoItem[]>([]);
@@ -276,6 +277,8 @@
         .on('m', () => { isSidebarOpen = !isSidebarOpen; })
         .on('/', (e) => { e.preventDefault(); document.querySelector<HTMLInputElement>('.search-input')?.focus(); })
         .on(',', () => { isSettingsOpen = true; })
+        .onModifier('z', () => { handleUndo(); })
+        .onModifier('y', () => { handleRedo(); })
         .onGSequence('i', () => { activeProjectId = 'inbox'; setSpecialView(null); })
         .onGSequence('t', () => { activeProjectId = 'today'; setSpecialView(null); })
         .onGSequence('u', () => { activeProjectId = 'upcoming'; setSpecialView(null); })
@@ -389,7 +392,7 @@
   async function addTask(event: CustomEvent<ParsedInput>) {
     const parsed = event.detail;
     let targetProjectId = activeProjectId;
-    
+
     if (parsed.projectId) {
          const found = projects.find(p => p.name.toLowerCase() === parsed.projectId?.toLowerCase());
          if (found) targetProjectId = found.id;
@@ -421,7 +424,10 @@
       updatedAt: new Date(),
       hlc_timestamp: HLC.getInstance().now()
     };
-    
+
+    // Record history for undo
+    historyManager.record('create', newTask.id, null, { ...newTask });
+
     tasks = [...tasks, newTask];
     await activeAdapter.saveTask(newTask);
   }
@@ -871,7 +877,10 @@
       const task = event.detail;
       const newCheckState = !task.isChecked;
       const now = new Date();
-      
+
+      // Record history for undo
+      historyManager.record('toggle', task.id, { isChecked: task.isChecked }, { isChecked: newCheckState });
+
       // Update the parent task
       const updated = { ...task, isChecked: newCheckState, updatedAt: now, hlc_timestamp: HLC.getInstance().now() };
 
@@ -890,13 +899,13 @@
               updatedAt: now,
               hlc_timestamp: HLC.getInstance().now()
           }));
-          
+
           // Update local state
           updatedSubtasks.forEach(sub => {
               const subIdx = tasks.findIndex(t => t.id === sub.id);
               if (subIdx !== -1) tasks[subIdx] = sub;
           });
-          
+
           // Save all subtasks
           await Promise.all(updatedSubtasks.map(sub => activeAdapter.saveTask(sub)));
       }
@@ -921,6 +930,102 @@
                });
            } catch(e) { console.warn('logAction failed', e); }
            window.dispatchEvent(new Event('taskToggled'));
+      }
+  }
+
+  /**
+   * Undo the last action
+   */
+  async function handleUndo() {
+      const entry = historyManager.undo();
+      if (!entry) return;
+
+      // For toggle actions, we need to revert the task state
+      if (entry.action === 'toggle') {
+          const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
+          if (taskIdx !== -1 && entry.previousState !== null) {
+              const task = tasks[taskIdx];
+              const reverted = {
+                  ...task,
+                  ...entry.previousState,
+                  updatedAt: new Date(),
+                  hlc_timestamp: HLC.getInstance().now()
+              };
+              tasks[taskIdx] = reverted;
+              await activeAdapter.saveTask(reverted);
+              window.dispatchEvent(new Event('taskToggled'));
+          }
+      }
+
+      // For create actions, we need to delete the task
+      if (entry.action === 'create') {
+          const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
+          if (taskIdx !== -1) {
+              const deletedTask = tasks[taskIdx];
+              tasks = tasks.filter(t => t.id !== entry.taskId);
+              await activeAdapter.deleteTask(entry.taskId);
+              // Also delete subtasks
+              const subtasks = tasks.filter(t => t.parentId === entry.taskId);
+              for (const sub of subtasks) {
+                  await activeAdapter.deleteTask(sub.id);
+              }
+          }
+      }
+
+      // For delete actions (from undoing a create), we need to restore the task
+      if (entry.action === 'delete') {
+          if (entry.previousState !== null) {
+              const restoredTask = { ...entry.previousState } as TodoItem;
+              tasks = [...tasks, restoredTask];
+              await activeAdapter.saveTask(restoredTask);
+          }
+      }
+  }
+
+  /**
+   * Redo the last undone action
+   */
+  async function handleRedo() {
+      const entry = historyManager.redo();
+      if (!entry) return;
+
+      // For toggle actions, we need to reapply the task state
+      if (entry.action === 'toggle') {
+          const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
+          if (taskIdx !== -1 && entry.newState !== null) {
+              const task = tasks[taskIdx];
+              const redone = {
+                  ...task,
+                  ...entry.newState,
+                  updatedAt: new Date(),
+                  hlc_timestamp: HLC.getInstance().now()
+              };
+              tasks[taskIdx] = redone;
+              await activeAdapter.saveTask(redone);
+              window.dispatchEvent(new Event('taskToggled'));
+          }
+      }
+
+      // For create redo, we need to restore the task that was undone
+      if (entry.action === 'create') {
+          if (entry.newState !== null) {
+              // Check if task already exists (don't duplicate)
+              const existingIdx = tasks.findIndex(t => t.id === entry.taskId);
+              if (existingIdx === -1 && entry.newState) {
+                  const restoredTask = { ...entry.newState } as TodoItem;
+                  tasks = [...tasks, restoredTask];
+                  await activeAdapter.saveTask(restoredTask);
+              }
+          }
+      }
+
+      // For delete redo (from undoing a create), we need to delete the task again
+      if (entry.action === 'delete') {
+          const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
+          if (taskIdx !== -1) {
+              tasks = tasks.filter(t => t.id !== entry.taskId);
+              await activeAdapter.deleteTask(entry.taskId);
+          }
       }
   }
 

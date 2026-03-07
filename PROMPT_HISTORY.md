@@ -327,6 +327,11 @@ section delete button does nothing, add unit test
 inbox, today and section counters are wrong likely due to parent task being checked off but subtasks not, automatically check off subtasks if parent task is checked off
 
 remove animation from task counters
+
+implement cmd+z cmd+y for undo/redo, add unit test for all keyboard shortcuts
+
+cmd+z and cmd+y do nothing in browser when it comes to task creation, keyboard shortcuts triggered by ? instead of the ones in settings do not show the new keyboard shortcut combinations
+
 add facebook 2012 style theme
 
 add windows xp style theme
