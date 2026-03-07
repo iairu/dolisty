@@ -97,8 +97,8 @@
     .node-content {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 4px 0;
+        gap: 0;
+        padding: 0;
     }
 
     .expand-btn {
@@ -126,8 +126,8 @@
         border-left: none; /* Optional: Don't show line if last child? Preference. */
     }
     .nested-zone {
-        min-height: 10px;
-        padding-bottom: 4px;
+        min-height: 0;
+        padding: 0;
         margin-left: 24px;
     }
 </style>

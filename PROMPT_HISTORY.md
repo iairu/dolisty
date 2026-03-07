@@ -298,6 +298,9 @@ the settings modal still only briefly flashes and disappears despite sidebar ent
 make css adjustments:
 :root[data-compact="true"] .header add margin-bottom: 10px;
 :root[data-compact="true"] .header .search-box input add padding: 4px;
+
+.nested-zone should have min-height 0 and padding 0, .node-content should have no gap and padding 0
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)
