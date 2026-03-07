@@ -30,6 +30,12 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      - name: Install ImageMagick
+        run: brew install imagemagick
+
+      - name: Generate App Icons
+        run: ./scripts/generate_icons.sh
+
   # ── Web unit tests on every push ─────────────────────────────────────────
   test-web:
     name: Web Build & Unit Tests
@@ -68,6 +74,12 @@ jobs:
 
       - name: Select Xcode
         run: sudo xcode-select -s ${{ env.XCODE_PATH }}
+
+      - name: Install ImageMagick
+        run: brew install imagemagick
+
+      - name: Generate App Icons
+        run: ./scripts/generate_icons.sh
 
       - name: Build macOS App (Archive)
         run: |
@@ -110,6 +122,12 @@ jobs:
 
       - name: Select Xcode
         run: sudo xcode-select -s ${{ env.XCODE_PATH }}
+
+      - name: Install ImageMagick
+        run: brew install imagemagick
+
+      - name: Generate App Icons
+        run: ./scripts/generate_icons.sh
 
       - name: Build iOS Archive
         run: |

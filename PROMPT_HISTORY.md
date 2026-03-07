@@ -417,6 +417,12 @@ in history log show the most recently completed actions on top and not bottom, l
 
 in history log the projects and groups are completely empty despite me having created some, same for undo and redo
 
+use assets/icon.png as both the macos app icon and ios app icon, adjust necessary github pipeline as well
+
+run the script as a part of pipeline
+
+---
+
 add facebook 2012 style theme
 
 add windows xp style theme
