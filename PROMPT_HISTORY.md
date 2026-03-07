@@ -411,6 +411,12 @@ clicking history log in sidebar does nothing
 
 there is add task input in history log including the unnecessary header from previously opened task list, highlight in sidebar is also simultaneously on history log and previous page, fix this
 
+history log is filled with "task: unknown entries" despite me freshly completing some tasks all remain listed as unknown
+
+in history log show the most recently completed actions on top and not bottom, limit to last 5 entries with a button to show more
+
+in history log the projects and groups are completely empty despite me having created some, same for undo and redo
+
 add facebook 2012 style theme
 
 add windows xp style theme

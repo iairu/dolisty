@@ -490,6 +490,7 @@
       const projIndex = projects.findIndex(p => p.id === projectId);
       if (projIndex === -1) return;
 
+      const oldParentId = projects[projIndex].parentId;
       const updatedProject = {
           ...projects[projIndex],
           parentId,
@@ -498,6 +499,19 @@
       };
       projects[projIndex] = updatedProject;
       await activeAdapter.saveProject(updatedProject);
+      
+      // Log action for history
+      try {
+          const oldGroupName = oldParentId ? projectGroups.find(g => g.id === oldParentId)?.name : 'None';
+          const newGroupName = parentId ? projectGroups.find(g => g.id === parentId)?.name : 'None';
+          await activeAdapter.logAction({
+              projectId: projectId,
+              projectName: updatedProject.name,
+              actionType: 'moved',
+              oldValue: oldGroupName,
+              newValue: newGroupName,
+          });
+      } catch(e) { console.warn('logAction failed', e); }
   }
 
   async function handleCreateProject(event: CustomEvent<{ name: string }>) {
@@ -516,12 +530,21 @@
       };
       projects = [...projects, newProject];
       await activeAdapter.saveProject(newProject);
+      
+      // Log action for history
+      try {
+          await activeAdapter.logAction({
+              projectId: newProject.id,
+              projectName: name,
+              actionType: 'created',
+          });
+      } catch(e) { console.warn('logAction failed', e); }
   }
 
   async function handleCreateProjectGroup(event: CustomEvent<{ name: string, id?: string }>) {
       const { name, id } = event.detail;
       if (!name) return;
-      
+
       // Prevent duplicates by name or ID
       if (projectGroups.some(g => g.name === name || (id && g.id === id))) {
           console.warn(`Project group with name "${name}" or ID "${id}" already exists.`);
@@ -538,6 +561,15 @@
       };
       projectGroups = [...projectGroups, newGroup];
       await activeAdapter.saveProjectGroup(newGroup);
+      
+      // Log action for history
+      try {
+          await activeAdapter.logAction({
+              groupId: newGroup.id,
+              groupName: name,
+              actionType: 'created',
+          });
+      } catch(e) { console.warn('logAction failed', e); }
   }
 
   async function handleDeleteProject(event: CustomEvent<{ id: string, name: string }>) {
@@ -555,6 +587,15 @@
               // Return to inbox if deleted the active project
               if (activeProjectId === id) activeProjectId = 'inbox';
               confirmData = null;
+              
+              // Log action for history
+              try {
+                  await activeAdapter.logAction({
+                      projectId: id,
+                      projectName: name,
+                      actionType: 'deleted',
+                  });
+              } catch(e) { console.warn('logAction failed', e); }
           }
       );
   }
@@ -562,7 +603,7 @@
   async function handleDeleteProjectGroup(event: CustomEvent<{ id: string, name: string }>) {
       const { id, name } = event.detail;
       if (id === '__default__') return;
-      
+
       showConfirm(
           'Delete Group',
           `Delete group "${name}"? Its projects will be moved to the default group.`,
@@ -598,6 +639,15 @@
               await activeAdapter.deleteProjectGroup(id);
               projectGroups = projectGroups.filter(g => g.id !== id);
               confirmData = null;
+              
+              // Log action for history
+              try {
+                  await activeAdapter.logAction({
+                      groupId: id,
+                      groupName: name,
+                      actionType: 'deleted',
+                  });
+              } catch(e) { console.warn('logAction failed', e); }
           }
       );
   }
@@ -607,6 +657,7 @@
       const projIndex = projects.findIndex(p => p.id === id);
       if (projIndex === -1) return;
 
+      const oldName = projects[projIndex].name;
       const updatedProject = {
           ...projects[projIndex],
           name,
@@ -615,6 +666,17 @@
       };
       projects[projIndex] = updatedProject;
       await activeAdapter.saveProject(updatedProject);
+      
+      // Log action for history
+      try {
+          await activeAdapter.logAction({
+              projectId: id,
+              projectName: name,
+              actionType: 'renamed',
+              oldValue: oldName,
+              newValue: name,
+          });
+      } catch(e) { console.warn('logAction failed', e); }
   }
 
   async function handleRenameProjectGroup(event: CustomEvent<{ id: string, name: string }>) {
@@ -622,6 +684,7 @@
       const groupIndex = projectGroups.findIndex(g => g.id === id);
       if (groupIndex === -1) return;
 
+      const oldName = projectGroups[groupIndex].name;
       const updatedGroup = {
           ...projectGroups[groupIndex],
           name,
@@ -630,6 +693,17 @@
       };
       projectGroups[groupIndex] = updatedGroup;
       await activeAdapter.saveProjectGroup(updatedGroup);
+      
+      // Log action for history
+      try {
+          await activeAdapter.logAction({
+              groupId: id,
+              groupName: name,
+              actionType: 'renamed',
+              oldValue: oldName,
+              newValue: name,
+          });
+      } catch(e) { console.warn('logAction failed', e); }
   }
 
 
@@ -952,6 +1026,7 @@
            try {
                await activeAdapter.logAction({
                    taskId: task.id,
+                   taskName: task.title,
                    actionType: 'completed',
                    projectId: task.projectId,
                });
@@ -1026,6 +1101,7 @@
            try {
                await activeAdapter.logAction({
                    taskId: task.id,
+                   taskName: task.title,
                    actionType: 'uncompleted',
                    projectId: task.projectId,
                });
@@ -1043,6 +1119,15 @@
           showNotification('Nothing to undo', 'info');
           return;
       }
+
+      // Log the undo action for history
+      try {
+          await activeAdapter.logAction({
+              taskId: entry.taskId,
+              actionType: 'undo',
+              metadata: { action: entry.action },
+          });
+      } catch(e) { console.warn('logAction failed', e); }
 
       // For toggle actions, we need to revert the task state
       if (entry.action === 'toggle') {
@@ -1098,6 +1183,15 @@
           showNotification('Nothing to redo', 'info');
           return;
       }
+
+      // Log the redo action for history
+      try {
+          await activeAdapter.logAction({
+              taskId: entry.taskId,
+              actionType: 'redo',
+              metadata: { action: entry.action },
+          });
+      } catch(e) { console.warn('logAction failed', e); }
 
       // For toggle actions, we need to reapply the task state
       if (entry.action === 'toggle') {

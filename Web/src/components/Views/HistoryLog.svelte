@@ -7,6 +7,8 @@
     let loading = $state(true);
     let filter = $state<'all' | 'task' | 'project' | 'group' | 'undo' | 'redo'>('all');
     let showDetails = $state<string | null>(null);
+    let showMore = $state(false);
+    const INITIAL_DISPLAY_COUNT = 5;
 
     onMount(async () => {
         try {
@@ -102,14 +104,30 @@
     }
 
     let filteredLogs = $derived.by(() => {
-        if (filter === 'all') return logs;
-        if (filter === 'task') return logs.filter(l => l.taskId);
-        if (filter === 'project') return logs.filter(l => l.projectId && !l.taskId);
-        if (filter === 'group') return logs.filter(l => l.groupId);
-        if (filter === 'undo' || filter === 'redo') {
-            return logs.filter(l => l.actionType === filter);
+        let result: ActionLog[];
+        if (filter === 'all') result = logs;
+        else if (filter === 'task') result = logs.filter(l => l.taskId);
+        else if (filter === 'project') result = logs.filter(l => l.projectId && !l.taskId);
+        else if (filter === 'group') result = logs.filter(l => l.groupId);
+        else if (filter === 'undo' || filter === 'redo') {
+            result = logs.filter(l => l.actionType === filter);
+        } else {
+            result = logs;
         }
-        return logs;
+        
+        // Sort by timestamp descending (most recent first)
+        result = [...result].sort((a, b) => {
+            const dateA = new Date(a.timestamp).getTime();
+            const dateB = new Date(b.timestamp).getTime();
+            return dateB - dateA;
+        });
+        
+        // Limit to initial count unless showMore is enabled
+        if (!showMore && result.length > INITIAL_DISPLAY_COUNT) {
+            result = result.slice(0, INITIAL_DISPLAY_COUNT);
+        }
+        
+        return result;
     });
 
     let stats = $derived.by(() => {
@@ -198,6 +216,21 @@
                 {/each}
             {/if}
         </div>
+        
+        <!-- Show More Button -->
+        {#if !showMore && logs.length > INITIAL_DISPLAY_COUNT}
+            <div class="show-more-container">
+                <button class="show-more-btn" onclick={() => showMore = true}>
+                    Show {logs.length - INITIAL_DISPLAY_COUNT} more
+                </button>
+            </div>
+        {:else if showMore}
+            <div class="show-more-container">
+                <button class="show-more-btn" onclick={() => showMore = false}>
+                    Show less
+                </button>
+            </div>
+        {/if}
     {/if}
 </div>
 
@@ -377,6 +410,33 @@
         font-size: 12px;
         margin-top: 8px;
         opacity: 0.8;
+    }
+
+    .show-more-container {
+        display: flex;
+        justify-content: center;
+        padding: var(--spacing-md);
+    }
+
+    .show-more-btn {
+        padding: 10px 24px;
+        background: var(--color-bg-sidebar);
+        border: var(--button-border);
+        border-radius: var(--button-radius);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .show-more-btn:hover {
+        background: var(--color-bg-hover);
+        border-color: var(--color-primary);
+    }
+
+    :root[data-theme="retro98"] .show-more-btn {
+        border: var(--border-outset);
     }
 
     @media (max-width: 768px) {
