@@ -404,6 +404,13 @@ i have:
 make a unit test that does the same thing and run it properly
 
 karma is now properly working, add non-obtrusive notification banner in any current page such as when first task gets done in a day, when an achievement gets reached, when level up happens and when daily streak gets done
+
+add history log page with a unit test for all possible history log entries including undo/redo, project group creation and renaming deletion, project creation renaming deletion, task creation renaming deletion adjusting etc.
+
+clicking history log in sidebar does nothing
+
+there is add task input in history log including the unnecessary header from previously opened task list, highlight in sidebar is also simultaneously on history log and previous page, fix this
+
 add facebook 2012 style theme
 
 add windows xp style theme

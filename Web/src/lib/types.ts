@@ -35,15 +35,27 @@ export interface Comment {
 
 export interface ActionLog {
     id: string; // UUID
-    taskId: string;
-    actionType: 'created' | 'completed' | 'uncompleted' | 'deleted' | 'updated';
-    timestamp: Date;
+    taskId?: string;
     projectId?: string;
-
+    groupId?: string;
+    actionType: 'created' | 'completed' | 'uncompleted' | 'deleted' | 'updated' | 'renamed' | 'moved' | 'undo' | 'redo';
+    timestamp: Date;
+    
+    // Display names
+    taskName?: string;
+    projectName?: string;
+    groupName?: string;
+    
     // Optional metadata for "Updated"
     fieldChanged?: string;
     oldValue?: any;
     newValue?: any;
+    metadata?: {
+        priority?: number;
+        dueDate?: string;
+        projectName?: string;
+        [key: string]: any;
+    };
 }
 
 // Legacy alias for backward compat

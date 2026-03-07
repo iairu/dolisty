@@ -21,6 +21,7 @@
   import ProjectView from './components/Views/ProjectView.svelte';
   import KarmaView from './components/Views/KarmaView.svelte';
   import ActivityLog from './components/Views/ActivityLog.svelte';
+  import HistoryLog from './components/Views/HistoryLog.svelte';
   import LabelsFiltersView from './components/Views/LabelsFiltersView.svelte';
   import TaskDetailModal from './components/Task/TaskDetailModal.svelte';
   import ThemeSwitcher from './components/Layout/ThemeSwitcher.svelte';
@@ -59,6 +60,7 @@
   // Phase 11-15: extended view routing
   let showKarmaView = $state(false);
   let showActivityLog = $state(false);
+  let showHistoryLog = $state(false);
   let showLabelsFilters = $state(false);
   let showCompletedMap = $state<Record<string, boolean>>({});
   let confirmData = $state<{ title: string, message: string, onConfirm: () => void, type?: 'danger' | 'info' } | null>(null);
@@ -82,9 +84,10 @@
       }, 2000);
   }
 
-  function setSpecialView(view: 'karma' | 'activity' | 'labels' | null) {
+  function setSpecialView(view: 'karma' | 'activity' | 'history' | 'labels' | null) {
       showKarmaView = view === 'karma';
       showActivityLog = view === 'activity';
+      showHistoryLog = view === 'history';
       showLabelsFilters = view === 'labels';
   }
 
@@ -225,6 +228,7 @@
   let activeProjectName = $derived.by(() => {
        if (showKarmaView) return "✨ Karma & Activity";
        if (showActivityLog) return "📋 Activity Log";
+       if (showHistoryLog) return "📜 History Log";
        if (showLabelsFilters) return "🏷️ Labels & Filters";
        if (searchQuery) return "Search Results";
        if (activeProjectId === 'today') return "Today";
@@ -236,7 +240,7 @@
   let projectProgress = $derived.by(() => {
       // Only show progress for actual projects
       if (!activeProjectId || ['inbox','today','upcoming','calendar'].includes(activeProjectId)) return null;
-      if (searchQuery || showKarmaView || showActivityLog || showLabelsFilters) return null;
+      if (searchQuery || showKarmaView || showActivityLog || showHistoryLog || showLabelsFilters) return null;
       
       const pTasks = tasks.filter(t => t.projectId === activeProjectId);
       if (pTasks.length === 0) return 0;
@@ -308,6 +312,7 @@
         .onGSequence('u', () => { activeProjectId = 'upcoming'; setSpecialView(null); })
         .onGSequence('k', () => setSpecialView('karma'))
         .onGSequence('a', () => setSpecialView('activity'))
+        .onGSequence('h', () => setSpecialView('history'))
         .onGSequence('l', () => setSpecialView('labels'))
         .onVSequence('l', () => viewMode = 'list')
         .onVSequence('b', () => viewMode = 'board')
@@ -1270,18 +1275,20 @@
 </script>
 
 <div class="app-container">
-  <Sidebar 
-      {projects} 
+  <Sidebar
+      {projects}
       {projectGroups}
       {tasks}
       {activeProjectId}
       {showKarmaView}
+      {showHistoryLog}
       {isSettingsOpen}
-      isOpen={isSidebarOpen} 
+      isOpen={isSidebarOpen}
       on:select={setActiveProject}
       on:search={handleSearch}
       on:settings={() => isSettingsOpen = true}
       on:karma={() => setSpecialView('karma')}
+      on:history={() => setSpecialView('history')}
       on:createProject={handleCreateProject}
       on:createProjectGroup={handleCreateProjectGroup}
       on:deleteProject={handleDeleteProject}
@@ -1303,7 +1310,7 @@
       ></div>
   {/if}
 
-  <MainView title={activeProjectName} showHeader={!showKarmaView}>
+  <MainView title={activeProjectName} showHeader={!showKarmaView && !showActivityLog && !showHistoryLog && !showLabelsFilters}>
       <div slot="title-append">
           {#if projectProgress !== null}
               <CircularProgress progress={projectProgress} size={24} strokeWidth={3} />
@@ -1379,6 +1386,8 @@
                       <KarmaView {gameModeEnabled} />
                   {:else if showActivityLog}
                        <ActivityLog projects={projects} />
+                  {:else if showHistoryLog}
+                       <HistoryLog />
                   {:else if showLabelsFilters}
                        <LabelsFiltersView projects={projects} />
                   {:else if viewMode === 'board'}
@@ -1466,8 +1475,8 @@
                        />
                   {/if}
               {/if}
-              
-              {#if viewMode === 'list' && !searchQuery && activeProjectId !== 'calendar' && !showKarmaView && !showActivityLog && !showLabelsFilters}
+
+              {#if viewMode === 'list' && !searchQuery && activeProjectId !== 'calendar' && !showKarmaView && !showActivityLog && !showHistoryLog && !showLabelsFilters}
                   <div class="task-input-container">
                        <TaskInput onsubmit={(d: any) => addTask({ detail: d } as CustomEvent<any>)} />
                   </div>

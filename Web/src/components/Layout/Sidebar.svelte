@@ -7,20 +7,22 @@
   
   const dispatch = createEventDispatcher();
 
-  let { 
-      projects = [], 
+  let {
+      projects = [],
       projectGroups = [],
-      tasks = [], 
+      tasks = [],
       activeProjectId = null,
       showKarmaView = false,
+      showHistoryLog = false,
       isSettingsOpen = false,
-      isOpen = true 
+      isOpen = true
   } = $props<{
       projects: Project[],
       tasks: TodoItem[],
       projectGroups?: ProjectGroup[],
       activeProjectId: string | null,
       showKarmaView?: boolean,
+      showHistoryLog?: boolean,
       isSettingsOpen?: boolean,
       isOpen: boolean
   }>();
@@ -228,8 +230,8 @@
       <!-- svelte-ignore a11y_click_events_have_key_events -->
       <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
       <ul class="section">
-          <li 
-            class:active={!showKarmaView && !isSettingsOpen && (activeProjectId === null || activeProjectId === 'inbox')} 
+          <li
+            class:active={!showKarmaView && !showHistoryLog && !isSettingsOpen && (activeProjectId === null || activeProjectId === 'inbox')}
             onclick={() => selectProject('inbox')}
             role="button" tabindex="0"
           >
@@ -242,8 +244,8 @@
           </li>
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-          <li 
-            class:active={!showKarmaView && !isSettingsOpen && activeProjectId === 'today'} 
+          <li
+            class:active={!showKarmaView && !showHistoryLog && !isSettingsOpen && activeProjectId === 'today'}
             onclick={() => selectProject('today')}
             role="button" tabindex="0"
           >
@@ -254,11 +256,11 @@
                   <span class="count">{todayCount}</span>
               {/if}
           </li>
-          
+
           <!-- svelte-ignore a11y_click_events_have_key_events -->
           <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
-          <li 
-            class:active={!showKarmaView && !isSettingsOpen && activeProjectId === 'upcoming'} 
+          <li
+            class:active={!showKarmaView && !showHistoryLog && !isSettingsOpen && activeProjectId === 'upcoming'}
             onclick={() => selectProject('upcoming')}
             role="button" tabindex="0"
           >
@@ -423,6 +425,9 @@
       <div class="footer-actions">
           <button class="settings-btn" class:active={showKarmaView} onclick={() => dispatch('karma')}>
               ✨ Karma & Activity <ShortcutHint key="G K" />
+          </button>
+          <button class="settings-btn" class:active={showHistoryLog} onclick={() => dispatch('history')}>
+              📜 History Log <ShortcutHint key="G H" />
           </button>
           <button class="settings-btn" class:active={isSettingsOpen} onclick={() => dispatch('settings')}>
               ⚙️ Settings <ShortcutHint key="," />
