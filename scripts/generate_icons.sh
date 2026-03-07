@@ -109,7 +109,7 @@ cat > "$APP_ICON_DIR/Contents.json" << 'EOF'
     },
     {
       "filename" : "icon_1024x1024.png",
-      "idiom" : "ios",
+      "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
     }
