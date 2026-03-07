@@ -1,6 +1,5 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { fly, fade } from 'svelte/transition';
     import { DataService } from '../../services/DataService';
     import { CloudStorage } from '../../services/CloudStorage';
 
@@ -166,6 +165,10 @@
         if (key === 'showCompleted') {
             window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'showCompleted', value: next } }));
         }
+        // Dispatch custom event for game mode changes to trigger karma view refresh
+        if (key === 'gameModeEnabled') {
+            window.dispatchEvent(new CustomEvent('gameModeChanged', { detail: { enabled: next } }));
+        }
     }
 
     function close() { onclose(); }
@@ -208,18 +211,26 @@
     function handleKeydown(e: KeyboardEvent) {
         if (e.key === 'Escape') close();
     }
+    
+    // ── Click handler for backdrop ─────────────────────────────────────────
+    function handleBackdropClick(e: MouseEvent) {
+        // Only close if clicking the backdrop itself, not the modal content
+        if (e.target === e.currentTarget) {
+            close();
+        }
+    }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="modal-backdrop" onclick={close} transition:fade={{ duration: 150 }} onkeydown={handleKeydown}>
+<div class="modal-backdrop settings-backdrop" onclick={handleBackdropClick} ontouchend={handleBackdropClick} onkeydown={handleKeydown}>
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
         id="settings-dialog"
-        class="modal"
+        class="modal settings-modal"
         onclick={(e) => e.stopPropagation()}
-        transition:fly={{ y: 20, duration: 200 }}
+        ontouchend={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Settings"
         tabindex="0"
@@ -530,6 +541,24 @@
         align-items: center;
         justify-content: center;
         padding: 16px;
+        /* Safari 15.6 fix: prevent flash of unstyled content */
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+    
+    /* Settings-specific: start visible, no animation that could cause issues */
+    .settings-backdrop {
+        /* No animation - just show immediately for Safari 15.6 compatibility */
+        /* Override global animation that might cause issues */
+        animation: none !important;
+        opacity: 1 !important;
+    }
+    
+    .settings-modal {
+        /* No animation - just show immediately for Safari 15.6 compatibility */
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     .modal {
@@ -544,6 +573,9 @@
         flex-direction: column;
         overflow: hidden;
         outline: none;
+        /* Safari 15.6 fix: prevent layout thrashing */
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
     }
 
     :root[data-theme="retro98"] .modal {

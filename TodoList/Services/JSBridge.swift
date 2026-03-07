@@ -198,7 +198,9 @@ class JSBridge: ObservableObject {
         do {
             let jsonData = try JSONSerialization.data(withJSONObject: data, options: [])
             if let jsonString = String(data: jsonData, encoding: .utf8) {
-                let js = "window.JSBridge.callbacks['\(callbackId)'] && window.JSBridge.callbacks['\(callbackId)'](\(jsonString)); delete window.JSBridge.callbacks['\(callbackId)'];"
+                // Match the callback pattern expected by NativeIOSAdapter in Adapter.ts
+                // The web code uses: window['callback_' + callbackId](response)
+                let js = "if (window['callback_\(callbackId)']) { window['callback_\(callbackId)'](\(jsonString)); delete window['callback_\(callbackId)']; }"
                 webView.evaluateJavaScript(js)
             }
         } catch {

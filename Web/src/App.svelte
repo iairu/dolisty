@@ -295,6 +295,7 @@
     window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleGlobalKeydown);
     window.addEventListener('settingChanged', handleSettingChanged);
+    window.addEventListener('gameModeChanged', handleGameModeChanged);
 
     // Attach ShortcutManager (lazy, safe for JSDOM)
     shortcutManager.init();
@@ -329,9 +330,22 @@
         window.removeEventListener('keydown', handleGlobalKeydown);
         window.removeEventListener('navigateProject', handleNavigateProject);
         window.removeEventListener('settingChanged', handleSettingChanged);
+        window.removeEventListener('gameModeChanged', handleGameModeChanged);
         shortcutManager.destroy();
     };
   });
+
+  function handleGameModeChanged(e: any) {
+      const { enabled } = e.detail;
+      gameModeEnabled = enabled;
+      // Force refresh of karma view when game mode is enabled
+      if (enabled && showKarmaView) {
+          // Small delay to ensure state is updated
+          setTimeout(() => {
+              window.dispatchEvent(new CustomEvent('refreshKarma'));
+          }, 100);
+      }
+  }
   
   function handleSettingChanged(e: any) {
       const { key, value } = e.detail;

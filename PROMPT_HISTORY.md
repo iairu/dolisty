@@ -282,6 +282,18 @@ the problem is still happening, make sure to also add and run a unit test for:
 ---
 
 add a unit test for complex task and subtask addition into custom projects, inbox, with custom dates and descriptions for each task and subtask, then check if they're properly displayed and ordered in both list view and kanban view by different group by and sort by combinations even if some parent tasks are checked off, then run the test
+
+---
+
+when running through "npm run dev" and browser the following works without issues: adding tasks, remembering tasks past refresh in localStorage only, seeing karma and achievement progress, seeing history log entries get created, removing project groups, removing projects, seeing tasks almost instantly on opening of the browser page
+
+none of those work in the macos app likely due to persistence issues (although the macos app did remember the theme, but no tasks were remembered), game mode required app restart to take effect, karma calculation is broken, project and project group removal is broken etc., settings only flash on the screen and disappear almost immediately requiring multiclicking on the settings button
+
+i am running macos 12 which means safari 15.6 limitation
+
+on web in safari 15.6: settings still disappears almost immediately after opening despite being left open, there is just a brief flash at the beginning and thats it, game mode still required full window refresh for karma page to work
+
+the settings modal still only briefly flashes and disappears despite sidebar entry staying active (meaning that it should be visible but isn't) there is nothing in console related to this meaning its likely an animation issue 
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

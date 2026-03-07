@@ -17,6 +17,9 @@
     let achievements = $state<Achievement[]>([]);
     let achievementNotifications = $state<{ achievement: Achievement, message: string }[]>([]);
     let showAchievements = $state(false);
+    
+    // Track previous game mode state to detect changes
+    let prevGameMode = $state(false);
 
     onMount(async () => {
         // Set up achievement unlock callback
@@ -26,12 +29,12 @@
                 achievement,
                 message: `🏆 Unlocked: ${achievement.title}!`
             });
-            
+
             // Show karma notification banner
             if (gameModeEnabled) {
                 karmaNotificationService.showAchievement(achievement.title, achievement.icon);
             }
-            
+
             // Auto-hide after 5 seconds
             setTimeout(() => {
                 achievementNotifications = achievementNotifications.filter(
@@ -75,7 +78,33 @@
         achievements = [...achievementManager.getAchievements()];
         achievementNotifications = achievementManager.updateProgress(logs, streak);
         
-        return () => window.removeEventListener('taskToggled', refreshHandler);
+        // Listen for explicit refresh requests (e.g., when game mode is enabled)
+        const refreshHandlerFromEvent = async () => {
+            try {
+                await refreshLogs();
+                achievements = [...achievementManager.getAchievements()];
+                achievementNotifications = achievementManager.updateProgress(logs, streak);
+            } catch(e) {
+                console.warn('Failed to refresh karma from event:', e);
+            }
+        };
+        window.addEventListener('refreshKarma', refreshHandlerFromEvent);
+
+        return () => {
+            window.removeEventListener('taskToggled', refreshHandler);
+            window.removeEventListener('refreshKarma', refreshHandlerFromEvent);
+        };
+    });
+    
+    // React to game mode being enabled - refresh data when it changes
+    $effect(() => {
+        if (gameModeEnabled && !prevGameMode) {
+            // Game mode just enabled, refresh logs and achievements
+            refreshLogs();
+            achievements = [...achievementManager.getAchievements()];
+            achievementNotifications = achievementManager.updateProgress(logs, streak);
+        }
+        prevGameMode = gameModeEnabled;
     });
 
     async function refreshLogs() {

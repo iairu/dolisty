@@ -235,13 +235,39 @@ class WebAdapter implements DataAdapter {
 }
 
 class NativeIOSAdapter implements DataAdapter {
+    // Fallback to localStorage if bridge fails
+    private bridgeAvailable = false;
+    private readonly TASKS_KEY = 'todolist_tasks_v1';
+    private readonly PROJECTS_KEY = 'todolist_projects_v1';
+    private readonly PROJECT_GROUPS_KEY = 'todolist_project_groups_v1';
+    private readonly SECTIONS_KEY = 'todolist_sections_v1';
+    private readonly LOGS_KEY = 'todolist_action_logs_v1';
+
+    constructor() {
+        // Test bridge availability on initialization
+        this.checkBridgeAvailability();
+    }
+
+    private async checkBridgeAvailability(): Promise<void> {
+        const w = window as any;
+        this.bridgeAvailable = !!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeApp);
+        console.log('[NativeIOSAdapter] Bridge available:', this.bridgeAvailable);
+    }
+
     private async postMessage(name: string, body: any, retries = 3): Promise<any> {
+        // If bridge is not available, fallback to localStorage
+        if (!this.bridgeAvailable) {
+            console.warn(`[NativeIOSAdapter] Bridge not available, falling back to localStorage for ${name}`);
+            return this.fallbackToLocalStorage(name, body);
+        }
+
         for (let i = 0; i < retries; i++) {
             try {
                 return await new Promise((resolve, reject) => {
                     const callbackId = crypto.randomUUID();
                     const timeoutId = setTimeout(() => {
                         delete (window as any)['callback_' + callbackId];
+                        console.error(`[NativeIOSAdapter] ${name} timeout (attempt ${i + 1}/${retries})`);
                         reject(new Error("Bridge timeout"));
                     }, 5000); // 5s timeout
 
@@ -251,21 +277,141 @@ class NativeIOSAdapter implements DataAdapter {
                         delete (window as any)['callback_' + callbackId];
                     };
                     if ((window as any).webkit && (window as any).webkit.messageHandlers && (window as any).webkit.messageHandlers.nativeApp) {
-                        (window as any).webkit.messageHandlers.nativeApp.postMessage({
-                            name: name,
-                            body: body,
-                            callbackId: callbackId
-                        });
+                        try {
+                            (window as any).webkit.messageHandlers.nativeApp.postMessage({
+                                name: name,
+                                body: body,
+                                callbackId: callbackId
+                            });
+                        } catch (e) {
+                            clearTimeout(timeoutId);
+                            delete (window as any)['callback_' + callbackId];
+                            console.error(`[NativeIOSAdapter] postMessage failed:`, e);
+                            reject(new Error(`Bridge call failed: ${e}`));
+                        }
                     } else {
                         clearTimeout(timeoutId);
+                        delete (window as any)['callback_' + callbackId];
                         reject(new Error(`Native bridge not found. Webkit: ${typeof (window as any).webkit}`));
                     }
                 });
             } catch (e) {
-                console.warn(`Bridge call ${name} failed (attempt ${i + 1}/${retries}):`, e);
-                if (i === retries - 1) throw e;
+                console.warn(`[NativeIOSAdapter] Bridge call ${name} failed (attempt ${i + 1}/${retries}):`, e);
+                if (i === retries - 1) {
+                    // Final retry failed, fallback to localStorage
+                    console.error(`[NativeIOSAdapter] All retries failed for ${name}, falling back to localStorage`);
+                    return this.fallbackToLocalStorage(name, body);
+                }
                 await new Promise(r => setTimeout(r, 500 * Math.pow(2, i))); // Exponential backoff
             }
+        }
+    }
+
+    // Fallback implementation using localStorage
+    private async fallbackToLocalStorage(name: string, body: any): Promise<any> {
+        console.log('[NativeIOSAdapter] Fallback to localStorage for:', name);
+        
+        switch (name) {
+            case 'getTasks':
+                const tasks = localStorage.getItem(this.TASKS_KEY);
+                return tasks ? JSON.parse(tasks) : [];
+            case 'saveTask':
+                const allTasks = JSON.parse(localStorage.getItem(this.TASKS_KEY) || '[]');
+                const taskIndex = allTasks.findIndex((t: any) => t.id === body.id);
+                if (taskIndex >= 0) {
+                    allTasks[taskIndex] = body;
+                } else {
+                    allTasks.push(body);
+                }
+                localStorage.setItem(this.TASKS_KEY, JSON.stringify(allTasks));
+                return { success: true };
+            case 'deleteTask':
+                const filteredTasks = JSON.parse(localStorage.getItem(this.TASKS_KEY) || '[]')
+                    .filter((t: any) => t.id !== body.id);
+                localStorage.setItem(this.TASKS_KEY, JSON.stringify(filteredTasks));
+                return { success: true };
+            case 'getProjects':
+                const projects = localStorage.getItem(this.PROJECTS_KEY);
+                if (!projects) {
+                    return [{
+                        id: "inbox",
+                        name: "Inbox",
+                        color: "#808080",
+                        viewStyle: 'list',
+                        isFavorite: false,
+                        updatedAt: new Date().toISOString(),
+                        hlc_timestamp: '0'
+                    }];
+                }
+                return JSON.parse(projects);
+            case 'saveProject':
+                const allProjects = JSON.parse(localStorage.getItem(this.PROJECTS_KEY) || '[]');
+                const projIndex = allProjects.findIndex((p: any) => p.id === body.id);
+                if (projIndex >= 0) {
+                    allProjects[projIndex] = body;
+                } else {
+                    allProjects.push(body);
+                }
+                localStorage.setItem(this.PROJECTS_KEY, JSON.stringify(allProjects));
+                return { success: true };
+            case 'deleteProject':
+                const filteredProjects = JSON.parse(localStorage.getItem(this.PROJECTS_KEY) || '[]')
+                    .filter((p: any) => p.id !== body.id);
+                localStorage.setItem(this.PROJECTS_KEY, JSON.stringify(filteredProjects));
+                return { success: true };
+            case 'getProjectGroups':
+                const groups = localStorage.getItem(this.PROJECT_GROUPS_KEY);
+                return groups ? JSON.parse(groups) : [];
+            case 'saveProjectGroup':
+                const allGroups = JSON.parse(localStorage.getItem(this.PROJECT_GROUPS_KEY) || '[]');
+                const groupIndex = allGroups.findIndex((g: any) => g.id === body.id);
+                if (groupIndex >= 0) {
+                    allGroups[groupIndex] = body;
+                } else {
+                    allGroups.push(body);
+                }
+                localStorage.setItem(this.PROJECT_GROUPS_KEY, JSON.stringify(allGroups));
+                return { success: true };
+            case 'deleteProjectGroup':
+                const filteredGroups = JSON.parse(localStorage.getItem(this.PROJECT_GROUPS_KEY) || '[]')
+                    .filter((g: any) => g.id !== body.id);
+                localStorage.setItem(this.PROJECT_GROUPS_KEY, JSON.stringify(filteredGroups));
+                return { success: true };
+            case 'getSections':
+                const sections = localStorage.getItem(this.SECTIONS_KEY);
+                return sections ? JSON.parse(sections) : [];
+            case 'saveSection':
+                const allSections = JSON.parse(localStorage.getItem(this.SECTIONS_KEY) || '[]');
+                const sectionIndex = allSections.findIndex((s: any) => s.id === body.id);
+                if (sectionIndex >= 0) {
+                    allSections[sectionIndex] = body;
+                } else {
+                    allSections.push(body);
+                }
+                localStorage.setItem(this.SECTIONS_KEY, JSON.stringify(allSections));
+                return { success: true };
+            case 'deleteSection':
+                const filteredSections = JSON.parse(localStorage.getItem(this.SECTIONS_KEY) || '[]')
+                    .filter((s: any) => s.id !== body.id);
+                localStorage.setItem(this.SECTIONS_KEY, JSON.stringify(filteredSections));
+                return { success: true };
+            case 'getActionLogs':
+                const logs = localStorage.getItem(this.LOGS_KEY);
+                return logs ? JSON.parse(logs) : [];
+            case 'logAction':
+                const allLogs = JSON.parse(localStorage.getItem(this.LOGS_KEY) || '[]');
+                const entry = { ...body, id: crypto.randomUUID(), timestamp: new Date().toISOString() };
+                allLogs.push(entry);
+                localStorage.setItem(this.LOGS_KEY, JSON.stringify(allLogs.slice(-500)));
+                return entry;
+            case 'getCloudValue':
+                return { value: localStorage.getItem(`cloud_${body.key}`) || '' };
+            case 'setCloudValue':
+                localStorage.setItem(`cloud_${body.key}`, body.value);
+                return { success: true };
+            default:
+                console.warn('[NativeIOSAdapter] Unknown method for fallback:', name);
+                return { error: 'Unknown method' };
         }
     }
 
@@ -375,7 +521,18 @@ class NativeIOSAdapter implements DataAdapter {
     }
 }
 
-// Detect environment
-const isNative = typeof (window as any).webkit !== 'undefined';
+// Detect environment - check for WKWebView messageHandlers specifically
+function isNativeEnvironment(): boolean {
+    // Check if we're in a WKWebView by looking for the messageHandlers.nativeApp handler
+    const w = window as any;
+    return !!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeApp);
+}
 
-export const activeAdapter = isNative ? new NativeIOSAdapter() : new WebAdapter();
+// Log adapter detection for debugging
+console.log('[Adapter] Detecting environment...');
+console.log('[Adapter] window.webkit:', typeof (window as any).webkit);
+console.log('[Adapter] window.webkit.messageHandlers:', (window as any).webkit?.messageHandlers);
+console.log('[Adapter] window.webkit.messageHandlers.nativeApp:', (window as any).webkit?.messageHandlers?.nativeApp);
+
+export const activeAdapter = isNativeEnvironment() ? new NativeIOSAdapter() : new WebAdapter();
+console.log('[Adapter] Using adapter:', activeAdapter instanceof WebAdapter ? 'WebAdapter (localStorage)' : 'NativeIOSAdapter (WKWebView bridge)');
