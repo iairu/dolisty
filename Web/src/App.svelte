@@ -63,6 +63,7 @@
   let confirmData = $state<{ title: string, message: string, onConfirm: () => void, type?: 'danger' | 'info' } | null>(null);
   let notification = $state<{ message: string, type: 'info' | 'success' } | null>(null);
   let notificationTimeout: ReturnType<typeof setTimeout> | null = null;
+  let gameModeEnabled = $state(false);
 
   function showConfirm(title: string, message: string, onConfirm: () => void, type: 'danger' | 'info' = 'danger') {
       confirmData = { title, message, onConfirm, type };
@@ -266,7 +267,8 @@
     const storedCompact = localStorage.getItem('compactMode');
     const storedHints = localStorage.getItem('keyboardHintsEnabled');
     const storedAnimations = localStorage.getItem('animationsEnabled');
-    
+    const storedGameMode = localStorage.getItem('gameModeEnabled');
+
     if (storedCompact === 'true') {
         document.documentElement.setAttribute('data-compact', 'true');
     }
@@ -275,6 +277,9 @@
     }
     if (storedAnimations === 'false') {
         document.documentElement.setAttribute('data-no-animations', 'true');
+    }
+    if (storedGameMode === 'true') {
+        gameModeEnabled = true;
     }
 
     await loadData();
@@ -344,6 +349,8 @@
           } else {
               document.documentElement.removeAttribute('data-no-animations');
           }
+      } else if (key === 'gameModeEnabled') {
+          gameModeEnabled = value === 'true';
       }
   }
   
@@ -925,7 +932,7 @@
       }
 
       if (updated.isChecked) {
-           SoundService.getInstance().playSound('complete');
+           SoundService.playSound('complete');
            // Log for Karma / Activity tracking — only pass the fields the adapter expects
            try {
                await activeAdapter.logAction({
@@ -1294,7 +1301,7 @@
                   <SkeletonLoader rows={7} />
               {:else}
                   {#if showKarmaView}
-                       <KarmaView />
+                      <KarmaView {gameModeEnabled} />
                   {:else if showActivityLog}
                        <ActivityLog projects={projects} />
                   {:else if showLabelsFilters}

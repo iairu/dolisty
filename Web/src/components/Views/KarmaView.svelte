@@ -4,6 +4,8 @@
     import { activeAdapter } from '../../services/Adapter';
     import { achievementManager, type Achievement } from '../../lib/AchievementManager';
 
+    let { gameModeEnabled = false } = $props<{ gameModeEnabled?: boolean }>();
+
     const DAILY_GOAL = 5;
     const WEEKLY_GOAL = 25;
 
@@ -46,17 +48,23 @@
 
         // Listen for task toggle events to keep logs live
         const refreshHandler = async () => {
-            try { 
-                logs = await activeAdapter.getActionLogs();
+            try {
+                // Small delay to ensure adapter has saved the task
+                await new Promise(resolve => setTimeout(resolve, 50));
+                const newLogs = await activeAdapter.getActionLogs();
+                // Force reactivity by creating new array reference
+                logs = [...newLogs];
                 // Update achievements when logs change
                 achievementNotifications = achievementManager.updateProgress(logs, streak);
-                achievements = achievementManager.getAchievements();
-            } catch(e) {}
+                achievements = [...achievementManager.getAchievements()];
+            } catch(e) {
+                console.warn('Failed to refresh karma logs:', e);
+            }
         };
         window.addEventListener('taskToggled', refreshHandler);
-        
+
         // Initial achievement load
-        achievements = achievementManager.getAchievements();
+        achievements = [...achievementManager.getAchievements()];
         achievementNotifications = achievementManager.updateProgress(logs, streak);
         
         return () => window.removeEventListener('taskToggled', refreshHandler);
@@ -113,6 +121,40 @@
 
     let karmaPoints = $derived(completedLogs.length * 10 + streak * 50);
 
+    // EXP system - each level requires more EXP
+    // Level 1 starts at 0 EXP, Level 2 needs 100 EXP, Level 3 needs 250 EXP total, etc.
+    const LEVEL_BASE = 100;
+    const LEVEL_MULTIPLIER = 50;
+    
+    // Calculate level: find the highest level where we have enough EXP
+    let currentLevel = $derived.by(() => {
+        let level = 1;
+        let expNeededForNext = LEVEL_BASE; // Level 1->2 needs 100 EXP
+        while (karmaPoints >= expNeededForNext) {
+            level++;
+            expNeededForNext = LEVEL_BASE * level + (LEVEL_MULTIPLIER * level * (level - 1)) / 2;
+        }
+        return level;
+    });
+    
+    // EXP at start of current level
+    let expAtCurrentLevelStart = $derived.by(() => {
+        if (currentLevel === 1) return 0;
+        return LEVEL_BASE * (currentLevel - 1) + (LEVEL_MULTIPLIER * (currentLevel - 1) * (currentLevel - 2)) / 2;
+    });
+    
+    // EXP needed for next level
+    let expForNextLevel = $derived(LEVEL_BASE * currentLevel + (LEVEL_MULTIPLIER * currentLevel * (currentLevel - 1)) / 2);
+    
+    // Current EXP progress within this level
+    let currentLevelExp = $derived(karmaPoints - expAtCurrentLevelStart);
+    
+    // Total EXP needed to reach next level from start of current level
+    let expNeeded = $derived(expForNextLevel - expAtCurrentLevelStart);
+    
+    // Progress percentage
+    let expProgress = $derived(expNeeded > 0 ? Math.min((currentLevelExp / expNeeded) * 100, 100) : 100);
+
     let karmaLevel = $derived.by(() => {
         if (karmaPoints >= 5000) return { title: 'Enlightened', color: '#8b5cf6' };
         if (karmaPoints >= 2000) return { title: 'Promaster', color: '#f59e0b' };
@@ -129,6 +171,11 @@
 <div class="karma-view">
     {#if loading}
         <div class="loading">Loading your productivity data…</div>
+    {:else if !gameModeEnabled}
+        <div class="empty-state">
+            <p>🎮 Game Mode is disabled</p>
+            <p class="empty-subtitle">Enable it in Settings to unlock karma, achievements, and EXP</p>
+        </div>
     {:else}
         <!-- Streak Banner -->
         <div class="streak-banner" class:active={streak > 0}>
@@ -139,6 +186,20 @@
                     {#if streak === 0}Complete {DAILY_GOAL} tasks today to start your streak!
                     {:else}Keep completing {DAILY_GOAL}+ tasks daily to maintain it!{/if}
                 </span>
+            </div>
+        </div>
+
+        <!-- EXP Bar -->
+        <div class="exp-card">
+            <div class="exp-header">
+                <span class="exp-level">Level {currentLevel}</span>
+                <span class="exp-karma">{karmaPoints} karma</span>
+            </div>
+            <div class="exp-bar-track">
+                <div class="exp-bar-fill" style="width: {expProgress}%"></div>
+            </div>
+            <div class="exp-fraction">
+                <span class="exp-current">{currentLevelExp}</span> / {expNeeded} EXP to Level {currentLevel + 1}
             </div>
         </div>
 
@@ -313,6 +374,70 @@
     .streak-sub {
         font-size: var(--font-size-sm);
         color: var(--color-text-secondary);
+    }
+
+    /* EXP Card */
+    .exp-card {
+        background: var(--color-bg-sidebar);
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
+        padding: var(--spacing-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="retro98"] .exp-card {
+        border: var(--border-outset);
+    }
+
+    .exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .exp-level {
+        font-size: var(--font-size-base);
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+
+    .exp-karma {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+    }
+
+    .exp-bar-track {
+        height: 12px;
+        background: var(--color-divider);
+        border-radius: var(--button-radius);
+        overflow: hidden;
+        border: var(--button-border);
+    }
+
+    :root[data-theme="retro98"] .exp-bar-track {
+        border: var(--border-inset);
+        background: white;
+        border-radius: 0;
+    }
+
+    .exp-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-priority-3));
+        border-radius: var(--button-radius);
+        transition: width 0.5s ease;
+    }
+
+    .exp-fraction {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-secondary);
+    }
+
+    .exp-current {
+        font-weight: 700;
+        color: var(--color-text-primary);
     }
 
     .goals-row {

@@ -20,6 +20,7 @@
     let sidebarAutoCollapse = $state(true);
     let animationsEnabled   = $state(true);
     let sparklesEnabled     = $state(true);
+    let gameModeEnabled     = $state(false);
     let keyboardHintsEnabled = $state(true);
     let fontSize       = $state<'small' | 'medium' | 'large'>('medium');
     let confirmDelete  = $state(true);
@@ -42,6 +43,7 @@
         sidebarAutoCollapse = localStorage.getItem('sidebarAutoCollapse') !== 'false';
         animationsEnabled   = localStorage.getItem('animationsEnabled') !== 'false';
         sparklesEnabled     = localStorage.getItem('sparklesEnabled') !== 'false';
+        gameModeEnabled     = localStorage.getItem('gameModeEnabled') === 'true';
         keyboardHintsEnabled = localStorage.getItem('keyboardHintsEnabled') !== 'false';
         fontSize            = (localStorage.getItem('fontSize') as any) || 'medium';
         confirmDelete       = localStorage.getItem('confirmDelete') !== 'false';
@@ -86,6 +88,10 @@
 
     function applySparkles(enabled: boolean) {
         localStorage.setItem('sparklesEnabled', String(enabled));
+    }
+
+    function applyGameMode(enabled: boolean) {
+        localStorage.setItem('gameModeEnabled', String(enabled));
     }
 
     function applyKeyboardHints(enabled: boolean) {
@@ -317,6 +323,20 @@
                         <div class="knob"></div>
                     </button>
                 </div>
+
+                <div class="setting-row">
+                    <span>🎮 Game Mode</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={gameModeEnabled}
+                        onclick={() => toggle('gameModeEnabled', gameModeEnabled, v => gameModeEnabled = v, applyGameMode)}
+                        aria-label="Toggle game mode"
+                        aria-pressed={gameModeEnabled}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+                <p class="setting-description">Enables karma, achievements, EXP bar, and notifications</p>
 
                 <div class="setting-row">
                     <span>Keyboard Hints</span>
@@ -611,6 +631,13 @@
         color: var(--color-text-primary);
         flex: 1;
         min-width: 0;
+    }
+
+    .setting-description {
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        margin: 0 0 var(--spacing-sm) 0;
+        padding-left: 4px;
     }
 
     .divider {

@@ -386,6 +386,22 @@ if compact mode is not on make centerY +55 instead of current +35
 
 make the sparkles spawn with center underneath cursor position instead
     
+add exp bar for karma, add game mode in settings that enables karma, achievements, karma notifications and exp bar
+
+karma page is showing game mode as disabled despite me just enabling it, requiring a window refresh, i also currently have -100/500 exp to level 2 for some reason, also today in karma page is showing 0/5 tasks despite me checking off some as complete
+
+i am not receiving any xp and task completion increase despite checking off multiple tasks even newly created ones in inbox and in a project
+
+i have:
+0. verified 0/5 tasks complete and 0/100 exp in karma view
+1. opened inbox
+2. added tasks called a, b, c, d, e to inbox
+3. checked off a
+4. looked at karma page
+5. checked off b and c
+6. looked at karma page
+7. karma page had 0 exp and 0/5 tasks complete which is wrong
+make a unit test that does the same thing and run it properly
 
 add facebook 2012 style theme
 
