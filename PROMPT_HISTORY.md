@@ -294,6 +294,10 @@ i am running macos 12 which means safari 15.6 limitation
 on web in safari 15.6: settings still disappears almost immediately after opening despite being left open, there is just a brief flash at the beginning and thats it, game mode still required full window refresh for karma page to work
 
 the settings modal still only briefly flashes and disappears despite sidebar entry staying active (meaning that it should be visible but isn't) there is nothing in console related to this meaning its likely an animation issue 
+
+make css adjustments:
+:root[data-compact="true"] .header add margin-bottom: 10px;
+:root[data-compact="true"] .header .search-box input add padding: 4px;
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

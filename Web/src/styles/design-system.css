@@ -660,6 +660,7 @@ select {
 
 :root[data-compact="true"] .header {
   height: 40px;
+  margin-bottom: 10px;
 }
 
 :root[data-compact="true"] h1 {

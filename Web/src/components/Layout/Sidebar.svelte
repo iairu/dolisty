@@ -518,6 +518,10 @@
       transition: border-color 0.2s, background-color 0.2s;
   }
   
+  :root[data-compact="true"] .search-box input {
+      padding: 4px;
+  }
+  
   .search-box input:focus {
       outline: 2px solid var(--color-primary);
       outline-offset: 0;
