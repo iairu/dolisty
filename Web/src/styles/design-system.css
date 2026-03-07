@@ -179,6 +179,7 @@
 
 /* ── Retro XP ────────────────────────────────────────────────────────── */
 :root[data-theme="retroXP"] {
+  --header-height: 30px;
   --color-primary: #004ecc;
   --color-primary-hover: #003db3;
   --color-bg-base: #ece9d8;
@@ -240,6 +241,10 @@
 
 :root[data-theme="retro98"] * {
   border-radius: 0 !important;
+}
+
+:root[data-theme="retro98"] {
+  --header-height: 24px;
 }
 
 

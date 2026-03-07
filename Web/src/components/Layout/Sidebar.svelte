@@ -487,7 +487,7 @@
       width: 6px;
       height: 100%;
       cursor: col-resize;
-      z-index: 20;
+      z-index: 150;
       transition: background-color 0.2s ease;
   }
 

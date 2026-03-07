@@ -319,6 +319,8 @@ remove padding from .upcoming-view as well
 
 group by none and group by date in inbox does not show subtasks like group by section
 
+make sure sidebar is not resizeable due to .task-input-container css and also every theme has same height of top page border due to the same css
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)
