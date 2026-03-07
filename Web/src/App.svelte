@@ -104,7 +104,7 @@
     // 1. Search Query
     if (searchQuery.trim()) {
         const foundTasks = SearchIndex.getInstance().search(searchQuery);
-        return foundTasks.filter(t => (isShowingCompleted || !t.isChecked) && !t.parentId);
+        return foundTasks.filter(t => (isShowingCompleted || !t.isChecked));
     }
 
     // 2. Project/View Filtering
@@ -114,7 +114,6 @@
         return tasks.filter(t => {
             if (!isShowingCompleted && t.isChecked) return false;
             if (!t.dueDate) return false;
-            if (t.parentId) return false; // Exclude subtasks
             return new Date(t.dueDate) <= today;
         });
     }
@@ -122,15 +121,15 @@
     if (activeProjectId === 'upcoming') {
         const today = new Date();
         today.setHours(0,0,0,0);
-        return tasks.filter(t => t.dueDate && new Date(t.dueDate) >= today && (isShowingCompleted || !t.isChecked) && !t.parentId);
+        return tasks.filter(t => t.dueDate && new Date(t.dueDate) >= today && (isShowingCompleted || !t.isChecked));
     }
 
     if (activeProjectId === 'inbox' || !activeProjectId) {
          // Inbox = No Project
-         return tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && (isShowingCompleted || !t.isChecked) && !t.parentId);
+         return tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && (isShowingCompleted || !t.isChecked));
     }
 
-    return tasks.filter(t => t.projectId === activeProjectId && (isShowingCompleted || !t.isChecked) && !t.parentId);
+    return tasks.filter(t => t.projectId === activeProjectId && (isShowingCompleted || !t.isChecked));
   });
 
   // Apply Sorting to filteredTasks

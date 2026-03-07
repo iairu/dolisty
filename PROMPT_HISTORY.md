@@ -317,6 +317,8 @@ remove padding from .task-input-container, set .input-container padding to be "3
 
 remove padding from .upcoming-view as well
 
+group by none and group by date in inbox does not show subtasks like group by section
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)
