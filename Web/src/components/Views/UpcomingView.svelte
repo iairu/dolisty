@@ -132,7 +132,7 @@
     .upcoming-view {
         flex: 1;
         overflow-y: auto;
-        padding: 0 var(--spacing-md);
+        padding: 0;
         padding-bottom: 80px;
     }
     

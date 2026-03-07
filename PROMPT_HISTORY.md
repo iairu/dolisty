@@ -301,6 +301,22 @@ make css adjustments:
 
 .nested-zone should have min-height 0 and padding 0, .node-content should have no gap and padding 0
 
+.input-container for tasks should always stick to the bottom of page even if task list is scrollable so that it is always there for user to see
+
+the container happens to be fixed on the right instead of bottom as of right now
+
+it is still not on bottom, put it back into main, make it position absolute + bottom 0, then add padding under tasks so the scroll will show all of them
+
+nevermind, put the task input to the top of the task list and have it be sticky so it sticks to the page header
+
+it should be position fixed instead + right:0, make sure to add top padding to task list equivalent of entire task input container height due to this
+
+it seems your position:fixed is not respected, are you adding css to the correct file?
+
+remove padding from .task-input-container, set .input-container padding to be "3px 12px", remove padding from .groups-container, adjust .task-list margin-top to be 48px from now on
+
+remove padding from .upcoming-view as well
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

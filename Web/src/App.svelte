@@ -1486,6 +1486,13 @@
 
       <div slot="default" class="task-view {(viewMode === 'board' && !showKarmaView && !showActivityLog && !showLabelsFilters) ? 'board-mode' : ''}">
           <button class="hamburger no-drag" onclick={() => isSidebarOpen = !isSidebarOpen} aria-label="Toggle Sidebar">☰</button>
+          
+          {#if viewMode === 'list' && !searchQuery && activeProjectId !== 'calendar' && !showKarmaView && !showActivityLog && !showHistoryLog && !showLabelsFilters}
+              <div class="task-input-container">
+                   <TaskInput onsubmit={(d: any) => addTask({ detail: d } as CustomEvent<any>)} />
+              </div>
+          {/if}
+          
           <div class="task-list">
               {#if loading}
                   <SkeletonLoader rows={7} />
@@ -1582,12 +1589,6 @@
                           on:nestedReorder={handleNestedReorder}
                        />
                   {/if}
-              {/if}
-
-              {#if viewMode === 'list' && !searchQuery && activeProjectId !== 'calendar' && !showKarmaView && !showActivityLog && !showHistoryLog && !showLabelsFilters}
-                  <div class="task-input-container">
-                       <TaskInput onsubmit={(d: any) => addTask({ detail: d } as CustomEvent<any>)} />
-                  </div>
               {/if}
           </div>
       </div>
@@ -1705,13 +1706,35 @@
   .task-view {
       padding-top: 0;
   }
-  
+
   @media (max-width: 768px) {
       .task-view { padding-top: 48px; }
   }
   
+  /* Task input fixed at top - fixed under header */
+  .task-input-container {
+      position: fixed;
+      top: var(--header-height, 48px);
+      right: 0;
+      left: var(--sidebar-width, 280px);
+      background: var(--color-bg-base);
+      border-bottom: 1px solid var(--color-divider);
+      z-index: 100;
+      padding: 0;
+  }
+  
+  @media (max-width: 768px) {
+      .task-input-container {
+          left: 0;
+      }
+  }
+  
+  .input-container {
+      padding: 3px 12px;
+  }
+
   .task-list {
-      margin-top: var(--spacing-sm);
+      margin-top: 48px;
       height: 100%;
       display: flex;
       flex-direction: column;

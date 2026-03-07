@@ -163,7 +163,6 @@
         display: flex;
         flex-direction: column;
         gap: var(--spacing-xl);
-        padding-top: var(--spacing-md);
     }
     
     .group-header {

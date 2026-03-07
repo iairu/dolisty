@@ -17,7 +17,7 @@
         </div>
     </header>
   {/if}
-  
+
   <div class="content">
       <slot></slot>
   </div>
@@ -91,7 +91,7 @@
   .content {
       flex: 1;
       overflow-y: auto;
-      padding: var(--spacing-md) 0;
+      padding: 0;
       width: 100%;
       box-sizing: border-box;
   }
