@@ -58,9 +58,19 @@
   let showLabelsFilters = $state(false);
   let showCompletedMap = $state<Record<string, boolean>>({});
   let confirmData = $state<{ title: string, message: string, onConfirm: () => void, type?: 'danger' | 'info' } | null>(null);
+  let notification = $state<{ message: string, type: 'info' | 'success' } | null>(null);
+  let notificationTimeout: ReturnType<typeof setTimeout> | null = null;
 
   function showConfirm(title: string, message: string, onConfirm: () => void, type: 'danger' | 'info' = 'danger') {
       confirmData = { title, message, onConfirm, type };
+  }
+
+  function showNotification(message: string, type: 'info' | 'success' = 'info') {
+      if (notificationTimeout) clearTimeout(notificationTimeout);
+      notification = { message, type };
+      notificationTimeout = setTimeout(() => {
+          notification = null;
+      }, 2000);
   }
 
   function setSpecialView(view: 'karma' | 'activity' | 'labels' | null) {
@@ -938,7 +948,10 @@
    */
   async function handleUndo() {
       const entry = historyManager.undo();
-      if (!entry) return;
+      if (!entry) {
+          showNotification('Nothing to undo', 'info');
+          return;
+      }
 
       // For toggle actions, we need to revert the task state
       if (entry.action === 'toggle') {
@@ -955,6 +968,7 @@
               await activeAdapter.saveTask(reverted);
               window.dispatchEvent(new Event('taskToggled'));
           }
+          showNotification('Undo: Task ' + (entry.previousState?.isChecked ? 'unchecked' : 'checked'), 'info');
       }
 
       // For create actions, we need to delete the task
@@ -969,6 +983,7 @@
               for (const sub of subtasks) {
                   await activeAdapter.deleteTask(sub.id);
               }
+              showNotification('Undo: Task deleted', 'info');
           }
       }
 
@@ -978,6 +993,7 @@
               const restoredTask = { ...entry.previousState } as TodoItem;
               tasks = [...tasks, restoredTask];
               await activeAdapter.saveTask(restoredTask);
+              showNotification('Undo: Task restored', 'success');
           }
       }
   }
@@ -987,7 +1003,10 @@
    */
   async function handleRedo() {
       const entry = historyManager.redo();
-      if (!entry) return;
+      if (!entry) {
+          showNotification('Nothing to redo', 'info');
+          return;
+      }
 
       // For toggle actions, we need to reapply the task state
       if (entry.action === 'toggle') {
@@ -1004,6 +1023,7 @@
               await activeAdapter.saveTask(redone);
               window.dispatchEvent(new Event('taskToggled'));
           }
+          showNotification('Redo: Task ' + (entry.newState?.isChecked ? 'checked' : 'unchecked'), 'info');
       }
 
       // For create redo, we need to restore the task that was undone
@@ -1015,6 +1035,7 @@
                   const restoredTask = { ...entry.newState } as TodoItem;
                   tasks = [...tasks, restoredTask];
                   await activeAdapter.saveTask(restoredTask);
+                  showNotification('Redo: Task restored', 'success');
               }
           }
       }
@@ -1025,6 +1046,7 @@
           if (taskIdx !== -1) {
               tasks = tasks.filter(t => t.id !== entry.taskId);
               await activeAdapter.deleteTask(entry.taskId);
+              showNotification('Redo: Task deleted', 'info');
           }
       }
   }
@@ -1358,7 +1380,7 @@
       <KeyboardCheatsheet onclose={() => isCheatsheetOpen = false} />
   {/if}
   {#if confirmData}
-      <ConfirmationModal 
+      <ConfirmationModal
           title={confirmData.title}
           message={confirmData.message}
           type={confirmData.type}
@@ -1366,6 +1388,14 @@
           oncancel={() => confirmData = null}
       />
   {/if}
+
+  {#if notification}
+      <div class="notification-banner" class:info={notification.type === 'info'} class:success={notification.type === 'success'}>
+          <span class="notification-icon">{notification.type === 'success' ? '✓' : '↶'}</span>
+          <span class="notification-message">{notification.message}</span>
+      </div>
+  {/if}
+
   <!-- Mobile FAB: only shown on narrow screens -->
   <!-- svelte-ignore a11y_consider_explicit_label -->
   <button 
@@ -1572,5 +1602,78 @@
       .view-actions .group-select { display: none; }
       .view-actions .divider:not(:first-child) { display: none; }
       .action-group { gap: 0; }
+  }
+
+  /* Undo/Redo notification banner */
+  .notification-banner {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 10000;
+      animation: slideUpFade 0.3s ease-out forwards;
+      max-width: 90%;
+      width: auto;
+  }
+
+  @keyframes slideUpFade {
+      to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+      }
+      from {
+          transform: translateX(-50%) translateY(20px);
+          opacity: 0;
+      }
+  }
+
+  .notification-banner.info {
+      background: var(--color-bg-base);
+      border-color: var(--color-primary);
+  }
+
+  .notification-banner.success {
+      background: var(--color-bg-base);
+      border-color: var(--color-priority-4);
+  }
+
+  .notification-icon {
+      font-size: 16px;
+      font-weight: 600;
+      flex-shrink: 0;
+  }
+
+  .notification-banner.info .notification-icon {
+      color: var(--color-primary);
+  }
+
+  .notification-banner.success .notification-icon {
+      color: var(--color-priority-4);
+  }
+
+  .notification-message {
+      font-size: 13px;
+      color: var(--color-text-primary);
+      font-weight: 500;
+      white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+      .notification-banner {
+          bottom: 70px;
+          padding: 8px 12px;
+      }
+
+      .notification-message {
+          font-size: 12px;
+      }
   }
 </style>

@@ -332,6 +332,10 @@ implement cmd+z cmd+y for undo/redo, add unit test for all keyboard shortcuts
 
 cmd+z and cmd+y do nothing in browser when it comes to task creation, keyboard shortcuts triggered by ? instead of the ones in settings do not show the new keyboard shortcut combinations
 
+show a small undo/redo notification banner overlay for a second when that action is triggered
+
+add "no task to delete" and "no task to restore" notifications as well
+
 add facebook 2012 style theme
 
 add windows xp style theme
