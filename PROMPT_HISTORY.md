@@ -340,6 +340,9 @@ make the tab keybind autofocus task creation input (or creation inputs per secti
 
 when in kanban view quick add gets improperly triggered on top of proper task creation focus within "no section" column
 
+implement karma notifications and achievement gallery, add unit test for karma page numbers verification and notification display
+
+implement proper counting of achievement progress for all current achievements
 add facebook 2012 style theme
 
 add windows xp style theme

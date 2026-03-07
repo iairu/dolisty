@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import type { ActionLog } from '../../lib/types';
     import { activeAdapter } from '../../services/Adapter';
+    import { achievementManager, type Achievement } from '../../lib/AchievementManager';
 
     const DAILY_GOAL = 5;
     const WEEKLY_GOAL = 25;
@@ -10,8 +11,25 @@
 
     let logs = $state<ActionLog[]>([]);
     let loading = $state(true);
+    let achievements = $state<Achievement[]>([]);
+    let achievementNotifications = $state<{ achievement: Achievement, message: string }[]>([]);
+    let showAchievements = $state(false);
 
     onMount(async () => {
+        // Set up achievement unlock callback
+        achievementManager.setOnAchievementUnlocked((achievement) => {
+            achievementNotifications.push({
+                achievement,
+                message: `🏆 Unlocked: ${achievement.title}!`
+            });
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                achievementNotifications = achievementNotifications.filter(
+                    n => n.achievement.id !== achievement.id
+                );
+            }, 5000);
+        });
+
         try {
             // Add a timeout fallback so we don't hang forever if the adapter/bridge stalls
             await Promise.race([
@@ -25,12 +43,22 @@
         } finally {
             loading = false;
         }
-        
+
         // Listen for task toggle events to keep logs live
-        const refreshHandler = async () => { 
-            try { logs = await activeAdapter.getActionLogs(); } catch(e) {}
+        const refreshHandler = async () => {
+            try { 
+                logs = await activeAdapter.getActionLogs();
+                // Update achievements when logs change
+                achievementNotifications = achievementManager.updateProgress(logs, streak);
+                achievements = achievementManager.getAchievements();
+            } catch(e) {}
         };
         window.addEventListener('taskToggled', refreshHandler);
+        
+        // Initial achievement load
+        achievements = achievementManager.getAchievements();
+        achievementNotifications = achievementManager.updateProgress(logs, streak);
+        
         return () => window.removeEventListener('taskToggled', refreshHandler);
     });
 
@@ -92,6 +120,10 @@
         if (karmaPoints >= 100) return { title: 'Intermediate', color: '#10b981' };
         return { title: 'Beginner', color: '#6b7280' };
     });
+
+    let unlockedCount = $derived(achievements.filter(a => a.unlocked).length);
+    let totalAchievements = $derived(achievements.length);
+    let achievementProgress = $derived(totalAchievements > 0 ? Math.round((unlockedCount / totalAchievements) * 100) : 0);
 </script>
 
 <div class="karma-view">
@@ -181,7 +213,54 @@
                 <span class="stat-label">Karma Level</span>
             </div>
         </div>
+
+        <!-- Achievement Progress Card -->
+        <div class="achievement-card">
+            <div class="achievement-header">
+                <h3 class="achievement-title">🏆 Achievements</h3>
+                <button class="toggle-achievements-btn" onclick={() => showAchievements = !showAchievements}>
+                    {showAchievements ? 'Hide' : 'Show'} ({unlockedCount}/{totalAchievements})
+                </button>
+            </div>
+            <div class="achievement-progress-bar">
+                <div class="achievement-progress-fill" style="width: {achievementProgress}%"></div>
+            </div>
+            <div class="achievement-summary">
+                {unlockedCount} of {totalAchievements} unlocked ({achievementProgress}%)
+            </div>
+
+            {#if showAchievements}
+                <div class="achievement-gallery">
+                    {#each achievements as achievement}
+                        <div class="achievement-item" class:unlocked={achievement.unlocked} class:locked={!achievement.unlocked}>
+                            <span class="achievement-icon">{achievement.unlocked ? achievement.icon : '🔒'}</span>
+                            <div class="achievement-details">
+                                <span class="achievement-name">{achievement.title}</span>
+                                <span class="achievement-desc">{achievement.description}</span>
+                                {#if !achievement.unlocked}
+                                    <div class="achievement-progress-mini">
+                                        <div class="achievement-progress-mini-fill" style="width: {(achievement.progress / achievement.target) * 100}%"></div>
+                                    </div>
+                                    <span class="achievement-progress-text">{achievement.progress} / {achievement.target}</span>
+                                {/if}
+                            </div>
+                        </div>
+                    {/each}
+                </div>
+            {/if}
+        </div>
     {/if}
+
+    <!-- Achievement Unlock Notifications -->
+    {#each achievementNotifications as notification (notification.achievement.id)}
+        <div class="achievement-notification">
+            <span class="notification-icon">{notification.achievement.icon}</span>
+            <div class="notification-content">
+                <span class="notification-title">Achievement Unlocked!</span>
+                <span class="notification-message">{notification.achievement.title}</span>
+            </div>
+        </div>
+    {/each}
 </div>
 
 <style>
@@ -381,5 +460,208 @@
         color: var(--color-text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.5px;
+    }
+
+    /* Achievement Card */
+    .achievement-card {
+        background: var(--color-bg-sidebar);
+        border: var(--button-border);
+        border-radius: var(--border-radius-base);
+        padding: var(--spacing-md);
+        box-shadow: var(--card-shadow);
+    }
+
+    :root[data-theme="retro98"] .achievement-card {
+        border: var(--border-outset);
+    }
+
+    .achievement-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .achievement-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    .toggle-achievements-btn {
+        background: var(--color-bg-hover);
+        border: none;
+        border-radius: var(--button-radius);
+        padding: 4px 12px;
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .toggle-achievements-btn:hover {
+        background: var(--color-primary);
+        color: var(--color-text-on-primary);
+    }
+
+    .achievement-progress-bar {
+        height: 8px;
+        background: var(--color-divider);
+        border-radius: var(--button-radius);
+        overflow: hidden;
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .achievement-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-priority-3));
+        border-radius: var(--button-radius);
+        transition: width 0.5s ease;
+    }
+
+    .achievement-summary {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-secondary);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .achievement-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .achievement-item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm);
+        border-radius: var(--border-radius-base);
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        transition: all 0.2s;
+    }
+
+    .achievement-item.unlocked {
+        border-color: var(--color-primary);
+        background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+    }
+
+    .achievement-item.locked {
+        opacity: 0.7;
+        filter: grayscale(0.5);
+    }
+
+    .achievement-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .achievement-details {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .achievement-name {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    .achievement-desc {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-secondary);
+    }
+
+    .achievement-progress-mini {
+        height: 4px;
+        background: var(--color-divider);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 4px;
+    }
+
+    .achievement-progress-mini-fill {
+        height: 100%;
+        background: var(--color-primary);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+    }
+
+    .achievement-progress-text {
+        font-size: 10px;
+        color: var(--color-text-secondary);
+        margin-top: 2px;
+    }
+
+    /* Achievement Notifications */
+    .achievement-notification {
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        background: var(--color-bg-base);
+        border: 2px solid var(--color-primary);
+        border-radius: var(--border-radius-base);
+        padding: var(--spacing-md);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        z-index: 10001;
+        animation: slideInRight 0.4s ease-out forwards;
+        min-width: 280px;
+        max-width: 350px;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .notification-icon {
+        font-size: 32px;
+        flex-shrink: 0;
+    }
+
+    .notification-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .notification-title {
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .notification-message {
+        font-size: var(--font-size-base);
+        color: var(--color-text-primary);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .achievement-notification {
+            bottom: 80px;
+            right: 10px;
+            left: 10px;
+            min-width: auto;
+            max-width: none;
+        }
     }
 </style>
