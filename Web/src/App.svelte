@@ -34,6 +34,7 @@
   import ShortcutHint from './components/UI/ShortcutHint.svelte';
   import { shortcutManager } from './lib/ShortcutManager';
   import { historyManager } from './lib/HistoryManager';
+  import { karmaNotificationService } from './lib/KarmaNotificationService';
 
   // Get HLC instance once
   const hlc = HLC.getInstance();
@@ -64,6 +65,10 @@
   let notification = $state<{ message: string, type: 'info' | 'success' } | null>(null);
   let notificationTimeout: ReturnType<typeof setTimeout> | null = null;
   let gameModeEnabled = $state(false);
+  
+  // Karma tracking for notifications
+  let lastTaskDate = $state<string | null>(null);
+  let previousKarmaLevel = $state(1);
 
   function showConfirm(title: string, message: string, onConfirm: () => void, type: 'danger' | 'info' = 'danger') {
       confirmData = { title, message, onConfirm, type };
@@ -933,6 +938,11 @@
 
       if (updated.isChecked) {
            SoundService.playSound('complete');
+           
+           // Check for first task of the day
+           const today = new Date().toISOString().split('T')[0];
+           const isFirstTaskToday = lastTaskDate !== today;
+           
            // Log for Karma / Activity tracking — only pass the fields the adapter expects
            try {
                await activeAdapter.logAction({
@@ -940,6 +950,71 @@
                    actionType: 'completed',
                    projectId: task.projectId,
                });
+               
+               // Show karma notifications (only if game mode is enabled)
+               if (gameModeEnabled) {
+                   // First task notification
+                   if (isFirstTaskToday) {
+                       karmaNotificationService.showFirstTaskOfDay();
+                       lastTaskDate = today;
+                   }
+                   
+                   // Check for level up and streak completion after a delay
+                   setTimeout(async () => {
+                       try {
+                           const logs = await activeAdapter.getActionLogs();
+                           const completedLogs = logs.filter(l => l.actionType === 'completed');
+                           const karmaPoints = completedLogs.length * 10;
+                           
+                           // Calculate current level
+                           const LEVEL_BASE = 100;
+                           const LEVEL_MULTIPLIER = 50;
+                           let currentLevel = 1;
+                           let expNeededForNext = LEVEL_BASE;
+                           while (karmaPoints >= expNeededForNext) {
+                               currentLevel++;
+                               expNeededForNext = LEVEL_BASE * currentLevel + (LEVEL_MULTIPLIER * currentLevel * (currentLevel - 1)) / 2;
+                           }
+                           
+                           // Level up notification
+                           if (currentLevel > previousKarmaLevel) {
+                               karmaNotificationService.showLevelUp(currentLevel);
+                               previousKarmaLevel = currentLevel;
+                           }
+                           
+                           // Streak completion notification (5 tasks today = streak day complete)
+                           const todayStr = new Date().toISOString().split('T')[0];
+                           const todayCount = completedLogs.filter(l => {
+                               const logDate = new Date(l.timestamp).toISOString().split('T')[0];
+                               return logDate === todayStr;
+                           }).length;
+                           
+                           if (todayCount === 5) {
+                               // Calculate current streak
+                               let streak = 0;
+                               for (let i = 0; i < 30; i++) {
+                                   const d = new Date();
+                                   d.setDate(d.getDate() - i);
+                                   const dateStr = d.toISOString().split('T')[0];
+                                   const dayCount = completedLogs.filter(l => {
+                                       const logDate = new Date(l.timestamp).toISOString().split('T')[0];
+                                       return logDate === dateStr;
+                                   }).length;
+                                   if (dayCount >= 5) {
+                                       streak++;
+                                   } else if (i > 0) {
+                                       break;
+                                   }
+                               }
+                               if (streak > 0) {
+                                   karmaNotificationService.showStreakComplete(streak);
+                               }
+                           }
+                       } catch (e) {
+                           console.warn('Failed to check karma notifications:', e);
+                       }
+                   }, 100);
+               }
            } catch(e) { console.warn('logAction failed', e); }
            window.dispatchEvent(new Event('taskToggled'));
       } else {

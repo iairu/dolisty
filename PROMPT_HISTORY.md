@@ -403,6 +403,7 @@ i have:
 7. karma page had 0 exp and 0/5 tasks complete which is wrong
 make a unit test that does the same thing and run it properly
 
+karma is now properly working, add non-obtrusive notification banner in any current page such as when first task gets done in a day, when an achievement gets reached, when level up happens and when daily streak gets done
 add facebook 2012 style theme
 
 add windows xp style theme

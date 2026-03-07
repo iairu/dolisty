@@ -3,6 +3,7 @@
     import type { ActionLog } from '../../lib/types';
     import { activeAdapter } from '../../services/Adapter';
     import { achievementManager, type Achievement } from '../../lib/AchievementManager';
+    import { karmaNotificationService } from '../../lib/KarmaNotificationService';
 
     let { gameModeEnabled = false } = $props<{ gameModeEnabled?: boolean }>();
 
@@ -20,10 +21,17 @@
     onMount(async () => {
         // Set up achievement unlock callback
         achievementManager.setOnAchievementUnlocked((achievement) => {
+            // Show browser notification
             achievementNotifications.push({
                 achievement,
                 message: `🏆 Unlocked: ${achievement.title}!`
             });
+            
+            // Show karma notification banner
+            if (gameModeEnabled) {
+                karmaNotificationService.showAchievement(achievement.title, achievement.icon);
+            }
+            
             // Auto-hide after 5 seconds
             setTimeout(() => {
                 achievementNotifications = achievementNotifications.filter(
