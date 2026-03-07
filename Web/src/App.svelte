@@ -35,6 +35,9 @@
   import { shortcutManager } from './lib/ShortcutManager';
   import { historyManager } from './lib/HistoryManager';
 
+  // Get HLC instance once
+  const hlc = HLC.getInstance();
+
   // Svelte 5 Runes State
   let tasks = $state<TodoItem[]>([]);
   let projects = $state<Project[]>([]);
@@ -388,7 +391,7 @@
               isCollapsed: false,
               sortOrder: 0,
               updatedAt: new Date(),
-              hlc_timestamp: HLC.getInstance().now()
+              hlc_timestamp: hlc.now()
           };
           projectGroups = [defaultGroup];
           await activeAdapter.saveProjectGroup(defaultGroup);
@@ -433,7 +436,7 @@
       tags: parsed.tags,
       attachments: [],
       updatedAt: new Date(),
-      hlc_timestamp: HLC.getInstance().now()
+      hlc_timestamp: hlc.now()
     };
 
     // Record history for undo
@@ -457,7 +460,7 @@
           parentId, // Link to parent
           attachments: [],
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       tasks = [...tasks, newTask];
       await activeAdapter.saveTask(newTask);
@@ -474,7 +477,7 @@
           ...projects[projIndex],
           parentId,
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       projects[projIndex] = updatedProject;
       await activeAdapter.saveProject(updatedProject);
@@ -492,7 +495,7 @@
           isFavorite: false,
           parentId: defaultGroup?.id,
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       projects = [...projects, newProject];
       await activeAdapter.saveProject(newProject);
@@ -514,7 +517,7 @@
           isCollapsed: false,
           sortOrder: projectGroups.length,
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       projectGroups = [...projectGroups, newGroup];
       await activeAdapter.saveProjectGroup(newGroup);
@@ -561,7 +564,7 @@
                       isCollapsed: false,
                       sortOrder: 0,
                       updatedAt: new Date(),
-                      hlc_timestamp: HLC.getInstance().now()
+                      hlc_timestamp: hlc.now()
                   };
                   projectGroups = [...projectGroups, defaultGroup];
                   await activeAdapter.saveProjectGroup(defaultGroup);
@@ -569,7 +572,7 @@
               // Move all projects in the deleted group to the default group
               const moved = projects
                   .filter(p => p.parentId === id)
-                  .map(p => ({ ...p, parentId: defaultGroup!.id, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() }));
+                  .map(p => ({ ...p, parentId: defaultGroup!.id, updatedAt: new Date(), hlc_timestamp: hlc.now() }));
               if (moved.length > 0) {
                   projects = projects.map(p => moved.find(m => m.id === p.id) ?? p);
                   await Promise.all(moved.map(p => activeAdapter.saveProject(p)));
@@ -591,7 +594,7 @@
           ...projects[projIndex],
           name,
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       projects[projIndex] = updatedProject;
       await activeAdapter.saveProject(updatedProject);
@@ -606,7 +609,7 @@
           ...projectGroups[groupIndex],
           name,
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       projectGroups[groupIndex] = updatedGroup;
       await activeAdapter.saveProjectGroup(updatedGroup);
@@ -625,7 +628,7 @@
                    ...t,
                    sectionId: undefined,
                    updatedAt: new Date(),
-                   hlc_timestamp: HLC.getInstance().now()
+                   hlc_timestamp: hlc.now()
                }));
 
                tasks = tasks.map(t => {
@@ -663,7 +666,7 @@
            name,
            sortOrder: sections.filter(s => s.projectId === targetProjectId).length,
            updatedAt: new Date(),
-           hlc_timestamp: HLC.getInstance().now()
+           hlc_timestamp: hlc.now()
        };
        sections = [...sections, newSection];
        await activeAdapter.saveSection(newSection);
@@ -694,7 +697,7 @@
           dueDate,
           attachments: [],
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       tasks = [...tasks, newTask];
       await activeAdapter.saveTask(newTask);
@@ -732,7 +735,7 @@
           projectId: finalProjectId,
           sectionId: undefined, // Clear section when moving projects
           updatedAt: new Date(),
-          hlc_timestamp: HLC.getInstance().now()
+          hlc_timestamp: hlc.now()
       };
       tasks[taskIndex] = updatedTask;
       await activeAdapter.saveTask(updatedTask);
@@ -795,7 +798,7 @@
            projectId: target.projectId,
            priority: target.priority, // Adopt priority if grouped by priority
            updatedAt: new Date(),
-           hlc_timestamp: HLC.getInstance().now()
+           hlc_timestamp: hlc.now()
        };
        
        tasks[draggedIndex] = updated;
@@ -813,7 +816,7 @@
                        sectionId: target.sectionId, 
                        priority: target.priority,
                        updatedAt: new Date(),
-                       hlc_timestamp: HLC.getInstance().now()
+                       hlc_timestamp: hlc.now()
                    };
                    await activeAdapter.saveTask(tasks[idx]);
                }
@@ -830,7 +833,7 @@
               sectionId, // Assign to target section
               kanbanOrder: index, // Use exact array index
               updatedAt: new Date(),
-              hlc_timestamp: HLC.getInstance().now()
+              hlc_timestamp: hlc.now()
           };
       });
 
@@ -869,7 +872,7 @@
       const updated = event.detail;
       const index = tasks.findIndex(t => t.id === updated.id);
       if (index !== -1) {
-          tasks[index] = { ...updated, updatedAt: new Date(), hlc_timestamp: HLC.getInstance().now() };
+          tasks[index] = { ...updated, updatedAt: new Date(), hlc_timestamp: hlc.now() };
           await activeAdapter.saveTask(tasks[index]);
       }
   }
@@ -893,7 +896,7 @@
       historyManager.record('toggle', task.id, { isChecked: task.isChecked }, { isChecked: newCheckState });
 
       // Update the parent task
-      const updated = { ...task, isChecked: newCheckState, updatedAt: now, hlc_timestamp: HLC.getInstance().now() };
+      const updated = { ...task, isChecked: newCheckState, updatedAt: now, hlc_timestamp: hlc.now() };
 
       // Update local state first for immediate UI response
       const idx = tasks.findIndex(t => t.id === task.id);
@@ -908,7 +911,7 @@
               ...sub,
               isChecked: newCheckState,
               updatedAt: now,
-              hlc_timestamp: HLC.getInstance().now()
+              hlc_timestamp: hlc.now()
           }));
 
           // Update local state
@@ -963,7 +966,7 @@
                   ...task,
                   ...entry.previousState,
                   updatedAt: new Date(),
-                  hlc_timestamp: HLC.getInstance().now()
+                  hlc_timestamp: hlc.now()
               };
               tasks[taskIdx] = reverted;
               await activeAdapter.saveTask(reverted);
@@ -1018,7 +1021,7 @@
                   ...task,
                   ...entry.newState,
                   updatedAt: new Date(),
-                  hlc_timestamp: HLC.getInstance().now()
+                  hlc_timestamp: hlc.now()
               };
               tasks[taskIdx] = redone;
               await activeAdapter.saveTask(redone);

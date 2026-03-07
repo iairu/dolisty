@@ -343,6 +343,50 @@ when in kanban view quick add gets improperly triggered on top of proper task cr
 implement karma notifications and achievement gallery, add unit test for karma page numbers verification and notification display
 
 implement proper counting of achievement progress for all current achievements
+
+add sparkles when task is checked off in every theme with an option to disable this in settings and a unit test for both enabled and disabled states, run all unit tests
+
+completion sparkles only show up when completed tasks are unhidden, make the sparkles spawn around the checkbox and last longer than the instantenous task completion
+
+sparkles are supposed to happen around the checkbox and last past task completion for a second more, fix
+
+sparkles are still in checkbox, they're supposed to be AROUND the checkbox, use absolute positioning for them relative to the checkbox e.g. by using ::before or ::after
+
+you're still putting the sparkles container into button.checkbox which is wrong and cant work
+
+perfect, now make the animation last a second at most and retain itself for that second despite completed task disappearing
+
+fix Uncaught (in promise) TypeError: (intermediate value).getInstance is not a function
+    toggleTask App.svelte:925
+    createEventDispatcher index-client.js:178
+    toggle GroupedListView.svelte:97
+    createEventDispatcher index-client.js:178
+    handleToggle TaskNode.svelte:25
+    createEventDispatcher index-client.js:178
+    toggle TaskItem.svelte:55
+    
+    when checkin a task
+    
+Uncaught (in promise) TypeError: (intermediate value).getInstance is not a function
+    toggleTask App.svelte:928
+    createEventDispatcher index-client.js:178
+    toggle GroupedListView.svelte:97
+    createEventDispatcher index-client.js:178
+    handleToggle TaskNode.svelte:25
+    createEventDispatcher index-client.js:178
+    toggle TaskItem.svelte:55
+    
+    happens when checking off a task, when sparkles should appear immediately as the task disappears and fly away to the top of screen while fading as well
+
+the previous issue is unrelated to both HLC and sparkles, ignore it for now, handle this: sparkles do not appear because the task immediately disappears after being checked off, the task disappearance is ok but the sparkles should still appear around where the checkbox was and fly away to the top alongside fading
+
+i have adjusted sparkles for compact mode:
+[@TaskItem.svelte (34:35)](file:///Users/iairu/Desktop/todolist/Web/src/components/Task/TaskItem.svelte#L34:35) 
+if compact mode is not on make centerY +55 instead of current +35
+
+make the sparkles spawn with center underneath cursor position instead
+    
+
 add facebook 2012 style theme
 
 add windows xp style theme

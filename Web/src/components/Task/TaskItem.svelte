@@ -1,28 +1,60 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
   import type { TodoItem } from '../../lib/types';
+  import { sparklesService } from '../../lib/SparklesService';
 
   const dispatch = createEventDispatcher();
 
-  let { task, projectName } = $props<{ 
-      task: TodoItem, 
-      projectName?: string 
+  let { task, projectName } = $props<{
+      task: TodoItem,
+      projectName?: string
   }>();
-  
+
   // Derived state
   let priorityColor = $derived(`var(--color-priority-${task.priority})`);
   let priorityBg = $derived(`color-mix(in srgb, var(--color-priority-${task.priority}) 15%, transparent)`);
   let isOverdue = $derived(task.dueDate ? new Date(task.dueDate) < new Date() : false);
   
+  // Sparkles effect state
+  let sparklesEnabled = $state(true);
+
+  onMount(() => {
+      // Check if sparkles are enabled in localStorage
+      const stored = localStorage.getItem('sparklesEnabled');
+      sparklesEnabled = stored !== 'false'; // Default to true
+  });
+
+  function triggerSparkles(e: MouseEvent) {
+      if (!sparklesEnabled) return;
+
+      // Use cursor position for sparkles center
+      const cursorX = e.clientX - 15;
+      const cursorY = e.clientY - 15;
+      
+      // Adjust Y position based on compact mode
+
+      // Use the service to show sparkles - they'll persist independently
+      sparklesService.show({
+          x: cursorX,
+          y: cursorY,
+          duration: 1000
+      });
+  }
+
   function toggle(e: MouseEvent) {
       e.stopPropagation();
+      // Trigger sparkles BEFORE dispatching the toggle event
+      // This ensures sparkles show even if task will be hidden
+      if (!task.isChecked) {
+          triggerSparkles(e);
+      }
       dispatch('toggle', task);
   }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
-<div 
-    class="task-item" 
+<div
+    class="task-item"
     class:completed={task.isChecked}
     role="button"
     tabindex="0"
@@ -35,18 +67,20 @@
       </svg>
   </button>
 
-  <button class="checkbox" 
-          class:checked={task.isChecked} 
-          style="--priority-color: {priorityColor}; --priority-bg: {priorityBg}"
-          onclick={toggle}
-          aria-label="Toggle task completion"
-  >
-      <div class="checkbox-inner">
-          <svg width="12" height="12" viewBox="0 0 24 24" class="check-icon">
-              <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-          </svg>
-      </div>
-  </button>
+  <div class="checkbox-wrapper">
+      <button class="checkbox"
+              class:checked={task.isChecked}
+              style="--priority-color: {priorityColor}; --priority-bg: {priorityBg}"
+              onclick={toggle}
+              aria-label="Toggle task completion"
+      >
+          <div class="checkbox-inner">
+              <svg width="12" height="12" viewBox="0 0 24 24" class="check-icon">
+                  <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+          </div>
+      </button>
+  </div>
   
   <div class="content">
       <div class="title-row">
