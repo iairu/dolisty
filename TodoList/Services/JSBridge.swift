@@ -307,16 +307,15 @@ class JSBridge: ObservableObject {
     private func saveSection(_ data: [String: Any]) throws {
         guard let idString = data["id"] as? String,
               let uuid = UUID(uuidString: idString),
-              let name = data["name"] as? String,
-              let projectId = data["projectId"] as? String else {
+              let name = data["name"] as? String else {
             return
         }
-        
+
         let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
-        
+
         let request = NSFetchRequest<Section>(entityName: "Section")
         request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-        
+
         let section: Section
         if let existing = try context.fetch(request).first {
             if existing.hlc_timestamp > incomingHLC { return }
@@ -325,13 +324,13 @@ class JSBridge: ObservableObject {
             section = Section(context: context)
             section.id = uuid
         }
-        
+
         section.hlc_timestamp = incomingHLC
         section.updatedAt = Date()
-        
+
         section.name = name
         section.sortOrder = Int16(data["sortOrder"] as? Int ?? 0)
-        
+
         // Relationship
         if let pid = data["projectId"] as? String, let pUUID = UUID(uuidString: pid) {
              let pReq: NSFetchRequest<Project> = Project.fetchRequest()
@@ -340,7 +339,7 @@ class JSBridge: ObservableObject {
         } else {
              section.project = nil
         }
-        
+
         saveContext()
     }
     

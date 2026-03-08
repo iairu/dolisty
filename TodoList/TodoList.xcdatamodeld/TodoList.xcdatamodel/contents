@@ -1,68 +1,93 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A470a" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
-    <entity name="TodoItem" representedClassName="TodoItem" syncable="YES">
-
-        <attribute name="createdDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <attribute name="dueDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="isChecked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
-        <attribute name="isRecurring" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
-        <attribute name="kanbanOrder" optional="YES" attributeType="Double" usesScalarValueType="YES"/>
-        <attribute name="notes" optional="YES" attributeType="String"/>
-        <attribute name="priority" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
-        <attribute name="recurrenceRule" optional="YES" attributeType="String"/>
-        <attribute name="title" optional="YES" attributeType="String"/>
-        <attribute name="hlc_timestamp" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <relationship name="attachments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Attachment" inverseName="item" inverseEntity="Attachment"/>
-        <relationship name="children" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TodoItem" inverseName="parent" inverseEntity="TodoItem"/>
-        <relationship name="labels" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Label" inverseName="items" inverseEntity="Label"/>
-        <relationship name="parent" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="children" inverseEntity="TodoItem"/>
-        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Project" inverseName="items" inverseEntity="Project"/>
-        <relationship name="section" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Section" inverseName="items" inverseEntity="Section"/>
-    </entity>
-    <entity name="Project" representedClassName="Project" syncable="YES">
-        <attribute name="color" optional="YES" attributeType="String"/>
-        <attribute name="isFavorite" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
-        <attribute name="name" optional="YES" attributeType="String"/>
-        <attribute name="viewStyle" optional="YES" attributeType="String"/>
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="sortOrder" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
-        <attribute name="hlc_timestamp" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <relationship name="items" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TodoItem" inverseName="project" inverseEntity="Project"/>
-        <relationship name="sections" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Section" inverseName="project" inverseEntity="Section"/>
-    </entity>
-    <entity name="Section" representedClassName="Section" syncable="YES">
-        <attribute name="name" optional="YES" attributeType="String"/>
-        <attribute name="sortOrder" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="hlc_timestamp" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <relationship name="items" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="section" inverseEntity="Section"/>
-        <relationship name="project" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Project" inverseName="sections" inverseEntity="Project"/>
-    </entity>
-    <entity name="Label" representedClassName="Label" syncable="YES">
-        <attribute name="color" optional="YES" attributeType="String"/>
-        <attribute name="name" optional="YES" attributeType="String"/>
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <relationship name="items" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="labels" inverseEntity="TodoItem"/>
-    </entity>
-    <entity name="Attachment" representedClassName="Attachment" syncable="YES">
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="filePath" optional="YES" attributeType="String"/>
-        <attribute name="type" optional="YES" attributeType="String"/>
-        <attribute name="createdDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <relationship name="item" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TodoItem" inverseName="attachments" inverseEntity="TodoItem"/>
-    </entity>
-    <entity name="HistoryEvent" representedClassName="HistoryEvent" syncable="YES">
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="entityID" optional="YES" attributeType="String"/>
-        <attribute name="field" optional="YES" attributeType="String"/>
-        <attribute name="oldValue" optional="YES" attributeType="String"/>
-        <attribute name="newValue" optional="YES" attributeType="String"/>
-        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <attribute name="author" optional="YES" attributeType="String"/>
-        <attribute name="changeType" optional="YES" attributeType="String"/>
-    </entity>
+<?xml version="1.0" encoding="UTF-8"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1420" systemVersion="13.1" minimumToolsVersion="Automatic" sourceLanguage="Swift" usesXcode9AndLaterModelFileFormat="YES">
+    <entities>
+        <entity name="TodoItem" representedClassName="TodoItem" syncable="YES">
+            <attributes>
+                <attribute name="createdDate" optional="YES" attributeType="Date"/>
+                <attribute name="dueDate" optional="YES" attributeType="Date"/>
+                <attribute name="id" optional="YES" attributeType="UUID"/>
+                <attribute name="isChecked" optional="YES" attributeType="Boolean"/>
+                <attribute name="isRecurring" optional="YES" attributeType="Boolean"/>
+                <attribute name="kanbanOrder" optional="YES" attributeType="Double"/>
+                <attribute name="notes" optional="YES" attributeType="String"/>
+                <attribute name="priority" optional="YES" attributeType="Integer 16"/>
+                <attribute name="recurrenceRule" optional="YES" attributeType="String"/>
+                <attribute name="title" optional="YES" attributeType="String"/>
+                <attribute name="hlc_timestamp" optional="YES" attributeType="Integer 64"/>
+                <attribute name="updatedAt" optional="YES" attributeType="Date"/>
+            </attributes>
+            <relationships>
+                <relationship name="attachments" optional="YES" toMany="YES" deleteRule="Cascade" destinationEntity="Attachment" inverseName="item" inverseEntity="Attachment"/>
+                <relationship name="children" optional="YES" toMany="YES" deleteRule="Cascade" destinationEntity="TodoItem" inverseName="parent" inverseEntity="TodoItem"/>
+                <relationship name="labels" optional="YES" toMany="YES" deleteRule="Nullify" destinationEntity="Label" inverseName="items" inverseEntity="Label"/>
+                <relationship name="parent" optional="YES" toMany="NO" deleteRule="Nullify" destinationEntity="TodoItem" inverseName="children" inverseEntity="TodoItem"/>
+                <relationship name="project" optional="YES" toMany="NO" deleteRule="Nullify" destinationEntity="Project" inverseName="items" inverseEntity="TodoItem"/>
+                <relationship name="section" optional="YES" toMany="NO" deleteRule="Nullify" destinationEntity="Section" inverseName="items" inverseEntity="TodoItem"/>
+            </relationships>
+        </entity>
+        <entity name="Project" representedClassName="Project" syncable="YES">
+            <attributes>
+                <attribute name="color" optional="YES" attributeType="String"/>
+                <attribute name="isFavorite" optional="YES" attributeType="Boolean"/>
+                <attribute name="name" optional="YES" attributeType="String"/>
+                <attribute name="viewStyle" optional="YES" attributeType="String"/>
+                <attribute name="id" optional="YES" attributeType="UUID"/>
+                <attribute name="sortOrder" optional="YES" attributeType="Integer 16"/>
+                <attribute name="hlc_timestamp" optional="YES" attributeType="Integer 64"/>
+                <attribute name="updatedAt" optional="YES" attributeType="Date"/>
+            </attributes>
+            <relationships>
+                <relationship name="items" optional="YES" toMany="YES" deleteRule="Cascade" destinationEntity="TodoItem" inverseName="project" inverseEntity="Project"/>
+                <relationship name="sections" optional="YES" toMany="YES" deleteRule="Cascade" destinationEntity="Section" inverseName="project" inverseEntity="Project"/>
+            </relationships>
+        </entity>
+        <entity name="Section" representedClassName="Section" syncable="YES">
+            <attributes>
+                <attribute name="name" optional="YES" attributeType="String"/>
+                <attribute name="sortOrder" optional="YES" attributeType="Integer 16"/>
+                <attribute name="id" optional="YES" attributeType="UUID"/>
+                <attribute name="hlc_timestamp" optional="YES" attributeType="Integer 64"/>
+                <attribute name="updatedAt" optional="YES" attributeType="Date"/>
+            </attributes>
+            <relationships>
+                <relationship name="items" optional="YES" toMany="YES" deleteRule="Nullify" destinationEntity="TodoItem" inverseName="section" inverseEntity="Section"/>
+                <relationship name="project" optional="YES" toMany="NO" deleteRule="Nullify" destinationEntity="Project" inverseName="sections" inverseEntity="Project"/>
+            </relationships>
+        </entity>
+        <entity name="Label" representedClassName="Label" syncable="YES">
+            <attributes>
+                <attribute name="color" optional="YES" attributeType="String"/>
+                <attribute name="name" optional="YES" attributeType="String"/>
+                <attribute name="id" optional="YES" attributeType="UUID"/>
+            </attributes>
+            <relationships>
+                <relationship name="items" optional="YES" toMany="YES" deleteRule="Nullify" destinationEntity="TodoItem" inverseName="labels" inverseEntity="Label"/>
+            </relationships>
+        </entity>
+        <entity name="Attachment" representedClassName="Attachment" syncable="YES">
+            <attributes>
+                <attribute name="id" optional="YES" attributeType="UUID"/>
+                <attribute name="filePath" optional="YES" attributeType="String"/>
+                <attribute name="type" optional="YES" attributeType="String"/>
+                <attribute name="createdDate" optional="YES" attributeType="Date"/>
+            </attributes>
+            <relationships>
+                <relationship name="item" optional="YES" toMany="NO" deleteRule="Nullify" destinationEntity="TodoItem" inverseName="attachments" inverseEntity="Attachment"/>
+            </relationships>
+        </entity>
+        <entity name="HistoryEvent" representedClassName="HistoryEvent" syncable="YES">
+            <attributes>
+                <attribute name="id" optional="YES" attributeType="UUID"/>
+                <attribute name="entityID" optional="YES" attributeType="String"/>
+                <attribute name="field" optional="YES" attributeType="String"/>
+                <attribute name="oldValue" optional="YES" attributeType="String"/>
+                <attribute name="newValue" optional="YES" attributeType="String"/>
+                <attribute name="timestamp" optional="YES" attributeType="Date"/>
+                <attribute name="author" optional="YES" attributeType="String"/>
+                <attribute name="changeType" optional="YES" attributeType="String"/>
+            </attributes>
+            <relationships>
+            </relationships>
+        </entity>
+    </entities>
 </model>
