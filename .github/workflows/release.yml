@@ -12,13 +12,13 @@ permissions:
   contents: write
 
 env:
-  XCODE_PATH: /Applications/Xcode_16.2.app
+  XCODE_PATH: /Applications/Xcode_14.2.app
 
 jobs:
   # ── Compilation & unit tests on every push ───────────────────────────────
   test-xcode:
     name: Xcode Compilation Test
-    runs-on: macos-15
+    runs-on: macos-12
 
     steps:
       - name: Checkout
@@ -65,7 +65,7 @@ jobs:
   # ── Release builds (triggered by tag OR on main for artifacts) ───────────
   build-macos:
     name: Build macOS App
-    runs-on: macos-15
+    runs-on: macos-12
     needs: [test-xcode, test-web]
 
     steps:
