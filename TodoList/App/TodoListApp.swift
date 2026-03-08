@@ -69,7 +69,7 @@ struct TodoListApp: App {
 
 extension TodoListApp {
     private func sync() {
-        // Trigger sync manually if needed, mostly automatic with CloudKit
+        // Refresh data from local store
         PersistenceController.shared.container.viewContext.refreshAllObjects()
     }
 }

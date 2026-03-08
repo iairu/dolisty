@@ -60,14 +60,13 @@ class JSBridge: ObservableObject {
                     response = ["success": true]
                 case "getCloudValue":
                     if let key = payload["key"] as? String {
-                        response = ["value": NSUbiquitousKeyValueStore.default.string(forKey: key) ?? ""]
+                        response = ["value": UserDefaults.standard.string(forKey: key) ?? ""]
                     } else {
                         response = ["error": "Missing key"]
                     }
                 case "setCloudValue":
                     if let key = payload["key"] as? String, let value = payload["value"] as? String {
-                        NSUbiquitousKeyValueStore.default.set(value, forKey: key)
-                        NSUbiquitousKeyValueStore.default.synchronize()
+                        UserDefaults.standard.set(value, forKey: key)
                         response = ["success": true]
                     } else {
                         response = ["error": "Missing key or value"]
@@ -252,7 +251,7 @@ class JSBridge: ObservableObject {
     }
     
     private func fetchProjectGroups() throws -> [[String: Any]] {
-        if let data = NSUbiquitousKeyValueStore.default.data(forKey: "project_groups") ?? UserDefaults.standard.data(forKey: "project_groups"),
+        if let data = UserDefaults.standard.data(forKey: "project_groups"),
            let groups = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
             return groups
         }
@@ -262,9 +261,9 @@ class JSBridge: ObservableObject {
     private func saveProjectGroup(_ data: [String: Any]) throws {
         var groups = try fetchProjectGroups()
         guard let id = data["id"] as? String else { return }
-        
+
         let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
-        
+
         if let index = groups.firstIndex(where: { $0["id"] as? String == id }) {
             let existingHLC = Int64(groups[index]["hlc_timestamp"] as? String ?? "0") ?? 0
             if existingHLC > incomingHLC { return }
@@ -272,10 +271,8 @@ class JSBridge: ObservableObject {
         } else {
             groups.append(data)
         }
-        
+
         if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
-            NSUbiquitousKeyValueStore.default.set(encoded, forKey: "project_groups")
-            NSUbiquitousKeyValueStore.default.synchronize()
             UserDefaults.standard.set(encoded, forKey: "project_groups")
         }
     }
@@ -284,8 +281,6 @@ class JSBridge: ObservableObject {
         var groups = try fetchProjectGroups()
         groups.removeAll { $0["id"] as? String == id }
         if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
-            NSUbiquitousKeyValueStore.default.set(encoded, forKey: "project_groups")
-            NSUbiquitousKeyValueStore.default.synchronize()
             UserDefaults.standard.set(encoded, forKey: "project_groups")
         }
     }
@@ -350,7 +345,7 @@ class JSBridge: ObservableObject {
     }
     
     private func fetchActionLogs() throws -> [[String: Any]] {
-        if let data = NSUbiquitousKeyValueStore.default.data(forKey: "action_logs") ?? UserDefaults.standard.data(forKey: "action_logs"),
+        if let data = UserDefaults.standard.data(forKey: "action_logs"),
            let logs = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
             return logs
         }
@@ -360,7 +355,7 @@ class JSBridge: ObservableObject {
     private func saveActionLog(_ data: [String: Any]) throws {
         var logs = try fetchActionLogs()
         var entry = data
-        
+
         // Ensure ID and Timestamp exist if not provided by JS
         if entry["id"] == nil {
             entry["id"] = UUID().uuidString
@@ -369,17 +364,15 @@ class JSBridge: ObservableObject {
             let formatter = ISO8601DateFormatter()
             entry["timestamp"] = formatter.string(from: Date())
         }
-        
+
         logs.append(entry)
-        
+
         // Keep last 500 entries to match WebAdapter and avoid bloat
         if logs.count > 500 {
             logs = Array(logs.suffix(500))
         }
-        
+
         if let encoded = try? JSONSerialization.data(withJSONObject: logs) {
-            NSUbiquitousKeyValueStore.default.set(encoded, forKey: "action_logs")
-            NSUbiquitousKeyValueStore.default.synchronize()
             UserDefaults.standard.set(encoded, forKey: "action_logs")
         }
     }
