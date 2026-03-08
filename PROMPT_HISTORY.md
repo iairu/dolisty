@@ -361,6 +361,25 @@ Error: Process completed with exit code 1.
 
 ---
 
+build macos (intel) job is still getting "This job was cancelled"
+
+build macos (apple silicon) and windows are still getting the same error:
+
+    Compiling two-dolisty v0.1.0 (/Users/runner/work/2dolisty/2dolisty/Tauri/src-tauri)
+error: OUT_DIR env var is not set, do you have a build script?
+  --> src/lib.rs:13:10
+   |
+13 |     .run(tauri::generate_context!())
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `tauri::generate_context` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `two-dolisty` (lib) due to 1 previous error
+       Error failed to build app: failed to build app
+Error: Process completed with exit code 1.
+
+---
+
 have the ability to move tasks between projects (including inbox) by dragging and dropping them into the sidebar entry
 
 ---

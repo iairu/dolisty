@@ -76,17 +76,6 @@ jobs:
           cache: 'npm'
           cache-dependency-path: Web/package-lock.json
 
-      - name: Build Web
-        run: |
-          npm ci
-          npm run build
-        working-directory: Web
-
-      - name: Move Web dist to Tauri
-        run: |
-          mkdir -p Tauri/src-tauri/dist
-          cp -r Web/dist/* Tauri/src-tauri/dist/
-
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
         with:
@@ -127,7 +116,7 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
           cd Tauri
-          cargo tauri build --target x86_64-apple-darwin
+          npm run build -- --target x86_64-apple-darwin
 
       - name: Upload macOS App
         uses: actions/upload-artifact@v4
@@ -167,17 +156,6 @@ jobs:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: Web/package-lock.json
-
-      - name: Build Web
-        run: |
-          npm ci
-          npm run build
-        working-directory: Web
-
-      - name: Move Web dist to Tauri
-        run: |
-          mkdir -p Tauri/src-tauri/dist
-          cp -r Web/dist/* Tauri/src-tauri/dist/
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -219,7 +197,7 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
           cd Tauri
-          cargo tauri build --target aarch64-apple-darwin
+          npm run build -- --target aarch64-apple-darwin
 
       - name: Upload macOS App
         uses: actions/upload-artifact@v4
@@ -259,18 +237,6 @@ jobs:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: Web/package-lock.json
-
-      - name: Build Web
-        run: |
-          npm ci
-          npm run build
-        working-directory: Web
-
-      - name: Move Web dist to Tauri
-        run: |
-          mkdir -p Tauri/src-tauri/dist
-          Copy-Item -Recurse -Force Web/dist/* Tauri/src-tauri/dist/
-        shell: pwsh
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -341,7 +307,7 @@ jobs:
       - name: Build Tauri Windows
         run: |
           cd Tauri
-          cargo tauri build --target x86_64-pc-windows-msvc
+          npm run build -- --target x86_64-pc-windows-msvc
 
       - name: Upload Windows Installer (NSIS)
         uses: actions/upload-artifact@v4

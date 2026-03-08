@@ -1,10 +1,12 @@
 RESEARCH.md
 build.log
+build_log.txt
 build_ios.log
 build_mac.log
 .DS_Store
-build*
-build
+build_*.log
+build/
+Tauri/dist
 
 # Web build artifacts
 Web/dist
