@@ -1,5 +1,5 @@
 
-![2DoListy Logo](assets/logo.png)
+![2DoListy Logo](Assets/logo.png)
 
 # 2DoListy
 

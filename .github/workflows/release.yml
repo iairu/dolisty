@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s ${{ env.XCODE_PATH }}
+        run: sudo xcode-select -s ${{ env.XCODE_PATH }} || true
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -34,7 +34,7 @@ jobs:
         run: brew install imagemagick
 
       - name: Generate App Icons
-        run: ./scripts/generate_icons.sh
+        run: ./Scripts/generate_icons.sh
 
   # ── Web unit tests on every push ─────────────────────────────────────────
   test-web:
@@ -83,35 +83,35 @@ jobs:
       - name: Build Web & macOS App (using standardized scripts)
         run: |
           echo "🔨 Building with standardized scripts..."
-          ./scripts/build_all.sh
+          ./Scripts/build_all.sh
           echo "✅ Build complete!"
 
       - name: Verify Build Outputs
         run: |
           echo "=== Verifying WebDist ==="
-          ls -la TodoList/Resources/WebDist/
+          ls -la Apple/2DOListy/Resources/WebDist/
           
           echo "=== Verifying macOS App ==="
-          ls -la build/macos/DerivedData/Build/Products/Release/TodoList.app/Contents/MacOS/
+          ls -la Apple/build/macos/DerivedData/Build/Products/Release/2DOListy.app/Contents/MacOS/
 
       - name: Create DMG from Build
         run: |
           # Create DMG using standard macOS tools
-          APP_PATH="build/macos/DerivedData/Build/Products/Release/TodoList.app"
+          APP_PATH="Apple/build/macos/DerivedData/Build/Products/Release/2DOListy.app"
           
           mkdir -p $RUNNER_TEMP/macos-app
           cp -R "$APP_PATH" $RUNNER_TEMP/macos-app/
           
-          hdiutil create -volname "TodoList" \
+          hdiutil create -volname "2DOListy" \
             -srcfolder $RUNNER_TEMP/macos-app \
             -ov -format UDZO \
-            $RUNNER_TEMP/TodoList-macOS.dmg
+            $RUNNER_TEMP/2DOListy-macOS.dmg
 
       - name: Upload DMG Artifact
         uses: actions/upload-artifact@v4
         with:
           name: macos-dmg
-          path: ${{ runner.temp }}/TodoList-macOS.dmg
+          path: ${{ runner.temp }}/2DOListy-macOS.dmg
 
   build-web:
     name: Build Web App
@@ -130,19 +130,19 @@ jobs:
       - name: Build Web (using standardized script)
         run: |
           echo "🌐 Building web app with standardized script..."
-          ./scripts/build_web.sh
+          ./Scripts/build_web.sh
           echo "✅ Web build complete!"
 
       - name: Zip Web Build
         run: |
           cd Web/dist
-          zip -r ../../TodoList-Web.zip .
+          zip -r ../../2DOListy-Web.zip .
 
       - name: Upload Web Artifact
         uses: actions/upload-artifact@v4
         with:
           name: web-dist
-          path: TodoList-Web.zip
+          path: 2DOListy-Web.zip
 
   create-release:
     name: Create GitHub Release
@@ -170,8 +170,8 @@ jobs:
           body: |
             ## Downloads
 
-            - **TodoList-macOS.dmg** — macOS app (macOS 12+)
-            - **TodoList-Web.zip** — Web app (static files for any host)
+            - **2DOListy-macOS.dmg** — macOS app (macOS 12+)
+            - **2DOListy-Web.zip** — Web app (static files for any host)
 
             ### Installation
 
@@ -182,13 +182,13 @@ jobs:
             ### Build Information
 
             Built using standardized scripts:
-            - `./scripts/build_all.sh` — macOS app with embedded web assets
-            - `./scripts/build_web.sh` — Web app standalone
+            - `./Scripts/build_all.sh` — macOS app with embedded web assets
+            - `./Scripts/build_web.sh` — Web app standalone
 
             All build artifacts are generated using the same scripts as local development.
           files: |
-            ./artifacts/TodoList-macOS.dmg
-            ./artifacts/TodoList-Web.zip
+            ./artifacts/2DOListy-macOS.dmg
+            ./artifacts/2DOListy-Web.zip
           draft: false
           prerelease: false
         env:

@@ -1,31 +1,32 @@
-# TodoList Build Scripts
+# 2DOListy Build Scripts
 
-This directory contains scripts for building and running the TodoList app on different platforms.
+This directory contains scripts for building and running the 2DOListy app on different platforms.
 
 ## Quick Start
 
 ### macOS App (Recommended)
 Build and launch the macOS app in one command:
 ```bash
-./scripts/build_and_launch_macos.sh
+./Scripts/build_macos.sh && ./Scripts/launch_macos.sh
 ```
 
 ### Web App (Development)
 Run the web app with hot reload:
 ```bash
-./scripts/launch_web.sh
+./Scripts/launch_web.sh
 ```
 
 ## Available Scripts
 
 | Script | Description |
 |--------|-------------|
-| `build_and_launch_macos.sh` | **Main script** - Builds web assets, compiles macOS app, and launches it |
-| `build_web.sh` | Builds the web app and copies to `TodoList/Resources/WebDist/` |
+| `build_all.sh` | **Main script** - Builds web assets and compiles macOS app |
+| `build_macos.sh` | Builds the macOS wrapper application |
+| `build_web.sh` | Builds the web app and copies to `Apple/2DOListy/Resources/WebDist/` |
 | `launch_macos.sh` | Launches the already-built macOS app |
 | `launch_web.sh` | Runs the web app in development mode (Vite dev server) |
 | `generate_icons.sh` | Generates app icons from `assets/icon.png` (requires ImageMagick) |
-| `launch_ios.sh` | ℹ️ iOS is currently disabled - shows info message |
+| `build_ios.sh` | ℹ️ iOS is currently disabled - shows info message |
 
 ## Requirements
 
@@ -45,12 +46,12 @@ Run the web app with hot reload:
 ## Build Outputs
 
 ### macOS App
-- **Debug**: `build/macos/DerivedData/Build/Products/Debug/TodoList.app`
-- **Release**: `build/macos/DerivedData/Build/Products/Release/TodoList.app`
+- **Debug**: `Apple/build/macos/DerivedData/Build/Products/Debug/2DOListy.app`
+- **Release**: `Apple/build/macos/DerivedData/Build/Products/Release/2DOListy.app`
 
 ### Web App
 - **Development**: Runs on `http://localhost:5173`
-- **Production**: `Web/dist/` (also copied to `TodoList/Resources/WebDist/`)
+- **Production**: `Web/dist/` (also copied to `Apple/2DOListy/Resources/WebDist/`)
 
 ## Troubleshooting
 
@@ -73,8 +74,8 @@ sudo xcode-select -s /Applications/Xcode.app
 ```
 
 ### App won't launch
-1. Kill any existing instances: `killall TodoList`
-2. Rebuild: `./scripts/build_and_launch_macos.sh`
+1. Kill any existing instances: `killall 2DOListy`
+2. Rebuild: `./Scripts/build_macos.sh`
 3. Check Console.app for error messages
 
 ## Architecture Note

@@ -5,8 +5,11 @@
 
 set -e
 
-SOURCE_ICON="assets/icon.png"
-APP_ICON_DIR="TodoList/Assets.xcassets/AppIcon.appiconset"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
+
+SOURCE_ICON="$PROJECT_ROOT/assets/icon.png"
+APP_ICON_DIR="$PROJECT_ROOT/Apple/2DOListy/Assets.xcassets/AppIcon.appiconset"
 
 # Check if source icon exists
 if [ ! -f "$SOURCE_ICON" ]; then

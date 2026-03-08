@@ -8,7 +8,7 @@ build
 
 # Web build artifacts
 Web/dist
-TodoList/Resources/WebDist
+Apple/2DOListy/Resources/WebDist
 
 # Node modules
 node_modules

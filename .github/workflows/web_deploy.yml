@@ -28,7 +28,7 @@ jobs:
       - name: Build Web App (using standardized script)
         run: |
           echo "🌐 Building web app with standardized script..."
-          ./scripts/build_web.sh
+          ./Scripts/build_web.sh
           echo "✅ Web build complete!"
 
       - name: Upload Artifact

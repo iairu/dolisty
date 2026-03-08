@@ -10,7 +10,7 @@ echo "   The app now focuses on macOS and Web platforms only."
 echo ""
 echo "   To re-enable iOS support, you would need to:"
 echo "   1. Restore iOS build jobs in .github/workflows/release.yml"
-echo "   2. Re-add iOS entitlements to TodoList/TodoList.entitlements"
+echo "   2. Re-add iOS entitlements to Apple/2DOListy/2DOListy.entitlements"
 echo "   3. Restore iOS-specific build configurations in Xcode project"
 echo ""
 

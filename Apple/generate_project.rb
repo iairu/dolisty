@@ -35,6 +35,11 @@ end
 
 add_swift_files(project, app_group, target_macos, project_name)
 
+# Add Asset Catalog
+assets_ref = app_group.new_reference('Assets.xcassets')
+target_macos.resources_build_phase.add_file_reference(assets_ref, true)
+target_macos.build_configuration_list.set_setting('ASSETCATALOG_COMPILER_APPICON_NAME', 'AppIcon')
+
 # Script phase to build web app
 web_build_phase = target_macos.new_shell_script_build_phase("Build Web App")
 web_build_phase.shell_script = "cd \"${SRCROOT}/../Web\"\nnpm install\nnpm run build\nrm -rf \"${SRCROOT}/2DOListy/Resources/WebDist\"\nmkdir -p \"${SRCROOT}/2DOListy/Resources/WebDist\"\ncp -r dist/* \"${SRCROOT}/2DOListy/Resources/WebDist/\""

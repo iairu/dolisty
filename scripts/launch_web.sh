@@ -8,7 +8,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
-echo "🌐 Launching TodoList Web App (Development Mode)"
+echo "🌐 Launching 2DOListy Web App (Development Mode)"
 echo ""
 echo "   Starting Vite dev server..."
 echo ""

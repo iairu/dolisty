@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Build macOS App Only
-# Does not build web assets - assumes they already exist in TodoList/Resources/WebDist/
+# Does not build web assets - assumes they already exist in Apple/2DOListy/Resources/WebDist/
 
 set -e
 
@@ -11,7 +11,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 echo "🔨 Building macOS App..."
 echo ""
 
-cd "$PROJECT_ROOT"
+cd "$PROJECT_ROOT/Apple"
 
 # Find Xcode
 XCODE_PATH="/Applications/Xcode.app"
@@ -19,10 +19,10 @@ if [ -d "/Applications/Xcode_16.2.app" ]; then
     XCODE_PATH="/Applications/Xcode_16.2.app"
 fi
 
-sudo xcode-select -s "$XCODE_PATH" 2>/dev/null || true
+export DEVELOPER_DIR="$XCODE_PATH/Contents/Developer"
 
-xcodebuild -project TodoList.xcodeproj \
-    -scheme TodoList \
+xcodebuild -project 2DOListy.xcodeproj \
+    -scheme 2DOListy \
     -configuration Release \
     -destination 'platform=macOS' \
     -derivedDataPath build/macos/DerivedData \
@@ -34,4 +34,4 @@ xcodebuild -project TodoList.xcodeproj \
 echo ""
 echo "✅ macOS build complete!"
 echo ""
-echo "   App: build/macos/DerivedData/Build/Products/Release/TodoList.app"
+echo "   App: Apple/build/macos/DerivedData/Build/Products/Release/2DOListy.app"
