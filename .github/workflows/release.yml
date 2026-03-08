@@ -129,6 +129,11 @@ jobs:
       - name: Generate App Icons
         run: ./scripts/generate_icons.sh
 
+      - name: Verify Icon Files
+        run: |
+          echo "Checking generated icon files..."
+          ls -la TodoList/Assets.xcassets/AppIcon.appiconset/ | head -20
+
       - name: Create Export Options Plist
         run: |
           cat > $RUNNER_TEMP/exportOptions.plist << EOF
@@ -170,7 +175,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             ONLY_ACTIVE_ARCH=YES \
             VALIDATE_WORKSPACE=NO \
-            COMPILER_INDEX_STORE_ENABLE=NO | xcpretty || exit 1
+            COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee $RUNNER_TEMP/build.log || {
+              echo "Build failed, checking logs..."
+              grep -i "error\|fail" $RUNNER_TEMP/build.log | tail -20
+              exit 1
+            }
 
       - name: Export IPA
         run: |
