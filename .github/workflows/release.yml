@@ -46,7 +46,18 @@ jobs:
       - name: Build Web
         run: npm run build
         working-directory: Web
-        # Web build is done here, each platform job will build locally
+
+      - name: Zip Web Build
+        run: |
+          cd Web/dist
+          zip -r ../../2DoListy-Web.zip .
+
+      - name: Upload Web Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-zip
+          path: 2DoListy-Web.zip
+          retention-days: 1
 
   # ── macOS Build (x86_64 Intel) ──────────────────────────────────────────
   build-macos-intel:
@@ -351,10 +362,16 @@ jobs:
     name: Create GitHub Release
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [build-macos-intel, build-macos-arm, build-windows]
+    needs: [test-web, build-macos-intel, build-macos-arm, build-windows]
     if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
+      - name: Download Web Build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build-zip
+          path: ./artifacts
+
       - name: Download macOS Intel DMG
         uses: actions/download-artifact@v4
         with:
@@ -394,6 +411,9 @@ jobs:
             - **2DoListy_*.exe** — NSIS installer (recommended)
             - **2DoListy_*.msi** — MSI installer (enterprise)
 
+            ### Web
+            - **2DoListy-Web.zip** — Static files for web deployment
+
             ---
 
             ### Installation
@@ -424,6 +444,7 @@ jobs:
             ./artifacts/*.dmg
             ./artifacts/*.exe
             ./artifacts/*.msi
+            ./artifacts/*.zip
           draft: false
           prerelease: false
         env:
