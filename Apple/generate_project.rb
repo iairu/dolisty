@@ -7,6 +7,7 @@ project_path = "#{project_name}.xcodeproj"
 FileUtils.rm_rf(project_path)
 
 project = Xcodeproj::Project.new(project_path)
+project.build_configuration_list.set_setting('MACOSX_DEPLOYMENT_TARGET', '12.0')
 
 # Create groups
 app_group = project.main_group.new_group(project_name, project_name)

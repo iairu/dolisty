@@ -1,30 +1,41 @@
 import SwiftUI
+import AppKit
 
-#if os(macOS)
-class AppDelegate: NSObject, NSApplicationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
+    var mainWindow: NSWindow?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let contentView = ContentView()
+        
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            backing: .buffered, defer: false)
+        
+        window.center()
+        window.setFrameAutosaveName("Main Window")
+        window.contentView = NSHostingView(rootView: contentView)
+        window.makeKeyAndOrderFront(nil)
+        window.delegate = self
+        
+        self.mainWindow = window
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !flag {
-            for window in sender.windows {
-                window.makeKeyAndOrderFront(self)
-            }
+            mainWindow?.makeKeyAndOrderFront(nil)
         }
         return true
     }
 }
-#endif
 
 @main
 struct _2DOListyApp: App {
-    #if os(macOS)
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    #endif
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
-                #if os(macOS)
-                .frame(minWidth: 800, minHeight: 600)
-                #endif
+        Settings {
+            EmptyView()
         }
     }
 }
