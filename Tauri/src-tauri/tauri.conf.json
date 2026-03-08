@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "com.2dolisty.desktop",
   "build": {
-    "frontendDist": "../dist",
+    "frontendDist": "./dist",
     "devUrl": "http://localhost:5173",
     "beforeDevCommand": "cd ../Web && npm run dev",
     "beforeBuildCommand": ""

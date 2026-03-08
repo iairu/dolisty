@@ -73,8 +73,8 @@ jobs:
 
       - name: Move Web dist to Tauri
         run: |
-          mkdir -p dist
-          cp -r Web/dist/* dist/
+          mkdir -p Tauri/src-tauri/dist
+          cp -r Web/dist/* Tauri/src-tauri/dist/
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -157,8 +157,8 @@ jobs:
 
       - name: Move Web dist to Tauri
         run: |
-          mkdir -p dist
-          cp -r Web/dist/* dist/
+          mkdir -p Tauri/src-tauri/dist
+          cp -r Web/dist/* Tauri/src-tauri/dist/
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -241,8 +241,8 @@ jobs:
 
       - name: Move Web dist to Tauri
         run: |
-          mkdir -p dist
-          Copy-Item -Recurse -Force Web/dist/* dist/
+          mkdir -p Tauri/src-tauri/dist
+          Copy-Item -Recurse -Force Web/dist/* Tauri/src-tauri/dist/
         shell: pwsh
 
       - name: Setup Node (Tauri)
