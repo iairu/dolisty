@@ -111,113 +111,6 @@ jobs:
           name: macos-dmg
           path: ${{ runner.temp }}/TodoList-macOS.dmg
 
-  build-ios:
-    name: Build iOS App
-    runs-on: macos-15
-    needs: [test-xcode]
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Select Xcode
-        run: sudo xcode-select -s ${{ env.XCODE_PATH }}
-
-      - name: Install ImageMagick
-        run: brew install imagemagick
-
-      - name: Generate App Icons
-        run: ./scripts/generate_icons.sh
-
-      - name: Verify Icon Files
-        run: |
-          echo "Checking generated icon files..."
-          ls -la TodoList/Assets.xcassets/AppIcon.appiconset/ | head -20
-
-      - name: Create Export Options Plist
-        run: |
-          cat > $RUNNER_TEMP/exportOptions.plist << EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>method</key>
-            <string>development</string>
-            <key>teamID</key>
-            <string></string>
-            <key>uploadBitcode</key>
-            <false/>
-            <key>uploadSymbols</key>
-            <true/>
-            <key>compileBitcode</key>
-            <false/>
-          </dict>
-          </plist>
-          EOF
-
-      - name: Build iOS App
-        run: |
-          set -o pipefail && xcodebuild -project TodoList.xcodeproj \
-            -scheme TodoList \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath $RUNNER_TEMP/TodoList-ios.xcarchive \
-            -allowProvisioningUpdates \
-            -skipMacroValidation \
-            -skipPackagePluginValidation \
-            ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME=AccentColor \
-            ASSETCATALOG_COMPILER_APPICON_NAME=AppIcon \
-            ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOLS=NO \
-            ASSETCATALOG_COMPILER_TARGET_DEVICE=iphone \
-            GCC_PREPROCESSOR_DEFINITIONS='$(GCC_PREPROCESSOR_DEFINITIONS) SWIFT_PACKAGE=1' \
-            archive \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            ONLY_ACTIVE_ARCH=YES \
-            VALIDATE_WORKSPACE=NO \
-            COMPILER_INDEX_STORE_ENABLE=NO \
-            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
-            TARGETED_DEVICE_FAMILY=1,2 2>&1 | tee $RUNNER_TEMP/build.log || {
-              echo "Build failed, checking logs..."
-              grep -i "error\|fail" $RUNNER_TEMP/build.log | tail -30
-              exit 1
-            }
-
-      - name: Export IPA
-        run: |
-          xcodebuild -exportArchive \
-            -archivePath $RUNNER_TEMP/TodoList-ios.xcarchive \
-            -exportPath $RUNNER_TEMP/iOS-export \
-            -exportOptionsPlist $RUNNER_TEMP/exportOptions.plist \
-            -allowProvisioningUpdates \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO || {
-              echo "Export failed, creating IPA manually..."
-              mkdir -p $RUNNER_TEMP/Payload
-              cp -R "$RUNNER_TEMP/TodoList-ios.xcarchive/Products/Applications/TodoList.app" $RUNNER_TEMP/Payload/
-              cd $RUNNER_TEMP
-              zip -r TodoList-iOS.ipa Payload
-            }
-
-      - name: Ensure IPA Exists
-        run: |
-          if [ ! -f "$RUNNER_TEMP/TodoList-iOS.ipa" ]; then
-            if [ -d "$RUNNER_TEMP/iOS-export/TodoList.app" ]; then
-              mkdir -p $RUNNER_TEMP/Payload
-              cp -R "$RUNNER_TEMP/iOS-export/TodoList.app" $RUNNER_TEMP/Payload/
-              cd $RUNNER_TEMP
-              zip -r TodoList-iOS.ipa Payload
-            fi
-          fi
-
-      - name: Upload IPA Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-ipa
-          path: ${{ runner.temp }}/TodoList-iOS.ipa
-
   build-web:
     name: Build Web App
     runs-on: ubuntu-latest
@@ -249,7 +142,7 @@ jobs:
   create-release:
     name: Create GitHub Release
     runs-on: ubuntu-latest
-    needs: [build-macos, build-ios, build-web]
+    needs: [build-macos, build-web]
     if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
@@ -257,12 +150,6 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: macos-dmg
-          path: ./artifacts
-
-      - name: Download iOS IPA
-        uses: actions/download-artifact@v4
-        with:
-          name: ios-ipa
           path: ./artifacts
 
       - name: Download Web Zip
@@ -279,19 +166,15 @@ jobs:
             ## Downloads
 
             - **TodoList-macOS.dmg** — macOS app (macOS 12+)
-            - **TodoList-iOS.ipa** — iOS app (iOS 15+, requires sideloading)
             - **TodoList-Web.zip** — Web app (static files for any host)
 
             ### Installation
 
             **macOS:** Open DMG → drag to Applications → right-click → Open on first launch.
 
-            **iOS:** Download IPA → sideload with AltStore or Sideloadly.
-
             **Web:** Extract ZIP → deploy to Netlify, Vercel, or any static host.
           files: |
             ./artifacts/TodoList-macOS.dmg
-            ./artifacts/TodoList-iOS.ipa
             ./artifacts/TodoList-Web.zip
           draft: false
           prerelease: false
