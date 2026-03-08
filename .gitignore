@@ -5,3 +5,33 @@ build_mac.log
 .DS_Store
 build*
 build
+
+# Web build artifacts
+Web/dist
+TodoList/Resources/WebDist
+
+# Node modules
+node_modules
+
+# Xcode
+xcuserdata
+DerivedData
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# CocoaPods
+Pods/
+*.xcworkspace
+!default.xcworkspace
+
+# Carthage
+Carthage/Build/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.pins
+Package.resolved
