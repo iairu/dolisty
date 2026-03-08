@@ -62,7 +62,7 @@ jobs:
   # ── macOS Build (x86_64 Intel) ──────────────────────────────────────────
   build-macos-intel:
     name: Build macOS (Intel)
-    runs-on: macos-13
+    runs-on: macos-14
     timeout-minutes: 120
 
     steps:
