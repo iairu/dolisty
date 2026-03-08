@@ -88,13 +88,16 @@ jobs:
         with:
           targets: x86_64-apple-darwin
 
+      - name: Clean Cargo cache (ensure fresh build)
+        run: |
+          rm -rf Tauri/src-tauri/target
+
       - name: Cache Cargo
         uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            Tauri/src-tauri/target
           key: ${{ runner.os }}-cargo-${{ hashFiles('Tauri/src-tauri/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
@@ -172,13 +175,16 @@ jobs:
         with:
           targets: aarch64-apple-darwin
 
+      - name: Clean Cargo cache (ensure fresh build)
+        run: |
+          rm -rf Tauri/src-tauri/target
+
       - name: Cache Cargo
         uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            Tauri/src-tauri/target
           key: ${{ runner.os }}-arm-cargo-${{ hashFiles('Tauri/src-tauri/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-arm-cargo-
@@ -257,13 +263,18 @@ jobs:
         with:
           targets: x86_64-pc-windows-msvc
 
+      - name: Clean Cargo cache (ensure fresh build)
+        run: |
+          if (Test-Path "Tauri\src-tauri\target") {
+            Remove-Item -Recurse -Force "Tauri\src-tauri\target"
+          }
+
       - name: Cache Cargo
         uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            Tauri/src-tauri/target
           key: ${{ runner.os }}-cargo-${{ hashFiles('Tauri/src-tauri/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
