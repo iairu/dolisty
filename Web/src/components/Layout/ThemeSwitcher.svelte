@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { CloudStorage } from '../../services/CloudStorage';
 
     // Support all theme values: system, light, dark, and custom themes (retro98, retroXP, classic2012, etc.)
     let theme = $state<string>('system');
@@ -18,10 +19,10 @@
 
     onMount(async () => {
         // App.svelte already syncs theme on initial load, just read from localStorage
-        const stored = localStorage.getItem('theme');
-        const storedLastLight = localStorage.getItem('lastLightTheme');
-        const storedLastDark = localStorage.getItem('lastDarkTheme');
-
+        const stored = CloudStorage.getItem('theme');
+        const storedLastLight = CloudStorage.getItem('lastLightTheme');
+        const storedLastDark = CloudStorage.getItem('lastDarkTheme');
+        
         if (stored) {
             theme = stored;
         }
@@ -43,15 +44,15 @@
     });
 
     function toggleTheme() {
-        // Re-read from localStorage to get latest values (in case Settings changed them)
-        const storedLastLight = localStorage.getItem('lastLightTheme');
-        const storedLastDark = localStorage.getItem('lastDarkTheme');
+        // Re-read from CloudStorage to get latest values (in case Settings changed them)
+        const storedLastLight = CloudStorage.getItem('lastLightTheme');
+        const storedLastDark = CloudStorage.getItem('lastDarkTheme');
         if (storedLastLight) lastLightTheme = storedLastLight;
         if (storedLastDark) lastDarkTheme = storedLastDark;
-
+        
         const currentlyDark = isDarkTheme(theme);
         let newTheme: string;
-
+        
         if (currentlyDark) {
             // Switch to last light theme
             newTheme = lastLightTheme;
@@ -59,7 +60,7 @@
             // Switch to last dark theme
             newTheme = lastDarkTheme;
         }
-
+        
         // Update the last used theme for the category we're switching TO
         if (currentlyDark) {
             // Going from dark to light - save the new light theme
@@ -68,13 +69,13 @@
             // Going from light to dark - save the new dark theme
             lastDarkTheme = newTheme;
         }
-
+        
         theme = newTheme;
-
+        
         // Persist all values
-        localStorage.setItem('theme', theme);
-        localStorage.setItem('lastLightTheme', lastLightTheme);
-        localStorage.setItem('lastDarkTheme', lastDarkTheme);
+        CloudStorage.setItem('theme', theme);
+        CloudStorage.setItem('lastLightTheme', lastLightTheme);
+        CloudStorage.setItem('lastDarkTheme', lastDarkTheme);
         applyTheme(theme);
     }
 

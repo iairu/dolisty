@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { DataService } from '../../services/DataService';
+    import { CloudStorage } from '../../services/CloudStorage';
 
     let { onclose } = $props<{ onclose: () => void }>();
 
@@ -27,9 +28,13 @@
         isCompact           = localStorage.getItem('compactMode') === 'true';
         isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
         showCompleted       = localStorage.getItem('showCompleted') === 'true';
-        colorTheme          = localStorage.getItem('theme') || 'system';
-        lastLightTheme      = localStorage.getItem('lastLightTheme') || 'light';
-        lastDarkTheme       = localStorage.getItem('lastDarkTheme') || 'dark';
+        // Use CloudStorage for theme to stay in sync with App.svelte
+        await CloudStorage.syncKey('theme');
+        await CloudStorage.syncKey('lastLightTheme');
+        await CloudStorage.syncKey('lastDarkTheme');
+        colorTheme          = CloudStorage.getItem('theme') || 'system';
+        lastLightTheme      = CloudStorage.getItem('lastLightTheme') || 'light';
+        lastDarkTheme       = CloudStorage.getItem('lastDarkTheme') || 'dark';
         defaultView         = (localStorage.getItem('defaultView') as any) || 'list';
         defaultSort         = (localStorage.getItem('defaultSort') as any) || 'kanban';
         defaultGroupBy      = (localStorage.getItem('defaultGroupBy') as any) || 'date';
@@ -53,14 +58,15 @@
     });
 
     // ── Apply helpers ────────────────────────────────────────────────────────
-    function applyTheme(theme: string) {
+    async function applyTheme(theme: string) {
         const root = document.documentElement;
         if (theme === 'system') {
             root.removeAttribute('data-theme');
         } else {
             root.setAttribute('data-theme', theme);
         }
-        localStorage.setItem('theme', theme);
+        // Use CloudStorage for consistency with App.svelte
+        await CloudStorage.setItem('theme', theme);
     }
 
     function applyCompact(compact: boolean) {
@@ -101,9 +107,9 @@
 
     async function handleLightThemeChange(e: Event) {
         lastLightTheme = (e.target as HTMLSelectElement).value;
-        localStorage.setItem('lastLightTheme', lastLightTheme);
+        await CloudStorage.setItem('lastLightTheme', lastLightTheme);
         // If currently on a light theme, apply the change immediately
-        const currentTheme = localStorage.getItem('theme') || 'system';
+        const currentTheme = CloudStorage.getItem('theme') || 'system';
         const lightThemes = ['system', 'light', 'classic2012', 'retroXP', 'retro98', 'solarized', 'sepia'];
         if (lightThemes.includes(currentTheme)) {
             applyTheme(lastLightTheme);
@@ -113,9 +119,9 @@
 
     async function handleDarkThemeChange(e: Event) {
         lastDarkTheme = (e.target as HTMLSelectElement).value;
-        localStorage.setItem('lastDarkTheme', lastDarkTheme);
+        await CloudStorage.setItem('lastDarkTheme', lastDarkTheme);
         // If currently on a dark theme, apply the change immediately
-        const currentTheme = localStorage.getItem('theme') || 'system';
+        const currentTheme = CloudStorage.getItem('theme') || 'system';
         const darkThemes = ['dark', 'nord', 'dracula', 'ocean'];
         if (darkThemes.includes(currentTheme)) {
             applyTheme(lastDarkTheme);
