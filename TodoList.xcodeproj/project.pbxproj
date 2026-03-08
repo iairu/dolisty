@@ -29,8 +29,6 @@
 		5692E1433182D1F80D06FAD8 /* TaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4EA6FE8D43089F867E504D6 /* TaskRow.swift */; };
 		64B7832AEDA96F019F6AF2A1 /* HLC.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD2A45EA9E2F90EDB8007222 /* HLC.swift */; };
 		68B5822D306A321681097358 /* WebViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB232C284D8E427317BA9DA /* WebViewContainer.swift */; };
-		697A34BA461297FCA1A5350C /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151E049F0EFBFACEAECD88A3 /* Persistence.swift */; };
-		69ED4D4B13025C6DAD4A64B1 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151E049F0EFBFACEAECD88A3 /* Persistence.swift */; };
 		6C9E08A08EF41D75B0815403 /* NLPParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */; };
 		6D842CE0F14D7F237C33D7DA /* LazyTaskNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3620224C35CE4DFB92DA80AC /* LazyTaskNode.swift */; };
 		73B2B7C100D4D369B78157DD /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68AC4256A836B69DA21A292F /* Project.swift */; };
@@ -94,7 +92,6 @@
 		0476A12B89AAEF15C6BAAB16 /* NLPParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NLPParser.swift; path = Services/NLPParser.swift; sourceTree = "<group>"; };
 		0563D138C62F199C27658692 /* HistoryEvent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HistoryEvent.swift; path = Models/HistoryEvent.swift; sourceTree = "<group>"; };
 		07C71A06C588D6F76F48CBD8 /* SmartRecurrenceRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SmartRecurrenceRenderer.swift; path = Services/SmartRecurrenceRenderer.swift; sourceTree = "<group>"; };
-		151E049F0EFBFACEAECD88A3 /* Persistence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Persistence.swift; path = App/Persistence.swift; sourceTree = "<group>"; };
 		2B9F2EC13DA64775E9E8AC97 /* TodoList.xcdatamodel */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcdatamodel; path = TodoList.xcdatamodel; sourceTree = "<group>"; };
 		3620224C35CE4DFB92DA80AC /* LazyTaskNode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LazyTaskNode.swift; path = ../Views/Task/LazyTaskNode.swift; sourceTree = "<group>"; };
 		4B9F037489C9B3A51A950901 /* iOSCalendarView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = iOSCalendarView.swift; path = ../Views/Calendar/iOSCalendarView.swift; sourceTree = "<group>"; };
@@ -167,7 +164,6 @@
 			isa = PBXGroup;
 			children = (
 				59F3B448FA055FC375309693 /* TodoListApp.swift */,
-				151E049F0EFBFACEAECD88A3 /* Persistence.swift */,
 			);
 			name = App;
 			sourceTree = "<group>";
@@ -550,7 +546,6 @@
 			files = (
 				4A75D889FEDDA97848D43E7A /* TodoListApp.swift in Sources */,
 				9D20549ED0B642E0FF72315C /* QuickAddViewModel.swift in Sources */,
-				69ED4D4B13025C6DAD4A64B1 /* Persistence.swift in Sources */,
 				29A2C22AF9AB005DA5D29668 /* Label.swift in Sources */,
 				CAE9DC0666287416C53DC516 /* TodoItem.swift in Sources */,
 				73B2B7C100D4D369B78157DD /* Project.swift in Sources */,
@@ -591,7 +586,6 @@
 				F745B3364C9ED150D3D82DD8 /* DataHandlingTests.swift in Sources */,
 				F29CBC5397305EB8369C3BD1 /* UIResponsivityTests.swift in Sources */,
 				7DEF0B2E0A966155E7498B38 /* QuickAddViewModel.swift in Sources */,
-				697A34BA461297FCA1A5350C /* Persistence.swift in Sources */,
 				8D2964960EBA860834347161 /* Label.swift in Sources */,
 				E3B8F6BC2B7F8F191D863888 /* TodoItem.swift in Sources */,
 				B87550869A1254C055EB513A /* Attachment.swift in Sources */,

@@ -254,7 +254,7 @@ class NativeIOSAdapter implements DataAdapter {
         console.log('[NativeIOSAdapter] Bridge available:', this.bridgeAvailable);
     }
 
-    private async postMessage(name: string, body: any, retries = 3): Promise<any> {
+    private async postMessage(name: string, body: any, retries = 2): Promise<any> {
         // If bridge is not available, fallback to localStorage
         if (!this.bridgeAvailable) {
             console.warn(`[NativeIOSAdapter] Bridge not available, falling back to localStorage for ${name}`);
@@ -269,7 +269,7 @@ class NativeIOSAdapter implements DataAdapter {
                         delete (window as any)['callback_' + callbackId];
                         console.error(`[NativeIOSAdapter] ${name} timeout (attempt ${i + 1}/${retries})`);
                         reject(new Error("Bridge timeout"));
-                    }, 5000); // 5s timeout
+                    }, 800); // 800ms timeout - fail fast
 
                     (window as any)['callback_' + callbackId] = (response: any) => {
                         clearTimeout(timeoutId);
@@ -302,7 +302,7 @@ class NativeIOSAdapter implements DataAdapter {
                     console.error(`[NativeIOSAdapter] All retries failed for ${name}, falling back to localStorage`);
                     return this.fallbackToLocalStorage(name, body);
                 }
-                await new Promise(r => setTimeout(r, 500 * Math.pow(2, i))); // Exponential backoff
+                await new Promise(r => setTimeout(r, 100)); // Short delay between retries
             }
         }
     }

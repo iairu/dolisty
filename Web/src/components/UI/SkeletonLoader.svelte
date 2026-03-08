@@ -58,16 +58,20 @@
     }
 
     @keyframes skeletonPulse {
-        0%, 100% { opacity: 0.7; }
-        50% { opacity: 0.3; }
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 0.2; }
     }
 
     .skeleton-pulse {
-        animation: skeletonPulse 1.4s ease-in-out infinite;
+        animation: skeletonPulse 0.8s ease-in-out infinite;
+        animation-delay: calc(var(--skeleton-delay, 0) * 0.1s);
     }
 
-    .skeleton-row:nth-child(2) .skeleton-pulse { animation-delay: 0.15s; }
-    .skeleton-row:nth-child(3) .skeleton-pulse { animation-delay: 0.3s; }
-    .skeleton-row:nth-child(4) .skeleton-pulse { animation-delay: 0.45s; }
-    .skeleton-row:nth-child(5) .skeleton-pulse { animation-delay: 0.6s; }
+    .skeleton-row:nth-child(1) { --skeleton-delay: 0; }
+    .skeleton-row:nth-child(2) { --skeleton-delay: 1; }
+    .skeleton-row:nth-child(3) { --skeleton-delay: 2; }
+    .skeleton-row:nth-child(4) { --skeleton-delay: 3; }
+    .skeleton-row:nth-child(5) { --skeleton-delay: 4; }
+    .skeleton-row:nth-child(6) { --skeleton-delay: 5; }
+    .skeleton-row:nth-child(7) { --skeleton-delay: 6; }
 </style>

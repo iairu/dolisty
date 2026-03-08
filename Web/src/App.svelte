@@ -396,18 +396,26 @@
 
   async function loadData() {
     loading = true;
+    const startTime = Date.now();
+    const minDisplayTime = 100; // Minimum time to show skeleton (ms)
+    
     try {
+      console.log('[App] Starting data load...');
+      
       const [fetchedTasks, fetchedProjects, fetchedGroups, fetchedSections] = await Promise.all([
           activeAdapter.getTasks(),
           activeAdapter.getProjects(),
           activeAdapter.getProjectGroups(),
           activeAdapter.getSections()
       ]);
+      
+      console.log(`[App] Data loaded in ${Date.now() - startTime}ms: ${fetchedTasks.length} tasks, ${fetchedProjects.length} projects`);
+      
       tasks = fetchedTasks;
       projects = fetchedProjects;
       projectGroups = fetchedGroups;
       sections = fetchedSections;
-      
+
       const storedCompleted = CloudStorage.getItem('showCompletedMap');
       if (storedCompleted) {
         showCompletedMap = DataService.safeParseJSON<Record<string, boolean>>(storedCompleted, {});
@@ -427,9 +435,15 @@
           await activeAdapter.saveProjectGroup(defaultGroup);
       }
     } catch (e) {
-      console.error("Failed to load data", e);
+      console.error("[App] Failed to load data", e);
     } finally {
+      // Ensure minimum display time to avoid flicker
+      const elapsedTime = Date.now() - startTime;
+      if (elapsedTime < minDisplayTime) {
+        await new Promise(resolve => setTimeout(resolve, minDisplayTime - elapsedTime));
+      }
       loading = false;
+      console.log(`[App] Loading complete in ${Date.now() - startTime}ms`);
     }
   }
 

@@ -1,62 +1,31 @@
 import Foundation
 import WebKit
-import CoreData
 
 @MainActor
 class JSBridge: ObservableObject {
-    let context = PersistenceController.shared.container.viewContext
-    
+
     // Handle incoming messages from JS
     func handleMessage(_ body: [String: Any], webView: WKWebView?) {
         guard let name = body["name"] as? String,
               let callbackId = body["callbackId"] as? String else {
-            print("Invalid message format")
+            print("[JSBridge] Invalid message format")
             return
         }
-        
+
         let payload = body["body"] as? [String: Any] ?? [:]
-        
+
         Task { @MainActor in
             let response: Any
+            
             do {
                 switch name {
-                case "getTasks":
-                    response = try fetchTasks()
-                case "saveTask":
-                    try saveTask(payload)
+                case "getTasks", "getProjects", "getSections", "getProjectGroups", "getActionLogs":
+                    response = try handleGetRequest(name, payload: payload)
+                case "saveTask", "saveProject", "saveSection", "saveProjectGroup", "logAction":
+                    try handleSaveRequest(name, payload: payload)
                     response = ["success": true]
-                case "deleteTask":
-                    if let id = payload["id"] as? String {
-                        try deleteTask(id)
-                    }
-                    response = ["success": true]
-                case "getProjects":
-                    response = try fetchProjects()
-                case "saveProject":
-                    try saveProject(payload)
-                    response = ["success": true]
-                case "getSections":
-                    response = try fetchSections()
-                case "saveSection":
-                    try saveSection(payload)
-                    response = ["success": true]
-                case "deleteProject":
-                    if let id = payload["id"] as? String {
-                        try deleteProject(id)
-                    }
-                    response = ["success": true]
-                case "getProjectGroups":
-                    response = try fetchProjectGroups()
-                case "saveProjectGroup":
-                    try saveProjectGroup(payload)
-                    response = ["success": true]
-                case "deleteProjectGroup":
-                    if let id = payload["id"] as? String {
-                        try deleteProjectGroup(id)
-                    }
-                    response = ["success": true]
-                case "logAction":
-                    try saveActionLog(payload)
+                case "deleteTask", "deleteProject", "deleteSection", "deleteProjectGroup":
+                    try handleDeleteRequest(name, payload: payload)
                     response = ["success": true]
                 case "getCloudValue":
                     if let key = payload["key"] as? String {
@@ -71,318 +40,221 @@ class JSBridge: ObservableObject {
                     } else {
                         response = ["error": "Missing key or value"]
                     }
+                case "saveAttachment":
+                    response = try saveAttachment(payload)
+                case "getAttachment":
+                    response = try getAttachment(payload)
+                case "addComment":
+                    response = try addComment(payload)
                 default:
                     response = ["error": "Unknown method: \(name)"]
                 }
-                
+
                 self.sendResponse(callbackId: callbackId, data: response, webView: webView)
-                
+
             } catch {
-                print("Bridge Error: \(error)")
+                print("[JSBridge] Error handling \(name): \(error)")
                 self.sendResponse(callbackId: callbackId, data: ["error": error.localizedDescription], webView: webView)
             }
         }
     }
-    
-    // --- Restored Methods ---
-    
-    private func fetchTasks() throws -> [[String: Any]] {
-        let request = NSFetchRequest<TodoItem>(entityName: "TodoItem")
-        let items = try context.fetch(request)
-        let formatter = ISO8601DateFormatter()
-        
-        return items.map { item in
-            var dict: [String: Any] = [
-                "id": item.id?.uuidString ?? UUID().uuidString,
-                "title": item.title ?? "",
-                "isChecked": item.isChecked,
-                "priority": Int(item.priority),
-                "isRecurring": item.isRecurring,
-                "kanbanOrder": item.kanbanOrder,
-                "hlc_timestamp": String(item.hlc_timestamp)
-            ]
-            if let created = item.createdDate { dict["createdDate"] = formatter.string(from: created) }
-            if let due = item.dueDate { dict["dueDate"] = formatter.string(from: due) }
-            if let updated = item.updatedAt { dict["updatedAt"] = formatter.string(from: updated) }
-            if let notes = item.notes { dict["notes"] = notes }
-            if let rule = item.recurrenceRule { dict["recurrenceRule"] = rule }
-            if let pid = item.project?.id?.uuidString { dict["projectId"] = pid }
-            if let sid = item.section?.id?.uuidString { dict["sectionId"] = sid }
-            if let pid = item.parent?.id?.uuidString { dict["parentId"] = pid }
-            return dict
+
+    // MARK: - GET Requests
+
+    private func handleGetRequest(_ name: String, payload: [String: Any]) throws -> Any {
+        switch name {
+        case "getTasks":
+            return getDataArray(forKey: "todolist_tasks_v1")
+        case "getProjects":
+            let projects = getDataArray(forKey: "todolist_projects_v1")
+            if projects.isEmpty {
+                return [[
+                    "id": "inbox",
+                    "name": "Inbox",
+                    "color": "#808080",
+                    "viewStyle": "list",
+                    "isFavorite": false,
+                    "updatedAt": ISO8601DateFormatter().string(from: Date()),
+                    "hlc_timestamp": "0"
+                ]]
+            }
+            return projects
+        case "getSections":
+            return getDataArray(forKey: "todolist_sections_v1")
+        case "getProjectGroups":
+            return getDataArray(forKey: "todolist_project_groups_v1")
+        case "getActionLogs":
+            return getDataArray(forKey: "todolist_action_logs_v1")
+        default:
+            throw NSError(domain: "JSBridge", code: 404, userInfo: [NSLocalizedDescriptionKey: "Unknown method: \(name)"])
         }
     }
 
-    private func saveTask(_ data: [String: Any]) throws {
-        guard let idString = data["id"] as? String,
-              let uuid = UUID(uuidString: idString),
-              let title = data["title"] as? String else { return }
-              
-        let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
-        let request = NSFetchRequest<TodoItem>(entityName: "TodoItem")
-        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-        
-        let item: TodoItem
-        if let existing = try context.fetch(request).first {
-             if existing.hlc_timestamp > incomingHLC { return }
-             item = existing
-        } else {
-            item = TodoItem(context: context)
-            item.id = uuid
-            item.createdDate = Date()
-        }
-        
-        item.hlc_timestamp = incomingHLC
-        item.updatedAt = Date()
-        item.title = title
-        item.isChecked = data["isChecked"] as? Bool ?? false
-        item.priority = Int16(data["priority"] as? Int ?? 4)
-        item.isRecurring = data["isRecurring"] as? Bool ?? false
-        item.recurrenceRule = data["recurrenceRule"] as? String
-        item.kanbanOrder = Double(data["kanbanOrder"] as? Double ?? 0)
-        if let notes = data["notes"] as? String { item.notes = notes }
-        
-        let formatter = ISO8601DateFormatter()
-        if let dateStr = data["dueDate"] as? String { item.dueDate = formatter.date(from: dateStr) }
-        else { item.dueDate = nil }
-        
-        if let pid = data["projectId"] as? String, let pUUID = UUID(uuidString: pid) {
-             let pr = NSFetchRequest<Project>(entityName: "Project")
-             pr.predicate = NSPredicate(format: "id == %@", pUUID as CVarArg)
-             item.project = try context.fetch(pr).first
-        } else { item.project = nil }
-        
-        if let sid = data["sectionId"] as? String, let sUUID = UUID(uuidString: sid) {
-             let sr = NSFetchRequest<Section>(entityName: "Section")
-             sr.predicate = NSPredicate(format: "id == %@", sUUID as CVarArg)
-             item.section = try context.fetch(sr).first
-        } else { item.section = nil }
-        
-        if let parId = data["parentId"] as? String, let parUUID = UUID(uuidString: parId) {
-             let pr = NSFetchRequest<TodoItem>(entityName: "TodoItem")
-             pr.predicate = NSPredicate(format: "id == %@", parUUID as CVarArg)
-             item.parent = try context.fetch(pr).first
-        } else { item.parent = nil }
+    // MARK: - SAVE Requests
 
-        saveContext()
-    }
-
-    private func deleteTask(_ id: String) throws {
-        guard let uuid = UUID(uuidString: id) else { return }
-        let request = NSFetchRequest<TodoItem>(entityName: "TodoItem")
-        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-        if let item = try context.fetch(request).first {
-            context.delete(item)
-            saveContext()
+    private func handleSaveRequest(_ name: String, payload: [String: Any]) throws {
+        switch name {
+        case "saveTask":
+            try saveDataItem(forKey: "todolist_tasks_v1", item: payload)
+        case "saveProject":
+            try saveDataItem(forKey: "todolist_projects_v1", item: payload)
+        case "saveSection":
+            try saveDataItem(forKey: "todolist_sections_v1", item: payload)
+        case "saveProjectGroup":
+            try saveDataItem(forKey: "todolist_project_groups_v1", item: payload)
+        case "logAction":
+            var log = payload
+            if log["id"] == nil {
+                log["id"] = UUID().uuidString
+            }
+            if log["timestamp"] == nil {
+                log["timestamp"] = ISO8601DateFormatter().string(from: Date())
+            }
+            try appendToDataArray(forKey: "todolist_action_logs_v1", item: log, maxCount: 500)
+        default:
+            throw NSError(domain: "JSBridge", code: 404, userInfo: [NSLocalizedDescriptionKey: "Unknown method: \(name)"])
         }
     }
 
-    private func fetchProjects() throws -> [[String: Any]] {
-        let request = NSFetchRequest<Project>(entityName: "Project")
-        let projects = try context.fetch(request)
-        return projects.map { p in
-            [
-                "id": p.id?.uuidString ?? UUID().uuidString,
-                "name": p.name ?? "Untitled",
-                "color": p.color ?? "#808080",
-                "viewStyle": p.viewStyle ?? "list",
-                "isFavorite": p.isFavorite,
-                "hlc_timestamp": String(p.hlc_timestamp)
-            ]
+    // MARK: - DELETE Requests
+
+    private func handleDeleteRequest(_ name: String, payload: [String: Any]) throws {
+        guard let id = payload["id"] as? String else {
+            throw NSError(domain: "JSBridge", code: 400, userInfo: [NSLocalizedDescriptionKey: "Missing id"])
+        }
+
+        switch name {
+        case "deleteTask":
+            try deleteDataItem(forKey: "todolist_tasks_v1", id: id)
+        case "deleteProject":
+            try deleteDataItem(forKey: "todolist_projects_v1", id: id)
+        case "deleteSection":
+            try deleteDataItem(forKey: "todolist_sections_v1", id: id)
+        case "deleteProjectGroup":
+            try deleteDataItem(forKey: "todolist_project_groups_v1", id: id)
+        default:
+            throw NSError(domain: "JSBridge", code: 404, userInfo: [NSLocalizedDescriptionKey: "Unknown method: \(name)"])
         }
     }
+
+    // MARK: - Attachments
+
+    private func saveAttachment(_ payload: [String: Any]) throws -> [String: String] {
+        guard let data = payload["data"] as? String else {
+            throw NSError(domain: "JSBridge", code: 400, userInfo: [NSLocalizedDescriptionKey: "Missing attachment data"])
+        }
+        
+        let attachmentId = UUID().uuidString
+        UserDefaults.standard.set(data, forKey: "attachment_\(attachmentId)")
+        return ["id": attachmentId]
+    }
+
+    private func getAttachment(_ payload: [String: Any]) throws -> [String: String?] {
+        guard let id = payload["id"] as? String else {
+            throw NSError(domain: "JSBridge", code: 400, userInfo: [NSLocalizedDescriptionKey: "Missing attachment id"])
+        }
+        
+        let data = UserDefaults.standard.string(forKey: "attachment_\(id)")
+        return ["data": data]
+    }
+
+    private func addComment(_ payload: [String: Any]) throws -> [String: Any] {
+        guard let taskId = payload["taskId"] as? String,
+              let text = payload["text"] as? String else {
+            throw NSError(domain: "JSBridge", code: 400, userInfo: [NSLocalizedDescriptionKey: "Missing taskId or text"])
+        }
+
+        var tasks = getDataArray(forKey: "todolist_tasks_v1")
+
+        for i in 0..<tasks.count {
+            if tasks[i]["id"] as? String == taskId {
+                var task = tasks[i]
+                var comments = task["comments"] as? [[String: Any]] ?? []
+
+                let newComment: [String: Any] = [
+                    "id": UUID().uuidString,
+                    "text": text,
+                    "createdAt": ISO8601DateFormatter().string(from: Date()),
+                    "author": "User"
+                ]
+                comments.append(newComment)
+                task["comments"] = comments
+                tasks[i] = task
+                break
+            }
+        }
+
+        try saveDataArray(forKey: "todolist_tasks_v1", array: tasks)
+
+        return [
+            "id": UUID().uuidString,
+            "text": text,
+            "createdAt": ISO8601DateFormatter().string(from: Date()),
+            "author": "User"
+        ]
+    }
+
+    // MARK: - Data Helpers
+
+    private func getDataArray(forKey key: String) -> [[String: Any]] {
+        guard let data = UserDefaults.standard.data(forKey: key),
+              let array = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
+            return []
+        }
+        return array
+    }
+
+    private func saveDataArray(forKey key: String, array: [[String: Any]]) throws {
+        let data = try JSONSerialization.data(withJSONObject: array)
+        UserDefaults.standard.set(data, forKey: key)
+    }
+
+    private func saveDataItem(forKey key: String, item: [String: Any]) throws {
+        guard let id = item["id"] as? String else {
+            throw NSError(domain: "JSBridge", code: 400, userInfo: [NSLocalizedDescriptionKey: "Missing item id"])
+        }
+
+        var array = getDataArray(forKey: key)
+        
+        for i in 0..<array.count {
+            if array[i]["id"] as? String == id {
+                array[i] = item
+                try saveDataArray(forKey: key, array: array)
+                return
+            }
+        }
+        
+        array.append(item)
+        try saveDataArray(forKey: key, array: array)
+    }
+
+    private func deleteDataItem(forKey key: String, id: String) throws {
+        var array = getDataArray(forKey: key)
+        array.removeAll { ($0["id"] as? String) == id }
+        try saveDataArray(forKey: key, array: array)
+    }
+
+    private func appendToDataArray(forKey key: String, item: [String: Any], maxCount: Int) throws {
+        var array = getDataArray(forKey: key)
+        array.append(item)
+        if array.count > maxCount {
+            array = Array(array.suffix(maxCount))
+        }
+        try saveDataArray(forKey: key, array: array)
+    }
+
+    // MARK: - Response
 
     private func sendResponse(callbackId: String, data: Any, webView: WKWebView?) {
         guard let webView = webView else { return }
         do {
             let jsonData = try JSONSerialization.data(withJSONObject: data, options: [])
             if let jsonString = String(data: jsonData, encoding: .utf8) {
-                // Match the callback pattern expected by NativeIOSAdapter in Adapter.ts
-                // The web code uses: window['callback_' + callbackId](response)
                 let js = "if (window['callback_\(callbackId)']) { window['callback_\(callbackId)'](\(jsonString)); delete window['callback_\(callbackId)']; }"
                 webView.evaluateJavaScript(js)
             }
         } catch {
-            print("Serialization error: \(error)")
-        }
-    }
-
-    private func saveProject(_ data: [String: Any]) throws {
-         // ... (existing saveProject implementation) ...
-         guard let idString = data["id"] as? String,
-               let uuid = UUID(uuidString: idString),
-               let name = data["name"] as? String else {
-             return
-         }
-         
-         let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
-         
-         let request = NSFetchRequest<Project>(entityName: "Project")
-         request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-         
-         let project: Project
-         if let existing = try context.fetch(request).first {
-             if existing.hlc_timestamp > incomingHLC { return }
-             project = existing
-         } else {
-             project = Project(context: context)
-             project.id = uuid
-         }
-         
-         project.hlc_timestamp = incomingHLC
-         project.updatedAt = Date()
-         
-         project.name = name
-         project.color = data["color"] as? String
-         project.viewStyle = data["viewStyle"] as? String
-         project.isFavorite = data["isFavorite"] as? Bool ?? false
-         
-         saveContext()
-    }
-    
-    private func deleteProject(_ id: String) throws {
-        guard let uuid = UUID(uuidString: id) else { return }
-        let request = NSFetchRequest<Project>(entityName: "Project")
-        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-        if let project = try context.fetch(request).first {
-            context.delete(project)
-            saveContext()
-        }
-    }
-    
-    private func fetchProjectGroups() throws -> [[String: Any]] {
-        if let data = UserDefaults.standard.data(forKey: "project_groups"),
-           let groups = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
-            return groups
-        }
-        return []
-    }
-    
-    private func saveProjectGroup(_ data: [String: Any]) throws {
-        var groups = try fetchProjectGroups()
-        guard let id = data["id"] as? String else { return }
-
-        let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
-
-        if let index = groups.firstIndex(where: { $0["id"] as? String == id }) {
-            let existingHLC = Int64(groups[index]["hlc_timestamp"] as? String ?? "0") ?? 0
-            if existingHLC > incomingHLC { return }
-            groups[index] = data
-        } else {
-            groups.append(data)
-        }
-
-        if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
-            UserDefaults.standard.set(encoded, forKey: "project_groups")
-        }
-    }
-    
-    private func deleteProjectGroup(_ id: String) throws {
-        var groups = try fetchProjectGroups()
-        groups.removeAll { $0["id"] as? String == id }
-        if let encoded = try? JSONSerialization.data(withJSONObject: groups) {
-            UserDefaults.standard.set(encoded, forKey: "project_groups")
-        }
-    }
-    
-    private func fetchSections() throws -> [[String: Any]] {
-        let request = NSFetchRequest<Section>(entityName: "Section")
-        request.sortDescriptors = [NSSortDescriptor(keyPath: \Section.sortOrder, ascending: true)]
-        
-        let sections = try context.fetch(request)
-        return sections.map { section in
-            var dict: [String: Any] = [
-                "id": section.id?.uuidString ?? UUID().uuidString,
-                "name": section.name ?? "",
-                "sortOrder": Int(section.sortOrder),
-                "hlc_timestamp": String(section.hlc_timestamp)
-            ]
-            if let pid = section.project?.id?.uuidString {
-                dict["projectId"] = pid
-            }
-            return dict
-        }
-    }
-    
-    private func saveSection(_ data: [String: Any]) throws {
-        guard let idString = data["id"] as? String,
-              let uuid = UUID(uuidString: idString),
-              let name = data["name"] as? String else {
-            return
-        }
-
-        let incomingHLC = Int64(data["hlc_timestamp"] as? String ?? "0") ?? 0
-
-        let request = NSFetchRequest<Section>(entityName: "Section")
-        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
-
-        let section: Section
-        if let existing = try context.fetch(request).first {
-            if existing.hlc_timestamp > incomingHLC { return }
-            section = existing
-        } else {
-            section = Section(context: context)
-            section.id = uuid
-        }
-
-        section.hlc_timestamp = incomingHLC
-        section.updatedAt = Date()
-
-        section.name = name
-        section.sortOrder = Int16(data["sortOrder"] as? Int ?? 0)
-
-        // Relationship
-        if let pid = data["projectId"] as? String, let pUUID = UUID(uuidString: pid) {
-             let pReq: NSFetchRequest<Project> = Project.fetchRequest()
-             pReq.predicate = NSPredicate(format: "id == %@", pUUID as CVarArg)
-             section.project = try context.fetch(pReq).first
-        } else {
-             section.project = nil
-        }
-
-        saveContext()
-    }
-    
-    private func fetchActionLogs() throws -> [[String: Any]] {
-        if let data = UserDefaults.standard.data(forKey: "action_logs"),
-           let logs = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {
-            return logs
-        }
-        return []
-    }
-    
-    private func saveActionLog(_ data: [String: Any]) throws {
-        var logs = try fetchActionLogs()
-        var entry = data
-
-        // Ensure ID and Timestamp exist if not provided by JS
-        if entry["id"] == nil {
-            entry["id"] = UUID().uuidString
-        }
-        if entry["timestamp"] == nil {
-            let formatter = ISO8601DateFormatter()
-            entry["timestamp"] = formatter.string(from: Date())
-        }
-
-        logs.append(entry)
-
-        // Keep last 500 entries to match WebAdapter and avoid bloat
-        if logs.count > 500 {
-            logs = Array(logs.suffix(500))
-        }
-
-        if let encoded = try? JSONSerialization.data(withJSONObject: logs) {
-            UserDefaults.standard.set(encoded, forKey: "action_logs")
-        }
-    }
-    
-    private func saveContext() {
-        if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                print("Core Data Save Error: \(error)")
-            }
+            print("[JSBridge] Serialization error: \(error)")
         }
     }
 }

@@ -3,7 +3,7 @@ import WebKit
 
 struct ContentView: View {
     @StateObject private var bridge = JSBridge()
-    
+
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -18,14 +18,17 @@ struct ContentView: View {
                     .edgesIgnoringSafeArea(.all)
                 #endif
             } else {
-                Text("Error: WebDist/index.html not found.")
-                    .toolbar {
-                        ToolbarItem {
-                            Button("Retry") {
-                                // Trigger finding bundle again? (Needs state change usually)
-                            }
-                        }
-                    }
+                VStack(spacing: 20) {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.system(size: 48))
+                        .foregroundColor(.orange)
+                    Text("WebDist/index.html not found")
+                        .font(.headline)
+                    Text("Please rebuild the web assets")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OpenQuickAdd"))) { _ in

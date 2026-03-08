@@ -591,25 +591,38 @@ select {
 }
 
 /* Task item fade in */
-:root:not([data-no-animations="true"]) .task-item {
-  animation: fadeInUp 0.3s ease-out both;
+:root:not([data-no-animations="true"]) .task-list {
+  animation: fadeIn 0.15s ease-out both;
 }
 
-:root:not([data-no-animations="true"]) .task-item:nth-child(1) { animation-delay: 0.02s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(2) { animation-delay: 0.04s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(3) { animation-delay: 0.06s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(4) { animation-delay: 0.08s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(5) { animation-delay: 0.1s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(6) { animation-delay: 0.12s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(7) { animation-delay: 0.14s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(8) { animation-delay: 0.16s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(9) { animation-delay: 0.18s; }
-:root:not([data-no-animations="true"]) .task-item:nth-child(10) { animation-delay: 0.2s; }
+:root:not([data-no-animations="true"]) .task-item {
+  animation: fadeInUp 0.2s ease-out both;
+}
+
+:root:not([data-no-animations="true"]) .task-item:nth-child(1) { animation-delay: 0s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(2) { animation-delay: 0.01s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(3) { animation-delay: 0.02s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(4) { animation-delay: 0.03s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(5) { animation-delay: 0.04s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(6) { animation-delay: 0.05s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(7) { animation-delay: 0.06s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(8) { animation-delay: 0.07s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(9) { animation-delay: 0.08s; }
+:root:not([data-no-animations="true"]) .task-item:nth-child(10) { animation-delay: 0.09s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
