@@ -14,12 +14,15 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
+  CARGO_INCREMENTAL: 0
+  CARGO_NET_RETRY: 5
 
 jobs:
   # ── Web Build & Tests ────────────────────────────────────────────────────
   test-web:
     name: Web Build & Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -29,6 +32,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Web/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -47,12 +52,13 @@ jobs:
         with:
           name: web-dist
           path: Web/dist
+          retention-days: 1
 
-  # ── macOS Build (Universal: Intel + Apple Silicon) ──────────────────────
-  build-macos:
-    name: Build macOS (Universal)
+  # ── macOS Build (x86_64 Intel) ──────────────────────────────────────────
+  build-macos-intel:
+    name: Build macOS (Intel)
     runs-on: macos-13
-    needs: [test-web]
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -68,34 +74,63 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Tauri/package-lock.json
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: x86_64-apple-darwin,aarch64-apple-darwin
+          targets: x86_64-apple-darwin
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            Tauri/src-tauri/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Tauri/src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
 
       - name: Install Tauri dependencies
         run: npm ci
         working-directory: Tauri
 
-      - name: Build Tauri App (Universal)
+      - name: Build Tauri macOS (Intel)
         env:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
           cd Tauri
-          npm run build
+          npm run build:macos
 
-      - name: Upload macOS Bundle
+      - name: Upload macOS App
         uses: actions/upload-artifact@v4
         with:
-          name: macos-bundle
-          path: Tauri/src-tauri/target/*/release/bundle/dmg/*.dmg
+          name: macos-app-intel
+          path: Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/macos/*.app
+          retention-days: 1
 
-  # ── Windows Build (x64) ─────────────────────────────────────────────────
-  build-windows:
-    name: Build Windows (x64)
-    runs-on: windows-latest
-    needs: [test-web]
+      - name: Create DMG
+        run: |
+          APP_PATH=$(find Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/macos -name "*.app" | head -n 1)
+          hdiutil create -volname "2DoListy" \
+            -srcfolder "$APP_PATH" \
+            -ov -format UDZO \
+            Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/2DoListy-macOS-Intel.dmg
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg-intel
+          path: Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
+          retention-days: 1
+
+  # ── macOS Build (Apple Silicon) ─────────────────────────────────────────
+  build-macos-arm:
+    name: Build macOS (Apple Silicon)
+    runs-on: macos-14
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -111,11 +146,96 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Tauri/package-lock.json
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            Tauri/src-tauri/target
+          key: ${{ runner.os }}-arm-cargo-${{ hashFiles('Tauri/src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-arm-cargo-
+
+      - name: Install Tauri dependencies
+        run: npm ci
+        working-directory: Tauri
+
+      - name: Build Tauri macOS (Apple Silicon)
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '12.0'
+        run: |
+          cd Tauri
+          npm run build:macos
+
+      - name: Upload macOS App
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-app-arm
+          path: Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/macos/*.app
+          retention-days: 1
+
+      - name: Create DMG
+        run: |
+          APP_PATH=$(find Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/macos -name "*.app" | head -n 1)
+          hdiutil create -volname "2DoListy" \
+            -srcfolder "$APP_PATH" \
+            -ov -format UDZO \
+            Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/2DoListy-macOS-ARM.dmg
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg-arm
+          path: Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+          retention-days: 1
+
+  # ── Windows Build (x64) ─────────────────────────────────────────────────
+  build-windows:
+    name: Build Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Web Build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: Web/dist
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Tauri/package-lock.json
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            Tauri/src-tauri/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Tauri/src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
 
       - name: Install WebView2
         run: |
@@ -130,32 +250,41 @@ jobs:
       - name: Build Tauri App
         run: |
           cd Tauri
-          npm run build
+          npm run build:windows
 
       - name: Upload Windows Installer (NSIS)
         uses: actions/upload-artifact@v4
         with:
           name: windows-nsis
           path: Tauri/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          retention-days: 1
 
       - name: Upload Windows MSI
         uses: actions/upload-artifact@v4
         with:
           name: windows-msi
           path: Tauri/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
+          retention-days: 1
 
   # ── Create GitHub Release ───────────────────────────────────────────────
   create-release:
     name: Create GitHub Release
     runs-on: ubuntu-latest
-    needs: [build-macos, build-windows]
+    timeout-minutes: 30
+    needs: [build-macos-intel, build-macos-arm, build-windows]
     if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
-      - name: Download macOS Bundle
+      - name: Download macOS Intel DMG
         uses: actions/download-artifact@v4
         with:
-          name: macos-bundle
+          name: macos-dmg-intel
+          path: ./artifacts
+
+      - name: Download macOS ARM DMG
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-dmg-arm
           path: ./artifacts
 
       - name: Download Windows NSIS
@@ -184,7 +313,8 @@ jobs:
             ## Downloads
 
             ### macOS (macOS 12+)
-            - **2DoListy_*.dmg** — Universal installer (Intel + Apple Silicon)
+            - **2DoListy-macOS-Intel.dmg** — Intel Macs (2019 and earlier)
+            - **2DoListy-macOS-ARM.dmg** — Apple Silicon (M1/M2/M3)
 
             ### Windows (Windows 10+)
             - **2DoListy_*.exe** — NSIS installer (recommended)
@@ -197,7 +327,12 @@ jobs:
 
             ### Installation
 
-            **macOS:**
+            **macOS Intel:**
+            1. Open the DMG file
+            2. Drag 2DoListy to Applications folder
+            3. On first launch, right-click → Open to bypass Gatekeeper
+
+            **macOS Apple Silicon:**
             1. Open the DMG file
             2. Drag 2DoListy to Applications folder
             3. On first launch, right-click → Open to bypass Gatekeeper
@@ -216,6 +351,8 @@ jobs:
 
             **System Requirements:**
             - macOS: 12.0 (Monterey) or later
+              - Intel: Macs from 2019 and earlier
+              - Apple Silicon: M1/M2/M3 chips
             - Windows: Windows 10 (64-bit) or later
             - Web: Any modern browser (Chrome, Firefox, Safari, Edge)
           files: |
