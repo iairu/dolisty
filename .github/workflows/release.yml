@@ -12,9 +12,7 @@ permissions:
   contents: write
 
 env:
-  XCODE_PATH: /Applications/Xcode_14.2.app
-  IOS_DEPLOYMENT_TARGET: 15.2
-  MACOS_DEPLOYMENT_TARGET: 12.4
+  XCODE_PATH: /Applications/Xcode_16.2.app
 
 jobs:
   # ── Compilation & unit tests on every push ───────────────────────────────
@@ -90,7 +88,6 @@ jobs:
             -configuration Release \
             -destination 'platform=macOS' \
             -archivePath $RUNNER_TEMP/TodoList-macos.xcarchive \
-            MACOSX_DEPLOYMENT_TARGET=${{ env.MACOS_DEPLOYMENT_TARGET }} \
             archive \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
@@ -171,7 +168,7 @@ jobs:
             ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME=AccentColor \
             ASSETCATALOG_COMPILER_APPICON_NAME=AppIcon \
             ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOLS=NO \
-            IPHONEOS_DEPLOYMENT_TARGET=${{ env.IOS_DEPLOYMENT_TARGET }} \
+            ASSETCATALOG_COMPILER_TARGET_DEVICE=iphone \
             GCC_PREPROCESSOR_DEFINITIONS='$(GCC_PREPROCESSOR_DEFINITIONS) SWIFT_PACKAGE=1' \
             archive \
             CODE_SIGN_IDENTITY="" \
@@ -179,7 +176,9 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             ONLY_ACTIVE_ARCH=YES \
             VALIDATE_WORKSPACE=NO \
-            COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee $RUNNER_TEMP/build.log || {
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
+            TARGETED_DEVICE_FAMILY=1,2 2>&1 | tee $RUNNER_TEMP/build.log || {
               echo "Build failed, checking logs..."
               grep -i "error\|fail" $RUNNER_TEMP/build.log | tail -30
               exit 1
