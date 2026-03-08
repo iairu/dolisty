@@ -490,6 +490,8 @@
             <section>
                 <h3>Keyboard Shortcuts</h3>
                 <div class="shortcuts-grid">
+                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>R</kbd><span>Reload App</span></div>
+                    <div class="shortcut-item"><kbd>⌘</kbd> <kbd>Q</kbd><span>Quit App</span></div>
                     <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Z</kbd><span>Undo</span></div>
                     <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>⇧ Shift</kbd> <kbd>Z</kbd><span>Undo (alternative)</span></div>
                     <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Y</kbd><span>Redo</span></div>

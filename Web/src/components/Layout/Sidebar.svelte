@@ -49,6 +49,9 @@
   /** Which group ID is currently being dragged over (for visual feedback) */
   let dragOverGroupId = $state<string | null>(null);
 
+  /** Which project ID is currently being dragged over (for visual feedback) */
+  let dragOverProjectId = $state<string | null>(null);
+
   // Fixed sidebar width - no resizing
   const sidebarWidth = 280;
 
@@ -118,13 +121,33 @@
 
   function handleProjectDragOver(e: DragEvent, groupId: string) {
       e.preventDefault();
+      e.stopPropagation();
+      // Set drop effect for better Safari/WebKit compatibility
+      if (e.dataTransfer) {
+          e.dataTransfer.dropEffect = 'move';
+      }
       dragOverGroupId = groupId;
   }
 
   function handleProjectDrop(e: DragEvent, targetGroupId?: string) {
       e.preventDefault();
+      e.stopPropagation();
       dragOverGroupId = null;
-      const projectId = e.dataTransfer?.getData('text/project-id');
+      // Try multiple data types for better compatibility
+      const dataTransfer = e.dataTransfer;
+      let projectId: string | null = null;
+      
+      if (dataTransfer) {
+          // Try standard type first
+          projectId = dataTransfer.getData('text/project-id');
+          // Fallback to plain text if standard type doesn't work
+          if (!projectId) {
+              projectId = dataTransfer.getData('text/plain');
+          }
+          // Clear drag data
+          dataTransfer.clearData();
+      }
+      
       if (projectId) {
           dispatch('moveProjectToGroup', { projectId, parentId: targetGroupId });
       }
@@ -132,7 +155,19 @@
 
   function handleTaskDrop(e: DragEvent, targetProjectId: string) {
       e.preventDefault();
-      const taskId = e.dataTransfer?.getData('text/plain');
+      e.stopPropagation();
+      const dataTransfer = e.dataTransfer;
+      let taskId: string | null = null;
+      
+      if (dataTransfer) {
+          // Try multiple data types for compatibility
+          taskId = dataTransfer.getData('text/plain');
+          if (!taskId) {
+              taskId = dataTransfer.getData('application/task-id');
+          }
+          dataTransfer.clearData();
+      }
+      
       if (taskId) {
           dispatch('moveTaskToProject', { taskId, projectId: targetProjectId });
       }
@@ -205,7 +240,20 @@
       <ul class="section">
           <li
             class:active={!showKarmaView && !showHistoryLog && !isSettingsOpen && (activeProjectId === null || activeProjectId === 'inbox')}
+            class:drag-over={dragOverProjectId === 'inbox'}
             onclick={() => selectProject('inbox')}
+            ondragover={(e) => {
+                e.preventDefault();
+                if (e.dataTransfer) {
+                    e.dataTransfer.dropEffect = 'move';
+                    dragOverProjectId = 'inbox';
+                }
+            }}
+            ondragleave={() => dragOverProjectId = null}
+            ondrop={(e) => {
+                dragOverProjectId = null;
+                handleTaskDrop(e, 'inbox');
+            }}
             role="button" tabindex="0"
           >
               <span class="icon" style="color: var(--color-priority-3)">📥</span>
@@ -219,7 +267,20 @@
           <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li
             class:active={!showKarmaView && !showHistoryLog && !isSettingsOpen && activeProjectId === 'today'}
+            class:drag-over={dragOverProjectId === 'today'}
             onclick={() => selectProject('today')}
+            ondragover={(e) => {
+                e.preventDefault();
+                if (e.dataTransfer) {
+                    e.dataTransfer.dropEffect = 'move';
+                    dragOverProjectId = 'today';
+                }
+            }}
+            ondragleave={() => dragOverProjectId = null}
+            ondrop={(e) => {
+                dragOverProjectId = null;
+                handleTaskDrop(e, 'today');
+            }}
             role="button" tabindex="0"
           >
               <span class="icon" style="color: var(--color-priority-2)">☀️</span>
@@ -234,7 +295,20 @@
           <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
           <li
             class:active={!showKarmaView && !showHistoryLog && !isSettingsOpen && activeProjectId === 'upcoming'}
+            class:drag-over={dragOverProjectId === 'upcoming'}
             onclick={() => selectProject('upcoming')}
+            ondragover={(e) => {
+                e.preventDefault();
+                if (e.dataTransfer) {
+                    e.dataTransfer.dropEffect = 'move';
+                    dragOverProjectId = 'upcoming';
+                }
+            }}
+            ondragleave={() => dragOverProjectId = null}
+            ondrop={(e) => {
+                dragOverProjectId = null;
+                handleTaskDrop(e, 'upcoming');
+            }}
             role="button" tabindex="0"
           >
               <span class="icon" style="color: var(--color-priority-1)">📅</span>
@@ -246,9 +320,12 @@
       
       <div class="divider"></div>
       
-      <div 
+      <div
           class="projects-header"
-          ondragover={(e) => e.preventDefault()}
+          ondragover={(e) => {
+              e.preventDefault();
+              if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          }}
           ondrop={(e) => handleProjectDrop(e, undefined)}
       >
           <span>Projects</span>
@@ -261,10 +338,14 @@
       <ul class="projects-list">
           {#each groups as group}
               <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-              <li 
+              <li
                 class="group-header"
                 class:drag-over={dragOverGroupId === group.id}
-                ondragover={(e) => handleProjectDragOver(e, group.id)}
+                ondragover={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                }}
                 ondragleave={() => dragOverGroupId = null}
                 ondrop={(e) => handleProjectDrop(e, group.id)}
                 oncontextmenu={(e) => handleContextMenu(e, 'group', group)}
@@ -301,13 +382,40 @@
                   <!-- svelte-ignore a11y_click_events_have_key_events -->
                   <!-- svelte-ignore a11y_no_noninteractive_element_to_interactive_role -->
                   <!-- svelte-ignore a11y_no_static_element_interactions -->
-                  <li 
-                    class="nested {!showKarmaView && !isSettingsOpen && activeProjectId === project.id ? 'active' : ''}" 
+                  <li
+                    class="nested {!showKarmaView && !isSettingsOpen && activeProjectId === project.id ? 'active' : ''}"
                     onclick={() => selectProject(project.id)}
-                    ondragover={(e) => e.preventDefault()}
+                    ondragover={(e) => {
+                        e.preventDefault();
+                        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                    }}
                     ondrop={(e) => handleTaskDrop(e, project.id)}
                     draggable="true"
-                    ondragstart={(e) => e.dataTransfer?.setData('text/project-id', project.id)}
+                    ondragstart={(e) => {
+                        const dt = e.dataTransfer;
+                        if (dt) {
+                            // Set multiple data types for better compatibility
+                            dt.setData('text/project-id', project.id);
+                            dt.setData('text/plain', project.id);
+                            // Set drag effect
+                            dt.effectAllowed = 'move';
+                            // Set drag image for better visual feedback
+                            const dragEl = e.currentTarget as HTMLElement;
+                            const rect = dragEl.getBoundingClientRect();
+                            const canvas = document.createElement('canvas');
+                            canvas.width = rect.width;
+                            canvas.height = rect.height;
+                            const ctx = canvas.getContext('2d');
+                            if (ctx) {
+                                ctx.fillStyle = getComputedStyle(dragEl).backgroundColor;
+                                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                                ctx.fillStyle = getComputedStyle(dragEl).color;
+                                ctx.font = '12px sans-serif';
+                                ctx.fillText(project.name.substring(0, 20), 8, 18);
+                            }
+                            dt.setDragImage(canvas, 10, 10);
+                        }
+                    }}
                     oncontextmenu={(e) => handleContextMenu(e, 'project', project)}
                     role="button" tabindex="0"
                   >
@@ -610,6 +718,13 @@
 
   li.group-header.drag-over .group-drop-hint {
       opacity: 1;
+  }
+
+  /* Drag over state for special items (inbox, today, upcoming) */
+  li.drag-over {
+      background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+      border-left: 3px solid var(--color-primary);
+      padding-left: 9px; /* Adjust for border */
   }
 
   li.nested {

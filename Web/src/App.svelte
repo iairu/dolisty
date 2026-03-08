@@ -384,6 +384,27 @@
   }
   
   function handleGlobalKeydown(e: KeyboardEvent) {
+      // Cmd/Ctrl+R to reload window (Tauri desktop app)
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'r') {
+          e.preventDefault();
+          window.location.reload();
+          return;
+      }
+      
+      // Cmd+Q to quit app (macOS convention, Tauri desktop app)
+      if (e.metaKey && e.key.toLowerCase() === 'q') {
+          e.preventDefault();
+          // Use Tauri's window API to close the app if available
+          const { getCurrentWindow } = window.__TAURI__?.window || {};
+          if (getCurrentWindow) {
+              getCurrentWindow().close();
+          } else {
+              // Fallback for web browser
+              window.close();
+          }
+          return;
+      }
+      
       if ((e.metaKey || e.ctrlKey) && e.key === 'p') {
           e.preventDefault();
       }

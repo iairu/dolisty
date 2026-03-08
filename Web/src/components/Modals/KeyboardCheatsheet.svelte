@@ -5,6 +5,8 @@
         {
             category: 'Global',
             items: [
+                { key: '⌘/Ctrl+R', description: 'Reload App' },
+                { key: '⌘+Q', description: 'Quit App' },
                 { key: '⌘/Ctrl+Z', description: 'Undo' },
                 { key: '⌘/Ctrl+⇧ Shift+Z', description: 'Undo (alternative)' },
                 { key: '⌘/Ctrl+Y', description: 'Redo' },

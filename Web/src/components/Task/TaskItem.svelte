@@ -14,7 +14,7 @@
   let priorityColor = $derived(`var(--color-priority-${task.priority})`);
   let priorityBg = $derived(`color-mix(in srgb, var(--color-priority-${task.priority}) 15%, transparent)`);
   let isOverdue = $derived(task.dueDate ? new Date(task.dueDate) < new Date() : false);
-  
+
   // Sparkles effect state
   let sparklesEnabled = $state(true);
 
@@ -30,7 +30,7 @@
       // Use cursor position for sparkles center
       const cursorX = e.clientX - 15;
       const cursorY = e.clientY - 15;
-      
+
       // Adjust Y position based on compact mode
 
       // Use the service to show sparkles - they'll persist independently
@@ -50,6 +50,36 @@
       }
       dispatch('toggle', task);
   }
+
+  function handleDragStart(e: DragEvent) {
+      const dt = e.dataTransfer;
+      if (dt) {
+          // Set multiple data types for better browser compatibility
+          dt.setData('text/plain', task.id);
+          dt.setData('application/task-id', task.id);
+          dt.effectAllowed = 'move';
+          dt.dropEffect = 'move';
+          
+          // Create custom drag image
+          const dragEl = e.currentTarget as HTMLElement;
+          const rect = dragEl.getBoundingClientRect();
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.min(rect.width, 300);
+          canvas.height = rect.height;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+              // Match task item background
+              ctx.fillStyle = getComputedStyle(dragEl).backgroundColor;
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              // Add task title text
+              ctx.fillStyle = getComputedStyle(dragEl).color;
+              ctx.font = '13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+              const title = task.title.length > 40 ? task.title.substring(0, 40) + '...' : task.title;
+              ctx.fillText(title, 10, 20);
+          }
+          dt.setDragImage(canvas, 10, 10);
+      }
+  }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -58,8 +88,10 @@
     class:completed={task.isChecked}
     role="button"
     tabindex="0"
+    draggable="true"
     onclick={() => dispatch('edit', task)}
     oncontextmenu={(e) => { e.preventDefault(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
+    ondragstart={handleDragStart}
 >
   <button class="drag-handle" aria-label="Drag task">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="drag-icon">
