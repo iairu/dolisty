@@ -1,0 +1,374 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02598268F5416320C71F01BD /* 2DOListyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F09ADD6EEAF73316B578AA /* 2DOListyApp.swift */; };
+		161267FA1CBE298C31690995 /* WebViewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1F323A2945E4895EFACDD0 /* WebViewContainer.swift */; };
+		66BAC0168A884D291FC7DBCC /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B37CCB0C28778C99C5653CC /* Cocoa.framework */; };
+		7B29780DC9BA733C39ACB622 /* JSBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F72269DAAC3BF5946FFF259 /* JSBridge.swift */; };
+		9FE8C7F2F75A07059A1B06A9 /* WebDist in Resources */ = {isa = PBXBuildFile; fileRef = 2D3338C1E98EEED974317364 /* WebDist */; };
+		C99849503B6040027205455F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F642A141B4E6F3558F0B174 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0B37CCB0C28778C99C5653CC /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		0F642A141B4E6F3558F0B174 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Views/ContentView.swift; sourceTree = "<group>"; };
+		0F72269DAAC3BF5946FFF259 /* JSBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JSBridge.swift; path = Services/JSBridge.swift; sourceTree = "<group>"; };
+		2D3338C1E98EEED974317364 /* WebDist */ = {isa = PBXFileReference; includeInIndex = 1; path = WebDist; sourceTree = "<group>"; };
+		77F09ADD6EEAF73316B578AA /* 2DOListyApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = 2DOListyApp.swift; path = App/2DOListyApp.swift; sourceTree = "<group>"; };
+		BD1F323A2945E4895EFACDD0 /* WebViewContainer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebViewContainer.swift; path = Views/WebViewContainer.swift; sourceTree = "<group>"; };
+		FC3AD60B7664B6BA5B00613A /* 2DOListy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 2DOListy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		06DFF0E40292E0FC17DB94D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66BAC0168A884D291FC7DBCC /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03721A093148EBB087A176B4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				48F6F9ACADC3E9ED70C022D6 /* WebDist */,
+				2D3338C1E98EEED974317364 /* WebDist */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		41A15867C327788F1837D144 /* 2DOListy */ = {
+			isa = PBXGroup;
+			children = (
+				03721A093148EBB087A176B4 /* Resources */,
+				77F09ADD6EEAF73316B578AA /* 2DOListyApp.swift */,
+				BD1F323A2945E4895EFACDD0 /* WebViewContainer.swift */,
+				0F642A141B4E6F3558F0B174 /* ContentView.swift */,
+				0F72269DAAC3BF5946FFF259 /* JSBridge.swift */,
+			);
+			name = 2DOListy;
+			path = 2DOListy;
+			sourceTree = "<group>";
+		};
+		48F6F9ACADC3E9ED70C022D6 /* WebDist */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = WebDist;
+			path = WebDist;
+			sourceTree = "<group>";
+		};
+		5B4DB123EF9AF5D9CB744494 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				65AB2E711CF6C11A35586B4E /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		65AB2E711CF6C11A35586B4E /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				0B37CCB0C28778C99C5653CC /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		C3DC40E113A02F5BDA54AA2D = {
+			isa = PBXGroup;
+			children = (
+				FA5D25A3BF48CE72778A54BE /* Products */,
+				5B4DB123EF9AF5D9CB744494 /* Frameworks */,
+				41A15867C327788F1837D144 /* 2DOListy */,
+			);
+			sourceTree = "<group>";
+		};
+		FA5D25A3BF48CE72778A54BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FC3AD60B7664B6BA5B00613A /* 2DOListy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BB319DCE92F822EB291BD90F /* 2DOListy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C3FF6DB44955167143DF2F8 /* Build configuration list for PBXNativeTarget "2DOListy" */;
+			buildPhases = (
+				BAF4EC71F0AB4E38FFD84C1C /* Build Web App */,
+				82BD12066803C33EF57F5B6B /* Sources */,
+				06DFF0E40292E0FC17DB94D5 /* Frameworks */,
+				6D8C47B281971158BD0773AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = 2DOListy;
+			productName = 2DOListy;
+			productReference = FC3AD60B7664B6BA5B00613A /* 2DOListy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3F69A80D6E342A0639423AA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9AFF49667560001F4634CB2E /* Build configuration list for PBXProject "2DOListy" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C3DC40E113A02F5BDA54AA2D;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FA5D25A3BF48CE72778A54BE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BB319DCE92F822EB291BD90F /* 2DOListy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6D8C47B281971158BD0773AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FE8C7F2F75A07059A1B06A9 /* WebDist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		BAF4EC71F0AB4E38FFD84C1C /* Build Web App */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Web App";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"${SRCROOT}/../Web\"\nnpm install\nnpm run build\nrm -rf \"${SRCROOT}/2DOListy/Resources/WebDist\"\nmkdir -p \"${SRCROOT}/2DOListy/Resources/WebDist\"\ncp -r dist/* \"${SRCROOT}/2DOListy/Resources/WebDist/\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		82BD12066803C33EF57F5B6B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02598268F5416320C71F01BD /* 2DOListyApp.swift in Sources */,
+				161267FA1CBE298C31690995 /* WebViewContainer.swift in Sources */,
+				C99849503B6040027205455F /* ContentView.swift in Sources */,
+				7B29780DC9BA733C39ACB622 /* JSBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F6AA7351EF33B1D0DC0368A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		365C08FA13416C1CA5B44688 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iairu.2DOListy;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8598877075400C6B7431B33B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iairu.2DOListy;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BD6247B266FCDF15767E8D31 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6C3FF6DB44955167143DF2F8 /* Build configuration list for PBXNativeTarget "2DOListy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8598877075400C6B7431B33B /* Release */,
+				365C08FA13416C1CA5B44688 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9AFF49667560001F4634CB2E /* Build configuration list for PBXProject "2DOListy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F6AA7351EF33B1D0DC0368A /* Debug */,
+				BD6247B266FCDF15767E8D31 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A3F69A80D6E342A0639423AA /* Project object */;
+}

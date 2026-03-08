@@ -521,18 +521,24 @@ class NativeIOSAdapter implements DataAdapter {
     }
 }
 
-// Detect environment - check for WKWebView messageHandlers specifically
-function isNativeEnvironment(): boolean {
-    // Check if we're in a WKWebView by looking for the messageHandlers.nativeApp handler
+// Detect environment
+// For macOS app: Use WebAdapter (pure localStorage) - no native bridge needed
+// For iOS app: Use NativeIOSAdapter if bridge is available
+function getAdapter(): DataAdapter {
     const w = window as any;
-    return !!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeApp);
+    const isWKWebView = !!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeApp);
+    
+    // Log adapter detection for debugging
+    console.log('[Adapter] Environment detection:');
+    console.log('[Adapter] window.webkit:', typeof w.webkit);
+    console.log('[Adapter] window.webkit.messageHandlers:', w.webkit?.messageHandlers);
+    console.log('[Adapter] window.webkit.messageHandlers.nativeApp:', w.webkit?.messageHandlers?.nativeApp);
+    
+    // macOS app uses pure localStorage (no native bridge)
+    // iOS app would use the native bridge
+    // For now, always use WebAdapter for simplicity and speed
+    console.log('[Adapter] Using WebAdapter (localStorage only)');
+    return new WebAdapter();
 }
 
-// Log adapter detection for debugging
-console.log('[Adapter] Detecting environment...');
-console.log('[Adapter] window.webkit:', typeof (window as any).webkit);
-console.log('[Adapter] window.webkit.messageHandlers:', (window as any).webkit?.messageHandlers);
-console.log('[Adapter] window.webkit.messageHandlers.nativeApp:', (window as any).webkit?.messageHandlers?.nativeApp);
-
-export const activeAdapter = isNativeEnvironment() ? new NativeIOSAdapter() : new WebAdapter();
-console.log('[Adapter] Using adapter:', activeAdapter instanceof WebAdapter ? 'WebAdapter (localStorage)' : 'NativeIOSAdapter (WKWebView bridge)');
+export const activeAdapter = getAdapter();

@@ -283,6 +283,8 @@ the problem is still happening, make sure to also add and run a unit test for:
 
 add a unit test for complex task and subtask addition into custom projects, inbox, with custom dates and descriptions for each task and subtask, then check if they're properly displayed and ordered in both list view and kanban view by different group by and sort by combinations even if some parent tasks are checked off, then run the test
 
+add unit test for data persistence and sync in icloud that includes refreshing the page and also reopening the app
+
 ---
 
 when running through "npm run dev" and browser the following works without issues: adding tasks, remembering tasks past refresh in localStorage only, seeing karma and achievement progress, seeing history log entries get created, removing project groups, removing projects, seeing tasks almost instantly on opening of the browser page
@@ -290,6 +292,8 @@ when running through "npm run dev" and browser the following works without issue
 none of those work in the macos app likely due to persistence issues (although the macos app did remember the theme, but no tasks were remembered), game mode required app restart to take effect, karma calculation is broken, project and project group removal is broken etc., settings only flash on the screen and disappear almost immediately requiring multiclicking on the settings button
 
 i am running macos 12 which means safari 15.6 limitation
+
+---
 
 on web in safari 15.6: settings still disappears almost immediately after opening despite being left open, there is just a brief flash at the beginning and thats it, game mode still required full window refresh for karma page to work
 
@@ -320,6 +324,18 @@ remove padding from .upcoming-view as well
 group by none and group by date in inbox does not show subtasks like group by section
 
 make sure sidebar is not resizeable due to .task-input-container css and also every theme has same height of top page border due to the same css
+
+skeleton animation is still taking a long time on macos app, make sure only localStorage is used and no other connection made
+
+the skeleton animation is still taking eternity on macos app, remove it completely and make sure data (tasks) are loaded instantly from localstorage
+
+the tasks still do not persist past macos app quit, but selected theme does, so use that logic for the tasks and everything else that should persist, also make the sidebar fixed to default width everywhere
+
+do not ever use coredata, only localstorage for everything, swift app is just a shell for web app
+
+---
+
+have the ability to move tasks between projects (including inbox) by dragging and dropping them into the sidebar entry
 
 ---
 
@@ -359,7 +375,11 @@ the mon - sun headers remain unchanged when first day of the week is sunday, thi
 
 the mon - sun change should not require window refresh
 
+task completion sound in settings is not respected (and sound missing all together)
+
 adding a task within today view and upcoming view should assign it to the current day, add unit test
+
+disable project group renaming and removal for default project group, add unit test
 
 section delete button does nothing, add unit test
 
@@ -424,6 +444,8 @@ i have adjusted sparkles for compact mode:
 if compact mode is not on make centerY +55 instead of current +35
 
 make the sparkles spawn with center underneath cursor position instead
+
+SoundService.getInstance().playSound('complete'); this is the issue because there is no sound provided and sound service is likely not running
     
 add exp bar for karma, add game mode in settings that enables karma, achievements, karma notifications and exp bar
 
@@ -498,3 +520,4 @@ removing a project group no longer works due to confirmation dialog not showing 
 
 ---
 
+the initial loading animation takes a long time in macos app specifically

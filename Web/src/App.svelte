@@ -29,7 +29,6 @@
   import ContextMenu from './components/Task/ContextMenu.svelte';
   import GlobalQuickAdd from './components/Modals/GlobalQuickAdd.svelte';
   import CircularProgress from './components/UI/CircularProgress.svelte';
-  import SkeletonLoader from './components/UI/SkeletonLoader.svelte';
   import KeyboardCheatsheet from './components/Modals/KeyboardCheatsheet.svelte';
   import ConfirmationModal from './components/Modals/ConfirmationModal.svelte';
   import ShortcutHint from './components/UI/ShortcutHint.svelte';
@@ -48,7 +47,6 @@
   let activeProjectId = $state<string | null>('inbox');
   let viewMode = $state<'list' | 'board' | 'calendar'>('list');
   let isSidebarOpen = $state(window.innerWidth > 768);
-  let loading = $state(true);
   let searchQuery = $state('');
   let editingTask = $state<TodoItem | null>(null);
   let isSettingsOpen = $state(false);
@@ -394,34 +392,22 @@
       // q, g+X etc. are handled by ShortcutManager
   }
 
-  async function loadData() {
-    loading = true;
-    const startTime = Date.now();
-    const minDisplayTime = 100; // Minimum time to show skeleton (ms)
-    
+  function loadData() {
+    console.log('[App] Loading data from localStorage...');
+
+    // Load synchronously from localStorage - instant!
     try {
-      console.log('[App] Starting data load...');
-      
-      const [fetchedTasks, fetchedProjects, fetchedGroups, fetchedSections] = await Promise.all([
-          activeAdapter.getTasks(),
-          activeAdapter.getProjects(),
-          activeAdapter.getProjectGroups(),
-          activeAdapter.getSections()
-      ]);
-      
-      console.log(`[App] Data loaded in ${Date.now() - startTime}ms: ${fetchedTasks.length} tasks, ${fetchedProjects.length} projects`);
-      
-      tasks = fetchedTasks;
-      projects = fetchedProjects;
-      projectGroups = fetchedGroups;
-      sections = fetchedSections;
+      tasks = activeAdapter.getTasks() as TodoItem[];
+      projects = activeAdapter.getProjects() as Project[];
+      projectGroups = activeAdapter.getProjectGroups() as ProjectGroup[];
+      sections = activeAdapter.getSections() as Section[];
 
       const storedCompleted = CloudStorage.getItem('showCompletedMap');
       if (storedCompleted) {
         showCompletedMap = DataService.safeParseJSON<Record<string, boolean>>(storedCompleted, {});
       }
 
-      // Ensure a default group exists if none are found after load
+      // Ensure a default group exists
       if (projectGroups.length === 0) {
           const defaultGroup: ProjectGroup = {
               id: '__default__',
@@ -432,18 +418,17 @@
               hlc_timestamp: hlc.now()
           };
           projectGroups = [defaultGroup];
-          await activeAdapter.saveProjectGroup(defaultGroup);
+          activeAdapter.saveProjectGroup(defaultGroup);
       }
+
+      console.log(`[App] Data loaded instantly: ${tasks.length} tasks, ${projects.length} projects`);
     } catch (e) {
       console.error("[App] Failed to load data", e);
-    } finally {
-      // Ensure minimum display time to avoid flicker
-      const elapsedTime = Date.now() - startTime;
-      if (elapsedTime < minDisplayTime) {
-        await new Promise(resolve => setTimeout(resolve, minDisplayTime - elapsedTime));
-      }
-      loading = false;
-      console.log(`[App] Loading complete in ${Date.now() - startTime}ms`);
+      // Initialize with empty arrays on error
+      tasks = [];
+      projects = [];
+      projectGroups = [];
+      sections = [];
     }
   }
 
@@ -1507,10 +1492,7 @@
           {/if}
           
           <div class="task-list">
-              {#if loading}
-                  <SkeletonLoader rows={7} />
-              {:else}
-                  {#if showKarmaView}
+              {#if showKarmaView}
                       <KarmaView {gameModeEnabled} />
                   {:else if showActivityLog}
                        <ActivityLog projects={projects} />
@@ -1602,7 +1584,6 @@
                           on:nestedReorder={handleNestedReorder}
                        />
                   {/if}
-              {/if}
           </div>
       </div>
   </MainView>

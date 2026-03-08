@@ -49,9 +49,8 @@
   /** Which group ID is currently being dragged over (for visual feedback) */
   let dragOverGroupId = $state<string | null>(null);
 
-  // Resizable Sidebar Logic
-  let sidebarWidth = $state(280);
-  let isResizing = $state(false);
+  // Fixed sidebar width - no resizing
+  const sidebarWidth = 280;
 
   // Context Menu and Renaming State
   let contextMenu = $state<{ x: number, y: number, type: 'project' | 'group', id: string, name: string } | null>(null);
@@ -62,14 +61,9 @@
   const DEFAULT_GROUP_ID = '__default__';
 
   onMount(() => {
-      const storedWidth = localStorage.getItem('sidebarWidth');
-      if (storedWidth) {
-          sidebarWidth = parseInt(storedWidth, 10);
-      }
-
       const handleAddProject = () => { isAddingProject = true; setTimeout(() => document.getElementById('new-project-input')?.focus(), 0); };
       const handleAddGroup = () => { isAddingGroup = true; setTimeout(() => document.getElementById('new-group-input')?.focus(), 0); };
-      
+
       window.addEventListener('triggerAddProject', handleAddProject);
       window.addEventListener('triggerAddGroup', handleAddGroup);
 
@@ -78,31 +72,6 @@
           window.removeEventListener('triggerAddGroup', handleAddGroup);
       };
   });
-
-  function startResize(e: MouseEvent) {
-      isResizing = true;
-      e.preventDefault();
-      document.body.style.cursor = 'col-resize';
-      
-      const onMouseMove = (moveEvent: MouseEvent) => {
-          if (!isResizing) return;
-          let newWidth = moveEvent.clientX;
-          if (newWidth < 200) newWidth = 200;
-          if (newWidth > 400) newWidth = 400;
-          sidebarWidth = newWidth;
-      };
-      
-      const onMouseUp = () => {
-          isResizing = false;
-          document.body.style.cursor = 'default';
-          localStorage.setItem('sidebarWidth', sidebarWidth.toString());
-          document.removeEventListener('mousemove', onMouseMove);
-          document.removeEventListener('mouseup', onMouseUp);
-      };
-
-      document.addEventListener('mousemove', onMouseMove);
-      document.addEventListener('mouseup', onMouseUp);
-  }
 
   // Derived groups
   let groups = $derived.by(() => {
@@ -435,9 +404,6 @@
       </div>
   </nav>
 
-  <!-- Drag handle for resizing -->
-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-  <div class="resizer" onmousedown={startResize} role="separator" aria-orientation="vertical"></div>
 </aside>
 
 {#if contextMenu}
@@ -478,22 +444,6 @@
           position: relative;
           transform: none !important;
       }
-  }
-
-  .resizer {
-      position: absolute;
-      top: 0;
-      right: -3px;
-      width: 6px;
-      height: 100%;
-      cursor: col-resize;
-      z-index: 150;
-      transition: background-color 0.2s ease;
-  }
-
-  .resizer:hover, .resizer:active {
-      background-color: var(--color-primary);
-      opacity: 0.5;
   }
 
   .header {
