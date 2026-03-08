@@ -102,6 +102,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
+      - name: Install Tauri CLI
+        run: |
+          source "$HOME/.cargo/env"
+          cargo install tauri-cli
+
       - name: Install Tauri dependencies
         run: npm ci
         working-directory: Tauri
@@ -111,7 +116,7 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
           cd Tauri
-          npm run build:macos
+          cargo tauri build --target x86_64-apple-darwin
 
       - name: Upload macOS App
         uses: actions/upload-artifact@v4
@@ -189,6 +194,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-arm-cargo-
 
+      - name: Install Tauri CLI
+        run: |
+          source "$HOME/.cargo/env"
+          cargo install tauri-cli
+
       - name: Install Tauri dependencies
         run: npm ci
         working-directory: Tauri
@@ -198,7 +208,7 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
           cd Tauri
-          npm run build:macos-arm
+          cargo tauri build --target aarch64-apple-darwin
 
       - name: Upload macOS App
         uses: actions/upload-artifact@v4
@@ -279,6 +289,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli
+
       - name: Install WebView2
         run: |
           # Download WebView2 evergreen standalone installer
@@ -314,10 +327,10 @@ jobs:
         run: npm ci
         working-directory: Tauri
 
-      - name: Build Tauri App
+      - name: Build Tauri Windows
         run: |
           cd Tauri
-          npm run build:windows
+          cargo tauri build --target x86_64-pc-windows-msvc
 
       - name: Upload Windows Installer (NSIS)
         uses: actions/upload-artifact@v4
