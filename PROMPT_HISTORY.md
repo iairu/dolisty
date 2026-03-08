@@ -380,6 +380,8 @@ Error: Process completed with exit code 1.
 
 ---
 
+no keybinds work in tauri, register them the same as on Web
+
 have the ability to move tasks between projects (including inbox) by dragging and dropping them into the sidebar entry
 
 ---

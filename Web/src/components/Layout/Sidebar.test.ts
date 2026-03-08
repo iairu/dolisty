@@ -2,15 +2,6 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/svelte';
 import Sidebar from './Sidebar.svelte';
 
-// Mock CloudStorage and Adapter
-vi.mock('../../services/CloudStorage', () => ({
-    CloudStorage: {
-        getItem: vi.fn(),
-        setItem: vi.fn(),
-        syncKey: vi.fn(),
-    },
-}));
-
 vi.mock('../../services/Adapter', () => ({
     activeAdapter: {
         getTasks: vi.fn().mockResolvedValue([]),

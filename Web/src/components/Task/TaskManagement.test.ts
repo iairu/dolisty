@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type { TodoItem, Project, ProjectGroup, Section } from '../../lib/types';
 import { activeAdapter } from '../../services/Adapter';
-import { CloudStorage } from '../../services/CloudStorage';
 
 // Mock the adapter with in-memory storage
 const mockStorage = {

@@ -5,7 +5,6 @@
   import { SoundService } from './services/SoundService';
   import { HLC } from './lib/HLC';
   import { DataService } from './services/DataService';
-  import { CloudStorage } from './services/CloudStorage';
   import type { TodoItem, Project, Section, ProjectGroup } from './lib/types';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
   
@@ -92,7 +91,7 @@
   function toggleShowCompleted() {
       const key = activeProjectId || 'inbox';
       showCompletedMap[key] = !showCompletedMap[key];
-      CloudStorage.setItem('showCompletedMap', JSON.stringify(showCompletedMap));
+      localStorage.setItem('showCompletedMap', JSON.stringify(showCompletedMap));
   }
 
   // Derived State (Performance Critical)
@@ -252,10 +251,7 @@
 
   onMount(async () => {
     // Initialize Theme
-    await CloudStorage.syncKey('theme');
-    await CloudStorage.syncKey('showCompletedMap');
-
-    const storedTheme = CloudStorage.getItem('theme') || 'system';
+    const storedTheme = localStorage.getItem('theme') || 'system';
     if (storedTheme !== 'system') {
         document.documentElement.setAttribute('data-theme', storedTheme);
     }
@@ -402,7 +398,7 @@
       projectGroups = activeAdapter.getProjectGroups() as ProjectGroup[];
       sections = activeAdapter.getSections() as Section[];
 
-      const storedCompleted = CloudStorage.getItem('showCompletedMap');
+      const storedCompleted = localStorage.getItem('showCompletedMap');
       if (storedCompleted) {
         showCompletedMap = DataService.safeParseJSON<Record<string, boolean>>(storedCompleted, {});
       }

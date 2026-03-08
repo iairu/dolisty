@@ -6,8 +6,8 @@
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
-    "beforeDevCommand": "cd ../Web && npm run dev",
-    "beforeBuildCommand": "cd ../Web && npm run build && cp -r dist ../Tauri/dist"
+    "beforeDevCommand": "cd ../Web && (test -d node_modules || npm ci) && npm run dev",
+    "beforeBuildCommand": "cd ../Web && (test -d node_modules || npm ci) && npm run build && rm -rf ../Tauri/dist && cp -r dist ../Tauri/dist"
   },
   "app": {
     "windows": [

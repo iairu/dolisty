@@ -69,12 +69,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node (Web)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: Web/package-lock.json
+
+      - name: Install Web dependencies
+        run: npm ci
+        working-directory: Web
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -150,12 +154,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node (Web)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: Web/package-lock.json
+
+      - name: Install Web dependencies
+        run: npm ci
+        working-directory: Web
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -231,12 +239,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node (Web)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: Web/package-lock.json
+
+      - name: Install Web dependencies
+        run: npm ci
+        working-directory: Web
 
       - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
@@ -273,13 +285,13 @@ jobs:
         run: |
           # Download WebView2 evergreen standalone installer
           $InstallerPath = "$env:TEMP\WebView2Install.exe"
-          
+
           # Try multiple download sources
           $Urls = @(
             "https://github.com/winget-pkgs/ThirdPartyGitHub/raw/main/Microsoft/EdgeWebView2Runtime/MicrosoftEdgeWebView2Runtime.exe",
             "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/206a65b7-7f98-4769-83ae-48b8f8e27520/MicrosoftEdgeWebview2Setup.exe"
           )
-          
+
           $Downloaded = $false
           foreach ($Url in $Urls) {
             try {
@@ -290,12 +302,12 @@ jobs:
               Write-Host "Failed to download from $Url, trying next..."
             }
           }
-          
+
           if (-not $Downloaded) {
             Write-Host "::warning::WebView2 download failed, continuing anyway. Tauri will bundle WebView2."
             exit 0
           }
-          
+
           # Install silently
           Start-Process -FilePath $InstallerPath -ArgumentList "/silent", "/install" -Wait
           Write-Host "WebView2 installed successfully"
