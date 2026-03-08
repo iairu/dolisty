@@ -46,13 +46,7 @@ jobs:
       - name: Build Web
         run: npm run build
         working-directory: Web
-
-      - name: Upload Web Build
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-dist
-          path: Web/dist
-          retention-days: 1
+        # Web build is done here, each platform job will build locally
 
   # ── macOS Build (x86_64 Intel) ──────────────────────────────────────────
   build-macos-intel:
@@ -64,13 +58,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download Web Build
-        uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: Web/dist
-
       - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Web/package-lock.json
+
+      - name: Build Web
+        run: |
+          npm ci
+          npm run build
+        working-directory: Web
+
+      - name: Move Web dist to Tauri
+        run: |
+          mkdir -p dist
+          cp -r Web/dist/* dist/
+
+      - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -136,13 +142,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download Web Build
-        uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: Web/dist
-
       - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Web/package-lock.json
+
+      - name: Build Web
+        run: |
+          npm ci
+          npm run build
+        working-directory: Web
+
+      - name: Move Web dist to Tauri
+        run: |
+          mkdir -p dist
+          cp -r Web/dist/* dist/
+
+      - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -174,7 +192,7 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
           cd Tauri
-          npm run build:macos
+          npm run build:macos-arm
 
       - name: Upload macOS App
         uses: actions/upload-artifact@v4
@@ -208,13 +226,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download Web Build
-        uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: Web/dist
-
       - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: Web/package-lock.json
+
+      - name: Build Web
+        run: |
+          npm ci
+          npm run build
+        working-directory: Web
+
+      - name: Move Web dist to Tauri
+        run: |
+          mkdir -p dist
+          Copy-Item -Recurse -Force Web/dist/* dist/
+        shell: pwsh
+
+      - name: Setup Node (Tauri)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -324,12 +355,6 @@ jobs:
           name: windows-msi
           path: ./artifacts
 
-      - name: Download Web Build
-        uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: ./artifacts/web
-
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
@@ -344,9 +369,6 @@ jobs:
             ### Windows (Windows 10+)
             - **2DoListy_*.exe** — NSIS installer (recommended)
             - **2DoListy_*.msi** — MSI installer (enterprise)
-
-            ### Web (Self-hosted)
-            - **web.zip** — Static files for deployment
 
             ---
 
@@ -367,11 +389,6 @@ jobs:
             2. Follow the installation wizard
             3. Launch 2DoListy from Start Menu
 
-            **Web:**
-            1. Extract ZIP to your web server
-            2. Configure your web server to serve index.html for all routes
-            3. Access via browser
-
             ---
 
             **System Requirements:**
@@ -379,12 +396,10 @@ jobs:
               - Intel: Macs from 2019 and earlier
               - Apple Silicon: M1/M2/M3 chips
             - Windows: Windows 10 (64-bit) or later
-            - Web: Any modern browser (Chrome, Firefox, Safari, Edge)
           files: |
             ./artifacts/*.dmg
             ./artifacts/*.exe
             ./artifacts/*.msi
-            ./artifacts/web/*
           draft: false
           prerelease: false
         env:

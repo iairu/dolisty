@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "identifier": "com.2dolisty.desktop",
   "build": {
-    "frontendDist": "../../Web/dist",
+    "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
     "beforeDevCommand": "cd ../Web && npm run dev",
-    "beforeBuildCommand": "cd ../Web && npm run build"
+    "beforeBuildCommand": ""
   },
   "app": {
     "windows": [
