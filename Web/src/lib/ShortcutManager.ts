@@ -13,6 +13,7 @@ interface ModifierShortcut {
     key: string;
     handler: ShortcutHandler;
     requiresCmdOrCtrl: boolean;
+    requiresShift?: boolean;
 }
 
 class ShortcutManager {
@@ -46,11 +47,13 @@ class ShortcutManager {
         const key = e.key.toLowerCase();
 
         // Check for Cmd/Ctrl+Z (undo) and Cmd/Ctrl+Y (redo)
+        // Also check for Cmd/Ctrl+Shift+Z (redo) and Cmd/Ctrl+Shift+Y (redo alternative)
         // These work even in input fields for better UX
         if (e.metaKey || e.ctrlKey) {
             if (!e.altKey) { // Don't trigger if Alt is also pressed
+                const hasShift = e.shiftKey;
                 const modifierHandler = this.modifierHandlers.find(h =>
-                    h.key === key && h.requiresCmdOrCtrl
+                    h.key === key && h.requiresCmdOrCtrl && (h.requiresShift === hasShift || h.requiresShift === undefined)
                 );
                 if (modifierHandler) {
                     e.preventDefault();
@@ -114,11 +117,12 @@ class ShortcutManager {
     /**
      * Register a shortcut that requires Cmd/Ctrl (e.g., Cmd+Z for undo)
      */
-    onModifier(key: string, handler: ShortcutHandler) {
+    onModifier(key: string, handler: ShortcutHandler, requiresShift: boolean = false) {
         this.modifierHandlers.push({
             key: key.toLowerCase(),
             handler,
-            requiresCmdOrCtrl: true
+            requiresCmdOrCtrl: true,
+            requiresShift
         });
         return this;
     }

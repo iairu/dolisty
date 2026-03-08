@@ -6,7 +6,9 @@
             category: 'Global',
             items: [
                 { key: '⌘/Ctrl+Z', description: 'Undo' },
+                { key: '⌘/Ctrl+⇧ Shift+Z', description: 'Undo (alternative)' },
                 { key: '⌘/Ctrl+Y', description: 'Redo' },
+                { key: '⌘/Ctrl+⇧ Shift+Y', description: 'Redo (alternative)' },
                 { key: 'Tab', description: 'Focus Task Input' },
                 { key: 'Q', description: 'Quick Add task' },
                 { key: 'M', description: 'Toggle Sidebar' },

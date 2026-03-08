@@ -380,6 +380,10 @@ Error: Process completed with exit code 1.
 
 ---
 
+Web: keyboard shortcuts that are defined by keyboard hints do not do anything, tasks and projects and project groups do not persist past page reload (possible reason: Uncaught (in promise) TypeError: CloudStorage.syncKey is not a function App App.svelte:255)
+
+undo/redo dont work in general in the embedded web view, so lets try adding a secondary keybind to them (cmd+shift+z, cmd+shift+y) which will be working alongside primary keybinds (cmd+z, cmd+y) with keyboard shortcut hint in settings and in "?" cheatsheet
+
 have the ability to move tasks between projects (including inbox) by dragging and dropping them into the sidebar entry
 
 ---
