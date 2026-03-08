@@ -66,44 +66,43 @@ jobs:
   build-macos:
     name: Build macOS App
     runs-on: macos-15
-    needs: [test-xcode, test-web]
+    needs: [test-xcode]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+      - name: Select Xcode
+        run: sudo xcode-select -s ${{ env.XCODE_PATH }} || true
 
       - name: Install ImageMagick
         run: brew install imagemagick
 
-      - name: Build Web & macOS App (using standardized scripts)
+      - name: Generate App Icons
+        run: ./Scripts/generate_icons.sh
+
+      - name: Build macOS App (Archive)
         env:
           MACOSX_DEPLOYMENT_TARGET: '12.0'
         run: |
-          echo "🔨 Building with standardized scripts..."
-          ./Scripts/build_all.sh
-          echo "✅ Build complete!"
+          cd Apple
+          xcodebuild -project 2DOListy.xcodeproj \
+            -scheme 2DOListy \
+            -configuration Release \
+            -destination 'platform=macOS' \
+            -archivePath $RUNNER_TEMP/2DOListy-macos.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
 
-      - name: Verify Build Outputs
+      - name: Create App from Archive
         run: |
-          echo "=== Verifying WebDist ==="
-          ls -la Apple/2DOListy/Resources/WebDist/
-          
-          echo "=== Verifying macOS App ==="
-          ls -la Apple/build/macos/DerivedData/Build/Products/Release/2DOListy.app/Contents/MacOS/
-
-      - name: Create DMG from Build
-        run: |
-          # Create DMG using standard macOS tools
-          APP_PATH="Apple/build/macos/DerivedData/Build/Products/Release/2DOListy.app"
-          
           mkdir -p $RUNNER_TEMP/macos-app
-          cp -R "$APP_PATH" $RUNNER_TEMP/macos-app/
-          
+          cp -R "$RUNNER_TEMP/2DOListy-macos.xcarchive/Products/Applications/2DOListy.app" $RUNNER_TEMP/macos-app/
+
+      - name: Create DMG
+        run: |
           hdiutil create -volname "2DOListy" \
             -srcfolder $RUNNER_TEMP/macos-app \
             -ov -format UDZO \
@@ -129,11 +128,8 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build Web (using standardized script)
-        run: |
-          echo "🌐 Building web app with standardized script..."
-          ./Scripts/build_web.sh
-          echo "✅ Web build complete!"
+      - name: Build Web
+        run: ./Scripts/build_web.sh
 
       - name: Zip Web Build
         run: |
@@ -180,14 +176,6 @@ jobs:
             **macOS:** Open DMG → drag to Applications → right-click → Open on first launch.
 
             **Web:** Extract ZIP → deploy to Netlify, Vercel, or any static host.
-
-            ### Build Information
-
-            Built using standardized scripts:
-            - `./Scripts/build_all.sh` — macOS app with embedded web assets
-            - `./Scripts/build_web.sh` — Web app standalone
-
-            All build artifacts are generated using the same scripts as local development.
           files: |
             ./artifacts/2DOListy-macOS.dmg
             ./artifacts/2DOListy-Web.zip
