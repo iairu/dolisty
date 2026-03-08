@@ -37,6 +37,7 @@ xcodebuild -project 2DOListy.xcodeproj \
     -configuration Release \
     -destination 'platform=macOS' \
     -derivedDataPath build/macos/DerivedData \
+    MACOSX_DEPLOYMENT_TARGET=12.0 \
     CODE_SIGN_IDENTITY="" \
     CODE_SIGNING_REQUIRED=NO \
     CODE_SIGNING_ALLOWED=NO \
