@@ -12,4 +12,13 @@ export class CloudStorage {
     static getItem(key: string): string | null {
         return localStorage.getItem(key);
     }
+
+    /**
+     * Syncs a key from localStorage (no-op for localStorage, but kept for API compatibility).
+     */
+    static async syncKey(key: string): Promise<void> {
+        // No-op for localStorage since it's synchronous
+        // This method exists for API compatibility with potential cloud storage implementations
+        return Promise.resolve();
+    }
 }

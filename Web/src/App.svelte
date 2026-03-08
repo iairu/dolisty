@@ -392,15 +392,15 @@
       // q, g+X etc. are handled by ShortcutManager
   }
 
-  function loadData() {
+  async function loadData() {
     console.log('[App] Loading data from localStorage...');
 
-    // Load synchronously from localStorage - instant!
+    // Load from localStorage
     try {
-      tasks = activeAdapter.getTasks() as TodoItem[];
-      projects = activeAdapter.getProjects() as Project[];
-      projectGroups = activeAdapter.getProjectGroups() as ProjectGroup[];
-      sections = activeAdapter.getSections() as Section[];
+      tasks = await activeAdapter.getTasks() as TodoItem[];
+      projects = await activeAdapter.getProjects() as Project[];
+      projectGroups = await activeAdapter.getProjectGroups() as ProjectGroup[];
+      sections = await activeAdapter.getSections() as Section[];
 
       const storedCompleted = CloudStorage.getItem('showCompletedMap');
       if (storedCompleted) {

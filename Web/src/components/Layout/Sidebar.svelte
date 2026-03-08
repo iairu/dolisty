@@ -4,7 +4,7 @@
   import CircularProgress from '../UI/CircularProgress.svelte';
   import ShortcutHint from '../UI/ShortcutHint.svelte';
   import SidebarContextMenu from './SidebarContextMenu.svelte';
-  
+
   const dispatch = createEventDispatcher();
 
   let {
@@ -27,9 +27,9 @@
       isOpen: boolean
   }>();
 
-  let inboxCount = $derived(tasks.filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked && !t.parentId).length);
+  let inboxCount = $derived.by(() => (Array.isArray(tasks) ? tasks : []).filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked && !t.parentId).length);
 
-  let todayCount = $derived(tasks.filter(t => {
+  let todayCount = $derived.by(() => (Array.isArray(tasks) ? tasks : []).filter(t => {
       if (!t.dueDate || t.isChecked || t.parentId) return false;
       const todayEnd = new Date();
       todayEnd.setHours(23, 59, 59, 999);
@@ -75,8 +75,8 @@
 
   // Derived groups
   let groups = $derived.by(() => {
-      const gList = projectGroups ? [...projectGroups] : [];
-      
+      const gList = Array.isArray(projectGroups) ? [...projectGroups] : [];
+
       // Deduplicate by ID and Name as a safeguard
       const unique = gList.reduce((acc, current) => {
           const isDuplicate = acc.find(g => g.id === current.id || g.name === current.name);
@@ -89,10 +89,11 @@
 
   // Projects in a specific group — ungrouped projects show under the first/default group
   function projectsInGroup(groupId: string): Project[] {
-      const inGroup = projects.filter(p => p.parentId === groupId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox');
+      const projList = Array.isArray(projects) ? projects : [];
+      const inGroup = projList.filter(p => p.parentId === groupId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox');
       // If this is the first group, also include ungrouped projects
       if (groups.length > 0 && groups[0].id === groupId) {
-          const ungrouped = projects.filter(p => !p.parentId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox');
+          const ungrouped = projList.filter(p => !p.parentId && p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox');
           return [...inGroup, ...ungrouped];
       }
       return inGroup;
@@ -100,14 +101,17 @@
 
   // Project progress helpers
   function projectProgress(projectId: string): number {
-      const projectTasks = tasks.filter(t => t.projectId === projectId && !t.parentId);
+      const taskList = Array.isArray(tasks) ? tasks : [];
+      const projectTasks = taskList.filter(t => t.projectId === projectId && !t.parentId);
       if (projectTasks.length === 0) return 0;
       return (projectTasks.filter(t => t.isChecked).length / projectTasks.length) * 100;
   }
 
   function groupProgress(groupId: string): number {
-      const groupProjectIds = projects.filter(p => p.parentId === groupId).map(p => p.id);
-      const groupTasks = tasks.filter(t => t.projectId && groupProjectIds.includes(t.projectId) && !t.parentId);
+      const projList = Array.isArray(projects) ? projects : [];
+      const taskList = Array.isArray(tasks) ? tasks : [];
+      const groupProjectIds = projList.filter(p => p.parentId === groupId).map(p => p.id);
+      const groupTasks = taskList.filter(t => t.projectId && groupProjectIds.includes(t.projectId) && !t.parentId);
       if (groupTasks.length === 0) return 0;
       return (groupTasks.filter(t => t.isChecked).length / groupTasks.length) * 100;
   }
