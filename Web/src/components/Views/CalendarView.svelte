@@ -374,6 +374,7 @@
         cursor: pointer;
         border: var(--button-border);
         border-left-width: 3px;
+        min-height: 10px;
     }
     .cal-task:hover {
         background: var(--color-bg-hover);

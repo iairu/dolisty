@@ -1419,7 +1419,7 @@
   <MainView title={activeProjectName} showHeader={!showKarmaView && !showActivityLog && !showHistoryLog && !showLabelsFilters}>
       <div slot="title-append">
           {#if projectProgress !== null}
-              <CircularProgress progress={projectProgress} size={24} strokeWidth={3} />
+              <CircularProgress progress={projectProgress} size={20} strokeWidth={3} />
           {/if}
       </div>
 

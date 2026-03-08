@@ -64,6 +64,7 @@
       background: #3b5998;
       border-bottom: 1px solid #29487d;
       color: white;
+      height: 60px;
   }
 
   .title-area {

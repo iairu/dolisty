@@ -303,6 +303,15 @@
 :root[data-theme="classic2012"] header {
   background: linear-gradient(to bottom, #627aad 0%, #3b5998 100%);
   border-bottom: 1px solid #29487d;
+  height: 49px !important;
+}
+
+:root[data-theme="classic2012"] .project-tag {
+    color: black;
+}
+
+:root[data-theme="classic2012"] .drag-handle {
+    border: none !important;
 }
 
 :root[data-theme="classic2012"] .task-item:hover {
