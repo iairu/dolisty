@@ -333,6 +333,8 @@ the tasks still do not persist past macos app quit, but selected theme does, so 
 
 do not ever use coredata, only localstorage for everything, swift app is just a shell for web app
 
+i keep getting segfault for Apple project, its supposed to be a simple swift wrapper for Web, instead clear the Apple directory, download, build and run Tauri in a Tauri directory, adjust pipeline for Tauri build targetting macOS 12 and Windows 10 all-in-one
+
 ---
 
 have the ability to move tasks between projects (including inbox) by dragging and dropping them into the sidebar entry

@@ -1,0 +1,24 @@
+{
+  "name": "2dolisty-tauri",
+  "version": "1.0.0",
+  "description": "2DoListy - Todo List Application built with Tauri",
+  "main": "index.js",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:macos": "tauri build --target x86_64-apple-darwin",
+    "build:macos-universal": "tauri build --target universal-apple-darwin",
+    "build:windows": "tauri build --target x86_64-pc-windows-msvc"
+  },
+  "keywords": [
+    "tauri",
+    "todo",
+    "productivity"
+  ],
+  "author": "2DoListy Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.1"
+  }
+}
