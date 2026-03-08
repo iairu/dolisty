@@ -463,7 +463,7 @@
 
   .search-box input {
       width: 100%;
-      padding: 8px 12px;
+      padding: 3px 12px;
       border-radius: 6px;
       border: 1px solid var(--color-border);
       background: var(--color-bg-base);
@@ -515,7 +515,7 @@
   li {
       display: flex;
       align-items: center;
-      padding: 6px 8px;
+      padding: 3px 8px;
       border-radius: 4px;
       cursor: pointer;
       color: var(--color-text-primary);
@@ -586,6 +586,7 @@
       cursor: default;
       border-radius: 6px;
       border: 1px dashed transparent;
+      border-top: 1px solid var(--color-border);
       transition: border-color 0.15s, background-color 0.15s;
       display: flex;
       align-items: center;

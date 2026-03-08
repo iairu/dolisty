@@ -380,7 +380,7 @@
 
     .new-task-input {
         width: 100%;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border-radius: 4px;
         border: 1px solid var(--color-primary);
         background: var(--color-bg-hover);

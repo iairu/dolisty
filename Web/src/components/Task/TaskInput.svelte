@@ -120,7 +120,7 @@
       display: flex;
       align-items: center;
       gap: var(--spacing-sm);
-      padding: 8px 12px;
+      padding: 3px 12px;
       background-color: var(--color-bg-sidebar);
       border: var(--button-border);
       border-radius: var(--button-radius);

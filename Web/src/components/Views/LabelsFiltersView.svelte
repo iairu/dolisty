@@ -309,7 +309,7 @@
         display: flex;
         align-items: center;
         gap: var(--spacing-sm);
-        padding: 6px 8px;
+        padding: 3px 8px;
         border-radius: 6px;
         position: relative;
         transition: background 0.15s;
@@ -425,7 +425,7 @@
 
     .text-input {
         flex: 1;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: var(--button-border);
         border-radius: var(--button-radius);
         background: var(--color-bg-hover);
@@ -448,7 +448,7 @@
     }
 
     .color-select {
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: var(--button-border);
         border-radius: var(--button-radius);
         background: var(--color-bg-hover);

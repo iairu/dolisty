@@ -168,7 +168,7 @@
     }
 
     select, input[type="date"] {
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: var(--button-border);
         border-radius: var(--button-radius);
         background: var(--color-bg-hover);

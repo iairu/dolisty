@@ -446,7 +446,7 @@
     }
 
     .date-trigger {
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: var(--button-border);
         border-radius: var(--button-radius);
         background: var(--color-bg-base);
@@ -468,7 +468,7 @@
     }
     
     select {
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: 1px solid var(--color-border);
         border-radius: 6px;
         background: var(--color-bg-base);
@@ -546,7 +546,7 @@
         align-items: center;
         gap: 12px;
         font-size: 14px;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: var(--button-border);
         border-radius: var(--button-radius);
         background: var(--color-bg-base);
@@ -575,7 +575,7 @@
     }
     .add-subtask-row input {
         flex: 1;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: var(--button-border);
         border-radius: var(--button-radius);
         font-size: 14px;
@@ -646,7 +646,7 @@
         min-height: 36px;
         border: 1px solid var(--color-border);
         border-radius: 6px;
-        padding: 6px 8px;
+        padding: 3px 8px;
         background: var(--color-bg-base);
     }
 

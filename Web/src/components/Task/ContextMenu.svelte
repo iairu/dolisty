@@ -139,7 +139,7 @@
         display: flex;
         align-items: center;
         width: 100%;
-        padding: 8px 12px;
+        padding: 3px 12px;
         background: none;
         border: none;
         border-radius: 4px; /* Internal rounding */

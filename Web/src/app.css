@@ -186,7 +186,7 @@ select {
   color: var(--color-text-primary);
   font-family: inherit;
   font-size: var(--font-size-base);
-  padding: 8px 12px;
+  padding: 3px 12px;
   box-shadow: none;
   text-shadow: none;
   transition: border-color 0.2s ease, outline 0.2s ease;

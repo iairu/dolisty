@@ -412,7 +412,7 @@
 
     .new-task-input {
         width: 100%;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border-radius: var(--button-radius);
         border: var(--button-border);
         background: var(--color-bg-hover);

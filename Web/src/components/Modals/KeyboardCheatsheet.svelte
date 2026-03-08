@@ -159,7 +159,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 6px 8px;
+        padding: 3px 8px;
         border-radius: 6px;
     }
     .shortcut-item:hover { background: var(--color-bg-hover); }

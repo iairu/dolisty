@@ -722,18 +722,18 @@ select {
 :root[data-compact="true"] .select,
 :root[data-compact="true"] input,
 :root[data-compact="true"] button {
-  padding: 6px 10px;
+  padding: 3px 8px;
   font-size: 13px;
 }
 
 :root[data-compact="true"] .task-input {
-  padding: 8px 12px;
+  padding: 3px 12px;
   font-size: 13px;
 }
 
 :root[data-compact="true"] .icon-btn {
   padding: 2px 4px;
-  font-size: 16px;
+  font-size: 8px;
 }
 
 :root[data-compact="true"] .count {

@@ -680,7 +680,7 @@
 
     /* ── Controls ───────────────────────────────────────────────────────────── */
     .select {
-        padding: 8px 12px;
+        padding: 3px 12px;
         border-radius: 6px;
         border: 1px solid var(--color-border);
         background: var(--color-bg-hover);

@@ -104,7 +104,7 @@
         color: var(--button-text);
         font-size: 18px;
         cursor: pointer;
-        padding: 4px 8px;
+        padding: 0px 8px;
         border-radius: var(--button-radius);
         transition: all 0.2s;
         display: flex;

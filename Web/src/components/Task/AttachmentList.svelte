@@ -113,7 +113,7 @@
     .file-btn {
         background: none;
         border: none;
-        padding: 6px 8px;
+        padding: 3px 8px;
         font-size: 13px;
         color: var(--color-text-primary);
         cursor: pointer;

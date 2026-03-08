@@ -171,7 +171,7 @@
         background: var(--color-bg-sidebar);
         border: 1px solid var(--color-divider);
         border-radius: 4px;
-        padding: 8px 12px;
+        padding: 3px 12px;
     }
 
     .comment-meta {
@@ -235,7 +235,7 @@
 
     .composer-input {
         width: 100%;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: none;
         background: transparent;
         color: var(--color-text-primary);

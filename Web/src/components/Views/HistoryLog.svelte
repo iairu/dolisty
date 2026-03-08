@@ -301,7 +301,7 @@
 
     .filter-tabs button {
         flex: 1;
-        padding: 8px 12px;
+        padding: 3px 12px;
         border: none;
         background: transparent;
         color: var(--color-text-secondary);

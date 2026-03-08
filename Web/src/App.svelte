@@ -1761,7 +1761,7 @@
        opacity: 0.8;
        border-radius: var(--button-radius);
        border: var(--button-border);
-       padding: 2px 6px;
+       padding: 0px 6px;
        background: transparent;
        color: var(--color-text-secondary);
    }
@@ -1937,7 +1937,7 @@
   @media (max-width: 768px) {
       .notification-banner {
           bottom: 70px;
-          padding: 8px 12px;
+          padding: 3px 12px;
       }
 
       .notification-message {
