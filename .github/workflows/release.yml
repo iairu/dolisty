@@ -77,48 +77,31 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build Web App (for embedding)
-        run: |
-          cd Web
-          npm ci
-          npm run build
-          cd ..
-          cp -R Web/dist/* TodoList/Resources/WebDist/
-          echo "Web assets copied to TodoList/Resources/WebDist/"
-
-      - name: Select Xcode
-        run: sudo xcode-select -s ${{ env.XCODE_PATH }}
-
       - name: Install ImageMagick
         run: brew install imagemagick
 
-      - name: Generate App Icons
-        run: ./scripts/generate_icons.sh
-
-      - name: Verify WebDist
+      - name: Build Web & macOS App (using standardized scripts)
         run: |
-          echo "Contents of TodoList/Resources/WebDist/:"
+          echo "🔨 Building with standardized scripts..."
+          ./scripts/build_all.sh
+          echo "✅ Build complete!"
+
+      - name: Verify Build Outputs
+        run: |
+          echo "=== Verifying WebDist ==="
           ls -la TodoList/Resources/WebDist/
+          
+          echo "=== Verifying macOS App ==="
+          ls -la build/macos/DerivedData/Build/Products/Release/TodoList.app/Contents/MacOS/
 
-      - name: Build macOS App (Archive)
+      - name: Create DMG from Build
         run: |
-          xcodebuild -project TodoList.xcodeproj \
-            -scheme TodoList \
-            -configuration Release \
-            -destination 'platform=macOS' \
-            -archivePath $RUNNER_TEMP/TodoList-macos.xcarchive \
-            archive \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
-
-      - name: Create App from Archive
-        run: |
+          # Create DMG using standard macOS tools
+          APP_PATH="build/macos/DerivedData/Build/Products/Release/TodoList.app"
+          
           mkdir -p $RUNNER_TEMP/macos-app
-          cp -R "$RUNNER_TEMP/TodoList-macos.xcarchive/Products/Applications/TodoList.app" $RUNNER_TEMP/macos-app/
-
-      - name: Create DMG
-        run: |
+          cp -R "$APP_PATH" $RUNNER_TEMP/macos-app/
+          
           hdiutil create -volname "TodoList" \
             -srcfolder $RUNNER_TEMP/macos-app \
             -ov -format UDZO \
@@ -144,8 +127,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build Web
-        run: ./scripts/build_web.sh
+      - name: Build Web (using standardized script)
+        run: |
+          echo "🌐 Building web app with standardized script..."
+          ./scripts/build_web.sh
+          echo "✅ Web build complete!"
 
       - name: Zip Web Build
         run: |
@@ -192,6 +178,14 @@ jobs:
             **macOS:** Open DMG → drag to Applications → right-click → Open on first launch.
 
             **Web:** Extract ZIP → deploy to Netlify, Vercel, or any static host.
+
+            ### Build Information
+
+            Built using standardized scripts:
+            - `./scripts/build_all.sh` — macOS app with embedded web assets
+            - `./scripts/build_web.sh` — Web app standalone
+
+            All build artifacts are generated using the same scripts as local development.
           files: |
             ./artifacts/TodoList-macOS.dmg
             ./artifacts/TodoList-Web.zip

@@ -1,19 +1,17 @@
 #!/bin/bash
-set -e
 
-# Build the Web App
-echo "Building Web App..."
-./scripts/build_web.sh
+# iOS Build is Currently Disabled
+# This script is kept for reference when iOS support is re-enabled
 
-# Build iOS Target
-echo "Building iOS App..."
-xcodebuild -scheme TodoList \
-    -configuration Release \
-    -destination 'platform=iOS Simulator,name=iPhone 14 Pro' \
-    -derivedDataPath ./build/ios \
-    clean build \
-    CODE_SIGN_IDENTITY="" \
-    CODE_SIGNING_REQUIRED=NO \
-    CODE_SIGNING_ALLOWED=NO
+echo "⚠️  iOS Build Currently Disabled"
+echo ""
+echo "   iOS builds have been disabled in the pipeline."
+echo "   The app now focuses on macOS and Web platforms only."
+echo ""
+echo "   To re-enable iOS support, you would need to:"
+echo "   1. Restore iOS build jobs in .github/workflows/release.yml"
+echo "   2. Re-add iOS entitlements to TodoList/TodoList.entitlements"
+echo "   3. Restore iOS-specific build configurations in Xcode project"
+echo ""
 
-echo "iOS Build Complete."
+exit 1

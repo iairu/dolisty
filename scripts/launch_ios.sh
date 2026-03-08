@@ -1,26 +1,15 @@
 #!/bin/bash
-set -e
 
-# Config
-SIM_NAME="iPhone 14 Pro"
-BUNDLE_ID="com.example.todolist" # Adjust if needed, usually passed in xcodebuild
-APP_PATH="./build/ios/Build/Products/Release-iphonesimulator/TodoList.app"
+# iOS Build is Currently Disabled
+# This script is kept for reference when iOS support is re-enabled
 
-if [ ! -d "$APP_PATH" ]; then
-    echo "App not found at $APP_PATH. Building first..."
-    ./scripts/build_ios.sh
-fi
-
-# Get Bundle ID from Info.plist if possible, or use hardcoded/inferred
-# Using PlistBuddy to extract Bundle ID
-BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP_PATH/Info.plist")
-
-echo "Booting Simulator ($SIM_NAME)..."
-xcrun simctl boot "$SIM_NAME" 2>/dev/null || true
-xcrun simctl bootstatus "$SIM_NAME"
-
-echo "Installing App..."
-xcrun simctl install "$SIM_NAME" "$APP_PATH"
-
-echo "Launching App ($BUNDLE_ID)..."
-xcrun simctl launch "$SIM_NAME" "$BUNDLE_ID"
+echo "⚠️  iOS Support Currently Disabled"
+echo ""
+echo "   iOS builds have been disabled in the pipeline."
+echo "   The app now focuses on macOS and Web platforms only."
+echo ""
+echo "   To re-enable iOS support, you would need to:"
+echo "   1. Restore iOS build jobs in .github/workflows/release.yml"
+echo "   2. Re-add iOS entitlements to TodoList/TodoList.entitlements"
+echo "   3. Restore iOS-specific build configurations"
+echo ""
