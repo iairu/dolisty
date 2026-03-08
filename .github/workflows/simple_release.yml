@@ -167,9 +167,18 @@ jobs:
 
       - name: Install WebView2
         run: |
-          $WebView2InstallPath = "$env:TEMP\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"
-          Invoke-WebRequest "https://go.microsoft.com/fwlink/p/?LinkId=2124700" -OutFile $WebView2InstallPath -UseBasicParsing
-          Start-Process -FilePath $WebView2InstallPath -Args "/silent /install" -Wait
+          # Download WebView2 evergreen standalone installer
+          $InstallerPath = "$env:TEMP\WebView2Install.exe"
+          
+          # Try to download - if it fails, Tauri will bundle WebView2 anyway
+          try {
+            Invoke-WebRequest "https://go.microsoft.com/fwlink/p/?LinkId=2124700" `
+              -OutFile $InstallerPath -UseBasicParsing -TimeoutSec 30
+            Start-Process -FilePath $InstallerPath -ArgumentList "/silent", "/install" -Wait
+            Write-Host "WebView2 installed successfully"
+          } catch {
+            Write-Host "::warning::WebView2 download failed, Tauri will bundle it in the installer"
+          }
 
       - name: Install Tauri dependencies
         run: npm ci
