@@ -386,6 +386,12 @@ undo/redo dont work in general in the embedded web view, so lets try adding a se
 
 have the ability to move tasks between projects (including inbox) by dragging and dropping them into the sidebar entry
 
+add cmd+r to reload tauri window
+
+add support in tauri for cmd+q to quit the app
+
+quit has been added to the menu and works in the menu, but keyboard shortcut does not do anything, possibly because it is overtaken by svelte
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

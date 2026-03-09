@@ -1,4 +1,6 @@
-use tauri::menu::{Menu, MenuItem};
+use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
+use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut};
+use global_hotkey::hotkey::{Code, Modifiers};
 
 pub fn run() {
   tauri::Builder::default()
@@ -10,7 +12,18 @@ pub fn run() {
             .build(),
         )?;
       }
-      
+
+      // Register global shortcut for Cmd+Q to quit the app (works even when web app has focus)
+      let shortcut = Shortcut::new(Some(Modifiers::META), Code::KeyQ);
+      app.handle().plugin(
+        tauri_plugin_global_shortcut::Builder::new()
+          .with_handler(move |_app, _shortcut, _event| {
+            std::process::exit(0);
+          })
+          .build()
+      )?;
+      app.global_shortcut().register(shortcut)?;
+
       // Create custom menu without undo/redo accelerators to avoid conflicts with web app shortcuts
       let window_menu = Menu::new(app.handle())?;
       
@@ -20,6 +33,11 @@ pub fn run() {
         use tauri::menu::Submenu;
         let app_name = app.package_info().name.clone();
         let app_menu = Submenu::new(app.handle(), &app_name, true)?;
+        
+        // Add Quit menu item with Cmd+Q accelerator
+        let quit = PredefinedMenuItem::quit(app.handle(), Some("Quit"))?;
+        app_menu.append(&quit)?;
+        
         window_menu.append(&app_menu)?;
       }
       
