@@ -2,6 +2,7 @@
   import { createEventDispatcher, onMount } from 'svelte';
   import type { TodoItem } from '../../lib/types';
   import { sparklesService } from '../../lib/SparklesService';
+  import { RecurrenceService } from '../../lib/RecurrenceService';
 
   const dispatch = createEventDispatcher();
 
@@ -9,6 +10,15 @@
       task: TodoItem,
       projectName?: string
   }>();
+
+  function getRecurrenceDisplay(): string {
+      if (!task.recurrenceRule) return '';
+      return RecurrenceService.getRecurrenceDescription(task.recurrenceRule);
+  }
+
+  function formatTimeDisplay(time: string): string {
+      return RecurrenceService.formatTimeForDisplay(time);
+  }
 
   // Derived state
   let priorityColor = $derived(`var(--color-priority-${task.priority})`);
@@ -118,7 +128,7 @@
       <div class="title-row">
           <span class="title" class:checked={task.isChecked}>{task.title}</span>
           {#if task.isRecurring}
-              <span class="recurring" title={task.recurrenceRule || 'Recurring'}>🔁</span>
+              <span class="recurring" title={getRecurrenceDisplay()}>🔁 {getRecurrenceDisplay()}</span>
           {/if}
           {#if projectName}
                <button 
@@ -141,6 +151,11 @@
           {#if task.dueDate}
               <span class="date" class:overdue={isOverdue}>
                   📅 {new Date(task.dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric'})}
+              </span>
+          {/if}
+          {#if task.dueTime}
+              <span class="time">
+                  🕐 {formatTimeDisplay(task.dueTime)}
               </span>
           {/if}
           {#if task.notes}
@@ -357,10 +372,23 @@
       color: var(--color-priority-1);
       font-weight: 500;
   }
-  
+
+  .time {
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--font-size-sm);
+  }
+
   .recurring {
-      font-size: 10px;
-      opacity: 0.7;
+      font-size: 11px;
+      opacity: 0.8;
+      background: color-mix(in srgb, var(--color-priority-3) 10%, transparent);
+      color: var(--color-priority-3);
+      padding: 1px 6px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--color-priority-3) 20%, transparent);
   }
   
   .project-tag {
@@ -430,6 +458,7 @@
   
   :root[data-compact="true"] .task-item .recurring {
     font-size: 9px;
+    padding: 0 3px;
   }
   
   :root[data-compact="true"] .task-item .tag {

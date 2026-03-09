@@ -1,4 +1,6 @@
 import * as chrono from 'chrono-node';
+import type { RecurrenceRule } from '../types';
+import { RecurrenceService } from '../RecurrenceService';
 
 export interface ParsedInput {
     title: string;
@@ -6,7 +8,9 @@ export interface ParsedInput {
     projectId?: string; // We'll return the project name slug
     tags?: string[];
     dueDate?: Date;
-    recurrence?: string;
+    dueTime?: string; // Time in HH:MM format
+    isRecurring?: boolean;
+    recurrenceRule?: RecurrenceRule;
 }
 
 export class InputParser {
@@ -16,7 +20,9 @@ export class InputParser {
         let projectId: string | undefined;
         const tags: string[] = [];
         let dueDate: Date | undefined;
-        let recurrence: string | undefined;
+        let dueTime: string | undefined;
+        let isRecurring: boolean | undefined;
+        let recurrenceRule: RecurrenceRule | undefined;
 
         // 1. Parse Priority (p1, p2, p3, p4)
         const priorityRegex = /\b(p[1-4])\b/i;
@@ -29,7 +35,6 @@ export class InputParser {
         }
 
         // 2. Parse Project (#project)
-        // Allow dashes/underscores in project names, match start or space
         const projectRegex = /(?:^|\s)#([a-zA-Z0-9_\-]+)/;
         const projectMatch = title.match(projectRegex);
         if (projectMatch) {
@@ -45,22 +50,62 @@ export class InputParser {
         }
         title = title.replace(tagRegex, '').trim();
 
-        // 4. Parse recurrence
-        const recurrenceRegex = /\b(every\s+(\d+\s+)?(days?|weeks?|months?|years?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)|daily|weekly|monthly|yearly)\b/i;
-        const recMatch = title.match(recurrenceRegex);
-        if (recMatch) {
-            recurrence = recMatch[0];
-            title = title.replace(recurrenceRegex, '').trim();
-
-            const recDates = chrono.parse(recurrence, new Date(), { forwardDate: true });
-            if (recDates.length > 0) {
-                dueDate = recDates[0].start.date();
-            } else if (recurrence.toLowerCase().includes('daily')) {
-                dueDate = new Date();
+        // 4. Parse time (at 9am, at 2:30pm, etc.)
+        const timeRegex = /\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b/i;
+        const timeMatch = title.match(timeRegex);
+        if (timeMatch) {
+            const timeStr = timeMatch[1];
+            dueTime = RecurrenceService.parseTimeString(timeStr) || undefined;
+            if (dueTime) {
+                title = title.replace(timeRegex, '').trim();
             }
         }
 
-        // 5. Run Chrono on the remaining title to see if there's a SPECIFIC date overrides or complements
+        // 5. Parse recurrence patterns
+        const recurrenceRegex = /\b(every\s+(\d+\s+)?(hours?|days?|weeks?|months?|years?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)|daily|weekly|monthly|yearly|weekdays|once a (week|month)|annually|hourly)\b/i;
+        const recMatch = title.match(recurrenceRegex);
+        if (recMatch) {
+            const recString = recMatch[0];
+            recurrenceRule = RecurrenceService.parseRecurrenceString(recString);
+            if (recurrenceRule) {
+                isRecurring = true;
+                title = title.replace(recurrenceRegex, '').trim();
+
+                // Set initial due date based on recurrence
+                if (recurrenceRule.frequency === 'hourly' || (recurrenceRule.frequency === 'custom' && recurrenceRule.customUnit === 'hours')) {
+                    // For hourly, set to next hour
+                    dueDate = new Date();
+                    dueDate.setMinutes(0, 0, 0);
+                    if (recurrenceRule.interval) {
+                        dueDate.setHours(dueDate.getHours() + recurrenceRule.interval);
+                    } else {
+                        dueDate.setHours(dueDate.getHours() + 1);
+                    }
+                } else if (recurrenceRule.frequency === 'weekdays') {
+                    // For weekdays, set to today if it's a weekday, otherwise next weekday
+                    const today = new Date();
+                    const day = today.getDay();
+                    if (day === 0) { // Sunday
+                        today.setDate(today.getDate() + 1);
+                    } else if (day === 6) { // Saturday
+                        today.setDate(today.getDate() + 2);
+                    }
+                    dueDate = today;
+                } else if (recurrenceRule.frequency === 'daily') {
+                    dueDate = new Date();
+                } else {
+                    // Use chrono to parse the recurrence for initial date
+                    const recDates = chrono.parse(recString, new Date(), { forwardDate: true });
+                    if (recDates.length > 0) {
+                        dueDate = recDates[0].start.date();
+                    } else {
+                        dueDate = new Date();
+                    }
+                }
+            }
+        }
+
+        // 6. Run Chrono on the remaining title to see if there's a SPECIFIC date
         const dates = chrono.parse(title, new Date(), { forwardDate: true });
         if (dates.length > 0) {
             // Override due date if explicit date found
@@ -77,7 +122,9 @@ export class InputParser {
             projectId,
             tags: tags.length > 0 ? tags : undefined,
             dueDate,
-            recurrence
+            dueTime,
+            isRecurring,
+            recurrenceRule
         };
     }
 }

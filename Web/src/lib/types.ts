@@ -5,8 +5,9 @@ export interface TodoItem {
     isChecked: boolean;
     priority: number; // 1-4
     isRecurring: boolean;
-    recurrenceRule?: string;
+    recurrenceRule?: RecurrenceRule;
     dueDate?: Date;
+    dueTime?: string; // Time of day in HH:MM format (separate from date)
     kanbanOrder: number;
     createdDate: Date;
     projectId?: string;
@@ -24,6 +25,19 @@ export interface TodoItem {
 
     // RESEARCH 3.4: Hybrid Logical Clock
     hlc_timestamp?: string;
+
+    // Recurring task: reference to original task
+    originalTaskId?: string; // For cloned instances
+}
+
+export interface RecurrenceRule {
+    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'weekdays' | 'custom' | 'hourly';
+    interval?: number; // For custom intervals (e.g., every 3 days)
+    customUnit?: 'hours' | 'days' | 'weeks' | 'months' | 'years';
+    daysOfWeek?: number[]; // For multiple days per week (0=Sunday, 6=Saturday)
+    dayOfMonth?: number; // For monthly recurrence (1-31)
+    endDate?: Date; // Optional end date for recurrence
+    time?: string; // Time of day in HH:MM format (e.g., "09:00", "14:30")
 }
 
 export interface Comment {

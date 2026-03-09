@@ -8,6 +8,7 @@
   import { CloudStorage } from './services/CloudStorage';
   import type { TodoItem, Project, Section, ProjectGroup } from './lib/types';
   import type { ParsedInput } from './lib/SmartInput/InputParser';
+  import { RecurrenceService } from './lib/RecurrenceService';
   
   // Components
   import Sidebar from './components/Layout/Sidebar.svelte';
@@ -1050,6 +1051,25 @@
 
           // Save all subtasks
           await Promise.all(updatedSubtasks.map(sub => activeAdapter.saveTask(sub)));
+      }
+
+      // Handle recurring task: create next occurrence when completing
+      if (newCheckState && task.isRecurring && task.recurrenceRule && !task.originalTaskId) {
+          const nextOccurrence = RecurrenceService.createNextOccurrence(task, new Date());
+          if (nextOccurrence) {
+              // Add the next occurrence to tasks
+              tasks.push(nextOccurrence);
+              await activeAdapter.saveTask(nextOccurrence);
+              
+              // Log the creation of the recurring instance
+              await activeAdapter.logAction({
+                  taskId: nextOccurrence.id,
+                  taskName: nextOccurrence.title,
+                  actionType: 'created',
+                  projectId: nextOccurrence.projectId,
+                  metadata: { isRecurringInstance: true, originalTaskId: task.id }
+              });
+          }
       }
 
       if (updated.isChecked) {

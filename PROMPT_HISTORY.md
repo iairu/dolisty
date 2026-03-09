@@ -392,6 +392,24 @@ add support in tauri for cmd+q to quit the app
 
 quit has been added to the menu and works in the menu, but keyboard shortcut does not do anything, possibly because it is overtaken by svelte
 
+recurring task support (once a week, once per weekday, once every n days, once a month, etc.), recurring task will auto-schedule its clone when the previous instance is checked off
+
+it seems the calculation for daily tasks is only done from today to tomorrow, but something like an overdue task getting checked off turning into a today task, then tomorrow task, and also a tomorrow task being checked off ahead of time turning into two days from now task, and so on into the future, logic should be added
+
+add a stop date for reoccurence option
+
+instead of every 2 days add every n days, instead of every 2 weeks add every n weeks
+
+add support for every mon/tue/wed/thu/fri/sat/sun (checkbox for each weekday)
+
+also add specific time of day support (e.g. at 9am, every n hours), time stored separately from date, recurring task will auto-schedule its clone when the previous instance is checked off
+
+task recurrence should automatically set due date if not set already
+
+add ability to remove due time if already set
+
+something broke: amodal is once again not properly interactable with most buttons not doing anything
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

@@ -1,22 +1,32 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { InputParser, type ParsedInput } from '../../lib/SmartInput/InputParser';
+  import { RecurrenceService } from '../../lib/RecurrenceService';
+  import type { RecurrenceRule } from '../../lib/types';
 
-  let { 
+  let {
       placeholder = "Add a task (e.g., 'Buy milk tmrw p1 #Personal')",
       autofocus = false,
       onsubmit
-  } = $props<{ 
+  } = $props<{
       placeholder?: string;
       autofocus?: boolean;
-      onsubmit?: (detail: ParsedInput | { title: string }) => void; 
+      onsubmit?: (detail: ParsedInput | { title: string }) => void;
   }>();
-  
+
   let value = $state("");
   let isFocused = $state(false);
-  
+
   // Derived parsed input logic for preview pills
   let parsed = $derived(value.trim() ? InputParser.parse(value) : null);
+
+  function getRecurrenceDisplay(rule: RecurrenceRule): string {
+      return RecurrenceService.getRecurrenceDescription(rule);
+  }
+
+  function formatTimeDisplay(time: string): string {
+      return RecurrenceService.formatTimeForDisplay(time);
+  }
 
   // Live Syntax Highlighting string
   let highlightedHTML = $derived(
@@ -100,12 +110,22 @@
                     📅 {parsed.dueDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
                 </span>
             {/if}
+            {#if parsed.dueTime}
+                <span class="pill time">
+                    🕐 {formatTimeDisplay(parsed.dueTime)}
+                </span>
+            {/if}
             {#if parsed.projectId}
                 <span class="pill project"># {parsed.projectId}</span>
             {/if}
             {#each parsed.tags || [] as tag}
                 <span class="pill tag">@ {tag}</span>
             {/each}
+            {#if parsed.isRecurring && parsed.recurrenceRule}
+                <span class="pill recurring">
+                    🔁 {getRecurrenceDisplay(parsed.recurrenceRule)}
+                </span>
+            {/if}
         </div>
     {/if}
 </div>
@@ -252,9 +272,11 @@
   .priority-p1 { color: var(--color-priority-1); background: rgba(209, 69, 59, 0.1); }
   .priority-p2 { color: var(--color-priority-2); background: rgba(235, 137, 9, 0.1); }
   .priority-p3 { color: var(--color-priority-3); background: rgba(36, 111, 224, 0.1); }
-  
+
   .date { color: var(--color-text-primary); }
   .project { color: var(--color-text-secondary); }
+  .recurring { color: var(--color-priority-3); background: rgba(36, 111, 224, 0.1); }
+  .time { color: var(--color-priority-2); background: rgba(235, 137, 9, 0.1); }
 
   .shortcut-hint {
       font-size: 10px;

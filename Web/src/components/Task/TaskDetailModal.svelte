@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { TodoItem, Project } from '../../lib/types';
+  import type { TodoItem, Project, RecurrenceRule } from '../../lib/types';
   import { activeAdapter } from '../../services/Adapter';
   import DatePicker from './DatePicker.svelte';
   import CommentThread from './CommentThread.svelte';
   import ShortcutHint from '../UI/ShortcutHint.svelte';
+  import { RecurrenceService } from '../../lib/RecurrenceService';
 
   let isDatePickerOpen = $state(false);
 
@@ -43,29 +44,105 @@
   let tags = $state<string[]>(task.tags || []);
   let newTagInput = $state('');
   
+  // Recurrence state
+  // svelte-ignore state_referenced_locally
+  let isRecurring = $state(task.isRecurring || false);
+  // svelte-ignore state_referenced_locally
+  let recurrenceRule = $state(task.recurrenceRule ? { ...task.recurrenceRule } : null);
+  let isRecurrenceDropdownOpen = $state(false);
+  let isEndDateOpen = $state(false);
+  // svelte-ignore state_referenced_locally
+  let endDateStr = $state(task.recurrenceRule?.endDate ? new Date(task.recurrenceRule.endDate).toISOString().split('T')[0] : '');
+  
+  // Custom interval state
+  let customIntervalInput = $state(task.recurrenceRule?.frequency === 'custom' && task.recurrenceRule.interval ? task.recurrenceRule.interval.toString() : '3');
+  let customUnitInput = $state<'days' | 'weeks' | 'months' | 'years'>(task.recurrenceRule?.frequency === 'custom' ? (task.recurrenceRule.customUnit || 'days') : 'days');
+  let isCustomIntervalOpen = $state(false);
+
+  // Day of week checkboxes state
+  let isDaySelectorOpen = $state(false);
+  // svelte-ignore state_referenced_locally
+  let selectedDays = $state<number[]>(task.recurrenceRule?.frequency === 'weekly' && task.recurrenceRule.daysOfWeek ? [...task.recurrenceRule.daysOfWeek] : []);
+
+  // Time of day state
+  // svelte-ignore state_referenced_locally
+  let timeStr = $state(task.dueTime || '');
+
   let newSubtaskTitle = $state('');
 
-  // Sync state when task prop changes
-  $effect(() => {
-      title = task.title;
-      notes = task.notes || '';
-      priority = task.priority;
-      dueDateStr = task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '';
-      projectId = task.projectId || 'inbox';
-      attachments = task.attachments || [];
-      tags = task.tags || [];
-  });
+  function toggleDay(day: number) {
+      const index = selectedDays.indexOf(day);
+      if (index > -1) {
+          selectedDays = selectedDays.filter(d => d !== day);
+      } else {
+          selectedDays = [...selectedDays, day].sort();
+      }
+      
+      // Update recurrence rule if we have selected days
+      if (selectedDays.length > 0) {
+          isRecurring = true;
+          recurrenceRule = { frequency: 'weekly', daysOfWeek: selectedDays };
+      }
+  }
+  
+  function applySelectedDays() {
+      if (selectedDays.length > 0) {
+          isRecurring = true;
+          recurrenceRule = { frequency: 'weekly', daysOfWeek: selectedDays };
+      } else {
+          // If no days selected, unset recurrence
+          isRecurring = false;
+          recurrenceRule = null;
+      }
+      isDaySelectorOpen = false;
+  }
   
   function save() {
+      // Auto-set due date for recurring tasks if not already set
+      let finalDueDateStr = dueDateStr;
+      if (isRecurring && !dueDateStr) {
+          // Set default due date based on recurrence type
+          const today = new Date();
+          if (recurrenceRule?.frequency === 'weekdays') {
+              // For weekdays, set to today if weekday, otherwise next weekday
+              const day = today.getDay();
+              if (day === 0) { // Sunday
+                  today.setDate(today.getDate() + 1);
+              } else if (day === 6) { // Saturday
+                  today.setDate(today.getDate() + 2);
+              }
+          } else if (recurrenceRule?.frequency === 'weekly' && recurrenceRule.daysOfWeek) {
+              // For specific days, set to next occurrence
+              const currentDay = today.getDay();
+              const selectedDay = recurrenceRule.daysOfWeek[0];
+              let daysToAdd = selectedDay - currentDay;
+              if (daysToAdd <= 0) daysToAdd += 7;
+              today.setDate(today.getDate() + daysToAdd);
+          } else if (recurrenceRule?.frequency === 'hourly' || (recurrenceRule?.frequency === 'custom' && recurrenceRule.customUnit === 'hours')) {
+              // For hourly, set to current hour
+              finalDueDateStr = today.toISOString().split('T')[0];
+          } else {
+              // Default: set to today
+          }
+          finalDueDateStr = today.toISOString().split('T')[0];
+      }
+
       const updatedTask: TodoItem = {
           ...task,
           title,
           notes,
           priority,
           projectId: projectId === 'inbox' ? undefined : projectId,
-          dueDate: dueDateStr ? new Date(dueDateStr) : undefined,
+          dueDate: finalDueDateStr ? new Date(finalDueDateStr) : undefined,
+          dueTime: timeStr || undefined,
           attachments,
           tags,
+          isRecurring,
+          recurrenceRule: isRecurring ? {
+              ...recurrenceRule,
+              time: timeStr || undefined,
+              endDate: endDateStr ? new Date(endDateStr) : undefined
+          } : undefined,
           updatedAt: new Date()
       };
       onsave(updatedTask);
@@ -86,6 +163,11 @@
       if (!newSubtaskTitle.trim()) return;
       oncreateSubtask({ parentId: task.id, title: newSubtaskTitle });
       newSubtaskTitle = '';
+  }
+
+  function getRecurrenceDescription(rule: RecurrenceRule | null): string {
+      if (!rule) return 'Does not repeat';
+      return RecurrenceService.getRecurrenceDescription(rule);
   }
 
   async function handleFileUpload(e: Event) {
@@ -210,14 +292,35 @@
                      <button id="due-date-btn" class="date-trigger" onclick={() => isDatePickerOpen = true}>
                          {dueDateStr ? new Date(dueDateStr).toLocaleDateString() : 'Add Due Date'}
                      </button>
-                     <DatePicker 
-                         value={dueDateStr} 
+                     <DatePicker
+                         value={dueDateStr}
                          isOpen={isDatePickerOpen}
                          onselect={(e) => { dueDateStr = e.detail.date; isDatePickerOpen = false; }}
                          onclose={() => isDatePickerOpen = false}
                      />
                  </div>
-                 
+
+                 <div class="form-group">
+                     <label for="time-input">Time</label>
+                     <div class="time-input-row">
+                         <input
+                             id="time-input"
+                             type="time"
+                             bind:value={timeStr}
+                             class="time-input"
+                             step="60"
+                         />
+                         {#if timeStr}
+                             <button class="btn-icon" onclick={() => { timeStr = ''; }} aria-label="Clear time" title="Clear time">
+                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                     <line x1="18" y1="6" x2="6" y2="18"></line>
+                                     <line x1="6" y1="6" x2="18" y2="18"></line>
+                                 </svg>
+                             </button>
+                         {/if}
+                     </div>
+                 </div>
+
                  <div class="form-group">
                      <label for="priority">Priority <ShortcutHint key="P" /></label>
                      <select id="priority" bind:value={priority}>
@@ -226,6 +329,188 @@
                          <option value={3}>Priority 3</option>
                          <option value={4}>Priority 4</option>
                      </select>
+                 </div>
+
+                 <!-- Recurrence Section -->
+                 <div class="form-group">
+                     <label for="recurrence">Repeat</label>
+                     <div class="recurrence-selector">
+                         <button class="recurrence-toggle" onclick={() => isRecurrenceDropdownOpen = !isRecurrenceDropdownOpen}>
+                             {#if isRecurring && recurrenceRule}
+                                 🔁 {getRecurrenceDescription(recurrenceRule)}
+                             {:else}
+                                 Does not repeat
+                             {/if}
+                             <span class="dropdown-arrow">{isRecurrenceDropdownOpen ? '▲' : '▼'}</span>
+                         </button>
+                         {#if isRecurrenceDropdownOpen}
+                             <div class="recurrence-dropdown">
+                                 <button 
+                                     class="recurrence-option" 
+                                     class:selected={!isRecurring}
+                                     onclick={() => { isRecurring = false; isRecurrenceDropdownOpen = false; }}
+                                 >
+                                     Does not repeat
+                                 </button>
+                                 <button 
+                                     class="recurrence-option" 
+                                     class:selected={isRecurring && recurrenceRule?.frequency === 'daily'}
+                                     onclick={() => { 
+                                         isRecurring = true; 
+                                         recurrenceRule = { frequency: 'daily', interval: 1 }; 
+                                         isRecurrenceDropdownOpen = false; 
+                                     }}
+                                 >
+                                     📅 Daily
+                                 </button>
+                                 <button 
+                                     class="recurrence-option" 
+                                     class:selected={isRecurring && recurrenceRule?.frequency === 'weekdays'}
+                                     onclick={() => { 
+                                         isRecurring = true; 
+                                         recurrenceRule = { frequency: 'weekdays' }; 
+                                         isRecurrenceDropdownOpen = false; 
+                                     }}
+                                 >
+                                     📅 Weekdays (Mon-Fri)
+                                 </button>
+                                 <button 
+                                     class="recurrence-option" 
+                                     class:selected={isRecurring && recurrenceRule?.frequency === 'weekly'}
+                                     onclick={() => { 
+                                         isRecurring = true; 
+                                         recurrenceRule = { frequency: 'weekly', interval: 1 }; 
+                                         isRecurrenceDropdownOpen = false; 
+                                     }}
+                                 >
+                                     📅 Weekly
+                                 </button>
+                                 <button 
+                                     class="recurrence-option" 
+                                     class:selected={isRecurring && recurrenceRule?.frequency === 'monthly'}
+                                     onclick={() => { 
+                                         isRecurring = true; 
+                                         recurrenceRule = { frequency: 'monthly', interval: 1 }; 
+                                         isRecurrenceDropdownOpen = false; 
+                                     }}
+                                 >
+                                     📅 Monthly
+                                 </button>
+                                 <button
+                                     class="recurrence-option"
+                                     class:selected={isRecurring && recurrenceRule?.frequency === 'yearly'}
+                                     onclick={() => {
+                                         isRecurring = true;
+                                         recurrenceRule = { frequency: 'yearly', interval: 1 };
+                                         isRecurrenceDropdownOpen = false;
+                                     }}
+                                 >
+                                     📅 Yearly
+                                 </button>
+                                 <div class="recurrence-divider"></div>
+                                 <button
+                                     class="recurrence-option"
+                                     onclick={() => {
+                                         isDaySelectorOpen = !isDaySelectorOpen;
+                                         isCustomIntervalOpen = false;
+                                         isEndDateOpen = false;
+                                     }}
+                                 >
+                                     📅 Specific days
+                                     <span class="dropdown-arrow">{isDaySelectorOpen ? '▲' : '▼'}</span>
+                                 </button>
+                                 {#if isDaySelectorOpen}
+                                     <div class="day-selector-editor">
+                                         <div class="day-checkboxes">
+                                             {#each ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as dayLabel, index}
+                                                 <label class="day-checkbox" class:selected={selectedDays.includes(index)}>
+                                                     <input
+                                                         type="checkbox"
+                                                         checked={selectedDays.includes(index)}
+                                                         onchange={() => toggleDay(index)}
+                                                     />
+                                                     <span class="day-label">{dayLabel}</span>
+                                                     <span class="day-full-name">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index]}</span>
+                                                 </label>
+                                             {/each}
+                                         </div>
+                                         <div class="day-selector-actions">
+                                             <button class="btn small primary" onclick={applySelectedDays}>Apply</button>
+                                             <button class="btn small secondary" onclick={() => { isDaySelectorOpen = false; }}>Cancel</button>
+                                         </div>
+                                     </div>
+                                 {/if}
+                                 <div class="recurrence-divider"></div>
+                                 <button
+                                     class="recurrence-option"
+                                     onclick={() => {
+                                         isCustomIntervalOpen = !isCustomIntervalOpen;
+                                         isDaySelectorOpen = false;
+                                         isEndDateOpen = false;
+                                     }}
+                                 >
+                                     🔢 Every N days/weeks
+                                     <span class="dropdown-arrow">{isCustomIntervalOpen ? '▲' : '▼'}</span>
+                                 </button>
+                                 {#if isCustomIntervalOpen}
+                                     <div class="custom-interval-editor">
+                                         <div class="interval-inputs">
+                                             <input 
+                                                 type="number" 
+                                                 bind:value={customIntervalInput}
+                                                 min="1"
+                                                 max="365"
+                                                 class="interval-number-input"
+                                             />
+                                             <select bind:value={customUnitInput} class="interval-unit-select">
+                                                 <option value="days">Days</option>
+                                                 <option value="weeks">Weeks</option>
+                                                 <option value="months">Months</option>
+                                                 <option value="years">Years</option>
+                                             </select>
+                                         </div>
+                                         <div class="interval-actions">
+                                             <button class="btn small primary" onclick={() => { 
+                                                 isRecurring = true; 
+                                                 recurrenceRule = { 
+                                                     frequency: 'custom', 
+                                                     interval: parseInt(customIntervalInput) || 1, 
+                                                     customUnit: customUnitInput 
+                                                 }; 
+                                                 isCustomIntervalOpen = false; 
+                                                 isRecurrenceDropdownOpen = false;
+                                             }}>Apply</button>
+                                             <button class="btn small secondary" onclick={() => { isCustomIntervalOpen = false; }}>Cancel</button>
+                                         </div>
+                                     </div>
+                                 {/if}
+                                 <div class="recurrence-divider"></div>
+                                 <button 
+                                     class="recurrence-option" 
+                                     onclick={() => { isEndDateOpen = !isEndDateOpen; isCustomIntervalOpen = false; }}
+                                 >
+                                     {endDateStr ? '✏️ Edit end date' : '🛑 Set end date'}
+                                     <span class="dropdown-arrow">{isEndDateOpen ? '▲' : '▼'}</span>
+                                 </button>
+                                 {#if isEndDateOpen}
+                                     <div class="end-date-editor">
+                                         <input 
+                                             type="date" 
+                                             bind:value={endDateStr}
+                                             min={new Date().toISOString().split('T')[0]}
+                                             class="end-date-input"
+                                         />
+                                         <div class="end-date-actions">
+                                             <button class="btn small primary" onclick={() => { isEndDateOpen = false; }}>Done</button>
+                                             {#if endDateStr}
+                                                 <button class="btn small secondary" onclick={() => { endDateStr = ''; isEndDateOpen = false; }}>Clear</button>
+                                             {/if}
+                                         </div>
+                                     </div>
+                                 {/if}
+                             </div>
+                         {/if}
+                     </div>
                  </div>
 
                  <!-- Tags Section -->
@@ -466,7 +751,58 @@
     .date-trigger:hover {
         border-color: var(--color-text-secondary);
     }
-    
+
+    .time-input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        cursor: pointer;
+        transition: border-color 0.2s;
+    }
+
+    .time-input:hover {
+        border-color: var(--color-text-secondary);
+    }
+
+    .time-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .time-input-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .time-input {
+        flex: 1;
+    }
+
+    .btn-icon {
+        background: transparent;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        padding: 6px;
+        cursor: pointer;
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+        flex-shrink: 0;
+    }
+
+    .btn-icon:hover {
+        background: var(--color-bg-hover);
+        border-color: var(--color-priority-1);
+        color: var(--color-priority-1);
+    }
+
     select {
         padding: 3px 12px;
         border: 1px solid var(--color-border);
@@ -688,4 +1024,223 @@
         padding: 4px 0;
     }
     .tag-input:focus { outline: none; }
+
+    /* Recurrence Selector */
+    .recurrence-selector {
+        position: relative;
+    }
+
+    .recurrence-toggle {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: border-color 0.2s;
+    }
+
+    .recurrence-toggle:hover {
+        border-color: var(--color-primary);
+    }
+
+    .dropdown-arrow {
+        font-size: 10px;
+        color: var(--color-text-secondary);
+        margin-left: 8px;
+    }
+
+    .recurrence-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-top: 4px;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .recurrence-option {
+        padding: 10px 12px;
+        border: none;
+        background: transparent;
+        text-align: left;
+        font-size: 14px;
+        color: var(--color-text-primary);
+        cursor: pointer;
+        transition: background-color 0.15s;
+    }
+
+    .recurrence-option:hover {
+        background: var(--color-bg-hover);
+    }
+
+    .recurrence-option.selected {
+        background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+        color: var(--color-primary);
+        font-weight: 500;
+    }
+
+    .recurrence-divider {
+        height: 1px;
+        background: var(--color-border);
+        margin: 6px 12px;
+    }
+
+    .end-date-editor {
+        padding: 12px;
+        background: var(--color-bg-sidebar);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .end-date-input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .end-date-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .end-date-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    /* Custom Interval Editor */
+    .custom-interval-editor {
+        padding: 12px;
+        background: var(--color-bg-sidebar);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .interval-inputs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .interval-number-input {
+        flex: 0 0 80px;
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+    }
+
+    .interval-number-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .interval-unit-select {
+        flex: 1;
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .interval-unit-select:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .interval-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    /* Day Selector Editor */
+    .day-selector-editor {
+        padding: 12px;
+        background: var(--color-bg-sidebar);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .day-checkboxes {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .day-checkbox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 8px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        cursor: pointer;
+        transition: all 0.15s;
+        position: relative;
+    }
+
+    .day-checkbox:hover {
+        border-color: var(--color-primary);
+        background: var(--color-bg-hover);
+    }
+
+    .day-checkbox.selected {
+        background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+        border-color: var(--color-primary);
+    }
+
+    .day-checkbox input[type="checkbox"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .day-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    .day-checkbox.selected .day-label {
+        color: var(--color-primary);
+    }
+
+    .day-full-name {
+        font-size: 9px;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+    }
+
+    .day-selector-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
 </style>
