@@ -29,6 +29,31 @@ export interface TodoItem {
 
     // Recurring task: reference to original task
     originalTaskId?: string; // For cloned instances
+
+    // Flying paragraph layout data (positions, sizes, styles)
+    _paragraphLayout?: FlyingParagraphLayout[];
+    _paragraphConnections?: ParagraphConnection[];
+}
+
+export interface FlyingParagraphLayout {
+    id: string;
+    isMain: boolean;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    fontSize: number;
+    fontWeight: string;
+    fontFamily: string;
+    content?: string; // Content for non-main paragraphs (main paragraph content is in notes)
+}
+
+export interface ParagraphConnection {
+    id: string;
+    fromId: string;
+    toId: string;
+    fromHandle: 'top' | 'right' | 'bottom' | 'left';
+    toHandle: 'top' | 'right' | 'bottom' | 'left';
 }
 
 export interface CustomField {

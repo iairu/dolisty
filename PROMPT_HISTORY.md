@@ -757,3 +757,18 @@ perfect, now fix the tags near the due date as they used to be orange colored wi
 
 subtasks in modal have a different style than the proper ones in task list, they also do not show the sparkle effect, fix both
 
+onenote description format should allow creating a "flying paragraph" style text block with custom formatting anywhere in the description, support markdown within "flying paragraph" blocks, one main "flying paragraph" block gets created automatically for each description and is displayed at the top of the description area right below task title with placeholder text and is undeletable and immovable, "flying paragraph" blocks can be dragged around freely within the description area, "flying paragraph" blocks can be resized horizontally and vertically, but resize automatically to fit content width and height when possible, "flying paragraph" blocks can be deleted by deleting entirety of their contents leaving only a blinking cursor or by never filling them, extensive complex work should be done for "flying paragraph" blocks to be "flying" within the description area and be the only source of text for that description
+
+when adding a flying paragraph, automatically add it with no content and a blinking cursor within it; main description area should also be resizeable and draggable like a flying paragraph, but undeleteable; remember positions and sizes and overlap of all flying paragraphs on save; only show main description content within list view of tasks, other flying paragraph contents are not meant to be visible in list view
+
+the add flying paragraph button should not ask for text or confirmation but simply add a new paragraph with a blinking cursor
+
+contents of flying paragraphs should not be scrollable but should increase paragraph height, make minimal paragraph height be around 18px and also add a node-like connection points so the paragraphs can be connected into a mind map by the user if they wish to do so
+
+make the flying paragraphs robust, properly draggable and connectable into a mind map
+
+show the mind map connections behind paragraphs not above them
+
+add full markdown support to paragraphs e.g. heading markdown automatically changing size of the line and with bold, italic, and other markdown formatting supported
+
+the node connections seem to bug out on reopening of the modal, remember exact x and y coordinates of both the beginning and end of the connection between any two paragraphs

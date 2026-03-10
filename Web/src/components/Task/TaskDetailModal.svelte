@@ -34,14 +34,83 @@
   // svelte-ignore state_referenced_locally
   let notes = $state(task.notes || '');
 
-  // Draggable content blocks for description
-  let contentBlocks = $state<{ id: string; type: 'text' | 'heading' | 'list'; content: string }[]>(
-    task.notes ? [{ id: 'block-1', type: 'text' as const, content: task.notes }] : []
+  // Flying paragraph blocks for description - free-form positioned text blocks
+  interface FlyingParagraph {
+      id: string;
+      content: string;
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      isMain: boolean; // Main block is undeletable, stays at top by default
+      fontSize: number;
+      fontWeight: string;
+      fontFamily: string;
+  }
+
+  interface ParagraphConnection {
+      id: string;
+      fromId: string;
+      toId: string;
+      fromHandle: 'top' | 'right' | 'bottom' | 'left';
+      toHandle: 'top' | 'right' | 'bottom' | 'left';
+  }
+
+  // Load saved paragraph layout or initialize with main paragraph
+  const savedLayout = task._paragraphLayout;
+  const savedConnections = task._paragraphConnections || [];
+  let flyingParagraphs = $state<FlyingParagraph[]>(
+    savedLayout && savedLayout.length > 0
+      ? savedLayout.map(layout => ({
+          ...layout,
+          content: layout.isMain ? (task.notes || '') : (layout.content || '')
+        }))
+      : task.notes 
+        ? [{ 
+            id: 'main-1', 
+            content: task.notes, 
+            x: 0, 
+            y: 0, 
+            width: 0, 
+            height: 0, 
+            isMain: true,
+            fontSize: 14,
+            fontWeight: 'normal',
+            fontFamily: 'inherit'
+          }]
+        : [{ 
+            id: 'main-1', 
+            content: '', 
+            x: 0, 
+            y: 0, 
+            width: 0, 
+            height: 0, 
+            isMain: true,
+            fontSize: 14,
+            fontWeight: 'normal',
+            fontFamily: 'inherit'
+          }]
   );
-  let draggedBlockIndex = $state<number | null>(null);
-  let isAddingBlock = $state(false);
-  let newBlockContent = $state('');
-  let newBlockType = $state<'text' | 'heading' | 'list'>('text');
+  
+  let draggedParagraphId = $state<string | null>(null);
+  let draggedParagraphOffset = $state<{ dx: number, dy: number } | null>(null);
+  let resizingParagraphId = $state<string | null>(null);
+  let resizeStartPos = $state<{ x: number, y: number, startWidth: number, startHeight: number } | null>(null);
+  let selectedParagraphId = $state<string | null>(null);
+  let editorContainerRef: HTMLDivElement | null = null;
+  let focusedParagraphId = $state<string | null>(null);
+  let paragraphFocusPending = $state(false);
+  let editingParagraphId = $state<string | null>(null); // Track which paragraph is in edit mode
+  
+  // Connection state for mind map functionality
+  let connections = $state<ParagraphConnection[]>(savedConnections);
+  let isConnecting = $state(false);
+  let connectionStartId = $state<string | null>(null);
+  let connectionStartHandle = $state<'top' | 'right' | 'bottom' | 'left' | null>(null);
+  let connectionMousePos = $state<{ x: number, y: number } | null>(null);
+  
+  // Track paragraph dimensions for accurate positioning
+  let paragraphDimensions = $state<Map<string, { width: number, height: number }>>(new Map());
 
   // svelte-ignore state_referenced_locally
   let priority = $state(task.priority);
@@ -95,6 +164,29 @@
       // Check if sparkles are enabled in localStorage
       const stored = localStorage.getItem('sparklesEnabled');
       sparklesEnabled = stored !== 'false'; // Default to true
+      
+      // Initialize paragraph dimensions after mount
+      setTimeout(() => {
+          flyingParagraphs.forEach(para => {
+              const renderEl = document.querySelector(`.md-render[data-para-id="${para.id}"]`) as HTMLElement;
+              if (renderEl) {
+                  const rect = renderEl.getBoundingClientRect();
+                  updateParagraphDimensions(para.id, rect.width, rect.height + 32);
+              }
+          });
+      }, 100);
+  });
+
+  // Focus new paragraph textarea when added
+  $effect(() => {
+      if (paragraphFocusPending && focusedParagraphId) {
+          const textarea = document.querySelector(`textarea[data-para-id="${focusedParagraphId}"]`) as HTMLTextAreaElement;
+          if (textarea) {
+              textarea.focus();
+              textarea.select();
+          }
+          paragraphFocusPending = false;
+      }
   });
 
   function triggerSparkles(e: MouseEvent) {
@@ -123,51 +215,271 @@
       isAddingCustomField = false;
   }
 
-  // Content block management
-  function addContentBlock() {
-      if (!newBlockContent.trim()) return;
-      contentBlocks = [...contentBlocks, {
-          id: `block-${Date.now()}`,
-          type: newBlockType,
-          content: newBlockContent
-      }];
-      newBlockContent = '';
-      isAddingBlock = false;
-      // Sync to notes for saving
-      notes = contentBlocks.map(b => b.content).join('\n\n');
+  // Flying paragraph management
+  function syncNotes() {
+      // Only save main paragraph content to notes (for list view display)
+      const mainPara = flyingParagraphs.find(p => p.isMain);
+      notes = mainPara?.content || '';
   }
 
-  function updateBlockContent(index: number, content: string) {
-      contentBlocks = contentBlocks.map((b, i) => i === index ? { ...b, content } : b);
-      notes = contentBlocks.map(b => b.content).join('\n\n');
+  function addFlyingParagraph(x?: number, y?: number) {
+      const container = editorContainerRef;
+      const newX = x ?? (container ? container.clientWidth / 2 - 150 : 100);
+      const newY = y ?? (container ? container.clientHeight / 2 - 50 : 100);
+
+      const newParagraph: FlyingParagraph = {
+          id: `para-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+          content: '', // Start with empty content
+          x: newX,
+          y: newY,
+          width: 0, // Auto-size
+          height: 0, // Auto-size
+          isMain: false,
+          fontSize: 14,
+          fontWeight: 'normal',
+          fontFamily: 'inherit'
+      };
+      flyingParagraphs = [...flyingParagraphs, newParagraph];
+
+      // Select and focus the new paragraph
+      selectedParagraphId = newParagraph.id;
+      focusedParagraphId = newParagraph.id;
+      paragraphFocusPending = true;
+
+      syncNotes();
   }
 
-  function deleteBlock(index: number) {
-      contentBlocks = contentBlocks.filter((_, i) => i !== index);
-      notes = contentBlocks.map(b => b.content).join('\n\n');
+  function updateParagraphContent(id: string, content: string) {
+      flyingParagraphs = flyingParagraphs.map(p =>
+          p.id === id ? { ...p, content } : p
+      );
+      // Don't auto-delete empty paragraphs - they stay with blinking cursor
+      // Only delete when explicitly requested via delete button or Delete key
+      syncNotes();
   }
 
-  function handleDragStart(e: DragEvent, index: number) {
-      draggedBlockIndex = index;
-      e.dataTransfer?.setData('text/plain', index.toString());
-      e.dataTransfer!.effectAllowed = 'move';
+  function deleteFlyingParagraph(id: string) {
+      const para = flyingParagraphs.find(p => p.id === id);
+      if (para?.isMain) return; // Cannot delete main paragraph
+      // Also remove connections to/from this paragraph
+      connections = connections.filter(c => c.fromId !== id && c.toId !== id);
+      flyingParagraphs = flyingParagraphs.filter(p => p.id !== id);
+      syncNotes();
   }
 
-  function handleDragOver(e: DragEvent, index: number) {
+  // Connection management for mind map
+  function startConnection(e: MouseEvent, paraId: string, handle: 'top' | 'right' | 'bottom' | 'left') {
+      e.stopPropagation();
+      isConnecting = true;
+      connectionStartId = paraId;
+      connectionStartHandle = handle;
+      const container = editorContainerRef;
+      if (container) {
+          const rect = container.getBoundingClientRect();
+          connectionMousePos = {
+              x: e.clientX - rect.left,
+              y: e.clientY - rect.top
+          };
+      }
+  }
+
+  function completeConnection(e: MouseEvent, paraId: string, handle: 'top' | 'right' | 'bottom' | 'left') {
+      e.stopPropagation();
+      if (isConnecting && connectionStartId && connectionStartId !== paraId) {
+          // Create new connection
+          const newConnection: ParagraphConnection = {
+              id: `conn-${Date.now()}`,
+              fromId: connectionStartId,
+              toId: paraId,
+              fromHandle: connectionStartHandle!,
+              toHandle: handle
+          };
+          connections = [...connections, newConnection];
+      }
+      isConnecting = false;
+      connectionStartId = null;
+      connectionStartHandle = null;
+      connectionMousePos = null;
+  }
+
+  function cancelConnection() {
+      isConnecting = false;
+      connectionStartId = null;
+      connectionStartHandle = null;
+      connectionMousePos = null;
+  }
+
+  function deleteConnection(connectionId: string) {
+      connections = connections.filter(c => c.id !== connectionId);
+  }
+
+  function getHandlePosition(para: FlyingParagraph, handle: 'top' | 'right' | 'bottom' | 'left') {
+      const dims = paragraphDimensions.get(para.id);
+      const width = dims?.width || para.width || 200;
+      const height = Math.max(dims?.height || para.height || 30, 18); // Minimum 18px height
+      
+      switch (handle) {
+          case 'top':
+              return { x: para.x + width / 2, y: para.y };
+          case 'right':
+              return { x: para.x + width, y: para.y + height / 2 };
+          case 'bottom':
+              return { x: para.x + width / 2, y: para.y + height };
+          case 'left':
+              return { x: para.x, y: para.y + height / 2 };
+      }
+  }
+
+  function startParagraphDrag(e: MouseEvent, id: string) {
       e.preventDefault();
-      if (draggedBlockIndex === null || draggedBlockIndex === index) return;
-      // Swap blocks
-      const newBlocks = [...contentBlocks];
-      const draggedBlock = newBlocks[draggedBlockIndex];
-      newBlocks.splice(draggedBlockIndex, 1);
-      newBlocks.splice(index, 0, draggedBlock);
-      contentBlocks = newBlocks;
-      draggedBlockIndex = index;
-      notes = contentBlocks.map(b => b.content).join('\n\n');
+      e.stopPropagation();
+      const para = flyingParagraphs.find(p => p.id === id);
+      if (!para || para.isMain) return;
+
+      draggedParagraphId = id;
+
+      // Calculate offset from mouse to paragraph position
+      const container = editorContainerRef;
+      if (container) {
+          const rect = container.getBoundingClientRect();
+          draggedParagraphOffset = {
+              dx: e.clientX - rect.left - para.x,
+              dy: e.clientY - rect.top - para.y
+          };
+      }
   }
 
-  function handleDragEnd() {
-      draggedBlockIndex = null;
+  function handleParagraphDrop(e: MouseEvent, id: string) {
+      e.stopPropagation();
+      draggedParagraphId = null;
+      draggedParagraphOffset = null;
+  }
+
+  function handleGlobalMouseMove(e: MouseEvent) {
+      // Handle paragraph dragging
+      if (draggedParagraphId && draggedParagraphOffset) {
+          const container = editorContainerRef;
+          if (container) {
+              const rect = container.getBoundingClientRect();
+              const newX = Math.max(0, Math.min(e.clientX - rect.left - draggedParagraphOffset.dx, rect.width - 100));
+              const newY = Math.max(0, Math.min(e.clientY - rect.top - draggedParagraphOffset.dy, rect.height - 50));
+              
+              flyingParagraphs = flyingParagraphs.map(p =>
+                  p.id === draggedParagraphId ? { ...p, x: newX, y: newY } : p
+              );
+          }
+      }
+      
+      // Handle paragraph resizing
+      if (resizingParagraphId && resizeStartPos) {
+          const para = flyingParagraphs.find(p => p.id === resizingParagraphId);
+          if (para) {
+              const deltaX = e.clientX - resizeStartPos.x;
+              const deltaY = e.clientY - resizeStartPos.y;
+              flyingParagraphs = flyingParagraphs.map(p =>
+                  p.id === resizingParagraphId
+                      ? {
+                          ...p,
+                          width: Math.max(100, resizeStartPos.startWidth + deltaX),
+                          height: Math.max(50, resizeStartPos.startHeight + deltaY)
+                        }
+                      : p
+              );
+          }
+      }
+      
+      // Update connection mouse position
+      if (isConnecting && editorContainerRef) {
+          const rect = editorContainerRef.getBoundingClientRect();
+          connectionMousePos = {
+              x: e.clientX - rect.left,
+              y: e.clientY - rect.top
+          };
+      }
+  }
+
+  function handleGlobalMouseUp() {
+      if (draggedParagraphId) {
+          handleParagraphDrop({ stopPropagation: () => {} } as MouseEvent, draggedParagraphId);
+      }
+      resizingParagraphId = null;
+      resizeStartPos = null;
+      if (isConnecting) {
+          cancelConnection();
+      }
+  }
+
+  function handleResizeStart(e: MouseEvent, id: string) {
+      e.stopPropagation();
+      const para = flyingParagraphs.find(p => p.id === id);
+      if (!para) return;
+
+      resizingParagraphId = id;
+      resizeStartPos = {
+          x: e.clientX,
+          y: e.clientY,
+          startWidth: para.width || 200,
+          startHeight: para.height || 100
+      };
+  }
+
+  function updateParagraphDimensions(id: string, width: number, height: number) {
+      paragraphDimensions.set(id, { width, height });
+  }
+
+  // Simple markdown parser for rendering
+  function parseMarkdown(text: string): string {
+      if (!text) return '';
+      
+      let html = text
+          // Escape HTML
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          // Headings (must be at start of line)
+          .replace(/^###### (.+)$/gm, '<span class="md-h6">$1</span>')
+          .replace(/^##### (.+)$/gm, '<span class="md-h5">$1</span>')
+          .replace(/^#### (.+)$/gm, '<span class="md-h4">$1</span>')
+          .replace(/^### (.+)$/gm, '<span class="md-h3">$1</span>')
+          .replace(/^## (.+)$/gm, '<span class="md-h2">$1</span>')
+          .replace(/^# (.+)$/gm, '<span class="md-h1">$1</span>')
+          // Bold (must come before italic)
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="md-bold">$1</strong>')
+          .replace(/__(.+?)__/g, '<strong class="md-bold">$1</strong>')
+          // Italic
+          .replace(/\*(.+?)\*/g, '<em class="md-italic">$1</em>')
+          .replace(/_(.+?)_/g, '<em class="md-italic">$1</em>')
+          // Strikethrough
+          .replace(/~~(.+?)~~/g, '<del class="md-strikethrough">$1</del>')
+          // Inline code
+          .replace(/`(.+?)`/g, '<code class="md-code">$1</code>')
+          // Links
+          .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" class="md-link" target="_blank" rel="noopener">$1</a>')
+          // Images
+          .replace(/!\[(.+?)\]\((.+?)\)/g, '<img src="$2" alt="$1" class="md-image" />')
+          // Blockquote
+          .replace(/^> (.+)$/gm, '<blockquote class="md-blockquote">$1</blockquote>')
+          // Unordered lists
+          .replace(/^[-*+] (.+)$/gm, '<li class="md-list-item"><span class="md-list-bullet">•</span> $1</li>')
+          // Ordered lists
+          .replace(/^\d+\. (.+)$/gm, '<li class="md-list-item md-ordered">$1</li>')
+          // Horizontal rule
+          .replace(/^---$/gm, '<hr class="md-hr" />')
+          .replace(/^\*\*\*$/gm, '<hr class="md-hr" />')
+          // Line breaks (preserve newlines)
+          .replace(/\n/g, '<br class="md-br" />');
+      
+      return html;
+  }
+
+  function selectParagraph(id: string) {
+      selectedParagraphId = id;
+  }
+
+  function updateParagraphStyle(id: string, updates: Partial<FlyingParagraph>) {
+      flyingParagraphs = flyingParagraphs.map(p => 
+          p.id === id ? { ...p, ...updates } : p
+      );
   }
 
   function updateCustomFieldValue(fieldId: string, value: any) {
@@ -208,10 +520,8 @@
   }
 
   function save() {
-      // Sync content blocks to notes before saving
-      if (contentBlocks.length > 0) {
-          notes = contentBlocks.map(b => b.content).join('\n\n');
-      }
+      // Sync flying paragraphs to notes before saving
+      syncNotes();
 
       // Auto-set due date for recurring tasks if not already set
       let finalDueDateStr = dueDateStr;
@@ -242,6 +552,20 @@
           finalDueDateStr = today.toISOString().split('T')[0];
       }
 
+      // Save paragraph layout data (positions, sizes, styles, and content for non-main paragraphs)
+      const paragraphLayout = flyingParagraphs.map(p => ({
+          id: p.id,
+          isMain: p.isMain,
+          x: p.x,
+          y: p.y,
+          width: p.width,
+          height: p.height,
+          fontSize: p.fontSize,
+          fontWeight: p.fontWeight,
+          fontFamily: p.fontFamily,
+          content: p.isMain ? undefined : p.content // Main paragraph content is in notes
+      }));
+
       const updatedTask: TodoItem = {
           ...task,
           title,
@@ -259,6 +583,8 @@
               time: timeStr || undefined,
               endDate: endDateStr ? new Date(endDateStr) : undefined
           } : undefined,
+          _paragraphLayout: paragraphLayout,
+          _paragraphConnections: connections,
           updatedAt: new Date()
       };
       onsave(updatedTask);
@@ -301,31 +627,40 @@
   }
 </script>
 
-<svelte:window onkeydown={(e) => {
-    if (e.key === 'Escape' && !isDatePickerOpen) {
-        onclose();
-    }
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-        save();
-    }
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+<svelte:window 
+    onkeydown={(e) => {
+        if (e.key === 'Escape' && !isDatePickerOpen) {
+            onclose();
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+            save();
+        }
+        if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
-    if (e.key.toLowerCase() === 'd') {
-        isDatePickerOpen = true;
-    }
-    if (e.key.toLowerCase() === 'p') {
-        document.getElementById('priority')?.focus();
-    }
-    if (e.key.toLowerCase() === 's') {
-        document.getElementById('new-subtask-input')?.focus();
-    }
-    if (e.key.toLowerCase() === 't') {
-        document.getElementById('tag-input')?.focus();
-    }
-    if (e.key.toLowerCase() === 'a') {
-        document.querySelector<HTMLInputElement>('input[type="file"]')?.click();
-    }
-}} />
+        if (e.key.toLowerCase() === 'd') {
+            isDatePickerOpen = true;
+        }
+        if (e.key.toLowerCase() === 'p') {
+            document.getElementById('priority')?.focus();
+        }
+        if (e.key.toLowerCase() === 's') {
+            document.getElementById('new-subtask-input')?.focus();
+        }
+        if (e.key.toLowerCase() === 't') {
+            document.getElementById('tag-input')?.focus();
+        }
+        if (e.key.toLowerCase() === 'a') {
+            document.querySelector<HTMLInputElement>('input[type="file"]')?.click();
+        }
+        // Delete selected paragraph with Delete key
+        if (e.key === 'Delete' && selectedParagraphId) {
+            deleteFlyingParagraph(selectedParagraphId);
+            selectedParagraphId = null;
+        }
+    }}
+    onmousemove={handleGlobalMouseMove}
+    onmouseup={handleGlobalMouseUp}
+/>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <div
@@ -356,97 +691,226 @@
                     />
                 </div>
 
-                <!-- Description - Markdown Editor Style with Draggable Blocks -->
+                <!-- Description - Flying Paragraph Editor -->
                 <div class="onenote-editor-area">
                     <div class="onenote-editor-toolbar">
                         <span class="editor-label">Description</span>
                         <div class="editor-toolbar-actions">
-                            <button class="toolbar-btn" onclick={() => { newBlockType = 'heading'; isAddingBlock = true; }}>
-                                H
-                            </button>
-                            <button class="toolbar-btn" onclick={() => { newBlockType = 'text'; isAddingBlock = true; }}>
-                                ¶
-                            </button>
-                            <button class="toolbar-btn" onclick={() => { newBlockType = 'list'; isAddingBlock = true; }}>
-                                •
+                            <button class="toolbar-btn" onclick={() => addFlyingParagraph()} title="Add flying paragraph">
+                                +
                             </button>
                         </div>
                     </div>
 
-                    {#if isAddingBlock}
-                        <div class="add-block-container">
-                            <textarea
-                                class="add-block-textarea"
-                                bind:value={newBlockContent}
-                                placeholder="Enter block content..."
-                                autofocus
-                            ></textarea>
-                            <div class="add-block-actions">
-                                <button class="btn-add-block" onclick={addContentBlock}>Add Block</button>
-                                <button class="btn-cancel-block" onclick={() => { isAddingBlock = false; newBlockContent = ''; }}>Cancel</button>
-                            </div>
-                        </div>
-                    {/if}
+                    <!-- Flying paragraphs container - absolute positioning for free movement -->
+                    <div
+                        class="flying-paragraphs-container"
+                        bind:this={editorContainerRef}
+                        onmousemove={handleGlobalMouseMove}
+                        onmouseup={handleGlobalMouseUp}
+                        onmouseleave={handleGlobalMouseUp}
+                        onclick={(e) => {
+                            // Deselect on background click and cancel connection
+                            if (e.target === e.currentTarget) {
+                                selectedParagraphId = null;
+                                if (isConnecting) cancelConnection();
+                            }
+                        }}
+                    >
+                        <!-- SVG layer for connection lines (rendered first to be behind paragraphs) -->
+                        <svg class="connections-svg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0;">
+                            {#each connections as conn (conn.id)}
+                                {@const fromPara = flyingParagraphs.find(p => p.id === conn.fromId)}
+                                {@const toPara = flyingParagraphs.find(p => p.id === conn.toId)}
+                                {@const fromPos = fromPara ? getHandlePosition(fromPara, conn.fromHandle) : null}
+                                {@const toPos = toPara ? getHandlePosition(toPara, conn.toHandle) : null}
+                                {#if fromPos && toPos}
+                                    <path
+                                        class="connection-line"
+                                        d="M {fromPos.x} {fromPos.y} C {fromPos.x} {(fromPos.y + toPos.y) / 2}, {toPos.x} {(fromPos.y + toPos.y) / 2}, {toPos.x} {toPos.y}"
+                                        onclick={(e) => {
+                                            e.stopPropagation();
+                                            if (selectedParagraphId) deleteConnection(conn.id);
+                                        }}
+                                        style="pointer-events: stroke;"
+                                    />
+                                {/if}
+                            {/each}
+                            {#if isConnecting && connectionStartId && connectionMousePos}
+                                {@const startPara = flyingParagraphs.find(p => p.id === connectionStartId)}
+                                {@const startPos = startPara ? getHandlePosition(startPara, connectionStartHandle!) : null}
+                                {#if startPos}
+                                    <line
+                                        class="connection-line-drawing"
+                                        x1={startPos.x} y1={startPos.y}
+                                        x2={connectionMousePos.x} y2={connectionMousePos.y}
+                                    />
+                                {/if}
+                            {/if}
+                        </svg>
 
-                    <div class="content-blocks-container">
-                        {#if contentBlocks.length === 0}
-                            <div class="empty-description">
-                                <span class="empty-icon">📝</span>
-                                <p>Click a button above to add a content block</p>
-                            </div>
-                        {:else}
-                            {#each contentBlocks as block, index (block.id)}
+                        {#each flyingParagraphs as para (para.id)}
+                            <div
+                                class="flying-paragraph"
+                                class:selected={selectedParagraphId === para.id}
+                                class:is-main={para.isMain}
+                                class:dragging={draggedParagraphId === para.id}
+                                style="left: {para.x}px; top: {para.y}px; width: {para.width || 200}px;"
+                                onclick={(e) => {
+                                    e.stopPropagation();
+                                    selectParagraph(para.id);
+                                }}
+                                onmousedown={(e) => {
+                                    if (e.button === 0 && !para.isMain) {
+                                        // Left click - prepare for drag
+                                        const handle = e.target as HTMLElement;
+                                        if (!handle.closest('.connection-handle') &&
+                                            !handle.closest('.paragraph-resize-handle') &&
+                                            !handle.closest('.paragraph-delete-btn') &&
+                                            !handle.closest('textarea')) {
+                                            startParagraphDrag(e, para.id);
+                                        }
+                                    }
+                                }}
+                            >
+                                <!-- Connection handles (shown when connecting or selected) -->
+                                <div class="connection-handles" class:show={isConnecting || selectedParagraphId === para.id}>
+                                    <div
+                                        class="connection-handle top"
+                                        class:active={isConnecting && connectionStartId === para.id && connectionStartHandle === 'top'}
+                                        onmousedown={(e) => startConnection(e, para.id, 'top')}
+                                        onmouseup={(e) => completeConnection(e, para.id, 'top')}
+                                        title="Connect from top"
+                                    ></div>
+                                    <div
+                                        class="connection-handle right"
+                                        class:active={isConnecting && connectionStartId === para.id && connectionStartHandle === 'right'}
+                                        onmousedown={(e) => startConnection(e, para.id, 'right')}
+                                        onmouseup={(e) => completeConnection(e, para.id, 'right')}
+                                        title="Connect from right"
+                                    ></div>
+                                    <div
+                                        class="connection-handle bottom"
+                                        class:active={isConnecting && connectionStartId === para.id && connectionStartHandle === 'bottom'}
+                                        onmousedown={(e) => startConnection(e, para.id, 'bottom')}
+                                        onmouseup={(e) => completeConnection(e, para.id, 'bottom')}
+                                        title="Connect from bottom"
+                                    ></div>
+                                    <div
+                                        class="connection-handle left"
+                                        class:active={isConnecting && connectionStartId === para.id && connectionStartHandle === 'left'}
+                                        onmousedown={(e) => startConnection(e, para.id, 'left')}
+                                        onmouseup={(e) => completeConnection(e, para.id, 'left')}
+                                        title="Connect from left"
+                                    ></div>
+                                </div>
+
+                                <!-- Drag handle (shown for all paragraphs) -->
                                 <div
-                                    class="content-block"
-                                    class:dragging={draggedBlockIndex === index}
-                                    draggable="true"
-                                    ondragstart={(e) => handleDragStart(e, index)}
-                                    ondragover={(e) => handleDragOver(e, index)}
-                                    ondragend={handleDragEnd}
+                                    class="paragraph-drag-handle"
+                                    title={para.isMain ? "Main paragraph (can be dragged)" : "Drag to move"}
                                 >
-                                    <div class="block-drag-handle">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <line x1="8" y1="6" x2="21" y2="6"></line>
-                                            <line x1="8" y1="12" x2="21" y2="12"></line>
-                                            <line x1="8" y1="18" x2="21" y2="18"></line>
-                                        </svg>
-                                    </div>
-                                    <div class="block-content">
-                                        {#if block.type === 'heading'}
-                                            <textarea
-                                                class="block-textarea block-heading"
-                                                value={block.content}
-                                                oninput={(e) => updateBlockContent(index, e.currentTarget.value)}
-                                                placeholder="Heading..."
-                                            ></textarea>
-                                        {:else if block.type === 'list'}
-                                            <div class="block-list">
-                                                <span class="list-bullet">•</span>
-                                                <textarea
-                                                    class="block-textarea block-list-item"
-                                                    value={block.content}
-                                                    oninput={(e) => updateBlockContent(index, e.currentTarget.value)}
-                                                    placeholder="List item..."
-                                                ></textarea>
-                                            </div>
-                                        {:else}
-                                            <textarea
-                                                class="block-textarea"
-                                                value={block.content}
-                                                oninput={(e) => updateBlockContent(index, e.currentTarget.value)}
-                                                placeholder="Type your text..."
-                                            ></textarea>
-                                        {/if}
-                                    </div>
-                                    <button class="block-delete-btn" onclick={() => deleteBlock(index)} title="Delete block">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    </svg>
+                                </div>
+
+                                <!-- Content area with markdown rendering -->
+                                <div class="paragraph-content-wrapper">
+                                    {#if editingParagraphId === para.id}
+                                        <!-- Edit mode: textarea -->
+                                        <textarea
+                                            class="paragraph-textarea paragraph-textarea-edit"
+                                            class:empty={para.isMain && !para.content.trim()}
+                                            data-para-id={para.id}
+                                            value={para.content}
+                                            placeholder={para.isMain ? "Start typing your description here... (markdown supported)" : ""}
+                                            oninput={(e) => {
+                                                updateParagraphContent(para.id, e.currentTarget.value);
+                                                // Auto-expand textarea height
+                                                e.currentTarget.style.height = 'auto';
+                                                const newHeight = Math.max(e.currentTarget.scrollHeight, 18);
+                                                e.currentTarget.style.height = newHeight + 'px';
+                                                // Update paragraph dimensions for connection line positioning
+                                                const rect = e.currentTarget.getBoundingClientRect();
+                                                if (rect) {
+                                                    updateParagraphDimensions(para.id, rect.width + 16, rect.height + 32);
+                                                }
+                                            }}
+                                            onblur={(e) => {
+                                                editingParagraphId = null;
+                                                // Update dimensions after switching to render mode
+                                                setTimeout(() => {
+                                                    const renderEl = document.querySelector(`.md-render[data-para-id="${para.id}"]`) as HTMLElement;
+                                                    if (renderEl) {
+                                                        const rect = renderEl.getBoundingClientRect();
+                                                        updateParagraphDimensions(para.id, rect.width, rect.height + 32);
+                                                    }
+                                                }, 50);
+                                            }}
+                                            style="font-size: {para.fontSize}px; font-weight: {para.fontWeight}; font-family: {para.fontFamily};"
+                                            onclick={(e) => e.stopPropagation()}
+                                            autofocus
+                                        ></textarea>
+                                    {:else}
+                                        <!-- Render mode: rendered markdown -->
+                                        <div
+                                            class="md-render"
+                                            data-para-id={para.id}
+                                            onclick={(e) => {
+                                                e.stopPropagation();
+                                                selectParagraph(para.id);
+                                                editingParagraphId = para.id;
+                                            }}
+                                            ondblclick={(e) => {
+                                                e.stopPropagation();
+                                                editingParagraphId = para.id;
+                                            }}
+                                        >
+                                            {#if para.content.trim()}
+                                                {@html parseMarkdown(para.content)}
+                                            {:else if para.isMain}
+                                                <span class="md-placeholder">Start typing your description here... (markdown supported)</span>
+                                            {:else}
+                                                <span class="md-placeholder">Empty paragraph (click to edit)</span>
+                                            {/if}
+                                        </div>
+                                    {/if}
+                                </div>
+
+                                <!-- Resize handle (shown for all paragraphs) -->
+                                <div
+                                    class="paragraph-resize-handle"
+                                    onmousedown={(e) => handleResizeStart(e, para.id)}
+                                    title="Drag to resize"
+                                >
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="22" y1="22" x2="11" y2="22"></line>
+                                        <line x1="22" y1="22" x2="22" y2="11"></line>
+                                    </svg>
+                                </div>
+
+                                <!-- Delete button (only for non-main paragraphs, shown on hover/select) -->
+                                {#if !para.isMain && selectedParagraphId === para.id}
+                                    <button
+                                        class="paragraph-delete-btn"
+                                        onclick={(e) => {
+                                            e.stopPropagation();
+                                            deleteFlyingParagraph(para.id);
+                                            selectedParagraphId = null;
+                                        }}
+                                        title="Delete paragraph (or press Delete key)"
+                                    >
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <line x1="18" y1="6" x2="6" y2="18"></line>
                                             <line x1="6" y1="6" x2="18" y2="18"></line>
                                         </svg>
                                     </button>
-                                </div>
-                            {/each}
-                        {/if}
+                                {/if}
+                            </div>
+                        {/each}
                     </div>
                 </div>
 
@@ -2032,6 +2496,501 @@
     .block-delete-btn:hover {
         background: var(--color-priority-1);
         color: white;
+    }
+
+    /* Flying Paragraphs */
+    .flying-paragraphs-container {
+        position: relative;
+        min-height: 300px;
+        background: var(--color-bg-sidebar);
+        border-radius: 8px;
+        overflow: visible;
+    }
+
+    .flying-paragraph {
+        position: absolute;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.2s, border-color 0.2s, z-index 0s;
+        cursor: text;
+        display: flex;
+        flex-direction: column;
+        user-select: none;
+        z-index: 5;
+    }
+
+    .flying-paragraph:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        border-color: var(--color-primary);
+    }
+
+    .flying-paragraph.selected {
+        border-color: var(--color-primary);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+        z-index: 10;
+    }
+
+    .flying-paragraph.dragging {
+        opacity: 0.9;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        cursor: grabbing;
+        z-index: 10;
+    }
+
+    .flying-paragraph.is-main {
+        position: relative;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        border: 2px solid var(--color-border);
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .flying-paragraph.is-main:hover {
+        border-color: var(--color-primary);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .flying-paragraph.is-main.selected {
+        border-color: var(--color-primary);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .flying-paragraph.is-main .paragraph-drag-handle {
+        display: flex; /* Always show drag handle for main paragraph */
+    }
+
+    .paragraph-drag-handle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 8px;
+        background: var(--color-bg-hover);
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 8px 8px 0 0;
+        cursor: grab;
+        color: var(--color-text-secondary);
+        transition: all 0.15s;
+        flex-shrink: 0;
+    }
+
+    .paragraph-drag-handle:hover {
+        background: var(--color-primary);
+        color: white;
+    }
+
+    .paragraph-drag-handle:active {
+        cursor: grabbing;
+    }
+
+    .paragraph-content-wrapper {
+        flex: 1;
+        padding: 8px;
+        min-height: 18px;
+    }
+
+    .paragraph-textarea {
+        width: 100%;
+        min-height: 18px;
+        padding: 4px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        resize: none;
+        line-height: 1.5;
+        overflow: hidden;
+    }
+
+    .paragraph-textarea:focus {
+        outline: none;
+    }
+
+    .paragraph-textarea.empty {
+        color: var(--color-text-secondary);
+        font-style: italic;
+    }
+
+    .paragraph-textarea::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.6;
+    }
+
+    .paragraph-textarea-edit {
+        width: 100%;
+        min-height: 18px;
+        padding: 4px;
+        border: 1px dashed var(--color-primary);
+        border-radius: 4px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        resize: none;
+        line-height: 1.5;
+        overflow: hidden;
+    }
+
+    .paragraph-textarea-edit:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        background: var(--color-bg-base);
+    }
+
+    /* Markdown Rendering */
+    .md-render {
+        width: 100%;
+        min-height: 18px;
+        padding: 4px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--color-text-primary);
+        cursor: text;
+    }
+
+    .md-render:hover {
+        background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+        border-radius: 4px;
+    }
+
+    .md-placeholder {
+        color: var(--color-text-secondary);
+        font-style: italic;
+        opacity: 0.6;
+    }
+
+    /* Markdown Headings */
+    .md-h1 {
+        display: block;
+        font-size: 2em;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .md-h2 {
+        display: block;
+        font-size: 1.5em;
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .md-h3 {
+        display: block;
+        font-size: 1.25em;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .md-h4 {
+        display: block;
+        font-size: 1.1em;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .md-h5 {
+        display: block;
+        font-size: 1em;
+        font-weight: 600;
+        line-height: 1.5;
+        margin: 0.5em 0;
+        color: var(--color-text-secondary);
+    }
+
+    .md-h6 {
+        display: block;
+        font-size: 0.9em;
+        font-weight: 600;
+        line-height: 1.5;
+        margin: 0.5em 0;
+        color: var(--color-text-secondary);
+    }
+
+    /* Markdown Text Formatting */
+    .md-bold {
+        font-weight: 700;
+        color: var(--color-text-primary);
+    }
+
+    .md-italic {
+        font-style: italic;
+        color: var(--color-text-primary);
+    }
+
+    .md-strikethrough {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
+    }
+
+    .md-code {
+        font-family: var(--font-family-mono, 'SF Mono', Monaco, monospace);
+        font-size: 0.9em;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: var(--color-bg-hover);
+        color: var(--color-priority-2);
+        border: 1px solid var(--color-border);
+    }
+
+    /* Markdown Links */
+    .md-link {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .md-link:hover {
+        color: var(--color-primary-dark, var(--color-primary));
+        text-decoration: none;
+    }
+
+    /* Markdown Images */
+    .md-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+        margin: 8px 0;
+    }
+
+    /* Markdown Blockquote */
+    .md-blockquote {
+        display: block;
+        border-left: 3px solid var(--color-primary);
+        padding-left: 12px;
+        margin: 8px 0;
+        color: var(--color-text-secondary);
+        font-style: italic;
+        background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+        padding: 8px 12px;
+        border-radius: 0 4px 4px 0;
+    }
+
+    /* Markdown Lists */
+    .md-list-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 2px 0;
+        line-height: 1.5;
+    }
+
+    .md-list-bullet {
+        color: var(--color-text-secondary);
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .md-list-item.md-ordered {
+        position: relative;
+    }
+
+    /* Markdown Horizontal Rule */
+    .md-hr {
+        border: none;
+        border-top: 2px solid var(--color-border);
+        margin: 16px 0;
+    }
+
+    .md-br {
+        display: block;
+        content: '';
+        margin: 0;
+        padding: 0;
+    }
+
+    .paragraph-resize-handle {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 16px;
+        height: 16px;
+        cursor: nwse-resize;
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.15s;
+    }
+
+    .flying-paragraph:hover .paragraph-resize-handle,
+    .flying-paragraph.selected .paragraph-resize-handle {
+        opacity: 1;
+    }
+
+    .paragraph-resize-handle:hover {
+        color: var(--color-primary);
+    }
+
+    .paragraph-delete-btn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: none;
+        background: var(--color-priority-1);
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        opacity: 0;
+        transition: all 0.15s;
+        z-index: 10;
+    }
+
+    .flying-paragraph.selected .paragraph-delete-btn {
+        opacity: 1;
+    }
+
+    .paragraph-delete-btn:hover {
+        background: var(--color-priority-1);
+        transform: scale(1.1);
+    }
+
+    /* Connection Handles for Mind Map */
+    .connection-handles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s;
+        z-index: 20;
+    }
+
+    .connection-handles.show {
+        opacity: 1;
+    }
+
+    .connection-handle {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: var(--color-bg-base);
+        border: 2px solid var(--color-primary);
+        border-radius: 50%;
+        cursor: crosshair;
+        pointer-events: auto;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .connection-handle::after {
+        content: '';
+        width: 5px;
+        height: 5px;
+        background: var(--color-primary);
+        border-radius: 50%;
+        transition: all 0.15s;
+    }
+
+    .connection-handle:hover {
+        border-color: var(--color-primary);
+        transform: scale(1.4);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .connection-handle:hover::after {
+        background: var(--color-primary);
+        width: 7px;
+        height: 7px;
+    }
+
+    .connection-handle.active {
+        border-color: var(--color-primary);
+        background: var(--color-primary);
+        transform: scale(1.3);
+    }
+
+    .connection-handle.active::after {
+        background: white;
+    }
+
+    .connection-handle.top {
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .connection-handle.right {
+        right: -7px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .connection-handle.bottom {
+        bottom: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .connection-handle.left {
+        left: -7px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Connection Lines (SVG) */
+    .connections-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: visible;
+    }
+
+    .connection-line {
+        fill: none;
+        stroke: var(--color-border);
+        stroke-width: 2.5;
+        pointer-events: stroke;
+        cursor: pointer;
+        transition: stroke 0.15s, stroke-width 0.15s, stroke-dasharray 0.15s;
+        stroke-linecap: round;
+    }
+
+    .connection-line:hover {
+        stroke: var(--color-priority-1);
+        stroke-width: 4;
+        stroke-dasharray: 5, 3;
+    }
+
+    .connection-line-drawing {
+        fill: none;
+        stroke: var(--color-primary);
+        stroke-width: 2.5;
+        stroke-dasharray: 8, 4;
+        pointer-events: none;
+        stroke-linecap: round;
+        animation: dashAnimation 1s linear infinite;
+    }
+
+    @keyframes dashAnimation {
+        to {
+            stroke-dashoffset: -12;
+        }
     }
 
     /* Sections */
