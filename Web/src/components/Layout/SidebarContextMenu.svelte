@@ -25,11 +25,21 @@
   }>();
 
   let menuEl: HTMLDivElement;
+  let submenuEl: HTMLDivElement;
+  let moveMenuItemEl: HTMLDivElement;
   let showMoveSubmenu = $state(false);
 
   function handleClickOutside(e: MouseEvent) {
       if (menuEl && !menuEl.contains(e.target as Node)) {
           onclose?.();
+      }
+  }
+
+  function handleSubmenuClick(e: MouseEvent) {
+      e.stopPropagation();
+      showMoveSubmenu = !showMoveSubmenu;
+      if (showMoveSubmenu) {
+          setTimeout(positionSubmenu, 0);
       }
   }
 
@@ -54,6 +64,49 @@
       };
   });
 
+  function positionSubmenu() {
+      if (!submenuEl || !menuEl || !moveMenuItemEl) return;
+      
+      const menuRect = menuEl.getBoundingClientRect();
+      const menuItemRect = moveMenuItemEl.getBoundingClientRect();
+      const submenuRect = submenuEl.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      
+      // Calculate the offset of the "Move to Group" item within the menu
+      const menuItemOffset = menuItemRect.top - menuRect.top;
+      
+      // Position submenu to overlay on the LEFT side of the menu (overlapping the menu)
+      // This makes it more reachable as the mouse doesn't need to travel far right
+      submenuEl.style.top = `${menuItemOffset}px`;
+      submenuEl.style.bottom = 'auto';
+      submenuEl.style.left = 'auto';
+      submenuEl.style.right = '100%';
+      submenuEl.style.marginLeft = '0';
+      submenuEl.style.marginRight = '0';
+      submenuEl.style.zIndex = '1102'; // Higher than menu to appear on top
+      
+      // Check if submenu would go off left of screen
+      if (submenuRect.width > menuRect.left - 8) {
+          // Not enough room on left - flip to right side
+          submenuEl.style.left = '100%';
+          submenuEl.style.right = 'auto';
+          submenuEl.style.marginLeft = '4px';
+          submenuEl.style.marginRight = '0';
+      }
+      
+      // Check if submenu would go off bottom of screen
+      if (menuItemOffset + submenuRect.height > viewportHeight - menuRect.top - 8) {
+          // Submenu would go off bottom - shift it up
+          const adjustedTop = viewportHeight - menuRect.top - submenuRect.height - 8;
+          submenuEl.style.top = `${Math.max(0, adjustedTop)}px`;
+      }
+      
+      // Check if submenu would go off top of screen
+      if (menuItemOffset < 0) {
+          submenuEl.style.top = '0';
+      }
+  }
+
   function action(act: 'rename' | 'delete' | 'move', targetId?: string) {
       onaction?.({ action: act, type, id, name, targetId });
       onclose?.();
@@ -71,12 +124,14 @@
     </button>
 
     {#if type === 'project' && projectGroups.length > 0}
-        <div class="menu-item has-submenu" onmouseenter={() => showMoveSubmenu = true} onmouseleave={() => showMoveSubmenu = false}>
+        <div class="menu-item has-submenu" 
+             bind:this={moveMenuItemEl}
+             onclick={handleSubmenuClick}>
             <span class="icon">📁</span> Move to Group
-            <span class="arrow">›</span>
+            <span class="arrow" class:rotated={showMoveSubmenu}>›</span>
         </div>
         {#if showMoveSubmenu}
-            <div class="submenu">
+            <div class="submenu" bind:this={submenuEl}>
                 {#each projectGroups as group}
                     <button class="menu-item submenu-item" onclick={() => action('move', group.id)}>
                         {group.name}
@@ -180,19 +235,25 @@
     .menu-item.has-submenu .arrow {
         font-size: 18px;
         color: var(--color-text-secondary);
+        transition: transform 0.15s ease;
+    }
+
+    .menu-item.has-submenu .arrow.rotated {
+        transform: rotate(90deg);
     }
 
     .submenu {
         position: absolute;
-        left: 100%;
-        top: -4px;
+        left: auto;
+        right: 100%;
+        top: 0;
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         border-radius: 6px;
         padding: 4px;
         min-width: 160px;
-        z-index: 1101;
+        z-index: 1102;
     }
 
     .menu-item.submenu-item {

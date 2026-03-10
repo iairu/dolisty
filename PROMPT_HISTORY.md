@@ -430,6 +430,8 @@ do not modify the tests anymore, but modify the actual codebase so they pass
 
 show tags in sidebar as highlighted when they're active
 
+---
+
 tags in sidebar seem to be showing count one higher than real number of tasks
 
 add count to projects and project groups in sidebar
@@ -455,6 +457,20 @@ support custom fields for tasks (custom fields will become permanently visible i
 add a ponyhoof theme (light) but with different name, also add a matrix theme (dark) with animated matrix background
 
 fix undo/redo to work with bulk actions as well as task addition, project addition, project group addition, task movement between projects, project assignment between project groups
+
+move to group in context menu opens sub-menu too high to reach
+
+history state (undo/redo) does not take into account moving task into a different project properly
+
+add section button should be visible under "no section" group and should trigger an input menu on click in list view
+
+the BulkActionBar .dropdown-menu was ok, i restored it, the issue is with right click context menu over project in sidebar
+
+move to group context submenu needs to be overlaying context menu on the left to be reachable 
+
+if i move new task "a" from project "School" into project "Art", then hit cmd+z nothing happens, but it should move it back from "Art" to "School", make unit test for this
+
+some "achievement unlocked" notifications appear when refreshing "karma" page, not just when they're earned, fix this and add unit tests
 
 ---
 

@@ -1025,6 +1025,7 @@
       if (taskIndex === -1) return;
 
       const oldProjectId = tasks[taskIndex].projectId;
+      const oldSectionId = tasks[taskIndex].sectionId;
       const finalProjectId = projectId === 'inbox' ? undefined : projectId;
 
       const updatedTask = {
@@ -1038,7 +1039,7 @@
       await activeAdapter.saveTask(updatedTask);
 
       // Record history for undo
-      historyManager.record('moveTask', taskId, { projectId: oldProjectId }, { projectId: finalProjectId }, undefined, undefined, {
+      historyManager.record('moveTask', taskId, { projectId: oldProjectId, sectionId: oldSectionId }, { projectId: finalProjectId, sectionId: undefined }, undefined, undefined, {
           sourceProjectId: oldProjectId,
           targetProjectId: finalProjectId
       });
@@ -1454,16 +1455,22 @@
           const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
           if (taskIdx !== -1) {
               const task = tasks[taskIdx];
+              const sourceProjectId = entry.metadata?.sourceProjectId;
+              const previousState = entry.previousState as { projectId?: string; sectionId?: string } || {};
               const reverted = {
                   ...task,
-                  projectId: entry.metadata?.sourceProjectId === 'inbox' ? undefined : entry.metadata?.sourceProjectId,
+                  projectId: sourceProjectId === 'inbox' ? undefined : sourceProjectId,
+                  sectionId: previousState.sectionId, // Restore original section
                   updatedAt: new Date(),
                   hlc_timestamp: hlc.now()
               };
-              tasks[taskIdx] = reverted;
+              // Create new array to trigger reactivity in Svelte 5
+              tasks = tasks.map((t, i) => i === taskIdx ? reverted : t);
               await activeAdapter.saveTask(reverted);
+              showNotification('Undo: Task moved back', 'info');
+          } else {
+              showNotification('Task not found for undo', 'info');
           }
-          showNotification('Undo: Task moved back', 'info');
       }
 
       // Handle create project actions
@@ -1652,16 +1659,22 @@
           const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
           if (taskIdx !== -1) {
               const task = tasks[taskIdx];
+              const targetProjectId = entry.metadata?.targetProjectId;
+              const newState = entry.newState as { projectId?: string; sectionId?: string } || {};
               const redone = {
                   ...task,
-                  projectId: entry.metadata?.targetProjectId === 'inbox' ? undefined : entry.metadata?.targetProjectId,
+                  projectId: targetProjectId === 'inbox' ? undefined : targetProjectId,
+                  sectionId: newState.sectionId, // Apply new section state
                   updatedAt: new Date(),
                   hlc_timestamp: hlc.now()
               };
-              tasks[taskIdx] = redone;
+              // Create new array to trigger reactivity in Svelte 5
+              tasks = tasks.map((t, i) => i === taskIdx ? redone : t);
               await activeAdapter.saveTask(redone);
+              showNotification('Redo: Task moved', 'success');
+          } else {
+              showNotification('Task not found for redo', 'info');
           }
-          showNotification('Redo: Task moved', 'success');
       }
 
       // Handle create project actions

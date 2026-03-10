@@ -4,6 +4,8 @@
 
 import type { ActionLog } from './types';
 
+const ACHIEVEMENT_STORAGE_KEY = 'achievements_unlocked_v1';
+
 export interface Achievement {
     id: string;
     title: string;
@@ -28,6 +30,43 @@ export class AchievementManager {
 
     constructor() {
         this.initializeAchievements();
+        this.loadUnlockedAchievements();
+    }
+
+    /**
+     * Load previously unlocked achievements from localStorage
+     */
+    private loadUnlockedAchievements() {
+        try {
+            const stored = localStorage.getItem(ACHIEVEMENT_STORAGE_KEY);
+            if (stored) {
+                const unlockedData = JSON.parse(stored);
+                this.unlockedIds = new Set(unlockedData.unlockedIds || []);
+                
+                // Apply unlocked state to achievements
+                for (const achievement of this.achievements) {
+                    if (this.unlockedIds.has(achievement.id)) {
+                        achievement.unlocked = true;
+                        // Note: unlockedAt is not persisted, but that's okay for display purposes
+                    }
+                }
+            }
+        } catch (e) {
+            console.warn('Failed to load unlocked achievements:', e);
+        }
+    }
+
+    /**
+     * Save unlocked achievements to localStorage
+     */
+    private saveUnlockedAchievements() {
+        try {
+            localStorage.setItem(ACHIEVEMENT_STORAGE_KEY, JSON.stringify({
+                unlockedIds: Array.from(this.unlockedIds)
+            }));
+        } catch (e) {
+            console.warn('Failed to save unlocked achievements:', e);
+        }
     }
 
     private initializeAchievements() {
@@ -194,6 +233,9 @@ export class AchievementManager {
                 achievement.unlocked = true;
                 achievement.unlockedAt = new Date();
                 this.unlockedIds.add(achievement.id);
+                
+                // Persist the unlocked state
+                this.saveUnlockedAchievements();
 
                 if (this.onAchievementUnlocked) {
                     this.onAchievementUnlocked(achievement);
