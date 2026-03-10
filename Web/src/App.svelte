@@ -33,6 +33,7 @@
   import KeyboardCheatsheet from './components/Modals/KeyboardCheatsheet.svelte';
   import ConfirmationModal from './components/Modals/ConfirmationModal.svelte';
   import ShortcutHint from './components/UI/ShortcutHint.svelte';
+  import BulkActionBar from './components/UI/BulkActionBar.svelte';
   import { shortcutManager } from './lib/ShortcutManager';
   import { historyManager } from './lib/HistoryManager';
   import { karmaNotificationService } from './lib/KarmaNotificationService';
@@ -68,6 +69,10 @@
   let notification = $state<{ message: string, type: 'info' | 'success' } | null>(null);
   let notificationTimeout: ReturnType<typeof setTimeout> | null = null;
   let gameModeEnabled = $state(false);
+  
+  // Multi-select for bulk actions
+  let selectedTaskIds = $state<Set<string>>(new Set());
+  let isMultiSelectMode = $derived(selectedTaskIds.size > 0);
   
   // Karma tracking for notifications
   let lastTaskDate = $state<string | null>(null);
@@ -869,25 +874,37 @@
        );
   }
 
-  async function handleAddSection(event?: CustomEvent<{ name: string }>) {
+  async function handleAddSection(event?: CustomEvent<{ name: string } | Section>) {
        if (!activeProjectId || ['today','upcoming', 'calendar'].includes(activeProjectId)) {
            alert("Cannot add sections to this view.");
            return;
        }
-       
+
        let name = '';
-       if (event && event.detail && event.detail.name) {
-           name = event.detail.name;
+       let projectId = activeProjectId;
+       let sortOrder = sections.length;
+
+       if (event && event.detail) {
+           const detail = event.detail;
+           // Check if it's a Section object (from GroupedListView)
+           if ('id' in detail && 'projectId' in detail) {
+               const section = detail as Section;
+               name = section.name;
+               projectId = section.projectId || activeProjectId;
+               sortOrder = section.sortOrder;
+           } else if ('name' in detail) {
+               name = detail.name;
+           }
        }
 
        if (!name) return;
        // For inbox, use 'inbox' as the projectId
-       const targetProjectId = activeProjectId === 'inbox' ? 'inbox' : activeProjectId!;
+       const targetProjectId = projectId === 'inbox' ? 'inbox' : projectId;
        const newSection: Section = {
            id: crypto.randomUUID(),
            projectId: targetProjectId,
            name,
-           sortOrder: sections.filter(s => s.projectId === targetProjectId).length,
+           sortOrder,
            updatedAt: new Date(),
            hlc_timestamp: hlc.now()
        };
@@ -1569,6 +1586,93 @@
       activeTagId = null;
   }
 
+  // Multi-select bulk action functions
+  function toggleTaskSelection(taskId: string) {
+      if (selectedTaskIds.has(taskId)) {
+          selectedTaskIds.delete(taskId);
+      } else {
+          selectedTaskIds.add(taskId);
+      }
+      selectedTaskIds = new Set(selectedTaskIds); // Trigger reactivity
+  }
+
+  function selectAllTasks() {
+      sortedTasks.forEach(t => selectedTaskIds.add(t.id));
+      selectedTaskIds = new Set(selectedTaskIds);
+  }
+
+  function clearSelection() {
+      selectedTaskIds.clear();
+      selectedTaskIds = new Set();
+  }
+
+  async function bulkCompleteTasks() {
+      const now = new Date();
+      const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
+      
+      for (const task of selectedTasks) {
+          const updated = { ...task, isChecked: true, updatedAt: now, hlc_timestamp: hlc.now() };
+          await activeAdapter.saveTask(updated);
+          await activeAdapter.logAction({
+              taskId: task.id,
+              taskName: task.title,
+              actionType: 'completed',
+              projectId: task.projectId,
+          });
+      }
+      
+      // Refresh tasks array
+      tasks = tasks.map(t => 
+          selectedTaskIds.has(t.id) 
+              ? { ...t, isChecked: true, updatedAt: now, hlc_timestamp: hlc.now() }
+              : t
+      );
+      
+      clearSelection();
+      showNotification('Tasks completed', 'success');
+  }
+
+  async function bulkDeleteTasks() {
+      const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
+      
+      for (const task of selectedTasks) {
+          await activeAdapter.deleteTask(task.id);
+      }
+      
+      tasks = tasks.filter(t => !selectedTaskIds.has(t.id));
+      clearSelection();
+      showNotification(`${selectedTasks.length} task(s) deleted`, 'success');
+  }
+
+  async function bulkMoveTasks(targetProjectId: string) {
+      const now = new Date();
+      const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
+      
+      for (const task of selectedTasks) {
+          const updated = { 
+              ...task, 
+              projectId: targetProjectId === 'inbox' ? undefined : targetProjectId,
+              updatedAt: now, 
+              hlc_timestamp: hlc.now() 
+          };
+          await activeAdapter.saveTask(updated);
+      }
+      
+      tasks = tasks.map(t => 
+          selectedTaskIds.has(t.id) 
+              ? { 
+                  ...t, 
+                  projectId: targetProjectId === 'inbox' ? undefined : targetProjectId,
+                  updatedAt: now, 
+                  hlc_timestamp: hlc.now() 
+                }
+              : t
+      );
+      
+      clearSelection();
+      showNotification(`${selectedTasks.length} task(s) moved`, 'success');
+  }
+
   function handleSearch(event: CustomEvent<string>) {
       searchQuery = event.detail;
   }
@@ -1732,21 +1836,25 @@
                        />
                   {:else if groupBy !== 'none' && groupBy !== 'date'}
                        <!-- GroupBy overrides project view -->
-                       <GroupedListView 
-                          groups={groupedTasks} 
+                       <GroupedListView
+                          groups={groupedTasks}
                           projects={projects}
                           tasks={tasks}
-                          on:toggle={toggleTask} 
+                          sections={activeSections}
+                          on:toggle={toggleTask}
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                           on:reorderTask={handleReorderTask}
+                          on:addSection={(e) => handleAddSection(e)}
                        />
                   {:else if viewMode === 'list' && groupBy === 'date'}
-                      <ListView 
-                          tasks={sortedTasks} 
+                      <ListView
+                          tasks={sortedTasks}
                           {projects}
                           groupByDate={true}
-                          on:toggle={toggleTask} 
+                          isSelected={(taskId) => selectedTaskIds.has(taskId)}
+                          onToggleSelect={toggleTaskSelection}
+                          on:toggle={toggleTask}
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                           on:reorderTask={handleReorderTask}
@@ -1773,11 +1881,13 @@
                            <p>All clear! Relax and recharge.</p>
                        </div>
                   {:else}
-                       <ListView 
-                          tasks={sortedTasks} 
+                       <ListView
+                          tasks={sortedTasks}
                           {projects}
-                          on:toggle={toggleTask} 
-                          on:edit={handleEditTask} 
+                          isSelected={(taskId) => selectedTaskIds.has(taskId)}
+                          onToggleSelect={toggleTaskSelection}
+                          on:toggle={toggleTask}
+                          on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                           on:reorderTask={handleReorderTask}
                           on:nestedReorder={handleNestedReorder}
@@ -1813,6 +1923,21 @@
           projects={projects}
           onaction={handleContextAction}
           onclose={() => contextMenuData = null}
+      />
+  {/if}
+
+  {#if isMultiSelectMode}
+      <BulkActionBar
+          selectedCount={selectedTaskIds.size}
+          {projects}
+          showMoveDropdown={true}
+          on:action={(e: CustomEvent<{ action: string, value?: any }>) => {
+              const { action, value } = e.detail;
+              if (action === 'clear') clearSelection();
+              else if (action === 'complete') bulkCompleteTasks();
+              else if (action === 'delete') bulkDeleteTasks();
+              else if (action === 'move') bulkMoveTasks(value);
+          }}
       />
   {/if}
 

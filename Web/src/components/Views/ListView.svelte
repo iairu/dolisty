@@ -6,10 +6,18 @@
 
   const dispatch = createEventDispatcher();
   
-  let { tasks = [], projects = [], groupByDate = false } = $props<{ 
-      tasks: TodoItem[], 
+  let { 
+      tasks = [], 
+      projects = [], 
+      groupByDate = false,
+      isSelected = (taskId: string) => false,
+      onToggleSelect = (taskId: string) => {}
+  } = $props<{
+      tasks: TodoItem[],
       projects: Project[],
-      groupByDate?: boolean 
+      groupByDate?: boolean,
+      isSelected?: (taskId: string) => boolean,
+      onToggleSelect?: (taskId: string) => void
   }>();
   
   function getProjectName(projectId?: string) {
@@ -110,11 +118,13 @@
                     {/if}
                     <div class="group-tasks">
                         {#each group.tasks as task (task.id)}
-                            <TaskNode 
-                                {task} 
-                                {childrenMap} 
+                            <TaskNode
+                                {task}
+                                {childrenMap}
                                 {projects}
                                 level={0}
+                                isSelected={isSelected(task.id)}
+                                {onToggleSelect}
                                 on:toggle={(e) => dispatch('toggle', e.detail)}
                                 on:edit={(e) => dispatch('edit', e.detail)}
                                 on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
@@ -134,11 +144,13 @@
              onfinalize={handleFinalizeRoot}>
             {#each rootTasks as task (task.id)}
                 <div class="draggable-root-item">
-                    <TaskNode 
-                        {task} 
-                        {childrenMap} 
+                    <TaskNode
+                        {task}
+                        {childrenMap}
                         {projects}
                         level={0}
+                        isSelected={isSelected(task.id)}
+                        {onToggleSelect}
                         on:toggle={(e) => dispatch('toggle', e.detail)}
                         on:edit={(e) => dispatch('edit', e.detail)}
                         on:contextmenu={(e) => dispatch('contextmenu', e.detail)}

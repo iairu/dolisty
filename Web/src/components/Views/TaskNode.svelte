@@ -8,7 +8,9 @@
     export let childrenMap: Map<string, TodoItem[]>;
     export let level: number = 0;
     export let projects: any[] = [];
-    
+    export let isSelected: boolean = false;
+    export let onToggleSelect: ((taskId: string) => void) | null = null;
+
     const dispatch = createEventDispatcher();
     let isExpanded = true;
     
@@ -52,10 +54,12 @@
             <span class="spacer"></span>
         {/if}
         
-        <TaskItem 
-            {task} 
+        <TaskItem
+            {task}
             projectName={projectName}
-            on:toggle={handleToggle} 
+            isSelected={isSelected}
+            onToggleSelect={onToggleSelect}
+            on:toggle={handleToggle}
             on:edit={(e) => dispatch('edit', e.detail)}
             on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
         />
@@ -70,12 +74,14 @@
         >
             {#each children as child (child.id)}
                 <div class="draggable-child">
-                    <svelte:self 
-                        task={child} 
-                        {childrenMap} 
+                    <svelte:self
+                        task={child}
+                        {childrenMap}
                         {projects}
                         level={level + 1}
-                        on:toggle={handleToggle} 
+                        isSelected={isSelected}
+                        {onToggleSelect}
+                        on:toggle={handleToggle}
                         on:edit={(e) => dispatch('edit', e.detail)}
                         on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
                         on:nestedReorder

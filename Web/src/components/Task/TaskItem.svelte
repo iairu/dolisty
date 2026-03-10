@@ -6,9 +6,16 @@
 
   const dispatch = createEventDispatcher();
 
-  let { task, projectName } = $props<{
+  let { 
+      task, 
+      projectName,
+      isSelected = false,
+      onToggleSelect
+  } = $props<{
       task: TodoItem,
-      projectName?: string
+      projectName?: string,
+      isSelected?: boolean,
+      onToggleSelect?: (taskId: string) => void
   }>();
 
   function getRecurrenceDisplay(): string {
@@ -96,10 +103,18 @@
 <div
     class="task-item"
     class:completed={task.isChecked}
+    class:selected={isSelected}
     role="button"
     tabindex="0"
-    draggable="true"
-    onclick={() => dispatch('edit', task)}
+    draggable={!isSelected}
+    onclick={(e) => {
+        if (e.shiftKey && onToggleSelect) {
+            e.stopPropagation();
+            onToggleSelect(task.id);
+        } else {
+            dispatch('edit', task);
+        }
+    }}
     oncontextmenu={(e) => { e.preventDefault(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
     ondragstart={handleDragStart}
 >
@@ -108,6 +123,26 @@
           <path d="M10 8c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm0 8c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z" fill="currentColor"/>
       </svg>
   </button>
+
+  {#if onToggleSelect}
+      <div class="select-wrapper">
+          <button 
+              class="select-checkbox"
+              class:checked={isSelected}
+              onclick={(e) => {
+                  e.stopPropagation();
+                  onToggleSelect(task.id);
+              }}
+              aria-label="Select task"
+          >
+              {#if isSelected}
+                  <svg width="12" height="12" viewBox="0 0 24 24" class="check-icon">
+                      <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+              {/if}
+          </button>
+      </div>
+  {/if}
 
   <div class="checkbox-wrapper">
       <button class="checkbox"
@@ -210,6 +245,44 @@
 
   .task-item:hover .drag-handle {
       opacity: 1;
+  }
+
+  .select-wrapper {
+      display: flex;
+      align-items: center;
+      margin-right: var(--spacing-sm);
+  }
+
+  .select-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--button-radius);
+      border: 2px solid var(--color-border);
+      background: var(--color-bg-base);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      cursor: pointer;
+  }
+
+  .select-checkbox:hover {
+      border-color: var(--color-primary);
+      background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  }
+
+  .select-checkbox.checked {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+  }
+
+  .task-item.selected {
+      background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
+      border-left: 3px solid var(--color-primary);
+      padding-left: 9px;
   }
 
   .checkbox {
