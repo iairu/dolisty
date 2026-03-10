@@ -455,7 +455,9 @@
   }
   
   function handleResize() {
-      if (window.innerWidth > 768) isSidebarOpen = true;
+      if (window.innerWidth <= 768) {
+          isSidebarOpen = false; // Auto-close sidebar on small screens
+      }
   }
   
   function handleGlobalKeydown(e: KeyboardEvent) {
@@ -2083,6 +2085,7 @@
       on:toggleTag={handleToggleTag}
       on:clearTags={handleClearTags}
       on:search={handleSearch}
+      on:close={() => isSidebarOpen = false}
       on:settings={() => isSettingsOpen = true}
       on:karma={() => setSpecialView('karma')}
       on:history={() => setSpecialView('history')}
@@ -2386,16 +2389,16 @@
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0,0,0,0.5);
-      z-index: 5;
+      z-index: 1050;
   }
   @media (min-width: 768px) { .overlay { display: none; } }
-  
+
   .hamburger {
       display: none;
       position: absolute;
       top: calc(var(--safe-area-top) + 12px);
       left: 12px;
-      z-index: 20;
+      z-index: 1200;
       background: var(--button-bg);
       border: var(--button-border);
       color: var(--button-text);

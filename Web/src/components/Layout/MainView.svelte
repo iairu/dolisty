@@ -44,6 +44,12 @@
       background: var(--color-bg-base);
   }
 
+  @media (max-width: 768px) {
+      header {
+          padding-left: 60px; /* Space for hamburger button */
+      }
+  }
+
   :root[data-theme="retro98"] header {
       background: linear-gradient(90deg, #000080, #1084d0);
       color: white;

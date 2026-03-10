@@ -472,6 +472,31 @@ if i move new task "a" from project "School" into project "Art", then hit cmd+z 
 
 some "achievement unlocked" notifications appear when refreshing "karma" page, not just when they're earned, fix this and add unit tests
 
+instead of sub-context menu for "move to group" being only shown on hover make it stick on click
+
+total project group task count is incorrectly summed up, it should sum up task count from ALL projects under the given project group, add unit test
+
+---
+
+allow tauri window to be as small as a vertical mobile screen (for a simple todolist pinned on screen and simultaneously to verify @media screen css), add pin button with keybind to keep window always on top
+
+naturally, Web version can't be pinned on top, only Web version embedded in Tauri can, so have a conditional pin button that only appears when running in Tauri
+
+main panicked again: Failed to setup app: error encountered during setup hook: Unable to register hotkey: RegisterEventHotKey failed for KeyQ
+
+Failed to setup app: error encountered during setup hook: Unable to register hotkey: RegisterEventHotKey failed for KeyP
+
+---
+
+small window Svelte fixes: sidebar should have higher z-index than add task, same for the background shade + hamburger menu button currently overlaps search field when active and covers page name when sidebar is hidden, add space before page name and before search field only on mobile screens where hamburger menu button is visible
+
+small window Svelte fixes again: have proper wrap around in task row (both compact and non-compact mode) when screen too small to show recurrence, tags, project name, date and time in task row
+
+hamburger menu icon should have higher zindex than sidebar
+
+do not auto-open the sidebar when on smaller screen (auto-close it instead e.g. when resizing to the smaller screen)
+
+in sidebar's search field on smaller screens: when hitting enter or clicking the missing search button, auto-close the sidebar, also auto-close when clicking any button inside the sidebar that causes navigation (except tags)
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

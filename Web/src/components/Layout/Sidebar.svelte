@@ -40,12 +40,16 @@
 
   function selectProject(id: string | null) {
       dispatch('select', id);
+      // Auto-close sidebar on mobile when navigating
+      if (window.innerWidth <= 768) {
+          dispatch('close');
+      }
   }
-  
+
   function toggleTagFilter(tagName: string) {
       dispatch('toggleTag', tagName);
   }
-  
+
   function clearTagFilters() {
       dispatch('clearTags');
   }
@@ -234,11 +238,16 @@
           <span class="name">2dolisty</span>
       </div>
       <div class="search-box">
-          <input 
-              type="text" 
-              placeholder="Search" 
+          <input
+              type="text"
+              placeholder="Search"
               aria-label="Search tasks"
               oninput={(e) => dispatch('search', e.currentTarget.value)}
+              onkeydown={(e) => {
+                  if (e.key === 'Enter' && window.innerWidth <= 768) {
+                      dispatch('close');
+                  }
+              }}
           />
       </div>
   </div>
@@ -620,13 +629,22 @@
       </ul>
       
       <div class="footer-actions">
-          <button class="settings-btn" class:active={showKarmaView} onclick={() => dispatch('karma')}>
+          <button class="settings-btn" class:active={showKarmaView} onclick={() => {
+              dispatch('karma');
+              if (window.innerWidth <= 768) dispatch('close');
+          }}>
               ✨ Karma & Activity <ShortcutHint key="G K" />
           </button>
-          <button class="settings-btn" class:active={showHistoryLog} onclick={() => dispatch('history')}>
+          <button class="settings-btn" class:active={showHistoryLog} onclick={() => {
+              dispatch('history');
+              if (window.innerWidth <= 768) dispatch('close');
+          }}>
               📜 History Log <ShortcutHint key="G H" />
           </button>
-          <button class="settings-btn" class:active={isSettingsOpen} onclick={() => dispatch('settings')}>
+          <button class="settings-btn" class:active={isSettingsOpen} onclick={() => {
+              dispatch('settings');
+              if (window.innerWidth <= 768) dispatch('close');
+          }}>
               ⚙️ Settings <ShortcutHint key="," />
           </button>
       </div>
@@ -659,7 +677,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      z-index: 10;
+      z-index: 1100;
       padding-top: var(--safe-area-top);
       padding-bottom: var(--safe-area-bottom);
       flex-shrink: 0;
@@ -681,6 +699,12 @@
       display: flex;
       flex-direction: column;
       gap: var(--spacing-md);
+  }
+
+  @media (max-width: 768px) {
+      .header {
+          padding-left: calc(var(--spacing-md) + 48px); /* Space for hamburger button */
+      }
   }
 
   .search-box {
