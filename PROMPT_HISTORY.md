@@ -429,6 +429,18 @@ add complex unit tests for task reoccurence and unit tests for tags, make sure t
 do not modify the tests anymore, but modify the actual codebase so they pass
 
 show tags in sidebar as highlighted when they're active
+
+tags in sidebar seem to be showing count one higher than real number of tasks
+
+add count to projects and project groups in sidebar
+
+add unit test for all counts
+
+make sure that wheel of completion is aligned between all projects and project groups in sidebar
+
+only show task names and checkboxes in kanban view as nothing else fits properly, add proper scroll support by limiting min-height of each task in kanban view
+
+add "add section" button under tasks if grouped by section
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

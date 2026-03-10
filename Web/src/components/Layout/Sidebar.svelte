@@ -128,6 +128,11 @@
       return (projectTasks.filter(t => t.isChecked).length / projectTasks.length) * 100;
   }
 
+  function projectTaskCount(projectId: string): number {
+      const taskList = Array.isArray(tasks) ? tasks : [];
+      return taskList.filter(t => t.projectId === projectId && !t.parentId && !t.isChecked).length;
+  }
+
   function groupProgress(groupId: string): number {
       const projList = Array.isArray(projects) ? projects : [];
       const taskList = Array.isArray(tasks) ? tasks : [];
@@ -135,6 +140,13 @@
       const groupTasks = taskList.filter(t => t.projectId && groupProjectIds.includes(t.projectId) && !t.parentId);
       if (groupTasks.length === 0) return 0;
       return (groupTasks.filter(t => t.isChecked).length / groupTasks.length) * 100;
+  }
+
+  function groupTaskCount(groupId: string): number {
+      const projList = Array.isArray(projects) ? projects : [];
+      const taskList = Array.isArray(tasks) ? tasks : [];
+      const groupProjectIds = projList.filter(p => p.parentId === groupId).map(p => p.id);
+      return taskList.filter(t => t.projectId && groupProjectIds.includes(t.projectId) && !t.parentId && !t.isChecked).length;
   }
 
   function handleTaskDrop(e: DragEvent, targetProjectId: string) {
@@ -449,6 +461,9 @@
                   {:else}
                       <span class="label" style="flex:1">{group.name}</span>
                   {/if}
+                  {#if groupTaskCount(group.id) > 0}
+                      <span class="group-count">{groupTaskCount(group.id)}</span>
+                  {/if}
                   <CircularProgress progress={groupProgress(group.id)} size={14} strokeWidth={2} />
                   {#if group.id !== '__default__'}
                       <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -532,6 +547,9 @@
                           />
                       {:else}
                           <span class="label" style="flex: 1">{project.name}</span>
+                      {/if}
+                      {#if projectTaskCount(project.id) > 0}
+                          <span class="project-count">{projectTaskCount(project.id)}</span>
                       {/if}
                       <CircularProgress progress={projectProgress(project.id)} size={14} strokeWidth={2} />
                       {#if project.id !== 'inbox'}
@@ -801,6 +819,7 @@
       gap: 6px;
       -webkit-user-select: none;
       user-select: none;
+      min-height: 28px;
   }
   
   /* Safari drag support */
@@ -850,6 +869,10 @@
 
   li.nested {
       padding-left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
   }
 
   .icon {
@@ -863,6 +886,31 @@
       margin-left: auto;
       font-size: 11px;
       color: var(--color-text-secondary);
+  }
+
+  .project-count, .group-count {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      background: var(--color-bg-hover);
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      font-weight: 500;
+      min-width: 20px;
+      text-align: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+  }
+
+  .nested:hover .project-count,
+  .group-header:hover .group-count {
+      background: color-mix(in srgb, var(--color-text-secondary) 15%, transparent);
+  }
+
+  /* Ensure progress wheel is aligned */
+  .group-header .circular-progress,
+  .nested .circular-progress {
+      flex-shrink: 0;
   }
 
   /* Tags section */

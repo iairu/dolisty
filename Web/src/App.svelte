@@ -201,8 +201,10 @@
   let allTags = $derived.by(() => {
       const tagMap = new Map<string, number>();
       tasks.forEach(t => {
-          if (t.tags) {
-              t.tags.forEach(tag => {
+          if (t.tags && t.tags.length > 0) {
+              // Deduplicate tags within each task to avoid double counting
+              const uniqueTags = [...new Set(t.tags)];
+              uniqueTags.forEach(tag => {
                   tagMap.set(tag, (tagMap.get(tag) || 0) + 1);
               });
           }

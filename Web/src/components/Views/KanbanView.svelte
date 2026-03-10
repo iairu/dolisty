@@ -1,7 +1,7 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import type { TodoItem, Section } from '../../lib/types';
-  import TaskItem from '../Task/TaskItem.svelte';
+  import KanbanTaskCard from './KanbanTaskCard.svelte';
 
   const dispatch = createEventDispatcher();
   
@@ -123,7 +123,7 @@
                 <div class="column-content">
                     {#each col.tasks.filter(t => !t.parentId) as task (task.id)}
                         <!-- svelte-ignore a11y_no_static_element_interactions -->
-                        <div 
+                        <div
                             class="draggable-wrapper"
                             class:is-dragging={draggingTaskId === task.id}
                             draggable="true"
@@ -133,21 +133,19 @@
                             ondragover={(e) => { e.preventDefault(); handleDragOver(e, col.id); }}
                         >
                             <div class="card-root">
-                                <TaskItem 
-                                    {task} 
+                                <KanbanTaskCard
+                                    {task}
                                     on:toggle={(e) => dispatch('toggle', e.detail)}
                                     on:edit={(e) => dispatch('edit', e.detail)}
-                                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
                                 />
                                 {#if childrenMap.has(task.id)}
                                     <div class="subtasks-nest">
                                         {#each childrenMap.get(task.id)! as subtask (subtask.id)}
                                             <div class="subtask-card">
-                                                <TaskItem 
-                                                    task={subtask} 
+                                                <KanbanTaskCard
+                                                    task={subtask}
                                                     on:toggle={(e) => dispatch('toggle', e.detail)}
                                                     on:edit={(e) => dispatch('edit', e.detail)}
-                                                    on:contextmenu={(e) => dispatch('contextmenu', e.detail)}
                                                 />
                                             </div>
                                         {/each}
@@ -160,10 +158,10 @@
                     {#if dragOverSectionId === col.id && draggingTaskId}
                         <div class="drop-indicator"></div>
                     {/if}
-                    
+
                     {#if addingToSectionId === col.id}
                         <div class="add-task-input-wrapper">
-                             <input 
+                             <input
                                 id="new-task-input-{col.id}"
                                 type="text"
                                 class="new-task-input"
@@ -173,8 +171,8 @@
                                         const target = e.currentTarget;
                                         if (target.value.trim()) {
                                             dispatch('addTask', { sectionId: col.id === 'undefined' ? undefined : col.id, title: target.value.trim() });
-                                            target.value = ''; 
-                                            addingToSectionId = null; 
+                                            target.value = '';
+                                            addingToSectionId = null;
                                         }
                                     } else if (e.key === 'Escape') {
                                         addingToSectionId = null;
@@ -184,11 +182,19 @@
                              />
                         </div>
                     {:else if !draggingTaskId}
-                        <button class="add-task-ghost" onclick={() => { 
-                            addingToSectionId = col.id; 
+                        <button class="add-task-ghost" onclick={() => {
+                            addingToSectionId = col.id;
                             setTimeout(() => document.getElementById(`new-task-input-${col.id}`)?.focus(), 0);
                         }}>
                             <span class="plus-icon">+</span> Add Task
+                        </button>
+                    {/if}
+
+                    {#if col.id !== 'undefined' && !draggingTaskId}
+                        <button class="add-section-inline" onclick={() => {
+                            dispatch('addSection', { name: 'New Section' });
+                        }} title="Add section after this one">
+                            <span class="plus-icon">+</span> Add Section
                         </button>
                     {/if}
                 </div>
@@ -332,36 +338,61 @@
         flex: 1;
         min-height: 0; /* Required for overflow:auto to work in flex child */
         overflow-y: auto;
+        overflow-x: hidden;
         padding: 0 var(--spacing-sm);
         padding-bottom: var(--spacing-md);
         display: flex;
         flex-direction: column;
         gap: 6px;
+        /* Custom scrollbar styling */
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-border) transparent;
+    }
+
+    .column-content::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .column-content::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .column-content::-webkit-scrollbar-thumb {
+        background-color: var(--color-border);
+        border-radius: 3px;
+    }
+
+    .column-content::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-text-secondary);
     }
 
     /* Drag wrapper */
     .draggable-wrapper {
-        background: var(--color-bg-base);
-        border: var(--button-border);
-        border-radius: var(--button-radius);
-        box-shadow: var(--card-shadow);
+        /* Minimal wrapper - card handles all styling */
         cursor: grab;
-        transition: box-shadow 0.2s, opacity 0.2s;
-        /* For the task item inside to look correct */
-        overflow: hidden;
-    }
-
-    :root[data-theme="retro98"] .draggable-wrapper {
-        border: var(--border-outset);
-    }
-
-    .draggable-wrapper:hover {
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: opacity 0.2s;
     }
 
     .draggable-wrapper.is-dragging {
         opacity: 0.4;
-        border: 1px dashed var(--color-primary);
+    }
+
+    .card-root {
+        width: 100%;
+    }
+
+    /* Subtask nest */
+    .subtasks-nest {
+        margin-top: 6px;
+        padding-left: 8px;
+        border-left: 2px solid var(--color-border);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .subtask-card {
+        width: 100%;
     }
 
     .drop-indicator {
@@ -410,6 +441,38 @@
         margin-top: 8px;
     }
 
+    .add-section-inline {
+        margin-top: 8px;
+        text-align: left;
+        background: transparent;
+        border: 1px dashed var(--color-divider);
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: var(--button-radius);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        opacity: 0.7;
+    }
+
+    .add-section-inline:hover {
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+        opacity: 1;
+        border-color: var(--color-primary);
+    }
+
+    :root[data-theme="retro98"] .add-section-inline {
+        border: 1px dashed black;
+        border-radius: 0;
+        background: transparent;
+        color: black;
+    }
+
     .new-task-input {
         width: 100%;
         padding: 3px 12px;
@@ -434,7 +497,7 @@
         min-width: 290px;
         border: none;
     }
-    
+
     .add-section-btn {
         margin-top: var(--spacing-xs);
         background: var(--color-bg-sidebar);
