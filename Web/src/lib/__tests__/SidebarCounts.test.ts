@@ -238,11 +238,11 @@ describe('Sidebar Counts', () => {
             const groupProjectIds = projects
                 .filter(p => p.parentId === groupId)
                 .map(p => p.id);
-            
-            return tasks.filter(t => 
-                t.projectId && 
-                groupProjectIds.includes(t.projectId) && 
-                !t.parentId && 
+
+            return tasks.filter(t =>
+                t.projectId &&
+                groupProjectIds.includes(t.projectId) &&
+                !t.parentId &&
                 !t.isChecked
             ).length;
         }
@@ -270,18 +270,109 @@ describe('Sidebar Counts', () => {
             expect(count).toBe(2); // Not 3
         });
 
+        it('should sum task counts from ALL projects in a group', () => {
+            // Create a group with 3 projects, each with different task counts
+            const projects: Project[] = [
+                { id: 'proj-1', name: 'Project 1', color: '#FF0000', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+                { id: 'proj-2', name: 'Project 2', color: '#00FF00', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+                { id: 'proj-3', name: 'Project 3', color: '#0000FF', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+            ];
+
+            const tasks: TodoItem[] = [
+                // Project 1: 3 incomplete tasks
+                createTask('t1-1', 'proj-1', [], false),
+                createTask('t1-2', 'proj-1', [], false),
+                createTask('t1-3', 'proj-1', [], false),
+                // Project 2: 2 incomplete tasks, 1 completed
+                createTask('t2-1', 'proj-2', [], false),
+                createTask('t2-2', 'proj-2', [], false),
+                createTask('t2-3', 'proj-2', [], true),
+                // Project 3: 4 incomplete tasks
+                createTask('t3-1', 'proj-3', [], false),
+                createTask('t3-2', 'proj-3', [], false),
+                createTask('t3-3', 'proj-3', [], false),
+                createTask('t3-4', 'proj-3', [], false),
+                // Some tasks in other groups (should not be counted)
+                createTask('other-1', 'other-proj', [], false),
+            ];
+
+            const count = groupTaskCount('test-group', projects, tasks);
+            // proj-1: 3 + proj-2: 2 + proj-3: 4 = 9 total incomplete tasks
+            expect(count).toBe(9);
+        });
+
+        it('should handle group where all tasks are completed', () => {
+            const projects: Project[] = [
+                { id: 'proj-1', name: 'Project 1', color: '#FF0000', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+            ];
+
+            const tasks: TodoItem[] = [
+                createTask('t1-1', 'proj-1', [], true),
+                createTask('t1-2', 'proj-1', [], true),
+                createTask('t1-3', 'proj-1', [], true),
+            ];
+
+            const count = groupTaskCount('test-group', projects, tasks);
+            expect(count).toBe(0);
+        });
+
+        it('should handle group with projects having no tasks', () => {
+            const projects: Project[] = [
+                { id: 'proj-1', name: 'Project 1', color: '#FF0000', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+                { id: 'proj-2', name: 'Project 2', color: '#00FF00', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+                { id: 'proj-3', name: 'Project 3', color: '#0000FF', viewStyle: 'list', isFavorite: false, parentId: 'test-group', updatedAt: new Date() },
+            ];
+
+            const tasks: TodoItem[] = [
+                // Only proj-2 has tasks
+                createTask('t2-1', 'proj-2', [], false),
+                createTask('t2-2', 'proj-2', [], false),
+            ];
+
+            const count = groupTaskCount('test-group', projects, tasks);
+            expect(count).toBe(2);
+        });
+
+        it('should handle multiple groups and count correctly for each', () => {
+            const projects: Project[] = [
+                { id: 'proj-a1', name: 'Project A1', color: '#FF0000', viewStyle: 'list', isFavorite: false, parentId: 'group-a', updatedAt: new Date() },
+                { id: 'proj-a2', name: 'Project A2', color: '#FF0000', viewStyle: 'list', isFavorite: false, parentId: 'group-a', updatedAt: new Date() },
+                { id: 'proj-b1', name: 'Project B1', color: '#00FF00', viewStyle: 'list', isFavorite: false, parentId: 'group-b', updatedAt: new Date() },
+                { id: 'proj-b2', name: 'Project B2', color: '#00FF00', viewStyle: 'list', isFavorite: false, parentId: 'group-b', updatedAt: new Date() },
+            ];
+
+            const tasks: TodoItem[] = [
+                // Group A: 5 incomplete tasks total
+                createTask('a1-1', 'proj-a1', [], false),
+                createTask('a1-2', 'proj-a1', [], false),
+                createTask('a2-1', 'proj-a2', [], false),
+                createTask('a2-2', 'proj-a2', [], false),
+                createTask('a2-3', 'proj-a2', [], false),
+                // Group B: 3 incomplete tasks total
+                createTask('b1-1', 'proj-b1', [], false),
+                createTask('b2-1', 'proj-b2', [], false),
+                createTask('b2-2', 'proj-b2', [], false),
+            ];
+
+            const countA = groupTaskCount('group-a', projects, tasks);
+            const countB = groupTaskCount('group-b', projects, tasks);
+
+            expect(countA).toBe(5);
+            expect(countB).toBe(3);
+        });
+
         it('should handle group with multiple projects', () => {
             const projects: Project[] = [
                 ...sampleProjects,
                 { id: 'project-d', name: 'Project D', color: '#FFFF00', viewStyle: 'list', isFavorite: false, parentId: 'group-2', updatedAt: new Date() },
             ];
-            
+
             const tasks: TodoItem[] = [
                 ...sampleTasks,
                 createTask('task-13', 'project-d', [], false),
                 createTask('task-14', 'project-d', [], false),
             ];
-            
+
             const count = groupTaskCount('group-2', projects, tasks);
             // project-c: 2 incomplete + project-d: 2 incomplete = 4
             expect(count).toBe(4);
@@ -290,12 +381,12 @@ describe('Sidebar Counts', () => {
         it('should not count subtasks in group', () => {
             const tasks: TodoItem[] = [
                 ...sampleTasks,
-                { 
-                    ...createTask('task-sub', 'project-c', [], false), 
-                    parentId: 'task-7' 
+                {
+                    ...createTask('task-sub', 'project-c', [], false),
+                    parentId: 'task-7'
                 },
             ];
-            
+
             const count = groupTaskCount('group-2', sampleProjects, tasks);
             expect(count).toBe(2); // Subtask not counted
         });
