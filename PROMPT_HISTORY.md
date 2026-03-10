@@ -755,3 +755,5 @@ it is a dropdown menu similar to a context menu in TaskModal for due date in com
 
 perfect, now fix the tags near the due date as they used to be orange colored with "@" symbol instead of "#" which is used for projects elsewhere
 
+subtasks in modal have a different style than the proper ones in task list, they also do not show the sparkle effect, fix both
+

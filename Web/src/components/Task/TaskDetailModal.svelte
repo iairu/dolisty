@@ -6,6 +6,7 @@
   import CommentThread from './CommentThread.svelte';
   import ShortcutHint from '../UI/ShortcutHint.svelte';
   import { RecurrenceService } from '../../lib/RecurrenceService';
+  import { sparklesService } from '../../lib/SparklesService';
 
   let isDatePickerOpen = $state(false);
 
@@ -86,6 +87,26 @@
   let newFieldType = $state<'text' | 'number' | 'date' | 'select' | 'checkbox'>('text');
 
   let newSubtaskTitle = $state('');
+
+  // Sparkles effect state
+  let sparklesEnabled = $state(true);
+
+  onMount(() => {
+      // Check if sparkles are enabled in localStorage
+      const stored = localStorage.getItem('sparklesEnabled');
+      sparklesEnabled = stored !== 'false'; // Default to true
+  });
+
+  function triggerSparkles(e: MouseEvent) {
+      if (!sparklesEnabled) return;
+      const cursorX = e.clientX - 15;
+      const cursorY = e.clientY - 15;
+      sparklesService.show({
+          x: cursorX,
+          y: cursorY,
+          duration: 1000
+      });
+  }
 
   function addCustomField() {
       if (!newFieldName.trim() || !task.projectId) return;
@@ -437,7 +458,10 @@
                     </div>
                     <ul class="onenote-subtask-list">
                         {#each subtasks as sub (sub.id)}
-                            <li class="onenote-subtask-item" onclick={() => ontoggleSubtask(sub)}>
+                            <li class="onenote-subtask-item" onclick={(e) => {
+                                if (!sub.isChecked) triggerSparkles(e);
+                                ontoggleSubtask(sub);
+                            }}>
                                 <div class="onenote-checkbox" class:checked={sub.isChecked}>
                                     {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
                                 </div>
@@ -2047,30 +2071,43 @@
         padding: 8px 0;
         cursor: pointer;
         transition: background-color 0.15s;
+        border-bottom: 1px solid var(--color-divider);
+    }
+
+    .onenote-subtask-item:last-child {
+        border-bottom: none;
     }
 
     .onenote-subtask-item:hover {
         background: var(--color-bg-hover);
         padding-left: 8px;
         padding-right: 8px;
-        border-radius: 4px;
+        border-radius: var(--button-radius);
     }
 
     .onenote-checkbox {
         width: 20px;
         height: 20px;
-        border-radius: 50%;
-        border: 2px solid var(--color-border);
+        border-radius: var(--button-radius);
+        border: 1.5px solid var(--color-priority-4);
+        background: color-mix(in srgb, var(--color-priority-4) 15%, transparent);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: all 0.2s;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        position: relative;
+    }
+
+    .onenote-checkbox:hover {
+        border-color: var(--color-priority-4);
+        background: color-mix(in srgb, var(--color-priority-4) 20%, transparent);
     }
 
     .onenote-checkbox.checked {
-        background: var(--color-primary);
-        border-color: var(--color-primary);
+        background: var(--color-priority-4);
+        border-color: var(--color-priority-4);
     }
 
     .onenote-checkbox .checkmark {
@@ -2079,7 +2116,13 @@
         font-weight: bold;
     }
 
-    .onenote-subtask-item span:checked {
+    .onenote-subtask-item span {
+        font-size: 14px;
+        color: var(--color-text-primary);
+        transition: all 0.2s;
+    }
+
+    .onenote-subtask-item span.checked {
         text-decoration: line-through;
         color: var(--color-text-secondary);
     }
