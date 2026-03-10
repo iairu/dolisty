@@ -24,6 +24,12 @@
     let fontSize       = $state<'small' | 'medium' | 'large'>('medium');
     let confirmDelete  = $state(true);
 
+    // Auto-export settings
+    let autoExportEnabled = $state(false);
+    let autoExportPeriodicEnabled = $state(false);
+    let autoExportInterval = $state<number>(30);
+    let autoExportPath = $state('');
+
     onMount(async () => {
         isCompact           = localStorage.getItem('compactMode') === 'true';
         isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
@@ -46,6 +52,16 @@
         keyboardHintsEnabled = localStorage.getItem('keyboardHintsEnabled') !== 'false';
         fontSize            = (localStorage.getItem('fontSize') as any) || 'medium';
         confirmDelete       = localStorage.getItem('confirmDelete') !== 'false';
+
+        // Load auto-export settings
+        const autoExportSettings = localStorage.getItem('autoExportSettings');
+        if (autoExportSettings) {
+            const parsed = JSON.parse(autoExportSettings);
+            autoExportEnabled = parsed.enabled ?? false;
+            autoExportPeriodicEnabled = parsed.periodicEnabled ?? false;
+            autoExportInterval = parsed.intervalMinutes ?? 30;
+            autoExportPath = parsed.exportPath ?? '';
+        }
 
         applyCompact(isCompact);
         applyTheme(colorTheme);
@@ -205,6 +221,90 @@
         if (confirm('Are you sure you want to delete ALL data? This cannot be undone.')) {
             DataService.clearAllData();
         }
+    }
+
+    // ── Auto Export handlers ────────────────────────────────────────────────────
+    async function toggleAutoExport() {
+        autoExportEnabled = !autoExportEnabled;
+        await saveAutoExportSettings();
+        
+        // Notify app to update auto-export service
+        window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
+    }
+
+    async function toggleAutoExportPeriodic() {
+        autoExportPeriodicEnabled = !autoExportPeriodicEnabled;
+        await saveAutoExportSettings();
+        
+        window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
+    }
+
+    async function handleExportIntervalChange(e: Event) {
+        autoExportInterval = parseInt((e.target as HTMLSelectElement).value);
+        await saveAutoExportSettings();
+        
+        window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
+    }
+
+    async function selectExportPath() {
+        if (window.__TAURI__?.dialog) {
+            const { open } = window.__TAURI__.dialog;
+            try {
+                // Open directory picker
+                const selected = await open({
+                    title: 'Select Export Folder',
+                    directory: true,
+                    multiple: false
+                });
+                
+                if (selected) {
+                    autoExportPath = selected as string;
+                    await saveAutoExportSettings();
+                    window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
+                }
+            } catch (e) {
+                console.error('Failed to select export path:', e);
+                alert('Failed to select folder. Please try again.');
+            }
+        } else {
+            // Fallback for web: use prompt
+            const path = prompt('Enter export folder path:', autoExportPath);
+            if (path) {
+                autoExportPath = path;
+                await saveAutoExportSettings();
+                window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
+            }
+        }
+    }
+
+    async function testAutoExport() {
+        if (!autoExportPath) {
+            alert('Please select an export location first.');
+            return;
+        }
+
+        try {
+            const { AutoExportService } = await import('../../services/AutoExportService');
+            const success = await AutoExportService.triggerExport();
+            if (success) {
+                alert('Test export completed successfully!');
+            } else {
+                alert('Test export failed. Check console for details.');
+            }
+        } catch (e) {
+            console.error('Test export failed:', e);
+            alert('Test export failed: ' + (e instanceof Error ? e.message : String(e)));
+        }
+    }
+
+    async function saveAutoExportSettings() {
+        const settings = {
+            enabled: autoExportEnabled,
+            periodicEnabled: autoExportPeriodicEnabled,
+            intervalMinutes: autoExportInterval,
+            exportPath: autoExportPath
+        };
+        localStorage.setItem('autoExportSettings', JSON.stringify(settings));
     }
 
     // ── Keyboard handler ────────────────────────────────────────────────────
@@ -480,6 +580,85 @@
 
             <div class="divider"></div>
 
+            <!-- ── AUTO EXPORT ────────────────────────────────────────── -->
+            <section>
+                <h3>Auto Export</h3>
+                <p class="setting-description">Automatically backup your data to a local folder</p>
+
+                <div class="setting-row">
+                    <span>Enable Auto Export</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={autoExportEnabled}
+                        onclick={toggleAutoExport}
+                        aria-label="Toggle auto export"
+                        aria-pressed={autoExportEnabled}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+
+                {#if autoExportEnabled}
+                    <div class="setting-row">
+                        <span>Export Location</span>
+                        <div class="export-path-row">
+                            <input
+                                type="text"
+                                class="export-path-input"
+                                value={autoExportPath}
+                                placeholder="Select a folder..."
+                                readonly
+                            />
+                            <button class="btn btn-small" onclick={selectExportPath}>
+                                📁 Browse
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <span>Periodic Export</span>
+                        <button
+                            class="toggle-btn"
+                            class:active={autoExportPeriodicEnabled}
+                            onclick={toggleAutoExportPeriodic}
+                            aria-label="Toggle periodic export"
+                            aria-pressed={autoExportPeriodicEnabled}
+                        >
+                            <div class="knob"></div>
+                        </button>
+                    </div>
+
+                    {#if autoExportPeriodicEnabled}
+                        <div class="setting-row">
+                            <label for="export-interval">Export Interval (minutes)</label>
+                            <select
+                                id="export-interval"
+                                class="select"
+                                value={autoExportInterval}
+                                onchange={handleExportIntervalChange}
+                            >
+                                <option value="5">5 minutes</option>
+                                <option value="10">10 minutes</option>
+                                <option value="15">15 minutes</option>
+                                <option value="30">30 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="120">2 hours</option>
+                                <option value="240">4 hours</option>
+                                <option value="1440">24 hours</option>
+                            </select>
+                        </div>
+                    {/if}
+
+                    <div class="setting-row">
+                        <button class="btn btn-secondary" onclick={testAutoExport}>
+                            🧪 Test Export Now
+                        </button>
+                    </div>
+                {/if}
+            </section>
+
+            <div class="divider"></div>
+
             <!-- ── DATA MANAGEMENT ────────────────────────────────────────── -->
             <section>
                 <h3>Data Management</h3>
@@ -692,6 +871,41 @@
         color: var(--color-text-secondary);
         margin: 0 0 var(--spacing-sm) 0;
         padding-left: 4px;
+    }
+
+    .export-path-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex: 1;
+    }
+
+    .export-path-input {
+        flex: 1;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-secondary);
+        font-size: 13px;
+        cursor: not-allowed;
+    }
+
+    .btn-small {
+        padding: 4px 12px;
+        font-size: 12px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    .btn-secondary {
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+        background: var(--color-border);
     }
 
     .divider {

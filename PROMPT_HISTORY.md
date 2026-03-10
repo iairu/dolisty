@@ -734,3 +734,10 @@ removing a project group no longer works due to confirmation dialog not showing 
 ---
 
 the initial loading animation takes a long time in macos app specifically
+---
+
+test export and import of complex data extensively using multiple unit tests
+
+if running as tauri app, auto-export data on app exit if enabled by user and periodically while running if enabled by user in settings to predefined location shown in settings
+
+---

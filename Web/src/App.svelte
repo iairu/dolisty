@@ -37,6 +37,7 @@
   import { shortcutManager } from './lib/ShortcutManager';
   import { historyManager } from './lib/HistoryManager';
   import { karmaNotificationService } from './lib/KarmaNotificationService';
+  import { AutoExportService } from './services/AutoExportService';
 
   // Get HLC instance once
   const hlc = HLC.getInstance();
@@ -367,6 +368,10 @@
     window.addEventListener('keydown', handleGlobalKeydown);
     window.addEventListener('settingChanged', handleSettingChanged);
     window.addEventListener('gameModeChanged', handleGameModeChanged);
+    window.addEventListener('autoExportSettingsChanged', handleAutoExportSettingsChanged);
+
+    // Initialize AutoExportService for Tauri app
+    AutoExportService.init();
 
     // Attach ShortcutManager (lazy, safe for JSDOM)
     shortcutManager.init();
@@ -423,6 +428,11 @@
               window.dispatchEvent(new CustomEvent('refreshKarma'));
           }, 100);
       }
+  }
+
+  async function handleAutoExportSettingsChanged() {
+      // Reload settings and restart auto-export service
+      await AutoExportService.init();
   }
   
   function handleSettingChanged(e: any) {
