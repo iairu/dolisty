@@ -80,17 +80,20 @@ describe('InputParser.parse()', () => {
     describe('Recurrence parsing', () => {
         it('recognizes "daily" recurrence', () => {
             const result = InputParser.parse('Morning standup daily');
-            expect(result.recurrence).toBe('daily');
+            expect(result.isRecurring).toBe(true);
+            expect(result.recurrenceRule?.frequency).toBe('daily');
         });
 
         it('recognizes "weekly" recurrence', () => {
             const result = InputParser.parse('Report weekly');
-            expect(result.recurrence).toBe('weekly');
+            expect(result.isRecurring).toBe(true);
+            expect(result.recurrenceRule?.frequency).toBe('weekly');
         });
 
         it('recognizes "every Monday" pattern', () => {
             const result = InputParser.parse('Team meeting every Monday');
-            expect(result.recurrence?.toLowerCase()).toContain('monday');
+            expect(result.isRecurring).toBe(true);
+            expect(result.recurrenceRule).toBeDefined();
         });
     });
 

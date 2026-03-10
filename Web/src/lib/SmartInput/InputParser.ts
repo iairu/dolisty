@@ -11,6 +11,7 @@ export interface ParsedInput {
     dueTime?: string; // Time in HH:MM format
     isRecurring?: boolean;
     recurrenceRule?: RecurrenceRule;
+    recurrence?: string; // Legacy field for backward compatibility - stores the original recurrence string
 }
 
 export class InputParser {
@@ -64,8 +65,10 @@ export class InputParser {
         // 5. Parse recurrence patterns
         const recurrenceRegex = /\b(every\s+(\d+\s+)?(hours?|days?|weeks?|months?|years?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)|daily|weekly|monthly|yearly|weekdays|once a (week|month)|annually|hourly)\b/i;
         const recMatch = title.match(recurrenceRegex);
+        let recurrenceString: string | undefined;
         if (recMatch) {
             const recString = recMatch[0];
+            recurrenceString = recString; // Store for legacy field
             recurrenceRule = RecurrenceService.parseRecurrenceString(recString);
             if (recurrenceRule) {
                 isRecurring = true;
@@ -124,7 +127,8 @@ export class InputParser {
             dueDate,
             dueTime,
             isRecurring,
-            recurrenceRule
+            recurrenceRule,
+            recurrence: recurrenceString
         };
     }
 }
