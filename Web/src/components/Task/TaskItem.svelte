@@ -31,6 +31,11 @@
   let priorityColor = $derived(`var(--color-priority-${task.priority})`);
   let priorityBg = $derived(`color-mix(in srgb, var(--color-priority-${task.priority}) 15%, transparent)`);
   let isOverdue = $derived(task.dueDate ? new Date(task.dueDate) < new Date() : false);
+  
+  // Check if task is a note (title starts with "!")
+  let isNote = $derived(task.title?.startsWith('!') ?? false);
+  // Get display title without the "!" prefix for notes
+  let displayTitle = $derived(isNote ? task.title?.slice(1).trim() ?? task.title : task.title);
 
   // Sparkles effect state
   let sparklesEnabled = $state(true);
@@ -104,6 +109,7 @@
     class="task-item"
     class:completed={task.isChecked}
     class:selected={isSelected}
+    class:is-note={isNote}
     role="button"
     tabindex="0"
     draggable={!isSelected}
@@ -126,7 +132,7 @@
 
   {#if onToggleSelect}
       <div class="select-wrapper">
-          <button 
+          <button
               class="select-checkbox"
               class:checked={isSelected}
               onclick={(e) => {
@@ -144,6 +150,7 @@
       </div>
   {/if}
 
+  {#if !isNote}
   <div class="checkbox-wrapper">
       <button class="checkbox"
               class:checked={task.isChecked}
@@ -158,10 +165,14 @@
           </div>
       </button>
   </div>
-  
+  {/if}
+
   <div class="content">
       <div class="title-row">
-          <span class="title" class:checked={task.isChecked}>{task.title}</span>
+          {#if isNote}
+              <span class="note-icon">📝</span>
+          {/if}
+          <span class="title" class:checked={task.isChecked}>{displayTitle}</span>
           {#if task.isRecurring}
               <span class="recurring" title={getRecurrenceDisplay()}>🔁 {getRecurrenceDisplay()}</span>
           {/if}
@@ -671,7 +682,28 @@
   .task-item.completed {
     animation: taskComplete 0.3s ease-out;
   }
-  
+
+  /* Note-style tasks (title starts with "!") */
+  .task-item.is-note {
+      background: var(--color-bg-sidebar);
+      border-left: 3px solid var(--color-priority-3);
+  }
+
+  .task-item.is-note:hover {
+      background: color-mix(in srgb, var(--color-bg-sidebar) 80%, var(--color-bg-hover));
+  }
+
+  .note-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-right: 4px;
+  }
+
+  .task-item.is-note .title {
+      font-style: italic;
+      color: var(--color-text-secondary);
+  }
+
   @keyframes priorityPulse {
     0%, 100% {
       box-shadow: 0 0 0 0 rgba(209, 69, 59, 0.4);

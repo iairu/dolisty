@@ -741,3 +741,10 @@ test export and import of complex data extensively using multiple unit tests
 if running as tauri app, auto-export data on app exit if enabled by user and periodically while running if enabled by user in settings to predefined location shown in settings
 
 ---
+
+show the task modal comments on the right side, make the left (bigger) side look like a markdown editor with title (basically like a onenote page with a right sidebar for metadata) (make task modal title and description look like a onenote page while keeping those fields separate)
+
+add support for draggable onenote-style containers within the task modal description itself, make the main description area scrollable and the sidebar separately scrollable
+
+if task title is prepended with "!" treat it as a note instead of a task which only means hiding the task completion checkbox completely for the given task
+

@@ -32,6 +32,16 @@
   let title = $state(task.title);
   // svelte-ignore state_referenced_locally
   let notes = $state(task.notes || '');
+  
+  // Draggable content blocks for description
+  let contentBlocks = $state<{ id: string; type: 'text' | 'heading' | 'list'; content: string }[]>(
+    task.notes ? [{ id: 'block-1', type: 'text' as const, content: task.notes }] : []
+  );
+  let draggedBlockIndex = $state<number | null>(null);
+  let isAddingBlock = $state(false);
+  let newBlockContent = $state('');
+  let newBlockType = $state<'text' | 'heading' | 'list'>('text');
+  
   // svelte-ignore state_referenced_locally
   let priority = $state(task.priority);
   // svelte-ignore state_referenced_locally
@@ -92,6 +102,53 @@
       isAddingCustomField = false;
   }
 
+  // Content block management
+  function addContentBlock() {
+      if (!newBlockContent.trim()) return;
+      contentBlocks = [...contentBlocks, {
+          id: `block-${Date.now()}`,
+          type: newBlockType,
+          content: newBlockContent
+      }];
+      newBlockContent = '';
+      isAddingBlock = false;
+      // Sync to notes for saving
+      notes = contentBlocks.map(b => b.content).join('\n\n');
+  }
+
+  function updateBlockContent(index: number, content: string) {
+      contentBlocks = contentBlocks.map((b, i) => i === index ? { ...b, content } : b);
+      notes = contentBlocks.map(b => b.content).join('\n\n');
+  }
+
+  function deleteBlock(index: number) {
+      contentBlocks = contentBlocks.filter((_, i) => i !== index);
+      notes = contentBlocks.map(b => b.content).join('\n\n');
+  }
+
+  function handleDragStart(e: DragEvent, index: number) {
+      draggedBlockIndex = index;
+      e.dataTransfer?.setData('text/plain', index.toString());
+      e.dataTransfer!.effectAllowed = 'move';
+  }
+
+  function handleDragOver(e: DragEvent, index: number) {
+      e.preventDefault();
+      if (draggedBlockIndex === null || draggedBlockIndex === index) return;
+      // Swap blocks
+      const newBlocks = [...contentBlocks];
+      const draggedBlock = newBlocks[draggedBlockIndex];
+      newBlocks.splice(draggedBlockIndex, 1);
+      newBlocks.splice(index, 0, draggedBlock);
+      contentBlocks = newBlocks;
+      draggedBlockIndex = index;
+      notes = contentBlocks.map(b => b.content).join('\n\n');
+  }
+
+  function handleDragEnd() {
+      draggedBlockIndex = null;
+  }
+
   function updateCustomFieldValue(fieldId: string, value: any) {
       customFields = customFields.map(f => 
           f.id === fieldId ? { ...f, value } : f
@@ -130,6 +187,11 @@
   }
   
   function save() {
+      // Sync content blocks to notes before saving
+      if (contentBlocks.length > 0) {
+          notes = contentBlocks.map(b => b.content).join('\n\n');
+      }
+      
       // Auto-set due date for recurring tasks if not already set
       let finalDueDateStr = dueDateStr;
       if (isRecurring && !dueDateStr) {
@@ -245,7 +307,7 @@
 }} />
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
-<div 
+<div
     class="modal-backdrop"
     role="button"
     tabindex="0"
@@ -253,63 +315,371 @@
     aria-label="Close modal"
 >
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <div 
-        class="modal-container"
+    <div
+        class="modal-container onenote-style"
         role="dialog"
         aria-modal="true"
         tabindex="-1"
         onclick={(e) => e.stopPropagation()}
     >
-        <div class="modal-header">
-             <input type="text" class="title-input" bind:value={title} placeholder="Task Name" />
-             <button class="close-btn" onclick={onclose}>&times;</button>
-        </div>
-        
-        <div class="modal-body">
-            <!-- Left Column: Meat -->
-            <div class="modal-main">
-                 <textarea class="notes-input" bind:value={notes} placeholder="Description"></textarea>
-                 
-                 <!-- Subtasks Section -->
-                 <div class="section">
-                     <div class="section-header">Sub-tasks</div>
-                     <ul class="subtask-list">
-                         {#each subtasks as sub (sub.id)}
-                             <li class="subtask-item" onclick={() => ontoggleSubtask(sub)} style="cursor:pointer">
-                                 <div class="circle" class:checked={sub.isChecked}>
-                                     {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
-                                 </div>
-                                 <span class:checked={sub.isChecked}>{sub.title}</span>
-                             </li>
-                         {/each}
-                     </ul>
-                     <div class="add-subtask-row">
-                         <input 
-                            type="text" 
-                            bind:value={newSubtaskTitle} 
-                            placeholder="Add sub-task" id="new-subtask-input" 
-                            onkeydown={(e) => e.key === 'Enter' && addSubtask()}
-                         />
-                         <button onclick={addSubtask} class="add-btn">Add <ShortcutHint key="S" /></button>
-                     </div>
-                 </div>
+        <div class="modal-body onenote-layout">
+            <!-- Left Column: Main Content (Markdown Editor Style) -->
+            <div class="onenote-main">
+                <!-- Title Area - OneNote Style -->
+                <div class="onenote-title-area">
+                    <input 
+                        type="text" 
+                        class="onenote-title-input" 
+                        bind:value={title} 
+                        placeholder="Untitled Task" 
+                    />
+                </div>
 
-                  <!-- Comments Section -->
-                  <div class="section">
-                       <CommentThread
-                           comments={task.comments ?? []}
-                           taskId={task.id}
-                           onaddComment={async (detail: { taskId: string, text: string }) => {
-                               const c = await activeAdapter.addComment(detail.taskId, detail.text);
-                               task = { ...task, comments: [...(task.comments ?? []), c] };
-                               window.dispatchEvent(new Event('taskToggled')); // Refresh views if needed
-                           }}
-                       />
-                  </div>
+                <!-- Description - Markdown Editor Style with Draggable Blocks -->
+                <div class="onenote-editor-area">
+                    <div class="onenote-editor-toolbar">
+                        <span class="editor-label">Description</span>
+                        <div class="editor-toolbar-actions">
+                            <button class="toolbar-btn" onclick={() => { newBlockType = 'heading'; isAddingBlock = true; }}>
+                                H
+                            </button>
+                            <button class="toolbar-btn" onclick={() => { newBlockType = 'text'; isAddingBlock = true; }}>
+                                ¶
+                            </button>
+                            <button class="toolbar-btn" onclick={() => { newBlockType = 'list'; isAddingBlock = true; }}>
+                                •
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {#if isAddingBlock}
+                        <div class="add-block-container">
+                            <textarea
+                                class="add-block-textarea"
+                                bind:value={newBlockContent}
+                                placeholder="Enter block content..."
+                                autofocus
+                            ></textarea>
+                            <div class="add-block-actions">
+                                <button class="btn-add-block" onclick={addContentBlock}>Add Block</button>
+                                <button class="btn-cancel-block" onclick={() => { isAddingBlock = false; newBlockContent = ''; }}>Cancel</button>
+                            </div>
+                        </div>
+                    {/if}
+                    
+                    <div class="content-blocks-container">
+                        {#if contentBlocks.length === 0}
+                            <div class="empty-description">
+                                <span class="empty-icon">📝</span>
+                                <p>Click a button above to add a content block</p>
+                            </div>
+                        {:else}
+                            {#each contentBlocks as block, index (block.id)}
+                                <div
+                                    class="content-block"
+                                    class:dragging={draggedBlockIndex === index}
+                                    draggable="true"
+                                    ondragstart={(e) => handleDragStart(e, index)}
+                                    ondragover={(e) => handleDragOver(e, index)}
+                                    ondragend={handleDragEnd}
+                                >
+                                    <div class="block-drag-handle">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="block-content">
+                                        {#if block.type === 'heading'}
+                                            <textarea
+                                                class="block-textarea block-heading"
+                                                value={block.content}
+                                                oninput={(e) => updateBlockContent(index, e.currentTarget.value)}
+                                                placeholder="Heading..."
+                                            ></textarea>
+                                        {:else if block.type === 'list'}
+                                            <div class="block-list">
+                                                <span class="list-bullet">•</span>
+                                                <textarea
+                                                    class="block-textarea block-list-item"
+                                                    value={block.content}
+                                                    oninput={(e) => updateBlockContent(index, e.currentTarget.value)}
+                                                    placeholder="List item..."
+                                                ></textarea>
+                                            </div>
+                                        {:else}
+                                            <textarea
+                                                class="block-textarea"
+                                                value={block.content}
+                                                oninput={(e) => updateBlockContent(index, e.currentTarget.value)}
+                                                placeholder="Type your text..."
+                                            ></textarea>
+                                        {/if}
+                                    </div>
+                                    <button class="block-delete-btn" onclick={() => deleteBlock(index)} title="Delete block">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            {/each}
+                        {/if}
+                    </div>
+                </div>
+
+                <!-- Subtasks Section -->
+                <div class="onenote-section">
+                    <div class="onenote-section-header">
+                        <span class="section-icon">✓</span>
+                        <span>Subtasks</span>
+                    </div>
+                    <ul class="onenote-subtask-list">
+                        {#each subtasks as sub (sub.id)}
+                            <li class="onenote-subtask-item" onclick={() => ontoggleSubtask(sub)}>
+                                <div class="onenote-checkbox" class:checked={sub.isChecked}>
+                                    {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
+                                </div>
+                                <span class:checked={sub.isChecked}>{sub.title}</span>
+                            </li>
+                        {/each}
+                    </ul>
+                    <div class="onenote-add-row">
+                        <span class="add-subtask-plus">+</span>
+                        <input
+                            type="text"
+                            bind:value={newSubtaskTitle}
+                            placeholder="Add a subtask"
+                            id="new-subtask-input"
+                            onkeydown={(e) => e.key === 'Enter' && addSubtask()}
+                        />
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="onenote-section">
+                    <div class="onenote-section-header">
+                        <span class="section-icon">💬</span>
+                        <span>Comments</span>
+                    </div>
+                    <div class="onenote-comments-container">
+                        <CommentThread
+                            comments={task.comments ?? []}
+                            taskId={task.id}
+                            onaddComment={async (detail: { taskId: string, text: string }) => {
+                                const c = await activeAdapter.addComment(detail.taskId, detail.text);
+                                task = { ...task, comments: [...(task.comments ?? []), c] };
+                                window.dispatchEvent(new Event('taskToggled'));
+                            }}
+                        />
+                    </div>
+                </div>
             </div>
 
             <!-- Right Column: Metadata Sidebar -->
-            <div class="modal-sidebar">
+            <div class="onenote-sidebar">
+                <div class="sidebar-section">
+                    <h4 class="sidebar-title">Details</h4>
+                    
+                    <div class="sidebar-field">
+                        <label class="sidebar-label">Project</label>
+                        <select class="sidebar-select" bind:value={projectId}>
+                            <option value="inbox">📥 Inbox</option>
+                            {#each projects.filter(p => p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox') as p}
+                                <option value={p.id}>{p.name}</option>
+                            {/each}
+                        </select>
+                    </div>
+
+                    <div class="sidebar-field">
+                        <label class="sidebar-label">Due Date</label>
+                        <button class="sidebar-date-btn" onclick={() => isDatePickerOpen = true}>
+                            {#if dueDateStr}
+                                <span class="date-icon">📅</span>
+                                <span>{new Date(dueDateStr).toLocaleDateString()}</span>
+                            {:else}
+                                <span class="date-icon">📅</span>
+                                <span class="no-date">Add due date</span>
+                            {/if}
+                        </button>
+                        <DatePicker
+                            value={dueDateStr}
+                            isOpen={isDatePickerOpen}
+                            onselect={(e) => { dueDateStr = e.detail.date; isDatePickerOpen = false; }}
+                            onclose={() => isDatePickerOpen = false}
+                        />
+                    </div>
+
+                    <div class="sidebar-field">
+                        <label class="sidebar-label">Time</label>
+                        <div class="sidebar-time-row">
+                            <input
+                                type="time"
+                                bind:value={timeStr}
+                                class="sidebar-time-input"
+                                step="60"
+                            />
+                            {#if timeStr}
+                                <button class="sidebar-clear-btn" onclick={() => { timeStr = ''; }}>✕</button>
+                            {/if}
+                        </div>
+                    </div>
+
+                    <div class="sidebar-field">
+                        <label class="sidebar-label">Priority</label>
+                        <select class="sidebar-select priority-select" bind:value={priority}>
+                            <option value={1}>🔴 Priority 1</option>
+                            <option value={2}>🟠 Priority 2</option>
+                            <option value={3}>🔵 Priority 3</option>
+                            <option value={4}>⚪ Priority 4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-section">
+                    <h4 class="sidebar-title">Recurrence</h4>
+                    <div class="sidebar-field">
+                        <button class="sidebar-recurrence-btn" onclick={() => isRecurrenceDropdownOpen = !isRecurrenceDropdownOpen}>
+                            {#if isRecurring && recurrenceRule}
+                                <span class="recurrence-icon">🔁</span>
+                                <span class="recurrence-text">{getRecurrenceDescription(recurrenceRule)}</span>
+                            {:else}
+                                <span class="recurrence-icon">🔁</span>
+                                <span class="no-recurrence">Does not repeat</span>
+                            {/if}
+                            <span class="dropdown-arrow">{isRecurrenceDropdownOpen ? '▲' : '▼'}</span>
+                        </button>
+                        
+                        {#if isRecurrenceDropdownOpen}
+                            <div class="recurrence-dropdown-menu">
+                                <button
+                                    class="recurrence-option"
+                                    class:selected={!isRecurring}
+                                    onclick={() => { isRecurring = false; isRecurrenceDropdownOpen = false; }}
+                                >
+                                    Does not repeat
+                                </button>
+                                <button
+                                    class="recurrence-option"
+                                    class:selected={isRecurring && recurrenceRule?.frequency === 'daily'}
+                                    onclick={() => {
+                                        isRecurring = true;
+                                        recurrenceRule = { frequency: 'daily', interval: 1 };
+                                        isRecurrenceDropdownOpen = false;
+                                    }}
+                                >
+                                    📅 Daily
+                                </button>
+                                <button
+                                    class="recurrence-option"
+                                    class:selected={isRecurring && recurrenceRule?.frequency === 'weekdays'}
+                                    onclick={() => {
+                                        isRecurring = true;
+                                        recurrenceRule = { frequency: 'weekdays' };
+                                        isRecurrenceDropdownOpen = false;
+                                    }}
+                                >
+                                    📅 Weekdays
+                                </button>
+                                <button
+                                    class="recurrence-option"
+                                    class:selected={isRecurring && recurrenceRule?.frequency === 'weekly'}
+                                    onclick={() => {
+                                        isRecurring = true;
+                                        recurrenceRule = { frequency: 'weekly', interval: 1 };
+                                        isRecurrenceDropdownOpen = false;
+                                    }}
+                                >
+                                    📅 Weekly
+                                </button>
+                                <button
+                                    class="recurrence-option"
+                                    class:selected={isRecurring && recurrenceRule?.frequency === 'monthly'}
+                                    onclick={() => {
+                                        isRecurring = true;
+                                        recurrenceRule = { frequency: 'monthly', interval: 1 };
+                                        isRecurrenceDropdownOpen = false;
+                                    }}
+                                >
+                                    📅 Monthly
+                                </button>
+                                <button
+                                    class="recurrence-option"
+                                    class:selected={isRecurring && recurrenceRule?.frequency === 'yearly'}
+                                    onclick={() => {
+                                        isRecurring = true;
+                                        recurrenceRule = { frequency: 'yearly', interval: 1 };
+                                        isRecurrenceDropdownOpen = false;
+                                    }}
+                                >
+                                    📅 Yearly
+                                </button>
+                            </div>
+                        {/if}
+                    </div>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-section">
+                    <h4 class="sidebar-title">Tags</h4>
+                    <div class="sidebar-field">
+                        <div class="tags-container">
+                            {#each tags as tag}
+                                <span class="tag-chip">
+                                    #{tag}
+                                    <button class="tag-remove" onclick={() => tags = tags.filter(t => t !== tag)}>✕</button>
+                                </span>
+                            {/each}
+                        </div>
+                        <input
+                            type="text"
+                            class="sidebar-tag-input"
+                            bind:value={newTagInput}
+                            placeholder="Add tag..."
+                            onkeydown={(e) => {
+                                if (e.key === 'Enter' && newTagInput.trim()) {
+                                    tags = [...tags, newTagInput.trim()];
+                                    newTagInput = '';
+                                }
+                            }}
+                        />
+                    </div>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-section">
+                    <h4 class="sidebar-title">Attachments</h4>
+                    <div class="sidebar-field">
+                        <label class="sidebar-attachment-btn">
+                            <span>📎 Add Attachment</span>
+                            <input type="file" hidden onchange={handleFileUpload} />
+                        </label>
+                        {#if attachments.length > 0}
+                            <ul class="sidebar-attachment-list">
+                                {#each attachments as attId}
+                                    <li class="attachment-item">
+                                        <span class="attachment-icon">📎</span>
+                                        <span class="attachment-name">Attachment {attId.slice(0, 8)}</span>
+                                    </li>
+                                {/each}
+                            </ul>
+                        {/if}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer onenote-footer">
+            <button class="btn-cancel" onclick={onclose}>Cancel</button>
+            <button class="btn-save" onclick={save}>Save Changes</button>
+        </div>
+    </div>
+</div>
                  <div class="form-group">
                      <label for="project">Project</label>
                      <select id="project" bind:value={projectId}>
@@ -668,31 +1038,12 @@
                      {/if}
                  </div>
                  {/if}
-
-                 <!-- Attachments Section -->
-                 <div class="section attachments-section">
-                     <span class="form-label">Attachments</span>
-                     <ul class="attachment-list">
-                         {#each attachments as attId}
-                             <li class="attachment-item">
-                                 📎 {attId.substring(0,8)}
-                             </li>
-                         {/each}
-                     </ul>
-                     <div class="file-upload">
-                         <label class="btn secondary small">
-                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
-                             Add File <ShortcutHint key="A" />
-                             <input type="file" onchange={handleFileUpload} style="display: none;" />
-                         </label>
-                     </div>
-                 </div>
             </div>
         </div>
-        
-        <div class="modal-footer">
-            <button class="btn secondary" onclick={onclose}>Cancel <ShortcutHint key="Esc" /></button>
-            <button class="btn primary" onclick={save}>Save <ShortcutHint key="⌘ Enter" /></button>
+
+        <div class="modal-footer onenote-footer">
+            <button class="btn-cancel" onclick={onclose}>Cancel</button>
+            <button class="btn-save" onclick={save}>Save Changes</button>
         </div>
     </div>
 </div>
@@ -1477,5 +1828,810 @@
         display: flex;
         gap: 8px;
         justify-content: flex-end;
+    }
+
+    /* ═══════════════════════════════════════════════════════════ */
+    /* OneNote-Style Modal Layout                                  */
+    /* ═══════════════════════════════════════════════════════════ */
+
+    .modal-container.onenote-style {
+        max-width: 1200px;
+        height: 85vh;
+    }
+
+    .modal-body.onenote-layout {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        flex: 1;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    /* Main Content Area (Left Side) */
+    .onenote-main {
+        padding: 24px;
+        overflow-y: auto;
+        border-right: 1px solid var(--color-divider);
+        max-height: calc(85vh - 60px);
+    }
+
+    /* Sidebar */
+    .onenote-sidebar {
+        padding: 20px;
+        overflow-y: auto;
+        background: var(--color-bg-sidebar);
+        max-height: calc(85vh - 60px);
+    }
+    .onenote-title-area {
+        margin-bottom: 20px;
+    }
+
+    .onenote-title-input {
+        width: 100%;
+        font-size: 32px;
+        font-weight: 700;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        padding: 8px 0;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.2s;
+    }
+
+    .onenote-title-input:focus {
+        outline: none;
+        border-bottom-color: var(--color-primary);
+    }
+
+    .onenote-title-input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.5;
+    }
+
+    /* Editor Area */
+    .onenote-editor-area {
+        margin-bottom: 24px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .onenote-editor-toolbar {
+        padding: 8px 12px;
+        background: var(--color-bg-sidebar);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .editor-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .onenote-editor-textarea {
+        width: 100%;
+        min-height: 200px;
+        padding: 16px;
+        border: none;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 15px;
+        line-height: 1.6;
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    .onenote-editor-textarea:focus {
+        outline: none;
+    }
+
+    .onenote-editor-textarea::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.6;
+    }
+
+    /* Editor Toolbar Actions */
+    .editor-toolbar-actions {
+        display: flex;
+        gap: 4px;
+    }
+
+    .toolbar-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .toolbar-btn:hover {
+        background: var(--color-bg-hover);
+        border-color: var(--color-primary);
+    }
+
+    /* Add Block Container */
+    .add-block-container {
+        padding: 12px;
+        background: var(--color-bg-sidebar);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .add-block-textarea {
+        width: 100%;
+        min-height: 60px;
+        padding: 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        resize: vertical;
+        margin-bottom: 8px;
+    }
+
+    .add-block-textarea:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .add-block-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    .btn-add-block {
+        padding: 6px 16px;
+        border-radius: 6px;
+        border: none;
+        background: var(--color-primary);
+        color: var(--color-text-on-primary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+
+    .btn-add-block:hover {
+        opacity: 0.9;
+    }
+
+    .btn-cancel-block {
+        padding: 6px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+
+    .btn-cancel-block:hover {
+        background: var(--color-bg-hover);
+    }
+
+    /* Content Blocks Container */
+    .content-blocks-container {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .empty-description {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--color-text-secondary);
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .empty-description p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    /* Draggable Content Block */
+    .content-block {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        transition: all 0.2s;
+        cursor: grab;
+    }
+
+    .content-block:hover {
+        border-color: var(--color-primary);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .content-block.dragging {
+        opacity: 0.5;
+        background: var(--color-bg-hover);
+        border-color: var(--color-primary);
+    }
+
+    .block-drag-handle {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        background: var(--color-bg-hover);
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: grab;
+        transition: all 0.15s;
+    }
+
+    .content-block:hover .block-drag-handle {
+        background: var(--color-primary);
+        color: white;
+    }
+
+    .block-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .block-textarea {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .block-textarea:focus {
+        outline: none;
+    }
+
+    .block-heading {
+        font-size: 20px;
+        font-weight: 700;
+        min-height: 30px;
+    }
+
+    .block-list {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .list-bullet {
+        font-size: 18px;
+        color: var(--color-text-secondary);
+        line-height: 1.5;
+        flex-shrink: 0;
+    }
+
+    .block-list-item {
+        flex: 1;
+        min-height: 28px;
+    }
+
+    .block-delete-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        opacity: 0;
+        transition: all 0.15s;
+    }
+
+    .content-block:hover .block-delete-btn {
+        opacity: 1;
+    }
+
+    .block-delete-btn:hover {
+        background: var(--color-priority-1);
+        color: white;
+    }
+
+    /* Sections */
+    .onenote-section {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--color-divider);
+    }
+
+    .onenote-section-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .section-icon {
+        font-size: 16px;
+    }
+
+    /* Subtasks */
+    .onenote-subtask-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px 0;
+    }
+
+    .onenote-subtask-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        cursor: pointer;
+        transition: background-color 0.15s;
+    }
+
+    .onenote-subtask-item:hover {
+        background: var(--color-bg-hover);
+        padding-left: 8px;
+        padding-right: 8px;
+        border-radius: 4px;
+    }
+
+    .onenote-checkbox {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+    }
+
+    .onenote-checkbox.checked {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+
+    .onenote-checkbox .checkmark {
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .onenote-subtask-item span:checked {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
+    }
+
+    .onenote-add-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 6px;
+        transition: background-color 0.15s;
+    }
+
+    .onenote-add-row:hover {
+        background: var(--color-bg-hover);
+    }
+
+    .add-subtask-plus {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--color-bg-hover);
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 300;
+        flex-shrink: 0;
+    }
+
+    .onenote-add-row input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    .onenote-add-row input:focus {
+        outline: none;
+    }
+
+    /* Comments */
+    .onenote-comments-container {
+        margin-top: 12px;
+    }
+
+    /* Sidebar */
+    .onenote-sidebar {
+        padding: 20px;
+        overflow-y: auto;
+        background: var(--color-bg-sidebar);
+    }
+
+    .sidebar-section {
+        margin-bottom: 24px;
+    }
+
+    .sidebar-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0 0 12px 0;
+    }
+
+    .sidebar-field {
+        margin-bottom: 16px;
+    }
+
+    .sidebar-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        margin-bottom: 6px;
+    }
+
+    .sidebar-select {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+
+    .sidebar-select:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .sidebar-select.priority-select option[value="1"] { color: var(--color-priority-1); }
+    .sidebar-select.priority-select option[value="2"] { color: var(--color-priority-2); }
+    .sidebar-select.priority-select option[value="3"] { color: var(--color-priority-3); }
+    .sidebar-select.priority-select option[value="4"] { color: var(--color-priority-4); }
+
+    .sidebar-date-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.15s;
+        text-align: left;
+    }
+
+    .sidebar-date-btn:hover {
+        border-color: var(--color-primary);
+        background: var(--color-bg-hover);
+    }
+
+    .date-icon {
+        font-size: 16px;
+    }
+
+    .no-date {
+        color: var(--color-text-secondary);
+        font-style: italic;
+    }
+
+    .sidebar-time-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .sidebar-time-input {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+    }
+
+    .sidebar-clear-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: none;
+        background: var(--color-bg-hover);
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        transition: all 0.15s;
+    }
+
+    .sidebar-clear-btn:hover {
+        background: var(--color-priority-1);
+        color: white;
+    }
+
+    .sidebar-recurrence-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.15s;
+        text-align: left;
+        justify-content: space-between;
+    }
+
+    .sidebar-recurrence-btn:hover {
+        border-color: var(--color-primary);
+    }
+
+    .recurrence-icon {
+        font-size: 16px;
+    }
+
+    .recurrence-text {
+        flex: 1;
+    }
+
+    .no-recurrence {
+        color: var(--color-text-secondary);
+        font-style: italic;
+    }
+
+    .recurrence-dropdown-menu {
+        margin-top: 8px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        box-shadow: var(--shadow-floating);
+        overflow: hidden;
+    }
+
+    .recurrence-option {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 0.15s;
+    }
+
+    .recurrence-option:hover {
+        background: var(--color-bg-hover);
+    }
+
+    .recurrence-option.selected {
+        background: var(--color-bg-active);
+        color: var(--color-text-active);
+        font-weight: 600;
+    }
+
+    .sidebar-divider {
+        height: 1px;
+        background: var(--color-border);
+        margin: 20px 0;
+    }
+
+    /* Tags */
+    .tags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .tag-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .tag-remove {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        transition: all 0.15s;
+    }
+
+    .tag-remove:hover {
+        background: var(--color-priority-1);
+        color: white;
+    }
+
+    .sidebar-tag-input {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+    }
+
+    .sidebar-tag-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    /* Attachments */
+    .sidebar-attachment-btn {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px dashed var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-secondary);
+        font-size: 13px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.15s;
+    }
+
+    .sidebar-attachment-btn:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        background: var(--color-bg-hover);
+    }
+
+    .sidebar-attachment-list {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0 0;
+    }
+
+    .attachment-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        margin-bottom: 6px;
+        font-size: 12px;
+    }
+
+    .attachment-icon {
+        font-size: 14px;
+    }
+
+    .attachment-name {
+        color: var(--color-text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Footer */
+    .modal-footer.onenote-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--color-divider);
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        background: var(--color-bg-base);
+    }
+
+    .btn-cancel {
+        padding: 10px 24px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+
+    .btn-cancel:hover {
+        background: var(--color-bg-hover);
+        border-color: var(--color-primary);
+    }
+
+    .btn-save {
+        padding: 10px 24px;
+        border-radius: 6px;
+        border: none;
+        background: var(--color-primary);
+        color: var(--color-text-on-primary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+
+    .btn-save:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .modal-body.onenote-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .onenote-sidebar {
+            border-top: 1px solid var(--color-divider);
+            max-height: 300px;
+        }
+
+        .modal-container.onenote-style {
+            height: 95vh;
+            max-width: 100%;
+        }
     }
 </style>
