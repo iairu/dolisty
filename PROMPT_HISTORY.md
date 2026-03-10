@@ -426,6 +426,9 @@ add support for tag filtering (click on a tag in the sidebar to filter tasks by 
 
 add complex unit tests for task reoccurence and unit tests for tags, make sure the tests are complex with custom task reoccurence and with multiple tags filtering and tag page showing results
 
+do not modify the tests anymore, but modify the actual codebase so they pass
+
+show tags in sidebar as highlighted when they're active
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

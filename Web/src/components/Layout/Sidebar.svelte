@@ -910,9 +910,10 @@
       margin: 2px 0;
       border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.15s;
+      transition: all 0.15s ease;
       font-size: var(--font-size-sm);
       color: var(--color-text-primary);
+      border: 1px solid transparent;
   }
 
   .tags-list li:hover {
@@ -920,8 +921,11 @@
   }
 
   .tags-list li.active {
-      background-color: color-mix(in srgb, var(--color-priority-2) 15%, transparent);
+      background-color: color-mix(in srgb, var(--color-priority-2) 20%, transparent);
       color: var(--color-priority-2);
+      border-color: color-mix(in srgb, var(--color-priority-2) 40%, transparent);
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
   .tag-icon {
@@ -929,10 +933,12 @@
       font-size: 12px;
       font-weight: 600;
       width: 12px;
+      transition: color 0.15s;
   }
 
   .tags-list li.active .tag-icon {
       color: var(--color-priority-2);
+      font-weight: 700;
   }
 
   .tags-list li .label {
@@ -945,11 +951,15 @@
       background: var(--color-bg-hover);
       padding: 2px 6px;
       border-radius: 10px;
+      transition: all 0.15s;
+      font-weight: 500;
   }
 
   .tags-list li.active .count {
-      background: color-mix(in srgb, var(--color-priority-2) 20%, transparent);
-      color: var(--color-priority-2);
+      background: var(--color-priority-2);
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   }
 
   .projects-header {
