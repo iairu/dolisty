@@ -825,5 +825,77 @@
             min-width: auto;
             max-width: none;
         }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-sm);
+        }
+
+        .stat-card {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-sm);
+        }
+
+        .stat-number {
+            font-size: 20px;
+        }
+
+        .chart-labels {
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+
+        .chart-label {
+            font-size: 9px;
+        }
+
+        .bar-count {
+            font-size: 9px;
+        }
+
+        .achievement-gallery {
+            max-height: 300px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .stats-header {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-sm);
+        }
+
+        .goal-container {
+            padding: var(--spacing-sm);
+        }
+
+        .goal-label {
+            font-size: 11px;
+        }
+
+        .goal-fraction {
+            font-size: 11px;
+        }
+
+        .chart-card {
+            padding: var(--spacing-sm);
+        }
+
+        .chart-title {
+            font-size: 12px;
+        }
+
+        .stat-card {
+            padding: var(--spacing-sm);
+        }
+
+        .stat-number {
+            font-size: 18px;
+        }
+
+        .stat-label {
+            font-size: 9px;
+        }
     }
 </style>

@@ -271,19 +271,21 @@
            map.forEach((ts, name) => groups.push({ name, tasks: ts }));
            groups.sort((a,b) => a.name.localeCompare(b.name));
       } else if (groupBy === 'section') {
-           // First: tasks with a section
-           activeSections.forEach(sec => {
-               const secTasks = sortedTasks.filter(t => t.sectionId === sec.id);
-               if (secTasks.length > 0) {
-                   groups.push({ name: sec.name, tasks: secTasks });
-               }
-           });
+           // First: tasks with a section - show ALL sections, even empty ones
+           // For Inbox/Today/Upcoming, use all sections since they aggregate from multiple projects
+           const sectionsToUse = ['inbox', 'today', 'upcoming'].includes(activeProjectId || '')
+               ? sections
+               : activeSections;
            
-           // Then: tasks with no section
+           sectionsToUse.forEach(sec => {
+               const secTasks = sortedTasks.filter(t => t.sectionId === sec.id);
+               // Always show sections, even if empty (for drag-and-drop)
+               groups.push({ name: sec.name, tasks: secTasks, sectionId: sec.id });
+           });
+
+           // Then: tasks with no section - always show this group too
            const unsectioned = sortedTasks.filter(t => !t.sectionId);
-           if (unsectioned.length > 0) {
-               groups.push({ name: 'No Section', tasks: unsectioned });
-           }
+           groups.push({ name: 'No Section', tasks: unsectioned, sectionId: null });
       }
       return groups;
   });
@@ -2081,11 +2083,15 @@
       {showHistoryLog}
       {isSettingsOpen}
       isOpen={isSidebarOpen}
+      groupBy={groupBy}
+      sortBy={sortBy}
       on:select={setActiveProject}
       on:toggleTag={handleToggleTag}
       on:clearTags={handleClearTags}
       on:search={handleSearch}
       on:close={() => isSidebarOpen = false}
+      on:changeGroupBy={(e) => groupBy = e.detail}
+      on:changeSortBy={(e) => sortBy = e.detail}
       on:settings={() => isSettingsOpen = true}
       on:karma={() => setSpecialView('karma')}
       on:history={() => setSpecialView('history')}
@@ -2155,7 +2161,7 @@
            <div class="divider"></div>
 
            {#if !showKarmaView && !showActivityLog && !showLabelsFilters}
-               <select bind:value={groupBy} class="group-select no-drag" title="Group By">
+               <select bind:value={groupBy} class="group-select no-drag desktop-only" title="Group By">
                   <option value="none">Group: None</option>
                   <option value="date">Group: Date</option>
                   <option value="priority">Group: Priority</option>
@@ -2163,13 +2169,13 @@
                   <option value="section">Group: Section</option>
                </select>
 
-               <select bind:value={sortBy} class="group-select no-drag" title="Sort By">
+               <select bind:value={sortBy} class="group-select no-drag desktop-only" title="Sort By">
                   <option value="kanban">Sort: Default</option>
                   <option value="date">Sort: Date</option>
                   <option value="priority">Sort: Priority</option>
                   <option value="name">Sort: Name</option>
                </select>
-               
+
                <div class="divider"></div>
            {/if}
            
@@ -2229,22 +2235,42 @@
                        />
                   {:else if groupBy !== 'none' && groupBy !== 'date'}
                        <!-- GroupBy overrides project view -->
+                       {#key activeProjectId + '-' + groupBy}
                        <GroupedListView
                           groups={groupedTasks}
                           projects={projects}
                           tasks={tasks}
                           sections={activeSections}
+                          isSelected={(taskId) => selectedTaskIds.has(taskId)}
+                          onToggleSelect={toggleTaskSelection}
                           on:toggle={toggleTask}
                           on:edit={handleEditTask}
                           on:contextmenu={handleContextMenu}
                           on:reorderTask={handleReorderTask}
+                          on:addTask={handleAddTaskFromKanban}
                           on:addSection={(e) => handleAddSection(e)}
+                          on:deleteSection={handleDeleteSection}
                        />
+                       {/key}
                   {:else if viewMode === 'list' && groupBy === 'date'}
                       <ListView
                           tasks={sortedTasks}
                           {projects}
                           groupByDate={true}
+                          isSelected={(taskId) => selectedTaskIds.has(taskId)}
+                          onToggleSelect={toggleTaskSelection}
+                          on:toggle={toggleTask}
+                          on:edit={handleEditTask}
+                          on:contextmenu={handleContextMenu}
+                          on:reorderTask={handleReorderTask}
+                          on:nestedReorder={handleNestedReorder}
+                      />
+                  {:else if groupBy === 'none'}
+                      <!-- Group by none: use flat ListView without section grouping -->
+                      <ListView
+                          tasks={sortedTasks}
+                          {projects}
+                          groupByDate={false}
                           isSelected={(taskId) => selectedTaskIds.has(taskId)}
                           onToggleSelect={toggleTaskSelection}
                           on:toggle={toggleTask}
@@ -2582,9 +2608,18 @@
       .fab { display: flex; }
   }
 
+  /* Hide desktop-only elements on mobile */
+  .desktop-only {
+      display: block;
+  }
+
+  @media (max-width: 768px) {
+      .desktop-only { display: none; }
+      .fab { display: flex; }
+  }
+
   /* Mobile responsive */
   @media (max-width: 768px) {
-      .view-actions .group-select { display: none; }
       .view-actions .divider:not(:first-child) { display: none; }
       .action-group { gap: 0; }
   }

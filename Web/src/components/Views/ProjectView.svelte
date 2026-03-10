@@ -99,6 +99,7 @@
 
   let addingToSectionId = $state<string | null>(null);
   let isAddingSection = $state(false);
+  let sectionName = $state('');
 
 </script>
 
@@ -192,27 +193,34 @@
 
     <div class="add-section-container">
         {#if isAddingSection}
-            <input 
+            <input
                 id="new-global-section-input"
                 type="text"
                 class="new-task-input section-input"
                 placeholder="Section name"
+                bind:value={sectionName}
                 onkeydown={(e) => {
                     if (e.key === 'Enter') {
-                        const val = e.currentTarget.value.trim();
+                        const val = sectionName.trim();
                         if (val) {
                             dispatch('addSection', { name: val });
                             isAddingSection = false;
+                            sectionName = '';
                         }
                     } else if (e.key === 'Escape') {
                         isAddingSection = false;
+                        sectionName = '';
                     }
                 }}
-                onblur={() => isAddingSection = false}
+                onblur={() => {
+                    isAddingSection = false;
+                    sectionName = '';
+                }}
              />
         {:else}
             <button class="add-section-global-btn" onclick={() => {
                 isAddingSection = true;
+                sectionName = '';
                 setTimeout(() => document.getElementById('new-global-section-input')?.focus(), 0);
             }}>
                 Add Section

@@ -497,6 +497,49 @@ hamburger menu icon should have higher zindex than sidebar
 do not auto-open the sidebar when on smaller screen (auto-close it instead e.g. when resizing to the smaller screen)
 
 in sidebar's search field on smaller screens: when hitting enter or clicking the missing search button, auto-close the sidebar, also auto-close when clicking any button inside the sidebar that causes navigation (except tags)
+
+put the group by and sort by buttons inside the sidebar on smaller screens
+
+the new group by and sort by from sidebar do not do anything to the task list as they should, the ones in header work properly as they used to
+
+add section button in list view properly shows the input, but does not add the section on enter
+
+make the bulk actions properly wrap on smaller screens, same for karma view and history log
+
+make sure the state of groupBy and sortBy is synced between the header and sidebar components, as they now work properly, but the values are not synced initially nor on window resize
+
+the settings modal and task edit modal should have higher z-index than both sidebar and hamburger menu button
+
+when grouped by section in list view show empty sections as well, so that tasks can be dragged into them, also show the delete button for all sections except the default "no section"
+
+bulk actions checkbox is only shown on group by none and group by date, it is missing from group by priority, project, and section
+
+add section button in list view should only show in group by section and not in group by priority, project, date or none
+
+group by section changed into in inbox by user from header now breaks something and no buttons work anymore (both clicking in sidebar and on tasks)
+
+bulk actions should have higher z-index than sidebar and hamburger menu button and quick add task button on small screens, but smaller than settings modal and task modal
+
+in bulk actions, the "move to" dropdown should only open on clicking "move to" and close on clicking outside or selecting a section or clicking "move to" again
+
+the delete button for sections in list view should be similar to the one in kanban view: a small trash icon in right corner of the section header with modal confirmation
+
+group by none should not group by section, and currently it also breaks context menu and checking off tasks etc. as other group by all work correctly already
+
+bulk actions z-index is correctly higher than sidebar, but on mobile screens it should be lower than sidebar and hamburger menu button, but higher than quick add task button
+
+when grouped by section also show add task button under each section and add section button only under the last section
+
+the delete button for sections in list view currently does not do anything, the delete button in kanban view works properly by showing a modal confirmation
+
+bulk actions z-index is correctly higher than sidebar, but on mobile screens it should be lower than sidebar and hamburger menu button AND sidebar shade, but higher than quick add task button
+
+group by section does nothing and makes all clicks do nothing, but other group by options work correctly
+
+when grouped by section: all delete buttons work properly, all add task buttons work except the one in no section, the add section button is missing from beneath the last section
+
+add section underneath the last "No Section" section improperly spawns two add-section-input-container, it should only spawn one under the last "No Section" section
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

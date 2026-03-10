@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount, onDestroy } from 'svelte';
   import type { Project } from '../lib/types';
 
   const dispatch = createEventDispatcher();
@@ -14,9 +14,36 @@
       showMoveDropdown?: boolean
   }>();
 
+  let isDropdownOpen = $state(false);
+
   function emit(action: string, value?: any) {
       dispatch('action', { action, value });
   }
+
+  function toggleDropdown(e: MouseEvent) {
+      e.stopPropagation();
+      isDropdownOpen = !isDropdownOpen;
+  }
+
+  function selectProject(projectId: string) {
+      emit('move', projectId);
+      isDropdownOpen = false;
+  }
+
+  function handleClickOutside(e: MouseEvent) {
+      const target = e.target as HTMLElement;
+      if (isDropdownOpen && !target.closest('.dropdown')) {
+          isDropdownOpen = false;
+      }
+  }
+
+  onMount(() => {
+      document.addEventListener('click', handleClickOutside);
+  });
+
+  onDestroy(() => {
+      document.removeEventListener('click', handleClickOutside);
+  });
 </script>
 
 <div class="bulk-action-bar" role="toolbar" aria-label="Bulk actions">
@@ -48,24 +75,32 @@
 
         {#if showMoveDropdown && projects.length > 1}
             <div class="dropdown">
-                <button class="action-btn dropdown-toggle">
+                <button class="action-btn dropdown-toggle" onclick={toggleDropdown} aria-expanded={isDropdownOpen}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M5 12h14M12 5l7 7-7 7"></path>
                     </svg>
                     <span>Move to</span>
                 </button>
+                {#if isDropdownOpen}
                 <div class="dropdown-menu">
                     {#each projects.filter(p => p.id !== 'inbox') as project}
-                        <button class="dropdown-item" onclick={() => emit('move', project.id)}>
+                        <button class="dropdown-item" onclick={(e) => {
+                            e.stopPropagation();
+                            selectProject(project.id);
+                        }}>
                             <span class="dot" style="background-color: {project.color}"></span>
                             {project.name}
                         </button>
                     {/each}
-                    <button class="dropdown-item" onclick={() => emit('move', 'inbox')}>
+                    <button class="dropdown-item" onclick={(e) => {
+                        e.stopPropagation();
+                        selectProject('inbox');
+                    }}>
                         <span class="dot" style="background-color: #808080"></span>
                         Inbox
                     </button>
                 </div>
+                {/if}
             </div>
         {/if}
     </div>
@@ -85,8 +120,15 @@
         align-items: center;
         gap: 16px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-        z-index: 1000;
+        z-index: 1250;
         animation: slideUp 0.2s ease-out;
+    }
+
+    /* Mobile: lower z-index than sidebar (1100), hamburger (1200), and overlay (1050), but higher than task input (100) */
+    @media (max-width: 768px) {
+        .bulk-action-bar {
+            z-index: 1025;
+        }
     }
 
     @keyframes slideUp {
@@ -169,6 +211,10 @@
         position: relative;
     }
 
+    .dropdown-toggle[aria-expanded="true"] {
+        background: var(--color-bg-hover);
+    }
+
     .dropdown-menu {
         position: absolute;
         bottom: 100%;
@@ -231,5 +277,48 @@
     :root[data-theme="retro98"] .dropdown-menu {
         border: 2px solid #000000;
         border-radius: 0;
+    }
+
+    /* Mobile responsive: wrap actions on small screens */
+    @media (max-width: 480px) {
+        .bulk-action-bar {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            transform: none;
+            border-radius: 12px 12px 0 0;
+            padding: 12px;
+            flex-direction: column;
+            gap: 12px;
+            max-width: calc(100% - 24px);
+            margin: 0 12px;
+        }
+
+        .selection-info {
+            padding-right: 0;
+            border-right: none;
+            border-bottom: 1px solid var(--color-divider);
+            padding-bottom: 8px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .actions {
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            font-size: var(--font-size-xs);
+        }
+
+        .dropdown-menu {
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 200px;
+        }
     }
 </style>

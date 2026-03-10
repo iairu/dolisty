@@ -16,7 +16,9 @@
       showKarmaView = false,
       showHistoryLog = false,
       isSettingsOpen = false,
-      isOpen = true
+      isOpen = true,
+      groupBy = 'date',
+      sortBy = 'kanban'
   } = $props<{
       projects: Project[],
       tasks: TodoItem[],
@@ -26,7 +28,9 @@
       showKarmaView?: boolean,
       showHistoryLog?: boolean,
       isSettingsOpen?: boolean,
-      isOpen: boolean
+      isOpen: boolean,
+      groupBy?: 'none' | 'date' | 'priority' | 'project' | 'section',
+      sortBy?: 'kanban' | 'date' | 'priority' | 'name'
   }>();
 
   let inboxCount = $derived.by(() => (Array.isArray(tasks) ? tasks : []).filter(t => (!t.projectId || t.projectId === 'inbox') && !t.isChecked && !t.parentId).length);
@@ -627,7 +631,39 @@
               </li>
           {/if}
       </ul>
-      
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Group By & Sort By (Mobile only - shown in sidebar) -->
+      <div class="mobile-group-sort">
+          <select class="group-select" title="Group By" 
+              value={groupBy}
+              onchange={(e) => {
+                  const value = (e.target as HTMLSelectElement).value as 'none' | 'date' | 'priority' | 'project' | 'section';
+                  dispatch('changeGroupBy', value);
+                  if (window.innerWidth <= 768) dispatch('close');
+              }}>
+              <option value="none">Group: None</option>
+              <option value="date">Group: Date</option>
+              <option value="priority">Group: Priority</option>
+              <option value="project">Group: Project</option>
+              <option value="section">Group: Section</option>
+          </select>
+
+          <select class="group-select" title="Sort By"
+              value={sortBy}
+              onchange={(e) => {
+                  const value = (e.target as HTMLSelectElement).value as 'kanban' | 'date' | 'priority' | 'name';
+                  dispatch('changeSortBy', value);
+                  if (window.innerWidth <= 768) dispatch('close');
+              }}>
+              <option value="kanban">Sort: Default</option>
+              <option value="date">Sort: Date</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="name">Sort: Name</option>
+          </select>
+      </div>
+
       <div class="footer-actions">
           <button class="settings-btn" class:active={showKarmaView} onclick={() => {
               dispatch('karma');
@@ -1110,7 +1146,25 @@
   .projects-list {
       margin-bottom: 20px;
   }
-  
+
+  .sidebar-divider {
+      border-top: 1px solid var(--color-border);
+      margin: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .mobile-group-sort {
+      display: none;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm);
+  }
+
+  @media (max-width: 768px) {
+      .mobile-group-sort {
+          display: flex;
+      }
+  }
+
   .footer-actions {
       margin-top: auto;
       padding: var(--spacing-md) var(--spacing-xs);

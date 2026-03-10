@@ -706,7 +706,7 @@
         justify-content: center;
         align-items: flex-start;
         padding-top: 5vh;
-        z-index: 2000;
+        z-index: 1300;
         backdrop-filter: blur(2px);
     }
     

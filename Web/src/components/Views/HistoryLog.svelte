@@ -443,13 +443,81 @@
         .stats-header {
             grid-template-columns: repeat(3, 1fr);
         }
-        
+
         .filter-tabs {
             flex-wrap: wrap;
         }
-        
+
         .filter-tabs button {
             flex: 0 0 calc(33.333% - 4px);
+        }
+
+        .history-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .history-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .history-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 14px;
+        }
+
+        .history-target {
+            font-size: 12px;
+        }
+
+        .history-action {
+            font-size: 11px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .stats-header {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-sm);
+        }
+
+        .stat-card {
+            padding: var(--spacing-sm);
+        }
+
+        .stat-number {
+            font-size: 20px;
+        }
+
+        .stat-label {
+            font-size: 9px;
+        }
+
+        .filter-tabs button {
+            flex: 0 0 calc(50% - 4px);
+            font-size: 11px;
+            padding: 6px 8px;
+        }
+
+        .history-log {
+            padding: var(--spacing-sm);
+        }
+
+        .history-item {
+            padding: var(--spacing-sm);
+        }
+
+        .history-target {
+            font-size: 11px;
+            word-wrap: break-word;
+        }
+
+        .history-details {
+            font-size: 10px;
         }
     }
 </style>
