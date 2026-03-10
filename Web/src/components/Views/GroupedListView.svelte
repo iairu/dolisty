@@ -6,20 +6,24 @@
   const dispatch = createEventDispatcher();
 
   // Received pre-grouped data from App.svelte
-  let { 
-      groups = [], 
-      projects = [], 
-      tasks = [], 
+  let {
+      groups = [],
+      projects = [],
+      tasks = [],
       sections = [],
       isSelected = (taskId: string) => false,
-      onToggleSelect = (taskId: string) => {}
+      onToggleSelect = (taskId: string) => {},
+      isGroupedBySection = false,
+      activeProjectId = null
   } = $props<{
       groups: ({ name: string, tasks: TodoItem[], sectionId?: string | null })[],
       projects: Project[],
       tasks: TodoItem[], // All tasks for children mapping
       sections: Section[],
       isSelected?: (taskId: string) => boolean,
-      onToggleSelect?: (taskId: string) => void
+      onToggleSelect?: (taskId: string) => void,
+      isGroupedBySection?: boolean,
+      activeProjectId?: string | null
   }>();
 
   let childrenMap = $derived.by(() => {
@@ -122,7 +126,7 @@
       const newSection: Section = {
           id: crypto.randomUUID(),
           name: newSectionName.trim(),
-          projectId: tasks[0]?.projectId || '',
+          projectId: activeProjectId === 'inbox' || activeProjectId === 'today' || activeProjectId === 'upcoming' ? null : activeProjectId,
           sortOrder: currentIndex + 1,
           updatedAt: new Date()
       };
@@ -140,7 +144,7 @@
       const newSection: Section = {
           id: crypto.randomUUID(),
           name: newSectionName.trim(),
-          projectId: tasks[0]?.projectId || '',
+          projectId: activeProjectId === 'inbox' || activeProjectId === 'today' || activeProjectId === 'upcoming' ? null : activeProjectId,
           sortOrder: groups.length,
           updatedAt: new Date()
       };
@@ -253,8 +257,8 @@
         </div>
     {/each}
 
-    <!-- Add Section button at the very end (after all sections including "No Section") -->
-    {#if groups.length > 0}
+    <!-- Add Section button at the very end (only when grouped by section) -->
+    {#if isGroupedBySection && groups.length > 0}
         {#if addingSectionAfterGroup === '___END___'}
             <div class="add-section-input-container">
                 <input

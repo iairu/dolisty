@@ -261,6 +261,13 @@
                         <option value="sepia">Sepia</option>
                         <option value="pastel">Pastel Dreams</option>
                         <option value="matrix">Matrix</option>
+                        <option value="cyberpunk">Cyberpunk 2077</option>
+                        <option value="midnight">Midnight Purple</option>
+                        <option value="forest">Forest Mist</option>
+                        <option value="sunset">Sunset Glow</option>
+                        <option value="arctic">Arctic Ice</option>
+                        <option value="sakura">Cherry Blossom</option>
+                        <option value="space">Deep Space</option>
                         <option value="classic2012">Classic 2012</option>
                         <option value="retroXP">Retro XP</option>
                         <option value="retro98">Retro 98</option>
@@ -277,6 +284,10 @@
                         <option value="solarized">Solarized</option>
                         <option value="sepia">Sepia</option>
                         <option value="pastel">Pastel Dreams</option>
+                        <option value="forest">Forest Mist</option>
+                        <option value="sunset">Sunset Glow</option>
+                        <option value="arctic">Arctic Ice</option>
+                        <option value="sakura">Cherry Blossom</option>
                     </select>
                 </div>
 
@@ -288,6 +299,9 @@
                         <option value="dracula">Dracula</option>
                         <option value="ocean">Ocean</option>
                         <option value="matrix">Matrix</option>
+                        <option value="cyberpunk">Cyberpunk 2077</option>
+                        <option value="midnight">Midnight Purple</option>
+                        <option value="space">Deep Space</option>
                     </select>
                 </div>
 

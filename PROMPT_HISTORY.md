@@ -540,6 +540,16 @@ when grouped by section: all delete buttons work properly, all add task buttons 
 
 add section underneath the last "No Section" section improperly spawns two add-section-input-container, it should only spawn one under the last "No Section" section
 
+only show the add section button in list view when group by section is active
+
+add confirmation modal to bulk delete action
+
+add some more cool themes
+
+add section button in list view is adding the section into the wrong project, guarantee it is always added to the correct (currently opened) project
+
+when bulk delete confirmed in the modal by user make sure to close the modal
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

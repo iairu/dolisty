@@ -1997,20 +1997,29 @@
   async function bulkDeleteTasks() {
       const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
 
-      // Record previous state for undo
-      const deletedTasks = selectedTasks.map(t => ({ ...t }));
+      showConfirm(
+          'Delete Tasks',
+          `Are you sure you want to delete ${selectedTasks.length} task(s)? This action can be undone.`,
+          async () => {
+              // Record previous state for undo
+              const deletedTasks = selectedTasks.map(t => ({ ...t }));
 
-      for (const task of selectedTasks) {
-          await activeAdapter.deleteTask(task.id);
-      }
+              for (const task of selectedTasks) {
+                  await activeAdapter.deleteTask(task.id);
+              }
 
-      tasks = tasks.filter(t => !selectedTaskIds.has(t.id));
+              tasks = tasks.filter(t => !selectedTaskIds.has(t.id));
 
-      // Record history for undo
-      historyManager.record('bulkDelete', undefined, { tasks: deletedTasks }, null, undefined, Array.from(selectedTaskIds));
+              // Record history for undo
+              historyManager.record('bulkDelete', undefined, { tasks: deletedTasks }, null, undefined, Array.from(selectedTaskIds));
 
-      clearSelection();
-      showNotification(`${selectedTasks.length} task(s) deleted`, 'success');
+              clearSelection();
+              showNotification(`${selectedTasks.length} task(s) deleted`, 'success');
+              
+              // Close the confirmation modal
+              confirmData = null;
+          }
+      );
   }
 
   async function bulkMoveTasks(targetProjectId: string) {
@@ -2241,6 +2250,7 @@
                           projects={projects}
                           tasks={tasks}
                           sections={activeSections}
+                          activeProjectId={activeProjectId}
                           isSelected={(taskId) => selectedTaskIds.has(taskId)}
                           onToggleSelect={toggleTaskSelection}
                           on:toggle={toggleTask}
@@ -2250,6 +2260,7 @@
                           on:addTask={handleAddTaskFromKanban}
                           on:addSection={(e) => handleAddSection(e)}
                           on:deleteSection={handleDeleteSection}
+                          isGroupedBySection={groupBy === 'section'}
                        />
                        {/key}
                   {:else if viewMode === 'list' && groupBy === 'date'}
