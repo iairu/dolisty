@@ -46,6 +46,8 @@
   let projectGroups = $state<ProjectGroup[]>([]);
   let sections = $state<Section[]>([]);
   let activeProjectId = $state<string | null>('inbox');
+  let activeTagId = $state<string | null>(null); // For single tag view (from task click)
+  let activeTagIds = $state<string[]>([]); // For multi-tag filtering (from sidebar)
   let viewMode = $state<'list' | 'board' | 'calendar'>('list');
   let isSidebarOpen = $state(window.innerWidth > 768);
   let searchQuery = $state('');
@@ -106,7 +108,23 @@
         return foundTasks.filter(t => (isShowingCompleted || !t.isChecked));
     }
 
-    // 2. Project/View Filtering
+    // 2. Multi-tag Filter (AND logic - all tags must match)
+    if (activeTagIds.length > 0) {
+        return tasks.filter(t => 
+            t.tags && activeTagIds.every(tag => t.tags.includes(tag)) && 
+            (isShowingCompleted || !t.isChecked)
+        );
+    }
+
+    // 3. Single Tag Filter (from clicking tag in task)
+    if (activeTagId) {
+        return tasks.filter(t => 
+            t.tags && t.tags.includes(activeTagId) && 
+            (isShowingCompleted || !t.isChecked)
+        );
+    }
+
+    // 4. Project/View Filtering
     if (activeProjectId === 'today') {
         const today = new Date();
         today.setHours(23, 59, 59, 999);
@@ -169,7 +187,7 @@
   let activeSections = $derived.by(() => {
     if (searchQuery.trim()) {
         // Show all sections that belong to any project that has search results
-        // or any section that itself matches? Actually if we search, we want 
+        // or any section that itself matches? Actually if we search, we want
         // to see the sections for the found tasks.
         const foundTaskSectionIds = filteredTasks.map(t => t.sectionId).filter(id => !!id);
         return sections.filter(s => foundTaskSectionIds.includes(s.id));
@@ -177,6 +195,21 @@
     return sections
        .filter(s => s.projectId === (activeProjectId || 'inbox'))
        .sort((a,b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  });
+
+  // Derived list of all unique tags sorted by usage count
+  let allTags = $derived.by(() => {
+      const tagMap = new Map<string, number>();
+      tasks.forEach(t => {
+          if (t.tags) {
+              t.tags.forEach(tag => {
+                  tagMap.set(tag, (tagMap.get(tag) || 0) + 1);
+              });
+          }
+      });
+      return Array.from(tagMap.entries())
+          .sort((a, b) => b[1] - a[1]) // Sort by count descending
+          .map(([tag, count]) => ({ tag, count }));
   });
 
   // Grouping
@@ -229,6 +262,12 @@
        if (showHistoryLog) return "📜 History Log";
        if (showLabelsFilters) return "🏷️ Labels & Filters";
        if (searchQuery) return "Search Results";
+       if (activeTagIds.length > 0) {
+           return activeTagIds.length === 1 
+               ? `#${activeTagIds[0]}` 
+               : `#${activeTagIds.join(' & #')}`;
+       }
+       if (activeTagId) return `#${activeTagId}`;
        if (activeProjectId === 'today') return "Today";
        if (activeProjectId === 'upcoming') return "Upcoming";
        if (activeProjectId === 'inbox' || !activeProjectId) return "Inbox";
@@ -325,12 +364,15 @@
         .on('h', () => toggleShowCompleted());
 
     const handleNavigateProject = (e: any) => setActiveProject({ detail: e.detail } as CustomEvent);
+    const handleNavigateTag = (e: any) => selectTag(e.detail);
     window.addEventListener('navigateProject', handleNavigateProject);
+    window.addEventListener('navigateTag', handleNavigateTag);
 
     return () => {
         window.removeEventListener('resize', handleResize);
         window.removeEventListener('keydown', handleGlobalKeydown);
         window.removeEventListener('navigateProject', handleNavigateProject);
+        window.removeEventListener('navigateTag', handleNavigateTag);
         window.removeEventListener('settingChanged', handleSettingChanged);
         window.removeEventListener('gameModeChanged', handleGameModeChanged);
         shortcutManager.destroy();
@@ -537,7 +579,7 @@
       };
       projects[projIndex] = updatedProject;
       await activeAdapter.saveProject(updatedProject);
-      
+
       // Log action for history
       try {
           const oldGroupName = oldParentId ? projectGroups.find(g => g.id === oldParentId)?.name : 'None';
@@ -550,6 +592,56 @@
               newValue: newGroupName,
           });
       } catch(e) { console.warn('logAction failed', e); }
+  }
+
+  async function handleReorderProject(event: CustomEvent<{ projectId: string, beforeProjectId: string }>) {
+      const { projectId, beforeProjectId } = event.detail;
+      const fromIndex = projects.findIndex(p => p.id === projectId);
+      const toIndex = projects.findIndex(p => p.id === beforeProjectId);
+      
+      if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return;
+      
+      // Remove from old position
+      const [project] = projects.splice(fromIndex, 1);
+      // Insert at new position
+      projects.splice(toIndex, 0, project);
+      
+      // Update all projects with new order
+      const updatedProjects = projects.map((p, index) => ({
+          ...p,
+          kanbanOrder: index,
+          updatedAt: new Date(),
+          hlc_timestamp: hlc.now()
+      }));
+      projects = updatedProjects;
+      
+      // Save all projects (batch operation)
+      await Promise.all(updatedProjects.map(p => activeAdapter.saveProject(p)));
+  }
+
+  async function handleReorderProjectGroup(event: CustomEvent<{ groupId: string, beforeGroupId: string }>) {
+      const { groupId, beforeGroupId } = event.detail;
+      const fromIndex = projectGroups.findIndex(g => g.id === groupId);
+      const toIndex = projectGroups.findIndex(g => g.id === beforeGroupId);
+      
+      if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return;
+      
+      // Remove from old position
+      const [group] = projectGroups.splice(fromIndex, 1);
+      // Insert at new position
+      projectGroups.splice(toIndex, 0, group);
+      
+      // Update sortOrder for all groups
+      const updatedGroups = projectGroups.map((g, index) => ({
+          ...g,
+          sortOrder: index,
+          updatedAt: new Date(),
+          hlc_timestamp: hlc.now()
+      }));
+      projectGroups = updatedGroups;
+      
+      // Save all groups
+      await Promise.all(updatedGroups.map(g => activeAdapter.saveProjectGroup(g)));
   }
 
   async function handleCreateProject(event: CustomEvent<{ name: string }>) {
@@ -1399,6 +1491,22 @@
                    changed = true;
                }
                break;
+          case 'moveToProject':
+               // value is the target project ID
+               if (value) {
+                   updated.projectId = value;
+                   changed = true;
+                   // Log the move action
+                   await activeAdapter.logAction({
+                       taskId: task.id,
+                       taskName: task.title,
+                       actionType: 'moved',
+                       projectId: value,
+                       oldValue: task.projectId || 'Inbox',
+                       newValue: projects.find(p => p.id === value)?.name || 'Unknown'
+                   });
+               }
+               break;
           case 'delete':
                showConfirm("Delete Task", `Delete "${task.title}"?`, async () => {
                    await activeAdapter.deleteTask(task.id);
@@ -1416,8 +1524,47 @@
 
   function setActiveProject(event: CustomEvent<string | null>) {
       activeProjectId = event.detail;
+      activeTagId = null; // Clear single tag filter when switching projects
+      activeTagIds = []; // Clear multi-tag filter when switching projects
       setSpecialView(null); // Clear special views when navigating
       searchQuery = ''; // Clear search on nav
+  }
+
+  function selectTag(tagName: string) {
+      activeTagId = tagName;
+      activeTagIds = []; // Clear multi-tag filter when using single tag view
+      activeProjectId = null; // Clear project filter when viewing tag
+      setSpecialView(null);
+      searchQuery = '';
+  }
+
+  function toggleTagFilter(tagName: string) {
+      const index = activeTagIds.indexOf(tagName);
+      if (index > -1) {
+          // Remove tag from filter
+          activeTagIds = activeTagIds.filter(t => t !== tagName);
+      } else {
+          // Add tag to filter
+          activeTagIds = [...activeTagIds, tagName];
+      }
+      // Clear single tag view and project filter when using multi-tag filter
+      activeTagId = null;
+      activeProjectId = null;
+      setSpecialView(null);
+      searchQuery = '';
+  }
+
+  function handleToggleTag(event: CustomEvent<string>) {
+      toggleTagFilter(event.detail);
+  }
+
+  function handleClearTags() {
+      clearTagFilters();
+  }
+
+  function clearTagFilters() {
+      activeTagIds = [];
+      activeTagId = null;
   }
 
   function handleSearch(event: CustomEvent<string>) {
@@ -1430,12 +1577,15 @@
       {projects}
       {projectGroups}
       {tasks}
+      {allTags}
       {activeProjectId}
       {showKarmaView}
       {showHistoryLog}
       {isSettingsOpen}
       isOpen={isSidebarOpen}
       on:select={setActiveProject}
+      on:toggleTag={handleToggleTag}
+      on:clearTags={handleClearTags}
       on:search={handleSearch}
       on:settings={() => isSettingsOpen = true}
       on:karma={() => setSpecialView('karma')}
@@ -1448,6 +1598,8 @@
       on:renameProjectGroup={handleRenameProjectGroup}
       on:moveTaskToProject={handleMoveTaskToProject}
       on:moveProjectToGroup={handleMoveProjectToGroup}
+      on:reorderProject={handleReorderProject}
+      on:reorderProjectGroup={handleReorderProjectGroup}
   />
   
   {#if isSidebarOpen}

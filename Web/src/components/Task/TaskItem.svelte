@@ -141,7 +141,10 @@
           {#if task.tags && task.tags.length > 0}
               <div class="tags-container">
                   {#each task.tags as tag}
-                      <span class="tag">@{tag}</span>
+                      <button class="tag" onclick={(e) => {
+                          e.stopPropagation();
+                          window.dispatchEvent(new CustomEvent('navigateTag', { detail: tag }));
+                      }}>@{tag}</button>
                   {/each}
               </div>
           {/if}
@@ -339,11 +342,23 @@
       background: transparent;
       border: 1px solid var(--color-border);
       border-radius: var(--radius-sm);
-      padding: 0 4px;
+      padding: 0 6px;
       font-size: 10px;
       color: var(--color-priority-2);
       font-family: var(--font-family-mono);
       background: color-mix(in srgb, var(--color-priority-2) 10%, transparent);
+      cursor: pointer;
+      transition: all 0.15s ease;
+  }
+
+  .tag:hover {
+      background: color-mix(in srgb, var(--color-priority-2) 20%, transparent);
+      border-color: var(--color-priority-2);
+      transform: translateY(-1px);
+  }
+
+  .tag:active {
+      transform: translateY(0);
   }
 
   .meta-row {

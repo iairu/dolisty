@@ -111,7 +111,18 @@
     <button class="menu-item" onclick={() => action('setDueDate', null)}>
         <span class="icon" style="color: var(--color-text-secondary)">🚫</span> No Date
     </button>
-    
+
+    {#if projects.length > 1}
+        <div class="divider"></div>
+        <div class="submenu-label">Move to Project</div>
+        {#each projects.filter(p => p.id !== task.projectId && p.id !== 'inbox') as project}
+            <button class="menu-item" onclick={() => action('moveToProject', project.id)}>
+                <span class="project-dot" style="background-color: {project.color}"></span>
+                {project.name}
+            </button>
+        {/each}
+    {/if}
+
     <div class="divider"></div>
     
     <button class="menu-item delete" onclick={() => action('delete')}>
@@ -216,5 +227,12 @@
     }
     .menu-item.delete:hover {
         background-color: rgb(from var(--color-priority-1) r g b / 0.1);
+    }
+
+    .project-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
     }
 </style>

@@ -410,6 +410,22 @@ add ability to remove due time if already set
 
 something broke: amodal is once again not properly interactable with most buttons not doing anything
 
+with safari 15.6 limitation: support dragging projects around to reorder them, support dragging project groups to reorder them, support dragging a project onto a differect project group, support dragging any task onto any project to move it
+
+dragging within safari 15.6 still does nothing, dragging within firefox at least shows item being dragged and shows drop zone properly but after dropping nothing happens for both projects being dragged onto a project group and tasks being dragged onto a project
+
+dragging tasks onto projects now works in firefox, dragging projects onto project groups still does nothing on drop, neither task drag nor project drag works in safari
+
+dragging projects onto project group still does nothing, dragging task onto project group should not be possible
+
+perfect, now add move to group into the existing project menu and move to project into existing task menu
+
+add support for tag pages (click on tag in a task will open tag page with all tasks tagged with that tag)
+
+add support for tag filtering (click on a tag in the sidebar to filter tasks by that tag in all views, clicking again will clear the filter, clicking multiple tags will filter by all selected tags simultaneously)
+
+add complex unit tests for task reoccurence and unit tests for tags, make sure the tests are complex with custom task reoccurence and with multiple tags filtering and tag page showing results
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

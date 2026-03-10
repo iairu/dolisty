@@ -11,6 +11,7 @@
       projects = [],
       projectGroups = [],
       tasks = [],
+      allTags = [],
       activeProjectId = null,
       showKarmaView = false,
       showHistoryLog = false,
@@ -20,6 +21,7 @@
       projects: Project[],
       tasks: TodoItem[],
       projectGroups?: ProjectGroup[],
+      allTags?: { tag: string, count: number }[],
       activeProjectId: string | null,
       showKarmaView?: boolean,
       showHistoryLog?: boolean,
@@ -39,6 +41,14 @@
   function selectProject(id: string | null) {
       dispatch('select', id);
   }
+  
+  function toggleTagFilter(tagName: string) {
+      dispatch('toggleTag', tagName);
+  }
+  
+  function clearTagFilters() {
+      dispatch('clearTags');
+  }
 
   let isAddingProject = $state(false);
   let newProjectName = $state('');
@@ -51,6 +61,14 @@
 
   /** Which project ID is currently being dragged over (for visual feedback) */
   let dragOverProjectId = $state<string | null>(null);
+
+  /** Track which item is being dragged (for reordering) */
+  let draggedProjectId = $state<string | null>(null);
+  let draggedGroupId = $state<string | null>(null);
+  let draggedTaskId = $state<string | null>(null);
+  
+  /** Track active tag filters */
+  let activeTagIds = $state<string[]>([]);
 
   // Fixed sidebar width - no resizing
   const sidebarWidth = 280;
@@ -119,58 +137,34 @@
       return (groupTasks.filter(t => t.isChecked).length / groupTasks.length) * 100;
   }
 
-  function handleProjectDragOver(e: DragEvent, groupId: string) {
-      e.preventDefault();
-      e.stopPropagation();
-      // Set drop effect for better Safari/WebKit compatibility
-      if (e.dataTransfer) {
-          e.dataTransfer.dropEffect = 'move';
-      }
-      dragOverGroupId = groupId;
-  }
-
-  function handleProjectDrop(e: DragEvent, targetGroupId?: string) {
-      e.preventDefault();
-      e.stopPropagation();
-      dragOverGroupId = null;
-      // Try multiple data types for better compatibility
-      const dataTransfer = e.dataTransfer;
-      let projectId: string | null = null;
-      
-      if (dataTransfer) {
-          // Try standard type first
-          projectId = dataTransfer.getData('text/project-id');
-          // Fallback to plain text if standard type doesn't work
-          if (!projectId) {
-              projectId = dataTransfer.getData('text/plain');
-          }
-          // Clear drag data
-          dataTransfer.clearData();
-      }
-      
-      if (projectId) {
-          dispatch('moveProjectToGroup', { projectId, parentId: targetGroupId });
-      }
-  }
-
   function handleTaskDrop(e: DragEvent, targetProjectId: string) {
       e.preventDefault();
       e.stopPropagation();
       const dataTransfer = e.dataTransfer;
+      if (!dataTransfer) return;
+      
       let taskId: string | null = null;
-      
-      if (dataTransfer) {
-          // Try multiple data types for compatibility
+
+      // Try application/task-id first (tasks set this)
+      taskId = dataTransfer.getData('application/task-id');
+      // Fallback to text/plain
+      if (!taskId) {
           taskId = dataTransfer.getData('text/plain');
-          if (!taskId) {
-              taskId = dataTransfer.getData('application/task-id');
-          }
-          dataTransfer.clearData();
       }
-      
+
+      console.log('[Sidebar] Task drop:', { taskId, targetProjectId });
+
       if (taskId) {
           dispatch('moveTaskToProject', { taskId, projectId: targetProjectId });
       }
+  }
+
+  function handleDragEnd() {
+      draggedProjectId = null;
+      draggedGroupId = null;
+      draggedTaskId = null;
+      dragOverProjectId = null;
+      dragOverGroupId = null;
   }
 
   function handleContextMenu(e: MouseEvent, type: 'project' | 'group', item: Project | ProjectGroup) {
@@ -185,7 +179,7 @@
       };
   }
 
-  function handleContextAction(detail: { action: 'rename' | 'delete', type: 'project' | 'group', id: string, name: string }) {
+  function handleContextAction(detail: { action: 'rename' | 'delete' | 'move', type: 'project' | 'group', id: string, name: string, targetId?: string }) {
       if (detail.action === 'rename') {
           renamingId = detail.id;
           renamingValue = detail.name;
@@ -196,6 +190,9 @@
           } else {
               dispatch('deleteProjectGroup', { id: detail.id, name: detail.name });
           }
+      } else if (detail.action === 'move' && detail.type === 'project' && detail.targetId) {
+          // Move project to group
+          dispatch('moveProjectToGroup', { projectId: detail.id, parentId: detail.targetId });
       }
   }
 
@@ -317,7 +314,39 @@
           </li>
 
       </ul>
-      
+
+      {#if allTags && allTags.length > 0}
+          <div class="divider"></div>
+
+          <div class="tags-header">
+              <span>Tags</span>
+              {#if activeTagIds.length > 0}
+                  <button class="clear-tags-btn" onclick={clearTagFilters} title="Clear tag filters">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <line x1="18" y1="6" x2="6" y2="18"></line>
+                          <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                  </button>
+              {/if}
+          </div>
+
+          <ul class="tags-list">
+              {#each allTags as { tag, count }}
+                  <!-- svelte-ignore a11y_click_events_have_key_events -->
+                  <li
+                    class:active={activeTagIds.includes(tag)}
+                    onclick={() => toggleTagFilter(tag)}
+                    role="button"
+                    tabindex="0"
+                  >
+                      <span class="tag-icon">#</span>
+                      <span class="label">{tag}</span>
+                      <span class="count">{count}</span>
+                  </li>
+              {/each}
+          </ul>
+      {/if}
+
       <div class="divider"></div>
       
       <div
@@ -326,7 +355,7 @@
               e.preventDefault();
               if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
           }}
-          ondrop={(e) => handleProjectDrop(e, undefined)}
+          ondrop={(e) => handleProjectDrop(e, undefined, undefined)}
       >
           <span>Projects</span>
           <div class="header-actions">
@@ -341,23 +370,75 @@
               <li
                 class="group-header"
                 class:drag-over={dragOverGroupId === group.id}
+                draggable={group.id !== '__default__'}
+                ondragstart={(e) => {
+                    if (group.id !== '__default__') {
+                        draggedGroupId = group.id;
+                        e.dataTransfer?.setData('text/plain', group.id);
+                        e.dataTransfer?.setData('application/x-group-id', group.id);
+                        e.dataTransfer!.effectAllowed = 'move';
+                        console.log('[Sidebar] Group drag start:', group.id);
+                    }
+                }}
+                ondragend={() => {
+                    draggedGroupId = null;
+                    dragOverGroupId = null;
+                }}
                 ondragover={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                    dragOverGroupId = group.id;
+                    return false;
                 }}
-                ondragleave={() => dragOverGroupId = null}
-                ondrop={(e) => handleProjectDrop(e, group.id)}
+                ondragleave={() => { dragOverGroupId = null; }}
+                ondrop={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const pid = e.dataTransfer?.getData('text/plain');
+                    const projId = e.dataTransfer?.getData('application/x-project-id');
+                    const gid = e.dataTransfer?.getData('application/x-group-id');
+                    const taskData = e.dataTransfer?.getData('application/task-id');
+                    dragOverGroupId = null;
+                    
+                    console.log('[Sidebar] Group drop:', { pid, projId, gid, taskData, targetGroupId: group.id });
+                    
+                    // Ignore task drops on groups
+                    if (taskData) {
+                        console.log('[Sidebar] Ignoring task drop on group');
+                        return;
+                    }
+                    
+                    // Handle group reordering
+                    if (gid && gid !== group.id && gid !== '__default__') {
+                        console.log('[Sidebar] Dispatching reorderProjectGroup:', gid, 'before', group.id);
+                        dispatch('reorderProjectGroup', { groupId: gid, beforeGroupId: group.id });
+                        draggedGroupId = null;
+                        return;
+                    }
+                    
+                    // Handle project being dropped on group (move project to this group)
+                    const sourceProjectId = projId || pid;
+                    if (sourceProjectId) {
+                        const src = projects.find(p => p.id === sourceProjectId);
+                        console.log('[Sidebar] Project dropped on group:', { sourceProject: src, targetGroupId: group.id });
+                        if (src && src.parentId !== group.id) {
+                            console.log('[Sidebar] Dispatching moveProjectToGroup:', sourceProjectId, 'to', group.id);
+                            dispatch('moveProjectToGroup', { projectId: sourceProjectId, parentId: group.id });
+                        }
+                        draggedProjectId = null;
+                    }
+                }}
                 oncontextmenu={(e) => handleContextMenu(e, 'group', group)}
                 role="group"
                 aria-label={group.name}
               >
                   <span class="group-drop-hint">↓</span>
                   {#if renamingId === group.id}
-                      <input 
+                      <input
                           id="rename-input"
-                          type="text" 
-                          bind:value={renamingValue} 
+                          type="text"
+                          bind:value={renamingValue}
                           class="inline-input"
                           onkeydown={(e) => {
                               if (e.key === 'Enter') submitRename();
@@ -371,7 +452,7 @@
                   <CircularProgress progress={groupProgress(group.id)} size={14} strokeWidth={2} />
                   {#if group.id !== '__default__'}
                       <!-- svelte-ignore a11y_click_events_have_key_events -->
-                      <button 
+                      <button
                           class="plain-btn delete-btn"
                           title="Delete group"
                           onclick={(e) => { e.stopPropagation(); dispatch('deleteProjectGroup', { id: group.id, name: group.name }); }}
@@ -384,47 +465,64 @@
                   <!-- svelte-ignore a11y_no_static_element_interactions -->
                   <li
                     class="nested {!showKarmaView && !isSettingsOpen && activeProjectId === project.id ? 'active' : ''}"
+                    class:drag-over={dragOverProjectId === project.id}
                     onclick={() => selectProject(project.id)}
-                    ondragover={(e) => {
-                        e.preventDefault();
-                        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-                    }}
-                    ondrop={(e) => handleTaskDrop(e, project.id)}
                     draggable="true"
                     ondragstart={(e) => {
-                        const dt = e.dataTransfer;
-                        if (dt) {
-                            // Set multiple data types for better compatibility
-                            dt.setData('text/project-id', project.id);
-                            dt.setData('text/plain', project.id);
-                            // Set drag effect
-                            dt.effectAllowed = 'move';
-                            // Set drag image for better visual feedback
-                            const dragEl = e.currentTarget as HTMLElement;
-                            const rect = dragEl.getBoundingClientRect();
-                            const canvas = document.createElement('canvas');
-                            canvas.width = rect.width;
-                            canvas.height = rect.height;
-                            const ctx = canvas.getContext('2d');
-                            if (ctx) {
-                                ctx.fillStyle = getComputedStyle(dragEl).backgroundColor;
-                                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                                ctx.fillStyle = getComputedStyle(dragEl).color;
-                                ctx.font = '12px sans-serif';
-                                ctx.fillText(project.name.substring(0, 20), 8, 18);
+                        draggedProjectId = project.id;
+                        e.dataTransfer?.setData('text/plain', project.id);
+                        e.dataTransfer?.setData('application/x-project-id', project.id);
+                        e.dataTransfer!.effectAllowed = 'move';
+                        console.log('[Sidebar] Project drag start:', project.id);
+                    }}
+                    ondragend={() => {
+                        draggedProjectId = null;
+                        dragOverProjectId = null;
+                    }}
+                    ondragover={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+                        dragOverProjectId = project.id;
+                        return false;
+                    }}
+                    ondragleave={() => { dragOverProjectId = null; }}
+                    ondrop={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const data = e.dataTransfer?.getData('text/plain');
+                        const taskData = e.dataTransfer?.getData('application/task-id');
+                        console.log('[Sidebar] Project drop:', { data, taskData, targetProjectId: project.id, targetGroupId: group.id });
+                        dragOverProjectId = null;
+
+                        // Check if this is a task being dropped
+                        if (taskData) {
+                            console.log('[Sidebar] Moving task to project:', taskData, project.id);
+                            dispatch('moveTaskToProject', { taskId: taskData, projectId: project.id });
+                        } else if (data && data !== project.id) {
+                            // Project being dropped
+                            const src = projects.find(p => p.id === data);
+                            console.log('[Sidebar] Moving project:', { sourceProject: src, srcParentId: src?.parentId, targetGroupId: group.id });
+                            if (src && src.parentId !== group.id) {
+                                console.log('[Sidebar] Dispatching moveProjectToGroup');
+                                dispatch('moveProjectToGroup', { projectId: data, parentId: group.id });
+                            } else if (src) {
+                                console.log('[Sidebar] Dispatching reorderProject');
+                                dispatch('reorderProject', { projectId: data, beforeProjectId: project.id });
                             }
-                            dt.setDragImage(canvas, 10, 10);
                         }
+                        draggedProjectId = null;
+                        draggedTaskId = null;
                     }}
                     oncontextmenu={(e) => handleContextMenu(e, 'project', project)}
                     role="button" tabindex="0"
                   >
                       <span class="project-dot" style="background-color: {project.color}"></span>
                       {#if renamingId === project.id}
-                          <input 
+                          <input
                               id="rename-input"
-                              type="text" 
-                              bind:value={renamingValue} 
+                              type="text"
+                              bind:value={renamingValue}
                               class="inline-input"
                               onkeydown={(e) => {
                                   if (e.key === 'Enter') submitRename();
@@ -519,12 +617,14 @@
 </aside>
 
 {#if contextMenu}
-    <SidebarContextMenu 
-        x={contextMenu.x} 
-        y={contextMenu.y} 
+    <SidebarContextMenu
+        x={contextMenu.x}
+        y={contextMenu.y}
         type={contextMenu.type}
         id={contextMenu.id}
         name={contextMenu.name}
+        projects={projects}
+        projectGroups={projectGroups}
         onaction={(e) => handleContextAction(e)}
         onclose={() => contextMenu = null}
     />
@@ -699,6 +799,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      -webkit-user-select: none;
+      user-select: none;
+  }
+  
+  /* Safari drag support */
+  li.group-header[draggable="true"],
+  li.nested[draggable="true"] {
+      -webkit-user-drag: element;
+      cursor: grab;
+  }
+  
+  li.group-header[draggable="true"]:active,
+  li.nested[draggable="true"]:active {
+      cursor: grabbing;
   }
   
   li.group-header:hover { background-color: transparent; }
@@ -727,6 +841,13 @@
       padding-left: 9px; /* Adjust for border */
   }
 
+  /* Drag over state for projects */
+  li.nested.drag-over {
+      background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      border-left: 3px solid var(--color-primary);
+      padding-left: 17px; /* Adjust for border */
+  }
+
   li.nested {
       padding-left: 20px;
   }
@@ -742,6 +863,93 @@
       margin-left: auto;
       font-size: 11px;
       color: var(--color-text-secondary);
+  }
+
+  /* Tags section */
+  .tags-header {
+      padding: 16px 8px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+  }
+
+  .clear-tags-btn {
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      transition: all 0.15s;
+  }
+
+  .clear-tags-btn:hover {
+      background: var(--color-bg-hover);
+      color: var(--color-priority-1);
+  }
+
+  .tags-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+  }
+
+  .tags-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      margin: 2px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+  }
+
+  .tags-list li:hover {
+      background-color: var(--color-bg-hover);
+  }
+
+  .tags-list li.active {
+      background-color: color-mix(in srgb, var(--color-priority-2) 15%, transparent);
+      color: var(--color-priority-2);
+  }
+
+  .tag-icon {
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      width: 12px;
+  }
+
+  .tags-list li.active .tag-icon {
+      color: var(--color-priority-2);
+  }
+
+  .tags-list li .label {
+      flex: 1;
+  }
+
+  .tags-list li .count {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      background: var(--color-bg-hover);
+      padding: 2px 6px;
+      border-radius: 10px;
+  }
+
+  .tags-list li.active .count {
+      background: color-mix(in srgb, var(--color-priority-2) 20%, transparent);
+      color: var(--color-priority-2);
   }
 
   .projects-header {

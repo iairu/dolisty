@@ -1,56 +1,61 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import type { Project, ProjectGroup } from '../../lib/types';
 
-  let { 
-      x, 
-      y, 
+  let {
+      x,
+      y,
       type,
       id,
       name,
+      projects = [],
+      projectGroups = [],
       onaction,
       onclose
-  } = $props<{ 
-      x: number, 
-      y: number, 
+  } = $props<{
+      x: number,
+      y: number,
       type: 'project' | 'group',
       id: string,
       name: string,
-      onaction?: (detail: { action: 'rename' | 'delete', type: 'project' | 'group', id: string, name: string }) => void,
+      projects?: Project[],
+      projectGroups?: ProjectGroup[],
+      onaction?: (detail: { action: 'rename' | 'delete' | 'move', type: 'project' | 'group', id: string, name: string, targetId?: string }) => void,
       onclose?: () => void
   }>();
-  
+
   let menuEl: HTMLDivElement;
-  
+  let showMoveSubmenu = $state(false);
+
   function handleClickOutside(e: MouseEvent) {
       if (menuEl && !menuEl.contains(e.target as Node)) {
           onclose?.();
       }
   }
-  
+
   onMount(() => {
       // Adjust position if out of bounds
       const rect = menuEl.getBoundingClientRect();
       let safeX = x;
       let safeY = y;
-      
+
       if (x + rect.width > window.innerWidth - 8) safeX = window.innerWidth - rect.width - 8;
       if (y + rect.height > window.innerHeight - 8) safeY = window.innerHeight - rect.height - 8;
-      
+
       menuEl.style.left = `${safeX}px`;
       menuEl.style.top = `${safeY}px`;
-      
+
       document.addEventListener('click', handleClickOutside);
-      // Also close on right click elsewhere
       document.addEventListener('contextmenu', handleClickOutside);
-      
+
       return () => {
           document.removeEventListener('click', handleClickOutside);
           document.removeEventListener('contextmenu', handleClickOutside);
       };
   });
-  
-  function action(act: 'rename' | 'delete') {
-      onaction?.({ action: act, type, id, name });
+
+  function action(act: 'rename' | 'delete' | 'move', targetId?: string) {
+      onaction?.({ action: act, type, id, name, targetId });
       onclose?.();
   }
 </script>
@@ -60,11 +65,27 @@
         {name.substring(0, 30)}{name.length > 30 ? '...' : ''}
     </div>
     <div class="divider"></div>
-    
+
     <button class="menu-item" onclick={() => action('rename')}>
         <span class="icon">✏️</span> Rename {type === 'project' ? 'Project' : 'Group'}
     </button>
-    
+
+    {#if type === 'project' && projectGroups.length > 0}
+        <div class="menu-item has-submenu" onmouseenter={() => showMoveSubmenu = true} onmouseleave={() => showMoveSubmenu = false}>
+            <span class="icon">📁</span> Move to Group
+            <span class="arrow">›</span>
+        </div>
+        {#if showMoveSubmenu}
+            <div class="submenu">
+                {#each projectGroups as group}
+                    <button class="menu-item submenu-item" onclick={() => action('move', group.id)}>
+                        {group.name}
+                    </button>
+                {/each}
+            </div>
+        {/if}
+    {/if}
+
     <button class="menu-item delete" onclick={() => action('delete')}>
         <span class="icon">🗑️</span> Delete {type === 'project' ? 'Project' : 'Group'}
     </button>
@@ -150,5 +171,32 @@
         border-top: 1px solid #808080;
         border-bottom: 1px solid #ffffff;
         background: none;
+    }
+
+    .menu-item.has-submenu {
+        justify-content: space-between;
+    }
+
+    .menu-item.has-submenu .arrow {
+        font-size: 18px;
+        color: var(--color-text-secondary);
+    }
+
+    .submenu {
+        position: absolute;
+        left: 100%;
+        top: -4px;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        padding: 4px;
+        min-width: 160px;
+        z-index: 1101;
+    }
+
+    .menu-item.submenu-item {
+        padding: 3px 12px;
+        font-size: var(--font-size-sm);
     }
 </style>
