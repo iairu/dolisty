@@ -734,6 +734,7 @@ removing a project group no longer works due to confirmation dialog not showing 
 ---
 
 the initial loading animation takes a long time in macos app specifically
+
 ---
 
 test export and import of complex data extensively using multiple unit tests
@@ -747,4 +748,10 @@ show the task modal comments on the right side, make the left (bigger) side look
 add support for draggable onenote-style containers within the task modal description itself, make the main description area scrollable and the sidebar separately scrollable
 
 if task title is prepended with "!" treat it as a note instead of a task which only means hiding the task completion checkbox completely for the given task
+
+due date in modal no longer shows context menu as it should, recurrence works properly
+
+it is a dropdown menu similar to a context menu in TaskModal for due date in commit 4b32fbf
+
+perfect, now fix the tags near the due date as they used to be orange colored with "@" symbol instead of "#" which is used for projects elsewhere
 

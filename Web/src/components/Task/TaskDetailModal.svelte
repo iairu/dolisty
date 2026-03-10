@@ -9,16 +9,16 @@
 
   let isDatePickerOpen = $state(false);
 
-  let { 
-      task, 
-      subtasks = [], 
+  let {
+      task,
+      subtasks = [],
       projects = [],
       onsave,
       oncreateSubtask,
       ontoggleSubtask,
       onclose
-  } = $props<{ 
-      task: TodoItem, 
+  } = $props<{
+      task: TodoItem,
       subtasks: TodoItem[],
       projects: Project[],
       onsave: (updatedTask: TodoItem) => void,
@@ -32,7 +32,7 @@
   let title = $state(task.title);
   // svelte-ignore state_referenced_locally
   let notes = $state(task.notes || '');
-  
+
   // Draggable content blocks for description
   let contentBlocks = $state<{ id: string; type: 'text' | 'heading' | 'list'; content: string }[]>(
     task.notes ? [{ id: 'block-1', type: 'text' as const, content: task.notes }] : []
@@ -41,7 +41,7 @@
   let isAddingBlock = $state(false);
   let newBlockContent = $state('');
   let newBlockType = $state<'text' | 'heading' | 'list'>('text');
-  
+
   // svelte-ignore state_referenced_locally
   let priority = $state(task.priority);
   // svelte-ignore state_referenced_locally
@@ -53,7 +53,7 @@
   // svelte-ignore state_referenced_locally
   let tags = $state<string[]>(task.tags || []);
   let newTagInput = $state('');
-  
+
   // Recurrence state
   // svelte-ignore state_referenced_locally
   let isRecurring = $state(task.isRecurring || false);
@@ -63,7 +63,7 @@
   let isEndDateOpen = $state(false);
   // svelte-ignore state_referenced_locally
   let endDateStr = $state(task.recurrenceRule?.endDate ? new Date(task.recurrenceRule.endDate).toISOString().split('T')[0] : '');
-  
+
   // Custom interval state
   let customIntervalInput = $state(task.recurrenceRule?.frequency === 'custom' && task.recurrenceRule.interval ? task.recurrenceRule.interval.toString() : '3');
   let customUnitInput = $state<'days' | 'weeks' | 'months' | 'years'>(task.recurrenceRule?.frequency === 'custom' ? (task.recurrenceRule.customUnit || 'days') : 'days');
@@ -150,7 +150,7 @@
   }
 
   function updateCustomFieldValue(fieldId: string, value: any) {
-      customFields = customFields.map(f => 
+      customFields = customFields.map(f =>
           f.id === fieldId ? { ...f, value } : f
       );
   }
@@ -166,14 +166,14 @@
       } else {
           selectedDays = [...selectedDays, day].sort();
       }
-      
+
       // Update recurrence rule if we have selected days
       if (selectedDays.length > 0) {
           isRecurring = true;
           recurrenceRule = { frequency: 'weekly', daysOfWeek: selectedDays };
       }
   }
-  
+
   function applySelectedDays() {
       if (selectedDays.length > 0) {
           isRecurring = true;
@@ -185,13 +185,13 @@
       }
       isDaySelectorOpen = false;
   }
-  
+
   function save() {
       // Sync content blocks to notes before saving
       if (contentBlocks.length > 0) {
           notes = contentBlocks.map(b => b.content).join('\n\n');
       }
-      
+
       // Auto-set due date for recurring tasks if not already set
       let finalDueDateStr = dueDateStr;
       if (isRecurring && !dueDateStr) {
@@ -268,7 +268,7 @@
   async function handleFileUpload(e: Event) {
       const input = e.target as HTMLInputElement;
       if (!input.files || input.files.length === 0) return;
-      
+
       const file = input.files[0];
       try {
           const id = await activeAdapter.saveAttachment(file);
@@ -288,7 +288,7 @@
         save();
     }
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-    
+
     if (e.key.toLowerCase() === 'd') {
         isDatePickerOpen = true;
     }
@@ -327,11 +327,11 @@
             <div class="onenote-main">
                 <!-- Title Area - OneNote Style -->
                 <div class="onenote-title-area">
-                    <input 
-                        type="text" 
-                        class="onenote-title-input" 
-                        bind:value={title} 
-                        placeholder="Untitled Task" 
+                    <input
+                        type="text"
+                        class="onenote-title-input"
+                        bind:value={title}
+                        placeholder="Untitled Task"
                     />
                 </div>
 
@@ -351,7 +351,7 @@
                             </button>
                         </div>
                     </div>
-                    
+
                     {#if isAddingBlock}
                         <div class="add-block-container">
                             <textarea
@@ -366,7 +366,7 @@
                             </div>
                         </div>
                     {/if}
-                    
+
                     <div class="content-blocks-container">
                         {#if contentBlocks.length === 0}
                             <div class="empty-description">
@@ -481,7 +481,7 @@
             <div class="onenote-sidebar">
                 <div class="sidebar-section">
                     <h4 class="sidebar-title">Details</h4>
-                    
+
                     <div class="sidebar-field">
                         <label class="sidebar-label">Project</label>
                         <select class="sidebar-select" bind:value={projectId}>
@@ -552,7 +552,7 @@
                             {/if}
                             <span class="dropdown-arrow">{isRecurrenceDropdownOpen ? '▲' : '▼'}</span>
                         </button>
-                        
+
                         {#if isRecurrenceDropdownOpen}
                             <div class="recurrence-dropdown-menu">
                                 <button
@@ -617,6 +617,107 @@
                                 >
                                     📅 Yearly
                                 </button>
+                                <div class="recurrence-divider"></div>
+                                <button
+                                    class="recurrence-option"
+                                    onclick={() => {
+                                        isDaySelectorOpen = !isDaySelectorOpen;
+                                        isCustomIntervalOpen = false;
+                                        isEndDateOpen = false;
+                                    }}
+                                >
+                                    📅 Specific days
+                                    <span class="dropdown-arrow">{isDaySelectorOpen ? '▲' : '▼'}</span>
+                                </button>
+                                {#if isDaySelectorOpen}
+                                    <div class="day-selector-editor">
+                                        <div class="day-checkboxes">
+                                            {#each ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as dayLabel, index}
+                                                <label class="day-checkbox" class:selected={selectedDays.includes(index)}>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={selectedDays.includes(index)}
+                                                        onchange={() => toggleDay(index)}
+                                                    />
+                                                    <span class="day-label">{dayLabel}</span>
+                                                    <span class="day-full-name">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index]}</span>
+                                                </label>
+                                            {/each}
+                                        </div>
+                                        <div class="day-selector-actions">
+                                            <button class="btn small primary" onclick={applySelectedDays}>Apply</button>
+                                            <button class="btn small secondary" onclick={() => { isDaySelectorOpen = false; }}>Cancel</button>
+                                        </div>
+                                    </div>
+                                {/if}
+                                <div class="recurrence-divider"></div>
+                                <button
+                                    class="recurrence-option"
+                                    onclick={() => {
+                                        isCustomIntervalOpen = !isCustomIntervalOpen;
+                                        isDaySelectorOpen = false;
+                                        isEndDateOpen = false;
+                                    }}
+                                >
+                                    🔢 Every N days/weeks
+                                    <span class="dropdown-arrow">{isCustomIntervalOpen ? '▲' : '▼'}</span>
+                                </button>
+                                {#if isCustomIntervalOpen}
+                                    <div class="custom-interval-editor">
+                                        <div class="interval-inputs">
+                                            <input
+                                                type="number"
+                                                bind:value={customIntervalInput}
+                                                min="1"
+                                                max="365"
+                                                class="interval-number-input"
+                                            />
+                                            <select bind:value={customUnitInput} class="interval-unit-select">
+                                                <option value="days">Days</option>
+                                                <option value="weeks">Weeks</option>
+                                                <option value="months">Months</option>
+                                                <option value="years">Years</option>
+                                            </select>
+                                        </div>
+                                        <div class="interval-actions">
+                                            <button class="btn small primary" onclick={() => {
+                                                isRecurring = true;
+                                                recurrenceRule = {
+                                                    frequency: 'custom',
+                                                    interval: parseInt(customIntervalInput) || 1,
+                                                    customUnit: customUnitInput
+                                                };
+                                                isCustomIntervalOpen = false;
+                                                isRecurrenceDropdownOpen = false;
+                                            }}>Apply</button>
+                                            <button class="btn small secondary" onclick={() => { isCustomIntervalOpen = false; }}>Cancel</button>
+                                        </div>
+                                    </div>
+                                {/if}
+                                <div class="recurrence-divider"></div>
+                                <button
+                                    class="recurrence-option"
+                                    onclick={() => { isEndDateOpen = !isEndDateOpen; isCustomIntervalOpen = false; }}
+                                >
+                                    {endDateStr ? '✏️ Edit end date' : '🛑 Set end date'}
+                                    <span class="dropdown-arrow">{isEndDateOpen ? '▲' : '▼'}</span>
+                                </button>
+                                {#if isEndDateOpen}
+                                    <div class="end-date-editor">
+                                        <input
+                                            type="date"
+                                            bind:value={endDateStr}
+                                            min={new Date().toISOString().split('T')[0]}
+                                            class="end-date-input"
+                                        />
+                                        <div class="end-date-actions">
+                                            <button class="btn small primary" onclick={() => { isEndDateOpen = false; }}>Done</button>
+                                            {#if endDateStr}
+                                                <button class="btn small secondary" onclick={() => { endDateStr = ''; isEndDateOpen = false; }}>Clear</button>
+                                            {/if}
+                                        </div>
+                                    </div>
+                                {/if}
                             </div>
                         {/if}
                     </div>
@@ -630,7 +731,7 @@
                         <div class="tags-container">
                             {#each tags as tag}
                                 <span class="tag-chip">
-                                    #{tag}
+                                    @{tag}
                                     <button class="tag-remove" onclick={() => tags = tags.filter(t => t !== tag)}>✕</button>
                                 </span>
                             {/each}
@@ -671,373 +772,110 @@
                         {/if}
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="modal-footer onenote-footer">
-            <button class="btn-cancel" onclick={onclose}>Cancel</button>
-            <button class="btn-save" onclick={save}>Save Changes</button>
-        </div>
-    </div>
-</div>
-                 <div class="form-group">
-                     <label for="project">Project</label>
-                     <select id="project" bind:value={projectId}>
-                         <option value="inbox">Inbox</option>
-                         {#each projects.filter(p => p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox') as p}
-                             <option value={p.id}>{p.name}</option>
-                         {/each}
-                     </select>
-                 </div>
-                 
-                 <div class="form-group date-group">
-                     <label for="due-date-btn">Due Date <ShortcutHint key="D" /></label>
-                     <button id="due-date-btn" class="date-trigger" onclick={() => isDatePickerOpen = true}>
-                         {dueDateStr ? new Date(dueDateStr).toLocaleDateString() : 'Add Due Date'}
-                     </button>
-                     <DatePicker
-                         value={dueDateStr}
-                         isOpen={isDatePickerOpen}
-                         onselect={(e) => { dueDateStr = e.detail.date; isDatePickerOpen = false; }}
-                         onclose={() => isDatePickerOpen = false}
-                     />
-                 </div>
+                <!-- Custom Fields Section -->
+                {#if task.projectId}
+                <div class="sidebar-divider"></div>
 
-                 <div class="form-group">
-                     <label for="time-input">Time</label>
-                     <div class="time-input-row">
-                         <input
-                             id="time-input"
-                             type="time"
-                             bind:value={timeStr}
-                             class="time-input"
-                             step="60"
-                         />
-                         {#if timeStr}
-                             <button class="btn-icon" onclick={() => { timeStr = ''; }} aria-label="Clear time" title="Clear time">
-                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                     <line x1="18" y1="6" x2="6" y2="18"></line>
-                                     <line x1="6" y1="6" x2="18" y2="18"></line>
-                                 </svg>
-                             </button>
-                         {/if}
-                     </div>
-                 </div>
+                <div class="sidebar-section">
+                    <h4 class="sidebar-title">Custom Fields</h4>
+                    <div class="sidebar-field">
+                        {#if isAddingCustomField}
+                            <div class="add-custom-field-form">
+                                <input
+                                    type="text"
+                                    bind:value={newFieldName}
+                                    placeholder="Field name"
+                                    class="custom-field-input"
+                                />
+                                <select bind:value={newFieldType} class="custom-field-select">
+                                    <option value="text">Text</option>
+                                    <option value="number">Number</option>
+                                    <option value="date">Date</option>
+                                    <option value="select">Select</option>
+                                    <option value="checkbox">Checkbox</option>
+                                </select>
+                                <div class="custom-field-actions">
+                                    <button class="btn small primary" onclick={addCustomField}>Add</button>
+                                    <button class="btn small secondary" onclick={() => { isAddingCustomField = false; newFieldName = ''; }}>Cancel</button>
+                                </div>
+                            </div>
+                        {/if}
 
-                 <div class="form-group">
-                     <label for="priority">Priority <ShortcutHint key="P" /></label>
-                     <select id="priority" bind:value={priority}>
-                         <option value={1}>Priority 1</option>
-                         <option value={2}>Priority 2</option>
-                         <option value={3}>Priority 3</option>
-                         <option value={4}>Priority 4</option>
-                     </select>
-                 </div>
+                        {#if customFields.length > 0}
+                            <div class="custom-fields-list">
+                                {#each customFields as field (field.id)}
+                                    <div class="custom-field-item">
+                                        <label class="custom-field-label">{field.name}</label>
+                                        {#if field.type === 'text'}
+                                            <input
+                                                type="text"
+                                                value={field.value as string || ''}
+                                                oninput={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
+                                                class="custom-field-input"
+                                            />
+                                        {:else if field.type === 'number'}
+                                            <input
+                                                type="number"
+                                                value={field.value as number || ''}
+                                                oninput={(e) => updateCustomFieldValue(field.id, parseFloat(e.currentTarget.value) || 0)}
+                                                class="custom-field-input"
+                                            />
+                                        {:else if field.type === 'date'}
+                                            <input
+                                                type="date"
+                                                value={field.value ? new Date(field.value as string).toISOString().split('T')[0] : ''}
+                                                onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
+                                                class="custom-field-input"
+                                            />
+                                        {:else if field.type === 'checkbox'}
+                                            <label class="checkbox-label">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={field.value as boolean || false}
+                                                    onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.checked)}
+                                                />
+                                                <span>{field.name}</span>
+                                            </label>
+                                        {:else if field.type === 'select' && field.options}
+                                            <select
+                                                value={field.value as string || ''}
+                                                onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
+                                                class="custom-field-select"
+                                            >
+                                                {#each field.options as option}
+                                                    <option value={option}>{option}</option>
+                                                {/each}
+                                            </select>
+                                        {/if}
+                                        <button
+                                            class="btn-icon small remove-field-btn"
+                                            onclick={() => removeCustomField(field.id)}
+                                            title="Remove field"
+                                        >
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                {/each}
+                            </div>
+                        {:else if !isAddingCustomField}
+                            <p class="no-custom-fields">No custom fields for this project. Click + to add one.</p>
+                        {/if}
 
-                 <!-- Recurrence Section -->
-                 <div class="form-group">
-                     <label for="recurrence">Repeat</label>
-                     <div class="recurrence-selector">
-                         <button class="recurrence-toggle" onclick={() => isRecurrenceDropdownOpen = !isRecurrenceDropdownOpen}>
-                             {#if isRecurring && recurrenceRule}
-                                 🔁 {getRecurrenceDescription(recurrenceRule)}
-                             {:else}
-                                 Does not repeat
-                             {/if}
-                             <span class="dropdown-arrow">{isRecurrenceDropdownOpen ? '▲' : '▼'}</span>
-                         </button>
-                         {#if isRecurrenceDropdownOpen}
-                             <div class="recurrence-dropdown">
-                                 <button 
-                                     class="recurrence-option" 
-                                     class:selected={!isRecurring}
-                                     onclick={() => { isRecurring = false; isRecurrenceDropdownOpen = false; }}
-                                 >
-                                     Does not repeat
-                                 </button>
-                                 <button 
-                                     class="recurrence-option" 
-                                     class:selected={isRecurring && recurrenceRule?.frequency === 'daily'}
-                                     onclick={() => { 
-                                         isRecurring = true; 
-                                         recurrenceRule = { frequency: 'daily', interval: 1 }; 
-                                         isRecurrenceDropdownOpen = false; 
-                                     }}
-                                 >
-                                     📅 Daily
-                                 </button>
-                                 <button 
-                                     class="recurrence-option" 
-                                     class:selected={isRecurring && recurrenceRule?.frequency === 'weekdays'}
-                                     onclick={() => { 
-                                         isRecurring = true; 
-                                         recurrenceRule = { frequency: 'weekdays' }; 
-                                         isRecurrenceDropdownOpen = false; 
-                                     }}
-                                 >
-                                     📅 Weekdays (Mon-Fri)
-                                 </button>
-                                 <button 
-                                     class="recurrence-option" 
-                                     class:selected={isRecurring && recurrenceRule?.frequency === 'weekly'}
-                                     onclick={() => { 
-                                         isRecurring = true; 
-                                         recurrenceRule = { frequency: 'weekly', interval: 1 }; 
-                                         isRecurrenceDropdownOpen = false; 
-                                     }}
-                                 >
-                                     📅 Weekly
-                                 </button>
-                                 <button 
-                                     class="recurrence-option" 
-                                     class:selected={isRecurring && recurrenceRule?.frequency === 'monthly'}
-                                     onclick={() => { 
-                                         isRecurring = true; 
-                                         recurrenceRule = { frequency: 'monthly', interval: 1 }; 
-                                         isRecurrenceDropdownOpen = false; 
-                                     }}
-                                 >
-                                     📅 Monthly
-                                 </button>
-                                 <button
-                                     class="recurrence-option"
-                                     class:selected={isRecurring && recurrenceRule?.frequency === 'yearly'}
-                                     onclick={() => {
-                                         isRecurring = true;
-                                         recurrenceRule = { frequency: 'yearly', interval: 1 };
-                                         isRecurrenceDropdownOpen = false;
-                                     }}
-                                 >
-                                     📅 Yearly
-                                 </button>
-                                 <div class="recurrence-divider"></div>
-                                 <button
-                                     class="recurrence-option"
-                                     onclick={() => {
-                                         isDaySelectorOpen = !isDaySelectorOpen;
-                                         isCustomIntervalOpen = false;
-                                         isEndDateOpen = false;
-                                     }}
-                                 >
-                                     📅 Specific days
-                                     <span class="dropdown-arrow">{isDaySelectorOpen ? '▲' : '▼'}</span>
-                                 </button>
-                                 {#if isDaySelectorOpen}
-                                     <div class="day-selector-editor">
-                                         <div class="day-checkboxes">
-                                             {#each ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as dayLabel, index}
-                                                 <label class="day-checkbox" class:selected={selectedDays.includes(index)}>
-                                                     <input
-                                                         type="checkbox"
-                                                         checked={selectedDays.includes(index)}
-                                                         onchange={() => toggleDay(index)}
-                                                     />
-                                                     <span class="day-label">{dayLabel}</span>
-                                                     <span class="day-full-name">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index]}</span>
-                                                 </label>
-                                             {/each}
-                                         </div>
-                                         <div class="day-selector-actions">
-                                             <button class="btn small primary" onclick={applySelectedDays}>Apply</button>
-                                             <button class="btn small secondary" onclick={() => { isDaySelectorOpen = false; }}>Cancel</button>
-                                         </div>
-                                     </div>
-                                 {/if}
-                                 <div class="recurrence-divider"></div>
-                                 <button
-                                     class="recurrence-option"
-                                     onclick={() => {
-                                         isCustomIntervalOpen = !isCustomIntervalOpen;
-                                         isDaySelectorOpen = false;
-                                         isEndDateOpen = false;
-                                     }}
-                                 >
-                                     🔢 Every N days/weeks
-                                     <span class="dropdown-arrow">{isCustomIntervalOpen ? '▲' : '▼'}</span>
-                                 </button>
-                                 {#if isCustomIntervalOpen}
-                                     <div class="custom-interval-editor">
-                                         <div class="interval-inputs">
-                                             <input 
-                                                 type="number" 
-                                                 bind:value={customIntervalInput}
-                                                 min="1"
-                                                 max="365"
-                                                 class="interval-number-input"
-                                             />
-                                             <select bind:value={customUnitInput} class="interval-unit-select">
-                                                 <option value="days">Days</option>
-                                                 <option value="weeks">Weeks</option>
-                                                 <option value="months">Months</option>
-                                                 <option value="years">Years</option>
-                                             </select>
-                                         </div>
-                                         <div class="interval-actions">
-                                             <button class="btn small primary" onclick={() => { 
-                                                 isRecurring = true; 
-                                                 recurrenceRule = { 
-                                                     frequency: 'custom', 
-                                                     interval: parseInt(customIntervalInput) || 1, 
-                                                     customUnit: customUnitInput 
-                                                 }; 
-                                                 isCustomIntervalOpen = false; 
-                                                 isRecurrenceDropdownOpen = false;
-                                             }}>Apply</button>
-                                             <button class="btn small secondary" onclick={() => { isCustomIntervalOpen = false; }}>Cancel</button>
-                                         </div>
-                                     </div>
-                                 {/if}
-                                 <div class="recurrence-divider"></div>
-                                 <button 
-                                     class="recurrence-option" 
-                                     onclick={() => { isEndDateOpen = !isEndDateOpen; isCustomIntervalOpen = false; }}
-                                 >
-                                     {endDateStr ? '✏️ Edit end date' : '🛑 Set end date'}
-                                     <span class="dropdown-arrow">{isEndDateOpen ? '▲' : '▼'}</span>
-                                 </button>
-                                 {#if isEndDateOpen}
-                                     <div class="end-date-editor">
-                                         <input 
-                                             type="date" 
-                                             bind:value={endDateStr}
-                                             min={new Date().toISOString().split('T')[0]}
-                                             class="end-date-input"
-                                         />
-                                         <div class="end-date-actions">
-                                             <button class="btn small primary" onclick={() => { isEndDateOpen = false; }}>Done</button>
-                                             {#if endDateStr}
-                                                 <button class="btn small secondary" onclick={() => { endDateStr = ''; isEndDateOpen = false; }}>Clear</button>
-                                             {/if}
-                                         </div>
-                                     </div>
-                                 {/if}
-                             </div>
-                         {/if}
-                     </div>
-                 </div>
-
-                 <!-- Tags Section -->
-                 <div class="form-group">
-                     <label for="tag-input">Tags <ShortcutHint key="T" /></label>
-                     <div class="tags-editor">
-                         {#each tags as tag}
-                             <span class="tag-pill">
-                                 @{tag}
-                                 <button class="plain-btn tag-remove" onclick={() => removeTag(tag)} aria-label="Remove tag">
-                                     ×
-                                 </button>
-                             </span>
-                         {/each}
-                         <input
-                             id="tag-input"
-                             type="text"
-                             class="tag-input"
-                             bind:value={newTagInput}
-                             placeholder="Add tag…"
-                             onkeydown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
-                         />
-                     </div>
-                 </div>
-
-                 <!-- Custom Fields Section -->
-                 {#if task.projectId}
-                 <div class="section custom-fields-section">
-                     <div class="section-header-row">
-                         <span class="form-label">Custom Fields</span>
-                         <button class="btn-icon small" onclick={() => isAddingCustomField = !isAddingCustomField} title="Add custom field">
-                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                 <line x1="12" y1="5" x2="12" y2="19"></line>
-                                 <line x1="5" y1="12" x2="19" y2="12"></line>
-                             </svg>
-                         </button>
-                     </div>
-                     
-                     {#if isAddingCustomField}
-                         <div class="add-custom-field-form">
-                             <input 
-                                 type="text" 
-                                 bind:value={newFieldName} 
-                                 placeholder="Field name" 
-                                 class="custom-field-input"
-                             />
-                             <select bind:value={newFieldType} class="custom-field-select">
-                                 <option value="text">Text</option>
-                                 <option value="number">Number</option>
-                                 <option value="date">Date</option>
-                                 <option value="select">Select</option>
-                                 <option value="checkbox">Checkbox</option>
-                             </select>
-                             <div class="custom-field-actions">
-                                 <button class="btn small primary" onclick={addCustomField}>Add</button>
-                                 <button class="btn small secondary" onclick={() => { isAddingCustomField = false; newFieldName = ''; }}>Cancel</button>
-                             </div>
-                         </div>
-                     {/if}
-
-                     {#if customFields.length > 0}
-                         <div class="custom-fields-list">
-                             {#each customFields as field (field.id)}
-                                 <div class="custom-field-item">
-                                     <label class="custom-field-label">{field.name}</label>
-                                     {#if field.type === 'text'}
-                                         <input 
-                                             type="text" 
-                                             value={field.value as string || ''} 
-                                             oninput={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
-                                             class="custom-field-input"
-                                         />
-                                     {:else if field.type === 'number'}
-                                         <input 
-                                             type="number" 
-                                             value={field.value as number || ''} 
-                                             oninput={(e) => updateCustomFieldValue(field.id, parseFloat(e.currentTarget.value) || 0)}
-                                             class="custom-field-input"
-                                         />
-                                     {:else if field.type === 'date'}
-                                         <input 
-                                             type="date" 
-                                             value={field.value ? new Date(field.value as string).toISOString().split('T')[0] : ''} 
-                                             onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
-                                             class="custom-field-input"
-                                         />
-                                     {:else if field.type === 'checkbox'}
-                                         <label class="checkbox-label">
-                                             <input 
-                                                 type="checkbox" 
-                                                 checked={field.value as boolean || false} 
-                                                 onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.checked)}
-                                             />
-                                             <span>{field.name}</span>
-                                         </label>
-                                     {:else if field.type === 'select' && field.options}
-                                         <select 
-                                             value={field.value as string || ''} 
-                                             onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
-                                             class="custom-field-select"
-                                         >
-                                             {#each field.options as option}
-                                                 <option value={option}>{option}</option>
-                                             {/each}
-                                         </select>
-                                     {/if}
-                                     <button 
-                                         class="btn-icon small remove-field-btn" 
-                                         onclick={() => removeCustomField(field.id)}
-                                         title="Remove field"
-                                     >
-                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                             <line x1="18" y1="6" x2="6" y2="18"></line>
-                                             <line x1="6" y1="6" x2="18" y2="18"></line>
-                                         </svg>
-                                     </button>
-                                 </div>
-                             {/each}
-                         </div>
-                     {:else if !isAddingCustomField}
-                         <p class="no-custom-fields">No custom fields for this project. Click + to add one.</p>
-                     {/if}
-                 </div>
-                 {/if}
+                        {#if !isAddingCustomField && customFields.length === 0}
+                            <button class="btn-icon small add-custom-field-btn" onclick={() => isAddingCustomField = true} title="Add custom field">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </button>
+                        {/if}
+                    </div>
+                </div>
+                {/if}
             </div>
         </div>
 
@@ -1060,7 +898,7 @@
         z-index: 1300;
         backdrop-filter: blur(2px);
     }
-    
+
     .modal-container {
         width: 100%;
         max-width: 800px;
@@ -1077,7 +915,7 @@
     :root[data-theme="retro98"] .modal-container {
         border: var(--border-outset);
     }
-    
+
     .modal-header {
         padding: 16px 24px;
         display: flex;
@@ -1087,7 +925,7 @@
         background: var(--color-bg-base);
         z-index: 2;
     }
-    
+
     .title-input {
         flex: 1;
         font-size: 20px;
@@ -1099,12 +937,12 @@
         font-weight: 700;
         transition: border-color 0.2s, background-color 0.2s;
     }
-    .title-input:focus { 
+    .title-input:focus {
         outline: none;
         border-color: var(--color-border);
         background-color: var(--color-bg-hover);
     }
-    
+
     .close-btn {
         background: var(--color-bg-hover);
         background: transparent;
@@ -1123,7 +961,7 @@
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
     }
-    
+
     :root[data-theme="retro98"] .close-btn {
         border: var(--border-outset);
         border-radius: 0;
@@ -1139,7 +977,7 @@
     :root[data-theme="retro98"] .close-btn:active {
         border: var(--border-inset);
     }
-    
+
     .modal-body {
         padding: 24px;
         display: grid;
@@ -1154,7 +992,7 @@
             padding: 16px;
         }
     }
-    
+
     .modal-main {
         display: flex;
         flex-direction: column;
@@ -1170,11 +1008,11 @@
         border-radius: var(--button-radius);
         border: var(--button-border);
     }
-    
+
     :root[data-theme="retro98"] .modal-sidebar {
         border: var(--border-inset);
     }
-    
+
     .notes-input {
         width: 100%;
         min-height: 120px;
@@ -1195,13 +1033,13 @@
         outline-offset: 0;
         background-color: var(--color-bg-base);
     }
-    
+
     .form-group {
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
-    
+
     .form-group label {
         font-size: 12px;
         color: var(--color-text-secondary);
@@ -1209,7 +1047,7 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
-    
+
     .form-group.date-group {
         position: relative;
     }
@@ -1226,7 +1064,7 @@
         width: 100%;
         transition: border-color 0.2s;
     }
-    
+
     :root[data-theme="retro98"] .date-trigger {
         border: var(--border-inset);
         background: white;
@@ -1287,6 +1125,12 @@
         color: var(--color-priority-1);
     }
 
+    .btn-icon.small {
+        width: 24px;
+        height: 24px;
+        padding: 4px;
+    }
+
     select {
         padding: 3px 12px;
         border: 1px solid var(--color-border);
@@ -1299,7 +1143,7 @@
     select:hover {
         border-color: var(--color-text-secondary);
     }
-    
+
     .modal-footer {
         padding: 16px 24px;
         border-top: 1px solid var(--color-divider);
@@ -1308,7 +1152,7 @@
         gap: 12px;
         background: var(--color-bg-base);
     }
-    
+
     .btn {
         padding: 8px 16px;
         border-radius: var(--button-radius);
@@ -1323,7 +1167,7 @@
         align-items: center;
         gap: 6px;
     }
-    
+
     .btn.secondary {
         background: var(--color-bg-hover);
         color: var(--color-text-primary);
@@ -1332,13 +1176,20 @@
     .btn.secondary:hover {
         opacity: 0.8;
     }
-    
+
     .btn.primary {
         background: var(--color-priority-1);
         color: white;
     }
     .btn.primary:hover {
         filter: brightness(0.9);
+    }
+
+    .btn.small {
+        font-size: 12px;
+        padding: 6px 12px;
+        width: auto;
+        justify-content: center;
     }
 
     .section {
@@ -1454,6 +1305,11 @@
         font-style: italic;
     }
 
+    .add-custom-field-btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
     .subtask-list {
         list-style: none;
         padding: 0;
@@ -1483,12 +1339,12 @@
         cursor: pointer;
         transition: all 0.2s;
     }
-    .circle.checked { 
-        background: var(--color-text-secondary); 
+    .circle.checked {
+        background: var(--color-text-secondary);
     }
-    .subtask-item span.checked { 
-        text-decoration: line-through; 
-        color: var(--color-text-secondary); 
+    .subtask-item span.checked {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
     }
 
     .add-subtask-row {
@@ -1550,13 +1406,6 @@
         background: var(--color-bg-base);
         border: 1px solid var(--color-border);
         border-radius: 4px;
-    }
-    
-    .btn.small {
-        font-size: 12px;
-        padding: 6px 12px;
-        width: 100%;
-        justify-content: center;
     }
 
     /* ── Tags editor ──────────────────────────────────────────────────────── */
@@ -2302,6 +2151,7 @@
 
     .sidebar-field {
         margin-bottom: 16px;
+        position: relative;
     }
 
     .sidebar-label {
@@ -2484,8 +2334,9 @@
         align-items: center;
         gap: 4px;
         padding: 4px 10px;
-        background: var(--color-bg-hover);
-        color: var(--color-text-primary);
+        background: color-mix(in srgb, var(--color-priority-2) 15%, transparent);
+        color: var(--color-priority-2);
+        border: 1px solid color-mix(in srgb, var(--color-priority-2) 30%, transparent);
         border-radius: 16px;
         font-size: 12px;
         font-weight: 500;
