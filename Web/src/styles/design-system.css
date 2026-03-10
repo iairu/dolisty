@@ -177,6 +177,51 @@
   --color-priority-4: #8B5E3C;
 }
 
+/* Pastel Dreams theme (light, soft pastel colors) */
+:root[data-theme="pastel"] {
+  --color-primary: #ffb7c5;
+  --color-primary-hover: #ff9eb5;
+  --color-bg-base: #fff9fc;
+  --color-bg-sidebar: #fff0f5;
+  --color-bg-hover: #ffe6ef;
+  --color-text-primary: #5a4a5a;
+  --color-text-secondary: #9a8a9a;
+  --color-border: #f5d5e5;
+  --color-divider: #f8e0ec;
+  --color-priority-1: #ffb7c5;
+  --color-priority-2: #ffdac1;
+  --color-priority-3: #c7ceea;
+  --color-priority-4: #b5ead7;
+  --button-radius: 12px;
+  --button-border: 2px solid #ffb7c5;
+  --button-bg: linear-gradient(135deg, #fff0f5 0%, #ffe6ef 100%);
+  --button-text: #ff6b8a;
+  --card-shadow: 0 4px 15px rgba(255, 183, 197, 0.3);
+}
+
+/* Matrix theme (dark, with green code rain aesthetic) */
+:root[data-theme="matrix"] {
+  --color-primary: #00ff41;
+  --color-primary-hover: #00cc33;
+  --color-bg-base: #0a0a0a;
+  --color-bg-sidebar: #0d0d0d;
+  --color-bg-hover: #1a1a1a;
+  --color-text-primary: #00ff41;
+  --color-text-secondary: #008f11;
+  --color-border: #003b00;
+  --color-divider: #002200;
+  --color-priority-1: #ff0000;
+  --color-priority-2: #ffcc00;
+  --color-priority-3: #00ff41;
+  --color-priority-4: #008f11;
+  --button-radius: 2px;
+  --button-border: 1px solid #00ff41;
+  --button-bg: linear-gradient(180deg, #001a00 0%, #003300 100%);
+  --button-text: #00ff41;
+  --card-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+  --shadow-modal: 0 15px 50px rgba(0, 255, 65, 0.2);
+}
+
 /* ── Retro XP ────────────────────────────────────────────────────────── */
 :root[data-theme="retroXP"] {
   --header-height: 30px;

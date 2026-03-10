@@ -1,18 +1,47 @@
 /**
- * HistoryManager - Undo/Redo functionality for task operations
+ * HistoryManager - Undo/Redo functionality for all app operations
  * Tracks state changes and allows reverting/reapplying them
  */
 
-import type { TodoItem } from './types';
+import type { TodoItem, Project, ProjectGroup, Section, CustomField } from './types';
 
-export type HistoryAction = 'create' | 'update' | 'delete' | 'toggle';
+export type HistoryAction = 
+    | 'toggle'
+    | 'create'
+    | 'delete'
+    | 'update'
+    | 'bulkComplete'
+    | 'bulkDelete'
+    | 'bulkMove'
+    | 'moveTask'
+    | 'createProject'
+    | 'deleteProject'
+    | 'moveProject'
+    | 'createProjectGroup'
+    | 'deleteProjectGroup'
+    | 'reorderProjectGroup'
+    | 'reorderProject'
+    | 'createSection'
+    | 'deleteSection';
 
 export interface HistoryEntry {
     action: HistoryAction;
-    taskId: string;
-    previousState: Partial<TodoItem> | null;
-    newState: Partial<TodoItem> | null;
+    taskId?: string;
+    taskIds?: string[]; // For bulk actions
+    projectId?: string;
+    projectIds?: string[];
+    projectGroupId?: string;
+    sectionId?: string;
+    previousState: Partial<TodoItem> | Partial<Project> | Partial<ProjectGroup> | Partial<Section> | any | null;
+    newState: Partial<TodoItem> | Partial<Project> | Partial<ProjectGroup> | Partial<Section> | any | null;
     timestamp: number;
+    metadata?: {
+        sourceProjectId?: string;
+        targetProjectId?: string;
+        sourceGroupId?: string;
+        targetGroupId?: string;
+        action?: string;
+    };
 }
 
 export class HistoryManager {
@@ -28,15 +57,26 @@ export class HistoryManager {
     /**
      * Record a state change for undo/redo
      */
-    record(action: HistoryAction, taskId: string, previousState: Partial<TodoItem> | null, newState: Partial<TodoItem> | null) {
+    record(
+        action: HistoryAction, 
+        taskId?: string, 
+        previousState?: any | null, 
+        newState?: any | null,
+        projectId?: string,
+        taskIds?: string[],
+        metadata?: { sourceProjectId?: string; targetProjectId?: string; sourceGroupId?: string; targetGroupId?: string; action?: string }
+    ) {
         if (!this.enabled) return;
 
         const entry: HistoryEntry = {
             action,
             taskId,
+            taskIds,
+            projectId,
             previousState,
             newState,
-            timestamp: Date.now()
+            timestamp: Date.now(),
+            metadata
         };
 
         this.undoStack.push(entry);

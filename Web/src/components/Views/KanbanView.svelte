@@ -189,14 +189,6 @@
                             <span class="plus-icon">+</span> Add Task
                         </button>
                     {/if}
-
-                    {#if col.id !== 'undefined' && !draggingTaskId}
-                        <button class="add-section-inline" onclick={() => {
-                            dispatch('addSection', { name: 'New Section' });
-                        }} title="Add section after this one">
-                            <span class="plus-icon">+</span> Add Section
-                        </button>
-                    {/if}
                 </div>
             </div>
         {/each}
@@ -439,38 +431,6 @@
 
     .add-task-input-wrapper {
         margin-top: 8px;
-    }
-
-    .add-section-inline {
-        margin-top: 8px;
-        text-align: left;
-        background: transparent;
-        border: 1px dashed var(--color-divider);
-        color: var(--color-text-secondary);
-        cursor: pointer;
-        padding: 8px;
-        border-radius: var(--button-radius);
-        font-size: var(--font-size-sm);
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.2s;
-        opacity: 0.7;
-    }
-
-    .add-section-inline:hover {
-        background: var(--color-bg-hover);
-        color: var(--color-text-primary);
-        opacity: 1;
-        border-color: var(--color-primary);
-    }
-
-    :root[data-theme="retro98"] .add-section-inline {
-        border: 1px dashed black;
-        border-radius: 0;
-        background: transparent;
-        color: black;
     }
 
     .new-task-input {

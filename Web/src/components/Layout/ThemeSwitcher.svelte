@@ -8,10 +8,10 @@
     let lastDarkTheme = $state<string>('dark');
     let initialized = $state(false);
 
-    // Light themes: system, light, classic2012, retroXP, retro98, solarized, sepia
-    // Dark themes: dark, nord, dracula, ocean
-    const lightThemes = ['system', 'light', 'classic2012', 'retroXP', 'retro98', 'solarized', 'sepia'];
-    const darkThemes = ['dark', 'nord', 'dracula', 'ocean'];
+    // Light themes: system, light, classic2012, retroXP, retro98, solarized, sepia, pastel
+    // Dark themes: dark, nord, dracula, ocean, matrix
+    const lightThemes = ['system', 'light', 'classic2012', 'retroXP', 'retro98', 'solarized', 'sepia', 'pastel'];
+    const darkThemes = ['dark', 'nord', 'dracula', 'ocean', 'matrix'];
 
     function isDarkTheme(t: string): boolean {
         return darkThemes.includes(t);

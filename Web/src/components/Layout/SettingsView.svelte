@@ -259,6 +259,8 @@
                         <option value="solarized">Solarized</option>
                         <option value="ocean">Ocean</option>
                         <option value="sepia">Sepia</option>
+                        <option value="pastel">Pastel Dreams</option>
+                        <option value="matrix">Matrix</option>
                         <option value="classic2012">Classic 2012</option>
                         <option value="retroXP">Retro XP</option>
                         <option value="retro98">Retro 98</option>
@@ -274,6 +276,7 @@
                         <option value="retro98">Retro 98</option>
                         <option value="solarized">Solarized</option>
                         <option value="sepia">Sepia</option>
+                        <option value="pastel">Pastel Dreams</option>
                     </select>
                 </div>
 
@@ -284,6 +287,7 @@
                         <option value="nord">Nord</option>
                         <option value="dracula">Dracula</option>
                         <option value="ocean">Ocean</option>
+                        <option value="matrix">Matrix</option>
                     </select>
                 </div>
 

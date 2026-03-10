@@ -285,3 +285,56 @@ button[data-primary] .shortcut-hint,
 .no-drag {
   -webkit-app-region: no-drag;
 }
+
+/* Matrix theme animated background */
+:root[data-theme="matrix"] .app-container {
+  position: relative;
+}
+
+:root[data-theme="matrix"] .matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+:root[data-theme="matrix"] .matrix-column {
+  position: absolute;
+  top: -100%;
+  color: #00ff41;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  opacity: 0.3;
+  animation: matrix-rain linear infinite;
+  white-space: nowrap;
+  text-shadow: 0 0 5px #00ff41;
+}
+
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+:root[data-theme="matrix"] .main-content,
+:root[data-theme="matrix"] .sidebar {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+:root[data-theme="matrix"] .task-item,
+:root[data-theme="matrix"] .modal-container,
+:root[data-theme="matrix"] .context-menu {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(2px);
+}

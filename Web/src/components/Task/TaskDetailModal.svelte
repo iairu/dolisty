@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { TodoItem, Project, RecurrenceRule } from '../../lib/types';
+  import type { TodoItem, Project, RecurrenceRule, CustomField } from '../../lib/types';
   import { activeAdapter } from '../../services/Adapter';
   import DatePicker from './DatePicker.svelte';
   import CommentThread from './CommentThread.svelte';
@@ -68,7 +68,39 @@
   // svelte-ignore state_referenced_locally
   let timeStr = $state(task.dueTime || '');
 
+  // Custom fields state
+  // svelte-ignore state_referenced_locally
+  let customFields = $state<CustomField[]>(task.customFields ? [...task.customFields] : []);
+  let isAddingCustomField = $state(false);
+  let newFieldName = $state('');
+  let newFieldType = $state<'text' | 'number' | 'date' | 'select' | 'checkbox'>('text');
+
   let newSubtaskTitle = $state('');
+
+  function addCustomField() {
+      if (!newFieldName.trim() || !task.projectId) return;
+      const newField: CustomField = {
+          id: crypto.randomUUID(),
+          name: newFieldName.trim(),
+          type: newFieldType,
+          value: newFieldType === 'checkbox' ? false : null,
+          projectId: task.projectId,
+          sortOrder: customFields.length
+      };
+      customFields = [...customFields, newField];
+      newFieldName = '';
+      isAddingCustomField = false;
+  }
+
+  function updateCustomFieldValue(fieldId: string, value: any) {
+      customFields = customFields.map(f => 
+          f.id === fieldId ? { ...f, value } : f
+      );
+  }
+
+  function removeCustomField(fieldId: string) {
+      customFields = customFields.filter(f => f.id !== fieldId);
+  }
 
   function toggleDay(day: number) {
       const index = selectedDays.indexOf(day);
@@ -138,6 +170,7 @@
           attachments,
           tags,
           isRecurring,
+          customFields: customFields.length > 0 ? customFields : undefined,
           recurrenceRule: isRecurring ? {
               ...recurrenceRule,
               time: timeStr || undefined,
@@ -536,6 +569,106 @@
                      </div>
                  </div>
 
+                 <!-- Custom Fields Section -->
+                 {#if task.projectId}
+                 <div class="section custom-fields-section">
+                     <div class="section-header-row">
+                         <span class="form-label">Custom Fields</span>
+                         <button class="btn-icon small" onclick={() => isAddingCustomField = !isAddingCustomField} title="Add custom field">
+                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                 <line x1="12" y1="5" x2="12" y2="19"></line>
+                                 <line x1="5" y1="12" x2="19" y2="12"></line>
+                             </svg>
+                         </button>
+                     </div>
+                     
+                     {#if isAddingCustomField}
+                         <div class="add-custom-field-form">
+                             <input 
+                                 type="text" 
+                                 bind:value={newFieldName} 
+                                 placeholder="Field name" 
+                                 class="custom-field-input"
+                             />
+                             <select bind:value={newFieldType} class="custom-field-select">
+                                 <option value="text">Text</option>
+                                 <option value="number">Number</option>
+                                 <option value="date">Date</option>
+                                 <option value="select">Select</option>
+                                 <option value="checkbox">Checkbox</option>
+                             </select>
+                             <div class="custom-field-actions">
+                                 <button class="btn small primary" onclick={addCustomField}>Add</button>
+                                 <button class="btn small secondary" onclick={() => { isAddingCustomField = false; newFieldName = ''; }}>Cancel</button>
+                             </div>
+                         </div>
+                     {/if}
+
+                     {#if customFields.length > 0}
+                         <div class="custom-fields-list">
+                             {#each customFields as field (field.id)}
+                                 <div class="custom-field-item">
+                                     <label class="custom-field-label">{field.name}</label>
+                                     {#if field.type === 'text'}
+                                         <input 
+                                             type="text" 
+                                             value={field.value as string || ''} 
+                                             oninput={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
+                                             class="custom-field-input"
+                                         />
+                                     {:else if field.type === 'number'}
+                                         <input 
+                                             type="number" 
+                                             value={field.value as number || ''} 
+                                             oninput={(e) => updateCustomFieldValue(field.id, parseFloat(e.currentTarget.value) || 0)}
+                                             class="custom-field-input"
+                                         />
+                                     {:else if field.type === 'date'}
+                                         <input 
+                                             type="date" 
+                                             value={field.value ? new Date(field.value as string).toISOString().split('T')[0] : ''} 
+                                             onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
+                                             class="custom-field-input"
+                                         />
+                                     {:else if field.type === 'checkbox'}
+                                         <label class="checkbox-label">
+                                             <input 
+                                                 type="checkbox" 
+                                                 checked={field.value as boolean || false} 
+                                                 onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.checked)}
+                                             />
+                                             <span>{field.name}</span>
+                                         </label>
+                                     {:else if field.type === 'select' && field.options}
+                                         <select 
+                                             value={field.value as string || ''} 
+                                             onchange={(e) => updateCustomFieldValue(field.id, e.currentTarget.value)}
+                                             class="custom-field-select"
+                                         >
+                                             {#each field.options as option}
+                                                 <option value={option}>{option}</option>
+                                             {/each}
+                                         </select>
+                                     {/if}
+                                     <button 
+                                         class="btn-icon small remove-field-btn" 
+                                         onclick={() => removeCustomField(field.id)}
+                                         title="Remove field"
+                                     >
+                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                             <line x1="18" y1="6" x2="6" y2="18"></line>
+                                             <line x1="6" y1="6" x2="18" y2="18"></line>
+                                         </svg>
+                                     </button>
+                                 </div>
+                             {/each}
+                         </div>
+                     {:else if !isAddingCustomField}
+                         <p class="no-custom-fields">No custom fields for this project. Click + to add one.</p>
+                     {/if}
+                 </div>
+                 {/if}
+
                  <!-- Attachments Section -->
                  <div class="section attachments-section">
                      <span class="form-label">Attachments</span>
@@ -866,6 +999,108 @@
         font-size: 16px;
         font-weight: 600;
         color: var(--color-text-primary);
+    }
+
+    .section-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Custom Fields */
+    .custom-fields-section {
+        border-top: 1px solid var(--color-divider);
+        padding-top: 12px;
+    }
+
+    .add-custom-field-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .custom-field-input {
+        flex: 1;
+        min-width: 150px;
+        padding: 6px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-sm);
+    }
+
+    .custom-field-input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .custom-field-select {
+        padding: 6px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+    }
+
+    .custom-field-actions {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .custom-fields-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .custom-field-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        background: var(--color-bg-sidebar);
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+    }
+
+    .custom-field-label {
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        min-width: 100px;
+    }
+
+    .custom-field-item .custom-field-input,
+    .custom-field-item .custom-field-select {
+        flex: 1;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+    }
+
+    .remove-field-btn {
+        margin-left: auto;
+        color: var(--color-text-secondary);
+    }
+
+    .remove-field-btn:hover {
+        color: var(--color-priority-1);
+    }
+
+    .no-custom-fields {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+        font-style: italic;
     }
 
     .subtask-list {

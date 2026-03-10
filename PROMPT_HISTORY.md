@@ -441,6 +441,21 @@ make sure that wheel of completion is aligned between all projects and project g
 only show task names and checkboxes in kanban view as nothing else fits properly, add proper scroll support by limiting min-height of each task in kanban view
 
 add "add section" button under tasks if grouped by section
+
+i am not seeing the add section button in list view when grouped by section
+
+you added the new "add section" button into kanban view but it is supposed to be in list view
+
+---
+
+support multi-select of tasks for bulk actions, add bulk action buttons once at least one task is selected, also add unit tests for this
+
+support custom fields for tasks (custom fields will become permanently visible in modal after added but only in the given project and will have a delete button to remove them), also add unit tests for this
+
+add a ponyhoof theme (light) but with different name, also add a matrix theme (dark) with animated matrix background
+
+fix undo/redo to work with bulk actions as well as task addition, project addition, project group addition, task movement between projects, project assignment between project groups
+
 ---
 
 add slight gradient and noise backgrounds to the "facebook" theme (so that it has the classic 2012 look instead of the modern flat design)

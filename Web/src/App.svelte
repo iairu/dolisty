@@ -78,6 +78,31 @@
   let lastTaskDate = $state<string | null>(null);
   let previousKarmaLevel = $state(1);
 
+  // Matrix theme code generator
+  const matrixChars = 'ｦｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ 1234567890:・.=*+-<>¦｜';
+  
+  function generateMatrixCode(length: number): string {
+      let result = '';
+      for (let i = 0; i < length; i++) {
+          result += matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+      }
+      return result;
+  }
+  
+  // Generate matrix columns for animation
+  const matrixColumns = Array.from({ length: 30 }, (_, i) => ({
+      left: i * 3.33,
+      duration: 5 + Math.random() * 10,
+      delay: Math.random() * 5,
+      code: generateMatrixCode(50)
+  }));
+  
+  let isMatrixTheme = $derived(false);
+  
+  $effect(() => {
+      isMatrixTheme = document.documentElement.getAttribute('data-theme') === 'matrix';
+  });
+
   function showConfirm(title: string, message: string, onConfirm: () => void, type: 'danger' | 'info' = 'danger') {
       confirmData = { title, message, onConfirm, type };
   }
@@ -587,6 +612,12 @@
       projects[projIndex] = updatedProject;
       await activeAdapter.saveProject(updatedProject);
 
+      // Record history for undo
+      historyManager.record('moveProject', undefined, { parentId: oldParentId }, { parentId }, projectId, undefined, {
+          sourceGroupId: oldParentId,
+          targetGroupId: parentId
+      });
+
       // Log action for history
       try {
           const oldGroupName = oldParentId ? projectGroups.find(g => g.id === oldParentId)?.name : 'None';
@@ -605,14 +636,17 @@
       const { projectId, beforeProjectId } = event.detail;
       const fromIndex = projects.findIndex(p => p.id === projectId);
       const toIndex = projects.findIndex(p => p.id === beforeProjectId);
-      
+
       if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return;
-      
+
+      // Save previous state for undo
+      const previousProjects = projects.map(p => ({ ...p }));
+
       // Remove from old position
       const [project] = projects.splice(fromIndex, 1);
       // Insert at new position
       projects.splice(toIndex, 0, project);
-      
+
       // Update all projects with new order
       const updatedProjects = projects.map((p, index) => ({
           ...p,
@@ -621,23 +655,29 @@
           hlc_timestamp: hlc.now()
       }));
       projects = updatedProjects;
-      
+
       // Save all projects (batch operation)
       await Promise.all(updatedProjects.map(p => activeAdapter.saveProject(p)));
+
+      // Record history for undo
+      historyManager.record('reorderProject', undefined, { projects: previousProjects }, { projects: updatedProjects }, projectId);
   }
 
   async function handleReorderProjectGroup(event: CustomEvent<{ groupId: string, beforeGroupId: string }>) {
       const { groupId, beforeGroupId } = event.detail;
       const fromIndex = projectGroups.findIndex(g => g.id === groupId);
       const toIndex = projectGroups.findIndex(g => g.id === beforeGroupId);
-      
+
       if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return;
-      
+
+      // Save previous state for undo
+      const previousGroups = projectGroups.map(g => ({ ...g }));
+
       // Remove from old position
       const [group] = projectGroups.splice(fromIndex, 1);
       // Insert at new position
       projectGroups.splice(toIndex, 0, group);
-      
+
       // Update sortOrder for all groups
       const updatedGroups = projectGroups.map((g, index) => ({
           ...g,
@@ -646,9 +686,12 @@
           hlc_timestamp: hlc.now()
       }));
       projectGroups = updatedGroups;
-      
+
       // Save all groups
       await Promise.all(updatedGroups.map(g => activeAdapter.saveProjectGroup(g)));
+
+      // Record history for undo
+      historyManager.record('reorderProjectGroup', undefined, { groups: previousGroups }, { groups: updatedGroups }, undefined, undefined, { action: 'reorderProjectGroup' });
   }
 
   async function handleCreateProject(event: CustomEvent<{ name: string }>) {
@@ -667,7 +710,10 @@
       };
       projects = [...projects, newProject];
       await activeAdapter.saveProject(newProject);
-      
+
+      // Record history for undo
+      historyManager.record('createProject', undefined, null, newProject, newProject.id);
+
       // Log action for history
       try {
           await activeAdapter.logAction({
@@ -698,7 +744,10 @@
       };
       projectGroups = [...projectGroups, newGroup];
       await activeAdapter.saveProjectGroup(newGroup);
-      
+
+      // Record history for undo
+      historyManager.record('createProjectGroup', undefined, null, newGroup, undefined, undefined, { action: 'createProjectGroup' });
+
       // Log action for history
       try {
           await activeAdapter.logAction({
@@ -711,6 +760,8 @@
 
   async function handleDeleteProject(event: CustomEvent<{ id: string, name: string }>) {
       const { id, name } = event.detail;
+      const projectToDelete = projects.find(p => p.id === id);
+      
       showConfirm(
           'Delete Project',
           `Delete project "${name}" and all its tasks?`,
@@ -724,7 +775,12 @@
               // Return to inbox if deleted the active project
               if (activeProjectId === id) activeProjectId = 'inbox';
               confirmData = null;
-              
+
+              // Record history for undo
+              if (projectToDelete) {
+                  historyManager.record('deleteProject', undefined, projectToDelete, null, id);
+              }
+
               // Log action for history
               try {
                   await activeAdapter.logAction({
@@ -968,6 +1024,7 @@
       const taskIndex = tasks.findIndex(t => t.id === taskId);
       if (taskIndex === -1) return;
 
+      const oldProjectId = tasks[taskIndex].projectId;
       const finalProjectId = projectId === 'inbox' ? undefined : projectId;
 
       const updatedTask = {
@@ -979,17 +1036,23 @@
       };
       tasks[taskIndex] = updatedTask;
       await activeAdapter.saveTask(updatedTask);
-      
+
+      // Record history for undo
+      historyManager.record('moveTask', taskId, { projectId: oldProjectId }, { projectId: finalProjectId }, undefined, undefined, {
+          sourceProjectId: oldProjectId,
+          targetProjectId: finalProjectId
+      });
+
       // Move children too
       const children = tasks.filter(t => t.parentId === taskId);
       for (const child of children) {
           const idx = tasks.findIndex(t => t.id === child.id);
           if (idx !== -1) {
-              tasks[idx] = { 
-                  ...tasks[idx], 
-                  projectId: finalProjectId, 
-                  sectionId: undefined, 
-                  updatedAt: new Date() 
+              tasks[idx] = {
+                  ...tasks[idx],
+                  projectId: finalProjectId,
+                  sectionId: undefined,
+                  updatedAt: new Date()
               };
               await activeAdapter.saveTask(tasks[idx]);
           }
@@ -1297,7 +1360,7 @@
           });
       } catch(e) { console.warn('logAction failed', e); }
 
-      // For toggle actions, we need to revert the task state
+      // Handle toggle actions
       if (entry.action === 'toggle') {
           const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
           if (taskIdx !== -1 && entry.previousState !== null) {
@@ -1315,23 +1378,17 @@
           showNotification('Undo: Task ' + (entry.previousState?.isChecked ? 'unchecked' : 'checked'), 'info');
       }
 
-      // For create actions, we need to delete the task
+      // Handle create task actions
       if (entry.action === 'create') {
           const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
           if (taskIdx !== -1) {
-              const deletedTask = tasks[taskIdx];
               tasks = tasks.filter(t => t.id !== entry.taskId);
               await activeAdapter.deleteTask(entry.taskId);
-              // Also delete subtasks
-              const subtasks = tasks.filter(t => t.parentId === entry.taskId);
-              for (const sub of subtasks) {
-                  await activeAdapter.deleteTask(sub.id);
-              }
               showNotification('Undo: Task deleted', 'info');
           }
       }
 
-      // For delete actions (from undoing a create), we need to restore the task
+      // Handle delete task actions
       if (entry.action === 'delete') {
           if (entry.previousState !== null) {
               const restoredTask = { ...entry.previousState } as TodoItem;
@@ -1339,6 +1396,143 @@
               await activeAdapter.saveTask(restoredTask);
               showNotification('Undo: Task restored', 'success');
           }
+      }
+
+      // Handle bulk complete actions
+      if (entry.action === 'bulkComplete') {
+          const taskIds = entry.taskIds || [];
+          for (const taskId of taskIds) {
+              const taskIdx = tasks.findIndex(t => t.id === taskId);
+              if (taskIdx !== -1 && entry.previousState?.tasks?.[taskId]) {
+                  const task = tasks[taskIdx];
+                  const reverted = {
+                      ...task,
+                      isChecked: entry.previousState.tasks[taskId].isChecked,
+                      updatedAt: new Date(),
+                      hlc_timestamp: hlc.now()
+                  };
+                  tasks[taskIdx] = reverted;
+                  await activeAdapter.saveTask(reverted);
+              }
+          }
+          showNotification('Undo: Tasks unchecked', 'info');
+      }
+
+      // Handle bulk delete actions
+      if (entry.action === 'bulkDelete') {
+          const deletedTasks = entry.previousState?.tasks || [];
+          for (const task of deletedTasks) {
+              tasks = [...tasks, task as TodoItem];
+              await activeAdapter.saveTask(task as TodoItem);
+          }
+          showNotification('Undo: Tasks restored', 'success');
+      }
+
+      // Handle bulk move actions
+      if (entry.action === 'bulkMove') {
+          const taskIds = entry.taskIds || [];
+          const sourceProjectId = entry.metadata?.sourceProjectId;
+          for (const taskId of taskIds) {
+              const taskIdx = tasks.findIndex(t => t.id === taskId);
+              if (taskIdx !== -1) {
+                  const task = tasks[taskIdx];
+                  const reverted = {
+                      ...task,
+                      projectId: sourceProjectId === 'inbox' ? undefined : sourceProjectId,
+                      updatedAt: new Date(),
+                      hlc_timestamp: hlc.now()
+                  };
+                  tasks[taskIdx] = reverted;
+                  await activeAdapter.saveTask(reverted);
+              }
+          }
+          showNotification('Undo: Tasks moved back', 'info');
+      }
+
+      // Handle move task actions
+      if (entry.action === 'moveTask') {
+          const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
+          if (taskIdx !== -1) {
+              const task = tasks[taskIdx];
+              const reverted = {
+                  ...task,
+                  projectId: entry.metadata?.sourceProjectId === 'inbox' ? undefined : entry.metadata?.sourceProjectId,
+                  updatedAt: new Date(),
+                  hlc_timestamp: hlc.now()
+              };
+              tasks[taskIdx] = reverted;
+              await activeAdapter.saveTask(reverted);
+          }
+          showNotification('Undo: Task moved back', 'info');
+      }
+
+      // Handle create project actions
+      if (entry.action === 'createProject') {
+          const projectIdx = projects.findIndex(p => p.id === entry.projectId);
+          if (projectIdx !== -1) {
+              projects = projects.filter(p => p.id !== entry.projectId);
+              await activeAdapter.deleteProject(entry.projectId);
+              showNotification('Undo: Project deleted', 'info');
+          }
+      }
+
+      // Handle delete project actions
+      if (entry.action === 'deleteProject') {
+          if (entry.previousState !== null) {
+              const restoredProject = { ...entry.previousState } as Project;
+              projects = [...projects, restoredProject];
+              await activeAdapter.saveProject(restoredProject);
+              showNotification('Undo: Project restored', 'success');
+          }
+      }
+
+      // Handle move project actions (between groups)
+      if (entry.action === 'moveProject') {
+          const projectIdx = projects.findIndex(p => p.id === entry.projectId);
+          if (projectIdx !== -1) {
+              const project = projects[projectIdx];
+              const reverted = {
+                  ...project,
+                  parentId: entry.metadata?.sourceGroupId,
+                  updatedAt: new Date(),
+                  hlc_timestamp: hlc.now()
+              };
+              projects[projectIdx] = reverted;
+              await activeAdapter.saveProject(reverted);
+          }
+          showNotification('Undo: Project moved back', 'info');
+      }
+
+      // Handle create project group actions
+      if (entry.action === 'createProjectGroup') {
+          const groupIdx = projectGroups.findIndex(g => g.id === entry.projectGroupId);
+          if (groupIdx !== -1) {
+              projectGroups = projectGroups.filter(g => g.id !== entry.projectGroupId);
+              await activeAdapter.deleteProjectGroup(entry.projectGroupId);
+              showNotification('Undo: Group deleted', 'info');
+          }
+      }
+
+      // Handle delete project group actions
+      if (entry.action === 'deleteProjectGroup') {
+          if (entry.previousState !== null) {
+              const restoredGroup = { ...entry.previousState } as ProjectGroup;
+              projectGroups = [...projectGroups, restoredGroup];
+              await activeAdapter.saveProjectGroup(restoredGroup);
+              showNotification('Undo: Group restored', 'success');
+          }
+      }
+
+      // Handle reorder project group actions
+      if (entry.action === 'reorderProjectGroup') {
+          projectGroups = entry.previousState?.groups || [];
+          showNotification('Undo: Group order restored', 'info');
+      }
+
+      // Handle reorder project actions
+      if (entry.action === 'reorderProject') {
+          projects = entry.previousState?.projects || [];
+          showNotification('Undo: Project order restored', 'info');
       }
   }
 
@@ -1361,7 +1555,7 @@
           });
       } catch(e) { console.warn('logAction failed', e); }
 
-      // For toggle actions, we need to reapply the task state
+      // Handle toggle actions
       if (entry.action === 'toggle') {
           const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
           if (taskIdx !== -1 && entry.newState !== null) {
@@ -1379,10 +1573,9 @@
           showNotification('Redo: Task ' + (entry.newState?.isChecked ? 'checked' : 'unchecked'), 'info');
       }
 
-      // For create redo, we need to restore the task that was undone
+      // Handle create task actions
       if (entry.action === 'create') {
           if (entry.newState !== null) {
-              // Check if task already exists (don't duplicate)
               const existingIdx = tasks.findIndex(t => t.id === entry.taskId);
               if (existingIdx === -1 && entry.newState) {
                   const restoredTask = { ...entry.newState } as TodoItem;
@@ -1393,7 +1586,7 @@
           }
       }
 
-      // For delete redo (from undoing a create), we need to delete the task again
+      // Handle delete task actions
       if (entry.action === 'delete') {
           const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
           if (taskIdx !== -1) {
@@ -1401,6 +1594,149 @@
               await activeAdapter.deleteTask(entry.taskId);
               showNotification('Redo: Task deleted', 'info');
           }
+      }
+
+      // Handle bulk complete actions
+      if (entry.action === 'bulkComplete') {
+          const taskIds = entry.taskIds || [];
+          for (const taskId of taskIds) {
+              const taskIdx = tasks.findIndex(t => t.id === taskId);
+              if (taskIdx !== -1 && entry.newState?.tasks?.[taskId]) {
+                  const task = tasks[taskIdx];
+                  const redone = {
+                      ...task,
+                      isChecked: entry.newState.tasks[taskId].isChecked,
+                      updatedAt: new Date(),
+                      hlc_timestamp: hlc.now()
+                  };
+                  tasks[taskIdx] = redone;
+                  await activeAdapter.saveTask(redone);
+              }
+          }
+          showNotification('Redo: Tasks checked', 'success');
+      }
+
+      // Handle bulk delete actions
+      if (entry.action === 'bulkDelete') {
+          const taskIds = entry.taskIds || [];
+          tasks = tasks.filter(t => !taskIds.includes(t.id));
+          for (const taskId of taskIds) {
+              await activeAdapter.deleteTask(taskId);
+          }
+          showNotification('Redo: Tasks deleted', 'info');
+      }
+
+      // Handle bulk move actions
+      if (entry.action === 'bulkMove') {
+          const taskIds = entry.taskIds || [];
+          const targetProjectId = entry.metadata?.targetProjectId;
+          for (const taskId of taskIds) {
+              const taskIdx = tasks.findIndex(t => t.id === taskId);
+              if (taskIdx !== -1) {
+                  const task = tasks[taskIdx];
+                  const redone = {
+                      ...task,
+                      projectId: targetProjectId === 'inbox' ? undefined : targetProjectId,
+                      updatedAt: new Date(),
+                      hlc_timestamp: hlc.now()
+                  };
+                  tasks[taskIdx] = redone;
+                  await activeAdapter.saveTask(redone);
+              }
+          }
+          showNotification('Redo: Tasks moved', 'success');
+      }
+
+      // Handle move task actions
+      if (entry.action === 'moveTask') {
+          const taskIdx = tasks.findIndex(t => t.id === entry.taskId);
+          if (taskIdx !== -1) {
+              const task = tasks[taskIdx];
+              const redone = {
+                  ...task,
+                  projectId: entry.metadata?.targetProjectId === 'inbox' ? undefined : entry.metadata?.targetProjectId,
+                  updatedAt: new Date(),
+                  hlc_timestamp: hlc.now()
+              };
+              tasks[taskIdx] = redone;
+              await activeAdapter.saveTask(redone);
+          }
+          showNotification('Redo: Task moved', 'success');
+      }
+
+      // Handle create project actions
+      if (entry.action === 'createProject') {
+          if (entry.newState !== null) {
+              const existingIdx = projects.findIndex(p => p.id === entry.projectId);
+              if (existingIdx === -1 && entry.newState) {
+                  const restoredProject = { ...entry.newState } as Project;
+                  projects = [...projects, restoredProject];
+                  await activeAdapter.saveProject(restoredProject);
+                  showNotification('Redo: Project restored', 'success');
+              }
+          }
+      }
+
+      // Handle delete project actions
+      if (entry.action === 'deleteProject') {
+          const projectIdx = projects.findIndex(p => p.id === entry.projectId);
+          if (projectIdx !== -1) {
+              projects = projects.filter(p => p.id !== entry.projectId);
+              await activeAdapter.deleteProject(entry.projectId);
+              showNotification('Redo: Project deleted', 'info');
+          }
+      }
+
+      // Handle move project actions (between groups)
+      if (entry.action === 'moveProject') {
+          const projectIdx = projects.findIndex(p => p.id === entry.projectId);
+          if (projectIdx !== -1) {
+              const project = projects[projectIdx];
+              const redone = {
+                  ...project,
+                  parentId: entry.metadata?.targetGroupId,
+                  updatedAt: new Date(),
+                  hlc_timestamp: hlc.now()
+              };
+              projects[projectIdx] = redone;
+              await activeAdapter.saveProject(redone);
+          }
+          showNotification('Redo: Project moved', 'success');
+      }
+
+      // Handle create project group actions
+      if (entry.action === 'createProjectGroup') {
+          if (entry.newState !== null) {
+              const existingIdx = projectGroups.findIndex(g => g.id === entry.projectGroupId);
+              if (existingIdx === -1 && entry.newState) {
+                  const restoredGroup = { ...entry.newState } as ProjectGroup;
+                  projectGroups = [...projectGroups, restoredGroup];
+                  await activeAdapter.saveProjectGroup(restoredGroup);
+                  showNotification('Redo: Group restored', 'success');
+              }
+          }
+      }
+
+      // Handle delete project group actions
+      if (entry.action === 'deleteProjectGroup') {
+          const groupIdx = projectGroups.findIndex(g => g.id === entry.projectGroupId);
+          if (groupIdx !== -1) {
+              projectGroups = projectGroups.filter(g => g.id !== entry.projectGroupId);
+              await activeAdapter.deleteProjectGroup(entry.projectGroupId);
+              showNotification('Redo: Group deleted', 'info');
+          }
+      }
+
+      // Handle reorder project group actions
+      if (entry.action === 'reorderProjectGroup') {
+          projectGroups = entry.newState?.groups || [];
+          showNotification('Redo: Group order restored', 'info');
+      }
+
+      // Handle reorder project actions
+      if (entry.action === 'reorderProject') {
+          projects = entry.newState?.projects || [];
+          showNotification('Redo: Project order restored', 'info');
       }
   }
 
@@ -1609,7 +1945,13 @@
   async function bulkCompleteTasks() {
       const now = new Date();
       const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
-      
+
+      // Record previous state for undo
+      const previousState: Record<string, { isChecked: boolean }> = {};
+      selectedTasks.forEach(t => {
+          previousState[t.id] = { isChecked: t.isChecked };
+      });
+
       for (const task of selectedTasks) {
           const updated = { ...task, isChecked: true, updatedAt: now, hlc_timestamp: hlc.now() };
           await activeAdapter.saveTask(updated);
@@ -1620,26 +1962,36 @@
               projectId: task.projectId,
           });
       }
-      
+
       // Refresh tasks array
-      tasks = tasks.map(t => 
-          selectedTaskIds.has(t.id) 
+      tasks = tasks.map(t =>
+          selectedTaskIds.has(t.id)
               ? { ...t, isChecked: true, updatedAt: now, hlc_timestamp: hlc.now() }
               : t
       );
-      
+
+      // Record history for undo
+      historyManager.record('bulkComplete', undefined, { tasks: previousState }, null, undefined, Array.from(selectedTaskIds));
+
       clearSelection();
       showNotification('Tasks completed', 'success');
   }
 
   async function bulkDeleteTasks() {
       const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
-      
+
+      // Record previous state for undo
+      const deletedTasks = selectedTasks.map(t => ({ ...t }));
+
       for (const task of selectedTasks) {
           await activeAdapter.deleteTask(task.id);
       }
-      
+
       tasks = tasks.filter(t => !selectedTaskIds.has(t.id));
+
+      // Record history for undo
+      historyManager.record('bulkDelete', undefined, { tasks: deletedTasks }, null, undefined, Array.from(selectedTaskIds));
+
       clearSelection();
       showNotification(`${selectedTasks.length} task(s) deleted`, 'success');
   }
@@ -1647,28 +1999,40 @@
   async function bulkMoveTasks(targetProjectId: string) {
       const now = new Date();
       const selectedTasks = tasks.filter(t => selectedTaskIds.has(t.id));
-      
+
+      // Record previous state for undo
+      const previousState: Record<string, { projectId?: string }> = {};
+      selectedTasks.forEach(t => {
+          previousState[t.id] = { projectId: t.projectId };
+      });
+
       for (const task of selectedTasks) {
-          const updated = { 
-              ...task, 
+          const updated = {
+              ...task,
               projectId: targetProjectId === 'inbox' ? undefined : targetProjectId,
-              updatedAt: now, 
-              hlc_timestamp: hlc.now() 
+              updatedAt: now,
+              hlc_timestamp: hlc.now()
           };
           await activeAdapter.saveTask(updated);
       }
-      
-      tasks = tasks.map(t => 
-          selectedTaskIds.has(t.id) 
-              ? { 
-                  ...t, 
+
+      tasks = tasks.map(t =>
+          selectedTaskIds.has(t.id)
+              ? {
+                  ...t,
                   projectId: targetProjectId === 'inbox' ? undefined : targetProjectId,
-                  updatedAt: now, 
-                  hlc_timestamp: hlc.now() 
+                  updatedAt: now,
+                  hlc_timestamp: hlc.now()
                 }
               : t
       );
-      
+
+      // Record history for undo
+      historyManager.record('bulkMove', undefined, { tasks: previousState }, null, undefined, Array.from(selectedTaskIds), {
+          sourceProjectId: previousState[Array.from(selectedTaskIds)[0]]?.projectId,
+          targetProjectId
+      });
+
       clearSelection();
       showNotification(`${selectedTasks.length} task(s) moved`, 'success');
   }
@@ -1679,6 +2043,19 @@
 </script>
 
 <div class="app-container">
+  {#if isMatrixTheme}
+      <div class="matrix-bg" aria-hidden="true">
+          {#each matrixColumns as column}
+              <div 
+                  class="matrix-column" 
+                  style="left: {column.left}%; animation-duration: {column.duration}s; animation-delay: {column.delay}s"
+              >
+                  {column.code}
+              </div>
+          {/each}
+      </div>
+  {/if}
+  
   <Sidebar
       {projects}
       {projectGroups}

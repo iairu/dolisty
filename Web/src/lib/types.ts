@@ -17,6 +17,7 @@ export interface TodoItem {
     attachments: string[]; // List of file paths or identifiers
     comments?: Comment[];
     history?: ActionLog[];
+    customFields?: CustomField[]; // Project-specific custom fields
     updatedAt: Date; // For sync conflict resolution
 
     // RESEARCH 3.2: Field-Level Conflict Resolution
@@ -28,6 +29,16 @@ export interface TodoItem {
 
     // Recurring task: reference to original task
     originalTaskId?: string; // For cloned instances
+}
+
+export interface CustomField {
+    id: string;
+    name: string;
+    type: 'text' | 'number' | 'date' | 'select' | 'checkbox';
+    value: string | number | boolean | null;
+    options?: string[]; // For select type
+    projectId: string; // Custom fields are project-specific
+    sortOrder: number;
 }
 
 export interface RecurrenceRule {
