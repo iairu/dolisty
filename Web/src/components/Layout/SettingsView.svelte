@@ -468,6 +468,36 @@
                 <p class="setting-description">Enables karma, achievements, EXP bar, and notifications</p>
 
                 <div class="setting-row">
+                    <span>🔔 Test Notification</span>
+                    <button
+                        class="btn btn-small"
+                        onclick={() => {
+                            const sendTest = async () => {
+                                console.log('[Settings] Test notification button clicked');
+                                try {
+                                    const { invoke } = await import('@tauri-apps/api/core');
+                                    
+                                    console.log('[Settings] Sending notification via invoke...');
+                                    const result = await invoke('send_notification', {
+                                        payload: {
+                                            title: 'Test Notification',
+                                            body: 'This is a test notification from 2DoListy!'
+                                        }
+                                    });
+                                    console.log('[Settings] Invoke result:', result);
+                                } catch (e) {
+                                    console.error('[Settings] Error:', e);
+                                    alert('Failed to send notification: ' + e);
+                                }
+                            };
+                            sendTest();
+                        }}
+                    >
+                        Send Test
+                    </button>
+                </div>
+
+                <div class="setting-row">
                     <span>Keyboard Hints</span>
                     <button
                         class="toggle-btn"

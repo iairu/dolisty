@@ -825,4 +825,37 @@ add the ability to delete comments
 add the ability to scroll a mindmap node on hover even when it is not focused (show the scrollbar as well), but when a node the cursor is hovering over has no overflow, scroll the mindmap instead
 
 when unchecking a previously checked task or subtask, remove karma previously awarded
+
+add tauri app icon by copying it from Assets/icon.png, when the app is loading and web view is not ready, show the icon (breathing effect) instead of just a blank screen
+
+now make the desktop icon of the compiled tauri app the same png file
+
+implement desktop notifications in tauri for scheduled tasks (including the reoccuring ones)
+
+warning: unused import: `tauri_plugin_notification::NotificationExt`
+ --> src/lib.rs:4:5
+  |
+4 | use tauri_plugin_notification::NotificationExt;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `two-dolisty` (lib) generated 1 warning (run `cargo fix --lib -p two-dolisty` to apply 1 suggestion)
+
+add "test notification" button into settings
+
+the send test button does not respect theme colors and does nothing on click
+
+the send test button now appears correctly themed, but does nothing on click
+
+the notification only asks for permission once, but does not show any notifications, i have selected accept for notifications already in macos
+
+the notification is still not working, make sure to send notification data to tauri rust backend first then fire the notification from there
+
+the notification still does not fire, neither from frontend nor from the help menu
+
+create a custom rust window for notifications that behaves just like the native macos notification window with equivalent size and positioning, use it instead of native notifications for better control, include a snooze button in the custom notification banner
+
+the custom notification should be in a new window without window controls that is always on top, not in the existing main Svelte window
+
 ---

@@ -37,6 +37,7 @@
   import { shortcutManager } from './lib/ShortcutManager';
   import { historyManager } from './lib/HistoryManager';
   import { karmaNotificationService } from './lib/KarmaNotificationService';
+  import { notificationService } from './lib/NotificationService';
   import { AutoExportService } from './services/AutoExportService';
 
   // Get HLC instance once
@@ -407,6 +408,16 @@
     window.addEventListener('navigateProject', handleNavigateProject);
     window.addEventListener('navigateTag', handleNavigateTag);
 
+    // Initialize desktop notifications
+    notificationService.init();
+
+    // Check for due tasks every time tasks are updated
+    $effect(() => {
+      if (tasks.length > 0) {
+        notificationService.checkDueTasks(tasks);
+      }
+    });
+
     return () => {
         window.removeEventListener('resize', handleResize);
         window.removeEventListener('keydown', handleGlobalKeydown);
@@ -415,6 +426,7 @@
         window.removeEventListener('settingChanged', handleSettingChanged);
         window.removeEventListener('gameModeChanged', handleGameModeChanged);
         shortcutManager.destroy();
+        notificationService.stopPeriodicCheck();
     };
   });
 
@@ -1221,6 +1233,9 @@
       if (idx !== -1) tasks[idx] = updated;
 
       await activeAdapter.saveTask(updated);
+
+      // Clear notification tracking for this task so it can be notified again if re-unchecked
+      notificationService.removeTaskFromTracking(task.id);
 
       // If this is a parent task (has subtasks), automatically check/uncheck all subtasks
       const subtasks = tasks.filter(t => t.parentId === task.id);

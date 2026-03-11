@@ -5,6 +5,14 @@ import { svelte } from '@sveltejs/vite-plugin-svelte'
 export default defineConfig({
   plugins: [svelte()],
   base: './', // Ensure relative paths for assets
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        notification: 'notification.html'
+      }
+    }
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
