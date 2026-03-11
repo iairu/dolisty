@@ -911,3 +911,9 @@ the button doesnt do anything despite me having two subtasks
 
 the add all subtasks button expects subtasks to be given as props, but that implementation is missing, you need to adjust the Task Modal to gather the subtasks from it and push into the NodeSystem as props, however make sure there is a one-way sync so when new subtasks arrive, the mindmap on which at least one "SUB" exists will automatically show missing "SUB"s
 
+make sure clicking on a connection path in mindmap removes the connection
+
+i can only see the connections on hover as their css is not correct, fix please
+
+make sure that new nodes are not automatically connected to the MAIN node and that i can connect any node (MAIN, SUB or default) to any other node (MAIN, SUB or default)
+

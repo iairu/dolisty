@@ -375,17 +375,6 @@
     };
 
     nodes = [...nodes, newNode];
-
-    // Connect from currently selected node, or main node if none selected
-    const fromNodeId = selectedNodeId || (nodes.find(n => n.isMain)?.id ?? null);
-    if (fromNodeId) {
-      connections = [...connections, {
-        id: `conn-${Date.now()}`,
-        fromId: fromNodeId,
-        toId: newNode.id
-      }];
-    }
-
     saveLayout();
   }
 
@@ -694,7 +683,7 @@
               d="M {fromPos.x} {fromPos.y} C {fromPos.x + 50} {fromPos.y}, {toPos.x - 50} {toPos.y}, {toPos.x} {toPos.y}"
               onclick={(e) => {
                 e.stopPropagation();
-                if (selectedNodeId) deleteConnection(conn.id);
+                deleteConnection(conn.id);
               }}
               style="pointer-events: stroke;"
             />
@@ -822,7 +811,6 @@
           </div>
 
           <!-- Input socket (left side) -->
-          {#if !node.isMain && !node.isSubtask}
           <div
             class="node-socket input-socket"
             class:active={isConnecting && connectionStartId === node.id}
@@ -838,10 +826,8 @@
             }}
             title="Drag to connect or drop connection here"
           ></div>
-          {/if}
 
           <!-- Output socket (right side) -->
-          {#if !node.isMain && !node.isSubtask}
           <div
             class="node-socket output-socket"
             class:active={isConnecting && connectionStartId === node.id}
@@ -857,7 +843,6 @@
             }}
             title="Drag to connect"
           ></div>
-          {/if}
 
           <!-- Resize handle -->
           <div
@@ -1020,7 +1005,6 @@
     stroke-linecap: round;
     opacity: 0.95;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
-    stroke: url(#connection-gradient);
   }
 
   .connection-line:hover {
