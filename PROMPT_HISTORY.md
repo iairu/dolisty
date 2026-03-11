@@ -772,3 +772,6 @@ show the mind map connections behind paragraphs not above them
 add full markdown support to paragraphs e.g. heading markdown automatically changing size of the line and with bold, italic, and other markdown formatting supported
 
 the node connections seem to bug out on reopening of the modal, remember exact x and y coordinates of both the beginning and end of the connection between any two paragraphs
+
+make the main description area of paragraphs resizeable and draggable like a flying paragraph, but undeleteable (show that it is the main area by bolder border)
+

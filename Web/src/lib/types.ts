@@ -54,6 +54,11 @@ export interface ParagraphConnection {
     toId: string;
     fromHandle: 'top' | 'right' | 'bottom' | 'left';
     toHandle: 'top' | 'right' | 'bottom' | 'left';
+    // Store exact coordinates for persistent rendering
+    fromX?: number;
+    fromY?: number;
+    toX?: number;
+    toY?: number;
 }
 
 export interface CustomField {

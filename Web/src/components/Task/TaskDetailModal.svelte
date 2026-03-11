@@ -54,6 +54,11 @@
       toId: string;
       fromHandle: 'top' | 'right' | 'bottom' | 'left';
       toHandle: 'top' | 'right' | 'bottom' | 'left';
+      // Store exact coordinates for persistent rendering
+      fromX?: number;
+      fromY?: number;
+      toX?: number;
+      toY?: number;
   }
 
   // Load saved paragraph layout or initialize with main paragraph
@@ -286,15 +291,28 @@
   function completeConnection(e: MouseEvent, paraId: string, handle: 'top' | 'right' | 'bottom' | 'left') {
       e.stopPropagation();
       if (isConnecting && connectionStartId && connectionStartId !== paraId) {
-          // Create new connection
-          const newConnection: ParagraphConnection = {
-              id: `conn-${Date.now()}`,
-              fromId: connectionStartId,
-              toId: paraId,
-              fromHandle: connectionStartHandle!,
-              toHandle: handle
-          };
-          connections = [...connections, newConnection];
+          // Calculate exact coordinates for both ends
+          const startPara = flyingParagraphs.find(p => p.id === connectionStartId);
+          const endPara = flyingParagraphs.find(p => p.id === paraId);
+          
+          if (startPara && endPara) {
+              const startPos = getHandlePosition(startPara, connectionStartHandle!);
+              const endPos = getHandlePosition(endPara, handle);
+              
+              // Create new connection with stored coordinates
+              const newConnection: ParagraphConnection = {
+                  id: `conn-${Date.now()}`,
+                  fromId: connectionStartId,
+                  toId: paraId,
+                  fromHandle: connectionStartHandle!,
+                  toHandle: handle,
+                  fromX: startPos.x,
+                  fromY: startPos.y,
+                  toX: endPos.x,
+                  toY: endPos.y
+              };
+              connections = [...connections, newConnection];
+          }
       }
       isConnecting = false;
       connectionStartId = null;
@@ -334,7 +352,7 @@
       e.preventDefault();
       e.stopPropagation();
       const para = flyingParagraphs.find(p => p.id === id);
-      if (!para || para.isMain) return;
+      if (!para) return;
 
       draggedParagraphId = id;
 
@@ -401,12 +419,48 @@
   function handleGlobalMouseUp() {
       if (draggedParagraphId) {
           handleParagraphDrop({ stopPropagation: () => {} } as MouseEvent, draggedParagraphId);
+          // Update connection coordinates after drag
+          updateConnectionCoordinates(draggedParagraphId);
+      }
+      if (resizingParagraphId) {
+          // Update connection coordinates after resize
+          updateConnectionCoordinates(resizingParagraphId);
       }
       resizingParagraphId = null;
       resizeStartPos = null;
       if (isConnecting) {
           cancelConnection();
       }
+  }
+
+  // Update connection coordinates when paragraph moves or resizes
+  function updateConnectionCoordinates(paraId: string) {
+      const para = flyingParagraphs.find(p => p.id === paraId);
+      if (!para) return;
+      
+      connections = connections.map(conn => {
+          let updated = false;
+          let newFromX = conn.fromX;
+          let newFromY = conn.fromY;
+          let newToX = conn.toX;
+          let newToY = conn.toY;
+          
+          if (conn.fromId === paraId) {
+              const pos = getHandlePosition(para, conn.fromHandle);
+              newFromX = pos.x;
+              newFromY = pos.y;
+              updated = true;
+          }
+          
+          if (conn.toId === paraId) {
+              const pos = getHandlePosition(para, conn.toHandle);
+              newToX = pos.x;
+              newToY = pos.y;
+              updated = true;
+          }
+          
+          return updated ? { ...conn, fromX: newFromX, fromY: newFromY, toX: newToX, toY: newToY } : conn;
+      });
   }
 
   function handleResizeStart(e: MouseEvent, id: string) {
@@ -421,6 +475,8 @@
           startWidth: para.width || 200,
           startHeight: para.height || 100
       };
+      
+      // Update connection coordinates after resize ends (handled in mouseup)
   }
 
   function updateParagraphDimensions(id: string, width: number, height: number) {
@@ -720,20 +776,34 @@
                         <!-- SVG layer for connection lines (rendered first to be behind paragraphs) -->
                         <svg class="connections-svg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0;">
                             {#each connections as conn (conn.id)}
-                                {@const fromPara = flyingParagraphs.find(p => p.id === conn.fromId)}
-                                {@const toPara = flyingParagraphs.find(p => p.id === conn.toId)}
-                                {@const fromPos = fromPara ? getHandlePosition(fromPara, conn.fromHandle) : null}
-                                {@const toPos = toPara ? getHandlePosition(toPara, conn.toHandle) : null}
-                                {#if fromPos && toPos}
+                                {#if conn.fromX !== undefined && conn.fromY !== undefined && conn.toX !== undefined && conn.toY !== undefined}
+                                    <!-- Use stored coordinates for persistent rendering -->
                                     <path
                                         class="connection-line"
-                                        d="M {fromPos.x} {fromPos.y} C {fromPos.x} {(fromPos.y + toPos.y) / 2}, {toPos.x} {(fromPos.y + toPos.y) / 2}, {toPos.x} {toPos.y}"
+                                        d="M {conn.fromX} {conn.fromY} C {conn.fromX} {(conn.fromY + conn.toY) / 2}, {conn.toX} {(conn.fromY + conn.toY) / 2}, {conn.toX} {conn.toY}"
                                         onclick={(e) => {
                                             e.stopPropagation();
                                             if (selectedParagraphId) deleteConnection(conn.id);
                                         }}
                                         style="pointer-events: stroke;"
                                     />
+                                {:else}
+                                    <!-- Fallback: calculate positions dynamically (for old connections without stored coords) -->
+                                    {@const fromPara = flyingParagraphs.find(p => p.id === conn.fromId)}
+                                    {@const toPara = flyingParagraphs.find(p => p.id === conn.toId)}
+                                    {@const fromPos = fromPara ? getHandlePosition(fromPara, conn.fromHandle) : null}
+                                    {@const toPos = toPara ? getHandlePosition(toPara, conn.toHandle) : null}
+                                    {#if fromPos && toPos}
+                                        <path
+                                            class="connection-line"
+                                            d="M {fromPos.x} {fromPos.y} C {fromPos.x} {(fromPos.y + toPos.y) / 2}, {toPos.x} {(fromPos.y + toPos.y) / 2}, {toPos.x} {toPos.y}"
+                                            onclick={(e) => {
+                                                e.stopPropagation();
+                                                if (selectedParagraphId) deleteConnection(conn.id);
+                                            }}
+                                            style="pointer-events: stroke;"
+                                        />
+                                    {/if}
                                 {/if}
                             {/each}
                             {#if isConnecting && connectionStartId && connectionMousePos}
@@ -761,13 +831,14 @@
                                     selectParagraph(para.id);
                                 }}
                                 onmousedown={(e) => {
-                                    if (e.button === 0 && !para.isMain) {
-                                        // Left click - prepare for drag
+                                    if (e.button === 0) {
+                                        // Left click - prepare for drag (works for all paragraphs including main)
                                         const handle = e.target as HTMLElement;
                                         if (!handle.closest('.connection-handle') &&
                                             !handle.closest('.paragraph-resize-handle') &&
                                             !handle.closest('.paragraph-delete-btn') &&
-                                            !handle.closest('textarea')) {
+                                            !handle.closest('textarea') &&
+                                            !handle.closest('.md-render')) {
                                             startParagraphDrag(e, para.id);
                                         }
                                     }
@@ -808,13 +879,16 @@
                                 <!-- Drag handle (shown for all paragraphs) -->
                                 <div
                                     class="paragraph-drag-handle"
-                                    title={para.isMain ? "Main paragraph (can be dragged)" : "Drag to move"}
+                                    title={para.isMain ? "📌 Main Description Area (drag to move, resize to adjust)" : "Drag to move"}
                                 >
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <line x1="8" y1="6" x2="21" y2="6"></line>
                                         <line x1="8" y1="12" x2="21" y2="12"></line>
                                         <line x1="8" y1="18" x2="21" y2="18"></line>
                                     </svg>
+                                    {#if para.isMain}
+                                        <span class="main-label">Main</span>
+                                    {/if}
                                 </div>
 
                                 <!-- Content area with markdown rendering -->
@@ -2540,33 +2614,37 @@
     }
 
     .flying-paragraph.is-main {
-        position: relative;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        border: 2px solid var(--color-border);
+        border: 3px solid var(--color-primary);
         border-radius: 8px;
-        box-shadow: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 6;
     }
 
     .flying-paragraph.is-main:hover {
         border-color: var(--color-primary);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
 
     .flying-paragraph.is-main.selected {
         border-color: var(--color-primary);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
     }
 
     .flying-paragraph.is-main .paragraph-drag-handle {
-        display: flex; /* Always show drag handle for main paragraph */
+        display: flex;
+        background: var(--color-primary);
+        color: white;
+    }
+
+    .flying-paragraph.is-main .paragraph-drag-handle svg {
+        stroke: white;
     }
 
     .paragraph-drag-handle {
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 6px;
         padding: 4px 8px;
         background: var(--color-bg-hover);
         border-bottom: 1px solid var(--color-border);
@@ -2584,6 +2662,18 @@
 
     .paragraph-drag-handle:active {
         cursor: grabbing;
+    }
+
+    .main-label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        opacity: 0.9;
+    }
+
+    .flying-paragraph.is-main .paragraph-drag-handle .main-label {
+        color: white;
     }
 
     .paragraph-content-wrapper {
