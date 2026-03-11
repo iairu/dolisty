@@ -61,40 +61,27 @@
       toY?: number;
   }
 
-  // Load saved paragraph layout or initialize with main paragraph
+  // Load saved paragraph layout or initialize with empty main paragraph
   const savedLayout = task._paragraphLayout;
   const savedConnections = task._paragraphConnections || [];
   let flyingParagraphs = $state<FlyingParagraph[]>(
     savedLayout && savedLayout.length > 0
       ? savedLayout.map(layout => ({
           ...layout,
-          content: layout.isMain ? (task.notes || '') : (layout.content || '')
+          content: layout.content || ''
         }))
-      : task.notes 
-        ? [{ 
-            id: 'main-1', 
-            content: task.notes, 
-            x: 0, 
-            y: 0, 
-            width: 0, 
-            height: 0, 
-            isMain: true,
-            fontSize: 14,
-            fontWeight: 'normal',
-            fontFamily: 'inherit'
-          }]
-        : [{ 
-            id: 'main-1', 
-            content: '', 
-            x: 0, 
-            y: 0, 
-            width: 0, 
-            height: 0, 
-            isMain: true,
-            fontSize: 14,
-            fontWeight: 'normal',
-            fontFamily: 'inherit'
-          }]
+      : [{
+          id: 'main-1',
+          content: '',
+          x: 0,
+          y: 0,
+          width: 0,
+          height: 0,
+          isMain: true,
+          fontSize: 14,
+          fontWeight: 'normal',
+          fontFamily: 'inherit'
+        }]
   );
   
   let draggedParagraphId = $state<string | null>(null);
@@ -106,14 +93,29 @@
   let focusedParagraphId = $state<string | null>(null);
   let paragraphFocusPending = $state(false);
   let editingParagraphId = $state<string | null>(null); // Track which paragraph is in edit mode
-  
+
+  // Canvas pan/zoom state for infinite canvas
+  let canvasScale = $state(1);
+  let canvasOffsetX = $state(0);
+  let canvasOffsetY = $state(0);
+  let isPanning = $state(false);
+  let panStartPos = $state<{ x: number, y: number } | null>(null);
+  let canvasContainerRef: HTMLDivElement | null = null;
+
+  // Tab/View state for main content area
+  type MainViewMode = 'markdown' | 'mindmap' | 'subtasks' | 'comments';
+  let activeView = $state<MainViewMode>(task._viewMode || 'markdown');
+
+  // Separate markdown content for description (independent of mindmap paragraphs)
+  let markdownContent = $state(task.notes || '');
+
   // Connection state for mind map functionality
   let connections = $state<ParagraphConnection[]>(savedConnections);
   let isConnecting = $state(false);
   let connectionStartId = $state<string | null>(null);
   let connectionStartHandle = $state<'top' | 'right' | 'bottom' | 'left' | null>(null);
   let connectionMousePos = $state<{ x: number, y: number } | null>(null);
-  
+
   // Track paragraph dimensions for accurate positioning
   let paragraphDimensions = $state<Map<string, { width: number, height: number }>>(new Map());
 
@@ -169,7 +171,7 @@
       // Check if sparkles are enabled in localStorage
       const stored = localStorage.getItem('sparklesEnabled');
       sparklesEnabled = stored !== 'false'; // Default to true
-      
+
       // Initialize paragraph dimensions after mount
       setTimeout(() => {
           flyingParagraphs.forEach(para => {
@@ -180,7 +182,111 @@
               }
           });
       }, 100);
+
+      // Center canvas on main paragraph
+      setTimeout(() => {
+          const mainPara = flyingParagraphs.find(p => p.isMain);
+          if (mainPara && canvasContainerRef) {
+              const container = canvasContainerRef;
+              const containerRect = container.getBoundingClientRect();
+              const paraWidth = mainPara.width || containerRect.width;
+              const paraHeight = paragraphDimensions.get(mainPara.id)?.height || 100;
+
+              // Center the main paragraph
+              canvasOffsetX = (containerRect.width - paraWidth) / 2;
+              canvasOffsetY = (containerRect.height - paraHeight) / 2;
+          }
+      }, 200);
   });
+
+  // Handle canvas zoom with Ctrl+mouse wheel or trackpad pinch
+  function handleCanvasWheel(e: WheelEvent) {
+      // Ctrl/Cmd + wheel for zoom
+      if (e.ctrlKey || e.metaKey || e.deltaY !== 0) {
+          e.preventDefault();
+
+          const container = canvasContainerRef;
+          if (!container) return;
+
+          const rect = container.getBoundingClientRect();
+          const mouseX = e.clientX - rect.left;
+          const mouseY = e.clientY - rect.top;
+
+          // Calculate zoom factor (trackpad has smaller delta values)
+          const zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
+          const newScale = Math.min(Math.max(canvasScale * zoomFactor, 0.1), 5);
+
+          // Adjust offset to zoom toward mouse position
+          const scaleRatio = newScale / canvasScale;
+          canvasOffsetX = mouseX - (mouseX - canvasOffsetX) * scaleRatio;
+          canvasOffsetY = mouseY - (mouseY - canvasOffsetY) * scaleRatio;
+          canvasScale = newScale;
+      }
+  }
+
+  // Handle canvas panning - right click drag or middle mouse or space+drag
+  function handleCanvasMouseDown(e: MouseEvent) {
+      // Right click (button 2), middle mouse (button 1), or Alt+left click
+      if (e.button === 1 || e.button === 2 || (e.button === 0 && e.altKey)) {
+          e.preventDefault();
+          isPanning = true;
+          panStartPos = { x: e.clientX - canvasOffsetX, y: e.clientY - canvasOffsetY };
+          if (canvasContainerRef) {
+              canvasContainerRef.classList.add('panning');
+          }
+      }
+  }
+
+  function handleCanvasMouseMove(e: MouseEvent) {
+      if (isPanning && panStartPos) {
+          canvasOffsetX = e.clientX - panStartPos.x;
+          canvasOffsetY = e.clientY - panStartPos.y;
+      }
+  }
+
+  function handleCanvasMouseUp(e: MouseEvent) {
+      if (isPanning) {
+          isPanning = false;
+          panStartPos = null;
+          if (canvasContainerRef) {
+              canvasContainerRef.classList.remove('panning');
+          }
+      }
+  }
+
+  // Pinch zoom support for touch devices
+  let initialPinchDistance = $state(0);
+  let initialPinchScale = $state(1);
+
+  function handleTouchStart(e: TouchEvent) {
+      if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          initialPinchDistance = Math.sqrt(dx * dx + dy * dy);
+          initialPinchScale = canvasScale;
+      }
+  }
+
+  function handleTouchMove(e: TouchEvent) {
+      if (e.touches.length === 2 && initialPinchDistance > 0) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const scaleRatio = distance / initialPinchDistance;
+          canvasScale = Math.min(Math.max(initialPinchScale * scaleRatio, 0.25), 3);
+      }
+  }
+
+  function handleTouchEnd() {
+      initialPinchDistance = 0;
+  }
+
+  function resetCanvasView() {
+      canvasScale = 1;
+      canvasOffsetX = 0;
+      canvasOffsetY = 0;
+  }
 
   // Focus new paragraph textarea when added
   $effect(() => {
@@ -221,12 +327,6 @@
   }
 
   // Flying paragraph management
-  function syncNotes() {
-      // Only save main paragraph content to notes (for list view display)
-      const mainPara = flyingParagraphs.find(p => p.isMain);
-      notes = mainPara?.content || '';
-  }
-
   function addFlyingParagraph(x?: number, y?: number) {
       const container = editorContainerRef;
       const newX = x ?? (container ? container.clientWidth / 2 - 150 : 100);
@@ -356,13 +456,16 @@
 
       draggedParagraphId = id;
 
-      // Calculate offset from mouse to paragraph position
-      const container = editorContainerRef;
+      // Calculate offset from mouse to paragraph position (accounting for canvas zoom/pan)
+      const container = canvasContainerRef;
       if (container) {
           const rect = container.getBoundingClientRect();
+          // Convert screen coordinates to canvas coordinates
+          const canvasX = (e.clientX - rect.left - canvasOffsetX) / canvasScale;
+          const canvasY = (e.clientY - rect.top - canvasOffsetY) / canvasScale;
           draggedParagraphOffset = {
-              dx: e.clientX - rect.left - para.x,
-              dy: e.clientY - rect.top - para.y
+              dx: canvasX - para.x,
+              dy: canvasY - para.y
           };
       }
   }
@@ -374,44 +477,47 @@
   }
 
   function handleGlobalMouseMove(e: MouseEvent) {
-      // Handle paragraph dragging
+      // Handle paragraph dragging (accounting for canvas zoom/pan)
       if (draggedParagraphId && draggedParagraphOffset) {
-          const container = editorContainerRef;
+          const container = canvasContainerRef;
           if (container) {
               const rect = container.getBoundingClientRect();
-              const newX = Math.max(0, Math.min(e.clientX - rect.left - draggedParagraphOffset.dx, rect.width - 100));
-              const newY = Math.max(0, Math.min(e.clientY - rect.top - draggedParagraphOffset.dy, rect.height - 50));
-              
+              // Convert screen coordinates to canvas coordinates
+              const canvasX = (e.clientX - rect.left - canvasOffsetX) / canvasScale;
+              const canvasY = (e.clientY - rect.top - canvasOffsetY) / canvasScale;
+              const newX = canvasX - draggedParagraphOffset.dx;
+              const newY = canvasY - draggedParagraphOffset.dy;
+
               flyingParagraphs = flyingParagraphs.map(p =>
                   p.id === draggedParagraphId ? { ...p, x: newX, y: newY } : p
               );
           }
       }
-      
+
       // Handle paragraph resizing
       if (resizingParagraphId && resizeStartPos) {
           const para = flyingParagraphs.find(p => p.id === resizingParagraphId);
           if (para) {
-              const deltaX = e.clientX - resizeStartPos.x;
-              const deltaY = e.clientY - resizeStartPos.y;
+              const deltaX = (e.clientX - resizeStartPos.x) / canvasScale;
+              const deltaY = (e.clientY - resizeStartPos.y) / canvasScale;
               flyingParagraphs = flyingParagraphs.map(p =>
                   p.id === resizingParagraphId
                       ? {
                           ...p,
-                          width: Math.max(100, resizeStartPos.startWidth + deltaX),
-                          height: Math.max(50, resizeStartPos.startHeight + deltaY)
+                          width: Math.max(100, (resizeStartPos.startWidth || 200) + deltaX),
+                          height: Math.max(50, (resizeStartPos.startHeight || 100) + deltaY)
                         }
                       : p
               );
           }
       }
-      
-      // Update connection mouse position
-      if (isConnecting && editorContainerRef) {
-          const rect = editorContainerRef.getBoundingClientRect();
+
+      // Update connection mouse position (accounting for canvas zoom/pan)
+      if (isConnecting && canvasContainerRef) {
+          const rect = canvasContainerRef.getBoundingClientRect();
           connectionMousePos = {
-              x: e.clientX - rect.left,
-              y: e.clientY - rect.top
+              x: (e.clientX - rect.left - canvasOffsetX) / canvasScale,
+              y: (e.clientY - rect.top - canvasOffsetY) / canvasScale
           };
       }
   }
@@ -475,7 +581,7 @@
           startWidth: para.width || 200,
           startHeight: para.height || 100
       };
-      
+
       // Update connection coordinates after resize ends (handled in mouseup)
   }
 
@@ -576,9 +682,6 @@
   }
 
   function save() {
-      // Sync flying paragraphs to notes before saving
-      syncNotes();
-
       // Auto-set due date for recurring tasks if not already set
       let finalDueDateStr = dueDateStr;
       if (isRecurring && !dueDateStr) {
@@ -608,7 +711,7 @@
           finalDueDateStr = today.toISOString().split('T')[0];
       }
 
-      // Save paragraph layout data (positions, sizes, styles, and content for non-main paragraphs)
+      // Save paragraph layout data (positions, sizes, styles, and content for all paragraphs)
       const paragraphLayout = flyingParagraphs.map(p => ({
           id: p.id,
           isMain: p.isMain,
@@ -619,13 +722,13 @@
           fontSize: p.fontSize,
           fontWeight: p.fontWeight,
           fontFamily: p.fontFamily,
-          content: p.isMain ? undefined : p.content // Main paragraph content is in notes
+          content: p.content
       }));
 
       const updatedTask: TodoItem = {
           ...task,
           title,
-          notes,
+          notes: markdownContent, // Save markdown content as notes
           priority,
           projectId: projectId === 'inbox' ? undefined : projectId,
           dueDate: finalDueDateStr ? new Date(finalDueDateStr) : undefined,
@@ -641,6 +744,7 @@
           } : undefined,
           _paragraphLayout: paragraphLayout,
           _paragraphConnections: connections,
+          _viewMode: activeView,
           updatedAt: new Date()
       };
       onsave(updatedTask);
@@ -679,6 +783,16 @@
       } catch (err) {
           console.error("Upload failed", err);
           alert("Upload failed");
+      }
+  }
+
+  function toggleTaskNote() {
+      if (title.startsWith('!')) {
+          // Turn into task - remove exclamation mark
+          title = title.slice(1).trim();
+      } else {
+          // Turn into note - add exclamation mark
+          title = '! ' + title;
       }
   }
 </script>
@@ -735,44 +849,121 @@
         onclick={(e) => e.stopPropagation()}
     >
         <div class="modal-body onenote-layout">
-            <!-- Left Column: Main Content (Markdown Editor Style) -->
+            <!-- Left Column: Main Content -->
             <div class="onenote-main">
-                <!-- Title Area - OneNote Style -->
-                <div class="onenote-title-area">
-                    <input
-                        type="text"
-                        class="onenote-title-input"
-                        bind:value={title}
-                        placeholder="Untitled Task"
-                    />
-                </div>
-
-                <!-- Description - Flying Paragraph Editor -->
-                <div class="onenote-editor-area">
-                    <div class="onenote-editor-toolbar">
-                        <span class="editor-label">Description</span>
-                        <div class="editor-toolbar-actions">
-                            <button class="toolbar-btn" onclick={() => addFlyingParagraph()} title="Add flying paragraph">
-                                +
+                <!-- Sticky Header with Title and Tabs -->
+                <div class="sticky-header">
+                    <!-- Title Area - OneNote Style -->
+                    <div class="onenote-title-area">
+                        <div class="title-row">
+                            <input
+                                type="text"
+                                class="onenote-title-input"
+                                bind:value={title}
+                                placeholder="Untitled Task"
+                            />
+                            <button
+                                class="title-toggle-btn"
+                                onclick={toggleTaskNote}
+                                title={title.startsWith('!') ? "Turn into Task" : "Turn into Note"}
+                            >
+                                {#if title.startsWith('!')}
+                                    <span class="toggle-icon">📝</span>
+                                    <span class="toggle-label">Note</span>
+                                {:else}
+                                    <span class="toggle-icon">✓</span>
+                                    <span class="toggle-label">Task</span>
+                                {/if}
                             </button>
                         </div>
                     </div>
 
-                    <!-- Flying paragraphs container - absolute positioning for free movement -->
-                    <div
-                        class="flying-paragraphs-container"
-                        bind:this={editorContainerRef}
-                        onmousemove={handleGlobalMouseMove}
-                        onmouseup={handleGlobalMouseUp}
-                        onmouseleave={handleGlobalMouseUp}
-                        onclick={(e) => {
-                            // Deselect on background click and cancel connection
-                            if (e.target === e.currentTarget) {
-                                selectedParagraphId = null;
-                                if (isConnecting) cancelConnection();
-                            }
-                        }}
-                    >
+                    <!-- View Tabs -->
+                    <div class="view-tabs">
+                        <button
+                            class="view-tab"
+                            class:active={activeView === 'markdown'}
+                            onclick={() => activeView = 'markdown'}
+                        >
+                            <span class="tab-icon">📄</span>
+                            Markdown
+                        </button>
+                        <button
+                            class="view-tab"
+                            class:active={activeView === 'mindmap'}
+                            onclick={() => activeView = 'mindmap'}
+                        >
+                            <span class="tab-icon">🗺️</span>
+                            Mind Map
+                        </button>
+                        <button
+                            class="view-tab"
+                            class:active={activeView === 'subtasks'}
+                            onclick={() => activeView = 'subtasks'}
+                        >
+                            <span class="tab-icon">✓</span>
+                            Subtasks
+                        </button>
+                        <button
+                            class="view-tab"
+                            class:active={activeView === 'comments'}
+                            onclick={() => activeView = 'comments'}
+                        >
+                            <span class="tab-icon">💬</span>
+                            Comments
+                        </button>
+                    </div>
+                </div>
+
+                <!-- View Content Area -->
+                <div class="view-content">
+                    <!-- Markdown View -->
+                    {#if activeView === 'markdown'}
+                        <div class="markdown-view">
+                            <textarea
+                                class="markdown-editor"
+                                bind:value={markdownContent}
+                                placeholder="Write your description in markdown..."
+                            ></textarea>
+                        </div>
+                    {/if}
+
+                    <!-- Mind Map View -->
+                    {#if activeView === 'mindmap'}
+                        <div class="mindmap-view">
+                            <!-- Infinite canvas container with pan/zoom -->
+                            <div
+                                class="canvas-container"
+                                bind:this={canvasContainerRef}
+                                onwheel={handleCanvasWheel}
+                                onmousedown={handleCanvasMouseDown}
+                                onmousemove={handleCanvasMouseMove}
+                                onmouseup={handleCanvasMouseUp}
+                                onmouseleave={handleCanvasMouseUp}
+                                ontouchstart={handleTouchStart}
+                                ontouchmove={handleTouchMove}
+                                ontouchend={handleTouchEnd}
+                            >
+                                <!-- Canvas content with transform -->
+                                <div
+                                    class="canvas-content"
+                                    style="transform: translate({canvasOffsetX}px, {canvasOffsetY}px) scale({canvasScale}); transform-origin: 0 0;"
+                                >
+                                    <!-- Flying paragraphs container - absolute positioning for free movement -->
+                                    <div
+                                        class="flying-paragraphs-container"
+                                        bind:this={editorContainerRef}
+                                        onmousemove={handleGlobalMouseMove}
+                                        onmouseup={handleGlobalMouseUp}
+                                        onmouseleave={handleGlobalMouseUp}
+                                        onclick={(e) => {
+                                            // Deselect on background click and cancel connection
+                                            if (e.target === e.currentTarget) {
+                                                selectedParagraphId = null;
+                                                if (isConnecting) cancelConnection();
+                                            }
+                                        }}
+                                    >
                         <!-- SVG layer for connection lines (rendered first to be behind paragraphs) -->
                         <svg class="connections-svg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0;">
                             {#each connections as conn (conn.id)}
@@ -985,57 +1176,69 @@
                                 {/if}
                             </div>
                         {/each}
-                    </div>
-                </div>
 
-                <!-- Subtasks Section -->
-                <div class="onenote-section">
-                    <div class="onenote-section-header">
-                        <span class="section-icon">✓</span>
-                        <span>Subtasks</span>
+                        <!-- Floating Add Button (bottom right corner) -->
+                        <button
+                            class="floating-add-btn"
+                            onclick={() => addFlyingParagraph()}
+                            title="Add flying paragraph (Ctrl+Click to add at specific location)"
+                        >
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
                     </div>
-                    <ul class="onenote-subtask-list">
-                        {#each subtasks as sub (sub.id)}
-                            <li class="onenote-subtask-item" onclick={(e) => {
-                                if (!sub.isChecked) triggerSparkles(e);
-                                ontoggleSubtask(sub);
-                            }}>
-                                <div class="onenote-checkbox" class:checked={sub.isChecked}>
-                                    {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
-                                </div>
-                                <span class:checked={sub.isChecked}>{sub.title}</span>
-                            </li>
-                        {/each}
-                    </ul>
-                    <div class="onenote-add-row">
-                        <span class="add-subtask-plus">+</span>
-                        <input
-                            type="text"
-                            bind:value={newSubtaskTitle}
-                            placeholder="Add a subtask"
-                            id="new-subtask-input"
-                            onkeydown={(e) => e.key === 'Enter' && addSubtask()}
-                        />
+                        </div>
                     </div>
-                </div>
+                    </div>
+                    {/if}
 
-                <!-- Comments Section -->
-                <div class="onenote-section">
-                    <div class="onenote-section-header">
-                        <span class="section-icon">💬</span>
-                        <span>Comments</span>
-                    </div>
-                    <div class="onenote-comments-container">
-                        <CommentThread
-                            comments={task.comments ?? []}
-                            taskId={task.id}
-                            onaddComment={async (detail: { taskId: string, text: string }) => {
-                                const c = await activeAdapter.addComment(detail.taskId, detail.text);
-                                task = { ...task, comments: [...(task.comments ?? []), c] };
-                                window.dispatchEvent(new Event('taskToggled'));
-                            }}
-                        />
-                    </div>
+                    <!-- Subtasks View -->
+                    {#if activeView === 'subtasks'}
+                        <div class="subtasks-view">
+                            <ul class="subtasks-list">
+                                {#each subtasks as sub (sub.id)}
+                                    <li class="subtask-item" onclick={(e) => {
+                                        if (!sub.isChecked) triggerSparkles(e);
+                                        ontoggleSubtask(sub);
+                                    }}>
+                                        <div class="subtask-checkbox" class:checked={sub.isChecked}>
+                                            {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
+                                        </div>
+                                        <span class:checked={sub.isChecked}>{sub.title}</span>
+                                    </li>
+                                {/each}
+                            </ul>
+                            <div class="add-subtask-row-fixed">
+                                <span class="add-subtask-plus">+</span>
+                                <input
+                                    type="text"
+                                    bind:value={newSubtaskTitle}
+                                    placeholder="Add a subtask"
+                                    id="new-subtask-input"
+                                    onkeydown={(e) => e.key === 'Enter' && addSubtask()}
+                                />
+                            </div>
+                        </div>
+                    {/if}
+
+                    <!-- Comments View -->
+                    {#if activeView === 'comments'}
+                        <div class="comments-view">
+                            <div class="comments-thread">
+                                <CommentThread
+                                    comments={task.comments ?? []}
+                                    taskId={task.id}
+                                    onaddComment={async (detail: { taskId: string, text: string }) => {
+                                        const c = await activeAdapter.addComment(detail.taskId, detail.text);
+                                        task = { ...task, comments: [...(task.comments ?? []), c] };
+                                        window.dispatchEvent(new Event('taskToggled'));
+                                    }}
+                                />
+                            </div>
+                        </div>
+                    {/if}
                 </div>
             </div>
 
@@ -2261,9 +2464,30 @@
     /* Main Content Area (Left Side) */
     .onenote-main {
         padding: 24px;
-        overflow-y: auto;
+        overflow: hidden;
         border-right: 1px solid var(--color-divider);
         max-height: calc(85vh - 60px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sticky-header {
+        flex-shrink: 0;
+    }
+
+    .view-content {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .view-content > div {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
     }
 
     /* Sidebar */
@@ -2274,19 +2498,27 @@
         max-height: calc(85vh - 60px);
     }
     .onenote-title-area {
-        margin-bottom: 20px;
+        margin-bottom: 24px;
+    }
+
+    .title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
 
     .onenote-title-input {
-        width: 100%;
-        font-size: 32px;
-        font-weight: 700;
+        flex: 1;
+        font-size: 42px;
+        font-weight: 800;
         border: none;
         background: transparent;
         color: var(--color-text-primary);
         padding: 8px 0;
-        border-bottom: 2px solid transparent;
+        border-bottom: 3px solid transparent;
         transition: border-color 0.2s;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
     }
 
     .onenote-title-input:focus {
@@ -2297,6 +2529,301 @@
     .onenote-title-input::placeholder {
         color: var(--color-text-secondary);
         opacity: 0.5;
+    }
+
+    .title-toggle-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 20px;
+        border: 2px solid var(--color-border);
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .title-toggle-btn:hover {
+        border-color: var(--color-primary);
+        background: var(--color-bg-hover);
+        transform: translateY(-1px);
+    }
+
+    .title-toggle-btn:active {
+        transform: translateY(0);
+    }
+
+    .toggle-icon {
+        font-size: 16px;
+    }
+
+    .toggle-label {
+        font-weight: 600;
+    }
+
+    /* Sticky Header with Title and Tabs */
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        background: var(--color-bg-base);
+        z-index: 100;
+        border-bottom: 1px solid var(--color-divider);
+        padding-bottom: 12px;
+    }
+
+    .view-tabs {
+        display: flex;
+        gap: 4px;
+        margin-top: 12px;
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 0;
+    }
+
+    .view-tab {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border: none;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: var(--color-text-secondary);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+        border-radius: 8px 8px 0 0;
+        margin-bottom: -1px;
+    }
+
+    .view-tab:hover {
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+    }
+
+    .view-tab.active {
+        background: var(--color-bg-base);
+        border-bottom-color: var(--color-primary);
+        color: var(--color-primary);
+        font-weight: 600;
+    }
+
+    .tab-icon {
+        font-size: 14px;
+    }
+
+    /* View Content Area */
+    .view-content {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Markdown View */
+    .markdown-view {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .markdown-editor {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        padding: 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        font-family: inherit;
+        line-height: 1.6;
+        resize: none;
+        overflow-y: auto;
+    }
+
+    .markdown-editor:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
+
+    .markdown-editor::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .markdown-editor::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .markdown-editor::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 4px;
+    }
+
+    .markdown-editor::-webkit-scrollbar-thumb:hover {
+        background: var(--color-text-secondary);
+    }
+
+    /* Mind Map View */
+    .mindmap-view {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Subtasks View */
+    .subtasks-view {
+        flex: 1;
+        min-height: 0;
+        padding: 16px;
+        background: var(--color-bg-sidebar);
+        border-radius: 8px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .subtasks-view::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .subtasks-view::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .subtasks-view::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 4px;
+    }
+
+    .subtasks-view {
+        position: relative;
+    }
+
+    .subtasks-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-bottom: 60px; /* Space for fixed input */
+    }
+
+    .add-subtask-row-fixed {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        background: var(--color-bg-base);
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+    }
+
+    .add-subtask-row-fixed:hover {
+        background: var(--color-bg-hover);
+        border-color: var(--color-primary);
+    }
+
+    .add-subtask-row-fixed input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    .add-subtask-row-fixed input:focus {
+        outline: none;
+    }
+
+    .add-subtask-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        background: var(--color-bg-base);
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+    }
+
+    .add-subtask-row:hover {
+        background: var(--color-bg-hover);
+    }
+
+    .add-subtask-plus {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--color-bg-hover);
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 300;
+        flex-shrink: 0;
+    }
+
+    .add-subtask-row input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    .add-subtask-row input:focus {
+        outline: none;
+    }
+
+    /* Comments View */
+    .comments-view {
+        flex: 1;
+        min-height: 0;
+        padding: 16px;
+        background: var(--color-bg-sidebar);
+        border-radius: 8px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .comments-view::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .comments-view::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .comments-view::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 4px;
+    }
+
+    .comments-view {
+        position: relative;
+    }
+
+    .comments-thread {
+        padding-bottom: 80px; /* Space for fixed comment input */
     }
 
     /* Editor Area */
@@ -2575,10 +3102,90 @@
     /* Flying Paragraphs */
     .flying-paragraphs-container {
         position: relative;
-        min-height: 300px;
+        width: 100%;
+        height: 100%;
         background: var(--color-bg-sidebar);
         border-radius: 8px;
         overflow: visible;
+    }
+
+    /* Infinite Canvas */
+    .canvas-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        cursor: default;
+        background: var(--color-bg-base);
+        border-radius: 8px;
+    }
+
+    .canvas-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .canvas-container {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .canvas-container:active {
+        cursor: grab;
+    }
+
+    .canvas-container.panning {
+        cursor: grabbing;
+    }
+
+    .canvas-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5000px;
+        height: 5000px;
+        transform-origin: 0 0;
+        will-change: transform;
+    }
+
+    .zoom-indicator {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Floating Add Button */
+    .floating-add-btn {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: none;
+        background: var(--color-primary);
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s;
+        z-index: 1000;
+    }
+
+    .floating-add-btn:hover {
+        background: var(--color-primary);
+        transform: scale(1.1) rotate(90deg);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .floating-add-btn:active {
+        transform: scale(0.95);
     }
 
     .flying-paragraph {

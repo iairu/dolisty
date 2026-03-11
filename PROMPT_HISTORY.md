@@ -775,3 +775,17 @@ the node connections seem to bug out on reopening of the modal, remember exact x
 
 make the main description area of paragraphs resizeable and draggable like a flying paragraph, but undeleteable (show that it is the main area by bolder border)
 
+move the plus button from description header to bottom right corner of the area with highest z-index, make the description area infinitely scrollable and zoomable with mouse wheel and pinch-to-zoom, on opening: always center to the main paragraph
+
+make the task detail modal task name bigger like its a heading, add toggle button next to it (between turn into note/turn into task) that just adds/removes the exclamation mark prefix
+
+within the main area of task modal add tabs header right underneath the task title for subtasks and comments, this header alongside the task title will be sticky, it will contain the task title, task note switch button as is and under them button "markdown" which just shows the description main as regular markdown editor, "mindmap" which shows the current description area implementation scrollable but without scrollbars (that's why we are implementing tabs) and a subtasks view, the chosen view will be remembered per task
+
+move the comments into a separate task modal tab as well, .canvas-content is not properly filling the .canvas-container (it has unnecessary and wrong transform), markdown content should be saved separately into the task alongside mindmap getting saved as it already is and comments and subtasks getting saved as they already are, main flying paragraph in mindmap will no longer act as main task description, but markdown will
+
+the description area and mindmap should not be 100% height but fit to bottom 0 like a precise puzzle piece, the description will have an internal scrollbar if its content overflows, there will be no other scrollbar within the task modal's main area (task modal sidebar will still have a scrollbar)
+
+add comment and add subtask should stick to the bottom of the task modal so it is always visible, mindmap draggable and zoomable like a proper node map
+
+
+---
