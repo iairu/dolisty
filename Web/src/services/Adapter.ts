@@ -22,6 +22,7 @@ export interface DataAdapter {
     getAttachment(id: string): Promise<string | null>; // Returns Base64 or URL
 
     addComment(taskId: string, comment: string): Promise<Comment>;
+    deleteComment(taskId: string, commentId: string): Promise<void>;
 
     getActionLogs(): Promise<ActionLog[]>;
     logAction(log: Omit<ActionLog, 'id' | 'timestamp'>): Promise<ActionLog>;
@@ -204,6 +205,19 @@ class WebAdapter implements DataAdapter {
         // HLC update handled in saveTask
         await this.saveTask(task);
         return newComment;
+    }
+
+    async deleteComment(taskId: string, commentId: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const tasks = await this.getTasks();
+        const task = tasks.find(t => t.id === taskId);
+        if (!task) throw new Error("Task not found");
+
+        if (task.comments) {
+            task.comments = task.comments.filter(c => c.id !== commentId);
+        }
+
+        await this.saveTask(task);
     }
 
     async getActionLogs(): Promise<ActionLog[]> {
@@ -501,6 +515,10 @@ class NativeIOSAdapter implements DataAdapter {
 
     async addComment(taskId: string, text: string): Promise<Comment> {
         return this.postMessage('addComment', { taskId, text });
+    }
+
+    async deleteComment(taskId: string, commentId: string): Promise<void> {
+        return this.postMessage('deleteComment', { taskId, commentId });
     }
 
     async getActionLogs(): Promise<ActionLog[]> {

@@ -43,6 +43,9 @@
 
   // Separate markdown content for description (independent of mindmap paragraphs)
   let markdownContent = $state(task.notes || '');
+  
+  // Markdown preview mode
+  let isMarkdownPreview = $state(false);
 
   // svelte-ignore state_referenced_locally
   let priority = $state(task.priority);
@@ -425,11 +428,37 @@
                     <!-- Markdown View -->
                     {#if activeView === 'markdown'}
                         <div class="markdown-view">
-                            <textarea
-                                class="markdown-editor"
-                                bind:value={markdownContent}
-                                placeholder="Write your description in markdown..."
-                            ></textarea>
+                            <div class="markdown-toolbar">
+                                <button 
+                                    class="markdown-toggle-btn" 
+                                    class:active={!isMarkdownPreview}
+                                    onclick={() => isMarkdownPreview = false}
+                                >
+                                    Edit
+                                </button>
+                                <button 
+                                    class="markdown-toggle-btn" 
+                                    class:active={isMarkdownPreview}
+                                    onclick={() => isMarkdownPreview = true}
+                                >
+                                    Preview
+                                </button>
+                            </div>
+                            {#if !isMarkdownPreview}
+                                <textarea
+                                    class="markdown-editor"
+                                    bind:value={markdownContent}
+                                    placeholder="Write your description in markdown..."
+                                ></textarea>
+                            {:else}
+                                <div class="markdown-preview">
+                                    {#if markdownContent.trim()}
+                                        {@html parseMarkdown(markdownContent)}
+                                    {:else}
+                                        <span class="md-placeholder">No content</span>
+                                    {/if}
+                                </div>
+                            {/if}
                         </div>
                     {/if}
 
@@ -443,29 +472,43 @@
                     <!-- Subtasks View -->
                     {#if activeView === 'subtasks'}
                         <div class="subtasks-view">
-                            <ul class="subtasks-list">
-                                {#each subtasks as sub (sub.id)}
-                                    <li class="subtask-item" onclick={(e) => {
-                                        if (!sub.isChecked) triggerSparkles(e);
-                                        ontoggleSubtask(sub);
-                                    }}>
-                                        <div class="subtask-checkbox" class:checked={sub.isChecked}>
-                                            {#if sub.isChecked}<span class="checkmark">✓</span>{/if}
-                                        </div>
-                                        <span class:checked={sub.isChecked}>{sub.title}</span>
-                                    </li>
-                                {/each}
-                            </ul>
-                            <div class="add-subtask-row-fixed">
+                            <div class="add-subtask-row-sticky">
                                 <span class="add-subtask-plus">+</span>
                                 <input
                                     type="text"
                                     bind:value={newSubtaskTitle}
-                                    placeholder="Add a subtask"
+                                    placeholder="Add a subtask..."
                                     id="new-subtask-input"
                                     onkeydown={(e) => e.key === 'Enter' && addSubtask()}
                                 />
                             </div>
+                            <ul class="subtasks-list">
+                                {#each subtasks as sub (sub.id)}
+                                    <li 
+                                        class="subtask-item" 
+                                        class:completed={sub.isChecked}
+                                        onclick={(e) => {
+                                            if (!sub.isChecked) triggerSparkles(e);
+                                            ontoggleSubtask(sub);
+                                        }}
+                                    >
+                                        <div class="checkbox-container">
+                                            <button class="task-checkbox" class:checked={sub.isChecked} onclick={(e) => {
+                                                e.stopPropagation();
+                                                if (!sub.isChecked) triggerSparkles(e);
+                                                ontoggleSubtask(sub);
+                                            }} aria-label="Toggle subtask">
+                                                {#if sub.isChecked}
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" class="check-icon">
+                                                        <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                                    </svg>
+                                                {/if}
+                                            </button>
+                                        </div>
+                                        <span class="subtask-title" class:checked={sub.isChecked}>{sub.title}</span>
+                                    </li>
+                                {/each}
+                            </ul>
                         </div>
                     {/if}
 
@@ -479,6 +522,11 @@
                                     onaddComment={async (detail: { taskId: string, text: string }) => {
                                         const c = await activeAdapter.addComment(detail.taskId, detail.text);
                                         task = { ...task, comments: [...(task.comments ?? []), c] };
+                                        window.dispatchEvent(new Event('taskToggled'));
+                                    }}
+                                    onDeleteComment={async (detail: { taskId: string, commentId: string }) => {
+                                        await activeAdapter.deleteComment(detail.taskId, detail.commentId);
+                                        task = { ...task, comments: (task.comments ?? []).filter(c => c.id !== detail.commentId) };
                                         window.dispatchEvent(new Event('taskToggled'));
                                     }}
                                 />
@@ -1341,8 +1389,24 @@
         background: var(--color-bg-base);
     }
     :root[data-theme="retro98"] .subtask-item {
-        border: var(--border-inset);
+        border: 2px solid #000000;
+        border-radius: 0;
     }
+
+    :root[data-theme="retro98"] .task-checkbox {
+        border: 2px solid #000000;
+        border-radius: 0;
+    }
+
+    :root[data-theme="retro98"] .task-checkbox.checked {
+        background: #000000;
+    }
+
+    :root[data-theme="retro98"] .add-subtask-row-sticky {
+        border: 2px solid #000000;
+        border-radius: 0;
+    }
+
     .circle {
         width: 16px; height: 16px;
         border: 1px solid var(--color-text-secondary);
@@ -1917,6 +1981,152 @@
         background: var(--color-text-secondary);
     }
 
+    .markdown-toolbar {
+        display: flex;
+        gap: 4px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--color-border);
+        margin-bottom: 8px;
+    }
+
+    .markdown-toggle-btn {
+        padding: 6px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--color-text-secondary);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+
+    .markdown-toggle-btn:hover {
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+    }
+
+    .markdown-toggle-btn.active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: white;
+    }
+
+    .markdown-preview {
+        flex: 1;
+        min-height: 0;
+        padding: 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-bg-base);
+        color: var(--color-text-primary);
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-y: auto;
+    }
+
+    .markdown-preview::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .markdown-preview::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .markdown-preview::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 4px;
+    }
+
+    .md-placeholder {
+        color: var(--color-text-secondary);
+        font-style: italic;
+        opacity: 0.6;
+    }
+
+    /* Markdown Rendering in Preview */
+    .markdown-preview :global(.md-h1) {
+        display: block;
+        font-size: 2em;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .markdown-preview :global(.md-h2) {
+        display: block;
+        font-size: 1.5em;
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .markdown-preview :global(.md-h3) {
+        display: block;
+        font-size: 1.25em;
+        font-weight: 600;
+        line-height: 1.4;
+        margin: 0.5em 0;
+        color: var(--color-text-primary);
+    }
+
+    .markdown-preview :global(.md-bold) {
+        font-weight: 700;
+    }
+
+    .markdown-preview :global(.md-italic) {
+        font-style: italic;
+    }
+
+    .markdown-preview :global(.md-strikethrough) {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
+    }
+
+    .markdown-preview :global(.md-code) {
+        font-family: var(--font-family-mono, 'SF Mono', Monaco, monospace);
+        font-size: 0.9em;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: var(--color-bg-hover);
+        color: var(--color-priority-2);
+        border: 1px solid var(--color-border);
+    }
+
+    .markdown-preview :global(.md-link) {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .markdown-preview :global(.md-blockquote) {
+        display: block;
+        border-left: 3px solid var(--color-primary);
+        padding-left: 12px;
+        margin: 8px 0;
+        color: var(--color-text-secondary);
+        font-style: italic;
+        background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+        padding: 8px 12px;
+        border-radius: 0 4px 4px 0;
+    }
+
+    .markdown-preview :global(.md-list-item) {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 2px 0;
+        line-height: 1.5;
+    }
+
+    .markdown-preview :global(.md-hr) {
+        border: none;
+        border-top: 2px solid var(--color-border);
+        margin: 16px 0;
+    }
+
     /* Mind Map View */
     .mindmap-view {
         flex: 1;
@@ -1935,6 +2145,7 @@
         overflow-y: auto;
         display: flex;
         flex-direction: column;
+        gap: 8px;
     }
 
     .subtasks-view::-webkit-scrollbar {
@@ -1950,16 +2161,58 @@
         border-radius: 4px;
     }
 
-    .subtasks-view {
-        position: relative;
+    .add-subtask-row-sticky {
+        position: sticky;
+        top: 0;
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--color-bg-base);
+        border-radius: 8px;
+        border: 2px solid var(--color-border);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+        flex-shrink: 0;
+        transition: all 0.15s ease;
     }
 
-    .subtasks-list-wrapper {
+    .add-subtask-row-sticky:hover {
+        border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-1px);
+    }
+
+    .add-subtask-row-sticky:focus-within {
+        border-color: var(--color-primary);
+        box-shadow: 0 4px 12px rgba(74, 158, 255, 0.15);
+    }
+
+    .add-subtask-plus {
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--color-primary);
+        flex-shrink: 0;
+    }
+
+    .add-subtask-row-sticky input {
         flex: 1;
-        overflow-y: auto;
-        padding-right: 4px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-primary);
+        font-size: 15px;
+        font-weight: 500;
+        padding: 4px 8px;
+    }
+
+    .add-subtask-row-sticky input:focus {
+        outline: none;
+    }
+
+    .add-subtask-row-sticky input::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.6;
+        font-weight: 400;
     }
 
     .subtasks-list {
@@ -1968,44 +2221,88 @@
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
     }
 
-    .add-subtask-row-fixed {
-        position: sticky;
-        bottom: 0;
+    .subtask-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        min-height: 40px;
+    }
+
+    .subtask-item:hover {
+        background: var(--color-bg-hover);
+        border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .subtask-item.completed {
+        opacity: 0.6;
+    }
+
+    .subtask-item.completed .subtask-title {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
+    }
+
+    .checkbox-container {
+        flex-shrink: 0;
+        padding-top: 1px;
+    }
+
+    .task-checkbox {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 2px solid var(--color-border);
+        background: transparent;
+        padding: 0;
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 12px;
-        background: var(--color-bg-base);
-        border-radius: 8px;
-        border: 1px solid var(--color-border);
-        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-        z-index: 10;
-        margin-top: 8px;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.15s ease;
         flex-shrink: 0;
     }
 
-    .add-subtask-row-fixed:hover {
-        background: var(--color-bg-hover);
+    .task-checkbox:hover {
+        border-color: var(--color-primary);
+        background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    }
+
+    .task-checkbox.checked {
+        background: var(--color-primary);
         border-color: var(--color-primary);
     }
 
-    .add-subtask-row-fixed input {
+    .check-icon {
+        color: white;
+    }
+
+    .subtask-title {
         flex: 1;
-        border: none;
-        background: transparent;
-        color: var(--color-text-primary);
         font-size: 14px;
-        padding: 4px 8px;
+        color: var(--color-text-primary);
+        line-height: 1.4;
+        word-break: break-word;
+        min-width: 0;
+        padding-top: 1px;
     }
 
-    .add-subtask-row-fixed input:focus {
-        outline: none;
+    .subtask-title.checked {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
     }
 
-    .add-subtask-row {
+    /* Legacy styles - removed */
+    .add-subtask-row-fixed {
         display: flex;
         align-items: center;
         gap: 8px;

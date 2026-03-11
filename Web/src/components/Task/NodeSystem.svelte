@@ -98,8 +98,27 @@
     }, 100);
   });
 
-  // Canvas zoom with Ctrl+mouse wheel
+  // Canvas zoom with mouse wheel - only in empty areas or when node has no overflow
   function handleCanvasWheel(e: WheelEvent) {
+    const target = e.target as HTMLElement;
+    const nodeElement = target.closest('.node') as HTMLElement;
+    
+    // If over a node, check if it has overflow content
+    if (nodeElement) {
+      const contentElement = nodeElement.querySelector('.node-content') as HTMLElement;
+      if (contentElement) {
+        const hasOverflow = contentElement.scrollHeight > contentElement.clientHeight || 
+                           contentElement.scrollWidth > contentElement.clientWidth;
+        
+        // If node has overflow, let it scroll naturally
+        if (hasOverflow) {
+          return;
+        }
+        // If no overflow, allow zoom (don't return, continue to zoom logic)
+      }
+    }
+    
+    // Only zoom if in empty area or node has no overflow
     if (e.ctrlKey || e.metaKey || e.deltaY !== 0) {
       e.preventDefault();
       const container = canvasContainerRef;
@@ -119,9 +138,15 @@
     }
   }
 
-  // Canvas panning - middle mouse or right click drag or Alt+drag
+  // Canvas panning - left click on empty area, middle mouse, right click, or Alt+drag
   function handleCanvasMouseDown(e: MouseEvent) {
-    if (e.button === 1 || e.button === 2 || (e.button === 0 && e.altKey)) {
+    if (isConnecting) return;
+    
+    const target = e.target as HTMLElement;
+    const isOverNode = target.closest('.node');
+    
+    // Start panning if left click on empty area OR middle mouse OR right click OR Alt+drag
+    if ((e.button === 0 && !isOverNode) || e.button === 1 || e.button === 2 || (e.button === 0 && e.altKey)) {
       e.preventDefault();
       isPanning = true;
       panStartPos = { x: e.clientX - canvasOffsetX, y: e.clientY - canvasOffsetY };
@@ -196,14 +221,22 @@
       saveLayout();
     }
 
+    // Cancel connection if mouseup happens on canvas (not on a socket)
+    if (isConnecting) {
+      const target = e.target as HTMLElement;
+      const isOnSocket = target.closest('.node-socket');
+      if (!isOnSocket) {
+        cancelConnection();
+      }
+    }
+  }
+
+  function handleCanvasMouseLeave() {
+    // Cancel connection when leaving canvas
     if (isConnecting) {
       cancelConnection();
     }
   }
-
-  // Pinch zoom for touch devices
-  let initialPinchDistance = $state(0);
-  let initialPinchScale = $state(1);
 
   function handleTouchStart(e: TouchEvent) {
     if (e.touches.length === 2) {
@@ -343,6 +376,7 @@
 
   // Connection management
   function startConnection(e: MouseEvent, nodeId: string) {
+    e.preventDefault();
     e.stopPropagation();
     isConnecting = true;
     connectionStartId = nodeId;
@@ -356,6 +390,7 @@
   }
 
   function completeConnection(e: MouseEvent, nodeId: string) {
+    e.preventDefault();
     e.stopPropagation();
     if (isConnecting && connectionStartId && connectionStartId !== nodeId) {
       // Check if connection already exists
@@ -582,11 +617,12 @@
             top: {node.y}px;
             width: {node.width}px;
             height: {node.height}px;
-            border-top: 3px solid {node.color};
+            border-top: 3px solid {node.isMain ? node.color : 'var(--color-primary)'};
           "
           onclick={(e) => {
             e.stopPropagation();
             selectNode(node.id);
+            editingNodeId = node.id;
           }}
           onmousedown={(e) => {
             if (e.button === 0) {
@@ -595,38 +631,39 @@
                 !target.closest('.node-socket') &&
                 !target.closest('.node-resize-handle') &&
                 !target.closest('.node-delete-btn') &&
-                !target.closest('.node-content')
+                !target.closest('textarea')
               ) {
                 startNodeDrag(e, node.id);
               }
             }
           }}
         >
-          <!-- Header -->
-          <div class="node-header" style="background: {node.color};">
-            <input class="node-title-input" bind:value={node.title} oninput={() => saveLayout()} />
-            {#if node.isMain}
-              <span class="main-node-badge">Main</span>
-            {/if}
-            {#if !node.isMain}
-              <button
-                class="node-delete-btn"
-                onclick={(e) => {
-                  e.stopPropagation();
-                  deleteNode(node.id);
-                }}
-                title="Delete node"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            {/if}
-          </div>
+          <!-- Main node badge -->
+          {#if node.isMain}
+            <div class="main-node-badge" style="background: {node.color};">
+              Main
+            </div>
+          {/if}
+
+          <!-- Delete button (always visible on non-main nodes) -->
+          {#if !node.isMain}
+            <button
+              class="node-delete-btn"
+              onclick={(e) => {
+                e.stopPropagation();
+                deleteNode(node.id);
+              }}
+              title="Delete node"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          {/if}
 
           <!-- Content -->
-          <div class="node-content" onmousedown={(e) => e.stopPropagation()}>
+          <div class="node-content">
             {#if editingNodeId === node.id}
               <textarea
                 bind:value={node.content}
@@ -638,7 +675,6 @@
             {:else}
               <div 
                 class="md-render" 
-                onclick={() => { selectNode(node.id); editingNodeId = node.id; }}
               >
                 {#if node.content.trim()}
                   {@html parseMarkdown(node.content)}
@@ -653,8 +689,16 @@
           <div
             class="node-socket input-socket"
             class:active={isConnecting && connectionStartId === node.id}
-            onmousedown={(e) => startConnection(e, node.id)}
-            onmouseup={(e) => completeConnection(e, node.id)}
+            onmousedown={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              startConnection(e, node.id);
+            }}
+            onmouseup={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              completeConnection(e, node.id);
+            }}
             title="Drag to connect or drop connection here"
           ></div>
 
@@ -662,8 +706,16 @@
           <div
             class="node-socket output-socket"
             class:active={isConnecting && connectionStartId === node.id}
-            onmousedown={(e) => startConnection(e, node.id)}
-            onmouseup={(e) => completeConnection(e, node.id)}
+            onmousedown={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              startConnection(e, node.id);
+            }}
+            onmouseup={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              completeConnection(e, node.id);
+            }}
             title="Drag to connect"
           ></div>
 
@@ -749,7 +801,7 @@
 <style>
   :global(:root) {
     --node-bg: var(--color-bg-base);
-    --node-border: var(--color-border);
+    --node-border: color-mix(in srgb, var(--color-text-primary) 30%, var(--color-border));
     --node-text: var(--color-text-primary);
     --node-text-secondary: var(--color-text-secondary);
     --socket-bg: var(--color-bg-sidebar);
@@ -843,117 +895,114 @@
   .node {
     position: absolute;
     background: var(--node-bg);
-    border: 1px solid var(--node-border);
+    border: 2px solid var(--node-border);
     border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    transition: box-shadow 0.2s, border-color 0.2s;
+    transition: border-color 0.2s, border-width 0.2s;
     display: flex;
     flex-direction: column;
     overflow: visible;
     z-index: 5;
+    cursor: grab;
+  }
+
+  .node:active {
+    cursor: grabbing;
   }
 
   .node:hover {
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
-    border-color: #505050;
+    border-color: var(--color-text-secondary);
   }
 
   .node.selected {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.3), 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-width: 2px;
     z-index: 10;
   }
 
   .node.main {
     border-width: 2px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  }
-
-  .node.main:hover {
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  }
-
-  /* Node Header */
-  .node-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
-    border-radius: 8px 8px 0 0;
-    cursor: grab;
-    user-select: none;
-  }
-
-  .node-header:active {
-    cursor: grabbing;
-  }
-
-  .node-title-input {
-    font-size: 14px;
-    font-weight: 600;
-    color: white;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    padding: 2px 4px;
-    margin-left: -4px;
-    transition: background-color 0.2s, border-color 0.2s;
-  }
-
-  .node-title-input:hover, .node-title-input:focus {
-    background: rgba(0, 0, 0, 0.2);
-    outline: none;
   }
 
   .main-node-badge {
-    background: rgba(0, 0, 0, 0.3);
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    background: var(--color-primary);
     color: white;
     font-size: 10px;
     font-weight: bold;
-    padding: 2px 6px;
+    padding: 3px 8px;
     border-radius: 12px;
-    margin-left: 8px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    flex-shrink: 0;
+    z-index: 5;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
 
   .node-delete-btn {
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
     border: none;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.7);
+    background: #dc3545;
+    color: white;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     transition: all 0.15s;
-    flex-shrink: 0;
-    margin-left: 8px;
+    z-index: 25;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
 
   .node:hover .node-delete-btn {
     opacity: 1;
   }
 
-  .node-delete-btn:hover {
-    background: rgba(255, 0, 0, 0.3);
-    color: white;
-  }
-
   /* Node Content */
   .node-content {
     flex: 1;
-    padding: 12px;
+    padding: 16px 12px 12px 12px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .node-content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .node-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .node-content::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  .node-content::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+  }
+
+  /* When node is being hovered and has overflow, show scrollbar */
+  .node:hover .node-content {
+    overflow: auto;
+  }
+
+  /* When node has no overflow, hide scrollbar but keep hover capability for panning */
+  .node-content.no-overflow {
     overflow: hidden;
+  }
+  .node-content.no-overflow::-webkit-scrollbar {
+    display: none;
+  }
+  .node-content.no-overflow::-webkit-scrollbar-thumb {
+    display: none;
   }
 
   .node-content textarea {
@@ -980,46 +1029,52 @@
   /* Node Sockets */
   .node-socket {
     position: absolute;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     background: var(--socket-bg);
-    border: 2px solid #606060;
+    border: 2px solid var(--color-primary);
     border-radius: 50%;
     cursor: crosshair;
     pointer-events: auto;
     transition: all 0.15s;
     z-index: 20;
+    opacity: 1;
   }
 
   .node-socket:hover {
     background: var(--socket-hover);
     border-color: var(--color-primary);
-    transform: scale(1.2);
+    transform: scale(1.3);
+    box-shadow: 0 0 8px var(--color-primary);
   }
 
   .node-socket.active {
     background: var(--color-primary);
     border-color: var(--color-primary);
+    transform: scale(1.3);
+    box-shadow: 0 0 10px var(--color-primary);
   }
 
   .input-socket {
-    left: -8px;
+    left: -7px;
     top: 50%;
     transform: translateY(-50%);
   }
 
-  .input-socket:hover {
-    transform: translateY(-50%) scale(1.2);
+  .input-socket:hover,
+  .input-socket.active {
+    transform: translateY(-50%) scale(1.3);
   }
 
   .output-socket {
-    right: -8px;
+    right: -7px;
     top: 50%;
     transform: translateY(-50%);
   }
 
-  .output-socket:hover {
-    transform: translateY(-50%) scale(1.2);
+  .output-socket:hover,
+  .output-socket.active {
+    transform: translateY(-50%) scale(1.3);
   }
 
   /* Resize Handle */
@@ -1066,8 +1121,8 @@
   }
 
   .toolbar-btn {
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
     border-radius: 4px;
     border: none;
     background: transparent;
@@ -1077,6 +1132,7 @@
     align-items: center;
     justify-content: center;
     transition: all 0.15s;
+    font-size: 14px;
   }
 
   .toolbar-btn:hover {
@@ -1086,9 +1142,9 @@
 
   .toolbar-divider {
     width: 1px;
-    height: 24px;
+    height: 16px;
     background: var(--toolbar-border);
-    margin: 0 4px;
+    margin: 0 2px;
   }
 
   .zoom-indicator {

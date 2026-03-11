@@ -799,8 +799,29 @@ make the nodes properly draggable around, improve the connection points so they 
 
 move the "main node" information into the node's title, make sure node title drag area works properly, when adding a new node just add it with placeholder text, do not ask for title and content in a dialog
 
-80% should be the new default zoom for mindmaps, also the connecting points do not work at all right now (they do not create a connection path), do not show or use node title for mindmaps except showing "main" in the main node, allow inline markdown in mindmaps
+80% should be the new default zoom for mindmaps, also the connecting points do not work at all right now (they do not create a connection path), do not show or use node title for mindmaps except showing "main" in the main node, allow inline markdown in mindmaps, allow inline markdown in description tab in task modal as well
 
 within the task modal: make the subtask input stick to the top of the subtask list just underneath the tabs similar to the the main task input sticking to the top, use similar css, make sure subtask indicators show up just like in the main task list and have same css including the sparkles on click
+
+make the add comment input stick to the top of the task modal similar to the subtask input sticking to the top, sort by having the latest comment appear at the top, add inline search functionality near the comment input
+
+make the draggable area for nodes in mindmaps more intuitive, the whole node should be draggable, so that the node title area does not have to exist at all, and the connecting points are always visible, keep the "main" text in the main node
+
+make all the drag handle colors be the same except the main node, make the whole node properly draggable
+
+do not require two clicks on a node to edit it, one click should be enough
+
+connection points between nodes still dont work, implement node connection by user properly
+
+remove box shadow from nodes, add slight border to them instead
+
+make the border a bit darker on light theme and lighter on dark theme, make the mindmap toolbar buttons smaller, search comments icon is overlaying the search comments placeholder fix it, when dragging empty area in mindmap make it move the mindmap, when scrolling over a node in mindmap make the node scroll instead of zoom which should only zoom if cursor is in empty area
+
+search comments icon is overlaying the search comments placeholder fix it, the border is gone for some reason, put the border back to nodes in mindmap
+
+
+add the ability to delete comments
+
+add the ability to scroll a mindmap node on hover even when it is not focused (show the scrollbar as well), but when a node the cursor is hovering over has no overflow, scroll the mindmap instead
 
 ---
