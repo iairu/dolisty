@@ -787,5 +787,7 @@ the description area and mindmap should not be 100% height but fit to bottom 0 l
 
 add comment and add subtask should stick to the bottom of the task modal so it is always visible, mindmap draggable and zoomable like a proper node map
 
+the subtask input improperly overlays the scrollable subtask list
+
 
 ---

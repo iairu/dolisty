@@ -2706,6 +2706,14 @@
 
     .subtasks-view {
         position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .subtasks-list-wrapper {
+        flex: 1;
+        overflow-y: auto;
+        padding-right: 4px;
     }
 
     .subtasks-list {
@@ -2715,14 +2723,11 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
-        padding-bottom: 60px; /* Space for fixed input */
     }
 
     .add-subtask-row-fixed {
-        position: absolute;
-        bottom: 16px;
-        left: 16px;
-        right: 16px;
+        position: sticky;
+        bottom: 0;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -2730,8 +2735,10 @@
         background: var(--color-bg-base);
         border-radius: 8px;
         border: 1px solid var(--color-border);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
         z-index: 10;
+        margin-top: 8px;
+        flex-shrink: 0;
     }
 
     .add-subtask-row-fixed:hover {
