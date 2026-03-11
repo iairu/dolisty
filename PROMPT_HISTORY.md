@@ -900,3 +900,14 @@ make the whole notification window take up the background color related to the c
 make sure the background of notification window is the same as the current theme background for all themes, similarly adjust font color and other visual elements to match the current theme
 
 ---
+
+task modal issue: clicking away from mindmap tab to another tab causes mindmap to lose all data, also make sure when adding a new node to create connection from currently selected node and not from main node, make sure main node is uneditable and contains the task title, make sure a node is present for every subtask, but without any connection added, make subtask nodes also uneditable and show a little "SUB" indicator (just like the original main node indicator), make the connections stand out a bit more
+
+subtasks should be added into the mindmap with "SUB" instead of "MAIN" and be deletable but uneditable (their content is synced to subtask title), when a button in mindmap toolbar is clicked, add that button, its just saying "New Subtask", but instead the button should add all existing subtasks already bound to the given (MAIN) task
+
+the button doesnt do anything despite me having two subtasks
+
+(i am not seeing the subtasks in any new mindmaps yet)
+
+the add all subtasks button expects subtasks to be given as props, but that implementation is missing, you need to adjust the Task Modal to gather the subtasks from it and push into the NodeSystem as props, however make sure there is a one-way sync so when new subtasks arrive, the mindmap on which at least one "SUB" exists will automatically show missing "SUB"s
+

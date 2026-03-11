@@ -12,6 +12,7 @@
     width: number;
     height: number;
     isMain: boolean;
+    isSubtask?: boolean;
     color: string;
   }
 
@@ -24,30 +25,51 @@
 
   let {
     task,
-    onSave
+    onSave,
+    subtasks = []
   } = $props<{
     task: TodoItem,
-    onSave: (updatedTask: TodoItem) => void
+    onSave: (updatedTask: TodoItem) => void,
+    subtasks?: TodoItem[]
   }>();
 
-  // Load saved node layout or initialize with main node
+  // Load saved node layout or initialize with main node and subtasks
   const savedNodes = task._nodeLayout?.nodes || [];
   const savedConnections = task._nodeLayout?.connections || [];
+
+  // Build main node and subtask nodes if not saved
+  function buildInitialNodes() {
+    const mainNode = {
+      id: 'main-node',
+      title: task.title,
+      content: task.notes || '',
+      x: 0,
+      y: 0,
+      width: 250,
+      height: 150,
+      isMain: true,
+      color: 'var(--color-primary)'
+    };
+    // Subtask nodes (uneditable, deletable, content synced to title)
+    const subtaskNodes = (subtasks || []).map((sub, idx) => ({
+      id: `subtask-node-${sub.id}`,
+      title: sub.title,
+      content: sub.title,
+      x: 60 + idx * 180,
+      y: 220,
+      width: 180,
+      height: 80,
+      isMain: false,
+      isSubtask: true,
+      color: 'var(--color-bg-hover)'
+    }));
+    return [mainNode, ...subtaskNodes];
+  }
 
   let nodes = $state<Node[]>(
     savedNodes.length > 0
       ? savedNodes
-      : [{
-          id: 'main-node',
-          title: task.title,
-          content: task.notes || '',
-          x: 0,
-          y: 0,
-          width: 250,
-          height: 150,
-          isMain: true,
-          color: 'var(--color-primary)'
-        }]
+      : buildInitialNodes()
   );
 
   let connections = $state<Connection[]>(savedConnections);
@@ -96,6 +118,12 @@
         canvasOffsetY = (containerRect.height - mainNode.height) / 2;
       }
     }, 100);
+  });
+
+  // Save layout when switching tabs/views (integration point)
+  $effect(() => {
+    // Save whenever nodes or connections change
+    saveLayout();
   });
 
   // Canvas zoom with mouse wheel - only in empty areas or when node has no overflow
@@ -348,17 +376,46 @@
 
     nodes = [...nodes, newNode];
 
-    // Auto-connect to main node if it exists
-    const mainNode = nodes.find(n => n.isMain);
-    if (mainNode) {
+    // Connect from currently selected node, or main node if none selected
+    const fromNodeId = selectedNodeId || (nodes.find(n => n.isMain)?.id ?? null);
+    if (fromNodeId) {
       connections = [...connections, {
         id: `conn-${Date.now()}`,
-        fromId: mainNode.id,
+        fromId: fromNodeId,
         toId: newNode.id
       }];
     }
 
     saveLayout();
+  }
+
+  // Add all existing subtasks as nodes from toolbar, avoiding duplicates
+  function addSubtaskNode() {
+    if (!subtasks) return;
+    const existingSubtaskIds = nodes
+      .filter(n => n.isSubtask)
+      .map(n => n.id.replace('subtask-node-', ''));
+    let added = false;
+    subtasks.forEach((sub, idx) => {
+      if (!existingSubtaskIds.includes(sub.id)) {
+        const position = { x: 60 + idx * 180, y: 220 };
+        const newNode: Node = {
+          id: `subtask-node-${sub.id}`,
+          title: sub.title,
+          content: sub.title,
+          x: position.x,
+          y: position.y,
+          width: 180,
+          height: 80,
+          isMain: false,
+          isSubtask: true,
+          color: 'var(--color-bg-hover)'
+        };
+        nodes = [...nodes, newNode];
+        added = true;
+      }
+    });
+    if (added) saveLayout();
   }
 
   // Node deletion
@@ -454,7 +511,8 @@
           width: n.width,
           height: n.height,
           isMain: n.isMain,
-          color: n.color
+          color: n.color,
+          isSubtask: n.isSubtask || false
         })),
         connections: connections
       },
@@ -469,6 +527,54 @@
     if (mainNode && mainNode.title !== task.title) {
       mainNode.title = task.title;
     }
+  });
+
+  // Auto-sync: when subtasks prop changes and at least one SUB node exists, add missing subtasks
+  $effect(() => {
+    if (!subtasks || subtasks.length === 0) return;
+    
+    // Only auto-sync if at least one SUB node already exists
+    const hasSubtaskNode = nodes.some(n => n.isSubtask);
+    if (!hasSubtaskNode) return;
+    
+    // Get existing subtask node IDs
+    const existingSubtaskIds = new Set(
+      nodes.filter(n => n.isSubtask).map(n => n.id.replace('subtask-node-', ''))
+    );
+    
+    // Find missing subtasks
+    const missingSubtasks = subtasks.filter(sub => !existingSubtaskIds.has(sub.id));
+    if (missingSubtasks.length === 0) return;
+    
+    // Calculate position for new nodes (place them in a row below existing nodes)
+    const existingSubtaskNodes = nodes.filter(n => n.isSubtask);
+    const baseY = existingSubtaskNodes.length > 0 
+      ? Math.max(...existingSubtaskNodes.map(n => n.y)) + 100 
+      : 220;
+    const startX = existingSubtaskNodes.length > 0 
+      ? Math.max(...existingSubtaskNodes.map(n => n.x)) + 200 
+      : 60;
+    
+    // Add missing subtasks as nodes
+    let added = false;
+    missingSubtasks.forEach((sub, idx) => {
+      const newNode: Node = {
+        id: `subtask-node-${sub.id}`,
+        title: sub.title,
+        content: sub.title,
+        x: startX + idx * 180,
+        y: baseY,
+        width: 180,
+        height: 80,
+        isMain: false,
+        isSubtask: true,
+        color: 'var(--color-bg-hover)'
+      };
+      nodes = [...nodes, newNode];
+      added = true;
+    });
+    
+    if (added) saveLayout();
   });
 
   // Simple markdown parser for rendering
@@ -622,7 +728,9 @@
           onclick={(e) => {
             e.stopPropagation();
             selectNode(node.id);
-            editingNodeId = node.id;
+            if (!node.isSubtask) {
+              editingNodeId = node.id;
+            }
           }}
           onmousedown={(e) => {
             if (e.button === 0) {
@@ -645,8 +753,28 @@
             </div>
           {/if}
 
-          <!-- Delete button (always visible on non-main nodes) -->
-          {#if !node.isMain}
+          <!-- Subtask node badge -->
+          {#if node.isSubtask}
+            <div class="subtask-node-badge">
+              SUB
+            </div>
+            <button
+              class="node-delete-btn"
+              onclick={(e) => {
+                e.stopPropagation();
+                deleteNode(node.id);
+              }}
+              title="Delete subtask node"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          {/if}
+
+          <!-- Delete button (always visible on non-main, non-subtask nodes) -->
+          {#if !node.isMain && !node.isSubtask}
             <button
               class="node-delete-btn"
               onclick={(e) => {
@@ -664,7 +792,15 @@
 
           <!-- Content -->
           <div class="node-content">
-            {#if editingNodeId === node.id}
+            {#if node.isMain}
+              <div class="md-render">
+                <span class="md-placeholder">{task.title}</span>
+              </div>
+            {:else if node.isSubtask}
+              <div class="md-render">
+                <span class="md-placeholder">{node.title}</span>
+              </div>
+            {:else if editingNodeId === node.id}
               <textarea
                 bind:value={node.content}
                 placeholder="Node content (markdown supported)..."
@@ -673,8 +809,8 @@
                 autofocus
               ></textarea>
             {:else}
-              <div 
-                class="md-render" 
+              <div
+                class="md-render"
               >
                 {#if node.content.trim()}
                   {@html parseMarkdown(node.content)}
@@ -686,6 +822,7 @@
           </div>
 
           <!-- Input socket (left side) -->
+          {#if !node.isMain && !node.isSubtask}
           <div
             class="node-socket input-socket"
             class:active={isConnecting && connectionStartId === node.id}
@@ -701,8 +838,10 @@
             }}
             title="Drag to connect or drop connection here"
           ></div>
+          {/if}
 
           <!-- Output socket (right side) -->
+          {#if !node.isMain && !node.isSubtask}
           <div
             class="node-socket output-socket"
             class:active={isConnecting && connectionStartId === node.id}
@@ -718,6 +857,7 @@
             }}
             title="Drag to connect"
           ></div>
+          {/if}
 
           <!-- Resize handle -->
           <div
@@ -745,6 +885,16 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="12" y1="5" x2="12" y2="19"></line>
         <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+    <button
+      class="toolbar-btn"
+      onclick={() => addSubtaskNode()}
+      title="Add all subtasks as nodes"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="8" width="16" height="8" rx="2"></rect>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
       </svg>
     </button>
     <div class="toolbar-divider"></div>
@@ -862,27 +1012,33 @@
 
   .connection-line {
     fill: none;
-    stroke: var(--connection-color);
-    stroke-width: 3;
+    stroke: var(--color-primary);
+    stroke-width: 6;
     pointer-events: stroke;
     cursor: pointer;
-    transition: stroke 0.15s, stroke-width 0.15s;
+    transition: stroke 0.15s, stroke-width 0.15s, opacity 0.15s;
     stroke-linecap: round;
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+    stroke: url(#connection-gradient);
   }
 
   .connection-line:hover {
-    stroke: var(--connection-selected);
-    stroke-width: 5;
+    stroke: var(--color-primary);
+    stroke-width: 8;
+    opacity: 1;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
   }
 
   .connection-line-drawing {
     fill: none;
     stroke: var(--color-primary);
-    stroke-width: 3;
+    stroke-width: 6;
     stroke-dasharray: 8, 4;
     pointer-events: none;
     stroke-linecap: round;
     animation: dashAnimation 1s linear infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
   }
 
   @keyframes dashAnimation {
@@ -937,6 +1093,22 @@
     letter-spacing: 0.5px;
     z-index: 5;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .subtask-node-badge {
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    background: var(--color-bg-hover);
+    color: var(--color-text-primary);
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 5;
+    border: 1px solid var(--color-border);
   }
 
   .node-delete-btn {

@@ -465,7 +465,7 @@
                     <!-- Mind Map View -->
                     {#if activeView === 'mindmap'}
                         <div class="mindmap-view" style="width: 100%; height: 100%; overflow: hidden; position: relative;">
-                            <NodeSystem {task} onSave={(updatedTask) => nodeLayout = updatedTask._nodeLayout} />
+                            <NodeSystem {task} {subtasks} onSave={(updatedTask) => nodeLayout = updatedTask._nodeLayout} />
                         </div>
                     {/if}
 
