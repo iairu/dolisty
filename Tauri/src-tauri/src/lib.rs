@@ -11,6 +11,12 @@ static NOTIFICATION_ID_COUNTER: AtomicU64 = AtomicU64::new(1);
 pub struct NotificationPayload {
     pub title: String,
     pub body: String,
+    #[serde(default = "default_mode")]
+    pub mode: String,
+}
+
+fn default_mode() -> String {
+    "timeout".to_string()
 }
 
 #[derive(Debug, Serialize, Clone)]
@@ -29,17 +35,14 @@ pub struct NotificationResult {
 
 #[tauri::command]
 fn send_notification(app: tauri::AppHandle, payload: NotificationPayload) -> Result<NotificationResult, String> {
-    println!("[Rust] send_notification called with title: {}, body: {}", payload.title, payload.body);
-    
-    // Get notification mode - default to timeout
-    // Mode is typically passed from frontend via other means, but we default to timeout
-    let notification_mode = "timeout";
-    
     let id = format!("notif_{}", NOTIFICATION_ID_COUNTER.fetch_add(1, Ordering::SeqCst));
     let timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_err(|e| e.to_string())?
         .as_millis() as u64;
+    
+    // Use mode from payload or default to timeout
+    let notification_mode = if payload.mode.is_empty() { "timeout" } else { &payload.mode };
     
     // Encode notification data in URL
     let encoded_title = urlencoding::encode(&payload.title);
@@ -49,16 +52,12 @@ fn send_notification(app: tauri::AppHandle, payload: NotificationPayload) -> Res
         encoded_title, encoded_body, id, timestamp, notification_mode
     );
     
-    println!("[Rust] Creating notification window with URL: {}", notification_url);
-    
     // Get or create notification window with notification data in URL
     let notif_window = get_or_create_notification_window_with_url(&app, &notification_url)?;
     
     // Show the window
     let _ = notif_window.show();
     let _ = notif_window.set_focus();
-    
-    println!("[Rust] Notification window created and shown");
     
     Ok(NotificationResult { success: true, id })
 }

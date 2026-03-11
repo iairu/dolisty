@@ -163,12 +163,13 @@ class NotificationService {
   }
 
   private async sendNotificationViaBackend(title: string, body: string) {
-    console.log('[NotificationService] Calling invoke with:', { title, body });
+    // Get current notification mode
+    const notificationMode = localStorage.getItem('notificationMode') || 'timeout';
+    
     try {
       const result = await invoke('send_notification', {
-        payload: { title, body }
+        payload: { title, body, mode: notificationMode }
       });
-      console.log('[NotificationService] Invoke result:', result);
     } catch (error) {
       console.error('[NotificationService] Invoke error:', error);
       throw error;

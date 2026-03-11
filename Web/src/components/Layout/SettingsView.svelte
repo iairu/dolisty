@@ -501,8 +501,6 @@
                         class="btn btn-small"
                         onclick={() => {
                             const sendTest = async () => {
-                                console.log('[Settings] Test notification button clicked');
-                                
                                 // Check if notifications are disabled
                                 const currentMode = localStorage.getItem('notificationMode') || 'timeout';
                                 if (currentMode === 'disabled') {
@@ -512,17 +510,14 @@
                                 
                                 try {
                                     const { invoke } = await import('@tauri-apps/api/core');
-
-                                    console.log('[Settings] Sending notification via invoke...');
                                     const result = await invoke('send_notification', {
                                         payload: {
                                             title: 'Test Notification',
-                                            body: 'This is a test notification from 2DoListy!'
+                                            body: 'This is a test notification from 2DoListy!',
+                                            mode: currentMode
                                         }
                                     });
-                                    console.log('[Settings] Invoke result:', result);
                                 } catch (e) {
-                                    console.error('[Settings] Error:', e);
                                     alert('Failed to send notification: ' + e);
                                 }
                             };

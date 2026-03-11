@@ -891,4 +891,11 @@ notification window is cut off on the right side (making it impossible to press 
 
 add a setting to control whether notifications are shown or not (dropdown: disabled, enabled with 8 second timeout (default), enabled with manual close (no timeout))
 
+
+notification mode "enabled (manual close)" is not respected, remove the forwarded notification console logs from svelte to tauri, as they're no longer needed
+
+make the whole notification window take up the background color related to the current theme, that means html, body and #app together
+
+make sure the background of notification window is the same as the current theme background for all themes, similarly adjust font color and other visual elements to match the current theme
+
 ---
