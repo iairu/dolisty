@@ -83,6 +83,10 @@
         }
         // Use CloudStorage for consistency with App.svelte
         await CloudStorage.setItem('theme', theme);
+        
+        // Emit theme change event for notification window
+        const { emit } = await import('@tauri-apps/api/event');
+        await emit('theme://change', { theme });
     }
 
     function applyCompact(compact: boolean) {

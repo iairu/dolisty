@@ -859,3 +859,29 @@ create a custom rust window for notifications that behaves just like the native 
 the custom notification should be in a new window without window controls that is always on top, not in the existing main Svelte window
 
 ---
+
+the notification window works but it is completely blank, missing a snooze button, text related to the notification and missing a close control that should show on hover, its also a bit large, make it smaller. both settings and help menu send test buttons work correctly now. it also ends up stuck on being completely white and with no timeout despite not hovering over it. make sure that timeout gets reset and paused when hovering over it then unpaused once focus is lost.
+
+now the app no longer launches proper window when ran using ./Scrips/launch_tauri.sh, it gets stuck on "Running target/debug/two-dolisty"
+
+the app is working now, the notification window works but it is STILL completely blank, missing a snooze button, text related to the notification and missing a close control that should show on hover, its also a bit large, make it smaller. both settings and help menu send test buttons work correctly now. it also ends up stuck on being completely white and with no timeout despite not hovering over it. make sure that timeout gets reset and paused when hovering over it then unpaused once focus is lost.
+
+[manually copied console errors from inspect element]
+
+the first test notification window almost immediately disappeared while staying blank, however the subsequent notification tests all showed up properly and disappeared with proper timing
+
+first "send test" notification still blank and very short (it likely errors out), only subsequent ones properly show up and have correct timeout, have all console errors from notification window send themselves over to tauri console log as vite is not showing them or reconfigure vite so all console errors from notification window are shown in terminal as well
+
+the first notification was never received as it was too late into the process, but second one was, the window however remains blank due to recent changes, perhaps spawning and hiding the window during intial app load makes more sense
+
+notification: using the close button throws undefined as hide destination, first window still blank and improper theme received (light despite app being dark), subsequent windows received correct theme (dark) and notification content, snooze button does nothing and shows something on hover that doesnt fit into the window and is cut off, make notifications more robust
+
+the first notification still never shows within the spawned window with only this in console:
+[Log] [NotificationWindow] App mounted (notification.ts, line 6)
+[Log] [NotificationWindow] Mounted, time: – 4 – "ms" (notification.svelte, line 63)
+[Log] [NotificationWindow] Initial theme: – "dark" (notification.svelte, line 68)
+[Log] [NotificationWindow] Ready to receive notifications (notification.svelte, line 109)
+which means that it never receives it, maybe try spawning the window with notification sent through URI parameters?
+
+the first notification now works properly, the second notification shows this error: "asset not found: notification.html"
+

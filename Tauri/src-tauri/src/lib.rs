@@ -37,25 +37,31 @@ fn send_notification(app: tauri::AppHandle, payload: NotificationPayload) -> Res
         .map_err(|e| e.to_string())?
         .as_millis() as u64;
     
-    let notification_data = NotificationData {
-        id: id.clone(),
-        title: payload.title,
-        body: payload.body,
-        timestamp,
-    };
+    // Encode notification data in URL
+    let encoded_title = urlencoding::encode(&payload.title);
+    let encoded_body = urlencoding::encode(&payload.body);
+    let notification_url = format!(
+        "notification.html?title={}&body={}&id={}&timestamp={}",
+        encoded_title, encoded_body, id, timestamp
+    );
     
-    println!("[Rust] Emitting notification event to notification window: {}", id);
+    println!("[Rust] Creating notification window with URL: {}", notification_url);
     
-    // Get or create notification window
-    let notif_window = get_or_create_notification_window(&app)?;
+    // Get or create notification window with notification data in URL
+    let notif_window = get_or_create_notification_window_with_url(&app, &notification_url)?;
     
-    // Emit event to notification window
-    notif_window.emit("notification://show", &notification_data)
-        .map_err(|e| format!("Failed to emit notification event: {}", e))?;
+    // Show the window
+    let _ = notif_window.show();
+    let _ = notif_window.set_focus();
     
-    println!("[Rust] Notification event emitted successfully to window");
+    println!("[Rust] Notification window created and shown");
     
     Ok(NotificationResult { success: true, id })
+}
+
+#[tauri::command]
+fn log_notification_error(message: String) {
+    eprintln!("[NotificationWindow Error] {}", message);
 }
 
 #[tauri::command]
@@ -86,19 +92,25 @@ fn snooze_notification(app: tauri::AppHandle, id: String, minutes: i32) -> Resul
     Ok(())
 }
 
-fn get_or_create_notification_window(app: &tauri::AppHandle) -> Result<WebviewWindow, String> {
-    // Try to get existing window
+fn get_or_create_notification_window_with_url(app: &tauri::AppHandle, url: &str) -> Result<WebviewWindow, String> {
+    // Try to get existing window first
     if let Some(window) = app.get_webview_window("notification") {
-        println!("[Rust] Using existing notification window");
+        println!("[Rust] Using existing notification window, emitting event");
+        // Just show and focus the existing window
+        let _ = window.show();
+        let _ = window.set_focus();
+        // Emit notification event to the existing window
+        let query = url.split('?').nth(1).unwrap_or("");
+        let _ = window.emit("notification://navigate", &format!("notification.html?{}", query));
         return Ok(window);
     }
     
-    // Create new notification window
-    println!("[Rust] Creating new notification window");
+    // Create new notification window with URL
+    println!("[Rust] Creating new notification window with URL: {}", url);
     
-    let window = WebviewWindow::builder(app, "notification", tauri::WebviewUrl::App("notification.html".into()))
+    let window = WebviewWindow::builder(app, "notification", tauri::WebviewUrl::App(url.into()))
         .title("Notification")
-        .inner_size(420.0, 180.0)
+        .inner_size(400.0, 160.0)
         .position(100.0, 100.0)
         .decorations(false)
         .always_on_top(true)
@@ -118,9 +130,13 @@ fn get_or_create_notification_window(app: &tauri::AppHandle) -> Result<WebviewWi
     Ok(window)
 }
 
+fn get_or_create_notification_window(app: &tauri::AppHandle) -> Result<WebviewWindow, String> {
+    get_or_create_notification_window_with_url(app, "notification.html")
+}
+
 fn calculate_notification_position(monitor: &tauri::Monitor, scale_factor: f64) -> (f64, f64) {
     let size = monitor.size();
-    let width = 420.0 / scale_factor;
+    let width = 350.0 / scale_factor;
     
     // Position at top-right corner with padding
     let x = (size.width as f64 / scale_factor) - width - 20.0;
@@ -131,7 +147,7 @@ fn calculate_notification_position(monitor: &tauri::Monitor, scale_factor: f64) 
 
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![send_notification, hide_notification, snooze_notification])
+        .invoke_handler(tauri::generate_handler![send_notification, hide_notification, snooze_notification, log_notification_error])
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
@@ -236,7 +252,8 @@ pub fn run() {
                     // Get or create notification window and emit event
                     match get_or_create_notification_window(app) {
                         Ok(window) => {
-                            match window.emit("notification://show", &notification_data) {
+                            let emit_result: Result<(), tauri::Error> = window.emit("notification://show", &notification_data);
+                            match emit_result {
                                 Ok(_) => println!("[Rust Menu] Notification event emitted successfully!"),
                                 Err(e) => println!("[Rust Menu] Failed to emit notification event: {:?}", e),
                             }

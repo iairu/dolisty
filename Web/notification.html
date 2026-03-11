@@ -27,6 +27,42 @@
 </head>
 <body>
     <div id="app"></div>
+    <script type="module">
+        // Capture all console errors and send to Rust backend
+        const originalConsoleError = console.error;
+        console.error = function(...args) {
+            originalConsoleError.apply(console, args);
+            // Send to Rust backend via invoke
+            if (window.__TAURI_INTERNALS__) {
+                window.__TAURI_INTERNALS__.invoke('log_notification_error', { 
+                    message: args.map(a => String(a)).join(' ') 
+                }).catch(e => console.log('[Notification] Failed to log error:', e));
+            }
+        };
+
+        // Capture unhandled promise rejections
+        window.addEventListener('unhandledrejection', event => {
+            const errorMsg = `Unhandled Promise Rejection: ${event.reason}`;
+            console.error(errorMsg);
+            if (window.__TAURI_INTERNALS__) {
+                window.__TAURI_INTERNALS__.invoke('log_notification_error', { 
+                    message: errorMsg 
+                }).catch(e => console.log('[Notification] Failed to log error:', e));
+            }
+            event.preventDefault();
+        });
+
+        // Capture global errors
+        window.addEventListener('error', event => {
+            const errorMsg = `Error: ${event.message} at ${event.filename}:${event.lineno}:${event.colno}`;
+            console.error(errorMsg);
+            if (window.__TAURI_INTERNALS__) {
+                window.__TAURI_INTERNALS__.invoke('log_notification_error', { 
+                    message: errorMsg 
+                }).catch(e => console.log('[Notification] Failed to log error:', e));
+            }
+        });
+    </script>
     <script type="module" src="/src/notification.ts"></script>
 </body>
 </html>

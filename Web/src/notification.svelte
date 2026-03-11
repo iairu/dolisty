@@ -1,128 +1,205 @@
-<script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+<script>
+  import { onMount } from 'svelte';
   import { listen } from '@tauri-apps/api/event';
   import { getCurrentWindow } from '@tauri-apps/api/window';
 
-  export interface NotificationData {
-    id: string;
-    title: string;
-    body: string;
-    timestamp?: number;
-  }
+  const BANNER_HEIGHT = 120;
+  const BANNER_GAP = 10;
+  const AUTO_HIDE_DELAY = 8000;
+  const H_PADDING = 15;
+  const V_PADDING = 15;
 
-  interface ActiveNotification extends NotificationData {
-    index: number;
-  }
-
-  let notifications: ActiveNotification[] = $state([]);
+  let notifications = $state([]);
   const appWindow = getCurrentWindow();
-  let unsubscribe: (() => void) | null = null;
-  let autoHideTimeout: ReturnType<typeof setTimeout> | null = null;
+  let autoHideTimeout = null;
+  let hoveredNotification = $state(null);
+  let currentTheme = 'light';
+  let mountStartTime = Date.now();
 
-  const BANNER_HEIGHT = 140;
-  const BANNER_GAP = 12;
-  const HORIZONTAL_PADDING = 20;
-  const VERTICAL_PADDING = 20;
-  const AUTO_HIDE_DELAY = 8000; // 8 seconds
+  let unlistenFunctions = [];
 
   onMount(async () => {
-    console.log('[NotificationWindow] Mounted, listening for events');
+    console.log('[NotificationWindow] Mounted, time:', Date.now() - mountStartTime, 'ms');
 
-    // Listen for notification show events
-    const unlistenShow = await listen<NotificationData>('notification://show', (event) => {
-      console.log('[NotificationWindow] Received show event:', event.payload);
-      showNotification(event.payload);
-    });
+    // Get initial theme - check multiple sources
+    currentTheme = document.documentElement.getAttribute('data-theme') || 
+                   localStorage.getItem('theme') || 
+                   'dark';
+    console.log('[NotificationWindow] Initial theme:', currentTheme);
+    document.documentElement.setAttribute('data-theme', currentTheme);
 
-    // Listen for notification hide events
-    const unlistenHide = await listen<{ id: string }>('notification://hide', (event) => {
-      console.log('[NotificationWindow] Received hide event:', event.payload);
-      hideNotification(event.payload.id);
-    });
+    try {
+      // Check for notification data in URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const title = urlParams.get('title');
+      const body = urlParams.get('body');
+      const id = urlParams.get('id');
+      const timestamp = urlParams.get('timestamp');
+      
+      console.log('[NotificationWindow] URL params:', { title, body, id, timestamp });
+      
+      if (title && body && id) {
+        console.log('[NotificationWindow] Creating notification from URL params');
+        showNotification({
+          id,
+          title: decodeURIComponent(title),
+          body: decodeURIComponent(body),
+          timestamp: timestamp ? parseInt(timestamp) : Date.now()
+        });
+      }
 
-    // Listen for notification hide all events
-    const unlistenHideAll = await listen('notification://hide-all', () => {
-      console.log('[NotificationWindow] Received hide-all event');
-      hideAllNotifications();
-    });
+      // Listen for notification events (for subsequent notifications)
+      const unlistenShow = await listen('notification://show', (event) => {
+        console.log('[NotificationWindow] Received show event:', event.payload);
+        showNotification(event.payload);
+      });
+      unlistenFunctions.push(unlistenShow);
 
-    unsubscribe = () => {
-      unlistenShow();
-      unlistenHide();
-      unlistenHideAll();
+      // Listen for navigate event (when reusing existing window)
+      const unlistenNavigate = await listen('notification://navigate', (event) => {
+        console.log('[NotificationWindow] Received navigate event:', event.payload);
+        // Parse the URL and extract notification data
+        const url = event.payload;
+        const urlParams = new URLSearchParams(url.split('?')[1] || '');
+        const title = urlParams.get('title');
+        const body = urlParams.get('body');
+        const id = urlParams.get('id');
+        const timestamp = urlParams.get('timestamp');
+        
+        if (title && body && id) {
+          console.log('[NotificationWindow] Creating notification from navigate event');
+          showNotification({
+            id,
+            title: decodeURIComponent(title),
+            body: decodeURIComponent(body),
+            timestamp: timestamp ? parseInt(timestamp) : Date.now()
+          });
+        }
+      });
+      unlistenFunctions.push(unlistenNavigate);
+
+      const unlistenHide = await listen('notification://hide', (event) => {
+        console.log('[NotificationWindow] Received hide event:', event.payload);
+        const id = event.payload?.id || event.payload;
+        if (id) {
+          hideNotification(id);
+        }
+      });
+      unlistenFunctions.push(unlistenHide);
+
+      const unlistenHideAll = await listen('notification://hide-all', () => {
+        console.log('[NotificationWindow] Received hide-all event');
+        hideAllNotifications();
+      });
+      unlistenFunctions.push(unlistenHideAll);
+
+      const unlistenTheme = await listen('theme://change', (event) => {
+        console.log('[NotificationWindow] Theme change:', event.payload?.theme);
+        const newTheme = event.payload?.theme || 'dark';
+        currentTheme = newTheme;
+        document.documentElement.setAttribute('data-theme', newTheme);
+      });
+      unlistenFunctions.push(unlistenTheme);
+
+      console.log('[NotificationWindow] Ready to receive notifications');
+
+    } catch (error) {
+      console.error('[NotificationWindow] Error during mount:', error);
+    }
+
+    // Return cleanup function
+    return () => {
+      console.log('[NotificationWindow] Cleanup');
+      unlistenFunctions.forEach(fn => fn());
+      if (autoHideTimeout) clearTimeout(autoHideTimeout);
     };
-
-    // Set initial window size
-    updateWindowSize();
   });
 
-  onDestroy(() => {
-    if (unsubscribe) {
-      unsubscribe();
-    }
-    if (autoHideTimeout) {
-      clearTimeout(autoHideTimeout);
-    }
-  });
-
-  function showNotification(data: NotificationData) {
-    const existingIndex = notifications.findIndex((n) => n.id === data.id);
-    if (existingIndex >= 0) {
-      // Update existing notification
-      notifications = notifications.map((n, i) =>
-        i === existingIndex ? { ...data, index: existingIndex } : n
-      );
-    } else {
-      // Add new notification
-      notifications = [...notifications, { ...data, index: notifications.length }];
-    }
-    updateWindowSize();
+  function startAutoHide() {
+    if (autoHideTimeout) clearTimeout(autoHideTimeout);
+    if (hoveredNotification) return;
     
-    // Reset auto-hide timer
-    if (autoHideTimeout) {
-      clearTimeout(autoHideTimeout);
-    }
     autoHideTimeout = setTimeout(() => {
       hideAllNotifications();
     }, AUTO_HIDE_DELAY);
   }
 
-  function hideNotification(id: string) {
-    notifications = notifications.filter((n) => n.id !== id);
-    // Re-index remaining notifications
-    notifications = notifications.map((n, i) => ({ ...n, index: i }));
+  function showNotification(data) {
+    console.log('[NotificationWindow] showNotification called:', data.id);
+    const exists = notifications.find(n => n.id === data.id);
+    if (!exists) {
+      notifications = [...notifications, { ...data, index: notifications.length }];
+      console.log('[NotificationWindow] Added notification, count:', notifications.length);
+    }
+    updateWindowSize();
+    startAutoHide();
+  }
+
+  function hideNotification(id) {
+    console.log('[NotificationWindow] hideNotification:', id);
+    if (!id) return;
+    notifications = notifications.filter(n => n.id !== id).map((n, i) => ({ ...n, index: i }));
     updateWindowSize();
   }
 
   function hideAllNotifications() {
+    console.log('[NotificationWindow] hideAllNotifications');
+    if (autoHideTimeout) {
+      clearTimeout(autoHideTimeout);
+      autoHideTimeout = null;
+    }
     notifications = [];
     updateWindowSize();
   }
 
   function updateWindowSize() {
+    console.log('[NotificationWindow] updateWindowSize, count:', notifications.length);
+    
     if (notifications.length === 0) {
-      // Hide window when no notifications
+      console.log('[NotificationWindow] Hiding window');
       appWindow.hide();
       return;
     }
 
-    const totalHeight = VERTICAL_PADDING * 2 + notifications.length * BANNER_HEIGHT + (notifications.length - 1) * BANNER_GAP;
-    const width = 380 + HORIZONTAL_PADDING * 2;
+    // Larger size to accommodate snooze menu
+    const totalHeight = V_PADDING * 2 + notifications.length * BANNER_HEIGHT + (notifications.length - 1) * BANNER_GAP;
+    const width = 380;
 
-    appWindow.setSize({ width, height: totalHeight });
+    console.log('[NotificationWindow] Setting size:', width, 'x', totalHeight);
+    appWindow.setSize({ width: Math.floor(width), height: Math.floor(totalHeight) });
     appWindow.show();
     appWindow.setAlwaysOnTop(true);
+    startAutoHide();
   }
 
-  function handleClose(id: string) {
+  function handleMouseEnter(id) {
+    hoveredNotification = id;
+    if (autoHideTimeout) {
+      clearTimeout(autoHideTimeout);
+      autoHideTimeout = null;
+    }
+  }
+
+  function handleMouseLeave() {
+    hoveredNotification = null;
+    startAutoHide();
+  }
+
+  function handleClose(id) {
+    console.log('[NotificationWindow] handleClose:', id);
+    if (!id) return;
     window.__TAURI_INTERNALS__.invoke('hide_notification', { id });
   }
 
-  function handleSnooze(id: string, minutes: number) {
+  function handleSnooze(id, minutes) {
+    console.log('[NotificationWindow] handleSnooze:', id, minutes);
+    if (!id) return;
     window.__TAURI_INTERNALS__.invoke('snooze_notification', { id, minutes });
+    // Also hide the notification locally
+    hideNotification(id);
   }
 
-  function formatTime(timestamp?: number) {
+  function formatTime(timestamp) {
     if (!timestamp) return '';
     const date = new Date(timestamp);
     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -134,27 +211,19 @@
     <div
       class="notification-banner"
       style="transform: translateY({notification.index * (BANNER_HEIGHT + BANNER_GAP)}px)"
-      role="alert"
-      aria-live="polite"
+      onmouseenter={() => handleMouseEnter(notification.id)}
+      onmouseleave={handleMouseLeave}
     >
       <div class="notification-content">
         <div class="notification-header">
-          <div class="notification-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-          </div>
+          <div class="notification-icon">🔔</div>
           <div class="notification-title">{notification.title}</div>
           <button
             class="notification-close"
-            onclick={() => handleClose(notification.id)}
-            aria-label="Close notification"
+            class:visible={hoveredNotification === notification.id}
+            onclick={(e) => { e.stopPropagation(); handleClose(notification.id); }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            ✕
           </button>
         </div>
 
@@ -163,28 +232,13 @@
         <div class="notification-footer">
           <span class="notification-time">{formatTime(notification.timestamp)}</span>
 
-          <div class="snooze-dropdown">
-            <button class="snooze-btn" aria-label="Snooze notification">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <span>Snooze</span>
-            </button>
-
+          <div class="snooze-container">
+            <button class="snooze-btn">⏱ Snooze</button>
             <div class="snooze-menu">
-              <button class="snooze-option" onclick={() => handleSnooze(notification.id, 5)}>
-                5 min
-              </button>
-              <button class="snooze-option" onclick={() => handleSnooze(notification.id, 10)}>
-                10 min
-              </button>
-              <button class="snooze-option" onclick={() => handleSnooze(notification.id, 30)}>
-                30 min
-              </button>
-              <button class="snooze-option" onclick={() => handleSnooze(notification.id, 60)}>
-                1 hour
-              </button>
+              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 5); }}>5 min</button>
+              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 10); }}>10 min</button>
+              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 30); }}>30 min</button>
+              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 60); }}>1 hour</button>
             </div>
           </div>
         </div>
@@ -202,8 +256,8 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 380px;
-    padding: 20px;
+    width: 320px;
+    padding: 15px;
   }
 
   .notification-banner {
@@ -211,90 +265,87 @@
     top: 0;
     right: 0;
     width: 100%;
-    height: 140px;
-    background: rgba(255, 255, 255, 0.95);
+    height: 120px;
+    background: var(--color-bg-base, rgba(255, 255, 255, 0.95));
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-radius: 12px;
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.15),
-      0 1px 3px rgba(0, 0, 0, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+    overflow: visible;
+    transition: transform 0.3s ease;
+    cursor: default;
   }
 
   .notification-content {
-    padding: 14px 16px;
+    padding: 10px 12px;
+    pointer-events: none;
+  }
+
+  .notification-content > * {
+    pointer-events: auto;
   }
 
   .notification-header {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 6px;
   }
 
   .notification-icon {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-radius: 8px;
-    color: white;
-  }
-
-  .notification-icon svg {
-    width: 16px;
-    height: 16px;
+    background: linear-gradient(135deg, var(--color-primary, #667eea), #764ba2);
+    border-radius: 6px;
+    font-size: 14px;
   }
 
   .notification-title {
     flex: 1;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--color-text-primary, #1a1a1a);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .notification-close {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
-    color: #666;
-    transition: background-color 0.15s, color 0.15s;
+    color: var(--color-text-secondary, #666);
+    transition: all 0.15s;
+    opacity: 0;
+    font-size: 14px;
+  }
+
+  .notification-close.visible {
+    opacity: 1;
   }
 
   .notification-close:hover {
-    background: rgba(0, 0, 0, 0.05);
-    color: #333;
-  }
-
-  .notification-close svg {
-    width: 14px;
-    height: 14px;
+    background: var(--color-bg-hover, rgba(0, 0, 0, 0.05));
+    color: var(--color-text-primary, #333);
   }
 
   .notification-body {
-    font-size: 13px;
-    line-height: 1.5;
-    color: #444;
-    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-text-secondary, #444);
+    margin-bottom: 8px;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -303,161 +354,144 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
 
   .notification-time {
-    font-size: 11px;
-    color: #888;
+    font-size: 10px;
+    color: var(--color-text-secondary, #888);
+    opacity: 0.7;
   }
 
-  .snooze-dropdown {
+  .snooze-container {
     position: relative;
   }
 
   .snooze-btn {
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    font-size: 12px;
+    gap: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
     font-weight: 500;
-    color: #667eea;
-    background: rgba(102, 126, 234, 0.1);
+    color: var(--color-primary, #667eea);
+    background: color-mix(in srgb, var(--color-primary, #667eea) 10%, transparent);
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.15s;
   }
 
   .snooze-btn:hover {
-    background: rgba(102, 126, 234, 0.15);
-  }
-
-  .snooze-btn svg {
-    width: 14px;
-    height: 14px;
+    background: color-mix(in srgb, var(--color-primary, #667eea) 15%, transparent);
   }
 
   .snooze-menu {
     position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    min-width: 120px;
-    background: white;
-    border-radius: 8px;
-    box-shadow:
-      0 8px 30px rgba(0, 0, 0, 0.2),
-      0 2px 10px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 6px;
+    bottom: calc(100% + 5px);
+    left: 0;
+    min-width: 100px;
+    background: var(--color-bg-base, white);
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
+    padding: 4px;
     z-index: 100000;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(10px);
     pointer-events: none;
     transition: opacity 0.15s, transform 0.15s;
   }
 
-  .snooze-dropdown:hover .snooze-menu {
+  .snooze-container:hover .snooze-menu {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
 
-  .snooze-option {
+  .snooze-menu button {
     display: block;
     width: 100%;
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 6px 10px;
+    font-size: 12px;
     text-align: left;
-    color: #333;
+    color: var(--color-text-primary, #333);
     background: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.15s;
   }
 
-  .snooze-option:hover {
-    background: rgba(102, 126, 234, 0.1);
-    color: #667eea;
+  .snooze-menu button:hover {
+    background: color-mix(in srgb, var(--color-primary, #667eea) 10%, transparent);
+    color: var(--color-primary, #667eea);
   }
 
   .notification-progress {
-    height: 3px;
-    background: rgba(0, 0, 0, 0.05);
+    height: 2px;
+    background: var(--color-bg-hover, rgba(0, 0, 0, 0.05));
     overflow: hidden;
   }
 
   .notification-progress-bar {
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    background: linear-gradient(90deg, var(--color-primary, #667eea), #764ba2);
     animation: progress 8s linear forwards;
   }
 
   @keyframes progress {
-    from {
-      width: 100%;
-    }
-    to {
-      width: 0%;
-    }
+    from { width: 100%; }
+    to { width: 0%; }
   }
 
-  /* Dark mode support */
-  @media (prefers-color-scheme: dark) {
-    .notification-banner {
-      background: rgba(30, 30, 30, 0.95);
-      border-color: rgba(255, 255, 255, 0.1);
-    }
+  /* Dark themes */
+  :root[data-theme="dark"] .notification-banner,
+  :root[data-theme="dracula"] .notification-banner,
+  :root[data-theme="nord"] .notification-banner,
+  :root[data-theme="matrix"] .notification-banner,
+  :root[data-theme="cyberpunk"] .notification-banner {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
 
-    .notification-title {
-      color: #f0f0f0;
-    }
+  /* Matrix theme */
+  :root[data-theme="matrix"] .notification-banner {
+    background: rgba(0, 20, 0, 0.95);
+    border: 1px solid #00ff00;
+  }
+  :root[data-theme="matrix"] .notification-title { color: #00ff00; }
+  :root[data-theme="matrix"] .notification-body { color: #00cc00; }
+  :root[data-theme="matrix"] .notification-time { color: #00aa00; }
+  :root[data-theme="matrix"] .snooze-btn { color: #00ff00; background: rgba(0, 255, 0, 0.1); }
+  :root[data-theme="matrix"] .snooze-menu { background: rgba(0, 20, 0, 0.95); border-color: #00ff00; }
+  :root[data-theme="matrix"] .snooze-menu button { color: #00ff00; }
+  :root[data-theme="matrix"] .notification-progress { background: rgba(0, 255, 0, 0.2); }
+  :root[data-theme="matrix"] .notification-progress-bar { background: #00ff00; }
 
-    .notification-body {
-      color: #ccc;
-    }
+  /* Cyberpunk theme */
+  :root[data-theme="cyberpunk"] .notification-banner {
+    background: rgba(10, 10, 30, 0.95);
+    border: 1px solid #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+  }
+  :root[data-theme="cyberpunk"] .notification-progress-bar {
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+  }
 
-    .notification-time {
-      color: #666;
-    }
-
-    .notification-close {
-      color: #888;
-    }
-
-    .notification-close:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-    }
-
-    .snooze-btn {
-      color: #88a1ff;
-      background: rgba(102, 126, 234, 0.15);
-    }
-
-    .snooze-btn:hover {
-      background: rgba(102, 126, 234, 0.2);
-    }
-
-    .snooze-menu {
-      background: #2a2a2a;
-      border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .snooze-option {
-      color: #ddd;
-    }
-
-    .snooze-option:hover {
-      background: rgba(102, 126, 234, 0.2);
-      color: #88a1ff;
-    }
-
-    .notification-progress {
-      background: rgba(255, 255, 255, 0.1);
-    }
+  /* Retro98 theme */
+  :root[data-theme="retro98"] .notification-banner {
+    background: var(--color-bg-base, #c0c0c0);
+    border: 2px solid var(--color-text-primary, #000);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  :root[data-theme="retro98"] .notification-icon {
+    background: var(--color-primary, #000080);
+    border-radius: 0;
+  }
+  :root[data-theme="retro98"] .notification-close {
+    border: 1px solid var(--color-text-primary, #000);
   }
 </style>
