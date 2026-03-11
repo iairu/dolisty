@@ -789,5 +789,18 @@ add comment and add subtask should stick to the bottom of the task modal so it i
 
 the subtask input improperly overlays the scrollable subtask list
 
+within the task modal: replace the mindmap implementation with a proper node system that is fully draggable and scrollable and zoomable (just like the one in Blender), with a main node that is undeleteable
+
+i have implemented NodeSystem.svelte, replace the existing mindmap implementation with it in TaskDetailModal.svelte, make sure all changes get saved when the task modal is closed using the Save button
+
+in node system: make it match colors of the current theme (for all themes included in css), hide the help underneath a "?" button in top right next to zoom reset button, when clicking zoom reset button make the main node centered, make all nodes smaller, make the background grid infinite
+
+make the nodes properly draggable around, improve the connection points so they sync on node movement as well as during initial connection
+
+move the "main node" information into the node's title, make sure node title drag area works properly, when adding a new node just add it with placeholder text, do not ask for title and content in a dialog
+
+80% should be the new default zoom for mindmaps, also the connecting points do not work at all right now (they do not create a connection path), do not show or use node title for mindmaps except showing "main" in the main node, allow inline markdown in mindmaps
+
+within the task modal: make the subtask input stick to the top of the subtask list just underneath the tabs similar to the the main task input sticking to the top, use similar css, make sure subtask indicators show up just like in the main task list and have same css including the sparkles on click
 
 ---

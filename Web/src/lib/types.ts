@@ -30,35 +30,31 @@ export interface TodoItem {
     // Recurring task: reference to original task
     originalTaskId?: string; // For cloned instances
 
-    // Flying paragraph layout data (positions, sizes, styles)
-    _paragraphLayout?: FlyingParagraphLayout[];
-    _paragraphConnections?: ParagraphConnection[];
+    // Node system layout data
+    _nodeLayout?: NodeLayout;
 }
 
-export interface FlyingParagraphLayout {
+export interface NodeLayout {
+    nodes: NodeData[];
+    connections: NodeConnection[];
+}
+
+export interface NodeData {
     id: string;
-    isMain: boolean;
+    title: string;
+    content: string;
     x: number;
     y: number;
     width: number;
     height: number;
-    fontSize: number;
-    fontWeight: string;
-    fontFamily: string;
-    content?: string; // Content for non-main paragraphs (main paragraph content is in notes)
+    isMain: boolean;
+    color: string;
 }
 
-export interface ParagraphConnection {
+export interface NodeConnection {
     id: string;
     fromId: string;
     toId: string;
-    fromHandle: 'top' | 'right' | 'bottom' | 'left';
-    toHandle: 'top' | 'right' | 'bottom' | 'left';
-    // Store exact coordinates for persistent rendering
-    fromX?: number;
-    fromY?: number;
-    toX?: number;
-    toY?: number;
 }
 
 export interface CustomField {
