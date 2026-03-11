@@ -31,6 +31,10 @@ pub struct NotificationResult {
 fn send_notification(app: tauri::AppHandle, payload: NotificationPayload) -> Result<NotificationResult, String> {
     println!("[Rust] send_notification called with title: {}, body: {}", payload.title, payload.body);
     
+    // Get notification mode - default to timeout
+    // Mode is typically passed from frontend via other means, but we default to timeout
+    let notification_mode = "timeout";
+    
     let id = format!("notif_{}", NOTIFICATION_ID_COUNTER.fetch_add(1, Ordering::SeqCst));
     let timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -41,8 +45,8 @@ fn send_notification(app: tauri::AppHandle, payload: NotificationPayload) -> Res
     let encoded_title = urlencoding::encode(&payload.title);
     let encoded_body = urlencoding::encode(&payload.body);
     let notification_url = format!(
-        "notification.html?title={}&body={}&id={}&timestamp={}",
-        encoded_title, encoded_body, id, timestamp
+        "notification.html?title={}&body={}&id={}&timestamp={}&mode={}",
+        encoded_title, encoded_body, id, timestamp, notification_mode
     );
     
     println!("[Rust] Creating notification window with URL: {}", notification_url);
@@ -110,11 +114,12 @@ fn get_or_create_notification_window_with_url(app: &tauri::AppHandle, url: &str)
     
     let window = WebviewWindow::builder(app, "notification", tauri::WebviewUrl::App(url.into()))
         .title("Notification")
-        .inner_size(400.0, 160.0)
+        .inner_size(380.0, 150.0)
         .position(100.0, 100.0)
         .decorations(false)
         .always_on_top(true)
         .skip_taskbar(true)
+        .resizable(false)
         .build()
         .map_err(|e| format!("Failed to create notification window: {}", e))?;
     

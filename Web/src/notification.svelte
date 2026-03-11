@@ -3,30 +3,35 @@
   import { listen } from '@tauri-apps/api/event';
   import { getCurrentWindow } from '@tauri-apps/api/window';
 
-  const BANNER_HEIGHT = 120;
+  const BANNER_HEIGHT = 140;
   const BANNER_GAP = 10;
   const AUTO_HIDE_DELAY = 8000;
-  const H_PADDING = 15;
-  const V_PADDING = 15;
+  const H_PADDING = 5;
+  const V_PADDING = 5;
 
   let notifications = $state([]);
   const appWindow = getCurrentWindow();
   let autoHideTimeout = null;
   let hoveredNotification = $state(null);
-  let currentTheme = 'light';
+  let currentTheme = 'dark';
   let mountStartTime = Date.now();
+  let progressKey = $state(0);
+  let notificationMode = 'timeout'; // 'timeout' or 'manual'
 
   let unlistenFunctions = [];
 
   onMount(async () => {
     console.log('[NotificationWindow] Mounted, time:', Date.now() - mountStartTime, 'ms');
 
-    // Get initial theme - check multiple sources
-    currentTheme = document.documentElement.getAttribute('data-theme') || 
-                   localStorage.getItem('theme') || 
-                   'dark';
-    console.log('[NotificationWindow] Initial theme:', currentTheme);
-    document.documentElement.setAttribute('data-theme', currentTheme);
+    // Get initial theme from main window via localStorage or default
+    try {
+      const storedTheme = localStorage.getItem('theme');
+      currentTheme = storedTheme || 'dark';
+      console.log('[NotificationWindow] Initial theme:', currentTheme);
+      document.documentElement.setAttribute('data-theme', currentTheme);
+    } catch (e) {
+      console.log('[NotificationWindow] Could not read theme, using default:', currentTheme);
+    }
 
     try {
       // Check for notification data in URL parameters
@@ -35,8 +40,18 @@
       const body = urlParams.get('body');
       const id = urlParams.get('id');
       const timestamp = urlParams.get('timestamp');
+      const mode = urlParams.get('mode');
       
-      console.log('[NotificationWindow] URL params:', { title, body, id, timestamp });
+      // Set notification mode from URL or default to timeout
+      if (mode === 'manual') {
+        notificationMode = 'manual';
+        console.log('[NotificationWindow] Manual close mode');
+      } else {
+        notificationMode = 'timeout';
+        console.log('[NotificationWindow] Timeout mode');
+      }
+      
+      console.log('[NotificationWindow] URL params:', { title, body, id, timestamp, mode });
       
       if (title && body && id) {
         console.log('[NotificationWindow] Creating notification from URL params');
@@ -58,13 +73,22 @@
       // Listen for navigate event (when reusing existing window)
       const unlistenNavigate = await listen('notification://navigate', (event) => {
         console.log('[NotificationWindow] Received navigate event:', event.payload);
-        // Parse the URL and extract notification data
         const url = event.payload;
         const urlParams = new URLSearchParams(url.split('?')[1] || '');
         const title = urlParams.get('title');
         const body = urlParams.get('body');
         const id = urlParams.get('id');
         const timestamp = urlParams.get('timestamp');
+        const mode = urlParams.get('mode');
+        
+        // Update notification mode if provided
+        if (mode === 'manual') {
+          notificationMode = 'manual';
+          console.log('[NotificationWindow] Manual close mode (from navigate)');
+        } else {
+          notificationMode = 'timeout';
+          console.log('[NotificationWindow] Timeout mode (from navigate)');
+        }
         
         if (title && body && id) {
           console.log('[NotificationWindow] Creating notification from navigate event');
@@ -116,8 +140,15 @@
   });
 
   function startAutoHide() {
+    // Skip auto-hide in manual mode
+    if (notificationMode === 'manual') {
+      return;
+    }
+    
     if (autoHideTimeout) clearTimeout(autoHideTimeout);
     if (hoveredNotification) return;
+    
+    progressKey++;
     
     autoHideTimeout = setTimeout(() => {
       hideAllNotifications();
@@ -161,7 +192,6 @@
       return;
     }
 
-    // Larger size to accommodate snooze menu
     const totalHeight = V_PADDING * 2 + notifications.length * BANNER_HEIGHT + (notifications.length - 1) * BANNER_GAP;
     const width = 380;
 
@@ -173,6 +203,7 @@
   }
 
   function handleMouseEnter(id) {
+    console.log('[NotificationWindow] Mouse enter, pausing auto-hide');
     hoveredNotification = id;
     if (autoHideTimeout) {
       clearTimeout(autoHideTimeout);
@@ -181,6 +212,7 @@
   }
 
   function handleMouseLeave() {
+    console.log('[NotificationWindow] Mouse leave, resuming auto-hide');
     hoveredNotification = null;
     startAutoHide();
   }
@@ -188,15 +220,18 @@
   function handleClose(id) {
     console.log('[NotificationWindow] handleClose:', id);
     if (!id) return;
-    window.__TAURI_INTERNALS__.invoke('hide_notification', { id });
+    hideNotification(id);
   }
 
   function handleSnooze(id, minutes) {
     console.log('[NotificationWindow] handleSnooze:', id, minutes);
     if (!id) return;
-    window.__TAURI_INTERNALS__.invoke('snooze_notification', { id, minutes });
-    // Also hide the notification locally
     hideNotification(id);
+    try {
+      window.__TAURI_INTERNALS__.invoke('snooze_notification', { id, minutes });
+    } catch (e) {
+      console.log('[NotificationWindow] Snooze backend call failed:', e);
+    }
   }
 
   function formatTime(timestamp) {
@@ -220,8 +255,9 @@
           <div class="notification-title">{notification.title}</div>
           <button
             class="notification-close"
-            class:visible={hoveredNotification === notification.id}
+            class:visible={true}
             onclick={(e) => { e.stopPropagation(); handleClose(notification.id); }}
+            aria-label="Close notification"
           >
             ✕
           </button>
@@ -232,32 +268,29 @@
         <div class="notification-footer">
           <span class="notification-time">{formatTime(notification.timestamp)}</span>
 
-          <div class="snooze-container">
-            <button class="snooze-btn">⏱ Snooze</button>
-            <div class="snooze-menu">
-              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 5); }}>5 min</button>
-              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 10); }}>10 min</button>
-              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 30); }}>30 min</button>
-              <button onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 60); }}>1 hour</button>
-            </div>
+          <div class="snooze-buttons">
+            <button class="snooze-btn" onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 5); }}>5m</button>
+            <button class="snooze-btn" onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 10); }}>10m</button>
+            <button class="snooze-btn" onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 30); }}>30m</button>
+            <button class="snooze-btn" onclick={(e) => { e.stopPropagation(); handleSnooze(notification.id, 60); }}>1h</button>
           </div>
         </div>
-      </div>
-
-      <div class="notification-progress">
-        <div class="notification-progress-bar"></div>
       </div>
     </div>
   {/each}
 </div>
 
 <style>
+  * {
+    box-sizing: border-box;
+  }
+
   .notification-container {
     position: absolute;
     top: 0;
     right: 0;
-    width: 320px;
-    padding: 15px;
+    width: 380px;
+    padding: 5px;
   }
 
   .notification-banner {
@@ -265,21 +298,23 @@
     top: 0;
     right: 0;
     width: 100%;
-    height: 120px;
-    background: var(--color-bg-base, rgba(255, 255, 255, 0.95));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 10px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
-    border: 1px solid var(--color-border, rgba(0, 0, 0, 0.08));
+    height: 140px;
+    background: transparent;
+    border-radius: 0;
+    border: none;
     overflow: visible;
     transition: transform 0.3s ease;
     cursor: default;
   }
 
   .notification-content {
-    padding: 10px 12px;
+    padding: 10px 8px;
     pointer-events: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--notification-bg, rgba(30, 30, 30, 0.95));
+    border-radius: 8px;
   }
 
   .notification-content > * {
@@ -291,32 +326,36 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 6px;
+    flex-shrink: 0;
   }
 
   .notification-icon {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--color-primary, #667eea), #764ba2);
-    border-radius: 6px;
+    background: var(--color-primary, #667eea);
+    border-radius: 5px;
     font-size: 14px;
+    color: var(--color-text-on-primary, white);
   }
 
   .notification-title {
     flex: 1;
     font-size: 13px;
     font-weight: 600;
-    color: var(--color-text-primary, #1a1a1a);
+    color: var(--color-text-primary, #ffffff);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .notification-close {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -324,37 +363,36 @@
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    color: var(--color-text-secondary, #666);
-    transition: all 0.15s;
-    opacity: 0;
-    font-size: 14px;
-  }
-
-  .notification-close.visible {
-    opacity: 1;
+    color: var(--color-text-secondary, #888);
+    transition: background-color 0.15s, color 0.15s;
+    font-size: 16px;
+    padding: 0;
+    margin: 0;
   }
 
   .notification-close:hover {
-    background: var(--color-bg-hover, rgba(0, 0, 0, 0.05));
-    color: var(--color-text-primary, #333);
+    background: var(--color-bg-hover, rgba(255, 255, 255, 0.1));
+    color: var(--color-text-primary, #fff);
   }
 
   .notification-body {
     font-size: 12px;
-    line-height: 1.4;
-    color: var(--color-text-secondary, #444);
-    margin-bottom: 8px;
+    line-height: 1.35;
+    color: var(--color-text-secondary, #a3a3a3);
+    margin-bottom: 6px;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    flex: 1;
   }
 
   .notification-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .notification-time {
@@ -363,135 +401,238 @@
     opacity: 0.7;
   }
 
-  .snooze-container {
-    position: relative;
+  .snooze-buttons {
+    display: flex;
+    gap: 4px;
   }
 
   .snooze-btn {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 8px;
+    padding: 3px 8px;
     font-size: 11px;
     font-weight: 500;
-    color: var(--color-primary, #667eea);
-    background: color-mix(in srgb, var(--color-primary, #667eea) 10%, transparent);
+    color: var(--color-primary, #88a1ff);
+    background: color-mix(in srgb, var(--color-primary, #667eea) 12%, transparent);
     border: none;
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.15s;
+    white-space: nowrap;
   }
 
   .snooze-btn:hover {
-    background: color-mix(in srgb, var(--color-primary, #667eea) 15%, transparent);
+    background: color-mix(in srgb, var(--color-primary, #667eea) 25%, transparent);
   }
 
-  .snooze-menu {
-    position: absolute;
-    bottom: calc(100% + 5px);
-    left: 0;
-    min-width: 100px;
-    background: var(--color-bg-base, white);
-    border-radius: 6px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
-    padding: 4px;
-    z-index: 100000;
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: opacity 0.15s, transform 0.15s;
+  /* ========== THEME SUPPORT ========== */
+  
+  /* Dark theme (default) */
+  :root[data-theme="dark"] .notification-content {
+    --notification-bg: rgba(30, 30, 30, 0.95);
   }
+  :root[data-theme="dark"] .notification-title { color: #ffffff; }
+  :root[data-theme="dark"] .notification-body { color: #a3a3a3; }
+  :root[data-theme="dark"] .notification-time { color: #888; }
+  :root[data-theme="dark"] .notification-close { color: #888; }
+  :root[data-theme="dark"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  :root[data-theme="dark"] .snooze-btn { color: #88a1ff; background: rgba(102, 126, 234, 0.12); }
+  :root[data-theme="dark"] .snooze-btn:hover { background: rgba(102, 126, 234, 0.25); }
 
-  .snooze-container:hover .snooze-menu {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
+  /* Nord theme */
+  :root[data-theme="nord"] .notification-content {
+    --notification-bg: rgba(46, 52, 64, 0.95);
   }
+  :root[data-theme="nord"] .notification-title { color: #d8dee9; }
+  :root[data-theme="nord"] .notification-body { color: #e5e9f0; }
+  :root[data-theme="nord"] .notification-time { color: #4c566a; }
+  :root[data-theme="nord"] .notification-icon { background: #88c0d0; color: #2e3440; }
+  :root[data-theme="nord"] .snooze-btn { color: #88c0d0; background: rgba(136, 192, 208, 0.12); }
+  :root[data-theme="nord"] .snooze-btn:hover { background: rgba(136, 192, 208, 0.25); }
+  :root[data-theme="nord"] .notification-close { color: #888; }
+  :root[data-theme="nord"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
-  .snooze-menu button {
-    display: block;
-    width: 100%;
-    padding: 6px 10px;
-    font-size: 12px;
-    text-align: left;
-    color: var(--color-text-primary, #333);
-    background: transparent;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.15s;
+  /* Dracula theme */
+  :root[data-theme="dracula"] .notification-content {
+    --notification-bg: rgba(40, 42, 54, 0.95);
   }
+  :root[data-theme="dracula"] .notification-title { color: #f8f8f2; }
+  :root[data-theme="dracula"] .notification-body { color: #e0e0e0; }
+  :root[data-theme="dracula"] .notification-time { color: #6272a4; }
+  :root[data-theme="dracula"] .notification-icon { background: #bd93f9; color: #282a36; }
+  :root[data-theme="dracula"] .snooze-btn { color: #bd93f9; background: rgba(189, 147, 249, 0.12); }
+  :root[data-theme="dracula"] .snooze-btn:hover { background: rgba(189, 147, 249, 0.25); }
+  :root[data-theme="dracula"] .notification-close { color: #888; }
+  :root[data-theme="dracula"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
-  .snooze-menu button:hover {
-    background: color-mix(in srgb, var(--color-primary, #667eea) 10%, transparent);
-    color: var(--color-primary, #667eea);
+  /* Ocean theme */
+  :root[data-theme="ocean"] .notification-content {
+    --notification-bg: rgba(26, 26, 46, 0.95);
   }
-
-  .notification-progress {
-    height: 2px;
-    background: var(--color-bg-hover, rgba(0, 0, 0, 0.05));
-    overflow: hidden;
-  }
-
-  .notification-progress-bar {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, var(--color-primary, #667eea), #764ba2);
-    animation: progress 8s linear forwards;
-  }
-
-  @keyframes progress {
-    from { width: 100%; }
-    to { width: 0%; }
-  }
-
-  /* Dark themes */
-  :root[data-theme="dark"] .notification-banner,
-  :root[data-theme="dracula"] .notification-banner,
-  :root[data-theme="nord"] .notification-banner,
-  :root[data-theme="matrix"] .notification-banner,
-  :root[data-theme="cyberpunk"] .notification-banner {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-  }
+  :root[data-theme="ocean"] .notification-title { color: #eaeaea; }
+  :root[data-theme="ocean"] .notification-body { color: #c5c5c5; }
+  :root[data-theme="ocean"] .notification-time { color: #0f3460; }
+  :root[data-theme="ocean"] .notification-icon { background: #00adb5; color: #1a1a2e; }
+  :root[data-theme="ocean"] .snooze-btn { color: #00adb5; background: rgba(0, 173, 181, 0.12); }
+  :root[data-theme="ocean"] .snooze-btn:hover { background: rgba(0, 173, 181, 0.25); }
+  :root[data-theme="ocean"] .notification-close { color: #888; }
+  :root[data-theme="ocean"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
   /* Matrix theme */
-  :root[data-theme="matrix"] .notification-banner {
-    background: rgba(0, 20, 0, 0.95);
-    border: 1px solid #00ff00;
+  :root[data-theme="matrix"] .notification-content {
+    --notification-bg: rgba(0, 16, 0, 0.95);
   }
   :root[data-theme="matrix"] .notification-title { color: #00ff00; }
   :root[data-theme="matrix"] .notification-body { color: #00cc00; }
-  :root[data-theme="matrix"] .notification-time { color: #00aa00; }
-  :root[data-theme="matrix"] .snooze-btn { color: #00ff00; background: rgba(0, 255, 0, 0.1); }
-  :root[data-theme="matrix"] .snooze-menu { background: rgba(0, 20, 0, 0.95); border-color: #00ff00; }
-  :root[data-theme="matrix"] .snooze-menu button { color: #00ff00; }
-  :root[data-theme="matrix"] .notification-progress { background: rgba(0, 255, 0, 0.2); }
-  :root[data-theme="matrix"] .notification-progress-bar { background: #00ff00; }
+  :root[data-theme="matrix"] .notification-time { color: #008800; }
+  :root[data-theme="matrix"] .notification-icon { background: #00ff00; color: #000; }
+  :root[data-theme="matrix"] .snooze-btn { color: #00ff00; background: rgba(0, 255, 0, 0.12); }
+  :root[data-theme="matrix"] .snooze-btn:hover { background: rgba(0, 255, 0, 0.25); }
+  :root[data-theme="matrix"] .notification-close { color: #00ff00; }
+  :root[data-theme="matrix"] .notification-close:hover { background: rgba(0, 255, 0, 0.2); color: #00ff00; }
 
   /* Cyberpunk theme */
-  :root[data-theme="cyberpunk"] .notification-banner {
-    background: rgba(10, 10, 30, 0.95);
-    border: 1px solid #ff00ff;
-    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+  :root[data-theme="cyberpunk"] .notification-content {
+    --notification-bg: rgba(10, 10, 30, 0.95);
   }
-  :root[data-theme="cyberpunk"] .notification-progress-bar {
-    background: linear-gradient(90deg, #ff00ff, #00ffff);
-  }
+  :root[data-theme="cyberpunk"] .notification-title { color: #00ffff; }
+  :root[data-theme="cyberpunk"] .notification-body { color: #ff69b4; }
+  :root[data-theme="cyberpunk"] .notification-time { color: #ff00ff; }
+  :root[data-theme="cyberpunk"] .notification-icon { background: linear-gradient(135deg, #ff00ff, #00ffff); }
+  :root[data-theme="cyberpunk"] .snooze-btn { color: #00ffff; background: rgba(0, 255, 255, 0.12); }
+  :root[data-theme="cyberpunk"] .snooze-btn:hover { background: rgba(0, 255, 255, 0.25); }
+  :root[data-theme="cyberpunk"] .notification-close { color: #ff00ff; }
+  :root[data-theme="cyberpunk"] .notification-close:hover { background: rgba(255, 0, 255, 0.2); color: #fff; }
 
   /* Retro98 theme */
-  :root[data-theme="retro98"] .notification-banner {
-    background: var(--color-bg-base, #c0c0c0);
-    border: 2px solid var(--color-text-primary, #000);
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  :root[data-theme="retro98"] .notification-icon {
-    background: var(--color-primary, #000080);
+  :root[data-theme="retro98"] .notification-content {
+    --notification-bg: #c0c0c0;
+    border: 2px solid #000;
     border-radius: 0;
   }
-  :root[data-theme="retro98"] .notification-close {
-    border: 1px solid var(--color-text-primary, #000);
+  :root[data-theme="retro98"] .notification-title { color: #000; }
+  :root[data-theme="retro98"] .notification-body { color: #000; }
+  :root[data-theme="retro98"] .notification-time { color: #333; }
+  :root[data-theme="retro98"] .notification-icon { background: #000080; border-radius: 0; }
+  :root[data-theme="retro98"] .snooze-btn { color: #000; background: #c0c0c0; border: 1px solid #000; border-radius: 0; }
+  :root[data-theme="retro98"] .notification-close { color: #000; border: 1px solid #000; border-radius: 0; }
+  :root[data-theme="retro98"] .notification-close:hover { background: #000; color: #fff; }
+
+  /* RetroXP theme */
+  :root[data-theme="retroXP"] .notification-content {
+    --notification-bg: #245DDA;
   }
+  :root[data-theme="retroXP"] .notification-title { color: #fff; }
+  :root[data-theme="retroXP"] .notification-body { color: #e0e0e0; }
+  :root[data-theme="retroXP"] .notification-time { color: #c0d0ff; }
+  :root[data-theme="retroXP"] .notification-icon { background: linear-gradient(135deg, #3c8fff, #1a4a9a); }
+  :root[data-theme="retroXP"] .snooze-btn { color: #fff; background: rgba(255, 255, 255, 0.2); }
+  :root[data-theme="retroXP"] .notification-close { color: #fff; }
+  :root[data-theme="retroXP"] .notification-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+  /* Solarized theme */
+  :root[data-theme="solarized"] .notification-content {
+    --notification-bg: rgba(0, 43, 54, 0.95);
+  }
+  :root[data-theme="solarized"] .notification-title { color: #839496; }
+  :root[data-theme="solarized"] .notification-body { color: #93a1a1; }
+  :root[data-theme="solarized"] .notification-time { color: #586e75; }
+  :root[data-theme="solarized"] .notification-icon { background: #268bd2; }
+  :root[data-theme="solarized"] .snooze-btn { color: #2aa198; background: rgba(42, 161, 152, 0.12); }
+  :root[data-theme="solarized"] .notification-close { color: #888; }
+  :root[data-theme="solarized"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  /* Sepia theme */
+  :root[data-theme="sepia"] .notification-content {
+    --notification-bg: rgba(244, 236, 216, 0.95);
+  }
+  :root[data-theme="sepia"] .notification-title { color: #5b4636; }
+  :root[data-theme="sepia"] .notification-body { color: #6b5646; }
+  :root[data-theme="sepia"] .notification-time { color: #8b7666; }
+  :root[data-theme="sepia"] .notification-icon { background: #d2b48c; color: #5b4636; }
+  :root[data-theme="sepia"] .snooze-btn { color: #8b7666; background: rgba(139, 118, 102, 0.12); }
+  :root[data-theme="sepia"] .notification-close { color: #666; }
+  :root[data-theme="sepia"] .notification-close:hover { background: rgba(0, 0, 0, 0.1); color: #333; }
+
+  /* Pastel theme */
+  :root[data-theme="pastel"] .notification-content {
+    --notification-bg: rgba(255, 245, 250, 0.95);
+  }
+  :root[data-theme="pastel"] .notification-title { color: #6b466b; }
+  :root[data-theme="pastel"] .notification-body { color: #7b567b; }
+  :root[data-theme="pastel"] .notification-time { color: #9b769b; }
+  :root[data-theme="pastel"] .notification-icon { background: linear-gradient(135deg, #e0b0ff, #ffb6c1); }
+  :root[data-theme="pastel"] .snooze-btn { color: #9b769b; background: rgba(155, 118, 155, 0.12); }
+  :root[data-theme="pastel"] .notification-close { color: #888; }
+  :root[data-theme="pastel"] .notification-close:hover { background: rgba(0, 0, 0, 0.1); color: #333; }
+
+  /* Midnight theme */
+  :root[data-theme="midnight"] .notification-content {
+    --notification-bg: rgba(25, 25, 25, 0.95);
+  }
+  :root[data-theme="midnight"] .notification-title { color: #e0e0e0; }
+  :root[data-theme="midnight"] .notification-body { color: #c0c0c0; }
+  :root[data-theme="midnight"] .notification-time { color: #808080; }
+  :root[data-theme="midnight"] .notification-icon { background: #4a90d9; }
+  :root[data-theme="midnight"] .snooze-btn { color: #4a90d9; background: rgba(74, 144, 217, 0.12); }
+  :root[data-theme="midnight"] .notification-close { color: #888; }
+  :root[data-theme="midnight"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  /* Forest theme */
+  :root[data-theme="forest"] .notification-content {
+    --notification-bg: rgba(26, 47, 26, 0.95);
+  }
+  :root[data-theme="forest"] .notification-title { color: #c0e0c0; }
+  :root[data-theme="forest"] .notification-body { color: #a0d0a0; }
+  :root[data-theme="forest"] .notification-time { color: #609060; }
+  :root[data-theme="forest"] .notification-icon { background: #4a7c59; }
+  :root[data-theme="forest"] .snooze-btn { color: #4a7c59; background: rgba(74, 124, 89, 0.12); }
+  :root[data-theme="forest"] .notification-close { color: #888; }
+  :root[data-theme="forest"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  /* Sunset theme */
+  :root[data-theme="sunset"] .notification-content {
+    --notification-bg: rgba(42, 26, 26, 0.95);
+  }
+  :root[data-theme="sunset"] .notification-title { color: #ffe0d0; }
+  :root[data-theme="sunset"] .notification-body { color: #ffd0c0; }
+  :root[data-theme="sunset"] .notification-time { color: #ff9080; }
+  :root[data-theme="sunset"] .notification-icon { background: linear-gradient(135deg, #ff8c42, #ff6b6b); }
+  :root[data-theme="sunset"] .snooze-btn { color: #ff8c42; background: rgba(255, 140, 66, 0.12); }
+  :root[data-theme="sunset"] .notification-close { color: #ff8c42; }
+  :root[data-theme="sunset"] .notification-close:hover { background: rgba(255, 140, 66, 0.3); color: #fff; }
+
+  /* Arctic theme */
+  :root[data-theme="arctic"] .notification-content {
+    --notification-bg: rgba(26, 42, 58, 0.95);
+  }
+  :root[data-theme="arctic"] .notification-title { color: #d0e0f0; }
+  :root[data-theme="arctic"] .notification-body { color: #b0d0e0; }
+  :root[data-theme="arctic"] .notification-time { color: #70a0c0; }
+  :root[data-theme="arctic"] .notification-icon { background: #5b9bd5; }
+  :root[data-theme="arctic"] .snooze-btn { color: #5b9bd5; background: rgba(91, 155, 213, 0.12); }
+  :root[data-theme="arctic"] .notification-close { color: #888; }
+  :root[data-theme="arctic"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+  /* Sakura theme */
+  :root[data-theme="sakura"] .notification-content {
+    --notification-bg: rgba(255, 240, 245, 0.95);
+  }
+  :root[data-theme="sakura"] .notification-title { color: #8b466b; }
+  :root[data-theme="sakura"] .notification-body { color: #9b567b; }
+  :root[data-theme="sakura"] .notification-time { color: #bb769b; }
+  :root[data-theme="sakura"] .notification-icon { background: linear-gradient(135deg, #ffb7c5, #ff69b4); }
+  :root[data-theme="sakura"] .snooze-btn { color: #ff69b4; background: rgba(255, 105, 180, 0.12); }
+  :root[data-theme="sakura"] .notification-close { color: #ff69b4; }
+  :root[data-theme="sakura"] .notification-close:hover { background: rgba(255, 105, 180, 0.3); color: #fff; }
+
+  /* Space theme */
+  :root[data-theme="space"] .notification-content {
+    --notification-bg: rgba(13, 13, 26, 0.95);
+  }
+  :root[data-theme="space"] .notification-title { color: #a0a0ff; }
+  :root[data-theme="space"] .notification-body { color: #9090e0; }
+  :root[data-theme="space"] .notification-time { color: #6060a0; }
+  :root[data-theme="space"] .notification-icon { background: linear-gradient(135deg, #6a5acd, #4a3a9d); }
+  :root[data-theme="space"] .snooze-btn { color: #6a5acd; background: rgba(106, 90, 205, 0.12); }
+  :root[data-theme="space"] .notification-close { color: #888; }
+  :root[data-theme="space"] .notification-close:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 </style>

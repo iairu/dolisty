@@ -885,3 +885,10 @@ which means that it never receives it, maybe try spawning the window with notifi
 
 the first notification now works properly, the second notification shows this error: "asset not found: notification.html"
 
+the notifications are now sent correctly, make sure the notification follows the same theme as the main window, make sure the notification css is present for all themes, add support for all existing themes, remove the unnecessary box-shadow and utilize the entirety of the notification window, make sure the "snooze" button actually works and makes the notification disappear, add a close button that makes the notification disappear when clicked, the timeout progress bar should be reset on notification window hover which it still isn't, all buttons should react without having to focus the window first
+
+notification window is cut off on the right side (making it impossible to press the close button), remove the progress bar entirely, move the "10min, 30min, 1hour" snooze options into the notification window itself as buttons, make the background behind properly themed notification (the background of the window itself) transparent with no shadow or border and non-resizeable
+
+add a setting to control whether notifications are shown or not (dropdown: disabled, enabled with 8 second timeout (default), enabled with manual close (no timeout))
+
+---

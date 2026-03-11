@@ -23,6 +23,7 @@
     let keyboardHintsEnabled = $state(true);
     let fontSize       = $state<'small' | 'medium' | 'large'>('medium');
     let confirmDelete  = $state(true);
+    let notificationMode = $state<'disabled' | 'timeout' | 'manual'>('timeout');
 
     // Auto-export settings
     let autoExportEnabled = $state(false);
@@ -52,6 +53,7 @@
         keyboardHintsEnabled = localStorage.getItem('keyboardHintsEnabled') !== 'false';
         fontSize            = (localStorage.getItem('fontSize') as any) || 'medium';
         confirmDelete       = localStorage.getItem('confirmDelete') !== 'false';
+        notificationMode    = (localStorage.getItem('notificationMode') as any) || 'timeout';
 
         // Load auto-export settings
         const autoExportSettings = localStorage.getItem('autoExportSettings');
@@ -119,7 +121,15 @@
         localStorage.setItem('keyboardHintsEnabled', String(enabled));
     }
 
+    function applyNotificationMode(mode: string) {
+        localStorage.setItem('notificationMode', mode);
+    }
+
     // ── Handlers ──────────────────────────────────────────────────────────────
+    function handleNotificationModeChange(e: Event) {
+        notificationMode = (e.target as HTMLSelectElement).value as 'disabled' | 'timeout' | 'manual';
+        applyNotificationMode(notificationMode);
+    }
     function handleThemeChange(e: Event) {
         colorTheme = (e.target as HTMLSelectElement).value;
         applyTheme(colorTheme);
@@ -472,15 +482,37 @@
                 <p class="setting-description">Enables karma, achievements, EXP bar, and notifications</p>
 
                 <div class="setting-row">
+                    <span>🔔 Notifications</span>
+                    <select
+                        class="select"
+                        value={notificationMode}
+                        onchange={handleNotificationModeChange}
+                        aria-label="Notification mode"
+                    >
+                        <option value="disabled">Disabled</option>
+                        <option value="timeout">Enabled (8s timeout)</option>
+                        <option value="manual">Enabled (manual close)</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
                     <span>🔔 Test Notification</span>
                     <button
                         class="btn btn-small"
                         onclick={() => {
                             const sendTest = async () => {
                                 console.log('[Settings] Test notification button clicked');
+                                
+                                // Check if notifications are disabled
+                                const currentMode = localStorage.getItem('notificationMode') || 'timeout';
+                                if (currentMode === 'disabled') {
+                                    alert('Notifications are disabled. Enable them in the Notifications setting above.');
+                                    return;
+                                }
+                                
                                 try {
                                     const { invoke } = await import('@tauri-apps/api/core');
-                                    
+
                                     console.log('[Settings] Sending notification via invoke...');
                                     const result = await invoke('send_notification', {
                                         payload: {

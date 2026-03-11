@@ -146,6 +146,13 @@ class NotificationService {
       return;
     }
 
+    // Check notification mode setting
+    const notificationMode = localStorage.getItem('notificationMode') || 'timeout';
+    if (notificationMode === 'disabled') {
+      console.log('[NotificationService] Notifications disabled, skipping');
+      return;
+    }
+
     try {
       console.log('[NotificationService] Sending notification:', task.title, body);
       await this.sendNotificationViaBackend(task.title, body);
