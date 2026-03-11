@@ -891,6 +891,7 @@ notification window is cut off on the right side (making it impossible to press 
 
 add a setting to control whether notifications are shown or not (dropdown: disabled, enabled with 8 second timeout (default), enabled with manual close (no timeout))
 
+add clean cache scripts: ./Scripts/clean_tauri_cache.sh ./Scripts/clean_svelte_cache.sh
 
 notification mode "enabled (manual close)" is not respected, remove the forwarded notification console logs from svelte to tauri, as they're no longer needed
 
