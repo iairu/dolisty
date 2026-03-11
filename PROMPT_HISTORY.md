@@ -824,4 +824,5 @@ add the ability to delete comments
 
 add the ability to scroll a mindmap node on hover even when it is not focused (show the scrollbar as well), but when a node the cursor is hovering over has no overflow, scroll the mindmap instead
 
+when unchecking a previously checked task or subtask, remove karma previously awarded
 ---

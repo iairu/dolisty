@@ -1341,20 +1341,27 @@
                        }
                    }, 100);
                }
-           } catch(e) { console.warn('logAction failed', e); }
-           window.dispatchEvent(new Event('taskToggled'));
-      } else {
-           try {
-               await activeAdapter.logAction({
-                   taskId: task.id,
-                   taskName: task.title,
-                   actionType: 'uncompleted',
-                   projectId: task.projectId,
-               });
-           } catch(e) { console.warn('logAction failed', e); }
-           window.dispatchEvent(new Event('taskToggled'));
-      }
-  }
+            } catch(e) { console.warn('logAction failed', e); }
+            window.dispatchEvent(new Event('taskToggled'));
+       } else {
+            // Remove karma when unchecking a task - delete the completed action log
+            try {
+                const logs = await activeAdapter.getActionLogs();
+                const completedLog = logs.find(l => l.taskId === task.id && l.actionType === 'completed');
+                if (completedLog) {
+                    await activeAdapter.deleteActionLog(completedLog.id);
+                }
+                
+                await activeAdapter.logAction({
+                    taskId: task.id,
+                    taskName: task.title,
+                    actionType: 'uncompleted',
+                    projectId: task.projectId,
+                });
+            } catch(e) { console.warn('logAction failed', e); }
+            window.dispatchEvent(new Event('taskToggled'));
+       }
+   }
 
   /**
    * Undo the last action

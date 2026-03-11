@@ -26,6 +26,7 @@ export interface DataAdapter {
 
     getActionLogs(): Promise<ActionLog[]>;
     logAction(log: Omit<ActionLog, 'id' | 'timestamp'>): Promise<ActionLog>;
+    deleteActionLog(logId: string): Promise<void>;
 
     getCloudValue(key: string): Promise<string | null>;
     setCloudValue(key: string, value: string): Promise<void>;
@@ -237,6 +238,13 @@ class WebAdapter implements DataAdapter {
         const trimmed = logs.slice(-500);
         localStorage.setItem(this.LOGS_KEY, JSON.stringify(trimmed));
         return entry;
+    }
+
+    async deleteActionLog(logId: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const logs = await this.getActionLogs();
+        const filtered = logs.filter(l => l.id !== logId);
+        localStorage.setItem(this.LOGS_KEY, JSON.stringify(filtered));
     }
 
     async getCloudValue(key: string): Promise<string | null> {
@@ -536,6 +544,10 @@ class NativeIOSAdapter implements DataAdapter {
 
     async setCloudValue(key: string, value: string): Promise<void> {
         await this.postMessage('setCloudValue', { key, value });
+    }
+
+    async deleteActionLog(logId: string): Promise<void> {
+        return this.postMessage('deleteActionLog', { logId });
     }
 }
 
