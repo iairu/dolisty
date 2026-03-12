@@ -22,6 +22,7 @@ export interface DataAdapter {
     getAttachment(id: string): Promise<string | null>; // Returns Base64 data URL
     deleteAttachment(id: string): Promise<void>;
     getAttachmentPreview(id: string): Promise<{ id: string; name: string; mimeType: string; size: number; path: string; createdAt: number } | null>;
+    renameAttachment(id: string, newName: string): Promise<void>;
 
     addComment(taskId: string, comment: string): Promise<Comment>;
     deleteComment(taskId: string, commentId: string): Promise<void>;
@@ -177,6 +178,14 @@ class WebAdapter implements DataAdapter {
                 const base64 = reader.result as string;
                 const id = crypto.randomUUID();
                 localStorage.setItem(`file_${id}`, base64);
+                // Save metadata
+                const meta = {
+                    name: file.name,
+                    mimeType: file.type || 'application/octet-stream',
+                    size: file.size,
+                    createdAt: Date.now()
+                };
+                localStorage.setItem(`file_meta_${id}`, JSON.stringify(meta));
                 resolve(id);
             };
             reader.onerror = reject;
@@ -192,17 +201,39 @@ class WebAdapter implements DataAdapter {
     async deleteAttachment(id: string): Promise<void> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         localStorage.removeItem(`file_${id}`);
+        localStorage.removeItem(`file_meta_${id}`);
     }
 
     async getAttachmentPreview(id: string): Promise<{ id: string; name: string; mimeType: string; size: number; path: string; createdAt: number } | null> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         const dataUrl = localStorage.getItem(`file_${id}`);
         if (!dataUrl) return null;
-        
-        // Extract metadata from data URL
+
+        let meta;
+        try {
+            const metaStr = localStorage.getItem(`file_meta_${id}`);
+            if (metaStr) {
+                meta = JSON.parse(metaStr);
+            }
+        } catch (e) {
+            console.error('Failed to parse attachment metadata', e);
+        }
+
+        if (meta) {
+            return {
+                id,
+                name: meta.name || `attachment_${id}`,
+                mimeType: meta.mimeType || 'application/octet-stream',
+                size: meta.size || dataUrl.length,
+                path: `localStorage://file_${id}`,
+                createdAt: meta.createdAt || Date.now()
+            };
+        }
+
+        // Fallback for older attachments without metadata
         const match = dataUrl.match(/^data:([^;]+);base64,/);
         const mimeType = match ? match[1] : 'application/octet-stream';
-        
+
         return {
             id,
             name: `attachment_${id}`,
@@ -211,6 +242,36 @@ class WebAdapter implements DataAdapter {
             path: `localStorage://file_${id}`,
             createdAt: Date.now()
         };
+    }
+
+    async renameAttachment(id: string, newName: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        try {
+            let meta;
+            const metaStr = localStorage.getItem(`file_meta_${id}`);
+            if (metaStr) {
+                meta = JSON.parse(metaStr);
+                meta.name = newName;
+                localStorage.setItem(`file_meta_${id}`, JSON.stringify(meta));
+            } else {
+                // If no metadata existed historically, create it
+                const dataUrl = localStorage.getItem(`file_${id}`);
+                if (dataUrl) {
+                    const match = dataUrl.match(/^data:([^;]+);base64,/);
+                    const mimeType = match ? match[1] : 'application/octet-stream';
+                    meta = {
+                        name: newName,
+                        mimeType,
+                        size: dataUrl.length,
+                        createdAt: Date.now()
+                    };
+                    localStorage.setItem(`file_meta_${id}`, JSON.stringify(meta));
+                }
+            }
+        } catch (e) {
+            console.error('Failed to rename attachment', e);
+            throw e;
+        }
     }
 
     async addComment(taskId: string, text: string): Promise<Comment> {
@@ -358,7 +419,7 @@ class NativeIOSAdapter implements DataAdapter {
     // Fallback implementation using localStorage
     private async fallbackToLocalStorage(name: string, body: any): Promise<any> {
         console.log('[NativeIOSAdapter] Fallback to localStorage for:', name);
-        
+
         switch (name) {
             case 'getTasks':
                 const tasks = localStorage.getItem(this.TASKS_KEY);
@@ -452,6 +513,18 @@ class NativeIOSAdapter implements DataAdapter {
                 allLogs.push(entry);
                 localStorage.setItem(this.LOGS_KEY, JSON.stringify(allLogs.slice(-500)));
                 return entry;
+            case 'renameAttachment':
+                try {
+                    let metaStr = localStorage.getItem(`file_meta_${body.id}`);
+                    if (metaStr) {
+                        const meta = JSON.parse(metaStr);
+                        meta.name = body.newName;
+                        localStorage.setItem(`file_meta_${body.id}`, JSON.stringify(meta));
+                    }
+                } catch (e) {
+                    console.error('Fallback renameAttachment error', e);
+                }
+                return { success: true };
             case 'getCloudValue':
                 return { value: localStorage.getItem(`cloud_${body.key}`) || '' };
             case 'setCloudValue':
@@ -579,6 +652,10 @@ class NativeIOSAdapter implements DataAdapter {
         }
     }
 
+    async renameAttachment(id: string, newName: string): Promise<void> {
+        return this.postMessage('renameAttachment', { id, newName });
+    }
+
     async addComment(taskId: string, text: string): Promise<Comment> {
         return this.postMessage('addComment', { taskId, text });
     }
@@ -615,13 +692,13 @@ class NativeIOSAdapter implements DataAdapter {
 function getAdapter(): DataAdapter {
     const w = window as any;
     const isWKWebView = !!(w.webkit && w.webkit.messageHandlers && w.webkit.messageHandlers.nativeApp);
-    
+
     // Log adapter detection for debugging
     console.log('[Adapter] Environment detection:');
     console.log('[Adapter] window.webkit:', typeof w.webkit);
     console.log('[Adapter] window.webkit.messageHandlers:', w.webkit?.messageHandlers);
     console.log('[Adapter] window.webkit.messageHandlers.nativeApp:', w.webkit?.messageHandlers?.nativeApp);
-    
+
     // macOS app uses pure localStorage (no native bridge)
     // iOS app would use the native bridge
     // For now, always use WebAdapter for simplicity and speed

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { createEventDispatcher, onMount } from 'svelte';
   import type { TodoItem } from '../../lib/types';
+  import { RecurrenceService } from '../../lib/RecurrenceService';
 
   const dispatch = createEventDispatcher();
   
@@ -49,6 +50,14 @@
 
       const endDay = lastDayOfMonth.getDate();
 
+      let expandedTasks = [...tasks];
+      for (const t of tasks) {
+          if (t.isRecurring && !t.isChecked) {
+              const occurrences = RecurrenceService.generateOccurrences(t, firstDayOfMonth, lastDayOfMonth);
+              expandedTasks = [...expandedTasks, ...occurrences];
+          }
+      }
+
       const days: { date: Date | null, tasks: TodoItem[], isToday: boolean }[] = [];
 
       // Padding for previous month
@@ -59,7 +68,7 @@
       for (let i = 1; i <= endDay; i++) {
           const d = new Date(year, month, i);
           d.setHours(0, 0, 0, 0); // Normalize to midnight
-          const dayTasks = tasks.filter(t => {
+          const dayTasks = expandedTasks.filter(t => {
               if (!t.dueDate) return false;
               const td = new Date(t.dueDate);
               td.setHours(0, 0, 0, 0); // Normalize to midnight
@@ -89,6 +98,19 @@
 
       const weekStart = new Date(currentDay);
       weekStart.setDate(currentDay.getDate() - dayOfWeek);
+      weekStart.setHours(0, 0, 0, 0);
+
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+      weekEnd.setHours(23, 59, 59, 999);
+
+      let expandedTasks = [...tasks];
+      for (const t of tasks) {
+          if (t.isRecurring && !t.isChecked) {
+              const occurrences = RecurrenceService.generateOccurrences(t, weekStart, weekEnd);
+              expandedTasks = [...expandedTasks, ...occurrences];
+          }
+      }
 
       const days: { date: Date, tasks: TodoItem[], allDayTasks: TodoItem[], timedTasks: TodoItem[], isToday: boolean }[] = [];
 
@@ -98,7 +120,7 @@
           // Normalize to midnight for consistent comparison
           d.setHours(0, 0, 0, 0);
 
-          const dayTasks = tasks.filter(t => {
+          const dayTasks = expandedTasks.filter(t => {
               if (!t.dueDate) return false;
               // Handle both Date objects and string dates
               const td = new Date(t.dueDate);

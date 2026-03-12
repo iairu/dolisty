@@ -44,6 +44,9 @@
 
   let nodeLayout = $state(task._nodeLayout);
 
+  // Mobile layout state
+  let activeMobileTab = $state<'main' | 'sidebar'>('main');
+
   // Tab/View state for main content area
   type MainViewMode = 'markdown' | 'mindmap' | 'subtasks' | 'comments';
   let activeView = $state<MainViewMode>(task._viewMode || 'markdown');
@@ -134,6 +137,71 @@
       } catch (err) {
           console.error('Failed to load attachment preview:', err);
           alert('Failed to load attachment preview');
+      }
+  }
+
+  // Store metadata for all attachments to display filenames
+  let attachmentMetadata = $state<Record<string, { id: string; name: string; mimeType: string; size: number }>>({});
+
+  // Load metadata when attachments array changes
+  $effect(() => {
+      if (attachments && attachments.length > 0) {
+          for (const attId of attachments) {
+              if (!attachmentMetadata[attId]) {
+                  activeAdapter.getAttachmentPreview(attId)
+                      .then(preview => {
+                          if (preview) {
+                              attachmentMetadata[attId] = preview;
+                          }
+                      })
+                      .catch(err => console.error('Failed to load metadata for', attId, err));
+              }
+          }
+      }
+  });
+
+  // Track renaming state
+  let renamingAttachmentId = $state<string | null>(null);
+  let renamingAttachmentName = $state('');
+
+  function startRenameAttachment(attId: string) {
+      renamingAttachmentId = attId;
+      renamingAttachmentName = attachmentMetadata[attId]?.name || `Attachment ${attId.slice(0, 8)}`;
+  }
+
+  async function saveAttachmentRename() {
+      if (!renamingAttachmentId || !renamingAttachmentName.trim()) {
+          renamingAttachmentId = null;
+          return;
+      }
+      
+      const attId = renamingAttachmentId;
+      const newName = renamingAttachmentName.trim();
+      
+      try {
+          // Update via adapter
+          await activeAdapter.renameAttachment(attId, newName);
+          
+          // Update local metadata cache
+          if (attachmentMetadata[attId]) {
+              attachmentMetadata[attId] = { ...attachmentMetadata[attId], name: newName };
+          } else {
+              // Fetch it and then update
+              const preview = await activeAdapter.getAttachmentPreview(attId);
+              if (preview) attachmentMetadata[attId] = preview;
+          }
+          
+          // Also update active preview if it's the one being renamed
+          if (attachmentPreviewData && attachmentPreviewData.id === attId) {
+              attachmentPreviewData.name = newName;
+          }
+          
+      } catch (e) {
+          console.error('Failed to rename attachment', e);
+          alert('Failed to rename attachment');
+      } finally {
+          renamingAttachmentId = null;
+          renamingAttachmentName = '';
       }
   }
 
@@ -589,8 +657,26 @@
         onclick={(e) => e.stopPropagation()}
     >
         <div class="modal-body onenote-layout">
+            <!-- Mobile Tabs (< 900px) -->
+            <div class="mobile-tabs">
+                <button 
+                    class="mobile-tab-btn" 
+                    class:active={activeMobileTab === 'main'}
+                    onclick={() => activeMobileTab = 'main'}
+                >
+                    Details
+                </button>
+                <button 
+                    class="mobile-tab-btn" 
+                    class:active={activeMobileTab === 'sidebar'}
+                    onclick={() => activeMobileTab = 'sidebar'}
+                >
+                    Settings & Activity
+                </button>
+            </div>
+
             <!-- Left Column: Main Content -->
-            <div class="onenote-main">
+            <div class="onenote-main" class:mobile-hidden={activeMobileTab !== 'main'}>
                 <!-- Sticky Header with Title and Tabs -->
                 <div class="sticky-header">
                     <!-- Title Area - OneNote Style -->
@@ -784,7 +870,7 @@
             </div>
 
             <!-- Right Column: Metadata Sidebar -->
-            <div class="onenote-sidebar">
+            <div class="onenote-sidebar" class:mobile-hidden={activeMobileTab !== 'sidebar'}>
                 <div class="sidebar-section">
                     <h4 class="sidebar-title">Details</h4>
 
@@ -1097,15 +1183,44 @@
                         {#if attachments.length > 0}
                             <ul class="sidebar-attachment-list">
                                 {#each attachments as attId (attId)}
-                                    <li class="attachment-item" onclick={() => showAttachmentPreview(attId)}>
+                                    <li class="attachment-item" onclick={() => { if (renamingAttachmentId !== attId) showAttachmentPreview(attId); }}>
                                         <div class="attachment-item-content">
                                             <span class="attachment-file-icon">📎</span>
                                             <div class="attachment-info">
-                                                <span class="attachment-filename">Attachment {attId.slice(0, 8)}...</span>
+                                                {#if renamingAttachmentId === attId}
+                                                    <input 
+                                                        type="text" 
+                                                        class="attachment-rename-input"
+                                                        bind:value={renamingAttachmentName}
+                                                        onclick={(e) => e.stopPropagation()}
+                                                        onkeydown={(e) => {
+                                                            if (e.key === 'Enter') saveAttachmentRename();
+                                                            if (e.key === 'Escape') renamingAttachmentId = null;
+                                                        }}
+                                                        onblur={saveAttachmentRename}
+                                                        autofocus
+                                                    />
+                                                {:else}
+                                                    <span class="attachment-filename">
+                                                        {attachmentMetadata[attId]?.name || `Attachment ${attId.slice(0, 8)}...`}
+                                                    </span>
+                                                {/if}
                                                 <span class="attachment-meta">Click to preview</span>
                                             </div>
                                         </div>
                                         <div class="attachment-actions">
+                                            {#if renamingAttachmentId !== attId}
+                                                <button 
+                                                    class="attachment-action-btn rename" 
+                                                    onclick={(e) => { e.stopPropagation(); startRenameAttachment(attId); }}
+                                                    title="Rename"
+                                                >
+                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M12 20h9"></path>
+                                                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                                    </svg>
+                                                </button>
+                                            {/if}
                                             <button 
                                                 class="attachment-action-btn" 
                                                 onclick={(e) => { e.stopPropagation(); showAttachmentPreview(attId); }}
@@ -1361,7 +1476,7 @@
     </div>
 </div>
 
-<style>
+<style lang="css">
     .modal-backdrop {
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
@@ -4200,6 +4315,20 @@
         text-overflow: ellipsis;
     }
 
+    .attachment-rename-input {
+        width: 100%;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-primary);
+        border-radius: 4px;
+        padding: 0px 4px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
     .attachment-meta {
         font-size: 11px;
         color: var(--color-text-secondary);
@@ -4446,5 +4575,92 @@
     .btn-delete:hover {
         background: #dc3545;
         color: white;
+    }
+
+    /* Mobile Tabs and Layout */
+    .mobile-tabs {
+        display: none;
+        width: 100%;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-bg-sidebar);
+        z-index: 10;
+        flex-shrink: 0;
+    }
+
+    .mobile-tab-btn {
+        flex: 1;
+        padding: 12px;
+        text-align: center;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        color: var(--color-text-secondary);
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .mobile-tab-btn.active {
+        color: var(--color-primary);
+        border-bottom-color: var(--color-primary);
+        font-weight: 600;
+        background: var(--color-bg-base);
+    }
+
+    @media (max-width: 900px) {
+        .modal-body.onenote-layout {
+            grid-template-columns: 1fr;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-tabs {
+            display: flex;
+        }
+
+        .onenote-main.mobile-hidden, .onenote-sidebar.mobile-hidden {
+            display: none !important;
+        }
+        
+        .onenote-main {
+            border-right: none;
+            padding: 16px;
+        }
+        
+        .onenote-sidebar {
+            padding: 16px;
+        }
+    }
+
+    /* Compact Mode Styling for Sidebar */
+    :global(:root[data-compact="true"]) .onenote-sidebar {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-title {
+        margin-bottom: 8px;
+        margin-top: 8px;
+        font-size: 11px;
+    }
+
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-field {
+        margin-bottom: 8px;
+        gap: 4px;
+    }
+
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-select,
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-date-btn,
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-time-input,
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-recurrence-btn,
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-attachment-btn {
+        padding: 4px 8px;
+        font-size: 13px;
+        min-height: 28px;
+    }
+
+    :global(:root[data-compact="true"]) .onenote-sidebar .sidebar-divider {
+        margin: 12px 0;
     }
 </style>

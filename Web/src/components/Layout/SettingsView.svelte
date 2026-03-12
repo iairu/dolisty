@@ -35,7 +35,8 @@
     let includeAttachmentsInExport = $state(false);
 
     onMount(async () => {
-        isCompact           = localStorage.getItem('compactMode') === 'true';
+        // Default to true if not explicitly disabled
+        isCompact           = localStorage.getItem('compactMode') !== 'false';
         isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
         showCompleted       = localStorage.getItem('showCompleted') === 'true';
         // Use CloudStorage for theme to stay in sync with App.svelte
@@ -134,6 +135,7 @@
     function handleNotificationModeChange(e: Event) {
         notificationMode = (e.target as HTMLSelectElement).value as 'disabled' | 'timeout' | 'manual';
         applyNotificationMode(notificationMode);
+        window.dispatchEvent(new CustomEvent('settingChanged', { detail: { key: 'notificationMode', value: notificationMode } }));
     }
     function handleThemeChange(e: Event) {
         colorTheme = (e.target as HTMLSelectElement).value;
@@ -555,9 +557,9 @@
                         onchange={handleNotificationModeChange}
                         aria-label="Notification mode"
                     >
-                        <option value="disabled">Disabled</option>
-                        <option value="timeout">Enabled (8s timeout)</option>
-                        <option value="manual">Enabled (manual close)</option>
+                        <option value="disabled">Disabled (may require app restart)</option>
+                        <option value="timeout">Enabled (8s timeout) (may require app restart)</option>
+                        <option value="manual">Enabled (manual close) (may require app restart)</option>
                     </select>
                 </div>
 

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { onMount } from 'svelte';
   import { listen } from '@tauri-apps/api/event';
   import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -108,6 +108,21 @@
         document.documentElement.setAttribute('data-theme', newTheme);
       });
       unlistenFunctions.push(unlistenTheme);
+
+      // Listen for notification mode changes
+      const unlistenMode = await listen('notification://mode-change', (event) => {
+        const newMode = event.payload?.mode || 'timeout';
+        notificationMode = newMode;
+        if (notificationMode === 'manual') {
+          if (autoHideTimeout) {
+            clearTimeout(autoHideTimeout);
+            autoHideTimeout = null;
+          }
+        } else {
+          startAutoHide();
+        }
+      });
+      unlistenFunctions.push(unlistenMode);
 
     } catch (error) {
       console.error('[NotificationWindow] Error during mount:', error);
@@ -294,7 +309,6 @@
       onmouseenter={() => handleMouseEnter(notification.id)}
       onmouseleave={handleMouseLeave}
     >
-      <div class="notification-content">
       <div class="notification-content">
         <div class="notification-header">
           {#if notification.richData}

@@ -85,7 +85,7 @@ export class RecurrenceService {
 
         const result = new Date(fromDate);
         const currentDay = result.getDay();
-        
+
         // Find the next matching day of week
         let daysToAdd = 7; // Default to a week
         for (const day of rule.daysOfWeek) {
@@ -157,6 +157,75 @@ export class RecurrenceService {
         };
 
         return clone;
+    }
+
+    /**
+     * Generate virtual occurrences of a recurring task between startDate and endDate.
+     * Starts from the task's current dueDate.
+     */
+    static generateOccurrences(task: TodoItem, startDate: Date, endDate: Date): TodoItem[] {
+        if (!task.isRecurring || !task.recurrenceRule || !task.dueDate) {
+            return [];
+        }
+
+        const occurrences: TodoItem[] = [];
+        let currentDate = new Date(task.dueDate);
+
+        // Normalize time for comparison
+        currentDate.setHours(0, 0, 0, 0);
+
+        const start = new Date(startDate);
+        start.setHours(0, 0, 0, 0);
+
+        const end = new Date(endDate);
+        end.setHours(23, 59, 59, 999);
+
+        // Ensure we don't start before the task's actual due date
+        if (currentDate > end) {
+            return [];
+        }
+
+        let iterations = 0;
+        const maxIterations = 1000; // safeguard
+
+        while (currentDate <= end && iterations < maxIterations) {
+            iterations++;
+
+            if (currentDate >= start) {
+                // If it's strictly *after* the original due date, or if we want to emit it anyway
+                // We only emit virtuals that are strictly in the future relative to the base task,
+                // to avoid duplicating the base task which is already in the `tasks` array.
+                const originalDate = new Date(task.dueDate);
+                originalDate.setHours(0, 0, 0, 0);
+
+                if (currentDate.getTime() > originalDate.getTime()) {
+                    occurrences.push({
+                        ...task,
+                        id: `${task.id}-occurrence-${currentDate.getTime()}`,
+                        dueDate: new Date(currentDate), // clone
+                        _isVirtualOccurrence: true // Optional flag for UI
+                    } as TodoItem & { _isVirtualOccurrence?: boolean });
+                }
+            }
+
+            // Calculate next
+            const rule = task.recurrenceRule;
+            let next: Date | null;
+            if (rule.frequency === 'weekdays' && rule.daysOfWeek) {
+                next = this.getNextWeekdayOccurrence(rule, currentDate);
+            } else {
+                next = this.getNextDueDate(rule, currentDate);
+            }
+
+            if (!next || next.getTime() === currentDate.getTime()) {
+                break;
+            }
+
+            currentDate = next;
+            currentDate.setHours(0, 0, 0, 0);
+        }
+
+        return occurrences;
     }
 
     /**
@@ -383,7 +452,7 @@ export class RecurrenceService {
 
         const rule = task.recurrenceRule;
         const dueDate = new Date(task.dueDate);
-        
+
         // Normalize to start of day
         today.setHours(0, 0, 0, 0);
         dueDate.setHours(0, 0, 0, 0);

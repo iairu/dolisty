@@ -980,3 +980,15 @@ mindmap connections CONTINUE TO not show on safari 15.6, add compatibility layer
 the connections now show, but their transform is incorrectly calculated, make sure the connection endings properly recalculate for every node point
 improve notifications: work on a complex notification queue system that will register/deregister planned notifications on app launch, any task change related to reoccurence/time/date, add checkmark for every queued task in both today and upcoming views, make sure every notification includes task title, project name, date and time set in the task, priority and a quick checkbox button with sparkle effect (just like other checkbox buttons have sparkle effect)
 
+when on smaller screens than width of 900px, turn the sidebar within task modal into a tab, properly adjust css for that @media screen size, so that there is no wasted space in modal and everything fits well together
+
+make the task modal sidebar content more compact vertically on all screen sizes when compact mode is on, make compact mode on by default
+
+properly show reoccuring tasks in calendar as reoccuring events
+
+attachments now work well, make sure the filename is displayed instead of "Attachment ...", also add the ability to rename attachments
+
+add "may require app restart" to notification "disabled/enabled 8 seconds/enabled manual close" settings, fix them so they do not require app restart to take effect
+
+compile the app and fix any errors
+

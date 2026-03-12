@@ -9,7 +9,8 @@
     export let level: number = 0;
     export let projects: any[] = [];
     export let isSelected: boolean = false;
-    export let onToggleSelect: ((taskId: string) => void) | null = null;
+    export let isSelectedFn: ((taskId: string) => boolean) | undefined = undefined;
+    export let onToggleSelect: ((taskId: string) => void) | undefined = undefined;
 
     const dispatch = createEventDispatcher();
     let isExpanded = true;
@@ -22,6 +23,7 @@
     $: children = childrenMap.get(task.id) || [];
     $: hasChildren = children.length > 0;
     $: projectName = projects.find(p => p.id === task.projectId)?.name || (task.projectId ? 'Unknown' : undefined);
+    $: currentIsSelected = isSelectedFn ? isSelectedFn(task.id) : isSelected;
 
     function handleToggle(event: CustomEvent<TodoItem>) {
         dispatch('toggle', event.detail);
@@ -57,7 +59,7 @@
         <TaskItem
             {task}
             projectName={projectName}
-            isSelected={isSelected}
+            isSelected={currentIsSelected}
             onToggleSelect={onToggleSelect}
             on:toggle={handleToggle}
             on:edit={(e) => dispatch('edit', e.detail)}
@@ -79,7 +81,8 @@
                         {childrenMap}
                         {projects}
                         level={level + 1}
-                        isSelected={isSelected}
+                        isSelectedFn={isSelectedFn}
+                        isSelected={false}
                         {onToggleSelect}
                         on:toggle={handleToggle}
                         on:edit={(e) => dispatch('edit', e.detail)}

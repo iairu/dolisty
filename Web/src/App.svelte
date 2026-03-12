@@ -351,7 +351,8 @@
     const storedAnimations = localStorage.getItem('animationsEnabled');
     const storedGameMode = localStorage.getItem('gameModeEnabled');
 
-    if (storedCompact === 'true') {
+    // Default to true if not explicitly disabled
+    if (storedCompact !== 'false') {
         document.documentElement.setAttribute('data-compact', 'true');
     }
     if (storedHints === 'false') {
@@ -474,6 +475,8 @@
           }
       } else if (key === 'gameModeEnabled') {
           gameModeEnabled = value === 'true';
+      } else if (key === 'notificationMode') {
+          notificationQueueService.setMode(value);
       }
   }
   

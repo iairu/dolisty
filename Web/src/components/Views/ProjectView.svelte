@@ -11,12 +11,16 @@
       tasks = [], 
       projects = [], 
       sections = [],
-      activeProject 
+      activeProject,
+      isSelected = (taskId: string) => false,
+      onToggleSelect = (taskId: string) => {}
   } = $props<{ 
       tasks: TodoItem[], 
       projects: Project[], 
       sections: Section[],
-      activeProject: Project 
+      activeProject: Project,
+      isSelected?: (taskId: string) => boolean,
+      onToggleSelect?: (taskId: string) => void
   }>();
 
   // Root task filtering (subtasks are handled by TaskNode)
@@ -142,15 +146,17 @@
                     >
                         {#each (localGroups[group.id] || group.tasks) as task (task.id)}
                             <div class="draggable-wrapper">
-                                <TaskNode 
+                                 <TaskNode 
                                     {task} 
                                     {childrenMap} 
                                     {projects}
                                     level={0}
-                                    ontoggle={(e: any) => dispatch('toggle', e.detail)}
-                                    onedit={(e: any) => dispatch('edit', e.detail)}
-                                    oncontextmenu={(e: any) => dispatch('contextmenu', e.detail)}
-                                    onnestedReorder={(e: any) => dispatch('nestedReorder', e.detail)}
+                                    isSelectedFn={isSelected}
+                                    {onToggleSelect}
+                                    on:toggle={(e: any) => dispatch('toggle', e.detail)}
+                                    on:edit={(e: any) => dispatch('edit', e.detail)}
+                                    on:contextmenu={(e: any) => dispatch('contextmenu', e.detail)}
+                                    on:nestedReorder={(e: any) => dispatch('nestedReorder', e.detail)}
                                 />
                             </div>
                         {/each}

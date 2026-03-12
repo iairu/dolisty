@@ -211,7 +211,7 @@
                             {childrenMap}
                             {projects}
                             level={0}
-                            isSelected={isSelected(task.id)}
+                            isSelectedFn={isSelected}
                             {onToggleSelect}
                             on:toggle={(e) => dispatch('toggle', e.detail)}
                             on:edit={(e) => dispatch('edit', e.detail)}

@@ -41,13 +41,13 @@ describe('DataService — Export JSON Complex Data', () => {
         localStorage.clear();
         reloadCalls.length = 0;
         createdBlobs.length = 0;
-        
+
         // Mock download to capture blob
         vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
             createdBlobs.push({ blob: blob as Blob, filename: 'test.json' });
             return 'mock-url';
         });
-        vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+        vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => { });
     });
 
     it('exports all data types with correct structure', async () => {
@@ -62,18 +62,18 @@ describe('DataService — Export JSON Complex Data', () => {
                 isChecked: false,
                 priority: 1,
                 isRecurring: true,
-                recurrenceRule: { frequency: 'daily', interval: 1 },
-                dueDate: new Date('2024-01-15').toISOString(),
+                recurrenceRule: { frequency: 'daily' as const, interval: 1 },
+                dueDate: new Date('2024-01-15'),
                 dueTime: '14:30',
                 projectId: 'project-1',
                 sectionId: 'section-1',
-                parentId: null,
+                parentId: undefined,
                 tags: ['urgent', 'work'],
                 notes: 'Important task with notes',
                 kanbanOrder: 0,
-                createdDate: new Date('2024-01-01').toISOString(),
-                attachments: [{ name: 'file.pdf', url: 'http://example.com/file.pdf' }],
-                updatedAt: new Date('2024-01-10').toISOString(),
+                createdDate: new Date('2024-01-01'),
+                attachments: ['file-1'],
+                updatedAt: new Date('2024-01-10'),
             },
             {
                 id: 'task-2',
@@ -81,15 +81,15 @@ describe('DataService — Export JSON Complex Data', () => {
                 isChecked: true,
                 priority: 4,
                 isRecurring: false,
-                dueDate: null,
+                dueDate: undefined,
                 projectId: 'project-1',
                 sectionId: 'section-1',
                 parentId: 'task-1',
                 tags: [],
                 kanbanOrder: 1,
-                createdDate: new Date('2024-01-02').toISOString(),
+                createdDate: new Date('2024-01-02'),
                 attachments: [],
-                updatedAt: new Date('2024-01-10').toISOString(),
+                updatedAt: new Date('2024-01-10'),
             }
         ];
 
@@ -98,19 +98,19 @@ describe('DataService — Export JSON Complex Data', () => {
                 id: 'project-1',
                 name: 'Work Project',
                 color: '#ff0000',
-                parentId: null,
-                sortOrder: 0,
-                createdDate: new Date('2024-01-01').toISOString(),
-                updatedAt: new Date('2024-01-10').toISOString(),
+                viewStyle: 'list' as const,
+                isFavorite: false,
+                parentId: undefined,
+                updatedAt: new Date('2024-01-10'),
             },
             {
                 id: 'project-2',
                 name: 'Personal Project',
                 color: '#00ff00',
-                parentId: null,
-                sortOrder: 1,
-                createdDate: new Date('2024-01-01').toISOString(),
-                updatedAt: new Date('2024-01-10').toISOString(),
+                viewStyle: 'list' as const,
+                isFavorite: false,
+                parentId: undefined,
+                updatedAt: new Date('2024-01-10'),
             }
         ];
 
@@ -120,8 +120,7 @@ describe('DataService — Export JSON Complex Data', () => {
                 name: 'Work Groups',
                 isCollapsed: false,
                 sortOrder: 0,
-                createdDate: new Date('2024-01-01').toISOString(),
-                updatedAt: new Date('2024-01-10').toISOString(),
+                updatedAt: new Date('2024-01-10'),
             }
         ];
 
@@ -131,16 +130,14 @@ describe('DataService — Export JSON Complex Data', () => {
                 name: 'In Progress',
                 projectId: 'project-1',
                 sortOrder: 0,
-                createdDate: new Date('2024-01-01').toISOString(),
-                updatedAt: new Date('2024-01-10').toISOString(),
+                updatedAt: new Date('2024-01-10'),
             },
             {
                 id: 'section-2',
                 name: 'Completed',
                 projectId: 'project-1',
                 sortOrder: 1,
-                createdDate: new Date('2024-01-01').toISOString(),
-                updatedAt: new Date('2024-01-10').toISOString(),
+                updatedAt: new Date('2024-01-10'),
             }
         ];
 
@@ -155,10 +152,10 @@ describe('DataService — Export JSON Complex Data', () => {
 
         // Verify export was called
         expect(createdBlobs.length).toBeGreaterThan(0);
-        
+
         // Parse exported data
         const exportedData = JSON.parse(await createdBlobs[0].blob.text());
-        
+
         expect(exportedData.version).toBe(1);
         expect(exportedData.timestamp).toBeDefined();
         expect(exportedData.tasks).toHaveLength(2);
@@ -166,7 +163,7 @@ describe('DataService — Export JSON Complex Data', () => {
         expect(exportedData.projects.length).toBeGreaterThanOrEqual(2);
         expect(exportedData.projectGroups).toHaveLength(1);
         expect(exportedData.sections).toHaveLength(2);
-        
+
         // Verify task data integrity
         const exportedTask1 = exportedData.tasks.find((t: any) => t.id === 'task-1');
         expect(exportedTask1.title).toBe('Task with all fields');
@@ -184,7 +181,7 @@ describe('DataService — Export JSON Complex Data', () => {
 
         expect(createdBlobs.length).toBeGreaterThan(0);
         const exportedData = JSON.parse(await createdBlobs[0].blob.text());
-        
+
         // Tasks, sections, groups should be empty, but inbox project always exists
         expect(exportedData.tasks).toEqual([]);
         expect(exportedData.sections).toEqual([]);
@@ -198,11 +195,11 @@ describe('DataService — Export JSON Complex Data', () => {
         const { activeAdapter } = await import('../Adapter');
 
         const specialTasks = [
-            { id: 's1', title: 'Task with "quotes"', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 0, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 's2', title: 'Task with <html> tags', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 1, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 's3', title: 'Task with emoji 🎉', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 2, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 's4', title: 'Task with newline\nbreak', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 3, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 's5', title: 'Task with unicode 日本語', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 4, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() }
+            { id: 's1', title: 'Task with "quotes"', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 0, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 's2', title: 'Task with <html> tags', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 1, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 's3', title: 'Task with emoji 🎉', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 2, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 's4', title: 'Task with newline\nbreak', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 3, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 's5', title: 'Task with unicode 日本語', isChecked: false, priority: 4, isRecurring: false, kanbanOrder: 4, createdDate: new Date(), attachments: [], updatedAt: new Date() }
         ];
 
         for (const task of specialTasks) await activeAdapter.saveTask(task);
@@ -228,10 +225,10 @@ describe('DataService — Export JSON Complex Data', () => {
             priority: (i % 4) + 1,
             isRecurring: false,
             kanbanOrder: i,
-            createdDate: new Date().toISOString(),
+            createdDate: new Date(),
             attachments: [],
-            updatedAt: new Date().toISOString(),
-        }));
+            updatedAt: new Date(),
+        }) as any);
 
         for (const task of largeTaskSet) await activeAdapter.saveTask(task);
 
@@ -248,10 +245,10 @@ describe('DataService — Export JSON Complex Data', () => {
         const { activeAdapter } = await import('../Adapter');
 
         const priorityTasks = [
-            { id: 'p1', title: 'P1', priority: 1, isChecked: false, isRecurring: false, kanbanOrder: 0, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 'p2', title: 'P2', priority: 2, isChecked: false, isRecurring: false, kanbanOrder: 1, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 'p3', title: 'P3', priority: 3, isChecked: false, isRecurring: false, kanbanOrder: 2, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 'p4', title: 'P4', priority: 4, isChecked: false, isRecurring: false, kanbanOrder: 3, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() }
+            { id: 'p1', title: 'P1', priority: 1, isChecked: false, isRecurring: false, kanbanOrder: 0, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 'p2', title: 'P2', priority: 2, isChecked: false, isRecurring: false, kanbanOrder: 1, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 'p3', title: 'P3', priority: 3, isChecked: false, isRecurring: false, kanbanOrder: 2, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 'p4', title: 'P4', priority: 4, isChecked: false, isRecurring: false, kanbanOrder: 3, createdDate: new Date(), attachments: [], updatedAt: new Date() }
         ];
 
         for (const task of priorityTasks) await activeAdapter.saveTask(task);
@@ -270,10 +267,10 @@ describe('DataService — Export JSON Complex Data', () => {
         const { activeAdapter } = await import('../Adapter');
 
         const recurringTasks = [
-            { id: 'r1', title: 'Daily', isRecurring: true, recurrenceRule: { frequency: 'daily', interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 0, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 'r2', title: 'Weekly', isRecurring: true, recurrenceRule: { frequency: 'weekly', interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 1, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 'r3', title: 'Monthly', isRecurring: true, recurrenceRule: { frequency: 'monthly', interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 2, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() },
-            { id: 'r4', title: 'Yearly', isRecurring: true, recurrenceRule: { frequency: 'yearly', interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 3, createdDate: new Date().toISOString(), attachments: [], updatedAt: new Date().toISOString() }
+            { id: 'r1', title: 'Daily', isRecurring: true, recurrenceRule: { frequency: 'daily' as const, interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 0, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 'r2', title: 'Weekly', isRecurring: true, recurrenceRule: { frequency: 'weekly' as const, interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 1, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 'r3', title: 'Monthly', isRecurring: true, recurrenceRule: { frequency: 'monthly' as const, interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 2, createdDate: new Date(), attachments: [], updatedAt: new Date() },
+            { id: 'r4', title: 'Yearly', isRecurring: true, recurrenceRule: { frequency: 'yearly' as const, interval: 1 }, isChecked: false, priority: 4, kanbanOrder: 3, createdDate: new Date(), attachments: [], updatedAt: new Date() }
         ];
 
         for (const task of recurringTasks) await activeAdapter.saveTask(task);
@@ -379,7 +376,7 @@ describe('DataService — Import JSON Complex Data', () => {
         // Verify imported data
         const importedTasks = await activeAdapter.getTasks();
         expect(importedTasks).toHaveLength(2);
-        
+
         const task1 = importedTasks.find(t => t.id === 'import-1');
         expect(task1).toBeDefined();
         expect(task1?.title).toBe('Complex imported task');
@@ -414,7 +411,7 @@ describe('DataService — Import JSON Complex Data', () => {
         const result = await DataService.importJSON(file);
 
         expect(result).toBe(true);
-        
+
         const tasks = await activeAdapter.getTasks();
         expect(tasks).toHaveLength(3);
     });
@@ -436,7 +433,7 @@ describe('DataService — Import JSON Complex Data', () => {
         const result = await DataService.importJSON(file);
 
         expect(result).toBe(true);
-        
+
         const tasks = await activeAdapter.getTasks();
         expect(tasks).toHaveLength(1);
         expect(tasks[0].dueDate).toBeNull();
@@ -518,7 +515,7 @@ describe('DataService — Import JSON Complex Data', () => {
         const result = await DataService.importJSON(file);
 
         expect(result).toBe(true);
-        
+
         const projects = await activeAdapter.getProjects();
         // Note: inbox project is always present by default
         expect(projects.length).toBeGreaterThanOrEqual(4);
@@ -547,7 +544,7 @@ describe('DataService — Import JSON Complex Data', () => {
         const result = await DataService.importJSON(file);
 
         expect(result).toBe(true);
-        
+
         const sections = await activeAdapter.getSections();
         expect(sections).toHaveLength(4);
         expect(sections.filter(s => s.projectId === 'proj-1')).toHaveLength(4);
@@ -559,12 +556,12 @@ describe('DataService — Export/Import Roundtrip', () => {
         localStorage.clear();
         reloadCalls.length = 0;
         createdBlobs.length = 0;
-        
+
         vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
             createdBlobs.push({ blob: blob as Blob, filename: 'test.json' });
             return 'mock-url';
         });
-        vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+        vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => { });
     });
 
     it('preserves all data through export/import roundtrip', async () => {
@@ -580,28 +577,28 @@ describe('DataService — Export/Import Roundtrip', () => {
                     isChecked: false,
                     priority: 2,
                     isRecurring: true,
-                    recurrenceRule: { frequency: 'weekly', interval: 1 },
-                    dueDate: new Date('2024-12-25').toISOString(),
+                    recurrenceRule: { frequency: 'weekly' as const, interval: 1 },
+                    dueDate: new Date('2024-12-25'),
                     dueTime: '10:00',
                     projectId: 'round-proj',
                     sectionId: 'round-sec',
-                    parentId: null,
+                    parentId: undefined,
                     tags: ['test', 'roundtrip'],
                     notes: 'Testing roundtrip',
                     kanbanOrder: 0,
-                    createdDate: new Date('2024-01-01').toISOString(),
-                    attachments: [{ name: 'test.txt', url: 'http://example.com/test.txt' }],
-                    updatedAt: new Date('2024-01-10').toISOString(),
+                    createdDate: new Date('2024-01-01'),
+                    attachments: ['test-file'],
+                    updatedAt: new Date('2024-01-10'),
                 }
             ],
             projects: [
-                { id: 'round-proj', name: 'Roundtrip Project', parentId: null, color: '#123456', sortOrder: 0, createdDate: new Date('2024-01-01').toISOString(), updatedAt: new Date('2024-01-10').toISOString() }
+                { id: 'round-proj', name: 'Roundtrip Project', parentId: undefined, color: '#123456', viewStyle: 'list' as const, isFavorite: false, updatedAt: new Date('2024-01-10') }
             ],
             projectGroups: [
-                { id: 'round-group', name: 'Roundtrip Group', isCollapsed: false, sortOrder: 0, createdDate: new Date('2024-01-01').toISOString(), updatedAt: new Date('2024-01-10').toISOString() }
+                { id: 'round-group', name: 'Roundtrip Group', isCollapsed: false, sortOrder: 0, updatedAt: new Date('2024-01-10') }
             ],
             sections: [
-                { id: 'round-sec', name: 'Roundtrip Section', projectId: 'round-proj', sortOrder: 0, createdDate: new Date('2024-01-01').toISOString(), updatedAt: new Date('2024-01-10').toISOString() }
+                { id: 'round-sec', name: 'Roundtrip Section', projectId: 'round-proj', sortOrder: 0, updatedAt: new Date('2024-01-10') }
             ]
         };
 
@@ -710,7 +707,7 @@ describe('DataService — Error Handling', () => {
         const result = await DataService.importJSON(file);
 
         expect(result).toBe(true);
-        
+
         // Verify some tasks were imported
         const tasks = await activeAdapter.getTasks();
         expect(tasks.length).toBeGreaterThan(0);

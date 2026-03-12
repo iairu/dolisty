@@ -8,7 +8,7 @@ type QueuedTask = {
     timeoutId: number;
 };
 
-class NotificationQueueService {
+export class NotificationQueueService {
     private isDesktop: boolean = false;
     private queue: Map<string, QueuedTask> = new Map();
     // Observable set of currently tracked task IDs
@@ -29,6 +29,28 @@ class NotificationQueueService {
     async init(): Promise<boolean> {
         console.log('[NotificationQueueService] init called, isDesktop:', this.isDesktop);
         return this.isDesktop;
+    }
+
+    public async setMode(mode: string) {
+        if (mode === 'disabled') {
+            // Clear all pending timeouts
+            this.queue.forEach((job) => clearTimeout(job.timeoutId));
+            this.queue.clear();
+            this.queuedTaskIds.clear();
+            this.emitChange();
+        } else {
+            // If we are enabling it, we should ideally trigger a sync.
+            // Since we don't have easy access to 'tasks' here without passing them,
+            // we'll just wait for the next natural sync or let the caller trigger it.
+        }
+
+        // Emit event for open notification windows
+        try {
+            const { emit } = await import('@tauri-apps/api/event');
+            await emit('notification://mode-change', { mode });
+        } catch (e) {
+            // Likely not in tauri environment
+        }
     }
 
     public subscribe(callback: (queuedIds: Set<string>) => void): () => void {
