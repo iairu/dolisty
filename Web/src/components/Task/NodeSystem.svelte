@@ -97,6 +97,8 @@
   // UI state
   let showHelp = $state(false);
   let editingNodeId = $state<string | null>(null);
+  let isFullscreen = $state(false);
+  let fullscreenContainer: HTMLDivElement | null = null;
 
   // Node colors for visual distinction (using CSS variables for theme support)
   const nodeColors = [
@@ -118,12 +120,6 @@
         canvasOffsetY = (containerRect.height - mainNode.height) / 2;
       }
     }, 100);
-  });
-
-  // Save layout when switching tabs/views (integration point)
-  $effect(() => {
-    // Save whenever nodes or connections change
-    saveLayout();
   });
 
   // Canvas zoom with mouse wheel - only in empty areas or when node has no overflow
@@ -518,8 +514,8 @@
     }
   });
 
-  // Auto-sync: when subtasks prop changes and at least one SUB node exists, add missing subtasks
-  $effect(() => {
+  // Sync subtasks to nodes (called explicitly, not as effect)
+  export function syncSubtasksToNodes() {
     if (!subtasks || subtasks.length === 0) return;
     
     // Only auto-sync if at least one SUB node already exists
@@ -527,15 +523,15 @@
     if (!hasSubtaskNode) return;
     
     // Get existing subtask node IDs
-    const existingSubtaskIds = new Set(
+    const existingSubtaskNodeIds = new Set(
       nodes.filter(n => n.isSubtask).map(n => n.id.replace('subtask-node-', ''))
     );
     
     // Find missing subtasks
-    const missingSubtasks = subtasks.filter(sub => !existingSubtaskIds.has(sub.id));
+    const missingSubtasks = subtasks.filter(sub => !existingSubtaskNodeIds.has(sub.id));
     if (missingSubtasks.length === 0) return;
     
-    // Calculate position for new nodes (place them in a row below existing nodes)
+    // Calculate position for new nodes
     const existingSubtaskNodes = nodes.filter(n => n.isSubtask);
     const baseY = existingSubtaskNodes.length > 0 
       ? Math.max(...existingSubtaskNodes.map(n => n.y)) + 100 
@@ -545,7 +541,6 @@
       : 60;
     
     // Add missing subtasks as nodes
-    let added = false;
     missingSubtasks.forEach((sub, idx) => {
       const newNode: Node = {
         id: `subtask-node-${sub.id}`,
@@ -560,11 +555,8 @@
         color: 'var(--color-bg-hover)'
       };
       nodes = [...nodes, newNode];
-      added = true;
     });
-    
-    if (added) saveLayout();
-  });
+  }
 
   // Simple markdown parser for rendering
   function parseMarkdown(text: string): string {
@@ -617,23 +609,65 @@
     if (e.key === 'Delete' && selectedNodeId) {
       deleteNode(selectedNodeId);
     }
-    
-    // Escape to cancel operations
+
+    // Escape to cancel operations or exit fullscreen
     if (e.key === 'Escape') {
-      cancelConnection();
-      selectedNodeId = null;
+      if (isFullscreen) {
+        toggleFullscreen();
+      } else {
+        cancelConnection();
+        selectedNodeId = null;
+      }
     }
-    
+
     // Ctrl/Cmd + N to add node
     if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
       e.preventDefault();
       addNode();
     }
-    
+
     // Ctrl/Cmd + 0 to reset zoom
     if ((e.ctrlKey || e.metaKey) && e.key === '0') {
       e.preventDefault();
       resetCanvasView();
+    }
+
+    // F11 or Ctrl/Cmd + Shift + F to toggle fullscreen
+    if (e.key === 'F11' || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f')) {
+      e.preventDefault();
+      toggleFullscreen();
+    }
+  }
+
+  // Toggle fullscreen mode
+  async function toggleFullscreen() {
+    if (!fullscreenContainer) return;
+
+    try {
+      if (!isFullscreen) {
+        // Enter fullscreen
+        if (fullscreenContainer.requestFullscreen) {
+          await fullscreenContainer.requestFullscreen();
+        }
+        isFullscreen = true;
+      } else {
+        // Exit fullscreen
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+        isFullscreen = false;
+      }
+    } catch (err) {
+      console.error('Fullscreen error:', err);
+      // Fallback: just toggle CSS class
+      isFullscreen = !isFullscreen;
+    }
+  }
+
+  // Listen for fullscreen change events
+  function handleFullscreenChange() {
+    if (!document.fullscreenElement) {
+      isFullscreen = false;
     }
   }
 </script>
@@ -642,9 +676,10 @@
   onkeydown={handleKeydown}
   onmousemove={handleCanvasMouseMove}
   onmouseup={handleCanvasMouseUp}
+  onfullscreenchange={handleFullscreenChange}
 />
 
-<div class="node-system-container">
+<div class="node-system-container" bind:this={fullscreenContainer} class:fullscreen={isFullscreen}>
   <!-- Canvas -->
   <div
     class="canvas-container"
@@ -896,6 +931,31 @@
     <div class="toolbar-divider"></div>
     <button
       class="toolbar-btn"
+      class:active={isFullscreen}
+      onclick={() => toggleFullscreen()}
+      title="Toggle fullscreen (F11 or Ctrl+Shift+F)"
+    >
+      {#if isFullscreen}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3"></path>
+          <path d="M21 8h-3a2 2 0 0 1-2-2V3"></path>
+          <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+        </svg>
+      {:else}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+          <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+        </svg>
+      {/if}
+    </button>
+    <div class="toolbar-divider"></div>
+    <button
+      class="toolbar-btn"
       class:active={showHelp}
       onclick={() => showHelp = !showHelp}
       title="Show help"
@@ -927,6 +987,9 @@
       <kbd>Delete</kbd> - Delete selected node
     </div>
     <div class="help-item">
+      <kbd>F11</kbd> or <kbd>Ctrl+Shift+F</kbd> - Toggle fullscreen
+    </div>
+    <div class="help-item">
       Drag socket - Create connection
     </div>
   </div>
@@ -954,6 +1017,26 @@
     height: 100%;
     overflow: hidden;
     background: var(--color-bg-sidebar);
+    transition: all 0.3s ease;
+  }
+
+  .node-system-container.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    background: var(--color-bg-base);
+  }
+
+  :global(.node-system-container:fullscreen) {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
   }
 
   /* Canvas */

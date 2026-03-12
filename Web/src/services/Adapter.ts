@@ -18,8 +18,10 @@ export interface DataAdapter {
     saveSection(section: Section): Promise<void>;
     deleteSection(id: string): Promise<void>;
 
-    saveAttachment(file: File): Promise<string>; // Returns path/ID
-    getAttachment(id: string): Promise<string | null>; // Returns Base64 or URL
+    saveAttachment(file: File): Promise<string>; // Returns attachment ID
+    getAttachment(id: string): Promise<string | null>; // Returns Base64 data URL
+    deleteAttachment(id: string): Promise<void>;
+    getAttachmentPreview(id: string): Promise<{ id: string; name: string; mimeType: string; size: number; path: string; createdAt: number } | null>;
 
     addComment(taskId: string, comment: string): Promise<Comment>;
     deleteComment(taskId: string, commentId: string): Promise<void>;
@@ -185,6 +187,30 @@ class WebAdapter implements DataAdapter {
     async getAttachment(id: string): Promise<string | null> {
         await new Promise(r => setTimeout(r, this.debugDelay));
         return localStorage.getItem(`file_${id}`);
+    }
+
+    async deleteAttachment(id: string): Promise<void> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        localStorage.removeItem(`file_${id}`);
+    }
+
+    async getAttachmentPreview(id: string): Promise<{ id: string; name: string; mimeType: string; size: number; path: string; createdAt: number } | null> {
+        await new Promise(r => setTimeout(r, this.debugDelay));
+        const dataUrl = localStorage.getItem(`file_${id}`);
+        if (!dataUrl) return null;
+        
+        // Extract metadata from data URL
+        const match = dataUrl.match(/^data:([^;]+);base64,/);
+        const mimeType = match ? match[1] : 'application/octet-stream';
+        
+        return {
+            id,
+            name: `attachment_${id}`,
+            mimeType,
+            size: dataUrl.length,
+            path: `localStorage://file_${id}`,
+            createdAt: Date.now()
+        };
     }
 
     async addComment(taskId: string, text: string): Promise<Comment> {
@@ -499,16 +525,20 @@ class NativeIOSAdapter implements DataAdapter {
             const reader = new FileReader();
             reader.onload = async () => {
                 const base64 = reader.result as string;
-                // Native expects just the base64 string usually? Or data URL?
-                // Aligning with WebAdapter: sends full Data URL
                 try {
-                    const result = await this.postMessage('saveAttachment', {
-                        name: file.name,
-                        type: file.type,
-                        data: base64
+                    // Use Tauri invoke for attachment operations
+                    const { invoke } = await import('@tauri-apps/api/core');
+                    const result = await invoke('save_attachment', {
+                        request: {
+                            name: file.name,
+                            type: file.type,
+                            data: base64
+                        }
                     });
-                    resolve(result); // Should return ID/Path
+                    // Result is AttachmentInfo, extract the ID
+                    resolve((result as any).id);
                 } catch (e) {
+                    console.error('[Adapter] saveAttachment error:', e);
                     reject(e);
                 }
             };
@@ -518,7 +548,35 @@ class NativeIOSAdapter implements DataAdapter {
     }
 
     async getAttachment(id: string): Promise<string | null> {
-        return this.postMessage('getAttachment', { id });
+        try {
+            const { invoke } = await import('@tauri-apps/api/core');
+            const result = await invoke('get_attachment', { id });
+            return result as string;
+        } catch (e) {
+            console.error('[Adapter] getAttachment error:', e);
+            return null;
+        }
+    }
+
+    async deleteAttachment(id: string): Promise<void> {
+        try {
+            const { invoke } = await import('@tauri-apps/api/core');
+            await invoke('delete_attachment', { id });
+        } catch (e) {
+            console.error('[Adapter] deleteAttachment error:', e);
+            throw e;
+        }
+    }
+
+    async getAttachmentPreview(id: string): Promise<{ id: string; name: string; mimeType: string; size: number; path: string; createdAt: number } | null> {
+        try {
+            const { invoke } = await import('@tauri-apps/api/core');
+            const result = await invoke('get_attachment_preview', { id });
+            return result as any;
+        } catch (e) {
+            console.error('[Adapter] getAttachmentPreview error:', e);
+            return null;
+        }
     }
 
     async addComment(taskId: string, text: string): Promise<Comment> {

@@ -917,3 +917,8 @@ i can only see the connections on hover as their css is not correct, fix please
 
 make sure that new nodes are not automatically connected to the MAIN node and that i can connect any node (MAIN, SUB or default) to any other node (MAIN, SUB or default)
 
+upload, save and preview attachments (macos finder style preview) in the task modal, saving and showing the attachments should be handled using a tauri api
+
+the export in auto export settings also does nothing on click, with finder selection not opening and with the test export button not doing anything
+
+add fullscreen button for the mindmap

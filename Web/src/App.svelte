@@ -411,13 +411,6 @@
     // Initialize desktop notifications
     notificationService.init();
 
-    // Check for due tasks every time tasks are updated
-    $effect(() => {
-      if (tasks.length > 0) {
-        notificationService.checkDueTasks(tasks);
-      }
-    });
-
     return () => {
         window.removeEventListener('resize', handleResize);
         window.removeEventListener('keydown', handleGlobalKeydown);
@@ -428,6 +421,13 @@
         shortcutManager.destroy();
         notificationService.stopPeriodicCheck();
     };
+  });
+
+  // Check for due tasks every time tasks are updated (must be at top level, not inside onMount)
+  $effect(() => {
+    if (tasks.length > 0) {
+      notificationService.checkDueTasks(tasks);
+    }
   });
 
   function handleGameModeChanged(e: any) {

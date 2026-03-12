@@ -4,6 +4,11 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut};
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicU64, Ordering};
 use tauri::{Manager, WebviewWindow, Emitter};
+use std::path::PathBuf;
+use std::fs;
+use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
+use uuid::Uuid;
+use tauri_plugin_fs::FsExt;
 
 static NOTIFICATION_ID_COUNTER: AtomicU64 = AtomicU64::new(1);
 
@@ -141,24 +146,252 @@ fn get_or_create_notification_window(app: &tauri::AppHandle) -> Result<WebviewWi
 fn calculate_notification_position(monitor: &tauri::Monitor, scale_factor: f64) -> (f64, f64) {
     let size = monitor.size();
     let width = 350.0 / scale_factor;
-    
+
     // Position at top-right corner with padding
     let x = (size.width as f64 / scale_factor) - width - 20.0;
     let y = 20.0;
-    
+
     (x, y)
+}
+
+// Attachment file storage
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct AttachmentInfo {
+    pub id: String,
+    pub name: String,
+    pub mime_type: String,
+    pub size: u64,
+    pub path: String,
+    pub created_at: u64,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct SaveAttachmentRequest {
+    pub name: String,
+    pub r#type: String,
+    pub data: String, // Base64 encoded data (data URL or raw base64)
+}
+
+#[tauri::command]
+fn save_attachment(app: tauri::AppHandle, request: SaveAttachmentRequest) -> Result<AttachmentInfo, String> {
+    // Generate unique ID for the attachment
+    let attachment_id = Uuid::new_v4().to_string();
+    
+    // Get the app data directory
+    let app_data_dir = app.path()
+        .app_data_dir()
+        .map_err(|e| format!("Failed to get app data dir: {}", e))?;
+    
+    // Create attachments directory
+    let attachments_dir = app_data_dir.join("attachments");
+    fs::create_dir_all(&attachments_dir)
+        .map_err(|e| format!("Failed to create attachments dir: {}", e))?;
+    
+    // Parse the base64 data (handle data URL format)
+    let base64_data = if request.data.starts_with("data:") {
+        // Extract base64 part from data URL
+        request.data.split(',').nth(1).unwrap_or(&request.data)
+    } else {
+        &request.data
+    };
+    
+    // Decode base64
+    let file_bytes = BASE64.decode(base64_data)
+        .map_err(|e| format!("Failed to decode base64: {}", e))?;
+    
+    // Create file path with original extension
+    let file_path = attachments_dir.join(format!("{}_{}", attachment_id, request.name));
+    
+    // Write file
+    fs::write(&file_path, &file_bytes)
+        .map_err(|e| format!("Failed to write file: {}", e))?;
+    
+    // Create attachment info
+    let attachment_info = AttachmentInfo {
+        id: attachment_id,
+        name: request.name.clone(),
+        mime_type: request.r#type.clone(),
+        size: file_bytes.len() as u64,
+        path: file_path.to_string_lossy().to_string(),
+        created_at: std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|e| e.to_string())?
+            .as_secs(),
+    };
+    
+    println!("[Attachment] Saved: {} ({})", attachment_info.name, attachment_info.path);
+    Ok(attachment_info)
+}
+
+#[tauri::command]
+fn get_attachment(app: tauri::AppHandle, id: String) -> Result<String, String> {
+    // Get the app data directory
+    let app_data_dir = app.path()
+        .app_data_dir()
+        .map_err(|e| format!("Failed to get app data dir: {}", e))?;
+    
+    let attachments_dir = app_data_dir.join("attachments");
+    
+    // Find the file with matching ID
+    let mut found_path: Option<PathBuf> = None;
+    if let Ok(entries) = fs::read_dir(&attachments_dir) {
+        for entry in entries.flatten() {
+            let file_name = entry.file_name().to_string_lossy().to_string();
+            if file_name.starts_with(&format!("{}_", id)) {
+                found_path = Some(entry.path());
+                break;
+            }
+        }
+    }
+    
+    let file_path = found_path.ok_or_else(|| format!("Attachment not found: {}", id))?;
+    
+    // Read file and encode as base64
+    let file_bytes = fs::read(&file_path)
+        .map_err(|e| format!("Failed to read file: {}", e))?;
+    
+    let base64_data = BASE64.encode(&file_bytes);
+    
+    // Determine mime type from file extension
+    let mime_type = guess_mime_type(&file_path);
+    
+    // Return as data URL
+    Ok(format!("data:{};base64,{}", mime_type, base64_data))
+}
+
+#[tauri::command]
+fn delete_attachment(app: tauri::AppHandle, id: String) -> Result<(), String> {
+    // Get the app data directory
+    let app_data_dir = app.path()
+        .app_data_dir()
+        .map_err(|e| format!("Failed to get app data dir: {}", e))?;
+    
+    let attachments_dir = app_data_dir.join("attachments");
+    
+    // Find and delete the file with matching ID
+    if let Ok(entries) = fs::read_dir(&attachments_dir) {
+        for entry in entries.flatten() {
+            let file_name = entry.file_name().to_string_lossy().to_string();
+            if file_name.starts_with(&format!("{}_", id)) {
+                fs::remove_file(entry.path())
+                    .map_err(|e| format!("Failed to delete file: {}", e))?;
+                println!("[Attachment] Deleted: {}", id);
+                return Ok(());
+            }
+        }
+    }
+    
+    Err(format!("Attachment not found: {}", id))
+}
+
+#[tauri::command]
+fn get_attachment_preview(id: String, app: tauri::AppHandle) -> Result<AttachmentInfo, String> {
+    // Get the app data directory
+    let app_data_dir = app.path()
+        .app_data_dir()
+        .map_err(|e| format!("Failed to get app data dir: {}", e))?;
+    
+    let attachments_dir = app_data_dir.join("attachments");
+    
+    // Find the file with matching ID
+    let mut found_path: Option<PathBuf> = None;
+    if let Ok(entries) = fs::read_dir(&attachments_dir) {
+        for entry in entries.flatten() {
+            let file_name = entry.file_name().to_string_lossy().to_string();
+            if file_name.starts_with(&format!("{}_", id)) {
+                found_path = Some(entry.path());
+                break;
+            }
+        }
+    }
+    
+    let file_path = found_path.ok_or_else(|| format!("Attachment not found: {}", id))?;
+    
+    // Get file metadata
+    let metadata = fs::metadata(&file_path)
+        .map_err(|e| format!("Failed to get file metadata: {}", e))?;
+    
+    let file_name = file_path.file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("unknown")
+        .trim_start_matches(&format!("{}_", id))
+        .to_string();
+    
+    Ok(AttachmentInfo {
+        id,
+        name: file_name,
+        mime_type: guess_mime_type(&file_path),
+        size: metadata.len(),
+        path: file_path.to_string_lossy().to_string(),
+        created_at: metadata.modified()
+            .map_err(|e| format!("Failed to get modified time: {}", e))?
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|e| e.to_string())?
+            .as_secs(),
+    })
+}
+
+// Helper function to guess MIME type from file extension
+fn guess_mime_type(path: &PathBuf) -> String {
+    let extension = path.extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("")
+        .to_lowercase();
+    
+    match extension.as_str() {
+        "pdf" => "application/pdf".to_string(),
+        "jpg" | "jpeg" => "image/jpeg".to_string(),
+        "png" => "image/png".to_string(),
+        "gif" => "image/gif".to_string(),
+        "webp" => "image/webp".to_string(),
+        "svg" => "image/svg+xml".to_string(),
+        "mp3" | "wav" | "ogg" => "audio/mpeg".to_string(),
+        "mp4" | "webm" | "avi" => "video/mp4".to_string(),
+        "txt" => "text/plain".to_string(),
+        "md" => "text/markdown".to_string(),
+        "html" | "htm" => "text/html".to_string(),
+        "json" => "application/json".to_string(),
+        "xml" => "application/xml".to_string(),
+        "zip" | "rar" | "7z" | "tar" | "gz" => "application/zip".to_string(),
+        "doc" | "docx" => "application/msword".to_string(),
+        "xls" | "xlsx" => "application/vnd.ms-excel".to_string(),
+        "ppt" | "pptx" => "application/vnd.ms-powerpoint".to_string(),
+        _ => "application/octet-stream".to_string(),
+    }
 }
 
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![send_notification, hide_notification, snooze_notification, log_notification_error])
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_log::Builder::new().build())
+        .invoke_handler(tauri::generate_handler![
+            send_notification, 
+            hide_notification, 
+            snooze_notification, 
+            log_notification_error,
+            save_attachment,
+            get_attachment,
+            delete_attachment,
+            get_attachment_preview
+        ])
         .setup(|app| {
-            if cfg!(debug_assertions) {
-                app.handle().plugin(
-                    tauri_plugin_log::Builder::default()
-                        .level(log::LevelFilter::Info)
-                        .build(),
-                )?;
+            // Configure FS scope for attachments
+            let fs_scope = app.fs_scope();
+            if let Ok(app_data_dir) = app.path().app_data_dir() {
+                let attachments_dir = app_data_dir.join("attachments");
+                
+                // Allow access to app data directory for attachments
+                let _: Result<(), _> = fs_scope.allow_directory(&app_data_dir, true);
+                let _: Result<(), _> = fs_scope.allow_directory(&attachments_dir, true);
+                
+                // Also allow downloads and temp directories
+                if let Ok(download_dir) = app.path().download_dir() {
+                    let _: Result<(), _> = fs_scope.allow_directory(&download_dir, true);
+                }
+                if let Ok(temp_dir) = app.path().temp_dir() {
+                    let _: Result<(), _> = fs_scope.allow_directory(&temp_dir, true);
+                }
             }
 
             // Register global shortcut for Cmd+Q to quit the app (works even when web app has focus)

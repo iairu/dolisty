@@ -261,27 +261,38 @@
     }
 
     async function selectExportPath() {
-        if (window.__TAURI__?.dialog) {
-            const { open } = window.__TAURI__.dialog;
+        try {
+            // Try Tauri dialog API first
+            const { invoke } = await import('@tauri-apps/api/core');
+            const { open } = await import('@tauri-apps/plugin-dialog');
+            
             try {
-                // Open directory picker
+                // Open directory picker using Tauri plugin-dialog
                 const selected = await open({
                     title: 'Select Export Folder',
                     directory: true,
                     multiple: false
                 });
-                
+
                 if (selected) {
-                    autoExportPath = selected as string;
+                    // Handle array or single result
+                    autoExportPath = Array.isArray(selected) ? selected[0].path : selected.path;
                     await saveAutoExportSettings();
                     window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
                 }
             } catch (e) {
-                console.error('Failed to select export path:', e);
-                alert('Failed to select folder. Please try again.');
+                console.error('Tauri dialog failed:', e);
+                // Fallback to prompt
+                const path = prompt('Enter export folder path:', autoExportPath);
+                if (path) {
+                    autoExportPath = path;
+                    await saveAutoExportSettings();
+                    window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
+                }
             }
-        } else {
-            // Fallback for web: use prompt
+        } catch (e) {
+            // Tauri not available, use prompt
+            console.log('Tauri not available, using prompt fallback');
             const path = prompt('Enter export folder path:', autoExportPath);
             if (path) {
                 autoExportPath = path;

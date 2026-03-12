@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { TodoItem, Project, RecurrenceRule, CustomField } from '../../lib/types';
+  import type { TodoItem, Project, RecurrenceRule, CustomField, NodeLayout } from '../../lib/types';
   import { activeAdapter } from '../../services/Adapter';
   import DatePicker from './DatePicker.svelte';
   import CommentThread from './CommentThread.svelte';
@@ -8,6 +8,7 @@
   import { RecurrenceService } from '../../lib/RecurrenceService';
   import { sparklesService } from '../../lib/SparklesService';
   import NodeSystem from './NodeSystem.svelte';
+  import { HistoryManager, type HistoryEntry } from '../../lib/HistoryManager';
 
   let isDatePickerOpen = $state(false);
 
@@ -29,6 +30,12 @@
       onclose: () => void
   }>();
 
+  // Local history manager for undo/redo within modal
+  const modalHistory = new HistoryManager(50);
+
+  // Snapshot of initial task state for undo/redo
+  let initialTaskState: TodoItem | null = null;
+
   // Local state for editing
   // svelte-ignore state_referenced_locally
   let title = $state(task.title);
@@ -43,7 +50,7 @@
 
   // Separate markdown content for description (independent of mindmap paragraphs)
   let markdownContent = $state(task.notes || '');
-  
+
   // Markdown preview mode
   let isMarkdownPreview = $state(false);
 
@@ -95,11 +102,179 @@
   // Sparkles effect state
   let sparklesEnabled = $state(true);
 
+  // Track if changes have been made
+  let hasUnsavedChanges = $state(false);
+
+  // Attachment preview state
+  let selectedAttachmentId = $state<string | null>(null);
+  let attachmentPreviewData = $state<{
+      id: string;
+      name: string;
+      mimeType: string;
+      size: number;
+      dataUrl: string;
+  } | null>(null);
+
+  // Show attachment preview
+  async function showAttachmentPreview(attId: string) {
+      try {
+          const dataUrl = await activeAdapter.getAttachment(attId);
+          const preview = await activeAdapter.getAttachmentPreview(attId);
+          
+          if (dataUrl && preview) {
+              attachmentPreviewData = {
+                  id: preview.id,
+                  name: preview.name,
+                  mimeType: preview.mimeType,
+                  size: preview.size,
+                  dataUrl
+              };
+              selectedAttachmentId = attId;
+          }
+      } catch (err) {
+          console.error('Failed to load attachment preview:', err);
+          alert('Failed to load attachment preview');
+      }
+  }
+
+  // Remove attachment
+  async function removeAttachment(attId: string) {
+      if (!confirm('Are you sure you want to delete this attachment?')) return;
+      
+      try {
+          await activeAdapter.deleteAttachment(attId);
+          attachments = attachments.filter(id => id !== attId);
+          const previousState = snapshotCurrentState();
+          recordChange('update', previousState, snapshotCurrentState());
+      } catch (err) {
+          console.error('Failed to delete attachment:', err);
+          alert('Failed to delete attachment');
+      }
+  }
+
+  // Reference to NodeSystem for calling sync
+  let nodeSystemRef: any = null;
+
+  // Sync subtasks when switching to mindmap view
+  $effect(() => {
+    if (activeView === 'mindmap' && nodeSystemRef && typeof nodeSystemRef.syncSubtasksToNodes === 'function') {
+      nodeSystemRef.syncSubtasksToNodes();
+    }
+  });
+
   onMount(() => {
       // Check if sparkles are enabled in localStorage
       const stored = localStorage.getItem('sparklesEnabled');
       sparklesEnabled = stored !== 'false'; // Default to true
+      
+      // Save initial state for undo/redo
+      initialTaskState = { ...task };
   });
+
+  // Record a change for undo/redo
+  function recordChange(
+      action: 'update' | 'mindmap_update' | 'view_change',
+      previousState: any,
+      newState: any
+  ) {
+      modalHistory.record(
+          action === 'mindmap_update' ? 'update' : action,
+          task.id,
+          previousState,
+          newState,
+          task.projectId
+      );
+      hasUnsavedChanges = true;
+  }
+
+  // Undo the last change
+  function handleUndo() {
+      const entry = modalHistory.undo();
+      if (!entry || !entry.previousState) return;
+      
+      // Apply the previous state back
+      if (entry.previousState.title !== undefined) title = entry.previousState.title;
+      if (entry.previousState.notes !== undefined) {
+          markdownContent = entry.previousState.notes;
+          notes = entry.previousState.notes;
+      }
+      if (entry.previousState.priority !== undefined) priority = entry.previousState.priority;
+      if (entry.previousState.projectId !== undefined) projectId = entry.previousState.projectId || 'inbox';
+      if (entry.previousState.dueDate !== undefined) {
+          dueDateStr = entry.previousState.dueDate ? new Date(entry.previousState.dueDate).toISOString().split('T')[0] : '';
+      }
+      if (entry.previousState.dueTime !== undefined) timeStr = entry.previousState.dueTime || '';
+      if (entry.previousState.tags !== undefined) tags = entry.previousState.tags || [];
+      if (entry.previousState.attachments !== undefined) attachments = entry.previousState.attachments || [];
+      if (entry.previousState._nodeLayout !== undefined) nodeLayout = entry.previousState._nodeLayout;
+      if (entry.previousState.isRecurring !== undefined) isRecurring = entry.previousState.isRecurring;
+      if (entry.previousState.recurrenceRule !== undefined) recurrenceRule = entry.previousState.recurrenceRule;
+      if (entry.previousState.customFields !== undefined) customFields = entry.previousState.customFields || [];
+      
+      hasUnsavedChanges = modalHistory.canUndo();
+  }
+
+  // Redo the last undone change
+  function handleRedo() {
+      const entry = modalHistory.redo();
+      if (!entry || !entry.newState) return;
+      
+      // Apply the new state back
+      if (entry.newState.title !== undefined) title = entry.newState.title;
+      if (entry.newState.notes !== undefined) {
+          markdownContent = entry.newState.notes;
+          notes = entry.newState.notes;
+      }
+      if (entry.newState.priority !== undefined) priority = entry.newState.priority;
+      if (entry.newState.projectId !== undefined) projectId = entry.newState.projectId || 'inbox';
+      if (entry.newState.dueDate !== undefined) {
+          dueDateStr = entry.newState.dueDate ? new Date(entry.newState.dueDate).toISOString().split('T')[0] : '';
+      }
+      if (entry.newState.dueTime !== undefined) timeStr = entry.newState.dueTime || '';
+      if (entry.newState.tags !== undefined) tags = entry.newState.tags || [];
+      if (entry.newState.attachments !== undefined) attachments = entry.newState.attachments || [];
+      if (entry.newState._nodeLayout !== undefined) nodeLayout = entry.newState._nodeLayout;
+      if (entry.newState.isRecurring !== undefined) isRecurring = entry.newState.isRecurring;
+      if (entry.newState.recurrenceRule !== undefined) recurrenceRule = entry.newState.recurrenceRule;
+      if (entry.newState.customFields !== undefined) customFields = entry.newState.customFields || [];
+      
+      hasUnsavedChanges = modalHistory.canUndo();
+  }
+
+  // Snapshot current state for undo/redo (call before making changes)
+  function snapshotCurrentState(): any {
+      return {
+          title,
+          notes: markdownContent,
+          priority,
+          projectId,
+          dueDate: dueDateStr ? new Date(dueDateStr) : undefined,
+          dueTime: timeStr,
+          tags,
+          attachments,
+          _nodeLayout: nodeLayout,
+          isRecurring,
+          recurrenceRule,
+          customFields
+      };
+  }
+
+  // Debounce timer for recording changes
+  let recordTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  // Debounced recording for text edits (title, notes)
+  function recordDebouncedChange(field: 'title' | 'notes') {
+      if (recordTimeout) clearTimeout(recordTimeout);
+      
+      const previousState = snapshotCurrentState();
+      
+      recordTimeout = setTimeout(() => {
+          const newState = snapshotCurrentState();
+          if (JSON.stringify(previousState) !== JSON.stringify(newState)) {
+              recordChange('update', previousState, newState);
+          }
+      }, 1000); // Record after 1 second of no changes
+  }
 
   function triggerSparkles(e: MouseEvent) {
       if (!sparklesEnabled) return;
@@ -241,6 +416,29 @@
           finalDueDateStr = today.toISOString().split('T')[0];
       }
 
+      // Record the change for undo/redo before saving
+      const previousState = initialTaskState || task;
+      const newState = {
+          title,
+          notes: markdownContent,
+          priority,
+          projectId: projectId === 'inbox' ? undefined : projectId,
+          dueDate: finalDueDateStr ? new Date(finalDueDateStr) : undefined,
+          dueTime: timeStr || undefined,
+          attachments,
+          tags,
+          isRecurring,
+          customFields: customFields.length > 0 ? customFields : undefined,
+          recurrenceRule: isRecurring ? {
+              ...recurrenceRule,
+              time: timeStr || undefined,
+              endDate: endDateStr ? new Date(endDateStr) : undefined
+          } : undefined,
+          _nodeLayout: nodeLayout,
+          _viewMode: activeView
+      };
+      recordChange('update', previousState, newState);
+
       const updatedTask: TodoItem = {
           ...task,
           title,
@@ -310,12 +508,45 @@
           title = '! ' + title;
       }
   }
+
+  // Format file size
+  function formatFileSize(bytes: number): string {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+  }
+
+  // Get file icon based on mime type
+  function getFileIcon(mimeType: string): string {
+      if (mimeType.startsWith('image/')) return '🖼️';
+      if (mimeType.startsWith('video/')) return '🎬';
+      if (mimeType.startsWith('audio/')) return '🎵';
+      if (mimeType.includes('pdf')) return '📄';
+      if (mimeType.includes('word') || mimeType.includes('document')) return '📝';
+      if (mimeType.includes('excel') || mimeType.includes('spreadsheet')) return '📊';
+      if (mimeType.includes('powerpoint') || mimeType.includes('presentation')) return '📊';
+      if (mimeType.includes('zip') || mimeType.includes('compressed')) return '📦';
+      if (mimeType.includes('text/')) return '📄';
+      return '📎';
+  }
 </script>
 
-<svelte:window 
+<svelte:window
     onkeydown={(e) => {
         if (e.key === 'Escape' && !isDatePickerOpen) {
             onclose();
+        }
+        // Undo: Cmd/Ctrl+Z
+        if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !e.shiftKey) {
+            e.preventDefault();
+            handleUndo();
+        }
+        // Redo: Cmd/Ctrl+Y or Cmd/Ctrl+Shift+Z
+        if ((e.metaKey || e.ctrlKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) {
+            e.preventDefault();
+            handleRedo();
         }
         if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
             save();
@@ -369,6 +600,7 @@
                                 class="onenote-title-input"
                                 bind:value={title}
                                 placeholder="Untitled Task"
+                                oninput={() => recordDebouncedChange('title')}
                             />
                             <button
                                 class="title-toggle-btn"
@@ -449,6 +681,7 @@
                                     class="markdown-editor"
                                     bind:value={markdownContent}
                                     placeholder="Write your description in markdown..."
+                                    oninput={() => recordDebouncedChange('notes')}
                                 ></textarea>
                             {:else}
                                 <div class="markdown-preview">
@@ -465,7 +698,20 @@
                     <!-- Mind Map View -->
                     {#if activeView === 'mindmap'}
                         <div class="mindmap-view" style="width: 100%; height: 100%; overflow: hidden; position: relative;">
-                            <NodeSystem {task} {subtasks} onSave={(updatedTask) => nodeLayout = updatedTask._nodeLayout} />
+                            <NodeSystem 
+                                bind:this={nodeSystemRef}
+                                {task} 
+                                {subtasks} 
+                                onSave={(updatedTask) => {
+                                    const previousLayout = nodeLayout;
+                                    nodeLayout = updatedTask._nodeLayout;
+                                    // Record mindmap layout change
+                                    recordChange('mindmap_update', 
+                                        { _nodeLayout: previousLayout },
+                                        { _nodeLayout: nodeLayout }
+                                    );
+                                }} 
+                            />
                         </div>
                     {/if}
 
@@ -543,7 +789,14 @@
 
                     <div class="sidebar-field">
                         <label class="sidebar-label">Project</label>
-                        <select class="sidebar-select" bind:value={projectId}>
+                        <select 
+                            class="sidebar-select" 
+                            bind:value={projectId}
+                            onchange={() => {
+                                const previousState = snapshotCurrentState();
+                                recordChange('update', previousState, snapshotCurrentState());
+                            }}
+                        >
                             <option value="inbox">📥 Inbox</option>
                             {#each projects.filter(p => p.id !== 'inbox' && p.name.toLowerCase() !== 'inbox') as p}
                                 <option value={p.id}>{p.name}</option>
@@ -565,7 +818,12 @@
                         <DatePicker
                             value={dueDateStr}
                             isOpen={isDatePickerOpen}
-                            onselect={(e) => { dueDateStr = e.detail.date; isDatePickerOpen = false; }}
+                            onselect={(e) => {
+                                const previousState = snapshotCurrentState();
+                                dueDateStr = e.detail.date;
+                                recordChange('update', previousState, snapshotCurrentState());
+                                isDatePickerOpen = false;
+                            }}
                             onclose={() => isDatePickerOpen = false}
                         />
                     </div>
@@ -578,16 +836,32 @@
                                 bind:value={timeStr}
                                 class="sidebar-time-input"
                                 step="60"
+                                onchange={() => {
+                                    const previousState = snapshotCurrentState();
+                                    recordChange('update', previousState, snapshotCurrentState());
+                                }}
                             />
                             {#if timeStr}
-                                <button class="sidebar-clear-btn" onclick={() => { timeStr = ''; }}>✕</button>
+                                <button class="sidebar-clear-btn" onclick={() => { 
+                                    const previousState = snapshotCurrentState();
+                                    timeStr = '';
+                                    recordChange('update', previousState, snapshotCurrentState());
+                                }}>✕</button>
                             {/if}
                         </div>
                     </div>
 
                     <div class="sidebar-field">
                         <label class="sidebar-label">Priority</label>
-                        <select class="sidebar-select priority-select" bind:value={priority}>
+                        <select 
+                            class="sidebar-select priority-select" 
+                            id="priority"
+                            bind:value={priority}
+                            onchange={() => {
+                                const previousState = snapshotCurrentState();
+                                recordChange('update', previousState, snapshotCurrentState());
+                            }}
+                        >
                             <option value={1}>🔴 Priority 1</option>
                             <option value={2}>🟠 Priority 2</option>
                             <option value={3}>🔵 Priority 3</option>
@@ -821,16 +1095,149 @@
                         </label>
                         {#if attachments.length > 0}
                             <ul class="sidebar-attachment-list">
-                                {#each attachments as attId}
-                                    <li class="attachment-item">
-                                        <span class="attachment-icon">📎</span>
-                                        <span class="attachment-name">Attachment {attId.slice(0, 8)}</span>
+                                {#each attachments as attId (attId)}
+                                    <li class="attachment-item" onclick={() => showAttachmentPreview(attId)}>
+                                        <div class="attachment-item-content">
+                                            <span class="attachment-file-icon">📎</span>
+                                            <div class="attachment-info">
+                                                <span class="attachment-filename">Attachment {attId.slice(0, 8)}...</span>
+                                                <span class="attachment-meta">Click to preview</span>
+                                            </div>
+                                        </div>
+                                        <div class="attachment-actions">
+                                            <button 
+                                                class="attachment-action-btn" 
+                                                onclick={(e) => { e.stopPropagation(); showAttachmentPreview(attId); }}
+                                                title="Preview"
+                                            >
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                    <circle cx="12" cy="12" r="3"></circle>
+                                                </svg>
+                                            </button>
+                                            <button 
+                                                class="attachment-action-btn delete" 
+                                                onclick={(e) => { e.stopPropagation(); removeAttachment(attId); }}
+                                                title="Delete"
+                                            >
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </li>
                                 {/each}
                             </ul>
                         {/if}
                     </div>
                 </div>
+
+                <!-- Attachment Preview Modal - macOS Finder Style -->
+                {#if selectedAttachmentId && attachmentPreviewData}
+                    <div class="attachment-preview-backdrop" onclick={(e) => { if (e.target === e.currentTarget) selectedAttachmentId = null; }}>
+                        <div class="attachment-preview-modal" role="dialog" aria-modal="true">
+                            <!-- Header -->
+                            <div class="attachment-preview-header">
+                                <div class="attachment-preview-title">
+                                    <span>{getFileIcon(attachmentPreviewData.mimeType)}</span>
+                                    <span>{attachmentPreviewData.name}</span>
+                                </div>
+                                <button class="attachment-preview-close" onclick={() => selectedAttachmentId = null}>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="attachment-preview-content">
+                                <!-- Sidebar with metadata -->
+                                <div class="attachment-preview-sidebar">
+                                    <div class="preview-info-row">
+                                        <span class="preview-info-label">Kind</span>
+                                        <span class="preview-info-value">{attachmentPreviewData.mimeType}</span>
+                                    </div>
+                                    <div class="preview-info-row">
+                                        <span class="preview-info-label">Size</span>
+                                        <span class="preview-info-value">{formatFileSize(attachmentPreviewData.size)}</span>
+                                    </div>
+                                    <div class="preview-info-row">
+                                        <span class="preview-info-label">Filename</span>
+                                        <span class="preview-info-value">{attachmentPreviewData.name}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Main preview area -->
+                                <div class="attachment-preview-main">
+                                    {#if attachmentPreviewData.mimeType.startsWith('image/')}
+                                        <img 
+                                            class="attachment-preview-image" 
+                                            src={attachmentPreviewData.dataUrl} 
+                                            alt={attachmentPreviewData.name}
+                                        />
+                                    {:else if attachmentPreviewData.mimeType.includes('pdf')}
+                                        <iframe 
+                                            class="attachment-preview-pdf" 
+                                            src={attachmentPreviewData.dataUrl}
+                                            title={attachmentPreviewData.name}
+                                        ></iframe>
+                                    {:else if attachmentPreviewData.mimeType.startsWith('video/')}
+                                        <video class="attachment-preview-image" controls>
+                                            <source src={attachmentPreviewData.dataUrl} type={attachmentPreviewData.mimeType} />
+                                            Your browser does not support video playback.
+                                        </video>
+                                    {:else if attachmentPreviewData.mimeType.startsWith('audio/')}
+                                        <audio controls>
+                                            <source src={attachmentPreviewData.dataUrl} type={attachmentPreviewData.mimeType} />
+                                            Your browser does not support audio playback.
+                                        </audio>
+                                    {:else}
+                                        <div class="attachment-preview-generic">
+                                            <div class="attachment-preview-generic-icon">
+                                                {getFileIcon(attachmentPreviewData.mimeType)}
+                                            </div>
+                                            <div class="attachment-preview-generic-text">
+                                                Preview not available for this file type
+                                            </div>
+                                        </div>
+                                    {/if}
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="attachment-preview-actions">
+                                <a 
+                                    class="btn-download" 
+                                    href={attachmentPreviewData.dataUrl} 
+                                    download={attachmentPreviewData.name}
+                                >
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Download
+                                </a>
+                                <button 
+                                    class="btn-delete" 
+                                    onclick={() => {
+                                        removeAttachment(selectedAttachmentId);
+                                        selectedAttachmentId = null;
+                                        attachmentPreviewData = null;
+                                    }}
+                                >
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {/if}
 
                 <!-- Custom Fields Section -->
                 {#if task.projectId}
@@ -3733,5 +4140,302 @@
             height: 95vh;
             max-width: 100%;
         }
+    }
+
+    /* Attachment Item */
+    .attachment-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--color-bg-hover);
+        border-radius: 6px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: 1px solid transparent;
+    }
+
+    .attachment-item:hover {
+        background: var(--color-bg-sidebar);
+        border-color: var(--color-border);
+    }
+
+    .attachment-item-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .attachment-file-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .attachment-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .attachment-filename {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .attachment-meta {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        display: flex;
+        gap: 8px;
+    }
+
+    .attachment-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+
+    .attachment-action-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+        opacity: 0;
+    }
+
+    .attachment-item:hover .attachment-action-btn {
+        opacity: 1;
+    }
+
+    .attachment-action-btn:hover {
+        background: var(--color-bg-hover);
+        color: var(--color-primary);
+    }
+
+    .attachment-action-btn.delete:hover {
+        color: #dc3545;
+    }
+
+    /* Attachment Preview Modal - macOS Finder Style */
+    .attachment-preview-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .attachment-preview-modal {
+        background: var(--color-bg-base);
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        max-width: 90vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .attachment-preview-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--color-bg-sidebar);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .attachment-preview-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .attachment-preview-close {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+    }
+
+    .attachment-preview-close:hover {
+        background: var(--color-bg-hover);
+        color: var(--color-text-primary);
+    }
+
+    .attachment-preview-content {
+        flex: 1;
+        display: flex;
+        overflow: hidden;
+        min-height: 400px;
+        max-height: 70vh;
+    }
+
+    .attachment-preview-sidebar {
+        width: 220px;
+        background: var(--color-bg-sidebar);
+        border-right: 1px solid var(--color-border);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow-y: auto;
+    }
+
+    .attachment-preview-main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1a1a1a;
+        padding: 20px;
+        overflow: auto;
+    }
+
+    .preview-info-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .preview-info-label {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .preview-info-value {
+        font-size: 13px;
+        color: var(--color-text-primary);
+        word-break: break-word;
+    }
+
+    .attachment-preview-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+    }
+
+    .attachment-preview-pdf {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .attachment-preview-generic {
+        text-align: center;
+        color: var(--color-text-secondary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .attachment-preview-generic-icon {
+        font-size: 64px;
+        opacity: 0.5;
+    }
+
+    .attachment-preview-generic-text {
+        font-size: 14px;
+    }
+
+    .attachment-preview-actions {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px;
+        background: var(--color-bg-sidebar);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .btn-download {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        background: var(--color-primary);
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s;
+    }
+
+    .btn-download:hover {
+        filter: brightness(0.9);
+    }
+
+    .btn-delete {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--color-border);
+        background: transparent;
+        color: #dc3545;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s;
+    }
+
+    .btn-delete:hover {
+        background: #dc3545;
+        color: white;
     }
 </style>

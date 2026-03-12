@@ -190,27 +190,27 @@ class AutoExportServiceClass {
             const jsonContent = JSON.stringify(data, null, 2);
 
             // Use Tauri FS API to write file
-            if (window.__TAURI__?.fs) {
-                const { writeTextFile } = window.__TAURI__.fs;
-                const { join } = window.__TAURI__.path;
-                
+            try {
+                const { writeTextFile } = await import('@tauri-apps/plugin-fs');
+                const { join } = await import('@tauri-apps/api/path');
+
                 // Generate filename with timestamp
                 const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
                 const filename = `todolist_backup_${timestamp}.json`;
-                
+
                 let fullPath = this.settings.exportPath;
                 if (!fullPath.endsWith(filename)) {
-                    fullPath = await join(fullPath, filename);
+                    fullPath = await join(this.settings.exportPath, filename);
                 }
 
                 await writeTextFile(fullPath, jsonContent);
                 console.log(`[AutoExport] Successfully exported to ${fullPath}`);
-                
+
                 // Show notification
                 this.showNotification(`Auto-exported to ${fullPath}`);
-            } else {
+            } catch (fsError) {
                 // Fallback: use DataService download (web mode)
-                console.warn('[AutoExport] Tauri FS not available, using download fallback');
+                console.warn('[AutoExport] Tauri FS not available, using download fallback:', fsError);
                 const blob = new Blob([jsonContent], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
