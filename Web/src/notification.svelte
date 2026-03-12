@@ -139,7 +139,20 @@
   function showNotification(data) {
     const exists = notifications.find(n => n.id === data.id);
     if (!exists) {
-      notifications = [...notifications, { ...data, index: notifications.length }];
+      // Try to parse body as rich metadata payload from NotificationQueueService
+      let richData = null;
+      let displayBody = data.body;
+      
+      try {
+        if (data.body && data.body.startsWith('{')) {
+          richData = JSON.parse(data.body);
+          displayBody = ''; // Clear default body if parsing rich UI payload
+        }
+      } catch (e) {
+        // Fallback to text body
+      }
+      
+      notifications = [...notifications, { ...data, body: displayBody, richData, index: notifications.length }];
     }
     updateWindowSize();
     startAutoHide();
@@ -208,6 +221,69 @@
     const date = new Date(timestamp);
     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
+
+  function handleComplete(e, notification) {
+    e.stopPropagation();
+    try {
+      if (notification.richData && notification.richData.taskId) {
+        // Trigger completion logic in main app window
+        const { invoke } = window.__TAURI_INTERNALS__;
+        
+        // Use Tauri's event emission to send back to the main window
+        const appWindow = getCurrentWindow();
+        appWindow.emit('notification://action', { 
+            action: 'complete', 
+            taskId: notification.richData.taskId 
+        });
+      }
+    } catch (e) {
+      console.error('[NotificationWindow] Failed to complete task:', e);
+    }
+    
+    // Auto-close notification visually immediately
+    hideNotification(notification.id);
+  }
+
+  // Define sparkle effect
+  function triggerSparkles(e, priorityColor) {
+      e.stopPropagation();
+      // Only run visual effects
+      const btn = e.currentTarget;
+      const rect = btn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      
+      // Basic fallback sparkles since we can't reliably import SparklesService in the secondary window
+      for(let i=0; i<8; i++) {
+        const drop = document.createElement('div');
+        const angle = (Math.PI * 2 * i) / 8;
+        const velocity = 20 + Math.random() * 20;
+        
+        drop.style.position = 'absolute';
+        drop.style.left = `${x}px`;
+        drop.style.top = `${y}px`;
+        drop.style.width = '4px';
+        drop.style.height = '4px';
+        drop.style.borderRadius = '50%';
+        drop.style.backgroundColor = priorityColor || 'var(--color-primary)';
+        drop.style.pointerEvents = 'none';
+        drop.style.zIndex = '9999';
+        
+        document.body.appendChild(drop);
+        
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity - 10;
+        
+        drop.animate([
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
+        ], {
+            duration: 600 + Math.random() * 400,
+            easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+            fill: 'forwards'
+        }).onfinish = () => drop.remove();
+      }
+  }
 </script>
 
 <div class="notification-container">
@@ -219,9 +295,28 @@
       onmouseleave={handleMouseLeave}
     >
       <div class="notification-content">
+      <div class="notification-content">
         <div class="notification-header">
-          <div class="notification-icon">🔔</div>
-          <div class="notification-title">{notification.title}</div>
+          {#if notification.richData}
+              <button class="checkbox"
+                      style="--priority-color: var(--color-priority-{notification.richData.priority}); --priority-bg: color-mix(in srgb, var(--color-priority-{notification.richData.priority}) 15%, transparent)"
+                      onclick={(e) => { 
+                          triggerSparkles(e, `var(--color-priority-${notification.richData.priority})`); 
+                          handleComplete(e, notification); 
+                      }}
+                      aria-label="Complete task">
+                  <div class="checkbox-inner">
+                      <svg width="12" height="12" viewBox="0 0 24 24" class="check-icon">
+                          <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                      </svg>
+                  </div>
+              </button>
+          {:else}
+              <div class="notification-icon">🔔</div>
+          {/if}
+
+          <div class="notification-title" title={notification.title}>{notification.title}</div>
+          
           <button
             class="notification-close"
             class:visible={true}
@@ -232,7 +327,23 @@
           </button>
         </div>
 
-        <div class="notification-body">{notification.body}</div>
+        {#if notification.body}
+            <div class="notification-body">{notification.body}</div>
+        {/if}
+
+        {#if notification.richData}
+            <div class="notification-meta" style="flex: 1; display: flex; align-items: center; gap: 8px; font-size: 11px; margin-bottom: 6px;">
+                {#if notification.richData.projectName}
+                    <span class="project-tag">#{notification.richData.projectName}</span>
+                {/if}
+                {#if notification.richData.dateStr}
+                    <span class="date" style="color: var(--color-text-secondary);">📅 {notification.richData.dateStr}</span>
+                {/if}
+                {#if notification.richData.timeStr}
+                    <span class="time" style="color: var(--color-text-secondary);">🕐 {notification.richData.timeStr}</span>
+                {/if}
+            </div>
+        {/if}
 
         <div class="notification-footer">
           <span class="notification-time">{formatTime(notification.timestamp)}</span>
@@ -400,6 +511,60 @@
 
   .snooze-btn:hover {
     background: color-mix(in srgb, var(--color-primary, #db4c3f) 25%, transparent);
+  }
+
+  .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px; /* match UI */
+      border: 1.5px solid var(--priority-color, var(--color-primary));
+      background: var(--priority-bg, transparent);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+      cursor: pointer;
+  }
+
+  .checkbox-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 2px;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+  }
+
+  .checkbox:hover .checkbox-inner {
+      background-color: var(--priority-bg);
+  }
+
+  .checkbox:hover .check-icon {
+      opacity: 1;
+      color: var(--priority-color);
+      transform: scale(1);
+  }
+
+  .check-icon {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .project-tag {
+      font-size: 10px;
+      color: var(--button-text, #ffffff);
+      background: var(--button-bg, #333333);
+      border: 1px solid var(--color-border, #444444);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
   }
 
   /* ========== THEME SUPPORT ========== */

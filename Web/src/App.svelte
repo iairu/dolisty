@@ -37,7 +37,7 @@
   import { shortcutManager } from './lib/ShortcutManager';
   import { historyManager } from './lib/HistoryManager';
   import { karmaNotificationService } from './lib/KarmaNotificationService';
-  import { notificationService } from './lib/NotificationService';
+  import { notificationQueueService } from './lib/NotificationQueueService';
   import { AutoExportService } from './services/AutoExportService';
 
   // Get HLC instance once
@@ -409,7 +409,7 @@
     window.addEventListener('navigateTag', handleNavigateTag);
 
     // Initialize desktop notifications
-    notificationService.init();
+    notificationQueueService.init();
 
     return () => {
         window.removeEventListener('resize', handleResize);
@@ -419,14 +419,13 @@
         window.removeEventListener('settingChanged', handleSettingChanged);
         window.removeEventListener('gameModeChanged', handleGameModeChanged);
         shortcutManager.destroy();
-        notificationService.stopPeriodicCheck();
     };
   });
 
   // Check for due tasks every time tasks are updated (must be at top level, not inside onMount)
   $effect(() => {
     if (tasks.length > 0) {
-      notificationService.checkDueTasks(tasks);
+      notificationQueueService.syncTasks(tasks, projects);
     }
   });
 
@@ -525,6 +524,27 @@
 
   async function loadData() {
     console.log('[App] Loading data from localStorage...');
+
+    // Initialize Tauri Notification IPC Listener if in Tauri env
+    const isTauri = typeof window !== 'undefined' && !!((window as any).__TAURI__ || (window as any).__TAURI_INTERNALS__);
+    if (isTauri) {
+        import('@tauri-apps/api/event').then(({ listen }) => {
+            listen('notification://action', (event) => {
+                const payload = event.payload as { action: string, taskId: string };
+                if (payload && payload.action === 'complete' && payload.taskId) {
+                    console.log(`[App] Notification requested completion for task ID: ${payload.taskId}`);
+                    // Find the task and trigger completion
+                    const targetTask = tasks.find(t => t.id === payload.taskId);
+                    if (targetTask && !targetTask.isChecked) {
+                        const evt = new CustomEvent('toggle', { detail: targetTask });
+                        handleToggleTask(evt);
+                    }
+                }
+            }).catch(console.error);
+        }).catch(err => {
+            console.error("[App] Failed to bind to notification events", err);
+        });
+    }
 
     // Load from localStorage
     try {

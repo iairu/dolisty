@@ -978,3 +978,5 @@ the "are you sure you want to delete all data" box is bugged, use html modal for
 mindmap connections CONTINUE TO not show on safari 15.6, add compatibility layer
 
 the connections now show, but their transform is incorrectly calculated, make sure the connection endings properly recalculate for every node point
+improve notifications: work on a complex notification queue system that will register/deregister planned notifications on app launch, any task change related to reoccurence/time/date, add checkmark for every queued task in both today and upcoming views, make sure every notification includes task title, project name, date and time set in the task, priority and a quick checkbox button with sparkle effect (just like other checkbox buttons have sparkle effect)
+

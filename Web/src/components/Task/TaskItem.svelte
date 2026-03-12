@@ -3,6 +3,7 @@
   import type { TodoItem } from '../../lib/types';
   import { sparklesService } from '../../lib/SparklesService';
   import { RecurrenceService } from '../../lib/RecurrenceService';
+  import { notificationQueueService } from '../../lib/NotificationQueueService';
 
   const dispatch = createEventDispatcher();
 
@@ -39,11 +40,20 @@
 
   // Sparkles effect state
   let sparklesEnabled = $state(true);
+  
+  // Notification queue state
+  let isQueued = $state(false);
 
   onMount(() => {
       // Check if sparkles are enabled in localStorage
       const stored = localStorage.getItem('sparklesEnabled');
       sparklesEnabled = stored !== 'false'; // Default to true
+      
+      const unsubscribe = notificationQueueService.subscribe((queuedIds) => {
+          isQueued = queuedIds.has(task.id);
+      });
+      
+      return () => unsubscribe();
   });
 
   function triggerSparkles(e: MouseEvent) {
@@ -203,8 +213,11 @@
               </span>
           {/if}
           {#if task.dueTime}
-              <span class="time">
+              <span class="time" title={isQueued ? 'Notification scheduled' : ''}>
                   🕐 {formatTimeDisplay(task.dueTime)}
+                  {#if isQueued}
+                    <span class="queued-indicator">🔔</span>
+                  {/if}
               </span>
           {/if}
           {#if task.notes}
