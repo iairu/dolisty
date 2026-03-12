@@ -51,14 +51,23 @@ export class InputParser {
         }
         title = title.replace(tagRegex, '').trim();
 
-        // 4. Parse time (at 9am, at 2:30pm, etc.)
-        const timeRegex = /\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b/i;
-        const timeMatch = title.match(timeRegex);
+        // 4. Parse time (at 9am, at 2:30pm, 7am, 2:30pm, etc.)
+        // First try with "at" keyword
+        const timeWithAtRegex = /\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b/i;
+        const timeWithAtMatch = title.match(timeWithAtRegex);
+        
+        // Then try without "at" keyword (e.g., "7am", "2:30pm")
+        const timeWithoutAtRegex = /\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i;
+        const timeWithoutAtMatch = title.match(timeWithoutAtRegex);
+        
+        const timeMatch = timeWithAtMatch || timeWithoutAtMatch;
         if (timeMatch) {
             const timeStr = timeMatch[1];
             dueTime = RecurrenceService.parseTimeString(timeStr) || undefined;
             if (dueTime) {
-                title = title.replace(timeRegex, '').trim();
+                // Remove the matched time expression from title
+                const regexToUse = timeWithAtMatch ? timeWithAtRegex : timeWithoutAtRegex;
+                title = title.replace(regexToUse, '').trim();
             }
         }
 

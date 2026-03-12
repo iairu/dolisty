@@ -65,4 +65,51 @@ describe('InputParser', () => {
         expect(result.tags).toEqual(['urgent']);
         expect(result.dueDate).toBeDefined();
     });
+
+    it('parses time with "at" keyword (at 9am)', () => {
+        const result = InputParser.parse('Meeting at 9am');
+        expect(result.title).toBe('Meeting');
+        expect(result.dueTime).toBe('09:00');
+    });
+
+    it('parses time without "at" keyword (7am)', () => {
+        const result = InputParser.parse('Meeting 7am');
+        expect(result.title).toBe('Meeting');
+        expect(result.dueTime).toBe('07:00');
+    });
+
+    it('parses time with minutes (2:30pm)', () => {
+        const result = InputParser.parse('Call client 2:30pm');
+        expect(result.title).toBe('Call client');
+        expect(result.dueTime).toBe('14:30');
+    });
+
+    it('parses time with "at" and minutes (at 2:30pm)', () => {
+        const result = InputParser.parse('Call client at 2:30pm');
+        expect(result.title).toBe('Call client');
+        expect(result.dueTime).toBe('14:30');
+    });
+
+    it('parses 12am and 12pm correctly', () => {
+        const resultMidnight = InputParser.parse('Task 12am');
+        expect(resultMidnight.dueTime).toBe('00:00');
+        
+        const resultNoon = InputParser.parse('Task 12pm');
+        expect(resultNoon.dueTime).toBe('12:00');
+    });
+
+    it('parses combined input with time', () => {
+        const result = InputParser.parse('Team standup p2 #work 9am');
+        expect(result.title).toBe('Team standup');
+        expect(result.priority).toBe(2);
+        expect(result.projectId).toBe('work');
+        expect(result.dueTime).toBe('09:00');
+    });
+
+    it('parses time with date', () => {
+        const result = InputParser.parse('Dentist appointment tomorrow 10am');
+        expect(result.title).toBe('Dentist appointment');
+        expect(result.dueTime).toBe('10:00');
+        expect(result.dueDate).toBeDefined();
+    });
 });

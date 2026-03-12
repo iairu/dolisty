@@ -340,29 +340,36 @@ export class RecurrenceService {
      */
     static parseTimeString(timeStr: string): string | null {
         const normalized = timeStr.toLowerCase().trim();
-        
+
         // Match patterns like "9am", "9:00am", "9:30 pm", "14:30", "2pm"
         const timeRegex = /^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i;
         const match = normalized.match(timeRegex);
-        
+
         if (!match) return null;
-        
+
         let hours = parseInt(match[1]);
         const minutes = match[2] ? parseInt(match[2]) : 0;
         const ampm = match[3]?.toLowerCase();
-        
-        // Validate hours and minutes
-        if (hours < 1 || hours > 12 || minutes < 0 || minutes > 59) {
-            return null;
+
+        // Validate based on whether am/pm is specified
+        if (ampm) {
+            // With am/pm: hours should be 1-12
+            if (hours < 1 || hours > 12 || minutes < 0 || minutes > 59) {
+                return null;
+            }
+            // Convert to 24-hour format
+            if (ampm === 'pm' && hours !== 12) {
+                hours += 12;
+            } else if (ampm === 'am' && hours === 12) {
+                hours = 0;
+            }
+        } else {
+            // Without am/pm: assume 24-hour format, hours 0-23
+            if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+                return null;
+            }
         }
-        
-        // Convert to 24-hour format
-        if (ampm === 'pm' && hours !== 12) {
-            hours += 12;
-        } else if (ampm === 'am' && hours === 12) {
-            hours = 0;
-        }
-        
+
         return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
     }
 

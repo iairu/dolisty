@@ -938,3 +938,6 @@ week view is still not showing tasks, pin all day tasks on top and add tasks wit
 scheduled tasks still do not appear in the week view, but they do correctly appear in the month view
 
 ---
+
+support for "7am" time input when creating tasks
+
