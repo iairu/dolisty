@@ -746,10 +746,6 @@
                         <button class="btn" title="Import a JSON backup">📤 Import JSON</button>
                         <input type="file" accept=".json" onchange={handleImport} aria-label="Import JSON file" />
                     </div>
-
-                    <button class="btn" onclick={() => window.print()} title="Print or save as PDF">
-                        🖨️ Print / PDF
-                    </button>
                 </div>
             </section>
 

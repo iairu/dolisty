@@ -941,3 +941,4 @@ scheduled tasks still do not appear in the week view, but they do correctly appe
 
 support for "7am" time input when creating tasks
 
+remove the "print/pdf" button from settings
