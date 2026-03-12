@@ -3,6 +3,8 @@
     import { DataService } from '../../services/DataService';
     import { CloudStorage } from '../../services/CloudStorage';
 
+    import ConfirmationModal from '../Modals/ConfirmationModal.svelte';
+
     let { onclose } = $props<{ onclose: () => void }>();
 
     // ── State ──────────────────────────────────────────────────────────────────
@@ -30,6 +32,7 @@
     let autoExportPeriodicEnabled = $state(false);
     let autoExportInterval = $state<number>(30);
     let autoExportPath = $state('');
+    let includeAttachmentsInExport = $state(false);
 
     onMount(async () => {
         isCompact           = localStorage.getItem('compactMode') === 'true';
@@ -64,6 +67,8 @@
             autoExportInterval = parsed.intervalMinutes ?? 30;
             autoExportPath = parsed.exportPath ?? '';
         }
+
+        includeAttachmentsInExport = localStorage.getItem('includeAttachmentsInExport') === 'true';
 
         applyCompact(isCompact);
         applyTheme(colorTheme);
@@ -204,14 +209,28 @@
     function close() { onclose(); }
 
     async function handleExportJSON() {
-        try { await DataService.exportJSON(); }
-        catch (e) { alert('Export failed. Check console for details.'); console.error(e); }
+        console.log('[SettingsView] handleExportJSON called');
+        try {
+            await DataService.exportJSON();
+            console.log('[SettingsView] exportJSON succeeded');
+        } catch (e) {
+            console.error('[SettingsView] exportJSON failed:', e);
+            alert('Export failed: ' + (e instanceof Error ? e.message : String(e)));
+        }
     }
 
     async function handleExportCSV() {
-        try { await DataService.exportCSV(); }
-        catch (e) { alert('Export failed. Check console for details.'); console.error(e); }
+        console.log('[SettingsView] handleExportCSV called');
+        try {
+            await DataService.exportCSV();
+            console.log('[SettingsView] exportCSV succeeded');
+        } catch (e) {
+            console.error('[SettingsView] exportCSV failed:', e);
+            alert('Export failed: ' + (e instanceof Error ? e.message : String(e)));
+        }
     }
+
+    let confirmData = $state<{ title: string, message: string, onConfirm: () => void, type?: 'danger' | 'info', confirmLabel?: string, cancelLabel?: string } | null>(null);
 
     async function handleImport(e: Event) {
         const input = e.target as HTMLInputElement;
@@ -219,22 +238,46 @@
             try {
                 const success = await DataService.importJSON(input.files[0]);
                 if (success) {
-                    alert('Data imported successfully! Reloading...');
-                    window.location.reload();
+                    confirmData = {
+                        title: 'Success',
+                        message: 'Data imported successfully! Reloading...',
+                        type: 'info',
+                        confirmLabel: 'OK',
+                        onConfirm: () => window.location.reload()
+                    };
                 } else {
-                    alert('Failed to import data. Make sure it is a valid JSON export.');
+                    confirmData = {
+                        title: 'Error',
+                        message: 'Failed to import data. Make sure it is a valid JSON export.',
+                        type: 'danger',
+                        confirmLabel: 'OK',
+                        onConfirm: () => confirmData = null
+                    };
                 }
             } catch (err) {
-                alert('Import error: ' + (err instanceof Error ? err.message : String(err)));
+                confirmData = {
+                    title: 'Error',
+                    message: 'Import error: ' + (err instanceof Error ? err.message : String(err)),
+                    type: 'danger',
+                    confirmLabel: 'OK',
+                    onConfirm: () => confirmData = null
+                };
             }
             input.value = ''; // Reset file input
         }
     }
 
     function handleReset() {
-        if (confirm('Are you sure you want to delete ALL data? This cannot be undone.')) {
-            DataService.clearAllData();
-        }
+        confirmData = {
+            title: 'Delete All Data',
+            message: 'Are you sure you want to delete ALL data? This cannot be undone.',
+            type: 'danger',
+            confirmLabel: 'Delete All Data',
+            onConfirm: () => {
+                DataService.clearAllData();
+                confirmData = null;
+            }
+        };
     }
 
     // ── Auto Export handlers ────────────────────────────────────────────────────
@@ -345,6 +388,18 @@
         }
     }
 </script>
+
+{#if confirmData}
+    <ConfirmationModal 
+        title={confirmData.title}
+        message={confirmData.message}
+        type={confirmData.type}
+        confirmLabel={confirmData.confirmLabel}
+        cancelLabel={confirmData.confirmLabel === 'OK' ? 'Close' : 'Cancel'}
+        onconfirm={confirmData.onConfirm}
+        oncancel={() => confirmData = null}
+    />
+{/if}
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -734,7 +789,21 @@
             <!-- ── DATA MANAGEMENT ────────────────────────────────────────── -->
             <section>
                 <h3>Data Management</h3>
-                <div class="actions">
+                
+                <div class="setting-row">
+                    <span>Include Attachments in Export (JSON/Auto)</span>
+                    <button
+                        class="toggle-btn"
+                        class:active={includeAttachmentsInExport}
+                        onclick={() => toggle('includeAttachmentsInExport', includeAttachmentsInExport, v => includeAttachmentsInExport = v)}
+                        aria-label="Toggle include attachments in export"
+                        aria-pressed={includeAttachmentsInExport}
+                    >
+                        <div class="knob"></div>
+                    </button>
+                </div>
+                
+                <div class="actions" style="margin-top: 1rem;">
                     <button class="btn" onclick={handleExportJSON} title="Export all data as JSON">
                         📥 Export JSON
                     </button>
@@ -747,6 +816,9 @@
                         <input type="file" accept=".json" onchange={handleImport} aria-label="Import JSON file" />
                     </div>
                 </div>
+                <p class="setting-description" style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem;">
+                    Note: Imported tasks with the same ID will be merged. Use 'Delete ALL Data' below if you want to start fresh.
+                </p>
             </section>
 
             <div class="divider"></div>

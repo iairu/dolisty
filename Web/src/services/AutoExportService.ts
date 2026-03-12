@@ -31,10 +31,10 @@ class AutoExportServiceClass {
      */
     async init(): Promise<void> {
         await this.loadSettings();
-        
+
         // Stop existing timer before starting new one
         this.stopPeriodicExport();
-        
+
         if (this.settings.enabled && this.settings.periodicEnabled) {
             this.startPeriodicExport();
         }
@@ -104,9 +104,9 @@ class AutoExportServiceClass {
         }
 
         const intervalMs = this.settings.intervalMinutes * 60 * 1000;
-        
+
         console.log(`[AutoExport] Starting periodic export every ${this.settings.intervalMinutes} minutes`);
-        
+
         this.periodicTimer = setInterval(() => {
             this.performExport('periodic');
         }, intervalMs);
@@ -135,25 +135,27 @@ class AutoExportServiceClass {
         });
 
         // Handle Tauri window close
-        if (window.__TAURI__?.window) {
-            const { getCurrentWindow } = window.__TAURI__.window;
-            const appWindow = getCurrentWindow();
-            
-            // Listen for close requested event
-            appWindow.listen('tauri://close-requested', async () => {
-                if (this.settings.enabled) {
-                    await this.performExport('exit');
-                }
-                // Allow the window to close
-                appWindow.close();
-            });
+        const isTauri = typeof window !== 'undefined' && !!((window as any).__TAURI__ || (window as any).__TAURI_INTERNALS__);
+        if (isTauri) {
+            import('@tauri-apps/api/window').then(({ getCurrentWindow }) => {
+                const appWindow = getCurrentWindow();
+
+                // Listen for close requested event
+                appWindow.listen('tauri://close-requested', async () => {
+                    if (this.settings.enabled) {
+                        await this.performExport('exit');
+                    }
+                    // Allow the window to close
+                    appWindow.close();
+                });
+            }).catch(e => console.error("[AutoExport] Failed to register Tauri close handler:", e));
         }
     }
 
     /**
      * Perform the actual export
      */
-    private async performExport(reason: 'periodic' | 'exit'): Promise<void> {
+    private async performExport(reason: 'periodic' | 'exit' | 'manual'): Promise<void> {
         if (this.isExporting) {
             console.log('[AutoExport] Export already in progress, skipping');
             return;
@@ -177,6 +179,24 @@ class AutoExportServiceClass {
                 activeAdapter.getSections()
             ]);
 
+            const includeAttachments = localStorage.getItem('includeAttachmentsInExport') === 'true';
+            const attachmentsData: Record<string, string> = {};
+
+            if (includeAttachments && tasks) {
+                for (const t of tasks) {
+                    if (t.attachments && t.attachments.length > 0) {
+                        for (const attId of t.attachments) {
+                            if (!attachmentsData[attId]) {
+                                const base64 = await activeAdapter.getAttachment(attId);
+                                if (base64) {
+                                    attachmentsData[attId] = base64;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             const data = {
                 version: 1,
                 timestamp: new Date().toISOString(),
@@ -184,7 +204,8 @@ class AutoExportServiceClass {
                 tasks,
                 projects,
                 projectGroups,
-                sections
+                sections,
+                ...(includeAttachments ? { attachments: attachmentsData } : {})
             };
 
             const jsonContent = JSON.stringify(data, null, 2);

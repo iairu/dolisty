@@ -13,7 +13,7 @@ class NotificationService {
 
   private checkDesktop() {
     if (typeof window !== 'undefined') {
-      this.isDesktop = !!(window as any).__TAURI__;
+      this.isDesktop = !!((window as any).__TAURI__ || (window as any).__TAURI_INTERNALS__);
     }
   }
 
@@ -74,11 +74,11 @@ class NotificationService {
       }
 
       const dueDate = new Date(task.dueDate);
-      
+
       // Only notify for tasks due today or overdue
       const isToday = dueDate.toDateString() === now.toDateString();
       const isOverdue = dueDate < now && dueDate.toDateString() !== now.toDateString();
-      
+
       if (!isToday && !isOverdue) {
         continue;
       }
@@ -86,13 +86,13 @@ class NotificationService {
       // Check if due time is within the next few minutes or is already past
       const dueHour = dueDate.getHours();
       const dueMinute = dueDate.getMinutes();
-      
+
       // Calculate minutes until due
       const minutesUntilDue = (dueHour * 60 + dueMinute) - (currentHour * 60 + currentMinute);
-      
+
       // Notify if due within the next minute (just became due) or was due in the last 10 minutes
       const notificationKey = `${task.id}-${dueDate.toISOString()}`;
-      
+
       if (isOverdue || (minutesUntilDue <= 0 && minutesUntilDue > -10)) {
         // Task just became due or is overdue
         if (!this.notifiedTaskIds.has(notificationKey)) {
@@ -112,7 +112,7 @@ class NotificationService {
   private getTasksWithRecurringOccurrences(tasks: TodoItem[]): TodoItem[] {
     const result: TodoItem[] = [...tasks];
     const now = new Date();
-    
+
     // For recurring tasks, generate the next occurrence and add it to the list
     for (const task of tasks) {
       if (!task.isRecurring || !task.recurrenceRule || task.isChecked) {
@@ -134,7 +134,7 @@ class NotificationService {
         result.push(occurrenceWithMeta);
       }
     }
-    
+
     return result;
   }
 
@@ -165,7 +165,7 @@ class NotificationService {
   private async sendNotificationViaBackend(title: string, body: string) {
     // Get current notification mode
     const notificationMode = localStorage.getItem('notificationMode') || 'timeout';
-    
+
     try {
       const result = await invoke('send_notification', {
         payload: { title, body, mode: notificationMode }

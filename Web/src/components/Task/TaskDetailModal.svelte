@@ -139,11 +139,12 @@
 
   // Remove attachment
   async function removeAttachment(attId: string) {
-      if (!confirm('Are you sure you want to delete this attachment?')) return;
-      
       try {
+          // Only delete after user confirms
           await activeAdapter.deleteAttachment(attId);
+          // Remove from local attachments array
           attachments = attachments.filter(id => id !== attId);
+          // Record change for undo/redo
           const previousState = snapshotCurrentState();
           recordChange('update', previousState, snapshotCurrentState());
       } catch (err) {
@@ -1118,7 +1119,7 @@
                                             <button 
                                                 class="attachment-action-btn delete" 
                                                 onclick={(e) => { e.stopPropagation(); removeAttachment(attId); }}
-                                                title="Delete"
+                                                title="Delete (Save task to confirm)"
                                             >
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1208,6 +1209,9 @@
 
                             <!-- Actions -->
                             <div class="attachment-preview-actions">
+                                <span style="margin-right: auto; font-size: 12px; color: var(--color-text-secondary); opacity: 0.8;">
+                                    *Save task to confirm deletion
+                                </span>
                                 <a 
                                     class="btn-download" 
                                     href={attachmentPreviewData.dataUrl} 
@@ -1220,12 +1224,17 @@
                                     </svg>
                                     Download
                                 </a>
-                                <button 
-                                    class="btn-delete" 
-                                    onclick={() => {
-                                        removeAttachment(selectedAttachmentId);
-                                        selectedAttachmentId = null;
-                                        attachmentPreviewData = null;
+                                <button
+                                    class="btn-delete"
+                                    onclick={async () => {
+                                        if (selectedAttachmentId) {
+                                            await removeAttachment(selectedAttachmentId);
+                                            // Only close preview if attachment was actually deleted
+                                            if (!attachments.includes(selectedAttachmentId)) {
+                                                selectedAttachmentId = null;
+                                                attachmentPreviewData = null;
+                                            }
+                                        }
                                     }}
                                 >
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

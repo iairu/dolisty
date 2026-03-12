@@ -939,9 +939,42 @@ scheduled tasks still do not appear in the week view, but they do correctly appe
 
 ---
 
+when the window asks "are you sure you want to delete this attachment", remove that prompt entirely, as save button also has to be pressed to confirm deletion (write little info next to the delete button that save button must be pressed to confirm deletion)
+
 support for "7am" time input when creating tasks
 
 remove the "print/pdf" button from settings
+
+svelte+tauri app has incorrect assumption that it is outside tauri environment when within tauri window:
+[Debug] [vite] connecting... (client, line 733)
+[Debug] [vite] connected. (client, line 827)
+[Log] [Adapter] Environment detection: (Adapter.ts, line 495)
+[Log] [Adapter] window.webkit: – "object" (Adapter.ts, line 496)
+[Log] [Adapter] window.webkit.messageHandlers: – UserMessageHandlersNamespace (Adapter.ts, line 497)
+UserMessageHandlersNamespace
+[Log] [Adapter] window.webkit.messageHandlers.nativeApp: – undefined (Adapter.ts, line 498)
+[Log] [Adapter] Using WebAdapter (localStorage only) (Adapter.ts, line 499)
+[Log] [App] Loading data from localStorage... (App.svelte, line 665)
+[Log] [App] Data loaded instantly: 67 tasks, 6 projects (App.svelte, line 695)
+[Log] [NotificationService] init called, isDesktop: – false (NotificationService.ts, line 16)
+[Log] [NotificationService] Not running in Tauri, skipping notification init (NotificationService.ts, line 18)
+[Log] [SettingsView] handleExportJSON called (SettingsView.svelte, line 506)
+[Log] [DataService] exportJSON called (DataService.ts, line 15)
+[Log] [DataService] saveFile called: – "todolist_backup_2026-03-12.json" – "application/json" (DataService.ts, line 68)
+[Log] [DataService] Tauri environment: – false (DataService.ts, line 69)
+[Log] [DataService] Using browser download (DataService.ts, line 96)
+[Log] [DataService] exportJSON completed (DataService.ts, line 34)
+[Log] [SettingsView] exportJSON succeeded (SettingsView.svelte, line 510)
+please fix for both services
+
+export json and export csv buttons in settings ONCE AGAIN do nothing, make sure they trigger save dialog
+
+make sure export json and auto-export contain all data including attachments when "include attachments in export" is toggled in settings
+
+on json import merge existing tasks with the same id into a single task, put a little info that tasks will be merged and to use "delete all data" if user wants to start fresh
+
+the "are you sure you want to delete all data" box is bugged, use html modal for confirmation just like when deleting projects, same for the "data imported successfully, reloading" box
+
 mindmap connections CONTINUE TO not show on safari 15.6, add compatibility layer
 
 the connections now show, but their transform is incorrectly calculated, make sure the connection endings properly recalculate for every node point

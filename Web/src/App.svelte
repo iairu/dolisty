@@ -496,9 +496,14 @@
       if (e.metaKey && e.key.toLowerCase() === 'q') {
           e.preventDefault();
           // Use Tauri's window API to close the app if available
-          const { getCurrentWindow } = window.__TAURI__?.window || {};
-          if (getCurrentWindow) {
-              getCurrentWindow().close();
+          const isTauri = typeof window !== 'undefined' && !!((window as any).__TAURI__ || (window as any).__TAURI_INTERNALS__);
+          if (isTauri) {
+              import('@tauri-apps/api/window').then(({ getCurrentWindow }) => {
+                  getCurrentWindow().close();
+              }).catch(err => {
+                  console.error("Failed to close Tauri window", err);
+                  window.close();
+              });
           } else {
               // Fallback for web browser
               window.close();
