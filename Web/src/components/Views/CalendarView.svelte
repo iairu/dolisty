@@ -70,44 +70,47 @@
       return days;
   });
   
-  // Derived: Week View
+  // Derived: Week View with hours
   let weekGrid = $derived.by(() => {
       const year = currentDate.getFullYear();
       const month = currentDate.getMonth();
       const date = currentDate.getDate();
-      
+
       // Get the start of the week (Sunday or Monday)
       const currentDay = new Date(year, month, date);
       let dayOfWeek = currentDay.getDay();
-      
+
       if (firstDayOfWeek === 'monday') {
           // Monday start: Sunday(0) becomes 6
           dayOfWeek = (dayOfWeek + 6) % 7;
       }
-      
+
       const weekStart = new Date(currentDay);
       weekStart.setDate(currentDay.getDate() - dayOfWeek);
-      
+
       const days: { date: Date, tasks: TodoItem[], isToday: boolean }[] = [];
-      
+
       for (let i = 0; i < 7; i++) {
           const d = new Date(weekStart);
           d.setDate(weekStart.getDate() + i);
-          
+
           const dayTasks = tasks.filter(t => {
               if (!t.dueDate) return false;
               const td = new Date(t.dueDate);
-              return td.getDate() === d.getDate() && 
-                     td.getMonth() === d.getMonth() && 
+              return td.getDate() === d.getDate() &&
+                     td.getMonth() === d.getMonth() &&
                      td.getFullYear() === d.getFullYear();
           });
-          
+
           const isToday = new Date().toDateString() === d.toDateString();
           days.push({ date: d, tasks: dayTasks, isToday });
       }
-      
+
       return days;
   });
+
+  // Hours for week view (24 hours)
+  let hours = $derived(Array.from({ length: 24 }, (_, i) => i));
   
   function prevPeriod() {
       if (viewMode === 'week') {
@@ -160,34 +163,58 @@
             <button class="today-btn" onclick={goToday}>Today</button>
         </div>
     </div>
-    
-    <div class="cal-grid">
-        {#each weekDays as day}
-            <div class="day-header">{day}</div>
-        {/each}
-        
-        {#if viewMode === 'week'}
-            {#each weekGrid as cell}
-                <div class="day-cell" class:today={cell.isToday}>
-                    <div class="day-number">{cell.date.getDate()}</div>
-                    <div class="day-tasks">
-                        {#each cell.tasks as task}
-                            <!-- svelte-ignore a11y_click_events_have_key_events -->
-                            <div 
-                                class="cal-task priority-{task.priority}" 
-                                role="button"
-                                tabindex="0"
-                                onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
-                                oncontextmenu={(e) => { e.preventDefault(); e.stopPropagation(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
-                                class:completed={task.isChecked}
-                            >
-                                {task.title}
-                            </div>
-                        {/each}
-                    </div>
-                </div>
+
+    {#if viewMode === 'week'}
+        <!-- Week View with Hours -->
+        <div class="week-view-container">
+            <div class="week-grid">
+                <!-- Header row -->
+                <div class="week-header-spacer"></div>
+                {#each weekDays as day}
+                    <div class="week-day-header">{day}</div>
+                {/each}
+                
+                <!-- Hour rows with day columns -->
+                {#each hours as hour}
+                    <!-- Hour label -->
+                    <div class="hour-label">{hour.toString().padStart(2, '0')}:00</div>
+                    <!-- Hour slots for each day -->
+                    {#each weekGrid as cell}
+                        <div class="hour-cell" data-hour="{hour}" data-date="{cell.date.toISOString()}"></div>
+                    {/each}
+                {/each}
+            </div>
+            <!-- Tasks positioned absolutely over the grid -->
+            <div class="week-tasks-overlay">
+                {#each weekGrid as cell}
+                    {@const dayIndex = weekGrid.findIndex(c => c.date.toDateString() === cell.date.toDateString())}
+                    {#each cell.tasks as task}
+                        {@const hour = task.dueTime ? parseInt(task.dueTime.split(':')[0]) : 12}
+                        {@const minute = task.dueTime ? parseInt(task.dueTime.split(':')[1]) : 0}
+                        {@const topPosition = 40 + (hour * 60 + minute)}
+                        <div
+                            class="week-task priority-{task.priority}"
+                            role="button"
+                            tabindex="0"
+                            style="--day-index: {dayIndex}; --top-pos: {topPosition};"
+                            onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
+                            oncontextmenu={(e) => { e.preventDefault(); e.stopPropagation(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
+                            class:completed={task.isChecked}
+                        >
+                            <span class="week-task-time">{task.dueTime || 'All day'}</span>
+                            <span class="week-task-title">{task.title}</span>
+                        </div>
+                    {/each}
+                {/each}
+            </div>
+        </div>
+    {:else}
+        <!-- Month View (unchanged) -->
+        <div class="cal-grid">
+            {#each weekDays as day}
+                <div class="day-header">{day}</div>
             {/each}
-        {:else}
+
             {#each calendarGrid as cell}
                 <div class="day-cell" class:today={cell.isToday} class:empty={!cell.date}>
                     {#if cell.date}
@@ -195,8 +222,8 @@
                         <div class="day-tasks">
                             {#each cell.tasks as task}
                                 <!-- svelte-ignore a11y_click_events_have_key_events -->
-                                <div 
-                                    class="cal-task priority-{task.priority}" 
+                                <div
+                                    class="cal-task priority-{task.priority}"
                                     role="button"
                                     tabindex="0"
                                     onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
@@ -210,8 +237,8 @@
                     {/if}
                 </div>
             {/each}
-        {/if}
-    </div>
+        </div>
+    {/if}
 </div>
 
 <style>
@@ -223,34 +250,34 @@
         height: 100%;
         overflow: hidden;
     }
-    
+
     .cal-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: var(--spacing-sm) 0;
     }
-    
+
     .nav-group {
         display: flex;
         align-items: center;
         gap: var(--spacing-md);
     }
-    
+
     .month-label {
         font-weight: 600;
         font-size: 16px;
         min-width: 140px;
         text-align: center;
     }
-    
+
     .action-group {
         display: flex;
         align-items: center;
         gap: var(--spacing-sm);
     }
-    
-    .view-toggle {
+
+    .view-toggle, .nav-btn, .today-btn {
         background: var(--button-bg);
         border: var(--button-border);
         border-radius: var(--button-radius);
@@ -261,55 +288,172 @@
         font-weight: 500;
         font-size: var(--font-size-sm);
     }
-    .view-toggle:hover {
+    .view-toggle:hover, .nav-btn:hover, .today-btn:hover {
         opacity: 0.9;
         background: var(--color-bg-hover);
     }
-    
-    .nav-btn, .today-btn {
-        background: var(--button-bg);
-        border: var(--button-border);
+
+    /* Week View Styles */
+    .week-view-container {
+        flex: 1;
+        position: relative;
+        overflow: auto;
+        background: var(--color-bg-base);
+        border: 1px solid var(--color-divider);
         border-radius: var(--button-radius);
-        padding: 4px 12px;
-        cursor: pointer;
-        color: var(--button-text);
-        transition: all 0.2s;
-        font-weight: 500;
-        font-size: var(--font-size-sm);
     }
-    .nav-btn:hover, .today-btn:hover {
-        opacity: 0.9;
+
+    .week-grid {
+        display: grid;
+        grid-template-columns: 60px repeat(7, 1fr);
+        grid-template-rows: 40px repeat(24, 60px);
+        min-width: 800px;
+    }
+
+    .week-header-spacer {
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 30;
+        background: var(--color-bg-base);
+        border-right: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+    }
+
+    .week-day-header {
+        background: var(--color-bg-base);
+        padding: 8px 4px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-right: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+    }
+
+    .hour-label {
+        background: var(--color-bg-sidebar);
+        height: 60px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        font-size: 10px;
+        color: var(--color-text-secondary);
+        padding-top: 2px;
+        border-right: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+        position: sticky;
+        left: 0;
+        z-index: 10;
+    }
+
+    .hour-cell {
+        height: 60px;
+        border-right: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+        position: relative;
+    }
+
+    .hour-cell:hover {
         background: var(--color-bg-hover);
     }
-    :root[data-theme="retro98"] .nav-btn,
-    :root[data-theme="retro98"] .today-btn {
-        border: var(--border-outset);
-        background: #c0c0c0;
-        color: black;
-        border-radius: 0;
+
+    .week-tasks-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        overflow: visible;
     }
-    :root[data-theme="retro98"] .nav-btn:active,
-    :root[data-theme="retro98"] .today-btn:active {
-        border: var(--border-inset);
+
+    .week-task {
+        position: absolute;
+        padding: 4px 6px;
+        border-radius: var(--button-radius);
+        background: rgba(36, 111, 224, 0.1);
+        border: 1px solid;
+        border-left-width: 3px;
+        cursor: pointer;
+        font-size: 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 20px;
+        z-index: 5;
+        transition: all 0.15s;
+        overflow: hidden;
+        pointer-events: auto;
+        box-sizing: border-box;
+        top: calc(40px + var(--top-pos, 0px));
+        left: calc(60px + var(--day-index, 0) * ((100% - 60px) / 7));
+        width: calc((100% - 60px) / 7 - 4px);
     }
-    
+
+    .week-task:hover {
+        transform: translateX(2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+    }
+
+    .week-task-time {
+        font-size: 9px;
+        color: var(--color-text-secondary);
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .week-task-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 500;
+    }
+
+    .week-task.priority-1 { 
+        border-left-color: var(--color-priority-1); 
+        background: rgba(209, 69, 59, 0.15); 
+    }
+    .week-task.priority-2 { 
+        border-left-color: var(--color-priority-2); 
+        background: rgba(235, 137, 9, 0.15); 
+    }
+    .week-task.priority-3 { 
+        border-left-color: var(--color-priority-3); 
+        background: rgba(36, 111, 224, 0.15); 
+    }
+    .week-task.priority-4 { 
+        border-left-color: var(--color-border); 
+        background: rgba(128, 128, 128, 0.1); 
+    }
+
+    .week-task.completed {
+        text-decoration: line-through;
+        opacity: 0.5;
+    }
+
+    /* Month View Styles (unchanged from original) */
     .cal-grid {
         flex: 1;
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        grid-template-rows: auto repeat(auto-fill, 1fr); /* Header + days */
+        grid-template-rows: auto repeat(auto-fill, 1fr);
         gap: 1px;
         background: var(--color-divider);
         overflow-y: auto;
         border: 1px solid var(--color-divider);
         box-shadow: var(--card-shadow);
     }
-    
+
     :root[data-theme="retro98"] .cal-grid {
         background: #808080;
         border: var(--border-inset);
     }
-    
+
     .day-header {
         background: var(--color-bg-base);
         padding: 4px;
@@ -318,7 +462,7 @@
         font-size: 12px;
         color: var(--color-text-secondary);
     }
-    
+
     .day-cell {
         background: var(--color-bg-base);
         min-height: 80px;
@@ -327,15 +471,15 @@
         flex-direction: column;
         overflow: hidden;
     }
-    
+
     .day-cell.empty {
         background: var(--color-bg-sidebar);
     }
-    
+
     .day-cell.today {
         background: var(--color-bg-hover);
     }
-    
+
     :root[data-theme="retro98"] .day-cell.today {
         background: white;
     }
@@ -345,7 +489,7 @@
         padding: 0 4px;
         width: fit-content;
     }
-    
+
     .day-number {
         font-size: 12px;
         color: var(--color-text-secondary);
@@ -355,14 +499,14 @@
         color: var(--color-primary);
         font-weight: bold;
     }
-    
+
     .day-tasks {
         display: flex;
         flex-direction: column;
         gap: 2px;
         overflow-y: auto;
     }
-    
+
     .cal-task {
         font-size: 10px;
         padding: 2px 4px;
@@ -379,18 +523,18 @@
     .cal-task:hover {
         background: var(--color-bg-hover);
     }
-    
+
     :root[data-theme="retro98"] .cal-task {
         border: 1px solid #808080;
         border-radius: 0;
         background: white;
         color: black;
     }
-    
+
     .cal-task.priority-1 { border-left-color: var(--color-priority-1); background: rgba(209, 69, 59, 0.1); }
     .cal-task.priority-2 { border-left-color: var(--color-priority-2); background: rgba(235, 137, 9, 0.1); }
     .cal-task.priority-3 { border-left-color: var(--color-priority-3); background: rgba(36, 111, 224, 0.1); }
-    
+
     .cal-task.completed {
         text-decoration: line-through;
         opacity: 0.5;

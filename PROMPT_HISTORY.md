@@ -922,3 +922,13 @@ upload, save and preview attachments (macos finder style preview) in the task mo
 the export in auto export settings also does nothing on click, with finder selection not opening and with the test export button not doing anything
 
 add fullscreen button for the mindmap
+
+improve week view in calendar to show hours
+
+fix css in week view calendar and month view calendar to properly show events within the calendar table (make it a table as current implementation incorrectly positiones some elements)
+
+week view still looks incorrect, make sure to only modify the week view from now on, so that the existing month view remains unchanged, implement any way necessary for properly timed tasks within week view by hours
+
+do not delete any css, restore monthly calendar css without removing weekly calendar css
+
+continue improving the week view
