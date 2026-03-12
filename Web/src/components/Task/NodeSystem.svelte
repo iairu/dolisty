@@ -23,6 +23,22 @@
     toId: string;
   }
 
+  // Safari 15.6 compatibility detection (broader detection)
+  const isSafari15 = typeof navigator !== 'undefined' && 
+    /Version\/15\.[0-6]/.test(navigator.userAgent) && 
+    /Safari/.test(navigator.userAgent) && 
+    !/Chrome/.test(navigator.userAgent) &&
+    !/Chromium/.test(navigator.userAgent);
+  
+  // Also detect older Safari versions that may have similar issues
+  const isSafariOld = typeof navigator !== 'undefined' &&
+    /Safari/.test(navigator.userAgent) &&
+    !/Chrome/.test(navigator.userAgent) &&
+    !/Chromium/.test(navigator.userAgent) &&
+    /Version\/1[0-5]\./.test(navigator.userAgent);
+  
+  const needsSafariFix = isSafari15 || isSafariOld;
+
   let {
     task,
     onSave,
@@ -120,6 +136,22 @@
         canvasOffsetY = (containerRect.height - mainNode.height) / 2;
       }
     }, 100);
+    
+    // Safari 15.6 compatibility: Force SVG repaint
+    if (needsSafariFix) {
+      setTimeout(() => {
+        const svg = canvasContainerRef?.querySelector('.connections-svg');
+        if (svg) {
+          // Force reflow/repaint for Safari
+          svg.getBoundingClientRect();
+          // Trigger visibility toggle to force render
+          svg.style.visibility = 'hidden';
+          setTimeout(() => {
+            svg.style.visibility = 'visible';
+          }, 16); // One frame at 60fps
+        }
+      }, 200);
+    }
   });
 
   // Canvas zoom with mouse wheel - only in empty areas or when node has no overflow
@@ -214,12 +246,13 @@
       }
     }
 
-    // Update connection mouse position
+    // Update connection mouse position (store in screen space for SVG)
     if (isConnecting && canvasContainerRef) {
       const rect = canvasContainerRef.getBoundingClientRect();
+      // Convert to screen space coordinates (same as SVG coordinate system)
       connectionMousePos = {
-        x: (e.clientX - rect.left - canvasOffsetX) / canvasScale,
-        y: (e.clientY - rect.top - canvasOffsetY) / canvasScale
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
       };
     }
   }
@@ -466,19 +499,30 @@
     saveLayout();
   }
 
-  // Get node output socket position
+  // Get node output socket position (accounting for canvas transform)
   function getOutputSocketPosition(node: Node): { x: number, y: number } {
+    // Node coordinates are in canvas space, need to apply transform
+    const transformedX = (node.x * canvasScale) + canvasOffsetX;
+    const transformedY = (node.y * canvasScale) + canvasOffsetY;
+    const transformedWidth = node.width * canvasScale;
+    const transformedHeight = node.height * canvasScale;
+    
     return {
-      x: node.x + node.width,
-      y: node.y + node.height / 2
+      x: transformedX + transformedWidth,
+      y: transformedY + (transformedHeight / 2)
     };
   }
 
-  // Get node input socket position
+  // Get node input socket position (accounting for canvas transform)
   function getInputSocketPosition(node: Node): { x: number, y: number } {
+    // Node coordinates are in canvas space, need to apply transform
+    const transformedX = (node.x * canvasScale) + canvasOffsetX;
+    const transformedY = (node.y * canvasScale) + canvasOffsetY;
+    const transformedHeight = node.height * canvasScale;
+    
     return {
-      x: node.x,
-      y: node.y + node.height / 2
+      x: transformedX,
+      y: transformedY + (transformedHeight / 2)
     };
   }
 
@@ -511,6 +555,24 @@
     const mainNode = nodes.find(n => n.isMain);
     if (mainNode && mainNode.title !== task.title) {
       mainNode.title = task.title;
+    }
+  });
+
+  // Safari 15.6 compatibility: Force SVG update when connections change
+  $effect(() => {
+    if (needsSafariFix && connections.length > 0 && canvasContainerRef) {
+      setTimeout(() => {
+        const svg = canvasContainerRef.querySelector('.connections-svg');
+        if (svg) {
+          // Force reflow
+          svg.getBoundingClientRect();
+          // Trigger repaint
+          svg.style.opacity = '0.99';
+          setTimeout(() => {
+            svg.style.opacity = '1';
+          }, 16);
+        }
+      }, 50);
     }
   });
 
@@ -700,42 +762,53 @@
       }
     }}
   >
-    <!-- Canvas content with transform -->
+    <!-- SVG layer for connections - OUTSIDE transformed container for Safari 15.6 compatibility -->
+    <svg
+      class="connections-svg"
+      class:safari15-fix={needsSafariFix}
+      width="100%"
+      height="100%"
+      style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0; overflow: visible;"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {#each connections as conn (conn.id)}
+        {@const fromNode = nodes.find(n => n.id === conn.fromId)}
+        {@const toNode = nodes.find(n => n.id === conn.toId)}
+        {#if fromNode && toNode}
+          {@const fromPos = getOutputSocketPosition(fromNode)}
+          {@const toPos = getInputSocketPosition(toNode)}
+          {@const controlOffset = 50 * canvasScale}
+          <path
+            class="connection-line"
+            class:safari15-fix={needsSafariFix}
+            d="M {fromPos.x} {fromPos.y} C {fromPos.x + controlOffset} {fromPos.y}, {toPos.x - controlOffset} {toPos.y}, {toPos.x} {toPos.y}"
+            onclick={(e) => {
+              e.stopPropagation();
+              deleteConnection(conn.id);
+            }}
+            style="pointer-events: stroke;"
+          />
+        {/if}
+      {/each}
+      {#if isConnecting && connectionStartId && connectionMousePos}
+        {@const startNode = nodes.find(n => n.id === connectionStartId)}
+        {#if startNode}
+          {@const startPos = getOutputSocketPosition(startNode)}
+          {@const controlOffset = 50 * canvasScale}
+          <path
+            class="connection-line-drawing"
+            class:safari15-fix={needsSafariFix}
+            d="M {startPos.x} {startPos.y} C {startPos.x + controlOffset} {startPos.y}, {connectionMousePos.x - controlOffset} {connectionMousePos.y}, {connectionMousePos.x} {connectionMousePos.y}"
+          />
+        {/if}
+      {/if}
+    </svg>
+
+    <!-- Canvas content with transform - nodes only -->
     <div
       class="canvas-content"
       style="transform: translate({canvasOffsetX}px, {canvasOffsetY}px) scale({canvasScale}); transform-origin: 0 0;"
     >
-      <!-- SVG layer for connections -->
-      <svg class="connections-svg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0;">
-        {#each connections as conn (conn.id)}
-          {@const fromNode = nodes.find(n => n.id === conn.fromId)}
-          {@const toNode = nodes.find(n => n.id === conn.toId)}
-          {#if fromNode && toNode}
-            {@const fromPos = getOutputSocketPosition(fromNode)}
-            {@const toPos = getInputSocketPosition(toNode)}
-            <path
-              class="connection-line"
-              d="M {fromPos.x} {fromPos.y} C {fromPos.x + 50} {fromPos.y}, {toPos.x - 50} {toPos.y}, {toPos.x} {toPos.y}"
-              onclick={(e) => {
-                e.stopPropagation();
-                deleteConnection(conn.id);
-              }}
-              style="pointer-events: stroke;"
-            />
-          {/if}
-        {/each}
-        {#if isConnecting && connectionStartId && connectionMousePos}
-          {@const startNode = nodes.find(n => n.id === connectionStartId)}
-          {#if startNode}
-            {@const startPos = getOutputSocketPosition(startNode)}
-            <path
-              class="connection-line-drawing"
-              d="M {startPos.x} {startPos.y} C {startPos.x + 50} {startPos.y}, {connectionMousePos.x - 50} {connectionMousePos.y}, {connectionMousePos.x} {connectionMousePos.y}"
-            />
-          {/if}
-        {/if}
-      </svg>
-
       <!-- Nodes -->
       {#each nodes as node (node.id)}
         <div
@@ -1073,9 +1146,30 @@
     overflow: visible;
   }
 
-  /* Connections SVG */
+  /* Connections SVG - MUST be between background and nodes */
   .connections-svg {
     overflow: visible;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Safari 15.6 compatibility: Force SVG rendering with multiple fallbacks */
+  .connections-svg.safari15-fix {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
+    z-index: 1 !important;
+    display: block !important;
+    visibility: visible !important;
   }
 
   .connection-line {
@@ -1090,11 +1184,29 @@
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
   }
 
+  /* Safari 15.6 compatibility: Use solid stroke instead of drop-shadow */
+  .connection-line.safari15-fix {
+    filter: none !important;
+    -webkit-filter: none !important;
+    stroke-opacity: 0.95;
+    stroke: var(--color-primary) !important;
+    vector-effect: non-scaling-stroke;
+    -webkit-vector-effect: non-scaling-stroke;
+  }
+
   .connection-line:hover {
     stroke: var(--color-primary);
     stroke-width: 8;
     opacity: 1;
     filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+  }
+
+  /* Safari 15.6 compatibility: Simulate hover with thicker stroke */
+  .connection-line.safari15-fix:hover {
+    filter: none !important;
+    -webkit-filter: none !important;
+    stroke-opacity: 1;
+    stroke-width: 8 !important;
   }
 
   .connection-line-drawing {
@@ -1106,6 +1218,16 @@
     stroke-linecap: round;
     animation: dashAnimation 1s linear infinite;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  }
+
+  /* Safari 15.6 compatibility: Simplified drawing line */
+  .connection-line-drawing.safari15-fix {
+    filter: none !important;
+    -webkit-filter: none !important;
+    stroke-opacity: 0.8;
+    stroke: var(--color-primary) !important;
+    vector-effect: non-scaling-stroke;
+    -webkit-vector-effect: non-scaling-stroke;
   }
 
   @keyframes dashAnimation {

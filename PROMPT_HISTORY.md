@@ -942,3 +942,6 @@ scheduled tasks still do not appear in the week view, but they do correctly appe
 support for "7am" time input when creating tasks
 
 remove the "print/pdf" button from settings
+mindmap connections CONTINUE TO not show on safari 15.6, add compatibility layer
+
+the connections now show, but their transform is incorrectly calculated, make sure the connection endings properly recalculate for every node point
