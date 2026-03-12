@@ -4257,12 +4257,41 @@
 
         .onenote-sidebar {
             border-top: 1px solid var(--color-divider);
-            max-height: 300px;
         }
 
         .modal-container.onenote-style {
             height: 95vh;
             max-width: 100%;
+        }
+
+        /* On small screens, make description take full height */
+        .onenote-main {
+            max-height: none;
+            height: calc(95vh - 180px); /* Account for header, tabs, and footer */
+        }
+
+        .view-content {
+            height: 100%;
+        }
+
+        .view-content > div {
+            height: 100%;
+        }
+
+        .markdown-view {
+            height: 100%;
+        }
+
+        .markdown-editor,
+        .markdown-preview {
+            flex: 1;
+            min-height: 0;
+            height: 100%;
+        }
+
+        /* Hide mindmap tab on small screens */
+        .view-tab:nth-child(2) {
+            display: none;
         }
     }
 
@@ -4622,14 +4651,44 @@
         .onenote-main.mobile-hidden, .onenote-sidebar.mobile-hidden {
             display: none !important;
         }
-        
+
         .onenote-main {
             border-right: none;
             padding: 16px;
         }
-        
+
         .onenote-sidebar {
             padding: 16px;
+        }
+
+        /* On small screens, make description take full height */
+        .onenote-main {
+            max-height: none;
+            height: calc(95vh - 180px); /* Account for header, tabs, and footer */
+        }
+
+        .view-content {
+            height: 100%;
+        }
+
+        .view-content > div {
+            height: 100%;
+        }
+
+        .markdown-view {
+            height: 100%;
+        }
+
+        .markdown-editor,
+        .markdown-preview {
+            flex: 1;
+            min-height: 0;
+            height: 100%;
+        }
+
+        /* Hide mindmap tab on small screens */
+        .view-tab:nth-child(2) {
+            display: none;
         }
     }
 

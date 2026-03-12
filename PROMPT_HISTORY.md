@@ -982,6 +982,8 @@ improve notifications: work on a complex notification queue system that will reg
 
 when on smaller screens than width of 900px, turn the sidebar within task modal into a tab, properly adjust css for that @media screen size, so that there is no wasted space in modal and everything fits well together
 
+on smaller sized screens make sure task modal description takes up height all the way to the bottom of the modal, mindmap tab is not displayed, "settings & activity" contents also take up height all the way to the bottom of the modal, make sure compact mode is always enabled on smaller screens (show the compact mode toggle in settings as disabled on these screen sizes and show info that on small screens compact mode is always enabled), similarly do not show keyboard shortcut hints on small screens and show info in settings that keyboard shortcuts are not available on small screens
+
 make the task modal sidebar content more compact vertically on all screen sizes when compact mode is on, make compact mode on by default
 
 properly show reoccuring tasks in calendar as reoccuring events

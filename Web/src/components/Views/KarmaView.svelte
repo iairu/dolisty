@@ -855,9 +855,6 @@
             font-size: 9px;
         }
 
-        .achievement-gallery {
-            max-height: 300px;
-        }
     }
 
     @media (max-width: 480px) {

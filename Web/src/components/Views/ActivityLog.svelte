@@ -330,4 +330,12 @@
     .old-val { text-decoration: line-through; opacity: 0.7; }
     .new-val { color: var(--color-priority-3); font-weight: 500; }
     .arrow { opacity: 0.5; }
+
+    /* Make activity log take full height on small screens */
+    @media (max-width: 600px) {
+        .activity-log {
+            padding-bottom: 40px;
+            max-height: calc(100vh - 120px); /* Account for header */
+        }
+    }
 </style>

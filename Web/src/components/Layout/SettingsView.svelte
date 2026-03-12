@@ -34,7 +34,16 @@
     let autoExportPath = $state('');
     let includeAttachmentsInExport = $state(false);
 
+    // Small screen detection (for compact mode and keyboard hints)
+    let isSmallScreen = $state(false);
+
     onMount(async () => {
+        // Detect small screen
+        isSmallScreen = window.innerWidth <= 768;
+        window.addEventListener('resize', () => {
+            isSmallScreen = window.innerWidth <= 768;
+        });
+
         // Default to true if not explicitly disabled
         isCompact           = localStorage.getItem('compactMode') !== 'false';
         isSoundEnabled      = localStorage.getItem('soundEnabled') !== 'false';
@@ -91,7 +100,7 @@
         }
         // Use CloudStorage for consistency with App.svelte
         await CloudStorage.setItem('theme', theme);
-        
+
         // Emit theme change event for notification window
         const { emit } = await import('@tauri-apps/api/event');
         await emit('theme://change', { theme });
@@ -286,7 +295,7 @@
     async function toggleAutoExport() {
         autoExportEnabled = !autoExportEnabled;
         await saveAutoExportSettings();
-        
+
         // Notify app to update auto-export service
         window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
     }
@@ -294,14 +303,14 @@
     async function toggleAutoExportPeriodic() {
         autoExportPeriodicEnabled = !autoExportPeriodicEnabled;
         await saveAutoExportSettings();
-        
+
         window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
     }
 
     async function handleExportIntervalChange(e: Event) {
         autoExportInterval = parseInt((e.target as HTMLSelectElement).value);
         await saveAutoExportSettings();
-        
+
         window.dispatchEvent(new CustomEvent('autoExportSettingsChanged'));
     }
 
@@ -310,7 +319,7 @@
             // Try Tauri dialog API first
             const { invoke } = await import('@tauri-apps/api/core');
             const { open } = await import('@tauri-apps/plugin-dialog');
-            
+
             try {
                 // Open directory picker using Tauri plugin-dialog
                 const selected = await open({
@@ -381,7 +390,7 @@
     function handleKeydown(e: KeyboardEvent) {
         if (e.key === 'Escape') close();
     }
-    
+
     // ── Click handler for backdrop ─────────────────────────────────────────
     function handleBackdropClick(e: MouseEvent) {
         // Only close if clicking the backdrop itself, not the modal content
@@ -392,7 +401,7 @@
 </script>
 
 {#if confirmData}
-    <ConfirmationModal 
+    <ConfirmationModal
         title={confirmData.title}
         message={confirmData.message}
         type={confirmData.type}
@@ -498,16 +507,30 @@
 
                 <div class="setting-row">
                     <span>Compact Mode</span>
-                    <button
-                        class="toggle-btn"
-                        class:active={isCompact}
-                        onclick={() => toggle('compactMode', isCompact, v => isCompact = v, applyCompact)}
-                        aria-label="Toggle compact mode"
-                        aria-pressed={isCompact}
-                    >
-                        <div class="knob"></div>
-                    </button>
+                    {#if isSmallScreen}
+                        <button
+                            class="toggle-btn disabled"
+                            aria-label="Compact mode is always enabled on small screens"
+                            aria-pressed="true"
+                            disabled
+                        >
+                            <div class="knob"></div>
+                        </button>
+                    {:else}
+                        <button
+                            class="toggle-btn"
+                            class:active={isCompact}
+                            onclick={() => toggle('compactMode', isCompact, v => isCompact = v, applyCompact)}
+                            aria-label="Toggle compact mode"
+                            aria-pressed={isCompact}
+                        >
+                            <div class="knob"></div>
+                        </button>
+                    {/if}
                 </div>
+                {#if isSmallScreen}
+                    <p class="setting-description">Compact mode is always enabled on small screens</p>
+                {/if}
 
                 <div class="setting-row">
                     <span>Animations</span>
@@ -575,7 +598,7 @@
                                     alert('Notifications are disabled. Enable them in the Notifications setting above.');
                                     return;
                                 }
-                                
+
                                 try {
                                     const { invoke } = await import('@tauri-apps/api/core');
                                     const result = await invoke('send_notification', {
@@ -598,16 +621,30 @@
 
                 <div class="setting-row">
                     <span>Keyboard Hints</span>
-                    <button
-                        class="toggle-btn"
-                        class:active={keyboardHintsEnabled}
-                        onclick={() => toggle('keyboardHintsEnabled', keyboardHintsEnabled, v => keyboardHintsEnabled = v, applyKeyboardHints)}
-                        aria-label="Toggle keyboard hints"
-                        aria-pressed={keyboardHintsEnabled}
-                    >
-                        <div class="knob"></div>
-                    </button>
+                    {#if isSmallScreen}
+                        <button
+                            class="toggle-btn disabled"
+                            aria-label="Keyboard shortcuts are not available on small screens"
+                            aria-pressed="false"
+                            disabled
+                        >
+                            <div class="knob"></div>
+                        </button>
+                    {:else}
+                        <button
+                            class="toggle-btn"
+                            class:active={keyboardHintsEnabled}
+                            onclick={() => toggle('keyboardHintsEnabled', keyboardHintsEnabled, v => keyboardHintsEnabled = v, applyKeyboardHints)}
+                            aria-label="Toggle keyboard hints"
+                            aria-pressed={keyboardHintsEnabled}
+                        >
+                            <div class="knob"></div>
+                        </button>
+                    {/if}
                 </div>
+                {#if isSmallScreen}
+                    <p class="setting-description">Keyboard shortcuts are not available on small screens</p>
+                {/if}
             </section>
 
             <div class="divider"></div>
@@ -791,7 +828,7 @@
             <!-- ── DATA MANAGEMENT ────────────────────────────────────────── -->
             <section>
                 <h3>Data Management</h3>
-                
+
                 <div class="setting-row">
                     <span>Include Attachments in Export (JSON/Auto)</span>
                     <button
@@ -804,7 +841,7 @@
                         <div class="knob"></div>
                     </button>
                 </div>
-                
+
                 <div class="actions" style="margin-top: 1rem;">
                     <button class="btn" onclick={handleExportJSON} title="Export all data as JSON">
                         📥 Export JSON
@@ -826,36 +863,43 @@
             <div class="divider"></div>
 
             <!-- ── KEYBOARD SHORTCUTS ─────────────────────────────────────── -->
-            <section>
-                <h3>Keyboard Shortcuts</h3>
-                <div class="shortcuts-grid">
-                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>R</kbd><span>Reload App</span></div>
-                    <div class="shortcut-item"><kbd>⌘</kbd> <kbd>Q</kbd><span>Quit App</span></div>
-                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Z</kbd><span>Undo</span></div>
-                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>⇧ Shift</kbd> <kbd>Z</kbd><span>Undo (alternative)</span></div>
-                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Y</kbd><span>Redo</span></div>
-                    <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>⇧ Shift</kbd> <kbd>Y</kbd><span>Redo (alternative)</span></div>
-                    <div class="shortcut-item"><kbd>Tab</kbd><span>Focus Task Input</span></div>
-                    <div class="shortcut-item"><kbd>Q</kbd><span>Quick Add Task</span></div>
-                    <div class="shortcut-item"><kbd>?</kbd><span>Show Shortcut Cheatsheet</span></div>
-                    <div class="shortcut-item"><kbd>,</kbd><span>Open Settings</span></div>
-                    <div class="shortcut-item"><kbd>M</kbd><span>Toggle Sidebar</span></div>
-                    <div class="shortcut-item"><kbd>/</kbd><span>Focus Search</span></div>
-                    <div class="shortcut-item"><kbd>H</kbd><span>Toggle Completed</span></div>
-                    <div class="shortcut-item"><kbd>G</kbd> <kbd>I</kbd><span>Go → Inbox</span></div>
-                    <div class="shortcut-item"><kbd>G</kbd> <kbd>T</kbd><span>Go → Today</span></div>
-                    <div class="shortcut-item"><kbd>G</kbd> <kbd>U</kbd><span>Go → Upcoming</span></div>
-                    <div class="shortcut-item"><kbd>G</kbd> <kbd>K</kbd><span>Go → Karma</span></div>
-                    <div class="shortcut-item"><kbd>G</kbd> <kbd>A</kbd><span>Go → Activity Log</span></div>
-                    <div class="shortcut-item"><kbd>G</kbd> <kbd>L</kbd><span>Go → Labels</span></div>
-                    <div class="shortcut-item"><kbd>V</kbd> <kbd>L</kbd><span>View: List</span></div>
-                    <div class="shortcut-item"><kbd>V</kbd> <kbd>B</kbd><span>View: Board</span></div>
-                    <div class="shortcut-item"><kbd>V</kbd> <kbd>C</kbd><span>View: Calendar</span></div>
-                    <div class="shortcut-item"><kbd>C</kbd> <kbd>P</kbd><span>Create Project</span></div>
-                    <div class="shortcut-item"><kbd>C</kbd> <kbd>G</kbd><span>Create Group</span></div>
-                    <div class="shortcut-item"><kbd>Esc</kbd><span>Close Modal / Dialog</span></div>
-                </div>
-            </section>
+            {#if !isSmallScreen}
+                <section>
+                    <h3>Keyboard Shortcuts</h3>
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>R</kbd><span>Reload App</span></div>
+                        <div class="shortcut-item"><kbd>⌘</kbd> <kbd>Q</kbd><span>Quit App</span></div>
+                        <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Z</kbd><span>Undo</span></div>
+                        <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>⇧ Shift</kbd> <kbd>Z</kbd><span>Undo (alternative)</span></div>
+                        <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>Y</kbd><span>Redo</span></div>
+                        <div class="shortcut-item"><kbd>⌘/Ctrl</kbd> <kbd>⇧ Shift</kbd> <kbd>Y</kbd><span>Redo (alternative)</span></div>
+                        <div class="shortcut-item"><kbd>Tab</kbd><span>Focus Task Input</span></div>
+                        <div class="shortcut-item"><kbd>Q</kbd><span>Quick Add Task</span></div>
+                        <div class="shortcut-item"><kbd>?</kbd><span>Show Shortcut Cheatsheet</span></div>
+                        <div class="shortcut-item"><kbd>,</kbd><span>Open Settings</span></div>
+                        <div class="shortcut-item"><kbd>M</kbd><span>Toggle Sidebar</span></div>
+                        <div class="shortcut-item"><kbd>/</kbd><span>Focus Search</span></div>
+                        <div class="shortcut-item"><kbd>H</kbd><span>Toggle Completed</span></div>
+                        <div class="shortcut-item"><kbd>G</kbd> <kbd>I</kbd><span>Go → Inbox</span></div>
+                        <div class="shortcut-item"><kbd>G</kbd> <kbd>T</kbd><span>Go → Today</span></div>
+                        <div class="shortcut-item"><kbd>G</kbd> <kbd>U</kbd><span>Go → Upcoming</span></div>
+                        <div class="shortcut-item"><kbd>G</kbd> <kbd>K</kbd><span>Go → Karma</span></div>
+                        <div class="shortcut-item"><kbd>G</kbd> <kbd>A</kbd><span>Go → Activity Log</span></div>
+                        <div class="shortcut-item"><kbd>G</kbd> <kbd>L</kbd><span>Go → Labels</span></div>
+                        <div class="shortcut-item"><kbd>V</kbd> <kbd>L</kbd><span>View: List</span></div>
+                        <div class="shortcut-item"><kbd>V</kbd> <kbd>B</kbd><span>View: Board</span></div>
+                        <div class="shortcut-item"><kbd>V</kbd> <kbd>C</kbd><span>View: Calendar</span></div>
+                        <div class="shortcut-item"><kbd>C</kbd> <kbd>P</kbd><span>Create Project</span></div>
+                        <div class="shortcut-item"><kbd>C</kbd> <kbd>G</kbd><span>Create Group</span></div>
+                        <div class="shortcut-item"><kbd>Esc</kbd><span>Close Modal / Dialog</span></div>
+                    </div>
+                </section>
+            {:else}
+                <section>
+                    <h3>Keyboard Shortcuts</h3>
+                    <p class="setting-description">Keyboard shortcuts are not available on small screens</p>
+                </section>
+            {/if}
 
             <div class="divider"></div>
 
@@ -888,7 +932,7 @@
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
     }
-    
+
     /* Settings-specific: start visible, no animation that could cause issues */
     .settings-backdrop {
         /* No animation - just show immediately for Safari 15.6 compatibility */
@@ -896,12 +940,16 @@
         animation: none !important;
         opacity: 1 !important;
     }
-    
+
     .settings-modal {
         /* No animation - just show immediately for Safari 15.6 compatibility */
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    #settings-dialog.modal {
+        max-height: 90vh;
     }
 
     .modal {
@@ -965,7 +1013,7 @@
         transition: all 0.15s;
     }
     .close-btn:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
-    
+
     :root[data-theme="retro98"] .close-btn {
         border: var(--border-outset);
         border-radius: 0;
@@ -1070,8 +1118,8 @@
         transition: border-color 0.15s, background-color 0.15s;
     }
     .select:hover { border-color: var(--color-primary); }
-    .select:focus { 
-        outline: 2px solid var(--color-primary); 
+    .select:focus {
+        outline: 2px solid var(--color-primary);
         outline-offset: 0;
         background-color: var(--color-bg-base);
     }
@@ -1091,6 +1139,14 @@
     }
     .toggle-btn.active { background: var(--color-primary); }
     .toggle-btn:focus { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .toggle-btn.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: var(--color-border);
+    }
+    .toggle-btn.disabled .knob {
+        cursor: not-allowed;
+    }
 
     .knob {
         position: absolute;
@@ -1247,6 +1303,11 @@
         .select {
             max-width: 100%;
             width: 100%;
+        }
+
+        /* Make settings content take full height on small screens */
+        .modal-body {
+            max-height: calc(95vh - 120px); /* Account for header and footer */
         }
     }
 </style>
