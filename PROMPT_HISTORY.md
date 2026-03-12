@@ -932,3 +932,9 @@ week view still looks incorrect, make sure to only modify the week view from now
 do not delete any css, restore monthly calendar css without removing weekly calendar css
 
 continue improving the week view
+
+week view is still not showing tasks, pin all day tasks on top and add tasks with specified time to the appropriate hour slot in week view
+
+scheduled tasks still do not appear in the week view, but they do correctly appear in the month view
+
+---

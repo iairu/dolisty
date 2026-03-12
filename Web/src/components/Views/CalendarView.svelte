@@ -35,38 +35,40 @@
   let calendarGrid = $derived.by(() => {
       const year = currentDate.getFullYear();
       const month = currentDate.getMonth();
-      
+
       const firstDayOfMonth = new Date(year, month, 1);
       const lastDayOfMonth = new Date(year, month + 1, 0);
-      
+
       let startDay = firstDayOfMonth.getDay(); // 0=Sunday
-      
+
       // Adjust for first day of week preference
       if (firstDayOfWeek === 'monday') {
           // Monday start: Sunday(0) becomes 6, Monday(1) becomes 0, etc.
           startDay = (startDay + 6) % 7;
       }
-      
+
       const endDay = lastDayOfMonth.getDate();
-      
+
       const days: { date: Date | null, tasks: TodoItem[], isToday: boolean }[] = [];
-      
+
       // Padding for previous month
       for (let i = 0; i < startDay; i++) {
           days.push({ date: null, tasks: [], isToday: false });
       }
-      
+
       for (let i = 1; i <= endDay; i++) {
           const d = new Date(year, month, i);
+          d.setHours(0, 0, 0, 0); // Normalize to midnight
           const dayTasks = tasks.filter(t => {
               if (!t.dueDate) return false;
               const td = new Date(t.dueDate);
+              td.setHours(0, 0, 0, 0); // Normalize to midnight
               return td.getDate() === i && td.getMonth() === month && td.getFullYear() === year;
           });
           const isToday = new Date().toDateString() === d.toDateString();
           days.push({ date: d, tasks: dayTasks, isToday });
       }
-      
+
       return days;
   });
   
@@ -88,22 +90,31 @@
       const weekStart = new Date(currentDay);
       weekStart.setDate(currentDay.getDate() - dayOfWeek);
 
-      const days: { date: Date, tasks: TodoItem[], isToday: boolean }[] = [];
+      const days: { date: Date, tasks: TodoItem[], allDayTasks: TodoItem[], timedTasks: TodoItem[], isToday: boolean }[] = [];
 
       for (let i = 0; i < 7; i++) {
           const d = new Date(weekStart);
           d.setDate(weekStart.getDate() + i);
+          // Normalize to midnight for consistent comparison
+          d.setHours(0, 0, 0, 0);
 
           const dayTasks = tasks.filter(t => {
               if (!t.dueDate) return false;
+              // Handle both Date objects and string dates
               const td = new Date(t.dueDate);
+              // Normalize to midnight for consistent comparison
+              td.setHours(0, 0, 0, 0);
               return td.getDate() === d.getDate() &&
                      td.getMonth() === d.getMonth() &&
                      td.getFullYear() === d.getFullYear();
           });
 
+          // Separate all-day tasks (no dueTime) from timed tasks (has dueTime)
+          const allDayTasks = dayTasks.filter(t => !t.dueTime || t.dueTime === '');
+          const timedTasks = dayTasks.filter(t => t.dueTime && t.dueTime !== '');
+
           const isToday = new Date().toDateString() === d.toDateString();
-          days.push({ date: d, tasks: dayTasks, isToday });
+          days.push({ date: d, tasks: dayTasks, allDayTasks, timedTasks, isToday });
       }
 
       return days;
@@ -173,7 +184,26 @@
                 {#each weekDays as day}
                     <div class="week-day-header">{day}</div>
                 {/each}
-                
+
+                <!-- All-day tasks row (pinned at top, right after headers) -->
+                <div class="all-day-label">All day</div>
+                {#each weekGrid as cell, dayIndex}
+                    <div class="all-day-cell" data-date="{cell.date.toISOString()}">
+                        {#each cell.allDayTasks as task}
+                            <div
+                                class="all-day-task priority-{task.priority}"
+                                role="button"
+                                tabindex="0"
+                                onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
+                                oncontextmenu={(e) => { e.preventDefault(); e.stopPropagation(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
+                                class:completed={task.isChecked}
+                            >
+                                <span class="all-day-task-title">{task.title}</span>
+                            </div>
+                        {/each}
+                    </div>
+                {/each}
+
                 <!-- Hour rows with day columns -->
                 {#each hours as hour}
                     <!-- Hour label -->
@@ -184,24 +214,23 @@
                     {/each}
                 {/each}
             </div>
-            <!-- Tasks positioned absolutely over the grid -->
+            <!-- Timed tasks positioned absolutely over the grid -->
             <div class="week-tasks-overlay">
-                {#each weekGrid as cell}
-                    {@const dayIndex = weekGrid.findIndex(c => c.date.toDateString() === cell.date.toDateString())}
-                    {#each cell.tasks as task}
-                        {@const hour = task.dueTime ? parseInt(task.dueTime.split(':')[0]) : 12}
-                        {@const minute = task.dueTime ? parseInt(task.dueTime.split(':')[1]) : 0}
-                        {@const topPosition = 40 + (hour * 60 + minute)}
+                {#each weekGrid as cell, dayIndex}
+                    {#each cell.timedTasks as task}
+                        {@const hour = parseInt(task.dueTime.split(':')[0])}
+                        {@const minute = parseInt(task.dueTime.split(':')[1])}
+                        {@const topOffset = 40 + 30 + (hour * 60) + minute}
                         <div
                             class="week-task priority-{task.priority}"
                             role="button"
                             tabindex="0"
-                            style="--day-index: {dayIndex}; --top-pos: {topPosition};"
+                            style="--day-index: {dayIndex}; --top-pos: {topOffset};"
                             onclick={(e) => { e.stopPropagation(); dispatch('edit', task); }}
                             oncontextmenu={(e) => { e.preventDefault(); e.stopPropagation(); dispatch('contextmenu', { task, x: e.clientX, y: e.clientY }); }}
                             class:completed={task.isChecked}
                         >
-                            <span class="week-task-time">{task.dueTime || 'All day'}</span>
+                            <span class="week-task-time">{task.dueTime}</span>
                             <span class="week-task-title">{task.title}</span>
                         </div>
                     {/each}
@@ -306,7 +335,7 @@
     .week-grid {
         display: grid;
         grid-template-columns: 60px repeat(7, 1fr);
-        grid-template-rows: 40px repeat(24, 60px);
+        grid-template-rows: 40px 30px repeat(24, 60px);
         min-width: 800px;
     }
 
@@ -332,6 +361,83 @@
         z-index: 20;
         border-right: 1px solid var(--color-divider);
         border-bottom: 1px solid var(--color-divider);
+    }
+
+    .all-day-label {
+        background: var(--color-bg-sidebar);
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: var(--color-text-secondary);
+        font-weight: 600;
+        border-right: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+        position: sticky;
+        left: 0;
+        z-index: 10;
+    }
+
+    .all-day-cell {
+        min-height: 30px;
+        border-right: 1px solid var(--color-divider);
+        border-bottom: 1px solid var(--color-divider);
+        padding: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow: hidden;
+    }
+
+    .all-day-task {
+        padding: 4px 6px;
+        border-radius: var(--button-radius);
+        background: rgba(36, 111, 224, 0.1);
+        border: 1px solid;
+        border-left-width: 3px;
+        cursor: pointer;
+        font-size: 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 20px;
+        transition: all 0.15s;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .all-day-task:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .all-day-task-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 500;
+    }
+
+    .all-day-task.priority-1 {
+        border-left-color: var(--color-priority-1);
+        background: rgba(209, 69, 59, 0.15);
+    }
+    .all-day-task.priority-2 {
+        border-left-color: var(--color-priority-2);
+        background: rgba(235, 137, 9, 0.15);
+    }
+    .all-day-task.priority-3 {
+        border-left-color: var(--color-priority-3);
+        background: rgba(36, 111, 224, 0.15);
+    }
+    .all-day-task.priority-4 {
+        border-left-color: var(--color-border);
+        background: rgba(128, 128, 128, 0.1);
+    }
+
+    .all-day-task.completed {
+        text-decoration: line-through;
+        opacity: 0.5;
     }
 
     .hour-label {
@@ -389,7 +495,7 @@
         overflow: hidden;
         pointer-events: auto;
         box-sizing: border-box;
-        top: calc(40px + var(--top-pos, 0px));
+        top: calc(var(--top-pos, 0px));
         left: calc(60px + var(--day-index, 0) * ((100% - 60px) / 7));
         width: calc((100% - 60px) / 7 - 4px);
     }
