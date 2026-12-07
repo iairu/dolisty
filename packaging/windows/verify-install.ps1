@@ -15,6 +15,12 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -Namespace Native -Name Shell -MemberDefinition @'
 [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
 public static extern uint ExtractIconEx(string file, int index, IntPtr[] large, IntPtr[] small, uint count);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+public static extern uint PrivateExtractIcons(string file, int index, int cx, int cy, IntPtr[] icons, int[] ids, uint count, uint flags);
+[DllImport("user32.dll")]
+public static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr wparam, IntPtr lparam);
+[DllImport("user32.dll")]
+public static extern IntPtr GetClassLongPtr(IntPtr hwnd, int index);
 '@
 
 function Save-Screenshot([string]$name) {
@@ -52,6 +58,16 @@ Assert (Test-Path $lnk) "Start menu shortcut $lnk"
 $icons = [Native.Shell]::ExtractIconEx($exe, -1, $null, $null, 0)
 Assert ($icons -ge 1) "dolisty.exe carries an icon resource (found $icons)"
 [System.Drawing.Icon]::ExtractAssociatedIcon($exe).ToBitmap().Save((Join-Path $Out 'exe-icon.png'))
+# Every size Windows asks for is drawn for that size, not scaled from one.
+foreach ($size in 16, 20, 24, 32, 40, 48, 64, 256) {
+  $handles = New-Object IntPtr[] 1
+  $ids = New-Object int[] 1
+  $got = [Native.Shell]::PrivateExtractIcons($exe, 0, $size, $size, $handles, $ids, 1, 0)
+  Assert ($got -eq 1 -and $handles[0] -ne [IntPtr]::Zero) "dolisty.exe has a ${size} px icon"
+  $bmp = [System.Drawing.Icon]::FromHandle($handles[0]).ToBitmap()
+  Assert ($bmp.Width -eq $size) "the ${size} px icon is ${size} px wide (got $($bmp.Width))"
+  $bmp.Save((Join-Path $Out "exe-icon-$size.png"))
+}
 [System.Drawing.Icon]::ExtractAssociatedIcon($lnk).ToBitmap().Save((Join-Path $Out 'shortcut-icon.png'))
 
 $arp = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
@@ -70,18 +86,26 @@ Assert ($v.ExitCode -eq 0) "dolisty.exe --version exit code is 0 (got $($v.ExitC
 $app = Start-Process $exe -PassThru -RedirectStandardError "$Out\app-stderr.txt" -RedirectStandardOutput "$Out\app-stdout.txt"
 Start-Sleep -Seconds 12
 Save-Screenshot 'app-running.png'
-if ($app.HasExited) {
-  # Dolisty draws with OpenGL 2+. A machine with only Windows' built-in
-  # OpenGL 1.1 (such as a hosted CI runner without a GPU driver) cannot open
-  # the window; that is the machine, not the installer. Anything else fails.
-  $stderr = Get-Content "$Out\app-stderr.txt" -Raw -ErrorAction SilentlyContinue
-  Write-Host "dolisty.exe exited with code $($app.ExitCode). stderr:`n$stderr"
-  Assert ($stderr -match '(?i)opengl|glutin|\bgl\b|wgl|pixel ?format|glow') 'the app exited only because this machine has no OpenGL 2 driver'
-  Write-Host '::warning::The app window could not be checked: this machine has no OpenGL 2 driver.'
-} else {
-  Write-Host 'ok    the installed Dolisty is still running after 12 seconds'
-  Stop-Process -Id $app.Id -Force
-}
+$stderr = Get-Content "$Out\app-stderr.txt" -Raw -ErrorAction SilentlyContinue
+if ($stderr) { Write-Host "dolisty.exe stderr:`n$stderr" }
+# A machine without an OpenGL 2 driver (this runner) must still get a
+# window: the app falls back to Direct3D.
+Assert (-not $app.HasExited) "the installed Dolisty is still running after 12 seconds (exit code $(if ($app.HasExited) { $app.ExitCode }))"
+
+# The frameless window carries the Dolisty icon for the taskbar and Alt+Tab.
+$app.Refresh()
+$hwnd = $app.MainWindowHandle
+Assert ($hwnd -ne [IntPtr]::Zero) "Dolisty has a main window ($($app.MainWindowTitle))"
+$WM_GETICON = 0x7F
+$big = [Native.Shell]::SendMessage($hwnd, $WM_GETICON, [IntPtr]1, [IntPtr]::Zero)
+$small = [Native.Shell]::SendMessage($hwnd, $WM_GETICON, [IntPtr]0, [IntPtr]::Zero)
+$class = [Native.Shell]::GetClassLongPtr($hwnd, -14)
+Assert ($big -ne [IntPtr]::Zero) 'the window has a big (taskbar) icon'
+Assert ($small -ne [IntPtr]::Zero) 'the window has a small (Alt+Tab) icon'
+Assert ($class -ne [IntPtr]::Zero) 'the window class has the icon too'
+[System.Drawing.Icon]::FromHandle($big).ToBitmap().Save((Join-Path $Out 'window-icon-big.png'))
+[System.Drawing.Icon]::FromHandle($small).ToBitmap().Save((Join-Path $Out 'window-icon-small.png'))
+Stop-Process -Id $app.Id -Force
 Start-Sleep -Seconds 2
 
 # 5. Uninstall removes it again.

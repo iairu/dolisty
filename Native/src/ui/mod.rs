@@ -29,7 +29,12 @@ pub struct Window {
 
 impl Window {
     pub fn new(app: App, screenshot: Option<PathBuf>) -> Window {
-        Window { app, screenshot, frames: 0, shot_done: Default::default() }
+        Window {
+            app,
+            screenshot,
+            frames: 0,
+            shot_done: Default::default(),
+        }
     }
 }
 

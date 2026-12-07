@@ -17,5 +17,6 @@ fn main() {
     res.set("CompanyName", "Dolisty");
     res.set("OriginalFilename", "dolisty.exe");
     res.set("InternalName", "dolisty");
-    res.compile().expect("embed the Windows icon and version resource");
+    res.compile()
+        .expect("embed the Windows icon and version resource");
 }

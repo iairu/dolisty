@@ -15,7 +15,14 @@ struct Snapshot {
 
 impl Snapshot {
     fn take(label: &str, d: &AppData) -> Snapshot {
-        Snapshot { label: label.into(), tasks: d.tasks.clone(), projects: d.projects.clone(), groups: d.project_groups.clone(), sections: d.sections.clone(), logs: d.action_logs.clone() }
+        Snapshot {
+            label: label.into(),
+            tasks: d.tasks.clone(),
+            projects: d.projects.clone(),
+            groups: d.project_groups.clone(),
+            sections: d.sections.clone(),
+            logs: d.action_logs.clone(),
+        }
     }
     fn put(self, d: &mut AppData) {
         d.tasks = self.tasks;
@@ -59,7 +66,11 @@ impl History {
         let label = step.label.clone();
         self.redo.push(Snapshot::take(&label, data));
         step.put(data);
-        data.action_logs.push(ActionLog { action_type: "undo".into(), task_name: label.clone(), ..Default::default() });
+        data.action_logs.push(ActionLog {
+            action_type: "undo".into(),
+            task_name: label.clone(),
+            ..Default::default()
+        });
         Some(label)
     }
     pub fn redo(&mut self, data: &mut AppData) -> Option<String> {
@@ -67,7 +78,11 @@ impl History {
         let label = step.label.clone();
         self.undo.push(Snapshot::take(&label, data));
         step.put(data);
-        data.action_logs.push(ActionLog { action_type: "redo".into(), task_name: label.clone(), ..Default::default() });
+        data.action_logs.push(ActionLog {
+            action_type: "redo".into(),
+            task_name: label.clone(),
+            ..Default::default()
+        });
         Some(label)
     }
 }

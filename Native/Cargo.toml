@@ -1,6 +1,6 @@
 [package]
 name = "dolisty"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Dolisty: a fast, native to-do list with nested tasks, boards, a calendar and karma"
 license = "MIT"
@@ -33,6 +33,9 @@ notify-rust = "4"
 # the machine has no usable OpenGL driver.
 [target.'cfg(windows)'.dependencies]
 eframe = { version = "0.38", default-features = false, features = ["wgpu"] }
+# The window icon in every size, and rounded corners (src/win.rs).
+raw-window-handle = "0.6"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_System_LibraryLoader", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
 
 [dev-dependencies]
 egui_kittest = "0.38"

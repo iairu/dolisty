@@ -19,7 +19,9 @@ The desktop app is now written in Rust with a native interface ([egui](https://g
 
 Set `DOLISTY_HOME` to keep the data somewhere else. To bring tasks over from the old app, export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
 
-Installers (Windows msi, Linux AppImage and deb) are built by the [Dolisty workflow](.github/workflows/dolisty.yml) and published on every `dolisty-v*` tag.
+Installers are built by the [Dolisty workflow](.github/workflows/dolisty.yml) and published on every `dolisty-v*` tag: a Windows setup wizard (`Dolisty-<version>-x64.msi`, also as a zip) and a Linux AppImage and deb. Every Windows build is installed, started and uninstalled on a clean Windows runner before it is released.
+
+The window draws its own title bar with minimize, maximize and close buttons, and the layout follows the window size: below 1100 points wide the app switches to compact mode by itself and folds the view options into one menu, and below 760 points the sidebar becomes a drawer behind the menu button.
 
 Build it yourself:
 
@@ -27,10 +29,11 @@ Build it yourself:
 cd Native
 cargo run --release          # your own data
 DOLISTY_DEMO=1 cargo run     # sample data, nothing is saved
+DOLISTY_SIZE=420x760 cargo run   # start with a given window size
 cargo test                   # unit and interface tests
 ```
 
-The brand assets (mark, app icon, wordmark) are in [`_Assets/`](_Assets/): `dolisty-mark.svg`, `dolisty-mark-small.svg` (16 to 24 px), `dolisty-icon.svg` and `dolisty-logo.png`.
+The brand assets (mark, app icon, wordmark) are in [`_Assets/`](_Assets/): `dolisty-mark.svg`, `dolisty-mark-small.svg` (16 to 24 px), `dolisty-icon.svg`, `dolisty-icon-small.svg` and `dolisty-icon-tiny.svg` (the 24 to 32 px and 16 to 20 px app icon) and `dolisty-logo.png`.
 
 ## Legacy web and Tauri app
 

@@ -28,7 +28,13 @@ pub enum GroupBy {
 }
 
 impl GroupBy {
-    pub const ALL: [GroupBy; 5] = [GroupBy::Date, GroupBy::Project, GroupBy::Section, GroupBy::Priority, GroupBy::None];
+    pub const ALL: [GroupBy; 5] = [
+        GroupBy::Date,
+        GroupBy::Project,
+        GroupBy::Section,
+        GroupBy::Priority,
+        GroupBy::None,
+    ];
     pub fn label(self) -> &'static str {
         match self {
             GroupBy::None => "None",
@@ -48,7 +54,10 @@ impl GroupBy {
         }
     }
     pub fn from_id(id: &str) -> GroupBy {
-        GroupBy::ALL.into_iter().find(|g| g.id() == id).unwrap_or(GroupBy::Date)
+        GroupBy::ALL
+            .into_iter()
+            .find(|g| g.id() == id)
+            .unwrap_or(GroupBy::Date)
     }
 }
 
@@ -61,7 +70,12 @@ pub enum SortBy {
 }
 
 impl SortBy {
-    pub const ALL: [SortBy; 4] = [SortBy::Default, SortBy::Priority, SortBy::Date, SortBy::Name];
+    pub const ALL: [SortBy; 4] = [
+        SortBy::Default,
+        SortBy::Priority,
+        SortBy::Date,
+        SortBy::Name,
+    ];
     pub fn label(self) -> &'static str {
         match self {
             SortBy::Default => "Default",
@@ -79,7 +93,10 @@ impl SortBy {
         }
     }
     pub fn from_id(id: &str) -> SortBy {
-        SortBy::ALL.into_iter().find(|g| g.id() == id).unwrap_or(SortBy::Default)
+        SortBy::ALL
+            .into_iter()
+            .find(|g| g.id() == id)
+            .unwrap_or(SortBy::Default)
     }
 }
 
@@ -125,7 +142,9 @@ pub fn day_label(date: NaiveDate, today: NaiveDate) -> String {
         1 => "Tomorrow".into(),
         -1 => "Yesterday".into(),
         2..=6 => date.format("%A").to_string(),
-        _ if date.format("%Y").to_string() == today.format("%Y").to_string() => date.format("%-d %b").to_string(),
+        _ if date.format("%Y").to_string() == today.format("%Y").to_string() => {
+            date.format("%-d %b").to_string()
+        }
         _ => date.format("%-d %b %Y").to_string(),
     }
 }
@@ -141,15 +160,29 @@ impl AppData {
         self.projects.iter().find(|p| p.id == id)
     }
     pub fn project_name(&self, id: Option<&str>) -> String {
-        id.and_then(|id| self.project(id)).map(|p| p.name.clone()).unwrap_or_else(|| "Inbox".into())
+        id.and_then(|id| self.project(id))
+            .map(|p| p.name.clone())
+            .unwrap_or_else(|| "Inbox".into())
     }
     pub fn project_by_name(&self, name: &str) -> Option<&Project> {
         let key = name.to_lowercase();
-        self.projects.iter().find(|p| p.name.to_lowercase() == key).or_else(|| self.projects.iter().find(|p| p.name.to_lowercase().replace(' ', "-") == key || p.name.to_lowercase().replace(' ', "") == key))
+        self.projects
+            .iter()
+            .find(|p| p.name.to_lowercase() == key)
+            .or_else(|| {
+                self.projects.iter().find(|p| {
+                    p.name.to_lowercase().replace(' ', "-") == key
+                        || p.name.to_lowercase().replace(' ', "") == key
+                })
+            })
     }
 
     pub fn children(&self, id: &str) -> Vec<&Task> {
-        let mut out: Vec<&Task> = self.tasks.iter().filter(|t| t.parent_id.as_deref() == Some(id)).collect();
+        let mut out: Vec<&Task> = self
+            .tasks
+            .iter()
+            .filter(|t| t.parent_id.as_deref() == Some(id))
+            .collect();
         out.sort_by(|a, b| a.kanban_order.total_cmp(&b.kanban_order));
         out
     }
@@ -158,7 +191,11 @@ impl AppData {
         let mut out = Vec::new();
         let mut queue = vec![id.to_string()];
         while let Some(parent) = queue.pop() {
-            for t in self.tasks.iter().filter(|t| t.parent_id.as_deref() == Some(parent.as_str())) {
+            for t in self
+                .tasks
+                .iter()
+                .filter(|t| t.parent_id.as_deref() == Some(parent.as_str()))
+            {
                 if !out.contains(&t.id) {
                     out.push(t.id.clone());
                     queue.push(t.id.clone());
@@ -170,7 +207,10 @@ impl AppData {
     /// (done, total) over all descendants.
     pub fn subtask_progress(&self, id: &str) -> (usize, usize) {
         let ids = self.descendants(id);
-        let done = ids.iter().filter(|i| self.task(i).is_some_and(|t| t.is_checked)).count();
+        let done = ids
+            .iter()
+            .filter(|i| self.task(i).is_some_and(|t| t.is_checked))
+            .count();
         (done, ids.len())
     }
 
@@ -180,14 +220,21 @@ impl AppData {
             project_id: task.and_then(|t| t.project_id.clone()),
             action_type: action.to_string(),
             task_name: task.map(|t| t.title.clone()).unwrap_or_default(),
-            project_name: task.map(|t| self.project_name(t.project_id.as_deref())).unwrap_or_default(),
+            project_name: task
+                .map(|t| self.project_name(t.project_id.as_deref()))
+                .unwrap_or_default(),
             field_changed: field.to_string(),
             ..ActionLog::default()
         };
         self.action_logs.push(entry);
     }
     fn log_plain(&mut self, action: &str, name: &str, field: &str) {
-        self.action_logs.push(ActionLog { action_type: action.into(), task_name: name.into(), field_changed: field.into(), ..ActionLog::default() });
+        self.action_logs.push(ActionLog {
+            action_type: action.into(),
+            task_name: name.into(),
+            field_changed: field.into(),
+            ..ActionLog::default()
+        });
     }
 
     /// Add what quick add understood. A `#name` that matches no project makes one.
@@ -223,7 +270,12 @@ impl AppData {
             }
             task.project_id = Some(id);
         }
-        task.kanban_order = self.tasks.iter().map(|t| t.kanban_order).fold(Utc::now().timestamp_millis() as f64, f64::max) + 1.0;
+        task.kanban_order = self
+            .tasks
+            .iter()
+            .map(|t| t.kanban_order)
+            .fold(Utc::now().timestamp_millis() as f64, f64::max)
+            + 1.0;
         let id = task.id.clone();
         self.log("created", Some(&task), "");
         self.tasks.push(task);
@@ -251,10 +303,17 @@ impl AppData {
                 next.parent_id = snapshot.parent_id.clone();
                 self.tasks.push(next);
             }
-            Toggled { completed: true, next_id }
+            Toggled {
+                completed: true,
+                next_id,
+            }
         } else {
             // Karma earned for this task goes away with the tick.
-            if let Some(pos) = self.action_logs.iter().rposition(|l| l.action_type == "completed" && l.task_id.as_deref() == Some(id)) {
+            if let Some(pos) = self
+                .action_logs
+                .iter()
+                .rposition(|l| l.action_type == "completed" && l.task_id.as_deref() == Some(id))
+            {
                 self.action_logs.remove(pos);
             }
             self.log("uncompleted", Some(&snapshot), "");
@@ -277,7 +336,16 @@ impl AppData {
     pub fn duplicate_task(&mut self, id: &str) -> Option<String> {
         let source = self.task(id)?.clone();
         let stamp = Utc::now();
-        let copy = Task { id: new_id(), is_checked: false, completed_at: None, created_date: stamp, updated_at: stamp, kanban_order: source.kanban_order + 0.5, comments: Vec::new(), ..source };
+        let copy = Task {
+            id: new_id(),
+            is_checked: false,
+            completed_at: None,
+            created_date: stamp,
+            updated_at: stamp,
+            kanban_order: source.kanban_order + 0.5,
+            comments: Vec::new(),
+            ..source
+        };
         let new_id = copy.id.clone();
         self.log("created", Some(&copy), "");
         self.tasks.push(copy);
@@ -310,7 +378,10 @@ impl AppData {
             if parent == id || self.descendants(id).iter().any(|d| d == parent) {
                 return false;
             }
-            let Some((project, section)) = self.task(parent).map(|p| (p.project_id.clone(), p.section_id.clone())) else {
+            let Some((project, section)) = self
+                .task(parent)
+                .map(|p| (p.project_id.clone(), p.section_id.clone()))
+            else {
                 return false;
             };
             let mut ids = self.descendants(id);
@@ -332,16 +403,33 @@ impl AppData {
 
     /// Change a task in place and stamp it.
     pub fn edit(&mut self, id: &str, field: &str, change: impl FnOnce(&mut Task)) {
-        let Some(task) = self.task_mut(id) else { return };
+        let Some(task) = self.task_mut(id) else {
+            return;
+        };
         change(task);
         task.updated_at = Utc::now();
         let snapshot = task.clone();
-        self.log(if field == "title" { "renamed" } else { "updated" }, Some(&snapshot), field);
+        self.log(
+            if field == "title" {
+                "renamed"
+            } else {
+                "updated"
+            },
+            Some(&snapshot),
+            field,
+        );
     }
 
     pub fn add_project(&mut self, name: &str, group: &str) -> String {
-        let palette = ["#E8321F", "#E07B00", "#2468D8", "#6D4AE8", "#1E9E6A", "#C2378A", "#6B6163"];
-        let project = Project { name: name.trim().to_string(), color: palette[self.projects.len() % palette.len()].into(), parent_id: Some(group.to_string()), ..Project::default() };
+        let palette = [
+            "#E8321F", "#E07B00", "#2468D8", "#6D4AE8", "#1E9E6A", "#C2378A", "#6B6163",
+        ];
+        let project = Project {
+            name: name.trim().to_string(),
+            color: palette[self.projects.len() % palette.len()].into(),
+            parent_id: Some(group.to_string()),
+            ..Project::default()
+        };
         let id = project.id.clone();
         self.log_plain("created", &project.name, "project");
         self.projects.push(project);
@@ -349,8 +437,14 @@ impl AppData {
     }
     /// Delete a project. Its tasks go back to the Inbox.
     pub fn delete_project(&mut self, id: &str) {
-        let Some(name) = self.project(id).map(|p| p.name.clone()) else { return };
-        for t in self.tasks.iter_mut().filter(|t| t.project_id.as_deref() == Some(id)) {
+        let Some(name) = self.project(id).map(|p| p.name.clone()) else {
+            return;
+        };
+        for t in self
+            .tasks
+            .iter_mut()
+            .filter(|t| t.project_id.as_deref() == Some(id))
+        {
             t.project_id = None;
             t.section_id = None;
         }
@@ -359,7 +453,10 @@ impl AppData {
         self.log_plain("deleted", &name, "project");
     }
     pub fn add_group(&mut self, name: &str) -> String {
-        let group = ProjectGroup { name: name.trim().to_string(), ..ProjectGroup::default() };
+        let group = ProjectGroup {
+            name: name.trim().to_string(),
+            ..ProjectGroup::default()
+        };
         let id = group.id.clone();
         self.project_groups.push(group);
         id
@@ -369,14 +466,22 @@ impl AppData {
         if id == DEFAULT_GROUP {
             return;
         }
-        for p in self.projects.iter_mut().filter(|p| p.parent_id.as_deref() == Some(id)) {
+        for p in self
+            .projects
+            .iter_mut()
+            .filter(|p| p.parent_id.as_deref() == Some(id))
+        {
             p.parent_id = Some(DEFAULT_GROUP.into());
         }
         self.project_groups.retain(|g| g.id != id);
     }
     pub fn groups_sorted(&self) -> Vec<&ProjectGroup> {
         let mut out: Vec<&ProjectGroup> = self.project_groups.iter().collect();
-        out.sort_by(|a, b| (a.id != DEFAULT_GROUP).cmp(&(b.id != DEFAULT_GROUP)).then(a.sort_order.total_cmp(&b.sort_order)));
+        out.sort_by(|a, b| {
+            (a.id != DEFAULT_GROUP)
+                .cmp(&(b.id != DEFAULT_GROUP))
+                .then(a.sort_order.total_cmp(&b.sort_order))
+        });
         out
     }
     pub fn projects_in(&self, group: &str) -> Vec<&Project> {
@@ -393,19 +498,31 @@ impl AppData {
         out
     }
     pub fn add_section(&mut self, project_id: &str, name: &str) -> String {
-        let section = Section { name: name.trim().to_string(), project_id: project_id.to_string(), ..Section::default() };
+        let section = Section {
+            name: name.trim().to_string(),
+            project_id: project_id.to_string(),
+            ..Section::default()
+        };
         let id = section.id.clone();
         self.sections.push(section);
         id
     }
     pub fn delete_section(&mut self, id: &str) {
-        for t in self.tasks.iter_mut().filter(|t| t.section_id.as_deref() == Some(id)) {
+        for t in self
+            .tasks
+            .iter_mut()
+            .filter(|t| t.section_id.as_deref() == Some(id))
+        {
             t.section_id = None;
         }
         self.sections.retain(|s| s.id != id);
     }
     pub fn sections_of(&self, project_id: &str) -> Vec<&Section> {
-        let mut out: Vec<&Section> = self.sections.iter().filter(|s| s.project_id == project_id).collect();
+        let mut out: Vec<&Section> = self
+            .sections
+            .iter()
+            .filter(|s| s.project_id == project_id)
+            .collect();
         out.sort_by(|a, b| a.sort_order.total_cmp(&b.sort_order));
         out
     }
@@ -430,7 +547,10 @@ impl AppData {
             View::Tag(tag) => t.tags.iter().any(|x| x == tag),
             View::Search(q) => {
                 let q = q.to_lowercase();
-                !q.trim().is_empty() && (t.title.to_lowercase().contains(&q) || t.notes.to_lowercase().contains(&q) || t.tags.iter().any(|x| x.to_lowercase().contains(&q)))
+                !q.trim().is_empty()
+                    && (t.title.to_lowercase().contains(&q)
+                        || t.notes.to_lowercase().contains(&q)
+                        || t.tags.iter().any(|x| x.to_lowercase().contains(&q)))
             }
         }
     }
@@ -438,30 +558,52 @@ impl AppData {
     /// The tasks a view lists at its top level. A subtask shows on its own
     /// only when its parent is not in the same list.
     pub fn view_tasks(&self, view: &View, today: NaiveDate, show_completed: bool) -> Vec<&Task> {
-        let hit: Vec<&Task> = self.tasks.iter().filter(|t| self.matches(t, view, today) && (show_completed || !t.is_checked)).collect();
+        let hit: Vec<&Task> = self
+            .tasks
+            .iter()
+            .filter(|t| self.matches(t, view, today) && (show_completed || !t.is_checked))
+            .collect();
         let ids: HashSet<&str> = hit.iter().map(|t| t.id.as_str()).collect();
-        hit.into_iter().filter(|t| t.parent_id.as_deref().is_none_or(|p| !ids.contains(p))).collect()
+        hit.into_iter()
+            .filter(|t| t.parent_id.as_deref().is_none_or(|p| !ids.contains(p)))
+            .collect()
     }
 
     /// Open tasks a sidebar row counts.
     pub fn count(&self, view: &View, today: NaiveDate) -> usize {
-        self.tasks.iter().filter(|t| !t.is_checked && !t.is_note() && self.matches(t, view, today)).count()
+        self.tasks
+            .iter()
+            .filter(|t| !t.is_checked && !t.is_note() && self.matches(t, view, today))
+            .count()
     }
 
     pub fn sort_tasks(&self, tasks: &mut [&Task], sort: SortBy) {
         match sort {
             SortBy::Default => tasks.sort_by(|a, b| a.kanban_order.total_cmp(&b.kanban_order)),
-            SortBy::Priority => tasks.sort_by(|a, b| a.priority.cmp(&b.priority).then(a.kanban_order.total_cmp(&b.kanban_order))),
+            SortBy::Priority => tasks.sort_by(|a, b| {
+                a.priority
+                    .cmp(&b.priority)
+                    .then(a.kanban_order.total_cmp(&b.kanban_order))
+            }),
             SortBy::Date => tasks.sort_by(|a, b| {
                 let key = |t: &Task| (t.due_date.is_none(), t.due_date, t.due_time.clone());
-                key(a).cmp(&key(b)).then(a.kanban_order.total_cmp(&b.kanban_order))
+                key(a)
+                    .cmp(&key(b))
+                    .then(a.kanban_order.total_cmp(&b.kanban_order))
             }),
             SortBy::Name => tasks.sort_by_key(|t| t.display_title().to_lowercase()),
         }
     }
 
     /// Split a view's tasks into headed groups, each sorted.
-    pub fn grouped(&self, view: &View, group: GroupBy, sort: SortBy, today: NaiveDate, show_completed: bool) -> Vec<Group> {
+    pub fn grouped(
+        &self,
+        view: &View,
+        group: GroupBy,
+        sort: SortBy,
+        today: NaiveDate,
+        show_completed: bool,
+    ) -> Vec<Group> {
         let tasks = self.view_tasks(view, today, show_completed);
         struct Bucket<'a> {
             key: String,
@@ -475,35 +617,87 @@ impl AppData {
             let (key, label, overdue, target) = match group {
                 GroupBy::None => ("all".to_string(), String::new(), false, Target::Nothing),
                 GroupBy::Date => match t.due_date {
-                    Some(d) if d < today && !t.is_checked => ("0".into(), "Overdue".into(), true, Target::Nothing),
-                    Some(d) => (format!("1{}", d.format("%Y%m%d")), day_label(d, today), false, Target::Date(Some(d))),
+                    Some(d) if d < today && !t.is_checked => {
+                        ("0".into(), "Overdue".into(), true, Target::Nothing)
+                    }
+                    Some(d) => (
+                        format!("1{}", d.format("%Y%m%d")),
+                        day_label(d, today),
+                        false,
+                        Target::Date(Some(d)),
+                    ),
                     None => ("9".into(), "No date".into(), false, Target::Date(None)),
                 },
                 GroupBy::Project => {
                     let name = self.project_name(t.project_id.as_deref());
-                    let order = if t.project_id.is_none() { "0".to_string() } else { format!("1{}", name.to_lowercase()) };
+                    let order = if t.project_id.is_none() {
+                        "0".to_string()
+                    } else {
+                        format!("1{}", name.to_lowercase())
+                    };
                     (order, name, false, Target::Project(t.project_id.clone()))
                 }
-                GroupBy::Section => match t.section_id.as_deref().and_then(|id| self.sections.iter().find(|s| s.id == id)) {
-                    Some(s) => (section_key(s), s.name.clone(), false, Target::Section(Some(s.id.clone()))),
-                    None => ("0".into(), "No section".into(), false, Target::Section(None)),
+                GroupBy::Section => match t
+                    .section_id
+                    .as_deref()
+                    .and_then(|id| self.sections.iter().find(|s| s.id == id))
+                {
+                    Some(s) => (
+                        section_key(s),
+                        s.name.clone(),
+                        false,
+                        Target::Section(Some(s.id.clone())),
+                    ),
+                    None => (
+                        "0".into(),
+                        "No section".into(),
+                        false,
+                        Target::Section(None),
+                    ),
                 },
-                GroupBy::Priority => (t.priority.to_string(), if t.priority >= 4 { "No priority".into() } else { format!("Priority {}", t.priority) }, false, Target::Priority(t.priority)),
+                GroupBy::Priority => (
+                    t.priority.to_string(),
+                    if t.priority >= 4 {
+                        "No priority".into()
+                    } else {
+                        format!("Priority {}", t.priority)
+                    },
+                    false,
+                    Target::Priority(t.priority),
+                ),
             };
             match buckets.iter_mut().find(|b| b.key == key) {
                 Some(b) => b.tasks.push(t),
-                None => buckets.push(Bucket { key, label, overdue, target, tasks: vec![t] }),
+                None => buckets.push(Bucket {
+                    key,
+                    label,
+                    overdue,
+                    target,
+                    tasks: vec![t],
+                }),
             }
         }
         // A project view shows its empty sections too, so tasks can be dropped in.
         if let (GroupBy::Section, View::Project(id)) = (group, view) {
             if !buckets.iter().any(|b| b.key == "0") {
-                buckets.push(Bucket { key: "0".into(), label: "No section".into(), overdue: false, target: Target::Section(None), tasks: Vec::new() });
+                buckets.push(Bucket {
+                    key: "0".into(),
+                    label: "No section".into(),
+                    overdue: false,
+                    target: Target::Section(None),
+                    tasks: Vec::new(),
+                });
             }
             for s in self.sections_of(id) {
                 let key = section_key(s);
                 if !buckets.iter().any(|b| b.key == key) {
-                    buckets.push(Bucket { key, label: s.name.clone(), overdue: false, target: Target::Section(Some(s.id.clone())), tasks: Vec::new() });
+                    buckets.push(Bucket {
+                        key,
+                        label: s.name.clone(),
+                        overdue: false,
+                        target: Target::Section(Some(s.id.clone())),
+                        tasks: Vec::new(),
+                    });
                 }
             }
         }
@@ -511,8 +705,21 @@ impl AppData {
         buckets
             .into_iter()
             .map(|mut b| {
-                self.sort_tasks(&mut b.tasks, if group == GroupBy::Date && sort == SortBy::Default { SortBy::Date } else { sort });
-                Group { key: b.key, label: b.label, overdue: b.overdue, target: b.target, task_ids: b.tasks.into_iter().map(|t| t.id.clone()).collect() }
+                self.sort_tasks(
+                    &mut b.tasks,
+                    if group == GroupBy::Date && sort == SortBy::Default {
+                        SortBy::Date
+                    } else {
+                        sort
+                    },
+                );
+                Group {
+                    key: b.key,
+                    label: b.label,
+                    overdue: b.overdue,
+                    target: b.target,
+                    task_ids: b.tasks.into_iter().map(|t| t.id.clone()).collect(),
+                }
             })
             .collect()
     }
@@ -543,10 +750,12 @@ impl AppData {
             .iter()
             .filter(|t| !t.is_checked)
             .filter(|t| match (t.due_date, t.due_time.as_deref()) {
-                (Some(date), Some(time)) => chrono::NaiveTime::parse_from_str(time, "%H:%M").ok().is_some_and(|tm| {
-                    let due = date.and_time(tm);
-                    due <= now && now - due < Duration::hours(12)
-                }),
+                (Some(date), Some(time)) => chrono::NaiveTime::parse_from_str(time, "%H:%M")
+                    .ok()
+                    .is_some_and(|tm| {
+                        let due = date.and_time(tm);
+                        due <= now && now - due < Duration::hours(12)
+                    }),
                 _ => false,
             })
             .collect()
@@ -570,10 +779,14 @@ mod tests {
     use crate::core::parser::parse;
 
     fn at() -> NaiveDateTime {
-        NaiveDate::from_ymd_opt(2026, 12, 7).unwrap().and_hms_opt(10, 0, 0).unwrap()
+        NaiveDate::from_ymd_opt(2026, 12, 7)
+            .unwrap()
+            .and_hms_opt(10, 0, 0)
+            .unwrap()
     }
     fn add(d: &mut AppData, text: &str) -> String {
-        d.add_parsed(parse(text, at()), &AddContext::default()).unwrap()
+        d.add_parsed(parse(text, at()), &AddContext::default())
+            .unwrap()
     }
 
     #[test]
@@ -586,18 +799,40 @@ mod tests {
         assert_eq!(t.tags, vec!["errand"]);
         add(&mut d, "Second #personal");
         assert_eq!(d.projects.len(), 1, "the same project, whatever the case");
-        assert!(d.add_parsed(parse("   ", at()), &AddContext::default()).is_none());
-        assert_eq!(d.action_logs.iter().filter(|l| l.action_type == "created" && l.task_id.is_some()).count(), 2);
+        assert!(d
+            .add_parsed(parse("   ", at()), &AddContext::default())
+            .is_none());
+        assert_eq!(
+            d.action_logs
+                .iter()
+                .filter(|l| l.action_type == "created" && l.task_id.is_some())
+                .count(),
+            2
+        );
     }
 
     #[test]
     fn subtasks_follow_their_parent() {
         let mut d = AppData::default();
         let parent = add(&mut d, "Plan trip #Travel");
-        let ctx = AddContext { parent_id: Some(parent.clone()), ..Default::default() };
+        let ctx = AddContext {
+            parent_id: Some(parent.clone()),
+            ..Default::default()
+        };
         let child = d.add_parsed(parse("Book flights", at()), &ctx).unwrap();
-        let grandchild = d.add_parsed(parse("Compare prices", at()), &AddContext { parent_id: Some(child.clone()), ..Default::default() }).unwrap();
-        assert_eq!(d.task(&grandchild).unwrap().project_id, d.task(&parent).unwrap().project_id);
+        let grandchild = d
+            .add_parsed(
+                parse("Compare prices", at()),
+                &AddContext {
+                    parent_id: Some(child.clone()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        assert_eq!(
+            d.task(&grandchild).unwrap().project_id,
+            d.task(&parent).unwrap().project_id
+        );
         assert_eq!(d.descendants(&parent).len(), 2);
         assert_eq!(d.subtask_progress(&parent), (0, 2));
         d.toggle(&grandchild, at());
@@ -615,10 +850,22 @@ mod tests {
         let mut d = AppData::default();
         let id = add(&mut d, "One");
         assert!(d.toggle(&id, at()).completed);
-        assert_eq!(d.action_logs.iter().filter(|l| l.action_type == "completed").count(), 1);
+        assert_eq!(
+            d.action_logs
+                .iter()
+                .filter(|l| l.action_type == "completed")
+                .count(),
+            1
+        );
         assert!(d.task(&id).unwrap().completed_at.is_some());
         assert!(!d.toggle(&id, at()).completed);
-        assert_eq!(d.action_logs.iter().filter(|l| l.action_type == "completed").count(), 0);
+        assert_eq!(
+            d.action_logs
+                .iter()
+                .filter(|l| l.action_type == "completed")
+                .count(),
+            0
+        );
     }
 
     #[test]
@@ -648,14 +895,33 @@ mod tests {
         assert_eq!(d.count(&View::Upcoming, today), 2);
         assert_eq!(d.count(&View::Tag("deep".into()), today), 1);
         assert_eq!(d.view_tasks(&View::Today, today, true).len(), 3);
-        assert_eq!(d.view_tasks(&View::Search("SOON".into()), today, false).len(), 1);
+        assert_eq!(
+            d.view_tasks(&View::Search("SOON".into()), today, false)
+                .len(),
+            1
+        );
         assert_eq!(d.tags(), vec![("deep".to_string(), 1)]);
 
         let work = d.project_by_name("work").unwrap().id.clone();
-        let groups = d.grouped(&View::Project(work), GroupBy::Date, SortBy::Default, today, false);
-        assert_eq!(groups.iter().map(|g| g.label.as_str()).collect::<Vec<_>>(), vec!["Overdue", "Today"]);
+        let groups = d.grouped(
+            &View::Project(work),
+            GroupBy::Date,
+            SortBy::Default,
+            today,
+            false,
+        );
+        assert_eq!(
+            groups.iter().map(|g| g.label.as_str()).collect::<Vec<_>>(),
+            vec!["Overdue", "Today"]
+        );
         assert!(groups[0].overdue);
-        let groups = d.grouped(&View::Upcoming, GroupBy::Priority, SortBy::Name, today, false);
+        let groups = d.grouped(
+            &View::Upcoming,
+            GroupBy::Priority,
+            SortBy::Name,
+            today,
+            false,
+        );
         assert_eq!(groups.len(), 1);
     }
 

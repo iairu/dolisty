@@ -13,7 +13,9 @@ use std::path::{Path, PathBuf};
 pub fn data_dir() -> PathBuf {
     match std::env::var_os("DOLISTY_HOME").filter(|v| !v.is_empty()) {
         Some(dir) => PathBuf::from(dir),
-        None => dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("Dolisty"),
+        None => dirs::data_dir()
+            .unwrap_or_else(|| PathBuf::from("."))
+            .join("Dolisty"),
     }
 }
 
@@ -40,7 +42,12 @@ impl Store {
         let text = match fs::read_to_string(&path) {
             Ok(text) => text,
             Err(e) if e.kind() == io::ErrorKind::NotFound => return (AppData::default(), None),
-            Err(e) => return (AppData::default(), Some(format!("Could not read {}: {e}", path.display()))),
+            Err(e) => {
+                return (
+                    AppData::default(),
+                    Some(format!("Could not read {}: {e}", path.display())),
+                )
+            }
         };
         match serde_json::from_str::<AppData>(&text) {
             Ok(mut data) => {
@@ -48,9 +55,16 @@ impl Store {
                 (data, None)
             }
             Err(e) => {
-                let aside = self.dir.join(format!("data.broken-{}.json", Utc::now().format("%Y%m%d-%H%M%S")));
+                let aside = self.dir.join(format!(
+                    "data.broken-{}.json",
+                    Utc::now().format("%Y%m%d-%H%M%S")
+                ));
                 let kept = fs::rename(&path, &aside).is_ok();
-                let note = if kept { format!("The data file could not be read ({e}). It was kept as {} and Dolisty started empty.", aside.display()) } else { format!("The data file could not be read ({e}).") };
+                let note = if kept {
+                    format!("The data file could not be read ({e}). It was kept as {} and Dolisty started empty.", aside.display())
+                } else {
+                    format!("The data file could not be read ({e}).")
+                };
                 (AppData::default(), Some(note))
             }
         }
@@ -61,7 +75,10 @@ impl Store {
     pub fn save(&self, data: &AppData) -> io::Result<()> {
         fs::create_dir_all(&self.dir)?;
         let tmp = self.dir.join("data.json.tmp");
-        fs::write(&tmp, serde_json::to_vec_pretty(data).map_err(io::Error::other)?)?;
+        fs::write(
+            &tmp,
+            serde_json::to_vec_pretty(data).map_err(io::Error::other)?,
+        )?;
         fs::rename(&tmp, self.file())
     }
 
@@ -69,14 +86,20 @@ impl Store {
     pub fn attach(&self, source: &Path) -> io::Result<String> {
         let dir = self.attachments_dir();
         fs::create_dir_all(&dir)?;
-        let name = source.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "file".into());
+        let name = source
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "file".into());
         let stored = format!("{}-{}", &new_id()[..8], name);
         fs::copy(source, dir.join(&stored))?;
         Ok(stored)
     }
     pub fn attachment_path(&self, stored: &str) -> PathBuf {
         // Stored names never contain a path; drop anything that tries to.
-        let safe = Path::new(stored).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let safe = Path::new(stored)
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
         self.attachments_dir().join(safe)
     }
     pub fn remove_attachment(&self, stored: &str) {
@@ -96,20 +119,40 @@ pub fn attachment_label(stored: &str) -> &str {
 /// points at a parent, project or section that is gone.
 pub fn normalise(data: &mut AppData) {
     if !data.project_groups.iter().any(|g| g.id == DEFAULT_GROUP) {
-        data.project_groups.insert(0, ProjectGroup { id: DEFAULT_GROUP.into(), name: "Default".into(), sort_order: 0.0, ..ProjectGroup::default() });
+        data.project_groups.insert(
+            0,
+            ProjectGroup {
+                id: DEFAULT_GROUP.into(),
+                name: "Default".into(),
+                sort_order: 0.0,
+                ..ProjectGroup::default()
+            },
+        );
     }
-    let task_ids: std::collections::HashSet<String> = data.tasks.iter().map(|t| t.id.clone()).collect();
-    let project_ids: std::collections::HashSet<String> = data.projects.iter().map(|p| p.id.clone()).collect();
-    let section_ids: std::collections::HashSet<String> = data.sections.iter().map(|s| s.id.clone()).collect();
+    let task_ids: std::collections::HashSet<String> =
+        data.tasks.iter().map(|t| t.id.clone()).collect();
+    let project_ids: std::collections::HashSet<String> =
+        data.projects.iter().map(|p| p.id.clone()).collect();
+    let section_ids: std::collections::HashSet<String> =
+        data.sections.iter().map(|s| s.id.clone()).collect();
     for t in &mut data.tasks {
-        if t.parent_id.as_ref().is_some_and(|p| !task_ids.contains(p) || *p == t.id) {
+        if t.parent_id
+            .as_ref()
+            .is_some_and(|p| !task_ids.contains(p) || *p == t.id)
+        {
             t.parent_id = None;
         }
-        if t.project_id.as_ref().is_some_and(|p| !project_ids.contains(p)) {
+        if t.project_id
+            .as_ref()
+            .is_some_and(|p| !project_ids.contains(p))
+        {
             t.project_id = None;
             t.section_id = None;
         }
-        if t.section_id.as_ref().is_some_and(|s| !section_ids.contains(s)) {
+        if t.section_id
+            .as_ref()
+            .is_some_and(|s| !section_ids.contains(s))
+        {
             t.section_id = None;
         }
         t.priority = t.priority.clamp(1, 4);
@@ -131,7 +174,15 @@ struct Backup {
 
 /// A backup in the same shape the Svelte app wrote, plus the action log.
 pub fn export_json(data: &AppData) -> String {
-    let backup = Backup { version: 1, timestamp: Utc::now().to_rfc3339(), tasks: data.tasks.clone(), projects: data.projects.clone(), project_groups: data.project_groups.clone(), sections: data.sections.clone(), action_logs: data.action_logs.clone() };
+    let backup = Backup {
+        version: 1,
+        timestamp: Utc::now().to_rfc3339(),
+        tasks: data.tasks.clone(),
+        projects: data.projects.clone(),
+        project_groups: data.project_groups.clone(),
+        sections: data.sections.clone(),
+        action_logs: data.action_logs.clone(),
+    };
     serde_json::to_string_pretty(&backup).unwrap_or_default()
 }
 
@@ -140,10 +191,21 @@ fn csv_cell(s: &str) -> String {
 }
 
 pub fn export_csv(data: &AppData) -> String {
-    let mut out = String::from("ID,Title,IsChecked,Priority,DueDate,DueTime,Project,Section,Tags\n");
+    let mut out =
+        String::from("ID,Title,IsChecked,Priority,DueDate,DueTime,Project,Section,Tags\n");
     for t in &data.tasks {
-        let section = t.section_id.as_deref().and_then(|id| data.sections.iter().find(|s| s.id == id)).map(|s| s.name.as_str()).unwrap_or("");
-        let project = t.project_id.as_deref().and_then(|id| data.project(id)).map(|p| p.name.as_str()).unwrap_or("");
+        let section = t
+            .section_id
+            .as_deref()
+            .and_then(|id| data.sections.iter().find(|s| s.id == id))
+            .map(|s| s.name.as_str())
+            .unwrap_or("");
+        let project = t
+            .project_id
+            .as_deref()
+            .and_then(|id| data.project(id))
+            .map(|p| p.name.as_str())
+            .unwrap_or("");
         out += &format!(
             "{},{},{},{},{},{},{},{},{}\n",
             t.id,
@@ -171,12 +233,22 @@ pub struct Imported {
 /// already exists takes the newer of the two versions and keeps the tags and
 /// comments of both.
 pub fn import_json(data: &mut AppData, text: &str) -> Result<Imported, String> {
-    let backup: Backup = serde_json::from_str(text).map_err(|e| format!("This file is not a Dolisty backup: {e}"))?;
-    if backup.tasks.is_empty() && backup.projects.is_empty() && backup.project_groups.is_empty() && backup.sections.is_empty() {
+    let backup: Backup = serde_json::from_str(text)
+        .map_err(|e| format!("This file is not a Dolisty backup: {e}"))?;
+    if backup.tasks.is_empty()
+        && backup.projects.is_empty()
+        && backup.project_groups.is_empty()
+        && backup.sections.is_empty()
+    {
         return Err("This file holds no tasks or projects.".into());
     }
     let mut out = Imported::default();
-    let index: HashMap<String, usize> = data.tasks.iter().enumerate().map(|(i, t)| (t.id.clone(), i)).collect();
+    let index: HashMap<String, usize> = data
+        .tasks
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.id.clone(), i))
+        .collect();
     for mut incoming in backup.tasks {
         match index.get(&incoming.id) {
             Some(&i) => {
@@ -199,7 +271,8 @@ pub fn import_json(data: &mut AppData, text: &str) -> Result<Imported, String> {
                 if incoming.updated_at >= existing.updated_at {
                     data.tasks[i] = incoming;
                 } else {
-                    let (tags, attachments, comments) = (incoming.tags, incoming.attachments, incoming.comments);
+                    let (tags, attachments, comments) =
+                        (incoming.tags, incoming.attachments, incoming.comments);
                     let keep = &mut data.tasks[i];
                     keep.tags = tags;
                     keep.attachments = attachments;
@@ -268,7 +341,11 @@ mod tests {
         let (data, note) = store.load();
         assert!(data.tasks.is_empty());
         assert!(note.unwrap().contains("kept as"));
-        let kept: Vec<_> = fs::read_dir(dir.path()).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with("data.broken-")).collect();
+        let kept: Vec<_> = fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().starts_with("data.broken-"))
+            .collect();
         assert_eq!(kept.len(), 1);
         assert_eq!(fs::read_to_string(kept[0].path()).unwrap(), "{ not json");
     }
@@ -283,10 +360,20 @@ mod tests {
           "sections":[{"id":"s1","name":"Doing","projectId":"p1","sortOrder":0,"updatedAt":"2026-03-02T08:00:00.000Z"}]}"##;
         let mut data = AppData::default();
         let got = import_json(&mut data, backup).unwrap();
-        assert_eq!(got, Imported { tasks_added: 2, tasks_updated: 0, projects: 1 });
+        assert_eq!(
+            got,
+            Imported {
+                tasks_added: 2,
+                tasks_updated: 0,
+                projects: 1
+            }
+        );
         assert_eq!(data.project_groups.len(), 2);
         assert_eq!(data.task("t2").unwrap().parent_id.as_deref(), Some("t1"));
-        assert!(data.task("t2").unwrap().project_id.is_none(), "a project that is not in the file is dropped");
+        assert!(
+            data.task("t2").unwrap().project_id.is_none(),
+            "a project that is not in the file is dropped"
+        );
         // Importing the same file again changes nothing but the counts.
         let again = import_json(&mut data, backup).unwrap();
         assert_eq!((again.tasks_added, again.tasks_updated), (0, 2));
@@ -319,7 +406,11 @@ mod tests {
         import_json(&mut other, &export_json(&data)).unwrap();
         assert_eq!(other.tasks, data.tasks);
         let csv = export_csv(&data);
-        assert!(csv.lines().nth(1).unwrap().contains("\"Say \"\"hi\"\", then leave\""));
+        assert!(csv
+            .lines()
+            .nth(1)
+            .unwrap()
+            .contains("\"Say \"\"hi\"\", then leave\""));
         assert!(csv.lines().nth(1).unwrap().ends_with("\"a b\""));
     }
 
@@ -331,8 +422,14 @@ mod tests {
         fs::write(&source, "hello").unwrap();
         let stored = store.attach(&source).unwrap();
         assert_eq!(attachment_label(&stored), "notes.txt");
-        assert_eq!(fs::read_to_string(store.attachment_path(&stored)).unwrap(), "hello");
-        assert_eq!(store.attachment_path("../../etc/passwd"), store.attachments_dir().join("passwd"));
+        assert_eq!(
+            fs::read_to_string(store.attachment_path(&stored)).unwrap(),
+            "hello"
+        );
+        assert_eq!(
+            store.attachment_path("../../etc/passwd"),
+            store.attachments_dir().join("passwd")
+        );
         store.remove_attachment(&stored);
         assert!(!store.attachment_path(&stored).exists());
     }

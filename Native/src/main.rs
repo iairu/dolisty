@@ -13,15 +13,29 @@ const DEMO_ENV: &str = "DOLISTY_DEMO";
 const SHOT_ENV: &str = "DOLISTY_SCREENSHOT";
 const PAGE_ENV: &str = "DOLISTY_PAGE";
 const THEME_ENV: &str = "DOLISTY_THEME";
+const SIZE_ENV: &str = "DOLISTY_SIZE";
 
+/// The window icon. On Windows it is set from the exe's icon resource
+/// instead (see `dolisty::win`), in exactly the sizes Windows asks for; an
+/// empty icon here stops eframe from putting its own scaled copy over it.
+#[cfg(windows)]
+fn icon() -> eframe::egui::IconData {
+    eframe::egui::IconData::default()
+}
+
+#[cfg(not(windows))]
 fn icon() -> eframe::egui::IconData {
     // The same mark the installers use.
-    let png = include_bytes!("../packaging/icons/128x128.png");
+    let png = include_bytes!("../packaging/icons/256x256.png");
     match image::load_from_memory(png) {
         Ok(img) => {
             let img = img.to_rgba8();
             let (width, height) = img.dimensions();
-            eframe::egui::IconData { rgba: img.into_raw(), width, height }
+            eframe::egui::IconData {
+                rgba: img.into_raw(),
+                width,
+                height,
+            }
         }
         Err(_) => eframe::egui::IconData::default(),
     }
@@ -47,7 +61,12 @@ fn open_page(app: &mut App, page: &str) {
         "settings" => app.page = Page::Settings,
         "task" => {
             app.view = View::Today;
-            let first = app.data.tasks.iter().find(|t| !t.is_checked && !t.notes.is_empty()).map(|t| t.id.clone());
+            let first = app
+                .data
+                .tasks
+                .iter()
+                .find(|t| !t.is_checked && !t.notes.is_empty())
+                .map(|t| t.id.clone());
             if let Some(id) = first {
                 app.open_detail(&id);
             }
@@ -62,8 +81,13 @@ fn main() -> eframe::Result<()> {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
-    let demo = std::env::var(DEMO_ENV).map(|v| !v.is_empty() && v != "0").unwrap_or(false);
-    let screenshot = std::env::var(SHOT_ENV).ok().filter(|v| !v.is_empty()).map(std::path::PathBuf::from);
+    let demo = std::env::var(DEMO_ENV)
+        .map(|v| !v.is_empty() && v != "0")
+        .unwrap_or(false);
+    let screenshot = std::env::var(SHOT_ENV)
+        .ok()
+        .filter(|v| !v.is_empty())
+        .map(std::path::PathBuf::from);
 
     // Windows machines without an OpenGL 2 driver (virtual machines, remote
     // desktop, old graphics drivers) cannot start the first renderer; the
@@ -110,23 +134,42 @@ fn load(demo: bool) -> App {
     app
 }
 
-fn run(renderer: eframe::Renderer, demo: bool, screenshot: Option<std::path::PathBuf>) -> eframe::Result<()> {
+fn run(
+    renderer: eframe::Renderer,
+    demo: bool,
+    screenshot: Option<std::path::PathBuf>,
+) -> eframe::Result<()> {
     let app = load(demo);
+    // DOLISTY_SIZE=WIDTHxHEIGHT opens the window at that size (screenshots).
+    let size = std::env::var(SIZE_ENV)
+        .ok()
+        .and_then(|v| {
+            v.split_once('x').and_then(|(w, h)| {
+                Some([w.trim().parse::<f32>().ok()?, h.trim().parse::<f32>().ok()?])
+            })
+        })
+        .unwrap_or([1240.0, 800.0]);
     let viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Dolisty")
         .with_app_id("app.dolisty.desktop")
         // Dolisty draws its own title bar (ui/chrome.rs).
         .with_decorations(false)
         .with_resizable(true)
-        .with_min_inner_size([760.0, 520.0])
-        .with_inner_size([1240.0, 800.0])
+        .with_min_inner_size([400.0, 480.0])
+        .with_inner_size(size)
         .with_icon(Arc::new(icon()));
-    let options = eframe::NativeOptions { viewport, renderer, ..Default::default() };
+    let options = eframe::NativeOptions {
+        viewport,
+        renderer,
+        ..Default::default()
+    };
     eframe::run_native(
         "dolisty",
         options,
         Box::new(move |cc| {
             theme::install_fonts(&cc.egui_ctx);
+            #[cfg(windows)]
+            dolisty::win::decorate(cc);
             Ok(Box::new(Window::new(app, screenshot)))
         }),
     )
