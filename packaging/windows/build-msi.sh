@@ -40,7 +40,14 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 python3 "$here/license-rtf.py" "$root/LICENSE" "$work/License.rtf"
 
-(cd "$work" && wixl --arch x64 --ext ui \
+# The stock wizard artwork is replaced by Dolisty's: wixl loads the dialog
+# bitmaps from its extension directory, so use a copy with ours dropped in.
+extsrc="$(ls -d /usr/share/wixl-*/ext | head -n1)"
+[ -d "$extsrc/ui" ] || { echo "wixl UI extension not found under /usr/share/wixl-*/ext" >&2; exit 1; }
+cp -r "$extsrc" "$work/ext"
+cp "$here/bitmaps/dlgbmp.bmp" "$here/bitmaps/bannrbmp.bmp" "$work/ext/ui/bitmaps/"
+
+(cd "$work" && wixl --arch x64 --extdir "$work/ext" --ext ui \
   -D Version="$version" -D ExePath="$exe" -D IconPath="$icon" \
   -o "$msi" "$here/dolisty.wxs")
 

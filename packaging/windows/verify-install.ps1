@@ -57,7 +57,10 @@ Assert ($icons -ge 1) "dolisty.exe carries an icon resource (found $icons)"
 $arp = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
   Where-Object { $_.DisplayName -eq 'Dolisty' }
 Assert ($null -ne $arp) 'Dolisty is listed in Installed apps'
-Assert ($arp.DisplayIcon -and (Test-Path $arp.DisplayIcon)) "Installed apps icon file exists ($($arp.DisplayIcon))"
+# Windows Installer keeps the Installed apps icon as the product's ProductIcon.
+$product = Get-ItemProperty 'HKLM:\Software\Classes\Installer\Products\*' |
+  Where-Object { $_.ProductName -eq 'Dolisty' }
+Assert ($product.ProductIcon -and (Test-Path $product.ProductIcon)) "Installed apps icon file exists ($($product.ProductIcon))"
 Assert ($arp.DisplayVersion -match '^\d+\.\d+\.\d+') "Installed apps version ($($arp.DisplayVersion))"
 
 # 4. The installed app starts and stays up.

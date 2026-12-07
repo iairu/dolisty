@@ -13,7 +13,8 @@
   The setup wizard (license agreement, Install, progress, Finish) is the
   stock WixUI_Minimal set. It needs the UI extension (the "ui" extension of wixl, or
   WixUIExtension of light) and a License.rtf in the working directory, which
-  build-msi.sh generates from the repository LICENSE.
+  build-msi.sh generates from the repository LICENSE. The wizard artwork is
+  packaging/windows/bitmaps/ (dlgbmp.bmp 493x312, bannrbmp.bmp 493x58).
 
   The UpgradeCode must never change: it is what lets a newer MSI replace an
   older install. The Product Id is "*" so that every build is a major upgrade.
