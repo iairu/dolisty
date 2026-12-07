@@ -1,15 +1,40 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="_Assets/dolisty-logo-dark.png">
+  <img alt="dolisty" src="_Assets/dolisty-logo.png" width="420">
+</picture>
 
-![2DoListy Logo](_Assets/logo.png)
+# Dolisty
 
-# twodolisty
+A fast to-do list with nested tasks, boards, a calendar and karma. Formerly **2DoListy**.
 
-Todo List Application for macOS and Web.
+![Dolisty](_Assets/dolisty-screenshot.png)
 
-Windows, Linux, iOS coming soon.
+## Native app (Windows, Linux)
 
-![2DoListy Screenshot](_Assets/screenshot.png)
+The desktop app is now written in Rust with a native interface ([egui](https://github.com/emilk/egui)), in [`Native/`](Native/). It needs no web view, starts instantly, and keeps your tasks in one JSON file on your computer:
 
-Built with ❤️ using Tauri and Svelte.
+* Windows: `%APPDATA%\Dolisty\data.json`
+* Linux: `~/.local/share/Dolisty/data.json`
+* macOS: `~/Library/Application Support/Dolisty/data.json`
+
+Set `DOLISTY_HOME` to keep the data somewhere else. To bring tasks over from the old app, export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
+
+Installers (Windows msi, Linux AppImage and deb) are built by the [Dolisty workflow](.github/workflows/dolisty.yml) and published on every `dolisty-v*` tag.
+
+Build it yourself:
+
+```sh
+cd Native
+cargo run --release          # your own data
+DOLISTY_DEMO=1 cargo run     # sample data, nothing is saved
+cargo test                   # unit and interface tests
+```
+
+The brand assets (mark, app icon, wordmark) are in [`_Assets/`](_Assets/): `dolisty-mark.svg`, `dolisty-mark-small.svg` (16 to 24 px), `dolisty-icon.svg` and `dolisty-logo.png`.
+
+## Legacy web and Tauri app
+
+The Svelte app in `Web/` and its Tauri shell in `Tauri/` still build as before (`release.yml`, tags `v*`). The feature list below describes them; the native app covers the same features except the custom notification window, attachment previews and the Retro, XP, 2012, Ponyhoof and Matrix themes (it has its own light, dark and ten tinted themes instead).
 
 ## Features
 

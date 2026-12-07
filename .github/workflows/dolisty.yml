@@ -1,0 +1,179 @@
+name: Dolisty
+
+# The native Dolisty app in Native/: tests, a real window on every page, and
+# the installers (Windows msi, Linux AppImage and deb; the macOS dmg is
+# switched off until it has been tried on a real Mac).
+#
+# A tag "dolisty-v<version>" also publishes the installers as a GitHub
+# release. The older Tauri build keeps its own workflow (release.yml, tags v*).
+
+on:
+  push:
+    branches: [master]
+    tags: ['dolisty-v*']
+    paths:
+      - 'Native/**'
+      - '.github/workflows/dolisty.yml'
+  pull_request:
+    paths:
+      - 'Native/**'
+      - '.github/workflows/dolisty.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: dolisty-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  test:
+    name: Dolisty tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /Native/
+          sparse-checkout-cone-mode: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Native
+          cache-on-failure: true
+      - name: Install system libraries (window smoke test)
+        run: >
+          sudo apt-get update && sudo apt-get install -y
+          xvfb libxkbcommon-x11-0 libegl1 libgl1-mesa-dri
+      - name: Unit and UI tests
+        working-directory: Native
+        run: cargo test --locked
+      - name: Clippy
+        working-directory: Native
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Open every page in a real window (demo data)
+        working-directory: Native
+        run: |
+          mkdir -p target/shots
+          for theme in light dark; do
+            for page in today upcoming board calendar task karma history tags settings; do
+              DOLISTY_DEMO=1 DOLISTY_PAGE=$page DOLISTY_THEME=$theme \
+              DOLISTY_SCREENSHOT=target/shots/$page-$theme.png \
+                timeout 120 xvfb-run -a -s "-screen 0 1240x800x24" target/debug/dolisty
+              test -s target/shots/$page-$theme.png
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolisty-screenshots
+          path: Native/target/shots
+
+  package:
+    name: Installer (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux AppImage
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            formats: appimage,deb
+          - name: Windows msi
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            formats: wix
+          # The macOS installers are switched off until they have been tried on a
+          # real Mac. To bring them back, uncomment these entries (the steps
+          # below, verify.sh and the release job already handle dmg).
+          # - name: macOS dmg (Apple silicon)
+          #   os: macos-latest
+          #   target: aarch64-apple-darwin
+          #   formats: dmg
+          # - name: macOS dmg (Intel)
+          #   os: macos-15-intel
+          #   target: x86_64-apple-darwin
+          #   formats: dmg
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /Native/
+          sparse-checkout-cone-mode: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Native
+          cache-on-failure: true
+          key: ${{ matrix.target }}
+      - name: Install Linux packaging libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfuse2 file xvfb libxkbcommon-x11-0 libegl1 libgl1-mesa-dri
+      - name: Install cargo-packager
+        run: cargo install cargo-packager --locked --version 0.11.8
+      - name: Build
+        working-directory: Native
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Package
+        working-directory: Native
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            # cargo-packager caches its AppRun launcher as rwxr--r--, and
+            # appimagetool refuses a launcher other users cannot execute.
+            # A first pass fetches the launcher; widen it, then pack for real.
+            cargo packager --release --target ${{ matrix.target }} --formats appimage || true
+            chmod 755 "$HOME"/.cache/.cargo-packager/AppImage/AppRun-*
+          fi
+          cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolisty-${{ matrix.target }}
+          if-no-files-found: error
+          path: |
+            Native/target/installers/*.AppImage
+            Native/target/installers/*.deb
+            Native/target/installers/*.msi
+            Native/target/installers/*.dmg
+      - name: Check the installer holds a Dolisty that starts
+        working-directory: Native
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: packaging/verify.sh "${{ matrix.target }}"
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/dolisty-v')
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dolisty-*-*
+          path: installers
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" installers/*
+          --repo "$GITHUB_REPOSITORY"
+          --title "Dolisty ${GITHUB_REF_NAME#dolisty-v}"
+          --notes "Installers for Windows (msi) and Linux (AppImage, deb). Your tasks stay on your computer; an old 2DoListy JSON backup imports from Settings > Data."

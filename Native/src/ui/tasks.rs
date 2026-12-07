@@ -1,0 +1,817 @@
+//! The task views: header and quick add, then the list, the board or the
+//! calendar, and the bar that appears when several tasks are selected.
+
+use super::app::{Action, App, Dialog, Mode, Prompt, TaskDrag};
+use super::theme;
+use super::widgets;
+use crate::core::model::Task;
+use crate::core::ops::{self, AddContext, Group, GroupBy, SortBy, Target, View};
+use crate::core::{parser, recurrence, store};
+use chrono::{Datelike, Duration, NaiveDate};
+use eframe::egui::accesskit::Role;
+use eframe::egui::{self, pos2, vec2, Align2, Color32, CornerRadius, Id, Key, Rect, Sense, Stroke, StrokeKind, Ui, WidgetInfo};
+use std::collections::BTreeMap;
+
+/// What one line of the list shows, copied out of the data for the frame.
+#[derive(Clone)]
+pub(crate) struct Row {
+    pub id: String,
+    pub title: String,
+    pub checked: bool,
+    pub note: bool,
+    pub priority: u8,
+    pub due: Option<NaiveDate>,
+    pub time: Option<String>,
+    pub repeat: Option<String>,
+    pub tags: Vec<String>,
+    pub depth: usize,
+    pub kids: bool,
+    pub collapsed: bool,
+    pub progress: (usize, usize),
+    pub project: String,
+    pub comments: usize,
+    pub files: usize,
+    pub has_notes: bool,
+    pub has_parent: bool,
+}
+
+impl App {
+    fn row_of(&self, t: &Task, depth: usize) -> Row {
+        let progress = self.data.subtask_progress(&t.id);
+        Row {
+            id: t.id.clone(),
+            title: t.display_title().to_string(),
+            checked: t.is_checked,
+            note: t.is_note(),
+            priority: t.priority,
+            due: t.due_date,
+            time: t.due_time.clone(),
+            repeat: t.recurrence_rule.as_ref().filter(|_| t.is_recurring).map(recurrence::describe),
+            tags: t.tags.clone(),
+            depth,
+            kids: progress.1 > 0,
+            collapsed: t.collapsed,
+            progress,
+            project: self.data.project_name(t.project_id.as_deref()),
+            comments: t.comments.len(),
+            files: t.attachments.len(),
+            has_notes: !t.notes.trim().is_empty(),
+            has_parent: t.parent_id.is_some(),
+        }
+    }
+
+    pub(crate) fn rows_under_public(&self, id: &str, out: &mut Vec<Row>) {
+        self.rows_under(id, 0, out);
+    }
+
+    /// A task and, unless folded, its subtasks below it.
+    fn rows_under(&self, id: &str, depth: usize, out: &mut Vec<Row>) {
+        let Some(task) = self.data.task(id) else { return };
+        out.push(self.row_of(task, depth));
+        if task.collapsed || depth > 12 {
+            return;
+        }
+        for child in self.data.children(id) {
+            if child.is_checked && !self.data.settings.show_completed {
+                continue;
+            }
+            self.rows_under(&child.id, depth + 1, out);
+        }
+    }
+
+    fn due_text(&self, due: Option<NaiveDate>, time: Option<&str>, checked: bool) -> Option<(String, Color32)> {
+        let today = self.today();
+        let p = self.pal;
+        let due = due?;
+        let mut text = ops::day_label(due, today);
+        if let Some(time) = time {
+            text = format!("{text} {}", recurrence::format_time(time));
+        }
+        let colour = if checked { p.muted } else if due < today { p.accent_text } else if due == today { p.p3 } else { p.muted };
+        Some((text, colour))
+    }
+
+    pub(crate) fn tasks_page(&mut self, ui: &mut Ui) {
+        self.header(ui);
+        self.quick_add(ui);
+        if let Some(note) = self.load_note.clone() {
+            ui.horizontal(|ui| {
+                ui.add_space(20.0);
+                ui.label(egui::RichText::new(note).color(self.pal.accent_text));
+                if widgets::quiet_button(ui, &self.pal, "Dismiss").clicked() {
+                    self.load_note = None;
+                }
+            });
+        }
+        if !self.selected.is_empty() {
+            self.bulk_bar(ui);
+        }
+        match self.mode {
+            Mode::List => self.list(ui),
+            Mode::Board => self.board(ui),
+            Mode::Calendar => self.calendar(ui),
+        }
+    }
+
+    fn header(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let hints = self.data.settings.keyboard_hints;
+        egui::Frame::new().inner_margin(egui::Margin { left: 20, right: 16, top: 14, bottom: 6 }).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                if !self.data.settings.sidebar_open && widgets::quiet_button(ui, &p, "Menu").on_hover_text("Show the sidebar (M)").clicked() {
+                    self.data.settings.sidebar_open = true;
+                    self.settings_changed();
+                }
+                ui.label(egui::RichText::new(self.view_title()).font(theme::display(22.0)));
+                if let View::Project(id) = self.view.clone() {
+                    if widgets::quiet_button(ui, &p, "+ Section").clicked() {
+                        self.act(Action::Ask(Prompt::NewSection(id), String::new()));
+                    }
+                }
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    let dark = p.dark;
+                    if widgets::quiet_button(ui, &p, if dark { "Light" } else { "Dark" }).on_hover_text("Switch between the light and dark theme").clicked() {
+                        self.data.settings.theme = if dark { "light".into() } else { "dark".into() };
+                        self.settings_changed();
+                    }
+                    let mut show = self.data.settings.show_completed;
+                    if ui.checkbox(&mut show, "Completed").on_hover_text("Show completed tasks (H)").changed() {
+                        self.data.settings.show_completed = show;
+                        self.settings_changed();
+                    }
+                    if self.mode != Mode::Calendar {
+                        egui::ComboBox::from_id_salt("sort-by").selected_text(format!("Sort: {}", self.sort.label())).width(118.0).show_ui(ui, |ui| {
+                            for s in SortBy::ALL {
+                                ui.selectable_value(&mut self.sort, s, s.label());
+                            }
+                        }).response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Sort by"));
+                        egui::ComboBox::from_id_salt("group-by").selected_text(format!("Group: {}", self.group.label())).width(128.0).show_ui(ui, |ui| {
+                            for g in GroupBy::ALL {
+                                ui.selectable_value(&mut self.group, g, g.label());
+                            }
+                        }).response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Group by"));
+                    }
+                    ui.add_space(6.0);
+                    for (mode, label, keys) in [(Mode::Calendar, "Calendar", "V C"), (Mode::Board, "Board", "V B"), (Mode::List, "List", "V L")] {
+                        if hints {
+                            widgets::keycap(ui, &p, keys);
+                        }
+                        let active = self.mode == mode;
+                        let text = egui::RichText::new(label).color(if active { p.on_accent } else { p.text }).font(if active { theme::semi(13.0) } else { theme::body(13.0) });
+                        let button = egui::Button::new(text).fill(if active { p.accent } else { p.sidebar }).stroke(Stroke::NONE).selected(active);
+                        if ui.add(button).clicked() {
+                            self.act(Action::SetMode(mode));
+                        }
+                    }
+                });
+            });
+        });
+    }
+
+    fn quick_add(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        egui::Frame::new().inner_margin(egui::Margin { left: 20, right: 20, top: 2, bottom: 8 }).show(ui, |ui| {
+            let edit = ui.add(egui::TextEdit::singleline(&mut self.quick).hint_text("Add a task, e.g. \"Buy milk tmrw p1 #Personal\"").desired_width(f32::INFINITY).margin(egui::Margin::symmetric(10, 8)).id(Id::unique("quick-input")));
+            if self.focus_quick {
+                edit.request_focus();
+                self.focus_quick = false;
+            }
+            if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) && !self.quick.trim().is_empty() {
+                let text = std::mem::take(&mut self.quick);
+                let ctx = self.add_context();
+                self.act(Action::Add(text, ctx));
+                self.focus_quick = true;
+            }
+            // Show what the text will become while it is typed.
+            if !self.quick.trim().is_empty() {
+                let parsed = parser::parse(&self.quick, self.now());
+                let mut parts: Vec<(String, Color32)> = Vec::new();
+                if let Some(pr) = parsed.priority {
+                    parts.push((format!("p{pr}"), p.priority(pr)));
+                }
+                if let Some((text, _)) = self.due_text(parsed.due_date, parsed.due_time.as_deref(), false) {
+                    parts.push((text, p.p3));
+                }
+                if let Some(rule) = &parsed.rule {
+                    parts.push((recurrence::describe(rule), p.p3));
+                }
+                if let Some(project) = &parsed.project {
+                    let known = self.data.project_by_name(project).is_some();
+                    parts.push((if known { format!("#{project}") } else { format!("#{project} (new project)") }, p.muted));
+                }
+                for tag in &parsed.tags {
+                    parts.push((format!("@{tag}"), p.p2));
+                }
+                if !parts.is_empty() {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.label(egui::RichText::new(format!("\"{}\"", parsed.title)).font(theme::body(12.0)).color(p.muted));
+                        for (text, colour) in parts {
+                            widgets::chip(ui, &text, colour, colour.gamma_multiply(0.14));
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    fn bulk_bar(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let ids: Vec<String> = self.selected.iter().cloned().collect();
+        egui::Frame::new().fill(p.sidebar).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::symmetric(12, 6)).outer_margin(egui::Margin { left: 20, right: 20, top: 0, bottom: 6 }).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(egui::RichText::new(format!("{} selected", ids.len())).font(theme::semi(13.0)));
+                if ui.button("Complete").clicked() {
+                    self.act(Action::Complete(ids.clone()));
+                }
+                ui.menu_button("Priority", |ui| self.priority_menu(ui, &ids));
+                ui.menu_button("Date", |ui| self.date_menu(ui, &ids));
+                ui.menu_button("Move to", |ui| self.move_menu(ui, &ids));
+                if ui.button("Delete").clicked() {
+                    self.act(Action::AskDelete(ids.clone()));
+                }
+                if widgets::quiet_button(ui, &p, "Clear").clicked() {
+                    self.act(Action::ClearSelection);
+                }
+            });
+        });
+    }
+
+    fn priority_menu(&mut self, ui: &mut Ui, ids: &[String]) {
+        for (pr, label) in [(1u8, "Priority 1"), (2, "Priority 2"), (3, "Priority 3"), (4, "No priority")] {
+            if ui.button(egui::RichText::new(label).color(self.pal.priority(pr).gamma_multiply(1.0))).clicked() {
+                self.act(Action::Priority(ids.to_vec(), pr));
+                ui.close();
+            }
+        }
+    }
+
+    fn date_menu(&mut self, ui: &mut Ui, ids: &[String]) {
+        let today = self.today();
+        for (label, date) in [("Today", Some(today)), ("Tomorrow", Some(today + Duration::days(1))), ("Next week", Some(today + Duration::days(7))), ("No date", None)] {
+            if ui.button(label).clicked() {
+                self.act(Action::Due(ids.to_vec(), date));
+                ui.close();
+            }
+        }
+    }
+
+    fn move_menu(&mut self, ui: &mut Ui, ids: &[String]) {
+        if ui.button("Inbox").clicked() {
+            self.act(Action::Move(ids.to_vec(), None, None));
+            ui.close();
+        }
+        let projects: Vec<(String, String)> = self.data.projects.iter().map(|pr| (pr.id.clone(), pr.name.clone())).collect();
+        for (id, name) in projects {
+            let sections: Vec<(String, String)> = self.data.sections_of(&id).into_iter().map(|s| (s.id.clone(), s.name.clone())).collect();
+            if sections.is_empty() {
+                if ui.button(&name).clicked() {
+                    self.act(Action::Move(ids.to_vec(), Some(id.clone()), None));
+                    ui.close();
+                }
+            } else {
+                ui.menu_button(&name, |ui| {
+                    if ui.button("No section").clicked() {
+                        self.act(Action::Move(ids.to_vec(), Some(id.clone()), None));
+                        ui.close();
+                    }
+                    for (sid, sname) in sections {
+                        if ui.button(sname).clicked() {
+                            self.act(Action::Move(ids.to_vec(), Some(id.clone()), Some(sid)));
+                            ui.close();
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    pub(crate) fn task_menu(&mut self, ui: &mut Ui, row: &Row) {
+        let ids = if self.selected.contains(&row.id) && self.selected.len() > 1 { self.selected.iter().cloned().collect() } else { vec![row.id.clone()] };
+        if ui.button("Open").clicked() {
+            self.act(Action::Open(row.id.clone()));
+            ui.close();
+        }
+        if !row.note && ui.button(if row.checked { "Mark as not done" } else { "Complete" }).clicked() {
+            self.act(Action::Toggle(row.id.clone(), None));
+            ui.close();
+        }
+        ui.menu_button("Priority", |ui| self.priority_menu(ui, &ids));
+        ui.menu_button("Date", |ui| self.date_menu(ui, &ids));
+        ui.menu_button("Move to", |ui| self.move_menu(ui, &ids));
+        if row.has_parent && ui.button("Make a top-level task").clicked() {
+            self.act(Action::SetParent(row.id.clone(), None));
+            ui.close();
+        }
+        if ui.button("Duplicate").clicked() {
+            self.act(Action::Duplicate(row.id.clone()));
+            ui.close();
+        }
+        if ui.button(if self.selected.contains(&row.id) { "Deselect" } else { "Select" }).clicked() {
+            self.act(Action::Select(row.id.clone()));
+            ui.close();
+        }
+        ui.separator();
+        if ui.button(egui::RichText::new("Delete").color(self.pal.accent_text)).clicked() {
+            self.act(Action::AskDelete(ids));
+            ui.close();
+        }
+    }
+
+    fn group_header(&mut self, ui: &mut Ui, group: &Group) {
+        if group.label.is_empty() {
+            return;
+        }
+        let p = self.pal;
+        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::click());
+        {
+            let label = group.label.clone();
+            response.widget_info(move || WidgetInfo::labeled(Role::Heading, true, &label));
+        }
+        let painter = ui.painter();
+        let colour = if group.overdue { p.accent_text } else { p.text };
+        let r = painter.text(pos2(rect.left() + 20.0, rect.bottom() - 9.0), Align2::LEFT_BOTTOM, &group.label, theme::semi(14.0), colour);
+        painter.text(pos2(r.right() + 8.0, rect.bottom() - 10.0), Align2::LEFT_BOTTOM, group.task_ids.len().to_string(), theme::body(12.0), p.muted);
+        painter.hline((rect.left() + 20.0)..=(rect.right() - 20.0), rect.bottom() - 1.0, p.line_stroke());
+        if response.dnd_hover_payload::<TaskDrag>().is_some() && group.target != Target::Nothing {
+            painter.rect_stroke(rect.shrink2(vec2(16.0, 2.0)), CornerRadius::same(6), Stroke::new(1.5, p.accent), StrokeKind::Inside);
+        }
+        if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+            self.act(Action::Drop(drag.0.clone(), group.target.clone()));
+        }
+        if let Target::Section(Some(section)) = &group.target {
+            let (section, label) = (section.clone(), group.label.clone());
+            response.context_menu(|ui| {
+                if ui.button("Rename section").clicked() {
+                    self.act(Action::Ask(Prompt::RenameSection(section.clone()), label.clone()));
+                    ui.close();
+                }
+                if ui.button("Delete section").on_hover_text("Its tasks stay in the project").clicked() {
+                    self.act(Action::DeleteSection(section.clone()));
+                    ui.close();
+                }
+            });
+        }
+    }
+
+    fn list(&mut self, ui: &mut Ui) {
+        let today = self.today();
+        let groups = self.data.grouped(&self.view, self.group, self.sort, today, self.data.settings.show_completed);
+        let empty = groups.iter().all(|g| g.task_ids.is_empty());
+        egui::ScrollArea::vertical().auto_shrink([false, false]).id_salt("task-list").show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 0.0;
+            if empty {
+                self.empty_state(ui);
+            }
+            for group in &groups {
+                if group.task_ids.is_empty() && !matches!(group.target, Target::Section(Some(_))) {
+                    continue;
+                }
+                self.group_header(ui, group);
+                let mut rows = Vec::new();
+                for id in &group.task_ids {
+                    self.rows_under(id, 0, &mut rows);
+                }
+                for row in &rows {
+                    self.task_row(ui, row);
+                }
+            }
+            ui.add_space(40.0);
+        });
+    }
+
+    fn empty_state(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let text = match &self.view {
+            View::Inbox => "The Inbox is empty. Type a task above and press Enter.",
+            View::Today => "Nothing due today.",
+            View::Upcoming => "Nothing scheduled. Add a date to a task, e.g. \"friday\" or \"12.12.\"",
+            View::Project(_) => "No tasks in this project yet.",
+            View::Tag(_) => "No open tasks carry this tag.",
+            View::Search(_) => "No task matches that search.",
+        };
+        ui.add_space(48.0);
+        ui.vertical_centered(|ui| {
+            let (rect, _) = ui.allocate_exact_size(vec2(72.0, 72.0), Sense::hover());
+            widgets::paint_mark(ui.painter(), rect, p.line, p.line, false);
+            ui.add_space(8.0);
+            ui.label(egui::RichText::new(text).color(p.muted));
+        });
+    }
+
+    pub(crate) fn task_row(&mut self, ui: &mut Ui, row: &Row) {
+        let p = self.pal;
+        let compact = self.data.settings.compact_mode;
+        let height = if compact { 32.0 } else { 44.0 };
+        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::click_and_drag());
+        // The same task can be on screen twice: in the list and in the open task's subtasks.
+        let id = ui.scope_id().with(("task-row", &row.id));
+        let indent = 20.0 + row.depth as f32 * 24.0;
+        let arrow_rect = Rect::from_center_size(pos2(rect.left() + indent + 6.0, rect.center().y), vec2(18.0, 22.0));
+        let check_rect = Rect::from_center_size(pos2(arrow_rect.right() + 13.0, rect.center().y), vec2(24.0, 24.0));
+        let arrow = row.kids.then(|| ui.interact(arrow_rect, id.with("fold"), Sense::click()));
+        let check = (!row.note).then(|| ui.interact(check_rect, id.with("check"), Sense::click()));
+        {
+            let title = row.title.clone();
+            response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &title));
+            if let Some(check) = &check {
+                let (label, checked) = (format!("Complete {}", row.title), row.checked);
+                check.widget_info(move || WidgetInfo::selected(Role::CheckBox, true, checked, &label));
+            }
+            if let Some(arrow) = &arrow {
+                let label = format!("{} subtasks of {}", if row.collapsed { "Show" } else { "Hide" }, row.title);
+                arrow.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+            }
+        }
+        if ui.is_rect_visible(rect) {
+            let painter = ui.painter();
+            let selected = self.selected.contains(&row.id);
+            let nesting = response.dnd_hover_payload::<TaskDrag>().is_some_and(|d| d.0 != row.id);
+            if selected {
+                painter.rect_filled(rect.shrink2(vec2(12.0, 1.0)), CornerRadius::same(6), p.accent.gamma_multiply(if p.dark { 0.2 } else { 0.1 }));
+            } else if response.hovered() || nesting {
+                painter.rect_filled(rect.shrink2(vec2(12.0, 1.0)), CornerRadius::same(6), p.sidebar);
+            }
+            if nesting {
+                painter.rect_stroke(rect.shrink2(vec2(12.0, 1.0)), CornerRadius::same(6), Stroke::new(1.5, p.accent), StrokeKind::Inside);
+            }
+            painter.hline((rect.left() + indent)..=(rect.right() - 20.0), rect.bottom(), Stroke::new(1.0, p.line.gamma_multiply(0.7)));
+            if row.kids {
+                widgets::paint_arrow(painter, arrow_rect.center(), row.collapsed, p.muted);
+            }
+            if let Some(check) = &check {
+                widgets::paint_checkbox(painter, &p, check_rect.center(), row.checked, row.priority, check.hovered());
+            } else {
+                painter.text(check_rect.center(), Align2::CENTER_CENTER, "¶", theme::body(13.0), p.muted);
+            }
+
+            // Right side: date, then the small counts.
+            let mut right = rect.right() - 20.0;
+            if let Some((text, colour)) = self.due_text(row.due, row.time.as_deref(), row.checked) {
+                let r = painter.text(pos2(right, rect.center().y), Align2::RIGHT_CENTER, text, theme::body(12.0), colour);
+                right = r.left() - 12.0;
+            }
+            if !matches!(self.view, View::Project(_)) && row.project != "Inbox" && row.depth == 0 {
+                let r = painter.text(pos2(right, rect.center().y), Align2::RIGHT_CENTER, &row.project, theme::body(12.0), p.muted);
+                right = r.left() - 12.0;
+            }
+            let mut marks = Vec::new();
+            if row.has_notes {
+                marks.push("Notes".to_string());
+            }
+            if row.comments > 0 {
+                marks.push(format!("{} comment{}", row.comments, if row.comments == 1 { "" } else { "s" }));
+            }
+            if row.files > 0 {
+                marks.push(format!("{} file{}", row.files, if row.files == 1 { "" } else { "s" }));
+            }
+            if !marks.is_empty() {
+                let r = painter.text(pos2(right, rect.center().y), Align2::RIGHT_CENTER, marks.join(" · "), theme::body(11.5), p.muted);
+                right = r.left() - 12.0;
+            }
+
+            // Left side: title, then chips while there is room.
+            let mut x = check_rect.right() + 6.0;
+            let colour = if row.checked { p.muted } else { p.text };
+            let title = widgets::fit(painter, &row.title, if row.note { theme::body(13.5) } else { theme::body(14.0) }, colour, (right - x).max(40.0), row.checked);
+            let title_width = title.size().x;
+            painter.galley(pos2(x, rect.center().y - title.size().y / 2.0), title, colour);
+            x += title_width + 10.0;
+            let mut chips: Vec<(String, Color32)> = Vec::new();
+            if row.progress.1 > 0 {
+                chips.push((format!("{}/{}", row.progress.0, row.progress.1), p.muted));
+            }
+            if let Some(repeat) = &row.repeat {
+                chips.push((repeat.to_string(), p.p3));
+            }
+            chips.extend(row.tags.iter().map(|t| (format!("@{t}"), p.p2)));
+            for (text, colour) in chips {
+                let galley = painter.layout_no_wrap(text, theme::body(11.5), colour);
+                let chip = Rect::from_min_size(pos2(x, rect.center().y - 9.0), galley.size() + vec2(12.0, 4.0));
+                if chip.right() > right {
+                    break;
+                }
+                painter.rect_filled(chip, CornerRadius::same(9), colour.gamma_multiply(0.14));
+                painter.galley(chip.min + vec2(6.0, 2.0), galley, colour);
+                x = chip.right() + 6.0;
+            }
+        }
+
+        if let Some(check) = &check {
+            if check.clicked() {
+                self.act(Action::Toggle(row.id.clone(), Some(check_rect.center())));
+            }
+        }
+        if arrow.as_ref().is_some_and(|a| a.clicked()) {
+            self.act(Action::Collapse(row.id.clone()));
+        }
+        if response.clicked() {
+            let extend = ui.input(|i| i.modifiers.command || i.modifiers.shift);
+            if extend || !self.selected.is_empty() {
+                self.act(Action::Select(row.id.clone()));
+            } else {
+                self.act(Action::Open(row.id.clone()));
+            }
+        }
+        if response.drag_started() {
+            response.dnd_set_drag_payload(TaskDrag(row.id.clone()));
+        }
+        if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+            if drag.0 != row.id {
+                self.act(Action::SetParent(drag.0.clone(), Some(row.id.clone())));
+            }
+        }
+        response.context_menu(|ui| self.task_menu(ui, row));
+    }
+
+    fn board(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let today = self.today();
+        let group_by = match (&self.view, self.group) {
+            (View::Project(_), _) => GroupBy::Section,
+            (_, GroupBy::None) | (_, GroupBy::Section) => GroupBy::Priority,
+            (_, g) => g,
+        };
+        let mut groups = self.data.grouped(&self.view, group_by, self.sort, today, self.data.settings.show_completed);
+        if group_by == GroupBy::Priority {
+            // Every priority gets a column, so tasks can be dropped on an empty one.
+            for pr in 1..=4u8 {
+                if !groups.iter().any(|g| g.target == Target::Priority(pr)) {
+                    groups.push(Group { key: pr.to_string(), label: if pr == 4 { "No priority".into() } else { format!("Priority {pr}") }, overdue: false, target: Target::Priority(pr), task_ids: Vec::new() });
+                }
+            }
+            groups.sort_by(|a, b| a.key.cmp(&b.key));
+        }
+        let height = ui.available_height();
+        egui::ScrollArea::horizontal().auto_shrink([false, false]).id_salt("board").show(ui, |ui| {
+            ui.horizontal_top(|ui| {
+                ui.add_space(20.0);
+                for group in &groups {
+                    let column = egui::Frame::new().fill(p.sidebar).corner_radius(CornerRadius::same(10)).inner_margin(egui::Margin::same(8)).show(ui, |ui| {
+                        ui.set_width(268.0);
+                        ui.set_min_height(height - 40.0);
+                        ui.vertical(|ui| {
+                            ui.horizontal(|ui| {
+                                let label = if group.label.is_empty() { "Tasks" } else { &group.label };
+                                ui.label(egui::RichText::new(label).font(theme::semi(13.5)).color(if group.overdue { p.accent_text } else { p.text }));
+                                ui.label(egui::RichText::new(group.task_ids.len().to_string()).font(theme::body(12.0)).color(p.muted));
+                            });
+                            egui::ScrollArea::vertical().id_salt(("board-col", &group.key)).max_height(height - 110.0).show(ui, |ui| {
+                                ui.spacing_mut().item_spacing.y = 6.0;
+                                for id in &group.task_ids {
+                                    if let Some(row) = self.data.task(id).map(|t| self.row_of(t, 0)) {
+                                        self.card(ui, &row);
+                                    }
+                                }
+                            });
+                            ui.add_space(4.0);
+                            self.column_add(ui, group);
+                        });
+                    });
+                    let zone = ui.interact(column.response.rect, Id::unique(("board-drop", &group.key)), Sense::hover());
+                    if zone.dnd_hover_payload::<TaskDrag>().is_some() && group.target != Target::Nothing {
+                        ui.painter().rect_stroke(column.response.rect, CornerRadius::same(10), Stroke::new(2.0, p.accent), StrokeKind::Inside);
+                    }
+                    if let Some(drag) = zone.dnd_release_payload::<TaskDrag>() {
+                        self.act(Action::Drop(drag.0.clone(), group.target.clone()));
+                    }
+                }
+                ui.add_space(20.0);
+            });
+        });
+    }
+
+    /// The "add" field at the foot of a board column.
+    fn column_add(&mut self, ui: &mut Ui, group: &Group) {
+        let id = Id::unique(("column-add", &group.key));
+        let mut text = ui.data_mut(|d| d.get_temp::<String>(id)).unwrap_or_default();
+        let edit = ui.add(egui::TextEdit::singleline(&mut text).hint_text("+ Add task").desired_width(f32::INFINITY));
+        if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) && !text.trim().is_empty() {
+            let mut ctx = self.add_context();
+            let mut typed = std::mem::take(&mut text);
+            match &group.target {
+                Target::Section(section) => ctx.section_id = section.clone(),
+                Target::Project(project) => ctx.project_id = project.clone(),
+                Target::Date(date) => ctx.due_date = *date,
+                Target::Priority(pr) if *pr < 4 => typed = format!("{typed} p{pr}"),
+                _ => {}
+            }
+            self.act(Action::Add(typed, ctx));
+        }
+        ui.data_mut(|d| d.insert_temp(id, text));
+    }
+
+    fn card(&mut self, ui: &mut Ui, row: &Row) {
+        let p = self.pal;
+        let width = ui.available_width();
+        let colour = if row.checked { p.muted } else { p.text };
+        let title = {
+            let mut job = egui::text::LayoutJob::simple(row.title.clone(), theme::body(13.5), colour, width - 46.0);
+            job.wrap.max_rows = 3;
+            ui.painter().layout_job(job)
+        };
+        let mut meta: Vec<(String, Color32)> = Vec::new();
+        if let Some(due) = self.due_text(row.due, row.time.as_deref(), row.checked) {
+            meta.push(due);
+        }
+        if row.progress.1 > 0 {
+            meta.push((format!("{}/{}", row.progress.0, row.progress.1), p.muted));
+        }
+        if row.repeat.is_some() {
+            meta.push(("Repeats".into(), p.p3));
+        }
+        meta.extend(row.tags.iter().take(3).map(|t| (format!("@{t}"), p.p2)));
+        let height = title.size().y + if meta.is_empty() { 20.0 } else { 40.0 };
+        let (rect, response) = ui.allocate_exact_size(vec2(width, height.max(40.0)), Sense::click_and_drag());
+        let check_rect = Rect::from_center_size(pos2(rect.left() + 18.0, rect.top() + 19.0), vec2(24.0, 24.0));
+        let check = (!row.note).then(|| ui.interact(check_rect, Id::unique(("card-check", &row.id)), Sense::click()));
+        {
+            let label = row.title.clone();
+            response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+            if let Some(check) = &check {
+                let (label, checked) = (format!("Complete {}", row.title), row.checked);
+                check.widget_info(move || WidgetInfo::selected(Role::CheckBox, true, checked, &label));
+            }
+        }
+        if ui.is_rect_visible(rect) {
+            let painter = ui.painter();
+            painter.rect(rect, CornerRadius::same(8), p.bg, Stroke::new(1.0, if response.hovered() { p.muted } else { p.line }), StrokeKind::Inside);
+            if let Some(check) = &check {
+                widgets::paint_checkbox(painter, &p, check_rect.center(), row.checked, row.priority, check.hovered());
+            }
+            painter.galley(pos2(rect.left() + 36.0, rect.top() + 10.0), title.clone(), colour);
+            let mut x = rect.left() + 36.0;
+            for (text, colour) in meta {
+                let galley = painter.layout_no_wrap(text, theme::body(11.5), colour);
+                if x + galley.size().x > rect.right() - 8.0 {
+                    break;
+                }
+                let w = galley.size().x;
+                painter.galley(pos2(x, rect.top() + 14.0 + title.size().y), galley, colour);
+                x += w + 10.0;
+            }
+        }
+        if check.as_ref().is_some_and(|c| c.clicked()) {
+            self.act(Action::Toggle(row.id.clone(), Some(check_rect.center())));
+        }
+        if response.clicked() {
+            self.act(Action::Open(row.id.clone()));
+        }
+        if response.drag_started() {
+            response.dnd_set_drag_payload(TaskDrag(row.id.clone()));
+        }
+        response.context_menu(|ui| self.task_menu(ui, row));
+    }
+
+    /// Tasks per day for the calendar: real due dates plus future repeats.
+    fn calendar_items(&self, from: NaiveDate, to: NaiveDate) -> BTreeMap<NaiveDate, Vec<(Row, bool)>> {
+        let today = self.today();
+        let scoped = matches!(self.view, View::Project(_) | View::Tag(_) | View::Search(_));
+        let mut out: BTreeMap<NaiveDate, Vec<(Row, bool)>> = BTreeMap::new();
+        let tasks: Vec<&Task> = if scoped { self.data.view_tasks(&self.view, today, true) } else { self.data.tasks.iter().collect() };
+        for t in tasks {
+            let Some(due) = t.due_date else { continue };
+            if t.is_checked && !self.data.settings.show_completed {
+                continue;
+            }
+            if due >= from && due <= to {
+                out.entry(due).or_default().push((self.row_of(t, 0), false));
+            }
+            if !t.is_checked {
+                for date in recurrence::occurrences(t, from, to) {
+                    out.entry(date).or_default().push((self.row_of(t, 0), true));
+                }
+            }
+        }
+        for list in out.values_mut() {
+            list.sort_by_key(|a| (a.0.time.is_none(), a.0.time.clone(), a.0.priority));
+        }
+        out
+    }
+
+    fn calendar(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let today = self.today();
+        let first_dow = self.data.settings.first_day_of_week;
+        ui.horizontal(|ui| {
+            ui.add_space(20.0);
+            if ui.button("‹").on_hover_text("Earlier").clicked() {
+                self.month = if self.week_view { self.month - Duration::days(7) } else { widgets::shift_month(self.month, -1) };
+            }
+            if ui.button("Today").clicked() {
+                self.month = today;
+            }
+            if ui.button("›").on_hover_text("Later").clicked() {
+                self.month = if self.week_view { self.month + Duration::days(7) } else { widgets::shift_month(self.month, 1) };
+            }
+            let label = if self.week_view { format!("Week of {}", week_start(self.month, first_dow).format("%-d %B %Y")) } else { self.month.format("%B %Y").to_string() };
+            ui.label(egui::RichText::new(label).font(theme::semi(15.0)));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.add_space(20.0);
+                ui.selectable_value(&mut self.week_view, true, "Week");
+                ui.selectable_value(&mut self.week_view, false, "Month");
+            });
+        });
+        ui.add_space(6.0);
+        let (start, days) = if self.week_view { (week_start(self.month, first_dow), 7) } else { (widgets::grid_start(self.month, first_dow), 42) };
+        let items = self.calendar_items(start, start + Duration::days(days - 1));
+        let area = ui.available_rect_before_wrap().shrink2(vec2(20.0, 0.0));
+        let head = 22.0;
+        let rows = (days / 7) as f32;
+        let cell = vec2(area.width() / 7.0, ((area.height() - head - 12.0) / rows).max(60.0));
+        ui.allocate_rect(Rect::from_min_size(area.min, vec2(area.width(), head + cell.y * rows)), Sense::hover());
+        for (i, name) in widgets::weekday_names(first_dow).into_iter().enumerate() {
+            ui.painter().text(pos2(area.left() + cell.x * i as f32 + 8.0, area.top() + head / 2.0), Align2::LEFT_CENTER, name, theme::mono(10.5), p.muted);
+        }
+        for i in 0..days {
+            let day = start + Duration::days(i);
+            let rect = Rect::from_min_size(pos2(area.left() + cell.x * (i % 7) as f32, area.top() + head + cell.y * (i / 7) as f32), cell);
+            let response = ui.interact(rect, Id::unique(("cal-day", i)), Sense::click());
+            let label = day.format("%-d %B %Y").to_string();
+            response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+            let in_month = self.week_view || day.month() == self.month.month();
+            let dropping = response.dnd_hover_payload::<TaskDrag>().is_some();
+            {
+                let painter = ui.painter();
+                if !in_month {
+                    painter.rect_filled(rect, CornerRadius::ZERO, p.sidebar.gamma_multiply(0.6));
+                }
+                painter.rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.0, if dropping { p.accent } else { p.line }), StrokeKind::Inside);
+                let number = pos2(rect.left() + 14.0, rect.top() + 13.0);
+                if day == today {
+                    painter.circle_filled(number, 10.0, p.accent);
+                }
+                painter.text(number, Align2::CENTER_CENTER, day.day().to_string(), theme::semi(11.5), if day == today { p.on_accent } else if in_month { p.text } else { p.muted });
+            }
+            let list = items.get(&day).cloned().unwrap_or_default();
+            let line = 20.0;
+            let room = (((cell.y - 28.0) / line).floor() as usize).max(1);
+            let shown = if list.len() > room { room.saturating_sub(1) } else { list.len() };
+            for (n, (row, repeat)) in list.iter().take(shown).enumerate() {
+                let chip = Rect::from_min_size(pos2(rect.left() + 4.0, rect.top() + 26.0 + n as f32 * line), vec2(cell.x - 8.0, line - 2.0));
+                let chip_response = ui.interact(chip, Id::unique(("cal-chip", &row.id, i)), Sense::click_and_drag());
+                let label = row.title.clone();
+                chip_response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+                let colour = p.priority(row.priority);
+                let painter = ui.painter();
+                let fill = if *repeat { colour.gamma_multiply(0.07) } else { colour.gamma_multiply(if chip_response.hovered() { 0.28 } else { 0.16 }) };
+                painter.rect_filled(chip, CornerRadius::same(4), fill);
+                painter.rect_filled(Rect::from_min_size(chip.min, vec2(3.0, chip.height())), CornerRadius::same(2), colour);
+                let text = match &row.time {
+                    Some(time) => format!("{} {}", recurrence::format_time(time), row.title),
+                    None => row.title.clone(),
+                };
+                let text_colour = if row.checked || *repeat { p.muted } else { p.text };
+                let galley = widgets::fit(painter, &text, theme::body(11.5), text_colour, chip.width() - 12.0, row.checked);
+                painter.galley(pos2(chip.left() + 8.0, chip.center().y - galley.size().y / 2.0), galley, text_colour);
+                if chip_response.clicked() {
+                    self.act(Action::Open(row.id.clone()));
+                }
+                if chip_response.drag_started() && !*repeat {
+                    chip_response.dnd_set_drag_payload(TaskDrag(row.id.clone()));
+                }
+                chip_response.context_menu(|ui| self.task_menu(ui, row));
+            }
+            if list.len() > shown {
+                ui.painter().text(pos2(rect.left() + 8.0, rect.bottom() - 10.0), Align2::LEFT_CENTER, format!("+{} more", list.len() - shown), theme::body(11.0), p.muted);
+            }
+            if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+                self.act(Action::Due(vec![drag.0.clone()], Some(day)));
+            }
+            if response.double_clicked() {
+                self.dialog = Dialog::QuickAdd;
+                self.dialog_text = format!("{day} ");
+                self.focus_dialog = true;
+            }
+        }
+    }
+}
+
+/// The start of the week that holds `day`.
+pub fn week_start(day: NaiveDate, first_dow: u8) -> NaiveDate {
+    let offset = (day.weekday().num_days_from_sunday() as i64 - first_dow as i64).rem_euclid(7);
+    day - Duration::days(offset)
+}
+
+/// Where a new subtask of `parent` goes.
+pub fn subtask_context(parent: &str) -> AddContext {
+    AddContext { parent_id: Some(parent.to_string()), ..Default::default() }
+}
+
+/// The display name of a stored attachment.
+pub fn file_label(stored: &str) -> &str {
+    store::attachment_label(stored)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn weeks_start_on_the_chosen_day() {
+        let wed = NaiveDate::from_ymd_opt(2026, 12, 9).unwrap();
+        assert_eq!(week_start(wed, 1), NaiveDate::from_ymd_opt(2026, 12, 7).unwrap());
+        assert_eq!(week_start(wed, 0), NaiveDate::from_ymd_opt(2026, 12, 6).unwrap());
+        let mon = NaiveDate::from_ymd_opt(2026, 12, 7).unwrap();
+        assert_eq!(week_start(mon, 1), mon);
+    }
+}

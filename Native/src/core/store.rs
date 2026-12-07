@@ -1,0 +1,339 @@
+//! Where the data lives on disk, and the JSON and CSV that go in and out.
+
+use super::model::*;
+use chrono::Utc;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::fs;
+use std::io;
+use std::path::{Path, PathBuf};
+
+/// The folder that holds `data.json` and `attachments/`. `DOLISTY_HOME`
+/// overrides the per-user data folder (used by tests and portable setups).
+pub fn data_dir() -> PathBuf {
+    match std::env::var_os("DOLISTY_HOME").filter(|v| !v.is_empty()) {
+        Some(dir) => PathBuf::from(dir),
+        None => dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("Dolisty"),
+    }
+}
+
+pub struct Store {
+    pub dir: PathBuf,
+}
+
+impl Store {
+    pub fn new(dir: PathBuf) -> Store {
+        Store { dir }
+    }
+    pub fn file(&self) -> PathBuf {
+        self.dir.join("data.json")
+    }
+    pub fn attachments_dir(&self) -> PathBuf {
+        self.dir.join("attachments")
+    }
+
+    /// Read the saved data. A missing file is a first start. A file that
+    /// cannot be read is set aside as `data.broken-<time>.json`, never
+    /// overwritten, and the message says so.
+    pub fn load(&self) -> (AppData, Option<String>) {
+        let path = self.file();
+        let text = match fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return (AppData::default(), None),
+            Err(e) => return (AppData::default(), Some(format!("Could not read {}: {e}", path.display()))),
+        };
+        match serde_json::from_str::<AppData>(&text) {
+            Ok(mut data) => {
+                normalise(&mut data);
+                (data, None)
+            }
+            Err(e) => {
+                let aside = self.dir.join(format!("data.broken-{}.json", Utc::now().format("%Y%m%d-%H%M%S")));
+                let kept = fs::rename(&path, &aside).is_ok();
+                let note = if kept { format!("The data file could not be read ({e}). It was kept as {} and Dolisty started empty.", aside.display()) } else { format!("The data file could not be read ({e}).") };
+                (AppData::default(), Some(note))
+            }
+        }
+    }
+
+    /// Write to a temporary file first, so a crash mid-write cannot leave a
+    /// half-written data file.
+    pub fn save(&self, data: &AppData) -> io::Result<()> {
+        fs::create_dir_all(&self.dir)?;
+        let tmp = self.dir.join("data.json.tmp");
+        fs::write(&tmp, serde_json::to_vec_pretty(data).map_err(io::Error::other)?)?;
+        fs::rename(&tmp, self.file())
+    }
+
+    /// Copy a file into the attachments folder. Returns the stored name.
+    pub fn attach(&self, source: &Path) -> io::Result<String> {
+        let dir = self.attachments_dir();
+        fs::create_dir_all(&dir)?;
+        let name = source.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "file".into());
+        let stored = format!("{}-{}", &new_id()[..8], name);
+        fs::copy(source, dir.join(&stored))?;
+        Ok(stored)
+    }
+    pub fn attachment_path(&self, stored: &str) -> PathBuf {
+        // Stored names never contain a path; drop anything that tries to.
+        let safe = Path::new(stored).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        self.attachments_dir().join(safe)
+    }
+    pub fn remove_attachment(&self, stored: &str) {
+        let _ = fs::remove_file(self.attachment_path(stored));
+    }
+}
+
+/// The name shown for a stored attachment (without the id prefix).
+pub fn attachment_label(stored: &str) -> &str {
+    match stored.split_once('-') {
+        Some((prefix, rest)) if prefix.len() == 8 && !rest.is_empty() => rest,
+        _ => stored,
+    }
+}
+
+/// Make loaded data safe to use: the Default group exists, and nothing
+/// points at a parent, project or section that is gone.
+pub fn normalise(data: &mut AppData) {
+    if !data.project_groups.iter().any(|g| g.id == DEFAULT_GROUP) {
+        data.project_groups.insert(0, ProjectGroup { id: DEFAULT_GROUP.into(), name: "Default".into(), sort_order: 0.0, ..ProjectGroup::default() });
+    }
+    let task_ids: std::collections::HashSet<String> = data.tasks.iter().map(|t| t.id.clone()).collect();
+    let project_ids: std::collections::HashSet<String> = data.projects.iter().map(|p| p.id.clone()).collect();
+    let section_ids: std::collections::HashSet<String> = data.sections.iter().map(|s| s.id.clone()).collect();
+    for t in &mut data.tasks {
+        if t.parent_id.as_ref().is_some_and(|p| !task_ids.contains(p) || *p == t.id) {
+            t.parent_id = None;
+        }
+        if t.project_id.as_ref().is_some_and(|p| !project_ids.contains(p)) {
+            t.project_id = None;
+            t.section_id = None;
+        }
+        if t.section_id.as_ref().is_some_and(|s| !section_ids.contains(s)) {
+            t.section_id = None;
+        }
+        t.priority = t.priority.clamp(1, 4);
+    }
+    data.version = 2;
+}
+
+#[derive(Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase", default)]
+struct Backup {
+    version: u32,
+    timestamp: String,
+    tasks: Vec<Task>,
+    projects: Vec<Project>,
+    project_groups: Vec<ProjectGroup>,
+    sections: Vec<Section>,
+    action_logs: Vec<ActionLog>,
+}
+
+/// A backup in the same shape the Svelte app wrote, plus the action log.
+pub fn export_json(data: &AppData) -> String {
+    let backup = Backup { version: 1, timestamp: Utc::now().to_rfc3339(), tasks: data.tasks.clone(), projects: data.projects.clone(), project_groups: data.project_groups.clone(), sections: data.sections.clone(), action_logs: data.action_logs.clone() };
+    serde_json::to_string_pretty(&backup).unwrap_or_default()
+}
+
+fn csv_cell(s: &str) -> String {
+    format!("\"{}\"", s.replace('"', "\"\""))
+}
+
+pub fn export_csv(data: &AppData) -> String {
+    let mut out = String::from("ID,Title,IsChecked,Priority,DueDate,DueTime,Project,Section,Tags\n");
+    for t in &data.tasks {
+        let section = t.section_id.as_deref().and_then(|id| data.sections.iter().find(|s| s.id == id)).map(|s| s.name.as_str()).unwrap_or("");
+        let project = t.project_id.as_deref().and_then(|id| data.project(id)).map(|p| p.name.as_str()).unwrap_or("");
+        out += &format!(
+            "{},{},{},{},{},{},{},{},{}\n",
+            t.id,
+            csv_cell(&t.title),
+            t.is_checked,
+            t.priority,
+            t.due_date.map(|d| d.to_string()).unwrap_or_default(),
+            t.due_time.clone().unwrap_or_default(),
+            csv_cell(project),
+            csv_cell(section),
+            csv_cell(&t.tags.join(" "))
+        );
+    }
+    out
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Imported {
+    pub tasks_added: usize,
+    pub tasks_updated: usize,
+    pub projects: usize,
+}
+
+/// Merge a backup into the data. Items are matched by id: a task that
+/// already exists takes the newer of the two versions and keeps the tags and
+/// comments of both.
+pub fn import_json(data: &mut AppData, text: &str) -> Result<Imported, String> {
+    let backup: Backup = serde_json::from_str(text).map_err(|e| format!("This file is not a Dolisty backup: {e}"))?;
+    if backup.tasks.is_empty() && backup.projects.is_empty() && backup.project_groups.is_empty() && backup.sections.is_empty() {
+        return Err("This file holds no tasks or projects.".into());
+    }
+    let mut out = Imported::default();
+    let index: HashMap<String, usize> = data.tasks.iter().enumerate().map(|(i, t)| (t.id.clone(), i)).collect();
+    for mut incoming in backup.tasks {
+        match index.get(&incoming.id) {
+            Some(&i) => {
+                let existing = &data.tasks[i];
+                for tag in &existing.tags {
+                    if !incoming.tags.contains(tag) {
+                        incoming.tags.push(tag.clone());
+                    }
+                }
+                for a in &existing.attachments {
+                    if !incoming.attachments.contains(a) {
+                        incoming.attachments.push(a.clone());
+                    }
+                }
+                for c in &existing.comments {
+                    if !incoming.comments.iter().any(|x| x.id == c.id) {
+                        incoming.comments.push(c.clone());
+                    }
+                }
+                if incoming.updated_at >= existing.updated_at {
+                    data.tasks[i] = incoming;
+                } else {
+                    let (tags, attachments, comments) = (incoming.tags, incoming.attachments, incoming.comments);
+                    let keep = &mut data.tasks[i];
+                    keep.tags = tags;
+                    keep.attachments = attachments;
+                    keep.comments = comments;
+                }
+                out.tasks_updated += 1;
+            }
+            None => {
+                data.tasks.push(incoming);
+                out.tasks_added += 1;
+            }
+        }
+    }
+    fn merge<T: Clone>(into: &mut Vec<T>, from: Vec<T>, id: impl Fn(&T) -> &str) -> usize {
+        let mut n = 0;
+        for item in from {
+            match into.iter().position(|x| id(x) == id(&item)) {
+                Some(i) => into[i] = item,
+                None => {
+                    into.push(item);
+                    n += 1;
+                }
+            }
+        }
+        n
+    }
+    out.projects = merge(&mut data.projects, backup.projects, |p| &p.id);
+    merge(&mut data.project_groups, backup.project_groups, |g| &g.id);
+    merge(&mut data.sections, backup.sections, |s| &s.id);
+    for log in backup.action_logs {
+        if !data.action_logs.iter().any(|l| l.id == log.id) {
+            data.action_logs.push(log);
+        }
+    }
+    data.action_logs.sort_by_key(|l| l.timestamp);
+    normalise(data);
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn saves_and_loads() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("nested"));
+        let (fresh, note) = store.load();
+        assert!(note.is_none() && fresh.tasks.is_empty());
+        let mut data = AppData::default();
+        data.tasks.push(Task::new("Persist me"));
+        data.settings.theme = "dark".into();
+        store.save(&data).unwrap();
+        let (back, note) = store.load();
+        assert!(note.is_none());
+        assert_eq!(back.tasks[0].title, "Persist me");
+        assert_eq!(back.settings.theme, "dark");
+        assert!(!dir.path().join("nested/data.json.tmp").exists());
+    }
+
+    #[test]
+    fn a_broken_file_is_kept_not_overwritten() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().to_path_buf());
+        fs::write(store.file(), "{ not json").unwrap();
+        let (data, note) = store.load();
+        assert!(data.tasks.is_empty());
+        assert!(note.unwrap().contains("kept as"));
+        let kept: Vec<_> = fs::read_dir(dir.path()).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with("data.broken-")).collect();
+        assert_eq!(kept.len(), 1);
+        assert_eq!(fs::read_to_string(kept[0].path()).unwrap(), "{ not json");
+    }
+
+    #[test]
+    fn imports_a_backup_from_the_svelte_app() {
+        let backup = r##"{"version":1,"timestamp":"2026-03-12T10:00:00.000Z",
+          "tasks":[{"id":"t1","title":"From web","isChecked":false,"priority":2,"isRecurring":false,"kanbanOrder":1,"createdDate":"2026-03-01T08:00:00.000Z","projectId":"p1","sectionId":"s1","attachments":[],"updatedAt":"2026-03-02T08:00:00.000Z"},
+                   {"id":"t2","title":"Child","isChecked":true,"priority":4,"isRecurring":false,"kanbanOrder":2,"createdDate":"2026-03-01T08:00:00.000Z","parentId":"t1","projectId":"gone","attachments":[],"updatedAt":"2026-03-02T08:00:00.000Z"}],
+          "projects":[{"id":"p1","name":"School","color":"#808080","viewStyle":"list","isFavorite":false,"parentId":"g1","updatedAt":"2026-03-02T08:00:00.000Z"}],
+          "projectGroups":[{"id":"g1","name":"Personal","sortOrder":1,"updatedAt":"2026-03-02T08:00:00.000Z"}],
+          "sections":[{"id":"s1","name":"Doing","projectId":"p1","sortOrder":0,"updatedAt":"2026-03-02T08:00:00.000Z"}]}"##;
+        let mut data = AppData::default();
+        let got = import_json(&mut data, backup).unwrap();
+        assert_eq!(got, Imported { tasks_added: 2, tasks_updated: 0, projects: 1 });
+        assert_eq!(data.project_groups.len(), 2);
+        assert_eq!(data.task("t2").unwrap().parent_id.as_deref(), Some("t1"));
+        assert!(data.task("t2").unwrap().project_id.is_none(), "a project that is not in the file is dropped");
+        // Importing the same file again changes nothing but the counts.
+        let again = import_json(&mut data, backup).unwrap();
+        assert_eq!((again.tasks_added, again.tasks_updated), (0, 2));
+        assert_eq!(data.tasks.len(), 2);
+        assert!(import_json(&mut data, "[1,2]").is_err());
+        assert!(import_json(&mut data, "{}").is_err());
+    }
+
+    #[test]
+    fn import_keeps_the_newer_task_and_both_sets_of_tags() {
+        let mut data = AppData::default();
+        let mut mine = Task::new("Mine, edited later");
+        mine.id = "t1".into();
+        mine.tags = vec!["local".into()];
+        data.tasks.push(mine);
+        let old = r##"{"tasks":[{"id":"t1","title":"Old title","tags":["remote"],"updatedAt":"2020-01-01T00:00:00.000Z"}]}"##;
+        import_json(&mut data, old).unwrap();
+        let t = data.task("t1").unwrap();
+        assert_eq!(t.title, "Mine, edited later");
+        assert_eq!(t.tags, vec!["remote", "local"]);
+    }
+
+    #[test]
+    fn export_round_trips_and_csv_escapes() {
+        let mut data = AppData::default();
+        let mut t = Task::new("Say \"hi\", then leave");
+        t.tags = vec!["a".into(), "b".into()];
+        data.tasks.push(t);
+        let mut other = AppData::default();
+        import_json(&mut other, &export_json(&data)).unwrap();
+        assert_eq!(other.tasks, data.tasks);
+        let csv = export_csv(&data);
+        assert!(csv.lines().nth(1).unwrap().contains("\"Say \"\"hi\"\", then leave\""));
+        assert!(csv.lines().nth(1).unwrap().ends_with("\"a b\""));
+    }
+
+    #[test]
+    fn attachments_are_copied_and_cannot_escape_their_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("home"));
+        let source = dir.path().join("notes.txt");
+        fs::write(&source, "hello").unwrap();
+        let stored = store.attach(&source).unwrap();
+        assert_eq!(attachment_label(&stored), "notes.txt");
+        assert_eq!(fs::read_to_string(store.attachment_path(&stored)).unwrap(), "hello");
+        assert_eq!(store.attachment_path("../../etc/passwd"), store.attachments_dir().join("passwd"));
+        store.remove_attachment(&stored);
+        assert!(!store.attachment_path(&stored).exists());
+    }
+}
