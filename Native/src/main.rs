@@ -88,6 +88,8 @@ fn main() -> eframe::Result<()> {
     let viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Dolisty")
         .with_app_id("app.dolisty.desktop")
+        // Dolisty draws its own title bar (ui/chrome.rs).
+        .with_decorations(false)
         .with_resizable(true)
         .with_min_inner_size([760.0, 520.0])
         .with_inner_size([1240.0, 800.0])

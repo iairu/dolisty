@@ -125,17 +125,19 @@ impl App {
         let today = self.today();
         ui.spacing_mut().item_spacing.y = 2.0;
 
-        // The lockup: the mark, then "do" heavy and "listy" light.
-        ui.horizontal(|ui| {
-            ui.add_space(6.0);
-            let (rect, _) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::hover());
-            widgets::paint_mark(ui.painter(), rect.translate(vec2(0.0, -3.0)), p.accent, p.accent, false);
-            let mut job = LayoutJob::default();
-            job.append("do", 0.0, TextFormat::simple(theme::display(21.0), p.text));
-            job.append("listy", 0.0, TextFormat::simple(theme::body(21.0), p.text));
-            ui.label(job);
-        });
-        ui.add_space(8.0);
+        // The lockup lives in the title bar; without one it sits here.
+        if !self.chrome {
+            ui.horizontal(|ui| {
+                ui.add_space(6.0);
+                let (rect, _) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::hover());
+                widgets::paint_mark(ui.painter(), rect.translate(vec2(0.0, -3.0)), p.accent, p.accent, false);
+                let mut job = LayoutJob::default();
+                job.append("do", 0.0, TextFormat::simple(theme::display(21.0), p.text));
+                job.append("listy", 0.0, TextFormat::simple(theme::body(21.0), p.text));
+                ui.label(job);
+            });
+            ui.add_space(8.0);
+        }
 
         let search = ui.add(egui::TextEdit::singleline(&mut self.search).hint_text("Search").desired_width(f32::INFINITY).id(egui::Id::unique("search-input")));
         if self.focus_search {

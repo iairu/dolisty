@@ -278,3 +278,30 @@ fn a_backup_from_the_old_app_imports() {
     assert!(task.due_date.is_some());
     assert!(t.has("Legacy"), "the imported project is in the sidebar");
 }
+
+#[test]
+fn the_title_bar_buttons_drive_the_window() {
+    use egui::ViewportCommand as C;
+    let mut t = start();
+    assert!(t.has("Dolisty title bar"));
+    t.click("Minimize window");
+    t.click("Maximize window");
+    t.click("Close window");
+    assert_eq!(t.app().window_cmd, vec![C::Minimized(true), C::Maximized(true), C::Close]);
+    // Once maximised the middle button puts the window back.
+    t.app().window_cmd.clear();
+    t.app().maximized = true;
+    t.steps();
+    t.click("Restore window");
+    assert_eq!(t.app().window_cmd, vec![C::Maximized(false)]);
+}
+
+#[test]
+fn without_the_title_bar_the_lockup_moves_to_the_sidebar() {
+    let mut t = start();
+    t.app().chrome = false;
+    t.steps();
+    assert!(!t.has("Dolisty title bar"));
+    assert!(!t.has("Close window"));
+    assert!(t.has("Today"));
+}

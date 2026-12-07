@@ -41,6 +41,8 @@ impl Mode {
 }
 
 /// What a task carries while it is dragged.
+pub const SIDEBAR_W: f32 = 264.0;
+
 #[derive(Clone, Debug)]
 pub struct TaskDrag(pub String);
 
@@ -172,6 +174,11 @@ pub struct App {
     pub week_view: bool,
     pub history_rows: usize,
     pub load_note: Option<String>,
+    /// Draw the title bar and window buttons (the system ones are off).
+    pub chrome: bool,
+    pub maximized: bool,
+    /// Window commands asked for this frame; the window sends them on.
+    pub window_cmd: Vec<egui::ViewportCommand>,
     /// Fixed "today" for tests and screenshots; the real clock otherwise.
     pub fixed_now: Option<chrono::NaiveDateTime>,
     pub(crate) focus_search: bool,
@@ -212,6 +219,9 @@ impl App {
             week_view: false,
             history_rows: 5,
             load_note: None,
+            chrome: true,
+            maximized: false,
+            window_cmd: Vec::new(),
             fixed_now: None,
             focus_search: false,
             focus_quick: false,
@@ -847,10 +857,17 @@ impl App {
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
+        let full = ui.max_rect();
+        if self.chrome {
+            egui::Panel::top("titlebar").exact_size(super::chrome::TITLEBAR_H).resizable(false).show_separator_line(false).frame(egui::Frame::new().fill(p.bg)).show(ui, |ui| self.titlebar(ui));
+        }
         if self.data.settings.sidebar_open {
-            egui::Panel::left("sidebar").exact_size(264.0).resizable(false).show_separator_line(false).frame(egui::Frame::new().fill(p.sidebar).inner_margin(egui::Margin::symmetric(10, 12))).show(ui, |ui| self.sidebar(ui));
+            egui::Panel::left("sidebar").exact_size(SIDEBAR_W).resizable(false).show_separator_line(false).frame(egui::Frame::new().fill(p.sidebar).inner_margin(egui::Margin::symmetric(10, 12))).show(ui, |ui| self.sidebar(ui));
         }
         egui::CentralPanel::default().frame(egui::Frame::new().fill(p.bg)).show(ui, |ui| self.main(ui));
+        if self.chrome {
+            self.window_edges(ui, full);
+        }
         self.detail_modal(&ctx);
         self.dialogs(&ctx);
         self.drag_ghost(&ctx);
