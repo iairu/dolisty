@@ -1,0 +1,280 @@
+//! Drives the real window code through its accessibility tree: the sidebar,
+//! the three task views, the task details, the dialogs and the pages.
+
+use chrono::NaiveDate;
+use dolisty::core::model::AppData;
+use dolisty::core::ops::View;
+use dolisty::core::store::Store;
+use dolisty::ui::app::{Action, Mode};
+use dolisty::ui::{demo, theme, App, Page};
+use eframe::egui;
+use eframe::egui::accesskit::Role;
+use egui_kittest::kittest::Queryable;
+use egui_kittest::Harness;
+
+fn noon() -> chrono::NaiveDateTime {
+    // A Monday.
+    NaiveDate::from_ymd_opt(2026, 12, 7).unwrap().and_hms_opt(12, 0, 0).unwrap()
+}
+
+struct T {
+    h: Harness<'static, App>,
+}
+
+fn harness(app: App) -> T {
+    let mut fonts = false;
+    let mut h = Harness::builder().with_size((1240.0, 800.0)).with_max_steps(40).build_ui_state(
+        move |ui, app: &mut App| {
+            if !fonts {
+                theme::install_fonts(ui.ctx());
+                fonts = true;
+            }
+            app.draw(ui)
+        },
+        app,
+    );
+    h.run_steps(4);
+    T { h }
+}
+
+fn start() -> T {
+    let mut app = App::new(demo::data(noon()), None);
+    app.fixed_now = Some(noon());
+    app.data.settings.theme = "light".into();
+    app.view = View::Today;
+    harness(app)
+}
+
+impl T {
+    fn app(&mut self) -> &mut App {
+        self.h.state_mut()
+    }
+    fn steps(&mut self) {
+        self.h.run_steps(4);
+    }
+    fn click(&mut self, label: &str) {
+        self.h.get_by_label(label).click();
+        self.steps();
+    }
+    fn click_first(&mut self, label: &str) {
+        self.h.get_all_by_label(label).next().unwrap_or_else(|| panic!("no control labelled {label}")).click();
+        self.steps();
+    }
+    fn tick(&mut self, title: &str) {
+        self.h.get_by_role_and_label(Role::CheckBox, &format!("Complete {title}")).click();
+        self.steps();
+    }
+    fn has(&self, label: &str) -> bool {
+        self.h.query_all_by_label(label).next().is_some()
+    }
+    fn has_text(&self, text: &str) -> bool {
+        self.h.query_all_by_label_contains(text).next().is_some()
+    }
+    fn task(&mut self, title: &str) -> dolisty::core::model::Task {
+        self.app().data.tasks.iter().find(|t| t.title == title).unwrap_or_else(|| panic!("no task {title}")).clone()
+    }
+    fn type_into_quick_add(&mut self, text: &str) {
+        self.app().focus_quick = true;
+        self.steps();
+        self.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput).type_text(text);
+        self.steps();
+        self.h.key_press(egui::Key::Enter);
+        self.steps();
+    }
+}
+
+#[test]
+fn today_lists_overdue_and_today_with_subtasks() {
+    let t = start();
+    assert!(t.has("Overdue"));
+    assert!(t.has("Reply to Mira about the venue"));
+    assert!(t.has("Finish the brand book"));
+    assert!(t.has("Pick the final red"), "open subtasks show under their parent");
+    assert!(!t.has("Pay electricity bill"), "tomorrow's task is not in Today");
+}
+
+#[test]
+fn sidebar_moves_between_views_and_pages() {
+    let mut t = start();
+    t.click("Inbox");
+    assert_eq!(t.app().view, View::Inbox);
+    assert!(t.has("Buy oat milk"));
+    t.click("Upcoming");
+    assert!(t.has("Pay electricity bill"));
+    t.click("Launch");
+    assert!(matches!(t.app().view, View::Project(_)));
+    assert!(t.has("Windows installer"));
+    t.click("design");
+    assert_eq!(t.app().view, View::Tag("design".into()));
+    assert!(t.has("App icon in three sizes"));
+    for (label, page) in [("Karma & Activity", Page::Karma), ("History Log", Page::History), ("Settings", Page::Settings)] {
+        t.click_first(label);
+        assert_eq!(t.app().page, page);
+    }
+    t.click("Today");
+    assert_eq!(t.app().page, Page::Tasks);
+}
+
+#[test]
+fn quick_add_understands_what_is_typed() {
+    let mut t = start();
+    t.type_into_quick_add("Call the plumber tomorrow 9am p1 #Home @calls");
+    let task = t.task("Call the plumber");
+    assert_eq!(task.priority, 1);
+    assert_eq!(task.due_date, NaiveDate::from_ymd_opt(2026, 12, 8));
+    assert_eq!(task.due_time.as_deref(), Some("09:00"));
+    assert_eq!(task.tags, vec!["calls".to_string()]);
+    let project = task.project_id.clone();
+    assert_eq!(t.app().data.project_name(project.as_deref()), "Home");
+    assert!(t.app().quick.is_empty());
+}
+
+#[test]
+fn quick_add_lands_in_the_open_view() {
+    let mut t = start();
+    t.type_into_quick_add("Stretch");
+    assert_eq!(t.task("Stretch").due_date, Some(noon().date()), "added from Today, so due today");
+    assert!(t.has("Stretch"));
+}
+
+#[test]
+fn ticking_a_task_earns_karma_and_undo_brings_it_back() {
+    let mut t = start();
+    let before = t.app().data.action_logs.iter().filter(|l| l.action_type == "completed").count();
+    let karma_before = dolisty::core::karma::karma(&t.app().data, noon().date()).points;
+    t.tick("Buy oat milk");
+    assert_eq!(dolisty::core::karma::karma(&t.app().data, noon().date()).points, karma_before + 10);
+    assert!(t.task("Buy oat milk").is_checked);
+    assert_eq!(t.app().data.action_logs.iter().filter(|l| l.action_type == "completed").count(), before + 1);
+    assert!(!t.has("Buy oat milk"), "completed tasks leave the list");
+    t.app().act(Action::Undo);
+    t.steps();
+    assert!(!t.task("Buy oat milk").is_checked);
+    assert!(t.has("Buy oat milk"));
+}
+
+#[test]
+fn ticking_a_repeating_task_makes_the_next_one() {
+    let mut t = start();
+    t.tick("Water the plants");
+    let all: Vec<_> = t.app().data.tasks.iter().filter(|x| x.title == "Water the plants").cloned().collect();
+    assert_eq!(all.len(), 2);
+    let next = all.iter().find(|x| !x.is_checked).expect("follow-up");
+    assert_eq!(next.due_date, NaiveDate::from_ymd_opt(2026, 12, 10));
+}
+
+#[test]
+fn a_row_opens_the_details_and_edits_stick() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    assert!(t.app().detail.is_some());
+    assert!(t.has_text("Subtasks"));
+    t.click("P3");
+    assert_eq!(t.task("Finish the brand book").priority, 3);
+    t.click_first("Subtasks 3");
+    assert!(t.has_text("Write the voice chapter"));
+    t.click("Close");
+    assert!(t.app().detail.is_none());
+}
+
+#[test]
+fn deleting_asks_first_and_takes_the_subtasks_along() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    let count = t.app().data.tasks.len();
+    t.app().act(Action::AskDelete(vec![id]));
+    t.steps();
+    assert!(t.has_text("3 subtasks will be deleted too"));
+    assert_eq!(t.app().data.tasks.len(), count, "nothing is deleted before the answer");
+    t.click("Delete");
+    assert_eq!(t.app().data.tasks.len(), count - 4);
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(t.app().data.tasks.len(), count);
+}
+
+#[test]
+fn board_and_calendar_show_the_same_tasks() {
+    let mut t = start();
+    t.click("Board");
+    assert_eq!(t.app().mode, Mode::Board);
+    assert!(t.has("Overdue"));
+    assert!(t.has("Book dentist appointment"));
+    t.tick("Book dentist appointment");
+    assert!(t.task("Book dentist appointment").is_checked);
+    t.click("Upcoming");
+    t.click("Calendar");
+    assert_eq!(t.app().mode, Mode::Calendar);
+    assert!(t.has_text("December 2026"));
+    assert!(t.has_text("Pay electricity bill"));
+    t.click("Week");
+    assert!(t.app().week_view);
+}
+
+#[test]
+fn search_finds_tasks_everywhere() {
+    let mut t = start();
+    t.app().search = "installer".into();
+    t.app().view = View::Search("installer".into());
+    t.steps();
+    assert!(t.has("Windows installer"));
+    assert!(!t.has("Buy oat milk"));
+}
+
+#[test]
+fn every_page_draws_in_every_theme() {
+    for theme in theme::THEMES.iter().map(|t| t.id) {
+        let mut t = start();
+        t.app().data.settings.theme = theme.into();
+        for page in [Page::Tasks, Page::Karma, Page::History, Page::Labels, Page::Settings] {
+            t.app().page = page;
+            t.steps();
+        }
+        t.app().page = Page::Tasks;
+        for mode in [Mode::List, Mode::Board, Mode::Calendar] {
+            t.app().mode = mode;
+            t.steps();
+        }
+        let id = t.task("Finish the brand book").id;
+        t.app().open_detail(&id);
+        t.steps();
+    }
+}
+
+#[test]
+fn an_empty_start_explains_itself() {
+    let mut app = App::new(AppData::default(), None);
+    app.fixed_now = Some(noon());
+    let t = harness(app);
+    assert!(t.has("Inbox"));
+    assert!(t.has_text("The Inbox is empty"), "the empty state has words");
+}
+
+#[test]
+fn changes_are_saved_and_read_back() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    let (data, note) = store.load();
+    assert!(note.is_none());
+    let mut app = App::new(data, Some(store));
+    app.fixed_now = Some(noon());
+    let mut t = harness(app);
+    t.type_into_quick_add("Remember me p2");
+    t.app().shutdown();
+    let (again, note) = Store::new(dir.path().to_path_buf()).load();
+    assert!(note.is_none());
+    let task = again.tasks.iter().find(|x| x.title == "Remember me").expect("saved task");
+    assert_eq!(task.priority, 2);
+}
+
+#[test]
+fn a_backup_from_the_old_app_imports() {
+    let old = r##"{"tasks":[{"id":"a1","title":"From the old app","notes":"","isChecked":false,"priority":2,"isRecurring":false,"dueDate":"2026-12-09T23:00:00.000Z","kanbanOrder":1,"createdDate":"2026-11-01T10:00:00.000Z","projectId":"p1","tags":["old"],"attachments":[],"comments":[],"updatedAt":"2026-11-01T10:00:00.000Z"}],"projects":[{"id":"p1","name":"Legacy","color":"#DB4035","viewStyle":"list","groupBy":"default","sortBy":"default","showCompleted":false,"order":0,"projectGroup":"default"}],"projectGroups":[],"sections":[],"actionLogs":[]}"##;
+    let mut t = start();
+    t.app().import_text(old);
+    t.steps();
+    let task = t.task("From the old app");
+    assert_eq!(task.priority, 2);
+    assert!(task.due_date.is_some());
+    assert!(t.has("Legacy"), "the imported project is in the sidebar");
+}
