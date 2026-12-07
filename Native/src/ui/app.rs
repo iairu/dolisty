@@ -229,6 +229,9 @@ pub struct App {
     sparkles: Vec<Sparkle>,
     pending_key: Option<(char, f64)>,
     notified: HashSet<String>,
+    pub(crate) previews: super::preview::Cache,
+    /// The attached file shown large, by stored name.
+    pub preview_open: Option<String>,
     /// Reminders waiting to be shown, the first one on screen.
     pub reminders: std::collections::VecDeque<super::reminder::Reminder>,
     /// Snoozed reminders: task id and when to show it again.
@@ -278,6 +281,8 @@ impl App {
             sparkles: Vec::new(),
             pending_key: None,
             notified: HashSet::new(),
+            previews: Default::default(),
+            preview_open: None,
             reminders: Default::default(),
             snoozed: Vec::new(),
             dirty: false,
@@ -1199,6 +1204,7 @@ impl App {
             self.window_edges(ui, full);
         }
         self.detail_modal(&ctx);
+        self.preview_modal(&ctx);
         self.dialogs(&ctx);
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);

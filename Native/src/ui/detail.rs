@@ -588,6 +588,7 @@ impl App {
                         if let Some(store) = &self.store {
                             store.remove_attachment(stored);
                         }
+                        self.forget_preview(stored);
                         let stored = stored.clone();
                         self.edit_task(&task.id, "attachments", |t| {
                             t.attachments.retain(|a| *a != stored)
@@ -603,6 +604,7 @@ impl App {
                     }
                 });
             });
+            self.attachment_preview(ui, stored);
         }
     }
 

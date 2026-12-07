@@ -6,6 +6,7 @@ mod chrome;
 pub mod demo;
 mod detail;
 mod pages;
+mod preview;
 pub mod reminder;
 mod sidebar;
 mod tasks;

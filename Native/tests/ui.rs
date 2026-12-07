@@ -584,11 +584,53 @@ fn reminders_already_due_at_start_stay_quiet_and_can_be_switched_off() {
     t.app().check_due(true);
     assert!(t.app().reminders.is_empty(), "nothing pops up at start");
     t.app().check_due(false);
-    assert!(t.app().reminders.is_empty(), "and it is not announced later");
+    assert!(
+        t.app().reminders.is_empty(),
+        "and it is not announced later"
+    );
 
     let mut t = start();
     t.app().data.settings.notifications = false;
     t.app().fixed_now = Some(later);
     t.app().check_due(false);
     assert!(t.app().reminders.is_empty());
+}
+
+#[test]
+fn attached_pictures_and_texts_show_a_preview() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    let picture = dir.path().join("sketch.png");
+    image::RgbaImage::from_pixel(40, 20, image::Rgba([232, 50, 31, 255]))
+        .save(&picture)
+        .unwrap();
+    let text = dir.path().join("plan.txt");
+    std::fs::write(&text, "Step one\nStep two\n").unwrap();
+    let png = store.attach(&picture).unwrap();
+    let txt = store.attach(&text).unwrap();
+
+    let mut app = App::new(demo::data(noon()), Some(store));
+    app.fixed_now = Some(noon());
+    app.data.settings.theme = "light".into();
+    app.view = View::Today;
+    let id = app
+        .data
+        .tasks
+        .iter()
+        .find(|t| t.title == "Finish the brand book")
+        .unwrap()
+        .id
+        .clone();
+    app.data.edit(&id, "attachments", |t| {
+        t.attachments = vec![png.clone(), txt]
+    });
+    let mut t = harness(app);
+    t.click("Finish the brand book");
+    assert!(t.has("Preview sketch.png"));
+    assert!(t.has("Preview plan.txt"));
+    // The files sit below the fold of the task page.
+    t.h.get_by_label("Preview sketch.png").click_accesskit();
+    t.steps();
+    assert_eq!(t.app().preview_open.as_deref(), Some(png.as_str()));
+    assert!(t.has("Open in its app"));
 }

@@ -10,8 +10,8 @@ use super::widgets;
 use crate::sound::{self, Sound};
 use chrono::{Duration, NaiveDateTime};
 use eframe::egui::{
-    self, pos2, vec2, CornerRadius, Id, Sense, Stroke, Ui, ViewportBuilder,
-    ViewportClass, ViewportCommand, ViewportId,
+    self, pos2, vec2, CornerRadius, Id, Sense, Stroke, Ui, ViewportBuilder, ViewportClass,
+    ViewportCommand, ViewportId,
 };
 
 /// Seconds a reminder stays up in the `timeout` mode.
@@ -190,10 +190,7 @@ impl App {
             Outcome::Snooze(minutes) => {
                 let until = self.now() + Duration::minutes(minutes);
                 self.snoozed.push((id, until));
-                self.toast(format!(
-                    "Snoozed until {}.",
-                    until.format("%H:%M")
-                ));
+                self.toast(format!("Snoozed until {}.", until.format("%H:%M")));
             }
             Outcome::Open => {
                 ctx.send_viewport_cmd_to(ViewportId::ROOT, ViewportCommand::Minimized(false));
@@ -234,7 +231,8 @@ impl App {
         });
         // The task: complete it right here.
         ui.horizontal(|ui| {
-            let check = widgets::checkbox(ui, &p, false, r.priority, &format!("Complete {}", r.title));
+            let check =
+                widgets::checkbox(ui, &p, false, r.priority, &format!("Complete {}", r.title));
             if check.clicked() {
                 outcome = Some(Outcome::Complete);
             }
@@ -293,11 +291,14 @@ impl App {
         // Time left before it closes by itself.
         if let Some(left) = left {
             ui.add_space(2.0);
-            let (track, _) = ui.allocate_exact_size(vec2(ui.available_width(), 3.0), Sense::hover());
-            ui.painter().rect_filled(track, CornerRadius::same(1), p.line);
+            let (track, _) =
+                ui.allocate_exact_size(vec2(ui.available_width(), 3.0), Sense::hover());
+            ui.painter()
+                .rect_filled(track, CornerRadius::same(1), p.line);
             let mut bar = track;
             bar.set_width(track.width() * left);
-            ui.painter().rect_filled(bar, CornerRadius::same(1), p.accent);
+            ui.painter()
+                .rect_filled(bar, CornerRadius::same(1), p.accent);
         }
         outcome
     }
