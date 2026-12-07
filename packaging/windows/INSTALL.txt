@@ -1,0 +1,25 @@
+Dolisty for Windows (64-bit)
+============================
+
+Install
+  Double-click the Dolisty .msi file and approve the administrator prompt.
+  Dolisty is installed to "C:\Program Files\Dolisty" and a Dolisty shortcut
+  is added to the Start menu.
+
+  This build is not code-signed, so Windows SmartScreen may show
+  "Windows protected your PC". Choose "More info", then "Run anyway".
+
+Update
+  Run a newer Dolisty .msi. It replaces the installed version; your tasks
+  are kept.
+
+Uninstall
+  Settings > Apps > Installed apps > Dolisty > Uninstall.
+  Your tasks live in your user profile and are not removed.
+
+Silent install (optional)
+  msiexec /i Dolisty-<version>-x64.msi /qn
+
+Verify the download (optional)
+  SHA256SUMS.txt holds the SHA-256 checksum of the .msi. In PowerShell:
+  Get-FileHash .\Dolisty-<version>-x64.msi -Algorithm SHA256

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Dolisty Windows installer (MSI).
+
+  Written in the WiX v3 dialect that both `wixl` (msitools, Linux) and
+  candle/light (WiX Toolset v3, Windows) understand. Build with
+  packaging/windows/build-msi.sh, which passes these variables:
+
+    Version    product version, taken from Native/Cargo.toml
+    ExePath    path to the built dolisty.exe
+    IconPath   path to the application .ico
+
+  The UpgradeCode must never change: it is what lets a newer MSI replace an
+  older install. The Product Id is "*" so that every build is a major upgrade.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="Dolisty"
+           Language="1033"
+           Version="$(var.Version)"
+           Manufacturer="Dolisty"
+           UpgradeCode="6B0E4B8C-5B1D-4E0C-9F4E-2D7A7C1E9A53">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Description="Dolisty $(var.Version) installer"
+             Comments="Dolisty, a to-do list app." />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Dolisty is already installed." />
+    <Media Id="1" Cabinet="dolisty.cab" EmbedCab="yes" />
+
+    <Icon Id="DolistyIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="DolistyIcon" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/iairu/twodolisty" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/iairu/twodolisty" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="Dolisty">
+          <Component Id="DolistyExe" Guid="B6C1E0B2-3C55-4C0B-8B5A-7C7E2B0D6F11" Win64="yes">
+            <File Id="DolistyExeFile"
+                  Name="dolisty.exe"
+                  Source="$(var.ExePath)"
+                  KeyPath="yes">
+              <Shortcut Id="DolistyStartMenuShortcut"
+                        Directory="ProgramMenuFolder"
+                        Name="Dolisty"
+                        Description="Dolisty to-do list"
+                        WorkingDirectory="INSTALLDIR"
+                        Icon="DolistyIcon"
+                        IconIndex="0"
+                        Advertise="yes" />
+            </File>
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+    </Directory>
+
+    <Feature Id="Main" Title="Dolisty" Level="1">
+      <ComponentRef Id="DolistyExe" />
+    </Feature>
+  </Product>
+</Wix>
