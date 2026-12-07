@@ -171,9 +171,7 @@ impl App {
                                 .on_hover_text("Switch between the light and dark theme")
                                 .clicked()
                             {
-                                self.data.settings.theme =
-                                    if dark { "light".into() } else { "dark".into() };
-                                self.settings_changed();
+                                self.flip_theme();
                             }
                             let mut show = self.data.settings.show_completed;
                             if ui
@@ -315,8 +313,7 @@ impl App {
                 .button(if dark { "Light theme" } else { "Dark theme" })
                 .clicked()
             {
-                self.data.settings.theme = if dark { "light".into() } else { "dark".into() };
-                self.settings_changed();
+                self.flip_theme();
                 ui.close();
             }
         });

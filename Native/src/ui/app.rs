@@ -330,7 +330,27 @@ impl App {
     }
     /// Settings changes are saved but are not undo steps.
     pub fn settings_changed(&mut self) {
+        // Remember the last light and the last dark theme for the switch.
+        let s = &mut self.data.settings;
+        if s.theme != "system" {
+            if theme::is_dark(&s.theme) {
+                s.last_dark_theme = s.theme.clone();
+            } else {
+                s.last_light_theme = s.theme.clone();
+            }
+        }
         self.touch();
+    }
+
+    /// Switch between the last light and the last dark theme.
+    pub fn flip_theme(&mut self) {
+        let s = &mut self.data.settings;
+        s.theme = if self.pal.dark {
+            s.last_light_theme.clone()
+        } else {
+            s.last_dark_theme.clone()
+        };
+        self.settings_changed();
     }
     pub fn save_now(&mut self) {
         if let Some(store) = &self.store {
@@ -923,7 +943,13 @@ impl App {
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
             .unwrap_or(false);
-        let pal = theme::palette(&self.data.settings.theme, system_dark);
+        let s = &self.data.settings;
+        let pal = theme::palette_with(
+            &s.theme,
+            system_dark,
+            &s.last_light_theme,
+            &s.last_dark_theme,
+        );
         let size = self.data.settings.font_size.clone();
         if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
             self.pal = pal;
@@ -1154,11 +1180,22 @@ impl App {
                         .fill(p.sidebar)
                         .inner_margin(egui::Margin::symmetric(10, 12)),
                 )
-                .show(ui, |ui| self.sidebar(ui));
+                .show(ui, |ui| {
+                    if p.look == theme::Look::Classic2012 {
+                        let rect = ui.max_rect().expand2(vec2(10.0, 12.0));
+                        theme::paint_noise(ui.painter(), rect);
+                    }
+                    self.sidebar(ui)
+                });
         }
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(p.bg))
-            .show(ui, |ui| self.main(ui));
+            .show(ui, |ui| {
+                if p.look == theme::Look::Classic2012 {
+                    theme::paint_noise(ui.painter(), ui.max_rect());
+                }
+                self.main(ui)
+            });
         self.drawer(&ctx, page);
         if let Some(bar) = bar {
             self.titlebar(&ctx, bar);

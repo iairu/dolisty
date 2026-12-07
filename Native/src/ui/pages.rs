@@ -511,13 +511,50 @@ impl App {
                                 "system".to_string(),
                                 "Match the system",
                             );
-                            for t in &THEMES {
+                            for t in THEMES {
                                 ui.selectable_value(&mut s.theme, t.id.to_string(), t.name);
                             }
                         })
                         .response
                         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Theme"));
                     ui.end_row();
+                    for (label, dark) in [("Light theme", false), ("Dark theme", true)] {
+                        ui.label(label);
+                        let slot = if dark {
+                            &mut s.last_dark_theme
+                        } else {
+                            &mut s.last_light_theme
+                        };
+                        let name = THEMES
+                            .iter()
+                            .find(|t| t.id == *slot)
+                            .map(|t| t.name)
+                            .unwrap_or("Dolisty");
+                        let mut picked = None;
+                        egui::ComboBox::from_id_salt(label)
+                            .selected_text(name)
+                            .width(200.0)
+                            .show_ui(ui, |ui| {
+                                for t in THEMES.iter().filter(|t| t.pal.dark == dark) {
+                                    if ui
+                                        .selectable_value(slot, t.id.to_string(), t.name)
+                                        .changed()
+                                    {
+                                        picked = Some(t.id.to_string());
+                                    }
+                                }
+                            })
+                            .response
+                            .on_hover_text("Used by the light/dark switch and by Match the system")
+                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, label));
+                        // Showing a theme of the same kind: switch to the new pick.
+                        if let Some(id) = picked {
+                            if s.theme != "system" && theme::is_dark(&s.theme) == dark {
+                                s.theme = id;
+                            }
+                        }
+                        ui.end_row();
+                    }
                     ui.label("Text size");
                     ui.horizontal(|ui| {
                         for (id, label) in

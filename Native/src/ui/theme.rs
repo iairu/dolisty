@@ -24,6 +24,53 @@ pub struct Pal {
     pub karma: Color32,
     pub p2: Color32,
     pub p3: Color32,
+    /// How widgets are drawn: rounded and flat, or in an older style.
+    pub look: Look,
+    /// The title bar's own colours (start, end of a gradient), if it has any.
+    pub bar: Option<[Color32; 2]>,
+    /// Text and controls on a coloured title bar.
+    pub bar_text: Color32,
+}
+
+/// The drawing style of a theme.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Look {
+    /// Rounded and flat: the Dolisty brand.
+    Modern,
+    /// Windows 98: grey, square, raised and sunken edges.
+    Retro98,
+    /// Windows XP: blue title bar, rounded buttons.
+    Xp,
+    /// A 2012 social network: blue bar, paper noise, blue checkmarks.
+    Classic2012,
+    /// Pink and very round.
+    Pony,
+}
+
+impl Look {
+    /// Corner radius of buttons and fields.
+    pub fn radius(self) -> u8 {
+        match self {
+            Look::Retro98 => 0,
+            Look::Xp | Look::Classic2012 => 3,
+            Look::Pony => 10,
+            Look::Modern => 6,
+        }
+    }
+    /// Corner radius of dialogs and the task window.
+    pub fn window_radius(self) -> u8 {
+        match self {
+            Look::Retro98 => 0,
+            Look::Xp => 8,
+            Look::Classic2012 => 4,
+            Look::Pony => 16,
+            Look::Modern => 12,
+        }
+    }
+    /// Square checkboxes instead of the round ring.
+    pub fn square_checkbox(self) -> bool {
+        matches!(self, Look::Retro98 | Look::Xp)
+    }
 }
 
 pub const fn hex(v: u32) -> Color32 {
@@ -55,6 +102,9 @@ impl Pal {
             karma: hex(0x6D4AE8),
             p2: hex(0xE07B00),
             p3: hex(0x2468D8),
+            look: Look::Modern,
+            bar: None,
+            bar_text: hex(0x1C1718),
         }
     }
     pub const fn dark() -> Pal {
@@ -72,6 +122,9 @@ impl Pal {
             karma: hex(0x9B86FF),
             p2: hex(0xF59A2E),
             p3: hex(0x6BA2F5),
+            look: Look::Modern,
+            bar: None,
+            bar_text: hex(0xF4EEEE),
         }
     }
     #[allow(clippy::too_many_arguments)]
@@ -101,6 +154,26 @@ impl Pal {
             karma: hex(karma),
             p2: base.p2,
             p3: base.p3,
+            look: Look::Modern,
+            bar: None,
+            bar_text: hex(text),
+        }
+    }
+    /// A tinted palette with its own drawing style and title bar.
+    const fn styled(
+        base: Pal,
+        look: Look,
+        p3: u32,
+        bar_from: u32,
+        bar_to: u32,
+        bar_text: u32,
+    ) -> Pal {
+        Pal {
+            look,
+            p3: hex(p3),
+            bar: Some([hex(bar_from), hex(bar_to)]),
+            bar_text: hex(bar_text),
+            ..base
         }
     }
     pub fn priority(&self, p: u8) -> Color32 {
@@ -122,7 +195,7 @@ pub struct Theme {
     pub pal: Pal,
 }
 
-pub const THEMES: [Theme; 12] = [
+pub const THEMES: &[Theme] = &[
     Theme {
         id: "light",
         name: "Dolisty Light",
@@ -203,24 +276,120 @@ pub const THEMES: [Theme; 12] = [
             false, 0xF7FAFC, 0xEAF1F6, 0xDDE8F0, 0xCFDCE7, 0x18242E, 0x54687A, 0x1767B0, 0x6D4AE8,
         ),
     },
+    Theme {
+        id: "cyberpunk",
+        name: "Cyberpunk",
+        pal: Pal::tinted(
+            true, 0x0D0D12, 0x15151E, 0x1F1F2B, 0x2B2B3B, 0xF2F2F2, 0xA8A8B8, 0xFCEE0A, 0x00F0FF,
+        ),
+    },
+    Theme {
+        id: "pastel",
+        name: "Pastel",
+        pal: Pal::tinted(
+            false, 0xFBF8FF, 0xF1EAFB, 0xE7DDF7, 0xDCCFF0, 0x2E2640, 0x62577A, 0x7E44CF, 0xC4458A,
+        ),
+    },
+    Theme {
+        id: "sunset",
+        name: "Sunset",
+        pal: Pal::tinted(
+            true, 0x1E1214, 0x281719, 0x351E21, 0x44262A, 0xFBEDE6, 0xC2A39B, 0xFF8A4C, 0xFF5C8A,
+        ),
+    },
+    Theme {
+        id: "space",
+        name: "Deep Space",
+        pal: Pal::tinted(
+            true, 0x0A0E1A, 0x10162A, 0x182036, 0x222C48, 0xE8ECFF, 0x9CA6C8, 0x7AA2FF, 0xC38BFF,
+        ),
+    },
+    Theme {
+        id: "retro98",
+        name: "Retro 98",
+        pal: Pal::styled(
+            Pal::tinted(
+                false, 0xC0C0C0, 0xC0C0C0, 0xD4D4D4, 0x808080, 0x000000, 0x303030, 0x000080,
+                0x800080,
+            ),
+            Look::Retro98,
+            0x006060,
+            0x000080,
+            0x1084D0,
+            0xFFFFFF,
+        ),
+    },
+    Theme {
+        id: "retroXP",
+        name: "Retro XP",
+        pal: Pal::styled(
+            Pal::tinted(
+                false, 0xFFFFFF, 0xD6DFF7, 0xC1D2EE, 0x7F9DB9, 0x000000, 0x3D4F6E, 0x1C4FC4,
+                0x6D4AE8,
+            ),
+            Look::Xp,
+            0x2E7D32,
+            0x2C7BF5,
+            0x0048CC,
+            0xFFFFFF,
+        ),
+    },
+    Theme {
+        id: "classic2012",
+        name: "Classic 2012",
+        pal: Pal::styled(
+            Pal::tinted(
+                false, 0xE9EBEE, 0xDFE3EE, 0xD3DAE8, 0xBDC7D8, 0x1D2129, 0x4B4F56, 0x3B5998,
+                0x6D4AE8,
+            ),
+            Look::Classic2012,
+            0x2E7D32,
+            0x5470AD,
+            0x3B5998,
+            0xFFFFFF,
+        ),
+    },
+    Theme {
+        id: "ponyhoof",
+        name: "Ponyhoof",
+        pal: Pal::styled(
+            Pal::tinted(
+                false, 0xFFF6FB, 0xFDE6F3, 0xF9D3EA, 0xF0BCDD, 0x3A1F33, 0x74496A, 0xB0368A,
+                0x6D4AE8,
+            ),
+            Look::Pony,
+            0x2468D8,
+            0xC2549F,
+            0xE07FC0,
+            0xFFFFFF,
+        ),
+    },
 ];
 
 /// The palette for a settings value. `system` follows the desktop.
 pub fn palette(id: &str, system_dark: bool) -> Pal {
+    palette_with(id, system_dark, "light", "dark")
+}
+
+/// Like [`palette`], with `system` switching between the light and dark
+/// themes the person picked last.
+pub fn palette_with(id: &str, system_dark: bool, light: &str, dark: &str) -> Pal {
+    let find = |id: &str| THEMES.iter().find(|t| t.id == id).map(|t| t.pal);
     match id {
         "system" => {
             if system_dark {
-                Pal::dark()
+                find(dark).filter(|p| p.dark).unwrap_or(Pal::dark())
             } else {
-                Pal::light()
+                find(light).filter(|p| !p.dark).unwrap_or(Pal::light())
             }
         }
-        other => THEMES
-            .iter()
-            .find(|t| t.id == other)
-            .map(|t| t.pal)
-            .unwrap_or(Pal::light()),
+        other => find(other).unwrap_or(Pal::light()),
     }
+}
+
+/// Whether a theme id is a dark theme.
+pub fn is_dark(id: &str) -> bool {
+    THEMES.iter().any(|t| t.id == id && t.pal.dark)
 }
 
 pub fn body(size: f32) -> FontId {
@@ -328,8 +497,8 @@ pub fn apply(ctx: &egui::Context, p: &Pal) {
     visuals.panel_fill = p.bg;
     visuals.window_fill = p.bg;
     visuals.window_stroke = Stroke::new(1.0, p.line);
-    visuals.window_corner_radius = CornerRadius::same(12);
-    visuals.menu_corner_radius = CornerRadius::same(8);
+    visuals.window_corner_radius = CornerRadius::same(p.look.window_radius());
+    visuals.menu_corner_radius = CornerRadius::same(p.look.radius().min(8));
     visuals.extreme_bg_color = p.sidebar;
     visuals.faint_bg_color = p.sidebar;
     visuals.hyperlink_color = p.accent_text;
@@ -355,8 +524,47 @@ pub fn apply(ctx: &egui::Context, p: &Pal) {
         state.weak_bg_fill = fill;
         state.bg_stroke = Stroke::new(1.0, stroke);
         state.fg_stroke = Stroke::new(1.0, fg);
-        state.corner_radius = CornerRadius::same(6);
+        state.corner_radius = CornerRadius::same(p.look.radius());
         state.expansion = 0.0;
+    }
+    match p.look {
+        Look::Retro98 => {
+            // Sunken white fields, black outlines, no soft shadows.
+            visuals.extreme_bg_color = Color32::WHITE;
+            visuals.window_stroke = Stroke::new(1.0, Color32::BLACK);
+            visuals.popup_shadow = egui::Shadow {
+                offset: [2, 2],
+                blur: 0,
+                spread: 0,
+                color: Color32::from_black_alpha(160),
+            };
+            visuals.window_shadow = visuals.popup_shadow;
+            visuals.widgets.inactive.bg_fill = hex(0xC0C0C0);
+            visuals.widgets.inactive.weak_bg_fill = hex(0xC0C0C0);
+            visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, hex(0x404040));
+            visuals.widgets.hovered.bg_stroke = Stroke::new(1.0, Color32::BLACK);
+            visuals.selection.bg_fill = hex(0x000080);
+            visuals.selection.stroke = Stroke::new(1.0, Color32::WHITE);
+        }
+        Look::Xp => {
+            visuals.extreme_bg_color = Color32::WHITE;
+            visuals.widgets.inactive.bg_fill = hex(0xF4F3EE);
+            visuals.widgets.inactive.weak_bg_fill = hex(0xF4F3EE);
+            visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, hex(0x003C74));
+            visuals.widgets.hovered.bg_stroke = Stroke::new(1.5, hex(0xF8B636));
+            visuals.window_stroke = Stroke::new(1.0, hex(0x0048CC));
+        }
+        Look::Classic2012 => {
+            visuals.extreme_bg_color = Color32::WHITE;
+            visuals.window_fill = Color32::WHITE;
+            visuals.widgets.inactive.bg_fill = hex(0xF6F7F9);
+            visuals.widgets.inactive.weak_bg_fill = hex(0xF6F7F9);
+            visuals.widgets.inactive.bg_stroke = Stroke::new(1.0, hex(0xCED0D4));
+        }
+        Look::Pony => {
+            visuals.extreme_bg_color = Color32::WHITE;
+        }
+        Look::Modern => {}
     }
     ctx.set_visuals(visuals);
     ctx.all_styles_mut(|style| {
@@ -375,6 +583,90 @@ pub fn apply(ctx: &egui::Context, p: &Pal) {
             .text_styles
             .insert(egui::TextStyle::Monospace, mono(13.0));
     });
+}
+
+/// Fill `rect` with a two-colour gradient, left to right or top to bottom.
+pub fn paint_gradient(
+    painter: &egui::Painter,
+    rect: egui::Rect,
+    from: Color32,
+    to: Color32,
+    horizontal: bool,
+) {
+    let (tl, tr, bl, br) = if horizontal {
+        (from, to, from, to)
+    } else {
+        (from, from, to, to)
+    };
+    let mut mesh = egui::Mesh::default();
+    mesh.colored_vertex(rect.left_top(), tl);
+    mesh.colored_vertex(rect.right_top(), tr);
+    mesh.colored_vertex(rect.left_bottom(), bl);
+    mesh.colored_vertex(rect.right_bottom(), br);
+    mesh.add_triangle(0, 1, 2);
+    mesh.add_triangle(1, 3, 2);
+    painter.add(mesh);
+}
+
+/// A Windows 98 edge: light on the top left and dark on the bottom right
+/// when raised, the other way round when pressed or sunken.
+pub fn paint_bevel(painter: &egui::Painter, rect: egui::Rect, raised: bool) {
+    let r = rect.shrink(0.5);
+    let (light, dark, shade) = (Color32::WHITE, hex(0x0A0A0A), hex(0x808080));
+    let (tl_outer, br_outer, br_inner) = if raised {
+        (light, dark, shade)
+    } else {
+        (shade, light, hex(0xDFDFDF))
+    };
+    let line = |a: egui::Pos2, b: egui::Pos2, c: Color32| {
+        painter.line_segment([a, b], Stroke::new(1.0, c));
+    };
+    line(r.left_bottom(), r.left_top(), tl_outer);
+    line(r.left_top(), r.right_top(), tl_outer);
+    line(r.right_top(), r.right_bottom(), br_outer);
+    line(
+        r.left_bottom(),
+        r.right_bottom() + egui::vec2(0.5, 0.0),
+        br_outer,
+    );
+    let i = r.shrink(1.0);
+    line(i.right_top(), i.right_bottom(), br_inner);
+    line(i.left_bottom(), i.right_bottom(), br_inner);
+    if !raised {
+        line(i.left_bottom(), i.left_top(), dark);
+        line(i.left_top(), i.right_top(), dark);
+    }
+}
+
+/// Faint paper grain over `rect`, for the Classic 2012 theme.
+pub fn paint_noise(painter: &egui::Painter, rect: egui::Rect) {
+    const SIZE: usize = 96;
+    let ctx = painter.ctx();
+    let id = egui::Id::unique("paper-noise");
+    let texture = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id));
+    let texture = texture.unwrap_or_else(|| {
+        let mut seed: u32 = 0x2012_0B0E;
+        let pixels = (0..SIZE * SIZE)
+            .map(|_| {
+                seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                let v = (seed >> 24) as u8;
+                if v & 1 == 0 {
+                    Color32::from_black_alpha(v / 22)
+                } else {
+                    Color32::from_white_alpha(v / 14)
+                }
+            })
+            .collect();
+        let image = egui::ColorImage::new([SIZE, SIZE], pixels);
+        let handle = ctx.load_texture("paper-noise", image, egui::TextureOptions::NEAREST_REPEAT);
+        ctx.data_mut(|d| d.insert_temp(id, handle.clone()));
+        handle
+    });
+    let uv = egui::Rect::from_min_max(
+        egui::pos2(rect.left() / SIZE as f32, rect.top() / SIZE as f32),
+        egui::pos2(rect.right() / SIZE as f32, rect.bottom() / SIZE as f32),
+    );
+    painter.image(texture.id(), rect, uv, Color32::WHITE);
 }
 
 #[cfg(test)]
@@ -403,7 +695,7 @@ mod tests {
 
     #[test]
     fn text_is_readable_in_every_theme() {
-        for t in &THEMES {
+        for t in THEMES {
             let p = t.pal;
             assert!(
                 contrast(p.text, p.bg) >= 7.0,
