@@ -242,8 +242,10 @@ fn a_row_opens_the_details_and_edits_stick() {
     assert!(t.has_text("Subtasks"));
     t.click("P3");
     assert_eq!(t.task("Finish the brand book").priority, 3);
-    t.click_first("Subtasks 3");
-    assert!(t.has_text("Write the voice chapter"));
+    assert!(
+        t.has_text("Write the voice chapter"),
+        "subtasks show without switching tabs"
+    );
     t.click("Close");
     assert!(t.app().detail.is_none());
 }
@@ -501,4 +503,47 @@ fn every_page_draws_in_a_narrow_window() {
     t.app().open_detail(&id);
     t.steps();
     assert!(t.has("Close"));
+}
+
+#[test]
+fn notes_subtasks_files_and_comments_share_one_page() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    for heading in [
+        "Notes",
+        "Subtasks",
+        "Files",
+        "Comments",
+        "Write the voice chapter",
+    ] {
+        assert!(t.has_text(heading), "{heading} is on the task page");
+    }
+    assert!(t.has_text("Mind map"), "the mind map keeps its own tab");
+    assert!(!t.has("+ Node"), "the mind map waits behind its tab");
+    t.click("Mind map");
+    assert_eq!(
+        t.app().detail.as_ref().unwrap().tab,
+        dolisty::ui::app::Tab::MindMap
+    );
+    t.click("Details");
+    assert!(t.has_text("Write the voice chapter"));
+}
+
+#[test]
+fn a_subtask_added_on_the_task_page_lands_under_it() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    let parent = t.task("Finish the brand book").id;
+    let field = egui::Id::unique("detail-subtask");
+    t.h.ctx.memory_mut(|m| m.request_focus(field));
+    t.steps();
+    t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+        .type_text("Pick the photos");
+    t.steps();
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert_eq!(
+        t.task("Pick the photos").parent_id.as_deref(),
+        Some(parent.as_str())
+    );
 }

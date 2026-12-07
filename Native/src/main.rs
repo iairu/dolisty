@@ -61,11 +61,13 @@ fn open_page(app: &mut App, page: &str) {
         "settings" => app.page = Page::Settings,
         "task" => {
             app.view = View::Today;
+            // The open task with the most subtasks shows the most of the page.
             let first = app
                 .data
                 .tasks
                 .iter()
-                .find(|t| !t.is_checked && !t.notes.is_empty())
+                .filter(|t| !t.is_checked)
+                .max_by_key(|t| (app.data.children(&t.id).len(), !t.notes.is_empty()))
                 .map(|t| t.id.clone());
             if let Some(id) = first {
                 app.open_detail(&id);

@@ -146,11 +146,9 @@ pub enum Dialog {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tab {
-    Notes,
-    Subtasks,
-    Comments,
+    /// Notes, subtasks, files and comments on one page.
+    Details,
     MindMap,
-    Files,
 }
 
 /// The open task and the text being typed into its fields.
@@ -160,6 +158,8 @@ pub struct Detail {
     pub title: String,
     pub notes: String,
     pub preview: bool,
+    /// Put the cursor in the notes on the next frame.
+    pub focus_notes: bool,
     pub sub_input: String,
     pub comment_input: String,
     pub tag_input: String,
@@ -386,10 +386,11 @@ impl App {
         };
         self.detail = Some(Detail {
             id: id.to_string(),
-            tab: Tab::Notes,
+            tab: Tab::Details,
             title: task.title.clone(),
             notes: task.notes.clone(),
             preview: !task.notes.is_empty(),
+            focus_notes: false,
             sub_input: String::new(),
             comment_input: String::new(),
             tag_input: String::new(),
@@ -842,7 +843,7 @@ impl App {
                 .detail
                 .as_ref()
                 .map(|d| (d.tab, d.pan, d.zoom))
-                .unwrap_or((Tab::Notes, egui::Vec2::ZERO, 1.0));
+                .unwrap_or((Tab::Details, egui::Vec2::ZERO, 1.0));
             self.open_detail(&id);
             if let Some(d) = &mut self.detail {
                 d.tab = tab;
