@@ -162,6 +162,8 @@ pub struct Detail {
     pub focus_notes: bool,
     pub sub_input: String,
     pub comment_input: String,
+    /// Filters the task's comments.
+    pub comment_search: String,
     pub tag_input: String,
     pub due_input: String,
     pub time_input: String,
@@ -424,6 +426,7 @@ impl App {
             focus_notes: false,
             sub_input: String::new(),
             comment_input: String::new(),
+            comment_search: String::new(),
             tag_input: String::new(),
             due_input: String::new(),
             time_input: task.due_time.clone().unwrap_or_default(),

@@ -634,3 +634,25 @@ fn attached_pictures_and_texts_show_a_preview() {
     assert_eq!(t.app().preview_open.as_deref(), Some(png.as_str()));
     assert!(t.has("Open in its app"));
 }
+
+#[test]
+fn comments_can_be_searched() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    t.app().data.edit(&id, "comments", |task| {
+        task.comments.push(dolisty::core::model::Comment {
+            text: "Printer wants the files by Friday".into(),
+            ..Default::default()
+        })
+    });
+    t.click("Finish the brand book");
+    assert!(t.has_text("Printer wants the files"));
+    let before = t.h.query_all_by_label_contains("Printer").count();
+    t.app().detail.as_mut().unwrap().comment_search = "zzz".into();
+    t.steps();
+    assert!(!t.has_text("Printer wants the files"));
+    assert!(t.has_text("No comments with"));
+    t.app().detail.as_mut().unwrap().comment_search = "printer".into();
+    t.steps();
+    assert_eq!(t.h.query_all_by_label_contains("Printer").count(), before);
+}

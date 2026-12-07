@@ -738,12 +738,58 @@ impl App {
                     CornerRadius::same(6),
                     p.accent.gamma_multiply(if p.dark { 0.2 } else { 0.1 }),
                 );
-            } else if response.hovered() || nesting {
-                painter.rect_filled(
-                    rect.shrink2(vec2(12.0, 1.0)),
-                    CornerRadius::same(6),
-                    p.sidebar,
-                );
+            } else {
+                // Hover: a fill that fades in, with a glassy sheen that
+                // follows the pointer when animations are on.
+                let animate = self.data.settings.animations;
+                let hot = response.hovered() || nesting;
+                let t = if animate {
+                    ui.ctx().animate_bool_with_time(id.with("glass"), hot, 0.18)
+                } else if hot {
+                    1.0
+                } else {
+                    0.0
+                };
+                if t > 0.0 {
+                    let r = rect.shrink2(vec2(12.0, 1.0));
+                    painter.rect_filled(r, CornerRadius::same(6), p.sidebar.gamma_multiply(t));
+                    if animate {
+                        if let Some(pos) = response.hover_pos() {
+                            let band = 160.0_f32.min(r.width() / 2.0);
+                            let cx = pos.x.clamp(r.left() + band / 2.0, r.right() - band / 2.0);
+                            let sheen = if p.dark {
+                                Color32::from_white_alpha(12)
+                            } else {
+                                Color32::from_white_alpha(150)
+                            }
+                            .gamma_multiply(t);
+                            let inner = r.shrink2(vec2(0.0, 1.0));
+                            theme::paint_gradient(
+                                painter,
+                                Rect::from_x_y_ranges(cx - band / 2.0..=cx, inner.y_range()),
+                                Color32::TRANSPARENT,
+                                sheen,
+                                true,
+                            );
+                            theme::paint_gradient(
+                                painter,
+                                Rect::from_x_y_ranges(cx..=cx + band / 2.0, inner.y_range()),
+                                sheen,
+                                Color32::TRANSPARENT,
+                                true,
+                            );
+                        }
+                        painter.hline(
+                            (r.left() + 6.0)..=(r.right() - 6.0),
+                            r.top() + 0.5,
+                            Stroke::new(
+                                1.0,
+                                Color32::from_white_alpha(if p.dark { 18 } else { 200 })
+                                    .gamma_multiply(t),
+                            ),
+                        );
+                    }
+                }
             }
             if nesting {
                 painter.rect_stroke(

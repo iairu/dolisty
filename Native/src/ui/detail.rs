@@ -611,8 +611,31 @@ impl App {
     fn section_comments(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
         let p = self.pal;
         let count = (!task.comments.is_empty()).then(|| task.comments.len().to_string());
-        section_heading(ui, &p, "Comments", count.as_deref(), |_| {});
-        for comment in &task.comments {
+        let searchable = task.comments.len() >= 2;
+        section_heading(ui, &p, "Comments", count.as_deref(), |ui| {
+            if searchable {
+                ui.add(
+                    egui::TextEdit::singleline(&mut d.comment_search)
+                        .hint_text("Search comments")
+                        .desired_width(180.0)
+                        .id(Id::unique("detail-comment-search")),
+                );
+            }
+        });
+        let needle = d.comment_search.trim().to_lowercase();
+        let shown: Vec<&Comment> = task
+            .comments
+            .iter()
+            .filter(|c| !searchable || needle.is_empty() || c.text.to_lowercase().contains(&needle))
+            .collect();
+        if shown.is_empty() && !task.comments.is_empty() {
+            ui.label(
+                egui::RichText::new(format!("No comments with \"{}\".", d.comment_search.trim()))
+                    .font(theme::body(12.5))
+                    .color(p.muted),
+            );
+        }
+        for comment in shown {
             egui::Frame::new()
                 .fill(p.sidebar)
                 .corner_radius(CornerRadius::same(8))

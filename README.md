@@ -37,7 +37,7 @@ The brand assets (mark, app icon, wordmark) are in [`_Assets/`](_Assets/): `doli
 
 ## Legacy web and Tauri app
 
-The Svelte app in `Web/` and its Tauri shell in `Tauri/` still build as before (`release.yml`, tags `v*`). The feature list below describes them; the native app covers the same features except the custom notification window, attachment previews and the Retro, XP, 2012, Ponyhoof and Matrix themes (it has its own light, dark and ten tinted themes instead).
+The Svelte app in `Web/` and its Tauri shell in `Tauri/` still build as before (`release.yml`, tags `v*`). The feature list below describes them; the native app covers all of them. Its reminders appear in a window of their own, and it has every theme, including Retro 98, Retro XP, Classic 2012 and Ponyhoof.
 
 ## Features
 

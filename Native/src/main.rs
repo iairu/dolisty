@@ -61,6 +61,12 @@ fn open_page(app: &mut App, page: &str) {
         "tags" => app.page = Page::Labels,
         "settings" => app.page = Page::Settings,
         "reminder" => app.test_reminder(),
+        "week" => {
+            app.view = View::Upcoming;
+            app.mode = Mode::Calendar;
+            app.week_view = true;
+            app.month = ops::today();
+        }
         "task" => {
             app.view = View::Today;
             // The open task with the most subtasks shows the most of the page.
