@@ -7,7 +7,7 @@ use super::widgets;
 use crate::core::model::Task;
 use crate::core::ops::{self, AddContext, Group, GroupBy, SortBy, Target, View};
 use crate::core::{parser, recurrence, store};
-use chrono::{Datelike, Duration, NaiveDate};
+use chrono::{Datelike, Duration, NaiveDate, Timelike};
 use eframe::egui::accesskit::Role;
 use eframe::egui::{
     self, pos2, vec2, Align2, Color32, CornerRadius, Id, Key, Rect, Sense, Stroke, StrokeKind, Ui,
@@ -1236,6 +1236,9 @@ impl App {
         if self.week_view && self.narrow() {
             return self.week_agenda(ui, start, &items);
         }
+        if self.week_view {
+            return self.week_hours(ui, start, side, &items);
+        }
         let area = ui.available_rect_before_wrap().shrink2(vec2(side, 0.0));
         let head = 22.0;
         let rows = (days / 7) as f32;
@@ -1420,6 +1423,316 @@ impl App {
     }
 
     /// The week as a list of days, for narrow windows.
+    /// The week as a timetable: tasks without a time pinned in an all-day
+    /// row on top, the others in hourly slots. Drop a task on a slot to
+    /// give it that day and hour; double-click a slot to add a task there.
+    fn week_hours(
+        &mut self,
+        ui: &mut Ui,
+        start: NaiveDate,
+        side: f32,
+        items: &BTreeMap<NaiveDate, Vec<(Row, bool)>>,
+    ) {
+        const HOUR: f32 = 44.0;
+        const GUTTER: f32 = 52.0;
+        const LINE: f32 = 20.0;
+        let p = self.pal;
+        let today = self.today();
+        let now = self.now();
+        let first_dow = self.data.settings.first_day_of_week;
+        let area = ui.available_rect_before_wrap().shrink2(vec2(side, 0.0));
+        let col = (area.width() - GUTTER) / 7.0;
+        let days: Vec<NaiveDate> = (0..7).map(|i| start + Duration::days(i)).collect();
+        let all_day: Vec<Vec<(Row, bool)>> = days
+            .iter()
+            .map(|d| {
+                items
+                    .get(d)
+                    .map(|l| {
+                        l.iter()
+                            .filter(|(r, _)| r.time.is_none())
+                            .cloned()
+                            .collect()
+                    })
+                    .unwrap_or_default()
+            })
+            .collect();
+        let pinned_rows = all_day.iter().map(Vec::len).max().unwrap_or(0).clamp(1, 4);
+        let head = 40.0;
+        let pinned_h = pinned_rows as f32 * LINE + 8.0;
+        ui.allocate_rect(
+            Rect::from_min_size(area.min, vec2(area.width(), head + pinned_h)),
+            Sense::hover(),
+        );
+        let x_of = |i: usize| area.left() + GUTTER + col * i as f32;
+
+        // Day headings.
+        for (i, (day, name)) in days
+            .iter()
+            .zip(widgets::weekday_names(first_dow))
+            .enumerate()
+        {
+            let painter = ui.painter();
+            let centre = pos2(x_of(i) + col / 2.0, area.top() + 26.0);
+            painter.text(
+                pos2(centre.x, area.top() + 8.0),
+                Align2::CENTER_CENTER,
+                name,
+                theme::mono(10.5),
+                p.muted,
+            );
+            if *day == today {
+                painter.circle_filled(centre, 11.0, p.accent);
+            }
+            painter.text(
+                centre,
+                Align2::CENTER_CENTER,
+                day.day().to_string(),
+                theme::semi(13.0),
+                if *day == today { p.on_accent } else { p.text },
+            );
+        }
+        // The all-day row.
+        let pinned_top = area.top() + head;
+        ui.painter().text(
+            pos2(area.left() + GUTTER - 8.0, pinned_top + LINE / 2.0 + 2.0),
+            Align2::RIGHT_CENTER,
+            "all day",
+            theme::body(10.5),
+            p.muted,
+        );
+        for (i, day) in days.iter().enumerate() {
+            let cell = Rect::from_min_size(pos2(x_of(i), pinned_top), vec2(col, pinned_h));
+            let response = ui.interact(cell, Id::unique(("week-all-day", i)), Sense::click());
+            let label = format!("All day {}", day.format("%A %-d %B"));
+            response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+            let dropping = response.dnd_hover_payload::<TaskDrag>().is_some();
+            ui.painter().rect_stroke(
+                cell,
+                CornerRadius::ZERO,
+                Stroke::new(1.0, if dropping { p.accent } else { p.line }),
+                StrokeKind::Inside,
+            );
+            let list = &all_day[i];
+            let room = if list.len() > pinned_rows {
+                pinned_rows - 1
+            } else {
+                list.len()
+            };
+            for (n, (row, repeat)) in list.iter().take(room).enumerate() {
+                let chip = Rect::from_min_size(
+                    pos2(cell.left() + 3.0, cell.top() + 4.0 + n as f32 * LINE),
+                    vec2(col - 6.0, LINE - 2.0),
+                );
+                self.week_chip(ui, chip, row, *repeat, ("week-pin", i, n));
+            }
+            if list.len() > room {
+                ui.painter().text(
+                    pos2(cell.left() + 8.0, cell.bottom() - LINE / 2.0 - 2.0),
+                    Align2::LEFT_CENTER,
+                    format!("+{} more", list.len() - room),
+                    theme::body(11.0),
+                    p.muted,
+                );
+            }
+            if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+                let id = drag.0.clone();
+                let day = *day;
+                self.edit_task(&id, "date", |t| {
+                    t.due_date = Some(day);
+                    t.due_time = None;
+                });
+            }
+            if response.double_clicked() {
+                self.dialog = Dialog::QuickAdd;
+                self.dialog_text = format!("{day} ");
+                self.focus_dialog = true;
+            }
+        }
+
+        // The hours, scrolled to the morning the first time.
+        let scroll_id = Id::unique("week-hours-scroll");
+        let first = ui.ctx().data_mut(|d| {
+            let seen = d.get_temp::<bool>(scroll_id).unwrap_or(false);
+            d.insert_temp(scroll_id, true);
+            !seen
+        });
+        let mut scroll = egui::ScrollArea::vertical()
+            .id_salt(scroll_id)
+            .auto_shrink([false, false]);
+        if first {
+            let hour = if days.contains(&today) {
+                now.hour().saturating_sub(1).min(16)
+            } else {
+                7
+            };
+            scroll = scroll.vertical_scroll_offset(hour as f32 * HOUR);
+        }
+        scroll.show(ui, |ui| {
+            let top = ui.min_rect().top();
+            let grid = Rect::from_min_size(pos2(area.left(), top), vec2(area.width(), HOUR * 24.0));
+            ui.allocate_rect(grid, Sense::hover());
+            let x_of = |i: usize| grid.left() + GUTTER + col * i as f32;
+            for h in 0..24u32 {
+                let y = grid.top() + h as f32 * HOUR;
+                let painter = ui.painter();
+                painter.hline(
+                    (grid.left() + GUTTER)..=grid.right(),
+                    y,
+                    Stroke::new(1.0, p.line),
+                );
+                if h > 0 {
+                    let label = recurrence::format_time(&format!("{h:02}:00"));
+                    painter.text(
+                        pos2(grid.left() + GUTTER - 8.0, y),
+                        Align2::RIGHT_CENTER,
+                        label,
+                        theme::body(10.5),
+                        p.muted,
+                    );
+                }
+            }
+            for (i, day) in days.iter().enumerate() {
+                let x = x_of(i);
+                ui.painter()
+                    .vline(x, grid.y_range(), Stroke::new(1.0, p.line));
+                // Each hour of each day takes drops and double-clicks.
+                for h in 0..24u32 {
+                    let slot =
+                        Rect::from_min_size(pos2(x, grid.top() + h as f32 * HOUR), vec2(col, HOUR));
+                    let response =
+                        ui.interact(slot, Id::unique(("week-slot", i, h)), Sense::click());
+                    if response.dnd_hover_payload::<TaskDrag>().is_some() {
+                        ui.painter().rect_filled(
+                            slot,
+                            CornerRadius::ZERO,
+                            p.accent.gamma_multiply(0.12),
+                        );
+                    }
+                    if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+                        let id = drag.0.clone();
+                        let day = *day;
+                        self.edit_task(&id, "date", |t| {
+                            t.due_date = Some(day);
+                            t.due_time = Some(format!("{h:02}:00"));
+                        });
+                    }
+                    if response.double_clicked() {
+                        self.dialog = Dialog::QuickAdd;
+                        self.dialog_text = format!("{day} at {h:02}:00 ");
+                        self.focus_dialog = true;
+                    }
+                }
+                // Timed tasks, side by side when they share an hour.
+                let timed: Vec<(Row, bool, f32)> = items
+                    .get(day)
+                    .map(|l| {
+                        l.iter()
+                            .filter_map(|(r, rep)| {
+                                let t = r.time.as_deref()?;
+                                let tm = chrono::NaiveTime::parse_from_str(t, "%H:%M").ok()?;
+                                Some((
+                                    r.clone(),
+                                    *rep,
+                                    tm.hour() as f32 + tm.minute() as f32 / 60.0,
+                                ))
+                            })
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                for (n, (row, repeat, at)) in timed.iter().enumerate() {
+                    let hour = at.floor();
+                    let same: Vec<usize> = timed
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, (_, _, a))| a.floor() == hour)
+                        .map(|(k, _)| k)
+                        .collect();
+                    let lane = same.iter().position(|k| *k == n).unwrap_or(0) as f32;
+                    let width = (col - 6.0) / same.len() as f32;
+                    let chip = Rect::from_min_size(
+                        pos2(x + 3.0 + lane * width, grid.top() + at * HOUR + 1.0),
+                        vec2(width - 2.0, HOUR - 4.0),
+                    );
+                    self.week_chip(ui, chip, row, *repeat, ("week-timed", i, n));
+                }
+                // Now, on today's column.
+                if *day == today {
+                    let y = grid.top() + (now.hour() as f32 + now.minute() as f32 / 60.0) * HOUR;
+                    let painter = ui.painter();
+                    painter.hline(x..=x + col, y, Stroke::new(2.0, p.accent));
+                    painter.circle_filled(pos2(x, y), 4.0, p.accent);
+                }
+            }
+        });
+    }
+
+    /// One task in the week timetable.
+    fn week_chip(
+        &mut self,
+        ui: &mut Ui,
+        chip: Rect,
+        row: &Row,
+        repeat: bool,
+        salt: impl std::hash::Hash + std::fmt::Debug,
+    ) {
+        let p = self.pal;
+        let response = ui.interact(chip, Id::unique(salt), Sense::click_and_drag());
+        let label = row.title.clone();
+        response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+        let colour = p.priority(row.priority);
+        let painter = ui.painter();
+        let fill = if repeat {
+            colour.gamma_multiply(0.07)
+        } else {
+            colour.gamma_multiply(if response.hovered() { 0.28 } else { 0.16 })
+        };
+        painter.rect_filled(chip, CornerRadius::same(4), fill);
+        painter.rect_filled(
+            Rect::from_min_size(chip.min, vec2(3.0, chip.height())),
+            CornerRadius::same(2),
+            colour,
+        );
+        let text_colour = if row.checked || repeat {
+            p.muted
+        } else {
+            p.text
+        };
+        let title = widgets::fit(
+            painter,
+            &row.title,
+            theme::body(11.5),
+            text_colour,
+            chip.width() - 12.0,
+            row.checked,
+        );
+        let tall = chip.height() > 30.0;
+        let title_y = if tall {
+            chip.top() + 4.0
+        } else {
+            chip.center().y - title.size().y / 2.0
+        };
+        painter.galley(pos2(chip.left() + 8.0, title_y), title, text_colour);
+        if let (true, Some(time)) = (tall, &row.time) {
+            let galley = widgets::fit(
+                painter,
+                &recurrence::format_time(time),
+                theme::body(10.5),
+                p.muted,
+                chip.width() - 12.0,
+                false,
+            );
+            painter.galley(pos2(chip.left() + 8.0, chip.top() + 20.0), galley, p.muted);
+        }
+        if response.clicked() {
+            self.act(Action::Open(row.id.clone()));
+        }
+        if response.drag_started() && !repeat {
+            response.dnd_set_drag_payload(TaskDrag(row.id.clone()));
+        }
+        response.context_menu(|ui| self.task_menu(ui, row));
+    }
+
     fn week_agenda(
         &mut self,
         ui: &mut Ui,
