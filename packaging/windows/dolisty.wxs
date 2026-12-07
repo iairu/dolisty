@@ -53,24 +53,33 @@
             <File Id="DolistyExeFile"
                   Name="dolisty.exe"
                   Source="$(var.ExePath)"
-                  KeyPath="yes">
-              <Shortcut Id="DolistyStartMenuShortcut"
-                        Directory="ProgramMenuFolder"
-                        Name="Dolisty"
-                        Description="Dolisty to-do list"
-                        WorkingDirectory="INSTALLDIR"
-                        Icon="DolistyIcon.ico"
-                        IconIndex="0"
-                        Advertise="yes" />
-            </File>
+                  KeyPath="yes" />
           </Component>
         </Directory>
       </Directory>
-      <Directory Id="ProgramMenuFolder" />
+      <!-- A plain (not advertised) shortcut to the exe: Start, search and the
+           taskbar then take the icon from dolisty.exe itself, like any other
+           app, instead of from a copy in the Installer cache. -->
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="DolistyShortcut" Guid="E3B7D0A4-6C1F-4F7B-9A2E-5D8C1B3F7A29" Win64="yes">
+          <Shortcut Id="DolistyStartMenuShortcut"
+                    Name="Dolisty"
+                    Description="Dolisty to-do list"
+                    Target="[INSTALLDIR]dolisty.exe"
+                    WorkingDirectory="INSTALLDIR" />
+          <RegistryValue Root="HKLM"
+                         Key="Software\Dolisty"
+                         Name="StartMenuShortcut"
+                         Type="integer"
+                         Value="1"
+                         KeyPath="yes" />
+        </Component>
+      </Directory>
     </Directory>
 
     <Feature Id="Main" Title="Dolisty" Level="1">
       <ComponentRef Id="DolistyExe" />
+      <ComponentRef Id="DolistyShortcut" />
     </Feature>
   </Product>
 </Wix>

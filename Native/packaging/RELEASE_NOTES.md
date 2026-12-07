@@ -1,4 +1,4 @@
-## Dolisty 0.2.1
+## Dolisty 0.2.2
 
 **Windows:** download `Dolisty-0.2.1-x64.msi` (or the zip that holds it) and run it. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. Uninstall it from Apps & features.
 

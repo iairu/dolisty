@@ -85,6 +85,11 @@ fn main() -> eframe::Result<()> {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
+    // Clear icons Windows cached for an older install at the same path.
+    #[cfg(windows)]
+    dolisty::win::refresh_shell_icons(
+        &store::data_dir().join(format!(".icons-refreshed-{}", env!("CARGO_PKG_VERSION"))),
+    );
     let demo = std::env::var(DEMO_ENV)
         .map(|v| !v.is_empty() && v != "0")
         .unwrap_or(false);

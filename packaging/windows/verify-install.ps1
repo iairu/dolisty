@@ -69,6 +69,10 @@ foreach ($size in 16, 20, 24, 32, 40, 48, 64, 256) {
   $bmp.Save((Join-Path $Out "exe-icon-$size.png"))
 }
 [System.Drawing.Icon]::ExtractAssociatedIcon($lnk).ToBitmap().Save((Join-Path $Out 'shortcut-icon.png'))
+# The shortcut points straight at the exe, so Start and search use its icon.
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+Assert ($shortcut.TargetPath -like '*\Dolisty\dolisty.exe') "the shortcut targets dolisty.exe (got '$($shortcut.TargetPath)')"
+Assert ($shortcut.IconLocation -eq ',0' -or $shortcut.IconLocation -like '*dolisty.exe,0') "the shortcut takes its icon from the exe (got '$($shortcut.IconLocation)')"
 
 $arp = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
   Where-Object { $_.DisplayName -eq 'Dolisty' }
