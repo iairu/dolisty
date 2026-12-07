@@ -1,0 +1,311 @@
+//! Small drawn pieces shared by the views: the Dolisty mark, the round
+//! checkbox, keycaps, chips, a month grid and a light Markdown renderer.
+
+use super::theme::{self, Pal};
+use chrono::{Datelike, Duration, NaiveDate};
+use eframe::egui::accesskit::Role;
+use eframe::egui::text::{LayoutJob, TextFormat, TextWrapping};
+use eframe::egui::{self, pos2, vec2, Align2, Color32, CornerRadius, Galley, Painter, Pos2, Rect, Response, Sense, Stroke, StrokeKind, Ui, WidgetInfo};
+use std::sync::Arc;
+
+/// The Dolisty mark: a ring with a tick that breaks out of it. Drawn on the
+/// brand book's 120-unit grid. `small` is the cut for sizes under 24 px:
+/// heavier strokes and a closed ring.
+pub fn paint_mark(painter: &Painter, rect: Rect, ring: Color32, tick: Color32, small: bool) {
+    let s = rect.width().min(rect.height()) / 120.0;
+    let o = rect.center() - vec2(60.0, 60.0) * s;
+    let at = |x: f32, y: f32| pos2(o.x + x * s, o.y + y * s);
+    let (width, radius, top) = if small { (15.0, 33.0, 14.0) } else { (12.0, 34.0, 12.0) };
+    let centre = at(56.0, 70.0);
+    // The tick crosses the ring at about -52°; the standard cut leaves a gap there.
+    let (from, to) = if small { (0.0f32, 360.0f32) } else { (-30.0f32, 286.0f32) };
+    let steps = 72;
+    let arc: Vec<Pos2> = (0..=steps)
+        .map(|i| {
+            let a = (from + (to - from) * i as f32 / steps as f32).to_radians();
+            centre + vec2(a.cos(), a.sin()) * radius * s
+        })
+        .collect();
+    painter.line(arc, Stroke::new(width * s, ring));
+    let points = [at(40.0, 63.0), at(54.0, 84.0), at(94.0, top)];
+    painter.line(points.to_vec(), Stroke::new(width * s, tick));
+    for p in points {
+        painter.circle_filled(p, width * s / 2.0, tick);
+    }
+}
+
+/// The fold arrow next to a row with children: right when folded, down when open.
+pub fn paint_arrow(painter: &Painter, centre: Pos2, collapsed: bool, colour: Color32) {
+    let r = 3.6;
+    let points = if collapsed {
+        vec![centre + vec2(-r * 0.6, -r), centre + vec2(r * 0.8, 0.0), centre + vec2(-r * 0.6, r)]
+    } else {
+        vec![centre + vec2(-r, -r * 0.6), centre + vec2(r, -r * 0.6), centre + vec2(0.0, r * 0.8)]
+    };
+    painter.add(eframe::egui::Shape::convex_polygon(points, colour, Stroke::NONE));
+}
+
+/// The app icon: the mark in white on a Tick Red tile.
+pub fn paint_app_icon(painter: &Painter, rect: Rect) {
+    painter.rect_filled(rect, CornerRadius::same((rect.width() * 0.225) as u8), theme::hex(0xE8321F));
+    paint_mark(painter, rect.shrink(rect.width() * 0.15).translate(vec2(rect.width() * 0.01, -rect.width() * 0.02)), Color32::WHITE, Color32::WHITE, rect.width() < 40.0);
+}
+
+/// Paint the round checkbox: a ring in the priority colour, or the mark
+/// itself once checked.
+pub fn paint_checkbox(painter: &Painter, p: &Pal, centre: Pos2, checked: bool, priority: u8, hovered: bool) {
+    let size = 18.0;
+    if checked {
+        paint_mark(painter, Rect::from_center_size(centre + vec2(1.0, -2.0), vec2(size + 8.0, size + 8.0)), p.accent, p.accent, true);
+        return;
+    }
+    let colour = p.priority(priority);
+    if hovered {
+        painter.circle_filled(centre, size / 2.0, colour.gamma_multiply(0.18));
+    } else if priority < 4 {
+        painter.circle_filled(centre, size / 2.0, colour.gamma_multiply(0.08));
+    }
+    painter.circle_stroke(centre, size / 2.0 - 1.0, Stroke::new(if priority < 4 { 2.0 } else { 1.6 }, colour));
+}
+
+/// The round checkbox as a widget of its own.
+pub fn checkbox(ui: &mut Ui, p: &Pal, checked: bool, priority: u8, label: &str) -> Response {
+    let (rect, response) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
+    let label = label.to_string();
+    response.widget_info(move || WidgetInfo::selected(Role::CheckBox, true, checked, &label));
+    if ui.is_rect_visible(rect) {
+        paint_checkbox(ui.painter(), p, rect.center(), checked, priority, response.hovered());
+    }
+    response.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
+/// A keyboard hint drawn as a keycap, e.g. `G I`.
+pub fn keycap(ui: &mut Ui, p: &Pal, keys: &str) -> Response {
+    let galley = ui.painter().layout_no_wrap(keys.to_string(), theme::mono(10.0), p.muted);
+    let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(10.0, 5.0), Sense::hover());
+    if ui.is_rect_visible(rect) {
+        let painter = ui.painter();
+        painter.rect(rect, CornerRadius::same(4), p.sidebar, Stroke::new(1.0, p.line), StrokeKind::Inside);
+        painter.hline(rect.x_range().shrink(2.0), rect.bottom() - 1.0, Stroke::new(1.0, p.line));
+        painter.galley(rect.center() - galley.size() / 2.0, galley, p.muted);
+    }
+    response
+}
+
+/// A small rounded label: tags, repeat rules, counts.
+pub fn chip(ui: &mut Ui, text: &str, colour: Color32, fill: Color32) -> Response {
+    let galley = ui.painter().layout_no_wrap(text.to_string(), theme::body(11.5), colour);
+    let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(12.0, 4.0), Sense::click());
+    if ui.is_rect_visible(rect) {
+        ui.painter().rect_filled(rect, CornerRadius::same(9), fill);
+        ui.painter().galley(rect.center() - galley.size() / 2.0, galley, colour);
+    }
+    response
+}
+
+/// One line of text cut with an ellipsis at `width`.
+pub fn fit(painter: &Painter, text: &str, font: egui::FontId, colour: Color32, width: f32, strike: bool) -> Arc<Galley> {
+    let mut format = TextFormat::simple(font, colour);
+    if strike {
+        format.strikethrough = Stroke::new(1.0, colour);
+    }
+    let mut job = LayoutJob::single_section(text.to_string(), format);
+    job.wrap = TextWrapping::truncate_at_width(width.max(8.0));
+    painter.layout_job(job)
+}
+
+/// A filled button in the accent colour.
+pub fn primary_button(ui: &mut Ui, p: &Pal, text: &str) -> Response {
+    let button = egui::Button::new(egui::RichText::new(text).color(p.on_accent).font(theme::semi(13.5))).fill(p.accent).stroke(Stroke::NONE);
+    ui.add(button)
+}
+
+/// A flat button that only shows its background on hover.
+pub fn quiet_button(ui: &mut Ui, p: &Pal, text: &str) -> Response {
+    ui.add(egui::Button::new(egui::RichText::new(text).color(p.muted)).fill(Color32::TRANSPARENT).stroke(Stroke::NONE))
+}
+
+pub fn first_of_month(d: NaiveDate) -> NaiveDate {
+    d.with_day(1).unwrap_or(d)
+}
+
+pub fn shift_month(d: NaiveDate, by: i32) -> NaiveDate {
+    let months = d.year() * 12 + d.month0() as i32 + by;
+    NaiveDate::from_ymd_opt(months.div_euclid(12), months.rem_euclid(12) as u32 + 1, 1).unwrap_or(d)
+}
+
+/// The first day shown in a month grid: the week start on or before the 1st.
+pub fn grid_start(month: NaiveDate, first_dow: u8) -> NaiveDate {
+    let first = first_of_month(month);
+    let offset = (first.weekday().num_days_from_sunday() as i64 - first_dow as i64).rem_euclid(7);
+    first - Duration::days(offset)
+}
+
+pub fn weekday_names(first_dow: u8) -> Vec<&'static str> {
+    let names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    (0..7).map(|i| names[(i + first_dow as usize) % 7]).collect()
+}
+
+/// A compact month grid for picking a date. Returns the day clicked.
+pub fn date_picker(ui: &mut Ui, p: &Pal, month: &mut NaiveDate, selected: Option<NaiveDate>, today: NaiveDate, first_dow: u8) -> Option<NaiveDate> {
+    let mut picked = None;
+    ui.horizontal(|ui| {
+        if quiet_button(ui, p, "‹").on_hover_text("Previous month").clicked() {
+            *month = shift_month(*month, -1);
+        }
+        ui.label(egui::RichText::new(month.format("%B %Y").to_string()).font(theme::semi(13.0)));
+        if quiet_button(ui, p, "›").on_hover_text("Next month").clicked() {
+            *month = shift_month(*month, 1);
+        }
+    });
+    let cell = vec2(30.0, 26.0);
+    egui::Grid::new("date-picker-grid").spacing(vec2(2.0, 2.0)).show(ui, |ui| {
+        for name in weekday_names(first_dow) {
+            ui.allocate_ui(vec2(cell.x, 16.0), |ui| ui.centered_and_justified(|ui| ui.label(egui::RichText::new(&name[..2]).font(theme::body(11.0)).color(p.muted))));
+        }
+        ui.end_row();
+        let start = grid_start(*month, first_dow);
+        for i in 0..42 {
+            let day = start + Duration::days(i);
+            let (rect, response) = ui.allocate_exact_size(cell, Sense::click());
+            let in_month = day.month() == month.month();
+            let label = day.format("%-d %B %Y").to_string();
+            response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
+            if ui.is_rect_visible(rect) {
+                let painter = ui.painter();
+                let is_selected = selected == Some(day);
+                if is_selected {
+                    painter.rect_filled(rect, CornerRadius::same(6), p.accent);
+                } else if response.hovered() {
+                    painter.rect_filled(rect, CornerRadius::same(6), p.hover);
+                }
+                if day == today && !is_selected {
+                    painter.rect_stroke(rect.shrink(1.0), CornerRadius::same(6), Stroke::new(1.5, p.accent), StrokeKind::Inside);
+                }
+                let colour = if is_selected { p.on_accent } else if in_month { p.text } else { p.muted.gamma_multiply(0.6) };
+                painter.text(rect.center(), Align2::CENTER_CENTER, day.day().to_string(), theme::body(12.5), colour);
+            }
+            if response.clicked() {
+                picked = Some(day);
+            }
+            if i % 7 == 6 {
+                ui.end_row();
+            }
+        }
+    });
+    picked
+}
+
+/// Append `text` to a job, turning `**bold**`, `*italic*` and `` `code` ``
+/// into formatting.
+fn inline(job: &mut LayoutJob, text: &str, p: &Pal, size: f32, base: Color32) {
+    let plain = TextFormat::simple(theme::body(size), base);
+    let mut rest = text;
+    while !rest.is_empty() {
+        let next = [("**", 0u8), ("`", 1), ("*", 2), ("_", 2)].iter().filter_map(|(mark, kind)| rest.find(mark).map(|i| (i, *mark, *kind))).min_by_key(|(i, mark, _)| (*i, usize::MAX - mark.len()));
+        let Some((start, mark, kind)) = next else {
+            job.append(rest, 0.0, plain.clone());
+            break;
+        };
+        let after = &rest[start + mark.len()..];
+        match after.find(mark) {
+            Some(end) if end > 0 => {
+                job.append(&rest[..start], 0.0, plain.clone());
+                let format = match kind {
+                    0 => TextFormat::simple(theme::semi(size), base),
+                    1 => TextFormat { background: p.sidebar, ..TextFormat::simple(theme::mono(size - 1.0), p.accent_text) },
+                    _ => TextFormat { italics: true, ..plain.clone() },
+                };
+                job.append(&after[..end], 0.0, format);
+                rest = &after[end + mark.len()..];
+            }
+            _ => {
+                job.append(&rest[..start + mark.len()], 0.0, plain.clone());
+                rest = after;
+            }
+        }
+    }
+}
+
+/// Render notes written in Markdown: headings, lists, check items, quotes,
+/// bold, italic and inline code.
+pub fn markdown(ui: &mut Ui, p: &Pal, text: &str) {
+    let width = ui.available_width();
+    for line in text.lines() {
+        let trimmed = line.trim_start();
+        let indent = (line.len() - trimmed.len()) as f32 * 6.0;
+        let mut job = LayoutJob::default();
+        job.wrap.max_width = (width - indent - 18.0).max(40.0);
+        let (lead, body, size, colour): (&str, &str, f32, Color32) = if let Some(h) = trimmed.strip_prefix("### ") {
+            ("", h, 15.0, p.text)
+        } else if let Some(h) = trimmed.strip_prefix("## ") {
+            ("", h, 17.0, p.text)
+        } else if let Some(h) = trimmed.strip_prefix("# ") {
+            ("", h, 20.0, p.text)
+        } else if let Some(item) = trimmed.strip_prefix("- [x] ").or_else(|| trimmed.strip_prefix("- [X] ")) {
+            ("[x]  ", item, 14.0, p.muted)
+        } else if let Some(item) = trimmed.strip_prefix("- [ ] ") {
+            ("[  ]  ", item, 14.0, p.text)
+        } else if let Some(item) = trimmed.strip_prefix("- ").or_else(|| trimmed.strip_prefix("* ")) {
+            ("•  ", item, 14.0, p.text)
+        } else if let Some(quote) = trimmed.strip_prefix("> ") {
+            ("|  ", quote, 14.0, p.muted)
+        } else {
+            ("", trimmed, 14.0, p.text)
+        };
+        if trimmed.is_empty() {
+            ui.add_space(6.0);
+            continue;
+        }
+        let heading = trimmed.starts_with('#');
+        if !lead.is_empty() {
+            job.append(lead, 0.0, TextFormat::simple(theme::body(size), p.muted));
+        }
+        if heading {
+            job.append(body, 0.0, TextFormat::simple(theme::display(size), colour));
+        } else {
+            inline(&mut job, body, p, size, colour);
+        }
+        ui.horizontal(|ui| {
+            ui.add_space(indent);
+            ui.label(job);
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn day(y: i32, m: u32, d: u32) -> NaiveDate {
+        NaiveDate::from_ymd_opt(y, m, d).unwrap()
+    }
+
+    #[test]
+    fn month_grid_starts_on_the_chosen_weekday() {
+        // December 2026 starts on a Tuesday.
+        assert_eq!(grid_start(day(2026, 12, 15), 1), day(2026, 11, 30));
+        assert_eq!(grid_start(day(2026, 12, 15), 0), day(2026, 11, 29));
+        // A month that starts on the week start shows no days before it.
+        assert_eq!(grid_start(day(2027, 2, 10), 1), day(2027, 2, 1));
+        assert_eq!(weekday_names(1)[0], "Mon");
+        assert_eq!(weekday_names(0)[6], "Sat");
+    }
+
+    #[test]
+    fn months_shift_across_years() {
+        assert_eq!(shift_month(day(2026, 12, 7), 1), day(2027, 1, 1));
+        assert_eq!(shift_month(day(2026, 1, 31), -1), day(2025, 12, 1));
+        assert_eq!(shift_month(day(2026, 5, 31), 13), day(2027, 6, 1));
+    }
+
+    #[test]
+    fn inline_markdown_splits_into_runs() {
+        let p = Pal::light();
+        let mut job = LayoutJob::default();
+        inline(&mut job, "Take **two** `pills` at *noon*, 2 * 3 = 6", &p, 14.0, p.text);
+        let runs: Vec<&str> = job.sections.iter().map(|s| &job.text[s.byte_range.start.0..s.byte_range.end.0]).collect();
+        assert_eq!(runs, vec!["Take ", "two", " ", "pills", " at ", "noon", ", 2 * 3 = 6"]);
+        assert!(job.sections[5].format.italics);
+    }
+}

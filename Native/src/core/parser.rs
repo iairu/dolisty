@@ -1,0 +1,327 @@
+//! Quick add: turns "Buy milk tmrw p1 #Personal @errand 9am every week" into
+//! a title plus priority, project, tags, date, time and repeat rule.
+
+use super::model::{Frequency, RecurrenceRule};
+use super::recurrence::{dow, is_hourly, parse_recurrence, parse_time};
+use chrono::{Datelike, Duration, Months, NaiveDate, NaiveDateTime, Timelike, Weekday};
+use regex::Regex;
+use std::sync::LazyLock;
+
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct Parsed {
+    pub title: String,
+    pub priority: Option<u8>,
+    /// The project name as typed after `#`.
+    pub project: Option<String>,
+    pub tags: Vec<String>,
+    pub due_date: Option<NaiveDate>,
+    pub due_time: Option<String>,
+    pub rule: Option<RecurrenceRule>,
+}
+
+fn re(p: &str) -> Regex {
+    Regex::new(p).expect("pattern")
+}
+
+static PRIORITY: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bp([1-4])\b"));
+static PROJECT: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)#([\p{L}\p{N}_\-]+)"));
+static TAG: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)@([\p{L}\p{N}_\-]+)"));
+static TIME_AT: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b"));
+static TIME_AMPM: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b"));
+static TIME_24: LazyLock<Regex> = LazyLock::new(|| re(r"\b((?:[01]?\d|2[0-3]):[0-5]\d)\b"));
+static RECUR: LazyLock<Regex> = LazyLock::new(|| {
+    let day = "(?:mon|tues|wednes|thurs|fri|satur|sun)days?";
+    re(&format!(r"(?i)\bevery\s+(?:\d+\s+)?(?:hours?|days?|weeks?|months?|years?|weekdays?|{day}(?:\s+and\s+{day})*)\b"))
+});
+/// Single words that mean a repeat; only used when no `every …` phrase is
+/// there, so "Weekly review every friday" keeps "Weekly" in its title.
+static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(?:daily|weekly|monthly|yearly|weekdays|once a (?:week|month)|annually|hourly)\b"));
+
+static ISO: LazyLock<Regex> = LazyLock::new(|| re(r"\b(\d{4})-(\d{2})-(\d{2})\b"));
+static EURO: LazyLock<Regex> = LazyLock::new(|| re(r"\b(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4})\b)?"));
+static WORD: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(today|tod|tonight|tomorrow|tmrw|tmr|tom|yesterday)\b"));
+static NEXT: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bnext\s+(week|month|year)\b"));
+static IN_N: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bin\s+(\d+)\s+(day|week|month)s?\b"));
+static WEEKDAY: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(?:(next|this|on)\s+)?(mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b"));
+const MONTHS: &str = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
+static MONTH_DAY: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"(?i)\b({MONTHS})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:,?\s+(\d{{4}}))?\b")));
+static DAY_MONTH: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTHS})\b\.?(?:\s+(\d{{4}})\b)?")));
+
+fn month_number(name: &str) -> u32 {
+    let key = name.to_lowercase();
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].iter().position(|m| key.starts_with(m)).map(|i| i as u32 + 1).unwrap_or(1)
+}
+
+/// A day and month without a year means the next time that date comes round.
+fn forward(today: NaiveDate, month: u32, day: u32, year: Option<i32>) -> Option<NaiveDate> {
+    match year {
+        Some(y) => NaiveDate::from_ymd_opt(y, month, day),
+        None => {
+            let this = NaiveDate::from_ymd_opt(today.year(), month, day)?;
+            if this >= today {
+                Some(this)
+            } else {
+                NaiveDate::from_ymd_opt(today.year() + 1, month, day)
+            }
+        }
+    }
+}
+
+fn next_weekday(today: NaiveDate, target: Weekday, skip_today: bool) -> NaiveDate {
+    let mut add = (target.num_days_from_monday() as i64 - today.weekday().num_days_from_monday() as i64).rem_euclid(7);
+    if add == 0 && skip_today {
+        add = 7;
+    }
+    today + Duration::days(add)
+}
+
+/// The first date phrase in `text`: where it is and the day it means.
+pub fn find_date(text: &str, today: NaiveDate) -> Option<(std::ops::Range<usize>, NaiveDate)> {
+    if let Some(c) = ISO.captures(text) {
+        if let Some(d) = NaiveDate::from_ymd_opt(c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?) {
+            return Some((c.get(0)?.range(), d));
+        }
+    }
+    if let Some(c) = EURO.captures(text) {
+        let year = c.get(3).and_then(|y| y.as_str().parse().ok());
+        if let Some(d) = forward(today, c[2].parse().ok()?, c[1].parse().ok()?, year) {
+            return Some((c.get(0)?.range(), d));
+        }
+    }
+    if let Some(c) = WORD.captures(text) {
+        let d = match c[1].to_lowercase().as_str() {
+            "today" | "tod" | "tonight" => today,
+            "yesterday" => today - Duration::days(1),
+            _ => today + Duration::days(1),
+        };
+        return Some((c.get(0)?.range(), d));
+    }
+    if let Some(c) = NEXT.captures(text) {
+        let d = match c[1].to_lowercase().as_str() {
+            "week" => today + Duration::days(7),
+            "month" => today.checked_add_months(Months::new(1))?,
+            _ => today.checked_add_months(Months::new(12))?,
+        };
+        return Some((c.get(0)?.range(), d));
+    }
+    if let Some(c) = IN_N.captures(text) {
+        let n: u32 = c[1].parse().ok()?;
+        let d = match c[2].to_lowercase().as_str() {
+            "day" => today + Duration::days(n as i64),
+            "week" => today + Duration::weeks(n as i64),
+            _ => today.checked_add_months(Months::new(n))?,
+        };
+        return Some((c.get(0)?.range(), d));
+    }
+    if let Some(c) = MONTH_DAY.captures(text) {
+        let year = c.get(3).and_then(|y| y.as_str().parse().ok());
+        if let Some(d) = forward(today, month_number(&c[1]), c[2].parse().ok()?, year) {
+            return Some((c.get(0)?.range(), d));
+        }
+    }
+    if let Some(c) = DAY_MONTH.captures(text) {
+        let year = c.get(3).and_then(|y| y.as_str().parse().ok());
+        if let Some(d) = forward(today, month_number(&c[2]), c[1].parse().ok()?, year) {
+            return Some((c.get(0)?.range(), d));
+        }
+    }
+    if let Some(c) = WEEKDAY.captures(text) {
+        let target = match &c[2].to_lowercase()[..3] {
+            "mon" => Weekday::Mon,
+            "tue" => Weekday::Tue,
+            "wed" => Weekday::Wed,
+            "thu" => Weekday::Thu,
+            "fri" => Weekday::Fri,
+            "sat" => Weekday::Sat,
+            _ => Weekday::Sun,
+        };
+        let next = c.get(1).is_some_and(|m| m.as_str().eq_ignore_ascii_case("next"));
+        return Some((c.get(0)?.range(), next_weekday(today, target, next)));
+    }
+    None
+}
+
+fn cut(title: &mut String, range: std::ops::Range<usize>) {
+    title.replace_range(range, " ");
+}
+
+pub fn parse(input: &str, now: NaiveDateTime) -> Parsed {
+    let today = now.date();
+    let mut title = input.to_string();
+    let mut out = Parsed::default();
+
+    if let Some(c) = PRIORITY.captures(&title) {
+        out.priority = c[1].parse().ok();
+        let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+        cut(&mut title, range);
+    }
+    if let Some(c) = PROJECT.captures(&title) {
+        out.project = Some(c[1].to_string());
+        let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+        cut(&mut title, range);
+    }
+    out.tags = TAG.captures_iter(&title).map(|c| c[1].to_string()).collect();
+    out.tags.dedup();
+    title = TAG.replace_all(&title, " ").into_owned();
+
+    // The repeat phrase goes first so "every 2 days" is not read as a date.
+    if let Some(m) = RECUR.find(&title).or_else(|| RECUR_WORD.find(&title)) {
+        if let Some(rule) = parse_recurrence(m.as_str()) {
+            out.due_date = Some(match rule.frequency {
+                Frequency::Weekdays => match today.weekday() {
+                    Weekday::Sat => today + Duration::days(2),
+                    Weekday::Sun => today + Duration::days(1),
+                    _ => today,
+                },
+                Frequency::Weekly if !rule.days_of_week.is_empty() => {
+                    (0..7).map(|i| today + Duration::days(i)).find(|d| rule.days_of_week.contains(&dow(*d))).unwrap_or(today)
+                }
+                _ => today,
+            });
+            if is_hourly(&rule) {
+                let next = now + Duration::hours(rule.interval.unwrap_or(1) as i64);
+                out.due_date = Some(next.date());
+                out.due_time = Some(format!("{:02}:00", next.hour()));
+            }
+            out.rule = Some(rule);
+            let range = m.range();
+            cut(&mut title, range);
+        }
+    }
+
+    for pattern in [&*TIME_AT, &*TIME_AMPM, &*TIME_24] {
+        if let Some(c) = pattern.captures(&title) {
+            if let Some(time) = parse_time(&c[1]) {
+                out.due_time = Some(time);
+                let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+                cut(&mut title, range);
+                break;
+            }
+        }
+    }
+
+    if let Some((range, date)) = find_date(&title, today) {
+        out.due_date = Some(date);
+        cut(&mut title, range);
+    }
+    if let (Some(rule), Some(time)) = (out.rule.as_mut(), out.due_time.as_ref()) {
+        if !is_hourly(rule) {
+            rule.time = Some(time.clone());
+        }
+    }
+    // A time on its own means today.
+    if out.due_time.is_some() && out.due_date.is_none() {
+        out.due_date = Some(today);
+    }
+    out.title = title.split_whitespace().collect::<Vec<_>>().join(" ");
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Monday 7 December 2026, 10:15.
+    fn now() -> NaiveDateTime {
+        NaiveDate::from_ymd_opt(2026, 12, 7).unwrap().and_hms_opt(10, 15, 0).unwrap()
+    }
+    fn day(m: u32, d: u32) -> Option<NaiveDate> {
+        NaiveDate::from_ymd_opt(2026, m, d)
+    }
+    fn p(s: &str) -> Parsed {
+        parse(s, now())
+    }
+
+    #[test]
+    fn the_example_from_the_input_placeholder() {
+        let got = p("Buy milk tmrw p1 #Personal");
+        assert_eq!(got.title, "Buy milk");
+        assert_eq!(got.priority, Some(1));
+        assert_eq!(got.project.as_deref(), Some("Personal"));
+        assert_eq!(got.due_date, day(12, 8));
+    }
+
+    #[test]
+    fn plain_text_stays_plain() {
+        let got = p("Call the plumber about the sink");
+        assert_eq!(got, Parsed { title: "Call the plumber about the sink".into(), ..Default::default() });
+    }
+
+    #[test]
+    fn tags_and_priority() {
+        let got = p("@work Review PR P2 @urgent");
+        assert_eq!(got.title, "Review PR");
+        assert_eq!(got.tags, vec!["work", "urgent"]);
+        assert_eq!(got.priority, Some(2));
+        // An e-mail address is not a tag, and "p5" is not a priority.
+        let got = p("Mail bob@example.com about p5");
+        assert_eq!(got.title, "Mail bob@example.com about p5");
+        assert!(got.tags.is_empty());
+    }
+
+    #[test]
+    fn times() {
+        assert_eq!(p("Standup at 9am").due_time.as_deref(), Some("09:00"));
+        assert_eq!(p("Standup at 9am").due_date, day(12, 7));
+        assert_eq!(p("Dentist 2:30pm friday").due_time.as_deref(), Some("14:30"));
+        assert_eq!(p("Dentist 2:30pm friday").due_date, day(12, 11));
+        assert_eq!(p("Call 17:45 tomorrow").due_time.as_deref(), Some("17:45"));
+        assert_eq!(p("Call 17:45 tomorrow").title, "Call");
+    }
+
+    #[test]
+    fn dates() {
+        assert_eq!(p("x today").due_date, day(12, 7));
+        assert_eq!(p("x tomorrow").due_date, day(12, 8));
+        assert_eq!(p("x next week").due_date, day(12, 14));
+        assert_eq!(p("x in 3 days").due_date, day(12, 10));
+        assert_eq!(p("x monday").due_date, day(12, 7));
+        assert_eq!(p("x next monday").due_date, day(12, 14));
+        assert_eq!(p("x wed").due_date, day(12, 9));
+        assert_eq!(p("x 12.12.").due_date, day(12, 12));
+        assert_eq!(p("x 24. 12. 2027").due_date, NaiveDate::from_ymd_opt(2027, 12, 24));
+        assert_eq!(p("x 3.3.").due_date, NaiveDate::from_ymd_opt(2027, 3, 3));
+        assert_eq!(p("x 2027-01-05").due_date, NaiveDate::from_ymd_opt(2027, 1, 5));
+        assert_eq!(p("x dec 24").due_date, day(12, 24));
+        assert_eq!(p("x 24th december").due_date, day(12, 24));
+        assert_eq!(p("x March 3").due_date, NaiveDate::from_ymd_opt(2027, 3, 3));
+        assert_eq!(p("Pay rent dec 24").title, "Pay rent");
+        // Not dates.
+        assert_eq!(p("Read chapter 3.2 of the book").due_date, None);
+        assert_eq!(p("Maybe buy a market stall").due_date, None);
+    }
+
+    #[test]
+    fn repeats() {
+        let got = p("Water plants every 3 days");
+        assert_eq!(got.title, "Water plants");
+        assert_eq!(got.rule.as_ref().and_then(|r| r.interval), Some(3));
+        assert_eq!(got.due_date, day(12, 7));
+
+        let got = p("Standup every weekday at 10:30am");
+        assert_eq!(got.title, "Standup");
+        let rule = got.rule.unwrap();
+        assert_eq!(rule.frequency, Frequency::Weekdays);
+        assert_eq!(rule.time.as_deref(), Some("10:30"));
+        assert_eq!(got.due_time.as_deref(), Some("10:30"));
+
+        let got = p("Gym every friday");
+        assert_eq!(got.rule.unwrap().days_of_week, vec![5]);
+        assert_eq!(got.due_date, day(12, 11));
+
+        let got = p("Stretch hourly");
+        assert_eq!(got.due_time.as_deref(), Some("11:00"));
+
+        let got = p("Review weekly friday");
+        assert_eq!(got.due_date, day(12, 11));
+        assert_eq!(got.title, "Review");
+    }
+
+    #[test]
+    fn an_every_phrase_wins_over_a_word_in_the_title() {
+        let p = p("Weekly review every friday 16:00");
+        assert_eq!(p.title, "Weekly review");
+        assert_eq!(p.due_time.as_deref(), Some("16:00"));
+        assert!(p.rule.is_some());
+    }
+}

@@ -1,0 +1,52 @@
+[package]
+name = "dolisty"
+version = "0.2.0"
+edition = "2021"
+description = "Dolisty: a fast, native to-do list with nested tasks, boards, a calendar and karma"
+license = "MIT"
+authors = ["Dolisty"]
+repository = "https://github.com/iairu/twodolisty"
+default-run = "dolisty"
+
+[lib]
+name = "dolisty"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dolisty"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "wayland", "x11", "default_fonts", "clipboard"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+uuid = { version = "1", features = ["v4"] }
+dirs = "6"
+open = "5"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
+notify-rust = "4"
+
+[dev-dependencies]
+egui_kittest = "0.38"
+tempfile = "3"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true
+
+[profile.dev]
+opt-level = 1
+debug = 0
+
+# Installers (msi, AppImage, deb): `cargo build --release && cargo packager --release`.
+[package.metadata.packager]
+product-name = "Dolisty"
+identifier = "app.dolisty.desktop"
+category = "Productivity"
+homepage = "https://github.com/iairu/twodolisty"
+out-dir = "target/installers"
+icons = ["packaging/icons/32x32.png", "packaging/icons/128x128.png", "packaging/icons/256x256.png", "packaging/icons/512x512.png", "packaging/icons/icon.ico", "packaging/icons/icon.icns"]

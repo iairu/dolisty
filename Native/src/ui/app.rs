@@ -1,0 +1,1091 @@
+//! The window: its state, the actions the views ask for, keyboard
+//! shortcuts, dialogs, toasts and the frame loop that ties them together.
+
+use super::theme::{self, Pal};
+use super::widgets;
+use crate::core::history::History;
+use crate::core::karma;
+use crate::core::model::*;
+use crate::core::ops::{self, AddContext, GroupBy, SortBy, Target, View};
+use crate::core::parser;
+use crate::core::store::{self, Store};
+use chrono::{Duration, NaiveDate};
+use eframe::egui::{self, vec2, Align2, Color32, CornerRadius, Id, Key, Pos2, Stroke, Ui};
+use std::collections::{BTreeSet, HashSet};
+use std::time::Instant;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Page {
+    Tasks,
+    Karma,
+    History,
+    Labels,
+    Settings,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mode {
+    List,
+    Board,
+    Calendar,
+}
+
+impl Mode {
+    pub fn from_id(id: &str) -> Mode {
+        match id {
+            "board" => Mode::Board,
+            "calendar" => Mode::Calendar,
+            _ => Mode::List,
+        }
+    }
+}
+
+/// What a task carries while it is dragged.
+#[derive(Clone, Debug)]
+pub struct TaskDrag(pub String);
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Prompt {
+    NewProject(String),
+    RenameProject(String),
+    NewGroup,
+    RenameGroup(String),
+    NewSection(String),
+    RenameSection(String),
+    RenameTag(String),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Export {
+    Json,
+    Csv,
+}
+
+#[derive(Clone, Debug)]
+pub enum Action {
+    Go(View),
+    GoPage(Page),
+    SetMode(Mode),
+    Add(String, AddContext),
+    Toggle(String, Option<Pos2>),
+    Open(String),
+    AskDelete(Vec<String>),
+    Delete(Vec<String>),
+    Complete(Vec<String>),
+    Priority(Vec<String>, u8),
+    Due(Vec<String>, Option<NaiveDate>),
+    Move(Vec<String>, Option<String>, Option<String>),
+    Drop(String, Target),
+    SetParent(String, Option<String>),
+    Duplicate(String),
+    Collapse(String),
+    Select(String),
+    ClearSelection,
+    Undo,
+    Redo,
+    Ask(Prompt, String),
+    Answer(Prompt, String),
+    AskDeleteProject(String),
+    DeleteProject(String),
+    DeleteGroup(String),
+    ToggleGroup(String),
+    DeleteSection(String),
+    DeleteTag(String),
+    Export(Export),
+    Import,
+    AskClearAll,
+    ClearAll,
+    OpenDataFolder,
+    Toast(String),
+}
+
+pub enum Dialog {
+    None,
+    QuickAdd,
+    Cheatsheet,
+    Confirm { title: String, body: String, confirm: String, action: Box<Action> },
+    Prompt { kind: Prompt, title: String, value: String },
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Tab {
+    Notes,
+    Subtasks,
+    Comments,
+    MindMap,
+    Files,
+}
+
+/// The open task and the text being typed into its fields.
+pub struct Detail {
+    pub id: String,
+    pub tab: Tab,
+    pub title: String,
+    pub notes: String,
+    pub preview: bool,
+    pub sub_input: String,
+    pub comment_input: String,
+    pub tag_input: String,
+    pub due_input: String,
+    pub time_input: String,
+    pub repeat_input: String,
+    pub month: NaiveDate,
+    pub picker_open: bool,
+    pub pan: egui::Vec2,
+    pub zoom: f32,
+    pub node: Option<String>,
+    pub link_from: Option<String>,
+}
+
+struct Toast {
+    text: String,
+    until: f64,
+    karma: bool,
+}
+
+struct Sparkle {
+    origin: Pos2,
+    angle: f32,
+    speed: f32,
+    born: f64,
+    violet: bool,
+}
+
+pub struct App {
+    pub data: AppData,
+    pub store: Option<Store>,
+    pub history: History,
+    pub pal: Pal,
+    pub view: View,
+    pub page: Page,
+    pub mode: Mode,
+    pub group: GroupBy,
+    pub sort: SortBy,
+    pub quick: String,
+    pub search: String,
+    pub selected: BTreeSet<String>,
+    pub detail: Option<Detail>,
+    pub dialog: Dialog,
+    pub dialog_text: String,
+    pub actions: Vec<Action>,
+    pub month: NaiveDate,
+    pub week_view: bool,
+    pub history_rows: usize,
+    pub load_note: Option<String>,
+    /// Fixed "today" for tests and screenshots; the real clock otherwise.
+    pub fixed_now: Option<chrono::NaiveDateTime>,
+    pub(crate) focus_search: bool,
+    pub focus_quick: bool,
+    pub(crate) focus_dialog: bool,
+    toasts: Vec<Toast>,
+    sparkles: Vec<Sparkle>,
+    pending_key: Option<(char, f64)>,
+    notified: HashSet<String>,
+    dirty: bool,
+    changed_at: Instant,
+    last_due_check: Option<Instant>,
+    last_auto_export: Instant,
+    applied_theme: Option<(Pal, String)>,
+}
+
+impl App {
+    pub fn new(data: AppData, store: Option<Store>) -> App {
+        let today = ops::today();
+        let settings = data.settings.clone();
+        App {
+            store,
+            history: History::default(),
+            pal: Pal::light(),
+            view: View::Inbox,
+            page: Page::Tasks,
+            mode: Mode::from_id(&settings.default_view),
+            group: GroupBy::from_id(&settings.default_group_by),
+            sort: SortBy::from_id(&settings.default_sort),
+            quick: String::new(),
+            search: String::new(),
+            selected: BTreeSet::new(),
+            detail: None,
+            dialog: Dialog::None,
+            dialog_text: String::new(),
+            actions: Vec::new(),
+            month: widgets::first_of_month(today),
+            week_view: false,
+            history_rows: 5,
+            load_note: None,
+            fixed_now: None,
+            focus_search: false,
+            focus_quick: false,
+            focus_dialog: false,
+            toasts: Vec::new(),
+            sparkles: Vec::new(),
+            pending_key: None,
+            notified: HashSet::new(),
+            dirty: false,
+            changed_at: Instant::now(),
+            last_due_check: None,
+            last_auto_export: Instant::now(),
+            applied_theme: None,
+            data,
+        }
+    }
+
+    pub fn now(&self) -> chrono::NaiveDateTime {
+        self.fixed_now.unwrap_or_else(ops::now)
+    }
+    pub fn today(&self) -> NaiveDate {
+        self.now().date()
+    }
+    pub fn act(&mut self, action: Action) {
+        self.actions.push(action);
+    }
+    pub fn toast(&mut self, text: impl Into<String>) {
+        self.toasts.push(Toast { text: text.into(), until: -1.0, karma: false });
+    }
+    pub fn toast_texts(&self) -> Vec<&str> {
+        self.toasts.iter().map(|t| t.text.as_str()).collect()
+    }
+    fn touch(&mut self) {
+        self.dirty = true;
+        self.changed_at = Instant::now();
+    }
+    /// Remember the data as it is, then change it.
+    fn change(&mut self, label: &str, f: impl FnOnce(&mut AppData)) {
+        self.history.checkpoint(label, &self.data);
+        f(&mut self.data);
+        self.touch();
+    }
+    /// Settings changes are saved but are not undo steps.
+    pub fn settings_changed(&mut self) {
+        self.touch();
+    }
+    pub fn save_now(&mut self) {
+        if let Some(store) = &self.store {
+            if let Err(e) = store.save(&self.data) {
+                self.toasts.push(Toast { text: format!("Could not save: {e}"), until: -1.0, karma: false });
+                return;
+            }
+        }
+        self.dirty = false;
+    }
+
+    /// Where a task typed into quick add lands, given what is on screen.
+    pub fn add_context(&self) -> AddContext {
+        match &self.view {
+            View::Project(id) => AddContext { project_id: Some(id.clone()), ..Default::default() },
+            View::Today => AddContext { due_date: Some(self.today()), ..Default::default() },
+            View::Tag(tag) => AddContext { tag: Some(tag.clone()), ..Default::default() },
+            _ => AddContext::default(),
+        }
+    }
+
+    pub fn view_title(&self) -> String {
+        match (&self.page, &self.view) {
+            (Page::Karma, _) => "Karma & Activity".into(),
+            (Page::History, _) => "History Log".into(),
+            (Page::Labels, _) => "Tags".into(),
+            (Page::Settings, _) => "Settings".into(),
+            (_, View::Inbox) => "Inbox".into(),
+            (_, View::Today) => "Today".into(),
+            (_, View::Upcoming) => "Upcoming".into(),
+            (_, View::Project(id)) => self.data.project_name(Some(id)),
+            (_, View::Tag(tag)) => format!("@{tag}"),
+            (_, View::Search(q)) => format!("Search: {q}"),
+        }
+    }
+
+    pub fn open_detail(&mut self, id: &str) {
+        let Some(task) = self.data.task(id) else { return };
+        self.detail = Some(Detail {
+            id: id.to_string(),
+            tab: Tab::Notes,
+            title: task.title.clone(),
+            notes: task.notes.clone(),
+            preview: !task.notes.is_empty(),
+            sub_input: String::new(),
+            comment_input: String::new(),
+            tag_input: String::new(),
+            due_input: String::new(),
+            time_input: task.due_time.clone().unwrap_or_default(),
+            repeat_input: String::new(),
+            month: widgets::first_of_month(task.due_date.unwrap_or_else(|| self.today())),
+            picker_open: false,
+            pan: egui::Vec2::ZERO,
+            zoom: 1.0,
+            node: None,
+            link_from: None,
+        });
+    }
+
+    /// Edit the open task. Consecutive edits to the same field share one undo step.
+    pub fn edit_task(&mut self, id: &str, field: &str, change: impl FnOnce(&mut Task)) {
+        self.history.checkpoint(&format!("Edit {field}"), &self.data);
+        self.data.edit(id, field, change);
+        self.touch();
+    }
+    /// Change a task without an undo step or a log entry (layout, typing).
+    pub fn edit_quietly(&mut self, id: &str, change: impl FnOnce(&mut Task)) {
+        if let Some(task) = self.data.task_mut(id) {
+            change(task);
+            self.touch();
+        }
+    }
+    pub fn checkpoint(&mut self, label: &str) {
+        self.history.checkpoint(label, &self.data);
+    }
+
+    fn after_completion(&mut self, before: karma::Karma, at: Option<Pos2>) {
+        let today = self.today();
+        if self.data.settings.sparkles && self.data.settings.animations {
+            if let Some(origin) = at {
+                for i in 0..12 {
+                    self.sparkles.push(Sparkle { origin, angle: i as f32 * std::f32::consts::FRAC_PI_6 + 0.2, speed: 34.0 + (i % 3) as f32 * 14.0, born: -1.0, violet: self.data.settings.game_mode && i % 2 == 0 });
+                }
+            }
+        }
+        let unlocked = karma::unlock_new(&mut self.data, today);
+        if !self.data.settings.game_mode {
+            return;
+        }
+        let after = karma::karma(&self.data, today);
+        if after.level.level > before.level.level {
+            self.toasts.push(Toast { text: format!("Level {}. Next level at {} karma.", after.level.level, after.level.next), until: -1.0, karma: true });
+        } else if before.today == 0 && after.today == 1 {
+            self.toasts.push(Toast { text: format!("Done. +{} karma. First one today.", karma::POINTS_PER_TASK), until: -1.0, karma: true });
+        }
+        if after.streak > before.streak && after.streak >= 2 {
+            self.toasts.push(Toast { text: format!("{}-day streak.", after.streak), until: -1.0, karma: true });
+        }
+        for a in unlocked {
+            self.toasts.push(Toast { text: format!("Unlocked: {}. {}.", a.title, a.description), until: -1.0, karma: true });
+        }
+    }
+
+    pub fn apply(&mut self, action: Action) {
+        let now = self.now();
+        match action {
+            Action::Go(view) => {
+                if !matches!(view, View::Search(_)) {
+                    self.search.clear();
+                }
+                if let View::Project(id) = &view {
+                    // A project opens the way it was last looked at.
+                    if let Some(style) = self.data.project(id).map(|p| p.view_style.clone()) {
+                        self.mode = if style == "board" { Mode::Board } else if self.mode == Mode::Board { Mode::List } else { self.mode };
+                    }
+                }
+                self.view = view;
+                self.page = Page::Tasks;
+                self.selected.clear();
+            }
+            Action::GoPage(page) => {
+                self.page = page;
+                self.selected.clear();
+            }
+            Action::SetMode(mode) => {
+                self.mode = mode;
+                self.page = Page::Tasks;
+                if let (View::Project(id), true) = (self.view.clone(), mode != Mode::Calendar) {
+                    if let Some(p) = self.data.projects.iter_mut().find(|p| p.id == id) {
+                        p.view_style = if mode == Mode::Board { "board".into() } else { "list".into() };
+                        self.touch();
+                    }
+                }
+            }
+            Action::Add(text, ctx) => {
+                let parsed = parser::parse(&text, now);
+                if parsed.title.trim().is_empty() {
+                    return;
+                }
+                self.history.checkpoint("Add task", &self.data);
+                if self.data.add_parsed(parsed, &ctx).is_some() {
+                    self.touch();
+                } else {
+                    self.history.discard();
+                }
+            }
+            Action::Toggle(id, at) => {
+                let before = karma::karma(&self.data, now.date());
+                let mut result = Default::default();
+                self.change("Complete task", |d| result = d.toggle(&id, now));
+                let result: ops::Toggled = result;
+                if result.completed {
+                    self.after_completion(before, at);
+                    if let Some(next) = result.next_id.as_deref().and_then(|n| self.data.task(n)).and_then(|t| t.due_date) {
+                        self.toast(format!("Repeats {}.", ops::day_label(next, now.date()).to_lowercase()));
+                    }
+                }
+            }
+            Action::Complete(ids) => {
+                let before = karma::karma(&self.data, now.date());
+                self.change("Complete tasks", |d| {
+                    for id in &ids {
+                        if d.task(id).is_some_and(|t| !t.is_checked) {
+                            d.toggle(id, now);
+                        }
+                    }
+                });
+                self.after_completion(before, None);
+                self.selected.clear();
+            }
+            Action::Open(id) => self.open_detail(&id),
+            Action::AskDelete(ids) => {
+                if ids.is_empty() {
+                    return;
+                }
+                if !self.data.settings.confirm_delete {
+                    return self.apply(Action::Delete(ids));
+                }
+                let nested: usize = ids.iter().map(|id| self.data.descendants(id).len()).sum();
+                let title = if ids.len() == 1 { format!("Delete \"{}\"?", self.data.task(&ids[0]).map(|t| t.display_title().to_string()).unwrap_or_default()) } else { format!("Delete {} tasks?", ids.len()) };
+                let body = if nested > 0 { format!("{nested} subtask{} will be deleted too. You can undo this with Ctrl+Z.", if nested == 1 { "" } else { "s" }) } else { "You can undo this with Ctrl+Z.".to_string() };
+                self.dialog = Dialog::Confirm { title, body, confirm: "Delete".into(), action: Box::new(Action::Delete(ids)) };
+            }
+            Action::Delete(ids) => {
+                let mut removed = 0;
+                self.change("Delete task", |d| {
+                    for id in &ids {
+                        removed += d.delete_task(id);
+                    }
+                });
+                if self.detail.as_ref().is_some_and(|d| self.data.task(&d.id).is_none()) {
+                    self.detail = None;
+                }
+                self.selected.clear();
+                self.toast(format!("Deleted {removed} task{}. Ctrl+Z brings {} back.", if removed == 1 { "" } else { "s" }, if removed == 1 { "it" } else { "them" }));
+            }
+            Action::Priority(ids, priority) => {
+                self.change("Change priority", |d| {
+                    for id in &ids {
+                        d.edit(id, "priority", |t| t.priority = priority);
+                    }
+                });
+            }
+            Action::Due(ids, date) => {
+                self.change("Change date", |d| {
+                    for id in &ids {
+                        d.edit(id, "dueDate", |t| t.due_date = date);
+                    }
+                });
+            }
+            Action::Move(ids, project, section) => {
+                self.change("Move task", |d| {
+                    for id in &ids {
+                        d.move_task(id, project.clone(), section.clone());
+                    }
+                });
+                self.selected.clear();
+            }
+            Action::Drop(id, target) => {
+                if target != Target::Nothing {
+                    self.change("Move task", |d| d.apply_target(&id, &target));
+                }
+            }
+            Action::SetParent(id, parent) => {
+                let mut ok = false;
+                self.change("Nest task", |d| ok = d.set_parent(&id, parent.as_deref()));
+                if !ok {
+                    self.history.discard();
+                    self.toast("A task cannot go under one of its own subtasks.");
+                }
+            }
+            Action::Duplicate(id) => self.change("Duplicate task", |d| {
+                d.duplicate_task(&id);
+            }),
+            Action::Collapse(id) => self.edit_quietly(&id, |t| t.collapsed = !t.collapsed),
+            Action::Select(id) => {
+                if !self.selected.remove(&id) {
+                    self.selected.insert(id);
+                }
+            }
+            Action::ClearSelection => self.selected.clear(),
+            Action::Undo => match self.history.undo(&mut self.data) {
+                Some(label) => {
+                    self.touch();
+                    self.after_history();
+                    self.toast(format!("Undone: {label}."));
+                }
+                None => self.toast("Nothing to undo."),
+            },
+            Action::Redo => match self.history.redo(&mut self.data) {
+                Some(label) => {
+                    self.touch();
+                    self.after_history();
+                    self.toast(format!("Redone: {label}."));
+                }
+                None => self.toast("Nothing to redo."),
+            },
+            Action::Ask(kind, value) => {
+                let title = match &kind {
+                    Prompt::NewProject(_) => "New project",
+                    Prompt::RenameProject(_) => "Rename project",
+                    Prompt::NewGroup => "New project group",
+                    Prompt::RenameGroup(_) => "Rename group",
+                    Prompt::NewSection(_) => "New section",
+                    Prompt::RenameSection(_) => "Rename section",
+                    Prompt::RenameTag(_) => "Rename tag",
+                };
+                self.dialog = Dialog::Prompt { kind, title: title.into(), value };
+                self.focus_dialog = true;
+            }
+            Action::Answer(kind, value) => {
+                let value = value.trim().to_string();
+                if value.is_empty() {
+                    return;
+                }
+                match kind {
+                    Prompt::NewProject(group) => {
+                        let mut id = String::new();
+                        self.change("Add project", |d| id = d.add_project(&value, &group));
+                        self.apply(Action::Go(View::Project(id)));
+                    }
+                    Prompt::RenameProject(id) => self.change("Rename project", |d| {
+                        if let Some(p) = d.projects.iter_mut().find(|p| p.id == id) {
+                            p.name = value;
+                        }
+                    }),
+                    Prompt::NewGroup => self.change("Add group", |d| {
+                        d.add_group(&value);
+                    }),
+                    Prompt::RenameGroup(id) => self.change("Rename group", |d| {
+                        if let Some(g) = d.project_groups.iter_mut().find(|g| g.id == id) {
+                            g.name = value;
+                        }
+                    }),
+                    Prompt::NewSection(project) => self.change("Add section", |d| {
+                        d.add_section(&project, &value);
+                    }),
+                    Prompt::RenameSection(id) => self.change("Rename section", |d| {
+                        if let Some(s) = d.sections.iter_mut().find(|s| s.id == id) {
+                            s.name = value;
+                        }
+                    }),
+                    Prompt::RenameTag(old) => {
+                        let new = value.trim_start_matches('@').replace(' ', "-");
+                        self.change("Rename tag", |d| {
+                            for t in &mut d.tasks {
+                                if let Some(i) = t.tags.iter().position(|x| *x == old) {
+                                    if t.tags.contains(&new) {
+                                        t.tags.remove(i);
+                                    } else {
+                                        t.tags[i] = new.clone();
+                                    }
+                                }
+                            }
+                        });
+                        if self.view == View::Tag(old) {
+                            self.view = View::Tag(new);
+                        }
+                    }
+                }
+            }
+            Action::AskDeleteProject(id) => {
+                let name = self.data.project_name(Some(&id));
+                let count = self.data.tasks.iter().filter(|t| t.project_id.as_deref() == Some(id.as_str())).count();
+                let body = if count > 0 { format!("Its {count} task{} move to the Inbox.", if count == 1 { "" } else { "s" }) } else { "It has no tasks.".to_string() };
+                self.dialog = Dialog::Confirm { title: format!("Delete project \"{name}\"?"), body, confirm: "Delete project".into(), action: Box::new(Action::DeleteProject(id)) };
+            }
+            Action::DeleteProject(id) => {
+                self.change("Delete project", |d| d.delete_project(&id));
+                if self.view == View::Project(id) {
+                    self.view = View::Inbox;
+                }
+            }
+            Action::DeleteGroup(id) => self.change("Delete group", |d| d.delete_group(&id)),
+            Action::ToggleGroup(id) => {
+                if let Some(g) = self.data.project_groups.iter_mut().find(|g| g.id == id) {
+                    g.is_collapsed = !g.is_collapsed;
+                    self.touch();
+                }
+            }
+            Action::DeleteSection(id) => self.change("Delete section", |d| d.delete_section(&id)),
+            Action::DeleteTag(tag) => {
+                self.change("Delete tag", |d| {
+                    for t in &mut d.tasks {
+                        t.tags.retain(|x| *x != tag);
+                    }
+                });
+                if self.view == View::Tag(tag) {
+                    self.view = View::Inbox;
+                }
+            }
+            Action::Export(kind) => self.export(kind),
+            Action::Import => self.import(),
+            Action::AskClearAll => {
+                self.dialog = Dialog::Confirm {
+                    title: "Delete all data?".into(),
+                    body: format!("This removes {} tasks, {} projects and all karma. Export a backup first if you might want them back. This cannot be undone.", self.data.tasks.len(), self.data.projects.len()),
+                    confirm: "Delete everything".into(),
+                    action: Box::new(Action::ClearAll),
+                };
+            }
+            Action::ClearAll => {
+                let settings = self.data.settings.clone();
+                self.data = AppData { settings, ..AppData::default() };
+                self.history = History::default();
+                self.detail = None;
+                self.selected.clear();
+                self.view = View::Inbox;
+                self.touch();
+                self.toast("All data deleted.");
+            }
+            Action::OpenDataFolder => {
+                if let Some(store) = &self.store {
+                    let _ = std::fs::create_dir_all(&store.dir);
+                    if let Err(e) = open::that(&store.dir) {
+                        self.toast(format!("Could not open {}: {e}", store.dir.display()));
+                    }
+                }
+            }
+            Action::Toast(text) => self.toast(text),
+        }
+    }
+
+    /// After undo or redo the open task or the current project may be gone.
+    fn after_history(&mut self) {
+        if self.detail.as_ref().is_some_and(|d| self.data.task(&d.id).is_none()) {
+            self.detail = None;
+        } else if let Some(id) = self.detail.as_ref().map(|d| d.id.clone()) {
+            let (tab, pan, zoom) = self.detail.as_ref().map(|d| (d.tab, d.pan, d.zoom)).unwrap_or((Tab::Notes, egui::Vec2::ZERO, 1.0));
+            self.open_detail(&id);
+            if let Some(d) = &mut self.detail {
+                d.tab = tab;
+                d.pan = pan;
+                d.zoom = zoom;
+            }
+        }
+        if let View::Project(id) = &self.view {
+            if self.data.project(id).is_none() {
+                self.view = View::Inbox;
+            }
+        }
+        self.selected.retain(|id| self.data.tasks.iter().any(|t| t.id == *id));
+    }
+
+    fn export(&mut self, kind: Export) {
+        let (text, name, filter) = match kind {
+            Export::Json => (store::export_json(&self.data), format!("dolisty_backup_{}.json", self.today()), "json"),
+            Export::Csv => (store::export_csv(&self.data), format!("dolisty_export_{}.csv", self.today()), "csv"),
+        };
+        let Some(path) = rfd::FileDialog::new().set_file_name(&name).add_filter(filter, &[filter]).save_file() else { return };
+        match std::fs::write(&path, text) {
+            Ok(()) => self.toast(format!("Exported to {}.", path.display())),
+            Err(e) => self.toast(format!("Could not write {}: {e}", path.display())),
+        }
+    }
+
+    fn import(&mut self) {
+        let Some(path) = rfd::FileDialog::new().add_filter("Dolisty backup", &["json"]).pick_file() else { return };
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(e) => return self.toast(format!("Could not read {}: {e}", path.display())),
+        };
+        self.import_text(&text);
+    }
+
+    pub fn import_text(&mut self, text: &str) {
+        self.history.checkpoint("Import", &self.data);
+        match store::import_json(&mut self.data, text) {
+            Ok(got) => {
+                self.touch();
+                self.toast(format!("Imported {} new and {} updated tasks, {} new projects.", got.tasks_added, got.tasks_updated, got.projects));
+            }
+            Err(e) => {
+                self.history.discard();
+                self.toast(e);
+            }
+        }
+    }
+
+    /// Background work once per frame: theme, saving, due reminders, auto export.
+    fn tick(&mut self, ctx: &egui::Context) {
+        let system_dark = ctx.system_theme().map(|t| t == egui::Theme::Dark).unwrap_or(false);
+        let pal = theme::palette(&self.data.settings.theme, system_dark);
+        let size = self.data.settings.font_size.clone();
+        if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
+            self.pal = pal;
+            theme::apply(ctx, &pal);
+            ctx.set_zoom_factor(theme::scale(&size));
+            self.applied_theme = Some((pal, size));
+        }
+        if self.dirty && self.changed_at.elapsed().as_millis() > 600 {
+            self.save_now();
+        }
+        if self.dirty {
+            ctx.request_repaint_after(std::time::Duration::from_millis(700));
+        }
+        if self.fixed_now.is_none() && self.last_due_check.is_none_or(|t| t.elapsed().as_secs() >= 20) {
+            self.last_due_check = Some(Instant::now());
+            self.check_due();
+        }
+        let auto = self.data.settings.auto_export.clone();
+        if auto.enabled && !auto.folder.is_empty() && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60 {
+            self.last_auto_export = Instant::now();
+            self.auto_export();
+        }
+        ctx.request_repaint_after(std::time::Duration::from_secs(20));
+    }
+
+    pub fn auto_export(&mut self) {
+        let folder = std::path::PathBuf::from(&self.data.settings.auto_export.folder);
+        let result = std::fs::create_dir_all(&folder).and_then(|_| std::fs::write(folder.join("dolisty_backup_auto.json"), store::export_json(&self.data)));
+        if let Err(e) = result {
+            self.toast(format!("Auto export to {} failed: {e}", folder.display()));
+        }
+    }
+
+    fn check_due(&mut self) {
+        if !self.data.settings.notifications {
+            return;
+        }
+        let now = self.now();
+        let due: Vec<(String, String, String)> = self.data.due_now(now).into_iter().map(|t| (t.id.clone(), t.display_title().to_string(), t.due_time.clone().unwrap_or_default())).collect();
+        for (id, title, time) in due {
+            let key = format!("{id}@{time}@{}", now.date());
+            // Tasks already overdue when the app starts are not announced again.
+            let fresh = self.notified.insert(key);
+            if fresh && self.last_due_check.is_some() {
+                self.toasts.push(Toast { text: format!("Due now: {title}"), until: -1.0, karma: false });
+                std::thread::spawn(move || {
+                    let _ = notify_rust::Notification::new().appname("Dolisty").summary("Due now").body(&title).show();
+                });
+            }
+        }
+    }
+
+    fn keys(&mut self, ctx: &egui::Context) {
+        let typing = ctx.egui_wants_keyboard_input();
+        let (command, shift, z, y, escape, delete, time) = ctx.input(|i| (i.modifiers.command, i.modifiers.shift, i.key_pressed(Key::Z), i.key_pressed(Key::Y), i.key_pressed(Key::Escape), i.key_pressed(Key::Delete), i.time));
+        if escape {
+            if !matches!(self.dialog, Dialog::None) {
+                self.dialog = Dialog::None;
+            } else if self.detail.is_some() {
+                self.close_detail();
+            } else if !self.selected.is_empty() {
+                self.selected.clear();
+            } else if !self.search.is_empty() {
+                self.search.clear();
+                if matches!(self.view, View::Search(_)) {
+                    self.view = View::Inbox;
+                }
+            }
+            return;
+        }
+        if typing {
+            return;
+        }
+        if command && z && !shift {
+            return self.act(Action::Undo);
+        }
+        if command && (y || (z && shift)) {
+            return self.act(Action::Redo);
+        }
+        if !matches!(self.dialog, Dialog::None) || self.detail.is_some() || command {
+            return;
+        }
+        if delete && !self.selected.is_empty() {
+            return self.act(Action::AskDelete(self.selected.iter().cloned().collect()));
+        }
+        let typed: Vec<char> = ctx.input(|i| i.events.iter().filter_map(|e| if let egui::Event::Text(t) = e { t.chars().next() } else { None }).collect());
+        for c in typed {
+            let c = c.to_ascii_lowercase();
+            if let Some((prefix, at)) = self.pending_key.take() {
+                if time - at <= 0.8 {
+                    let action = match (prefix, c) {
+                        ('g', 'i') => Some(Action::Go(View::Inbox)),
+                        ('g', 't') => Some(Action::Go(View::Today)),
+                        ('g', 'u') => Some(Action::Go(View::Upcoming)),
+                        ('g', 'k') => Some(Action::GoPage(Page::Karma)),
+                        ('g', 'h') => Some(Action::GoPage(Page::History)),
+                        ('g', 'l') => Some(Action::GoPage(Page::Labels)),
+                        ('v', 'l') => Some(Action::SetMode(Mode::List)),
+                        ('v', 'b') => Some(Action::SetMode(Mode::Board)),
+                        ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
+                        ('c', 'p') => Some(Action::Ask(Prompt::NewProject(DEFAULT_GROUP.into()), String::new())),
+                        ('c', 'g') => Some(Action::Ask(Prompt::NewGroup, String::new())),
+                        _ => None,
+                    };
+                    if let Some(action) = action {
+                        self.act(action);
+                        continue;
+                    }
+                }
+            }
+            match c {
+                'g' | 'v' | 'c' => self.pending_key = Some((c, time)),
+                'q' => {
+                    self.dialog = Dialog::QuickAdd;
+                    self.dialog_text.clear();
+                    self.focus_dialog = true;
+                }
+                '?' => self.dialog = Dialog::Cheatsheet,
+                'm' => {
+                    self.data.settings.sidebar_open = !self.data.settings.sidebar_open;
+                    self.settings_changed();
+                }
+                '/' => {
+                    self.data.settings.sidebar_open = true;
+                    self.focus_search = true;
+                }
+                ',' => self.act(Action::GoPage(Page::Settings)),
+                'h' => {
+                    self.data.settings.show_completed = !self.data.settings.show_completed;
+                    self.settings_changed();
+                }
+                'n' => self.focus_quick = true,
+                _ => {}
+            }
+        }
+    }
+
+    pub fn close_detail(&mut self) {
+        self.detail = None;
+    }
+
+    /// One frame.
+    pub fn draw(&mut self, ui: &mut Ui) {
+        let ctx = ui.ctx().clone();
+        self.tick(&ctx);
+        self.keys(&ctx);
+        let p = self.pal;
+        if self.data.settings.sidebar_open {
+            egui::Panel::left("sidebar").exact_size(264.0).resizable(false).show_separator_line(false).frame(egui::Frame::new().fill(p.sidebar).inner_margin(egui::Margin::symmetric(10, 12))).show(ui, |ui| self.sidebar(ui));
+        }
+        egui::CentralPanel::default().frame(egui::Frame::new().fill(p.bg)).show(ui, |ui| self.main(ui));
+        self.detail_modal(&ctx);
+        self.dialogs(&ctx);
+        self.drag_ghost(&ctx);
+        self.draw_toasts(&ctx);
+        self.draw_sparkles(&ctx);
+        for action in std::mem::take(&mut self.actions) {
+            self.apply(action);
+        }
+    }
+
+    fn main(&mut self, ui: &mut Ui) {
+        match self.page {
+            Page::Tasks => self.tasks_page(ui),
+            Page::Karma => self.karma_page(ui),
+            Page::History => self.history_page(ui),
+            Page::Labels => self.labels_page(ui),
+            Page::Settings => self.settings_page(ui),
+        }
+    }
+
+    /// The title of the task being dragged, next to the pointer.
+    fn drag_ghost(&mut self, ctx: &egui::Context) {
+        let Some(drag) = egui::DragAndDrop::payload::<TaskDrag>(ctx) else { return };
+        let (Some(pos), Some(task)) = (ctx.pointer_latest_pos(), self.data.task(&drag.0)) else { return };
+        let p = self.pal;
+        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, Id::unique("drag-ghost")));
+        let galley = widgets::fit(&painter, task.display_title(), theme::body(13.0), p.text, 240.0, false);
+        let rect = egui::Rect::from_min_size(pos + vec2(14.0, 10.0), galley.size() + vec2(20.0, 12.0));
+        painter.rect(rect, CornerRadius::same(8), p.bg, Stroke::new(1.0, p.accent), egui::StrokeKind::Inside);
+        painter.galley(rect.min + vec2(10.0, 6.0), galley, p.text);
+        ctx.set_cursor_icon(egui::CursorIcon::Grabbing);
+    }
+
+    fn dialogs(&mut self, ctx: &egui::Context) {
+        let p = self.pal;
+        let mut close = false;
+        let mut run: Option<Action> = None;
+        match &mut self.dialog {
+            Dialog::None => {}
+            Dialog::QuickAdd => {
+                let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
+                    ui.set_width(520.0);
+                    ui.label(egui::RichText::new("Quick add").font(theme::display(18.0)));
+                    let edit = ui.add(egui::TextEdit::singleline(&mut self.dialog_text).hint_text("Buy milk tmrw p1 #Personal").desired_width(f32::INFINITY).id(Id::unique("quick-add-input")));
+                    if self.focus_dialog {
+                        edit.request_focus();
+                        self.focus_dialog = false;
+                    }
+                    let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+                    ui.label(egui::RichText::new("p1 to p4 sets priority, #name a project, @name a tag. Dates and repeats are read from the text.").color(p.muted).font(theme::body(12.0)));
+                    ui.add_space(4.0);
+                    let mut add = enter;
+                    ui.horizontal(|ui| {
+                        add |= widgets::primary_button(ui, &p, "Add task").clicked();
+                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                            close = true;
+                        }
+                    });
+                    add
+                });
+                if response.inner && !self.dialog_text.trim().is_empty() {
+                    run = Some(Action::Add(std::mem::take(&mut self.dialog_text), AddContext::default()));
+                    close = true;
+                } else if response.should_close() {
+                    close = true;
+                }
+            }
+            Dialog::Cheatsheet => {
+                let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
+                    ui.set_width(460.0);
+                    ui.label(egui::RichText::new("Keyboard shortcuts").font(theme::display(18.0)));
+                    ui.add_space(4.0);
+                    shortcut_table(ui, &p);
+                    ui.add_space(6.0);
+                    if widgets::quiet_button(ui, &p, "Close").clicked() {
+                        close = true;
+                    }
+                });
+                close |= response.should_close();
+            }
+            Dialog::Confirm { title, body, confirm, action } => {
+                let response = egui::Modal::new(Id::unique("confirm")).show(ctx, |ui| {
+                    ui.set_width(380.0);
+                    ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
+                    ui.label(egui::RichText::new(body.as_str()).color(p.muted));
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        if widgets::primary_button(ui, &p, confirm).clicked() {
+                            run = Some((**action).clone());
+                            close = true;
+                        }
+                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                            close = true;
+                        }
+                    });
+                });
+                close |= response.should_close();
+            }
+            Dialog::Prompt { kind, title, value } => {
+                let response = egui::Modal::new(Id::unique("prompt")).show(ctx, |ui| {
+                    ui.set_width(340.0);
+                    ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
+                    let edit = ui.add(egui::TextEdit::singleline(value).hint_text("Name").desired_width(f32::INFINITY).id(Id::unique("prompt-input")));
+                    if self.focus_dialog {
+                        edit.request_focus();
+                        self.focus_dialog = false;
+                    }
+                    let mut ok = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+                    ui.add_space(6.0);
+                    ui.horizontal(|ui| {
+                        ok |= widgets::primary_button(ui, &p, "Save").clicked();
+                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                            close = true;
+                        }
+                    });
+                    if ok && !value.trim().is_empty() {
+                        run = Some(Action::Answer(kind.clone(), value.clone()));
+                        close = true;
+                    }
+                });
+                close |= response.should_close();
+            }
+        }
+        if close {
+            self.dialog = Dialog::None;
+        }
+        if let Some(action) = run {
+            self.act(action);
+        }
+    }
+
+    fn draw_toasts(&mut self, ctx: &egui::Context) {
+        let now = ctx.input(|i| i.time);
+        for t in &mut self.toasts {
+            if t.until < 0.0 {
+                t.until = now + 4.5;
+            }
+        }
+        self.toasts.retain(|t| t.until > now);
+        if self.toasts.len() > 4 {
+            let extra = self.toasts.len() - 4;
+            self.toasts.drain(..extra);
+        }
+        if self.toasts.is_empty() {
+            return;
+        }
+        let p = self.pal;
+        let mut dismissed = None;
+        egui::Area::new(Id::unique("toasts")).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0)).order(egui::Order::Tooltip).show(ctx, |ui| {
+            for (i, toast) in self.toasts.iter().enumerate() {
+                let (fill, text) = if toast.karma { (p.karma, if p.dark { p.bg } else { Color32::WHITE }) } else if p.dark { (theme::hex(0xF4EEEE), theme::hex(0x1C1718)) } else { (theme::hex(0x1C1718), theme::hex(0xF4EEEE)) };
+                let response = egui::Frame::new().fill(fill).corner_radius(CornerRadius::same(10)).inner_margin(egui::Margin::symmetric(14, 8)).show(ui, |ui| ui.label(egui::RichText::new(&toast.text).color(text).font(theme::body(13.5)))).response;
+                if response.interact(egui::Sense::click()).clicked() {
+                    dismissed = Some(i);
+                }
+            }
+        });
+        if let Some(i) = dismissed {
+            self.toasts.remove(i);
+        }
+        ctx.request_repaint_after(std::time::Duration::from_millis(250));
+    }
+
+    fn draw_sparkles(&mut self, ctx: &egui::Context) {
+        if self.sparkles.is_empty() {
+            return;
+        }
+        let now = ctx.input(|i| i.time);
+        let p = self.pal;
+        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, Id::unique("sparkles")));
+        for s in &mut self.sparkles {
+            if s.born < 0.0 {
+                s.born = now;
+            }
+            let age = ((now - s.born) / 0.6) as f32;
+            if age >= 1.0 {
+                continue;
+            }
+            let eased = 1.0 - (1.0 - age) * (1.0 - age);
+            let pos = s.origin + vec2(s.angle.cos(), s.angle.sin()) * s.speed * eased;
+            let colour = if s.violet { p.karma } else { p.accent };
+            painter.circle_filled(pos, 3.2 * (1.0 - age) + 0.6, colour.gamma_multiply(1.0 - age * 0.7));
+        }
+        self.sparkles.retain(|s| s.born < 0.0 || now - s.born < 0.6);
+        ctx.request_repaint();
+    }
+
+    /// Save on the way out, with a final auto export if that is switched on.
+    pub fn shutdown(&mut self) {
+        let auto = &self.data.settings.auto_export;
+        if auto.enabled && auto.on_exit && !auto.folder.is_empty() {
+            self.auto_export();
+        }
+        if self.dirty {
+            self.save_now();
+        }
+    }
+}
+
+pub const SHORTCUTS: [(&str, &str); 22] = [
+    ("Q", "Quick add from anywhere"),
+    ("N", "Type in the add field"),
+    ("/", "Search"),
+    ("G I", "Go to Inbox"),
+    ("G T", "Go to Today"),
+    ("G U", "Go to Upcoming"),
+    ("G K", "Karma & Activity"),
+    ("G H", "History Log"),
+    ("G L", "Tags"),
+    ("V L", "List view"),
+    ("V B", "Board view"),
+    ("V C", "Calendar view"),
+    ("C P", "New project"),
+    ("C G", "New project group"),
+    ("H", "Show or hide completed tasks"),
+    ("M", "Show or hide the sidebar"),
+    (",", "Settings"),
+    ("?", "This list"),
+    ("Ctrl+Z", "Undo"),
+    ("Ctrl+Y", "Redo"),
+    ("Del", "Delete the selected tasks"),
+    ("Esc", "Close, or clear the selection"),
+];
+
+pub fn shortcut_table(ui: &mut Ui, p: &Pal) {
+    egui::Grid::new("shortcut-table").num_columns(2).spacing(vec2(18.0, 6.0)).show(ui, |ui| {
+        for (keys, what) in SHORTCUTS {
+            widgets::keycap(ui, p, keys);
+            ui.label(what);
+            ui.end_row();
+        }
+    });
+}
+
+/// Seven days from `from`, for the week strip.
+pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
+    (0..7).map(|i| from + Duration::days(i)).collect()
+}
