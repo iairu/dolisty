@@ -65,6 +65,29 @@ fn main() -> eframe::Result<()> {
     let demo = std::env::var(DEMO_ENV).map(|v| !v.is_empty() && v != "0").unwrap_or(false);
     let screenshot = std::env::var(SHOT_ENV).ok().filter(|v| !v.is_empty()).map(std::path::PathBuf::from);
 
+    // Windows machines without an OpenGL 2 driver (virtual machines, remote
+    // desktop, old graphics drivers) cannot start the first renderer; the
+    // second one draws through Direct3D, in software if it has to.
+    let result = run(eframe::Renderer::Glow, demo, screenshot.clone());
+    #[cfg(windows)]
+    let result = result.or_else(|first| {
+        eprintln!("OpenGL start failed ({first}); trying Direct3D");
+        run(eframe::Renderer::Wgpu, demo, screenshot)
+    });
+    if let Err(error) = &result {
+        // A release build on Windows has no console, so say it in a dialog.
+        eprintln!("Dolisty could not open its window: {error}");
+        rfd::MessageDialog::new()
+            .set_level(rfd::MessageLevel::Error)
+            .set_title("Dolisty could not start")
+            .set_description(format!("Dolisty could not open its window.\n\n{error}\n\nUpdating the graphics driver usually fixes this. Your tasks are untouched."))
+            .show();
+    }
+    result
+}
+
+/// What the window shows: the saved tasks, or the demo set.
+fn load(demo: bool) -> App {
     let mut app = if demo {
         let now = ops::now();
         let mut app = App::new(demo::data(now), None);
@@ -84,7 +107,11 @@ fn main() -> eframe::Result<()> {
     if let Ok(page) = std::env::var(PAGE_ENV) {
         open_page(&mut app, &page);
     }
+    app
+}
 
+fn run(renderer: eframe::Renderer, demo: bool, screenshot: Option<std::path::PathBuf>) -> eframe::Result<()> {
+    let app = load(demo);
     let viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Dolisty")
         .with_app_id("app.dolisty.desktop")
@@ -94,7 +121,7 @@ fn main() -> eframe::Result<()> {
         .with_min_inner_size([760.0, 520.0])
         .with_inner_size([1240.0, 800.0])
         .with_icon(Arc::new(icon()));
-    let options = eframe::NativeOptions { viewport, ..Default::default() };
+    let options = eframe::NativeOptions { viewport, renderer, ..Default::default() };
     eframe::run_native(
         "dolisty",
         options,
