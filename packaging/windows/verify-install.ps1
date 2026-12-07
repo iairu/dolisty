@@ -1,0 +1,117 @@
+# Install the Dolisty MSI on a real Windows machine and check the result.
+# CI runs this on windows-latest (see .github/workflows/dolisty-msi.yml).
+#
+# Usage: verify-install.ps1 -Msi <path to .msi> -Out <folder for screenshots and logs>
+param(
+  [Parameter(Mandatory = $true)][string]$Msi,
+  [Parameter(Mandatory = $true)][string]$Out
+)
+$ErrorActionPreference = 'Stop'
+$Msi = (Resolve-Path $Msi).Path
+New-Item -ItemType Directory -Force -Path $Out | Out-Null
+$Out = (Resolve-Path $Out).Path
+
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -Namespace Native -Name Shell -MemberDefinition @'
+[DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+public static extern uint ExtractIconEx(string file, int index, IntPtr[] large, IntPtr[] small, uint count);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+public static extern uint PrivateExtractIcons(string file, int index, int cx, int cy, IntPtr[] icons, int[] ids, uint count, uint flags);
+[DllImport("user32.dll")]
+public static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr wparam, IntPtr lparam);
+[DllImport("user32.dll")]
+public static extern IntPtr GetClassLongPtr(IntPtr hwnd, int index);
+'@
+
+function Save-Screenshot([string]$name) {
+  $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+  $bmp.Save((Join-Path $Out $name), [System.Drawing.Imaging.ImageFormat]::Png)
+  $g.Dispose(); $bmp.Dispose()
+}
+
+function Assert([bool]$ok, [string]$what) {
+  if ($ok) { Write-Host "ok    $what" } else { throw "FAILED $what" }
+}
+
+$exe = Join-Path $env:ProgramFiles 'Dolisty\dolisty.exe'
+$lnk = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Dolisty.lnk'
+
+# 1. The wizard opens on the license page. Screenshot it, then close it.
+$wizard = Start-Process msiexec.exe -ArgumentList '/i', "`"$Msi`"" -PassThru
+Start-Sleep -Seconds 20
+Save-Screenshot 'wizard-license.png'
+Assert (-not $wizard.HasExited) 'the wizard is waiting for the user on its first page'
+Stop-Process -Id $wizard.Id -Force
+Start-Sleep -Seconds 3
+Assert (-not (Test-Path $exe)) 'closing the wizard installed nothing'
+
+# 2. Silent install.
+$p = Start-Process msiexec.exe -ArgumentList '/i', "`"$Msi`"", '/qn', '/l*v', "`"$Out\install.log`"" -Wait -PassThru
+Assert ($p.ExitCode -eq 0) "msiexec install exit code is 0 (got $($p.ExitCode))"
+Assert (Test-Path $exe) "installed $exe"
+Assert (Test-Path $lnk) "Start menu shortcut $lnk"
+
+# 3. Icons: in the exe itself, and for Installed apps.
+$icons = [Native.Shell]::ExtractIconEx($exe, -1, $null, $null, 0)
+Assert ($icons -ge 1) "dolisty.exe carries an icon resource (found $icons)"
+[System.Drawing.Icon]::ExtractAssociatedIcon($exe).ToBitmap().Save((Join-Path $Out 'exe-icon.png'))
+# Every size Windows asks for is drawn for that size, not scaled from one.
+foreach ($size in 16, 20, 24, 32, 40, 48, 64, 256) {
+  $handles = New-Object IntPtr[] 1
+  $ids = New-Object int[] 1
+  $got = [Native.Shell]::PrivateExtractIcons($exe, 0, $size, $size, $handles, $ids, 1, 0)
+  Assert ($got -eq 1 -and $handles[0] -ne [IntPtr]::Zero) "dolisty.exe has a ${size} px icon"
+  $bmp = [System.Drawing.Icon]::FromHandle($handles[0]).ToBitmap()
+  Assert ($bmp.Width -eq $size) "the ${size} px icon is ${size} px wide (got $($bmp.Width))"
+  $bmp.Save((Join-Path $Out "exe-icon-$size.png"))
+}
+[System.Drawing.Icon]::ExtractAssociatedIcon($lnk).ToBitmap().Save((Join-Path $Out 'shortcut-icon.png'))
+
+$arp = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+  Where-Object { $_.DisplayName -eq 'Dolisty' }
+Assert ($null -ne $arp) 'Dolisty is listed in Installed apps'
+# Windows Installer keeps the Installed apps icon as the product's ProductIcon.
+$product = Get-ItemProperty 'HKLM:\Software\Classes\Installer\Products\*' |
+  Where-Object { $_.ProductName -eq 'Dolisty' }
+Assert ($product.ProductIcon -and (Test-Path $product.ProductIcon)) "Installed apps icon file exists ($($product.ProductIcon))"
+Assert ($arp.DisplayVersion -match '^\d+\.\d+\.\d+') "Installed apps version ($($arp.DisplayVersion))"
+
+# 4. The installed exe loads and runs, and the app window stays up.
+$v = Start-Process $exe -ArgumentList '--version' -Wait -PassThru
+Assert ($v.ExitCode -eq 0) "dolisty.exe --version exit code is 0 (got $($v.ExitCode))"
+
+$app = Start-Process $exe -PassThru -RedirectStandardError "$Out\app-stderr.txt" -RedirectStandardOutput "$Out\app-stdout.txt"
+Start-Sleep -Seconds 12
+Save-Screenshot 'app-running.png'
+$stderr = Get-Content "$Out\app-stderr.txt" -Raw -ErrorAction SilentlyContinue
+if ($stderr) { Write-Host "dolisty.exe stderr:`n$stderr" }
+# A machine without an OpenGL 2 driver (this runner) must still get a
+# window: the app falls back to Direct3D.
+Assert (-not $app.HasExited) "the installed Dolisty is still running after 12 seconds (exit code $(if ($app.HasExited) { $app.ExitCode }))"
+
+# The frameless window carries the Dolisty icon for the taskbar and Alt+Tab.
+$app.Refresh()
+$hwnd = $app.MainWindowHandle
+Assert ($hwnd -ne [IntPtr]::Zero) "Dolisty has a main window ($($app.MainWindowTitle))"
+$WM_GETICON = 0x7F
+$big = [Native.Shell]::SendMessage($hwnd, $WM_GETICON, [IntPtr]1, [IntPtr]::Zero)
+$small = [Native.Shell]::SendMessage($hwnd, $WM_GETICON, [IntPtr]0, [IntPtr]::Zero)
+$class = [Native.Shell]::GetClassLongPtr($hwnd, -14)
+Assert ($big -ne [IntPtr]::Zero) 'the window has a big (taskbar) icon'
+Assert ($small -ne [IntPtr]::Zero) 'the window has a small (Alt+Tab) icon'
+Assert ($class -ne [IntPtr]::Zero) 'the window class has the icon too'
+[System.Drawing.Icon]::FromHandle($big).ToBitmap().Save((Join-Path $Out 'window-icon-big.png'))
+[System.Drawing.Icon]::FromHandle($small).ToBitmap().Save((Join-Path $Out 'window-icon-small.png'))
+Stop-Process -Id $app.Id -Force
+Start-Sleep -Seconds 2
+
+# 5. Uninstall removes it again.
+$p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`"$Out\uninstall.log`"" -Wait -PassThru
+Assert ($p.ExitCode -eq 0) "msiexec uninstall exit code is 0 (got $($p.ExitCode))"
+Assert (-not (Test-Path $exe)) 'uninstall removed dolisty.exe'
+Assert (-not (Test-Path $lnk)) 'uninstall removed the Start menu shortcut'
+
+Write-Host 'All installer checks passed.'

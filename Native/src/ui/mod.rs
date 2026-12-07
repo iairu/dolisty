@@ -2,6 +2,7 @@
 //! so the same code runs in the real window and in the headless UI tests.
 
 pub mod app;
+mod chrome;
 pub mod demo;
 mod detail;
 mod pages;
@@ -28,14 +29,23 @@ pub struct Window {
 
 impl Window {
     pub fn new(app: App, screenshot: Option<PathBuf>) -> Window {
-        Window { app, screenshot, frames: 0, shot_done: Default::default() }
+        Window {
+            app,
+            screenshot,
+            frames: 0,
+            shot_done: Default::default(),
+        }
     }
 }
 
 impl eframe::App for Window {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
         self.app.draw(ui);
+        for cmd in self.app.window_cmd.drain(..) {
+            ctx.send_viewport_cmd(cmd);
+        }
         self.frames += 1;
         if let Some(path) = self.screenshot.clone() {
             ctx.request_repaint();

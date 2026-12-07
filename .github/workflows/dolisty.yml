@@ -1,8 +1,10 @@
 name: Dolisty
 
 # The native Dolisty app in Native/: tests, a real window on every page, and
-# the installers (Windows msi, Linux AppImage and deb; the macOS dmg is
-# switched off until it has been tried on a real Mac).
+# the installers: Linux AppImage and deb (cargo-packager), and the Windows
+# MSI with its setup wizard (packaging/windows/), which is then installed,
+# started and uninstalled on a real Windows machine. The macOS dmg is
+# switched off until it has been tried on a real Mac.
 #
 # A tag "dolisty-v<version>" also publishes the installers as a GitHub
 # release. The older Tauri build keeps its own workflow (release.yml, tags v*).
@@ -13,10 +15,14 @@ on:
     tags: ['dolisty-v*']
     paths:
       - 'Native/**'
+      - 'packaging/windows/**'
+      - 'LICENSE'
       - '.github/workflows/dolisty.yml'
   pull_request:
     paths:
       - 'Native/**'
+      - 'packaging/windows/**'
+      - 'LICENSE'
       - '.github/workflows/dolisty.yml'
   workflow_dispatch:
 
@@ -37,11 +43,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # A full checkout: cargo cannot fingerprint Native/build.rs inside a
+      # sparse checkout ("failed to update the excludes stack").
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /Native/
-          sparse-checkout-cone-mode: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -88,10 +92,6 @@ jobs:
             os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             formats: appimage,deb
-          - name: Windows msi
-            os: windows-latest
-            target: x86_64-pc-windows-msvc
-            formats: wix
           # The macOS installers are switched off until they have been tried on a
           # real Mac. To bring them back, uncomment these entries (the steps
           # below, verify.sh and the release job already handle dmg).
@@ -107,11 +107,9 @@ jobs:
       run:
         shell: bash
     steps:
+      # A full checkout: cargo cannot fingerprint Native/build.rs inside a
+      # sparse checkout ("failed to update the excludes stack").
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /Native/
-          sparse-checkout-cone-mode: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -156,24 +154,82 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: '1'
         run: packaging/verify.sh "${{ matrix.target }}"
 
+  windows-msi:
+    name: Windows installer (MSI with setup wizard)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Native
+          cache-on-failure: true
+          key: x86_64-pc-windows-gnu
+      - name: Install the cross compiler and MSI tools
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 wixl zip
+      - name: Build the installer
+        run: CARGO_BUILD_FLAGS=--locked packaging/windows/build-msi.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolisty-windows-installer
+          if-no-files-found: error
+          path: |
+            dist/*.msi
+            dist/*.zip
+
+  windows-install:
+    name: Install on Windows (wizard, icons, window, uninstall)
+    needs: windows-msi
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /packaging/windows/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dolisty-windows-installer
+          path: dist
+      - name: Install, check, uninstall
+        shell: pwsh
+        run: packaging\windows\verify-install.ps1 -Msi (Get-ChildItem dist\*.msi).FullName -Out report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dolisty-windows-install-report
+          path: report
+
   release:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/dolisty-v')
-    needs: [test, package]
+    needs: [test, package, windows-install]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /Native/packaging/RELEASE_NOTES.md
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
-          pattern: dolisty-*-*
+          name: dolisty-x86_64-unknown-linux-gnu
           path: installers
-          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: dolisty-windows-installer
+          path: installers
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "$GITHUB_REF_NAME" installers/*
           --repo "$GITHUB_REPOSITORY"
-          --title "Dolisty ${GITHUB_REF_NAME#dolisty-v}"
-          --notes "Installers for Windows (msi) and Linux (AppImage, deb). Your tasks stay on your computer; an old 2DoListy JSON backup imports from Settings > Data."
+          --title "Dolisty ${GITHUB_REF_NAME#dolisty-}"
+          --notes-file Native/packaging/RELEASE_NOTES.md

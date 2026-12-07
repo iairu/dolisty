@@ -26,30 +26,56 @@ fn re(p: &str) -> Regex {
 static PRIORITY: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bp([1-4])\b"));
 static PROJECT: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)#([\p{L}\p{N}_\-]+)"));
 static TAG: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)@([\p{L}\p{N}_\-]+)"));
-static TIME_AT: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b"));
-static TIME_AMPM: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b"));
+static TIME_AT: LazyLock<Regex> =
+    LazyLock::new(|| re(r"(?i)\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b"));
+static TIME_AMPM: LazyLock<Regex> =
+    LazyLock::new(|| re(r"(?i)\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b"));
 static TIME_24: LazyLock<Regex> = LazyLock::new(|| re(r"\b((?:[01]?\d|2[0-3]):[0-5]\d)\b"));
 static RECUR: LazyLock<Regex> = LazyLock::new(|| {
     let day = "(?:mon|tues|wednes|thurs|fri|satur|sun)days?";
-    re(&format!(r"(?i)\bevery\s+(?:\d+\s+)?(?:hours?|days?|weeks?|months?|years?|weekdays?|{day}(?:\s+and\s+{day})*)\b"))
+    re(&format!(
+        r"(?i)\bevery\s+(?:\d+\s+)?(?:hours?|days?|weeks?|months?|years?|weekdays?|{day}(?:\s+and\s+{day})*)\b"
+    ))
 });
 /// Single words that mean a repeat; only used when no `every …` phrase is
 /// there, so "Weekly review every friday" keeps "Weekly" in its title.
-static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(?:daily|weekly|monthly|yearly|weekdays|once a (?:week|month)|annually|hourly)\b"));
+static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| {
+    re(r"(?i)\b(?:daily|weekly|monthly|yearly|weekdays|once a (?:week|month)|annually|hourly)\b")
+});
 
 static ISO: LazyLock<Regex> = LazyLock::new(|| re(r"\b(\d{4})-(\d{2})-(\d{2})\b"));
-static EURO: LazyLock<Regex> = LazyLock::new(|| re(r"\b(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4})\b)?"));
-static WORD: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(today|tod|tonight|tomorrow|tmrw|tmr|tom|yesterday)\b"));
+static EURO: LazyLock<Regex> =
+    LazyLock::new(|| re(r"\b(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4})\b)?"));
+static WORD: LazyLock<Regex> =
+    LazyLock::new(|| re(r"(?i)\b(today|tod|tonight|tomorrow|tmrw|tmr|tom|yesterday)\b"));
 static NEXT: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bnext\s+(week|month|year)\b"));
 static IN_N: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bin\s+(\d+)\s+(day|week|month)s?\b"));
-static WEEKDAY: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(?:(next|this|on)\s+)?(mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b"));
+static WEEKDAY: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"(?i)\b(?:(next|this|on)\s+)?(mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)\b",
+    )
+});
 const MONTHS: &str = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
-static MONTH_DAY: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"(?i)\b({MONTHS})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:,?\s+(\d{{4}}))?\b")));
-static DAY_MONTH: LazyLock<Regex> = LazyLock::new(|| re(&format!(r"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTHS})\b\.?(?:\s+(\d{{4}})\b)?")));
+static MONTH_DAY: LazyLock<Regex> = LazyLock::new(|| {
+    re(&format!(
+        r"(?i)\b({MONTHS})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:,?\s+(\d{{4}}))?\b"
+    ))
+});
+static DAY_MONTH: LazyLock<Regex> = LazyLock::new(|| {
+    re(&format!(
+        r"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTHS})\b\.?(?:\s+(\d{{4}})\b)?"
+    ))
+});
 
 fn month_number(name: &str) -> u32 {
     let key = name.to_lowercase();
-    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].iter().position(|m| key.starts_with(m)).map(|i| i as u32 + 1).unwrap_or(1)
+    [
+        "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+    ]
+    .iter()
+    .position(|m| key.starts_with(m))
+    .map(|i| i as u32 + 1)
+    .unwrap_or(1)
 }
 
 /// A day and month without a year means the next time that date comes round.
@@ -68,7 +94,9 @@ fn forward(today: NaiveDate, month: u32, day: u32, year: Option<i32>) -> Option<
 }
 
 fn next_weekday(today: NaiveDate, target: Weekday, skip_today: bool) -> NaiveDate {
-    let mut add = (target.num_days_from_monday() as i64 - today.weekday().num_days_from_monday() as i64).rem_euclid(7);
+    let mut add = (target.num_days_from_monday() as i64
+        - today.weekday().num_days_from_monday() as i64)
+        .rem_euclid(7);
     if add == 0 && skip_today {
         add = 7;
     }
@@ -78,7 +106,9 @@ fn next_weekday(today: NaiveDate, target: Weekday, skip_today: bool) -> NaiveDat
 /// The first date phrase in `text`: where it is and the day it means.
 pub fn find_date(text: &str, today: NaiveDate) -> Option<(std::ops::Range<usize>, NaiveDate)> {
     if let Some(c) = ISO.captures(text) {
-        if let Some(d) = NaiveDate::from_ymd_opt(c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?) {
+        if let Some(d) =
+            NaiveDate::from_ymd_opt(c[1].parse().ok()?, c[2].parse().ok()?, c[3].parse().ok()?)
+        {
             return Some((c.get(0)?.range(), d));
         }
     }
@@ -135,7 +165,9 @@ pub fn find_date(text: &str, today: NaiveDate) -> Option<(std::ops::Range<usize>
             "sat" => Weekday::Sat,
             _ => Weekday::Sun,
         };
-        let next = c.get(1).is_some_and(|m| m.as_str().eq_ignore_ascii_case("next"));
+        let next = c
+            .get(1)
+            .is_some_and(|m| m.as_str().eq_ignore_ascii_case("next"));
         return Some((c.get(0)?.range(), next_weekday(today, target, next)));
     }
     None
@@ -160,7 +192,10 @@ pub fn parse(input: &str, now: NaiveDateTime) -> Parsed {
         let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
         cut(&mut title, range);
     }
-    out.tags = TAG.captures_iter(&title).map(|c| c[1].to_string()).collect();
+    out.tags = TAG
+        .captures_iter(&title)
+        .map(|c| c[1].to_string())
+        .collect();
     out.tags.dedup();
     title = TAG.replace_all(&title, " ").into_owned();
 
@@ -173,9 +208,10 @@ pub fn parse(input: &str, now: NaiveDateTime) -> Parsed {
                     Weekday::Sun => today + Duration::days(1),
                     _ => today,
                 },
-                Frequency::Weekly if !rule.days_of_week.is_empty() => {
-                    (0..7).map(|i| today + Duration::days(i)).find(|d| rule.days_of_week.contains(&dow(*d))).unwrap_or(today)
-                }
+                Frequency::Weekly if !rule.days_of_week.is_empty() => (0..7)
+                    .map(|i| today + Duration::days(i))
+                    .find(|d| rule.days_of_week.contains(&dow(*d)))
+                    .unwrap_or(today),
                 _ => today,
             });
             if is_hourly(&rule) {
@@ -223,7 +259,10 @@ mod tests {
 
     /// Monday 7 December 2026, 10:15.
     fn now() -> NaiveDateTime {
-        NaiveDate::from_ymd_opt(2026, 12, 7).unwrap().and_hms_opt(10, 15, 0).unwrap()
+        NaiveDate::from_ymd_opt(2026, 12, 7)
+            .unwrap()
+            .and_hms_opt(10, 15, 0)
+            .unwrap()
     }
     fn day(m: u32, d: u32) -> Option<NaiveDate> {
         NaiveDate::from_ymd_opt(2026, m, d)
@@ -244,7 +283,13 @@ mod tests {
     #[test]
     fn plain_text_stays_plain() {
         let got = p("Call the plumber about the sink");
-        assert_eq!(got, Parsed { title: "Call the plumber about the sink".into(), ..Default::default() });
+        assert_eq!(
+            got,
+            Parsed {
+                title: "Call the plumber about the sink".into(),
+                ..Default::default()
+            }
+        );
     }
 
     #[test]
@@ -263,7 +308,10 @@ mod tests {
     fn times() {
         assert_eq!(p("Standup at 9am").due_time.as_deref(), Some("09:00"));
         assert_eq!(p("Standup at 9am").due_date, day(12, 7));
-        assert_eq!(p("Dentist 2:30pm friday").due_time.as_deref(), Some("14:30"));
+        assert_eq!(
+            p("Dentist 2:30pm friday").due_time.as_deref(),
+            Some("14:30")
+        );
         assert_eq!(p("Dentist 2:30pm friday").due_date, day(12, 11));
         assert_eq!(p("Call 17:45 tomorrow").due_time.as_deref(), Some("17:45"));
         assert_eq!(p("Call 17:45 tomorrow").title, "Call");
@@ -279,9 +327,15 @@ mod tests {
         assert_eq!(p("x next monday").due_date, day(12, 14));
         assert_eq!(p("x wed").due_date, day(12, 9));
         assert_eq!(p("x 12.12.").due_date, day(12, 12));
-        assert_eq!(p("x 24. 12. 2027").due_date, NaiveDate::from_ymd_opt(2027, 12, 24));
+        assert_eq!(
+            p("x 24. 12. 2027").due_date,
+            NaiveDate::from_ymd_opt(2027, 12, 24)
+        );
         assert_eq!(p("x 3.3.").due_date, NaiveDate::from_ymd_opt(2027, 3, 3));
-        assert_eq!(p("x 2027-01-05").due_date, NaiveDate::from_ymd_opt(2027, 1, 5));
+        assert_eq!(
+            p("x 2027-01-05").due_date,
+            NaiveDate::from_ymd_opt(2027, 1, 5)
+        );
         assert_eq!(p("x dec 24").due_date, day(12, 24));
         assert_eq!(p("x 24th december").due_date, day(12, 24));
         assert_eq!(p("x March 3").due_date, NaiveDate::from_ymd_opt(2027, 3, 3));

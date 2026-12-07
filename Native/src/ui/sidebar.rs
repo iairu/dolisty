@@ -8,7 +8,10 @@ use crate::core::model::DEFAULT_GROUP;
 use crate::core::ops::View;
 use eframe::egui::accesskit::Role;
 use eframe::egui::text::{LayoutJob, TextFormat};
-use eframe::egui::{self, pos2, vec2, Align2, Color32, CornerRadius, Rect, Response, Sense, Stroke, StrokeKind, Ui, WidgetInfo};
+use eframe::egui::{
+    self, pos2, vec2, Align2, Color32, CornerRadius, Rect, Response, Sense, Stroke, StrokeKind, Ui,
+    WidgetInfo,
+};
 
 #[derive(Clone, Copy)]
 enum Glyph {
@@ -29,7 +32,16 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
         Glyph::Inbox => {
             let r = Rect::from_center_size(centre, vec2(14.0, 11.0));
             painter.rect_stroke(r, CornerRadius::same(3), stroke, StrokeKind::Inside);
-            painter.line(vec![pos2(r.left() + 1.0, r.center().y + 0.5), pos2(r.left() + 4.5, r.center().y + 0.5), pos2(r.center().x, r.bottom() - 3.0), pos2(r.right() - 4.5, r.center().y + 0.5), pos2(r.right() - 1.0, r.center().y + 0.5)], stroke);
+            painter.line(
+                vec![
+                    pos2(r.left() + 1.0, r.center().y + 0.5),
+                    pos2(r.left() + 4.5, r.center().y + 0.5),
+                    pos2(r.center().x, r.bottom() - 3.0),
+                    pos2(r.right() - 4.5, r.center().y + 0.5),
+                    pos2(r.right() - 1.0, r.center().y + 0.5),
+                ],
+                stroke,
+            );
         }
         Glyph::Today => {
             painter.circle_stroke(centre, 6.0, stroke);
@@ -44,7 +56,13 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
             }
         }
         Glyph::Tag => {
-            painter.text(centre, Align2::CENTER_CENTER, "@", theme::mono(12.5), colour);
+            painter.text(
+                centre,
+                Align2::CENTER_CENTER,
+                "@",
+                theme::mono(12.5),
+                colour,
+            );
         }
         Glyph::Dot(c) => {
             painter.circle_filled(centre, 4.5, c);
@@ -52,12 +70,25 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
         Glyph::Karma => {
             // A small EXP bar.
             let r = Rect::from_center_size(centre, vec2(14.0, 6.0));
-            painter.rect_stroke(r, CornerRadius::same(3), Stroke::new(1.5, p.karma), StrokeKind::Inside);
-            painter.rect_filled(Rect::from_min_max(r.min, pos2(r.left() + 9.0, r.bottom())), CornerRadius::same(3), p.karma);
+            painter.rect_stroke(
+                r,
+                CornerRadius::same(3),
+                Stroke::new(1.5, p.karma),
+                StrokeKind::Inside,
+            );
+            painter.rect_filled(
+                Rect::from_min_max(r.min, pos2(r.left() + 9.0, r.bottom())),
+                CornerRadius::same(3),
+                p.karma,
+            );
         }
         Glyph::History => {
             for (i, w) in [12.0, 8.0, 12.0].into_iter().enumerate() {
-                painter.hline((centre.x - 6.0)..=(centre.x - 6.0 + w), centre.y - 4.5 + i as f32 * 4.5, stroke);
+                painter.hline(
+                    (centre.x - 6.0)..=(centre.x - 6.0 + w),
+                    centre.y - 4.5 + i as f32 * 4.5,
+                    stroke,
+                );
             }
         }
         Glyph::Settings => {
@@ -69,10 +100,20 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
 
 impl App {
     #[allow(clippy::too_many_arguments)]
-    fn nav_row(&self, ui: &mut Ui, label: &str, glyph: Glyph, count: Option<usize>, keys: Option<&str>, active: bool, indent: f32) -> Response {
+    fn nav_row(
+        &self,
+        ui: &mut Ui,
+        label: &str,
+        glyph: Glyph,
+        count: Option<usize>,
+        keys: Option<&str>,
+        active: bool,
+        indent: f32,
+    ) -> Response {
         let p = self.pal;
-        let height = if self.data.settings.compact_mode { 28.0 } else { 34.0 };
-        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::click());
+        let height = if self.compact() { 28.0 } else { 34.0 };
+        let (rect, response) =
+            ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::click());
         let name = label.to_string();
         response.widget_info(move || WidgetInfo::selected(Role::Button, true, active, &name));
         if !ui.is_rect_visible(rect) {
@@ -81,33 +122,71 @@ impl App {
         let dropping = response.dnd_hover_payload::<TaskDrag>().is_some();
         let painter = ui.painter();
         if active {
-            painter.rect_filled(rect, CornerRadius::same(7), p.accent.gamma_multiply(if p.dark { 0.22 } else { 0.12 }));
+            painter.rect_filled(
+                rect,
+                CornerRadius::same(7),
+                p.accent.gamma_multiply(if p.dark { 0.22 } else { 0.12 }),
+            );
         } else if response.hovered() || dropping {
             painter.rect_filled(rect, CornerRadius::same(7), p.hover);
         }
         if dropping {
-            painter.rect_stroke(rect, CornerRadius::same(7), Stroke::new(1.5, p.accent), StrokeKind::Inside);
+            painter.rect_stroke(
+                rect,
+                CornerRadius::same(7),
+                Stroke::new(1.5, p.accent),
+                StrokeKind::Inside,
+            );
         }
         let colour = if active { p.accent_text } else { p.text };
         let mut x = rect.left() + 10.0 + indent;
-        paint_glyph(ui, &p, glyph, pos2(x + 7.0, rect.center().y), if active { p.accent_text } else { p.muted });
+        paint_glyph(
+            ui,
+            &p,
+            glyph,
+            pos2(x + 7.0, rect.center().y),
+            if active { p.accent_text } else { p.muted },
+        );
         x += 22.0;
         let mut right = rect.right() - 8.0;
         let painter = ui.painter();
         if let Some(n) = count.filter(|n| *n > 0) {
-            let r = painter.text(pos2(right, rect.center().y), Align2::RIGHT_CENTER, n.to_string(), theme::body(12.0), p.muted);
+            let r = painter.text(
+                pos2(right, rect.center().y),
+                Align2::RIGHT_CENTER,
+                n.to_string(),
+                theme::body(12.0),
+                p.muted,
+            );
             right = r.left() - 8.0;
         }
-        if let Some(keys) = keys.filter(|_| self.data.settings.keyboard_hints) {
+        if let Some(keys) = keys.filter(|_| self.hints()) {
             let galley = painter.layout_no_wrap(keys.to_string(), theme::mono(9.5), p.muted);
-            let cap = Rect::from_min_size(pos2(right - galley.size().x - 8.0, rect.center().y - 8.0), galley.size() + vec2(8.0, 4.0));
-            painter.rect(cap, CornerRadius::same(4), p.bg, Stroke::new(1.0, p.line), StrokeKind::Inside);
+            let cap = Rect::from_min_size(
+                pos2(right - galley.size().x - 8.0, rect.center().y - 8.0),
+                galley.size() + vec2(8.0, 4.0),
+            );
+            painter.rect(
+                cap,
+                CornerRadius::same(4),
+                p.bg,
+                Stroke::new(1.0, p.line),
+                StrokeKind::Inside,
+            );
             painter.galley(cap.min + vec2(4.0, 2.0), galley, p.muted);
             right = cap.left() - 6.0;
         }
-        let font = if active { theme::semi(13.5) } else { theme::body(13.5) };
+        let font = if active {
+            theme::semi(13.5)
+        } else {
+            theme::body(13.5)
+        };
         let galley = widgets::fit(painter, label, font, colour, right - x, false);
-        painter.galley(pos2(x, rect.center().y - galley.size().y / 2.0), galley, colour);
+        painter.galley(
+            pos2(x, rect.center().y - galley.size().y / 2.0),
+            galley,
+            colour,
+        );
         response.on_hover_cursor(egui::CursorIcon::PointingHand)
     }
 
@@ -115,7 +194,11 @@ impl App {
         ui.add_space(10.0);
         ui.horizontal(|ui| {
             ui.add_space(10.0);
-            ui.label(egui::RichText::new(text).font(theme::mono(10.5)).color(self.pal.muted));
+            ui.label(
+                egui::RichText::new(text)
+                    .font(theme::mono(10.5))
+                    .color(self.pal.muted),
+            );
         });
         ui.add_space(2.0);
     }
@@ -125,19 +208,32 @@ impl App {
         let today = self.today();
         ui.spacing_mut().item_spacing.y = 2.0;
 
-        // The lockup: the mark, then "do" heavy and "listy" light.
-        ui.horizontal(|ui| {
-            ui.add_space(6.0);
-            let (rect, _) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::hover());
-            widgets::paint_mark(ui.painter(), rect.translate(vec2(0.0, -3.0)), p.accent, p.accent, false);
-            let mut job = LayoutJob::default();
-            job.append("do", 0.0, TextFormat::simple(theme::display(21.0), p.text));
-            job.append("listy", 0.0, TextFormat::simple(theme::body(21.0), p.text));
-            ui.label(job);
-        });
-        ui.add_space(8.0);
+        // The lockup lives in the title bar; without one it sits here.
+        if !self.chrome {
+            ui.horizontal(|ui| {
+                ui.add_space(6.0);
+                let (rect, _) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::hover());
+                widgets::paint_mark(
+                    ui.painter(),
+                    rect.translate(vec2(0.0, -3.0)),
+                    p.accent,
+                    p.accent,
+                    false,
+                );
+                let mut job = LayoutJob::default();
+                job.append("do", 0.0, TextFormat::simple(theme::display(21.0), p.text));
+                job.append("listy", 0.0, TextFormat::simple(theme::body(21.0), p.text));
+                ui.label(job);
+            });
+            ui.add_space(8.0);
+        }
 
-        let search = ui.add(egui::TextEdit::singleline(&mut self.search).hint_text("Search").desired_width(f32::INFINITY).id(egui::Id::unique("search-input")));
+        let search = ui.add(
+            egui::TextEdit::singleline(&mut self.search)
+                .hint_text("Search")
+                .desired_width(f32::INFINITY)
+                .id(egui::Id::unique("search-input")),
+        );
         if self.focus_search {
             search.request_focus();
             self.focus_search = false;
@@ -152,163 +248,301 @@ impl App {
         }
         ui.add_space(8.0);
 
-        egui::Panel::bottom("sidebar-foot").resizable(false).show_separator_line(false).frame(egui::Frame::new().fill(p.sidebar).inner_margin(egui::Margin { left: 0, right: 0, top: 6, bottom: 0 })).show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = 2.0;
-            ui.painter().hline(ui.max_rect().x_range(), ui.max_rect().top() - 3.0, p.line_stroke());
-            if self.data.settings.game_mode && self.nav_row(ui, "Karma & Activity", Glyph::Karma, None, Some("G K"), self.page == Page::Karma, 0.0).clicked() {
-                self.act(Action::GoPage(Page::Karma));
-            }
-            if self.nav_row(ui, "History Log", Glyph::History, None, Some("G H"), self.page == Page::History, 0.0).clicked() {
-                self.act(Action::GoPage(Page::History));
-            }
-            if self.nav_row(ui, "Settings", Glyph::Settings, None, Some(","), self.page == Page::Settings, 0.0).clicked() {
-                self.act(Action::GoPage(Page::Settings));
-            }
-        });
-
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            let on_tasks = self.page == Page::Tasks;
-            for (label, glyph, view, keys) in [("Inbox", Glyph::Inbox, View::Inbox, "G I"), ("Today", Glyph::Today, View::Today, "G T"), ("Upcoming", Glyph::Upcoming, View::Upcoming, "G U")] {
-                let count = self.data.count(&view, today);
-                let active = on_tasks && self.view == view;
-                let response = self.nav_row(ui, label, glyph, Some(count), Some(keys), active, 0.0);
-                if response.clicked() {
-                    self.act(Action::Go(view.clone()));
+        egui::Panel::bottom("sidebar-foot")
+            .resizable(false)
+            .show_separator_line(false)
+            .frame(
+                egui::Frame::new()
+                    .fill(p.sidebar)
+                    .inner_margin(egui::Margin {
+                        left: 0,
+                        right: 0,
+                        top: 6,
+                        bottom: 0,
+                    }),
+            )
+            .show(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = 2.0;
+                ui.painter().hline(
+                    ui.max_rect().x_range(),
+                    ui.max_rect().top() - 3.0,
+                    p.line_stroke(),
+                );
+                if self.data.settings.game_mode
+                    && self
+                        .nav_row(
+                            ui,
+                            "Karma & Activity",
+                            Glyph::Karma,
+                            None,
+                            Some("G K"),
+                            self.page == Page::Karma,
+                            0.0,
+                        )
+                        .clicked()
+                {
+                    self.act(Action::GoPage(Page::Karma));
                 }
-                // Dropping a task on Inbox or Today files it there.
-                if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
-                    match view {
-                        View::Inbox => self.act(Action::Move(vec![drag.0.clone()], None, None)),
-                        View::Today => self.act(Action::Due(vec![drag.0.clone()], Some(today))),
-                        _ => {}
-                    }
+                if self
+                    .nav_row(
+                        ui,
+                        "History Log",
+                        Glyph::History,
+                        None,
+                        Some("G H"),
+                        self.page == Page::History,
+                        0.0,
+                    )
+                    .clicked()
+                {
+                    self.act(Action::GoPage(Page::History));
                 }
-            }
-
-            let tags = self.data.tags();
-            if !tags.is_empty() {
-                self.section_label(ui, "TAGS");
-                for (tag, count) in tags {
-                    let active = on_tasks && self.view == View::Tag(tag.clone());
-                    let response = self.nav_row(ui, &tag, Glyph::Tag, Some(count), None, active, 0.0);
-                    if response.clicked() {
-                        self.act(Action::Go(View::Tag(tag.clone())));
-                    }
-                    response.context_menu(|ui| {
-                        if ui.button("Rename tag").clicked() {
-                            self.act(Action::Ask(Prompt::RenameTag(tag.clone()), tag.clone()));
-                            ui.close();
-                        }
-                        if ui.button("Remove tag from all tasks").clicked() {
-                            self.act(Action::DeleteTag(tag.clone()));
-                            ui.close();
-                        }
-                    });
+                if self
+                    .nav_row(
+                        ui,
+                        "Settings",
+                        Glyph::Settings,
+                        None,
+                        Some(","),
+                        self.page == Page::Settings,
+                        0.0,
+                    )
+                    .clicked()
+                {
+                    self.act(Action::GoPage(Page::Settings));
                 }
-            }
-
-            ui.add_space(10.0);
-            ui.horizontal(|ui| {
-                ui.add_space(10.0);
-                ui.label(egui::RichText::new("PROJECTS").font(theme::mono(10.5)).color(p.muted));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if widgets::quiet_button(ui, &p, "+ Project").on_hover_text("New project (C P)").clicked() {
-                        self.act(Action::Ask(Prompt::NewProject(DEFAULT_GROUP.into()), String::new()));
-                    }
-                    if widgets::quiet_button(ui, &p, "+ Group").on_hover_text("New project group (C G)").clicked() {
-                        self.act(Action::Ask(Prompt::NewGroup, String::new()));
-                    }
-                });
             });
 
-            let groups: Vec<(String, String, bool)> = self.data.groups_sorted().into_iter().map(|g| (g.id.clone(), g.name.clone(), g.is_collapsed)).collect();
-            for (group_id, group_name, collapsed) in groups {
-                let projects: Vec<(String, String, Color32, usize)> = self
-                    .data
-                    .projects_in(&group_id)
-                    .into_iter()
-                    .map(|pr| (pr.id.clone(), pr.name.clone(), theme::parse_hex(&pr.color).unwrap_or(p.muted), self.data.count(&View::Project(pr.id.clone()), today)))
-                    .collect();
-                let total: usize = projects.iter().map(|x| x.3).sum();
-                // The group header: click to fold, right-click to manage.
-                let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click());
-                let header = format!("{group_name} group");
-                response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &header));
-                let painter = ui.painter();
-                if response.hovered() {
-                    painter.rect_filled(rect, CornerRadius::same(6), p.hover);
-                }
-                widgets::paint_arrow(painter, pos2(rect.left() + 13.0, rect.center().y), collapsed, p.muted);
-                painter.text(pos2(rect.left() + 26.0, rect.center().y), Align2::LEFT_CENTER, group_name.to_uppercase(), theme::semi(11.0), p.muted);
-                if total > 0 {
-                    painter.text(pos2(rect.right() - 8.0, rect.center().y), Align2::RIGHT_CENTER, total.to_string(), theme::body(11.5), p.muted);
-                }
-                if response.clicked() {
-                    self.act(Action::ToggleGroup(group_id.clone()));
-                }
-                response.context_menu(|ui| {
-                    if ui.button("New project here").clicked() {
-                        self.act(Action::Ask(Prompt::NewProject(group_id.clone()), String::new()));
-                        ui.close();
-                    }
-                    if ui.button("Rename group").clicked() {
-                        self.act(Action::Ask(Prompt::RenameGroup(group_id.clone()), group_name.clone()));
-                        ui.close();
-                    }
-                    if group_id != DEFAULT_GROUP && ui.button("Delete group").on_hover_text("Its projects move to Default").clicked() {
-                        self.act(Action::DeleteGroup(group_id.clone()));
-                        ui.close();
-                    }
-                });
-                if collapsed {
-                    continue;
-                }
-                if projects.is_empty() {
-                    ui.horizontal(|ui| {
-                        ui.add_space(26.0);
-                        ui.label(egui::RichText::new("No projects yet").font(theme::body(12.0)).color(p.muted));
-                    });
-                }
-                for (id, name, colour, count) in projects {
-                    let active = on_tasks && self.view == View::Project(id.clone());
-                    let response = self.nav_row(ui, &name, Glyph::Dot(colour), Some(count), None, active, 14.0);
+        egui::ScrollArea::vertical()
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                let on_tasks = self.page == Page::Tasks;
+                for (label, glyph, view, keys) in [
+                    ("Inbox", Glyph::Inbox, View::Inbox, "G I"),
+                    ("Today", Glyph::Today, View::Today, "G T"),
+                    ("Upcoming", Glyph::Upcoming, View::Upcoming, "G U"),
+                ] {
+                    let count = self.data.count(&view, today);
+                    let active = on_tasks && self.view == view;
+                    let response =
+                        self.nav_row(ui, label, glyph, Some(count), Some(keys), active, 0.0);
                     if response.clicked() {
-                        self.act(Action::Go(View::Project(id.clone())));
+                        self.act(Action::Go(view.clone()));
                     }
+                    // Dropping a task on Inbox or Today files it there.
                     if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
-                        self.act(Action::Move(vec![drag.0.clone()], Some(id.clone()), None));
+                        match view {
+                            View::Inbox => self.act(Action::Move(vec![drag.0.clone()], None, None)),
+                            View::Today => self.act(Action::Due(vec![drag.0.clone()], Some(today))),
+                            _ => {}
+                        }
                     }
-                    response.context_menu(|ui| {
-                        if ui.button("Rename project").clicked() {
-                            self.act(Action::Ask(Prompt::RenameProject(id.clone()), name.clone()));
-                            ui.close();
+                }
+
+                let tags = self.data.tags();
+                if !tags.is_empty() {
+                    self.section_label(ui, "TAGS");
+                    for (tag, count) in tags {
+                        let active = on_tasks && self.view == View::Tag(tag.clone());
+                        let response =
+                            self.nav_row(ui, &tag, Glyph::Tag, Some(count), None, active, 0.0);
+                        if response.clicked() {
+                            self.act(Action::Go(View::Tag(tag.clone())));
                         }
-                        if ui.button("Add section").clicked() {
-                            self.act(Action::Ask(Prompt::NewSection(id.clone()), String::new()));
-                            ui.close();
-                        }
-                        ui.menu_button("Move to group", |ui| {
-                            let groups: Vec<(String, String)> = self.data.groups_sorted().into_iter().map(|g| (g.id.clone(), g.name.clone())).collect();
-                            for (gid, gname) in groups {
-                                if ui.button(gname).clicked() {
-                                    self.checkpoint("Move project");
-                                    if let Some(pr) = self.data.projects.iter_mut().find(|pr| pr.id == id) {
-                                        pr.parent_id = Some(gid);
-                                    }
-                                    self.settings_changed();
-                                    ui.close();
-                                }
+                        response.context_menu(|ui| {
+                            if ui.button("Rename tag").clicked() {
+                                self.act(Action::Ask(Prompt::RenameTag(tag.clone()), tag.clone()));
+                                ui.close();
+                            }
+                            if ui.button("Remove tag from all tasks").clicked() {
+                                self.act(Action::DeleteTag(tag.clone()));
+                                ui.close();
                             }
                         });
-                        ui.separator();
-                        if ui.button("Delete project").clicked() {
-                            self.act(Action::AskDeleteProject(id.clone()));
+                    }
+                }
+
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    ui.add_space(10.0);
+                    ui.label(
+                        egui::RichText::new("PROJECTS")
+                            .font(theme::mono(10.5))
+                            .color(p.muted),
+                    );
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if widgets::quiet_button(ui, &p, "+ Project")
+                            .on_hover_text("New project (C P)")
+                            .clicked()
+                        {
+                            self.act(Action::Ask(
+                                Prompt::NewProject(DEFAULT_GROUP.into()),
+                                String::new(),
+                            ));
+                        }
+                        if widgets::quiet_button(ui, &p, "+ Group")
+                            .on_hover_text("New project group (C G)")
+                            .clicked()
+                        {
+                            self.act(Action::Ask(Prompt::NewGroup, String::new()));
+                        }
+                    });
+                });
+
+                let groups: Vec<(String, String, bool)> = self
+                    .data
+                    .groups_sorted()
+                    .into_iter()
+                    .map(|g| (g.id.clone(), g.name.clone(), g.is_collapsed))
+                    .collect();
+                for (group_id, group_name, collapsed) in groups {
+                    let projects: Vec<(String, String, Color32, usize)> = self
+                        .data
+                        .projects_in(&group_id)
+                        .into_iter()
+                        .map(|pr| {
+                            (
+                                pr.id.clone(),
+                                pr.name.clone(),
+                                theme::parse_hex(&pr.color).unwrap_or(p.muted),
+                                self.data.count(&View::Project(pr.id.clone()), today),
+                            )
+                        })
+                        .collect();
+                    let total: usize = projects.iter().map(|x| x.3).sum();
+                    // The group header: click to fold, right-click to manage.
+                    let (rect, response) =
+                        ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click());
+                    let header = format!("{group_name} group");
+                    response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &header));
+                    let painter = ui.painter();
+                    if response.hovered() {
+                        painter.rect_filled(rect, CornerRadius::same(6), p.hover);
+                    }
+                    widgets::paint_arrow(
+                        painter,
+                        pos2(rect.left() + 13.0, rect.center().y),
+                        collapsed,
+                        p.muted,
+                    );
+                    painter.text(
+                        pos2(rect.left() + 26.0, rect.center().y),
+                        Align2::LEFT_CENTER,
+                        group_name.to_uppercase(),
+                        theme::semi(11.0),
+                        p.muted,
+                    );
+                    if total > 0 {
+                        painter.text(
+                            pos2(rect.right() - 8.0, rect.center().y),
+                            Align2::RIGHT_CENTER,
+                            total.to_string(),
+                            theme::body(11.5),
+                            p.muted,
+                        );
+                    }
+                    if response.clicked() {
+                        self.act(Action::ToggleGroup(group_id.clone()));
+                    }
+                    response.context_menu(|ui| {
+                        if ui.button("New project here").clicked() {
+                            self.act(Action::Ask(
+                                Prompt::NewProject(group_id.clone()),
+                                String::new(),
+                            ));
+                            ui.close();
+                        }
+                        if ui.button("Rename group").clicked() {
+                            self.act(Action::Ask(
+                                Prompt::RenameGroup(group_id.clone()),
+                                group_name.clone(),
+                            ));
+                            ui.close();
+                        }
+                        if group_id != DEFAULT_GROUP
+                            && ui
+                                .button("Delete group")
+                                .on_hover_text("Its projects move to Default")
+                                .clicked()
+                        {
+                            self.act(Action::DeleteGroup(group_id.clone()));
                             ui.close();
                         }
                     });
+                    if collapsed {
+                        continue;
+                    }
+                    if projects.is_empty() {
+                        ui.horizontal(|ui| {
+                            ui.add_space(26.0);
+                            ui.label(
+                                egui::RichText::new("No projects yet")
+                                    .font(theme::body(12.0))
+                                    .color(p.muted),
+                            );
+                        });
+                    }
+                    for (id, name, colour, count) in projects {
+                        let active = on_tasks && self.view == View::Project(id.clone());
+                        let response = self.nav_row(
+                            ui,
+                            &name,
+                            Glyph::Dot(colour),
+                            Some(count),
+                            None,
+                            active,
+                            14.0,
+                        );
+                        if response.clicked() {
+                            self.act(Action::Go(View::Project(id.clone())));
+                        }
+                        if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+                            self.act(Action::Move(vec![drag.0.clone()], Some(id.clone()), None));
+                        }
+                        response.context_menu(|ui| {
+                            if ui.button("Rename project").clicked() {
+                                self.act(Action::Ask(
+                                    Prompt::RenameProject(id.clone()),
+                                    name.clone(),
+                                ));
+                                ui.close();
+                            }
+                            if ui.button("Add section").clicked() {
+                                self.act(Action::Ask(
+                                    Prompt::NewSection(id.clone()),
+                                    String::new(),
+                                ));
+                                ui.close();
+                            }
+                            ui.menu_button("Move to group", |ui| {
+                                let groups: Vec<(String, String)> = self
+                                    .data
+                                    .groups_sorted()
+                                    .into_iter()
+                                    .map(|g| (g.id.clone(), g.name.clone()))
+                                    .collect();
+                                for (gid, gname) in groups {
+                                    if ui.button(gname).clicked() {
+                                        self.checkpoint("Move project");
+                                        if let Some(pr) =
+                                            self.data.projects.iter_mut().find(|pr| pr.id == id)
+                                        {
+                                            pr.parent_id = Some(gid);
+                                        }
+                                        self.settings_changed();
+                                        ui.close();
+                                    }
+                                }
+                            });
+                            ui.separator();
+                            if ui.button("Delete project").clicked() {
+                                self.act(Action::AskDeleteProject(id.clone()));
+                                ui.close();
+                            }
+                        });
+                    }
                 }
-            }
-            ui.add_space(12.0);
-        });
+                ui.add_space(12.0);
+            });
     }
 }

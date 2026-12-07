@@ -6,7 +6,15 @@ use chrono::{Datelike, Duration, Months, NaiveDate, NaiveDateTime, Weekday};
 use regex::Regex;
 use std::sync::LazyLock;
 
-const DAY_NAMES: [&str; 7] = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const DAY_NAMES: [&str; 7] = [
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+];
 const DAY_SHORT: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /// 0 = Sunday … 6 = Saturday, the numbering the stored rules use.
@@ -29,7 +37,12 @@ pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDat
                 from + Duration::weeks(n as i64)
             } else {
                 let today = dow(from.date()) as i64;
-                let add = rule.days_of_week.iter().map(|&d| (d as i64 - today - 1).rem_euclid(7) + 1).min().unwrap_or(7);
+                let add = rule
+                    .days_of_week
+                    .iter()
+                    .map(|&d| (d as i64 - today - 1).rem_euclid(7) + 1)
+                    .min()
+                    .unwrap_or(7);
                 from + Duration::days(add)
             }
         }
@@ -58,13 +71,17 @@ pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDat
 }
 
 pub fn is_hourly(rule: &RecurrenceRule) -> bool {
-    rule.frequency == Frequency::Hourly || (rule.frequency == Frequency::Custom && rule.custom_unit == Some(Unit::Hours))
+    rule.frequency == Frequency::Hourly
+        || (rule.frequency == Frequency::Custom && rule.custom_unit == Some(Unit::Hours))
 }
 
 /// The copy of a repeating task that replaces it once it is ticked off. The
 /// next date counts from the moment of completion, not from the old due date.
 pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
-    let rule = task.recurrence_rule.as_ref().filter(|_| task.is_recurring)?;
+    let rule = task
+        .recurrence_rule
+        .as_ref()
+        .filter(|_| task.is_recurring)?;
     let next = next_after(rule, now)?;
     let mut clone = Task {
         id: super::model::new_id(),
@@ -89,7 +106,10 @@ pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
 /// Future dates a repeating task will land on between `start` and `end`
 /// (inclusive), not counting its current due date. Used by the calendar.
 pub fn occurrences(task: &Task, start: NaiveDate, end: NaiveDate) -> Vec<NaiveDate> {
-    let (Some(rule), Some(due)) = (task.recurrence_rule.as_ref().filter(|_| task.is_recurring), task.due_date) else {
+    let (Some(rule), Some(due)) = (
+        task.recurrence_rule.as_ref().filter(|_| task.is_recurring),
+        task.due_date,
+    ) else {
         return Vec::new();
     };
     let mut out = Vec::new();
@@ -112,20 +132,32 @@ pub fn occurrences(task: &Task, start: NaiveDate, end: NaiveDate) -> Vec<NaiveDa
     out
 }
 
-static EVERY_N: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^every\s+(\d+)\s+(hour|day|week|month|year)s?$").unwrap());
+static EVERY_N: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^every\s+(\d+)\s+(hour|day|week|month|year)s?$").unwrap());
 
 /// Reads "daily", "every 3 days", "every monday and friday", "weekdays" …
 pub fn parse_recurrence(input: &str) -> Option<RecurrenceRule> {
     let s = input.trim().to_lowercase();
     let s = s.split_whitespace().collect::<Vec<_>>().join(" ");
-    let simple = |frequency| Some(RecurrenceRule { frequency, interval: Some(1), ..Default::default() });
+    let simple = |frequency| {
+        Some(RecurrenceRule {
+            frequency,
+            interval: Some(1),
+            ..Default::default()
+        })
+    };
     match s.as_str() {
         "hourly" | "every hour" => return simple(Frequency::Hourly),
         "daily" | "every day" => return simple(Frequency::Daily),
         "weekly" | "every week" | "once a week" => return simple(Frequency::Weekly),
         "monthly" | "every month" | "once a month" => return simple(Frequency::Monthly),
         "yearly" | "annually" | "every year" => return simple(Frequency::Yearly),
-        "weekdays" | "every weekday" | "every weekdays" => return Some(RecurrenceRule { frequency: Frequency::Weekdays, ..Default::default() }),
+        "weekdays" | "every weekday" | "every weekdays" => {
+            return Some(RecurrenceRule {
+                frequency: Frequency::Weekdays,
+                ..Default::default()
+            })
+        }
         _ => {}
     }
     if let Some(c) = EVERY_N.captures(&s) {
@@ -137,24 +169,39 @@ pub fn parse_recurrence(input: &str) -> Option<RecurrenceRule> {
             "month" => Unit::Months,
             _ => Unit::Years,
         };
-        return Some(RecurrenceRule { frequency: Frequency::Custom, interval: Some(interval), custom_unit: Some(unit), ..Default::default() });
+        return Some(RecurrenceRule {
+            frequency: Frequency::Custom,
+            interval: Some(interval),
+            custom_unit: Some(unit),
+            ..Default::default()
+        });
     }
     if s.starts_with("every ") {
-        let days: Vec<u8> = (0..7u8).filter(|&i| s.contains(DAY_NAMES[i as usize])).collect();
+        let days: Vec<u8> = (0..7u8)
+            .filter(|&i| s.contains(DAY_NAMES[i as usize]))
+            .collect();
         if !days.is_empty() {
-            return Some(RecurrenceRule { frequency: Frequency::Weekly, days_of_week: days, ..Default::default() });
+            return Some(RecurrenceRule {
+                frequency: Frequency::Weekly,
+                days_of_week: days,
+                ..Default::default()
+            });
         }
     }
     None
 }
 
-static TIME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$").unwrap());
+static TIME: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?i)^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$").unwrap());
 
 /// "9am" → "09:00", "2:30pm" → "14:30", "17:05" → "17:05".
 pub fn parse_time(input: &str) -> Option<String> {
     let c = TIME.captures(input.trim())?;
     let mut hours: u32 = c[1].parse().ok()?;
-    let minutes: u32 = c.get(2).map(|m| m.as_str().parse().unwrap_or(99)).unwrap_or(0);
+    let minutes: u32 = c
+        .get(2)
+        .map(|m| m.as_str().parse().unwrap_or(99))
+        .unwrap_or(0);
     if minutes > 59 {
         return None;
     }
@@ -190,12 +237,22 @@ pub fn format_time(time: &str) -> String {
 
 pub fn describe(rule: &RecurrenceRule) -> String {
     let n = rule.interval.unwrap_or(1);
-    let every = |one: &str, many: &str| if n > 1 { format!("Every {n} {many}") } else { one.to_string() };
+    let every = |one: &str, many: &str| {
+        if n > 1 {
+            format!("Every {n} {many}")
+        } else {
+            one.to_string()
+        }
+    };
     let mut out = match rule.frequency {
         Frequency::Hourly => every("Hourly", "hours"),
         Frequency::Daily => every("Daily", "days"),
         Frequency::Weekly if !rule.days_of_week.is_empty() => {
-            let days: Vec<&str> = rule.days_of_week.iter().filter_map(|&d| DAY_SHORT.get(d as usize).copied()).collect();
+            let days: Vec<&str> = rule
+                .days_of_week
+                .iter()
+                .filter_map(|&d| DAY_SHORT.get(d as usize).copied())
+                .collect();
             format!("Every {}", days.join(", "))
         }
         Frequency::Weekly => every("Weekly", "weeks"),
@@ -256,19 +313,58 @@ mod tests {
 
     #[test]
     fn next_dates() {
-        assert_eq!(next_after(&rule("daily"), noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 8));
-        assert_eq!(next_after(&rule("weekly"), noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 14));
-        assert_eq!(next_after(&rule("every 2 weeks"), noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 21));
+        assert_eq!(
+            next_after(&rule("daily"), noon(2026, 12, 7))
+                .unwrap()
+                .date(),
+            day(2026, 12, 8)
+        );
+        assert_eq!(
+            next_after(&rule("weekly"), noon(2026, 12, 7))
+                .unwrap()
+                .date(),
+            day(2026, 12, 14)
+        );
+        assert_eq!(
+            next_after(&rule("every 2 weeks"), noon(2026, 12, 7))
+                .unwrap()
+                .date(),
+            day(2026, 12, 21)
+        );
         // Friday → Monday.
-        assert_eq!(next_after(&rule("weekdays"), noon(2026, 12, 11)).unwrap().date(), day(2026, 12, 14));
+        assert_eq!(
+            next_after(&rule("weekdays"), noon(2026, 12, 11))
+                .unwrap()
+                .date(),
+            day(2026, 12, 14)
+        );
         // 31 January → the last day of February.
-        assert_eq!(next_after(&rule("monthly"), noon(2026, 1, 31)).unwrap().date(), day(2026, 2, 28));
-        assert_eq!(next_after(&rule("yearly"), noon(2024, 2, 29)).unwrap().date(), day(2025, 2, 28));
+        assert_eq!(
+            next_after(&rule("monthly"), noon(2026, 1, 31))
+                .unwrap()
+                .date(),
+            day(2026, 2, 28)
+        );
+        assert_eq!(
+            next_after(&rule("yearly"), noon(2024, 2, 29))
+                .unwrap()
+                .date(),
+            day(2025, 2, 28)
+        );
         // Monday 7 Dec 2026, rule Mon+Fri → Friday; from Friday → next Monday.
         let mf = rule("every monday and friday");
-        assert_eq!(next_after(&mf, noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 11));
-        assert_eq!(next_after(&mf, noon(2026, 12, 11)).unwrap().date(), day(2026, 12, 14));
-        assert_eq!(next_after(&rule("every 3 hours"), noon(2026, 12, 7)).unwrap(), day(2026, 12, 7).and_hms_opt(15, 0, 0).unwrap());
+        assert_eq!(
+            next_after(&mf, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 11)
+        );
+        assert_eq!(
+            next_after(&mf, noon(2026, 12, 11)).unwrap().date(),
+            day(2026, 12, 14)
+        );
+        assert_eq!(
+            next_after(&rule("every 3 hours"), noon(2026, 12, 7)).unwrap(),
+            day(2026, 12, 7).and_hms_opt(15, 0, 0).unwrap()
+        );
     }
 
     #[test]
@@ -304,7 +400,16 @@ mod tests {
         t.recurrence_rule = Some(rule("weekdays"));
         t.due_date = Some(day(2026, 12, 7));
         let got = occurrences(&t, day(2026, 12, 7), day(2026, 12, 14));
-        assert_eq!(got, vec![day(2026, 12, 8), day(2026, 12, 9), day(2026, 12, 10), day(2026, 12, 11), day(2026, 12, 14)]);
+        assert_eq!(
+            got,
+            vec![
+                day(2026, 12, 8),
+                day(2026, 12, 9),
+                day(2026, 12, 10),
+                day(2026, 12, 11),
+                day(2026, 12, 14)
+            ]
+        );
     }
 
     #[test]

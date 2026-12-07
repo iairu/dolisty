@@ -37,6 +37,12 @@ case "$1" in
     exe=$(find "$work/msi" -name 'dolisty.exe' | head -1)
     test -n "$exe"
     echo "msi holds $exe"
+    # Start it for real. CI runners have no OpenGL driver, so this also
+    # proves the Direct3D fallback draws a window.
+    export DOLISTY_HOME="$work/home"
+    DOLISTY_DEMO=1 DOLISTY_SCREENSHOT="$(cygpath -w "$work/first-run.png")" timeout 120 "$exe"
+    test -s "$work/first-run.png"
+    echo "Windows first run ok"
     ;;
   *) echo "unknown target $1"; exit 1 ;;
 esac

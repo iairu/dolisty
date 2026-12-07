@@ -9,87 +9,168 @@ use crate::core::model::{Comment, NodeLayout, Task};
 use crate::core::{mindmap, ops, parser, recurrence};
 use chrono::{Duration, Local};
 use eframe::egui::accesskit::Role;
-use eframe::egui::{self, pos2, vec2, Align2, Color32, CornerRadius, Id, Key, Rect, Sense, Stroke, StrokeKind, Ui, WidgetInfo};
+use eframe::egui::{
+    self, pos2, vec2, Align2, Color32, CornerRadius, Id, Key, Rect, Sense, Stroke, StrokeKind, Ui,
+    WidgetInfo,
+};
 
 impl App {
     pub(crate) fn detail_modal(&mut self, ctx: &egui::Context) {
-        let Some(mut d) = self.detail.take() else { return };
-        let Some(task) = self.data.task(&d.id).cloned() else { return };
+        let Some(mut d) = self.detail.take() else {
+            return;
+        };
+        let Some(task) = self.data.task(&d.id).cloned() else {
+            return;
+        };
         let p = self.pal;
         let screen = ctx.content_rect().size();
         let mut keep = true;
-        let response = egui::Modal::new(Id::unique("task-detail")).frame(egui::Frame::popup(&ctx.global_style()).inner_margin(egui::Margin::same(18))).show(ctx, |ui| {
-            ui.set_width((screen.x - 80.0).clamp(420.0, 820.0));
-            ui.set_height((screen.y - 90.0).clamp(380.0, 640.0));
-            ui.spacing_mut().item_spacing.y = 8.0;
+        // Leave the title bar free above the dialog, and fill a small window.
+        let narrow = self.narrow();
+        let margin = if narrow { 12 } else { 18 };
+        let outside = if narrow { 16.0 } else { 80.0 };
+        let width = (screen.x - outside - margin as f32 * 2.0).clamp(240.0, 820.0);
+        let height = (screen.y - super::chrome::TITLEBAR_H * 2.0 - 24.0 - margin as f32 * 2.0)
+            .clamp(240.0, 640.0);
+        let response = egui::Modal::new(Id::unique("task-detail"))
+            .frame(egui::Frame::popup(&ctx.global_style()).inner_margin(egui::Margin::same(margin)))
+            .show(ctx, |ui| {
+                ui.set_width(width);
+                ui.set_height(height);
+                ui.spacing_mut().item_spacing.y = 8.0;
 
-            // Title row.
-            ui.horizontal(|ui| {
-                if !task.is_note() {
-                    let check = widgets::checkbox(ui, &p, task.is_checked, task.priority, &format!("Complete {}", task.display_title()));
-                    if check.clicked() {
-                        self.act(Action::Toggle(task.id.clone(), Some(check.rect.center())));
+                // Title row.
+                ui.horizontal(|ui| {
+                    if !task.is_note() {
+                        let check = widgets::checkbox(
+                            ui,
+                            &p,
+                            task.is_checked,
+                            task.priority,
+                            &format!("Complete {}", task.display_title()),
+                        );
+                        if check.clicked() {
+                            self.act(Action::Toggle(task.id.clone(), Some(check.rect.center())));
+                        }
                     }
-                }
-                let close_width = 64.0;
-                let edit = ui.add(egui::TextEdit::singleline(&mut d.title).font(theme::display(19.0)).desired_width(ui.available_width() - close_width).frame(egui::Frame::NONE).hint_text("Task name").id(Id::unique("detail-title")));
-                if edit.gained_focus() {
-                    self.checkpoint("Edit title");
-                }
-                if edit.changed() && !d.title.trim().is_empty() {
-                    let title = d.title.clone();
-                    self.edit_quietly(&task.id, |t| t.title = title);
-                }
-                if widgets::quiet_button(ui, &p, "Close").on_hover_text("Esc").clicked() {
-                    keep = false;
-                }
-            });
-
-            self.detail_meta(ui, &mut d, &task);
-            ui.separator();
-
-            let subtasks = self.data.children(&task.id).len();
-            ui.horizontal(|ui| {
-                for (tab, label) in [
-                    (Tab::Notes, "Notes".to_string()),
-                    (Tab::Subtasks, if subtasks > 0 { format!("Subtasks {subtasks}") } else { "Subtasks".into() }),
-                    (Tab::Comments, if task.comments.is_empty() { "Comments".into() } else { format!("Comments {}", task.comments.len()) }),
-                    (Tab::MindMap, "Mind map".to_string()),
-                    (Tab::Files, if task.attachments.is_empty() { "Files".into() } else { format!("Files {}", task.attachments.len()) }),
-                ] {
-                    let active = d.tab == tab;
-                    let text = egui::RichText::new(label).font(if active { theme::semi(13.0) } else { theme::body(13.0) }).color(if active { p.accent_text } else { p.muted });
-                    if ui.add(egui::Button::new(text).fill(if active { p.accent.gamma_multiply(0.12) } else { Color32::TRANSPARENT }).stroke(Stroke::NONE).selected(active)).clicked() {
-                        d.tab = tab;
+                    let close_width = 64.0;
+                    let edit = ui.add(
+                        egui::TextEdit::singleline(&mut d.title)
+                            .font(theme::display(19.0))
+                            .desired_width(ui.available_width() - close_width)
+                            .frame(egui::Frame::NONE)
+                            .hint_text("Task name")
+                            .id(Id::unique("detail-title")),
+                    );
+                    if edit.gained_focus() {
+                        self.checkpoint("Edit title");
                     }
-                }
-            });
-
-            let footer = 34.0;
-            let body_height = (ui.available_height() - footer).max(120.0);
-            ui.allocate_ui(vec2(ui.available_width(), body_height), |ui| {
-                ui.set_min_height(body_height);
-                match d.tab {
-                    Tab::Notes => self.tab_notes(ui, &mut d, &task),
-                    Tab::Subtasks => self.tab_subtasks(ui, &mut d, &task),
-                    Tab::Comments => self.tab_comments(ui, &mut d, &task),
-                    Tab::MindMap => self.tab_mindmap(ui, &mut d, &task),
-                    Tab::Files => self.tab_files(ui, &task),
-                }
-            });
-
-            ui.horizontal(|ui| {
-                ui.label(egui::RichText::new(format!("Created {}", task.created_date.with_timezone(&Local).format("%-d %b %Y"))).font(theme::body(12.0)).color(p.muted));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui.button(egui::RichText::new("Delete").color(p.accent_text)).clicked() {
-                        self.act(Action::AskDelete(vec![task.id.clone()]));
+                    if edit.changed() && !d.title.trim().is_empty() {
+                        let title = d.title.clone();
+                        self.edit_quietly(&task.id, |t| t.title = title);
                     }
-                    if widgets::quiet_button(ui, &p, "Duplicate").clicked() {
-                        self.act(Action::Duplicate(task.id.clone()));
+                    if widgets::quiet_button(ui, &p, "Close")
+                        .on_hover_text("Esc")
+                        .clicked()
+                    {
+                        keep = false;
                     }
                 });
+
+                self.detail_meta(ui, &mut d, &task);
+                ui.separator();
+
+                let subtasks = self.data.children(&task.id).len();
+                ui.horizontal_wrapped(|ui| {
+                    for (tab, label) in [
+                        (Tab::Notes, "Notes".to_string()),
+                        (
+                            Tab::Subtasks,
+                            if subtasks > 0 {
+                                format!("Subtasks {subtasks}")
+                            } else {
+                                "Subtasks".into()
+                            },
+                        ),
+                        (
+                            Tab::Comments,
+                            if task.comments.is_empty() {
+                                "Comments".into()
+                            } else {
+                                format!("Comments {}", task.comments.len())
+                            },
+                        ),
+                        (Tab::MindMap, "Mind map".to_string()),
+                        (
+                            Tab::Files,
+                            if task.attachments.is_empty() {
+                                "Files".into()
+                            } else {
+                                format!("Files {}", task.attachments.len())
+                            },
+                        ),
+                    ] {
+                        let active = d.tab == tab;
+                        let text = egui::RichText::new(label)
+                            .font(if active {
+                                theme::semi(13.0)
+                            } else {
+                                theme::body(13.0)
+                            })
+                            .color(if active { p.accent_text } else { p.muted });
+                        if ui
+                            .add(
+                                egui::Button::new(text)
+                                    .fill(if active {
+                                        p.accent.gamma_multiply(0.12)
+                                    } else {
+                                        Color32::TRANSPARENT
+                                    })
+                                    .stroke(Stroke::NONE)
+                                    .selected(active),
+                            )
+                            .clicked()
+                        {
+                            d.tab = tab;
+                        }
+                    }
+                });
+
+                let footer = 34.0;
+                let body_height = (ui.available_height() - footer).max(120.0);
+                ui.allocate_ui(vec2(ui.available_width(), body_height), |ui| {
+                    ui.set_min_height(body_height);
+                    match d.tab {
+                        Tab::Notes => self.tab_notes(ui, &mut d, &task),
+                        Tab::Subtasks => self.tab_subtasks(ui, &mut d, &task),
+                        Tab::Comments => self.tab_comments(ui, &mut d, &task),
+                        Tab::MindMap => self.tab_mindmap(ui, &mut d, &task),
+                        Tab::Files => self.tab_files(ui, &task),
+                    }
+                });
+
+                ui.horizontal(|ui| {
+                    ui.label(
+                        egui::RichText::new(format!(
+                            "Created {}",
+                            task.created_date.with_timezone(&Local).format("%-d %b %Y")
+                        ))
+                        .font(theme::body(12.0))
+                        .color(p.muted),
+                    );
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ui
+                            .button(egui::RichText::new("Delete").color(p.accent_text))
+                            .clicked()
+                        {
+                            self.act(Action::AskDelete(vec![task.id.clone()]));
+                        }
+                        if widgets::quiet_button(ui, &p, "Duplicate").clicked() {
+                            self.act(Action::Duplicate(task.id.clone()));
+                        }
+                    });
+                });
             });
-        });
         if keep && !response.should_close() {
             // Opening a subtask from inside replaces the open task next frame.
             self.detail = Some(d);
@@ -103,9 +184,31 @@ impl App {
             for pr in 1..=4u8 {
                 let active = task.priority == pr;
                 let colour = p.priority(pr);
-                let text = egui::RichText::new(if pr == 4 { "None".to_string() } else { format!("P{pr}") }).font(theme::mono(12.0)).color(if active { colour } else { p.muted });
-                let button = egui::Button::new(text).fill(if active { colour.gamma_multiply(0.16) } else { Color32::TRANSPARENT }).stroke(Stroke::new(1.0, if active { colour } else { p.line })).selected(active);
-                if ui.add(button).on_hover_text(if pr == 4 { "No priority".to_string() } else { format!("Priority {pr}") }).clicked() && !active {
+                let text = egui::RichText::new(if pr == 4 {
+                    "None".to_string()
+                } else {
+                    format!("P{pr}")
+                })
+                .font(theme::mono(12.0))
+                .color(if active { colour } else { p.muted });
+                let button = egui::Button::new(text)
+                    .fill(if active {
+                        colour.gamma_multiply(0.16)
+                    } else {
+                        Color32::TRANSPARENT
+                    })
+                    .stroke(Stroke::new(1.0, if active { colour } else { p.line }))
+                    .selected(active);
+                if ui
+                    .add(button)
+                    .on_hover_text(if pr == 4 {
+                        "No priority".to_string()
+                    } else {
+                        format!("Priority {pr}")
+                    })
+                    .clicked()
+                    && !active
+                {
                     self.edit_task(&task.id, "priority", |t| t.priority = pr);
                 }
             }
@@ -115,13 +218,34 @@ impl App {
                 None => "No date".into(),
             };
             let overdue = task.due_date.is_some_and(|x| x < today) && !task.is_checked;
-            if ui.add(egui::Button::new(egui::RichText::new(format!("Date: {label}")).color(if overdue { p.accent_text } else { p.text })).selected(d.picker_open)).clicked() {
+            if ui
+                .add(
+                    egui::Button::new(
+                        egui::RichText::new(format!("Date: {label}")).color(if overdue {
+                            p.accent_text
+                        } else {
+                            p.text
+                        }),
+                    )
+                    .selected(d.picker_open),
+                )
+                .clicked()
+            {
                 d.picker_open = !d.picker_open;
             }
             ui.label(egui::RichText::new("Time").color(p.muted));
-            let time = ui.add(egui::TextEdit::singleline(&mut d.time_input).hint_text("9am").desired_width(64.0).id(Id::unique("detail-time")));
+            let time = ui.add(
+                egui::TextEdit::singleline(&mut d.time_input)
+                    .hint_text("9am")
+                    .desired_width(64.0)
+                    .id(Id::unique("detail-time")),
+            );
             if time.lost_focus() {
-                let parsed = if d.time_input.trim().is_empty() { Some(None) } else { recurrence::parse_time(&d.time_input).map(Some) };
+                let parsed = if d.time_input.trim().is_empty() {
+                    Some(None)
+                } else {
+                    recurrence::parse_time(&d.time_input).map(Some)
+                };
                 match parsed {
                     Some(value) if value != task.due_time => {
                         d.time_input = value.clone().unwrap_or_default();
@@ -134,7 +258,10 @@ impl App {
                     }
                     Some(_) => {}
                     None => {
-                        self.toast(format!("\"{}\" is not a time. Try 9am or 14:30.", d.time_input.trim()));
+                        self.toast(format!(
+                            "\"{}\" is not a time. Try 9am or 14:30.",
+                            d.time_input.trim()
+                        ));
                         d.time_input = task.due_time.clone().unwrap_or_default();
                     }
                 }
@@ -142,43 +269,73 @@ impl App {
         });
 
         if d.picker_open {
-            egui::Frame::new().fill(p.sidebar).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::same(10)).show(ui, |ui| {
-                ui.horizontal_top(|ui| {
-                    ui.vertical(|ui| {
-                        for (label, date) in [("Today", Some(today)), ("Tomorrow", Some(today + Duration::days(1))), ("Next week", Some(today + Duration::days(7))), ("No date", None)] {
-                            if ui.button(label).clicked() {
-                                self.edit_task(&task.id, "dueDate", |t| t.due_date = date);
-                                d.picker_open = false;
-                            }
-                        }
-                        let typed = ui.add(egui::TextEdit::singleline(&mut d.due_input).hint_text("friday, 12.12., in 3 days").desired_width(170.0));
-                        if typed.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
-                            match parser::find_date(&d.due_input, today) {
-                                Some((_, date)) => {
-                                    self.edit_task(&task.id, "dueDate", |t| t.due_date = Some(date));
-                                    d.due_input.clear();
+            egui::Frame::new()
+                .fill(p.sidebar)
+                .corner_radius(CornerRadius::same(8))
+                .inner_margin(egui::Margin::same(10))
+                .show(ui, |ui| {
+                    ui.horizontal_top(|ui| {
+                        ui.vertical(|ui| {
+                            for (label, date) in [
+                                ("Today", Some(today)),
+                                ("Tomorrow", Some(today + Duration::days(1))),
+                                ("Next week", Some(today + Duration::days(7))),
+                                ("No date", None),
+                            ] {
+                                if ui.button(label).clicked() {
+                                    self.edit_task(&task.id, "dueDate", |t| t.due_date = date);
                                     d.picker_open = false;
                                 }
-                                None => self.toast(format!("\"{}\" is not a date Dolisty can read.", d.due_input.trim())),
                             }
-                        }
-                    });
-                    ui.add_space(12.0);
-                    ui.vertical(|ui| {
-                        if let Some(date) = widgets::date_picker(ui, &p, &mut d.month, task.due_date, today, self.data.settings.first_day_of_week) {
-                            self.edit_task(&task.id, "dueDate", |t| t.due_date = Some(date));
-                            d.picker_open = false;
-                        }
+                            let typed = ui.add(
+                                egui::TextEdit::singleline(&mut d.due_input)
+                                    .hint_text("friday, 12.12., in 3 days")
+                                    .desired_width(170.0),
+                            );
+                            if typed.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
+                                match parser::find_date(&d.due_input, today) {
+                                    Some((_, date)) => {
+                                        self.edit_task(&task.id, "dueDate", |t| {
+                                            t.due_date = Some(date)
+                                        });
+                                        d.due_input.clear();
+                                        d.picker_open = false;
+                                    }
+                                    None => self.toast(format!(
+                                        "\"{}\" is not a date Dolisty can read.",
+                                        d.due_input.trim()
+                                    )),
+                                }
+                            }
+                        });
+                        ui.add_space(12.0);
+                        ui.vertical(|ui| {
+                            if let Some(date) = widgets::date_picker(
+                                ui,
+                                &p,
+                                &mut d.month,
+                                task.due_date,
+                                today,
+                                self.data.settings.first_day_of_week,
+                            ) {
+                                self.edit_task(&task.id, "dueDate", |t| t.due_date = Some(date));
+                                d.picker_open = false;
+                            }
+                        });
                     });
                 });
-            });
         }
 
         ui.horizontal_wrapped(|ui| {
             ui.label(egui::RichText::new("Repeat").color(p.muted));
             match task.recurrence_rule.as_ref().filter(|_| task.is_recurring) {
                 Some(rule) => {
-                    widgets::chip(ui, &recurrence::describe(rule), p.p3, p.p3.gamma_multiply(0.14));
+                    widgets::chip(
+                        ui,
+                        &recurrence::describe(rule),
+                        p.p3,
+                        p.p3.gamma_multiply(0.14),
+                    );
                     if widgets::quiet_button(ui, &p, "Stop repeating").clicked() {
                         self.edit_task(&task.id, "recurrence", |t| {
                             t.is_recurring = false;
@@ -187,8 +344,16 @@ impl App {
                     }
                 }
                 None => {
-                    let edit = ui.add(egui::TextEdit::singleline(&mut d.repeat_input).hint_text("every 2 weeks, weekdays, every monday").desired_width(230.0).id(Id::unique("detail-repeat")));
-                    if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) && !d.repeat_input.trim().is_empty() {
+                    let edit = ui.add(
+                        egui::TextEdit::singleline(&mut d.repeat_input)
+                            .hint_text("every 2 weeks, weekdays, every monday")
+                            .desired_width(230.0)
+                            .id(Id::unique("detail-repeat")),
+                    );
+                    if edit.lost_focus()
+                        && ui.input(|i| i.key_pressed(Key::Enter))
+                        && !d.repeat_input.trim().is_empty()
+                    {
                         match recurrence::parse_recurrence(&d.repeat_input) {
                             Some(mut rule) => {
                                 rule.time = task.due_time.clone();
@@ -201,32 +366,73 @@ impl App {
                                 });
                                 d.repeat_input.clear();
                             }
-                            None => self.toast(format!("\"{}\" is not a repeat rule. Try \"every 3 days\".", d.repeat_input.trim())),
+                            None => self.toast(format!(
+                                "\"{}\" is not a repeat rule. Try \"every 3 days\".",
+                                d.repeat_input.trim()
+                            )),
                         }
                     }
                 }
             }
             ui.add_space(8.0);
             ui.label(egui::RichText::new("Project").color(p.muted));
-            let projects: Vec<(Option<String>, String)> = std::iter::once((None, "Inbox".to_string())).chain(self.data.projects.iter().map(|pr| (Some(pr.id.clone()), pr.name.clone()))).collect();
-            egui::ComboBox::from_id_salt("detail-project").selected_text(self.data.project_name(task.project_id.as_deref())).width(140.0).show_ui(ui, |ui| {
-                for (id, name) in projects {
-                    if ui.selectable_label(task.project_id == id, name).clicked() && task.project_id != id {
-                        self.act(Action::Move(vec![task.id.clone()], id, None));
-                    }
-                }
-            }).response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Project"));
-            if let Some(project) = &task.project_id {
-                let sections: Vec<(Option<String>, String)> = std::iter::once((None, "No section".to_string())).chain(self.data.sections_of(project).into_iter().map(|s| (Some(s.id.clone()), s.name.clone()))).collect();
-                if sections.len() > 1 {
-                    let current = sections.iter().find(|s| s.0 == task.section_id).map(|s| s.1.clone()).unwrap_or_else(|| "No section".into());
-                    egui::ComboBox::from_id_salt("detail-section").selected_text(current).width(130.0).show_ui(ui, |ui| {
-                        for (id, name) in sections {
-                            if ui.selectable_label(task.section_id == id, name).clicked() && task.section_id != id {
-                                self.act(Action::Move(vec![task.id.clone()], task.project_id.clone(), id));
-                            }
+            let projects: Vec<(Option<String>, String)> =
+                std::iter::once((None, "Inbox".to_string()))
+                    .chain(
+                        self.data
+                            .projects
+                            .iter()
+                            .map(|pr| (Some(pr.id.clone()), pr.name.clone())),
+                    )
+                    .collect();
+            egui::ComboBox::from_id_salt("detail-project")
+                .selected_text(self.data.project_name(task.project_id.as_deref()))
+                .width(140.0)
+                .show_ui(ui, |ui| {
+                    for (id, name) in projects {
+                        if ui.selectable_label(task.project_id == id, name).clicked()
+                            && task.project_id != id
+                        {
+                            self.act(Action::Move(vec![task.id.clone()], id, None));
                         }
-                    }).response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Section"));
+                    }
+                })
+                .response
+                .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Project"));
+            if let Some(project) = &task.project_id {
+                let sections: Vec<(Option<String>, String)> =
+                    std::iter::once((None, "No section".to_string()))
+                        .chain(
+                            self.data
+                                .sections_of(project)
+                                .into_iter()
+                                .map(|s| (Some(s.id.clone()), s.name.clone())),
+                        )
+                        .collect();
+                if sections.len() > 1 {
+                    let current = sections
+                        .iter()
+                        .find(|s| s.0 == task.section_id)
+                        .map(|s| s.1.clone())
+                        .unwrap_or_else(|| "No section".into());
+                    egui::ComboBox::from_id_salt("detail-section")
+                        .selected_text(current)
+                        .width(130.0)
+                        .show_ui(ui, |ui| {
+                            for (id, name) in sections {
+                                if ui.selectable_label(task.section_id == id, name).clicked()
+                                    && task.section_id != id
+                                {
+                                    self.act(Action::Move(
+                                        vec![task.id.clone()],
+                                        task.project_id.clone(),
+                                        id,
+                                    ));
+                                }
+                            }
+                        })
+                        .response
+                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Section"));
                 }
             }
         });
@@ -234,12 +440,20 @@ impl App {
         ui.horizontal_wrapped(|ui| {
             ui.label(egui::RichText::new("Tags").color(p.muted));
             for tag in &task.tags {
-                if widgets::chip(ui, &format!("@{tag}  ×"), p.p2, p.p2.gamma_multiply(0.14)).on_hover_text("Remove this tag").clicked() {
+                if widgets::chip(ui, &format!("@{tag}  ×"), p.p2, p.p2.gamma_multiply(0.14))
+                    .on_hover_text("Remove this tag")
+                    .clicked()
+                {
                     let tag = tag.clone();
                     self.edit_task(&task.id, "tags", |t| t.tags.retain(|x| *x != tag));
                 }
             }
-            let edit = ui.add(egui::TextEdit::singleline(&mut d.tag_input).hint_text("Add tag").desired_width(90.0).id(Id::unique("detail-tag")));
+            let edit = ui.add(
+                egui::TextEdit::singleline(&mut d.tag_input)
+                    .hint_text("Add tag")
+                    .desired_width(90.0)
+                    .id(Id::unique("detail-tag")),
+            );
             if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                 let tag = d.tag_input.trim().trim_start_matches('@').replace(' ', "-");
                 if !tag.is_empty() && !task.tags.contains(&tag) {
@@ -256,84 +470,158 @@ impl App {
         ui.horizontal(|ui| {
             ui.selectable_value(&mut d.preview, false, "Write");
             ui.selectable_value(&mut d.preview, true, "Preview");
-            ui.label(egui::RichText::new("Markdown: # heading, - list, **bold**, *italic*, `code`").font(theme::body(11.5)).color(p.muted));
-        });
-        egui::ScrollArea::vertical().id_salt("notes-scroll").auto_shrink([false, false]).show(ui, |ui| {
-            if d.preview {
-                if d.notes.trim().is_empty() {
-                    ui.label(egui::RichText::new("No notes yet. Switch to Write to add some.").color(p.muted));
-                } else {
-                    widgets::markdown(ui, &p, &d.notes);
-                }
-            } else {
-                let edit = ui.add(egui::TextEdit::multiline(&mut d.notes).desired_width(f32::INFINITY).desired_rows(14).hint_text("Notes").id(Id::unique("detail-notes")));
-                if edit.gained_focus() {
-                    self.checkpoint("Edit notes");
-                }
-                if edit.changed() {
-                    let notes = d.notes.clone();
-                    self.edit_quietly(&task.id, |t| t.notes = notes);
-                }
+            if !self.narrow() {
+                ui.label(
+                    egui::RichText::new("Markdown: # heading, - list, **bold**, *italic*, `code`")
+                        .font(theme::body(11.5))
+                        .color(p.muted),
+                );
             }
         });
+        egui::ScrollArea::vertical()
+            .id_salt("notes-scroll")
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                if d.preview {
+                    if d.notes.trim().is_empty() {
+                        ui.label(
+                            egui::RichText::new("No notes yet. Switch to Write to add some.")
+                                .color(p.muted),
+                        );
+                    } else {
+                        widgets::markdown(ui, &p, &d.notes);
+                    }
+                } else {
+                    let edit = ui.add(
+                        egui::TextEdit::multiline(&mut d.notes)
+                            .desired_width(f32::INFINITY)
+                            .desired_rows(14)
+                            .hint_text("Notes")
+                            .id(Id::unique("detail-notes")),
+                    );
+                    if edit.gained_focus() {
+                        self.checkpoint("Edit notes");
+                    }
+                    if edit.changed() {
+                        let notes = d.notes.clone();
+                        self.edit_quietly(&task.id, |t| t.notes = notes);
+                    }
+                }
+            });
     }
 
     fn tab_subtasks(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
         let p = self.pal;
-        let edit = ui.add(egui::TextEdit::singleline(&mut d.sub_input).hint_text("Add a subtask").desired_width(f32::INFINITY).id(Id::unique("detail-subtask")));
-        if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) && !d.sub_input.trim().is_empty() {
-            self.act(Action::Add(std::mem::take(&mut d.sub_input), subtask_context(&task.id)));
+        let edit = ui.add(
+            egui::TextEdit::singleline(&mut d.sub_input)
+                .hint_text("Add a subtask")
+                .desired_width(f32::INFINITY)
+                .id(Id::unique("detail-subtask")),
+        );
+        if edit.lost_focus()
+            && ui.input(|i| i.key_pressed(Key::Enter))
+            && !d.sub_input.trim().is_empty()
+        {
+            self.act(Action::Add(
+                std::mem::take(&mut d.sub_input),
+                subtask_context(&task.id),
+            ));
             edit.request_focus();
         }
         let mut rows = Vec::new();
-        let children: Vec<String> = self.data.children(&task.id).into_iter().map(|c| c.id.clone()).collect();
+        let children: Vec<String> = self
+            .data
+            .children(&task.id)
+            .into_iter()
+            .map(|c| c.id.clone())
+            .collect();
         let show_completed = std::mem::replace(&mut self.data.settings.show_completed, true);
         for child in &children {
             self.rows_under_public(child, &mut rows);
         }
         self.data.settings.show_completed = show_completed;
-        egui::ScrollArea::vertical().id_salt("subtask-scroll").auto_shrink([false, false]).show(ui, |ui| {
-            ui.spacing_mut().item_spacing.y = 0.0;
-            if rows.is_empty() {
-                ui.add_space(8.0);
-                ui.label(egui::RichText::new("No subtasks. Subtasks can have subtasks of their own.").color(p.muted));
-            }
-            for row in &rows {
-                self.task_row(ui, row);
-            }
-        });
+        egui::ScrollArea::vertical()
+            .id_salt("subtask-scroll")
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = 0.0;
+                if rows.is_empty() {
+                    ui.add_space(8.0);
+                    ui.label(
+                        egui::RichText::new(
+                            "No subtasks. Subtasks can have subtasks of their own.",
+                        )
+                        .color(p.muted),
+                    );
+                }
+                for row in &rows {
+                    self.task_row(ui, row);
+                }
+            });
     }
 
     fn tab_comments(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
         let p = self.pal;
         ui.horizontal(|ui| {
-            let edit = ui.add(egui::TextEdit::singleline(&mut d.comment_input).hint_text("Write a comment").desired_width(ui.available_width() - 100.0).id(Id::unique("detail-comment")));
+            let edit = ui.add(
+                egui::TextEdit::singleline(&mut d.comment_input)
+                    .hint_text("Write a comment")
+                    .desired_width(ui.available_width() - 100.0)
+                    .id(Id::unique("detail-comment")),
+            );
             let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-            if (widgets::primary_button(ui, &p, "Comment").clicked() || enter) && !d.comment_input.trim().is_empty() {
-                let comment = Comment { text: std::mem::take(&mut d.comment_input).trim().to_string(), ..Comment::default() };
+            if (widgets::primary_button(ui, &p, "Comment").clicked() || enter)
+                && !d.comment_input.trim().is_empty()
+            {
+                let comment = Comment {
+                    text: std::mem::take(&mut d.comment_input).trim().to_string(),
+                    ..Comment::default()
+                };
                 self.edit_task(&task.id, "comments", |t| t.comments.push(comment));
             }
         });
-        egui::ScrollArea::vertical().id_salt("comment-scroll").auto_shrink([false, false]).show(ui, |ui| {
-            if task.comments.is_empty() {
-                ui.label(egui::RichText::new("No comments yet.").color(p.muted));
-            }
-            for comment in task.comments.iter().rev() {
-                egui::Frame::new().fill(p.sidebar).corner_radius(CornerRadius::same(8)).inner_margin(egui::Margin::symmetric(10, 8)).show(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.horizontal(|ui| {
-                        ui.label(egui::RichText::new(comment.created_at.with_timezone(&Local).format("%-d %b %Y, %H:%M").to_string()).font(theme::body(11.5)).color(p.muted));
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if widgets::quiet_button(ui, &p, "Delete").clicked() {
-                                let id = comment.id.clone();
-                                self.edit_task(&task.id, "comments", |t| t.comments.retain(|c| c.id != id));
-                            }
+        egui::ScrollArea::vertical()
+            .id_salt("comment-scroll")
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                if task.comments.is_empty() {
+                    ui.label(egui::RichText::new("No comments yet.").color(p.muted));
+                }
+                for comment in task.comments.iter().rev() {
+                    egui::Frame::new()
+                        .fill(p.sidebar)
+                        .corner_radius(CornerRadius::same(8))
+                        .inner_margin(egui::Margin::symmetric(10, 8))
+                        .show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.horizontal(|ui| {
+                                ui.label(
+                                    egui::RichText::new(
+                                        comment
+                                            .created_at
+                                            .with_timezone(&Local)
+                                            .format("%-d %b %Y, %H:%M")
+                                            .to_string(),
+                                    )
+                                    .font(theme::body(11.5))
+                                    .color(p.muted),
+                                );
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        if widgets::quiet_button(ui, &p, "Delete").clicked() {
+                                            let id = comment.id.clone();
+                                            self.edit_task(&task.id, "comments", |t| {
+                                                t.comments.retain(|c| c.id != id)
+                                            });
+                                        }
+                                    },
+                                );
+                            });
+                            ui.label(&comment.text);
                         });
-                    });
-                    ui.label(&comment.text);
-                });
-            }
-        });
+                }
+            });
     }
 
     fn tab_files(&mut self, ui: &mut Ui, task: &Task) {
@@ -341,7 +629,9 @@ impl App {
         if ui.button("Attach a file…").clicked() {
             match (&self.store, rfd::FileDialog::new().pick_file()) {
                 (Some(store), Some(path)) => match store.attach(&path) {
-                    Ok(stored) => self.edit_task(&task.id, "attachments", |t| t.attachments.push(stored)),
+                    Ok(stored) => {
+                        self.edit_task(&task.id, "attachments", |t| t.attachments.push(stored))
+                    }
                     Err(e) => self.toast(format!("Could not attach {}: {e}", path.display())),
                 },
                 (None, Some(_)) => self.toast("Files cannot be attached in demo mode."),
@@ -349,7 +639,12 @@ impl App {
             }
         }
         if task.attachments.is_empty() {
-            ui.label(egui::RichText::new("No files. Attached files are copied into Dolisty's data folder.").color(p.muted));
+            ui.label(
+                egui::RichText::new(
+                    "No files. Attached files are copied into Dolisty's data folder.",
+                )
+                .color(p.muted),
+            );
         }
         for stored in &task.attachments {
             ui.horizontal(|ui| {
@@ -367,7 +662,9 @@ impl App {
                         store.remove_attachment(stored);
                     }
                     let stored = stored.clone();
-                    self.edit_task(&task.id, "attachments", |t| t.attachments.retain(|a| *a != stored));
+                    self.edit_task(&task.id, "attachments", |t| {
+                        t.attachments.retain(|a| *a != stored)
+                    });
                 }
             });
         }
@@ -375,27 +672,62 @@ impl App {
 
     fn tab_mindmap(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
         let p = self.pal;
-        let subtasks: Vec<(String, String)> = self.data.children(&task.id).into_iter().map(|c| (c.id.clone(), c.display_title().to_string())).collect();
-        let mut layout: NodeLayout = mindmap::sync(task.node_layout.clone(), task.display_title(), &subtasks);
+        let subtasks: Vec<(String, String)> = self
+            .data
+            .children(&task.id)
+            .into_iter()
+            .map(|c| (c.id.clone(), c.display_title().to_string()))
+            .collect();
+        let mut layout: NodeLayout =
+            mindmap::sync(task.node_layout.clone(), task.display_title(), &subtasks);
         let before = layout.clone();
         let mut structural = false;
 
         ui.horizontal(|ui| {
             if ui.button("+ Node").clicked() {
-                let id = mindmap::add_free(&mut layout, -d.pan.x / d.zoom - 95.0, -d.pan.y / d.zoom + 90.0);
+                let id = mindmap::add_free(
+                    &mut layout,
+                    -d.pan.x / d.zoom - 95.0,
+                    -d.pan.y / d.zoom + 90.0,
+                );
                 d.node = Some(id);
                 structural = true;
             }
-            let selected = d.node.as_ref().and_then(|id| layout.nodes.iter().find(|n| n.id == *id)).cloned();
+            let selected = d
+                .node
+                .as_ref()
+                .and_then(|id| layout.nodes.iter().find(|n| n.id == *id))
+                .cloned();
             if let Some(node) = &selected {
-                if ui.add(egui::Button::new(if d.link_from.is_some() { "Click a node to link…" } else { "Link to…" }).selected(d.link_from.is_some())).clicked() {
-                    d.link_from = if d.link_from.is_some() { None } else { Some(node.id.clone()) };
+                if ui
+                    .add(
+                        egui::Button::new(if d.link_from.is_some() {
+                            "Click a node to link…"
+                        } else {
+                            "Link to…"
+                        })
+                        .selected(d.link_from.is_some()),
+                    )
+                    .clicked()
+                {
+                    d.link_from = if d.link_from.is_some() {
+                        None
+                    } else {
+                        Some(node.id.clone())
+                    };
                 }
-                if ui.button("Unlink").on_hover_text("Remove this node's links").clicked() {
-                    layout.connections.retain(|c| c.from_id != node.id && c.to_id != node.id);
+                if ui
+                    .button("Unlink")
+                    .on_hover_text("Remove this node's links")
+                    .clicked()
+                {
+                    layout
+                        .connections
+                        .retain(|c| c.from_id != node.id && c.to_id != node.id);
                     structural = true;
                 }
-                if !node.is_main && node.sub_task_id.is_none() && ui.button("Delete node").clicked() {
+                if !node.is_main && node.sub_task_id.is_none() && ui.button("Delete node").clicked()
+                {
                     mindmap::remove(&mut layout, &node.id);
                     d.node = None;
                     structural = true;
@@ -415,16 +747,35 @@ impl App {
             });
         });
         // A free node's text is edited here; the others follow their task.
-        if let Some(node) = d.node.as_ref().and_then(|id| layout.nodes.iter_mut().find(|n| n.id == *id && !n.is_main && n.sub_task_id.is_none())) {
+        if let Some(node) = d.node.as_ref().and_then(|id| {
+            layout
+                .nodes
+                .iter_mut()
+                .find(|n| n.id == *id && !n.is_main && n.sub_task_id.is_none())
+        }) {
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(&mut node.title).desired_width(180.0).hint_text("Node title"));
-                ui.add(egui::TextEdit::singleline(&mut node.content).desired_width(ui.available_width()).hint_text("Details"));
+                ui.add(
+                    egui::TextEdit::singleline(&mut node.title)
+                        .desired_width(180.0)
+                        .hint_text("Node title"),
+                );
+                ui.add(
+                    egui::TextEdit::singleline(&mut node.content)
+                        .desired_width(ui.available_width())
+                        .hint_text("Details"),
+                );
             });
         }
 
         let (rect, canvas) = ui.allocate_exact_size(ui.available_size(), Sense::click_and_drag());
         let painter = ui.painter_at(rect);
-        painter.rect(rect, CornerRadius::same(8), p.sidebar, p.line_stroke(), StrokeKind::Inside);
+        painter.rect(
+            rect,
+            CornerRadius::same(8),
+            p.sidebar,
+            p.line_stroke(),
+            StrokeKind::Inside,
+        );
         if canvas.dragged() {
             d.pan += canvas.drag_delta();
         }
@@ -439,7 +790,11 @@ impl App {
         let to_screen = |x: f32, y: f32| pos2(origin.x + x * zoom, origin.y + y * zoom);
         if canvas.double_clicked() {
             if let Some(pos) = canvas.interact_pointer_pos() {
-                let id = mindmap::add_free(&mut layout, (pos.x - origin.x) / zoom - mindmap::NODE_W / 2.0, (pos.y - origin.y) / zoom - mindmap::NODE_H / 2.0);
+                let id = mindmap::add_free(
+                    &mut layout,
+                    (pos.x - origin.x) / zoom - mindmap::NODE_W / 2.0,
+                    (pos.y - origin.y) / zoom - mindmap::NODE_H / 2.0,
+                );
                 d.node = Some(id);
                 structural = true;
             }
@@ -448,17 +803,33 @@ impl App {
             d.link_from = None;
         }
 
-        let rect_of = |n: &crate::core::model::NodeData| Rect::from_min_size(to_screen(n.x, n.y), vec2(n.width, n.height) * zoom);
+        let rect_of = |n: &crate::core::model::NodeData| {
+            Rect::from_min_size(to_screen(n.x, n.y), vec2(n.width, n.height) * zoom)
+        };
         for c in &layout.connections {
-            let (Some(a), Some(b)) = (layout.nodes.iter().find(|n| n.id == c.from_id), layout.nodes.iter().find(|n| n.id == c.to_id)) else { continue };
+            let (Some(a), Some(b)) = (
+                layout.nodes.iter().find(|n| n.id == c.from_id),
+                layout.nodes.iter().find(|n| n.id == c.to_id),
+            ) else {
+                continue;
+            };
             let (a, b) = (rect_of(a).center(), rect_of(b).center());
             let bend = vec2((b.x - a.x) * 0.5, 0.0);
-            painter.add(egui::epaint::CubicBezierShape::from_points_stroke([a, a + bend, b - bend, b], false, Color32::TRANSPARENT, Stroke::new(1.6 * zoom.max(0.7), p.muted)));
+            painter.add(egui::epaint::CubicBezierShape::from_points_stroke(
+                [a, a + bend, b - bend, b],
+                false,
+                Color32::TRANSPARENT,
+                Stroke::new(1.6 * zoom.max(0.7), p.muted),
+            ));
         }
         let mut link: Option<(String, String)> = None;
         for node in &mut layout.nodes {
             let r = rect_of(node);
-            let response = ui.interact(r.intersect(rect), Id::unique(("mind-node", &node.id)), Sense::click_and_drag());
+            let response = ui.interact(
+                r.intersect(rect),
+                Id::unique(("mind-node", &node.id)),
+                Sense::click_and_drag(),
+            );
             let label = format!("Node {}", node.title);
             response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
             if response.dragged() {
@@ -473,17 +844,69 @@ impl App {
                 }
             }
             let selected = d.node.as_deref() == Some(node.id.as_str());
-            let (fill, edge) = if node.is_main { (p.accent, p.accent) } else if node.sub_task_id.is_some() { (p.bg, p.p3) } else { (p.bg, p.muted) };
-            painter.rect(r, CornerRadius::same((10.0 * zoom) as u8), fill, Stroke::new(if selected { 2.5 } else { 1.2 }, if selected { p.text } else { edge }), StrokeKind::Inside);
+            let (fill, edge) = if node.is_main {
+                (p.accent, p.accent)
+            } else if node.sub_task_id.is_some() {
+                (p.bg, p.p3)
+            } else {
+                (p.bg, p.muted)
+            };
+            painter.rect(
+                r,
+                CornerRadius::same((10.0 * zoom) as u8),
+                fill,
+                Stroke::new(
+                    if selected { 2.5 } else { 1.2 },
+                    if selected { p.text } else { edge },
+                ),
+                StrokeKind::Inside,
+            );
             let text_colour = if node.is_main { p.on_accent } else { p.text };
             let size = (13.0 * zoom).clamp(8.0, 22.0);
             let has_second = node.sub_task_id.is_some() || !node.content.is_empty();
-            let title = widgets::fit(&painter, &node.title, if node.is_main { theme::semi(size) } else { theme::body(size) }, text_colour, r.width() - 16.0 * zoom, false);
-            painter.galley(pos2(r.left() + 8.0 * zoom, r.center().y - title.size().y / 2.0 - if has_second { 7.0 * zoom } else { 0.0 }), title, text_colour);
+            let title = widgets::fit(
+                &painter,
+                &node.title,
+                if node.is_main {
+                    theme::semi(size)
+                } else {
+                    theme::body(size)
+                },
+                text_colour,
+                r.width() - 16.0 * zoom,
+                false,
+            );
+            painter.galley(
+                pos2(
+                    r.left() + 8.0 * zoom,
+                    r.center().y - title.size().y / 2.0 - if has_second { 7.0 * zoom } else { 0.0 },
+                ),
+                title,
+                text_colour,
+            );
             if has_second {
-                let (text, colour) = if node.sub_task_id.is_some() { ("SUB".to_string(), p.p3) } else { (node.content.clone(), p.muted) };
-                let second = widgets::fit(&painter, &text, if node.sub_task_id.is_some() { theme::mono(size * 0.72) } else { theme::body(size * 0.85) }, colour, r.width() - 16.0 * zoom, false);
-                painter.galley(pos2(r.left() + 8.0 * zoom, r.center().y + 3.0 * zoom), second, colour);
+                let (text, colour) = if node.sub_task_id.is_some() {
+                    ("SUB".to_string(), p.p3)
+                } else {
+                    (node.content.clone(), p.muted)
+                };
+                let second = widgets::fit(
+                    &painter,
+                    &text,
+                    if node.sub_task_id.is_some() {
+                        theme::mono(size * 0.72)
+                    } else {
+                        theme::body(size * 0.85)
+                    },
+                    colour,
+                    r.width() - 16.0 * zoom,
+                    false,
+                );
+                painter.galley(
+                    pos2(r.left() + 8.0 * zoom, r.center().y + 3.0 * zoom),
+                    second,
+                    colour,
+                );
             }
         }
         if let Some((from, to)) = link {
@@ -493,7 +916,13 @@ impl App {
                 self.toast("Those two nodes are already linked.");
             }
         }
-        painter.text(rect.left_bottom() + vec2(10.0, -8.0), Align2::LEFT_BOTTOM, "Drag to move. Double-click empty space to add a node. Ctrl+scroll to zoom.", theme::body(11.0), p.muted);
+        painter.text(
+            rect.left_bottom() + vec2(10.0, -8.0),
+            Align2::LEFT_BOTTOM,
+            "Drag to move. Double-click empty space to add a node. Ctrl+scroll to zoom.",
+            theme::body(11.0),
+            p.muted,
+        );
 
         if layout != before || task.node_layout.is_none() {
             if structural {

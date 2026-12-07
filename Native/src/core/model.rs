@@ -10,7 +10,9 @@ pub fn new_id() -> String {
 }
 
 /// `null` in old exports means "not set".
-fn null_default<'de, D: Deserializer<'de>, T: Default + Deserialize<'de>>(d: D) -> Result<T, D::Error> {
+fn null_default<'de, D: Deserializer<'de>, T: Default + Deserialize<'de>>(
+    d: D,
+) -> Result<T, D::Error> {
     Ok(Option::<T>::deserialize(d)?.unwrap_or_default())
 }
 
@@ -20,14 +22,19 @@ pub fn parse_day(s: &str) -> Option<NaiveDate> {
     if let Ok(d) = NaiveDate::parse_from_str(s, "%Y-%m-%d") {
         return Some(d);
     }
-    DateTime::parse_from_rfc3339(s).ok().map(|t| t.with_timezone(&Local).date_naive())
+    DateTime::parse_from_rfc3339(s)
+        .ok()
+        .map(|t| t.with_timezone(&Local).date_naive())
 }
 
 fn flex_day<'de, D: Deserializer<'de>>(d: D) -> Result<Option<NaiveDate>, D::Error> {
     let v = Option::<serde_json::Value>::deserialize(d)?;
     Ok(match v {
         Some(serde_json::Value::String(s)) => parse_day(&s),
-        Some(serde_json::Value::Number(n)) => n.as_i64().and_then(DateTime::<Utc>::from_timestamp_millis).map(|t| t.with_timezone(&Local).date_naive()),
+        Some(serde_json::Value::Number(n)) => n
+            .as_i64()
+            .and_then(DateTime::<Utc>::from_timestamp_millis)
+            .map(|t| t.with_timezone(&Local).date_naive()),
         _ => None,
     })
 }
@@ -35,8 +42,13 @@ fn flex_day<'de, D: Deserializer<'de>>(d: D) -> Result<Option<NaiveDate>, D::Err
 fn flex_time<'de, D: Deserializer<'de>>(d: D) -> Result<DateTime<Utc>, D::Error> {
     let v = Option::<serde_json::Value>::deserialize(d)?;
     Ok(match v {
-        Some(serde_json::Value::String(s)) => DateTime::parse_from_rfc3339(&s).map(|t| t.with_timezone(&Utc)).unwrap_or_else(|_| Utc::now()),
-        Some(serde_json::Value::Number(n)) => n.as_i64().and_then(DateTime::<Utc>::from_timestamp_millis).unwrap_or_else(Utc::now),
+        Some(serde_json::Value::String(s)) => DateTime::parse_from_rfc3339(&s)
+            .map(|t| t.with_timezone(&Utc))
+            .unwrap_or_else(|_| Utc::now()),
+        Some(serde_json::Value::Number(n)) => n
+            .as_i64()
+            .and_then(DateTime::<Utc>::from_timestamp_millis)
+            .unwrap_or_else(Utc::now),
         _ => Utc::now(),
     })
 }
@@ -44,8 +56,12 @@ fn flex_time<'de, D: Deserializer<'de>>(d: D) -> Result<DateTime<Utc>, D::Error>
 fn flex_time_opt<'de, D: Deserializer<'de>>(d: D) -> Result<Option<DateTime<Utc>>, D::Error> {
     let v = Option::<serde_json::Value>::deserialize(d)?;
     Ok(match v {
-        Some(serde_json::Value::String(s)) => DateTime::parse_from_rfc3339(&s).ok().map(|t| t.with_timezone(&Utc)),
-        Some(serde_json::Value::Number(n)) => n.as_i64().and_then(DateTime::<Utc>::from_timestamp_millis),
+        Some(serde_json::Value::String(s)) => DateTime::parse_from_rfc3339(&s)
+            .ok()
+            .map(|t| t.with_timezone(&Utc)),
+        Some(serde_json::Value::Number(n)) => {
+            n.as_i64().and_then(DateTime::<Utc>::from_timestamp_millis)
+        }
         _ => None,
     })
 }
@@ -82,7 +98,10 @@ pub struct RecurrenceRule {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_unit: Option<Unit>,
     /// 0 = Sunday … 6 = Saturday.
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub days_of_week: Vec<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub day_of_month: Option<u8>,
@@ -105,7 +124,12 @@ pub struct Comment {
 
 impl Default for Comment {
     fn default() -> Self {
-        Comment { id: new_id(), text: String::new(), created_at: Utc::now(), author: "User".into() }
+        Comment {
+            id: new_id(),
+            text: String::new(),
+            created_at: Utc::now(),
+            author: "User".into(),
+        }
     }
 }
 
@@ -146,7 +170,10 @@ pub struct NodeLayout {
 pub struct Task {
     pub id: String,
     pub title: String,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "String::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "String::is_empty"
+    )]
     pub notes: String,
     pub is_checked: bool,
     /// 1 (highest) to 4 (none).
@@ -168,11 +195,20 @@ pub struct Task {
     pub section_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parent_id: Option<String>,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub tags: Vec<String>,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub attachments: Vec<String>,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "Vec::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
     pub comments: Vec<Comment>,
     #[serde(deserialize_with = "flex_time")]
     pub updated_at: DateTime<Utc>,
@@ -180,7 +216,10 @@ pub struct Task {
     pub original_task_id: Option<String>,
     #[serde(rename = "_nodeLayout", skip_serializing_if = "Option::is_none")]
     pub node_layout: Option<NodeLayout>,
-    #[serde(deserialize_with = "flex_time_opt", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        deserialize_with = "flex_time_opt",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub completed_at: Option<DateTime<Utc>>,
     /// Subtasks hidden in the list.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -219,14 +258,20 @@ impl Default for Task {
 
 impl Task {
     pub fn new(title: &str) -> Task {
-        Task { title: title.to_string(), ..Task::default() }
+        Task {
+            title: title.to_string(),
+            ..Task::default()
+        }
     }
     /// A title that starts with `!` is a note: plain text without a checkbox.
     pub fn is_note(&self) -> bool {
         self.title.starts_with('!')
     }
     pub fn display_title(&self) -> &str {
-        self.title.strip_prefix('!').map(str::trim_start).unwrap_or(&self.title)
+        self.title
+            .strip_prefix('!')
+            .map(str::trim_start)
+            .unwrap_or(&self.title)
     }
 }
 
@@ -250,7 +295,16 @@ pub struct Project {
 impl Default for Project {
     fn default() -> Self {
         let now = Utc::now();
-        Project { id: new_id(), name: String::new(), color: "#6B6163".into(), view_style: "list".into(), is_favorite: false, parent_id: None, sort_order: now.timestamp_millis() as f64, updated_at: now }
+        Project {
+            id: new_id(),
+            name: String::new(),
+            color: "#6B6163".into(),
+            view_style: "list".into(),
+            is_favorite: false,
+            parent_id: None,
+            sort_order: now.timestamp_millis() as f64,
+            updated_at: now,
+        }
     }
 }
 
@@ -270,7 +324,13 @@ pub struct ProjectGroup {
 impl Default for ProjectGroup {
     fn default() -> Self {
         let now = Utc::now();
-        ProjectGroup { id: new_id(), name: String::new(), is_collapsed: false, sort_order: now.timestamp_millis() as f64, updated_at: now }
+        ProjectGroup {
+            id: new_id(),
+            name: String::new(),
+            is_collapsed: false,
+            sort_order: now.timestamp_millis() as f64,
+            updated_at: now,
+        }
     }
 }
 
@@ -288,7 +348,13 @@ pub struct Section {
 impl Default for Section {
     fn default() -> Self {
         let now = Utc::now();
-        Section { id: new_id(), name: String::new(), project_id: String::new(), sort_order: now.timestamp_millis() as f64, updated_at: now }
+        Section {
+            id: new_id(),
+            name: String::new(),
+            project_id: String::new(),
+            sort_order: now.timestamp_millis() as f64,
+            updated_at: now,
+        }
     }
 }
 
@@ -304,17 +370,35 @@ pub struct ActionLog {
     pub action_type: String,
     #[serde(deserialize_with = "flex_time")]
     pub timestamp: DateTime<Utc>,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "String::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "String::is_empty"
+    )]
     pub task_name: String,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "String::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "String::is_empty"
+    )]
     pub project_name: String,
-    #[serde(deserialize_with = "null_default", skip_serializing_if = "String::is_empty")]
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "String::is_empty"
+    )]
     pub field_changed: String,
 }
 
 impl Default for ActionLog {
     fn default() -> Self {
-        ActionLog { id: new_id(), task_id: None, project_id: None, action_type: String::new(), timestamp: Utc::now(), task_name: String::new(), project_name: String::new(), field_changed: String::new() }
+        ActionLog {
+            id: new_id(),
+            task_id: None,
+            project_id: None,
+            action_type: String::new(),
+            timestamp: Utc::now(),
+            task_name: String::new(),
+            project_name: String::new(),
+            field_changed: String::new(),
+        }
     }
 }
 
@@ -329,7 +413,12 @@ pub struct AutoExport {
 
 impl Default for AutoExport {
     fn default() -> Self {
-        AutoExport { enabled: false, interval_minutes: 30, folder: String::new(), on_exit: false }
+        AutoExport {
+            enabled: false,
+            interval_minutes: 30,
+            folder: String::new(),
+            on_exit: false,
+        }
     }
 }
 
@@ -402,7 +491,12 @@ impl Default for AppData {
             version: 2,
             tasks: Vec::new(),
             projects: Vec::new(),
-            project_groups: vec![ProjectGroup { id: DEFAULT_GROUP.into(), name: "Default".into(), sort_order: 0.0, ..ProjectGroup::default() }],
+            project_groups: vec![ProjectGroup {
+                id: DEFAULT_GROUP.into(),
+                name: "Default".into(),
+                sort_order: 0.0,
+                ..ProjectGroup::default()
+            }],
             sections: Vec::new(),
             action_logs: Vec::new(),
             unlocked_achievements: Vec::new(),
@@ -429,7 +523,10 @@ mod tests {
         assert_eq!(t.due_date, NaiveDate::from_ymd_opt(2026, 3, 12));
         assert_eq!(t.due_time.as_deref(), Some("10:30"));
         let rule = t.recurrence_rule.unwrap();
-        assert_eq!((rule.frequency, rule.interval, rule.custom_unit), (Frequency::Custom, Some(2), Some(Unit::Weeks)));
+        assert_eq!(
+            (rule.frequency, rule.interval, rule.custom_unit),
+            (Frequency::Custom, Some(2), Some(Unit::Weeks))
+        );
         assert_eq!(t.comments.len(), 1);
         assert!(t.node_layout.unwrap().nodes[0].is_main);
     }

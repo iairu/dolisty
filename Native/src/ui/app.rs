@@ -41,6 +41,34 @@ impl Mode {
 }
 
 /// What a task carries while it is dragged.
+pub const SIDEBAR_W: f32 = 264.0;
+
+/// The three widths the window lays itself out for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Layout {
+    /// Room for everything: docked sidebar, every control in the header.
+    Wide,
+    /// Docked sidebar, compact rows, view options in one menu.
+    Medium,
+    /// The sidebar becomes a drawer behind the menu button.
+    Narrow,
+}
+
+impl Layout {
+    pub const NARROW_BELOW: f32 = 760.0;
+    pub const MEDIUM_BELOW: f32 = 1100.0;
+
+    pub fn for_width(width: f32) -> Layout {
+        if width < Self::NARROW_BELOW {
+            Layout::Narrow
+        } else if width < Self::MEDIUM_BELOW {
+            Layout::Medium
+        } else {
+            Layout::Wide
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct TaskDrag(pub String);
 
@@ -103,8 +131,17 @@ pub enum Dialog {
     None,
     QuickAdd,
     Cheatsheet,
-    Confirm { title: String, body: String, confirm: String, action: Box<Action> },
-    Prompt { kind: Prompt, title: String, value: String },
+    Confirm {
+        title: String,
+        body: String,
+        confirm: String,
+        action: Box<Action>,
+    },
+    Prompt {
+        kind: Prompt,
+        title: String,
+        value: String,
+    },
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -172,6 +209,17 @@ pub struct App {
     pub week_view: bool,
     pub history_rows: usize,
     pub load_note: Option<String>,
+    /// Draw the title bar and window buttons (the system ones are off).
+    pub chrome: bool,
+    /// How wide the window is, set every frame.
+    pub layout: Layout,
+    /// The window is short: compact rows.
+    pub short: bool,
+    /// The sidebar drawer of a narrow window is open.
+    pub drawer_open: bool,
+    pub maximized: bool,
+    /// Window commands asked for this frame; the window sends them on.
+    pub window_cmd: Vec<egui::ViewportCommand>,
     /// Fixed "today" for tests and screenshots; the real clock otherwise.
     pub fixed_now: Option<chrono::NaiveDateTime>,
     pub(crate) focus_search: bool,
@@ -212,6 +260,12 @@ impl App {
             week_view: false,
             history_rows: 5,
             load_note: None,
+            chrome: true,
+            layout: Layout::Wide,
+            short: false,
+            drawer_open: false,
+            maximized: false,
+            window_cmd: Vec::new(),
             fixed_now: None,
             focus_search: false,
             focus_quick: false,
@@ -229,6 +283,22 @@ impl App {
         }
     }
 
+    pub fn narrow(&self) -> bool {
+        self.layout == Layout::Narrow
+    }
+    /// Compact rows: chosen in Settings, or automatic in a small window.
+    pub fn compact(&self) -> bool {
+        self.data.settings.compact_mode || self.auto_compact()
+    }
+    /// The window is small enough that compact rows are switched on for it.
+    pub fn auto_compact(&self) -> bool {
+        self.layout != Layout::Wide || self.short
+    }
+    /// Keyboard hints on buttons, left out when the window is small.
+    pub fn hints(&self) -> bool {
+        self.data.settings.keyboard_hints && self.layout == Layout::Wide
+    }
+
     pub fn now(&self) -> chrono::NaiveDateTime {
         self.fixed_now.unwrap_or_else(ops::now)
     }
@@ -239,7 +309,11 @@ impl App {
         self.actions.push(action);
     }
     pub fn toast(&mut self, text: impl Into<String>) {
-        self.toasts.push(Toast { text: text.into(), until: -1.0, karma: false });
+        self.toasts.push(Toast {
+            text: text.into(),
+            until: -1.0,
+            karma: false,
+        });
     }
     pub fn toast_texts(&self) -> Vec<&str> {
         self.toasts.iter().map(|t| t.text.as_str()).collect()
@@ -261,7 +335,11 @@ impl App {
     pub fn save_now(&mut self) {
         if let Some(store) = &self.store {
             if let Err(e) = store.save(&self.data) {
-                self.toasts.push(Toast { text: format!("Could not save: {e}"), until: -1.0, karma: false });
+                self.toasts.push(Toast {
+                    text: format!("Could not save: {e}"),
+                    until: -1.0,
+                    karma: false,
+                });
                 return;
             }
         }
@@ -271,9 +349,18 @@ impl App {
     /// Where a task typed into quick add lands, given what is on screen.
     pub fn add_context(&self) -> AddContext {
         match &self.view {
-            View::Project(id) => AddContext { project_id: Some(id.clone()), ..Default::default() },
-            View::Today => AddContext { due_date: Some(self.today()), ..Default::default() },
-            View::Tag(tag) => AddContext { tag: Some(tag.clone()), ..Default::default() },
+            View::Project(id) => AddContext {
+                project_id: Some(id.clone()),
+                ..Default::default()
+            },
+            View::Today => AddContext {
+                due_date: Some(self.today()),
+                ..Default::default()
+            },
+            View::Tag(tag) => AddContext {
+                tag: Some(tag.clone()),
+                ..Default::default()
+            },
             _ => AddContext::default(),
         }
     }
@@ -294,7 +381,9 @@ impl App {
     }
 
     pub fn open_detail(&mut self, id: &str) {
-        let Some(task) = self.data.task(id) else { return };
+        let Some(task) = self.data.task(id) else {
+            return;
+        };
         self.detail = Some(Detail {
             id: id.to_string(),
             tab: Tab::Notes,
@@ -318,7 +407,8 @@ impl App {
 
     /// Edit the open task. Consecutive edits to the same field share one undo step.
     pub fn edit_task(&mut self, id: &str, field: &str, change: impl FnOnce(&mut Task)) {
-        self.history.checkpoint(&format!("Edit {field}"), &self.data);
+        self.history
+            .checkpoint(&format!("Edit {field}"), &self.data);
         self.data.edit(id, field, change);
         self.touch();
     }
@@ -338,7 +428,13 @@ impl App {
         if self.data.settings.sparkles && self.data.settings.animations {
             if let Some(origin) = at {
                 for i in 0..12 {
-                    self.sparkles.push(Sparkle { origin, angle: i as f32 * std::f32::consts::FRAC_PI_6 + 0.2, speed: 34.0 + (i % 3) as f32 * 14.0, born: -1.0, violet: self.data.settings.game_mode && i % 2 == 0 });
+                    self.sparkles.push(Sparkle {
+                        origin,
+                        angle: i as f32 * std::f32::consts::FRAC_PI_6 + 0.2,
+                        speed: 34.0 + (i % 3) as f32 * 14.0,
+                        born: -1.0,
+                        violet: self.data.settings.game_mode && i % 2 == 0,
+                    });
                 }
             }
         }
@@ -348,15 +444,34 @@ impl App {
         }
         let after = karma::karma(&self.data, today);
         if after.level.level > before.level.level {
-            self.toasts.push(Toast { text: format!("Level {}. Next level at {} karma.", after.level.level, after.level.next), until: -1.0, karma: true });
+            self.toasts.push(Toast {
+                text: format!(
+                    "Level {}. Next level at {} karma.",
+                    after.level.level, after.level.next
+                ),
+                until: -1.0,
+                karma: true,
+            });
         } else if before.today == 0 && after.today == 1 {
-            self.toasts.push(Toast { text: format!("Done. +{} karma. First one today.", karma::POINTS_PER_TASK), until: -1.0, karma: true });
+            self.toasts.push(Toast {
+                text: format!("Done. +{} karma. First one today.", karma::POINTS_PER_TASK),
+                until: -1.0,
+                karma: true,
+            });
         }
         if after.streak > before.streak && after.streak >= 2 {
-            self.toasts.push(Toast { text: format!("{}-day streak.", after.streak), until: -1.0, karma: true });
+            self.toasts.push(Toast {
+                text: format!("{}-day streak.", after.streak),
+                until: -1.0,
+                karma: true,
+            });
         }
         for a in unlocked {
-            self.toasts.push(Toast { text: format!("Unlocked: {}. {}.", a.title, a.description), until: -1.0, karma: true });
+            self.toasts.push(Toast {
+                text: format!("Unlocked: {}. {}.", a.title, a.description),
+                until: -1.0,
+                karma: true,
+            });
         }
     }
 
@@ -370,23 +485,35 @@ impl App {
                 if let View::Project(id) = &view {
                     // A project opens the way it was last looked at.
                     if let Some(style) = self.data.project(id).map(|p| p.view_style.clone()) {
-                        self.mode = if style == "board" { Mode::Board } else if self.mode == Mode::Board { Mode::List } else { self.mode };
+                        self.mode = if style == "board" {
+                            Mode::Board
+                        } else if self.mode == Mode::Board {
+                            Mode::List
+                        } else {
+                            self.mode
+                        };
                     }
                 }
                 self.view = view;
                 self.page = Page::Tasks;
                 self.selected.clear();
+                self.drawer_open = false;
             }
             Action::GoPage(page) => {
                 self.page = page;
                 self.selected.clear();
+                self.drawer_open = false;
             }
             Action::SetMode(mode) => {
                 self.mode = mode;
                 self.page = Page::Tasks;
                 if let (View::Project(id), true) = (self.view.clone(), mode != Mode::Calendar) {
                     if let Some(p) = self.data.projects.iter_mut().find(|p| p.id == id) {
-                        p.view_style = if mode == Mode::Board { "board".into() } else { "list".into() };
+                        p.view_style = if mode == Mode::Board {
+                            "board".into()
+                        } else {
+                            "list".into()
+                        };
                         self.touch();
                     }
                 }
@@ -410,8 +537,16 @@ impl App {
                 let result: ops::Toggled = result;
                 if result.completed {
                     self.after_completion(before, at);
-                    if let Some(next) = result.next_id.as_deref().and_then(|n| self.data.task(n)).and_then(|t| t.due_date) {
-                        self.toast(format!("Repeats {}.", ops::day_label(next, now.date()).to_lowercase()));
+                    if let Some(next) = result
+                        .next_id
+                        .as_deref()
+                        .and_then(|n| self.data.task(n))
+                        .and_then(|t| t.due_date)
+                    {
+                        self.toast(format!(
+                            "Repeats {}.",
+                            ops::day_label(next, now.date()).to_lowercase()
+                        ));
                     }
                 }
             }
@@ -436,9 +571,31 @@ impl App {
                     return self.apply(Action::Delete(ids));
                 }
                 let nested: usize = ids.iter().map(|id| self.data.descendants(id).len()).sum();
-                let title = if ids.len() == 1 { format!("Delete \"{}\"?", self.data.task(&ids[0]).map(|t| t.display_title().to_string()).unwrap_or_default()) } else { format!("Delete {} tasks?", ids.len()) };
-                let body = if nested > 0 { format!("{nested} subtask{} will be deleted too. You can undo this with Ctrl+Z.", if nested == 1 { "" } else { "s" }) } else { "You can undo this with Ctrl+Z.".to_string() };
-                self.dialog = Dialog::Confirm { title, body, confirm: "Delete".into(), action: Box::new(Action::Delete(ids)) };
+                let title = if ids.len() == 1 {
+                    format!(
+                        "Delete \"{}\"?",
+                        self.data
+                            .task(&ids[0])
+                            .map(|t| t.display_title().to_string())
+                            .unwrap_or_default()
+                    )
+                } else {
+                    format!("Delete {} tasks?", ids.len())
+                };
+                let body = if nested > 0 {
+                    format!(
+                        "{nested} subtask{} will be deleted too. You can undo this with Ctrl+Z.",
+                        if nested == 1 { "" } else { "s" }
+                    )
+                } else {
+                    "You can undo this with Ctrl+Z.".to_string()
+                };
+                self.dialog = Dialog::Confirm {
+                    title,
+                    body,
+                    confirm: "Delete".into(),
+                    action: Box::new(Action::Delete(ids)),
+                };
             }
             Action::Delete(ids) => {
                 let mut removed = 0;
@@ -447,11 +604,19 @@ impl App {
                         removed += d.delete_task(id);
                     }
                 });
-                if self.detail.as_ref().is_some_and(|d| self.data.task(&d.id).is_none()) {
+                if self
+                    .detail
+                    .as_ref()
+                    .is_some_and(|d| self.data.task(&d.id).is_none())
+                {
                     self.detail = None;
                 }
                 self.selected.clear();
-                self.toast(format!("Deleted {removed} task{}. Ctrl+Z brings {} back.", if removed == 1 { "" } else { "s" }, if removed == 1 { "it" } else { "them" }));
+                self.toast(format!(
+                    "Deleted {removed} task{}. Ctrl+Z brings {} back.",
+                    if removed == 1 { "" } else { "s" },
+                    if removed == 1 { "it" } else { "them" }
+                ));
             }
             Action::Priority(ids, priority) => {
                 self.change("Change priority", |d| {
@@ -524,7 +689,11 @@ impl App {
                     Prompt::RenameSection(_) => "Rename section",
                     Prompt::RenameTag(_) => "Rename tag",
                 };
-                self.dialog = Dialog::Prompt { kind, title: title.into(), value };
+                self.dialog = Dialog::Prompt {
+                    kind,
+                    title: title.into(),
+                    value,
+                };
                 self.focus_dialog = true;
             }
             Action::Answer(kind, value) => {
@@ -580,9 +749,26 @@ impl App {
             }
             Action::AskDeleteProject(id) => {
                 let name = self.data.project_name(Some(&id));
-                let count = self.data.tasks.iter().filter(|t| t.project_id.as_deref() == Some(id.as_str())).count();
-                let body = if count > 0 { format!("Its {count} task{} move to the Inbox.", if count == 1 { "" } else { "s" }) } else { "It has no tasks.".to_string() };
-                self.dialog = Dialog::Confirm { title: format!("Delete project \"{name}\"?"), body, confirm: "Delete project".into(), action: Box::new(Action::DeleteProject(id)) };
+                let count = self
+                    .data
+                    .tasks
+                    .iter()
+                    .filter(|t| t.project_id.as_deref() == Some(id.as_str()))
+                    .count();
+                let body = if count > 0 {
+                    format!(
+                        "Its {count} task{} move to the Inbox.",
+                        if count == 1 { "" } else { "s" }
+                    )
+                } else {
+                    "It has no tasks.".to_string()
+                };
+                self.dialog = Dialog::Confirm {
+                    title: format!("Delete project \"{name}\"?"),
+                    body,
+                    confirm: "Delete project".into(),
+                    action: Box::new(Action::DeleteProject(id)),
+                };
             }
             Action::DeleteProject(id) => {
                 self.change("Delete project", |d| d.delete_project(&id));
@@ -620,7 +806,10 @@ impl App {
             }
             Action::ClearAll => {
                 let settings = self.data.settings.clone();
-                self.data = AppData { settings, ..AppData::default() };
+                self.data = AppData {
+                    settings,
+                    ..AppData::default()
+                };
                 self.history = History::default();
                 self.detail = None;
                 self.selected.clear();
@@ -642,10 +831,18 @@ impl App {
 
     /// After undo or redo the open task or the current project may be gone.
     fn after_history(&mut self) {
-        if self.detail.as_ref().is_some_and(|d| self.data.task(&d.id).is_none()) {
+        if self
+            .detail
+            .as_ref()
+            .is_some_and(|d| self.data.task(&d.id).is_none())
+        {
             self.detail = None;
         } else if let Some(id) = self.detail.as_ref().map(|d| d.id.clone()) {
-            let (tab, pan, zoom) = self.detail.as_ref().map(|d| (d.tab, d.pan, d.zoom)).unwrap_or((Tab::Notes, egui::Vec2::ZERO, 1.0));
+            let (tab, pan, zoom) = self
+                .detail
+                .as_ref()
+                .map(|d| (d.tab, d.pan, d.zoom))
+                .unwrap_or((Tab::Notes, egui::Vec2::ZERO, 1.0));
             self.open_detail(&id);
             if let Some(d) = &mut self.detail {
                 d.tab = tab;
@@ -658,15 +855,30 @@ impl App {
                 self.view = View::Inbox;
             }
         }
-        self.selected.retain(|id| self.data.tasks.iter().any(|t| t.id == *id));
+        self.selected
+            .retain(|id| self.data.tasks.iter().any(|t| t.id == *id));
     }
 
     fn export(&mut self, kind: Export) {
         let (text, name, filter) = match kind {
-            Export::Json => (store::export_json(&self.data), format!("dolisty_backup_{}.json", self.today()), "json"),
-            Export::Csv => (store::export_csv(&self.data), format!("dolisty_export_{}.csv", self.today()), "csv"),
+            Export::Json => (
+                store::export_json(&self.data),
+                format!("dolisty_backup_{}.json", self.today()),
+                "json",
+            ),
+            Export::Csv => (
+                store::export_csv(&self.data),
+                format!("dolisty_export_{}.csv", self.today()),
+                "csv",
+            ),
         };
-        let Some(path) = rfd::FileDialog::new().set_file_name(&name).add_filter(filter, &[filter]).save_file() else { return };
+        let Some(path) = rfd::FileDialog::new()
+            .set_file_name(&name)
+            .add_filter(filter, &[filter])
+            .save_file()
+        else {
+            return;
+        };
         match std::fs::write(&path, text) {
             Ok(()) => self.toast(format!("Exported to {}.", path.display())),
             Err(e) => self.toast(format!("Could not write {}: {e}", path.display())),
@@ -674,7 +886,12 @@ impl App {
     }
 
     fn import(&mut self) {
-        let Some(path) = rfd::FileDialog::new().add_filter("Dolisty backup", &["json"]).pick_file() else { return };
+        let Some(path) = rfd::FileDialog::new()
+            .add_filter("Dolisty backup", &["json"])
+            .pick_file()
+        else {
+            return;
+        };
         let text = match std::fs::read_to_string(&path) {
             Ok(text) => text,
             Err(e) => return self.toast(format!("Could not read {}: {e}", path.display())),
@@ -687,7 +904,10 @@ impl App {
         match store::import_json(&mut self.data, text) {
             Ok(got) => {
                 self.touch();
-                self.toast(format!("Imported {} new and {} updated tasks, {} new projects.", got.tasks_added, got.tasks_updated, got.projects));
+                self.toast(format!(
+                    "Imported {} new and {} updated tasks, {} new projects.",
+                    got.tasks_added, got.tasks_updated, got.projects
+                ));
             }
             Err(e) => {
                 self.history.discard();
@@ -698,7 +918,10 @@ impl App {
 
     /// Background work once per frame: theme, saving, due reminders, auto export.
     fn tick(&mut self, ctx: &egui::Context) {
-        let system_dark = ctx.system_theme().map(|t| t == egui::Theme::Dark).unwrap_or(false);
+        let system_dark = ctx
+            .system_theme()
+            .map(|t| t == egui::Theme::Dark)
+            .unwrap_or(false);
         let pal = theme::palette(&self.data.settings.theme, system_dark);
         let size = self.data.settings.font_size.clone();
         if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
@@ -713,12 +936,19 @@ impl App {
         if self.dirty {
             ctx.request_repaint_after(std::time::Duration::from_millis(700));
         }
-        if self.fixed_now.is_none() && self.last_due_check.is_none_or(|t| t.elapsed().as_secs() >= 20) {
+        if self.fixed_now.is_none()
+            && self
+                .last_due_check
+                .is_none_or(|t| t.elapsed().as_secs() >= 20)
+        {
             self.last_due_check = Some(Instant::now());
             self.check_due();
         }
         let auto = self.data.settings.auto_export.clone();
-        if auto.enabled && !auto.folder.is_empty() && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60 {
+        if auto.enabled
+            && !auto.folder.is_empty()
+            && self.last_auto_export.elapsed().as_secs() >= auto.interval_minutes.max(1) as u64 * 60
+        {
             self.last_auto_export = Instant::now();
             self.auto_export();
         }
@@ -727,7 +957,12 @@ impl App {
 
     pub fn auto_export(&mut self) {
         let folder = std::path::PathBuf::from(&self.data.settings.auto_export.folder);
-        let result = std::fs::create_dir_all(&folder).and_then(|_| std::fs::write(folder.join("dolisty_backup_auto.json"), store::export_json(&self.data)));
+        let result = std::fs::create_dir_all(&folder).and_then(|_| {
+            std::fs::write(
+                folder.join("dolisty_backup_auto.json"),
+                store::export_json(&self.data),
+            )
+        });
         if let Err(e) = result {
             self.toast(format!("Auto export to {} failed: {e}", folder.display()));
         }
@@ -738,15 +973,34 @@ impl App {
             return;
         }
         let now = self.now();
-        let due: Vec<(String, String, String)> = self.data.due_now(now).into_iter().map(|t| (t.id.clone(), t.display_title().to_string(), t.due_time.clone().unwrap_or_default())).collect();
+        let due: Vec<(String, String, String)> = self
+            .data
+            .due_now(now)
+            .into_iter()
+            .map(|t| {
+                (
+                    t.id.clone(),
+                    t.display_title().to_string(),
+                    t.due_time.clone().unwrap_or_default(),
+                )
+            })
+            .collect();
         for (id, title, time) in due {
             let key = format!("{id}@{time}@{}", now.date());
             // Tasks already overdue when the app starts are not announced again.
             let fresh = self.notified.insert(key);
             if fresh && self.last_due_check.is_some() {
-                self.toasts.push(Toast { text: format!("Due now: {title}"), until: -1.0, karma: false });
+                self.toasts.push(Toast {
+                    text: format!("Due now: {title}"),
+                    until: -1.0,
+                    karma: false,
+                });
                 std::thread::spawn(move || {
-                    let _ = notify_rust::Notification::new().appname("Dolisty").summary("Due now").body(&title).show();
+                    let _ = notify_rust::Notification::new()
+                        .appname("Dolisty")
+                        .summary("Due now")
+                        .body(&title)
+                        .show();
                 });
             }
         }
@@ -754,7 +1008,17 @@ impl App {
 
     fn keys(&mut self, ctx: &egui::Context) {
         let typing = ctx.egui_wants_keyboard_input();
-        let (command, shift, z, y, escape, delete, time) = ctx.input(|i| (i.modifiers.command, i.modifiers.shift, i.key_pressed(Key::Z), i.key_pressed(Key::Y), i.key_pressed(Key::Escape), i.key_pressed(Key::Delete), i.time));
+        let (command, shift, z, y, escape, delete, time) = ctx.input(|i| {
+            (
+                i.modifiers.command,
+                i.modifiers.shift,
+                i.key_pressed(Key::Z),
+                i.key_pressed(Key::Y),
+                i.key_pressed(Key::Escape),
+                i.key_pressed(Key::Delete),
+                i.time,
+            )
+        });
         if escape {
             if !matches!(self.dialog, Dialog::None) {
                 self.dialog = Dialog::None;
@@ -785,7 +1049,18 @@ impl App {
         if delete && !self.selected.is_empty() {
             return self.act(Action::AskDelete(self.selected.iter().cloned().collect()));
         }
-        let typed: Vec<char> = ctx.input(|i| i.events.iter().filter_map(|e| if let egui::Event::Text(t) = e { t.chars().next() } else { None }).collect());
+        let typed: Vec<char> = ctx.input(|i| {
+            i.events
+                .iter()
+                .filter_map(|e| {
+                    if let egui::Event::Text(t) = e {
+                        t.chars().next()
+                    } else {
+                        None
+                    }
+                })
+                .collect()
+        });
         for c in typed {
             let c = c.to_ascii_lowercase();
             if let Some((prefix, at)) = self.pending_key.take() {
@@ -800,7 +1075,10 @@ impl App {
                         ('v', 'l') => Some(Action::SetMode(Mode::List)),
                         ('v', 'b') => Some(Action::SetMode(Mode::Board)),
                         ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
-                        ('c', 'p') => Some(Action::Ask(Prompt::NewProject(DEFAULT_GROUP.into()), String::new())),
+                        ('c', 'p') => Some(Action::Ask(
+                            Prompt::NewProject(DEFAULT_GROUP.into()),
+                            String::new(),
+                        )),
                         ('c', 'g') => Some(Action::Ask(Prompt::NewGroup, String::new())),
                         _ => None,
                     };
@@ -818,12 +1096,13 @@ impl App {
                     self.focus_dialog = true;
                 }
                 '?' => self.dialog = Dialog::Cheatsheet,
-                'm' => {
-                    self.data.settings.sidebar_open = !self.data.settings.sidebar_open;
-                    self.settings_changed();
-                }
+                'm' => self.toggle_sidebar(),
                 '/' => {
-                    self.data.settings.sidebar_open = true;
+                    if self.narrow() {
+                        self.drawer_open = true;
+                    } else {
+                        self.data.settings.sidebar_open = true;
+                    }
                     self.focus_search = true;
                 }
                 ',' => self.act(Action::GoPage(Page::Settings)),
@@ -847,10 +1126,43 @@ impl App {
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
-        if self.data.settings.sidebar_open {
-            egui::Panel::left("sidebar").exact_size(264.0).resizable(false).show_separator_line(false).frame(egui::Frame::new().fill(p.sidebar).inner_margin(egui::Margin::symmetric(10, 12))).show(ui, |ui| self.sidebar(ui));
+        let full = ui.max_rect();
+        self.layout = Layout::for_width(full.width());
+        self.short = full.height() < 640.0;
+        if !self.narrow() {
+            self.drawer_open = false;
         }
-        egui::CentralPanel::default().frame(egui::Frame::new().fill(p.bg)).show(ui, |ui| self.main(ui));
+        let mut bar = None;
+        if self.chrome {
+            let response = egui::Panel::top("titlebar")
+                .exact_size(super::chrome::TITLEBAR_H)
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(egui::Frame::new().fill(p.bg))
+                .show(ui, |_| {});
+            bar = Some(response.response.rect);
+        }
+        let page = ui.available_rect_before_wrap();
+        if self.data.settings.sidebar_open && !self.narrow() {
+            egui::Panel::left("sidebar")
+                .exact_size(SIDEBAR_W)
+                .resizable(false)
+                .show_separator_line(false)
+                .frame(
+                    egui::Frame::new()
+                        .fill(p.sidebar)
+                        .inner_margin(egui::Margin::symmetric(10, 12)),
+                )
+                .show(ui, |ui| self.sidebar(ui));
+        }
+        egui::CentralPanel::default()
+            .frame(egui::Frame::new().fill(p.bg))
+            .show(ui, |ui| self.main(ui));
+        self.drawer(&ctx, page);
+        if let Some(bar) = bar {
+            self.titlebar(&ctx, bar);
+            self.window_edges(ui, full);
+        }
         self.detail_modal(&ctx);
         self.dialogs(&ctx);
         self.drag_ghost(&ctx);
@@ -873,13 +1185,34 @@ impl App {
 
     /// The title of the task being dragged, next to the pointer.
     fn drag_ghost(&mut self, ctx: &egui::Context) {
-        let Some(drag) = egui::DragAndDrop::payload::<TaskDrag>(ctx) else { return };
-        let (Some(pos), Some(task)) = (ctx.pointer_latest_pos(), self.data.task(&drag.0)) else { return };
+        let Some(drag) = egui::DragAndDrop::payload::<TaskDrag>(ctx) else {
+            return;
+        };
+        let (Some(pos), Some(task)) = (ctx.pointer_latest_pos(), self.data.task(&drag.0)) else {
+            return;
+        };
         let p = self.pal;
-        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, Id::unique("drag-ghost")));
-        let galley = widgets::fit(&painter, task.display_title(), theme::body(13.0), p.text, 240.0, false);
-        let rect = egui::Rect::from_min_size(pos + vec2(14.0, 10.0), galley.size() + vec2(20.0, 12.0));
-        painter.rect(rect, CornerRadius::same(8), p.bg, Stroke::new(1.0, p.accent), egui::StrokeKind::Inside);
+        let painter = ctx.layer_painter(egui::LayerId::new(
+            egui::Order::Tooltip,
+            Id::unique("drag-ghost"),
+        ));
+        let galley = widgets::fit(
+            &painter,
+            task.display_title(),
+            theme::body(13.0),
+            p.text,
+            240.0,
+            false,
+        );
+        let rect =
+            egui::Rect::from_min_size(pos + vec2(14.0, 10.0), galley.size() + vec2(20.0, 12.0));
+        painter.rect(
+            rect,
+            CornerRadius::same(8),
+            p.bg,
+            Stroke::new(1.0, p.accent),
+            egui::StrokeKind::Inside,
+        );
         painter.galley(rect.min + vec2(10.0, 6.0), galley, p.text);
         ctx.set_cursor_icon(egui::CursorIcon::Grabbing);
     }
@@ -892,7 +1225,7 @@ impl App {
             Dialog::None => {}
             Dialog::QuickAdd => {
                 let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
-                    ui.set_width(520.0);
+                    ui.set_width(dialog_width(520.0, ctx));
                     ui.label(egui::RichText::new("Quick add").font(theme::display(18.0)));
                     let edit = ui.add(egui::TextEdit::singleline(&mut self.dialog_text).hint_text("Buy milk tmrw p1 #Personal").desired_width(f32::INFINITY).id(Id::unique("quick-add-input")));
                     if self.focus_dialog {
@@ -912,7 +1245,10 @@ impl App {
                     add
                 });
                 if response.inner && !self.dialog_text.trim().is_empty() {
-                    run = Some(Action::Add(std::mem::take(&mut self.dialog_text), AddContext::default()));
+                    run = Some(Action::Add(
+                        std::mem::take(&mut self.dialog_text),
+                        AddContext::default(),
+                    ));
                     close = true;
                 } else if response.should_close() {
                     close = true;
@@ -920,7 +1256,7 @@ impl App {
             }
             Dialog::Cheatsheet => {
                 let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
-                    ui.set_width(460.0);
+                    ui.set_width(dialog_width(460.0, ctx));
                     ui.label(egui::RichText::new("Keyboard shortcuts").font(theme::display(18.0)));
                     ui.add_space(4.0);
                     shortcut_table(ui, &p);
@@ -931,9 +1267,14 @@ impl App {
                 });
                 close |= response.should_close();
             }
-            Dialog::Confirm { title, body, confirm, action } => {
+            Dialog::Confirm {
+                title,
+                body,
+                confirm,
+                action,
+            } => {
                 let response = egui::Modal::new(Id::unique("confirm")).show(ctx, |ui| {
-                    ui.set_width(380.0);
+                    ui.set_width(dialog_width(380.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     ui.label(egui::RichText::new(body.as_str()).color(p.muted));
                     ui.add_space(8.0);
@@ -951,9 +1292,14 @@ impl App {
             }
             Dialog::Prompt { kind, title, value } => {
                 let response = egui::Modal::new(Id::unique("prompt")).show(ctx, |ui| {
-                    ui.set_width(340.0);
+                    ui.set_width(dialog_width(340.0, ctx));
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
-                    let edit = ui.add(egui::TextEdit::singleline(value).hint_text("Name").desired_width(f32::INFINITY).id(Id::unique("prompt-input")));
+                    let edit = ui.add(
+                        egui::TextEdit::singleline(value)
+                            .hint_text("Name")
+                            .desired_width(f32::INFINITY)
+                            .id(Id::unique("prompt-input")),
+                    );
                     if self.focus_dialog {
                         edit.request_focus();
                         self.focus_dialog = false;
@@ -999,15 +1345,35 @@ impl App {
         }
         let p = self.pal;
         let mut dismissed = None;
-        egui::Area::new(Id::unique("toasts")).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0)).order(egui::Order::Tooltip).show(ctx, |ui| {
-            for (i, toast) in self.toasts.iter().enumerate() {
-                let (fill, text) = if toast.karma { (p.karma, if p.dark { p.bg } else { Color32::WHITE }) } else if p.dark { (theme::hex(0xF4EEEE), theme::hex(0x1C1718)) } else { (theme::hex(0x1C1718), theme::hex(0xF4EEEE)) };
-                let response = egui::Frame::new().fill(fill).corner_radius(CornerRadius::same(10)).inner_margin(egui::Margin::symmetric(14, 8)).show(ui, |ui| ui.label(egui::RichText::new(&toast.text).color(text).font(theme::body(13.5)))).response;
-                if response.interact(egui::Sense::click()).clicked() {
-                    dismissed = Some(i);
+        egui::Area::new(Id::unique("toasts"))
+            .anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0))
+            .order(egui::Order::Tooltip)
+            .show(ctx, |ui| {
+                for (i, toast) in self.toasts.iter().enumerate() {
+                    let (fill, text) = if toast.karma {
+                        (p.karma, if p.dark { p.bg } else { Color32::WHITE })
+                    } else if p.dark {
+                        (theme::hex(0xF4EEEE), theme::hex(0x1C1718))
+                    } else {
+                        (theme::hex(0x1C1718), theme::hex(0xF4EEEE))
+                    };
+                    let response = egui::Frame::new()
+                        .fill(fill)
+                        .corner_radius(CornerRadius::same(10))
+                        .inner_margin(egui::Margin::symmetric(14, 8))
+                        .show(ui, |ui| {
+                            ui.label(
+                                egui::RichText::new(&toast.text)
+                                    .color(text)
+                                    .font(theme::body(13.5)),
+                            )
+                        })
+                        .response;
+                    if response.interact(egui::Sense::click()).clicked() {
+                        dismissed = Some(i);
+                    }
                 }
-            }
-        });
+            });
         if let Some(i) = dismissed {
             self.toasts.remove(i);
         }
@@ -1020,7 +1386,10 @@ impl App {
         }
         let now = ctx.input(|i| i.time);
         let p = self.pal;
-        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, Id::unique("sparkles")));
+        let painter = ctx.layer_painter(egui::LayerId::new(
+            egui::Order::Tooltip,
+            Id::unique("sparkles"),
+        ));
         for s in &mut self.sparkles {
             if s.born < 0.0 {
                 s.born = now;
@@ -1032,7 +1401,11 @@ impl App {
             let eased = 1.0 - (1.0 - age) * (1.0 - age);
             let pos = s.origin + vec2(s.angle.cos(), s.angle.sin()) * s.speed * eased;
             let colour = if s.violet { p.karma } else { p.accent };
-            painter.circle_filled(pos, 3.2 * (1.0 - age) + 0.6, colour.gamma_multiply(1.0 - age * 0.7));
+            painter.circle_filled(
+                pos,
+                3.2 * (1.0 - age) + 0.6,
+                colour.gamma_multiply(1.0 - age * 0.7),
+            );
         }
         self.sparkles.retain(|s| s.born < 0.0 || now - s.born < 0.6);
         ctx.request_repaint();
@@ -1076,16 +1449,24 @@ pub const SHORTCUTS: [(&str, &str); 22] = [
 ];
 
 pub fn shortcut_table(ui: &mut Ui, p: &Pal) {
-    egui::Grid::new("shortcut-table").num_columns(2).spacing(vec2(18.0, 6.0)).show(ui, |ui| {
-        for (keys, what) in SHORTCUTS {
-            widgets::keycap(ui, p, keys);
-            ui.label(what);
-            ui.end_row();
-        }
-    });
+    egui::Grid::new("shortcut-table")
+        .num_columns(2)
+        .spacing(vec2(18.0, 6.0))
+        .show(ui, |ui| {
+            for (keys, what) in SHORTCUTS {
+                widgets::keycap(ui, p, keys);
+                ui.label(what);
+                ui.end_row();
+            }
+        });
 }
 
 /// Seven days from `from`, for the week strip.
 pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
     (0..7).map(|i| from + Duration::days(i)).collect()
+}
+
+/// A dialog's width: as designed, or the window's width less a margin.
+fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
+    designed.min(ctx.content_rect().width() - 56.0).max(200.0)
 }

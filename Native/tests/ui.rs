@@ -5,7 +5,7 @@ use chrono::NaiveDate;
 use dolisty::core::model::AppData;
 use dolisty::core::ops::View;
 use dolisty::core::store::Store;
-use dolisty::ui::app::{Action, Mode};
+use dolisty::ui::app::{Action, Layout, Mode};
 use dolisty::ui::{demo, theme, App, Page};
 use eframe::egui;
 use eframe::egui::accesskit::Role;
@@ -14,7 +14,10 @@ use egui_kittest::Harness;
 
 fn noon() -> chrono::NaiveDateTime {
     // A Monday.
-    NaiveDate::from_ymd_opt(2026, 12, 7).unwrap().and_hms_opt(12, 0, 0).unwrap()
+    NaiveDate::from_ymd_opt(2026, 12, 7)
+        .unwrap()
+        .and_hms_opt(12, 0, 0)
+        .unwrap()
 }
 
 struct T {
@@ -22,27 +25,43 @@ struct T {
 }
 
 fn harness(app: App) -> T {
+    harness_sized(app, 1240.0, 800.0)
+}
+
+fn harness_sized(app: App, width: f32, height: f32) -> T {
     let mut fonts = false;
-    let mut h = Harness::builder().with_size((1240.0, 800.0)).with_max_steps(40).build_ui_state(
-        move |ui, app: &mut App| {
-            if !fonts {
-                theme::install_fonts(ui.ctx());
-                fonts = true;
-            }
-            app.draw(ui)
-        },
-        app,
-    );
+    let mut h = Harness::builder()
+        .with_size((width, height))
+        .with_max_steps(40)
+        .build_ui_state(
+            move |ui, app: &mut App| {
+                if !fonts {
+                    theme::install_fonts(ui.ctx());
+                    fonts = true;
+                }
+                app.draw(ui)
+            },
+            app,
+        );
     h.run_steps(4);
     T { h }
 }
 
-fn start() -> T {
+fn demo_app() -> App {
     let mut app = App::new(demo::data(noon()), None);
     app.fixed_now = Some(noon());
     app.data.settings.theme = "light".into();
     app.view = View::Today;
-    harness(app)
+    app
+}
+
+fn start() -> T {
+    harness(demo_app())
+}
+
+/// A phone-sized window.
+fn start_narrow() -> T {
+    harness_sized(demo_app(), 420.0, 760.0)
 }
 
 impl T {
@@ -57,11 +76,17 @@ impl T {
         self.steps();
     }
     fn click_first(&mut self, label: &str) {
-        self.h.get_all_by_label(label).next().unwrap_or_else(|| panic!("no control labelled {label}")).click();
+        self.h
+            .get_all_by_label(label)
+            .next()
+            .unwrap_or_else(|| panic!("no control labelled {label}"))
+            .click();
         self.steps();
     }
     fn tick(&mut self, title: &str) {
-        self.h.get_by_role_and_label(Role::CheckBox, &format!("Complete {title}")).click();
+        self.h
+            .get_by_role_and_label(Role::CheckBox, &format!("Complete {title}"))
+            .click();
         self.steps();
     }
     fn has(&self, label: &str) -> bool {
@@ -71,12 +96,20 @@ impl T {
         self.h.query_all_by_label_contains(text).next().is_some()
     }
     fn task(&mut self, title: &str) -> dolisty::core::model::Task {
-        self.app().data.tasks.iter().find(|t| t.title == title).unwrap_or_else(|| panic!("no task {title}")).clone()
+        self.app()
+            .data
+            .tasks
+            .iter()
+            .find(|t| t.title == title)
+            .unwrap_or_else(|| panic!("no task {title}"))
+            .clone()
     }
     fn type_into_quick_add(&mut self, text: &str) {
         self.app().focus_quick = true;
         self.steps();
-        self.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput).type_text(text);
+        self.h
+            .get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+            .type_text(text);
         self.steps();
         self.h.key_press(egui::Key::Enter);
         self.steps();
@@ -89,8 +122,14 @@ fn today_lists_overdue_and_today_with_subtasks() {
     assert!(t.has("Overdue"));
     assert!(t.has("Reply to Mira about the venue"));
     assert!(t.has("Finish the brand book"));
-    assert!(t.has("Pick the final red"), "open subtasks show under their parent");
-    assert!(!t.has("Pay electricity bill"), "tomorrow's task is not in Today");
+    assert!(
+        t.has("Pick the final red"),
+        "open subtasks show under their parent"
+    );
+    assert!(
+        !t.has("Pay electricity bill"),
+        "tomorrow's task is not in Today"
+    );
 }
 
 #[test]
@@ -107,7 +146,11 @@ fn sidebar_moves_between_views_and_pages() {
     t.click("design");
     assert_eq!(t.app().view, View::Tag("design".into()));
     assert!(t.has("App icon in three sizes"));
-    for (label, page) in [("Karma & Activity", Page::Karma), ("History Log", Page::History), ("Settings", Page::Settings)] {
+    for (label, page) in [
+        ("Karma & Activity", Page::Karma),
+        ("History Log", Page::History),
+        ("Settings", Page::Settings),
+    ] {
         t.click_first(label);
         assert_eq!(t.app().page, page);
     }
@@ -133,19 +176,40 @@ fn quick_add_understands_what_is_typed() {
 fn quick_add_lands_in_the_open_view() {
     let mut t = start();
     t.type_into_quick_add("Stretch");
-    assert_eq!(t.task("Stretch").due_date, Some(noon().date()), "added from Today, so due today");
+    assert_eq!(
+        t.task("Stretch").due_date,
+        Some(noon().date()),
+        "added from Today, so due today"
+    );
     assert!(t.has("Stretch"));
 }
 
 #[test]
 fn ticking_a_task_earns_karma_and_undo_brings_it_back() {
     let mut t = start();
-    let before = t.app().data.action_logs.iter().filter(|l| l.action_type == "completed").count();
+    let before = t
+        .app()
+        .data
+        .action_logs
+        .iter()
+        .filter(|l| l.action_type == "completed")
+        .count();
     let karma_before = dolisty::core::karma::karma(&t.app().data, noon().date()).points;
     t.tick("Buy oat milk");
-    assert_eq!(dolisty::core::karma::karma(&t.app().data, noon().date()).points, karma_before + 10);
+    assert_eq!(
+        dolisty::core::karma::karma(&t.app().data, noon().date()).points,
+        karma_before + 10
+    );
     assert!(t.task("Buy oat milk").is_checked);
-    assert_eq!(t.app().data.action_logs.iter().filter(|l| l.action_type == "completed").count(), before + 1);
+    assert_eq!(
+        t.app()
+            .data
+            .action_logs
+            .iter()
+            .filter(|l| l.action_type == "completed")
+            .count(),
+        before + 1
+    );
     assert!(!t.has("Buy oat milk"), "completed tasks leave the list");
     t.app().act(Action::Undo);
     t.steps();
@@ -157,7 +221,14 @@ fn ticking_a_task_earns_karma_and_undo_brings_it_back() {
 fn ticking_a_repeating_task_makes_the_next_one() {
     let mut t = start();
     t.tick("Water the plants");
-    let all: Vec<_> = t.app().data.tasks.iter().filter(|x| x.title == "Water the plants").cloned().collect();
+    let all: Vec<_> = t
+        .app()
+        .data
+        .tasks
+        .iter()
+        .filter(|x| x.title == "Water the plants")
+        .cloned()
+        .collect();
     assert_eq!(all.len(), 2);
     let next = all.iter().find(|x| !x.is_checked).expect("follow-up");
     assert_eq!(next.due_date, NaiveDate::from_ymd_opt(2026, 12, 10));
@@ -185,7 +256,11 @@ fn deleting_asks_first_and_takes_the_subtasks_along() {
     t.app().act(Action::AskDelete(vec![id]));
     t.steps();
     assert!(t.has_text("3 subtasks will be deleted too"));
-    assert_eq!(t.app().data.tasks.len(), count, "nothing is deleted before the answer");
+    assert_eq!(
+        t.app().data.tasks.len(),
+        count,
+        "nothing is deleted before the answer"
+    );
     t.click("Delete");
     assert_eq!(t.app().data.tasks.len(), count - 4);
     t.app().act(Action::Undo);
@@ -226,7 +301,13 @@ fn every_page_draws_in_every_theme() {
     for theme in theme::THEMES.iter().map(|t| t.id) {
         let mut t = start();
         t.app().data.settings.theme = theme.into();
-        for page in [Page::Tasks, Page::Karma, Page::History, Page::Labels, Page::Settings] {
+        for page in [
+            Page::Tasks,
+            Page::Karma,
+            Page::History,
+            Page::Labels,
+            Page::Settings,
+        ] {
             t.app().page = page;
             t.steps();
         }
@@ -247,7 +328,10 @@ fn an_empty_start_explains_itself() {
     app.fixed_now = Some(noon());
     let t = harness(app);
     assert!(t.has("Inbox"));
-    assert!(t.has_text("The Inbox is empty"), "the empty state has words");
+    assert!(
+        t.has_text("The Inbox is empty"),
+        "the empty state has words"
+    );
 }
 
 #[test]
@@ -263,7 +347,11 @@ fn changes_are_saved_and_read_back() {
     t.app().shutdown();
     let (again, note) = Store::new(dir.path().to_path_buf()).load();
     assert!(note.is_none());
-    let task = again.tasks.iter().find(|x| x.title == "Remember me").expect("saved task");
+    let task = again
+        .tasks
+        .iter()
+        .find(|x| x.title == "Remember me")
+        .expect("saved task");
     assert_eq!(task.priority, 2);
 }
 
@@ -277,4 +365,140 @@ fn a_backup_from_the_old_app_imports() {
     assert_eq!(task.priority, 2);
     assert!(task.due_date.is_some());
     assert!(t.has("Legacy"), "the imported project is in the sidebar");
+}
+
+#[test]
+fn the_title_bar_buttons_drive_the_window() {
+    use egui::ViewportCommand as C;
+    let mut t = start();
+    assert!(t.has("Dolisty title bar"));
+    t.click("Minimize window");
+    t.click("Maximize window");
+    t.click("Close window");
+    assert_eq!(
+        t.app().window_cmd,
+        vec![C::Minimized(true), C::Maximized(true), C::Close]
+    );
+    // Once maximised the middle button puts the window back.
+    t.app().window_cmd.clear();
+    t.app().maximized = true;
+    t.steps();
+    t.click("Restore window");
+    assert_eq!(t.app().window_cmd, vec![C::Maximized(false)]);
+}
+
+#[test]
+fn without_the_title_bar_the_lockup_moves_to_the_sidebar() {
+    let mut t = start();
+    t.app().chrome = false;
+    t.steps();
+    assert!(!t.has("Dolisty title bar"));
+    assert!(!t.has("Close window"));
+    assert!(t.has("Today"));
+}
+
+#[test]
+fn the_window_buttons_work_while_a_task_is_open() {
+    use egui::ViewportCommand as C;
+    let mut t = start();
+    t.click("Finish the brand book");
+    assert!(t.app().detail.is_some());
+    t.click("Minimize window");
+    assert_eq!(t.app().window_cmd, vec![C::Minimized(true)]);
+    assert!(
+        t.app().detail.is_some(),
+        "the click went to the title bar, not the dialog's backdrop"
+    );
+}
+
+#[test]
+fn a_wide_window_docks_the_sidebar_and_keeps_its_own_compact_setting() {
+    let mut app = demo_app();
+    app.data.settings.compact_mode = false;
+    let mut t = harness(app);
+    assert_eq!(t.app().layout, Layout::Wide);
+    assert!(
+        !t.app().compact(),
+        "the demo has compact mode off and the window is large"
+    );
+    assert!(t.has("Sort by"));
+    assert!(t.has("Group by"));
+    assert!(
+        !t.has("Menu"),
+        "the sidebar is docked, so there is no menu button"
+    );
+}
+
+#[test]
+fn a_medium_window_switches_compact_mode_on_by_itself() {
+    let mut app = demo_app();
+    app.data.settings.compact_mode = false;
+    let mut t = harness_sized(app, 960.0, 720.0);
+    assert_eq!(t.app().layout, Layout::Medium);
+    assert!(t.app().compact());
+    assert!(
+        !t.app().data.settings.compact_mode,
+        "the saved setting is left alone"
+    );
+    assert!(
+        !t.has("Sort by"),
+        "sorting moved into the view options menu"
+    );
+    t.click("View options");
+    assert!(t.has_text("Group by"));
+    t.click_first("Priority");
+    assert_eq!(t.app().group, dolisty::core::ops::GroupBy::Priority);
+}
+
+#[test]
+fn a_narrow_window_turns_the_sidebar_into_a_drawer() {
+    let mut t = start_narrow();
+    assert_eq!(t.app().layout, Layout::Narrow);
+    assert!(t.app().compact());
+    assert!(!t.has("Inbox"), "no docked sidebar");
+    assert!(t.has("Reply to Mira about the venue"));
+    t.click("Menu");
+    assert!(t.app().drawer_open);
+    t.click("Upcoming");
+    assert_eq!(t.app().view, View::Upcoming);
+    assert!(!t.app().drawer_open, "picking a view closes the drawer");
+    assert!(t.has("Pay electricity bill"));
+}
+
+#[test]
+fn a_narrow_window_shows_the_week_as_a_list() {
+    let mut t = start_narrow();
+    t.app().act(Action::Go(View::Upcoming));
+    t.steps();
+    t.click("Calendar");
+    t.click("Week");
+    assert!(t.app().week_view, "mode {:?}", t.app().mode);
+    assert!(t.has("Monday 7 December"));
+    assert!(t.has("Book dentist appointment"));
+    t.click("Book dentist appointment");
+    assert!(t.app().detail.is_some());
+}
+
+#[test]
+fn every_page_draws_in_a_narrow_window() {
+    let mut t = start_narrow();
+    for page in [
+        Page::Tasks,
+        Page::Karma,
+        Page::History,
+        Page::Labels,
+        Page::Settings,
+    ] {
+        t.app().page = page;
+        t.steps();
+    }
+    t.app().page = Page::Tasks;
+    for mode in [Mode::List, Mode::Board, Mode::Calendar] {
+        t.app().mode = mode;
+        t.steps();
+    }
+    let id = t.task("Finish the brand book").id;
+    t.app().open_detail(&id);
+    t.steps();
+    assert!(t.has("Close"));
 }

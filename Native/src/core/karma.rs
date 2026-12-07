@@ -39,18 +39,90 @@ pub struct Achievement {
 }
 
 pub const ACHIEVEMENTS: [Achievement; 12] = [
-    Achievement { id: "first_task", title: "First Step", description: "Complete your first task", category: "Milestone", target: 1 },
-    Achievement { id: "ten_tasks", title: "Getting Things Done", description: "Complete 10 tasks", category: "Milestone", target: 10 },
-    Achievement { id: "fifty_tasks", title: "Productivity Pro", description: "Complete 50 tasks", category: "Milestone", target: 50 },
-    Achievement { id: "hundred_tasks", title: "Master Achiever", description: "Complete 100 tasks", category: "Milestone", target: 100 },
-    Achievement { id: "first_streak", title: "On Fire", description: "Keep a 3-day streak", category: "Streak", target: 3 },
-    Achievement { id: "week_streak", title: "Week Warrior", description: "Keep a 7-day streak", category: "Streak", target: 7 },
-    Achievement { id: "month_streak", title: "Unstoppable", description: "Keep a 30-day streak", category: "Streak", target: 30 },
-    Achievement { id: "daily_goal", title: "Daily Champion", description: "Complete 5 tasks in one day", category: "Productivity", target: 5 },
-    Achievement { id: "weekly_goal", title: "Weekly Winner", description: "Complete 25 tasks in seven days", category: "Productivity", target: 25 },
-    Achievement { id: "early_bird", title: "Early Bird", description: "Complete a task before 7 AM", category: "Special", target: 1 },
-    Achievement { id: "night_owl", title: "Night Owl", description: "Complete a task after 11 PM", category: "Special", target: 1 },
-    Achievement { id: "weekend_warrior", title: "Weekend Warrior", description: "Complete 5 tasks on weekends", category: "Special", target: 5 },
+    Achievement {
+        id: "first_task",
+        title: "First Step",
+        description: "Complete your first task",
+        category: "Milestone",
+        target: 1,
+    },
+    Achievement {
+        id: "ten_tasks",
+        title: "Getting Things Done",
+        description: "Complete 10 tasks",
+        category: "Milestone",
+        target: 10,
+    },
+    Achievement {
+        id: "fifty_tasks",
+        title: "Productivity Pro",
+        description: "Complete 50 tasks",
+        category: "Milestone",
+        target: 50,
+    },
+    Achievement {
+        id: "hundred_tasks",
+        title: "Master Achiever",
+        description: "Complete 100 tasks",
+        category: "Milestone",
+        target: 100,
+    },
+    Achievement {
+        id: "first_streak",
+        title: "On Fire",
+        description: "Keep a 3-day streak",
+        category: "Streak",
+        target: 3,
+    },
+    Achievement {
+        id: "week_streak",
+        title: "Week Warrior",
+        description: "Keep a 7-day streak",
+        category: "Streak",
+        target: 7,
+    },
+    Achievement {
+        id: "month_streak",
+        title: "Unstoppable",
+        description: "Keep a 30-day streak",
+        category: "Streak",
+        target: 30,
+    },
+    Achievement {
+        id: "daily_goal",
+        title: "Daily Champion",
+        description: "Complete 5 tasks in one day",
+        category: "Productivity",
+        target: 5,
+    },
+    Achievement {
+        id: "weekly_goal",
+        title: "Weekly Winner",
+        description: "Complete 25 tasks in seven days",
+        category: "Productivity",
+        target: 25,
+    },
+    Achievement {
+        id: "early_bird",
+        title: "Early Bird",
+        description: "Complete a task before 7 AM",
+        category: "Special",
+        target: 1,
+    },
+    Achievement {
+        id: "night_owl",
+        title: "Night Owl",
+        description: "Complete a task after 11 PM",
+        category: "Special",
+        target: 1,
+    },
+    Achievement {
+        id: "weekend_warrior",
+        title: "Weekend Warrior",
+        description: "Complete 5 tasks on weekends",
+        category: "Special",
+        target: 5,
+    },
 ];
 
 #[derive(Debug, Clone, PartialEq)]
@@ -70,14 +142,20 @@ fn local(t: DateTime<Utc>) -> chrono::NaiveDateTime {
 }
 
 fn completed(logs: &[ActionLog]) -> impl Iterator<Item = chrono::NaiveDateTime> + '_ {
-    logs.iter().filter(|l| l.action_type == "completed").map(|l| local(l.timestamp))
+    logs.iter()
+        .filter(|l| l.action_type == "completed")
+        .map(|l| local(l.timestamp))
 }
 
 /// Days in a row with at least one completed task, ending today, or
 /// yesterday when nothing is done yet today.
 pub fn streak(logs: &[ActionLog], today: NaiveDate) -> u32 {
     let days: BTreeSet<NaiveDate> = completed(logs).map(|t| t.date()).collect();
-    let mut day = if days.contains(&today) { today } else { today - Duration::days(1) };
+    let mut day = if days.contains(&today) {
+        today
+    } else {
+        today - Duration::days(1)
+    };
     let mut count = 0;
     while days.contains(&day) {
         count += 1;
@@ -96,8 +174,15 @@ pub fn karma(data: &AppData, today: NaiveDate) -> Karma {
         level: level_for(points),
         streak: streak(&data.action_logs, today),
         today: on(today),
-        week: times.iter().filter(|t| t.date() > today - Duration::days(7) && t.date() <= today).count() as u32,
-        last_days: (0..7).rev().map(|i| today - Duration::days(i)).map(|d| (d, on(d))).collect(),
+        week: times
+            .iter()
+            .filter(|t| t.date() > today - Duration::days(7) && t.date() <= today)
+            .count() as u32,
+        last_days: (0..7)
+            .rev()
+            .map(|i| today - Duration::days(i))
+            .map(|d| (d, on(d)))
+            .collect(),
     }
 }
 
@@ -122,10 +207,17 @@ pub fn progress(data: &AppData, today: NaiveDate) -> Vec<(Achievement, u32, bool
                 "weekly_goal" => k.week,
                 "early_bird" => u32::from(times.iter().any(|t| t.hour() < 7)),
                 "night_owl" => u32::from(times.iter().any(|t| t.hour() >= 23)),
-                _ => times.iter().filter(|t| matches!(t.weekday(), Weekday::Sat | Weekday::Sun)).count() as u32,
+                _ => times
+                    .iter()
+                    .filter(|t| matches!(t.weekday(), Weekday::Sat | Weekday::Sun))
+                    .count() as u32,
             };
             let unlocked = data.unlocked_achievements.iter().any(|u| u == a.id);
-            (*a, if unlocked { value.max(a.target) } else { value }, unlocked)
+            (
+                *a,
+                if unlocked { value.max(a.target) } else { value },
+                unlocked,
+            )
         })
         .collect()
 }
@@ -133,8 +225,13 @@ pub fn progress(data: &AppData, today: NaiveDate) -> Vec<(Achievement, u32, bool
 /// Record achievements reached since the last look. Once unlocked, an
 /// achievement stays unlocked. Returns the new ones.
 pub fn unlock_new(data: &mut AppData, today: NaiveDate) -> Vec<Achievement> {
-    let fresh: Vec<Achievement> = progress(data, today).into_iter().filter(|(a, value, unlocked)| !unlocked && *value >= a.target).map(|(a, _, _)| a).collect();
-    data.unlocked_achievements.extend(fresh.iter().map(|a| a.id.to_string()));
+    let fresh: Vec<Achievement> = progress(data, today)
+        .into_iter()
+        .filter(|(a, value, unlocked)| !unlocked && *value >= a.target)
+        .map(|(a, _, _)| a)
+        .collect();
+    data.unlocked_achievements
+        .extend(fresh.iter().map(|a| a.id.to_string()));
     fresh
 }
 
@@ -144,8 +241,15 @@ mod tests {
     use chrono::TimeZone;
 
     fn done_at(d: &mut AppData, y: i32, m: u32, day: u32, h: u32) {
-        let t = Local.with_ymd_and_hms(y, m, day, h, 0, 0).unwrap().with_timezone(&Utc);
-        d.action_logs.push(ActionLog { action_type: "completed".into(), timestamp: t, ..Default::default() });
+        let t = Local
+            .with_ymd_and_hms(y, m, day, h, 0, 0)
+            .unwrap()
+            .with_timezone(&Utc);
+        d.action_logs.push(ActionLog {
+            action_type: "completed".into(),
+            timestamp: t,
+            ..Default::default()
+        });
     }
     fn day(d: u32) -> NaiveDate {
         NaiveDate::from_ymd_opt(2026, 12, d).unwrap()
@@ -153,10 +257,31 @@ mod tests {
 
     #[test]
     fn levels() {
-        assert_eq!(level_for(0), Level { level: 1, floor: 0, next: 100 });
+        assert_eq!(
+            level_for(0),
+            Level {
+                level: 1,
+                floor: 0,
+                next: 100
+            }
+        );
         assert_eq!(level_for(99).level, 1);
-        assert_eq!(level_for(100), Level { level: 2, floor: 100, next: 250 });
-        assert_eq!(level_for(250), Level { level: 3, floor: 250, next: 450 });
+        assert_eq!(
+            level_for(100),
+            Level {
+                level: 2,
+                floor: 100,
+                next: 250
+            }
+        );
+        assert_eq!(
+            level_for(250),
+            Level {
+                level: 3,
+                floor: 250,
+                next: 450
+            }
+        );
         assert_eq!(level_for(449).level, 3);
     }
 
@@ -195,6 +320,9 @@ mod tests {
         assert!(unlock_new(&mut d, day(7)).is_empty());
         d.action_logs.clear();
         let all = progress(&d, day(7));
-        assert!(all.iter().find(|(a, _, _)| a.id == "first_task").unwrap().2, "still unlocked after the tick is undone");
+        assert!(
+            all.iter().find(|(a, _, _)| a.id == "first_task").unwrap().2,
+            "still unlocked after the tick is undone"
+        );
     }
 }
