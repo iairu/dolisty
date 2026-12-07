@@ -10,6 +10,11 @@
     ExePath    path to the built dolisty.exe
     IconPath   path to the application .ico
 
+  The setup wizard (license agreement, Install, progress, Finish) is the
+  stock WixUI_Minimal set. It needs the UI extension (the "ui" extension of wixl, or
+  WixUIExtension of light) and a License.rtf in the working directory, which
+  build-msi.sh generates from the repository LICENSE.
+
   The UpgradeCode must never change: it is what lets a newer MSI replace an
   older install. The Product Id is "*" so that every build is a major upgrade.
 -->
@@ -30,11 +35,15 @@
     <MajorUpgrade DowngradeErrorMessage="A newer version of Dolisty is already installed." />
     <Media Id="1" Cabinet="dolisty.cab" EmbedCab="yes" />
 
-    <Icon Id="DolistyIcon" SourceFile="$(var.IconPath)" />
-    <Property Id="ARPPRODUCTICON" Value="DolistyIcon" />
+    <!-- The id must end in .ico: Windows picks the icon decoder for an
+         advertised shortcut from the extension of this name. -->
+    <Icon Id="DolistyIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="DolistyIcon.ico" />
     <Property Id="ARPHELPLINK" Value="https://github.com/iairu/twodolisty" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/iairu/twodolisty" />
-    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Wizard: license agreement with Install, progress, then Finish. -->
+    <UIRef Id="WixUI_Minimal" />
 
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramFiles64Folder">
@@ -49,7 +58,7 @@
                         Name="Dolisty"
                         Description="Dolisty to-do list"
                         WorkingDirectory="INSTALLDIR"
-                        Icon="DolistyIcon"
+                        Icon="DolistyIcon.ico"
                         IconIndex="0"
                         Advertise="yes" />
             </File>

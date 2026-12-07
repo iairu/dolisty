@@ -2,7 +2,8 @@ Dolisty for Windows (64-bit)
 ============================
 
 Install
-  Double-click the Dolisty .msi file and approve the administrator prompt.
+  Double-click the Dolisty .msi file. Accept the license agreement, click
+  Install, approve the administrator prompt, then click Finish.
   Dolisty is installed to "C:\Program Files\Dolisty" and a Dolisty shortcut
   is added to the Start menu.
 

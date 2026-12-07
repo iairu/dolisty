@@ -42,6 +42,9 @@ strip = true
 opt-level = 1
 debug = 0
 
+[build-dependencies]
+winresource = "0.1.34"
+
 # Installers (msi, AppImage, deb): `cargo build --release && cargo packager --release`.
 [package.metadata.packager]
 product-name = "Dolisty"

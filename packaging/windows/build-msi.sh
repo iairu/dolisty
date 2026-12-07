@@ -4,7 +4,7 @@
 # Runs on Linux (cross-compiling with mingw-w64 and packaging with wixl from
 # msitools). Requirements:
 #   rustup target add x86_64-pc-windows-gnu
-#   apt install mingw-w64 wixl zip
+#   apt install mingw-w64 wixl zip python3
 #
 # Usage: packaging/windows/build-msi.sh [--skip-build]
 # Output: dist/Dolisty-<version>-x64.msi and dist/Dolisty-<version>-windows-x64-msi.zip
@@ -22,7 +22,7 @@ version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' "$crate/Cargo.toml" | head -n1)
 if [ "${1:-}" != "--skip-build" ]; then
   # Static CRT/libgcc so the exe needs no MinGW DLLs beside it.
   RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static" \
-    cargo build --manifest-path "$crate/Cargo.toml" --release --target "$target"
+    cargo build ${CARGO_BUILD_FLAGS:-} --manifest-path "$crate/Cargo.toml" --release --target "$target"
 fi
 
 exe="$crate/target/$target/release/dolisty.exe"
@@ -35,9 +35,14 @@ msi="$out/Dolisty-$version-x64.msi"
 zip="$out/Dolisty-$version-windows-x64-msi.zip"
 rm -f "$msi" "$zip"
 
-wixl --arch x64 \
+# The wizard's license page reads License.rtf from the working directory.
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+python3 "$here/license-rtf.py" "$root/LICENSE" "$work/License.rtf"
+
+(cd "$work" && wixl --arch x64 --ext ui \
   -D Version="$version" -D ExePath="$exe" -D IconPath="$icon" \
-  -o "$msi" "$here/dolisty.wxs"
+  -o "$msi" "$here/dolisty.wxs")
 
 (cd "$out" && sha256sum "$(basename "$msi")" > SHA256SUMS.txt \
   && zip -j -9 "$zip" "$(basename "$msi")" SHA256SUMS.txt "$here/INSTALL.txt")
