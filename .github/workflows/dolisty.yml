@@ -37,11 +37,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # A full checkout: cargo cannot fingerprint Native/build.rs inside a
+      # sparse checkout ("failed to update the excludes stack").
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /Native/
-          sparse-checkout-cone-mode: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -107,11 +105,9 @@ jobs:
       run:
         shell: bash
     steps:
+      # A full checkout: cargo cannot fingerprint Native/build.rs inside a
+      # sparse checkout ("failed to update the excludes stack").
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /Native/
-          sparse-checkout-cone-mode: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
