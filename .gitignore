@@ -37,3 +37,4 @@ Carthage/Build/
 Packages/
 Package.pins
 Package.resolved
+/dist/
