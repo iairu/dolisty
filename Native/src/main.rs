@@ -42,7 +42,8 @@ fn icon() -> eframe::egui::IconData {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings` or `task` (the first open task's details).
+/// `history`, `tags`, `settings`, `reminder` (a test reminder) or `task`
+/// (the first open task's details).
 fn open_page(app: &mut App, page: &str) {
     match page {
         "today" => app.view = View::Today,
@@ -59,6 +60,7 @@ fn open_page(app: &mut App, page: &str) {
         "history" => app.page = Page::History,
         "tags" => app.page = Page::Labels,
         "settings" => app.page = Page::Settings,
+        "reminder" => app.test_reminder(),
         "task" => {
             app.view = View::Today;
             // The open task with the most subtasks shows the most of the page.

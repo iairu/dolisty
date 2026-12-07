@@ -547,3 +547,48 @@ fn a_subtask_added_on_the_task_page_lands_under_it() {
         Some(parent.as_str())
     );
 }
+
+#[test]
+fn a_due_task_shows_a_reminder_that_can_snooze_and_open() {
+    let mut t = start();
+    let id = t.task("Book dentist appointment").id;
+    let later = noon().date().and_hms_opt(15, 31, 0).unwrap();
+    t.app().fixed_now = Some(later);
+    t.app().check_due(false);
+    t.steps();
+    assert_eq!(t.app().reminders.len(), 1);
+    assert!(t.has("Reminder"));
+    assert!(t.has_text("due 15:30"));
+    t.click("30 min");
+    assert!(t.app().reminders.is_empty(), "snoozing closes the reminder");
+    let snoozed = t.app().snoozed.clone();
+    assert_eq!(snoozed.len(), 1);
+    assert_eq!(snoozed[0].0, id);
+    assert_eq!(snoozed[0].1, later + chrono::Duration::minutes(30));
+
+    // Half an hour on, it comes back; Open shows the task.
+    t.app().fixed_now = Some(later + chrono::Duration::minutes(31));
+    t.app().check_due(false);
+    t.steps();
+    assert_eq!(t.app().reminders.len(), 1);
+    t.click("Open");
+    assert!(t.app().reminders.is_empty());
+    assert_eq!(t.app().detail.as_ref().map(|d| d.id.clone()), Some(id));
+}
+
+#[test]
+fn reminders_already_due_at_start_stay_quiet_and_can_be_switched_off() {
+    let mut t = start();
+    let later = noon().date().and_hms_opt(15, 31, 0).unwrap();
+    t.app().fixed_now = Some(later);
+    t.app().check_due(true);
+    assert!(t.app().reminders.is_empty(), "nothing pops up at start");
+    t.app().check_due(false);
+    assert!(t.app().reminders.is_empty(), "and it is not announced later");
+
+    let mut t = start();
+    t.app().data.settings.notifications = false;
+    t.app().fixed_now = Some(later);
+    t.app().check_due(false);
+    assert!(t.app().reminders.is_empty());
+}

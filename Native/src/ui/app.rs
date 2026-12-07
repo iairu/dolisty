@@ -229,6 +229,10 @@ pub struct App {
     sparkles: Vec<Sparkle>,
     pending_key: Option<(char, f64)>,
     notified: HashSet<String>,
+    /// Reminders waiting to be shown, the first one on screen.
+    pub reminders: std::collections::VecDeque<super::reminder::Reminder>,
+    /// Snoozed reminders: task id and when to show it again.
+    pub snoozed: Vec<(String, chrono::NaiveDateTime)>,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -274,6 +278,8 @@ impl App {
             sparkles: Vec::new(),
             pending_key: None,
             notified: HashSet::new(),
+            reminders: Default::default(),
+            snoozed: Vec::new(),
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -446,6 +452,9 @@ impl App {
 
     fn after_completion(&mut self, before: karma::Karma, at: Option<Pos2>) {
         let today = self.today();
+        if self.data.settings.completion_sound && self.fixed_now.is_none() {
+            crate::sound::play(crate::sound::Sound::Complete);
+        }
         if self.data.settings.sparkles && self.data.settings.animations {
             if let Some(origin) = at {
                 for i in 0..12 {
@@ -968,8 +977,9 @@ impl App {
                 .last_due_check
                 .is_none_or(|t| t.elapsed().as_secs() >= 20)
         {
+            let first = self.last_due_check.is_none();
             self.last_due_check = Some(Instant::now());
-            self.check_due();
+            self.check_due(first);
         }
         let auto = self.data.settings.auto_export.clone();
         if auto.enabled
@@ -995,40 +1005,27 @@ impl App {
         }
     }
 
-    fn check_due(&mut self) {
+    /// Queue reminders for tasks that just came due. On the first check
+    /// after start, tasks that are already due are only noted, not shown.
+    pub fn check_due(&mut self, first: bool) {
         if !self.data.settings.notifications {
             return;
         }
         let now = self.now();
-        let due: Vec<(String, String, String)> = self
+        self.wake_snoozed(now);
+        let due: Vec<(String, String)> = self
             .data
             .due_now(now)
             .into_iter()
-            .map(|t| {
-                (
-                    t.id.clone(),
-                    t.display_title().to_string(),
-                    t.due_time.clone().unwrap_or_default(),
-                )
-            })
+            .map(|t| (t.id.clone(), t.due_time.clone().unwrap_or_default()))
             .collect();
-        for (id, title, time) in due {
+        for (id, time) in due {
             let key = format!("{id}@{time}@{}", now.date());
-            // Tasks already overdue when the app starts are not announced again.
             let fresh = self.notified.insert(key);
-            if fresh && self.last_due_check.is_some() {
-                self.toasts.push(Toast {
-                    text: format!("Due now: {title}"),
-                    until: -1.0,
-                    karma: false,
-                });
-                std::thread::spawn(move || {
-                    let _ = notify_rust::Notification::new()
-                        .appname("Dolisty")
-                        .summary("Due now")
-                        .body(&title)
-                        .show();
-                });
+            if fresh && !first {
+                if let Some(reminder) = self.reminder_for(&id) {
+                    self.remind(reminder);
+                }
             }
         }
     }
@@ -1206,6 +1203,7 @@ impl App {
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
+        self.reminder_window(&ctx);
         for action in std::mem::take(&mut self.actions) {
             self.apply(action);
         }

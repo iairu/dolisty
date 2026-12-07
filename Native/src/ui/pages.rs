@@ -481,6 +481,7 @@ impl App {
     pub(crate) fn settings_page(&mut self, ui: &mut Ui) {
         let p = self.pal;
         let before = self.data.settings.clone();
+        let mut test_reminder = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
         page_frame(ui, |ui| {
@@ -652,10 +653,44 @@ impl App {
                     ui.checkbox(&mut s.confirm_delete, "Ask before deleting tasks");
                     ui.end_row();
                     ui.label("Reminders");
-                    ui.checkbox(
-                        &mut s.notifications,
-                        "Notify when a task with a time comes due",
-                    );
+                    ui.vertical(|ui| {
+                        let mode = if !s.notifications {
+                            "off"
+                        } else if s.notification_mode == "manual" {
+                            "manual"
+                        } else {
+                            "timeout"
+                        };
+                        let mut picked = mode;
+                        egui::ComboBox::from_id_salt("reminder-mode")
+                            .selected_text(match mode {
+                                "off" => "Off",
+                                "manual" => "Keep until I close it",
+                                _ => "Close after 8 seconds",
+                            })
+                            .width(220.0)
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(&mut picked, "timeout", "Close after 8 seconds");
+                                ui.selectable_value(&mut picked, "manual", "Keep until I close it");
+                                ui.selectable_value(&mut picked, "off", "Off");
+                            })
+                            .response
+                            .on_hover_text("A window in the corner of the screen when a task with a time comes due")
+                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Reminders"));
+                        if picked != mode {
+                            s.notifications = picked != "off";
+                            if picked != "off" {
+                                s.notification_mode = picked.to_string();
+                            }
+                        }
+                        ui.checkbox(&mut s.notification_sound, "Play a sound with each reminder");
+                        if ui.button("Show a test reminder").clicked() {
+                            test_reminder = true;
+                        }
+                    });
+                    ui.end_row();
+                    ui.label("Sounds");
+                    ui.checkbox(&mut s.completion_sound, "Play a sound when a task is completed");
                     ui.end_row();
                 });
 
@@ -744,6 +779,9 @@ impl App {
         });
         if self.data.settings != before {
             self.settings_changed();
+        }
+        if test_reminder {
+            self.test_reminder();
         }
     }
 }
