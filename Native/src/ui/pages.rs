@@ -5,6 +5,7 @@ use super::theme::{self, THEMES};
 use super::widgets;
 use crate::core::karma;
 use crate::core::ops::{GroupBy, SortBy, View};
+use crate::i18n::{t, tf};
 use chrono::Local;
 use eframe::egui::accesskit::Role;
 use eframe::egui::{
@@ -493,6 +494,49 @@ impl App {
                 .num_columns(2)
                 .spacing(vec2(24.0, 10.0))
                 .show(ui, |ui| {
+                    ui.label(t("Language"));
+                    let lang_name = |code: &str| {
+                        crate::i18n::by_code(code)
+                            .map(|l| {
+                                if l.code == "en" {
+                                    l.name.to_string()
+                                } else {
+                                    format!("{} · {}", l.name, l.english)
+                                }
+                            })
+                            .unwrap_or_default()
+                    };
+                    let current = if s.language == "system" || s.language.is_empty() {
+                        tf!(
+                            "Match the system ({language})",
+                            language = crate::i18n::by_code(&crate::i18n::resolve("system"))
+                                .map(|l| l.name)
+                                .unwrap_or("English")
+                        )
+                    } else {
+                        lang_name(&s.language)
+                    };
+                    egui::ComboBox::from_id_salt("language")
+                        .selected_text(current)
+                        .width(200.0)
+                        .height(420.0)
+                        .show_ui(ui, |ui| {
+                            ui.selectable_value(
+                                &mut s.language,
+                                "system".to_string(),
+                                t("Match the system"),
+                            );
+                            for l in crate::i18n::LANGS {
+                                ui.selectable_value(
+                                    &mut s.language,
+                                    l.code.to_string(),
+                                    lang_name(l.code),
+                                );
+                            }
+                        })
+                        .response
+                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Language"));
+                    ui.end_row();
                     ui.label("Theme");
                     let current = if s.theme == "system" {
                         "Match the system"

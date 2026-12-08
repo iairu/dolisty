@@ -304,6 +304,9 @@ pub struct App {
     last_due_check: Option<Instant>,
     last_auto_export: Instant,
     applied_theme: Option<(Pal, String)>,
+    /// The language in use, and whether the fonts for every language are
+    /// loaded (for the language list in Settings).
+    applied_lang: Option<(String, bool)>,
 }
 
 impl App {
@@ -366,6 +369,7 @@ impl App {
             last_due_check: None,
             last_auto_export: Instant::now(),
             applied_theme: None,
+            applied_lang: None,
             data,
         }
     }
@@ -1113,6 +1117,27 @@ impl App {
         }
     }
 
+    /// The interface language, and the computer's fonts for its script.
+    fn lang_tick(&mut self, ctx: &egui::Context) {
+        let code = crate::i18n::resolve(&self.data.settings.language);
+        crate::i18n::set(&code);
+        let all =
+            self.page == Page::Settings || self.applied_lang.as_ref().is_some_and(|(_, all)| *all);
+        let want = (code, all);
+        if self.applied_lang.as_ref() == Some(&want) {
+            return;
+        }
+        let script = crate::i18n::current().script;
+        let had_extra = self.applied_lang.as_ref().is_some_and(|(c, all)| {
+            *all || crate::i18n::by_code(c)
+                .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
+        });
+        if script != crate::i18n::Script::Bundled || all || had_extra {
+            theme::install_fonts_with(ctx, &theme::scripts_for(script, all));
+        }
+        self.applied_lang = Some(want);
+    }
+
     /// Background work once per frame: theme, saving, due reminders, auto export.
     fn tick(&mut self, ctx: &egui::Context) {
         let system_dark = ctx
@@ -1133,6 +1158,7 @@ impl App {
             ctx.set_zoom_factor(theme::scale(&size));
             self.applied_theme = Some((pal, size));
         }
+        self.lang_tick(ctx);
         self.sync_tick(ctx);
         self.files_tick();
         self.focus_tick(ctx);
