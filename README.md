@@ -71,7 +71,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
-* **Speaks your language:** the whole interface is translatable, with Slovak complete and 21 more languages ready for translators.
+* **Speaks your language:** the whole interface is translatable, available in English, Slovak, Czech, German, French, Spanish, Italian and Portuguese (Brazil), with 15 more languages ready for translators.
 * **Yours:** one JSON file on disk, optional encrypted sync over your own Wi-Fi or LAN, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
 
 ## Screenshots
@@ -156,13 +156,13 @@ All screenshots are taken automatically by CI from the demo data on every build,
 
 ## How Dolisty compares
 
-From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare): Dolisty 0.3 against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
+From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
 | TickTick | 91% | `██████████████████░░` | 48 | 4 |
+| **Dolisty** | **85%** | `█████████████████░░░` | 44 | 6 |
 | Todoist | 85% | `█████████████████░░░` | 46 | 2 |
-| **Dolisty** | **81%** | `████████████████░░░░` | 42 | 5 |
 | Any.do | 66% | `█████████████░░░░░░░` | 29 | 15 |
 | Things 3 | 55% | `███████████░░░░░░░░░` | 24 | 13 |
 | MS To Do | 46% | `█████████░░░░░░░░░░░` | 18 | 15 |
@@ -171,20 +171,19 @@ From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare)
 
 | Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Capture | 5 | 3 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 |
+| Capture | 5 | 3.5 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 |
 | Organize | 11 | 11 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 |
 | Schedule | 8 | 7 🏆 | 7 🏆 | 7 🏆 | 3.5 | 5.5 | 6 |
 | Views | 9 | 8.5 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 |
-| Focus and motivation | 5 | 4 | 3 | 4.5 🏆 | 0 | 0 | 1 |
+| Focus and motivation | 5 | 5 🏆 | 3 | 4.5 | 0 | 0 | 1 |
 | Platforms and data | 11 | 6 | 9.5 🏆 | 9.5 🏆 | 7.5 | 5.5 | 8 |
-| Interface | 6 | 5 | 6 🏆 | 5.5 | 4 | 5.5 | 4 |
+| Interface | 6 | 6 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 |
 
-**Dolisty has, most others don't:** a mind map per task (only Dolisty) · an Eisenhower matrix · a timeline · a focus timer · a habit tracker · points, levels, streaks and achievements · no account needed · free and open source.
+**Dolisty has, most others don't:** Eisenhower matrix · Timeline · Mind map per task · Focus or Pomodoro timer · Habit tracker · Points, levels, streaks, achievements · Works without an account · Free, open source.
 
-**Still missing or partial:** mobile apps, a web app, sharing with other people, location reminders, capture from email or chat, voice capture, and calendar account sync (Dolisty writes and reads `.ics` files instead).
+**Dolisty missing or partial:** Capture from email, browser or chat · Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Sync between devices (partly) · Mobile apps · Desktop on Windows, macOS and Linux (partly) · Web app · Sharing and assignees · API, automation or command line (partly) · Tray, widgets or menu bar (partly).
 
-> [!NOTE]
-> The scores above are the ones published on the website, checked against each app's help pages and changelogs on 8 December 2026. They were taken before the [Ollama assistant](#assistant-ollama) and the [Slovak translation](#languages) landed, which Dolisty now has; counting those would lift it to about 85%. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.
+Other apps were checked against their help pages and changelogs on 8 December 2026. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing; <sup>0.3</sup> = new or improved in Dolisty 0.3)</summary>
@@ -195,7 +194,7 @@ From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare)
 | Quick add with natural language | ● | ● | ● | ◐ | ● | ● |
 | Quick add from any app (global shortcut) <sup>0.3</sup> | ● | ● | ● | ○ | ● | ◐ |
 | Capture from email, browser or chat | ○ | ● | ● | ● | ● | ● |
-| Voice or AI capture | ○ | ● | ● | ○ | ◐ | ● |
+| Voice or AI capture <sup>0.3</sup> | ◐ | ● | ● | ○ | ◐ | ● |
 | Task and project templates <sup>0.3</sup> | ● | ● | ● | ○ | ◐ | ● |
 | **Organize** | | | | | | |
 | Projects or lists | ● | ● | ● | ● | ● | ● |
@@ -233,7 +232,7 @@ From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare)
 | Habit tracker <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
 | Points, levels, streaks, achievements | ● | ● | ◐ | ○ | ○ | ○ |
 | Productivity statistics <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ○ |
-| AI assistant | ○ | ● | ● | ○ | ○ | ● |
+| AI assistant <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ● |
 | **Platforms and data** | | | | | | |
 | Sync between devices <sup>0.3</sup> | ◐ | ● | ● | ● | ● | ● |
 | Mobile apps | ○ | ● | ● | ● | ◐ | ● |
@@ -252,7 +251,7 @@ From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare)
 | Drag and drop | ● | ● | ● | ● | ● | ● |
 | Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ |
 | Themes | ● | ● | ● | ◐ | ◐ | ◐ |
-| Languages other than English | ○ | ● | ● | ● | ● | ● |
+| Languages other than English <sup>0.3</sup> | ● | ● | ● | ● | ● | ● |
 
 </details>
 
@@ -438,7 +437,13 @@ The whole interface, including dates, plurals, the history log, karma, filters a
 | --- | --- |
 | English | ✅ complete |
 | Slovak (slovenčina) | ✅ complete |
-| Czech, German, Spanish, French, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Dutch, Polish, Portuguese (Brazil), Romanian, Russian, Swedish, Turkish, Ukrainian, Vietnamese, Chinese (Simplified and Traditional) | 📝 catalogs ready, translations welcome |
+| Czech (čeština) | ✅ complete |
+| German (Deutsch) | ✅ complete |
+| French (français) | ✅ complete |
+| Spanish (español) | ✅ complete |
+| Italian (italiano) | ✅ complete |
+| Portuguese, Brazil (português) | ✅ complete |
+| Dutch, Hindi, Hungarian, Indonesian, Japanese, Korean, Polish, Romanian, Russian, Swedish, Turkish, Ukrainian, Vietnamese, Chinese (Simplified and Traditional) | 📝 catalogs ready, translations welcome |
 
 A missing text falls back to English. See [`i18n/README.md`](i18n/README.md) for how to add or improve a translation; `python3 Scripts/i18n.py` reports coverage.
 
@@ -480,11 +485,11 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 
 Being worked on now:
 
-* **More translations:** catalogs for 21 more languages are in place and waiting for translators.
+* **More translations:** catalogs for 15 more languages are in place and waiting for translators.
 * **Web app** that runs locally in the browser, at [dolisty.vercel.app/app](https://dolisty.vercel.app/app).
 * **Mobile app.**
 
-Already landed after 0.3.0: the Ollama assistant pane, the translation system with Slovak, and plain-text list import and export.
+Already landed after 0.3.0: the Ollama assistant pane, the translation system with Slovak, Czech, German, French, Spanish, Italian and Portuguese (Brazil), and plain-text list import and export.
 
 Later:
 
