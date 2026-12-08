@@ -308,6 +308,10 @@ pub struct App {
     /// The language in use, and whether the fonts for every language are
     /// loaded (for the language list in Settings).
     applied_lang: Option<(String, bool)>,
+    /// The header width the full set of header controls needed when they
+    /// last did not fit (longer labels in some languages); below it the
+    /// header folds the view options into one menu.
+    pub(crate) wide_header_needs: f32,
 }
 
 impl App {
@@ -372,6 +376,7 @@ impl App {
             last_auto_export: Instant::now(),
             applied_theme: None,
             applied_lang: None,
+            wide_header_needs: 0.0,
             data,
         }
     }

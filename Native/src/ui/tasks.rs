@@ -194,40 +194,50 @@ impl App {
                     });
                     return;
                 }
+                let full = ui.available_width();
+                let wide = self.layout == Layout::Wide && full >= self.wide_header_needs;
                 ui.horizontal(|ui| {
                     self.header_title(ui, 22.0);
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if self.layout == Layout::Wide {
-                            let dark = p.dark;
-                            if widgets::quiet_button(
-                                ui,
-                                &p,
-                                if dark { t("Light") } else { t("Dark") },
-                            )
-                            .on_hover_text(t("Switch between the light and dark theme"))
-                            .clicked()
-                            {
-                                self.flip_theme();
+                    let title_end = ui.min_rect().right();
+                    let right =
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if wide {
+                                let dark = p.dark;
+                                if widgets::quiet_button(
+                                    ui,
+                                    &p,
+                                    if dark { t("Light") } else { t("Dark") },
+                                )
+                                .on_hover_text(t("Switch between the light and dark theme"))
+                                .clicked()
+                                {
+                                    self.flip_theme();
+                                }
+                                let mut show = self.data.settings.show_completed;
+                                if ui
+                                    .checkbox(&mut show, t("Completed"))
+                                    .on_hover_text(t("Show completed tasks (H)"))
+                                    .changed()
+                                {
+                                    self.data.settings.show_completed = show;
+                                    self.settings_changed();
+                                }
+                                if matches!(self.mode, Mode::List | Mode::Board) {
+                                    self.sort_combo(ui);
+                                    self.group_combo(ui);
+                                }
+                            } else {
+                                self.view_options_menu(ui);
                             }
-                            let mut show = self.data.settings.show_completed;
-                            if ui
-                                .checkbox(&mut show, t("Completed"))
-                                .on_hover_text(t("Show completed tasks (H)"))
-                                .changed()
-                            {
-                                self.data.settings.show_completed = show;
-                                self.settings_changed();
-                            }
-                            if matches!(self.mode, Mode::List | Mode::Board) {
-                                self.sort_combo(ui);
-                                self.group_combo(ui);
-                            }
-                        } else {
-                            self.view_options_menu(ui);
-                        }
-                        ui.add_space(6.0);
-                        self.mode_switch(ui, hints, false);
-                    });
+                            ui.add_space(6.0);
+                            self.mode_switch(ui, hints, false);
+                            ui.min_rect().left()
+                        });
+                    let overlap = title_end + 12.0 - right.inner;
+                    if wide && overlap > 0.0 {
+                        self.wide_header_needs = full + overlap;
+                        ui.ctx().request_repaint();
+                    }
                 });
             });
     }
@@ -1992,7 +2002,7 @@ impl App {
                         }
                         if list.is_empty() {
                             ui.label(
-                                egui::RichText::new(t("      Nothing planned"))
+                                egui::RichText::new(format!("      {}", t("Nothing planned")))
                                     .font(theme::body(12.0))
                                     .color(p.muted),
                             );

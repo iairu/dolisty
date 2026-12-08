@@ -1,5 +1,4 @@
 {
-  "      Nothing planned": "      Nothing planned",
   " (paused)": " (paused)",
   " at {time}": " at {time}",
   " min": " min",
@@ -408,6 +407,7 @@
   "Nothing due today.": "Nothing due today.",
   "Nothing has happened yet.": "Nothing has happened yet.",
   "Nothing parked for some day. Right-click a task and choose Someday.": "Nothing parked for some day. Right-click a task and choose Someday.",
+  "Nothing planned": "Nothing planned",
   "Nothing scheduled. Add a date to a task, e.g. \"friday\" or \"12.12.\"": "Nothing scheduled. Add a date to a task, e.g. \"friday\" or \"12.12.\"",
   "Nothing to plan: no late, due or undated important tasks.": "Nothing to plan: no late, due or undated important tasks.",
   "Nothing to redo.": "Nothing to redo.",
