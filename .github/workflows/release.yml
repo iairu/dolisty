@@ -332,31 +332,31 @@ jobs:
 
     steps:
       - name: Download Web Build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: web-build-zip
           path: ./artifacts
 
       - name: Download macOS Intel DMG
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: macos-dmg-intel
           path: ./artifacts
 
       - name: Download macOS ARM DMG
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: macos-dmg-arm
           path: ./artifacts
 
       - name: Download Windows NSIS
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: windows-nsis
           path: ./artifacts
 
       - name: Download Windows MSI
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: windows-msi
           path: ./artifacts

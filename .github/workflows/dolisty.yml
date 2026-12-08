@@ -193,7 +193,7 @@ jobs:
           sparse-checkout: |
             /packaging/windows/
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dolisty-windows-installer
           path: dist
@@ -219,11 +219,11 @@ jobs:
           sparse-checkout: |
             /Native/packaging/RELEASE_NOTES.md
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dolisty-windows-installer
           path: installers
