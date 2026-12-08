@@ -811,6 +811,75 @@ impl AppData {
     }
 }
 
+impl AppData {
+    /// Reminders whose time has come in the last 12 hours, as (task id, a
+    /// key naming this one reminder). A task reminds at its due time, or at
+    /// each of its own reminders before it; a task with a date but no time
+    /// reminds at the default reminder time, if Settings set one.
+    pub fn reminders_due(&self, now: NaiveDateTime) -> Vec<(String, String)> {
+        let default_time = recurrence::parse_time(&self.settings.default_reminder_time)
+            .and_then(|t| chrono::NaiveTime::parse_from_str(&t, "%H:%M").ok());
+        let mut out = Vec::new();
+        for t in self.tasks.iter().filter(|t| !t.is_checked && !t.is_note()) {
+            let Some(date) = t.due_date else {
+                continue;
+            };
+            let time = t
+                .due_time
+                .as_deref()
+                .and_then(|x| chrono::NaiveTime::parse_from_str(x, "%H:%M").ok())
+                .or(default_time);
+            let Some(time) = time else {
+                continue;
+            };
+            let due = date.and_time(time);
+            let offsets: &[i32] = if t.reminders.is_empty() {
+                &[0]
+            } else {
+                &t.reminders
+            };
+            for &before in offsets {
+                let at = due - Duration::minutes(before as i64);
+                if at <= now && now - at < Duration::hours(12) {
+                    out.push((t.id.clone(), format!("{}@{}", t.id, at.format("%Y%m%d%H%M"))));
+                }
+            }
+        }
+        out
+    }
+}
+
+/// "30 minutes before", "1 day before", "At the due time".
+pub fn describe_reminder(before: i32) -> String {
+    let plural = |n: i32, unit: &str| format!("{n} {unit}{} before", if n == 1 { "" } else { "s" });
+    match before {
+        0 => "At the due time".into(),
+        b if b % 1440 == 0 => plural(b / 1440, "day"),
+        b if b % 60 == 0 => plural(b / 60, "hour"),
+        b => plural(b, "minute"),
+    }
+}
+
+/// Minutes before the due time, from "30m", "2h", "1d", "30 minutes".
+pub fn parse_reminder(text: &str) -> Option<i32> {
+    let t = text.trim().to_lowercase();
+    let t = t.trim_end_matches(" before").trim();
+    if t == "0" || t == "at time" || t == "on time" {
+        return Some(0);
+    }
+    let digits: String = t.chars().take_while(|c| c.is_ascii_digit()).collect();
+    let n: i32 = digits.parse().ok()?;
+    let unit = t[digits.len()..].trim();
+    let minutes = match unit {
+        "" | "m" | "min" | "mins" | "minute" | "minutes" => n,
+        "h" | "hr" | "hrs" | "hour" | "hours" => n * 60,
+        "d" | "day" | "days" => n * 1440,
+        "w" | "week" | "weeks" => n * 10080,
+        _ => return None,
+    };
+    (0..=60 * 24 * 30).contains(&minutes).then_some(minutes)
+}
+
 fn section_key(s: &Section) -> String {
     format!("1{:020.0}{}", s.sort_order.max(0.0), s.id)
 }
@@ -996,6 +1065,25 @@ mod tests {
         assert_eq!(d.groups_sorted()[0].id, DEFAULT_GROUP);
         d.delete_group(&g);
         assert_eq!(d.projects_in(DEFAULT_GROUP)[0].id, p);
+    }
+
+    #[test]
+    fn early_and_default_reminders() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Meeting at 10:30am");
+        assert!(d.reminders_due(at()).is_empty(), "10:30 is not here yet");
+        d.task_mut(&id).unwrap().reminders = vec![30, 0];
+        let due = d.reminders_due(at());
+        assert_eq!(due.len(), 1, "30 minutes before is 10:00");
+        add(&mut d, "Dated only today");
+        assert_eq!(d.reminders_due(at()).len(), 1);
+        d.settings.default_reminder_time = "9am".into();
+        assert_eq!(d.reminders_due(at()).len(), 2);
+        assert_eq!(parse_reminder("2h"), Some(120));
+        assert_eq!(parse_reminder("1 day before"), Some(1440));
+        assert_eq!(parse_reminder("soon"), None);
+        assert_eq!(describe_reminder(120), "2 hours before");
+        assert_eq!(describe_reminder(1), "1 minute before");
     }
 
     #[test]

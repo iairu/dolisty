@@ -171,6 +171,9 @@ pub struct Detail {
     pub due_input: String,
     pub time_input: String,
     pub repeat_input: String,
+    pub deadline_input: String,
+    pub duration_input: String,
+    pub reminder_input: String,
     pub month: NaiveDate,
     pub picker_open: bool,
     pub pan: egui::Vec2,
@@ -461,6 +464,12 @@ impl App {
             due_input: String::new(),
             time_input: task.due_time.clone().unwrap_or_default(),
             repeat_input: String::new(),
+            deadline_input: String::new(),
+            duration_input: task
+                .duration
+                .map(crate::core::parser::format_duration)
+                .unwrap_or_default(),
+            reminder_input: String::new(),
             month: widgets::first_of_month(task.due_date.unwrap_or_else(|| self.today())),
             picker_open: false,
             pan: egui::Vec2::ZERO,
@@ -1058,14 +1067,7 @@ impl App {
         }
         let now = self.now();
         self.wake_snoozed(now);
-        let due: Vec<(String, String)> = self
-            .data
-            .due_now(now)
-            .into_iter()
-            .map(|t| (t.id.clone(), t.due_time.clone().unwrap_or_default()))
-            .collect();
-        for (id, time) in due {
-            let key = format!("{id}@{time}@{}", now.date());
+        for (id, key) in self.data.reminders_due(now) {
             let fresh = self.notified.insert(key);
             if fresh && !first {
                 if let Some(reminder) = self.reminder_for(&id) {

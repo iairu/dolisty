@@ -1,5 +1,7 @@
 pub mod filter;
 pub mod history;
+pub mod ics;
+pub mod import;
 pub mod karma;
 pub mod mindmap;
 pub mod model;
