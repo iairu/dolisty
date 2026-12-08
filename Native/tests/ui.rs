@@ -790,7 +790,10 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
         std::thread::sleep(std::time::Duration::from_millis(50));
         t.steps();
     }
-    assert!(t.app().cloud_ui.error.is_some(), "the failed check is shown");
+    assert!(
+        t.app().cloud_ui.error.is_some(),
+        "the failed check is shown"
+    );
     assert!(!t.app().data.settings.cloud.enabled);
 }
 
@@ -818,4 +821,34 @@ fn a_place_can_be_set_on_a_task_by_its_coordinates() {
     assert!((place.latitude - 48.1486).abs() < 1e-6);
     assert!(!place.on_leave);
     assert!(!t.has("Save"), "the editor closes");
+}
+
+#[test]
+fn a_right_click_menu_in_the_drawer_shows_above_it() {
+    // Layers paint in order: whatever the drawer opens has to come after it.
+    fn above_drawer(t: &T) -> bool {
+        let order: Vec<egui::LayerId> = t.h.ctx.memory(|m| m.layer_ids().collect());
+        let drawer = [egui::Id::unique("drawer"), egui::Id::unique("drawer-shade")];
+        let at = order.iter().position(|l| l.id == drawer[0]);
+        let last = order
+            .iter()
+            .rposition(|l| l.order == egui::Order::Foreground && !drawer.contains(&l.id));
+        matches!((at, last), (Some(a), Some(b)) if b > a)
+    }
+    let mut t = start_narrow();
+    t.click("Menu");
+    assert!(t.app().drawer_open);
+    t.h.get_by_label("Work group").click_secondary();
+    t.steps();
+    assert!(t.has("Rename group"), "the group's menu is open");
+    assert!(
+        above_drawer(&t),
+        "the drawer covers its own right-click menu"
+    );
+    t.steps();
+    assert!(above_drawer(&t), "the menu stays above the drawer");
+    t.click("Rename group");
+    if t.app().drawer_open {
+        assert!(above_drawer(&t), "the drawer covers the rename dialog");
+    }
 }

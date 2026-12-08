@@ -336,7 +336,9 @@ fn window_glyph(painter: &egui::Painter, c: egui::Pos2, i: usize, maximized: boo
 impl App {
     /// The sidebar as a drawer over the page, for narrow windows.
     pub(crate) fn drawer(&mut self, ctx: &egui::Context, area: Rect) {
+        let raised = Id::new("drawer-raised");
         if !self.drawer_open {
+            ctx.data_mut(|d| d.remove::<bool>(raised));
             return;
         }
         let p = self.pal;
@@ -360,8 +362,13 @@ impl App {
         let width = SIDEBAR_W.min(area.width() - 48.0);
         let panel = Rect::from_min_size(area.min, vec2(width, area.height()));
         let layer = LayerId::new(Order::Foreground, Id::unique("drawer"));
-        ctx.move_to_top(shade);
-        ctx.move_to_top(layer);
+        // Raise the drawer once, as it opens. Raising it every frame would
+        // put it over the menus and dialogs opened from inside it.
+        if !ctx.data(|d| d.get_temp::<bool>(raised).unwrap_or(false)) {
+            ctx.move_to_top(shade);
+            ctx.move_to_top(layer);
+            ctx.data_mut(|d| d.insert_temp(raised, true));
+        }
         let mut ui = Ui::new(
             ctx.clone(),
             Id::unique("drawer-ui"),
