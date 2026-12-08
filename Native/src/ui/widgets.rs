@@ -494,7 +494,8 @@ pub fn markdown(ui: &mut Ui, p: &Pal, text: &str) {
         }
         ui.horizontal(|ui| {
             ui.add_space(indent);
-            ui.label(job);
+            // Wrap at the width set above; a row on its own would not.
+            ui.add(egui::Label::new(job).wrap());
         });
     }
 }

@@ -307,6 +307,8 @@ pub struct App {
     /// The language in use, and whether the fonts for every language are
     /// loaded (for the language list in Settings).
     applied_lang: Option<(String, bool)>,
+    /// The assistant pane's conversation and its Ollama connection.
+    pub assistant: super::assistant::Assistant,
 }
 
 impl App {
@@ -370,6 +372,7 @@ impl App {
             last_auto_export: Instant::now(),
             applied_theme: None,
             applied_lang: None,
+            assistant: Default::default(),
             data,
         }
     }
@@ -1308,6 +1311,7 @@ impl App {
                 'q' => self.open_quick_add(),
                 '?' => self.dialog = Dialog::Cheatsheet,
                 'm' => self.toggle_sidebar(),
+                'a' => self.toggle_assistant(),
                 '/' => {
                     if self.narrow() {
                         self.drawer_open = true;
@@ -1344,7 +1348,14 @@ impl App {
         self.keys(&ctx);
         let p = self.pal;
         let full = ui.max_rect();
-        self.layout = Layout::for_width(full.width());
+        // The assistant pane takes its width from the page beside it.
+        let window_narrow = Layout::for_width(full.width()) == Layout::Narrow;
+        let pane = if self.data.settings.assistant.open && !window_narrow {
+            self.assistant_width(full.width())
+        } else {
+            0.0
+        };
+        self.layout = Layout::for_width(full.width() - pane);
         self.short = full.height() < 640.0;
         if !self.narrow() {
             self.drawer_open = false;
@@ -1377,6 +1388,33 @@ impl App {
                     }
                     self.sidebar(ui)
                 });
+        }
+        self.assistant_tick(&ctx);
+        if self.data.settings.assistant.open {
+            let narrow = window_narrow;
+            let mut panel = egui::Panel::right("assistant")
+                .show_separator_line(true)
+                .frame(
+                    egui::Frame::new()
+                        .fill(p.sidebar)
+                        .inner_margin(egui::Margin::symmetric(12, 12)),
+                );
+            panel = if narrow {
+                // A small window gives the whole width to the conversation.
+                panel.resizable(false).exact_size(page.width())
+            } else {
+                let most = super::assistant::max_width(full.width());
+                panel
+                    .resizable(true)
+                    .default_size(pane)
+                    .size_range(super::assistant::MIN_WIDTH..=most)
+            };
+            let shown = panel.show(ui, |ui| self.assistant_pane(ui));
+            let width = shown.response.rect.width();
+            if !narrow && (width - self.data.settings.assistant.width).abs() > 1.0 {
+                self.data.settings.assistant.width = width;
+                self.touch();
+            }
         }
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(p.bg))
@@ -1671,7 +1709,7 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 24] = [
+pub const SHORTCUTS: [(&str, &str); 25] = [
     ("Q", "Quick add from anywhere"),
     ("N", "Type in the add field"),
     ("/", "Search"),
@@ -1690,6 +1728,7 @@ pub const SHORTCUTS: [(&str, &str); 24] = [
     ("C G", "New project group"),
     ("H", "Show or hide completed tasks"),
     ("M", "Show or hide the sidebar"),
+    ("A", "Show or hide the assistant"),
     (",", "Settings"),
     ("?", "This list"),
     ("Ctrl+Z", "Undo"),
