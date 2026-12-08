@@ -1,7 +1,7 @@
 {
   "name": "Dolisty",
   "short_name": "Dolisty",
-  "description": "Nested tasks, boards, a calendar and karma. Your tasks stay on this device.",
+  "description": "A free, open-source to-do list: nested tasks, board, calendar, habits, focus timer and karma. Works offline; your tasks stay on this device.",
   "start_url": "./",
   "scope": "./",
   "id": "/app/",
@@ -9,9 +9,16 @@
   "background_color": "#fbfaf7",
   "theme_color": "#E8321F",
   "categories": [
-    "productivity"
+    "productivity",
+    "utilities"
   ],
   "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
@@ -25,21 +32,66 @@
       "purpose": "any"
     },
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "orientation": "any",
   "shortcuts": [
     {
       "name": "Today",
-      "url": "./?page=today"
+      "url": "./?page=today",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Upcoming",
-      "url": "./?page=upcoming"
+      "url": "./?page=upcoming",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "screenshots": [
+    {
+      "src": "/assets/shots/today-light.webp",
+      "sizes": "1240x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Today view with priorities, tags and subtasks"
+    },
+    {
+      "src": "/assets/shots/board-light.webp",
+      "sizes": "1240x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Board view"
+    },
+    {
+      "src": "/assets/shots/calendar-light.webp",
+      "sizes": "1240x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Calendar week view"
     }
   ]
 }
