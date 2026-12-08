@@ -205,6 +205,28 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "dolisty.vercel.app"
+        }
+      ],
+      "destination": "https://dolisty.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "dolisty.vercel.app"
+        }
+      ],
+      "destination": "https://dolisty.app/:path*/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
