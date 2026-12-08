@@ -146,11 +146,12 @@ pub enum Dialog {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tab {
-    Notes,
-    Subtasks,
-    Comments,
+    /// Notes, subtasks, files and comments on one page.
+    Details,
+    /// Priority, date, repeat, project and tags; a pane of its own when
+    /// the window is wide.
+    Properties,
     MindMap,
-    Files,
 }
 
 /// The open task and the text being typed into its fields.
@@ -160,8 +161,12 @@ pub struct Detail {
     pub title: String,
     pub notes: String,
     pub preview: bool,
+    /// Put the cursor in the notes on the next frame.
+    pub focus_notes: bool,
     pub sub_input: String,
     pub comment_input: String,
+    /// Filters the task's comments.
+    pub comment_search: String,
     pub tag_input: String,
     pub due_input: String,
     pub time_input: String,
@@ -229,6 +234,13 @@ pub struct App {
     sparkles: Vec<Sparkle>,
     pending_key: Option<(char, f64)>,
     notified: HashSet<String>,
+    pub(crate) previews: super::preview::Cache,
+    /// The attached file shown large, by stored name.
+    pub preview_open: Option<String>,
+    /// Reminders waiting to be shown, the first one on screen.
+    pub reminders: std::collections::VecDeque<super::reminder::Reminder>,
+    /// Snoozed reminders: task id and when to show it again.
+    pub snoozed: Vec<(String, chrono::NaiveDateTime)>,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -274,6 +286,10 @@ impl App {
             sparkles: Vec::new(),
             pending_key: None,
             notified: HashSet::new(),
+            previews: Default::default(),
+            preview_open: None,
+            reminders: Default::default(),
+            snoozed: Vec::new(),
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -330,7 +346,27 @@ impl App {
     }
     /// Settings changes are saved but are not undo steps.
     pub fn settings_changed(&mut self) {
+        // Remember the last light and the last dark theme for the switch.
+        let s = &mut self.data.settings;
+        if s.theme != "system" {
+            if theme::is_dark(&s.theme) {
+                s.last_dark_theme = s.theme.clone();
+            } else {
+                s.last_light_theme = s.theme.clone();
+            }
+        }
         self.touch();
+    }
+
+    /// Switch between the last light and the last dark theme.
+    pub fn flip_theme(&mut self) {
+        let s = &mut self.data.settings;
+        s.theme = if self.pal.dark {
+            s.last_light_theme.clone()
+        } else {
+            s.last_dark_theme.clone()
+        };
+        self.settings_changed();
     }
     pub fn save_now(&mut self) {
         if let Some(store) = &self.store {
@@ -386,12 +422,14 @@ impl App {
         };
         self.detail = Some(Detail {
             id: id.to_string(),
-            tab: Tab::Notes,
+            tab: Tab::Details,
             title: task.title.clone(),
             notes: task.notes.clone(),
             preview: !task.notes.is_empty(),
+            focus_notes: false,
             sub_input: String::new(),
             comment_input: String::new(),
+            comment_search: String::new(),
             tag_input: String::new(),
             due_input: String::new(),
             time_input: task.due_time.clone().unwrap_or_default(),
@@ -425,6 +463,9 @@ impl App {
 
     fn after_completion(&mut self, before: karma::Karma, at: Option<Pos2>) {
         let today = self.today();
+        if self.data.settings.completion_sound && self.fixed_now.is_none() {
+            crate::sound::play(crate::sound::Sound::Complete);
+        }
         if self.data.settings.sparkles && self.data.settings.animations {
             if let Some(origin) = at {
                 for i in 0..12 {
@@ -842,7 +883,7 @@ impl App {
                 .detail
                 .as_ref()
                 .map(|d| (d.tab, d.pan, d.zoom))
-                .unwrap_or((Tab::Notes, egui::Vec2::ZERO, 1.0));
+                .unwrap_or((Tab::Details, egui::Vec2::ZERO, 1.0));
             self.open_detail(&id);
             if let Some(d) = &mut self.detail {
                 d.tab = tab;
@@ -922,7 +963,13 @@ impl App {
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
             .unwrap_or(false);
-        let pal = theme::palette(&self.data.settings.theme, system_dark);
+        let s = &self.data.settings;
+        let pal = theme::palette_with(
+            &s.theme,
+            system_dark,
+            &s.last_light_theme,
+            &s.last_dark_theme,
+        );
         let size = self.data.settings.font_size.clone();
         if self.applied_theme.as_ref() != Some(&(pal, size.clone())) {
             self.pal = pal;
@@ -941,8 +988,9 @@ impl App {
                 .last_due_check
                 .is_none_or(|t| t.elapsed().as_secs() >= 20)
         {
+            let first = self.last_due_check.is_none();
             self.last_due_check = Some(Instant::now());
-            self.check_due();
+            self.check_due(first);
         }
         let auto = self.data.settings.auto_export.clone();
         if auto.enabled
@@ -968,40 +1016,27 @@ impl App {
         }
     }
 
-    fn check_due(&mut self) {
+    /// Queue reminders for tasks that just came due. On the first check
+    /// after start, tasks that are already due are only noted, not shown.
+    pub fn check_due(&mut self, first: bool) {
         if !self.data.settings.notifications {
             return;
         }
         let now = self.now();
-        let due: Vec<(String, String, String)> = self
+        self.wake_snoozed(now);
+        let due: Vec<(String, String)> = self
             .data
             .due_now(now)
             .into_iter()
-            .map(|t| {
-                (
-                    t.id.clone(),
-                    t.display_title().to_string(),
-                    t.due_time.clone().unwrap_or_default(),
-                )
-            })
+            .map(|t| (t.id.clone(), t.due_time.clone().unwrap_or_default()))
             .collect();
-        for (id, title, time) in due {
+        for (id, time) in due {
             let key = format!("{id}@{time}@{}", now.date());
-            // Tasks already overdue when the app starts are not announced again.
             let fresh = self.notified.insert(key);
-            if fresh && self.last_due_check.is_some() {
-                self.toasts.push(Toast {
-                    text: format!("Due now: {title}"),
-                    until: -1.0,
-                    karma: false,
-                });
-                std::thread::spawn(move || {
-                    let _ = notify_rust::Notification::new()
-                        .appname("Dolisty")
-                        .summary("Due now")
-                        .body(&title)
-                        .show();
-                });
+            if fresh && !first {
+                if let Some(reminder) = self.reminder_for(&id) {
+                    self.remind(reminder);
+                }
             }
         }
     }
@@ -1153,21 +1188,34 @@ impl App {
                         .fill(p.sidebar)
                         .inner_margin(egui::Margin::symmetric(10, 12)),
                 )
-                .show(ui, |ui| self.sidebar(ui));
+                .show(ui, |ui| {
+                    if p.look == theme::Look::Classic2012 {
+                        let rect = ui.max_rect().expand2(vec2(10.0, 12.0));
+                        theme::paint_noise(ui.painter(), rect);
+                    }
+                    self.sidebar(ui)
+                });
         }
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(p.bg))
-            .show(ui, |ui| self.main(ui));
+            .show(ui, |ui| {
+                if p.look == theme::Look::Classic2012 {
+                    theme::paint_noise(ui.painter(), ui.max_rect());
+                }
+                self.main(ui)
+            });
         self.drawer(&ctx, page);
         if let Some(bar) = bar {
             self.titlebar(&ctx, bar);
             self.window_edges(ui, full);
         }
         self.detail_modal(&ctx);
+        self.preview_modal(&ctx);
         self.dialogs(&ctx);
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
+        self.reminder_window(&ctx);
         for action in std::mem::take(&mut self.actions) {
             self.apply(action);
         }

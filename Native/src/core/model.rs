@@ -427,6 +427,10 @@ impl Default for AutoExport {
 pub struct Settings {
     /// `system`, or a theme id from `ui::theme`.
     pub theme: String,
+    /// The light and dark theme picked last: the light/dark switch and
+    /// `system` move between these two.
+    pub last_light_theme: String,
+    pub last_dark_theme: String,
     /// `small`, `medium`, `large`.
     pub font_size: String,
     pub compact_mode: bool,
@@ -436,6 +440,12 @@ pub struct Settings {
     pub animations: bool,
     pub confirm_delete: bool,
     pub notifications: bool,
+    /// How a reminder window closes: `timeout` (after 8 seconds) or `manual`.
+    pub notification_mode: String,
+    /// Play a tone when a reminder appears.
+    pub notification_sound: bool,
+    /// Play a short tone when a task is completed.
+    pub completion_sound: bool,
     /// `list`, `board` or `calendar`.
     pub default_view: String,
     /// `default`, `priority`, `date`, `name`.
@@ -453,6 +463,8 @@ impl Default for Settings {
     fn default() -> Self {
         Settings {
             theme: "system".into(),
+            last_light_theme: "light".into(),
+            last_dark_theme: "dark".into(),
             font_size: "medium".into(),
             compact_mode: true,
             keyboard_hints: true,
@@ -461,6 +473,9 @@ impl Default for Settings {
             animations: true,
             confirm_delete: true,
             notifications: true,
+            notification_mode: "timeout".into(),
+            notification_sound: true,
+            completion_sound: false,
             default_view: "list".into(),
             default_sort: "default".into(),
             default_group_by: "date".into(),

@@ -96,6 +96,10 @@ pub fn paint_checkbox(
     hovered: bool,
 ) {
     let size = 18.0;
+    if p.look.square_checkbox() {
+        paint_square_checkbox(painter, p, centre, checked, priority, hovered);
+        return;
+    }
     if checked {
         paint_mark(
             painter,
@@ -117,6 +121,63 @@ pub fn paint_checkbox(
         size / 2.0 - 1.0,
         Stroke::new(if priority < 4 { 2.0 } else { 1.6 }, colour),
     );
+}
+
+/// The square checkbox of the Retro 98 and Retro XP themes.
+fn paint_square_checkbox(
+    painter: &Painter,
+    p: &Pal,
+    centre: Pos2,
+    checked: bool,
+    priority: u8,
+    hovered: bool,
+) {
+    let rect = Rect::from_center_size(centre, vec2(14.0, 14.0));
+    let retro = p.look == theme::Look::Retro98;
+    painter.rect_filled(
+        rect,
+        CornerRadius::same(if retro { 0 } else { 2 }),
+        if hovered && !retro {
+            theme::hex(0xFFF0CF)
+        } else {
+            Color32::WHITE
+        },
+    );
+    if retro {
+        theme::paint_bevel(painter, rect, false);
+    } else {
+        painter.rect_stroke(
+            rect,
+            CornerRadius::same(2),
+            Stroke::new(1.0, theme::hex(0x1C5180)),
+            StrokeKind::Inside,
+        );
+    }
+    // The priority shows as an inner frame.
+    if priority < 4 && !checked {
+        painter.rect_stroke(
+            rect.shrink(2.5),
+            CornerRadius::ZERO,
+            Stroke::new(1.5, p.priority(priority)),
+            StrokeKind::Inside,
+        );
+    }
+    if checked {
+        let tick = if retro {
+            Color32::BLACK
+        } else {
+            theme::hex(0x21A121)
+        };
+        let c = rect.center();
+        painter.add(egui::Shape::line(
+            vec![
+                c + vec2(-4.0, 0.0),
+                c + vec2(-1.0, 3.0),
+                c + vec2(4.5, -3.5),
+            ],
+            Stroke::new(2.2, tick),
+        ));
+    }
 }
 
 /// The round checkbox as a widget of its own.
@@ -203,6 +264,23 @@ pub fn primary_button(ui: &mut Ui, p: &Pal, text: &str) -> Response {
     )
     .fill(p.accent)
     .stroke(Stroke::NONE);
+    if p.look == theme::Look::Retro98 {
+        // A grey raised key with black text.
+        let button = egui::Button::new(
+            egui::RichText::new(text)
+                .color(Color32::BLACK)
+                .font(theme::semi(13.5)),
+        )
+        .fill(theme::hex(0xC0C0C0))
+        .stroke(Stroke::NONE);
+        let response = ui.add(button);
+        theme::paint_bevel(
+            ui.painter(),
+            response.rect,
+            !response.is_pointer_button_down_on(),
+        );
+        return response;
+    }
     ui.add(button)
 }
 

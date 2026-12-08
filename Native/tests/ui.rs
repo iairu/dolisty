@@ -242,8 +242,10 @@ fn a_row_opens_the_details_and_edits_stick() {
     assert!(t.has_text("Subtasks"));
     t.click("P3");
     assert_eq!(t.task("Finish the brand book").priority, 3);
-    t.click_first("Subtasks 3");
-    assert!(t.has_text("Write the voice chapter"));
+    assert!(
+        t.has_text("Write the voice chapter"),
+        "subtasks show without switching tabs"
+    );
     t.click("Close");
     assert!(t.app().detail.is_none());
 }
@@ -501,4 +503,175 @@ fn every_page_draws_in_a_narrow_window() {
     t.app().open_detail(&id);
     t.steps();
     assert!(t.has("Close"));
+}
+
+#[test]
+fn notes_subtasks_files_and_comments_share_one_page() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    for heading in [
+        "Notes",
+        "Subtasks",
+        "Files",
+        "Comments",
+        "Write the voice chapter",
+    ] {
+        assert!(t.has_text(heading), "{heading} is on the task page");
+    }
+    assert!(t.has_text("Mind map"), "the mind map keeps its own tab");
+    assert!(!t.has("+ Node"), "the mind map waits behind its tab");
+    t.click("Mind map");
+    assert_eq!(
+        t.app().detail.as_ref().unwrap().tab,
+        dolisty::ui::app::Tab::MindMap
+    );
+    t.click("Details");
+    assert!(t.has_text("Write the voice chapter"));
+}
+
+#[test]
+fn a_subtask_added_on_the_task_page_lands_under_it() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    let parent = t.task("Finish the brand book").id;
+    let field = egui::Id::unique("detail-subtask");
+    t.h.ctx.memory_mut(|m| m.request_focus(field));
+    t.steps();
+    t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+        .type_text("Pick the photos");
+    t.steps();
+    t.h.key_press(egui::Key::Enter);
+    t.steps();
+    assert_eq!(
+        t.task("Pick the photos").parent_id.as_deref(),
+        Some(parent.as_str())
+    );
+}
+
+#[test]
+fn a_due_task_shows_a_reminder_that_can_snooze_and_open() {
+    let mut t = start();
+    let id = t.task("Book dentist appointment").id;
+    let later = noon().date().and_hms_opt(15, 31, 0).unwrap();
+    t.app().fixed_now = Some(later);
+    t.app().check_due(false);
+    t.steps();
+    assert_eq!(t.app().reminders.len(), 1);
+    assert!(t.has("Reminder"));
+    assert!(t.has_text("due 15:30"));
+    t.click("30 min");
+    assert!(t.app().reminders.is_empty(), "snoozing closes the reminder");
+    let snoozed = t.app().snoozed.clone();
+    assert_eq!(snoozed.len(), 1);
+    assert_eq!(snoozed[0].0, id);
+    assert_eq!(snoozed[0].1, later + chrono::Duration::minutes(30));
+
+    // Half an hour on, it comes back; Open shows the task.
+    t.app().fixed_now = Some(later + chrono::Duration::minutes(31));
+    t.app().check_due(false);
+    t.steps();
+    assert_eq!(t.app().reminders.len(), 1);
+    t.click("Open");
+    assert!(t.app().reminders.is_empty());
+    assert_eq!(t.app().detail.as_ref().map(|d| d.id.clone()), Some(id));
+}
+
+#[test]
+fn reminders_already_due_at_start_stay_quiet_and_can_be_switched_off() {
+    let mut t = start();
+    let later = noon().date().and_hms_opt(15, 31, 0).unwrap();
+    t.app().fixed_now = Some(later);
+    t.app().check_due(true);
+    assert!(t.app().reminders.is_empty(), "nothing pops up at start");
+    t.app().check_due(false);
+    assert!(
+        t.app().reminders.is_empty(),
+        "and it is not announced later"
+    );
+
+    let mut t = start();
+    t.app().data.settings.notifications = false;
+    t.app().fixed_now = Some(later);
+    t.app().check_due(false);
+    assert!(t.app().reminders.is_empty());
+}
+
+#[test]
+fn attached_pictures_and_texts_show_a_preview() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::new(dir.path().to_path_buf());
+    let picture = dir.path().join("sketch.png");
+    image::RgbaImage::from_pixel(40, 20, image::Rgba([232, 50, 31, 255]))
+        .save(&picture)
+        .unwrap();
+    let text = dir.path().join("plan.txt");
+    std::fs::write(&text, "Step one\nStep two\n").unwrap();
+    let png = store.attach(&picture).unwrap();
+    let txt = store.attach(&text).unwrap();
+
+    let mut app = App::new(demo::data(noon()), Some(store));
+    app.fixed_now = Some(noon());
+    app.data.settings.theme = "light".into();
+    app.view = View::Today;
+    let id = app
+        .data
+        .tasks
+        .iter()
+        .find(|t| t.title == "Finish the brand book")
+        .unwrap()
+        .id
+        .clone();
+    app.data.edit(&id, "attachments", |t| {
+        t.attachments = vec![png.clone(), txt]
+    });
+    let mut t = harness(app);
+    t.click("Finish the brand book");
+    assert!(t.has("Preview sketch.png"));
+    assert!(t.has("Preview plan.txt"));
+    // The files sit below the fold of the task page.
+    t.h.get_by_label("Preview sketch.png").click_accesskit();
+    t.steps();
+    assert_eq!(t.app().preview_open.as_deref(), Some(png.as_str()));
+    assert!(t.has("Open in its app"));
+}
+
+#[test]
+fn comments_can_be_searched() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    t.app().data.edit(&id, "comments", |task| {
+        task.comments.push(dolisty::core::model::Comment {
+            text: "Printer wants the files by Friday".into(),
+            ..Default::default()
+        })
+    });
+    t.click("Finish the brand book");
+    assert!(t.has_text("Printer wants the files"));
+    let before = t.h.query_all_by_label_contains("Printer").count();
+    t.app().detail.as_mut().unwrap().comment_search = "zzz".into();
+    t.steps();
+    assert!(!t.has_text("Printer wants the files"));
+    assert!(t.has_text("No comments with"));
+    t.app().detail.as_mut().unwrap().comment_search = "printer".into();
+    t.steps();
+    assert_eq!(t.h.query_all_by_label_contains("Printer").count(), before);
+}
+
+#[test]
+fn task_properties_sit_in_a_side_pane_or_their_own_tab() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    assert!(t.has("Priority"), "wide: the pane shows next to the notes");
+    assert!(!t.has("Properties"));
+    t.click("Close");
+
+    let mut t = start_narrow();
+    let id = t.task("Finish the brand book").id;
+    t.app().act(Action::Open(id));
+    t.steps();
+    assert!(!t.has("Priority"), "narrow: the properties wait behind a tab");
+    t.click("Properties");
+    assert!(t.has("Priority"));
+    t.click("P2");
+    assert_eq!(t.task("Finish the brand book").priority, 2);
 }

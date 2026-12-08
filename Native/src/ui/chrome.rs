@@ -53,8 +53,20 @@ impl App {
         let ui = &mut ui;
         let painter = ui.painter().clone();
         painter.rect_filled(bar, 0.0, p.bg);
-        // The bar continues the sidebar's colour above the docked sidebar.
-        if self.data.settings.sidebar_open && !self.narrow() {
+        let coloured = p.bar.is_some();
+        if let Some([from, to]) = p.bar {
+            // Older themes paint the bar in their own colours, greyed out
+            // while the window is in the background (as their systems did).
+            let (from, to) = if focused {
+                (from, to)
+            } else if p.look == theme::Look::Retro98 {
+                (theme::hex(0x808080), theme::hex(0xB5B5B5))
+            } else {
+                (from.gamma_multiply(0.75), to.gamma_multiply(0.75))
+            };
+            theme::paint_gradient(&painter, bar, from, to, p.look == theme::Look::Retro98);
+        } else if self.data.settings.sidebar_open && !self.narrow() {
+            // The bar continues the sidebar's colour above the docked sidebar.
             painter.rect_filled(
                 Rect::from_min_max(bar.min, pos2(bar.left() + SIDEBAR_W, bar.bottom())),
                 0.0,
@@ -75,7 +87,17 @@ impl App {
             self.window_cmd.push(ViewportCommand::StartDrag);
         }
 
-        let text = if focused { p.text } else { p.muted };
+        let text = match (coloured, focused) {
+            (true, true) => p.bar_text,
+            (true, false) => p.bar_text.gamma_multiply(0.8),
+            (false, true) => p.text,
+            (false, false) => p.muted,
+        };
+        let hover_fill = if coloured {
+            Color32::from_white_alpha(46)
+        } else {
+            p.hover
+        };
         let mut x = bar.left() + 8.0;
         if self.wants_menu_button() {
             let r = Rect::from_min_size(pos2(x, bar.top() + 4.0), vec2(36.0, bar.height() - 8.0));
@@ -83,7 +105,7 @@ impl App {
             let open = self.narrow() && self.drawer_open;
             response.widget_info(|| WidgetInfo::selected(Role::Button, true, open, "Menu"));
             if response.hovered() || open {
-                painter.rect_filled(r, CornerRadius::same(6), p.hover);
+                painter.rect_filled(r, CornerRadius::same(p.look.radius()), hover_fill);
             }
             let c = r.center();
             for dy in [-5.0, 0.0, 5.0] {
@@ -100,7 +122,9 @@ impl App {
 
         // The lockup: the mark, then "do" heavy and "listy" light.
         let mark = Rect::from_center_size(pos2(x + 16.0, bar.center().y - 1.0), vec2(22.0, 22.0));
-        let (ring, tick) = if focused {
+        let (ring, tick) = if coloured {
+            (text, text)
+        } else if focused {
             (p.accent, p.accent)
         } else {
             (p.muted, p.muted)
@@ -121,13 +145,13 @@ impl App {
             let title = self.view_title();
             let room = (bar.right() - buttons - 12.0) - (word_end + 16.0);
             if room > 60.0 {
-                let galley =
-                    widgets::fit(&painter, &title, theme::body(12.5), p.muted, room, false);
+                let colour = if coloured { text } else { p.muted };
+                let galley = widgets::fit(&painter, &title, theme::body(12.5), colour, room, false);
                 let left = (bar.center().x - galley.size().x / 2.0).max(word_end + 16.0);
                 painter.galley(
                     pos2(left, bar.center().y - galley.size().y / 2.0),
                     galley,
-                    p.muted,
+                    colour,
                 );
             }
         }
@@ -148,6 +172,26 @@ impl App {
             let response = ui.interact(r, Id::unique(("window-button", i)), Sense::click());
             response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
             let hot = response.hovered();
+            let pressed = response.is_pointer_button_down_on();
+            if let Some(colour) = self.styled_window_button(&painter, r, i, hot, pressed, focused) {
+                let stroke = Stroke::new(
+                    if p.look == theme::Look::Retro98 {
+                        1.6
+                    } else {
+                        1.8
+                    },
+                    colour,
+                );
+                window_glyph(&painter, r.center(), i, self.maximized, stroke);
+                if response.on_hover_text(label).clicked() {
+                    self.window_cmd.push(match i {
+                        0 => ViewportCommand::Minimized(true),
+                        1 => ViewportCommand::Maximized(!self.maximized),
+                        _ => ViewportCommand::Close,
+                    });
+                }
+                continue;
+            }
             if hot {
                 let fill = if i == 2 {
                     theme::hex(0xE8321F)
@@ -174,35 +218,7 @@ impl App {
                 p.muted
             };
             let stroke = Stroke::new(1.2, colour);
-            let c = r.center();
-            match i {
-                0 => {
-                    painter.line_segment([c + vec2(-5.0, 0.5), c + vec2(5.0, 0.5)], stroke);
-                }
-                1 if self.maximized => {
-                    // Two overlapping squares: back to the earlier size.
-                    painter.rect_stroke(
-                        Rect::from_min_size(c + vec2(-5.0, -3.0), vec2(8.0, 8.0)),
-                        1.0,
-                        stroke,
-                        StrokeKind::Inside,
-                    );
-                    painter.line_segment([c + vec2(-3.0, -5.0), c + vec2(4.0, -5.0)], stroke);
-                    painter.line_segment([c + vec2(5.0, -4.0), c + vec2(5.0, 3.0)], stroke);
-                }
-                1 => {
-                    painter.rect_stroke(
-                        Rect::from_center_size(c, vec2(10.0, 10.0)),
-                        1.0,
-                        stroke,
-                        StrokeKind::Inside,
-                    );
-                }
-                _ => {
-                    painter.line_segment([c + vec2(-5.0, -5.0), c + vec2(5.0, 5.0)], stroke);
-                    painter.line_segment([c + vec2(-5.0, 5.0), c + vec2(5.0, -5.0)], stroke);
-                }
-            }
+            window_glyph(&painter, r.center(), i, self.maximized, stroke);
             if response.on_hover_text(label).clicked() {
                 self.window_cmd.push(match i {
                     0 => ViewportCommand::Minimized(true),
@@ -213,6 +229,107 @@ impl App {
         }
     }
 
+    /// The window buttons of the older themes: grey raised keys (98), or
+    /// blue and red rounded tiles (XP). Returns the glyph colour, or `None`
+    /// for the flat buttons of the other themes.
+    fn styled_window_button(
+        &self,
+        painter: &egui::Painter,
+        r: Rect,
+        i: usize,
+        hot: bool,
+        pressed: bool,
+        focused: bool,
+    ) -> Option<Color32> {
+        let p = self.pal;
+        match p.look {
+            theme::Look::Retro98 => {
+                let key = Rect::from_center_size(r.center(), vec2(18.0, 16.0));
+                painter.rect_filled(key, 0.0, theme::hex(0xC0C0C0));
+                theme::paint_bevel(painter, key, !pressed);
+                Some(if focused {
+                    Color32::BLACK
+                } else {
+                    theme::hex(0x808080)
+                })
+            }
+            theme::Look::Xp => {
+                let tile = Rect::from_center_size(r.center(), vec2(22.0, 22.0));
+                let (from, to) = match (i, hot) {
+                    (2, false) => (theme::hex(0xE5805E), theme::hex(0xC4401C)),
+                    (2, true) => (theme::hex(0xF29A7B), theme::hex(0xD8542F)),
+                    (_, false) => (theme::hex(0x4C8FF5), theme::hex(0x1E5AD6)),
+                    (_, true) => (theme::hex(0x6AA6FF), theme::hex(0x3770E8)),
+                };
+                let (from, to) = if focused {
+                    (from, to)
+                } else {
+                    (from.gamma_multiply(0.7), to.gamma_multiply(0.7))
+                };
+                let shape = egui::epaint::RectShape::filled(tile, CornerRadius::same(3), to);
+                painter.add(shape);
+                theme::paint_gradient(painter, tile.shrink(2.0), from, to, false);
+                painter.rect_stroke(
+                    tile,
+                    CornerRadius::same(3),
+                    Stroke::new(1.0, Color32::WHITE),
+                    StrokeKind::Inside,
+                );
+                Some(Color32::WHITE)
+            }
+            _ if p.bar.is_some() => {
+                if hot {
+                    let fill = if i == 2 {
+                        theme::hex(0xE8321F)
+                    } else {
+                        Color32::from_white_alpha(46)
+                    };
+                    painter.rect_filled(r, 0.0, fill);
+                }
+                Some(if focused {
+                    p.bar_text
+                } else {
+                    p.bar_text.gamma_multiply(0.8)
+                })
+            }
+            _ => None,
+        }
+    }
+}
+
+/// Minimise, maximise/restore or close, drawn around `c`.
+fn window_glyph(painter: &egui::Painter, c: egui::Pos2, i: usize, maximized: bool, stroke: Stroke) {
+    match i {
+        0 => {
+            painter.line_segment([c + vec2(-5.0, 0.5), c + vec2(5.0, 0.5)], stroke);
+        }
+        1 if maximized => {
+            // Two overlapping squares: back to the earlier size.
+            painter.rect_stroke(
+                Rect::from_min_size(c + vec2(-5.0, -3.0), vec2(8.0, 8.0)),
+                1.0,
+                stroke,
+                StrokeKind::Inside,
+            );
+            painter.line_segment([c + vec2(-3.0, -5.0), c + vec2(4.0, -5.0)], stroke);
+            painter.line_segment([c + vec2(5.0, -4.0), c + vec2(5.0, 3.0)], stroke);
+        }
+        1 => {
+            painter.rect_stroke(
+                Rect::from_center_size(c, vec2(10.0, 10.0)),
+                1.0,
+                stroke,
+                StrokeKind::Inside,
+            );
+        }
+        _ => {
+            painter.line_segment([c + vec2(-5.0, -5.0), c + vec2(5.0, 5.0)], stroke);
+            painter.line_segment([c + vec2(-5.0, 5.0), c + vec2(5.0, -5.0)], stroke);
+        }
+    }
+}
+
+impl App {
     /// The sidebar as a drawer over the page, for narrow windows.
     pub(crate) fn drawer(&mut self, ctx: &egui::Context, area: Rect) {
         if !self.drawer_open {

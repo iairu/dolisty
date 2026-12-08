@@ -42,7 +42,8 @@ fn icon() -> eframe::egui::IconData {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings` or `task` (the first open task's details).
+/// `history`, `tags`, `settings`, `reminder` (a test reminder) or `task`
+/// (the first open task's details).
 fn open_page(app: &mut App, page: &str) {
     match page {
         "today" => app.view = View::Today,
@@ -59,13 +60,22 @@ fn open_page(app: &mut App, page: &str) {
         "history" => app.page = Page::History,
         "tags" => app.page = Page::Labels,
         "settings" => app.page = Page::Settings,
+        "reminder" => app.test_reminder(),
+        "week" => {
+            app.view = View::Upcoming;
+            app.mode = Mode::Calendar;
+            app.week_view = true;
+            app.month = ops::today();
+        }
         "task" => {
             app.view = View::Today;
+            // The open task with the most subtasks shows the most of the page.
             let first = app
                 .data
                 .tasks
                 .iter()
-                .find(|t| !t.is_checked && !t.notes.is_empty())
+                .filter(|t| !t.is_checked)
+                .max_by_key(|t| (app.data.children(&t.id).len(), !t.notes.is_empty()))
                 .map(|t| t.id.clone());
             if let Some(id) = first {
                 app.open_detail(&id);
@@ -81,6 +91,11 @@ fn main() -> eframe::Result<()> {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
+    // Clear icons Windows cached for an older install at the same path.
+    #[cfg(windows)]
+    dolisty::win::refresh_shell_icons(
+        &store::data_dir().join(format!(".icons-refreshed-{}", env!("CARGO_PKG_VERSION"))),
+    );
     let demo = std::env::var(DEMO_ENV)
         .map(|v| !v.is_empty() && v != "0")
         .unwrap_or(false);

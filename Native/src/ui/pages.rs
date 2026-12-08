@@ -481,6 +481,7 @@ impl App {
     pub(crate) fn settings_page(&mut self, ui: &mut Ui) {
         let p = self.pal;
         let before = self.data.settings.clone();
+        let mut test_reminder = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
         page_frame(ui, |ui| {
@@ -511,13 +512,50 @@ impl App {
                                 "system".to_string(),
                                 "Match the system",
                             );
-                            for t in &THEMES {
+                            for t in THEMES {
                                 ui.selectable_value(&mut s.theme, t.id.to_string(), t.name);
                             }
                         })
                         .response
                         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Theme"));
                     ui.end_row();
+                    for (label, dark) in [("Light theme", false), ("Dark theme", true)] {
+                        ui.label(label);
+                        let slot = if dark {
+                            &mut s.last_dark_theme
+                        } else {
+                            &mut s.last_light_theme
+                        };
+                        let name = THEMES
+                            .iter()
+                            .find(|t| t.id == *slot)
+                            .map(|t| t.name)
+                            .unwrap_or("Dolisty");
+                        let mut picked = None;
+                        egui::ComboBox::from_id_salt(label)
+                            .selected_text(name)
+                            .width(200.0)
+                            .show_ui(ui, |ui| {
+                                for t in THEMES.iter().filter(|t| t.pal.dark == dark) {
+                                    if ui
+                                        .selectable_value(slot, t.id.to_string(), t.name)
+                                        .changed()
+                                    {
+                                        picked = Some(t.id.to_string());
+                                    }
+                                }
+                            })
+                            .response
+                            .on_hover_text("Used by the light/dark switch and by Match the system")
+                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, label));
+                        // Showing a theme of the same kind: switch to the new pick.
+                        if let Some(id) = picked {
+                            if s.theme != "system" && theme::is_dark(&s.theme) == dark {
+                                s.theme = id;
+                            }
+                        }
+                        ui.end_row();
+                    }
                     ui.label("Text size");
                     ui.horizontal(|ui| {
                         for (id, label) in
@@ -615,10 +653,44 @@ impl App {
                     ui.checkbox(&mut s.confirm_delete, "Ask before deleting tasks");
                     ui.end_row();
                     ui.label("Reminders");
-                    ui.checkbox(
-                        &mut s.notifications,
-                        "Notify when a task with a time comes due",
-                    );
+                    ui.vertical(|ui| {
+                        let mode = if !s.notifications {
+                            "off"
+                        } else if s.notification_mode == "manual" {
+                            "manual"
+                        } else {
+                            "timeout"
+                        };
+                        let mut picked = mode;
+                        egui::ComboBox::from_id_salt("reminder-mode")
+                            .selected_text(match mode {
+                                "off" => "Off",
+                                "manual" => "Keep until I close it",
+                                _ => "Close after 8 seconds",
+                            })
+                            .width(220.0)
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(&mut picked, "timeout", "Close after 8 seconds");
+                                ui.selectable_value(&mut picked, "manual", "Keep until I close it");
+                                ui.selectable_value(&mut picked, "off", "Off");
+                            })
+                            .response
+                            .on_hover_text("A window in the corner of the screen when a task with a time comes due")
+                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Reminders"));
+                        if picked != mode {
+                            s.notifications = picked != "off";
+                            if picked != "off" {
+                                s.notification_mode = picked.to_string();
+                            }
+                        }
+                        ui.checkbox(&mut s.notification_sound, "Play a sound with each reminder");
+                        if ui.button("Show a test reminder").clicked() {
+                            test_reminder = true;
+                        }
+                    });
+                    ui.end_row();
+                    ui.label("Sounds");
+                    ui.checkbox(&mut s.completion_sound, "Play a sound when a task is completed");
                     ui.end_row();
                 });
 
@@ -707,6 +779,9 @@ impl App {
         });
         if self.data.settings != before {
             self.settings_changed();
+        }
+        if test_reminder {
+            self.test_reminder();
         }
     }
 }

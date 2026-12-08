@@ -64,3 +64,45 @@ pub fn decorate(window: &impl HasWindowHandle) {
         );
     }
 }
+
+/// Ask Explorer to drop the icons it cached for Dolisty. An exe at the same
+/// path from an older install (one without an icon) otherwise keeps its
+/// blank icon in the taskbar, the Start menu and search until the cache is
+/// rebuilt. Runs once per installed version; `marker` is the file that
+/// remembers it ran.
+pub fn refresh_shell_icons(marker: &std::path::Path) {
+    use windows_sys::Win32::UI::Shell::{
+        SHChangeNotify, SHCNE_ASSOCCHANGED, SHCNE_UPDATEITEM, SHCNF_FLUSH, SHCNF_IDLIST,
+        SHCNF_PATHW,
+    };
+    if marker.exists() {
+        return;
+    }
+    let marker = marker.to_path_buf();
+    std::thread::spawn(move || {
+        if let Ok(exe) = std::env::current_exe() {
+            use std::os::windows::ffi::OsStrExt;
+            let wide: Vec<u16> = exe.as_os_str().encode_wide().chain([0]).collect();
+            unsafe {
+                SHChangeNotify(
+                    SHCNE_UPDATEITEM as i32,
+                    SHCNF_PATHW | SHCNF_FLUSH,
+                    wide.as_ptr().cast(),
+                    std::ptr::null(),
+                );
+            }
+        }
+        unsafe {
+            SHChangeNotify(
+                SHCNE_ASSOCCHANGED as i32,
+                SHCNF_IDLIST | SHCNF_FLUSH,
+                std::ptr::null(),
+                std::ptr::null(),
+            );
+        }
+        if let Some(dir) = marker.parent() {
+            let _ = std::fs::create_dir_all(dir);
+        }
+        let _ = std::fs::write(&marker, env!("CARGO_PKG_VERSION"));
+    });
+}
