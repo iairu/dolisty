@@ -336,7 +336,7 @@ fn window_glyph(painter: &egui::Painter, c: egui::Pos2, i: usize, maximized: boo
 impl App {
     /// The sidebar as a drawer over the page, for narrow windows.
     pub(crate) fn drawer(&mut self, ctx: &egui::Context, area: Rect) {
-        let raised = Id::new("drawer-raised");
+        let raised = Id::unique("drawer-raised");
         if !self.drawer_open {
             ctx.data_mut(|d| d.remove::<bool>(raised));
             return;
