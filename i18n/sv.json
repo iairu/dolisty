@@ -894,5 +894,20 @@
   "Use this passphrase": "Använd den här lösenfrasen",
   "User name": "Användarnamn",
   "Waiting to sync.": "Väntar på synk.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud med flera)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud med flera)",
+  "Applied": "Tillämpad",
+  "Apply": "Tillämpa",
+  "Apply all": "Tillämpa alla",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Tillämpa assistentens ändringar utan att fråga (Ångra tar fortfarande tillbaka dem)",
+  "Complete: {tasks}": "Slutför: {tasks}",
+  "Delete: {tasks}": "Ta bort: {tasks}",
+  "Due {date}: {tasks}": "Förfaller {date}: {tasks}",
+  "Make this change; Undo takes it back": "Gör den här ändringen; Ångra tar tillbaka den",
+  "Move to the Inbox: {tasks}": "Flytta till Inkorgen: {tasks}",
+  "Move to {project}: {tasks}": "Flytta till {project}: {tasks}",
+  "No date: {tasks}": "Inget datum: {tasks}",
+  "Priority p{n}: {tasks}": "Prioritet p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Byt namn på {tasks} till {title}",
+  "Sort the list by {how}": "Sortera listan efter: {how}",
+  "Unknown task {reference}": "Okänd uppgift {reference}"
 }

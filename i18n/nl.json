@@ -894,5 +894,20 @@
   "Use this passphrase": "Deze wachtzin gebruiken",
   "User name": "Gebruikersnaam",
   "Waiting to sync.": "Wacht op synchronisatie.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud en andere)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud en andere)",
+  "Applied": "Toegepast",
+  "Apply": "Toepassen",
+  "Apply all": "Alles toepassen",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Wijzigingen van de assistent zonder vragen toepassen (Ongedaan maken draait ze nog terug)",
+  "Complete: {tasks}": "Voltooien: {tasks}",
+  "Delete: {tasks}": "Verwijderen: {tasks}",
+  "Due {date}: {tasks}": "Deadline {date}: {tasks}",
+  "Make this change; Undo takes it back": "Deze wijziging maken; Ongedaan maken draait haar terug",
+  "Move to the Inbox: {tasks}": "Naar Inbox verplaatsen: {tasks}",
+  "Move to {project}: {tasks}": "Naar {project} verplaatsen: {tasks}",
+  "No date: {tasks}": "Geen datum: {tasks}",
+  "Priority p{n}: {tasks}": "Prioriteit p{n}: {tasks}",
+  "Rename {tasks} to {title}": "{tasks} hernoemen naar {title}",
+  "Sort the list by {how}": "Lijst sorteren op: {how}",
+  "Unknown task {reference}": "Onbekende taak {reference}"
 }

@@ -921,5 +921,20 @@
   "Use this passphrase": "Použít toto heslo",
   "User name": "Uživatelské jméno",
   "Waiting to sync.": "Čeká se na synchronizaci.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud a další)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud a další)",
+  "Applied": "Použito",
+  "Apply": "Použít",
+  "Apply all": "Použít vše",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Použít změny asistenta bez ptaní (Zpět je stále vrátí)",
+  "Complete: {tasks}": "Dokončit: {tasks}",
+  "Delete: {tasks}": "Smazat: {tasks}",
+  "Due {date}: {tasks}": "Termín {date}: {tasks}",
+  "Make this change; Undo takes it back": "Provést tuto změnu; Zpět ji vrátí",
+  "Move to the Inbox: {tasks}": "Přesunout do Doručené pošty: {tasks}",
+  "Move to {project}: {tasks}": "Přesunout do {project}: {tasks}",
+  "No date: {tasks}": "Bez data: {tasks}",
+  "Priority p{n}: {tasks}": "Priorita p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Přejmenovat {tasks} na {title}",
+  "Sort the list by {how}": "Seřadit seznam podle: {how}",
+  "Unknown task {reference}": "Neznámý úkol {reference}"
 }

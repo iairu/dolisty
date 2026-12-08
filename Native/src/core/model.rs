@@ -592,6 +592,9 @@ pub struct AssistantSettings {
     pub model: String,
     /// Tell the model about open tasks, so it can plan with them.
     pub share_tasks: bool,
+    /// Make the changes the assistant proposes (complete, delete, move…)
+    /// as soon as its answer is in, instead of waiting for Apply.
+    pub auto_apply: bool,
     /// The pane's width, in points.
     pub width: f32,
 }
@@ -603,6 +606,7 @@ impl Default for AssistantSettings {
             url: String::new(),
             model: String::new(),
             share_tasks: true,
+            auto_apply: false,
             width: 360.0,
         }
     }

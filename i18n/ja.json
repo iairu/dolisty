@@ -813,5 +813,20 @@
   "Use this passphrase": "このパスフレーズを使う",
   "User name": "ユーザー名",
   "Waiting to sync.": "同期を待っています。",
-  "WebDAV (Nextcloud and others)": "WebDAV（Nextcloud など）"
+  "WebDAV (Nextcloud and others)": "WebDAV（Nextcloud など）",
+  "Applied": "適用済み",
+  "Apply": "適用",
+  "Apply all": "すべて適用",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "アシスタントの変更を確認せずに適用する（元に戻すで取り消せます）",
+  "Complete: {tasks}": "完了: {tasks}",
+  "Delete: {tasks}": "削除: {tasks}",
+  "Due {date}: {tasks}": "期限 {date}: {tasks}",
+  "Make this change; Undo takes it back": "この変更を行う（元に戻すで取り消せます）",
+  "Move to the Inbox: {tasks}": "インボックスへ移動: {tasks}",
+  "Move to {project}: {tasks}": "{project} へ移動: {tasks}",
+  "No date: {tasks}": "日付なし: {tasks}",
+  "Priority p{n}: {tasks}": "優先度 p{n}: {tasks}",
+  "Rename {tasks} to {title}": "{tasks} の名前を {title} に変更",
+  "Sort the list by {how}": "リストの並べ替え: {how}",
+  "Unknown task {reference}": "不明なタスク {reference}"
 }

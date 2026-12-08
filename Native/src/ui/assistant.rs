@@ -10,7 +10,6 @@
 use super::app::{Action, App};
 use super::theme;
 use super::widgets;
-use crate::core::ops::AddContext;
 use crate::i18n::{t, t_dyn, tf, tn};
 use crate::ollama::{self, Event, Message, Server};
 use eframe::egui::{self, vec2, Color32, CornerRadius, Id, Key, Ui};
@@ -50,8 +49,10 @@ pub struct Assistant {
     /// The model is reasoning and has not written anything yet.
     pub thinking: bool,
     pub focus_input: bool,
-    /// Suggested tasks already added: (turn, line).
-    added: HashSet<(usize, usize)>,
+    /// Proposals already applied: (turn, line).
+    applied: HashSet<(usize, usize)>,
+    /// Task ids by their reference in this conversation (`t1` is the first).
+    pub refs: Vec<String>,
 }
 
 impl Assistant {
@@ -117,20 +118,6 @@ pub fn quote_project(line: &str, now: chrono::NaiveDateTime, projects: &[String]
     line.to_string()
 }
 
-/// The task suggestions in an answer: lines that start with `+ `.
-pub fn suggestions(text: &str) -> Vec<(usize, String)> {
-    text.lines()
-        .enumerate()
-        .filter_map(|(i, l)| {
-            let t = l.trim_start();
-            t.strip_prefix("+ ")
-                .map(|rest| rest.trim().trim_matches('`').trim().to_string())
-                .filter(|rest| !rest.is_empty())
-                .map(|rest| (i, rest))
-        })
-        .collect()
-}
-
 impl App {
     /// The pane's width in a window this wide.
     pub fn assistant_width(&self, window: f32) -> f32 {
@@ -151,7 +138,7 @@ impl App {
     }
 
     /// What the model is told before the conversation.
-    pub fn assistant_brief(&self) -> String {
+    pub fn assistant_brief(&mut self) -> String {
         let now = self.now();
         let mut s = format!(
             "You are the assistant inside Dolisty, a to-do list app. Today is {}. \
@@ -162,13 +149,18 @@ impl App {
              p1 to p4 for priority (p1 is the highest), #Project and @tag. Write a project \
              name that has spaces in double quotes after the #, as in #\"Home Renovation\", \
              and use the user's existing project names when they fit. The user adds those \
-             lines with one click. You cannot change the list yourself, so never say that you \
-             added, moved or completed anything.\n",
+             lines with one click.\n",
             now.format("%A, %-d %B %Y, %H:%M")
         );
         if !self.data.settings.assistant.share_tasks {
+            s.push_str(
+                "\nThe user has not shared their tasks with you, so you cannot change them; \
+                 suggest new tasks only.\n",
+            );
             return s;
         }
+        s.push('\n');
+        s.push_str(super::assistant_changes::BRIEF);
         let projects: Vec<String> = self
             .data
             .projects
@@ -184,14 +176,20 @@ impl App {
         if !projects.is_empty() {
             s.push_str(&format!("\nThe user's projects: {}\n", projects.join(", ")));
         }
-        let mut open: Vec<_> = self.data.tasks.iter().filter(|t| !t.is_checked).collect();
+        let mut open: Vec<crate::core::model::Task> = self
+            .data
+            .tasks
+            .iter()
+            .filter(|t| !t.is_checked)
+            .cloned()
+            .collect();
         open.sort_by_key(|t| (t.due_date.is_none(), t.due_date, t.priority));
         if open.is_empty() {
             s.push_str("\nThe user has no open tasks.\n");
             return s;
         }
         s.push_str(&format!(
-            "\nThe user's open tasks ({} in all{}), as title | project | due | priority | tags:\n",
+            "\nThe user's open tasks ({} in all{}), as reference | title | project | due | priority | tags:\n",
             open.len(),
             if open.len() > TASKS_SHARED {
                 format!(", the first {TASKS_SHARED} by date")
@@ -214,8 +212,10 @@ impl App {
                     .collect::<Vec<_>>()
                     .join(" ")
             };
+            let reference = self.assistant_ref(&t.id);
             s.push_str(&format!(
-                "- {}{} | {} | {} | p{} | {}\n",
+                "- {} | {}{} | {} | {} | p{} | {}\n",
+                reference,
                 if t.parent_id.is_some() {
                     "(subtask) "
                 } else {
@@ -228,9 +228,15 @@ impl App {
                 tags
             ));
         }
-        if let Some(task) = self.detail.as_ref().and_then(|d| self.data.task(&d.id)) {
+        if let Some(task) = self
+            .detail
+            .as_ref()
+            .and_then(|d| self.data.task(&d.id))
+            .cloned()
+        {
+            let reference = self.assistant_ref(&task.id);
             s.push_str(&format!(
-                "\nThe task open on screen: {}",
+                "\nThe task open on screen: {reference} | {}",
                 task.display_title()
             ));
             if !task.notes.trim().is_empty() {
@@ -362,6 +368,25 @@ impl App {
         if finished {
             self.assistant.chat = None;
             self.assistant.thinking = false;
+            if self.data.settings.assistant.auto_apply {
+                self.assistant_apply_last();
+            }
+        }
+    }
+
+    /// Apply every proposal of the last answer (Settings allow it).
+    pub fn assistant_apply_last(&mut self) {
+        let Some(i) = self.assistant.turns.len().checked_sub(1) else {
+            return;
+        };
+        let turn = &self.assistant.turns[i];
+        if turn.from_user || turn.failed {
+            return;
+        }
+        for (n, proposal) in super::assistant_changes::proposals(&turn.text.clone(), self.now()) {
+            if !self.assistant.applied.contains(&(i, n)) && self.assistant_apply(&proposal) {
+                self.assistant.applied.insert((i, n));
+            }
         }
     }
 
@@ -372,7 +397,7 @@ impl App {
         let mut close = false;
         let mut send = false;
         let mut stop = false;
-        let mut add: Vec<((usize, usize), String)> = Vec::new();
+        let mut apply: Vec<((usize, usize), super::assistant_changes::Proposal)> = Vec::new();
 
         ui.horizontal(|ui| {
             ui.label(egui::RichText::new(t("Assistant")).font(theme::display(18.0)));
@@ -390,7 +415,8 @@ impl App {
                 {
                     self.assistant_stop();
                     self.assistant.turns.clear();
-                    self.assistant.added.clear();
+                    self.assistant.applied.clear();
+                    self.assistant.refs.clear();
                 }
             });
         });
@@ -471,8 +497,8 @@ impl App {
                         });
                         continue;
                     }
-                    // Plain text in blocks, suggested tasks as rows with a button.
-                    let suggested = suggestions(&turn.text);
+                    // Plain text in blocks, proposals as rows with a button.
+                    let proposed = super::assistant_changes::proposals(&turn.text, self.now());
                     let mut block = String::new();
                     let flush = |ui: &mut Ui, block: &mut String| {
                         if !block.trim().is_empty() {
@@ -480,41 +506,65 @@ impl App {
                         }
                         block.clear();
                     };
+                    let streaming = busy && last;
                     for (n, line) in turn.text.lines().enumerate() {
-                        if let Some((_, task)) = suggested.iter().find(|(at, _)| *at == n) {
-                            flush(ui, &mut block);
-                            let done = self.assistant.added.contains(&(i, n));
-                            ui.horizontal(|ui| {
-                                let can_add = !done && !(busy && last);
-                                let label = if done { t("Added") } else { t("Add") };
-                                if ui
-                                    .add_enabled(can_add, egui::Button::new(label).small())
-                                    .on_hover_text(t("Add this task to the Inbox"))
-                                    .clicked()
-                                {
-                                    add.push(((i, n), task.clone()));
-                                }
-                                ui.add(
-                                    egui::Label::new(egui::RichText::new(task).color(if done {
-                                        p.muted
-                                    } else {
-                                        p.text
-                                    }))
-                                    .wrap(),
-                                );
-                            });
-                        } else {
+                        let Some((_, proposal)) = proposed.iter().find(|(at, _)| *at == n) else {
                             block.push_str(line);
                             block.push('\n');
-                        }
+                            continue;
+                        };
+                        flush(ui, &mut block);
+                        let done = self.assistant.applied.contains(&(i, n));
+                        let described = self.assistant_describe(proposal);
+                        let adds = matches!(proposal, super::assistant_changes::Proposal::Add(_));
+                        ui.horizontal(|ui| {
+                            let can = !done && !streaming && described.is_ok();
+                            let label = match (done, adds) {
+                                (true, true) => t("Added"),
+                                (true, false) => t("Applied"),
+                                (false, true) => t("Add"),
+                                (false, false) => t("Apply"),
+                            };
+                            if ui
+                                .add_enabled(can, egui::Button::new(label).small())
+                                .on_hover_text(if adds {
+                                    t("Add this task to the Inbox")
+                                } else {
+                                    t("Make this change; Undo takes it back")
+                                })
+                                .clicked()
+                            {
+                                apply.push(((i, n), proposal.clone()));
+                            }
+                            let (text, colour) = match &described {
+                                Ok(text) => (text.clone(), if done { p.muted } else { p.text }),
+                                Err(why) => (why.clone(), p.muted),
+                            };
+                            ui.add(
+                                egui::Label::new(egui::RichText::new(text).color(colour)).wrap(),
+                            );
+                        });
                     }
                     flush(ui, &mut block);
-                    let open: Vec<_> = suggested
+                    let open: Vec<_> = proposed
                         .iter()
-                        .filter(|(n, _)| !self.assistant.added.contains(&(i, *n)))
+                        .filter(|(n, pr)| {
+                            !self.assistant.applied.contains(&(i, *n))
+                                && self.assistant_describe(pr).is_ok()
+                        })
                         .collect();
-                    if open.len() >= 2 && !(busy && last) && ui.button(t("Add all")).clicked() {
-                        add.extend(open.iter().map(|(n, t)| ((i, *n), t.clone())));
+                    if open.len() >= 2 && !streaming {
+                        let all_adds = open.iter().all(|(_, pr)| {
+                            matches!(pr, super::assistant_changes::Proposal::Add(_))
+                        });
+                        let label = if all_adds {
+                            t("Add all")
+                        } else {
+                            t("Apply all")
+                        };
+                        if ui.button(label).clicked() {
+                            apply.extend(open.iter().map(|(n, pr)| ((i, *n), pr.clone())));
+                        }
                     }
                 }
             });
@@ -572,12 +622,10 @@ impl App {
             self.assistant_send(&ctx);
             self.assistant.focus_input = true;
         }
-        let projects = self.data.project_names();
-        let now = self.now();
-        for (key, text) in add {
-            self.assistant.added.insert(key);
-            let text = quote_project(&text, now, &projects);
-            self.act(Action::Add(text, AddContext::default()));
+        for (key, proposal) in apply {
+            if self.assistant_apply(&proposal) {
+                self.assistant.applied.insert(key);
+            }
         }
         if close {
             self.toggle_assistant();
@@ -736,6 +784,10 @@ impl App {
             &mut a.share_tasks,
             t("Tell the model about my open tasks, so it can plan with them"),
         );
+        ui.checkbox(
+            &mut a.auto_apply,
+            t("Apply the assistant's changes without asking (Undo still takes them back)"),
+        );
         let url_ok = a.url.trim().is_empty() || ollama::normalise_url(&a.url).is_some();
         if !url_ok {
             ui.label(
@@ -833,17 +885,5 @@ mod tests {
         assert_eq!(parsed.project.as_deref(), Some("Demo Pôvodné Funkcie"));
         assert_eq!(parsed.title, "Úloha");
         assert_eq!(parsed.priority, Some(3));
-    }
-
-    #[test]
-    fn suggested_tasks_are_lines_starting_with_plus() {
-        let text = "Here is a plan:\n+ Call the bank tomorrow p2\n  + `Buy milk today #Home`\n+ \nNot this one + no\n";
-        assert_eq!(
-            suggestions(text),
-            vec![
-                (1, "Call the bank tomorrow p2".to_string()),
-                (2, "Buy milk today #Home".to_string())
-            ]
-        );
     }
 }

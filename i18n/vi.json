@@ -813,5 +813,20 @@
   "Use this passphrase": "Dùng cụm mật khẩu này",
   "User name": "Tên người dùng",
   "Waiting to sync.": "Đang chờ đồng bộ.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud và các loại khác)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud và các loại khác)",
+  "Applied": "Đã áp dụng",
+  "Apply": "Áp dụng",
+  "Apply all": "Áp dụng tất cả",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Áp dụng thay đổi của trợ lý mà không hỏi (Hoàn tác vẫn khôi phục được)",
+  "Complete: {tasks}": "Hoàn thành: {tasks}",
+  "Delete: {tasks}": "Xóa: {tasks}",
+  "Due {date}: {tasks}": "Hạn {date}: {tasks}",
+  "Make this change; Undo takes it back": "Thực hiện thay đổi này; Hoàn tác sẽ khôi phục",
+  "Move to the Inbox: {tasks}": "Chuyển vào Hộp thư đến: {tasks}",
+  "Move to {project}: {tasks}": "Chuyển vào {project}: {tasks}",
+  "No date: {tasks}": "Không có ngày: {tasks}",
+  "Priority p{n}: {tasks}": "Ưu tiên p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Đổi tên {tasks} thành {title}",
+  "Sort the list by {how}": "Sắp xếp danh sách theo: {how}",
+  "Unknown task {reference}": "Nhiệm vụ không xác định {reference}"
 }

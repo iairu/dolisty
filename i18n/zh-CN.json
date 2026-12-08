@@ -813,5 +813,20 @@
   "Use this passphrase": "使用此密码短语",
   "User name": "用户名",
   "Waiting to sync.": "等待同步。",
-  "WebDAV (Nextcloud and others)": "WebDAV（Nextcloud 等）"
+  "WebDAV (Nextcloud and others)": "WebDAV（Nextcloud 等）",
+  "Applied": "已应用",
+  "Apply": "应用",
+  "Apply all": "全部应用",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "无需询问即应用助手的更改（仍可撤销）",
+  "Complete: {tasks}": "完成：{tasks}",
+  "Delete: {tasks}": "删除：{tasks}",
+  "Due {date}: {tasks}": "截止 {date}：{tasks}",
+  "Make this change; Undo takes it back": "执行此更改；可撤销",
+  "Move to the Inbox: {tasks}": "移到收件箱：{tasks}",
+  "Move to {project}: {tasks}": "移到 {project}：{tasks}",
+  "No date: {tasks}": "无日期：{tasks}",
+  "Priority p{n}: {tasks}": "优先级 p{n}：{tasks}",
+  "Rename {tasks} to {title}": "将 {tasks} 重命名为 {title}",
+  "Sort the list by {how}": "列表排序方式：{how}",
+  "Unknown task {reference}": "未知任务 {reference}"
 }

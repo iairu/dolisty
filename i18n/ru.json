@@ -921,5 +921,20 @@
   "Use this passphrase": "Использовать эту фразу",
   "User name": "Имя пользователя",
   "Waiting to sync.": "Ожидание синхронизации.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud и другие)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud и другие)",
+  "Applied": "Применено",
+  "Apply": "Применить",
+  "Apply all": "Применить всё",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Применять изменения ассистента без вопросов (Отмена по-прежнему их вернёт)",
+  "Complete: {tasks}": "Выполнить: {tasks}",
+  "Delete: {tasks}": "Удалить: {tasks}",
+  "Due {date}: {tasks}": "Срок {date}: {tasks}",
+  "Make this change; Undo takes it back": "Внести это изменение; Отмена его вернёт",
+  "Move to the Inbox: {tasks}": "Переместить во Входящие: {tasks}",
+  "Move to {project}: {tasks}": "Переместить в {project}: {tasks}",
+  "No date: {tasks}": "Без даты: {tasks}",
+  "Priority p{n}: {tasks}": "Приоритет p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Переименовать {tasks} в {title}",
+  "Sort the list by {how}": "Сортировать список по: {how}",
+  "Unknown task {reference}": "Неизвестная задача {reference}"
 }

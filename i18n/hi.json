@@ -894,5 +894,20 @@
   "Use this passphrase": "यह पासफ़्रेज़ इस्तेमाल करें",
   "User name": "यूज़र नाम",
   "Waiting to sync.": "सिंक का इंतज़ार।",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud और अन्य)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud और अन्य)",
+  "Applied": "लागू किया गया",
+  "Apply": "लागू करें",
+  "Apply all": "सभी लागू करें",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "सहायक के बदलाव बिना पूछे लागू करें (पूर्ववत करें से फिर भी वापस होंगे)",
+  "Complete: {tasks}": "पूरा करें: {tasks}",
+  "Delete: {tasks}": "हटाएँ: {tasks}",
+  "Due {date}: {tasks}": "नियत {date}: {tasks}",
+  "Make this change; Undo takes it back": "यह बदलाव करें; पूर्ववत करें इसे वापस लेगा",
+  "Move to the Inbox: {tasks}": "इनबॉक्स में ले जाएँ: {tasks}",
+  "Move to {project}: {tasks}": "{project} में ले जाएँ: {tasks}",
+  "No date: {tasks}": "कोई तारीख नहीं: {tasks}",
+  "Priority p{n}: {tasks}": "प्राथमिकता p{n}: {tasks}",
+  "Rename {tasks} to {title}": "{tasks} का नाम बदलकर {title} करें",
+  "Sort the list by {how}": "सूची इस क्रम में लगाएँ: {how}",
+  "Unknown task {reference}": "अज्ञात कार्य {reference}"
 }
