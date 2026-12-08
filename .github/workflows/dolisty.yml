@@ -15,12 +15,14 @@ on:
     tags: ['dolisty-v*']
     paths:
       - 'Native/**'
+      - 'i18n/**'
       - 'packaging/windows/**'
       - 'LICENSE'
       - '.github/workflows/dolisty.yml'
   pull_request:
     paths:
       - 'Native/**'
+      - 'i18n/**'
       - 'packaging/windows/**'
       - 'LICENSE'
       - '.github/workflows/dolisty.yml'

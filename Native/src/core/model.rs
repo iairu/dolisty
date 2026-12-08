@@ -445,6 +445,8 @@ impl Default for AutoExport {
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
+    /// The interface language: `system`, or a code from `i18n::LANGS`.
+    pub language: String,
     /// `system`, or a theme id from `ui::theme`.
     pub theme: String,
     /// The light and dark theme picked last: the light/dark switch and
@@ -530,6 +532,7 @@ impl Default for SyncSettings {
 impl Default for Settings {
     fn default() -> Self {
         Settings {
+            language: "system".into(),
             theme: "system".into(),
             last_light_theme: "light".into(),
             last_dark_theme: "dark".into(),
