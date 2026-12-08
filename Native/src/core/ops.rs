@@ -16,6 +16,10 @@ pub enum View {
     Project(String),
     Tag(String),
     Search(String),
+    /// Tasks parked for some day.
+    Someday,
+    /// A saved filter, by id.
+    Filter(String),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -252,6 +256,8 @@ impl AppData {
         }
         task.due_date = parsed.due_date.or(ctx.due_date);
         task.due_time = parsed.due_time;
+        task.deadline = parsed.deadline;
+        task.duration = parsed.duration;
         task.is_recurring = parsed.rule.is_some();
         task.recurrence_rule = parsed.rule;
         task.parent_id = ctx.parent_id.clone();
@@ -314,7 +320,8 @@ impl AppData {
                 .iter()
                 .rposition(|l| l.action_type == "completed" && l.task_id.as_deref() == Some(id))
             {
-                self.action_logs.remove(pos);
+                let gone = self.action_logs.remove(pos);
+                self.bury([gone.id]);
             }
             self.log("uncompleted", Some(&snapshot), "");
             Toggled::default()
@@ -329,6 +336,7 @@ impl AppData {
         let mut gone: HashSet<String> = self.descendants(id).into_iter().collect();
         gone.insert(id.to_string());
         self.tasks.retain(|t| !gone.contains(&t.id));
+        self.bury(gone.iter().cloned());
         self.log("deleted", Some(&task), "");
         gone.len()
     }
@@ -448,8 +456,15 @@ impl AppData {
             t.project_id = None;
             t.section_id = None;
         }
+        let sections: Vec<String> = self
+            .sections
+            .iter()
+            .filter(|s| s.project_id == id)
+            .map(|s| s.id.clone())
+            .collect();
         self.sections.retain(|s| s.project_id != id);
         self.projects.retain(|p| p.id != id);
+        self.bury(sections.into_iter().chain([id.to_string()]));
         self.log_plain("deleted", &name, "project");
     }
     pub fn add_group(&mut self, name: &str) -> String {
@@ -474,6 +489,7 @@ impl AppData {
             p.parent_id = Some(DEFAULT_GROUP.into());
         }
         self.project_groups.retain(|g| g.id != id);
+        self.bury([id.to_string()]);
     }
     pub fn groups_sorted(&self) -> Vec<&ProjectGroup> {
         let mut out: Vec<&ProjectGroup> = self.project_groups.iter().collect();
@@ -516,6 +532,7 @@ impl AppData {
             t.section_id = None;
         }
         self.sections.retain(|s| s.id != id);
+        self.bury([id.to_string()]);
     }
     pub fn sections_of(&self, project_id: &str) -> Vec<&Section> {
         let mut out: Vec<&Section> = self
@@ -538,11 +555,29 @@ impl AppData {
         counts.into_iter().collect()
     }
 
-    fn matches(&self, t: &Task, view: &View, today: NaiveDate) -> bool {
+    /// The saved filter's query, read once per view.
+    pub fn filter_query(&self, id: &str, today: NaiveDate) -> Option<super::filter::Query> {
+        let f = self.filters.iter().find(|f| f.id == id)?;
+        super::filter::parse(&f.query, today).ok()
+    }
+
+    fn matches(
+        &self,
+        t: &Task,
+        view: &View,
+        today: NaiveDate,
+        query: Option<&super::filter::Query>,
+    ) -> bool {
         match view {
-            View::Inbox => t.project_id.is_none(),
-            View::Today => t.due_date.is_some_and(|d| d <= today),
-            View::Upcoming => t.due_date.is_some_and(|d| d >= today),
+            View::Inbox => t.project_id.is_none() && !t.someday,
+            View::Today => {
+                t.due_date.is_some_and(|d| d <= today)
+                    || t.deadline.is_some_and(|d| d <= today)
+            }
+            View::Upcoming => {
+                t.due_date.is_some_and(|d| d >= today)
+                    || t.deadline.is_some_and(|d| d >= today)
+            }
             View::Project(id) => t.project_id.as_deref() == Some(id.as_str()),
             View::Tag(tag) => t.tags.iter().any(|x| x == tag),
             View::Search(q) => {
@@ -552,16 +587,30 @@ impl AppData {
                         || t.notes.to_lowercase().contains(&q)
                         || t.tags.iter().any(|x| x.to_lowercase().contains(&q)))
             }
+            View::Someday => t.someday,
+            View::Filter(_) => query.is_some_and(|q| {
+                q.matches(self, t, today.and_hms_opt(12, 0, 0).unwrap_or_default())
+            }),
         }
     }
 
-    /// The tasks a view lists at its top level. A subtask shows on its own
-    /// only when its parent is not in the same list.
+    fn query_for(&self, view: &View, today: NaiveDate) -> Option<super::filter::Query> {
+        match view {
+            View::Filter(id) => self.filter_query(id, today),
+            _ => None,
+        }
+    }
+
     pub fn view_tasks(&self, view: &View, today: NaiveDate, show_completed: bool) -> Vec<&Task> {
+        let query = self.query_for(view, today);
+        let show_completed =
+            show_completed || query.as_ref().is_some_and(|q| q.wants_completed());
         let hit: Vec<&Task> = self
             .tasks
             .iter()
-            .filter(|t| self.matches(t, view, today) && (show_completed || !t.is_checked))
+            .filter(|t| {
+                self.matches(t, view, today, query.as_ref()) && (show_completed || !t.is_checked)
+            })
             .collect();
         let ids: HashSet<&str> = hit.iter().map(|t| t.id.as_str()).collect();
         hit.into_iter()
@@ -569,11 +618,11 @@ impl AppData {
             .collect()
     }
 
-    /// Open tasks a sidebar row counts.
     pub fn count(&self, view: &View, today: NaiveDate) -> usize {
+        let query = self.query_for(view, today);
         self.tasks
             .iter()
-            .filter(|t| !t.is_checked && !t.is_note() && self.matches(t, view, today))
+            .filter(|t| !t.is_checked && !t.is_note() && self.matches(t, view, today, query.as_ref()))
             .count()
     }
 

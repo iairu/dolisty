@@ -666,7 +666,19 @@ impl App {
 
     fn empty_state(&mut self, ui: &mut Ui) {
         let p = self.pal;
+        let filter_error = match &self.view {
+            View::Filter(id) => self
+                .data
+                .filters
+                .iter()
+                .find(|f| f.id == *id)
+                .and_then(|f| crate::core::filter::parse(&f.query, self.today()).err()),
+            _ => None,
+        };
         let text = match &self.view {
+            View::Filter(_) if filter_error.is_some() => filter_error.as_deref().unwrap_or(""),
+            View::Filter(_) => "No task matches this filter.",
+            View::Someday => "Nothing parked for some day. Right-click a task and choose Someday.",
             View::Inbox => "The Inbox is empty. Type a task above and press Enter.",
             View::Today => "Nothing due today.",
             View::Upcoming => {

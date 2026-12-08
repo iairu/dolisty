@@ -1,0 +1,381 @@
+//! Merging two copies of the data, for sync between computers and for
+//! changes another program made to the data file.
+//!
+//! Every record carries the time it last changed. A merge keeps, for each
+//! record, the copy that changed last; a deletion is remembered as a
+//! tombstone and wins over any copy older than it.
+
+use super::model::*;
+use chrono::{DateTime, Duration, Utc};
+use serde::{Deserialize, Serialize};
+use std::collections::hash_map::DefaultHasher;
+use std::collections::{HashMap, HashSet};
+use std::hash::{Hash, Hasher};
+
+/// What one computer sends another: everything but its settings and
+/// calendar files.
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct SyncDoc {
+    pub tasks: Vec<Task>,
+    pub projects: Vec<Project>,
+    pub project_groups: Vec<ProjectGroup>,
+    pub sections: Vec<Section>,
+    pub action_logs: Vec<ActionLog>,
+    pub unlocked_achievements: Vec<String>,
+    pub filters: Vec<SavedFilter>,
+    pub habits: Vec<Habit>,
+    pub focus_sessions: Vec<FocusSession>,
+    pub templates: Vec<Template>,
+    pub tombstones: Vec<Tombstone>,
+}
+
+impl SyncDoc {
+    pub fn of(d: &AppData) -> SyncDoc {
+        SyncDoc {
+            tasks: d.tasks.clone(),
+            projects: d.projects.clone(),
+            project_groups: d.project_groups.clone(),
+            sections: d.sections.clone(),
+            action_logs: d.action_logs.clone(),
+            unlocked_achievements: d.unlocked_achievements.clone(),
+            filters: d.filters.clone(),
+            habits: d.habits.clone(),
+            focus_sessions: d.focus_sessions.clone(),
+            templates: d.templates.clone(),
+            tombstones: d.tombstones.clone(),
+        }
+    }
+    pub fn from_data(d: AppData) -> SyncDoc {
+        SyncDoc {
+            tasks: d.tasks,
+            projects: d.projects,
+            project_groups: d.project_groups,
+            sections: d.sections,
+            action_logs: d.action_logs,
+            unlocked_achievements: d.unlocked_achievements,
+            filters: d.filters,
+            habits: d.habits,
+            focus_sessions: d.focus_sessions,
+            templates: d.templates,
+            tombstones: d.tombstones,
+        }
+    }
+}
+
+/// A record that can be merged: an id and the time it last changed.
+pub trait Record: Clone + Serialize {
+    fn rid(&self) -> &str;
+    fn stamp(&self) -> DateTime<Utc>;
+    fn set_stamp(&mut self, at: DateTime<Utc>);
+}
+
+macro_rules! record {
+    ($t:ty, $field:ident) => {
+        impl Record for $t {
+            fn rid(&self) -> &str {
+                &self.id
+            }
+            fn stamp(&self) -> DateTime<Utc> {
+                self.$field
+            }
+            fn set_stamp(&mut self, at: DateTime<Utc>) {
+                self.$field = at;
+            }
+        }
+    };
+}
+record!(Task, updated_at);
+record!(Project, updated_at);
+record!(ProjectGroup, updated_at);
+record!(Section, updated_at);
+record!(SavedFilter, updated_at);
+record!(Habit, updated_at);
+record!(FocusSession, updated_at);
+record!(Template, updated_at);
+
+impl Record for ActionLog {
+    fn rid(&self) -> &str {
+        &self.id
+    }
+    fn stamp(&self) -> DateTime<Utc> {
+        self.timestamp
+    }
+    // A log entry never changes; its time is when it happened.
+    fn set_stamp(&mut self, _: DateTime<Utc>) {}
+}
+
+/// How many records a merge added, changed or removed here.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct Merged {
+    pub added: usize,
+    pub changed: usize,
+    pub removed: usize,
+}
+
+impl Merged {
+    pub fn any(&self) -> bool {
+        self.added + self.changed + self.removed > 0
+    }
+    fn add(&mut self, other: Merged) {
+        self.added += other.added;
+        self.changed += other.changed;
+        self.removed += other.removed;
+    }
+}
+
+fn merge_vec<T: Record>(
+    local: &mut Vec<T>,
+    remote: Vec<T>,
+    graves: &HashMap<String, DateTime<Utc>>,
+) -> Merged {
+    let mut out = Merged::default();
+    let index: HashMap<String, usize> = local
+        .iter()
+        .enumerate()
+        .map(|(i, r)| (r.rid().to_string(), i))
+        .collect();
+    for r in remote {
+        match index.get(r.rid()) {
+            Some(&i) => {
+                if r.stamp() > local[i].stamp() {
+                    local[i] = r;
+                    out.changed += 1;
+                }
+            }
+            None => {
+                if graves.get(r.rid()).is_none_or(|dead| r.stamp() > *dead) {
+                    local.push(r);
+                    out.added += 1;
+                }
+            }
+        }
+    }
+    let before = local.len();
+    local.retain(|r| graves.get(r.rid()).is_none_or(|dead| r.stamp() > *dead));
+    out.removed = before - local.len();
+    out
+}
+
+/// Bring `remote` into `local`. Both sides end up the same when each
+/// merges the other's copy.
+pub fn merge(local: &mut AppData, remote: SyncDoc) -> Merged {
+    let mut graves: HashMap<String, DateTime<Utc>> = HashMap::new();
+    for t in local.tombstones.iter().chain(remote.tombstones.iter()) {
+        let e = graves.entry(t.id.clone()).or_insert(t.deleted_at);
+        if t.deleted_at > *e {
+            *e = t.deleted_at;
+        }
+    }
+    let mut out = Merged::default();
+    out.add(merge_vec(&mut local.tasks, remote.tasks, &graves));
+    out.add(merge_vec(&mut local.projects, remote.projects, &graves));
+    out.add(merge_vec(&mut local.project_groups, remote.project_groups, &graves));
+    out.add(merge_vec(&mut local.sections, remote.sections, &graves));
+    out.add(merge_vec(&mut local.action_logs, remote.action_logs, &graves));
+    out.add(merge_vec(&mut local.filters, remote.filters, &graves));
+    out.add(merge_vec(&mut local.habits, remote.habits, &graves));
+    out.add(merge_vec(&mut local.focus_sessions, remote.focus_sessions, &graves));
+    out.add(merge_vec(&mut local.templates, remote.templates, &graves));
+    for a in remote.unlocked_achievements {
+        if !local.unlocked_achievements.contains(&a) {
+            local.unlocked_achievements.push(a);
+        }
+    }
+    local.action_logs.sort_by_key(|l| l.timestamp);
+    // Keep tombstones for records that are still gone; forget old ones.
+    let alive: HashSet<String> = all_ids(local).into_keys().collect();
+    let horizon = Utc::now() - Duration::days(180);
+    let mut stones: Vec<Tombstone> = graves
+        .into_iter()
+        .filter(|(id, at)| !alive.contains(id) && *at > horizon)
+        .map(|(id, deleted_at)| Tombstone { id, deleted_at })
+        .collect();
+    stones.sort_by(|a, b| a.id.cmp(&b.id));
+    local.tombstones = stones;
+    super::store::normalise(local);
+    out
+}
+
+fn hash_of<T: Record>(r: &T) -> u64 {
+    let mut copy = r.clone();
+    copy.set_stamp(DateTime::<Utc>::UNIX_EPOCH);
+    let mut h = DefaultHasher::new();
+    serde_json::to_string(&copy).unwrap_or_default().hash(&mut h);
+    h.finish()
+}
+
+fn hashes<T: Record>(v: &[T], out: &mut HashMap<String, u64>) {
+    for r in v {
+        out.insert(r.rid().to_string(), hash_of(r));
+    }
+}
+
+fn all_ids(d: &AppData) -> HashMap<String, u64> {
+    let mut out = HashMap::new();
+    hashes(&d.tasks, &mut out);
+    hashes(&d.projects, &mut out);
+    hashes(&d.project_groups, &mut out);
+    hashes(&d.sections, &mut out);
+    hashes(&d.action_logs, &mut out);
+    hashes(&d.filters, &mut out);
+    hashes(&d.habits, &mut out);
+    hashes(&d.focus_sessions, &mut out);
+    hashes(&d.templates, &mut out);
+    out
+}
+
+/// Notices which records changed since it last looked, stamps them, and
+/// remembers the ones that went away. With it, no edit anywhere in the app
+/// has to remember to stamp its record.
+#[derive(Default)]
+pub struct Tracker {
+    seen: HashMap<String, u64>,
+}
+
+impl Tracker {
+    pub fn new(d: &AppData) -> Tracker {
+        Tracker { seen: all_ids(d) }
+    }
+    /// Look again without stamping anything (after a merge).
+    pub fn reset(&mut self, d: &AppData) {
+        self.seen = all_ids(d);
+    }
+    /// Stamp what changed and bury what is gone. Returns whether anything did.
+    pub fn stamp(&mut self, d: &mut AppData) -> bool {
+        let now = Utc::now();
+        let mut any = false;
+        let mut touched: HashSet<String> = HashSet::new();
+        let current = all_ids(d);
+        for (id, h) in &current {
+            if self.seen.get(id) != Some(h) {
+                touched.insert(id.clone());
+            }
+        }
+        fn bump<T: Record>(v: &mut [T], ids: &HashSet<String>, now: DateTime<Utc>) {
+            for r in v.iter_mut().filter(|r| ids.contains(r.rid())) {
+                if r.stamp() < now {
+                    r.set_stamp(now);
+                }
+            }
+        }
+        if !touched.is_empty() {
+            any = true;
+            bump(&mut d.tasks, &touched, now);
+            bump(&mut d.projects, &touched, now);
+            bump(&mut d.project_groups, &touched, now);
+            bump(&mut d.sections, &touched, now);
+            bump(&mut d.filters, &touched, now);
+            bump(&mut d.habits, &touched, now);
+            bump(&mut d.focus_sessions, &touched, now);
+            bump(&mut d.templates, &touched, now);
+            // A record that is here again is no longer deleted.
+            d.tombstones.retain(|t| !touched.contains(&t.id));
+        }
+        let gone: Vec<String> = self
+            .seen
+            .keys()
+            .filter(|id| !current.contains_key(*id))
+            .filter(|id| !d.tombstones.iter().any(|t| t.id == **id))
+            .cloned()
+            .collect();
+        if !gone.is_empty() {
+            any = true;
+            d.bury(gone);
+        }
+        self.seen = current;
+        any
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn task(id: &str, title: &str, secs: i64) -> Task {
+        Task {
+            id: id.into(),
+            title: title.into(),
+            updated_at: DateTime::<Utc>::from_timestamp(1_700_000_000 + secs, 0).unwrap(),
+            ..Task::default()
+        }
+    }
+
+    #[test]
+    fn the_newer_copy_wins_both_ways() {
+        let mut a = AppData::default();
+        let mut b = AppData::default();
+        a.tasks = vec![task("1", "old", 0), task("2", "only a", 0)];
+        b.tasks = vec![task("1", "new", 10), task("3", "only b", 0)];
+        let from_a = SyncDoc::of(&a);
+        let got = merge(&mut a, SyncDoc::of(&b));
+        assert_eq!(got.added, 1);
+        assert!(got.changed >= 1);
+        merge(&mut b, from_a);
+        let titles = |d: &AppData| {
+            let mut t: Vec<String> = d.tasks.iter().map(|t| t.title.clone()).collect();
+            t.sort();
+            t
+        };
+        assert_eq!(titles(&a), vec!["new", "only a", "only b"]);
+        assert_eq!(titles(&a), titles(&b));
+        assert!(!merge(&mut a, SyncDoc::of(&b)).any(), "a second merge changes nothing");
+    }
+
+    #[test]
+    fn deletions_travel_and_later_edits_survive_them() {
+        let mut a = AppData::default();
+        a.tasks = vec![task("1", "keep", 0), task("2", "delete me", 0)];
+        let mut b = AppData::default();
+        merge(&mut b, SyncDoc::of(&a));
+        let mut tracker = Tracker::new(&a);
+        a.tasks.retain(|t| t.id != "2");
+        assert!(tracker.stamp(&mut a));
+        assert_eq!(a.tombstones.len(), 1);
+        let got = merge(&mut b, SyncDoc::of(&a));
+        assert_eq!(got.removed, 1);
+        assert_eq!(b.tasks.len(), 1);
+        // An edit made after the deletion brings the task back.
+        let mut revived = task("2", "edited later", 0);
+        revived.updated_at = Utc::now() + Duration::seconds(5);
+        b.tasks.push(revived);
+        merge(&mut a, SyncDoc::of(&b));
+        assert!(a.task("2").is_some());
+        assert!(a.tombstones.is_empty());
+    }
+
+    #[test]
+    fn the_tracker_stamps_only_what_changed() {
+        let mut d = AppData::default();
+        d.tasks = vec![task("1", "a", 0), task("2", "b", 0)];
+        let mut tracker = Tracker::new(&d);
+        assert!(!tracker.stamp(&mut d));
+        d.tasks[0].title = "changed".into();
+        assert!(tracker.stamp(&mut d));
+        assert!(d.tasks[0].updated_at > d.tasks[1].updated_at);
+        let stamp = d.tasks[0].updated_at;
+        assert!(!tracker.stamp(&mut d));
+        assert_eq!(d.tasks[0].updated_at, stamp);
+    }
+
+    #[test]
+    fn unticking_on_one_computer_takes_the_karma_away_on_the_other() {
+        let mut a = AppData::default();
+        let id = a
+            .add_parsed(
+                crate::core::parser::parse("Task", chrono::Local::now().naive_local()),
+                &Default::default(),
+            )
+            .unwrap();
+        a.toggle(&id, chrono::Local::now().naive_local());
+        let mut b = AppData::default();
+        merge(&mut b, SyncDoc::of(&a));
+        assert_eq!(crate::core::karma::karma(&b, crate::core::ops::today()).completed, 1);
+        let mut tracker = Tracker::new(&a);
+        a.toggle(&id, chrono::Local::now().naive_local());
+        tracker.stamp(&mut a);
+        merge(&mut b, SyncDoc::of(&a));
+        assert_eq!(crate::core::karma::karma(&b, crate::core::ops::today()).completed, 0);
+        assert!(!b.task(&id).unwrap().is_checked);
+    }
+}

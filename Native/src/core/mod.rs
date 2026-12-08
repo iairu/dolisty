@@ -1,3 +1,4 @@
+pub mod filter;
 pub mod history;
 pub mod karma;
 pub mod mindmap;
@@ -6,3 +7,4 @@ pub mod ops;
 pub mod parser;
 pub mod recurrence;
 pub mod store;
+pub mod sync;

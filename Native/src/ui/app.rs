@@ -413,6 +413,14 @@ impl App {
             (_, View::Project(id)) => self.data.project_name(Some(id)),
             (_, View::Tag(tag)) => format!("@{tag}"),
             (_, View::Search(q)) => format!("Search: {q}"),
+            (_, View::Someday) => "Someday".into(),
+            (_, View::Filter(id)) => self
+                .data
+                .filters
+                .iter()
+                .find(|f| f.id == *id)
+                .map(|f| f.name.clone())
+                .unwrap_or_else(|| "Filter".into()),
         }
     }
 
