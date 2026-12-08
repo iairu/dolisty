@@ -1859,6 +1859,7 @@ impl App {
     #[cfg(target_arch = "wasm32")]
     fn web_tick(&mut self) {
         use crate::web::Purpose;
+        self.places_tick();
         for picked in crate::web::take_picked() {
             match picked.purpose {
                 Purpose::Import => self.import_file(&picked.name, &picked.bytes),

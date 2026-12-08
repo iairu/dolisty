@@ -1,5 +1,5 @@
 Contact: https://github.com/iairu/dolisty/security/advisories/new
 Expires: 2027-12-08T00:00:00.000Z
 Preferred-Languages: en, sk, cs
-Canonical: https://dolisty.vercel.app/.well-known/security.txt
+Canonical: https://dolisty.app/.well-known/security.txt
 Policy: https://github.com/iairu/dolisty/blob/master/SECURITY.md

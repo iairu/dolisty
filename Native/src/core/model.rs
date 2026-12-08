@@ -274,6 +274,16 @@ impl Default for LocationReminder {
 }
 
 impl LocationReminder {
+    /// Metres from here to a point, along the Earth's surface.
+    pub fn distance_to(&self, latitude: f64, longitude: f64) -> f64 {
+        let r = 6_371_000.0;
+        let (p1, p2) = (self.latitude.to_radians(), latitude.to_radians());
+        let dp = p2 - p1;
+        let dl = (longitude - self.longitude).to_radians();
+        let a = (dp / 2.0).sin().powi(2) + p1.cos() * p2.cos() * (dl / 2.0).sin().powi(2);
+        2.0 * r * a.sqrt().asin()
+    }
+
     /// "Arriving at Home", "Leaving Work".
     pub fn describe(&self) -> String {
         let place = if self.name.trim().is_empty() {
@@ -975,7 +985,11 @@ mod tests {
         assert!(json.contains("\"onLeave\":true"));
         let back: Task = serde_json::from_str(&json).unwrap();
         assert_eq!(back.location, t.location);
-        assert_eq!(back.location.unwrap().describe(), "Leaving Bakery");
+        let place = back.location.unwrap();
+        assert_eq!(place.describe(), "Leaving Bakery");
+        assert!(place.distance_to(48.1486, 17.1077) < 0.01);
+        // About 111 m north.
+        assert!((place.distance_to(48.1496, 17.1077) - 111.2).abs() < 1.0);
     }
 
     #[test]

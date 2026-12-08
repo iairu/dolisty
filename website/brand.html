@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty brand book: logo, colours, type and voice</title>
+<meta name="description" content="The Dolisty brand book: the logo and its construction, Tick Red and the palette, typefaces, interface rules, voice, and how to write the name.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/brand">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/brand">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/brand">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dolisty brand book">
+<meta property="og:description" content="Logo, colour, type, interface and voice for Dolisty, the to-do list where finishing feels like something.">
+<meta property="og:url" content="https://dolisty.app/brand">
+<meta property="og:image" content="https://dolisty.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty brand book">
+<meta name="twitter:description" content="Logo, colour, type, interface and voice for Dolisty.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://dolisty.app/brand#webpage","url":"https://dolisty.app/brand","name":"Dolisty brand book","inLanguage":"en","isPartOf":{"@id":"https://dolisty.app/#website"},"about":{"@id":"https://dolisty.app/#org"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Brand book","item":"https://dolisty.app/brand"}]}},{"@type":"Brand","@id":"https://dolisty.app/#brand","name":"Dolisty","slogan":"The to-do list where finishing feels like something.","logo":"https://dolisty.app/assets/mark.svg","url":"https://dolisty.app/"}]}</script>
+<style>
+/* A printed-manual feel: a narrow label rail carries the chapter number, content sits in a wide column;
+   logo plates are flat tiles, never cards-in-cards. */
+:root {
+  --red: #E8321F; --red-text: #B8230F; --ink: #1C1718; --muted: #6B6163; --paper: #FFFFFF; --fog: #F6F3F3; --line: #E6E0E0;
+  --karma: #6D4AE8; --p2: #E07B00; --p3: #2468D8; --plate-dark: #1C1718; --on-red: #FFFFFF;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --red: #FF5B47; --red-text: #FF7A68; --ink: #F4EEEE; --muted: #A99E9F;
+    --paper: #171313; --fog: #211C1C; --line: #352D2D; --karma: #9B86FF;
+    --p2: #F59A2E; --p3: #6BA2F5; --plate-dark: #0E0B0B; --on-red: #1C1718;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg { max-width: 100%; }
+img { height: auto; }
+a { color: var(--red-text); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 65ch; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+/* site bar */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 62px; }
+.top .home { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 22px; }
+.top .home .mark { width: 28px; height: 28px; margin-top: -6px; }
+.top nav { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.top nav a:hover { color: var(--ink); }
+.top .dl { font: 600 14px var(--font-body); text-decoration: none; background: var(--red); color: var(--on-red); border-radius: 10px; padding: 8px 14px; white-space: nowrap; }
+
+/* cover */
+.cover { border-bottom: 1px solid var(--line); padding: 48px 0 40px; }
+.cover-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; }
+.cover h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 800; letter-spacing: -0.035em; }
+.cover h1 span { color: var(--red); }
+.cover .lead { font-size: 19px; margin-top: 20px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; }
+.meta div { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.cover-plate { background: var(--fog); border-radius: 20px; padding: 40px 28px; display: grid; place-items: center; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 14px 0; font-size: 14px; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--red-text); }
+nav.toc a b { font-family: var(--font-mono); font-weight: 400; font-size: 12px; margin-right: 6px; color: var(--red-text); }
+
+/* sections */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.sec { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; }
+.rail { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 10px; }
+.rail b { display: block; color: var(--red-text); font-weight: 600; font-size: 13px; }
+.body { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.intro { font-size: 18px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+/* plates */
+.plate { border-radius: 16px; background: var(--fog); min-height: 180px; display: grid; place-items: center; padding: 28px; position: relative; overflow: hidden; }
+.plate.white { background: #FFFFFF; border: 1px solid var(--line); color: #1C1718; }
+.plate.dark { background: var(--plate-dark); color: #F4EEEE; }
+.plate.red { background: #E8321F; color: #FFFFFF; }
+.plate.tall { min-height: 260px; }
+.cap { font-size: 14px; color: var(--muted); }
+.cap b { color: var(--ink); font-weight: 600; }
+.tag { position: absolute; top: 12px; left: 14px; font-family: var(--font-mono); font-size: 11px; opacity: .7; }
+
+/* logo pieces */
+.mark { display: block; --ring: currentColor; --tick: currentColor; }
+.mark.brand { --ring: #E8321F; --tick: #E8321F; }
+.top .mark.brand, .cover .mark.brand { --ring: var(--red); --tick: var(--red); }
+.lockup { display: inline-flex; align-items: center; gap: 0.28em; font-size: 48px; line-height: 1; }
+.lockup .mark { width: 1.5em; height: 1.5em; margin-top: -0.3em; flex: none; }
+.lockup.stacked { flex-direction: column; gap: 0.2em; }
+.lockup.stacked .mark { width: 2.2em; height: 2.2em; margin: 0; }
+.wm { font-family: var(--font-display); font-weight: 350; letter-spacing: -0.03em; white-space: nowrap; }
+.wm b { font-weight: 750; }
+
+/* audit */
+.audit { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+ol.findings { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; counter-reset: f; }
+ol.findings li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; counter-increment: f; }
+ol.findings li::before { content: counter(f); font-family: var(--font-mono); font-size: 12px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--red); color: var(--red-text); display: grid; place-items: center; margin-top: 1px; }
+ol.findings b { display: block; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.scroll { overflow-x: auto; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--fog); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+
+/* principles */
+.kv { border-top: 2px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.kv h3 { font-size: 18px; }
+.quote { font-family: var(--font-display); font-size: clamp(26px, 4vw, 38px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.12; max-width: 22ch; }
+.quote em { font-style: normal; color: var(--red); }
+.voice { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.voice div { padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; min-width: 0; }
+.voice div:nth-child(odd) { border-right: 1px solid var(--line); }
+.voice div:nth-last-child(-n+2) { border-bottom: 0; }
+.voice .h { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--fog); }
+.voice .no { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); }
+
+/* construction */
+.construct svg { width: 100%; max-width: 320px; height: auto; color: var(--ink); }
+.sizes { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; justify-content: center; }
+.sizes figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.misuse .plate { min-height: 130px; padding: 18px; }
+.misuse .x { position: absolute; top: 10px; right: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: var(--on-red); font-size: 13px; font-weight: 700; display: grid; place-items: center; line-height: 1; }
+.appicon { border-radius: 22.5%; display: block; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.14); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+button.copy, a.copy { font: 600 13px var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; text-decoration: none; }
+button.copy:hover, a.copy:hover { border-color: var(--red); color: var(--red-text); }
+
+/* colour */
+.swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.swatch i { display: block; height: 96px; }
+.swatch div { padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
+.swatch b { font-size: 15px; }
+.swatch span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+/* type */
+.spec { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.spec .big { font-family: var(--font-display); font-size: clamp(34px, 6vw, 60px); font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+
+/* ui sample */
+.ui { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 14px; }
+.ui-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.ui-bar .wm { font-size: 18px; }
+.kbd { font-family: var(--font-mono); font-size: 10px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; color: var(--muted); background: var(--fog); white-space: nowrap; }
+.quick { margin: 14px 16px 6px; padding: 10px 12px; background: var(--fog); border-radius: 10px; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.quick .d { color: var(--p3); } .quick .p { color: var(--red-text); font-weight: 600; } .quick .t { color: var(--p2); }
+.task { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.task.sub { padding-left: 44px; }
+.box { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); flex: none; }
+.box.p1 { border-color: var(--red); } .box.p2 { border-color: var(--p2); } .box.p3 { border-color: var(--p3); }
+.task .done { color: var(--muted); text-decoration: line-through; }
+.task .mark { width: 22px; height: 22px; margin: -4px -2px -2px -2px; flex: none; }
+.task .when { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.karma { padding: 14px 16px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 12px; flex-wrap: wrap; }
+.bar { flex: 1 1 120px; height: 8px; border-radius: 4px; background: var(--fog); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 68%; background: var(--karma); border-radius: 4px; }
+
+.callout { border-left: 3px solid var(--red); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 8px; }
+.decide { counter-reset: d; display: flex; flex-direction: column; gap: 0; }
+.decide > div { counter-increment: d; display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.decide > div::before { content: counter(d, decimal-leading-zero); font-family: var(--font-mono); font-size: 13px; color: var(--red-text); padding-top: 3px; }
+.decide .ok { font-family: var(--font-mono); font-size: 11px; color: var(--p3); border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; margin-left: 8px; vertical-align: 3px; white-space: nowrap; }
+footer { padding: 32px 0 56px; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-left: auto; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .cover-grid, .sec, .audit { grid-template-columns: minmax(0, 1fr); }
+  .rail { padding-top: 0; }
+  .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { padding: 44px 0; }
+}
+@media (max-width: 620px) {
+  .top nav a.opt { display: none; }
+  .top .dl { display: none; }
+}
+@media (max-width: 520px) {
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .spec { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .lockup { font-size: 34px; }
+  .wrap { padding: 0 16px; }
+  .voice div { padding: 12px 12px; font-size: 14px; }
+  .sizes { gap: 18px; }
+}
+@media (max-width: 380px) {
+  .grid4 { grid-template-columns: minmax(0, 1fr); }
+  .lockup { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/>
+    </mask>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <circle cx="56" cy="70" r="34" fill="none" stroke="var(--ring, currentColor)" stroke-width="12" mask="url(#gap)"/>
+      <path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--tick, currentColor)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="mark-s" viewBox="0 0 120 120">
+      <circle cx="56" cy="70" r="33" fill="none" stroke="var(--ring, currentColor)" stroke-width="15"/>
+      <path d="M40 63 L54 84 L94 14" fill="none" stroke="var(--tick, currentColor)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="appicon" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#E8321F"/>
+      <g transform="translate(19 17) scale(.7)">
+        <circle cx="56" cy="70" r="34" fill="none" stroke="#fff" stroke-width="12" mask="url(#gap)"/>
+        <path d="M40 63 L54 84 L94 12" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="Dolisty home"><svg class="mark brand" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <nav aria-label="Site"><a href="/#features" class="opt">Features</a><a href="/#compare" class="opt">Compare</a><a href="/#faq">FAQ</a><a href="https://github.com/iairu/dolisty">GitHub</a></nav>
+    <a class="dl" href="/#download">Download</a>
+  </div>
+</header>
+
+<div class="cover">
+  <div class="wrap cover-grid">
+    <div>
+      <div class="mono muted">Brand book · v1.0</div>
+      <h1>do<span>listy</span> brand book</h1>
+      <p class="lead">The identity for Dolisty, the app formerly called twodolisty: where the brand started, the rebuilt logo, the visual system, and how to write the name.</p>
+      <div class="meta">
+        <div>Prepared 7 Dec 2026</div>
+        <div>Name and logo approved 7 Dec 2026</div>
+        <div>Published at dolisty.app/brand</div>
+      </div>
+    </div>
+    <div class="cover-plate">
+      <span class="lockup stacked"><svg class="mark brand" role="img" aria-label="Dolisty mark"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></span>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="toc" aria-label="Chapters">
+      <a href="#origins"><b>01</b>Origins</a>
+      <a href="#core"><b>02</b>Brand core</a>
+      <a href="#logo"><b>03</b>Logo</a>
+      <a href="#colour"><b>04</b>Colour</a>
+      <a href="#type"><b>05</b>Type and interface</a>
+      <a href="#name"><b>06</b>Name</a>
+      <a href="#assets"><b>07</b>Assets and status</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+
+<section id="origins"><div class="wrap sec">
+  <div class="rail"><b>01</b>Where the brand started</div>
+  <div class="body">
+    <h2>A good idea, drawn roughly and named four ways</h2>
+    <p class="intro">The original twodolisty logo had one strong idea worth keeping: a tick that is too big for its circle and breaks out of it. Everything around that idea was rebuilt.</p>
+    <div class="audit">
+      <div class="stack">
+        <div class="plate white"><img src="/assets/brand/logo-original.webp" width="560" height="163" loading="lazy" alt="Original twodolisty logo: a red tick breaking out of a red ring, beside the word twodolisty in Arial"></div>
+        <div class="cap">Original logo, <code>_Assets/logo.png</code>, as it sat at the top of the README.</div>
+      </div>
+      <ol class="findings">
+        <li><div><b>It was a picture of a logo, not a logo.</b>logo.svg wrapped a 619 × 877 bitmap. It could not be recoloured, it blurred when enlarged, and the tick had airbrushed, grainy edges.</div></li>
+        <li><div><b>It carried its own background.</b>An off-white square sat behind the mark, so it showed as a box on any surface that was not pure white, including the app's dark themes.</div></li>
+        <li><div><b>The red belonged to nobody.</b>The logo used pure <code>#FF0000</code>. The app used <code>#DB4C3F</code>. Neither was defined as the brand colour.</div></li>
+        <li><div><b>The wordmark was untouched Arial.</b>Ten lowercase letters at default spacing, with no cue for where “two”, “do” and “listy” divide.</div></li>
+        <li><div><b>The tick was cropped.</b>Its long arm ran off the top of the image, so the mark had no defined edge and no clear space.</div></li>
+      </ol>
+    </div>
+
+    <h3>One product, four spellings</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Where</th><th>What it said</th></tr></thead>
+      <tbody>
+        <tr><td>Repository name, logo wordmark, README title</td><td><code>twodolisty</code></td></tr>
+        <tr><td>Window title, README image alt text, Cargo description</td><td><code>2DoListy</code></td></tr>
+        <tr><td>Bundle identifier, Cargo repository URL</td><td><code>2dolisty</code></td></tr>
+        <tr><td>Cargo package name</td><td><code>two-dolisty</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout">
+      <h3>Two neighbours the brand sat too close to</h3>
+      <p><b>2Do</b> is a long-established task manager for Mac and iOS. Said aloud, “2DoListy” started with its name, in the same category and on the same platform.</p>
+      <p><b>Todoist.</b> The app's old primary red <code>#DB4C3F</code> and its priority colours <code>#D1453B</code>, <code>#EB8909</code> and <code>#246FE0</code> followed Todoist's interface palette closely, and “do-list-y” echoes its name. Chapters 04 and 06 move the brand away from both.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="core"><div class="wrap sec">
+  <div class="rail"><b>02</b>Brand core</div>
+  <div class="body">
+    <h2>What the brand is for</h2>
+    <p class="quote">The to-do list where finishing <em>feels like something.</em></p>
+    <p class="intro">For people who run their day from the keyboard and want a fast, native task manager. It handles deep structure (subtasks inside subtasks, a mind map per task, board and calendar views) and it rewards completion with karma, levels and streaks.</p>
+    <div class="grid4">
+      <div class="kv"><h3>Quick</h3><p class="small muted">Every action has a key. Hints sit on the buttons. Copy is as short as the shortcut.</p></div>
+      <div class="kv"><h3>Plain-spoken</h3><p class="small muted">Says what happened and what to do next. No exclamation marks, no mascots.</p></div>
+      <div class="kv"><h3>Playful</h3><p class="small muted">The reward is real: a sparkle, a point, a streak. Play lives in the moment of completion, not in the chrome.</p></div>
+      <div class="kv"><h3>Sturdy</h3><p class="small muted">A native app that opens instantly and keeps working. The identity is flat, bold and built from two shapes.</p></div>
+    </div>
+    <h3>Voice</h3>
+    <div class="voice">
+      <div class="h">Write</div><div class="h">Not</div>
+      <div>3 overdue. Start with the smallest.</div><div class="no">Oops! Looks like some tasks slipped through the cracks!</div>
+      <div>Done. +5 karma.</div><div class="no">Awesome job, superstar! You're crushing it!</div>
+      <div>Add a task, e.g. “Buy milk tmrw p1 #Personal”</div><div class="no">What would you like to accomplish today?</div>
+      <div>7-day streak. Level 4 in 40 karma.</div><div class="no">Keep up the amazing momentum on your productivity journey.</div>
+    </div>
+    <p class="small muted">Taglines: “The to-do list where finishing feels like something.” · “Tick it. Level up.” · “Done feels good.” · “Bigger than the box.”</p>
+  </div>
+</div></section>
+
+<section id="logo"><div class="wrap sec">
+  <div class="rail"><b>03</b>Logo</div>
+  <div class="body">
+    <h2>The same idea, rebuilt as a real mark</h2>
+    <p class="intro">The ring is the app's round checkbox. The tick starts inside it and finishes outside it, because completing a task gives you more than a ticked box. The ring opens where the tick passes through, so the two shapes read separately at any size.</p>
+    <div class="grid2">
+      <div class="stack">
+        <div class="plate white tall"><span class="tag">Before</span><img src="/assets/brand/icon-original.webp" alt="The original twodolisty icon" width="170" height="170" loading="lazy"></div>
+        <div class="cap"><b>Before.</b> Bitmap, soft edges, built-in background, cropped arm.</div>
+      </div>
+      <div class="stack">
+        <div class="plate white tall"><span class="tag">After</span><svg class="mark brand" width="170" height="170" role="img" aria-label="The Dolisty mark"><use href="#mark"/></svg></div>
+        <div class="cap"><b>After.</b> Two vector strokes of equal weight, transparent, one colour, fully inside its own bounds.</div>
+      </div>
+    </div>
+
+    <h3>What changed</h3>
+    <div class="grid3">
+      <div class="kv"><h3>Vector, two strokes</h3><p class="small muted">A circle and a three-point path with one stroke weight. It scales from a 16 px tray icon to a billboard and recolours freely.</p></div>
+      <div class="kv"><h3>The ring opens</h3><p class="small muted">A gap of half a stroke on each side of the tick replaces the muddy overlap of the original and keeps the mark legible in one colour.</p></div>
+      <div class="kv"><h3>Round ends</h3><p class="small muted">Rounded caps and corner match the app's round checkboxes and survive small sizes better than the sharp, airbrushed tip.</p></div>
+    </div>
+
+    <h3>Construction</h3>
+    <div class="grid2 construct">
+      <div class="plate">
+        <svg viewBox="-6 -6 132 132" role="img" aria-label="Construction grid of the mark">
+          <g stroke="currentColor" stroke-opacity=".14" stroke-width=".5">
+            <path d="M0 0H120M0 12H120M0 24H120M0 36H120M0 48H120M0 60H120M0 72H120M0 84H120M0 96H120M0 108H120M0 120H120M0 0V120M12 0V120M24 0V120M36 0V120M48 0V120M60 0V120M72 0V120M84 0V120M96 0V120M108 0V120M120 0V120"/>
+          </g>
+          <g class="mark brand"><use href="#mark" width="120" height="120"/></g>
+          <g fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 2">
+            <circle cx="56" cy="70" r="34"/><path d="M40 63 L54 84 L94 12"/>
+          </g>
+          <g fill="currentColor"><circle cx="56" cy="70" r="1.6"/><circle cx="54" cy="84" r="1.6"/><circle cx="94" cy="12" r="1.6"/><circle cx="40" cy="63" r="1.6"/></g>
+          <g font-family="JetBrains Mono, monospace" font-size="4.6" fill="currentColor">
+            <text x="100" y="14">x</text><text x="4" y="118">x = stroke = 1 grid unit</text>
+          </g>
+        </svg>
+      </div>
+      <div class="stack">
+        <p>The mark sits on a 10 × 10 grid. One grid unit, <b>x</b>, is the stroke weight.</p>
+        <p class="small muted">Ring: centre line radius 2.83x. Tick: short arm rises 2.1x, long arm runs 6.9x at about 61°, leaving the ring by 3x. Gap: 0.46x each side of the tick.</p>
+        <p class="small muted">Clear space: keep 1x of empty space on every side of the mark, and 2x around a lockup. Minimum sizes: mark 16 px, horizontal lockup 96 px wide.</p>
+        <div class="btns"><button class="copy" id="copy-svg" type="button">Copy mark as SVG</button><a class="copy" href="/assets/mark.svg" download="dolisty-mark.svg">Download mark (SVG)</a><a class="copy" href="/assets/icon.svg" download="dolisty-icon.svg">Download app icon (SVG)</a></div>
+      </div>
+    </div>
+
+    <h3>Lockups and colourways</h3>
+    <div class="grid2">
+      <div class="plate white"><span class="lockup"><svg class="mark brand" role="img" aria-label="Dolisty mark"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></span></div>
+      <div class="plate dark"><span class="lockup"><svg class="mark" style="--ring:#FF5B47;--tick:#FF5B47" role="img" aria-label="Dolisty mark"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></span></div>
+      <div class="plate red"><span class="lockup"><svg class="mark" role="img" aria-label="Dolisty mark"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></span></div>
+      <div class="plate white"><span class="lockup"><svg class="mark" role="img" aria-label="Dolisty mark"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></span></div>
+    </div>
+    <p class="cap">Primary on white, reversed on ink, knocked out of Tick Red, and single-colour ink for print and engraving. The wordmark sets “do” heavy and “listy” light so the name parses on first read.</p>
+
+    <h3>App icon and small sizes</h3>
+    <div class="grid2">
+      <div class="plate">
+        <div class="sizes">
+          <figure><svg class="appicon" width="112" height="112" role="img" aria-label="Dolisty app icon"><use href="#appicon"/></svg>512</figure>
+          <figure><svg class="appicon" width="64" height="64" aria-hidden="true"><use href="#appicon"/></svg>64</figure>
+          <figure><svg class="appicon" width="32" height="32" aria-hidden="true"><use href="#appicon"/></svg>32</figure>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="sizes">
+          <figure><svg class="mark brand" width="48" height="48" aria-hidden="true"><use href="#mark"/></svg>48 · standard</figure>
+          <figure><svg class="mark brand" width="24" height="24" aria-hidden="true"><use href="#mark-s"/></svg>24 · small cut</figure>
+          <figure><svg class="mark brand" width="16" height="16" aria-hidden="true"><use href="#mark-s"/></svg>16 · small cut</figure>
+        </div>
+      </div>
+    </div>
+    <p class="cap">The icon keeps the tick inside the tile so the platform's own icon mask never crops it. At 24 px and below, use the small cut: heavier strokes and a closed ring.</p>
+
+    <h3>Do not</h3>
+    <div class="grid4 misuse">
+      <div class="stack"><div class="plate white"><span class="x" aria-hidden="true">×</span><svg class="mark brand" width="72" height="72" style="transform:scaleX(1.5)" aria-hidden="true"><use href="#mark"/></svg></div><div class="cap">Stretch or squash it.</div></div>
+      <div class="stack"><div class="plate white"><span class="x" aria-hidden="true">×</span><svg class="mark" width="72" height="72" style="--ring:#2468D8;--tick:#E07B00" aria-hidden="true"><use href="#mark"/></svg></div><div class="cap">Recolour outside the palette.</div></div>
+      <div class="stack"><div class="plate white"><span class="x" aria-hidden="true">×</span><svg class="mark brand" width="72" height="72" style="filter:drop-shadow(3px 5px 4px rgba(0,0,0,.45))" aria-hidden="true"><use href="#mark"/></svg></div><div class="cap">Add shadows, glows or texture.</div></div>
+      <div class="stack"><div class="plate" style="background:#E07B00"><span class="x" aria-hidden="true">×</span><svg class="mark brand" width="72" height="72" aria-hidden="true"><use href="#mark"/></svg></div><div class="cap">Place red on a clashing colour.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="colour"><div class="wrap sec">
+  <div class="rail"><b>04</b>Colour</div>
+  <div class="body">
+    <h2>One red, owned on purpose</h2>
+    <p class="intro">Red stays, because the logo has always been red and a red tick is unusual in a category full of green ones. It moves to a brighter vermilion that is clearly not Todoist's brick red and not the default <code>#FF0000</code>.</p>
+    <div class="grid4">
+      <div class="swatch"><i style="background:#E8321F"></i><div><b>Tick Red</b><span>#E8321F</span><span>Mark, buttons, large type</span></div></div>
+      <div class="swatch"><i style="background:#B8230F"></i><div><b>Deep Tick</b><span>#B8230F</span><span>Red text, 6.4:1 on white</span></div></div>
+      <div class="swatch"><i style="background:#1C1718"></i><div><b>Ink</b><span>#1C1718</span><span>Text, dark surfaces</span></div></div>
+      <div class="swatch"><i style="background:#F6F3F3"></i><div><b>Fog</b><span>#F6F3F3</span><span>Sidebar, fills</span></div></div>
+      <div class="swatch"><i style="background:#6D4AE8"></i><div><b>Karma Violet</b><span>#6D4AE8</span><span>EXP bar, levels, achievements</span></div></div>
+      <div class="swatch"><i style="background:#E07B00"></i><div><b>P2 Amber</b><span>#E07B00</span><span>Priority 2 marker</span></div></div>
+      <div class="swatch"><i style="background:#2468D8"></i><div><b>P3 Blue</b><span>#2468D8</span><span>Priority 3 marker, dates</span></div></div>
+      <div class="swatch"><i style="background:#6B6163"></i><div><b>Slate</b><span>#6B6163</span><span>Secondary text, P4</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="kv"><h3>Rules</h3><p class="small muted">Tick Red is for the mark, primary buttons, the active view and Priority 1. At text sizes on light backgrounds use Deep Tick, because Tick Red on white is 4.3:1 and misses the 4.5:1 text threshold. Karma Violet appears only in Game Mode, so rewards never look like warnings.</p></div>
+      <div class="kv"><h3>Dark theme</h3><p class="small muted">Background <span class="mono">#171313</span>, surface <span class="mono">#211C1C</span>, text <span class="mono">#F4EEEE</span>. Tick Red lifts to <span class="mono">#FF5B47</span> (6.0:1) and Karma Violet to <span class="mono">#9B86FF</span> (6.4:1). This page uses those values when your system is in dark mode.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="type"><div class="wrap sec">
+  <div class="rail"><b>05</b>Type and interface</div>
+  <div class="body">
+    <h2>Three typefaces, each with one job</h2>
+    <div>
+      <div class="spec"><div class="small muted">Display and wordmark<br><span class="mono">Bricolage Grotesque</span></div><div class="big">Tick it. Level up.</div></div>
+      <div class="spec"><div class="small muted">Interface and body<br><span class="mono">Instrument Sans</span>, or the system font inside the app</div><div><p>The app keeps the platform font so it feels native on Windows, Linux and macOS. Instrument Sans covers the website, README graphics and release notes.</p></div></div>
+      <div class="spec"><div class="small muted">Keys and syntax<br><span class="mono">JetBrains Mono</span></div><div class="mono" style="font-size:15px">G I &nbsp; G T &nbsp; G U &nbsp; Q &nbsp; ⌘Z &nbsp; every 2 weeks mon 7am</div></div>
+    </div>
+    <p class="small muted">All three are open source (SIL Open Font License) and can ship inside the app bundle.</p>
+
+    <h3>The system applied</h3>
+    <div class="grid2">
+      <div class="ui" role="img" aria-label="Sample of the Dolisty interface in the brand: an Inbox with a quick-add line, tasks with priority rings and a karma bar">
+        <div class="ui-bar"><svg class="mark brand" width="22" height="22" aria-hidden="true"><use href="#mark-s"/></svg><span class="wm"><b>Inbox</b></span><span class="kbd">G I</span><span class="kbd" style="margin-left:auto">Q quick add</span></div>
+        <div class="quick">Buy milk <span class="d">tmrw</span> <span class="p">p1</span> <span class="t">#Personal</span></div>
+        <div class="task"><span class="box p1"></span><span>Ship release notes</span><span class="when">Today 14:55</span></div>
+        <div class="task sub"><svg class="mark brand" aria-hidden="true"><use href="#mark-s"/></svg><span class="done">Draft changelog</span></div>
+        <div class="task sub"><span class="box"></span><span>Record demo clip</span></div>
+        <div class="task"><span class="box p2"></span><span>Review mind map for Q1 plan</span><span class="when">12. 3.</span></div>
+        <div class="task"><span class="box p3"></span><span>Water the plants</span><span class="when">Daily 07:00</span></div>
+        <div class="karma"><span class="mono">LVL 3</span><div class="bar"><i></i></div><span class="mono muted">160 / 200 karma</span></div>
+      </div>
+      <div class="stack" style="gap:18px">
+        <div class="kv"><h3>The mark is the checked state</h3><p class="small muted">An unchecked task is a ring. A checked task is the ring with the tick breaking out. The logo is literally the product's core gesture.</p></div>
+        <div class="kv"><h3>Keycaps are a brand element</h3><p class="small muted">The shortcut hints on buttons are distinctive. Keep them in mono, in a keycap chip, in marketing as well as in the app.</p></div>
+        <div class="kv"><h3>Priority is a ring colour</h3><p class="small muted">P1 Tick Red, P2 Amber, P3 Blue, P4 Slate, always with the “p1” label available as text so colour is never the only signal.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="name"><div class="wrap sec">
+  <div class="rail"><b>06</b>Name</div>
+  <div class="body">
+    <h2>The name is Dolisty</h2>
+    <p class="intro">“twodolisty” was ten letters, hid a pun that only worked aloud, was spelled four ways and started with the name of an existing Mac task manager. Dropping “two” fixes all four and keeps the part people already knew.</p>
+    <div class="grid3">
+      <div class="kv"><h3>What it means</h3><p class="small muted">A list for doing. “Listy” also means leaves and sheets of paper in Slovak and Czech.</p></div>
+      <div class="kv"><h3>How to say it</h3><p class="small muted">“DOO-lis-tee”, three syllables, stress on the first.</p></div>
+      <div class="kv"><h3>Where it lives</h3><p class="small muted"><a href="https://dolisty.app/">dolisty.app</a>, with the source at <a href="https://github.com/iairu/dolisty">github.com/iairu/dolisty</a>.</p></div>
+    </div>
+
+    <h3>How to write it</h3>
+    <div class="voice">
+      <div class="h">Write</div><div class="h">Not</div>
+      <div><b>Dolisty</b> in sentences and titles</div><div class="no">DoListy, Do-Listy, DOLISTY</div>
+      <div><b>dolisty</b> in the wordmark, repository, package and command names</div><div class="no">2DoListy, twodolisty, two-dolisty</div>
+      <div>“Add it to Dolisty.”</div><div class="no">“Add it to the Dolisty app list.”</div>
+    </div>
+
+    <h3>What was renamed</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Where</th><th>Before</th><th>Now</th></tr></thead>
+      <tbody>
+        <tr><td>Repository, logo wordmark, README title</td><td><code>twodolisty</code></td><td><code>dolisty</code></td></tr>
+        <tr><td>Window title, README alt text, package description</td><td><code>2DoListy</code></td><td><code>Dolisty</code></td></tr>
+        <tr><td>Bundle identifier</td><td><code>com.2dolisty.desktop</code></td><td><code>app.dolisty.desktop</code></td></tr>
+        <tr><td>Cargo package name</td><td><code>two-dolisty</code></td><td><code>dolisty</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">The data folder follows the name too: Dolisty keeps its tasks under <code>Dolisty</code> in your user data folder.</p>
+
+    <h3>Names considered</h3>
+    <p class="small muted">Fajka, Odfajk, Dvado, Karmado, Hotovka, Outtick and Nestdo were shortlisted. Twodo, Listy, Listok, Hotovo, Outdone, Tikado and Twiglist were ruled out because an existing app or the domains were in the way. The check was a registrar lookup and a web search, not a trademark clearance.</p>
+  </div>
+</div></section>
+
+<section id="assets"><div class="wrap sec">
+  <div class="rail"><b>07</b>Assets and status</div>
+  <div class="body">
+    <h2>From book to product</h2>
+    <div class="decide">
+      <div><div><h3>Colour palette<span class="ok">done</span></h3><p class="muted">The app and this website use Tick Red and the palette in chapter 04, in light and dark themes.</p></div></div>
+      <div><div><h3>Domain<span class="ok">done</span></h3><p class="muted">dolisty.app is registered and serves this site, with the web app at <a href="/app/">dolisty.app/app</a>.</p></div></div>
+      <div><div><h3>Logo files<span class="ok">done</span></h3><p class="muted">SVG and PNG logos, marks and icons live in <a href="https://github.com/iairu/dolisty/tree/master/_Assets"><code>_Assets</code></a> in the repository, with the mark and icon also on this page above.</p></div></div>
+      <div><div><h3>Rename<span class="ok">done</span></h3><p class="muted">Every row of the table in chapter 06 is applied in the repository, together with the move to the native Rust interface.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap"><span>Dolisty brand book · v1.0 · 7 Dec 2026 · 2Do and Todoist are named only for comparison and belong to their owners.</span><nav aria-label="Footer"><a href="/">Home</a><a href="/#download">Download</a><a href="https://github.com/iairu/dolisty">GitHub</a><a href="/trust">Privacy &amp; trust</a></nav></div></footer>
+
+<script>
+(function () {
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+    '<mask id="g" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask>' +
+    '<circle cx="56" cy="70" r="34" fill="none" stroke="#E8321F" stroke-width="12" mask="url(#g)"/>' +
+    '<path d="M40 63 L54 84 L94 12" fill="none" stroke="#E8321F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var btn = document.getElementById('copy-svg');
+  btn.addEventListener('click', function () {
+    var done = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = 'Copy mark as SVG'; }, 1800); };
+    try { navigator.clipboard.writeText(svg).then(function () { done('Copied'); }, function () { done('Copy was blocked'); }); }
+    catch (e) { done('Copy was blocked'); }
+  });
+})();
+</script>
+</body>
+</html>

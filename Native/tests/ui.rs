@@ -793,3 +793,29 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
     assert!(t.app().cloud_ui.error.is_some(), "the failed check is shown");
     assert!(!t.app().data.settings.cloud.enabled);
 }
+
+#[test]
+fn a_place_can_be_set_on_a_task_by_its_coordinates() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    t.click("Remind me at a place");
+    assert!(t.has_text("When arriving"));
+    for (hint, value) in [("Latitude", "48.1486"), ("Longitude", "17.1077")] {
+        t.h.get_by(|n| n.role() == Role::TextInput && n.placeholder() == Some(hint))
+            .focus();
+        t.steps();
+        t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+            .type_text(value);
+        t.steps();
+    }
+    t.h.get_by_label("Save").scroll_to_me();
+    t.steps();
+    t.click("Save");
+    let place = t
+        .task("Finish the brand book")
+        .location
+        .expect("a place is saved");
+    assert!((place.latitude - 48.1486).abs() < 1e-6);
+    assert!(!place.on_leave);
+    assert!(!t.has("Save"), "the editor closes");
+}

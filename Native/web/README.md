@@ -2,7 +2,7 @@
 
 The same Rust app as the desktop one, compiled to WebAssembly with
 [trunk](https://trunkrs.dev) and drawn by egui on a canvas. It is served at
-[dolisty.vercel.app/app](https://dolisty.vercel.app/app/) from `website/app`.
+[dolisty.app/app](https://dolisty.app/app/) from `website/app`.
 
 * **Local only.** Tasks are kept in the browser's `localStorage`
   (`dolisty.data`, the same JSON as the desktop app's `data.json`). There is
@@ -16,7 +16,7 @@ The same Rust app as the desktop one, compiled to WebAssembly with
 * **Phones.** Below 760 points the sidebar becomes a drawer; the page can be
   added to the Home Screen and works offline (`sw.js` caches the app's files).
 * **Ollama.** The assistant pane talks to Ollama with `fetch`. Start Ollama
-  with `OLLAMA_ORIGINS=https://dolisty.vercel.app` (Chrome and Edge; Safari
+  with `OLLAMA_ORIGINS=https://dolisty.app` (Chrome and Edge; Safari
   blocks a secure page from reaching a local server).
 * **Not in the browser:** network sync between computers, the global quick add
   shortcut, the tray, the command line, auto export to a folder and the .ics

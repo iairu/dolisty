@@ -464,13 +464,34 @@ impl App {
                     let ctx = self.add_context();
                     self.act(Action::AddOutline(text, ctx));
                 }
-                let edit = ui.add(
-                    egui::TextEdit::singleline(&mut self.quick)
-                        .hint_text(hint)
-                        .desired_width(f32::INFINITY)
-                        .margin(egui::Margin::symmetric(10, 8))
-                        .id(Id::unique("quick-input")),
-                );
+                // The web app has a microphone button where the browser
+                // can recognise speech.
+                #[cfg(target_arch = "wasm32")]
+                let mic = crate::web::speech::supported();
+                #[cfg(not(target_arch = "wasm32"))]
+                let mic = false;
+                let edit = ui
+                    .horizontal(|ui| {
+                        let edit = ui.add(
+                            egui::TextEdit::singleline(&mut self.quick)
+                                .hint_text(hint)
+                                .desired_width(if mic {
+                                    ui.available_width() - 44.0
+                                } else {
+                                    f32::INFINITY
+                                })
+                                .margin(egui::Margin::symmetric(10, 8))
+                                .id(Id::unique("quick-input")),
+                        );
+                        #[cfg(target_arch = "wasm32")]
+                        if mic {
+                            let mut text = std::mem::take(&mut self.quick);
+                            self.voice_button(ui, Id::unique("quick-voice"), &mut text);
+                            self.quick = text;
+                        }
+                        edit
+                    })
+                    .inner;
                 if self.focus_quick {
                     edit.request_focus();
                     self.focus_quick = false;
@@ -1461,7 +1482,9 @@ impl App {
             }
             let label = if self.week_view && self.narrow() {
                 // A phone has room for the date only.
-                week_start(self.month, first_dow).lformat(t("%-d %b")).to_string()
+                week_start(self.month, first_dow)
+                    .lformat(t("%-d %b"))
+                    .to_string()
             } else if self.week_view {
                 tf!(
                     "Week of {date}",

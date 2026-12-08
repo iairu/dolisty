@@ -1,0 +1,29 @@
+# Dolisty
+
+> Dolisty is a free, open-source (MIT) to-do list and task manager. Native apps for Windows and Linux written in Rust, a web app that runs in any browser (offline too) at https://dolisty.app/app/, and Android and iPhone builds to sideload. No account; tasks stay in one JSON file on the user's device and sync between computers over the local network, encrypted, with a pairing code.
+
+Key facts:
+- Version 0.3. Free, no paid plan, no ads, no account.
+- Nested subtasks with no depth limit and a mind map for every task.
+- Views: list, board (kanban), calendar (month and week), Eisenhower matrix, timeline, Plan my day, Someday, Logbook.
+- Natural-language quick add: dates, times, deadlines ({friday}), durations (for 1h30m), priorities p1-p4, #project, @tag, repeats. Global shortcut Ctrl+Alt+Space.
+- Focus (Pomodoro) timer, habit tracker, karma, levels, streaks, achievements, statistics.
+- Import from Todoist, TickTick, Microsoft To Do, Outlook, Any.do CSV and .ics; export JSON, CSV and an .ics calendar feed.
+- Command line (dolisty add/list/done/import/export-ics), saved filters with a query language.
+- Private AI assistant through a local Ollama install; nothing leaves the computer.
+- 20 themes, 23 interface languages.
+
+## Pages
+- [Home](https://dolisty.app/): features, screenshots, comparison with five popular apps, FAQ, downloads
+- [Web app](https://dolisty.app/app/): Dolisty in the browser
+- [Dolisty vs Todoist](https://dolisty.app/vs/todoist)
+- [Dolisty vs TickTick](https://dolisty.app/vs/ticktick)
+- [Dolisty vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do)
+- [Dolisty vs Things 3](https://dolisty.app/vs/things-3)
+- [Dolisty vs Any.do](https://dolisty.app/vs/any-do)
+- [Brand book](https://dolisty.app/brand): logo, colours, type, voice
+- [Privacy and trust](https://dolisty.app/trust): GDPR and CCPA notice, data inventory, SOC 2 readiness
+
+## Source
+- [GitHub repository](https://github.com/iairu/dolisty)
+- [Releases and downloads](https://github.com/iairu/dolisty/releases)

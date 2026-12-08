@@ -10,6 +10,7 @@ mod detail;
 mod integrations;
 mod more;
 mod pages;
+mod places;
 mod planning;
 mod preview;
 pub mod reminder;
