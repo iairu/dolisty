@@ -380,6 +380,7 @@ Press <kbd>Q</kbd> anywhere and write one line. Dolisty reads the details out of
 | `9am`, `2:30pm`, `17:45` | time |
 | `p1` … `p4` | priority |
 | `#Work` | project |
+| `#"Home Renovation"` | project with spaces (an existing project also works without quotes) |
 | `@errands` | tag |
 | `every 3 days`, `every friday`, `every weekday at 10:30am` | repeat |
 | `{friday}` | deadline, apart from the due date |

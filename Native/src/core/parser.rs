@@ -29,6 +29,9 @@ fn re(p: &str) -> Regex {
 
 static PRIORITY: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\bp([1-4])\b"));
 static PROJECT: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)#([\p{L}\p{N}_\-]+)"));
+/// A project name with spaces: `#"Two words"`, `#[Two words]` or `#“Two words”`.
+static PROJECT_QUOTED: LazyLock<Regex> =
+    LazyLock::new(|| re(r#"(?:^|\s)#(?:"([^"]+)"|\[([^\]]+)\]|“([^”]+)”)"#));
 static TAG: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)@([\p{L}\p{N}_\-]+)"));
 static TIME_AT: LazyLock<Regex> =
     LazyLock::new(|| re(r"(?i)\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b"));
@@ -214,16 +217,72 @@ fn cut(title: &mut String, range: std::ops::Range<usize>) {
 }
 
 pub fn parse(input: &str, now: NaiveDateTime) -> Parsed {
+    parse_in(input, now, &[])
+}
+
+/// The longest of `projects` named right after a `#` in `title`: where it
+/// starts (at the `#`, or the space before it) and ends, and the name.
+fn known_project(title: &str, projects: &[String]) -> Option<(std::ops::Range<usize>, String)> {
+    let mut best: Option<(std::ops::Range<usize>, String)> = None;
+    for (at, _) in title.match_indices('#') {
+        if at > 0 && !title[..at].ends_with(char::is_whitespace) {
+            continue;
+        }
+        let rest = &title[at + 1..];
+        for name in projects {
+            let n = name.trim();
+            if !n.contains(char::is_whitespace) {
+                continue;
+            }
+            let Some(head) = rest.get(..n.len()) else {
+                continue;
+            };
+            let after = &rest[n.len()..];
+            if head.to_lowercase() != n.to_lowercase()
+                || !(after.is_empty() || after.starts_with(char::is_whitespace))
+            {
+                continue;
+            }
+            if best.as_ref().is_none_or(|(r, _)| n.len() + 1 > r.len()) {
+                best = Some((at..at + 1 + n.len(), n.to_string()));
+            }
+        }
+    }
+    best
+}
+
+/// Like [`parse`], also matching project names with spaces typed after `#`
+/// when the project exists (`#Home Renovation`).
+pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed {
     let today = now.date();
     let mut title = input.to_string();
     let mut out = Parsed::default();
+
+    if let Some(c) = PROJECT_QUOTED.captures(&title) {
+        let name = c
+            .get(1)
+            .or_else(|| c.get(2))
+            .or_else(|| c.get(3))
+            .map(|m| m.as_str().trim().to_string())
+            .unwrap_or_default();
+        if !name.is_empty() {
+            out.project = Some(name);
+        }
+        let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+        cut(&mut title, range);
+    } else if let Some((range, name)) = known_project(&title, projects) {
+        out.project = Some(name);
+        cut(&mut title, range);
+    }
 
     if let Some(c) = PRIORITY.captures(&title) {
         out.priority = c[1].parse().ok();
         let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
         cut(&mut title, range);
     }
-    if let Some(c) = PROJECT.captures(&title) {
+    if out.project.is_some() {
+        // Taken above.
+    } else if let Some(c) = PROJECT.captures(&title) {
         out.project = Some(c[1].to_string());
         let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
         cut(&mut title, range);
@@ -324,6 +383,37 @@ mod tests {
     }
     fn p(s: &str) -> Parsed {
         parse(s, now())
+    }
+
+    #[test]
+    fn project_names_with_spaces() {
+        let got = p(r#"Plan the tiles tomorrow #"Home Renovation" p2"#);
+        assert_eq!(got.project.as_deref(), Some("Home Renovation"));
+        assert_eq!(got.title, "Plan the tiles");
+        assert_eq!(got.priority, Some(2));
+        assert!(got.due_date.is_some());
+        assert_eq!(
+            p("Draft it #[Demo Pôvodné Funkcie]").project.as_deref(),
+            Some("Demo Pôvodné Funkcie")
+        );
+        // An existing project is found without quotes, the longest name first.
+        let known = vec![
+            "Demo".to_string(),
+            "Demo Pôvodné Funkcie".to_string(),
+            "Demo Pôvodné".to_string(),
+        ];
+        let got = parse_in(
+            "Vytvorenie úlohy #demo pôvodné funkcie @test",
+            now(),
+            &known,
+        );
+        assert_eq!(got.project.as_deref(), Some("Demo Pôvodné Funkcie"));
+        assert_eq!(got.title, "Vytvorenie úlohy");
+        assert_eq!(got.tags, vec!["test"]);
+        // A one-word project still reads only the word after #.
+        let got = parse_in("Buy milk #Demo tomorrow", now(), &known);
+        assert_eq!(got.project.as_deref(), Some("Demo"));
+        assert!(got.due_date.is_some());
     }
 
     #[test]

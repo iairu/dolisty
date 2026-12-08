@@ -99,7 +99,7 @@ pub fn run(data: &mut AppData, args: &[String], now: NaiveDateTime) -> Result<Ou
             if rest.trim().is_empty() {
                 return Err("Nothing to add. Try: dolisty add \"Call Anna tomorrow 9am\"".into());
             }
-            let parsed = parser::parse(&rest, now);
+            let parsed = parser::parse_in(&rest, now, &data.project_names());
             let id = data
                 .add_parsed(parsed, &AddContext::default())
                 .ok_or("Nothing to add.")?;

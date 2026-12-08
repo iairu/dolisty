@@ -507,7 +507,8 @@ impl App {
                 }
                 // Show what the text will become while it is typed.
                 if !self.quick.trim().is_empty() {
-                    let parsed = parser::parse(&self.quick, self.now());
+                    let parsed =
+                        parser::parse_in(&self.quick, self.now(), &self.data.project_names());
                     let mut parts: Vec<(String, Color32)> = Vec::new();
                     if let Some(pr) = parsed.priority {
                         parts.push((format!("p{pr}"), p.priority(pr)));
