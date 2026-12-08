@@ -29,6 +29,7 @@
   <a href="https://dolisty.app"><strong>Website</strong></a> ·
   <a href="https://dolisty.app/app/"><strong>Open in the browser</strong></a> ·
   <a href="#download">Download</a> ·
+  <a href="#videos">Videos</a> ·
   <a href="#features">Features</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="#roadmap">Roadmap</a> ·
@@ -49,6 +50,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 ## Contents
 
 * [Highlights](#highlights)
+* [Videos](#videos)
 * [Screenshots](#screenshots)
 * [How Dolisty compares](#how-dolisty-compares)
 * [Download](#download)
@@ -86,6 +88,15 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **On every screen you use:** Windows and Linux apps, native Android and iPhone apps, and a web app that installs to the Home Screen and works offline. All of them read the same quick-add syntax and the same data file.
 * **Catch tasks anywhere:** quick add from any app with a global shortcut on the desktop, by voice on the phone, and reminders that fire when you arrive at or leave a place.
 * **Yours:** one JSON file on disk, optional encrypted sync between computers and phones over your own Wi-Fi or LAN, or through your own Dropbox or WebDAV storage, no telemetry, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
+
+## Videos
+
+[![Dolisty in 2:43](website/assets/video/dolisty-intro.webp)](https://dolisty.app/assets/video/dolisty-intro.mp4)
+
+* [**Dolisty in 2:43**](https://dolisty.app/assets/video/dolisty-intro.mp4): views, quick add, the task window and mind map, game mode, themes, sync, and adding the web app to an iPhone Home Screen. Filmed in the real app with the demo data.
+* [**Dropbox sync between iPhone and Windows, 1:40**](https://dolisty.app/assets/video/dolisty-dropbox-sync.mp4): Settings → Cloud sync on the Windows app, the same passphrase in the iPhone web app, sign in, and a task added on the phone showing up on the PC.
+
+Both are also on the [website](https://dolisty.app/#watch). The Dropbox sign-in page in the sync video is an illustration; the real one may look a little different.
 
 ## Screenshots
 
