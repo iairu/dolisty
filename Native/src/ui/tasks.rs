@@ -36,9 +36,15 @@ pub(crate) struct Row {
     pub files: usize,
     pub has_notes: bool,
     pub has_parent: bool,
+    pub deadline: Option<NaiveDate>,
+    pub duration: Option<u32>,
 }
 
 impl App {
+    pub(crate) fn row_for(&self, t: &Task) -> Row {
+        self.row_of(t, 0)
+    }
+
     fn row_of(&self, t: &Task, depth: usize) -> Row {
         let progress = self.data.subtask_progress(&t.id);
         Row {
@@ -64,6 +70,8 @@ impl App {
             files: t.attachments.len(),
             has_notes: !t.notes.trim().is_empty(),
             has_parent: t.parent_id.is_some(),
+            deadline: t.deadline,
+            duration: t.duration,
         }
     }
 
@@ -113,6 +121,26 @@ impl App {
         Some((text, colour))
     }
 
+    /// "Deadline Fri", red when it is today or past.
+    pub(crate) fn deadline_chip(&self, row: &Row) -> Option<(String, Color32)> {
+        let deadline = row.deadline?;
+        let today = self.today();
+        let colour = if row.checked {
+            self.pal.muted
+        } else if deadline <= today {
+            self.pal.accent_text
+        } else {
+            self.pal.p2
+        };
+        Some((
+            format!(
+                "Deadline {}",
+                ops::day_label(deadline, today).to_lowercase()
+            ),
+            colour,
+        ))
+    }
+
     pub(crate) fn tasks_page(&mut self, ui: &mut Ui) {
         self.header(ui);
         self.quick_add(ui);
@@ -132,6 +160,8 @@ impl App {
             Mode::List => self.list(ui),
             Mode::Board => self.board(ui),
             Mode::Calendar => self.calendar(ui),
+            Mode::Matrix => self.matrix(ui),
+            Mode::Timeline => self.timeline(ui),
         }
     }
 
@@ -182,7 +212,7 @@ impl App {
                                 self.data.settings.show_completed = show;
                                 self.settings_changed();
                             }
-                            if self.mode != Mode::Calendar {
+                            if matches!(self.mode, Mode::List | Mode::Board) {
                                 self.sort_combo(ui);
                                 self.group_combo(ui);
                             }
@@ -210,6 +240,7 @@ impl App {
             egui::Label::new(egui::RichText::new(self.view_title()).font(theme::display(size)))
                 .truncate(),
         );
+        self.plan_day_button(ui);
         if let View::Project(id) = self.view.clone() {
             if widgets::quiet_button(ui, &p, "+ Section").clicked() {
                 self.act(Action::Ask(Prompt::NewSection(id), String::new()));
@@ -227,6 +258,7 @@ impl App {
             (Mode::Calendar, "Calendar", "V C"),
         ];
         if !left_to_right {
+            self.more_modes(ui);
             modes.reverse();
         }
         for (mode, label, keys) in modes {
@@ -249,6 +281,42 @@ impl App {
                 self.act(Action::SetMode(mode));
             }
         }
+        if left_to_right {
+            self.more_modes(ui);
+        }
+    }
+
+    /// The matrix and the timeline, in one menu so the header stays narrow.
+    fn more_modes(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let current = match self.mode {
+            Mode::Matrix => Some("Matrix"),
+            Mode::Timeline => Some("Timeline"),
+            _ => None,
+        };
+        let text = egui::RichText::new(current.unwrap_or("More")).color(if current.is_some() {
+            p.on_accent
+        } else {
+            p.text
+        });
+        let button = egui::Button::new(text)
+            .fill(if current.is_some() {
+                p.accent
+            } else {
+                p.sidebar
+            })
+            .stroke(Stroke::NONE);
+        egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
+            for (mode, label) in [
+                (Mode::Matrix, "Priority matrix  (V M)"),
+                (Mode::Timeline, "Timeline  (V T)"),
+            ] {
+                if ui.selectable_label(self.mode == mode, label).clicked() {
+                    self.act(Action::SetMode(mode));
+                    ui.close();
+                }
+            }
+        });
     }
 
     fn sort_combo(&mut self, ui: &mut Ui) {
@@ -283,7 +351,7 @@ impl App {
         let p = self.pal;
         ui.menu_button("View options", |ui| {
             ui.set_min_width(190.0);
-            if self.mode != Mode::Calendar {
+            if matches!(self.mode, Mode::List | Mode::Board) {
                 ui.label(
                     egui::RichText::new("Group by")
                         .font(theme::mono(10.5))
@@ -508,6 +576,10 @@ impl App {
     }
 
     pub(crate) fn task_menu(&mut self, ui: &mut Ui, row: &Row) {
+        if row.id.starts_with("event:") {
+            ui.label(format!("An event from {}", row.project));
+            return;
+        }
         let ids = if self.selected.contains(&row.id) && self.selected.len() > 1 {
             self.selected.iter().cloned().collect()
         } else {
@@ -538,6 +610,27 @@ impl App {
         }
         if ui.button("Duplicate").clicked() {
             self.act(Action::Duplicate(row.id.clone()));
+            ui.close();
+        }
+        let someday = self.data.task(&row.id).is_some_and(|t| t.someday);
+        if ui
+            .button(if someday {
+                "Back from Someday"
+            } else {
+                "Someday"
+            })
+            .on_hover_text("Park it out of the Inbox until you plan it")
+            .clicked()
+        {
+            self.act(Action::Someday(ids.clone(), !someday));
+            ui.close();
+        }
+        if !row.checked && !row.note && ui.button("Focus on this").clicked() {
+            self.act(Action::FocusOn(row.id.clone()));
+            ui.close();
+        }
+        if ui.button("Save as template").clicked() {
+            self.act(Action::SaveTemplate(Some(row.id.clone()), None));
             ui.close();
         }
         if ui
@@ -666,7 +759,19 @@ impl App {
 
     fn empty_state(&mut self, ui: &mut Ui) {
         let p = self.pal;
+        let filter_error = match &self.view {
+            View::Filter(id) => self
+                .data
+                .filters
+                .iter()
+                .find(|f| f.id == *id)
+                .and_then(|f| crate::core::filter::parse(&f.query, self.today()).err()),
+            _ => None,
+        };
         let text = match &self.view {
+            View::Filter(_) if filter_error.is_some() => filter_error.as_deref().unwrap_or(""),
+            View::Filter(_) => "No task matches this filter.",
+            View::Someday => "Nothing parked for some day. Right-click a task and choose Someday.",
             View::Inbox => "The Inbox is empty. Type a task above and press Enter.",
             View::Today => "Nothing due today.",
             View::Upcoming => {
@@ -907,6 +1012,12 @@ impl App {
             if row.progress.1 > 0 {
                 chips.push((format!("{}/{}", row.progress.0, row.progress.1), p.muted));
             }
+            if let Some(deadline) = self.deadline_chip(row) {
+                chips.push(deadline);
+            }
+            if let Some(minutes) = row.duration {
+                chips.push((parser::format_duration(minutes), p.muted));
+            }
             if let Some(repeat) = &row.repeat {
                 chips.push((repeat.to_string(), p.p3));
             }
@@ -1118,6 +1229,12 @@ impl App {
         if row.repeat.is_some() {
             meta.push(("Repeats".into(), p.p3));
         }
+        if let Some(deadline) = self.deadline_chip(row) {
+            meta.push(deadline);
+        }
+        if let Some(minutes) = row.duration {
+            meta.push((parser::format_duration(minutes), p.muted));
+        }
         meta.extend(row.tags.iter().take(3).map(|t| (format!("@{t}"), p.p2)));
         let height = title.size().y + if meta.is_empty() { 20.0 } else { 40.0 };
         let (rect, response) =
@@ -1215,6 +1332,34 @@ impl App {
             if !t.is_checked {
                 for date in recurrence::occurrences(t, from, to) {
                     out.entry(date).or_default().push((self.row_of(t, 0), true));
+                }
+            }
+        }
+        // Events from calendar files sit beside the tasks, greyed and fixed.
+        if !scoped {
+            for e in &self.data.calendar_events {
+                let (Some(start), Some(end)) = (e.start, e.end) else {
+                    continue;
+                };
+                let mut day = start.date();
+                let last = if e.all_day {
+                    (end - Duration::seconds(1)).date().max(day)
+                } else {
+                    day
+                };
+                while day <= last && day <= to {
+                    if day >= from {
+                        let mut row = self.row_of(&Task::new(&e.title), 0);
+                        row.id = format!("event:{}", e.id);
+                        row.project = e.source.clone();
+                        if !e.all_day {
+                            row.time = Some(start.format("%H:%M").to_string());
+                            row.duration =
+                                Some(((end - start).num_minutes()).clamp(15, 24 * 60) as u32);
+                        }
+                        out.entry(day).or_default().push((row, true));
+                    }
+                    day += Duration::days(1);
                 }
             }
         }
@@ -1686,19 +1831,27 @@ impl App {
                             .collect()
                     })
                     .unwrap_or_default();
+                // A task takes its duration, or most of an hour without one.
+                let span = |row: &Row| {
+                    row.duration
+                        .map(|m| m as f32 / 60.0)
+                        .unwrap_or(0.9)
+                        .max(0.4)
+                };
                 for (n, (row, repeat, at)) in timed.iter().enumerate() {
-                    let hour = at.floor();
+                    let end = at + span(row);
                     let same: Vec<usize> = timed
                         .iter()
                         .enumerate()
-                        .filter(|(_, (_, _, a))| a.floor() == hour)
+                        .filter(|(_, (r, _, a))| *a < end && *a + span(r) > *at)
                         .map(|(k, _)| k)
                         .collect();
                     let lane = same.iter().position(|k| *k == n).unwrap_or(0) as f32;
                     let width = (col - 6.0) / same.len() as f32;
+                    let height = (span(row) * HOUR - 3.0).max(18.0).min((24.0 - at) * HOUR);
                     let chip = Rect::from_min_size(
                         pos2(x + 3.0 + lane * width, grid.top() + at * HOUR + 1.0),
-                        vec2(width - 2.0, HOUR - 4.0),
+                        vec2(width - 2.0, height),
                     );
                     self.week_chip(ui, chip, row, *repeat, ("week-timed", i, n));
                 }
@@ -1760,9 +1913,20 @@ impl App {
         };
         painter.galley(pos2(chip.left() + 8.0, title_y), title, text_colour);
         if let (true, Some(time)) = (tall, &row.time) {
+            let mut when = recurrence::format_time(time);
+            if let (Some(minutes), Ok(start)) = (
+                row.duration,
+                chrono::NaiveTime::parse_from_str(time, "%H:%M"),
+            ) {
+                let end = start + Duration::minutes(minutes as i64);
+                when = format!(
+                    "{when} – {}",
+                    recurrence::format_time(&end.format("%H:%M").to_string())
+                );
+            }
             let galley = widgets::fit(
                 painter,
-                &recurrence::format_time(time),
+                &when,
                 theme::body(10.5),
                 p.muted,
                 chip.width() - 12.0,

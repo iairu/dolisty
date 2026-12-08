@@ -369,6 +369,7 @@ impl App {
                 }
             }
         });
+        self.detail_planning(ui, d, task, full);
         field_label(ui, &p, "Project");
         {
             let projects: Vec<(Option<String>, String)> =
@@ -459,6 +460,160 @@ impl App {
                 edit.request_focus();
             }
         });
+    }
+
+    /// Deadline, duration, reminders and Someday.
+    fn detail_planning(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task, full: f32) {
+        let p = self.pal;
+        let today = self.today();
+        field_label(ui, &p, "Deadline");
+        ui.horizontal_wrapped(|ui| {
+            if let Some(deadline) = task.deadline {
+                let late = deadline < today && !task.is_checked;
+                widgets::chip(
+                    ui,
+                    &format!("{}  ×", ops::day_label(deadline, today)),
+                    if late { p.accent_text } else { p.p2 },
+                    p.p2.gamma_multiply(0.14),
+                )
+                .on_hover_text("Remove the deadline")
+                .clicked()
+                .then(|| self.edit_task(&task.id, "deadline", |t| t.deadline = None));
+            } else {
+                let edit = ui.add(
+                    egui::TextEdit::singleline(&mut d.deadline_input)
+                        .hint_text("friday, 20.12., in 2 weeks")
+                        .desired_width(full)
+                        .id(Id::unique("detail-deadline")),
+                );
+                if edit.lost_focus()
+                    && ui.input(|i| i.key_pressed(Key::Enter))
+                    && !d.deadline_input.trim().is_empty()
+                {
+                    match crate::core::parser::find_date(d.deadline_input.trim(), today) {
+                        Some((_, date)) => {
+                            self.edit_task(&task.id, "deadline", |t| t.deadline = Some(date));
+                            d.deadline_input.clear();
+                        }
+                        None => self.toast(format!(
+                            "\"{}\" is not a date. Try \"friday\" or \"20.12.\".",
+                            d.deadline_input.trim()
+                        )),
+                    }
+                }
+            }
+        });
+        field_label(ui, &p, "Duration");
+        let edit = ui.add(
+            egui::TextEdit::singleline(&mut d.duration_input)
+                .hint_text("45m, 1h 30m")
+                .desired_width(full)
+                .id(Id::unique("detail-duration")),
+        );
+        if edit.lost_focus() {
+            let typed = d.duration_input.trim().to_string();
+            let value = if typed.is_empty() {
+                Some(None)
+            } else {
+                crate::core::parser::parse_duration(&typed).map(Some)
+            };
+            match value {
+                Some(value) if value != task.duration => {
+                    self.edit_task(&task.id, "duration", |t| t.duration = value);
+                    d.duration_input = value
+                        .map(crate::core::parser::format_duration)
+                        .unwrap_or_default();
+                }
+                Some(_) => {}
+                None => {
+                    self.toast(format!("\"{typed}\" is not a length. Try 45m or 1h 30m."));
+                    d.duration_input = task
+                        .duration
+                        .map(crate::core::parser::format_duration)
+                        .unwrap_or_default();
+                }
+            }
+        }
+        field_label(ui, &p, "Reminders");
+        ui.horizontal_wrapped(|ui| {
+            let base = if task.due_time.is_some() {
+                None
+            } else if self.data.settings.default_reminder_time.trim().is_empty() {
+                Some("Set a time, or a default reminder time in Settings, for reminders.")
+            } else {
+                Some("Reminds before the default reminder time from Settings.")
+            };
+            for (i, before) in task.reminders.iter().enumerate() {
+                if widgets::chip(
+                    ui,
+                    &format!("{}  ×", ops::describe_reminder(*before)),
+                    p.p3,
+                    p.p3.gamma_multiply(0.14),
+                )
+                .on_hover_text("Remove this reminder")
+                .clicked()
+                {
+                    self.edit_task(&task.id, "reminders", |t| {
+                        if i < t.reminders.len() {
+                            t.reminders.remove(i);
+                        }
+                    });
+                }
+            }
+            if task.reminders.is_empty() && task.due_date.is_some() {
+                ui.label(
+                    egui::RichText::new("At the due time")
+                        .font(theme::body(12.5))
+                        .color(p.muted),
+                );
+            }
+            let edit = ui.add(
+                egui::TextEdit::singleline(&mut d.reminder_input)
+                    .hint_text("Add: 10m, 1h, 1d before")
+                    .desired_width(full)
+                    .id(Id::unique("detail-reminder")),
+            );
+            if edit.lost_focus()
+                && ui.input(|i| i.key_pressed(Key::Enter))
+                && !d.reminder_input.trim().is_empty()
+            {
+                match ops::parse_reminder(&d.reminder_input) {
+                    Some(before) => {
+                        self.edit_task(&task.id, "reminders", |t| {
+                            if t.reminders.is_empty() && before != 0 {
+                                t.reminders.push(0);
+                            }
+                            if !t.reminders.contains(&before) {
+                                t.reminders.push(before);
+                                t.reminders.sort_unstable_by(|a, b| b.cmp(a));
+                            }
+                        });
+                        d.reminder_input.clear();
+                    }
+                    None => self.toast(format!(
+                        "\"{}\" is not a reminder. Try 10m, 2h or 1d.",
+                        d.reminder_input.trim()
+                    )),
+                }
+            }
+            if let Some(note) = base {
+                if task.due_date.is_some() {
+                    ui.label(
+                        egui::RichText::new(note)
+                            .font(theme::body(11.5))
+                            .color(p.muted),
+                    );
+                }
+            }
+        });
+        let mut someday = task.someday;
+        if ui
+            .checkbox(&mut someday, "Someday")
+            .on_hover_text("Park it in the Someday list, out of the Inbox")
+            .changed()
+        {
+            self.edit_task(&task.id, "someday", |t| t.someday = someday);
+        }
     }
 
     /// Quick dates, a typed date and a month calendar, stacked to fit the pane.

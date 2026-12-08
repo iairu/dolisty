@@ -88,6 +88,12 @@ pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
         is_checked: false,
         completed_at: None,
         due_date: Some(next.date()),
+        // A deadline keeps its distance from the due date.
+        deadline: match (task.deadline, task.due_date) {
+            (Some(deadline), Some(due)) => Some(next.date() + (deadline - due)),
+            (deadline, _) => deadline,
+        },
+        someday: false,
         original_task_id: Some(task.id.clone()),
         parent_id: None,
         comments: Vec::new(),

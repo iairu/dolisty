@@ -11,7 +11,7 @@ use eframe::egui::{
     self, pos2, vec2, Align2, CornerRadius, Rect, Sense, Stroke, StrokeKind, Ui, WidgetInfo,
 };
 
-fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
+pub(crate) fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
@@ -30,13 +30,13 @@ fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
         });
 }
 
-fn heading(ui: &mut Ui, text: &str) {
+pub(crate) fn heading(ui: &mut Ui, text: &str) {
     ui.add_space(12.0);
     ui.label(egui::RichText::new(text).font(theme::display(16.0)));
 }
 
 impl App {
-    fn stat_tile(&self, ui: &mut Ui, label: &str, value: &str, goal: Option<f32>) {
+    pub(crate) fn stat_tile(&self, ui: &mut Ui, label: &str, value: &str, goal: Option<f32>) {
         let p = self.pal;
         let (rect, _) = ui.allocate_exact_size(vec2(150.0, 74.0), Sense::hover());
         let painter = ui.painter();
@@ -728,6 +728,8 @@ impl App {
                 }
             }
 
+            self.settings_more(ui);
+
             heading(ui, "Data");
             ui.horizontal_wrapped(|ui| {
                 if ui.button("Export JSON backup…").clicked() {
@@ -737,8 +739,8 @@ impl App {
                     self.actions.push(Action::Export(Export::Csv));
                 }
                 if ui
-                    .button("Import JSON backup…")
-                    .on_hover_text("Also reads backups from the earlier 2DoListy app")
+                    .button("Import…")
+                    .on_hover_text("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, and .ics to-do lists")
                     .clicked()
                 {
                     self.actions.push(Action::Import);

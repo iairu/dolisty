@@ -17,6 +17,10 @@ pub struct Parsed {
     pub due_date: Option<NaiveDate>,
     pub due_time: Option<String>,
     pub rule: Option<RecurrenceRule>,
+    /// `{friday}`: the day it must be done by.
+    pub deadline: Option<NaiveDate>,
+    /// `for 45m`, `for 1h30m`: how long it takes, in minutes.
+    pub duration: Option<u32>,
 }
 
 fn re(p: &str) -> Regex {
@@ -42,6 +46,38 @@ static RECUR: LazyLock<Regex> = LazyLock::new(|| {
 static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| {
     re(r"(?i)\b(?:daily|weekly|monthly|yearly|weekdays|once a (?:week|month)|annually|hourly)\b")
 });
+
+static DEADLINE: LazyLock<Regex> = LazyLock::new(|| re(r"\{([^{}]+)\}"));
+static DURATION: LazyLock<Regex> = LazyLock::new(|| {
+    re(
+        r"(?i)\bfor\s+(?:(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hours?))?\s*(?:(\d+)\s*(?:m|min|mins|minutes?))?\b",
+    )
+});
+
+/// Minutes in "1h30m", "90 min", "1.5 hours".
+pub fn parse_duration(text: &str) -> Option<u32> {
+    let text = format!("for {}", text.trim());
+    let c = DURATION.captures(&text)?;
+    let hours: f32 = c
+        .get(1)
+        .map(|m| m.as_str().replace(',', ".").parse().unwrap_or(0.0))
+        .unwrap_or(0.0);
+    let minutes: u32 = c
+        .get(2)
+        .map(|m| m.as_str().parse().unwrap_or(0))
+        .unwrap_or(0);
+    let total = (hours * 60.0).round() as u32 + minutes;
+    (total > 0 && total <= 24 * 60).then_some(total)
+}
+
+/// "1h 30m", "45m".
+pub fn format_duration(minutes: u32) -> String {
+    match (minutes / 60, minutes % 60) {
+        (0, m) => format!("{m}m"),
+        (h, 0) => format!("{h}h"),
+        (h, m) => format!("{h}h {m}m"),
+    }
+}
 
 static ISO: LazyLock<Regex> = LazyLock::new(|| re(r"\b(\d{4})-(\d{2})-(\d{2})\b"));
 static EURO: LazyLock<Regex> =
@@ -199,6 +235,25 @@ pub fn parse(input: &str, now: NaiveDateTime) -> Parsed {
     out.tags.dedup();
     title = TAG.replace_all(&title, " ").into_owned();
 
+    if let Some(c) = DEADLINE.captures(&title) {
+        if let Some((_, date)) = find_date(&c[1], today) {
+            out.deadline = Some(date);
+            let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+            cut(&mut title, range);
+        }
+    }
+    for c in DURATION.captures_iter(&title.clone()) {
+        if c.get(1).is_none() && c.get(2).is_none() {
+            continue;
+        }
+        if let Some(minutes) = parse_duration(&c[0][3..]) {
+            out.duration = Some(minutes);
+            let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+            cut(&mut title, range);
+            break;
+        }
+    }
+
     // The repeat phrase goes first so "every 2 days" is not read as a date.
     if let Some(m) = RECUR.find(&title).or_else(|| RECUR_WORD.find(&title)) {
         if let Some(rule) = parse_recurrence(m.as_str()) {
@@ -278,6 +333,20 @@ mod tests {
         assert_eq!(got.priority, Some(1));
         assert_eq!(got.project.as_deref(), Some("Personal"));
         assert_eq!(got.due_date, day(12, 8));
+    }
+
+    #[test]
+    fn deadlines_and_durations() {
+        let got = p("Write report {friday} for 1h30m tomorrow");
+        assert_eq!(got.title, "Write report");
+        assert_eq!(got.deadline, day(12, 11));
+        assert_eq!(got.duration, Some(90));
+        assert_eq!(got.due_date, day(12, 8));
+        assert_eq!(p("Call mum for 45 min").duration, Some(45));
+        assert_eq!(p("Run for 2 hours").duration, Some(120));
+        assert_eq!(p("Vote for the plan").title, "Vote for the plan");
+        assert_eq!(parse_duration("1.5h"), Some(90));
+        assert_eq!(format_duration(90), "1h 30m");
     }
 
     #[test]

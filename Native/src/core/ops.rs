@@ -16,6 +16,10 @@ pub enum View {
     Project(String),
     Tag(String),
     Search(String),
+    /// Tasks parked for some day.
+    Someday,
+    /// A saved filter, by id.
+    Filter(String),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -252,6 +256,8 @@ impl AppData {
         }
         task.due_date = parsed.due_date.or(ctx.due_date);
         task.due_time = parsed.due_time;
+        task.deadline = parsed.deadline;
+        task.duration = parsed.duration;
         task.is_recurring = parsed.rule.is_some();
         task.recurrence_rule = parsed.rule;
         task.parent_id = ctx.parent_id.clone();
@@ -314,7 +320,8 @@ impl AppData {
                 .iter()
                 .rposition(|l| l.action_type == "completed" && l.task_id.as_deref() == Some(id))
             {
-                self.action_logs.remove(pos);
+                let gone = self.action_logs.remove(pos);
+                self.bury([gone.id]);
             }
             self.log("uncompleted", Some(&snapshot), "");
             Toggled::default()
@@ -329,6 +336,7 @@ impl AppData {
         let mut gone: HashSet<String> = self.descendants(id).into_iter().collect();
         gone.insert(id.to_string());
         self.tasks.retain(|t| !gone.contains(&t.id));
+        self.bury(gone.iter().cloned());
         self.log("deleted", Some(&task), "");
         gone.len()
     }
@@ -448,8 +456,15 @@ impl AppData {
             t.project_id = None;
             t.section_id = None;
         }
+        let sections: Vec<String> = self
+            .sections
+            .iter()
+            .filter(|s| s.project_id == id)
+            .map(|s| s.id.clone())
+            .collect();
         self.sections.retain(|s| s.project_id != id);
         self.projects.retain(|p| p.id != id);
+        self.bury(sections.into_iter().chain([id.to_string()]));
         self.log_plain("deleted", &name, "project");
     }
     pub fn add_group(&mut self, name: &str) -> String {
@@ -474,6 +489,7 @@ impl AppData {
             p.parent_id = Some(DEFAULT_GROUP.into());
         }
         self.project_groups.retain(|g| g.id != id);
+        self.bury([id.to_string()]);
     }
     pub fn groups_sorted(&self) -> Vec<&ProjectGroup> {
         let mut out: Vec<&ProjectGroup> = self.project_groups.iter().collect();
@@ -516,6 +532,7 @@ impl AppData {
             t.section_id = None;
         }
         self.sections.retain(|s| s.id != id);
+        self.bury([id.to_string()]);
     }
     pub fn sections_of(&self, project_id: &str) -> Vec<&Section> {
         let mut out: Vec<&Section> = self
@@ -538,11 +555,27 @@ impl AppData {
         counts.into_iter().collect()
     }
 
-    fn matches(&self, t: &Task, view: &View, today: NaiveDate) -> bool {
+    /// The saved filter's query, read once per view.
+    pub fn filter_query(&self, id: &str, today: NaiveDate) -> Option<super::filter::Query> {
+        let f = self.filters.iter().find(|f| f.id == id)?;
+        super::filter::parse(&f.query, today).ok()
+    }
+
+    fn matches(
+        &self,
+        t: &Task,
+        view: &View,
+        today: NaiveDate,
+        query: Option<&super::filter::Query>,
+    ) -> bool {
         match view {
-            View::Inbox => t.project_id.is_none(),
-            View::Today => t.due_date.is_some_and(|d| d <= today),
-            View::Upcoming => t.due_date.is_some_and(|d| d >= today),
+            View::Inbox => t.project_id.is_none() && !t.someday,
+            View::Today => {
+                t.due_date.is_some_and(|d| d <= today) || t.deadline.is_some_and(|d| d <= today)
+            }
+            View::Upcoming => {
+                t.due_date.is_some_and(|d| d >= today) || t.deadline.is_some_and(|d| d >= today)
+            }
             View::Project(id) => t.project_id.as_deref() == Some(id.as_str()),
             View::Tag(tag) => t.tags.iter().any(|x| x == tag),
             View::Search(q) => {
@@ -552,16 +585,29 @@ impl AppData {
                         || t.notes.to_lowercase().contains(&q)
                         || t.tags.iter().any(|x| x.to_lowercase().contains(&q)))
             }
+            View::Someday => t.someday,
+            View::Filter(_) => query.is_some_and(|q| {
+                q.matches(self, t, today.and_hms_opt(12, 0, 0).unwrap_or_default())
+            }),
         }
     }
 
-    /// The tasks a view lists at its top level. A subtask shows on its own
-    /// only when its parent is not in the same list.
+    fn query_for(&self, view: &View, today: NaiveDate) -> Option<super::filter::Query> {
+        match view {
+            View::Filter(id) => self.filter_query(id, today),
+            _ => None,
+        }
+    }
+
     pub fn view_tasks(&self, view: &View, today: NaiveDate, show_completed: bool) -> Vec<&Task> {
+        let query = self.query_for(view, today);
+        let show_completed = show_completed || query.as_ref().is_some_and(|q| q.wants_completed());
         let hit: Vec<&Task> = self
             .tasks
             .iter()
-            .filter(|t| self.matches(t, view, today) && (show_completed || !t.is_checked))
+            .filter(|t| {
+                self.matches(t, view, today, query.as_ref()) && (show_completed || !t.is_checked)
+            })
             .collect();
         let ids: HashSet<&str> = hit.iter().map(|t| t.id.as_str()).collect();
         hit.into_iter()
@@ -569,11 +615,13 @@ impl AppData {
             .collect()
     }
 
-    /// Open tasks a sidebar row counts.
     pub fn count(&self, view: &View, today: NaiveDate) -> usize {
+        let query = self.query_for(view, today);
         self.tasks
             .iter()
-            .filter(|t| !t.is_checked && !t.is_note() && self.matches(t, view, today))
+            .filter(|t| {
+                !t.is_checked && !t.is_note() && self.matches(t, view, today, query.as_ref())
+            })
             .count()
     }
 
@@ -762,6 +810,78 @@ impl AppData {
     }
 }
 
+impl AppData {
+    /// Reminders whose time has come in the last 12 hours, as (task id, a
+    /// key naming this one reminder). A task reminds at its due time, or at
+    /// each of its own reminders before it; a task with a date but no time
+    /// reminds at the default reminder time, if Settings set one.
+    pub fn reminders_due(&self, now: NaiveDateTime) -> Vec<(String, String)> {
+        let default_time = recurrence::parse_time(&self.settings.default_reminder_time)
+            .and_then(|t| chrono::NaiveTime::parse_from_str(&t, "%H:%M").ok());
+        let mut out = Vec::new();
+        for t in self.tasks.iter().filter(|t| !t.is_checked && !t.is_note()) {
+            let Some(date) = t.due_date else {
+                continue;
+            };
+            let time = t
+                .due_time
+                .as_deref()
+                .and_then(|x| chrono::NaiveTime::parse_from_str(x, "%H:%M").ok())
+                .or(default_time);
+            let Some(time) = time else {
+                continue;
+            };
+            let due = date.and_time(time);
+            let offsets: &[i32] = if t.reminders.is_empty() {
+                &[0]
+            } else {
+                &t.reminders
+            };
+            for &before in offsets {
+                let at = due - Duration::minutes(before as i64);
+                if at <= now && now - at < Duration::hours(12) {
+                    out.push((
+                        t.id.clone(),
+                        format!("{}@{}", t.id, at.format("%Y%m%d%H%M")),
+                    ));
+                }
+            }
+        }
+        out
+    }
+}
+
+/// "30 minutes before", "1 day before", "At the due time".
+pub fn describe_reminder(before: i32) -> String {
+    let plural = |n: i32, unit: &str| format!("{n} {unit}{} before", if n == 1 { "" } else { "s" });
+    match before {
+        0 => "At the due time".into(),
+        b if b % 1440 == 0 => plural(b / 1440, "day"),
+        b if b % 60 == 0 => plural(b / 60, "hour"),
+        b => plural(b, "minute"),
+    }
+}
+
+/// Minutes before the due time, from "30m", "2h", "1d", "30 minutes".
+pub fn parse_reminder(text: &str) -> Option<i32> {
+    let t = text.trim().to_lowercase();
+    let t = t.trim_end_matches(" before").trim();
+    if t == "0" || t == "at time" || t == "on time" {
+        return Some(0);
+    }
+    let digits: String = t.chars().take_while(|c| c.is_ascii_digit()).collect();
+    let n: i32 = digits.parse().ok()?;
+    let unit = t[digits.len()..].trim();
+    let minutes = match unit {
+        "" | "m" | "min" | "mins" | "minute" | "minutes" => n,
+        "h" | "hr" | "hrs" | "hour" | "hours" => n * 60,
+        "d" | "day" | "days" => n * 1440,
+        "w" | "week" | "weeks" => n * 10080,
+        _ => return None,
+    };
+    (0..=60 * 24 * 30).contains(&minutes).then_some(minutes)
+}
+
 fn section_key(s: &Section) -> String {
     format!("1{:020.0}{}", s.sort_order.max(0.0), s.id)
 }
@@ -947,6 +1067,25 @@ mod tests {
         assert_eq!(d.groups_sorted()[0].id, DEFAULT_GROUP);
         d.delete_group(&g);
         assert_eq!(d.projects_in(DEFAULT_GROUP)[0].id, p);
+    }
+
+    #[test]
+    fn early_and_default_reminders() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Meeting at 10:30am");
+        assert!(d.reminders_due(at()).is_empty(), "10:30 is not here yet");
+        d.task_mut(&id).unwrap().reminders = vec![30, 0];
+        let due = d.reminders_due(at());
+        assert_eq!(due.len(), 1, "30 minutes before is 10:00");
+        add(&mut d, "Dated only today");
+        assert_eq!(d.reminders_due(at()).len(), 1);
+        d.settings.default_reminder_time = "9am".into();
+        assert_eq!(d.reminders_due(at()).len(), 2);
+        assert_eq!(parse_reminder("2h"), Some(120));
+        assert_eq!(parse_reminder("1 day before"), Some(1440));
+        assert_eq!(parse_reminder("soon"), None);
+        assert_eq!(describe_reminder(120), "2 hours before");
+        assert_eq!(describe_reminder(1), "1 minute before");
     }
 
     #[test]

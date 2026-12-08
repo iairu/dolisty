@@ -23,6 +23,13 @@ enum Glyph {
     Karma,
     History,
     Settings,
+    Someday,
+    Filter,
+    Focus,
+    Habits,
+    Logbook,
+    Stats,
+    Templates,
 }
 
 fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color32) {
@@ -94,6 +101,71 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
         Glyph::Settings => {
             painter.circle_stroke(centre, 5.5, stroke);
             painter.circle_filled(centre, 1.8, colour);
+        }
+        Glyph::Someday => {
+            for dx in [-4.5, 0.0, 4.5] {
+                painter.circle_filled(centre + vec2(dx, 0.0), 1.6, colour);
+            }
+        }
+        Glyph::Filter => {
+            painter.line(
+                vec![
+                    centre + vec2(-6.0, -5.0),
+                    centre + vec2(6.0, -5.0),
+                    centre + vec2(1.5, 0.5),
+                    centre + vec2(1.5, 5.0),
+                    centre + vec2(-1.5, 6.0),
+                    centre + vec2(-1.5, 0.5),
+                    centre + vec2(-6.0, -5.0),
+                ],
+                stroke,
+            );
+        }
+        Glyph::Focus => {
+            painter.circle_stroke(centre, 6.0, stroke);
+            painter.line_segment([centre, centre + vec2(0.0, -4.0)], stroke);
+            painter.line_segment([centre, centre + vec2(3.0, 0.0)], stroke);
+        }
+        Glyph::Habits => {
+            for (dx, dy) in [(-3.2, -3.2), (3.2, -3.2), (-3.2, 3.2), (3.2, 3.2)] {
+                painter.rect_filled(
+                    Rect::from_center_size(centre + vec2(dx, dy), vec2(4.5, 4.5)),
+                    CornerRadius::same(1),
+                    colour,
+                );
+            }
+        }
+        Glyph::Logbook => {
+            painter.line(
+                vec![
+                    centre + vec2(-5.5, 0.0),
+                    centre + vec2(-1.5, 4.0),
+                    centre + vec2(5.5, -4.5),
+                ],
+                stroke,
+            );
+        }
+        Glyph::Stats => {
+            for (i, h) in [5.0, 9.0, 12.0].into_iter().enumerate() {
+                let x = centre.x - 5.0 + i as f32 * 5.0;
+                painter.vline(
+                    x,
+                    (centre.y + 6.0 - h)..=(centre.y + 6.0),
+                    Stroke::new(2.5, colour),
+                );
+            }
+        }
+        Glyph::Templates => {
+            let r = Rect::from_center_size(centre + vec2(1.5, 1.5), vec2(10.0, 10.0));
+            painter.rect_stroke(r, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            painter.line(
+                vec![
+                    r.left_top() + vec2(-3.0, 0.0),
+                    r.left_top() + vec2(-3.0, -3.0),
+                    r.right_top() + vec2(-3.0, -3.0),
+                ],
+                stroke,
+            );
         }
     }
 }
@@ -201,6 +273,66 @@ impl App {
             );
         });
         ui.add_space(2.0);
+    }
+
+    fn sidebar_filters(&mut self, ui: &mut Ui, on_tasks: bool) {
+        let p = self.pal;
+        let today = self.today();
+        ui.add_space(10.0);
+        ui.horizontal(|ui| {
+            ui.add_space(10.0);
+            ui.label(
+                egui::RichText::new("FILTERS")
+                    .font(theme::mono(10.5))
+                    .color(p.muted),
+            );
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if widgets::quiet_button(ui, &p, "+ Filter")
+                    .on_hover_text("A list of the tasks that match a query")
+                    .clicked()
+                {
+                    self.act(Action::EditFilter(None));
+                }
+            });
+        });
+        let mut filters: Vec<(String, String, Color32)> = self
+            .data
+            .filters
+            .iter()
+            .map(|f| {
+                (
+                    f.id.clone(),
+                    f.name.clone(),
+                    theme::parse_hex(&f.color).unwrap_or(p.p3),
+                )
+            })
+            .collect();
+        filters.sort_by_key(|f| {
+            self.data
+                .filters
+                .iter()
+                .position(|x| x.id == f.0)
+                .unwrap_or(0)
+        });
+        for (id, name, _colour) in filters {
+            let view = View::Filter(id.clone());
+            let count = self.data.count(&view, today);
+            let active = on_tasks && self.view == view;
+            let response = self.nav_row(ui, &name, Glyph::Filter, Some(count), None, active, 0.0);
+            if response.clicked() {
+                self.act(Action::Go(view));
+            }
+            response.context_menu(|ui| {
+                if ui.button("Edit filter").clicked() {
+                    self.act(Action::EditFilter(Some(id.clone())));
+                    ui.close();
+                }
+                if ui.button("Delete filter").clicked() {
+                    self.act(Action::DeleteFilter(id.clone()));
+                    ui.close();
+                }
+            });
+        }
     }
 
     pub(crate) fn sidebar(&mut self, ui: &mut Ui) {
@@ -338,6 +470,28 @@ impl App {
                         }
                     }
                 }
+
+                {
+                    let count = self.data.count(&View::Someday, today);
+                    let active = on_tasks && self.view == View::Someday;
+                    let response = self.nav_row(
+                        ui,
+                        "Someday",
+                        Glyph::Someday,
+                        Some(count),
+                        None,
+                        active,
+                        0.0,
+                    );
+                    if response.clicked() {
+                        self.act(Action::Go(View::Someday));
+                    }
+                    if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+                        self.act(Action::Someday(vec![drag.0.clone()], true));
+                    }
+                }
+
+                self.sidebar_filters(ui, on_tasks);
 
                 let tags = self.data.tags();
                 if !tags.is_empty() {
@@ -534,12 +688,32 @@ impl App {
                                     }
                                 }
                             });
+                            if ui.button("Save as template").clicked() {
+                                self.act(Action::SaveTemplate(None, Some(id.clone())));
+                                ui.close();
+                            }
                             ui.separator();
                             if ui.button("Delete project").clicked() {
                                 self.act(Action::AskDeleteProject(id.clone()));
                                 ui.close();
                             }
                         });
+                    }
+                }
+                self.section_label(ui, "PLAN");
+                let focus_label = self.focus_badge().unwrap_or_else(|| "Focus".into());
+                for (label, glyph, page) in [
+                    (focus_label.as_str(), Glyph::Focus, Page::Focus),
+                    ("Habits", Glyph::Habits, Page::Habits),
+                    ("Logbook", Glyph::Logbook, Page::Logbook),
+                    ("Statistics", Glyph::Stats, Page::Stats),
+                    ("Templates", Glyph::Templates, Page::Templates),
+                ] {
+                    if self
+                        .nav_row(ui, label, glyph, None, None, self.page == page, 0.0)
+                        .clicked()
+                    {
+                        self.act(Action::GoPage(page));
                     }
                 }
                 ui.add_space(12.0);

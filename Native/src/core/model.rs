@@ -224,6 +224,22 @@ pub struct Task {
     /// Subtasks hidden in the list.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub collapsed: bool,
+    /// The day it must be done by, apart from the day it is planned for.
+    #[serde(deserialize_with = "flex_day", skip_serializing_if = "Option::is_none")]
+    pub deadline: Option<NaiveDate>,
+    /// How long it takes, in minutes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duration: Option<u32>,
+    /// Reminders, in minutes before the due time (0 is at the due time).
+    /// Empty means the default: at the due time.
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub reminders: Vec<i32>,
+    /// Parked for some day: kept out of the Inbox until it is planned.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub someday: bool,
 }
 
 impl Default for Task {
@@ -252,6 +268,10 @@ impl Default for Task {
             node_layout: None,
             completed_at: None,
             collapsed: false,
+            deadline: None,
+            duration: None,
+            reminders: Vec::new(),
+            someday: false,
         }
     }
 }
@@ -457,6 +477,54 @@ pub struct Settings {
     pub show_completed: bool,
     pub sidebar_open: bool,
     pub auto_export: AutoExport,
+    /// `HH:MM`: when tasks with a date but no time remind. Empty is off.
+    pub default_reminder_time: String,
+    /// Focus timer lengths, in minutes.
+    pub focus_minutes: u32,
+    pub break_minutes: u32,
+    /// The global quick-add shortcut, such as `Ctrl+Alt+Space`. Empty is off.
+    pub global_hotkey: String,
+    /// Closing the window keeps Dolisty running in the tray.
+    pub close_to_tray: bool,
+    /// Keep an .ics copy of dated tasks in this file. Empty is off.
+    pub ics_export: String,
+    /// .ics files whose events show in the calendar.
+    pub calendar_files: Vec<String>,
+    /// Offer "Plan my day" on the first start of each day.
+    pub plan_day_prompt: bool,
+    /// The day "Plan my day" was last offered.
+    pub plan_day_last: String,
+    pub sync: SyncSettings,
+}
+
+/// Sync with other computers on the same network.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct SyncSettings {
+    pub enabled: bool,
+    /// The shared code: computers with the same code sync, and it is the
+    /// key that encrypts what they send.
+    pub code: String,
+    /// This computer, as other computers see it.
+    pub device_id: String,
+    pub device_name: String,
+    /// Computers to reach directly (`host` or `host:port`), for networks
+    /// that block discovery.
+    pub peers: Vec<String>,
+}
+
+impl Default for SyncSettings {
+    fn default() -> Self {
+        SyncSettings {
+            enabled: false,
+            code: String::new(),
+            device_id: new_id(),
+            device_name: std::env::var("COMPUTERNAME")
+                .or_else(|_| std::env::var("HOSTNAME"))
+                .unwrap_or_else(|_| "This computer".into()),
+            peers: Vec::new(),
+        }
+    }
 }
 
 impl Default for Settings {
@@ -483,6 +551,16 @@ impl Default for Settings {
             show_completed: false,
             sidebar_open: true,
             auto_export: AutoExport::default(),
+            default_reminder_time: String::new(),
+            focus_minutes: 25,
+            break_minutes: 5,
+            global_hotkey: "Ctrl+Alt+Space".into(),
+            close_to_tray: false,
+            ics_export: String::new(),
+            calendar_files: Vec::new(),
+            plan_day_prompt: false,
+            plan_day_last: String::new(),
+            sync: SyncSettings::default(),
         }
     }
 }
@@ -498,6 +576,16 @@ pub struct AppData {
     pub action_logs: Vec<ActionLog>,
     pub unlocked_achievements: Vec<String>,
     pub settings: Settings,
+    /// Smart lists built from a query.
+    pub filters: Vec<SavedFilter>,
+    pub habits: Vec<Habit>,
+    pub focus_sessions: Vec<FocusSession>,
+    pub templates: Vec<Template>,
+    /// Events read from the calendar files in Settings (not saved or synced).
+    #[serde(skip)]
+    pub calendar_events: Vec<CalendarEvent>,
+    /// Records deleted here, so sync can delete them elsewhere too.
+    pub tombstones: Vec<Tombstone>,
 }
 
 impl Default for AppData {
@@ -516,6 +604,216 @@ impl Default for AppData {
             action_logs: Vec::new(),
             unlocked_achievements: Vec::new(),
             settings: Settings::default(),
+            filters: Vec::new(),
+            habits: Vec::new(),
+            focus_sessions: Vec::new(),
+            templates: Vec::new(),
+            calendar_events: Vec::new(),
+            tombstones: Vec::new(),
+        }
+    }
+}
+
+/// A saved filter: a name and a query (see `core::filter`).
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct SavedFilter {
+    pub id: String,
+    pub name: String,
+    pub query: String,
+    pub color: String,
+    pub sort_order: f64,
+    #[serde(deserialize_with = "flex_time")]
+    pub updated_at: DateTime<Utc>,
+}
+
+impl Default for SavedFilter {
+    fn default() -> Self {
+        SavedFilter {
+            id: new_id(),
+            name: String::new(),
+            query: String::new(),
+            color: "#2468D8".into(),
+            sort_order: Utc::now().timestamp_millis() as f64,
+            updated_at: Utc::now(),
+        }
+    }
+}
+
+/// A habit and the days it was done.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Habit {
+    pub id: String,
+    pub name: String,
+    pub color: String,
+    /// The weekdays it is meant for, 0 = Sunday … 6 = Saturday. Empty is every day.
+    pub days_of_week: Vec<u8>,
+    /// Days it was done, oldest first.
+    pub done: Vec<NaiveDate>,
+    pub archived: bool,
+    pub sort_order: f64,
+    #[serde(deserialize_with = "flex_time")]
+    pub updated_at: DateTime<Utc>,
+}
+
+impl Default for Habit {
+    fn default() -> Self {
+        Habit {
+            id: new_id(),
+            name: String::new(),
+            color: "#1E9E6A".into(),
+            days_of_week: Vec::new(),
+            done: Vec::new(),
+            archived: false,
+            sort_order: Utc::now().timestamp_millis() as f64,
+            updated_at: Utc::now(),
+        }
+    }
+}
+
+/// One finished focus period.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct FocusSession {
+    pub id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub task_id: Option<String>,
+    pub task_name: String,
+    #[serde(deserialize_with = "flex_time")]
+    pub started_at: DateTime<Utc>,
+    pub minutes: u32,
+    #[serde(deserialize_with = "flex_time")]
+    pub updated_at: DateTime<Utc>,
+}
+
+impl Default for FocusSession {
+    fn default() -> Self {
+        FocusSession {
+            id: new_id(),
+            task_id: None,
+            task_name: String::new(),
+            started_at: Utc::now(),
+            minutes: 0,
+            updated_at: Utc::now(),
+        }
+    }
+}
+
+/// A task with its subtasks, or a project with its sections and tasks,
+/// kept to be copied again.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Template {
+    pub id: String,
+    pub name: String,
+    /// `task` or `project`.
+    pub kind: String,
+    pub sections: Vec<String>,
+    pub tasks: Vec<TemplateTask>,
+    #[serde(deserialize_with = "flex_time")]
+    pub updated_at: DateTime<Utc>,
+}
+
+impl Default for Template {
+    fn default() -> Self {
+        Template {
+            id: new_id(),
+            name: String::new(),
+            kind: "task".into(),
+            sections: Vec::new(),
+            tasks: Vec::new(),
+            updated_at: Utc::now(),
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TemplateTask {
+    pub title: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub notes: String,
+    pub priority: u8,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    /// Days after the day the template is used.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub day_offset: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duration: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub section: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recurrence_rule: Option<RecurrenceRule>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub children: Vec<TemplateTask>,
+}
+
+impl Default for TemplateTask {
+    fn default() -> Self {
+        TemplateTask {
+            title: String::new(),
+            notes: String::new(),
+            priority: 4,
+            tags: Vec::new(),
+            day_offset: None,
+            time: None,
+            duration: None,
+            section: None,
+            recurrence_rule: None,
+            children: Vec::new(),
+        }
+    }
+}
+
+/// An event from a calendar file, shown in the calendar next to tasks.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CalendarEvent {
+    pub id: String,
+    pub title: String,
+    pub start: Option<chrono::NaiveDateTime>,
+    pub end: Option<chrono::NaiveDateTime>,
+    pub all_day: bool,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub location: String,
+    /// The file it came from.
+    pub source: String,
+}
+
+/// A record that was deleted, and when.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Tombstone {
+    pub id: String,
+    #[serde(deserialize_with = "flex_time")]
+    pub deleted_at: DateTime<Utc>,
+}
+
+impl Default for Tombstone {
+    fn default() -> Self {
+        Tombstone {
+            id: String::new(),
+            deleted_at: Utc::now(),
+        }
+    }
+}
+
+impl AppData {
+    /// Remember that these records were deleted.
+    pub fn bury<I: IntoIterator<Item = String>>(&mut self, ids: I) {
+        let now = Utc::now();
+        for id in ids {
+            match self.tombstones.iter_mut().find(|t| t.id == id) {
+                Some(t) => t.deleted_at = now,
+                None => self.tombstones.push(Tombstone {
+                    id,
+                    deleted_at: now,
+                }),
+            }
         }
     }
 }

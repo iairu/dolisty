@@ -5,10 +5,14 @@ pub mod app;
 mod chrome;
 pub mod demo;
 mod detail;
+mod integrations;
+mod more;
 mod pages;
+mod planning;
 mod preview;
 pub mod reminder;
 mod sidebar;
+mod syncing;
 mod tasks;
 pub mod theme;
 pub mod widgets;
@@ -27,6 +31,8 @@ pub struct Window {
     screenshot: Option<PathBuf>,
     frames: u32,
     shot_done: Arc<AtomicBool>,
+    hotkeys: Option<crate::hotkey::Hotkeys>,
+    quitting: bool,
 }
 
 impl Window {
@@ -36,7 +42,62 @@ impl Window {
             screenshot,
             frames: 0,
             shot_done: Default::default(),
+            hotkeys: None,
+            quitting: false,
         }
+    }
+}
+
+impl Window {
+    /// The global shortcut, the tray icon, and closing into the tray.
+    fn desktop(&mut self, ctx: &egui::Context) {
+        if self.screenshot.is_some() || self.app.fixed_now.is_some() {
+            return;
+        }
+        let hotkeys = self.hotkeys.get_or_insert_with(|| {
+            let wake = ctx.clone();
+            crate::hotkey::Hotkeys::new(move || wake.request_repaint())
+        });
+        hotkeys.set(&self.app.data.settings.global_hotkey);
+        let tray = hotkeys.has_tray();
+        for event in hotkeys.events() {
+            let minimised = ctx.input(|i| i.viewport().minimized.unwrap_or(false));
+            match event {
+                crate::hotkey::Event::QuickAdd => {
+                    if self.app.hidden || minimised {
+                        self.app.quick_return = Some(self.app.hidden);
+                    }
+                    self.app.open_quick_add();
+                    self.show(ctx);
+                }
+                crate::hotkey::Event::Show => self.show(ctx),
+                crate::hotkey::Event::Quit => {
+                    self.quitting = true;
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            }
+        }
+        if ctx.input(|i| i.viewport().close_requested())
+            && tray
+            && self.app.data.settings.close_to_tray
+            && !self.quitting
+        {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+            self.app.hidden = true;
+            self.app.save_now();
+        }
+        if self.app.hidden {
+            // Keep reminders, sync and the timer going while hidden.
+            ctx.request_repaint_after(std::time::Duration::from_secs(5));
+        }
+    }
+
+    fn show(&mut self, ctx: &egui::Context) {
+        self.app.hidden = false;
+        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
     }
 }
 
@@ -44,6 +105,7 @@ impl eframe::App for Window {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
+        self.desktop(&ctx);
         self.app.draw(ui);
         for cmd in self.app.window_cmd.drain(..) {
             ctx.send_viewport_cmd(cmd);

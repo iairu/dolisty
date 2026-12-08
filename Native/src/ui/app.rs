@@ -21,6 +21,11 @@ pub enum Page {
     History,
     Labels,
     Settings,
+    Logbook,
+    Stats,
+    Templates,
+    Habits,
+    Focus,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -28,6 +33,10 @@ pub enum Mode {
     List,
     Board,
     Calendar,
+    /// Eisenhower matrix: urgent against important.
+    Matrix,
+    /// Gantt-style bars over five weeks.
+    Timeline,
 }
 
 impl Mode {
@@ -35,6 +44,8 @@ impl Mode {
         match id {
             "board" => Mode::Board,
             "calendar" => Mode::Calendar,
+            "matrix" => Mode::Matrix,
+            "timeline" => Mode::Timeline,
             _ => Mode::List,
         }
     }
@@ -87,6 +98,7 @@ pub enum Prompt {
 pub enum Export {
     Json,
     Csv,
+    Ics,
 }
 
 #[derive(Clone, Debug)]
@@ -125,6 +137,16 @@ pub enum Action {
     ClearAll,
     OpenDataFolder,
     Toast(String),
+    /// Park tasks for some day, or bring them back.
+    Someday(Vec<String>, bool),
+    /// Open the filter editor: a new filter, or one to change.
+    EditFilter(Option<String>),
+    SaveFilter(Option<String>, String, String),
+    DeleteFilter(String),
+    /// Save a task or a project as a template.
+    SaveTemplate(Option<String>, Option<String>),
+    FocusOn(String),
+    PlanDay,
 }
 
 pub enum Dialog {
@@ -141,6 +163,18 @@ pub enum Dialog {
         kind: Prompt,
         title: String,
         value: String,
+    },
+    /// A saved filter being made or changed.
+    Filter {
+        id: Option<String>,
+        name: String,
+        query: String,
+    },
+    /// Going through the day's tasks one at a time.
+    PlanDay {
+        ids: Vec<String>,
+        at: usize,
+        planned: usize,
     },
 }
 
@@ -171,6 +205,9 @@ pub struct Detail {
     pub due_input: String,
     pub time_input: String,
     pub repeat_input: String,
+    pub deadline_input: String,
+    pub duration_input: String,
+    pub reminder_input: String,
     pub month: NaiveDate,
     pub picker_open: bool,
     pub pan: egui::Vec2,
@@ -241,6 +278,27 @@ pub struct App {
     pub reminders: std::collections::VecDeque<super::reminder::Reminder>,
     /// Snoozed reminders: task id and when to show it again.
     pub snoozed: Vec<(String, chrono::NaiveDateTime)>,
+    /// Stamps changed records so sync knows which copy is newer.
+    tracker: crate::core::sync::Tracker,
+    /// Sync with other computers, while it is switched on.
+    pub(crate) sync: Option<crate::net::Sync>,
+    /// When the data file was last written by this window.
+    pub(crate) file_written: Option<std::time::SystemTime>,
+    pub(crate) last_file_check: Instant,
+    /// When calendar files were last read, and which.
+    pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
+    /// The .ics copy as last written.
+    pub(crate) ics_written: Option<String>,
+    pub(crate) focus: super::more::FocusTimer,
+    pub(crate) habit_draft: super::more::HabitDraft,
+    pub(crate) logbook_search: String,
+    pub(crate) logbook_rows: usize,
+    pub(crate) stats_days: i64,
+    /// Quick add was opened by the global shortcut while the window was
+    /// hidden (true) or minimised (false): put it back afterwards.
+    pub quick_return: Option<bool>,
+    /// The window is hidden in the tray.
+    pub hidden: bool,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -290,6 +348,19 @@ impl App {
             preview_open: None,
             reminders: Default::default(),
             snoozed: Vec::new(),
+            tracker: crate::core::sync::Tracker::new(&data),
+            sync: None,
+            file_written: None,
+            last_file_check: Instant::now(),
+            calendars_read: None,
+            ics_written: None,
+            focus: Default::default(),
+            habit_draft: Default::default(),
+            logbook_search: String::new(),
+            logbook_rows: 100,
+            stats_days: 30,
+            quick_return: None,
+            hidden: false,
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -334,7 +405,7 @@ impl App {
     pub fn toast_texts(&self) -> Vec<&str> {
         self.toasts.iter().map(|t| t.text.as_str()).collect()
     }
-    fn touch(&mut self) {
+    pub(crate) fn touch(&mut self) {
         self.dirty = true;
         self.changed_at = Instant::now();
     }
@@ -369,8 +440,16 @@ impl App {
         self.settings_changed();
     }
     pub fn save_now(&mut self) {
+        self.tracker.stamp(&mut self.data);
+        if let Some(sync) = &mut self.sync {
+            sync.publish(&self.data);
+        }
         if let Some(store) = &self.store {
-            if let Err(e) = store.save(&self.data) {
+            let result = store.save(&self.data);
+            self.file_written = std::fs::metadata(store.file())
+                .and_then(|m| m.modified())
+                .ok();
+            if let Err(e) = result {
                 self.toasts.push(Toast {
                     text: format!("Could not save: {e}"),
                     until: -1.0,
@@ -380,6 +459,7 @@ impl App {
             }
         }
         self.dirty = false;
+        self.write_ics_copy();
     }
 
     /// Where a task typed into quick add lands, given what is on screen.
@@ -407,12 +487,25 @@ impl App {
             (Page::History, _) => "History Log".into(),
             (Page::Labels, _) => "Tags".into(),
             (Page::Settings, _) => "Settings".into(),
+            (Page::Logbook, _) => "Logbook".into(),
+            (Page::Stats, _) => "Statistics".into(),
+            (Page::Templates, _) => "Templates".into(),
+            (Page::Habits, _) => "Habits".into(),
+            (Page::Focus, _) => "Focus".into(),
             (_, View::Inbox) => "Inbox".into(),
             (_, View::Today) => "Today".into(),
             (_, View::Upcoming) => "Upcoming".into(),
             (_, View::Project(id)) => self.data.project_name(Some(id)),
             (_, View::Tag(tag)) => format!("@{tag}"),
             (_, View::Search(q)) => format!("Search: {q}"),
+            (_, View::Someday) => "Someday".into(),
+            (_, View::Filter(id)) => self
+                .data
+                .filters
+                .iter()
+                .find(|f| f.id == *id)
+                .map(|f| f.name.clone())
+                .unwrap_or_else(|| "Filter".into()),
         }
     }
 
@@ -434,6 +527,12 @@ impl App {
             due_input: String::new(),
             time_input: task.due_time.clone().unwrap_or_default(),
             repeat_input: String::new(),
+            deadline_input: String::new(),
+            duration_input: task
+                .duration
+                .map(crate::core::parser::format_duration)
+                .unwrap_or_default(),
+            reminder_input: String::new(),
             month: widgets::first_of_month(task.due_date.unwrap_or_else(|| self.today())),
             picker_open: false,
             pan: egui::Vec2::ZERO,
@@ -456,6 +555,12 @@ impl App {
             change(task);
             self.touch();
         }
+    }
+    pub(crate) fn stamp_changes(&mut self) {
+        self.tracker.stamp(&mut self.data);
+    }
+    pub(crate) fn reset_tracker(&mut self) {
+        self.tracker.reset(&self.data);
     }
     pub fn checkpoint(&mut self, label: &str) {
         self.history.checkpoint(label, &self.data);
@@ -548,7 +653,9 @@ impl App {
             Action::SetMode(mode) => {
                 self.mode = mode;
                 self.page = Page::Tasks;
-                if let (View::Project(id), true) = (self.view.clone(), mode != Mode::Calendar) {
+                if let (View::Project(id), true) =
+                    (self.view.clone(), matches!(mode, Mode::List | Mode::Board))
+                {
                     if let Some(p) = self.data.projects.iter_mut().find(|p| p.id == id) {
                         p.view_style = if mode == Mode::Board {
                             "board".into()
@@ -867,11 +974,12 @@ impl App {
                 }
             }
             Action::Toast(text) => self.toast(text),
+            other => self.apply_more(other),
         }
     }
 
     /// After undo or redo the open task or the current project may be gone.
-    fn after_history(&mut self) {
+    pub(crate) fn after_history(&mut self) {
         if self
             .detail
             .as_ref()
@@ -912,6 +1020,11 @@ impl App {
                 format!("dolisty_export_{}.csv", self.today()),
                 "csv",
             ),
+            Export::Ics => (
+                crate::core::ics::export(&self.data),
+                "dolisty.ics".to_string(),
+                "ics",
+            ),
         };
         let Some(path) = rfd::FileDialog::new()
             .set_file_name(&name)
@@ -927,17 +1040,60 @@ impl App {
     }
 
     fn import(&mut self) {
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("Dolisty backup", &["json"])
-            .pick_file()
+        let Some(paths) = rfd::FileDialog::new()
+            .add_filter(
+                "Dolisty backup, Todoist, TickTick, CSV or .ics",
+                &["json", "csv", "ics", "txt"],
+            )
+            .pick_files()
         else {
             return;
         };
-        let text = match std::fs::read_to_string(&path) {
-            Ok(text) => text,
-            Err(e) => return self.toast(format!("Could not read {}: {e}", path.display())),
-        };
-        self.import_text(&text);
+        for path in paths {
+            let text = match std::fs::read(&path) {
+                Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
+                Err(e) => {
+                    self.toast(format!("Could not read {}: {e}", path.display()));
+                    continue;
+                }
+            };
+            let name = path
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            if name.to_lowercase().ends_with(".json") {
+                self.import_text(&text);
+            } else {
+                self.import_other(&name, &text);
+            }
+        }
+    }
+
+    /// Tasks from another app's export.
+    pub fn import_other(&mut self, name: &str, text: &str) {
+        match crate::core::import::read(name, text, self.now()) {
+            Ok(batch) => {
+                let format = batch.format;
+                let mut got = Default::default();
+                self.change("Import", |d| got = crate::core::import::apply(d, batch));
+                let got: crate::core::import::Summary = got;
+                self.toast(format!(
+                    "Imported {} task{} from {format}{}.",
+                    got.tasks,
+                    if got.tasks == 1 { "" } else { "s" },
+                    if got.projects > 0 {
+                        format!(
+                            ", into {} new project{}",
+                            got.projects,
+                            if got.projects == 1 { "" } else { "s" }
+                        )
+                    } else {
+                        String::new()
+                    }
+                ));
+            }
+            Err(e) => self.toast(e),
+        }
     }
 
     pub fn import_text(&mut self, text: &str) {
@@ -977,6 +1133,10 @@ impl App {
             ctx.set_zoom_factor(theme::scale(&size));
             self.applied_theme = Some((pal, size));
         }
+        self.sync_tick(ctx);
+        self.files_tick();
+        self.focus_tick(ctx);
+        self.plan_day_tick();
         if self.dirty && self.changed_at.elapsed().as_millis() > 600 {
             self.save_now();
         }
@@ -1024,14 +1184,7 @@ impl App {
         }
         let now = self.now();
         self.wake_snoozed(now);
-        let due: Vec<(String, String)> = self
-            .data
-            .due_now(now)
-            .into_iter()
-            .map(|t| (t.id.clone(), t.due_time.clone().unwrap_or_default()))
-            .collect();
-        for (id, time) in due {
-            let key = format!("{id}@{time}@{}", now.date());
+        for (id, key) in self.data.reminders_due(now) {
             let fresh = self.notified.insert(key);
             if fresh && !first {
                 if let Some(reminder) = self.reminder_for(&id) {
@@ -1110,6 +1263,7 @@ impl App {
                         ('v', 'l') => Some(Action::SetMode(Mode::List)),
                         ('v', 'b') => Some(Action::SetMode(Mode::Board)),
                         ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
+                        ('v', m) => self.more_mode_key(m),
                         ('c', 'p') => Some(Action::Ask(
                             Prompt::NewProject(DEFAULT_GROUP.into()),
                             String::new(),
@@ -1125,11 +1279,7 @@ impl App {
             }
             match c {
                 'g' | 'v' | 'c' => self.pending_key = Some((c, time)),
-                'q' => {
-                    self.dialog = Dialog::QuickAdd;
-                    self.dialog_text.clear();
-                    self.focus_dialog = true;
-                }
+                'q' => self.open_quick_add(),
                 '?' => self.dialog = Dialog::Cheatsheet,
                 'm' => self.toggle_sidebar(),
                 '/' => {
@@ -1149,6 +1299,12 @@ impl App {
                 _ => {}
             }
         }
+    }
+
+    pub fn open_quick_add(&mut self) {
+        self.dialog = Dialog::QuickAdd;
+        self.dialog_text.clear();
+        self.focus_dialog = true;
     }
 
     pub fn close_detail(&mut self) {
@@ -1228,6 +1384,11 @@ impl App {
             Page::History => self.history_page(ui),
             Page::Labels => self.labels_page(ui),
             Page::Settings => self.settings_page(ui),
+            Page::Logbook => self.logbook_page(ui),
+            Page::Stats => self.stats_page(ui),
+            Page::Templates => self.templates_page(ui),
+            Page::Habits => self.habits_page(ui),
+            Page::Focus => self.focus_page(ui),
         }
     }
 
@@ -1270,7 +1431,7 @@ impl App {
         let mut close = false;
         let mut run: Option<Action> = None;
         match &mut self.dialog {
-            Dialog::None => {}
+            Dialog::None | Dialog::Filter { .. } | Dialog::PlanDay { .. } => {}
             Dialog::QuickAdd => {
                 let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
@@ -1368,7 +1529,20 @@ impl App {
                 close |= response.should_close();
             }
         }
+        if let Dialog::Filter { .. } | Dialog::PlanDay { .. } = self.dialog {
+            self.more_dialogs(ctx);
+        }
         if close {
+            if matches!(self.dialog, Dialog::QuickAdd) {
+                match self.quick_return.take() {
+                    Some(true) => {
+                        self.hidden = true;
+                        self.window_cmd.push(egui::ViewportCommand::Visible(false));
+                    }
+                    Some(false) => self.window_cmd.push(egui::ViewportCommand::Minimized(true)),
+                    None => {}
+                }
+            }
             self.dialog = Dialog::None;
         }
         if let Some(action) = run {
@@ -1471,7 +1645,7 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 22] = [
+pub const SHORTCUTS: [(&str, &str); 24] = [
     ("Q", "Quick add from anywhere"),
     ("N", "Type in the add field"),
     ("/", "Search"),
@@ -1484,6 +1658,8 @@ pub const SHORTCUTS: [(&str, &str); 22] = [
     ("V L", "List view"),
     ("V B", "Board view"),
     ("V C", "Calendar view"),
+    ("V M", "Priority matrix"),
+    ("V T", "Timeline"),
     ("C P", "New project"),
     ("C G", "New project group"),
     ("H", "Show or hide completed tasks"),
