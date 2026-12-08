@@ -398,9 +398,9 @@ impl App {
             if habits.is_empty() {
                 ui.add_space(8.0);
                 ui.label(
-                    egui::RichText::new(t(
+                    egui::RichText::new(t(t(
                         "No habits yet. Add one below, such as \"Read 20 pages\".",
-                    ))
+                    )))
                     .color(p.muted),
                 );
             }
@@ -545,9 +545,9 @@ impl App {
                 add |= widgets::primary_button(ui, &p, t("Add habit")).clicked();
             });
             ui.label(
-                egui::RichText::new(t(
+                egui::RichText::new(t(t(
                     "Pick days for a habit that is not every day; none picked means every day.",
-                ))
+                )))
                 .font(theme::body(12.0))
                 .color(p.muted),
             );
@@ -966,9 +966,9 @@ impl App {
                             .id(Id::unique("default-reminder-time")),
                     );
                     ui.label(
-                        egui::RichText::new(t(
+                        egui::RichText::new(t(t(
                             "Remind at this time on the day. Empty: no reminder.",
-                        ))
+                        )))
                         .font(theme::body(12.0))
                         .color(p.muted),
                     );
@@ -1059,9 +1059,9 @@ impl App {
             });
         if s.sync.enabled && net::normalise_code(&s.sync.code).len() < 8 {
             ui.label(
-                egui::RichText::new(t(
+                egui::RichText::new(t(t(
                     "Use a code of at least 8 letters or digits; New code makes a strong one.",
-                ))
+                )))
                 .color(p.accent_text),
             );
         }

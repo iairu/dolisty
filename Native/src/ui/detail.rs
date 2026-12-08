@@ -547,9 +547,9 @@ impl App {
             let base = if task.due_time.is_some() {
                 None
             } else if self.data.settings.default_reminder_time.trim().is_empty() {
-                Some(t(
+                Some(t(t(
                     "Set a time, or a default reminder time in Settings, for reminders.",
-                ))
+                )))
             } else {
                 Some(t("Reminds before the default reminder time from Settings."))
             };
@@ -731,9 +731,9 @@ impl App {
             egui::TextEdit::multiline(&mut d.notes)
                 .desired_width(f32::INFINITY)
                 .desired_rows(4)
-                .hint_text(t(
+                .hint_text(t(t(
                     "Add notes. Markdown works: # heading, - list, **bold**, `code`",
-                ))
+                )))
                 .id(Id::unique("detail-notes")),
         );
         if std::mem::take(&mut d.focus_notes) {
@@ -778,6 +778,9 @@ impl App {
                 self.task_row(ui, row);
             }
         });
+        if let Some(text) = super::app::pasted_outline(ui.ctx(), Id::unique("detail-subtask")) {
+            self.act(Action::AddOutline(text, subtask_context(&task.id)));
+        }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut d.sub_input)
                 .hint_text(t("+ Add a subtask, press Enter"))
@@ -821,9 +824,9 @@ impl App {
         }
         if task.attachments.is_empty() {
             ui.label(
-                egui::RichText::new(t(
+                egui::RichText::new(t(t(
                     "No files. Attached files are copied into Dolisty's data folder.",
-                ))
+                )))
                 .font(theme::body(12.5))
                 .color(p.muted),
             );

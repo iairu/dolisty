@@ -2,6 +2,7 @@
 //! so the same code runs in the real window and in the headless UI tests.
 
 pub mod app;
+pub mod assistant;
 mod chrome;
 pub mod demo;
 mod detail;

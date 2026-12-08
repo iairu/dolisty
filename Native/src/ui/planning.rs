@@ -129,9 +129,9 @@ impl App {
             Action::PlanDay => {
                 let ids = plan_candidates(&self.data, self.today());
                 if ids.is_empty() {
-                    self.toast(t(
+                    self.toast(t(t(
                         "Nothing to plan: no late, due or undated important tasks.",
-                    ));
+                    )));
                 } else {
                     self.dialog = Dialog::PlanDay {
                         ids,

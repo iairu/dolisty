@@ -419,7 +419,7 @@ fn a_wide_window_docks_the_sidebar_and_keeps_its_own_compact_setting() {
     app.data.settings.compact_mode = false;
     // Roomy rows need a little more width for every header control to fit
     // beside the title; narrower, they fold into the view options menu.
-    let mut t = harness_sized(app, 1300.0, 800.0);
+    let mut t = harness_sized(app, 1440.0, 800.0);
     assert_eq!(t.app().layout, Layout::Wide);
     assert!(
         !t.app().compact(),
@@ -740,4 +740,24 @@ fn a_saved_filter_lists_what_matches() {
     t.steps();
     assert!(t.has("App icon in three sizes"));
     assert!(!t.has("Buy oat milk"));
+}
+
+#[test]
+fn pasting_a_dashed_list_adds_tasks_and_subtasks() {
+    let mut t = start();
+    t.app().focus_quick = true;
+    t.steps();
+    t.h.event(egui::Event::Paste(
+        "- Plan the party p1\n\t- Invite friends\n\t- Order cake\n- Clean up".into(),
+    ));
+    t.steps();
+    let party = t.task("Plan the party");
+    assert_eq!(party.priority, 1);
+    assert_eq!(party.due_date, Some(noon().date()), "added from Today");
+    assert_eq!(
+        t.task("Order cake").parent_id.as_deref(),
+        Some(party.id.as_str())
+    );
+    assert!(t.task("Clean up").parent_id.is_none());
+    assert!(t.app().quick.is_empty(), "nothing is left in the field");
 }

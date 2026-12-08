@@ -497,6 +497,36 @@ pub struct Settings {
     /// The day "Plan my day" was last offered.
     pub plan_day_last: String,
     pub sync: SyncSettings,
+    pub assistant: AssistantSettings,
+}
+
+/// The assistant pane, answered by a local Ollama server.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AssistantSettings {
+    /// The pane is open.
+    pub open: bool,
+    /// Where Ollama is (`host`, `host:port` or `http://host:port`). Empty
+    /// looks on this computer, in WSL and at `OLLAMA_HOST`.
+    pub url: String,
+    /// The model picked last; empty takes the first one installed.
+    pub model: String,
+    /// Tell the model about open tasks, so it can plan with them.
+    pub share_tasks: bool,
+    /// The pane's width, in points.
+    pub width: f32,
+}
+
+impl Default for AssistantSettings {
+    fn default() -> Self {
+        AssistantSettings {
+            open: false,
+            url: String::new(),
+            model: String::new(),
+            share_tasks: true,
+            width: 360.0,
+        }
+    }
 }
 
 /// Sync with other computers on the same network.
@@ -564,6 +594,7 @@ impl Default for Settings {
             plan_day_prompt: false,
             plan_day_last: String::new(),
             sync: SyncSettings::default(),
+            assistant: AssistantSettings::default(),
         }
     }
 }

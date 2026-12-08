@@ -201,6 +201,15 @@ impl App {
                     let title_end = ui.min_rect().right();
                     let right =
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if !self.data.settings.assistant.open
+                                && widgets::quiet_button(ui, &p, t("Assistant"))
+                                    .on_hover_text(t(
+                                        "Ask a local Ollama model about your tasks (A)",
+                                    ))
+                                    .clicked()
+                            {
+                                self.toggle_assistant();
+                            }
                             if wide {
                                 let dark = p.dark;
                                 if widgets::quiet_button(
@@ -404,6 +413,10 @@ impl App {
                 self.flip_theme();
                 ui.close();
             }
+            if ui.button(crate::i18n::t("Assistant")).clicked() {
+                self.toggle_assistant();
+                ui.close();
+            }
         });
     }
 
@@ -423,6 +436,11 @@ impl App {
                 } else {
                     t("Add a task, e.g. \"Buy milk tmrw p1 #Personal\"")
                 };
+                if let Some(text) = super::app::pasted_outline(ui.ctx(), Id::unique("quick-input"))
+                {
+                    let ctx = self.add_context();
+                    self.act(Action::AddOutline(text, ctx));
+                }
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut self.quick)
                         .hint_text(hint)
@@ -1199,10 +1217,21 @@ impl App {
         let mut text = ui
             .data_mut(|d| d.get_temp::<String>(id))
             .unwrap_or_default();
+        if let Some(pasted) = super::app::pasted_outline(ui.ctx(), id) {
+            let mut ctx = self.add_context();
+            match &group.target {
+                Target::Section(section) => ctx.section_id = section.clone(),
+                Target::Project(project) => ctx.project_id = project.clone(),
+                Target::Date(date) => ctx.due_date = *date,
+                _ => {}
+            }
+            self.act(Action::AddOutline(pasted, ctx));
+        }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut text)
                 .hint_text(t("+ Add task"))
-                .desired_width(f32::INFINITY),
+                .desired_width(f32::INFINITY)
+                .id(id),
         );
         if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) && !text.trim().is_empty() {
             let mut ctx = self.add_context();

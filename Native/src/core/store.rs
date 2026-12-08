@@ -194,10 +194,42 @@ fn csv_cell(s: &str) -> String {
     format!("\"{}\"", s.replace('"', "\"\""))
 }
 
+/// The CSV header Dolisty writes and reads back (see `import::dolisty_csv`).
+pub const CSV_HEADER: &str = "ID,ParentID,Title,Notes,IsChecked,CompletedAt,Priority,DueDate,DueTime,Deadline,Duration,Repeat,Project,Section,Tags";
+
+/// Every task as a CSV row, parents before their subtasks.
 pub fn export_csv(data: &AppData) -> String {
-    let mut out =
-        String::from("ID,Title,IsChecked,Priority,DueDate,DueTime,Project,Section,Tags\n");
-    for t in &data.tasks {
+    let mut out = String::from(CSV_HEADER);
+    out.push('\n');
+    let mut order: Vec<&Task> = Vec::with_capacity(data.tasks.len());
+    let mut seen = std::collections::HashSet::new();
+    fn visit<'a>(
+        data: &'a AppData,
+        t: &'a Task,
+        order: &mut Vec<&'a Task>,
+        seen: &mut std::collections::HashSet<&'a str>,
+    ) {
+        if !seen.insert(t.id.as_str()) {
+            return;
+        }
+        order.push(t);
+        for c in data
+            .tasks
+            .iter()
+            .filter(|c| c.parent_id.as_deref() == Some(t.id.as_str()))
+        {
+            visit(data, c, order, seen);
+        }
+    }
+    let ids: std::collections::HashSet<&str> = data.tasks.iter().map(|t| t.id.as_str()).collect();
+    for t in data
+        .tasks
+        .iter()
+        .filter(|t| t.parent_id.as_deref().is_none_or(|p| !ids.contains(p)))
+    {
+        visit(data, t, &mut order, &mut seen);
+    }
+    for t in order {
         let section = t
             .section_id
             .as_deref()
@@ -210,18 +242,32 @@ pub fn export_csv(data: &AppData) -> String {
             .and_then(|id| data.project(id))
             .map(|p| p.name.as_str())
             .unwrap_or("");
-        out += &format!(
-            "{},{},{},{},{},{},{},{},{}\n",
-            t.id,
-            csv_cell(&t.title),
-            t.is_checked,
-            t.priority,
+        let repeat = t
+            .recurrence_rule
+            .as_ref()
+            .filter(|_| t.is_recurring)
+            .and_then(super::ics::rrule)
+            .unwrap_or_default();
+        let cells = [
+            t.id.clone(),
+            t.parent_id.clone().unwrap_or_default(),
+            t.title.clone(),
+            t.notes.clone(),
+            t.is_checked.to_string(),
+            t.completed_at.map(|d| d.to_rfc3339()).unwrap_or_default(),
+            t.priority.to_string(),
             t.due_date.map(|d| d.to_string()).unwrap_or_default(),
             t.due_time.clone().unwrap_or_default(),
-            csv_cell(project),
-            csv_cell(section),
-            csv_cell(&t.tags.join(" "))
-        );
+            t.deadline.map(|d| d.to_string()).unwrap_or_default(),
+            t.duration.map(|m| m.to_string()).unwrap_or_default(),
+            repeat,
+            project.to_string(),
+            section.to_string(),
+            t.tags.join(", "),
+        ];
+        let row: Vec<String> = cells.iter().map(|c| csv_cell(c)).collect();
+        out += &row.join(",");
+        out.push('\n');
     }
     out
 }
@@ -415,7 +461,7 @@ mod tests {
             .nth(1)
             .unwrap()
             .contains("\"Say \"\"hi\"\", then leave\""));
-        assert!(csv.lines().nth(1).unwrap().ends_with("\"a b\""));
+        assert!(csv.lines().nth(1).unwrap().ends_with("\"a, b\""));
     }
 
     #[test]

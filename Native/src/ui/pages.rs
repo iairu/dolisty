@@ -104,9 +104,9 @@ impl App {
             ui.label(egui::RichText::new(t("Karma & Activity")).font(theme::display(22.0)));
             if !self.data.settings.game_mode {
                 ui.label(
-                    egui::RichText::new(t(
+                    egui::RichText::new(t(t(
                         "Game mode is off. Turn it on in Settings to earn karma.",
-                    ))
+                    )))
                     .color(p.muted),
                 );
             }
@@ -310,9 +310,9 @@ impl App {
             heading(ui, t("Recently completed"));
             if recent.is_empty() {
                 ui.label(
-                    egui::RichText::new(t(
+                    egui::RichText::new(t(t(
                         "Nothing completed yet. Tick a task to earn your first 10 karma.",
-                    ))
+                    )))
                     .color(p.muted),
                 );
             }
@@ -445,9 +445,9 @@ impl App {
         page_frame(ui, |ui| {
             ui.label(egui::RichText::new(t("Tags")).font(theme::display(22.0)));
             ui.label(
-                egui::RichText::new(t(
+                egui::RichText::new(t(t(
                     "Type @name in a task to tag it. Click a tag to see its tasks.",
-                ))
+                )))
                 .color(p.muted),
             );
             ui.add_space(6.0);
@@ -591,9 +591,9 @@ impl App {
                                 }
                             })
                             .response
-                            .on_hover_text(t(
+                            .on_hover_text(t(t(
                                 "Used by the light/dark switch and by Match the system",
-                            ))
+                            )))
                             .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, label));
                         // Showing a theme of the same kind: switch to the new pick.
                         if let Some(id) = picked {
@@ -772,27 +772,39 @@ impl App {
                 });
                 if s.auto_export.folder.is_empty() {
                     ui.label(
-                        egui::RichText::new(t(
+                        egui::RichText::new(t(t(
                             "Choose a folder to start. The file is dolisty_backup_auto.json.",
-                        ))
+                        )))
                         .color(p.muted),
                     );
                 }
             }
 
             self.settings_more(ui);
+            self.settings_assistant(ui);
 
             heading(ui, t("Data"));
             ui.horizontal_wrapped(|ui| {
                 if ui.button(t("Export JSON backup…")).clicked() {
                     self.actions.push(Action::Export(Export::Json));
                 }
-                if ui.button(t("Export CSV…")).clicked() {
+                if ui
+                    .button(t("Export CSV…"))
+                    .on_hover_text(t("Every task with its project, dates, notes and subtasks. Import reads it back."))
+                    .clicked()
+                {
                     self.actions.push(Action::Export(Export::Csv));
                 }
                 if ui
+                    .button(t("Export text list…"))
+                    .on_hover_text(t("A dashed list, subtasks indented with tabs, one heading per project. Import reads it back, and it can be pasted into the add field."))
+                    .clicked()
+                {
+                    self.actions.push(Action::Export(Export::Outline));
+                }
+                if ui
                     .button(t("Import…"))
-                    .on_hover_text(t("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, and .ics to-do lists"))
+                    .on_hover_text(t("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, .ics to-do lists, and dashed or indented text lists (.txt, .md)"))
                     .clicked()
                 {
                     self.actions.push(Action::Import);

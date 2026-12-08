@@ -49,6 +49,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Keyboard shortcuts](#keyboard-shortcuts)
 * [Command line](#command-line)
 * [Your data](#your-data)
+* [Assistant (Ollama)](#assistant-ollama)
 * [Sync between your computers](#sync-between-your-computers)
 * [Build from source](#build-from-source)
 * [Roadmap](#roadmap)
@@ -276,6 +277,7 @@ Press <kbd>?</kbd> in the app for the full list. Hints are also shown on the but
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo | <kbd>,</kbd> | Settings |
 | <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Redo | <kbd>Del</kbd> | Delete selected tasks |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | Quick add from anywhere (global) | <kbd>Esc</kbd> | Close or clear selection |
+| <kbd>A</kbd> | Show or hide the assistant | | |
 
 ## Command line
 
@@ -304,6 +306,17 @@ Everything lives in one JSON file you can back up, version, or read with any too
 Set `DOLISTY_HOME` to keep it somewhere else. Attached files are copied into the same folder.
 
 **Coming from 2DoListy?** Export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
+
+## Assistant (Ollama)
+
+Press `A`, or click Assistant in the header, to open a chat pane on the right. It is answered by a model on your own [Ollama](https://ollama.com) server, so nothing leaves your computer or network. Dolisty finds Ollama by itself:
+
+* Ollama for Windows, macOS or Linux on the same computer (`127.0.0.1:11434`), or wherever `OLLAMA_HOST` points;
+* Ollama inside WSL 2, reached from Windows through WSL's localhost forwarding or, failing that, at the WSL machine's own address (start it with `OLLAMA_HOST=0.0.0.0 ollama serve` for that);
+* Ollama for Windows, when Dolisty itself runs inside WSL;
+* any other address typed in Settings → Assistant.
+
+Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them; the assistant never changes your list by itself.
 
 ## Sync between your computers
 
@@ -343,7 +356,6 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 
 Being worked on now:
 
-* **AI assistant pane** powered by a local [Ollama](https://ollama.com) model, so your tasks never leave your computer.
 * **Translations** of the interface.
 * **Web app** that runs locally in the browser, at [dolisty.vercel.app/app](https://dolisty.vercel.app/app).
 * **Mobile app.**
