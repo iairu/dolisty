@@ -2,9 +2,11 @@
 # CI runs this on windows-latest (see .github/workflows/dolisty-msi.yml).
 #
 # Usage: verify-install.ps1 -Msi <path to .msi> -Out <folder for screenshots and logs>
+#                           [-PreviousMsi <an older Dolisty .msi to upgrade from>]
 param(
   [Parameter(Mandatory = $true)][string]$Msi,
-  [Parameter(Mandatory = $true)][string]$Out
+  [Parameter(Mandatory = $true)][string]$Out,
+  [string]$PreviousMsi
 )
 $ErrorActionPreference = 'Stop'
 $Msi = (Resolve-Path $Msi).Path
@@ -117,5 +119,35 @@ $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`
 Assert ($p.ExitCode -eq 0) "msiexec uninstall exit code is 0 (got $($p.ExitCode))"
 Assert (-not (Test-Path $exe)) 'uninstall removed dolisty.exe'
 Assert (-not (Test-Path $lnk)) 'uninstall removed the Start menu shortcut'
+
+# 6. Upgrade over an older Dolisty: the new exe must be installed in one go,
+#    not only after a Repair (0.5.2 and earlier removed the old exe and left
+#    none until then).
+if ($PreviousMsi) {
+  $PreviousMsi = (Resolve-Path $PreviousMsi).Path
+  $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$PreviousMsi`"", '/qn', '/l*v', "`"$Out\previous-install.log`"" -Wait -PassThru
+  Assert ($p.ExitCode -eq 0) "older Dolisty install exit code is 0 (got $($p.ExitCode))"
+  Assert (Test-Path $exe) "older Dolisty installed $exe"
+  $oldVersion = (Get-Item $exe).VersionInfo.FileVersion
+  Write-Host "older dolisty.exe version: $oldVersion"
+
+  $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$Msi`"", '/qn', '/l*v', "`"$Out\upgrade.log`"" -Wait -PassThru
+  Assert ($p.ExitCode -eq 0) "upgrade exit code is 0 (got $($p.ExitCode))"
+  Assert (Test-Path $exe) "the upgrade left $exe installed"
+  Assert (Test-Path $lnk) 'the upgrade left the Start menu shortcut'
+  $arp = @(Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+    Where-Object { $_.DisplayName -eq 'Dolisty' })
+  Assert ($arp.Count -eq 1) "exactly one Dolisty in Installed apps after the upgrade (found $($arp.Count))"
+  $newVersion = (Get-Item $exe).VersionInfo
+  $want = ($arp[0].DisplayVersion -split '\.')[0..2] -join '.'
+  $got = "$($newVersion.FileMajorPart).$($newVersion.FileMinorPart).$($newVersion.FileBuildPart)"
+  Assert ($got -eq $want) "the installed dolisty.exe is the new one ($got, Installed apps says $($arp[0].DisplayVersion))"
+  $v = Start-Process $exe -ArgumentList '--version' -Wait -PassThru
+  Assert ($v.ExitCode -eq 0) "upgraded dolisty.exe --version exit code is 0 (got $($v.ExitCode))"
+
+  $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`"$Out\upgrade-uninstall.log`"" -Wait -PassThru
+  Assert ($p.ExitCode -eq 0) "uninstall after the upgrade exit code is 0 (got $($p.ExitCode))"
+  Assert (-not (Test-Path $exe)) 'uninstall after the upgrade removed dolisty.exe'
+}
 
 Write-Host 'All installer checks passed.'

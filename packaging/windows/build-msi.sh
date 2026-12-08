@@ -4,7 +4,7 @@
 # Runs on Linux (cross-compiling with mingw-w64 and packaging with wixl from
 # msitools). Requirements:
 #   rustup target add x86_64-pc-windows-gnu
-#   apt install mingw-w64 wixl zip python3
+#   apt install mingw-w64 wixl msitools zip python3
 #
 # Usage: packaging/windows/build-msi.sh [--skip-build]
 # Output: dist/Dolisty-<version>-x64.msi and dist/Dolisty-<version>-windows-x64-msi.zip
@@ -30,6 +30,15 @@ icon="$crate/packaging/icons/icon.ico"
 [ -f "$exe" ] || { echo "missing $exe" >&2; exit 1; }
 [ -f "$icon" ] || { echo "missing $icon" >&2; exit 1; }
 
+# The MSI's File table must carry dolisty.exe's own version (see the
+# comment on the File element in dolisty.wxs): an unversioned entry makes
+# upgrades keep the old exe and then remove it with the old product.
+file_version="$(python3 "$here/exe-version.py" "$exe")"
+case "$file_version" in
+  "${version%%[-+]*}.0") ;;
+  *) echo "dolisty.exe has version $file_version, expected ${version%%[-+]*}.0" >&2; exit 1 ;;
+esac
+
 mkdir -p "$out"
 msi="$out/Dolisty-$version-x64.msi"
 zip="$out/Dolisty-$version-windows-x64-msi.zip"
@@ -48,8 +57,14 @@ cp -r "$extsrc" "$work/ext"
 cp "$here/bitmaps/dlgbmp.bmp" "$here/bitmaps/bannrbmp.bmp" "$work/ext/ui/bitmaps/"
 
 (cd "$work" && wixl --arch x64 --extdir "$work/ext" --ext ui \
-  -D Version="$version" -D ExePath="$exe" -D IconPath="$icon" \
+  -D Version="$version" -D FileVersion="$file_version" -D ExePath="$exe" -D IconPath="$icon" \
   -o "$msi" "$here/dolisty.wxs")
+
+if command -v msiinfo >/dev/null; then
+  msi_file_version="$(msiinfo export "$msi" File | awk -F'\t' '$1 == "DolistyExeFile" { print $5 }')"
+  [ "$msi_file_version" = "$file_version" ] || {
+    echo "the MSI lists dolisty.exe as version '$msi_file_version', expected $file_version" >&2; exit 1; }
+fi
 
 (cd "$out" && sha256sum "$(basename "$msi")" > SHA256SUMS.txt \
   && zip -j -9 "$zip" "$(basename "$msi")" SHA256SUMS.txt "$here/INSTALL.txt")

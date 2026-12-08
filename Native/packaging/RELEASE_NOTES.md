@@ -1,8 +1,12 @@
-## Dolisty 0.5.2
+## Dolisty 0.5.3
 
-**Windows:** download `Dolisty-0.5.2-windows-x64-msi.zip`, unzip it and run `Dolisty-0.5.2-x64.msi`. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. It replaces an installed 0.4.0 or any 0.5 and keeps your tasks. Uninstall it from Apps & features.
+**Windows:** download `Dolisty-0.5.3-windows-x64-msi.zip`, unzip it and run `Dolisty-0.5.3-x64.msi`. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. It replaces an installed 0.4.0 or any 0.5 and keeps your tasks. Uninstall it from Apps & features.
 
 This build is not code-signed, so Windows SmartScreen may warn about an unknown publisher (choose *More info* → *Run anyway*).
+
+### What's fixed in 0.5.3
+
+* **Upgrading installs the new version.** Installing over an older Dolisty removed the old version but could leave the new one missing until you ran the installer again and chose *Repair*. The installer now replaces `dolisty.exe` in one go.
 
 ### What's new since 0.4.0
 

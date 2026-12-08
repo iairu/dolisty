@@ -12,7 +12,7 @@
 #
 # Requirements on Debian/Ubuntu:
 #   rustup target add x86_64-pc-windows-gnu
-#   apt install mingw-w64 wixl zip python3 libfuse2 file
+#   apt install mingw-w64 wixl msitools zip python3 libfuse2 file
 #   cargo install cargo-packager --locked --version 0.11.8
 #   gh (signed in, with write access to the repository)
 #
