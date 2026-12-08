@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dolisty mark">
+  <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/>
+  </mask>
+  <circle cx="56" cy="70" r="34" fill="none" stroke="#E8321F" stroke-width="12" mask="url(#gap)"/>
+  <path d="M40 63 L54 84 L94 12" fill="none" stroke="#E8321F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty: the to-do list where finishing feels like something</title>
+<meta name="description" content="Dolisty is a fast, native to-do app for Windows and Linux. Nested tasks, a mind map per task, list, board and calendar views, reminders, 20 themes and a game mode with karma and streaks. Free, open source, no account.">
+<meta name="theme-color" content="#E8321F">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dolisty: the to-do list where finishing feels like something">
+<meta property="og:description" content="A fast, native to-do app for Windows and Linux. Nested tasks, mind maps, board and calendar, reminders and karma. Free and open source.">
+<meta property="og:image" content="https://dolisty.vercel.app/assets/og.png">
+<meta property="og:url" content="https://dolisty.vercel.app/">
+<link rel="canonical" href="https://dolisty.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8321F; --red-text: #B8230F; --on-red: #FFFFFF;
+  --ink: #1C1718; --muted: #6B6163; --paper: #FFFFFF; --fog: #F6F3F3; --line: #E6E0E0;
+  --karma: #6D4AE8; --p2: #E07B00; --p3: #2468D8;
+  --shadow: 0 1px 2px rgba(28,23,24,.08), 0 18px 50px -12px rgba(28,23,24,.28);
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --red: #FF5B47; --red-text: #FF7A68; --on-red: #1C1718;
+    --ink: #F4EEEE; --muted: #A99E9F; --paper: #171313; --fog: #211C1C; --line: #352D2D;
+    --karma: #9B86FF; --p2: #F59A2E; --p3: #6BA2F5;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 24px 60px -16px rgba(0,0,0,.8);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--red-text); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 750; letter-spacing: -.03em; }
+h3 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--red-text); letter-spacing: .02em; }
+.lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 58ch; }
+section { padding: clamp(72px, 10vw, 128px) 0; }
+.head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; max-width: 760px; }
+
+/* brand */
+.mark { display: block; flex: none; }
+.lockup { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+.lockup .mark { width: 30px; height: 30px; margin-top: -6px; }
+.wm { font-family: var(--font-display); font-weight: 350; letter-spacing: -.03em; font-size: 24px; line-height: 1; }
+.wm b { font-weight: 750; }
+.kbd { display: inline-block; font-family: var(--font-mono); font-size: 12px; line-height: 1.4; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; color: var(--muted); background: var(--fog); white-space: nowrap; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.top nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 600 16px var(--font-body); text-decoration: none; border-radius: 12px; padding: 13px 20px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: transform .15s, background .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--red); color: var(--on-red); }
+.btn.primary:hover { background: color-mix(in srgb, var(--red) 88%, var(--ink)); }
+.btn.ghost { color: var(--ink); border-color: var(--line); background: var(--paper); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn small { font-weight: 400; opacity: .8; font-size: 13px; }
+
+/* hero */
+.hero { padding: clamp(48px, 7vw, 88px) 0 0; position: relative; }
+.hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+.hero h1 { font-size: clamp(46px, 8.4vw, 104px); font-weight: 800; letter-spacing: -.045em; line-height: .98; max-width: 13ch; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero .lead { text-align: center; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: 1px; }
+.stage { position: relative; margin-top: clamp(44px, 6vw, 72px); }
+.stage::before { content: ""; position: absolute; inset: 18% 0 -8%; background: radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--red) 22%, transparent), transparent 70%); filter: blur(30px); z-index: -1; }
+.window { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: var(--paper); aspect-ratio: 1240 / 800; }
+.window img { width: 100%; height: 100%; object-fit: cover; }
+.hero .window { max-width: 1080px; margin: 0 auto; }
+.float { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 16px; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.float .mark { width: 26px; height: 26px; margin-top: -4px; }
+.float-a { left: max(0px, calc(50% - 600px)); top: 22%; animation: bob 6s ease-in-out infinite; }
+.float-b { right: max(0px, calc(50% - 600px)); bottom: 18%; animation: bob 7s ease-in-out -2s infinite; }
+.float-b .bar { width: 120px; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+/* quick add */
+.quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.qbox { background: var(--fog); border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px; }
+.qinput { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-family: var(--font-mono); font-size: clamp(14px, 1.6vw, 17px); min-height: 58px; display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.qinput .caret { display: inline-block; width: 2px; height: 1.2em; background: var(--red); margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tok-d { color: var(--p3); } .tok-p { color: var(--red-text); font-weight: 600; } .tok-t { color: var(--p2); } .tok-r { color: var(--karma); } .tok-h { color: #16A34A; }
+@media (prefers-color-scheme: dark) { .tok-h { color: #4ADE80; } }
+.qresult { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; transition: opacity .3s; }
+.ring { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); flex: none; }
+.ring.p1 { border-color: var(--red); } .ring.p2 { border-color: var(--p2); } .ring.p3 { border-color: var(--p3); }
+.chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, currentColor 13%, transparent); white-space: nowrap; }
+.qresult .when { margin-left: auto; font-size: 13px; color: var(--p3); }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: 14px; }
+.legend div { display: flex; gap: 10px; align-items: baseline; }
+.legend code { font-family: var(--font-mono); font-size: 13px; }
+.keys { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+.keys div { display: flex; gap: 14px; align-items: center; font-size: 15px; }
+.keys .k { display: flex; gap: 4px; min-width: 76px; }
+
+/* views */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tab { font: 600 15px var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+.tab[aria-selected="true"] { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.tab[aria-selected="true"] .kbd { background: transparent; color: inherit; border-color: color-mix(in srgb, var(--on-red) 45%, transparent); }
+.views { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.views .window img { transition: opacity .25s; }
+.vcap { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 96px; }
+.vcap h3 { font-size: 26px; }
+.vcap p { color: var(--muted); }
+
+/* features */
+.alt { background: var(--fog); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.feat { background: var(--paper); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.feat .ico { width: 40px; height: 40px; border-radius: 11px; background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red-text); display: grid; place-items: center; margin-bottom: 6px; }
+.feat .ico svg { width: 22px; height: 22px; }
+.feat p { color: var(--muted); font-size: 15.5px; }
+
+/* game */
+.game { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
+.game .eyebrow { color: var(--karma); }
+.game h2 em { font-style: normal; color: var(--karma); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.stats div { border-top: 2px solid var(--karma); padding-top: 10px; font-size: 14px; color: var(--muted); }
+.stats b { display: block; font-family: var(--font-display); font-size: 30px; color: var(--ink); letter-spacing: -.02em; }
+.bar { height: 8px; border-radius: 4px; background: var(--fog); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 68%; background: var(--karma); border-radius: 4px; }
+.levelup { margin-top: 24px; display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.levelup .bar { flex: 1; }
+.levelup .bar i { animation: fill 3.6s ease-in-out infinite; }
+@keyframes fill { 0% { width: 52%; } 60%, 100% { width: 84%; } }
+
+/* themes */
+.themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.theme { border-radius: 14px; padding: 14px; aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.theme .rows { display: flex; flex-direction: column; gap: 6px; }
+.theme .rows i { display: flex; align-items: center; gap: 6px; height: 10px; }
+.theme .rows i::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--a); flex: none; }
+.theme .rows i::after { content: ""; height: 4px; border-radius: 2px; background: currentColor; opacity: .35; flex: 1; }
+.theme .rows i:nth-child(2)::after { flex: .6; } .theme .rows i:nth-child(3)::after { flex: .8; }
+.theme.retro { border-radius: 0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; border: 0; }
+
+/* local */
+.local { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.local > div { border-top: 2px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.local p { color: var(--muted); font-size: 15.5px; }
+.path { font-family: var(--font-mono); font-size: 13px; background: var(--fog); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; overflow-x: auto; }
+.path span { white-space: nowrap; }
+.path b { font-weight: 400; color: var(--muted); display: inline-block; min-width: 70px; }
+
+/* download */
+.dl { --dl-fg: #F4EEEE; background: #1C1718; color: var(--dl-fg); border: 1px solid var(--line); border-radius: 28px; padding: clamp(32px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px); align-items: center; position: relative; overflow: hidden; }
+.dl::after { content: ""; position: absolute; right: -80px; bottom: -120px; width: 420px; height: 420px; background: url("assets/mark.svg") center / contain no-repeat; opacity: .12; pointer-events: none; }
+.dl h2 { color: var(--dl-fg); }
+.dl .lead { color: color-mix(in srgb, var(--dl-fg) 70%, transparent); margin-top: 16px; }
+.dl .ver { font-family: var(--font-mono); font-size: 13px; color: color-mix(in srgb, var(--dl-fg) 60%, transparent); margin-top: 20px; }
+.dl .ver a { color: inherit; }
+.plats { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+.plat { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: color-mix(in srgb, var(--dl-fg) 7%, transparent); border: 1px solid color-mix(in srgb, var(--dl-fg) 14%, transparent); border-radius: 16px; padding: 16px 18px; }
+.plat.mine { border-color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); }
+.plat svg.os { width: 30px; height: 30px; justify-self: center; }
+.plat b { display: block; font-size: 17px; }
+.plat span { font-size: 14px; color: color-mix(in srgb, var(--dl-fg) 62%, transparent); }
+.plat .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.plat .btn.ghost { background: transparent; color: var(--dl-fg); border-color: color-mix(in srgb, var(--dl-fg) 25%, transparent); }
+.plat .btn.ghost:hover { border-color: var(--dl-fg); }
+.plat code { font-family: var(--font-mono); font-size: 12.5px; color: var(--dl-fg); background: color-mix(in srgb, var(--dl-fg) 10%, transparent); padding: 2px 6px; border-radius: 5px; }
+.note { font-size: 13px; color: color-mix(in srgb, var(--dl-fg) 55%, transparent); margin-top: 4px; position: relative; z-index: 1; }
+
+/* footer */
+footer { padding: 48px 0 64px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; margin-left: auto; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+.lockup.sm .mark { width: 22px; height: 22px; margin-top: -4px; }
+.lockup.sm .wm { font-size: 18px; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+@media (max-width: 980px) {
+  .views, .quick, .game, .dl { grid-template-columns: minmax(0, 1fr); }
+  .vcap { position: static; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .float { display: none; }
+}
+@media (max-width: 720px) {
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .grid, .local { grid-template-columns: minmax(0, 1fr); }
+  .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .legend { grid-template-columns: minmax(0, 1fr); }
+  .plat { grid-template-columns: 36px minmax(0, 1fr); }
+  .plat .acts { grid-column: 1 / -1; justify-content: flex-start; }
+  .wrap { padding: 0 18px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/>
+    </mask>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/>
+      <path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.4h-9.7zm0-16.2v7.2H21V2.5z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c-2.2 0-3.6 1.9-3.6 4.4 0 1.4.4 2.4-.4 3.9C6.9 12.3 5 14.6 5 17.3c0 .4 0 .7.1 1-.7.4-1.5.7-1.5 1.5 0 .9 1.4 1.1 2.6 1.6 1.2.5 2 .9 2.8.4.4-.3.6-.7.6-1.1 1 .2 1.7.3 2.4.3s1.4-.1 2.4-.3c0 .4.2.8.6 1.1.8.5 1.6.1 2.8-.4 1.2-.5 2.6-.7 2.6-1.6 0-.8-.8-1.1-1.5-1.5.1-.3.1-.6.1-1 0-2.7-1.9-5-3-7-.8-1.5-.4-2.5-.4-3.9C15.6 3.9 14.2 2 12 2zm-1.5 4c.4 0 .7.5.7 1.1 0 .3-.1.6-.3.8l-.4-.1-.3.1c-.2-.2-.3-.5-.3-.8 0-.6.3-1.1.6-1.1zm3 0c.4 0 .7.5.7 1.1 0 .3-.1.6-.3.8-.2-.1-.4-.1-.6-.1l-.2.1c-.2-.2-.3-.5-.3-.8.1-.6.4-1.1.7-1.1zM12 8.6c.8 0 2 .6 2 .9 0 .4-1.2 1.2-2 1.2s-2-.8-2-1.2c0-.3 1.2-.9 2-.9zm-3 3.6c.7.9 1.9 1.5 3 1.5s2.3-.6 3-1.5c.6 1.3 1.3 2.8 1.3 4.4 0 .5-.1 1-.2 1.4-.4-.2-.8-.2-1.1.1-.5.4-.4 1-.6 1.6-.8.3-1.6.4-2.4.4s-1.6-.1-2.4-.4c-.2-.6-.1-1.2-.6-1.6-.3-.3-.7-.3-1.1-.1-.1-.4-.2-.9-.2-1.4 0-1.6.7-3.1 1.3-4.4z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="lockup" href="#" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <nav aria-label="Sections">
+      <a href="#quick-add">Quick add</a>
+      <a href="#views">Views</a>
+      <a href="#features">Features</a>
+      <a href="#game-mode">Game mode</a>
+      <a href="#themes">Themes</a>
+      <a href="https://github.com/iairu/twodolisty">GitHub</a>
+    </nav>
+    <a class="btn primary small" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="eyebrow">Free, open source, native for Windows and Linux</div>
+      <h1>The to-do list where finishing <em>feels like something.</em></h1>
+      <p class="lead">Dolisty is a fast desktop task manager for people who run their day from the keyboard. Tasks inside tasks, a mind map for each one, board and calendar views, and a game mode that pays you in karma for every tick.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="hero-dl-label">Download Dolisty</span></a>
+        <a class="btn ghost" href="https://github.com/iairu/twodolisty"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub</a>
+      </div>
+      <div class="facts"><span>Starts instantly</span><span>No account</span><span>Your tasks stay on your computer</span><span>MIT licensed</span></div>
+    </div>
+    <div class="stage rv">
+      <div class="window">
+        <picture>
+          <source srcset="assets/shots/today-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/shots/today-light.webp" width="1240" height="800" alt="Dolisty's Today view: overdue and today's tasks with priorities, tags, repeats and subtasks, a sidebar with tags and projects, and keyboard hints on every button" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="float float-a" aria-hidden="true"><svg class="mark"><use href="#mark"/></svg><span>Done. <b style="color:var(--karma)">+5 karma</b></span></div>
+      <div class="float float-b" aria-hidden="true"><span class="mono" style="font-size:12px">LVL 3</span><div class="bar"><i></i></div><span class="mono muted" style="font-size:12px">7-day streak</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="quick-add">
+  <div class="wrap quick">
+    <div class="rv">
+      <div class="head" style="margin-bottom:0">
+        <div class="eyebrow">Quick add</div>
+        <h2>Type it the way you'd say it.</h2>
+        <p class="lead">Press <span class="kbd">Q</span> anywhere in the app and write one line. Dolisty reads the date, time, priority, project, tags and repeat out of it, so you never open a form.</p>
+      </div>
+      <div class="keys">
+        <div><span class="k"><span class="kbd">Q</span></span>Quick add a task</div>
+        <div><span class="k"><span class="kbd">G</span><span class="kbd">T</span></span>Go to Today</div>
+        <div><span class="k"><span class="kbd">G</span><span class="kbd">U</span></span>Go to Upcoming</div>
+        <div><span class="k"><span class="kbd">V</span><span class="kbd">B</span></span>Switch to the board</div>
+        <div><span class="k"><span class="kbd">Ctrl</span><span class="kbd">Z</span></span>Undo anything, from a tick to a deleted project</div>
+      </div>
+    </div>
+    <div class="qbox rv" aria-label="Quick add example">
+      <div class="qinput" id="qinput" aria-live="off"><span id="qtext"></span><span class="caret"></span></div>
+      <div class="qresult" id="qresult"></div>
+      <div class="legend">
+        <div><code class="tok-d">tmrw 9am</code><span class="muted">date and time</span></div>
+        <div><code class="tok-p">p1</code><span class="muted">priority, p1 to p4</span></div>
+        <div><code class="tok-h">#Work</code><span class="muted">project</span></div>
+        <div><code class="tok-t">@errands</code><span class="muted">tag</span></div>
+        <div><code class="tok-r">every 3 days</code><span class="muted">repeat</span></div>
+        <div><code>!note</code><span class="muted">a line without a checkbox</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="views" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Views</div>
+      <h2>One list. Four ways to look at it.</h2>
+      <p class="lead">Switch between a list, a board and a calendar with two keys. The task window keeps everything about a task on one page.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="App views">
+      <button class="tab" role="tab" aria-selected="true" data-view="upcoming">List <span class="kbd">V L</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="board">Board <span class="kbd">V B</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="calendar">Calendar <span class="kbd">V C</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="task">Task window</button>
+    </div>
+    <div class="views">
+      <div class="window rv">
+        <picture>
+          <source id="view-dark" srcset="assets/shots/upcoming-dark.webp" media="(prefers-color-scheme: dark)">
+          <img id="view-img" src="assets/shots/upcoming-light.webp" width="1240" height="800" loading="lazy" alt="">
+        </picture>
+      </div>
+      <div class="vcap" aria-live="polite">
+        <h3 id="view-title"></h3>
+        <p id="view-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Features</div>
+      <h2>Deep where you need it, quick everywhere else.</h2>
+    </div>
+    <div class="grid rv">
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h10M8 12h10M12 19h8M4 5v7h4M8 12v7h4"/></svg></div><h3>Subtasks, all the way down</h3><p>Nest tasks as deep as the work goes. Each parent shows how many of its subtasks are done, and folds them away when you want a short list.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M17.5 17.5l-3.5-3.5"/></svg></div><h3>A mind map for every task</h3><p>Drag, zoom and connect ideas on an open canvas. Subtasks appear as nodes and stay in sync with the list.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Reminders that stay out of the way</h3><p>A small window in the corner when a task comes due. Tick it, open it, or snooze it for 10, 30 or 60 minutes.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>Repeats that schedule themselves</h3><p>Every few hours, days, weeks or months, on chosen weekdays, at a set time, until an end date. Tick it and the next one is ready.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Notes, files and comments</h3><p>Markdown notes, attachments with picture and text previews, and a comment thread you can search, all on the task's own page.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg></div><h3>Undo and a history log</h3><p>Every change is recorded. Step back through edits, moves and deletions, or read the log to see what happened.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div><h3>Projects, groups and sections</h3><p>Group projects, split them into sections, and drag tasks or whole projects between them. Bulk-select to move or delete many at once.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Tags and priorities</h3><p>Filter by several tags at once from the sidebar. Priorities are ring colours, with the p1 label always there so colour is never the only signal.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/></svg></div><h3>Fits any window</h3><p>Below a certain width Dolisty switches to compact mode by itself, and on narrow windows the sidebar folds into a drawer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="game-mode" class="alt">
+  <div class="wrap game">
+    <div class="window rv">
+      <picture>
+        <source srcset="assets/shots/karma-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/shots/karma-light.webp" width="1240" height="800" loading="lazy" alt="Karma and Activity page: level 3 with 280 karma, a 7-day streak, a chart of the last seven days, and a gallery of achievements">
+      </picture>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Game mode</div>
+      <h2 style="margin-top:16px">Tick it. <em>Level up.</em></h2>
+      <p class="lead" style="margin-top:18px">Every completed task earns karma. Karma fills levels, daily goals build streaks, and achievements unlock as you go. A small sparkle marks each tick. Uncheck a task and the points go back, so the score stays honest.</p>
+      <div class="stats">
+        <div><b>Levels</b>from karma you earn</div>
+        <div><b>Streaks</b>from a daily goal</div>
+        <div><b>12</b>achievements to unlock</div>
+      </div>
+      <div class="levelup" aria-hidden="true"><span>LVL 3</span><div class="bar"><i></i></div><span>LVL 4</span></div>
+      <p class="muted" style="margin-top:18px;font-size:15px">Prefer it quiet? Game mode is one switch in Settings.</p>
+    </div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Themes</div>
+      <h2>20 themes, a few with a past.</h2>
+      <p class="lead">From Dolisty Light and Dark to Nord and Dracula, and four that bring their own title bars and controls: Retro 98, Retro XP, Classic 2012 and Ponyhoof. Pick a favourite light and dark theme and Dolisty follows your system.</p>
+    </div>
+    <div class="themes rv" id="themes-grid"></div>
+  </div>
+</section>
+
+<section id="local" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Yours</div>
+      <h2>No account. No cloud. One file.</h2>
+    </div>
+    <div class="local rv">
+      <div>
+        <h3>Your tasks live on your computer</h3>
+        <p>Everything is kept in a single JSON file you can back up, sync with your own folder, or read with any tool.</p>
+        <div class="path"><span><b>Windows</b>%APPDATA%\Dolisty\data.json</span><span><b>Linux</b>~/.local/share/Dolisty/data.json</span><span><b>macOS</b>~/Library/Application Support/Dolisty/data.json</span></div>
+      </div>
+      <div>
+        <h3>Native, not a web page</h3>
+        <p>Written in Rust with a native interface. No browser engine inside, so it opens instantly and stays light. Every Windows build is installed, started and uninstalled on a clean machine before it is released.</p>
+      </div>
+      <div>
+        <h3>Free and open source</h3>
+        <p>MIT licensed, with the full source on GitHub. Export JSON or CSV whenever you like. Coming from 2DoListy? Export a JSON backup there and import it under Settings → Data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <div style="position:relative;z-index:1">
+        <div class="eyebrow" style="color:#FF7A68">Download</div>
+        <h2 style="margin-top:16px">Get Dolisty.</h2>
+        <p class="lead">Free for Windows and Linux. On a Mac, build it from source in one command.</p>
+        <p class="ver" id="dl-ver">Checking the latest release…</p>
+      </div>
+      <div>
+        <div class="plats">
+          <div class="plat" data-os="windows">
+            <svg class="os" aria-hidden="true"><use href="#i-win"/></svg>
+            <div><b>Windows</b><span>Setup wizard, 64-bit</span></div>
+            <div class="acts" id="dl-win"><a class="btn primary small" href="https://github.com/iairu/twodolisty/releases">Get .msi</a></div>
+          </div>
+          <div class="plat" data-os="linux">
+            <svg class="os" aria-hidden="true"><use href="#i-linux"/></svg>
+            <div><b>Linux</b><span>AppImage for any distribution, or a .deb</span></div>
+            <div class="acts" id="dl-linux"><a class="btn primary small" href="https://github.com/iairu/twodolisty/releases">AppImage</a><a class="btn ghost small" href="https://github.com/iairu/twodolisty/releases">.deb</a></div>
+          </div>
+          <div class="plat" data-os="mac">
+            <svg class="os" aria-hidden="true"><use href="#i-apple"/></svg>
+            <div><b>macOS</b><span>Build from source with Rust: <code>cargo run --release</code> in <code>Native/</code></span></div>
+            <div class="acts"><a class="btn ghost small" href="https://github.com/iairu/twodolisty#native-app-windows-linux">How to build</a></div>
+          </div>
+        </div>
+        <p class="note">Installers are published on GitHub with every Dolisty release. Windows may ask for permission to install for all users.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="lockup sm" href="#" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/iairu/twodolisty">GitHub</a>
+      <a href="https://github.com/iairu/twodolisty/releases">Releases</a>
+      <a href="https://github.com/iairu/twodolisty/issues">Report a problem</a>
+      <a href="https://github.com/iairu/twodolisty/blob/master/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var REPO = "iairu/twodolisty";
+  var RELEASES = "https://github.com/" + REPO + "/releases";
+
+  // Sticky bar border
+  var top = document.getElementById("top");
+  var onScroll = function () { top.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Reveal on scroll
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); }); }
+
+  // Quick add demo
+  var examples = [
+    { parts: [["Buy oat milk ", ""], ["tmrw", "tok-d"], [" ", ""], ["@errands", "tok-t"]], title: "Buy oat milk", ring: "", chips: [["@errands", "var(--p2)"]], when: "Tomorrow" },
+    { parts: [["Ship release notes ", ""], ["fri 3pm", "tok-d"], [" ", ""], ["p1", "tok-p"], [" ", ""], ["#Launch", "tok-h"]], title: "Ship release notes", ring: "p1", chips: [["Launch", "var(--muted)"]], when: "Fri 3:00 PM" },
+    { parts: [["Water the plants ", ""], ["every 3 days", "tok-r"], [" ", ""], ["@home", "tok-t"]], title: "Water the plants", ring: "", chips: [["Every 3 days", "var(--p3)"], ["@home", "var(--p2)"]], when: "Today" },
+    { parts: [["Weekly review ", ""], ["every friday 4pm", "tok-r"], [" ", ""], ["p2", "tok-p"]], title: "Weekly review", ring: "p2", chips: [["Every Fri at 4 PM", "var(--p3)"]], when: "Fri 4:00 PM" }
+  ];
+  var qtext = document.getElementById("qtext"), qres = document.getElementById("qresult");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function renderTyped(ex, n) {
+    var out = "", left = n;
+    ex.parts.forEach(function (p) {
+      if (left <= 0) return;
+      var t = p[0].slice(0, left); left -= t.length;
+      out += p[1] ? '<span class="' + p[1] + '">' + esc(t) + "</span>" : esc(t);
+    });
+    qtext.innerHTML = out;
+  }
+  function renderResult(ex) {
+    qres.innerHTML = '<span class="ring ' + ex.ring + '"></span><span>' + esc(ex.title) + "</span>" +
+      ex.chips.map(function (c) { return '<span class="chip" style="color:' + c[1] + '">' + esc(c[0]) + "</span>"; }).join("") +
+      '<span class="when">' + esc(ex.when) + "</span>";
+  }
+  var ei = 0;
+  function play() {
+    var ex = examples[ei % examples.length], total = ex.parts.reduce(function (a, p) { return a + p[0].length; }, 0);
+    if (reduce) { renderTyped(ex, total); renderResult(ex); return; }
+    qres.style.opacity = 0; var n = 0;
+    var t = setInterval(function () {
+      renderTyped(ex, ++n);
+      if (n >= total) {
+        clearInterval(t);
+        setTimeout(function () { renderResult(ex); qres.style.opacity = 1; }, 350);
+        setTimeout(function () { ei++; play(); }, 3600);
+      }
+    }, 55);
+  }
+  play();
+
+  // Views tabs
+  var views = {
+    upcoming: ["List", "Today, Upcoming and Inbox, grouped by date, project, section or priority. Overdue tasks rise to the top, and subtasks fold under their parent."],
+    board: ["Board", "Columns by date, section or project. Drag a card across to reschedule or move it. Add a task straight into any column."],
+    calendar: ["Calendar", "A month to see what's coming, and a week with hourly slots and an all-day row. Drop a task on an hour to schedule it, or double-click a slot to add one."],
+    task: ["Task window", "Priority, date, repeat, project and tags on the left. Notes, subtasks with a progress bar, files and comments on the right, and the mind map one tab away."]
+  };
+  var vImg = document.getElementById("view-img"), vDark = document.getElementById("view-dark");
+  function show(v) {
+    document.getElementById("view-title").textContent = views[v][0];
+    document.getElementById("view-text").textContent = views[v][1];
+    vImg.alt = "Dolisty " + views[v][0] + " view";
+    vImg.style.opacity = .35;
+    vDark.srcset = "assets/shots/" + v + "-dark.webp";
+    vImg.src = "assets/shots/" + v + "-light.webp";
+    vImg.onload = function () { vImg.style.opacity = 1; };
+    document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.view === v)); });
+  }
+  document.querySelector(".tabs").addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) show(b.dataset.view); });
+  show("upcoming");
+  Object.keys(views).forEach(function (v) { var i = new Image(); i.src = "assets/shots/" + v + (matchMedia("(prefers-color-scheme: dark)").matches ? "-dark" : "-light") + ".webp"; });
+
+  // Themes
+  var T = [
+    ["Dolisty Light", "#FFFFFF", "#1C1718", "#E8321F"], ["Dolisty Dark", "#171313", "#F4EEEE", "#FF5B47"],
+    ["Nord", "#2E3440", "#ECEFF4", "#88C0D0"], ["Dracula", "#282A36", "#F8F8F2", "#FF79C6"],
+    ["Solarized", "#FDF6E3", "#073642", "#B5490F"], ["Sepia", "#F8F1E3", "#3B2F25", "#9A4A1F"],
+    ["Ocean", "#0F1C2E", "#E6F1FF", "#4FC3F7"], ["Forest", "#141F17", "#E8F3EA", "#7BD88F"],
+    ["Sakura", "#FFF7FA", "#3A2630", "#C2376E"], ["Midnight", "#0B0B14", "#EDEDF7", "#8C7BFF"],
+    ["Matrix", "#030A04", "#C8FACC", "#00FF41"], ["Arctic", "#F7FAFC", "#18242E", "#1767B0"],
+    ["Cyberpunk", "#0D0D12", "#F2F2F2", "#FCEE0A"], ["Pastel", "#FBF8FF", "#2E2640", "#7E44CF"],
+    ["Sunset", "#1E1214", "#FBEDE6", "#FF8A4C"], ["Deep Space", "#0A0E1A", "#E8ECFF", "#7AA2FF"],
+    ["Retro 98", "#C0C0C0", "#000000", "#000080", "retro"], ["Retro XP", "#D6DFF7", "#000000", "#1C4FC4"],
+    ["Classic 2012", "#E9EBEE", "#1D2129", "#3B5998"], ["Ponyhoof", "#FFF6FB", "#3A1F33", "#B0368A"]
+  ];
+  document.getElementById("themes-grid").innerHTML = T.map(function (t) {
+    return '<div class="theme' + (t[4] ? " " + t[4] : "") + '" style="background:' + t[1] + ";color:" + t[2] + ";--a:" + t[3] + '"><div class="rows" aria-hidden="true"><i></i><i></i><i></i></div><span>' + t[0] + "</span></div>";
+  }).join("");
+
+  // OS detection
+  var ua = navigator.userAgent, os = /Windows/.test(ua) ? "windows" : /Mac OS X|Macintosh/.test(ua) ? "mac" : /Linux|X11/.test(ua) && !/Android/.test(ua) ? "linux" : "";
+  var plat = os && document.querySelector('.plat[data-os="' + os + '"]');
+  if (plat) plat.classList.add("mine");
+  var heroLabel = document.getElementById("hero-dl-label");
+  if (os === "windows") heroLabel.textContent = "Download for Windows";
+  if (os === "linux") heroLabel.textContent = "Download for Linux";
+
+  // Latest dolisty-v* release from GitHub
+  var ver = document.getElementById("dl-ver");
+  function link(href, label, cls) { return '<a class="btn ' + cls + ' small" href="' + href + '">' + label + "</a>"; }
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (list) {
+      var rel = list.filter(function (r) { return !r.draft && !r.prerelease && /^dolisty-v/.test(r.tag_name); })[0];
+      if (!rel) throw new Error("none");
+      var find = function (re) { var a = rel.assets.filter(function (a) { return re.test(a.name); })[0]; return a && a.browser_download_url; };
+      var msi = find(/\.msi$/i), zip = find(/windows.*\.zip$|msi.*\.zip$|x64.*\.zip$/i), app = find(/\.AppImage$/i), deb = find(/\.deb$/i);
+      var v = rel.tag_name.replace(/^dolisty-v/, "");
+      document.getElementById("dl-win").innerHTML = msi ? link(msi, "Get .msi", "primary") + (zip ? link(zip, ".zip", "ghost") : "") : link(rel.html_url, "Get .msi", "primary");
+      document.getElementById("dl-linux").innerHTML = (app ? link(app, "AppImage", "primary") : link(rel.html_url, "AppImage", "primary")) + (deb ? link(deb, ".deb", "ghost") : "");
+      var date = new Date(rel.published_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+      ver.innerHTML = "Version " + esc(v) + " · " + esc(date) + ' · <a href="' + rel.html_url + '">Release notes</a>';
+      var hero = document.getElementById("hero-dl");
+      if (os === "windows" && msi) hero.href = msi;
+      if (os === "linux" && app) hero.href = app;
+    })
+    .catch(function () {
+      ver.innerHTML = 'The first installers are on their way. <a href="' + RELEASES + '">Watch the releases page</a> or build from source.';
+    });
+})();
+</script>
+</body>
+</html>
