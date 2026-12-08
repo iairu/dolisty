@@ -389,6 +389,15 @@ The mark is a red tick breaking out of a ring. Assets in [`_Assets/`](_Assets/):
 
 Colours and type: **Tick Red `#E8321F`**, Bricolage Grotesque for headings, Instrument Sans for text, JetBrains Mono for code.
 
+## Phone apps (Android, iPhone)
+
+Native apps for Android and iPhone, built on the same Rust core, are in
+[`Mobile/`](Mobile/README.md): lists, quick add by typing or by voice
+(recognised on the phone), reminders, location reminders, and Wi-Fi sync
+with the desktop app. The [mobile workflow](.github/workflows/mobile.yml)
+builds an APK and an unsigned iPhone .ipa; [Mobile/README.md](Mobile/README.md)
+explains how to install the .ipa from Windows without a Mac.
+
 ## Legacy web and Tauri app
 
 The original 2DoListy app, written in Svelte (`Web/`) with a Tauri shell (`Tauri/`), still builds with `release.yml` on `v*` tags, but it is no longer developed. The native app covers all of its features. See [`TAURI_MIGRATION.md`](TAURI_MIGRATION.md) and [`Scripts/README.md`](Scripts/README.md) for how it was built.

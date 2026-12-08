@@ -77,7 +77,7 @@ pub struct TaskRow {
 
 /// A headed part of a list ("Overdue", "Today", a section).
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
-pub struct TaskGroup {
+pub struct TaskSection {
     /// Empty when the list has no headings.
     pub title: String,
     pub overdue: bool,
@@ -454,7 +454,7 @@ impl State {
         out
     }
 
-    fn tasks(&self, list_id: &str, show_completed: bool) -> Vec<TaskGroup> {
+    fn tasks(&self, list_id: &str, show_completed: bool) -> Vec<TaskSection> {
         let today = ops::today();
         if list_id == "logbook" {
             return self.logbook(today);
@@ -495,7 +495,7 @@ impl State {
             if rows.is_empty() {
                 continue;
             }
-            out.push(TaskGroup {
+            out.push(TaskSection {
                 title: g.label,
                 overdue: g.overdue,
                 tasks: rows,
@@ -505,10 +505,10 @@ impl State {
     }
 
     /// Finished tasks, newest first, by the day they were finished.
-    fn logbook(&self, today: NaiveDate) -> Vec<TaskGroup> {
+    fn logbook(&self, today: NaiveDate) -> Vec<TaskSection> {
         let mut done: Vec<&Task> = self.data.tasks.iter().filter(|t| t.is_checked).collect();
         done.sort_by(|a, b| b.completed_at.cmp(&a.completed_at));
-        let mut out: Vec<TaskGroup> = Vec::new();
+        let mut out: Vec<TaskSection> = Vec::new();
         for t in done.into_iter().take(300) {
             let day = t
                 .completed_at
@@ -519,7 +519,7 @@ impl State {
             let row = self.row(t, 0, None, today);
             match out.last_mut() {
                 Some(g) if g.title == title => g.tasks.push(row),
-                _ => out.push(TaskGroup {
+                _ => out.push(TaskSection {
                     title,
                     overdue: false,
                     tasks: vec![row],
@@ -719,7 +719,7 @@ impl Dolisty {
     }
 
     /// The tasks of a list (see [`ListItem::id`]; `search:<text>` searches).
-    pub fn tasks(&self, list_id: String, show_completed: bool) -> Vec<TaskGroup> {
+    pub fn tasks(&self, list_id: String, show_completed: bool) -> Vec<TaskSection> {
         self.lock().tasks(&list_id, show_completed)
     }
 

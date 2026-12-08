@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/en.json instead. -->
 <resources>
-    <string name="app_name">Dolisty</string>
     <string name="about">Dolisty for phones. Your tasks stay on this phone and on your own computers; nothing goes to a server.</string>
     <string name="action_done">Done</string>
     <string name="add">Add</string>
@@ -13,6 +12,7 @@
     <string name="allow_notifications">Allow notifications</string>
     <string name="always_explain">To remind you when you arrive or leave while Dolisty is closed, the phone has to let it check your location in the background. On the next screen, choose \"Allow all the time\". Dolisty only asks the system to watch the places you set; your location never leaves the phone.</string>
     <string name="always_title">Remind you even when Dolisty is closed?</string>
+    <string name="app_name">Dolisty</string>
     <string name="back">Back</string>
     <string name="backup">Backup</string>
     <string name="cancel">Cancel</string>
@@ -108,6 +108,7 @@
     <string name="use_my_location">Use my location</string>
     <string name="voice">Speak a task</string>
     <string name="voice_failed">Did not catch that. Try again.</string>
+    <string name="voice_not_on_device">On-device dictation is not set up for this language. Add it in Settings → General → Keyboard → Dictation Languages.</string>
     <string name="voice_unavailable">Speech recognition is not available on this phone.</string>
     <string name="when_arriving">Arriving</string>
     <string name="when_leaving">Leaving</string>

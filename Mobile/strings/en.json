@@ -1,5 +1,4 @@
 {
-  "app_name": "Dolisty",
   "about": "Dolisty for phones. Your tasks stay on this phone and on your own computers; nothing goes to a server.",
   "action_done": "Done",
   "add": "Add",
@@ -11,6 +10,7 @@
   "allow_notifications": "Allow notifications",
   "always_explain": "To remind you when you arrive or leave while Dolisty is closed, the phone has to let it check your location in the background. On the next screen, choose \"Allow all the time\". Dolisty only asks the system to watch the places you set; your location never leaves the phone.",
   "always_title": "Remind you even when Dolisty is closed?",
+  "app_name": "Dolisty",
   "back": "Back",
   "backup": "Backup",
   "cancel": "Cancel",
@@ -106,6 +106,7 @@
   "use_my_location": "Use my location",
   "voice": "Speak a task",
   "voice_failed": "Did not catch that. Try again.",
+  "voice_not_on_device": "On-device dictation is not set up for this language. Add it in Settings → General → Keyboard → Dictation Languages.",
   "voice_unavailable": "Speech recognition is not available on this phone.",
   "when_arriving": "Arriving",
   "when_leaving": "Leaving"

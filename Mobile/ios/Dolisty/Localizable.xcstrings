@@ -1376,6 +1376,17 @@
         }
       }
     },
+    "voice_not_on_device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device dictation is not set up for this language. Add it in Settings → General → Keyboard → Dictation Languages."
+          }
+        }
+      }
+    },
     "voice_unavailable": {
       "extractionState": "manual",
       "localizations": {

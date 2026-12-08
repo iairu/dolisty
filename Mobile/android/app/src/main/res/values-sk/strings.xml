@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/sk.json instead. -->
 <resources>
-    <string name="app_name">Dolisty</string>
     <string name="action_done">Hotovo</string>
     <string name="add_time">Čas</string>
+    <string name="app_name">Dolisty</string>
     <string name="cancel">Zrušiť</string>
     <string name="channel_reminders">Pripomienky</string>
     <string name="clear">Vymazať</string>
