@@ -252,8 +252,9 @@ pub fn by_code(code: &str) -> Option<&'static Lang> {
 /// computer's language when Dolisty has it, otherwise English.
 pub fn resolve(setting: &str) -> String {
     if setting.is_empty() || setting == "system" {
-        return sys_locale::get_locales()
-            .find_map(|l| matching(&l))
+        return system_locales()
+            .iter()
+            .find_map(|l| matching(l))
             .unwrap_or("en")
             .to_string();
     }
@@ -560,4 +561,23 @@ mod tests {
         }
         assert!(bad.is_empty(), "slots differ:\n{}", bad.join("\n"));
     }
+}
+
+/// The languages the computer (or, in the web app, the browser) prefers.
+#[cfg(not(target_arch = "wasm32"))]
+fn system_locales() -> Vec<String> {
+    sys_locale::get_locales().collect()
+}
+
+#[cfg(target_arch = "wasm32")]
+fn system_locales() -> Vec<String> {
+    web_sys::window()
+        .map(|w| {
+            w.navigator()
+                .languages()
+                .iter()
+                .filter_map(|l| l.as_string())
+                .collect()
+        })
+        .unwrap_or_default()
 }

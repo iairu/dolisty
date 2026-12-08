@@ -65,6 +65,8 @@ pub fn sweep(from: f32, to: f32, glide: f32, length: f32) -> Vec<u8> {
 /// Play a sound in the background.
 pub fn play(sound: Sound) {
     let wav = sound.wav();
+    #[cfg(target_arch = "wasm32")]
+    crate::web::play_wav(wav);
     #[cfg(windows)]
     {
         use windows_sys::Win32::Media::Audio::{PlaySoundW, SND_ASYNC, SND_MEMORY, SND_NODEFAULT};
@@ -77,7 +79,7 @@ pub fn play(sound: Sound) {
             );
         }
     }
-    #[cfg(not(windows))]
+    #[cfg(not(any(windows, target_arch = "wasm32")))]
     {
         let name = match sound {
             Sound::Reminder => "dolisty-reminder.wav",

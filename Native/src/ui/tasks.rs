@@ -180,7 +180,8 @@ impl App {
                 bottom: 6,
             })
             .show(ui, |ui| {
-                if narrow {
+                let full = ui.available_width();
+                if narrow || full < self.header_row_needs {
                     // Two rows: the title, then the view switch and its options.
                     ui.horizontal(|ui| {
                         self.header_title(ui, 19.0);
@@ -194,7 +195,6 @@ impl App {
                     });
                     return;
                 }
-                let full = ui.available_width();
                 let wide = self.layout == Layout::Wide && full >= self.wide_header_needs;
                 ui.horizontal(|ui| {
                     self.header_title(ui, 22.0);
@@ -245,6 +245,11 @@ impl App {
                     let overlap = title_end - right.inner;
                     if wide && overlap > 0.0 {
                         self.wide_header_needs = full + overlap;
+                        ui.ctx().request_repaint();
+                    } else if !wide && overlap > 0.0 {
+                        // Even the short header does not fit beside the
+                        // title: use two rows until there is room again.
+                        self.header_row_needs = full + overlap + 8.0;
                         ui.ctx().request_repaint();
                     }
                 });
@@ -374,7 +379,25 @@ impl App {
     /// for windows too small to show them side by side.
     fn view_options_menu(&mut self, ui: &mut Ui) {
         let p = self.pal;
-        ui.menu_button(t("View options"), |ui| {
+        // On the smallest phones the full name does not fit beside the
+        // view switch; the shorter one does.
+        let font = egui::TextStyle::Button.resolve(ui.style());
+        let fits = |text: &str| {
+            ui.painter()
+                .layout_no_wrap(text.to_string(), font.clone(), p.text)
+                .size()
+                .x
+                + ui.spacing().button_padding.x * 2.0
+                <= ui.available_width()
+        };
+        let label = if fits(t("View options")) {
+            t("View options")
+        } else if fits(t("Options")) {
+            t("Options")
+        } else {
+            "•••"
+        };
+        ui.menu_button(label, |ui| {
             ui.set_min_width(190.0);
             if matches!(self.mode, Mode::List | Mode::Board) {
                 ui.label(
@@ -1436,7 +1459,10 @@ impl App {
                     widgets::shift_month(self.month, 1)
                 };
             }
-            let label = if self.week_view {
+            let label = if self.week_view && self.narrow() {
+                // A phone has room for the date only.
+                week_start(self.month, first_dow).lformat(t("%-d %b")).to_string()
+            } else if self.week_view {
                 tf!(
                     "Week of {date}",
                     date = week_start(self.month, first_dow).lformat(t("%-d %B %Y"))
@@ -1444,7 +1470,31 @@ impl App {
             } else {
                 self.month.lformat(crate::i18n::t("%B %Y")).to_string()
             };
-            ui.label(egui::RichText::new(label).font(theme::semi(15.0)));
+            // Leave room for the Month and Week switch on the right; a long
+            // label is cut short rather than drawn under it.
+            let switch_font = egui::TextStyle::Button.resolve(ui.style());
+            let switch: f32 = [t("Week"), t("Month")]
+                .iter()
+                .map(|text| {
+                    ui.painter()
+                        .layout_no_wrap(text.to_string(), switch_font.clone(), p.text)
+                        .size()
+                        .x
+                        + ui.spacing().button_padding.x * 2.0
+                        + ui.spacing().item_spacing.x
+                })
+                .sum();
+            let room = (ui.available_width() - switch - side - 8.0).max(40.0);
+            ui.allocate_ui_with_layout(
+                vec2(room, ui.spacing().interact_size.y),
+                egui::Layout::left_to_right(egui::Align::Center),
+                |ui| {
+                    ui.add(
+                        egui::Label::new(egui::RichText::new(label).font(theme::semi(15.0)))
+                            .truncate(),
+                    );
+                },
+            );
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.add_space(side);
                 let was_week = self.week_view;

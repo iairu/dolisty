@@ -143,3 +143,65 @@ impl eframe::App for Window {
         self.app.shutdown();
     }
 }
+
+/// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
+/// `history`, `tags`, `settings`, `matrix`, `timeline`, `stats`, `habits`,
+/// `focus`, `logbook`, `templates`, `plan`, `reminder` (a test reminder) or `task`
+/// (the first open task's details).
+pub fn open_page(app: &mut App, page: &str) {
+    match page {
+        "today" => app.view = crate::core::ops::View::Today,
+        "upcoming" => app.view = crate::core::ops::View::Upcoming,
+        "board" => {
+            app.view = crate::core::ops::View::Today;
+            app.mode = crate::ui::app::Mode::Board;
+        }
+        "calendar" => {
+            app.view = crate::core::ops::View::Upcoming;
+            app.mode = crate::ui::app::Mode::Calendar;
+        }
+        "karma" => app.page = crate::ui::Page::Karma,
+        "history" => app.page = crate::ui::Page::History,
+        "tags" => app.page = crate::ui::Page::Labels,
+        "settings" => app.page = crate::ui::Page::Settings,
+        "reminder" => app.test_reminder(),
+        "matrix" => {
+            app.view = crate::core::ops::View::Upcoming;
+            app.mode = crate::ui::app::Mode::Matrix;
+        }
+        "timeline" => {
+            app.view = crate::core::ops::View::Upcoming;
+            app.mode = crate::ui::app::Mode::Timeline;
+        }
+        "stats" => app.page = crate::ui::Page::Stats,
+        "habits" => app.page = crate::ui::Page::Habits,
+        "focus" => app.page = crate::ui::Page::Focus,
+        "logbook" => app.page = crate::ui::Page::Logbook,
+        "templates" => app.page = crate::ui::Page::Templates,
+        "plan" => {
+            app.view = crate::core::ops::View::Today;
+            app.act(crate::ui::app::Action::PlanDay);
+        }
+        "week" => {
+            app.view = crate::core::ops::View::Upcoming;
+            app.mode = crate::ui::app::Mode::Calendar;
+            app.week_view = true;
+            app.month = crate::core::ops::today();
+        }
+        "task" => {
+            app.view = crate::core::ops::View::Today;
+            // The open task with the most subtasks shows the most of the page.
+            let first = app
+                .data
+                .tasks
+                .iter()
+                .filter(|t| !t.is_checked)
+                .max_by_key(|t| (app.data.children(&t.id).len(), !t.notes.is_empty()))
+                .map(|t| t.id.clone());
+            if let Some(id) = first {
+                app.open_detail(&id);
+            }
+        }
+        _ => {}
+    }
+}

@@ -4,12 +4,14 @@ use super::model::*;
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
+#[cfg(not(target_arch = "wasm32"))]
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
 /// The folder that holds `data.json` and `attachments/`. `DOLISTY_HOME`
 /// overrides the per-user data folder (used by tests and portable setups).
+#[cfg(not(target_arch = "wasm32"))]
 pub fn data_dir() -> PathBuf {
     match std::env::var_os("DOLISTY_HOME").filter(|v| !v.is_empty()) {
         Some(dir) => PathBuf::from(dir),
@@ -19,9 +21,19 @@ pub fn data_dir() -> PathBuf {
     }
 }
 
+/// In the web app the "folder" is the browser's storage for the page.
+#[cfg(target_arch = "wasm32")]
+pub fn data_dir() -> PathBuf {
+    PathBuf::from("browser")
+}
+
 pub struct Store {
     pub dir: PathBuf,
 }
+
+/// The key prefix for attachments kept in the browser's storage.
+#[cfg(target_arch = "wasm32")]
+const WEB_ATTACHMENT: &str = "dolisty.attachment.";
 
 impl Store {
     pub fn new(dir: PathBuf) -> Store {
@@ -33,6 +45,81 @@ impl Store {
     pub fn attachments_dir(&self) -> PathBuf {
         self.dir.join("attachments")
     }
+
+    /// Read a saved data file's text into data. A file that cannot be read
+    /// gives the default data and a message.
+    fn parse(text: &str) -> Result<AppData, serde_json::Error> {
+        serde_json::from_str::<AppData>(text).map(|mut data| {
+            normalise(&mut data);
+            data
+        })
+    }
+
+    /// The bytes of an attached file.
+    pub fn read_attachment(&self, stored: &str) -> Option<Vec<u8>> {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let text = crate::web::read_key(&format!("{WEB_ATTACHMENT}{stored}"))?;
+            Some(crate::web::base64_decode(&text))
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            fs::read(self.attachment_path(stored)).ok()
+        }
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+impl Store {
+    pub fn load(&self) -> (AppData, Option<String>) {
+        let Some(text) = crate::web::read_data() else {
+            return (AppData::default(), None);
+        };
+        match Store::parse(&text) {
+            Ok(data) => (data, None),
+            Err(e) => {
+                let aside = format!("dolisty.data.broken-{}", Utc::now().format("%Y%m%d-%H%M%S"));
+                let note = if crate::web::keep_aside(&aside, &text) {
+                    format!("The saved tasks could not be read ({e}). They were kept in the browser's storage as {aside} and Dolisty started empty.")
+                } else {
+                    format!("The saved tasks could not be read ({e}).")
+                };
+                (AppData::default(), Some(note))
+            }
+        }
+    }
+
+    pub fn save(&self, data: &AppData) -> io::Result<()> {
+        let text = serde_json::to_string(data).map_err(io::Error::other)?;
+        crate::web::write_data(&text).map_err(io::Error::other)
+    }
+
+    /// Keep a file's bytes in the browser's storage. Returns the stored name.
+    pub fn attach_bytes(&self, name: &str, bytes: &[u8]) -> io::Result<String> {
+        let name = Path::new(name)
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "file".into());
+        let stored = format!("{}-{}", &new_id()[..8], name);
+        crate::web::write_key(
+            &format!("{WEB_ATTACHMENT}{stored}"),
+            &crate::web::base64_encode(bytes),
+        )
+        .map_err(io::Error::other)?;
+        Ok(stored)
+    }
+    pub fn remove_attachment(&self, stored: &str) {
+        crate::web::remove_key(&format!("{WEB_ATTACHMENT}{stored}"));
+    }
+    /// Delete all data: attached files and picked calendar files too.
+    pub fn remove_all_attachments(&self) {
+        crate::web::remove_keys_starting(WEB_ATTACHMENT);
+        crate::web::remove_keys_starting("dolisty.calendar.");
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl Store {
 
     /// Read the saved data. A missing file is a first start. A file that
     /// cannot be read is set aside as `data.broken-<time>.json`, never
@@ -53,11 +140,8 @@ impl Store {
                 )
             }
         };
-        match serde_json::from_str::<AppData>(&text) {
-            Ok(mut data) => {
-                normalise(&mut data);
-                (data, None)
-            }
+        match Store::parse(&text) {
+            Ok(data) => (data, None),
             Err(e) => {
                 let aside = self.dir.join(format!(
                     "data.broken-{}.json",
@@ -96,6 +180,17 @@ impl Store {
             .unwrap_or_else(|| "file".into());
         let stored = format!("{}-{}", &new_id()[..8], name);
         fs::copy(source, dir.join(&stored))?;
+        Ok(stored)
+    }
+    pub fn attach_bytes(&self, name: &str, bytes: &[u8]) -> io::Result<String> {
+        let dir = self.attachments_dir();
+        fs::create_dir_all(&dir)?;
+        let name = Path::new(name)
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "file".into());
+        let stored = format!("{}-{}", &new_id()[..8], name);
+        fs::write(dir.join(&stored), bytes)?;
         Ok(stored)
     }
     pub fn attachment_path(&self, stored: &str) -> PathBuf {

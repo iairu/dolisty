@@ -822,6 +822,15 @@ impl App {
         section_heading(ui, &p, t("Files"), count.as_deref(), |ui| {
             attach = widgets::quiet_button(ui, &p, t("Attach a file…")).clicked();
         });
+        #[cfg(target_arch = "wasm32")]
+        if attach {
+            if self.store.is_some() {
+                crate::web::pick_files(crate::web::Purpose::Attach(task.id.clone()), "", false);
+            } else {
+                self.toast("Files cannot be attached in demo mode.");
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
         if attach {
             match (&self.store, rfd::FileDialog::new().pick_file()) {
                 (Some(store), Some(path)) => match store.attach(&path) {
@@ -840,9 +849,11 @@ impl App {
         }
         if task.attachments.is_empty() {
             ui.label(
-                egui::RichText::new(t(t(
-                    "No files. Attached files are copied into Dolisty's data folder.",
-                )))
+                egui::RichText::new(if crate::WEB {
+                    t("No files. Attached files are kept in this browser, up to a few megabytes in all.")
+                } else {
+                    t("No files. Attached files are copied into Dolisty's data folder.")
+                })
                 .font(theme::body(12.5))
                 .color(p.muted),
             );
@@ -861,17 +872,8 @@ impl App {
                             t.attachments.retain(|a| *a != stored)
                         });
                     }
-                    if ui.button(t("Open")).clicked() {
-                        if let Some(store) = &self.store {
-                            let path = store.attachment_path(stored);
-                            if let Err(e) = open::that(&path) {
-                                self.toast(tf!(
-                                    "Could not open {path}: {error}",
-                                    path = path.display(),
-                                    error = e
-                                ));
-                            }
-                        }
+                    if ui.button(if crate::WEB { t("Download") } else { t("Open") }).clicked() {
+                        self.open_attachment(stored);
                     }
                 });
             });

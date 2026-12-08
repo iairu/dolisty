@@ -1,0 +1,6 @@
+# The web app: `trunk build --release` (see web/README.md).
+[build]
+target = "web/index.html"
+dist = "target/web"
+public_url = "/app/"
+filehash = true

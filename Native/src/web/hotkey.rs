@@ -1,0 +1,29 @@
+//! The browser has no global shortcut or tray; this stands in for
+//! `crate::hotkey` so the interface code stays the same.
+
+pub const HAS_TRAY: bool = false;
+pub const NOTE: &str = "";
+/// Whether this build can set a system-wide shortcut.
+pub const AVAILABLE: bool = false;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Event {
+    QuickAdd,
+    Show,
+    Quit,
+}
+
+pub struct Hotkeys;
+
+impl Hotkeys {
+    pub fn new(_wake: impl Fn() + 'static) -> Hotkeys {
+        Hotkeys
+    }
+    pub fn has_tray(&self) -> bool {
+        false
+    }
+    pub fn set(&mut self, _spec: &str) {}
+    pub fn events(&mut self) -> Vec<Event> {
+        Vec::new()
+    }
+}

@@ -44,8 +44,8 @@ pub struct Cache {
     texts: HashMap<String, Option<String>>,
 }
 
-fn load_image(ctx: &egui::Context, path: &Path, name: &str) -> Option<TextureHandle> {
-    let mut image = image::open(path).ok()?;
+fn load_image(ctx: &egui::Context, bytes: &[u8], name: &str) -> Option<TextureHandle> {
+    let mut image = image::load_from_memory(bytes).ok()?;
     if image.width() > MAX_SIDE || image.height() > MAX_SIDE {
         image = image.thumbnail(MAX_SIDE, MAX_SIDE);
     }
@@ -59,8 +59,7 @@ fn load_image(ctx: &egui::Context, path: &Path, name: &str) -> Option<TextureHan
     ))
 }
 
-fn load_text(path: &Path) -> Option<String> {
-    let bytes = std::fs::read(path).ok()?;
+fn load_text(bytes: &[u8]) -> Option<String> {
     let cut = &bytes[..bytes.len().min(MAX_TEXT)];
     let text = String::from_utf8_lossy(cut).into_owned();
     // Mostly unreadable bytes: not a text file after all.
@@ -73,21 +72,47 @@ fn load_text(path: &Path) -> Option<String> {
 
 impl App {
     fn preview_image(&mut self, ctx: &egui::Context, stored: &str) -> Option<TextureHandle> {
-        let path = self.store.as_ref()?.attachment_path(stored);
+        let store = self.store.as_ref()?;
         self.previews
             .images
             .entry(stored.to_string())
-            .or_insert_with(|| load_image(ctx, &path, stored))
+            .or_insert_with(|| load_image(ctx, &store.read_attachment(stored)?, stored))
             .clone()
     }
 
     fn preview_text(&mut self, stored: &str) -> Option<String> {
-        let path = self.store.as_ref()?.attachment_path(stored);
+        let store = self.store.as_ref()?;
         self.previews
             .texts
             .entry(stored.to_string())
-            .or_insert_with(|| load_text(&path))
+            .or_insert_with(|| load_text(&store.read_attachment(stored)?))
             .clone()
+    }
+
+    /// Open an attached file in its own app; in the browser, download it.
+    pub(crate) fn open_attachment(&mut self, stored: &str) {
+        let Some(store) = &self.store else {
+            return;
+        };
+        #[cfg(target_arch = "wasm32")]
+        {
+            let label = crate::core::store::attachment_label(stored).to_string();
+            match store.read_attachment(stored) {
+                Some(bytes) => {
+                    if let Err(e) = crate::web::download(&label, &bytes, "application/octet-stream") {
+                        self.toast(e);
+                    }
+                }
+                None => self.toast(format!("{label} is no longer in this browser.")),
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let path = store.attachment_path(stored);
+            if let Err(e) = open::that(&path) {
+                self.toast(format!("Could not open {}: {e}", path.display()));
+            }
+        }
     }
 
     /// Forget a file's preview, after it was removed.
@@ -178,17 +203,11 @@ impl App {
                         if widgets::quiet_button(ui, &p, t("Close")).clicked() {
                             keep = false;
                         }
-                        if ui.button(t("Open in its app")).clicked() {
-                            if let Some(store) = &self.store {
-                                let path = store.attachment_path(&stored);
-                                if let Err(e) = open::that(&path) {
-                                    self.toast(tf!(
-                                        "Could not open {path}: {error}",
-                                        path = path.display(),
-                                        error = e
-                                    ));
-                                }
-                            }
+                        if ui
+                            .button(if crate::WEB { t("Download") } else { t("Open in its app") })
+                            .clicked()
+                        {
+                            self.open_attachment(&stored);
                         }
                     });
                 });
@@ -241,9 +260,9 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let text = dir.path().join("a.txt");
         std::fs::write(&text, "line one\nline two\n").unwrap();
-        assert_eq!(load_text(&text).as_deref(), Some("line one\nline two\n"));
+        assert_eq!(load_text(&std::fs::read(&text).unwrap()).as_deref(), Some("line one\nline two\n"));
         let binary = dir.path().join("b.txt");
         std::fs::write(&binary, [0u8, 159, 146, 150, 1, 2, 3, 255, 254, 0]).unwrap();
-        assert_eq!(load_text(&binary), None);
+        assert_eq!(load_text(&std::fs::read(&binary).unwrap()), None);
     }
 }

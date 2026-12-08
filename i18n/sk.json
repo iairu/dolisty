@@ -883,5 +883,17 @@
   "Weekly": "Týždenne",
   "With no time set, it reminds at the time chosen in Settings.": "Bez nastaveného času pripomína v čase zvolenom v Nastaveniach.",
   "Within {meters} m": "Do {meters} m",
-  "Yearly": "Ročne"
+  "Yearly": "Ročne",
+  "Download": "Stiahnuť",
+  "Downloaded {name}.": "Stiahnuté: {name}.",
+  "In the background": "Na pozadí",
+  "In the browser, start Ollama with OLLAMA_ORIGINS={origin} so this page may talk to it, and allow the page to reach devices on your network if the browser asks. Chrome and Edge allow this; Safari does not.": "V prehliadači spustite Ollamu s OLLAMA_ORIGINS={origin}, aby s ňou táto stránka mohla hovoriť, a ak sa prehliadač opýta, povoľte stránke prístup k zariadeniam vo vašej sieti. Chrome a Edge to dovolia, Safari nie.",
+  "Let reminders show as notifications while this tab is in the background.": "Pripomienky sa zobrazia ako upozornenia, keď je táto karta na pozadí.",
+  "No answer. Is Ollama running, and does it allow this page (OLLAMA_ORIGINS)?": "Žiadna odpoveď. Beží Ollama a povoľuje túto stránku (OLLAMA_ORIGINS)?",
+  "No files. Attached files are kept in this browser, up to a few megabytes in all.": "Žiadne súbory. Priložené súbory sa uchovávajú v tomto prehliadači, spolu najviac niekoľko megabajtov.",
+  "Notifications are blocked for this site in the browser's settings. Reminders show only inside the app.": "Upozornenia pre túto stránku sú v nastaveniach prehliadača zablokované. Pripomienky sa zobrazia len v aplikácii.",
+  "Options": "Možnosti",
+  "Reminders also show as notifications while this tab is in the background. They need the tab to stay open.": "Pripomienky sa zobrazia aj ako upozornenia, keď je táto karta na pozadí. Karta musí zostať otvorená.",
+  "This browser has no notifications for web pages. Reminders show inside the app. On iPhone, add the app to the Home Screen first.": "Tento prehliadač nemá upozornenia pre webové stránky. Pripomienky sa zobrazia v aplikácii. Na iPhone si aplikáciu najprv pridajte na plochu.",
+  "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.": "Vaše úlohy sú uložené len v tomto prehliadači, na tomto zariadení. Nič sa neposiela na server. Vymazaním údajov stránky zmiznú, preto si občas exportujte zálohu; desktopová aplikácia ju vie importovať."
 }
