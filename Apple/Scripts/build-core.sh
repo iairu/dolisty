@@ -40,13 +40,19 @@ for arch in $archs; do
     echo "Adding the Rust target $target"
     rustup target add "$target"
   fi
+  # The Mac's SDK for Mac targets (the C parts of the TLS library need
+  # it); iPhone targets find theirs by themselves.
+  sdk=()
+  case "$target" in
+    *-apple-darwin) sdk=(SDKROOT="$(env -u SDKROOT xcrun --sdk macosx --show-sdk-path)") ;;
+  esac
   # Xcode's own variables (SDKROOT for the iPhone, its compiler flags)
   # would also apply to the build scripts Cargo runs on this Mac, so
   # Cargo starts from a clean environment.
   env -i HOME="$HOME" PATH="$PATH" USER="${USER:-}" TMPDIR="${TMPDIR:-/tmp}" \
     ${DEVELOPER_DIR:+DEVELOPER_DIR="$DEVELOPER_DIR"} \
     ${RUSTUP_HOME:+RUSTUP_HOME="$RUSTUP_HOME"} ${CARGO_HOME:+CARGO_HOME="$CARGO_HOME"} \
-    IPHONEOS_DEPLOYMENT_TARGET=15.0 MACOSX_DEPLOYMENT_TARGET=12.0 \
+    IPHONEOS_DEPLOYMENT_TARGET=15.0 MACOSX_DEPLOYMENT_TARGET=12.0 ${sdk[@]+"${sdk[@]}"} \
     cargo build --lib --release --target "$target" --manifest-path "$core/Cargo.toml"
   libs+=("$core/target/$target/release/libdolisty_mobile.a")
 done

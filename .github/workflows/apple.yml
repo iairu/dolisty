@@ -72,10 +72,12 @@ jobs:
         run: |
           curl -sSfL https://download.swift.org/swift-5.7.3-release/ubuntu2204/swift-5.7.3-RELEASE/swift-5.7.3-RELEASE-ubuntu22.04.tar.gz | tar xz -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/swift-5.7.3-RELEASE-ubuntu22.04/usr/bin" >> "$GITHUB_PATH"
+      # Apple/Core is compiled for real in the next step (a bare -parse does
+      # not skip the attributes behind its `#if swift(>=5.8)`).
       - name: Every Swift file parses with Swift 5.7
         run: |
           swiftc --version
-          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/macOS/*.swift Apple/Tests/*.swift Apple/Core/*.swift; do
+          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/macOS/*.swift Apple/Tests/*.swift; do
             swiftc -parse -swift-version 5 "$f"
           done
       - name: The core's bindings compile and run with Swift 5.7
@@ -190,7 +192,7 @@ jobs:
 
   oldest-xcode:
     name: Builds with the oldest Xcode here
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
