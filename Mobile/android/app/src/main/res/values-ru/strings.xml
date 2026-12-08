@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/ru.json instead. -->
 <resources>
-
+    <string name="action_done">Готово</string>
+    <string name="add">Добавить</string>
+    <string name="add_time">Время</string>
+    <string name="app_name">Dolisty</string>
+    <string name="cancel">Отмена</string>
+    <string name="channel_reminders">Напоминания</string>
+    <string name="clear">Очистить</string>
+    <string name="close">Закрыть</string>
+    <string name="date">Дата</string>
+    <string name="delete">Удалить</string>
+    <string name="done">Готово</string>
+    <string name="duplicate">Дублировать</string>
+    <string name="list_inbox">Входящие</string>
+    <string name="list_logbook">Журнал</string>
+    <string name="list_someday">Когда-нибудь</string>
+    <string name="list_today">Сегодня</string>
+    <string name="list_upcoming">Предстоящие</string>
+    <string name="new_code">Новый код</string>
+    <string name="no_date">Без даты</string>
+    <string name="notes_hint">Заметки</string>
+    <string name="priority">Приоритет</string>
+    <string name="priority_none">Нет</string>
+    <string name="project">Проект</string>
+    <string name="reminders">Напоминания</string>
+    <string name="remove">Убрать</string>
+    <string name="repeat">Повтор</string>
+    <string name="repeats">Повторы</string>
+    <string name="save">Сохранить</string>
+    <string name="search">Поиск</string>
+    <string name="settings">Настройки</string>
+    <string name="subtasks">Подзадачи</string>
+    <string name="sync_code">Код синхронизации</string>
+    <string name="tags">Метки</string>
+    <string name="task">Задача</string>
 </resources>
