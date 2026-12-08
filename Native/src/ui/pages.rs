@@ -773,6 +773,7 @@ impl App {
             }
 
             self.settings_more(ui);
+            self.settings_assistant(ui);
 
             heading(ui, "Data");
             ui.horizontal_wrapped(|ui| {
