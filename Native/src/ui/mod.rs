@@ -4,6 +4,7 @@
 pub mod app;
 pub mod assistant;
 mod chrome;
+pub mod cloud;
 pub mod demo;
 mod detail;
 mod integrations;

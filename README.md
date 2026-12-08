@@ -44,7 +44,7 @@
   </picture>
 </p>
 
-Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust with a native interface ([egui](https://github.com/emilk/egui)): no browser engine inside, no account, no cloud. It opens instantly and keeps all your tasks in one JSON file on your computer. The same Rust core runs the [Android and iPhone apps](#phone-apps-android-and-iphone) and the [web app](#web-app) at [dolisty.app/app](https://dolisty.app/app/), and the desktop and phones sync with each other over your own Wi-Fi.
+Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust with a native interface ([egui](https://github.com/emilk/egui)): no browser engine inside, no account, no Dolisty cloud. It opens instantly and keeps all your tasks in one JSON file on your computer. The same Rust core runs the [Android and iPhone apps](#phone-apps-android-and-iphone) and the [web app](#web-app) at [dolisty.app/app](https://dolisty.app/app/), and the desktop and phones sync with each other over your own Wi-Fi, or through your own Dropbox or WebDAV storage (the web app too).
 
 ## Contents
 
@@ -62,6 +62,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Assistant (Ollama)](#assistant-ollama)
 * [Languages](#languages)
 * [Sync](#sync)
+* [Cloud sync (Dropbox, WebDAV)](#cloud-sync-dropbox-webdav)
 * [Your data and privacy](#your-data-and-privacy)
 * [Build from source](#build-from-source)
 * [Roadmap](#roadmap)
@@ -84,7 +85,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Speaks 22 languages:** the whole interface, dates and plurals included, on desktop, web and phones.
 * **On every screen you use:** Windows and Linux apps, native Android and iPhone apps, and a web app that installs to the Home Screen and works offline. All of them read the same quick-add syntax and the same data file.
 * **Catch tasks anywhere:** quick add from any app with a global shortcut on the desktop, by voice on the phone, and reminders that fire when you arrive at or leave a place.
-* **Yours:** one JSON file on disk, optional encrypted sync between computers and phones over your own Wi-Fi or LAN, no telemetry, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
+* **Yours:** one JSON file on disk, optional encrypted sync between computers and phones over your own Wi-Fi or LAN, or through your own Dropbox or WebDAV storage, no telemetry, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
 
 ## Screenshots
 
@@ -446,6 +447,7 @@ Native apps, Kotlin with Jetpack Compose on Android and SwiftUI on iPhone, on to
 * **Install it.** Add it to the Home Screen or install it as an app; it then works offline.
 * **Reminders** show in the app with a sound, and as system notifications while the tab is in the background once allowed (on iPhone, add it to the Home Screen first). **Location reminders** fire while the app is open, and the microphone button on quick add uses the browser's speech recognition where available.
 * **Assistant.** The Ollama pane works too: start Ollama with `OLLAMA_ORIGINS=https://dolisty.app` (Chrome and Edge).
+* **Cloud sync** through your Dropbox or WebDAV storage keeps it in step with your other devices; see [Cloud sync](#cloud-sync-dropbox-webdav).
 * **Not in the browser:** network sync, the global shortcut, the tray, the command line and writing files to a folder.
 
 `?demo` opens the sample data without saving anything. Build it yourself with `Scripts/build_web_app.sh`; see [`Native/web/`](Native/web/README.md).
@@ -483,9 +485,19 @@ No server and no account. Turn on sync in Settings on two or more computers or p
 * They find each other on the same Wi-Fi or LAN (UDP broadcast on port **47322**, then TCP on **47321**). On networks that block broadcasts, and on iPhone, add the other device's address by hand.
 * Changes are encrypted with a key made from the code (PBKDF2 → ChaCha20-Poly1305).
 * Each task, project and filter is merged on its own: the newest edit wins, and deletions travel too.
-* Sync runs while the app is open. The web app does not sync; use export and import there.
+* Sync runs while the app is open. The web app cannot use network sync; use [cloud sync](#cloud-sync-dropbox-webdav) there.
 
-**Coming:** optional sync through a cloud folder you already have (Dropbox or any WebDAV server), for devices that are not on the same network.
+## Cloud sync (Dropbox, WebDAV)
+
+For devices that are not on the same network, and for the [web app](#web-app), Dolisty can sync through storage you already have. Still no Dolisty server and no account. Turn it on in **Settings → Cloud sync** on each device (the desktop app and the web app; the Android and iPhone apps do not have it yet, but the web app installs on phones):
+
+1. Pick **Dropbox** or **WebDAV** (Nextcloud, ownCloud, a NAS and others).
+2. Type a passphrase, the same on every device. It encrypts your data before it leaves the device (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), so the provider only stores bytes it cannot read. Nobody can recover a forgotten passphrase.
+3. **Dropbox:** click *Sign in with Dropbox* and allow Dolisty. The web app comes straight back; the desktop app asks you to paste the code Dropbox shows. Dolisty only gets its own folder (*Apps* in your Dropbox), never the rest. **WebDAV:** type the folder's address, user name and an app password, and click *Connect*. For the web app, the server must allow the page's origin (CORS).
+
+Dolisty keeps one file, `dolisty.sync`, in that folder. Each device reads it every 30 seconds and a few seconds after you change something, merges it with its own copy exactly like network sync (the newest edit of each record wins), and writes the result back only if nobody else wrote in the meantime. A device with the wrong passphrase refuses the file and never overwrites it. Settings and attached files are not synced. The sign-in token stays in that device's settings.
+
+Why these two: Dropbox is the only big provider whose sign-in works entirely in a browser with no server of ours (OAuth with PKCE, CORS on the API) and stays signed in. Google Drive's browser sign-in needs a server-held secret or a new sign-in every hour, OneDrive signs browser apps out every 24 hours, MEGA has no OAuth (it would need your password), and iCloud needs Apple's paid developer program. WebDAV covers everyone who hosts their own. Builds can use their own Dropbox app with `DOLISTY_DROPBOX_KEY=<app key>`.
 
 ## Your data and privacy
 
@@ -499,7 +511,7 @@ Everything lives in one JSON file you can back up, version, or read with any too
 
 Set `DOLISTY_HOME` to keep it somewhere else. Attached files are copied into the same folder. The phone apps keep the same file inside the app, and the web app keeps it in the browser's storage.
 
-Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
+Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns network and cloud sync off. The [Privacy and trust](https://dolisty.app/trust) page has the full data inventory, the GDPR and CCPA notice, and an honest account of where Dolisty stands on SOC 2.
 
 **Coming from 2DoListy?** Export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
 
@@ -541,11 +553,7 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 
 ## Roadmap
 
-Being worked on now:
-
-* **Cloud sync** through Dropbox or a WebDAV server, as an option next to Wi-Fi sync.
-
-Landed after 0.3.0: the Ollama assistant, 22 languages, plain-text list import and export, the Android and iPhone apps with voice capture and location reminders, the web app at [dolisty.app/app](https://dolisty.app/app/), the [privacy and trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), comparison pages against each app, and the move to [dolisty.app](https://dolisty.app).
+Landed after 0.3.0: cloud sync through Dropbox or WebDAV, the Ollama assistant, 22 languages, plain-text list import and export, the Android and iPhone apps with voice capture and location reminders, the web app at [dolisty.app/app](https://dolisty.app/app/), the [privacy and trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), comparison pages against each app, and the move to [dolisty.app](https://dolisty.app).
 
 Next:
 

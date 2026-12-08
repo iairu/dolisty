@@ -17,9 +17,9 @@
 
 
 <script type="module">
-import init, * as bindings from '/app/dolisty-d61bc6a693b27fb4.js';
+import init, * as bindings from '/app/dolisty-476cf71175642f8a.js';
 
-const wasm = await init({ module_or_path: '/app/dolisty-19008466faa43368_bg.wasm' });
+const wasm = await init({ module_or_path: '/app/dolisty-693cc59732651219_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -80,7 +80,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   @keyframes pulse { 50% { opacity: .55; transform: scale(.94); } }
   @media (prefers-reduced-motion: reduce) { #loading img { animation: none; } }
 </style>
-<link rel="modulepreload" href="/app/dolisty-d61bc6a693b27fb4.js" crossorigin="anonymous" integrity="sha384-Sa9gmC2mnS9XlKrrjw2/HRioEePJXXVbGQ4DFXTit8KrwZghqjWPipQHgsC4T351"><link rel="preload" href="/app/dolisty-19008466faa43368_bg.wasm" crossorigin="anonymous" integrity="sha384-lFWogf+Gwr6mLsiX6e9yOGjJYkuQIZdvbhp07s2mzHwRkOATgnHthYSVKni4MICH" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/app/dolisty-476cf71175642f8a.js" crossorigin="anonymous" integrity="sha384-yvSnBPCEtV5okj86WqpeJvIKgCPUuiE/IM37fi6cw0zc/x+H8p6ukQQRAPzES0zv"><link rel="preload" href="/app/dolisty-693cc59732651219_bg.wasm" crossorigin="anonymous" integrity="sha384-gt0qovRkLPxaEs7hdWWJuwJj/yrF/GXoGKMZ9Yn6LutzOcSCEMwFK7BPkEzNOuQg" as="fetch" type="application/wasm"></head>
 <body>
 <canvas id="dolisty"></canvas>
 <div id="loading">

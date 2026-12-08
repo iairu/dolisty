@@ -286,6 +286,9 @@ pub struct App {
     tracker: crate::core::sync::Tracker,
     /// Sync with other computers, while it is switched on.
     pub(crate) sync: Option<crate::net::Sync>,
+    /// Sync through Dropbox or WebDAV, while it is switched on.
+    pub(crate) cloud: Option<crate::cloud::Sync>,
+    pub cloud_ui: super::cloud::CloudUi,
     /// When the data file was last written by this window.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
@@ -371,6 +374,8 @@ impl App {
             snoozed: Vec::new(),
             tracker: crate::core::sync::Tracker::new(&data),
             sync: None,
+            cloud: None,
+            cloud_ui: Default::default(),
             file_written: None,
             last_file_check: Instant::now(),
             web_seen: 0,
@@ -469,6 +474,9 @@ impl App {
         self.tracker.stamp(&mut self.data);
         if let Some(sync) = &mut self.sync {
             sync.publish(&self.data);
+        }
+        if let Some(cloud) = &mut self.cloud {
+            cloud.publish(&self.data);
         }
         if let Some(store) = &self.store {
             let result = store.save(&self.data);
@@ -1015,6 +1023,7 @@ impl App {
                 // Erase means erase: attached files go too, and sync stops so
                 // paired devices cannot send the deleted tasks straight back.
                 settings.sync.enabled = false;
+                settings.cloud.enabled = false;
                 if let Some(store) = &self.store {
                     store.remove_all_attachments();
                 }
@@ -1282,6 +1291,7 @@ impl App {
         }
         self.lang_tick(ctx);
         self.sync_tick(ctx);
+        self.cloud_tick(ctx);
         self.files_tick();
         self.focus_tick(ctx);
         self.plan_day_tick();

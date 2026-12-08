@@ -795,6 +795,7 @@ impl App {
             }
 
             self.settings_more(ui);
+            self.settings_cloud(ui);
             self.settings_assistant(ui);
 
             heading(ui, t("Data"));

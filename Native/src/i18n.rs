@@ -461,6 +461,25 @@ macro_rules! tn {
 
 pub use crate::{tf, tn};
 
+/// The languages the computer (or, in the web app, the browser) prefers.
+#[cfg(not(target_arch = "wasm32"))]
+fn system_locales() -> Vec<String> {
+    sys_locale::get_locales().collect()
+}
+
+#[cfg(target_arch = "wasm32")]
+fn system_locales() -> Vec<String> {
+    web_sys::window()
+        .map(|w| {
+            w.navigator()
+                .languages()
+                .iter()
+                .filter_map(|l| l.as_string())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -561,23 +580,4 @@ mod tests {
         }
         assert!(bad.is_empty(), "slots differ:\n{}", bad.join("\n"));
     }
-}
-
-/// The languages the computer (or, in the web app, the browser) prefers.
-#[cfg(not(target_arch = "wasm32"))]
-fn system_locales() -> Vec<String> {
-    sys_locale::get_locales().collect()
-}
-
-#[cfg(target_arch = "wasm32")]
-fn system_locales() -> Vec<String> {
-    web_sys::window()
-        .map(|w| {
-            w.navigator()
-                .languages()
-                .iter()
-                .filter_map(|l| l.as_string())
-                .collect()
-        })
-        .unwrap_or_default()
 }
