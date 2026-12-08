@@ -3,8 +3,10 @@
 //! sounds and notifications. Nothing here talks to a server; the page is
 //! static and the tasks never leave the browser.
 
+pub mod geo;
 pub mod hotkey;
 pub mod net;
+pub mod speech;
 
 use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
@@ -13,7 +15,7 @@ use wasm_bindgen::JsCast;
 /// The localStorage key that holds the whole data file.
 pub const DATA_KEY: &str = "dolisty.data";
 
-fn window() -> Option<web_sys::Window> {
+pub(crate) fn window() -> Option<web_sys::Window> {
     web_sys::window()
 }
 
@@ -108,9 +110,12 @@ pub fn download(name: &str, bytes: &[u8], mime: &str) -> Result<(), String> {
     let parts = js_sys::Array::of1(&array);
     let options = web_sys::BlobPropertyBag::new();
     options.set_type(mime);
-    let blob = web_sys::Blob::new_with_u8_array_sequence_and_options(&parts, &options).map_err(fail)?;
+    let blob =
+        web_sys::Blob::new_with_u8_array_sequence_and_options(&parts, &options).map_err(fail)?;
     let url = web_sys::Url::create_object_url_with_blob(&blob).map_err(fail)?;
-    let document = window().and_then(|w| w.document()).ok_or("No page to download from.")?;
+    let document = window()
+        .and_then(|w| w.document())
+        .ok_or("No page to download from.")?;
     let a: web_sys::HtmlAnchorElement = document
         .create_element("a")
         .map_err(fail)?
@@ -124,7 +129,8 @@ pub fn download(name: &str, bytes: &[u8], mime: &str) -> Result<(), String> {
         let _ = web_sys::Url::revoke_object_url(&url);
     });
     if let Some(w) = window() {
-        let _ = w.set_timeout_with_callback_and_timeout_and_arguments_0(revoke.unchecked_ref(), 10_000);
+        let _ =
+            w.set_timeout_with_callback_and_timeout_and_arguments_0(revoke.unchecked_ref(), 10_000);
     }
     Ok(())
 }
@@ -157,7 +163,7 @@ pub fn set_context(ctx: &eframe::egui::Context) {
     WAKE.with(|w| *w.borrow_mut() = Some(ctx.clone()));
 }
 
-fn wake() {
+pub(crate) fn wake() {
     WAKE.with(|w| {
         if let Some(ctx) = &*w.borrow() {
             ctx.request_repaint();
@@ -199,7 +205,13 @@ pub fn pick_files(purpose: Purpose, accept: &str, multiple: bool) {
                     return;
                 };
                 let bytes = js_sys::Uint8Array::new(&buffer).to_vec();
-                PICKED.with(|p| p.borrow_mut().push(Picked { purpose, name, bytes }));
+                PICKED.with(|p| {
+                    p.borrow_mut().push(Picked {
+                        purpose,
+                        name,
+                        bytes,
+                    })
+                });
                 wake();
             });
         }
@@ -223,10 +235,9 @@ pub fn open_url(url: &str) {
 /// Play a short WAV tone.
 pub fn play_wav(wav: &[u8]) {
     use base64_lite::encode;
-    if let Ok(audio) = web_sys::HtmlAudioElement::new_with_src(&format!(
-        "data:audio/wav;base64,{}",
-        encode(wav)
-    )) {
+    if let Ok(audio) =
+        web_sys::HtmlAudioElement::new_with_src(&format!("data:audio/wav;base64,{}", encode(wav)))
+    {
         // Browsers refuse sound before the first tap; that is fine.
         if let Ok(promise) = audio.play() {
             wasm_bindgen_futures::spawn_local(async move {
@@ -298,7 +309,11 @@ mod base64_lite {
     pub fn encode(bytes: &[u8]) -> String {
         let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
         for chunk in bytes.chunks(3) {
-            let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
+            let b = [
+                chunk[0],
+                *chunk.get(1).unwrap_or(&0),
+                *chunk.get(2).unwrap_or(&0),
+            ];
             let n = (b[0] as u32) << 16 | (b[1] as u32) << 8 | b[2] as u32;
             for i in 0..4 {
                 if i <= chunk.len() {
