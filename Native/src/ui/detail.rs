@@ -2,6 +2,9 @@
 //! notes, subtasks, files and comments on one page and the mind map on its own tab.
 
 use super::app::{Action, App, Detail, Tab};
+
+/// Width of the properties pane on the left of the task window.
+const PANE_W: f32 = 264.0;
 use super::tasks::{file_label, subtask_context};
 use super::theme;
 use super::widgets;
@@ -29,7 +32,7 @@ impl App {
         let narrow = self.narrow();
         let margin = if narrow { 12 } else { 18 };
         let outside = if narrow { 16.0 } else { 80.0 };
-        let width = (screen.x - outside - margin as f32 * 2.0).clamp(240.0, 820.0);
+        let width = (screen.x - outside - margin as f32 * 2.0).clamp(240.0, 980.0);
         let height = (screen.y - super::chrome::TITLEBAR_H * 2.0 - 24.0 - margin as f32 * 2.0)
             .clamp(240.0, 640.0);
         let response = egui::Modal::new(Id::unique("task-detail"))
@@ -77,58 +80,45 @@ impl App {
                     }
                 });
 
-                self.detail_meta(ui, &mut d, &task);
-                ui.separator();
-
-                ui.horizontal(|ui| {
-                    for (tab, label) in [(Tab::Details, "Details"), (Tab::MindMap, "Mind map")] {
-                        let active = d.tab == tab;
-                        let text = egui::RichText::new(label)
-                            .font(if active {
-                                theme::semi(13.0)
-                            } else {
-                                theme::body(13.0)
-                            })
-                            .color(if active { p.accent_text } else { p.muted });
-                        if ui
-                            .add(
-                                egui::Button::new(text)
-                                    .fill(if active {
-                                        p.accent.gamma_multiply(0.12)
-                                    } else {
-                                        Color32::TRANSPARENT
-                                    })
-                                    .stroke(Stroke::NONE)
-                                    .selected(active),
-                            )
-                            .clicked()
-                        {
-                            d.tab = tab;
-                        }
-                    }
-                });
-
+                ui.add_space(2.0);
+                // Wide: the properties sit in a pane on the left. Narrow: they
+                // get a tab of their own.
+                let pane = width >= 640.0;
+                if pane && d.tab == Tab::Properties {
+                    d.tab = Tab::Details;
+                }
                 let footer = 34.0;
                 let body_height = (ui.available_height() - footer).max(120.0);
                 ui.allocate_ui(vec2(ui.available_width(), body_height), |ui| {
                     ui.set_min_height(body_height);
-                    match d.tab {
-                        Tab::Details => {
-                            egui::ScrollArea::vertical()
-                                .id_salt("detail-scroll")
-                                .auto_shrink([false, false])
+                    if pane {
+                        ui.horizontal_top(|ui| {
+                            egui::Frame::new()
+                                .fill(p.sidebar)
+                                .corner_radius(CornerRadius::same(p.look.radius() + 2))
+                                .inner_margin(egui::Margin::same(12))
                                 .show(ui, |ui| {
-                                    ui.spacing_mut().item_spacing.y = 8.0;
-                                    // Keep the scroll bar off the text.
-                                    ui.set_width(ui.available_width() - 10.0);
-                                    self.section_notes(ui, &mut d, &task);
-                                    self.section_subtasks(ui, &mut d, &task);
-                                    self.section_files(ui, &task);
-                                    self.section_comments(ui, &mut d, &task);
-                                    ui.add_space(8.0);
+                                    ui.set_width(PANE_W - 24.0);
+                                    ui.set_height(body_height - 24.0);
+                                    egui::ScrollArea::vertical()
+                                        .id_salt("detail-pane")
+                                        .auto_shrink([false, false])
+                                        .show(ui, |ui| {
+                                            ui.vertical(|ui| {
+                                                ui.set_width(PANE_W - 34.0);
+                                                self.detail_meta(ui, &mut d, &task);
+                                            });
+                                        });
                                 });
-                        }
-                        Tab::MindMap => self.tab_mindmap(ui, &mut d, &task),
+                            ui.add_space(6.0);
+                            ui.vertical(|ui| {
+                                self.detail_tabs(ui, &mut d, false);
+                                self.detail_body(ui, &mut d, &task);
+                            });
+                        });
+                    } else {
+                        self.detail_tabs(ui, &mut d, true);
+                        self.detail_body(ui, &mut d, &task);
                     }
                 });
 
@@ -160,10 +150,81 @@ impl App {
         }
     }
 
+    fn detail_tabs(&mut self, ui: &mut Ui, d: &mut Detail, with_properties: bool) {
+        let p = self.pal;
+        ui.horizontal(|ui| {
+            let mut tabs = vec![(Tab::Details, "Details")];
+            if with_properties {
+                tabs.push((Tab::Properties, "Properties"));
+            }
+            tabs.push((Tab::MindMap, "Mind map"));
+            for (tab, label) in tabs {
+                let active = d.tab == tab;
+                let text = egui::RichText::new(label)
+                    .font(if active {
+                        theme::semi(13.0)
+                    } else {
+                        theme::body(13.0)
+                    })
+                    .color(if active { p.accent_text } else { p.muted });
+                if ui
+                    .add(
+                        egui::Button::new(text)
+                            .fill(if active {
+                                p.accent.gamma_multiply(0.12)
+                            } else {
+                                Color32::TRANSPARENT
+                            })
+                            .stroke(Stroke::NONE)
+                            .selected(active),
+                    )
+                    .clicked()
+                {
+                    d.tab = tab;
+                }
+            }
+        });
+    }
+
+    fn detail_body(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
+        match d.tab {
+            Tab::Details => {
+                egui::ScrollArea::vertical()
+                    .id_salt("detail-scroll")
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| {
+                        ui.spacing_mut().item_spacing.y = 8.0;
+                        // Keep the scroll bar off the text.
+                        ui.set_width(ui.available_width() - 10.0);
+                        self.section_notes(ui, d, task);
+                        self.section_subtasks(ui, d, task);
+                        self.section_files(ui, task);
+                        self.section_comments(ui, d, task);
+                        ui.add_space(8.0);
+                    });
+            }
+            Tab::Properties => {
+                egui::ScrollArea::vertical()
+                    .id_salt("detail-properties")
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width().min(PANE_W + 60.0));
+                        self.detail_meta(ui, d, task);
+                    });
+            }
+            Tab::MindMap => self.tab_mindmap(ui, d, task),
+        }
+    }
+
     fn detail_meta(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
         let p = self.pal;
         let today = self.today();
-        ui.horizontal_wrapped(|ui| {
+        let full = ui.available_width();
+        ui.spacing_mut().item_spacing.y = 6.0;
+        field_label(ui, &p, "Priority");
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 4.0;
+            let each = (full - 12.0) / 4.0;
             for pr in 1..=4u8 {
                 let active = task.priority == pr;
                 let colour = p.priority(pr);
@@ -181,6 +242,7 @@ impl App {
                         Color32::TRANSPARENT
                     })
                     .stroke(Stroke::new(1.0, if active { colour } else { p.line }))
+                    .min_size(vec2(each, 26.0))
                     .selected(active);
                 if ui
                     .add(button)
@@ -195,7 +257,9 @@ impl App {
                     self.edit_task(&task.id, "priority", |t| t.priority = pr);
                 }
             }
-            ui.add_space(8.0);
+        });
+        field_label(ui, &p, "Date");
+        {
             let label = match task.due_date {
                 Some(date) => ops::day_label(date, today),
                 None => "No date".into(),
@@ -203,24 +267,29 @@ impl App {
             let overdue = task.due_date.is_some_and(|x| x < today) && !task.is_checked;
             if ui
                 .add(
-                    egui::Button::new(
-                        egui::RichText::new(format!("Date: {label}")).color(if overdue {
-                            p.accent_text
-                        } else {
-                            p.text
-                        }),
-                    )
+                    egui::Button::new(egui::RichText::new(label).color(if overdue {
+                        p.accent_text
+                    } else {
+                        p.text
+                    }))
+                    .min_size(vec2(full, 26.0))
                     .selected(d.picker_open),
                 )
                 .clicked()
             {
                 d.picker_open = !d.picker_open;
             }
-            ui.label(egui::RichText::new("Time").color(p.muted));
+        }
+        // The picker opens right under the date.
+        if d.picker_open {
+            self.date_picker_pane(ui, d, task);
+        }
+        field_label(ui, &p, "Time");
+        {
             let time = ui.add(
                 egui::TextEdit::singleline(&mut d.time_input)
-                    .hint_text("9am")
-                    .desired_width(64.0)
+                    .hint_text("9am, 14:30")
+                    .desired_width(full)
                     .id(Id::unique("detail-time")),
             );
             if time.lost_focus() {
@@ -249,68 +318,10 @@ impl App {
                     }
                 }
             }
-        });
-
-        if d.picker_open {
-            egui::Frame::new()
-                .fill(p.sidebar)
-                .corner_radius(CornerRadius::same(8))
-                .inner_margin(egui::Margin::same(10))
-                .show(ui, |ui| {
-                    ui.horizontal_top(|ui| {
-                        ui.vertical(|ui| {
-                            for (label, date) in [
-                                ("Today", Some(today)),
-                                ("Tomorrow", Some(today + Duration::days(1))),
-                                ("Next week", Some(today + Duration::days(7))),
-                                ("No date", None),
-                            ] {
-                                if ui.button(label).clicked() {
-                                    self.edit_task(&task.id, "dueDate", |t| t.due_date = date);
-                                    d.picker_open = false;
-                                }
-                            }
-                            let typed = ui.add(
-                                egui::TextEdit::singleline(&mut d.due_input)
-                                    .hint_text("friday, 12.12., in 3 days")
-                                    .desired_width(170.0),
-                            );
-                            if typed.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
-                                match parser::find_date(&d.due_input, today) {
-                                    Some((_, date)) => {
-                                        self.edit_task(&task.id, "dueDate", |t| {
-                                            t.due_date = Some(date)
-                                        });
-                                        d.due_input.clear();
-                                        d.picker_open = false;
-                                    }
-                                    None => self.toast(format!(
-                                        "\"{}\" is not a date Dolisty can read.",
-                                        d.due_input.trim()
-                                    )),
-                                }
-                            }
-                        });
-                        ui.add_space(12.0);
-                        ui.vertical(|ui| {
-                            if let Some(date) = widgets::date_picker(
-                                ui,
-                                &p,
-                                &mut d.month,
-                                task.due_date,
-                                today,
-                                self.data.settings.first_day_of_week,
-                            ) {
-                                self.edit_task(&task.id, "dueDate", |t| t.due_date = Some(date));
-                                d.picker_open = false;
-                            }
-                        });
-                    });
-                });
         }
 
+        field_label(ui, &p, "Repeat");
         ui.horizontal_wrapped(|ui| {
-            ui.label(egui::RichText::new("Repeat").color(p.muted));
             match task.recurrence_rule.as_ref().filter(|_| task.is_recurring) {
                 Some(rule) => {
                     widgets::chip(
@@ -329,8 +340,8 @@ impl App {
                 None => {
                     let edit = ui.add(
                         egui::TextEdit::singleline(&mut d.repeat_input)
-                            .hint_text("every 2 weeks, weekdays, every monday")
-                            .desired_width(230.0)
+                            .hint_text("every 2 weeks, weekdays…")
+                            .desired_width(full)
                             .id(Id::unique("detail-repeat")),
                     );
                     if edit.lost_focus()
@@ -357,8 +368,9 @@ impl App {
                     }
                 }
             }
-            ui.add_space(8.0);
-            ui.label(egui::RichText::new("Project").color(p.muted));
+        });
+        field_label(ui, &p, "Project");
+        {
             let projects: Vec<(Option<String>, String)> =
                 std::iter::once((None, "Inbox".to_string()))
                     .chain(
@@ -370,7 +382,7 @@ impl App {
                     .collect();
             egui::ComboBox::from_id_salt("detail-project")
                 .selected_text(self.data.project_name(task.project_id.as_deref()))
-                .width(140.0)
+                .width(full)
                 .show_ui(ui, |ui| {
                     for (id, name) in projects {
                         if ui.selectable_label(task.project_id == id, name).clicked()
@@ -398,9 +410,10 @@ impl App {
                         .find(|s| s.0 == task.section_id)
                         .map(|s| s.1.clone())
                         .unwrap_or_else(|| "No section".into());
+                    field_label(ui, &p, "Section");
                     egui::ComboBox::from_id_salt("detail-section")
                         .selected_text(current)
-                        .width(130.0)
+                        .width(full)
                         .show_ui(ui, |ui| {
                             for (id, name) in sections {
                                 if ui.selectable_label(task.section_id == id, name).clicked()
@@ -418,10 +431,10 @@ impl App {
                         .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Section"));
                 }
             }
-        });
+        }
 
+        field_label(ui, &p, "Tags");
         ui.horizontal_wrapped(|ui| {
-            ui.label(egui::RichText::new("Tags").color(p.muted));
             for tag in &task.tags {
                 if widgets::chip(ui, &format!("@{tag}  ×"), p.p2, p.p2.gamma_multiply(0.14))
                     .on_hover_text("Remove this tag")
@@ -433,8 +446,8 @@ impl App {
             }
             let edit = ui.add(
                 egui::TextEdit::singleline(&mut d.tag_input)
-                    .hint_text("Add tag")
-                    .desired_width(90.0)
+                    .hint_text("Add a tag, press Enter")
+                    .desired_width(full)
                     .id(Id::unique("detail-tag")),
             );
             if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
@@ -446,6 +459,69 @@ impl App {
                 edit.request_focus();
             }
         });
+    }
+
+    /// Quick dates, a typed date and a month calendar, stacked to fit the pane.
+    fn date_picker_pane(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
+        let p = self.pal;
+        let today = self.today();
+        if d.picker_open {
+            egui::Frame::new()
+                .fill(p.bg)
+                .corner_radius(CornerRadius::same(8))
+                .inner_margin(egui::Margin::same(10))
+                .show(ui, |ui| {
+                    ui.vertical(|ui| {
+                        ui.horizontal_wrapped(|ui| {
+                            for (label, date) in [
+                                ("Today", Some(today)),
+                                ("Tomorrow", Some(today + Duration::days(1))),
+                                ("Next week", Some(today + Duration::days(7))),
+                                ("No date", None),
+                            ] {
+                                if ui.button(label).clicked() {
+                                    self.edit_task(&task.id, "dueDate", |t| t.due_date = date);
+                                    d.picker_open = false;
+                                }
+                            }
+                            let typed = ui.add(
+                                egui::TextEdit::singleline(&mut d.due_input)
+                                    .hint_text("friday, 12.12., in 3 days")
+                                    .desired_width(f32::INFINITY),
+                            );
+                            if typed.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
+                                match parser::find_date(&d.due_input, today) {
+                                    Some((_, date)) => {
+                                        self.edit_task(&task.id, "dueDate", |t| {
+                                            t.due_date = Some(date)
+                                        });
+                                        d.due_input.clear();
+                                        d.picker_open = false;
+                                    }
+                                    None => self.toast(format!(
+                                        "\"{}\" is not a date Dolisty can read.",
+                                        d.due_input.trim()
+                                    )),
+                                }
+                            }
+                        });
+                        ui.add_space(6.0);
+                        {
+                            if let Some(date) = widgets::date_picker(
+                                ui,
+                                &p,
+                                &mut d.month,
+                                task.due_date,
+                                today,
+                                self.data.settings.first_day_of_week,
+                            ) {
+                                self.edit_task(&task.id, "dueDate", |t| t.due_date = Some(date));
+                                d.picker_open = false;
+                            }
+                        }
+                    });
+                });
+        }
     }
 
     fn section_notes(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
@@ -947,6 +1023,16 @@ impl App {
             self.edit_quietly(&task.id, |t| t.node_layout = Some(layout));
         }
     }
+}
+
+/// A small label above a field in the properties pane.
+fn field_label(ui: &mut Ui, p: &theme::Pal, text: &str) {
+    ui.add_space(4.0);
+    ui.label(
+        egui::RichText::new(text)
+            .font(theme::semi(11.5))
+            .color(p.muted),
+    );
 }
 
 /// A section title on the task page, with its count and actions on the right.

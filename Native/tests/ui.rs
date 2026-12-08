@@ -656,3 +656,22 @@ fn comments_can_be_searched() {
     t.steps();
     assert_eq!(t.h.query_all_by_label_contains("Printer").count(), before);
 }
+
+#[test]
+fn task_properties_sit_in_a_side_pane_or_their_own_tab() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    assert!(t.has("Priority"), "wide: the pane shows next to the notes");
+    assert!(!t.has("Properties"));
+    t.click("Close");
+
+    let mut t = start_narrow();
+    let id = t.task("Finish the brand book").id;
+    t.app().act(Action::Open(id));
+    t.steps();
+    assert!(!t.has("Priority"), "narrow: the properties wait behind a tab");
+    t.click("Properties");
+    assert!(t.has("Priority"));
+    t.click("P2");
+    assert_eq!(t.task("Finish the brand book").priority, 2);
+}

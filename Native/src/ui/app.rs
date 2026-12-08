@@ -148,6 +148,9 @@ pub enum Dialog {
 pub enum Tab {
     /// Notes, subtasks, files and comments on one page.
     Details,
+    /// Priority, date, repeat, project and tags; a pane of its own when
+    /// the window is wide.
+    Properties,
     MindMap,
 }
 
