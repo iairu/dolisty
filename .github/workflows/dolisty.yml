@@ -6,13 +6,14 @@ name: Dolisty
 # started and uninstalled on a real Windows machine. The macOS dmg is
 # switched off until it has been tried on a real Mac.
 #
-# A tag "dolisty-v<version>" also publishes the installers as a GitHub
-# release. The older Tauri build keeps its own workflow (release.yml, tags v*).
+# Releases are built and published locally with Scripts/release_dolisty.sh,
+# not here, so a "dolisty-v<version>" tag starts no workflow (the release job
+# below only runs if someone starts this workflow by hand on such a tag).
+# The older Tauri build keeps its own workflow (release.yml, tags v*).
 
 on:
   push:
     branches: [master]
-    tags: ['dolisty-v*']
     paths:
       - 'Native/**'
       - 'i18n/**'
