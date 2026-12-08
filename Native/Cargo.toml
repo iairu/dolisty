@@ -30,24 +30,45 @@ default = ["gui"]
 gui = ["dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys"]
 
 [dependencies]
-eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "wayland", "x11", "default_fonts", "clipboard"], optional = true }
+eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "default_fonts"], optional = true }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp", "ico"], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 regex = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde", "unstable-locales"] }
 uuid = { version = "1", features = ["v4"] }
-dirs = "6"
-open = { version = "5", optional = true }
-rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"], optional = true }
-socket2 = { version = "0.6", features = ["all"] }
+
 chacha20poly1305 = "0.10"
 sha2 = "0.10"
 pbkdf2 = "0.12"
 hmac = "0.12"
 getrandom = "0.3"
+# Instant and SystemTime that also work in the browser.
+web-time = "1"
+
+# The desktop app: window system, file dialogs, network sync, global shortcut.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["wayland", "x11", "clipboard"], optional = true }
+dirs = "6"
+open = { version = "5", optional = true }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"], optional = true }
+socket2 = { version = "0.6", features = ["all"] }
 global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
+
+# The web app (Web/app, served at dolisty.vercel.app/app): the same interface
+# compiled to WebAssembly, with the data kept in the browser's storage.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+chrono = { version = "0.4", default-features = false, features = ["wasmbind"] }
+uuid = { version = "1", features = ["v4", "js"] }
+getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "HtmlInputElement", "HtmlAudioElement", "HtmlMediaElement", "Storage", "Blob", "BlobPropertyBag", "Url", "File", "FileList", "FileReader", "Event", "Location", "Navigator", "StorageManager", "Notification", "NotificationOptions", "NotificationPermission", "MediaQueryList", "CssStyleDeclaration", "Request", "RequestInit", "Response", "ReadableStream", "ReadableStreamDefaultReader", "AbortController", "AbortSignal"] }
+log = "0.4"
+console_error_panic_hook = "0.1"
 
 # Windows also carries the Direct3D renderer: main.rs falls back to it when
 # the machine has no usable OpenGL driver.
@@ -82,3 +103,11 @@ category = "Productivity"
 homepage = "https://github.com/iairu/twodolisty"
 out-dir = "target/installers"
 icons = ["packaging/icons/32x32.png", "packaging/icons/128x128.png", "packaging/icons/256x256.png", "packaging/icons/512x512.png", "packaging/icons/icon.ico", "packaging/icons/icon.icns"]
+
+# The web app's build (web/index.html): smaller download over speed.
+[profile.web-release]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"

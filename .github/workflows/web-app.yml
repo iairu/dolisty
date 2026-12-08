@@ -1,0 +1,27 @@
+name: Dolisty web app
+
+# The web app (Native/web, served at dolisty.vercel.app/app) is the desktop
+# app compiled to WebAssembly. This keeps it compiling as the app changes.
+on:
+  pull_request:
+    paths: ['Native/**', '.github/workflows/web-app.yml']
+  push:
+    branches: [master]
+    paths: ['Native/**', '.github/workflows/web-app.yml']
+
+jobs:
+  wasm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Native
+      - name: Check the web build
+        run: cargo check --release --target wasm32-unknown-unknown

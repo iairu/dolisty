@@ -77,11 +77,13 @@ impl App {
             painter.hline(bar.x_range(), bar.bottom() - 0.5, Stroke::new(1.0, p.line));
         }
 
-        let buttons = BUTTON_W * 3.0;
+        // The web app lives in a browser tab, which has its own buttons.
+        let buttons = if crate::WEB { 0.0 } else { BUTTON_W * 3.0 };
         let strip = Rect::from_min_max(bar.min, pos2(bar.right() - buttons, bar.bottom()));
         let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::click_and_drag());
         drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, t("Dolisty title bar")));
-        if drag.double_clicked() {
+        if crate::WEB {
+        } else if drag.double_clicked() {
             self.window_cmd
                 .push(ViewportCommand::Maximized(!self.maximized));
         } else if drag.drag_started_by(egui::PointerButton::Primary) {
@@ -165,6 +167,7 @@ impl App {
         for (i, label) in [t("Minimize window"), maximise, t("Close window")]
             .into_iter()
             .enumerate()
+            .filter(|_| !crate::WEB)
         {
             let r = Rect::from_min_size(
                 pos2(bar.right() - BUTTON_W * (3 - i) as f32, bar.top()),

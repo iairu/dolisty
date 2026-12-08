@@ -25,7 +25,8 @@ pub(crate) fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
                     bottom: 32,
                 })
                 .show(ui, |ui| {
-                    ui.set_max_width(860.0);
+                    // Never wider than the window: phones get the full width.
+                    ui.set_max_width(ui.available_width().min(860.0));
                     ui.spacing_mut().item_spacing.y = 8.0;
                     add(ui);
                 });
@@ -403,24 +404,34 @@ impl App {
                                 .color(p.muted),
                         ),
                     );
-                    ui.label(if name.is_empty() {
-                        t("(no name)").to_string()
-                    } else {
-                        name
-                    });
-                    if !field.is_empty() {
-                        ui.label(
-                            egui::RichText::new(field)
-                                .font(theme::body(12.0))
-                                .color(p.muted),
-                        );
-                    }
+                    // The time first, from the right, so a long name is cut
+                    // short instead of running under it.
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(
                             egui::RichText::new(when)
                                 .font(theme::body(12.0))
                                 .color(p.muted),
-                        )
+                        );
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            ui.add(
+                                egui::Label::new(if name.is_empty() {
+                                    t("(no name)").to_string()
+                                } else {
+                                    name
+                                })
+                                .truncate(),
+                            );
+                            if !field.is_empty() {
+                                ui.add(
+                                    egui::Label::new(
+                                        egui::RichText::new(field)
+                                            .font(theme::body(12.0))
+                                            .color(p.muted),
+                                    )
+                                    .truncate(),
+                                );
+                            }
+                        });
                     });
                 });
                 ui.painter().hline(
@@ -743,12 +754,14 @@ impl App {
                     ui.end_row();
                 });
 
-            heading(ui, t("Auto export"));
-            ui.checkbox(
-                &mut s.auto_export.enabled,
-                t("Write a backup file on a timer"),
-            );
-            if s.auto_export.enabled {
+            if !crate::WEB {
+                heading(ui, t("Auto export"));
+                ui.checkbox(
+                    &mut s.auto_export.enabled,
+                    t("Write a backup file on a timer"),
+                );
+            }
+            if s.auto_export.enabled && !crate::WEB {
                 ui.horizontal(|ui| {
                     ui.label(t("Every"));
                     ui.add(
@@ -764,6 +777,7 @@ impl App {
                     } else {
                         s.auto_export.folder.clone()
                     });
+                    #[cfg(not(target_arch = "wasm32"))]
                     if ui.button(t("Choose folder…")).clicked() {
                         if let Some(folder) = rfd::FileDialog::new().pick_folder() {
                             s.auto_export.folder = folder.display().to_string();
@@ -809,11 +823,16 @@ impl App {
                 {
                     self.actions.push(Action::Import);
                 }
-                if data_dir.is_some() && ui.button(t("Open data folder")).clicked() {
+                if data_dir.is_some() && !crate::WEB && ui.button(t("Open data folder")).clicked() {
                     self.actions.push(Action::OpenDataFolder);
                 }
             });
             match &data_dir {
+                Some(_) if crate::WEB => ui.label(
+                    egui::RichText::new(t("Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it."))
+                        .font(theme::body(12.0))
+                        .color(p.muted),
+                ),
                 Some(dir) => ui.label(
                     egui::RichText::new(tf!(
                         "Your data is stored on this computer in {dir}",

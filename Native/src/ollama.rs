@@ -16,6 +16,7 @@
 //! Only plain HTTP is spoken, with nothing but the standard library: Ollama
 //! does not use TLS, and nothing leaves the computer unless an address
 //! elsewhere is typed in Settings.
+#![cfg_attr(target_arch = "wasm32", allow(dead_code, unused_imports))]
 
 use serde::{Deserialize, Serialize};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -25,6 +26,13 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
+
+// The web app talks to Ollama through the browser's fetch instead (web/ollama.rs).
+#[cfg(target_arch = "wasm32")]
+#[path = "web/ollama.rs"]
+mod web_impl;
+#[cfg(target_arch = "wasm32")]
+pub use web_impl::{find_in_background, Chat};
 
 pub const DEFAULT_PORT: u16 = 11434;
 const CONNECT_TIMEOUT: Duration = Duration::from_millis(700);
@@ -371,6 +379,7 @@ fn api_error(status: u16, body: &str) -> String {
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 /// Asks one address for its version and models.
 pub fn probe(url: &str) -> Result<(String, Vec<String>), String> {
     #[derive(Deserialize)]
@@ -411,6 +420,7 @@ pub fn probe(url: &str) -> Result<(String, Vec<String>), String> {
     Ok((version, models))
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 /// Tries each address in turn; the first that answers wins.
 pub fn find(candidates: &[Candidate]) -> Event {
     let mut tried = Vec::new();
@@ -430,6 +440,7 @@ pub fn find(candidates: &[Candidate]) -> Event {
     Event::NotFound(tried)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 /// Looks for a server on a thread of its own.
 pub fn find_in_background(custom: String, wake: impl Fn() + Send + 'static) -> Receiver<Event> {
     let (tx, rx) = channel();
@@ -501,12 +512,14 @@ fn stream_chat(
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 /// A chat answer being streamed in on a thread of its own.
 pub struct Chat {
     pub events: Receiver<Event>,
     stop: Arc<AtomicBool>,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl Chat {
     pub fn start(
         url: String,
@@ -536,12 +549,14 @@ impl Chat {
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl Drop for Chat {
     fn drop(&mut self) {
         self.stop();
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn chat(
     url: &str,
     model: &str,

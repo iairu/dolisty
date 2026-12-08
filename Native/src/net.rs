@@ -31,6 +31,8 @@ use std::time::{Duration, Instant};
 /// The TCP port computers listen on, and the UDP port they announce on.
 pub const PORT: u16 = 47321;
 pub const DISCOVERY_PORT: u16 = 47322;
+/// Whether this build can sync over the local network.
+pub const AVAILABLE: bool = true;
 const MAX_FRAME: usize = 64 << 20;
 const RESYNC: Duration = Duration::from_secs(60);
 

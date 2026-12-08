@@ -15,7 +15,7 @@ use chrono::{Datelike, Duration, Local, NaiveDate, Utc};
 use eframe::egui::{
     self, pos2, vec2, Align2, Color32, CornerRadius, Id, Key, Rect, Sense, Stroke, Ui,
 };
-use std::time::Instant;
+use web_time::Instant;
 
 /// Work or a break.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -681,14 +681,24 @@ impl App {
         let days = self.stats_days;
         let s = stats::stats(&self.data, today, days);
         page_frame(ui, |ui| {
-            ui.horizontal(|ui| {
+            if self.narrow() {
+                // On a phone the period switch goes under the title.
                 ui.label(egui::RichText::new(t("Statistics")).font(theme::display(22.0)));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    for (n, label) in [(90, t("90 days")), (30, t("30 days")), (14, t("14 days"))] {
+                ui.horizontal(|ui| {
+                    for (n, label) in [(14, t("14 days")), (30, t("30 days")), (90, t("90 days"))] {
                         ui.selectable_value(&mut self.stats_days, n, label);
                     }
                 });
-            });
+            } else {
+                ui.horizontal(|ui| {
+                    ui.label(egui::RichText::new(t("Statistics")).font(theme::display(22.0)));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        for (n, label) in [(90, t("90 days")), (30, t("30 days")), (14, t("14 days"))] {
+                            ui.selectable_value(&mut self.stats_days, n, label);
+                        }
+                    });
+                });
+            }
             ui.horizontal_wrapped(|ui| {
                 let avg = s.completed as f32 / days as f32;
                 self.stat_tile(ui, t("COMPLETED"), &s.completed.to_string(), None);
@@ -957,6 +967,27 @@ impl App {
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
+                #[cfg(target_arch = "wasm32")]
+                {
+                    ui.label(t("In the background"));
+                    ui.vertical(|ui| {
+                        let state = crate::web::notification_state();
+                        if state == "default" && ui.button(t("Allow notifications")).clicked() {
+                            crate::web::ask_notifications();
+                        }
+                        ui.label(
+                            egui::RichText::new(match state {
+                                "granted" => t("Reminders also show as notifications while this tab is in the background. They need the tab to stay open."),
+                                "denied" => t("Notifications are blocked for this site in the browser's settings. Reminders show only inside the app."),
+                                "unsupported" => t("This browser has no notifications for web pages. Reminders show inside the app. On iPhone, add the app to the Home Screen first."),
+                                _ => t("Let reminders show as notifications while this tab is in the background."),
+                            })
+                            .font(theme::body(12.0))
+                            .color(p.muted),
+                        );
+                    });
+                    ui.end_row();
+                }
                 ui.label(t("Tasks with only a date"));
                 ui.vertical(|ui| {
                     ui.add(
@@ -996,6 +1027,7 @@ impl App {
                 ui.end_row();
             });
 
+        if net::AVAILABLE {
         heading(ui, t("Sync between computers"));
         ui.label(
             egui::RichText::new(t("Computers on the same network with the same sync code keep the same tasks. Nothing goes through a server: they talk to each other directly, encrypted with the code."))
@@ -1099,11 +1131,13 @@ impl App {
             }
         }
 
+        }
         heading(ui, t("Calendars"));
         egui::Grid::new("settings-calendars")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
+                if !crate::WEB {
                 ui.label(t("Keep an .ics copy"));
                 ui.vertical(|ui| {
                     ui.horizontal(|ui| {
@@ -1112,6 +1146,7 @@ impl App {
                         } else {
                             s.ics_export.clone()
                         });
+                        #[cfg(not(target_arch = "wasm32"))]
                         if ui.button(t("Choose file…")).clicked() {
                             if let Some(path) = rfd::FileDialog::new()
                                 .set_file_name("dolisty.ics")
@@ -1132,12 +1167,13 @@ impl App {
                     );
                 });
                 ui.end_row();
+                }
                 ui.label(t("Show events from"));
                 ui.vertical(|ui| {
                     let mut remove = None;
                     for (i, path) in s.calendar_files.iter().enumerate() {
                         ui.horizontal(|ui| {
-                            ui.label(path);
+                            ui.label(path.trim_start_matches("browser:"));
                             if ui.small_button(t("Remove")).clicked() {
                                 remove = Some(i);
                             }
@@ -1147,6 +1183,11 @@ impl App {
                         s.calendar_files.remove(i);
                     }
                     ui.horizontal(|ui| {
+                        #[cfg(target_arch = "wasm32")]
+                        if ui.button(t("Add .ics file…")).clicked() {
+                            crate::web::pick_files(crate::web::Purpose::Calendar, ".ics,text/calendar", true);
+                        }
+                        #[cfg(not(target_arch = "wasm32"))]
                         if ui.button(t("Add .ics file…")).clicked() {
                             if let Some(paths) = rfd::FileDialog::new()
                                 .add_filter(t("Calendar"), &["ics"])
@@ -1176,6 +1217,7 @@ impl App {
             export_ics = true;
         }
 
+        if crate::hotkey::AVAILABLE {
         heading(ui, t("Quick add from anywhere"));
         egui::Grid::new("settings-hotkey")
             .num_columns(2)
@@ -1215,6 +1257,7 @@ impl App {
                 );
                 ui.end_row();
             });
+        }
         if export_ics {
             self.actions.push(Action::Export(Export::Ics));
         }

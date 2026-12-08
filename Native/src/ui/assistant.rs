@@ -603,6 +603,24 @@ impl App {
             ] {
                 ui.label(small(&format!("•  {line}"), p.muted));
             }
+            #[cfg(target_arch = "wasm32")]
+            {
+                // A web page may only reach Ollama when Ollama allows the
+                // page's address, and only from Chrome or Edge.
+                let origin = web_sys::window()
+                    .and_then(|w| w.location().origin().ok())
+                    .unwrap_or_default();
+                ui.label(small(
+                    &format!(
+                        "•  {}",
+                        tf!(
+                            "In the browser, start Ollama with OLLAMA_ORIGINS={origin} so this page may talk to it, and allow the page to reach devices on your network if the browser asks. Chrome and Edge allow this; Safari does not.",
+                            origin = origin
+                        )
+                    ),
+                    p.muted,
+                ));
+            }
             egui::CollapsingHeader::new(small(t("Addresses tried"), p.muted))
                 .id_salt("assistant-tried")
                 .show(ui, |ui| {

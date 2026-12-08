@@ -13,7 +13,7 @@ use crate::i18n::{mark, t, tf, tn};
 use chrono::{Duration, NaiveDate};
 use eframe::egui::{self, vec2, Align2, Color32, CornerRadius, Id, Key, Pos2, Stroke, Ui};
 use std::collections::{BTreeSet, HashSet};
-use std::time::Instant;
+use web_time::Instant;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
@@ -287,7 +287,11 @@ pub struct App {
     /// Sync with other computers, while it is switched on.
     pub(crate) sync: Option<crate::net::Sync>,
     /// When the data file was last written by this window.
+    #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
+    /// The web app: a hash of the saved data last seen in the browser's storage.
+    #[allow(dead_code)]
+    pub(crate) web_seen: u64,
     pub(crate) last_file_check: Instant,
     /// When calendar files were last read, and which.
     pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
@@ -315,6 +319,9 @@ pub struct App {
     /// last did not fit (longer labels in some languages); below it the
     /// header folds the view options into one menu.
     pub(crate) wide_header_needs: f32,
+    /// The width the one-row view header needs (title, view switch and
+    /// options side by side); below it the header takes two rows.
+    pub(crate) header_row_needs: f32,
     /// The assistant pane's conversation and its Ollama connection.
     pub assistant: super::assistant::Assistant,
 }
@@ -366,6 +373,7 @@ impl App {
             sync: None,
             file_written: None,
             last_file_check: Instant::now(),
+            web_seen: 0,
             calendars_read: None,
             ics_written: None,
             focus: Default::default(),
@@ -382,6 +390,7 @@ impl App {
             applied_theme: None,
             applied_lang: None,
             wide_header_needs: 0.0,
+            header_row_needs: 0.0,
             assistant: Default::default(),
             data,
         }
@@ -463,9 +472,12 @@ impl App {
         }
         if let Some(store) = &self.store {
             let result = store.save(&self.data);
-            self.file_written = std::fs::metadata(store.file())
-                .and_then(|m| m.modified())
-                .ok();
+            #[cfg(not(target_arch = "wasm32"))]
+            {
+                self.file_written = std::fs::metadata(store.file())
+                    .and_then(|m| m.modified())
+                    .ok();
+            }
             if let Err(e) = result {
                 self.toasts.push(Toast {
                     text: tf!("Could not save: {error}", error = e),
@@ -1017,7 +1029,9 @@ impl App {
                 self.touch();
                 self.toast(t("All data deleted."));
             }
-            Action::OpenDataFolder => {
+            Action::OpenDataFolder =>
+            {
+                #[cfg(not(target_arch = "wasm32"))]
                 if let Some(store) = &self.store {
                     let _ = std::fs::create_dir_all(&store.dir);
                     if let Err(e) = open::that(&store.dir) {
@@ -1087,23 +1101,66 @@ impl App {
                 "txt",
             ),
         };
-        let Some(path) = rfd::FileDialog::new()
-            .set_file_name(&name)
-            .add_filter(filter, &[filter])
-            .save_file()
-        else {
-            return;
-        };
-        match std::fs::write(&path, text) {
-            Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
-            Err(e) => self.toast(tf!(
-                "Could not write {path}: {error}",
-                path = path.display(),
-                error = e
-            )),
+        self.save_file(&name, filter, text.as_bytes());
+    }
+
+    /// Ask where to keep a file and write it there. In the browser the file
+    /// is downloaded.
+    pub(crate) fn save_file(&mut self, name: &str, filter: &str, bytes: &[u8]) {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let mime = match filter {
+                "json" => "application/json",
+                "csv" => "text/csv",
+                "ics" => "text/calendar",
+                "txt" => "text/plain",
+                _ => "application/octet-stream",
+            };
+            match crate::web::download(name, bytes, mime) {
+                Ok(()) => self.toast(tf!("Downloaded {name}.", name = name)),
+                Err(e) => self.toast(e),
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let Some(path) = rfd::FileDialog::new()
+                .set_file_name(name)
+                .add_filter(filter, &[filter])
+                .save_file()
+            else {
+                return;
+            };
+            match std::fs::write(&path, bytes) {
+                Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
+                Err(e) => self.toast(tf!(
+                    "Could not write {path}: {error}",
+                    path = path.display(),
+                    error = e
+                )),
+            }
         }
     }
 
+    /// Take in a file that was picked for importing.
+    pub(crate) fn import_file(&mut self, name: &str, bytes: &[u8]) {
+        let text = String::from_utf8_lossy(bytes).into_owned();
+        if name.to_lowercase().ends_with(".json") {
+            self.import_text(&text);
+        } else {
+            self.import_other(name, &text);
+        }
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    fn import(&mut self) {
+        crate::web::pick_files(
+            crate::web::Purpose::Import,
+            ".json,.csv,.ics,.txt,.md,application/json,text/csv,text/calendar,text/plain,text/markdown",
+            true,
+        );
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
     fn import(&mut self) {
         let Some(paths) = rfd::FileDialog::new()
             .add_filter(
@@ -1130,11 +1187,7 @@ impl App {
                 .file_name()
                 .map(|n| n.to_string_lossy().into_owned())
                 .unwrap_or_default();
-            if name.to_lowercase().ends_with(".json") {
-                self.import_text(&text);
-            } else {
-                self.import_other(&name, &text);
-            }
+            self.import_file(&name, text.as_bytes());
         }
     }
 
@@ -1232,11 +1285,20 @@ impl App {
         self.files_tick();
         self.focus_tick(ctx);
         self.plan_day_tick();
-        if self.dirty && self.changed_at.elapsed().as_millis() > 600 {
+        #[cfg(target_arch = "wasm32")]
+        self.web_tick();
+        // A browser tab can be closed at any moment, so the web app saves
+        // sooner.
+        let wait = if crate::WEB { 150 } else { 600 };
+        if self.dirty && self.changed_at.elapsed().as_millis() > wait {
             self.save_now();
         }
         if self.dirty {
-            ctx.request_repaint_after(std::time::Duration::from_millis(700));
+            ctx.request_repaint_after(std::time::Duration::from_millis(if crate::WEB {
+                200
+            } else {
+                700
+            }));
         }
         if self.fixed_now.is_none()
             && self
@@ -1259,6 +1321,9 @@ impl App {
     }
 
     pub fn auto_export(&mut self) {
+        if crate::WEB {
+            return;
+        }
         let folder = std::path::PathBuf::from(&self.data.settings.auto_export.folder);
         let result = std::fs::create_dir_all(&folder).and_then(|_| {
             std::fs::write(
@@ -1497,7 +1562,9 @@ impl App {
         self.drawer(&ctx, page);
         if let Some(bar) = bar {
             self.titlebar(&ctx, bar);
-            self.window_edges(ui, full);
+            if !crate::WEB {
+                self.window_edges(ui, full);
+            }
         }
         self.detail_modal(&ctx);
         self.preview_modal(&ctx);
@@ -1778,6 +1845,45 @@ impl App {
     }
 
     /// Save on the way out, with a final auto export if that is switched on.
+    /// The web app: take in files the browser has read for us.
+    #[cfg(target_arch = "wasm32")]
+    fn web_tick(&mut self) {
+        use crate::web::Purpose;
+        for picked in crate::web::take_picked() {
+            match picked.purpose {
+                Purpose::Import => self.import_file(&picked.name, &picked.bytes),
+                Purpose::Attach(id) => {
+                    let Some(store) = &self.store else {
+                        continue;
+                    };
+                    match store.attach_bytes(&picked.name, &picked.bytes) {
+                        Ok(stored) => {
+                            self.edit_task(&id, "attachments", |t| t.attachments.push(stored))
+                        }
+                        Err(e) => self.toast(format!("Could not attach {}: {e}", picked.name)),
+                    }
+                }
+                Purpose::Calendar => {
+                    let path = format!("browser:{}", picked.name);
+                    let text = String::from_utf8_lossy(&picked.bytes);
+                    match crate::web::write_key(
+                        &format!("{}{path}", super::integrations::WEB_CALENDAR),
+                        &text,
+                    ) {
+                        Ok(()) => {
+                            if !self.data.settings.calendar_files.contains(&path) {
+                                self.data.settings.calendar_files.push(path);
+                                self.settings_changed();
+                            }
+                            self.reload_calendars();
+                        }
+                        Err(e) => self.toast(format!("Could not keep {}: {e}", picked.name)),
+                    }
+                }
+            }
+        }
+    }
+
     pub fn shutdown(&mut self) {
         let auto = &self.data.settings.auto_export;
         if auto.enabled && auto.on_exit && !auto.folder.is_empty() {

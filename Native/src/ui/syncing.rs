@@ -4,10 +4,12 @@
 use super::app::App;
 use crate::core::model::AppData;
 use crate::core::sync;
+#[cfg(not(target_arch = "wasm32"))]
 use crate::i18n::t;
 use crate::net;
 use eframe::egui;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use web_time::Instant;
 
 impl App {
     /// The sync settings as the sync threads need them, or `None` when off.
@@ -74,6 +76,46 @@ impl App {
             return;
         }
         self.last_file_check = Instant::now();
+        let Some(store) = &self.store else {
+            return;
+        };
+        // In the browser, another tab of the app may have saved.
+        #[cfg(target_arch = "wasm32")]
+        {
+            let _ = store;
+            let Some(text) = crate::web::read_data() else {
+                return;
+            };
+            let hash = crate::web::hash(&text);
+            if self.web_seen == 0 {
+                self.web_seen = hash;
+                return;
+            }
+            if hash == self.web_seen || hash == crate::web::last_written() {
+                self.web_seen = hash;
+                return;
+            }
+            self.web_seen = hash;
+            let (data, note) = store.load();
+            if note.is_none() {
+                let changed = self.merge_in(sync::SyncDoc::from_data(AppData {
+                    settings: self.data.settings.clone(),
+                    ..data
+                }));
+                if changed {
+                    self.toast("Took in changes made in another tab.");
+                }
+            }
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let _ = store;
+            self.watch_disk();
+        }
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    fn watch_disk(&mut self) {
         let Some(store) = &self.store else {
             return;
         };

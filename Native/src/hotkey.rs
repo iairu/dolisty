@@ -6,6 +6,8 @@ use global_hotkey::{GlobalHotKeyEvent, GlobalHotKeyManager, HotKeyState};
 
 /// Whether this build has a tray icon to close into.
 pub const HAS_TRAY: bool = cfg!(windows);
+/// Whether this build can set a system-wide shortcut.
+pub const AVAILABLE: bool = true;
 
 /// Said under the shortcut in Settings.
 pub const NOTE: &str = if cfg!(target_os = "linux") {

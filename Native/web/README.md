@@ -1,0 +1,34 @@
+# Dolisty in the browser
+
+The same Rust app as the desktop one, compiled to WebAssembly with
+[trunk](https://trunkrs.dev) and drawn by egui on a canvas. It is served at
+[dolisty.vercel.app/app](https://dolisty.vercel.app/app/) from `website/app`.
+
+* **Local only.** Tasks are kept in the browser's `localStorage`
+  (`dolisty.data`, the same JSON as the desktop app's `data.json`). There is
+  no server and no account. Attachments and calendar files picked in the app
+  are kept there too, so the space is a few megabytes.
+* **Files.** Export downloads the file; Import, Attach a file and Add .ics
+  file open the browser's file picker.
+* **Reminders** show inside the app, with a sound, and as system notifications
+  while the tab is in the background once allowed in Settings. On iPhone
+  that needs the app added to the Home Screen first.
+* **Phones.** Below 760 points the sidebar becomes a drawer; the page can be
+  added to the Home Screen and works offline (`sw.js` caches the app's files).
+* **Ollama.** The assistant pane talks to Ollama with `fetch`. Start Ollama
+  with `OLLAMA_ORIGINS=https://dolisty.vercel.app` (Chrome and Edge; Safari
+  blocks a secure page from reaching a local server).
+* **Not in the browser:** network sync between computers, the global quick add
+  shortcut, the tray, the command line, auto export to a folder and the .ics
+  copy kept on disk. Another tab of the app picks up changes by itself.
+
+Build:
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+Scripts/build_web_app.sh     # builds into website/app
+```
+
+`?demo` opens the sample data (nothing saved); `?page=settings` (or any
+`DOLISTY_PAGE` value) opens a page, for screenshots and tests.

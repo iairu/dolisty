@@ -54,6 +54,15 @@ impl App {
         if self.data.settings.notification_sound && self.fixed_now.is_none() {
             sound::play(Sound::Reminder);
         }
+        // A browser tab in the background cannot show its own window.
+        #[cfg(target_arch = "wasm32")]
+        if crate::web::page_hidden() {
+            let mut body = reminder.project.clone();
+            if !reminder.time.is_empty() {
+                body = format!("{} · {body}", reminder.time);
+            }
+            crate::web::notify(&reminder.title, &body);
+        }
         self.reminders.push_back(reminder);
     }
 

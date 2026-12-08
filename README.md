@@ -261,6 +261,7 @@ Other apps were checked against their help pages and changelogs on 8 December 20
 | --- | --- | --- |
 | **Windows** 10 / 11, 64-bit | `Dolisty-<version>-x64.msi` (also as a `.zip`) | Setup wizard with license page; installs for all users and adds a Start menu entry. Uninstall from Apps & features. |
 | **Linux** x86-64 | `.AppImage` or `.deb` | AppImage runs on any distribution: `chmod +x` it and start it. |
+| **Any browser**, phones included | [dolisty.vercel.app/app](https://dolisty.vercel.app/app/) | Nothing to install. Tasks stay in that browser only (no server, no account); export a backup to move them. Can be added to the Home Screen and works offline. No network sync or global shortcut. See [`Native/web/`](Native/web/README.md). |
 | **macOS** | build from source | `cargo run --release` in `Native/`. A signed `.dmg` is not offered yet (see [Project status](#project-status)). |
 
 Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.vercel.app) links straight to the newest ones.
