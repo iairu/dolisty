@@ -244,6 +244,11 @@ impl AppData {
     }
 
     /// Add what quick add understood. A `#name` that matches no project makes one.
+    /// Every project's name, for quick add to recognise names with spaces.
+    pub fn project_names(&self) -> Vec<String> {
+        self.projects.iter().map(|p| p.name.clone()).collect()
+    }
+
     pub fn add_parsed(&mut self, parsed: Parsed, ctx: &AddContext) -> Option<String> {
         if parsed.title.trim().is_empty() {
             return None;

@@ -726,7 +726,7 @@ impl App {
                 ));
             }
             Action::Add(text, ctx) => {
-                let parsed = parser::parse(&text, now);
+                let parsed = parser::parse_in(&text, now, &self.data.project_names());
                 if parsed.title.trim().is_empty() {
                     return;
                 }

@@ -67,6 +67,56 @@ impl Assistant {
     }
 }
 
+/// Models often write a project with spaces as `#Two Words` at the end of a
+/// suggestion, which quick add would read as `#Two`. Puts such a name in
+/// quotes (`#"Two Words"`): the words after the `#` up to the modifiers that
+/// end the line (dates, priority, tags), when they hold no modifier
+/// themselves. Names of existing projects are left to quick add, which
+/// knows them.
+pub fn quote_project(line: &str, now: chrono::NaiveDateTime, projects: &[String]) -> String {
+    use crate::core::parser::{parse, parse_in, Parsed};
+    let Some(at) = line
+        .match_indices('#')
+        .map(|(i, _)| i)
+        .rfind(|&i| i == 0 || line[..i].ends_with(char::is_whitespace))
+    else {
+        return line.to_string();
+    };
+    let tail = &line[at + 1..];
+    if tail.starts_with(['"', '[', '“']) || tail.contains('#') {
+        return line.to_string();
+    }
+    if parse_in(line, now, projects)
+        .project
+        .is_some_and(|p| p.contains(char::is_whitespace))
+    {
+        return line.to_string();
+    }
+    let words: Vec<&str> = tail.split_whitespace().collect();
+    let plain = |text: &str| {
+        parse(text, now)
+            == Parsed {
+                title: text.to_string(),
+                ..Default::default()
+            }
+    };
+    let only_modifiers = |text: &str| text.is_empty() || parse(text, now).title.trim().is_empty();
+    for k in (2..=words.len()).rev() {
+        let name = words[..k].join(" ");
+        let rest = words[k..].join(" ");
+        if plain(&name) && only_modifiers(&rest) {
+            let before = line[..at].trim_end();
+            let mut out = format!("{before} #\"{name}\"");
+            if !rest.is_empty() {
+                out.push(' ');
+                out.push_str(&rest);
+            }
+            return out.trim_start().to_string();
+        }
+    }
+    line.to_string()
+}
+
 /// The task suggestions in an answer: lines that start with `+ `.
 pub fn suggestions(text: &str) -> Vec<(usize, String)> {
     text.lines()
@@ -109,13 +159,30 @@ impl App {
              When you suggest tasks the user could add, put each one on its own line that \
              starts with \"+ \", followed by the task in Dolisty's quick-add syntax: the title, \
              then optional words such as today, tomorrow, fri, dec 24, at 5pm, every monday, \
-             p1 to p4 for priority (p1 is the highest), #Project and @tag. The user adds those \
+             p1 to p4 for priority (p1 is the highest), #Project and @tag. Write a project \
+             name that has spaces in double quotes after the #, as in #\"Home Renovation\", \
+             and use the user's existing project names when they fit. The user adds those \
              lines with one click. You cannot change the list yourself, so never say that you \
              added, moved or completed anything.\n",
             now.format("%A, %-d %B %Y, %H:%M")
         );
         if !self.data.settings.assistant.share_tasks {
             return s;
+        }
+        let projects: Vec<String> = self
+            .data
+            .projects
+            .iter()
+            .map(|p| {
+                if p.name.contains(char::is_whitespace) {
+                    format!("#\"{}\"", p.name)
+                } else {
+                    format!("#{}", p.name)
+                }
+            })
+            .collect();
+        if !projects.is_empty() {
+            s.push_str(&format!("\nThe user's projects: {}\n", projects.join(", ")));
         }
         let mut open: Vec<_> = self.data.tasks.iter().filter(|t| !t.is_checked).collect();
         open.sort_by_key(|t| (t.due_date.is_none(), t.due_date, t.priority));
@@ -505,8 +572,11 @@ impl App {
             self.assistant_send(&ctx);
             self.assistant.focus_input = true;
         }
+        let projects = self.data.project_names();
+        let now = self.now();
         for (key, text) in add {
             self.assistant.added.insert(key);
+            let text = quote_project(&text, now, &projects);
             self.act(Action::Add(text, AddContext::default()));
         }
         if close {
@@ -731,6 +801,39 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn project_names_with_spaces_are_quoted() {
+        let now = chrono::NaiveDate::from_ymd_opt(2026, 12, 7)
+            .unwrap()
+            .and_hms_opt(12, 0, 0)
+            .unwrap();
+        let q = |line: &str| quote_project(line, now, &["Home".to_string()]);
+        assert_eq!(
+            q("Vytvorenie a úprava úlohy #Demo Pôvodné Funkcie"),
+            "Vytvorenie a úprava úlohy #\"Demo Pôvodné Funkcie\""
+        );
+        assert_eq!(
+            q("Call the plumber #Home Renovation tomorrow p2 @phone"),
+            "Call the plumber #\"Home Renovation\" tomorrow p2 @phone"
+        );
+        // One word, already quoted, or a date after the name: as it was.
+        assert_eq!(q("Buy milk #Home tomorrow"), "Buy milk #Home tomorrow");
+        assert_eq!(q("Buy milk today #Home"), "Buy milk today #Home");
+        assert_eq!(q(r#"Tiles #"Big Job" p1"#), r#"Tiles #"Big Job" p1"#);
+        assert_eq!(q("No project here"), "No project here");
+        // An existing project with spaces is left to quick add.
+        let known = vec!["Demo Pôvodné Funkcie".to_string()];
+        assert_eq!(
+            quote_project("Úloha #Demo Pôvodné Funkcie", now, &known),
+            "Úloha #Demo Pôvodné Funkcie"
+        );
+        // And the quoted line lands in the right project.
+        let parsed = crate::core::parser::parse(&q("Úloha #Demo Pôvodné Funkcie p3"), now);
+        assert_eq!(parsed.project.as_deref(), Some("Demo Pôvodné Funkcie"));
+        assert_eq!(parsed.title, "Úloha");
+        assert_eq!(parsed.priority, Some(3));
+    }
 
     #[test]
     fn suggested_tasks_are_lines_starting_with_plus() {
