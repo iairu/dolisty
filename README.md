@@ -416,6 +416,8 @@ Everything lives in one JSON file you can back up, version, or read with any too
 
 Set `DOLISTY_HOME` to keep it somewhere else. Attached files are copied into the same folder.
 
+Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns sync off. See [Privacy and trust](https://dolisty.vercel.app/trust) for the full data inventory, GDPR and CCPA notice, and SOC 2 readiness.
+
 **Coming from 2DoListy?** Export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
 
 ## Assistant (Ollama)

@@ -999,7 +999,13 @@ impl App {
                 };
             }
             Action::ClearAll => {
-                let settings = self.data.settings.clone();
+                let mut settings = self.data.settings.clone();
+                // Erase means erase: attached files go too, and sync stops so
+                // paired devices cannot send the deleted tasks straight back.
+                settings.sync.enabled = false;
+                if let Some(store) = &self.store {
+                    store.remove_all_attachments();
+                }
                 self.data = AppData {
                     settings,
                     ..AppData::default()
