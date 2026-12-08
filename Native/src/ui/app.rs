@@ -241,6 +241,13 @@ pub struct App {
     pub reminders: std::collections::VecDeque<super::reminder::Reminder>,
     /// Snoozed reminders: task id and when to show it again.
     pub snoozed: Vec<(String, chrono::NaiveDateTime)>,
+    /// Stamps changed records so sync knows which copy is newer.
+    tracker: crate::core::sync::Tracker,
+    /// Sync with other computers, while it is switched on.
+    pub(crate) sync: Option<crate::net::Sync>,
+    /// When the data file was last written by this window.
+    pub(crate) file_written: Option<std::time::SystemTime>,
+    pub(crate) last_file_check: Instant,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -290,6 +297,10 @@ impl App {
             preview_open: None,
             reminders: Default::default(),
             snoozed: Vec::new(),
+            tracker: crate::core::sync::Tracker::new(&data),
+            sync: None,
+            file_written: None,
+            last_file_check: Instant::now(),
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -334,7 +345,7 @@ impl App {
     pub fn toast_texts(&self) -> Vec<&str> {
         self.toasts.iter().map(|t| t.text.as_str()).collect()
     }
-    fn touch(&mut self) {
+    pub(crate) fn touch(&mut self) {
         self.dirty = true;
         self.changed_at = Instant::now();
     }
@@ -369,8 +380,16 @@ impl App {
         self.settings_changed();
     }
     pub fn save_now(&mut self) {
+        self.tracker.stamp(&mut self.data);
+        if let Some(sync) = &mut self.sync {
+            sync.publish(&self.data);
+        }
         if let Some(store) = &self.store {
-            if let Err(e) = store.save(&self.data) {
+            let result = store.save(&self.data);
+            self.file_written = std::fs::metadata(store.file())
+                .and_then(|m| m.modified())
+                .ok();
+            if let Err(e) = result {
                 self.toasts.push(Toast {
                     text: format!("Could not save: {e}"),
                     until: -1.0,
@@ -464,6 +483,12 @@ impl App {
             change(task);
             self.touch();
         }
+    }
+    pub(crate) fn stamp_changes(&mut self) {
+        self.tracker.stamp(&mut self.data);
+    }
+    pub(crate) fn reset_tracker(&mut self) {
+        self.tracker.reset(&self.data);
     }
     pub fn checkpoint(&mut self, label: &str) {
         self.history.checkpoint(label, &self.data);
@@ -879,7 +904,7 @@ impl App {
     }
 
     /// After undo or redo the open task or the current project may be gone.
-    fn after_history(&mut self) {
+    pub(crate) fn after_history(&mut self) {
         if self
             .detail
             .as_ref()
@@ -985,6 +1010,7 @@ impl App {
             ctx.set_zoom_factor(theme::scale(&size));
             self.applied_theme = Some((pal, size));
         }
+        self.sync_tick(ctx);
         if self.dirty && self.changed_at.elapsed().as_millis() > 600 {
             self.save_now();
         }

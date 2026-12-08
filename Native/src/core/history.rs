@@ -11,6 +11,10 @@ struct Snapshot {
     groups: Vec<ProjectGroup>,
     sections: Vec<Section>,
     logs: Vec<ActionLog>,
+    filters: Vec<SavedFilter>,
+    habits: Vec<Habit>,
+    focus: Vec<FocusSession>,
+    templates: Vec<Template>,
 }
 
 impl Snapshot {
@@ -22,6 +26,10 @@ impl Snapshot {
             groups: d.project_groups.clone(),
             sections: d.sections.clone(),
             logs: d.action_logs.clone(),
+            filters: d.filters.clone(),
+            habits: d.habits.clone(),
+            focus: d.focus_sessions.clone(),
+            templates: d.templates.clone(),
         }
     }
     fn put(self, d: &mut AppData) {
@@ -30,6 +38,10 @@ impl Snapshot {
         d.project_groups = self.groups;
         d.sections = self.sections;
         d.action_logs = self.logs;
+        d.filters = self.filters;
+        d.habits = self.habits;
+        d.focus_sessions = self.focus;
+        d.templates = self.templates;
     }
 }
 

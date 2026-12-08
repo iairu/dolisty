@@ -9,6 +9,7 @@ mod pages;
 mod preview;
 pub mod reminder;
 mod sidebar;
+mod syncing;
 mod tasks;
 pub mod theme;
 pub mod widgets;
