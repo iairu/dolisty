@@ -124,6 +124,22 @@ jobs:
             exit 1
           }
           grep -E "Test (Case|Suite).*(passed|failed)|warning: .*Swift" xcodebuild-test.log | tail -20
+      - name: Screenshots on the simulator
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b > /dev/null
+          app=$(ls -d build/DerivedData/Build/Products/Debug-iphonesimulator/Dolisty.app)
+          xcrun simctl install "$device" "$app"
+          mkdir -p ../screenshots
+          for look in light dark; do
+            xcrun simctl ui "$device" appearance $look
+            xcrun simctl launch "$device" app.dolisty.ios > /dev/null
+            sleep 6
+            xcrun simctl io "$device" screenshot "../screenshots/ios-$look.png"
+            xcrun simctl terminate "$device" app.dolisty.ios || true
+          done
       - name: Unsigned IPA for sideloading
         working-directory: Apple
         run: |
@@ -146,6 +162,10 @@ jobs:
         with:
           name: dolisty-ios
           path: dist/*.ipa
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-ios
+          path: screenshots/*.png
 
   macos:
     name: Mac (DMG)
@@ -174,6 +194,19 @@ jobs:
           lipo -info "$app/Contents/MacOS/Dolisty"
           /usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' "$app/Contents/Info.plist"
           otool -l "$app/Contents/MacOS/Dolisty" | grep -A3 LC_BUILD_VERSION | grep minos | sort -u
+      - name: Screenshot of the Mac app
+        working-directory: Apple
+        continue-on-error: true
+        run: |
+          mkdir -p ../screenshots
+          open build/DerivedData/Build/Products/Release/Dolisty.app
+          sleep 8
+          screencapture -x ../screenshots/macos.png
+          osascript -e 'quit app "Dolisty"' || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-macos
+          path: screenshots/*.png
       - name: Branded disk image
         working-directory: Apple
         run: |
@@ -197,7 +230,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-apple-ios-sim,aarch64-apple-darwin
+          targets: aarch64-apple-ios,aarch64-apple-darwin
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: Mobile/core
@@ -208,7 +241,9 @@ jobs:
           echo "Using $oldest"
           sudo xcode-select -s "$oldest"
           xcodebuild -version
-      - name: iPhone simulator and Mac builds
+      # For iPhones (not the simulator: an old Xcode here may have no
+      # simulator runtime of its own) and for the Mac.
+      - name: iPhone and Mac builds
         working-directory: Apple
         run: |
           build() {
@@ -220,5 +255,5 @@ jobs:
             }
             tail -2 build.log
           }
-          build "Dolisty iOS" "generic/platform=iOS Simulator"
+          build "Dolisty iOS" "generic/platform=iOS"
           build "Dolisty macOS" "generic/platform=macOS"
