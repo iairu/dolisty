@@ -31,7 +31,8 @@ on:
 
 concurrency:
   group: mobile-${{ github.ref }}
-  cancel-in-progress: true
+  # Only superseded PR runs are cancelled: master runs build the apps.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
