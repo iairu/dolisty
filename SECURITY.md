@@ -31,5 +31,5 @@ or user account, and the security of an Ollama server you point Dolisty at.
 
 ## How Dolisty protects your data
 
-See [dolisty.vercel.app/trust](https://dolisty.vercel.app/trust) for the data
+See [dolisty.app/trust](https://dolisty.app/trust) for the data
 inventory, the privacy notice and an honest SOC 2 readiness report.
