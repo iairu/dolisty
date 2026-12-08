@@ -2,6 +2,8 @@
 //! phrases, and describing a rule in words.
 
 use super::model::{Frequency, RecurrenceRule, Task, Unit};
+use crate::i18n::LocalFormat;
+use crate::i18n::{mark, t, tf, tn};
 use chrono::{Datelike, Duration, Months, NaiveDate, NaiveDateTime, Weekday};
 use regex::Regex;
 use std::sync::LazyLock;
@@ -15,7 +17,15 @@ const DAY_NAMES: [&str; 7] = [
     "friday",
     "saturday",
 ];
-const DAY_SHORT: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAY_SHORT: [&str; 7] = [
+    mark("Sun"),
+    mark("Mon"),
+    mark("Tue"),
+    mark("Wed"),
+    mark("Thu"),
+    mark("Fri"),
+    mark("Sat"),
+];
 
 /// 0 = Sunday … 6 = Saturday, the numbering the stored rules use.
 pub fn dow(d: NaiveDate) -> u8 {
@@ -232,6 +242,9 @@ pub fn parse_time(input: &str) -> Option<String> {
 pub fn format_time(time: &str) -> String {
     let mut parts = time.split(':').map(|p| p.parse::<u32>().unwrap_or(0));
     let (h, m) = (parts.next().unwrap_or(0), parts.next().unwrap_or(0));
+    if crate::i18n::current().code != "en" {
+        return format!("{h}:{m:02}");
+    }
     let ampm = if h >= 12 { "PM" } else { "AM" };
     let h12 = if h % 12 == 0 { 12 } else { h % 12 };
     if m == 0 {
@@ -243,47 +256,44 @@ pub fn format_time(time: &str) -> String {
 
 pub fn describe(rule: &RecurrenceRule) -> String {
     let n = rule.interval.unwrap_or(1);
-    let every = |one: &str, many: &str| {
+    let every = |one: &'static str, one_n: &'static str, many: &'static str| {
         if n > 1 {
-            format!("Every {n} {many}")
+            tn!(one_n, many, n)
         } else {
-            one.to_string()
+            t(one).to_string()
         }
     };
     let mut out = match rule.frequency {
-        Frequency::Hourly => every("Hourly", "hours"),
-        Frequency::Daily => every("Daily", "days"),
+        Frequency::Hourly => every("Hourly", "Every {n} hour", "Every {n} hours"),
+        Frequency::Daily => every("Daily", "Every {n} day", "Every {n} days"),
         Frequency::Weekly if !rule.days_of_week.is_empty() => {
             let days: Vec<&str> = rule
                 .days_of_week
                 .iter()
-                .filter_map(|&d| DAY_SHORT.get(d as usize).copied())
+                .filter_map(|&d| DAY_SHORT.get(d as usize).map(|s| t(s)))
                 .collect();
-            format!("Every {}", days.join(", "))
+            tf!("Every {days}", days = days.join(", "))
         }
-        Frequency::Weekly => every("Weekly", "weeks"),
-        Frequency::Monthly => every("Monthly", "months"),
-        Frequency::Yearly => every("Yearly", "years"),
-        Frequency::Weekdays => "Every weekday (Mon-Fri)".to_string(),
+        Frequency::Weekly => every("Weekly", "Every {n} week", "Every {n} weeks"),
+        Frequency::Monthly => every("Monthly", "Every {n} month", "Every {n} months"),
+        Frequency::Yearly => every("Yearly", "Every {n} year", "Every {n} years"),
+        Frequency::Weekdays => t("Every weekday (Mon-Fri)").to_string(),
         Frequency::Custom => match rule.custom_unit {
-            Some(unit) => {
-                let name = match unit {
-                    Unit::Hours => "hour",
-                    Unit::Days => "day",
-                    Unit::Weeks => "week",
-                    Unit::Months => "month",
-                    Unit::Years => "year",
-                };
-                format!("Every {n} {name}{}", if n == 1 { "" } else { "s" })
-            }
-            None => "Custom".to_string(),
+            Some(unit) => match unit {
+                Unit::Hours => tn!("Every {n} hour", "Every {n} hours", n),
+                Unit::Days => tn!("Every {n} day", "Every {n} days", n),
+                Unit::Weeks => tn!("Every {n} week", "Every {n} weeks", n),
+                Unit::Months => tn!("Every {n} month", "Every {n} months", n),
+                Unit::Years => tn!("Every {n} year", "Every {n} years", n),
+            },
+            None => t("Custom").to_string(),
         },
     };
     if let Some(time) = &rule.time {
-        out += &format!(" at {}", format_time(time));
+        out += &tf!(" at {time}", time = format_time(time));
     }
     if let Some(end) = rule.end_date {
-        out += &format!(" until {}", end.format("%b %-d, %Y"));
+        out += &tf!(" until {date}", date = end.lformat(t("%b %-d, %Y")));
     }
     out
 }

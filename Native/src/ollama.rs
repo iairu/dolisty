@@ -209,7 +209,7 @@ impl Response {
         let mut s = String::new();
         self.body
             .read_to_string(&mut s)
-            .map_err(|e| format!("Could not read the answer: {e}"))?;
+            .map_err(|e| crate::i18n::tf!("Could not read the answer: {error}", error = e))?;
         Ok(s)
     }
 }
@@ -221,9 +221,15 @@ fn request(base: &str, method: &str, path: &str, body: Option<&str>) -> Result<R
         .ok_or_else(|| format!("{base} is not an http:// address"))?;
     let addrs: Vec<_> = authority
         .to_socket_addrs()
-        .map_err(|e| format!("Unknown address {authority}: {e}"))?
+        .map_err(|e| {
+            crate::i18n::tf!(
+                "Unknown address {address}: {error}",
+                address = authority,
+                error = e
+            )
+        })?
         .collect();
-    let mut last = format!("Nothing at {authority}");
+    let mut last = crate::i18n::tf!("Nothing at {address}", address = authority);
     let mut stream = None;
     for addr in addrs {
         match TcpStream::connect_timeout(&addr, CONNECT_TIMEOUT) {
@@ -246,14 +252,24 @@ fn request(base: &str, method: &str, path: &str, body: Option<&str>) -> Result<R
     stream
         .write_all(head.as_bytes())
         .and_then(|_| stream.write_all(body.as_bytes()))
-        .map_err(|e| format!("Could not send to {authority}: {e}"))?;
+        .map_err(|e| {
+            crate::i18n::tf!(
+                "Could not send to {address}: {error}",
+                address = authority,
+                error = e
+            )
+        })?;
     read_response(Box::new(BufReader::new(stream)))
 }
 
 fn connect_error(e: &std::io::Error) -> String {
     match e.kind() {
-        std::io::ErrorKind::ConnectionRefused => "Nothing is listening there".into(),
-        std::io::ErrorKind::TimedOut | std::io::ErrorKind::WouldBlock => "No answer".into(),
+        std::io::ErrorKind::ConnectionRefused => {
+            crate::i18n::t("Nothing is listening there").into()
+        }
+        std::io::ErrorKind::TimedOut | std::io::ErrorKind::WouldBlock => {
+            crate::i18n::t("No answer").into()
+        }
         _ => e.to_string(),
     }
 }
@@ -262,19 +278,19 @@ fn read_response(mut reader: Box<dyn BufRead + Send>) -> Result<Response, String
     let mut line = String::new();
     reader
         .read_line(&mut line)
-        .map_err(|e| format!("No answer: {e}"))?;
+        .map_err(|e| crate::i18n::tf!("No answer: {error}", error = e))?;
     let status: u16 = line
         .split_whitespace()
         .nth(1)
         .and_then(|s| s.parse().ok())
-        .ok_or_else(|| "This is not an Ollama server".to_string())?;
+        .ok_or_else(|| crate::i18n::t("This is not an Ollama server").to_string())?;
     let mut chunked = false;
     let mut length: Option<u64> = None;
     loop {
         line.clear();
         let n = reader
             .read_line(&mut line)
-            .map_err(|e| format!("The answer broke off: {e}"))?;
+            .map_err(|e| crate::i18n::tf!("The answer broke off: {error}", error = e))?;
         let header = line.trim_end();
         if n == 0 || header.is_empty() {
             break;
@@ -351,7 +367,7 @@ fn api_error(status: u16, body: &str) -> String {
     }
     match serde_json::from_str::<E>(body) {
         Ok(e) => e.error,
-        Err(_) => format!("Ollama answered {status}"),
+        Err(_) => crate::i18n::tf!("Ollama answered {status}", status = status),
     }
 }
 
@@ -377,7 +393,7 @@ pub fn probe(url: &str) -> Result<(String, Vec<String>), String> {
         return Err(api_error(status, &text));
     }
     let version = serde_json::from_str::<Version>(&text)
-        .map_err(|_| "This is not an Ollama server".to_string())?
+        .map_err(|_| crate::i18n::t("This is not an Ollama server").to_string())?
         .version;
     let response = request(url, "GET", "/api/tags", None)?;
     let status = response.status;
@@ -386,7 +402,7 @@ pub fn probe(url: &str) -> Result<(String, Vec<String>), String> {
         return Err(api_error(status, &text));
     }
     let mut models: Vec<String> = serde_json::from_str::<Tags>(&text)
-        .map_err(|e| format!("Could not read the model list: {e}"))?
+        .map_err(|e| crate::i18n::tf!("Could not read the model list: {error}", error = e))?
         .models
         .into_iter()
         .map(|m| m.name)
@@ -459,7 +475,7 @@ fn stream_chat(
         line.clear();
         let n = body
             .read_line(&mut line)
-            .map_err(|e| format!("The answer broke off: {e}"))?;
+            .map_err(|e| crate::i18n::tf!("The answer broke off: {error}", error = e))?;
         if n == 0 {
             return Ok(());
         }
@@ -467,7 +483,7 @@ fn stream_chat(
             continue;
         }
         let parsed: ChatLine = serde_json::from_str(line.trim())
-            .map_err(|e| format!("Could not read the answer: {e}"))?;
+            .map_err(|e| crate::i18n::tf!("Could not read the answer: {error}", error = e))?;
         if let Some(error) = parsed.error {
             return Err(error);
         }

@@ -4,6 +4,8 @@
 use super::model::*;
 use super::parser::Parsed;
 use super::recurrence;
+use crate::i18n::LocalFormat;
+use crate::i18n::{t, tf, tn};
 use chrono::{Duration, Local, NaiveDate, NaiveDateTime, Utc};
 use std::collections::{BTreeMap, HashSet};
 
@@ -41,11 +43,11 @@ impl GroupBy {
     ];
     pub fn label(self) -> &'static str {
         match self {
-            GroupBy::None => "None",
-            GroupBy::Date => "Date",
-            GroupBy::Project => "Project",
-            GroupBy::Section => "Section",
-            GroupBy::Priority => "Priority",
+            GroupBy::None => t("None"),
+            GroupBy::Date => t("Date"),
+            GroupBy::Project => t("Project"),
+            GroupBy::Section => t("Section"),
+            GroupBy::Priority => t("Priority"),
         }
     }
     pub fn id(self) -> &'static str {
@@ -82,10 +84,10 @@ impl SortBy {
     ];
     pub fn label(self) -> &'static str {
         match self {
-            SortBy::Default => "Default",
-            SortBy::Priority => "Priority",
-            SortBy::Date => "Date",
-            SortBy::Name => "Name",
+            SortBy::Default => t("Default"),
+            SortBy::Priority => t("Priority"),
+            SortBy::Date => t("Date"),
+            SortBy::Name => t("Name"),
         }
     }
     pub fn id(self) -> &'static str {
@@ -142,14 +144,14 @@ pub enum Target {
 
 pub fn day_label(date: NaiveDate, today: NaiveDate) -> String {
     match (date - today).num_days() {
-        0 => "Today".into(),
-        1 => "Tomorrow".into(),
-        -1 => "Yesterday".into(),
-        2..=6 => date.format("%A").to_string(),
+        0 => t("Today").into(),
+        1 => t("Tomorrow").into(),
+        -1 => t("Yesterday").into(),
+        2..=6 => date.lformat(crate::i18n::t("%A")).to_string(),
         _ if date.format("%Y").to_string() == today.format("%Y").to_string() => {
-            date.format("%-d %b").to_string()
+            date.lformat(crate::i18n::t("%-d %b")).to_string()
         }
-        _ => date.format("%-d %b %Y").to_string(),
+        _ => date.lformat(crate::i18n::t("%-d %b %Y")).to_string(),
     }
 }
 
@@ -166,7 +168,7 @@ impl AppData {
     pub fn project_name(&self, id: Option<&str>) -> String {
         id.and_then(|id| self.project(id))
             .map(|p| p.name.clone())
-            .unwrap_or_else(|| "Inbox".into())
+            .unwrap_or_else(|| t("Inbox").into())
     }
     pub fn project_by_name(&self, name: &str) -> Option<&Project> {
         let key = name.to_lowercase();
@@ -665,16 +667,24 @@ impl AppData {
             let (key, label, overdue, target) = match group {
                 GroupBy::None => ("all".to_string(), String::new(), false, Target::Nothing),
                 GroupBy::Date => match t.due_date {
-                    Some(d) if d < today && !t.is_checked => {
-                        ("0".into(), "Overdue".into(), true, Target::Nothing)
-                    }
+                    Some(d) if d < today && !t.is_checked => (
+                        "0".into(),
+                        crate::i18n::t("Overdue").into(),
+                        true,
+                        Target::Nothing,
+                    ),
                     Some(d) => (
                         format!("1{}", d.format("%Y%m%d")),
                         day_label(d, today),
                         false,
                         Target::Date(Some(d)),
                     ),
-                    None => ("9".into(), "No date".into(), false, Target::Date(None)),
+                    None => (
+                        "9".into(),
+                        crate::i18n::t("No date").into(),
+                        false,
+                        Target::Date(None),
+                    ),
                 },
                 GroupBy::Project => {
                     let name = self.project_name(t.project_id.as_deref());
@@ -698,7 +708,7 @@ impl AppData {
                     ),
                     None => (
                         "0".into(),
-                        "No section".into(),
+                        crate::i18n::t("No section").into(),
                         false,
                         Target::Section(None),
                     ),
@@ -706,9 +716,9 @@ impl AppData {
                 GroupBy::Priority => (
                     t.priority.to_string(),
                     if t.priority >= 4 {
-                        "No priority".into()
+                        crate::i18n::t("No priority").into()
                     } else {
-                        format!("Priority {}", t.priority)
+                        tf!("Priority {n}", n = t.priority)
                     },
                     false,
                     Target::Priority(t.priority),
@@ -730,7 +740,7 @@ impl AppData {
             if !buckets.iter().any(|b| b.key == "0") {
                 buckets.push(Bucket {
                     key: "0".into(),
-                    label: "No section".into(),
+                    label: t("No section").into(),
                     overdue: false,
                     target: Target::Section(None),
                     tasks: Vec::new(),
@@ -853,12 +863,11 @@ impl AppData {
 
 /// "30 minutes before", "1 day before", "At the due time".
 pub fn describe_reminder(before: i32) -> String {
-    let plural = |n: i32, unit: &str| format!("{n} {unit}{} before", if n == 1 { "" } else { "s" });
     match before {
-        0 => "At the due time".into(),
-        b if b % 1440 == 0 => plural(b / 1440, "day"),
-        b if b % 60 == 0 => plural(b / 60, "hour"),
-        b => plural(b, "minute"),
+        0 => t("At the due time").into(),
+        b if b % 1440 == 0 => tn!("{n} day before", "{n} days before", b / 1440),
+        b if b % 60 == 0 => tn!("{n} hour before", "{n} hours before", b / 60),
+        b => tn!("{n} minute before", "{n} minutes before", b),
     }
 }
 

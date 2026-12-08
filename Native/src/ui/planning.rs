@@ -7,6 +7,8 @@ use super::widgets;
 use crate::core::filter;
 use crate::core::model::{SavedFilter, Task};
 use crate::core::ops::{self, View};
+use crate::i18n::LocalFormat;
+use crate::i18n::{t, tf, tn};
 use chrono::{Datelike, Duration, NaiveDate};
 use eframe::egui::{
     self, pos2, vec2, Align2, CornerRadius, Id, Rect, Sense, Stroke, StrokeKind, Ui,
@@ -63,9 +65,9 @@ impl App {
         match action {
             Action::Someday(ids, on) => {
                 self.checkpoint(if on {
-                    "Move to Someday"
+                    t("Move to Someday")
                 } else {
-                    "Back from Someday"
+                    t("Back from Someday")
                 });
                 for id in &ids {
                     self.data.edit(id, "someday", |t| {
@@ -89,7 +91,7 @@ impl App {
                 self.focus_dialog = true;
             }
             Action::SaveFilter(id, name, query) => {
-                self.checkpoint("Save filter");
+                self.checkpoint(t("Save filter"));
                 let id = match id.and_then(|id| self.data.filters.iter_mut().find(|f| f.id == id)) {
                     Some(f) => {
                         f.name = name;
@@ -113,7 +115,7 @@ impl App {
                 self.apply(Action::Go(View::Filter(id)));
             }
             Action::DeleteFilter(id) => {
-                self.checkpoint("Delete filter");
+                self.checkpoint(t("Delete filter"));
                 self.data.filters.retain(|f| f.id != id);
                 if self.view == View::Filter(id) {
                     self.view = View::Inbox;
@@ -127,7 +129,9 @@ impl App {
             Action::PlanDay => {
                 let ids = plan_candidates(&self.data, self.today());
                 if ids.is_empty() {
-                    self.toast("Nothing to plan: no late, due or undated important tasks.");
+                    self.toast(t(t(
+                        "Nothing to plan: no late, due or undated important tasks.",
+                    )));
                 } else {
                     self.dialog = Dialog::PlanDay {
                         ids,
@@ -189,12 +193,12 @@ impl App {
                 let response = egui::Modal::new(Id::unique("filter-editor")).show(ctx, |ui| {
                     ui.set_width(width);
                     ui.label(
-                        egui::RichText::new(if id.is_some() { "Edit filter" } else { "New filter" })
+                        egui::RichText::new(if id.is_some() { t("Edit filter") } else { t("New filter") })
                             .font(theme::display(18.0)),
                     );
                     ui.add(
                         egui::TextEdit::singleline(name)
-                            .hint_text("Name")
+                            .hint_text(t("Name"))
                             .desired_width(f32::INFINITY)
                             .id(Id::unique("filter-name")),
                     );
@@ -211,19 +215,19 @@ impl App {
                     }
                     match &preview {
                         Some(Ok(n)) => ui.label(
-                            egui::RichText::new(format!("{n} task{} match.", if *n == 1 { "" } else { "s" }))
+                            egui::RichText::new(tn!("{n} task matches.", "{n} tasks match.", *n))
                                 .color(p.muted),
                         ),
                         Some(Err(e)) => ui.label(egui::RichText::new(e).color(p.accent_text)),
                         None => ui.label(""),
                     };
                     ui.label(
-                        egui::RichText::new("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, recurring, someday, subtask, has notes, duration, completed, or words to search for.")
+                        egui::RichText::new(t("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, recurring, someday, subtask, has notes, duration, completed, or words to search for."))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
                     ui.horizontal_wrapped(|ui| {
-                        ui.label(egui::RichText::new("Start from:").font(theme::body(12.0)).color(p.muted));
+                        ui.label(egui::RichText::new(t("Start from:")).font(theme::body(12.0)).color(p.muted));
                         for (label, q) in filter::EXAMPLES {
                             if ui.small_button(label).clicked() {
                                 *query = q.to_string();
@@ -237,7 +241,7 @@ impl App {
                     ui.horizontal(|ui| {
                         let ok = !name.trim().is_empty() && matches!(preview, Some(Ok(_)));
                         if ui
-                            .add_enabled(ok, egui::Button::new("Save filter"))
+                            .add_enabled(ok, egui::Button::new(t("Save filter")))
                             .clicked()
                         {
                             run = Some(Action::SaveFilter(
@@ -247,7 +251,7 @@ impl App {
                             ));
                             close = true;
                         }
-                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
                             close = true;
                         }
                     });
@@ -259,21 +263,26 @@ impl App {
                 let response = egui::Modal::new(Id::unique("plan-day")).show(ctx, |ui| {
                     ui.set_width(width);
                     ui.horizontal(|ui| {
-                        ui.label(egui::RichText::new("Plan my day").font(theme::display(18.0)));
+                        ui.label(egui::RichText::new(t("Plan my day")).font(theme::display(18.0)));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             ui.label(
-                                egui::RichText::new(format!("{} of {total}", (*at + 1).min(total)))
-                                    .color(p.muted),
+                                egui::RichText::new(tf!(
+                                    "{at} of {total}",
+                                    at = (*at + 1).min(total),
+                                    total = total
+                                ))
+                                .color(p.muted),
                             );
                         });
                     });
                     let Some(task) = &plan_task else {
-                        ui.label(format!(
-                            "Done. {planned} task{} planned.",
-                            if *planned == 1 { "" } else { "s" }
+                        ui.label(tn!(
+                            "Done. {n} task planned.",
+                            "Done. {n} tasks planned.",
+                            *planned
                         ));
                         ui.add_space(6.0);
-                        if widgets::primary_button(ui, &p, "Show Today").clicked() {
+                        if widgets::primary_button(ui, &p, t("Show Today")).clicked() {
                             run = Some(Action::Go(View::Today));
                             close = true;
                         }
@@ -284,15 +293,18 @@ impl App {
                     let mut facts = vec![plan_project.clone().unwrap_or_default()];
                     if let Some(d) = task.due_date {
                         facts.push(if d < today {
-                            format!("was due {}", ops::day_label(d, today).to_lowercase())
+                            tf!(
+                                "was due {day}",
+                                day = ops::day_label(d, today).to_lowercase()
+                            )
                         } else {
-                            format!("due {}", ops::day_label(d, today).to_lowercase())
+                            tf!("due {day}", day = ops::day_label(d, today).to_lowercase())
                         });
                     }
                     if let Some(d) = task.deadline {
-                        facts.push(format!(
-                            "deadline {}",
-                            ops::day_label(d, today).to_lowercase()
+                        facts.push(tf!(
+                            "deadline {day}",
+                            day = ops::day_label(d, today).to_lowercase()
                         ));
                     }
                     if task.priority < 4 {
@@ -302,11 +314,11 @@ impl App {
                     ui.add_space(8.0);
                     ui.horizontal_wrapped(|ui| {
                         for (label, what) in [
-                            ("Today", "today"),
-                            ("Tomorrow", "tomorrow"),
-                            ("Next week", "next week"),
-                            ("Someday", "someday"),
-                            ("Done", "done"),
+                            (t("Today"), "today"),
+                            (t("Tomorrow"), "tomorrow"),
+                            (t("Next week"), "next week"),
+                            (t("Someday"), "someday"),
+                            (t("Done"), "done"),
                         ] {
                             let button = if what == "today" {
                                 widgets::primary_button(ui, &p, label)
@@ -317,12 +329,12 @@ impl App {
                                 step = Some((task.id.clone(), what));
                             }
                         }
-                        if widgets::quiet_button(ui, &p, "Skip").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Skip")).clicked() {
                             step = Some((task.id.clone(), "skip"));
                         }
                     });
                     ui.add_space(4.0);
-                    if widgets::quiet_button(ui, &p, "Stop planning").clicked() {
+                    if widgets::quiet_button(ui, &p, t("Stop planning")).clicked() {
                         close = true;
                     }
                 });
@@ -389,10 +401,10 @@ impl App {
             boxes[i].push(t.id.clone());
         }
         let titles = [
-            ("Do first", "Important and urgent"),
-            ("Schedule", "Important, not urgent"),
-            ("Fit in", "Urgent, less important"),
-            ("Later", "Neither"),
+            (t("Do first"), t("Important and urgent")),
+            (t("Schedule"), t("Important, not urgent")),
+            (t("Fit in"), t("Urgent, less important")),
+            (t("Later"), t("Neither")),
         ];
         let colours = [p.accent, p.p3, p.p2, p.muted];
         let side = if self.narrow() { 12.0 } else { 20.0 };
@@ -466,7 +478,7 @@ impl App {
                         ui.horizontal(|ui| {
                             ui.add_space(14.0);
                             ui.label(
-                                egui::RichText::new("Drop tasks here")
+                                egui::RichText::new(t("Drop tasks here"))
                                     .font(theme::body(12.0))
                                     .color(p.muted),
                             );
@@ -490,7 +502,7 @@ impl App {
         let Some(t) = self.data.task(id).cloned() else {
             return;
         };
-        self.checkpoint("Move in matrix");
+        self.checkpoint(crate::i18n::t("Move in matrix"));
         self.data.edit(id, "priority", |task| {
             if want_important && !important(&t) {
                 task.priority = 2;
@@ -520,20 +532,20 @@ impl App {
         let side = if self.narrow() { 12.0 } else { 20.0 };
         ui.horizontal(|ui| {
             ui.add_space(side);
-            if ui.button("‹").on_hover_text("Earlier").clicked() {
+            if ui.button("‹").on_hover_text(t("Earlier")).clicked() {
                 self.month -= Duration::days(7);
             }
-            if ui.button("Today").clicked() {
+            if ui.button(t("Today")).clicked() {
                 self.month = today;
             }
-            if ui.button("›").on_hover_text("Later").clicked() {
+            if ui.button("›").on_hover_text(t("Later")).clicked() {
                 self.month += Duration::days(7);
             }
             ui.label(
                 egui::RichText::new(format!(
                     "{} – {}",
-                    start.format("%-d %b"),
-                    end.format("%-d %b %Y")
+                    start.lformat(t("%-d %b")),
+                    end.lformat(t("%-d %b %Y"))
                 ))
                 .font(theme::semi(14.0)),
             );
@@ -607,7 +619,7 @@ impl App {
                         painter.text(
                             pos2(x + 3.0, origin.y + 2.0),
                             Align2::LEFT_TOP,
-                            day.format("%-d %b").to_string(),
+                            day.lformat(t("%-d %b")).to_string(),
                             theme::body(11.0),
                             p.muted,
                         );
@@ -615,7 +627,7 @@ impl App {
                     painter.text(
                         pos2(x + day_w / 2.0, origin.y + 16.0),
                         Align2::CENTER_TOP,
-                        day.format("%a").to_string().chars().next().unwrap_or(' ').to_string(),
+                        day.lformat(crate::i18n::t("%a")).to_string().chars().next().unwrap_or(' ').to_string(),
                         theme::mono(9.5),
                         if day == today { p.accent_text } else { p.muted },
                     );
@@ -669,8 +681,8 @@ impl App {
                     }
                     let response = response.on_hover_text(format!(
                         "{title}\n{}{}",
-                        from.format("%a %-d %b"),
-                        if to != from { format!(" – {}", to.format("%a %-d %b")) } else { String::new() }
+                        from.lformat(t("%a %-d %b")),
+                        if to != from { format!(" – {}", to.lformat(crate::i18n::t("%a %-d %b"))) } else { String::new() }
                     ));
                     if response.clicked() {
                         self.act(Action::Open(id.clone()));
@@ -694,13 +706,13 @@ impl App {
                     painter.text(
                         pos2(origin.x, origin.y + 44.0),
                         Align2::LEFT_TOP,
-                        "No dated tasks in these five weeks. Give tasks a date and a deadline to see them as bars.",
+                        t("No dated tasks in these five weeks. Give tasks a date and a deadline to see them as bars."),
                         theme::body(13.0),
                         p.muted,
                     );
                 }
                 if let Some((id, days)) = moved {
-                    self.checkpoint("Move on timeline");
+                    self.checkpoint(t("Move on timeline"));
                     self.data.edit(&id, "dueDate", |t| {
                         t.due_date = t.due_date.map(|d| d + Duration::days(days));
                         t.deadline = t.deadline.map(|d| d + Duration::days(days));
@@ -715,8 +727,8 @@ impl App {
         if self.view == View::Today
             && self.page == Page::Tasks
             && matches!(self.mode, Mode::List | Mode::Board)
-            && widgets::quiet_button(ui, &self.pal, "Plan my day")
-                .on_hover_text("Go through late, due and important tasks one at a time")
+            && widgets::quiet_button(ui, &self.pal, t("Plan my day"))
+                .on_hover_text(t("Go through late, due and important tasks one at a time"))
                 .clicked()
         {
             self.act(Action::PlanDay);

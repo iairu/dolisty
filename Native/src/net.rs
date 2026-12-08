@@ -119,7 +119,7 @@ impl Cipher {
         let sealed = self
             .0
             .encrypt(Nonce::from_slice(&nonce), plain)
-            .map_err(|_| "could not encrypt".to_string())?;
+            .map_err(|_| crate::i18n::t("could not encrypt").to_string())?;
         let len = (sealed.len() + 12) as u32;
         let mut frame = Vec::with_capacity(sealed.len() + 16);
         frame.extend_from_slice(&len.to_be_bytes());
@@ -132,13 +132,13 @@ impl Cipher {
         stream.read_exact(&mut len).map_err(|e| e.to_string())?;
         let len = u32::from_be_bytes(len) as usize;
         if !(12 + 16..=MAX_FRAME).contains(&len) {
-            return Err("not a Dolisty sync message".into());
+            return Err(crate::i18n::t("not a Dolisty sync message").into());
         }
         let mut body = vec![0u8; len];
         stream.read_exact(&mut body).map_err(|e| e.to_string())?;
         self.0
             .decrypt(Nonce::from_slice(&body[..12]), &body[12..])
-            .map_err(|_| "the other computer has a different sync code".to_string())
+            .map_err(|_| crate::i18n::t("the other computer has a different sync code").to_string())
     }
 }
 
@@ -229,8 +229,10 @@ impl Sync {
                 thread::spawn(move || listen(listener, key, config, shared, tx, stop, wake));
             }
             Err(e) => {
-                shared.lock().unwrap().status.error =
-                    Some(format!("Could not listen for other computers: {e}"));
+                shared.lock().unwrap().status.error = Some(crate::i18n::tf!(
+                    "Could not listen for other computers: {error}",
+                    error = e
+                ));
             }
         }
         {
@@ -326,7 +328,7 @@ fn listen(
                     let bytes = cipher.receive(&mut stream)?;
                     let msg: Message = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
                     if !fresh(msg.sent) || msg.device_id == config.device_id {
-                        return Err("refused an old or looped-back message".into());
+                        return Err(crate::i18n::t("refused an old or looped-back message").into());
                     }
                     let local = shared.lock().unwrap().local.clone();
                     let mut merged = AppData {
@@ -371,7 +373,7 @@ fn exchange(
     local: SyncDoc,
 ) -> Result<(String, SyncDoc), String> {
     let mut stream = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
-        .map_err(|e| format!("could not connect: {e}"))?;
+        .map_err(|e| crate::i18n::tf!("could not connect: {error}", error = e))?;
     let _ = stream.set_read_timeout(Some(Duration::from_secs(60)));
     let _ = stream.set_write_timeout(Some(Duration::from_secs(30)));
     let cipher = Cipher::new(key);
@@ -388,7 +390,7 @@ fn exchange(
     let reply: Message =
         serde_json::from_slice(&cipher.receive(&mut stream)?).map_err(|e| e.to_string())?;
     if !fresh(reply.sent) {
-        return Err("the other computer's clock is more than a day off".into());
+        return Err(crate::i18n::t("the other computer's clock is more than a day off").into());
     }
     Ok((reply.device_name, reply.doc))
 }

@@ -9,9 +9,9 @@ pub const HAS_TRAY: bool = cfg!(windows);
 
 /// Said under the shortcut in Settings.
 pub const NOTE: &str = if cfg!(target_os = "linux") {
-    "Opens quick add from any app while Dolisty runs. On Linux this works in X11 sessions; under Wayland, bind the command dolisty --quick-add in the system's keyboard settings."
+    crate::i18n::mark("Opens quick add from any app while Dolisty runs. On Linux this works in X11 sessions; under Wayland, bind the command dolisty --quick-add in the system's keyboard settings.")
 } else {
-    "Opens quick add from any app while Dolisty runs."
+    crate::i18n::mark("Opens quick add from any app while Dolisty runs.")
 };
 
 /// What the shortcut or the tray menu asked for.
@@ -71,7 +71,10 @@ impl Hotkeys {
             Ok(m) => (Some(m), None),
             Err(e) => (
                 None,
-                Some(format!("The global shortcut is not available here: {e}")),
+                Some(crate::i18n::tf!(
+                    "The global shortcut is not available here: {error}",
+                    error = e
+                )),
             ),
         };
         Hotkeys {
@@ -115,10 +118,19 @@ impl Hotkeys {
                 Err(e) => {
                     // Remember the attempt so it is not retried every frame.
                     self.current = Some((spec.to_string(), key));
-                    self.error = Some(format!("{spec} could not be taken: {e}"));
+                    self.error = Some(crate::i18n::tf!(
+                        "{shortcut} could not be taken: {error}",
+                        shortcut = spec,
+                        error = e
+                    ));
                 }
             },
-            None => self.error = Some(format!("{spec} is not a shortcut Dolisty knows")),
+            None => {
+                self.error = Some(crate::i18n::tf!(
+                    "{shortcut} is not a shortcut Dolisty knows",
+                    shortcut = spec
+                ))
+            }
         }
     }
 
@@ -165,9 +177,9 @@ mod tray {
             let img = image::load_from_memory(png).ok()?.to_rgba8();
             let (w, h) = img.dimensions();
             let icon = tray_icon::Icon::from_rgba(img.into_raw(), w, h).ok()?;
-            let quick = MenuItem::new("Quick add", true, None);
-            let show = MenuItem::new("Open Dolisty", true, None);
-            let quit = MenuItem::new("Quit", true, None);
+            let quick = MenuItem::new(crate::i18n::t("Quick add"), true, None);
+            let show = MenuItem::new(crate::i18n::t("Open Dolisty"), true, None);
+            let quit = MenuItem::new(crate::i18n::t("Quit"), true, None);
             let menu = Menu::new();
             menu.append_items(&[&quick, &show, &PredefinedMenuItem::separator(), &quit])
                 .ok()?;

@@ -146,8 +146,8 @@ fn main() -> eframe::Result<()> {
         eprintln!("Dolisty could not open its window: {error}");
         rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
-            .set_title("Dolisty could not start")
-            .set_description(format!("Dolisty could not open its window.\n\n{error}\n\nUpdating the graphics driver usually fixes this. Your tasks are untouched."))
+            .set_title(dolisty::i18n::t("Dolisty could not start"))
+            .set_description(dolisty::i18n::tf!("Dolisty could not open its window.\n\n{error}\n\nUpdating the graphics driver usually fixes this. Your tasks are untouched.", error = error))
             .show();
     }
     result

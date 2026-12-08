@@ -45,7 +45,11 @@ impl Store {
             Err(e) => {
                 return (
                     AppData::default(),
-                    Some(format!("Could not read {}: {e}", path.display())),
+                    Some(crate::i18n::tf!(
+                        "Could not read {path}: {error}",
+                        path = path.display(),
+                        error = e
+                    )),
                 )
             }
         };
@@ -61,9 +65,9 @@ impl Store {
                 ));
                 let kept = fs::rename(&path, &aside).is_ok();
                 let note = if kept {
-                    format!("The data file could not be read ({e}). It was kept as {} and Dolisty started empty.", aside.display())
+                    crate::i18n::tf!("The data file could not be read ({error}). It was kept as {path} and Dolisty started empty.", error = e, path = aside.display())
                 } else {
-                    format!("The data file could not be read ({e}).")
+                    crate::i18n::tf!("The data file could not be read ({error}).", error = e)
                 };
                 (AppData::default(), Some(note))
             }
@@ -280,13 +284,13 @@ pub struct Imported {
 /// comments of both.
 pub fn import_json(data: &mut AppData, text: &str) -> Result<Imported, String> {
     let backup: Backup = serde_json::from_str(text)
-        .map_err(|e| format!("This file is not a Dolisty backup: {e}"))?;
+        .map_err(|e| crate::i18n::tf!("This file is not a Dolisty backup: {error}", error = e))?;
     if backup.tasks.is_empty()
         && backup.projects.is_empty()
         && backup.project_groups.is_empty()
         && backup.sections.is_empty()
     {
-        return Err("This file holds no tasks or projects.".into());
+        return Err(crate::i18n::t("This file holds no tasks or projects.").into());
     }
     let mut out = Imported::default();
     let index: HashMap<String, usize> = data

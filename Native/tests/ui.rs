@@ -417,7 +417,9 @@ fn the_window_buttons_work_while_a_task_is_open() {
 fn a_wide_window_docks_the_sidebar_and_keeps_its_own_compact_setting() {
     let mut app = demo_app();
     app.data.settings.compact_mode = false;
-    let mut t = harness(app);
+    // Roomy rows need a little more width for every header control to fit
+    // beside the title; narrower, they fold into the view options menu.
+    let mut t = harness_sized(app, 1440.0, 800.0);
     assert_eq!(t.app().layout, Layout::Wide);
     assert!(
         !t.app().compact(),

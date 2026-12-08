@@ -4,6 +4,7 @@
 use super::app::App;
 use crate::core::model::AppData;
 use crate::core::sync;
+use crate::i18n::t;
 use crate::net;
 use eframe::egui;
 use std::time::{Duration, Instant};
@@ -90,7 +91,7 @@ impl App {
                         ..data
                     }));
                     if changed {
-                        self.toast("Took in changes made outside this window.");
+                        self.toast(t("Took in changes made outside this window."));
                     }
                 }
             }

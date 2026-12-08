@@ -9,6 +9,7 @@
 use super::app::{App, SIDEBAR_W};
 use super::theme;
 use super::widgets;
+use crate::i18n::t;
 use eframe::egui::accesskit::Role;
 use eframe::egui::text::LayoutJob;
 use eframe::egui::viewport::ResizeDirection;
@@ -79,7 +80,7 @@ impl App {
         let buttons = BUTTON_W * 3.0;
         let strip = Rect::from_min_max(bar.min, pos2(bar.right() - buttons, bar.bottom()));
         let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::click_and_drag());
-        drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, "Dolisty title bar"));
+        drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, t("Dolisty title bar")));
         if drag.double_clicked() {
             self.window_cmd
                 .push(ViewportCommand::Maximized(!self.maximized));
@@ -103,7 +104,7 @@ impl App {
             let r = Rect::from_min_size(pos2(x, bar.top() + 4.0), vec2(36.0, bar.height() - 8.0));
             let response = ui.interact(r, Id::unique("titlebar-menu"), Sense::click());
             let open = self.narrow() && self.drawer_open;
-            response.widget_info(|| WidgetInfo::selected(Role::Button, true, open, "Menu"));
+            response.widget_info(|| WidgetInfo::selected(Role::Button, true, open, t("Menu")));
             if response.hovered() || open {
                 painter.rect_filled(r, CornerRadius::same(p.look.radius()), hover_fill);
             }
@@ -114,7 +115,7 @@ impl App {
                     Stroke::new(1.6, text),
                 );
             }
-            if response.on_hover_text("Show the sidebar (M)").clicked() {
+            if response.on_hover_text(t("Show the sidebar (M)")).clicked() {
                 self.toggle_sidebar();
             }
             x = r.right() + 4.0;
@@ -157,11 +158,11 @@ impl App {
         }
 
         let maximise = if self.maximized {
-            "Restore window"
+            t("Restore window")
         } else {
-            "Maximize window"
+            t("Maximize window")
         };
-        for (i, label) in ["Minimize window", maximise, "Close window"]
+        for (i, label) in [t("Minimize window"), maximise, t("Close window")]
             .into_iter()
             .enumerate()
         {

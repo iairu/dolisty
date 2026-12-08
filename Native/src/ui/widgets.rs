@@ -2,6 +2,8 @@
 //! checkbox, keycaps, chips, a month grid and a light Markdown renderer.
 
 use super::theme::{self, Pal};
+use crate::i18n::t;
+use crate::i18n::LocalFormat;
 use chrono::{Datelike, Duration, NaiveDate};
 use eframe::egui::accesskit::Role;
 use eframe::egui::text::{LayoutJob, TextFormat, TextWrapping};
@@ -310,7 +312,15 @@ pub fn grid_start(month: NaiveDate, first_dow: u8) -> NaiveDate {
 }
 
 pub fn weekday_names(first_dow: u8) -> Vec<&'static str> {
-    let names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    let names = [
+        t("Sun"),
+        t("Mon"),
+        t("Tue"),
+        t("Wed"),
+        t("Thu"),
+        t("Fri"),
+        t("Sat"),
+    ];
     (0..7)
         .map(|i| names[(i + first_dow as usize) % 7])
         .collect()
@@ -328,14 +338,17 @@ pub fn date_picker(
     let mut picked = None;
     ui.horizontal(|ui| {
         if quiet_button(ui, p, "‹")
-            .on_hover_text("Previous month")
+            .on_hover_text(t("Previous month"))
             .clicked()
         {
             *month = shift_month(*month, -1);
         }
-        ui.label(egui::RichText::new(month.format("%B %Y").to_string()).font(theme::semi(13.0)));
+        ui.label(
+            egui::RichText::new(month.lformat(crate::i18n::t("%B %Y")).to_string())
+                .font(theme::semi(13.0)),
+        );
         if quiet_button(ui, p, "›")
-            .on_hover_text("Next month")
+            .on_hover_text(t("Next month"))
             .clicked()
         {
             *month = shift_month(*month, 1);
@@ -362,7 +375,7 @@ pub fn date_picker(
                 let day = start + Duration::days(i);
                 let (rect, response) = ui.allocate_exact_size(cell, Sense::click());
                 let in_month = day.month() == month.month();
-                let label = day.format("%-d %B %Y").to_string();
+                let label = day.lformat(t("%-d %B %Y")).to_string();
                 response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
                 if ui.is_rect_visible(rect) {
                     let painter = ui.painter();

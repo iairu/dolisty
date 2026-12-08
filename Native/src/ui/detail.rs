@@ -2,6 +2,8 @@
 //! notes, subtasks, files and comments on one page and the mind map on its own tab.
 
 use super::app::{Action, App, Detail, Tab};
+use crate::i18n::LocalFormat;
+use crate::i18n::{t, tf};
 
 /// Width of the properties pane on the left of the task window.
 const PANE_W: f32 = 264.0;
@@ -50,7 +52,7 @@ impl App {
                             &p,
                             task.is_checked,
                             task.priority,
-                            &format!("Complete {}", task.display_title()),
+                            &tf!("Complete {title}", title = task.display_title()),
                         );
                         if check.clicked() {
                             self.act(Action::Toggle(task.id.clone(), Some(check.rect.center())));
@@ -62,17 +64,17 @@ impl App {
                             .font(theme::display(19.0))
                             .desired_width(ui.available_width() - close_width)
                             .frame(egui::Frame::NONE)
-                            .hint_text("Task name")
+                            .hint_text(t("Task name"))
                             .id(Id::unique("detail-title")),
                     );
                     if edit.gained_focus() {
-                        self.checkpoint("Edit title");
+                        self.checkpoint(t("Edit title"));
                     }
                     if edit.changed() && !d.title.trim().is_empty() {
                         let title = d.title.clone();
                         self.edit_quietly(&task.id, |t| t.title = title);
                     }
-                    if widgets::quiet_button(ui, &p, "Close")
+                    if widgets::quiet_button(ui, &p, t("Close"))
                         .on_hover_text("Esc")
                         .clicked()
                     {
@@ -124,21 +126,24 @@ impl App {
 
                 ui.horizontal(|ui| {
                     ui.label(
-                        egui::RichText::new(format!(
-                            "Created {}",
-                            task.created_date.with_timezone(&Local).format("%-d %b %Y")
+                        egui::RichText::new(tf!(
+                            "Created {date}",
+                            date = task
+                                .created_date
+                                .with_timezone(&Local)
+                                .lformat(t("%-d %b %Y"))
                         ))
                         .font(theme::body(12.0))
                         .color(p.muted),
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui
-                            .button(egui::RichText::new("Delete").color(p.accent_text))
+                            .button(egui::RichText::new(t("Delete")).color(p.accent_text))
                             .clicked()
                         {
                             self.act(Action::AskDelete(vec![task.id.clone()]));
                         }
-                        if widgets::quiet_button(ui, &p, "Duplicate").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Duplicate")).clicked() {
                             self.act(Action::Duplicate(task.id.clone()));
                         }
                     });
@@ -153,11 +158,11 @@ impl App {
     fn detail_tabs(&mut self, ui: &mut Ui, d: &mut Detail, with_properties: bool) {
         let p = self.pal;
         ui.horizontal(|ui| {
-            let mut tabs = vec![(Tab::Details, "Details")];
+            let mut tabs = vec![(Tab::Details, t("Details"))];
             if with_properties {
-                tabs.push((Tab::Properties, "Properties"));
+                tabs.push((Tab::Properties, t("Properties")));
             }
-            tabs.push((Tab::MindMap, "Mind map"));
+            tabs.push((Tab::MindMap, t("Mind map")));
             for (tab, label) in tabs {
                 let active = d.tab == tab;
                 let text = egui::RichText::new(label)
@@ -221,7 +226,7 @@ impl App {
         let today = self.today();
         let full = ui.available_width();
         ui.spacing_mut().item_spacing.y = 6.0;
-        field_label(ui, &p, "Priority");
+        field_label(ui, &p, t("Priority"));
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             let each = (full - 12.0) / 4.0;
@@ -229,7 +234,7 @@ impl App {
                 let active = task.priority == pr;
                 let colour = p.priority(pr);
                 let text = egui::RichText::new(if pr == 4 {
-                    "None".to_string()
+                    t("None").to_string()
                 } else {
                     format!("P{pr}")
                 })
@@ -247,9 +252,9 @@ impl App {
                 if ui
                     .add(button)
                     .on_hover_text(if pr == 4 {
-                        "No priority".to_string()
+                        t("No priority").to_string()
                     } else {
-                        format!("Priority {pr}")
+                        tf!("Priority {n}", n = pr)
                     })
                     .clicked()
                     && !active
@@ -258,11 +263,11 @@ impl App {
                 }
             }
         });
-        field_label(ui, &p, "Date");
+        field_label(ui, &p, t("Date"));
         {
             let label = match task.due_date {
                 Some(date) => ops::day_label(date, today),
-                None => "No date".into(),
+                None => t("No date").into(),
             };
             let overdue = task.due_date.is_some_and(|x| x < today) && !task.is_checked;
             if ui
@@ -284,7 +289,7 @@ impl App {
         if d.picker_open {
             self.date_picker_pane(ui, d, task);
         }
-        field_label(ui, &p, "Time");
+        field_label(ui, &p, t("Time"));
         {
             let time = ui.add(
                 egui::TextEdit::singleline(&mut d.time_input)
@@ -310,9 +315,9 @@ impl App {
                     }
                     Some(_) => {}
                     None => {
-                        self.toast(format!(
-                            "\"{}\" is not a time. Try 9am or 14:30.",
-                            d.time_input.trim()
+                        self.toast(tf!(
+                            "\"{text}\" is not a time. Try 9am or 14:30.",
+                            text = d.time_input.trim()
                         ));
                         d.time_input = task.due_time.clone().unwrap_or_default();
                     }
@@ -320,7 +325,7 @@ impl App {
             }
         }
 
-        field_label(ui, &p, "Repeat");
+        field_label(ui, &p, t("Repeat"));
         ui.horizontal_wrapped(|ui| {
             match task.recurrence_rule.as_ref().filter(|_| task.is_recurring) {
                 Some(rule) => {
@@ -330,7 +335,7 @@ impl App {
                         p.p3,
                         p.p3.gamma_multiply(0.14),
                     );
-                    if widgets::quiet_button(ui, &p, "Stop repeating").clicked() {
+                    if widgets::quiet_button(ui, &p, t("Stop repeating")).clicked() {
                         self.edit_task(&task.id, "recurrence", |t| {
                             t.is_recurring = false;
                             t.recurrence_rule = None;
@@ -360,9 +365,9 @@ impl App {
                                 });
                                 d.repeat_input.clear();
                             }
-                            None => self.toast(format!(
-                                "\"{}\" is not a repeat rule. Try \"every 3 days\".",
-                                d.repeat_input.trim()
+                            None => self.toast(tf!(
+                                "\"{text}\" is not a repeat rule. Try \"every 3 days\".",
+                                text = d.repeat_input.trim()
                             )),
                         }
                     }
@@ -370,10 +375,10 @@ impl App {
             }
         });
         self.detail_planning(ui, d, task, full);
-        field_label(ui, &p, "Project");
+        field_label(ui, &p, t("Project"));
         {
             let projects: Vec<(Option<String>, String)> =
-                std::iter::once((None, "Inbox".to_string()))
+                std::iter::once((None, t("Inbox").to_string()))
                     .chain(
                         self.data
                             .projects
@@ -394,10 +399,10 @@ impl App {
                     }
                 })
                 .response
-                .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Project"));
+                .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Project")));
             if let Some(project) = &task.project_id {
                 let sections: Vec<(Option<String>, String)> =
-                    std::iter::once((None, "No section".to_string()))
+                    std::iter::once((None, t("No section").to_string()))
                         .chain(
                             self.data
                                 .sections_of(project)
@@ -410,8 +415,8 @@ impl App {
                         .iter()
                         .find(|s| s.0 == task.section_id)
                         .map(|s| s.1.clone())
-                        .unwrap_or_else(|| "No section".into());
-                    field_label(ui, &p, "Section");
+                        .unwrap_or_else(|| t("No section").into());
+                    field_label(ui, &p, t("Section"));
                     egui::ComboBox::from_id_salt("detail-section")
                         .selected_text(current)
                         .width(full)
@@ -429,16 +434,16 @@ impl App {
                             }
                         })
                         .response
-                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Section"));
+                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Section")));
                 }
             }
         }
 
-        field_label(ui, &p, "Tags");
+        field_label(ui, &p, t("Tags"));
         ui.horizontal_wrapped(|ui| {
             for tag in &task.tags {
                 if widgets::chip(ui, &format!("@{tag}  ×"), p.p2, p.p2.gamma_multiply(0.14))
-                    .on_hover_text("Remove this tag")
+                    .on_hover_text(t("Remove this tag"))
                     .clicked()
                 {
                     let tag = tag.clone();
@@ -447,7 +452,7 @@ impl App {
             }
             let edit = ui.add(
                 egui::TextEdit::singleline(&mut d.tag_input)
-                    .hint_text("Add a tag, press Enter")
+                    .hint_text(t("Add a tag, press Enter"))
                     .desired_width(full)
                     .id(Id::unique("detail-tag")),
             );
@@ -466,7 +471,7 @@ impl App {
     fn detail_planning(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task, full: f32) {
         let p = self.pal;
         let today = self.today();
-        field_label(ui, &p, "Deadline");
+        field_label(ui, &p, t("Deadline"));
         ui.horizontal_wrapped(|ui| {
             if let Some(deadline) = task.deadline {
                 let late = deadline < today && !task.is_checked;
@@ -476,7 +481,7 @@ impl App {
                     if late { p.accent_text } else { p.p2 },
                     p.p2.gamma_multiply(0.14),
                 )
-                .on_hover_text("Remove the deadline")
+                .on_hover_text(t("Remove the deadline"))
                 .clicked()
                 .then(|| self.edit_task(&task.id, "deadline", |t| t.deadline = None));
             } else {
@@ -495,15 +500,15 @@ impl App {
                             self.edit_task(&task.id, "deadline", |t| t.deadline = Some(date));
                             d.deadline_input.clear();
                         }
-                        None => self.toast(format!(
-                            "\"{}\" is not a date. Try \"friday\" or \"20.12.\".",
-                            d.deadline_input.trim()
+                        None => self.toast(tf!(
+                            "\"{text}\" is not a date. Try \"friday\" or \"20.12.\".",
+                            text = d.deadline_input.trim()
                         )),
                     }
                 }
             }
         });
-        field_label(ui, &p, "Duration");
+        field_label(ui, &p, t("Duration"));
         let edit = ui.add(
             egui::TextEdit::singleline(&mut d.duration_input)
                 .hint_text("45m, 1h 30m")
@@ -526,7 +531,10 @@ impl App {
                 }
                 Some(_) => {}
                 None => {
-                    self.toast(format!("\"{typed}\" is not a length. Try 45m or 1h 30m."));
+                    self.toast(tf!(
+                        "\"{text}\" is not a length. Try 45m or 1h 30m.",
+                        text = typed
+                    ));
                     d.duration_input = task
                         .duration
                         .map(crate::core::parser::format_duration)
@@ -534,14 +542,16 @@ impl App {
                 }
             }
         }
-        field_label(ui, &p, "Reminders");
+        field_label(ui, &p, t("Reminders"));
         ui.horizontal_wrapped(|ui| {
             let base = if task.due_time.is_some() {
                 None
             } else if self.data.settings.default_reminder_time.trim().is_empty() {
-                Some("Set a time, or a default reminder time in Settings, for reminders.")
+                Some(t(t(
+                    "Set a time, or a default reminder time in Settings, for reminders.",
+                )))
             } else {
-                Some("Reminds before the default reminder time from Settings.")
+                Some(t("Reminds before the default reminder time from Settings."))
             };
             for (i, before) in task.reminders.iter().enumerate() {
                 if widgets::chip(
@@ -550,7 +560,7 @@ impl App {
                     p.p3,
                     p.p3.gamma_multiply(0.14),
                 )
-                .on_hover_text("Remove this reminder")
+                .on_hover_text(t("Remove this reminder"))
                 .clicked()
                 {
                     self.edit_task(&task.id, "reminders", |t| {
@@ -562,14 +572,14 @@ impl App {
             }
             if task.reminders.is_empty() && task.due_date.is_some() {
                 ui.label(
-                    egui::RichText::new("At the due time")
+                    egui::RichText::new(t("At the due time"))
                         .font(theme::body(12.5))
                         .color(p.muted),
                 );
             }
             let edit = ui.add(
                 egui::TextEdit::singleline(&mut d.reminder_input)
-                    .hint_text("Add: 10m, 1h, 1d before")
+                    .hint_text(t("Add: 10m, 1h, 1d before"))
                     .desired_width(full)
                     .id(Id::unique("detail-reminder")),
             );
@@ -590,9 +600,9 @@ impl App {
                         });
                         d.reminder_input.clear();
                     }
-                    None => self.toast(format!(
-                        "\"{}\" is not a reminder. Try 10m, 2h or 1d.",
-                        d.reminder_input.trim()
+                    None => self.toast(tf!(
+                        "\"{text}\" is not a reminder. Try 10m, 2h or 1d.",
+                        text = d.reminder_input.trim()
                     )),
                 }
             }
@@ -608,8 +618,8 @@ impl App {
         });
         let mut someday = task.someday;
         if ui
-            .checkbox(&mut someday, "Someday")
-            .on_hover_text("Park it in the Someday list, out of the Inbox")
+            .checkbox(&mut someday, t("Someday"))
+            .on_hover_text(t("Park it in the Someday list, out of the Inbox"))
             .changed()
         {
             self.edit_task(&task.id, "someday", |t| t.someday = someday);
@@ -629,10 +639,10 @@ impl App {
                     ui.vertical(|ui| {
                         ui.horizontal_wrapped(|ui| {
                             for (label, date) in [
-                                ("Today", Some(today)),
-                                ("Tomorrow", Some(today + Duration::days(1))),
-                                ("Next week", Some(today + Duration::days(7))),
-                                ("No date", None),
+                                (t("Today"), Some(today)),
+                                (t("Tomorrow"), Some(today + Duration::days(1))),
+                                (t("Next week"), Some(today + Duration::days(7))),
+                                (t("No date"), None),
                             ] {
                                 if ui.button(label).clicked() {
                                     self.edit_task(&task.id, "dueDate", |t| t.due_date = date);
@@ -653,9 +663,9 @@ impl App {
                                         d.due_input.clear();
                                         d.picker_open = false;
                                     }
-                                    None => self.toast(format!(
-                                        "\"{}\" is not a date Dolisty can read.",
-                                        d.due_input.trim()
+                                    None => self.toast(tf!(
+                                        "\"{text}\" is not a date Dolisty can read.",
+                                        text = d.due_input.trim()
                                     )),
                                 }
                             }
@@ -681,13 +691,14 @@ impl App {
 
     fn section_notes(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task) {
         let p = self.pal;
-        section_heading(ui, &p, "Notes", None, |ui| {
+        section_heading(ui, &p, t("Notes"), None, |ui| {
             if d.preview {
-                if widgets::quiet_button(ui, &p, "Edit").clicked() {
+                if widgets::quiet_button(ui, &p, t("Edit")).clicked() {
                     d.preview = false;
                     d.focus_notes = true;
                 }
-            } else if !d.notes.trim().is_empty() && widgets::quiet_button(ui, &p, "Done").clicked()
+            } else if !d.notes.trim().is_empty()
+                && widgets::quiet_button(ui, &p, t("Done")).clicked()
             {
                 d.preview = true;
             }
@@ -709,7 +720,7 @@ impl App {
                     Sense::click(),
                 )
                 .on_hover_cursor(egui::CursorIcon::Text);
-            open.widget_info(|| WidgetInfo::labeled(Role::Button, true, "Edit notes"));
+            open.widget_info(|| WidgetInfo::labeled(Role::Button, true, t("Edit notes")));
             if open.clicked() {
                 d.preview = false;
                 d.focus_notes = true;
@@ -720,14 +731,16 @@ impl App {
             egui::TextEdit::multiline(&mut d.notes)
                 .desired_width(f32::INFINITY)
                 .desired_rows(4)
-                .hint_text("Add notes. Markdown works: # heading, - list, **bold**, `code`")
+                .hint_text(t(t(
+                    "Add notes. Markdown works: # heading, - list, **bold**, `code`",
+                )))
                 .id(Id::unique("detail-notes")),
         );
         if std::mem::take(&mut d.focus_notes) {
             edit.request_focus();
         }
         if edit.gained_focus() {
-            self.checkpoint("Edit notes");
+            self.checkpoint(t("Edit notes"));
         }
         if edit.changed() {
             let notes = d.notes.clone();
@@ -745,7 +758,7 @@ impl App {
         let done = children.iter().filter(|c| c.is_checked).count();
         let children: Vec<String> = children.into_iter().map(|c| c.id.clone()).collect();
         let count = (total > 0).then(|| format!("{done}/{total}"));
-        section_heading(ui, &p, "Subtasks", count.as_deref(), |_| {});
+        section_heading(ui, &p, t("Subtasks"), count.as_deref(), |_| {});
         if total > 0 {
             let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), 4.0), Sense::hover());
             ui.painter().rect_filled(bar, 2.0, p.line);
@@ -770,7 +783,7 @@ impl App {
         }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut d.sub_input)
-                .hint_text("+ Add a subtask, press Enter")
+                .hint_text(t("+ Add a subtask, press Enter"))
                 .desired_width(f32::INFINITY)
                 .id(Id::unique("detail-subtask")),
         );
@@ -790,8 +803,8 @@ impl App {
         let p = self.pal;
         let count = (!task.attachments.is_empty()).then(|| task.attachments.len().to_string());
         let mut attach = false;
-        section_heading(ui, &p, "Files", count.as_deref(), |ui| {
-            attach = widgets::quiet_button(ui, &p, "Attach a file…").clicked();
+        section_heading(ui, &p, t("Files"), count.as_deref(), |ui| {
+            attach = widgets::quiet_button(ui, &p, t("Attach a file…")).clicked();
         });
         if attach {
             match (&self.store, rfd::FileDialog::new().pick_file()) {
@@ -799,17 +812,21 @@ impl App {
                     Ok(stored) => {
                         self.edit_task(&task.id, "attachments", |t| t.attachments.push(stored))
                     }
-                    Err(e) => self.toast(format!("Could not attach {}: {e}", path.display())),
+                    Err(e) => self.toast(tf!(
+                        "Could not attach {path}: {error}",
+                        path = path.display(),
+                        error = e
+                    )),
                 },
-                (None, Some(_)) => self.toast("Files cannot be attached in demo mode."),
+                (None, Some(_)) => self.toast(t("Files cannot be attached in demo mode.")),
                 _ => {}
             }
         }
         if task.attachments.is_empty() {
             ui.label(
-                egui::RichText::new(
+                egui::RichText::new(t(t(
                     "No files. Attached files are copied into Dolisty's data folder.",
-                )
+                )))
                 .font(theme::body(12.5))
                 .color(p.muted),
             );
@@ -818,7 +835,7 @@ impl App {
             ui.horizontal(|ui| {
                 ui.label(file_label(stored));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if widgets::quiet_button(ui, &p, "Remove").clicked() {
+                    if widgets::quiet_button(ui, &p, t("Remove")).clicked() {
                         if let Some(store) = &self.store {
                             store.remove_attachment(stored);
                         }
@@ -828,11 +845,15 @@ impl App {
                             t.attachments.retain(|a| *a != stored)
                         });
                     }
-                    if ui.button("Open").clicked() {
+                    if ui.button(t("Open")).clicked() {
                         if let Some(store) = &self.store {
                             let path = store.attachment_path(stored);
                             if let Err(e) = open::that(&path) {
-                                self.toast(format!("Could not open {}: {e}", path.display()));
+                                self.toast(tf!(
+                                    "Could not open {path}: {error}",
+                                    path = path.display(),
+                                    error = e
+                                ));
                             }
                         }
                     }
@@ -846,11 +867,11 @@ impl App {
         let p = self.pal;
         let count = (!task.comments.is_empty()).then(|| task.comments.len().to_string());
         let searchable = task.comments.len() >= 2;
-        section_heading(ui, &p, "Comments", count.as_deref(), |ui| {
+        section_heading(ui, &p, t("Comments"), count.as_deref(), |ui| {
             if searchable {
                 ui.add(
                     egui::TextEdit::singleline(&mut d.comment_search)
-                        .hint_text("Search comments")
+                        .hint_text(t("Search comments"))
                         .desired_width(180.0)
                         .id(Id::unique("detail-comment-search")),
                 );
@@ -864,9 +885,12 @@ impl App {
             .collect();
         if shown.is_empty() && !task.comments.is_empty() {
             ui.label(
-                egui::RichText::new(format!("No comments with \"{}\".", d.comment_search.trim()))
-                    .font(theme::body(12.5))
-                    .color(p.muted),
+                egui::RichText::new(tf!(
+                    "No comments with \"{text}\".",
+                    text = d.comment_search.trim()
+                ))
+                .font(theme::body(12.5))
+                .color(p.muted),
             );
         }
         for comment in shown {
@@ -882,14 +906,14 @@ impl App {
                                 comment
                                     .created_at
                                     .with_timezone(&Local)
-                                    .format("%-d %b %Y, %H:%M")
+                                    .lformat(t("%-d %b %Y, %H:%M"))
                                     .to_string(),
                             )
                             .font(theme::body(11.5))
                             .color(p.muted),
                         );
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if widgets::quiet_button(ui, &p, "Delete").clicked() {
+                            if widgets::quiet_button(ui, &p, t("Delete")).clicked() {
                                 let id = comment.id.clone();
                                 self.edit_task(&task.id, "comments", |t| {
                                     t.comments.retain(|c| c.id != id)
@@ -903,12 +927,12 @@ impl App {
         ui.horizontal(|ui| {
             let edit = ui.add(
                 egui::TextEdit::singleline(&mut d.comment_input)
-                    .hint_text("Write a comment")
+                    .hint_text(t("Write a comment"))
                     .desired_width(ui.available_width() - 100.0)
                     .id(Id::unique("detail-comment")),
             );
             let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-            if (widgets::primary_button(ui, &p, "Comment").clicked() || enter)
+            if (widgets::primary_button(ui, &p, t("Comment")).clicked() || enter)
                 && !d.comment_input.trim().is_empty()
             {
                 let comment = Comment {
@@ -934,7 +958,7 @@ impl App {
         let mut structural = false;
 
         ui.horizontal(|ui| {
-            if ui.button("+ Node").clicked() {
+            if ui.button(t("+ Node")).clicked() {
                 let id = mindmap::add_free(
                     &mut layout,
                     -d.pan.x / d.zoom - 95.0,
@@ -952,9 +976,9 @@ impl App {
                 if ui
                     .add(
                         egui::Button::new(if d.link_from.is_some() {
-                            "Click a node to link…"
+                            t("Click a node to link…")
                         } else {
-                            "Link to…"
+                            t("Link to…")
                         })
                         .selected(d.link_from.is_some()),
                     )
@@ -967,8 +991,8 @@ impl App {
                     };
                 }
                 if ui
-                    .button("Unlink")
-                    .on_hover_text("Remove this node's links")
+                    .button(t("Unlink"))
+                    .on_hover_text(t("Remove this node's links"))
                     .clicked()
                 {
                     layout
@@ -976,7 +1000,9 @@ impl App {
                         .retain(|c| c.from_id != node.id && c.to_id != node.id);
                     structural = true;
                 }
-                if !node.is_main && node.sub_task_id.is_none() && ui.button("Delete node").clicked()
+                if !node.is_main
+                    && node.sub_task_id.is_none()
+                    && ui.button(t("Delete node")).clicked()
                 {
                     mindmap::remove(&mut layout, &node.id);
                     d.node = None;
@@ -984,14 +1010,14 @@ impl App {
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.button("Reset view").clicked() {
+                if ui.button(t("Reset view")).clicked() {
                     d.pan = egui::Vec2::ZERO;
                     d.zoom = 1.0;
                 }
-                if ui.button("+").on_hover_text("Zoom in").clicked() {
+                if ui.button("+").on_hover_text(t("Zoom in")).clicked() {
                     d.zoom = (d.zoom * 1.2).min(2.5);
                 }
-                if ui.button("−").on_hover_text("Zoom out").clicked() {
+                if ui.button("−").on_hover_text(t("Zoom out")).clicked() {
                     d.zoom = (d.zoom / 1.2).max(0.4);
                 }
             });
@@ -1007,12 +1033,12 @@ impl App {
                 ui.add(
                     egui::TextEdit::singleline(&mut node.title)
                         .desired_width(180.0)
-                        .hint_text("Node title"),
+                        .hint_text(t("Node title")),
                 );
                 ui.add(
                     egui::TextEdit::singleline(&mut node.content)
                         .desired_width(ui.available_width())
-                        .hint_text("Details"),
+                        .hint_text(t("Details")),
                 );
             });
         }
@@ -1080,7 +1106,7 @@ impl App {
                 Id::unique(("mind-node", &node.id)),
                 Sense::click_and_drag(),
             );
-            let label = format!("Node {}", node.title);
+            let label = tf!("Node {title}", title = node.title);
             response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
             if response.dragged() {
                 let delta = response.drag_delta() / zoom;
@@ -1163,20 +1189,20 @@ impl App {
             if mindmap::connect(&mut layout, &from, &to) {
                 structural = true;
             } else {
-                self.toast("Those two nodes are already linked.");
+                self.toast(t("Those two nodes are already linked."));
             }
         }
         painter.text(
             rect.left_bottom() + vec2(10.0, -8.0),
             Align2::LEFT_BOTTOM,
-            "Drag to move. Double-click empty space to add a node. Ctrl+scroll to zoom.",
+            t("Drag to move. Double-click empty space to add a node. Ctrl+scroll to zoom."),
             theme::body(11.0),
             p.muted,
         );
 
         if layout != before || task.node_layout.is_none() {
             if structural {
-                self.checkpoint("Edit mind map");
+                self.checkpoint(t("Edit mind map"));
             }
             self.edit_quietly(&task.id, |t| t.node_layout = Some(layout));
         }
