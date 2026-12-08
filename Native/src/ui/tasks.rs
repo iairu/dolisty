@@ -233,7 +233,7 @@ impl App {
                             self.mode_switch(ui, hints, false);
                             ui.min_rect().left()
                         });
-                    let overlap = title_end + 12.0 - right.inner;
+                    let overlap = title_end - right.inner;
                     if wide && overlap > 0.0 {
                         self.wide_header_needs = full + overlap;
                         ui.ctx().request_repaint();
