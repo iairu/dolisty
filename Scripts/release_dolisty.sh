@@ -16,6 +16,10 @@
 #   cargo install cargo-packager --locked --version 0.11.8
 #   gh (signed in, with write access to the repository)
 #
+# The AppImage and .deb need the glibc of the machine they were built on, so
+# build them on Ubuntu 22.04 (glibc 2.35, as the old CI did) or in an
+# ubuntu:22.04 container to keep them running on older distributions.
+#
 # Usage: Scripts/release_dolisty.sh [--android] [--no-publish]
 set -euo pipefail
 
