@@ -1,17 +1,34 @@
 # Dolisty website
 
-The one-page promotional site for Dolisty. Plain HTML, CSS and a little JavaScript, no build step.
+The promotional site for Dolisty at https://dolisty.app. Plain HTML, CSS and a little JavaScript, no build step on Vercel.
 
 * `index.html`: the main page.
 * `trust.html` (served at `/trust`): privacy notice for GDPR and CCPA, the data inventory, how to use your rights, and an honest SOC 2 readiness report. Update its "Last updated" date and the data inventory whenever the apps start handling data differently. Colours, type and the logo follow the Dolisty brand book (Tick Red `#E8321F`, Bricolage Grotesque, Instrument Sans, JetBrains Mono).
+* `vs/*.html` (served at `/vs/todoist`, `/vs/ticktick`, `/vs/microsoft-to-do`, `/vs/things-3`, `/vs/any-do`): one comparison page per app. Generated, do not edit by hand.
+* `brand.html` (served at `/brand`): the brand book: logo, colour, type, interface and voice. `assets/brand/` holds the original logo shown in its first chapter.
+* `404.html`: the not-found page (generated).
+* `sitemap.xml` (generated), `robots.txt` and `llms.txt` (a plain summary for AI search tools).
+* `assets/site.css`: shared styles for the subpages.
 * `assets/shots/`: app screenshots in light and dark, taken from the `dolisty-screenshots` artifact of the Dolisty workflow (demo data, 1240 × 800). The page shows the dark ones when the visitor's system is in dark mode.
 * `assets/og.png`: the link preview image.
 * `assets/fonts/`: the three brand fonts, self-hosted so a visit sends nothing to Google (SIL Open Font License).
 * `.well-known/security.txt`: where to report vulnerabilities.
-* `vercel.json`: caching and security headers (HSTS, Content-Security-Policy on `/` and `/trust`, Permissions-Policy). Add any new external host the pages call to `connect-src`.
+* `vercel.json`: caching and security headers (HSTS, Content-Security-Policy on every page, Permissions-Policy), and a permanent redirect from `dolisty.vercel.app` to `dolisty.app`. Add any new external host the pages call to `connect-src`, and give a new page its own CSP entry.
 
 The download buttons ask the GitHub API for the newest release whose tag starts with `dolisty-v` and link straight to its `.msi`, `.zip`, `.AppImage` and `.deb`. Until such a release exists they point to the releases page.
 
 Preview locally with any static server, for example `python3 -m http.server -d website`.
 
 Deploy: a Vercel project with **Root Directory** set to `website` and **Framework Preset** set to Other. No build command or output directory is needed.
+
+## SEO
+
+The comparison data (`CMP` in `index.html`) and the FAQ on the home page are the source of truth. After changing either, run
+
+```
+node Scripts/website_seo.mjs
+```
+
+It prerenders the comparison table into `index.html` (so it reads without JavaScript), rewrites the JSON-LD block (Organization, WebSite, SoftwareApplication, WebApplication, SoftwareSourceCode, FAQPage), regenerates `vs/*.html`, `404.html` and `sitemap.xml`, and prints the scores. Commit the results.
+
+Every page has a unique title and description, a canonical URL on dolisty.app, Open Graph and Twitter cards, and one `h1`. The site is English only, so `hreflang` lists `en` and `x-default`; add per-language URLs if the site is ever translated.
