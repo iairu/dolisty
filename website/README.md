@@ -11,6 +11,7 @@ The promotional site for Dolisty at https://dolisty.app. Plain HTML, CSS and a l
 * `assets/site.css`: shared styles for the subpages.
 * `assets/shots/`: app screenshots in light and dark, taken from the `dolisty-screenshots` artifact of the Dolisty workflow (demo data, 1240 × 800). The page shows the dark ones when the visitor's system is in dark mode.
 * `assets/og.png`: the link preview image.
+* Icons: `favicon.ico`, `apple-touch-icon.png` (also under `assets/`, and `apple-touch-icon-precomposed.png` for older iPhones) and `assets/icon-512.png` use the glass home-screen icon described in the brand book; the flat `assets/icon.svg` stays the browser tab icon. The web app's copies live in `Native/web/` (sources for `trunk build`) and `app/` (the built output). Keep both in step.
 * `assets/fonts/`: the three brand fonts, self-hosted so a visit sends nothing to Google (SIL Open Font License).
 * `.well-known/security.txt`: where to report vulnerabilities.
 * `vercel.json`: caching and security headers (HSTS, Content-Security-Policy on every page, Permissions-Policy), and a permanent redirect from `dolisty.vercel.app` to `dolisty.app`. Add any new external host the pages call to `connect-src`, and give a new page its own CSP entry.

@@ -49,7 +49,7 @@ const thead = "<th>Feature</th>" + APPS.map((a, i) => `<th class="c${i === 0 ? "
 let tbody = "", last = "";
 for (const r of rows) {
   if (r.cat !== last) { tbody += `<tr class="cat"><td colspan="7">${r.cat}</td></tr>`; last = r.cat; }
-  tbody += `<tr><td class="f">${r.n}${r.nw ? '<span class="new">new in 0.3</span>' : ""}${r.note ? "<small>" + r.note + "</small>" : ""}</td>` +
+  tbody += `<tr><td class="f">${r.n}${r.nw ? '<span class="new">new in 0.4</span>' : ""}${r.note ? "<small>" + r.note + "</small>" : ""}</td>` +
     r.s.split("").map((k, i) => `<td class="c${i === 0 ? " me" : ""}"><i class="dot ${k}" role="img" aria-label="${APPS[i]}: ${L[k]}" title="${L[k]}"></i></td>`).join("") + "</tr>";
 }
 index = between(index, "CMPBARS", bars);
@@ -70,11 +70,11 @@ const features = [
   "Unlimited nested subtasks", "A mind map for every task", "List, board, calendar, Eisenhower matrix and timeline views",
   "Plan my day", "Reminders with snooze and early reminders", "Recurring tasks", "Saved filters with a query language",
   "Focus (Pomodoro) timer", "Habit tracker", "Karma, levels, streaks and achievements", "Productivity statistics",
-  "Encrypted sync between computers on your network, no account", "Quick add from any app with a global shortcut",
+  "Encrypted sync over your network or your own Dropbox or WebDAV folder, no account", "Quick add from any app with a global shortcut",
   "Command line", "Import from Todoist, TickTick, Microsoft To Do, Outlook, CSV and .ics", "Calendar (.ics) feed export",
   "Private AI assistant through local Ollama", "20 themes", "23 languages",
 ];
-const org = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Dolisty", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/apple-touch-icon.png`, width: 180, height: 180 }, sameAs: [REPO] };
+const org = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Dolisty", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/icon-512.png`, width: 512, height: 512 }, sameAs: [REPO] };
 const homeLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -148,7 +148,8 @@ const head = ({ title, desc, path, ld, robots = "index, follow, max-image-previe
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E8321F">
 ${path ? `<link rel="canonical" href="${SITE}${path}">\n<link rel="alternate" hreflang="en" href="${SITE}${path}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${path}">\n` : ""}<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dolisty">
 <meta property="og:locale" content="en_US">
@@ -206,7 +207,7 @@ for (const c of C) {
   <section class="hero">
     <div class="eyebrow">Dolisty vs ${c.name}</div>
     <h1>A free, open-source ${c.name} alternative</h1>
-    <p class="lead">${c.about} Dolisty is a fast, free to-do app for Windows, Linux and the browser that keeps your tasks on your own device. Here is how the two compare, feature by feature.</p>
+    <p class="lead">${c.about} Dolisty is a fast, free to-do app for Windows, Linux, Android and the browser that keeps your tasks on your own device. Here is how the two compare, feature by feature.</p>
     <div class="score">
       <div class="me"><b>${pct(0)}%</b><span>Dolisty, ${cnt(0, "y")} of ${N} features, ${cnt(0, "p")} more in part</span></div>
       <div><b>${pct(i)}%</b><span>${c.name}, ${cnt(i, "y")} of ${N} features, ${cnt(i, "p")} more in part</span></div>
@@ -225,7 +226,7 @@ for (const c of C) {
     <div class="prose" style="margin-top:16px">
       <p><b>It costs nothing and asks for nothing.</b> Every Dolisty feature is free, there is no account, and your tasks live in one JSON file on your computer that you can back up or read with any tool.</p>
       <p><b>Structure as deep as your work.</b> Subtasks go as many levels deep as you need, and every task can open as a mind map, which ${c.name} does not offer.</p>
-      <p><b>Sync without a cloud.</b> Type the same pairing code on two computers and they sync over your own network, encrypted, task by task.</p>
+      <p><b>Sync on your terms.</b> Pair devices over your own network with a code, or sync through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase only you know. There is no Dolisty server.</p>
       <p><b>Built for the keyboard.</b> Every button shows its shortcut, and <code>Ctrl Alt Space</code> opens quick add over any app.</p>
       <p><b>Fair warning.</b> ${c.pick}</p>
     </div>
@@ -245,7 +246,7 @@ for (const c of C) {
     <div class="others">${C.filter((o) => o !== c).map((o) => `<a class="btn ghost small" href="/vs/${o.slug}">Dolisty vs ${o.name}</a>`).join("")}<a class="btn ghost small" href="/#compare">All six apps side by side</a></div>
   </section>
   <section>
-    <div class="cta-band"><div><h2>Try Dolisty in a minute.</h2><p>Free for Windows and Linux, and in any browser. No account, no sign-up, and your ${c.name} tasks come along.</p></div><div class="ctas"><a class="btn primary" href="/#download">Download</a><a class="btn ghost" href="/app/">Open in the browser</a></div></div>
+    <div class="cta-band"><div><h2>Try Dolisty in a minute.</h2><p>Free for Windows, Linux, Android and any browser. No account, no sign-up, and your ${c.name} tasks come along.</p></div><div class="ctas"><a class="btn primary" href="/#download">Download</a><a class="btn ghost" href="/app/">Open in the browser</a></div></div>
   </section>
 </div>
 </main>

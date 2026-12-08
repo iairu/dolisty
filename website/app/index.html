@@ -3,17 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Dolisty</title>
-<meta name="description" content="Dolisty in your browser: nested tasks, boards, a calendar and karma. Your tasks stay in this browser; nothing is sent to a server.">
+<title>Dolisty web app: free to-do list in your browser, offline and private</title>
+<meta name="description" content="Open Dolisty in any browser, iPhone and Android included. Nested tasks, board, calendar, habits, focus timer and karma. Works offline, no account, tasks stay on your device.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dolisty.app/app/">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/app/">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/app/">
 <meta name="theme-color" content="#E8321F">
 <meta name="color-scheme" content="light dark">
+<meta name="application-name" content="Dolisty">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dolisty">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/app/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dolisty web app: your to-do list in the browser">
+<meta property="og:description" content="Nested tasks, board, calendar, habits and karma in any browser, phones included. Works offline, no account.">
+<meta property="og:url" content="https://dolisty.app/app/">
+<meta property="og:image" content="https://dolisty.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty: Finishing should feel like something. A fast, native to-do app shown on its Today view.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty web app: your to-do list in the browser">
+<meta name="twitter:description" content="Nested tasks, board, calendar, habits and karma in any browser, phones included. Works offline, no account.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://dolisty.app/app/#webapp","name":"Dolisty","alternateName":"Dolisty web app","url":"https://dolisty.app/app/","description":"Dolisty in the browser: nested tasks, board, calendar, habits, focus timer and karma. Works offline, no account; tasks stay in the browser on your device.","applicationCategory":"ProductivityApplication","applicationSubCategory":"Task manager","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://dolisty.app/app/icon-512.png","screenshot":["https://dolisty.app/assets/shots/today-light.webp","https://dolisty.app/assets/shots/board-light.webp","https://dolisty.app/assets/shots/calendar-light.webp"],"isPartOf":{"@id":"https://dolisty.app/#app"},"publisher":{"@id":"https://dolisty.app/#org"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Web app","item":"https://dolisty.app/app/"}]}]}</script>
 
 
 <script type="module">
@@ -76,23 +98,29 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     padding: 24px;
   }
   #loading img { width: 64px; height: 64px; animation: pulse 1.4s ease-in-out infinite; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+  #loading a { color: inherit; }
   #loading .detail { font-size: 13px; opacity: .8; max-width: 36em; }
   @keyframes pulse { 50% { opacity: .55; transform: scale(.94); } }
   @media (prefers-reduced-motion: reduce) { #loading img { animation: none; } }
 </style>
 <link rel="modulepreload" href="/app/dolisty-476cf71175642f8a.js" crossorigin="anonymous" integrity="sha384-yvSnBPCEtV5okj86WqpeJvIKgCPUuiE/IM37fi6cw0zc/x+H8p6ukQQRAPzES0zv"><link rel="preload" href="/app/dolisty-693cc59732651219_bg.wasm" crossorigin="anonymous" integrity="sha384-gt0qovRkLPxaEs7hdWWJuwJj/yrF/GXoGKMZ9Yn6LutzOcSCEMwFK7BPkEzNOuQg" as="fetch" type="application/wasm"></head>
 <body>
+<header class="sr">
+  <h1>Dolisty web app</h1>
+  <p>Dolisty is a free, open-source to-do list: nested tasks, board, calendar, habits, a focus timer and karma. It works offline and keeps your tasks in this browser. <a href="/">About Dolisty</a></p>
+</header>
 <canvas id="dolisty"></canvas>
 <div id="loading">
-  <img src="icon.svg" alt="">
+  <img src="/app/icon.svg" alt="" width="64" height="64">
   <p>Opening Dolisty…</p>
-  <noscript><p>Dolisty needs JavaScript and WebAssembly.</p></noscript>
+  <noscript><p>Dolisty needs JavaScript and WebAssembly. <a href="/">Learn about Dolisty</a> or <a href="/#download">download the desktop app</a>.</p></noscript>
 </div>
 <script>
   // Work offline after the first visit. The service worker only caches the
   // app's own files; tasks stay in this browser's storage.
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    window.addEventListener("load", () => navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }));
   }
 </script>
 </body>
