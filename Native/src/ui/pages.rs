@@ -735,12 +735,23 @@ impl App {
                 if ui.button("Export JSON backup…").clicked() {
                     self.actions.push(Action::Export(Export::Json));
                 }
-                if ui.button("Export CSV…").clicked() {
+                if ui
+                    .button("Export CSV…")
+                    .on_hover_text("Every task with its project, dates, notes and subtasks. Import reads it back.")
+                    .clicked()
+                {
                     self.actions.push(Action::Export(Export::Csv));
                 }
                 if ui
+                    .button("Export text list…")
+                    .on_hover_text("A dashed list, subtasks indented with tabs, one heading per project. Import reads it back, and it can be pasted into the add field.")
+                    .clicked()
+                {
+                    self.actions.push(Action::Export(Export::Outline));
+                }
+                if ui
                     .button("Import…")
-                    .on_hover_text("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, and .ics to-do lists")
+                    .on_hover_text("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, .ics to-do lists, and dashed or indented text lists (.txt, .md)")
                     .clicked()
                 {
                     self.actions.push(Action::Import);

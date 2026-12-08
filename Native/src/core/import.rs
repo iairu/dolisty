@@ -467,6 +467,69 @@ pub fn ics_todos(text: &str, project: Option<&str>) -> Batch {
 }
 
 /// Read a file of any supported kind, by its name and content.
+/// Dolisty's own CSV export (`store::export_csv`), older ones included.
+/// Rows keep their ids, so reading a file back updates those tasks.
+pub fn dolisty_csv(text: &str) -> Batch {
+    let rows = csv(text);
+    let Some((header, rows)) = rows.split_first() else {
+        return Batch::default();
+    };
+    let idx = header_index(header);
+    let mut items = Vec::new();
+    for row in rows {
+        let title = cell(row, &idx, &["title"]);
+        if title.is_empty() {
+            continue;
+        }
+        let mut t = Task::new(title);
+        let id = cell(row, &idx, &["id"]);
+        if !id.is_empty() {
+            t.id = id.to_string();
+        }
+        t.notes = cell(row, &idx, &["notes"]).to_string();
+        t.is_checked = truthy(cell(row, &idx, &["ischecked"]));
+        if t.is_checked {
+            t.completed_at = Some(
+                DateTime::parse_from_rfc3339(cell(row, &idx, &["completedat"]))
+                    .map(|d| d.with_timezone(&Utc))
+                    .unwrap_or_else(|_| Utc::now()),
+            );
+        }
+        t.priority = cell(row, &idx, &["priority"])
+            .parse::<u8>()
+            .ok()
+            .filter(|p| (1..=4).contains(p))
+            .unwrap_or(4);
+        t.due_date = NaiveDate::parse_from_str(cell(row, &idx, &["duedate"]), "%Y-%m-%d").ok();
+        t.due_time = super::recurrence::parse_time(cell(row, &idx, &["duetime"]));
+        t.deadline = NaiveDate::parse_from_str(cell(row, &idx, &["deadline"]), "%Y-%m-%d").ok();
+        t.duration = cell(row, &idx, &["duration"])
+            .parse()
+            .ok()
+            .filter(|m| *m > 0);
+        t.recurrence_rule = ics::rule_from(cell(row, &idx, &["repeat"]));
+        t.is_recurring = t.recurrence_rule.is_some();
+        t.tags = cell(row, &idx, &["tags"])
+            .split([',', ';', ' '])
+            .map(|x| x.trim().trim_start_matches('@').to_string())
+            .filter(|x| !x.is_empty())
+            .collect();
+        let parent = cell(row, &idx, &["parentid"]);
+        items.push(Incoming {
+            key: t.id.clone(),
+            parent_key: (!parent.is_empty()).then(|| parent.to_string()),
+            project: Some(cell(row, &idx, &["project"]).to_string()).filter(|s| !s.is_empty()),
+            section: Some(cell(row, &idx, &["section"]).to_string()).filter(|s| !s.is_empty()),
+            task: t,
+            ..Default::default()
+        });
+    }
+    Batch {
+        format: "Dolisty CSV",
+        items,
+    }
+}
+
 pub fn read(name: &str, text: &str, now: NaiveDateTime) -> Result<Batch, String> {
     let stem = std::path::Path::new(name)
         .file_stem()
@@ -475,6 +538,11 @@ pub fn read(name: &str, text: &str, now: NaiveDateTime) -> Result<Batch, String>
     let lower = name.to_lowercase();
     let batch = if lower.ends_with(".ics") || text.trim_start().starts_with("BEGIN:VCALENDAR") {
         ics_todos(text, Some(&stem))
+    } else if [".txt", ".md", ".markdown", ".text"]
+        .iter()
+        .any(|e| lower.ends_with(e))
+    {
+        super::outline::parse(text, now)
     } else {
         let head = text
             .lines()
@@ -482,7 +550,10 @@ pub fn read(name: &str, text: &str, now: NaiveDateTime) -> Result<Batch, String>
             .collect::<Vec<_>>()
             .join("\n")
             .to_lowercase();
-        if head.contains("type") && head.contains("content") && head.contains("indent") {
+        let first = head.lines().next().unwrap_or("");
+        if first.contains("id") && first.contains("ischecked") {
+            dolisty_csv(text)
+        } else if head.contains("type") && head.contains("content") && head.contains("indent") {
             todoist(text, &stem, now)
         } else if head.contains("list name") && head.contains("title") {
             ticktick(text, now)
@@ -492,7 +563,7 @@ pub fn read(name: &str, text: &str, now: NaiveDateTime) -> Result<Batch, String>
     };
     if batch.items.is_empty() {
         return Err(format!(
-            "No tasks found in {name}. Dolisty reads Todoist and TickTick exports, .ics files, and CSV files with a Title, Subject or Name column."
+            "No tasks found in {name}. Dolisty reads Todoist and TickTick exports, .ics files, CSV files with a Title, Subject or Name column, and .txt or .md lists with one task per line."
         ));
     }
     Ok(batch)
@@ -551,13 +622,26 @@ pub fn apply(data: &mut AppData, batch: Batch) -> Summary {
                 ..Comment::default()
             })
             .collect();
-        if task.id.starts_with("ics-") {
+        {
+            // A task that is already here (the same .ics UID, or a row of
+            // Dolisty's own CSV read back in) is updated, not doubled.
             if let Some(existing) = data.tasks.iter_mut().find(|t| t.id == task.id) {
-                *existing = Task {
-                    updated_at: Utc::now(),
-                    ..task.clone()
-                };
+                // Keep what the file cannot carry.
+                let mut task = task.clone();
+                if task.comments.is_empty() {
+                    task.comments = std::mem::take(&mut existing.comments);
+                }
+                task.attachments = std::mem::take(&mut existing.attachments);
+                task.reminders = std::mem::take(&mut existing.reminders);
+                task.someday = existing.someday;
+                task.created_date = existing.created_date;
+                task.kanban_order = existing.kanban_order;
+                task.collapsed = existing.collapsed;
+                task.node_layout = existing.node_layout.take();
+                task.original_task_id = existing.original_task_id.take();
+                task.updated_at = Utc::now();
                 keys.insert(item.key.clone(), task.id.clone());
+                *existing = task;
                 out.tasks += 1;
                 continue;
             }
@@ -570,7 +654,9 @@ pub fn apply(data: &mut AppData, batch: Batch) -> Summary {
     for item in &batch.items {
         if let (Some(id), Some(parent)) = (
             keys.get(&item.key),
-            item.parent_key.as_ref().and_then(|p| keys.get(p)),
+            item.parent_key
+                .as_ref()
+                .and_then(|p| keys.get(p).or_else(|| data.task(p).map(|t| &t.id)).cloned()),
         ) {
             if let Some(t) = data.task_mut(id) {
                 t.parent_id = Some(parent.clone());
@@ -700,5 +786,73 @@ mod tests {
             d.project_name(d.tasks[0].project_id.as_deref()),
             "Reminders"
         );
+    }
+
+    #[test]
+    fn dolisty_csv_reads_back_and_updates_in_place() {
+        let at = chrono::NaiveDate::from_ymd_opt(2026, 12, 7)
+            .unwrap()
+            .and_hms_opt(9, 0, 0)
+            .unwrap();
+        let mut d = AppData::default();
+        apply(
+            &mut d,
+            crate::core::outline::parse(
+                "Work:\n- Report, \"final\" 2026-12-09 14:30 {2026-12-11} for 45m p2 @a @b\n\tline one\n\t- [x] Draft\n",
+                at,
+            ),
+        );
+        let report = d
+            .tasks
+            .iter()
+            .find(|t| t.title.starts_with("Report"))
+            .unwrap()
+            .id
+            .clone();
+        d.task_mut(&report).unwrap().recurrence_rule =
+            crate::core::recurrence::parse_recurrence("every week");
+        d.task_mut(&report).unwrap().is_recurring = true;
+        let text = crate::core::store::export_csv(&d);
+        let mut fresh = AppData::default();
+        let got = apply(&mut fresh, read("tasks.csv", &text, at).unwrap());
+        assert_eq!(got.tasks, 2);
+        let a = d.task(&report).unwrap();
+        let b = fresh.task(&report).unwrap();
+        assert_eq!(
+            (
+                &a.title,
+                &a.notes,
+                a.due_date,
+                &a.due_time,
+                a.deadline,
+                a.duration,
+                a.priority,
+                &a.tags,
+                a.recurrence_rule
+                    .as_ref()
+                    .map(crate::core::recurrence::describe)
+            ),
+            (
+                &b.title,
+                &b.notes,
+                b.due_date,
+                &b.due_time,
+                b.deadline,
+                b.duration,
+                b.priority,
+                &b.tags,
+                b.recurrence_rule
+                    .as_ref()
+                    .map(crate::core::recurrence::describe)
+            )
+        );
+        assert_eq!(fresh.project_name(b.project_id.as_deref()), "Work");
+        let draft = fresh.tasks.iter().find(|t| t.title == "Draft").unwrap();
+        assert!(draft.is_checked);
+        assert_eq!(draft.parent_id.as_deref(), Some(report.as_str()));
+        // Reading the same file into the same list changes nothing.
+        let before = d.tasks.len();
+        apply(&mut d, read("tasks.csv", &text, at).unwrap());
+        assert_eq!(d.tasks.len(), before);
     }
 }

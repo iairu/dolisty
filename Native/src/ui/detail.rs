@@ -765,6 +765,9 @@ impl App {
                 self.task_row(ui, row);
             }
         });
+        if let Some(text) = super::app::pasted_outline(ui.ctx(), Id::unique("detail-subtask")) {
+            self.act(Action::AddOutline(text, subtask_context(&task.id)));
+        }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut d.sub_input)
                 .hint_text("+ Add a subtask, press Enter")

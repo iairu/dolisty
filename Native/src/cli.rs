@@ -24,18 +24,26 @@ Commands:
   done <id>             Complete a task. The id is the first characters
                         shown by `list`.
   import <file>         Import a Todoist, TickTick, Microsoft To Do / Outlook
-                        CSV, an .ics file or a Dolisty backup.
+                        CSV, an .ics file, a .txt/.md list or a Dolisty
+                        backup or CSV.
   export-ics <file>     Write tasks with dates to an iCalendar file.
+  export-csv <file>     Write every task to a CSV file (import reads it back).
+  export-txt <file>     Write open tasks as a dashed, tab-indented list.
+  add-list [file]       Add a dashed or indented list, from a file or from
+                        standard input when no file is given.
   help                  This text.
   --version             The version.
 ";
 
-const COMMANDS: [&str; 7] = [
+const COMMANDS: [&str; 10] = [
     "add",
+    "add-list",
     "list",
     "done",
     "import",
     "export-ics",
+    "export-csv",
+    "export-txt",
     "help",
     "--help",
 ];
@@ -99,6 +107,22 @@ pub fn run(data: &mut AppData, args: &[String], now: NaiveDateTime) -> Result<Ou
             Ok(Outcome {
                 text: format!("Added {}  {}\n", short(&id), line(data, t, today)),
                 changed: true,
+            })
+        }
+        Some("add-list") => {
+            let path = rest.trim();
+            let body = if path.is_empty() || path == "-" {
+                let mut s = String::new();
+                std::io::Read::read_to_string(&mut std::io::stdin(), &mut s)
+                    .map_err(|e| format!("Could not read the list: {e}"))?;
+                s
+            } else {
+                std::fs::read_to_string(path).map_err(|e| format!("Could not read {path}: {e}"))?
+            };
+            let n = crate::core::outline::add(data, &body, &AddContext::default(), now);
+            Ok(Outcome {
+                text: format!("Added {n} tasks.\n"),
+                changed: n > 0,
             })
         }
         Some("list") => {
@@ -193,13 +217,18 @@ pub fn run(data: &mut AppData, args: &[String], now: NaiveDateTime) -> Result<Ou
                 changed: true,
             })
         }
-        Some("export-ics") => {
+        Some(cmd @ ("export-ics" | "export-csv" | "export-txt")) => {
             let path = rest.trim();
+            let ext = &cmd[7..];
             if path.is_empty() {
-                return Err("Where to? Try: dolisty export-ics tasks.ics".into());
+                return Err(format!("Where to? Try: dolisty {cmd} tasks.{ext}"));
             }
-            std::fs::write(path, ics::export(data))
-                .map_err(|e| format!("Could not write {path}: {e}"))?;
+            let body = match ext {
+                "ics" => ics::export(data),
+                "csv" => store::export_csv(data),
+                _ => crate::core::outline::export(data, false),
+            };
+            std::fs::write(path, body).map_err(|e| format!("Could not write {path}: {e}"))?;
             Ok(Outcome {
                 text: format!("Wrote {path}\n"),
                 changed: false,

@@ -49,7 +49,7 @@ fn utc_stamp(t: DateTime<Utc>) -> String {
     t.format("%Y%m%dT%H%M%SZ").to_string()
 }
 
-fn rrule(rule: &RecurrenceRule) -> Option<String> {
+pub fn rrule(rule: &RecurrenceRule) -> Option<String> {
     let (freq, interval) = match rule.frequency {
         Frequency::Hourly => ("HOURLY", rule.interval.unwrap_or(1)),
         Frequency::Daily => ("DAILY", rule.interval.unwrap_or(1)),
