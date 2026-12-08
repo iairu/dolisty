@@ -894,5 +894,20 @@
   "Use this passphrase": "Bu parola ifadesini kullan",
   "User name": "Kullanıcı adı",
   "Waiting to sync.": "Eşitleme bekleniyor.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud ve diğerleri)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud ve diğerleri)",
+  "Applied": "Uygulandı",
+  "Apply": "Uygula",
+  "Apply all": "Tümünü uygula",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Asistanın değişikliklerini sormadan uygula (Geri al yine de geri alır)",
+  "Complete: {tasks}": "Tamamla: {tasks}",
+  "Delete: {tasks}": "Sil: {tasks}",
+  "Due {date}: {tasks}": "Son tarih {date}: {tasks}",
+  "Make this change; Undo takes it back": "Bu değişikliği yap; Geri al onu geri alır",
+  "Move to the Inbox: {tasks}": "Gelen Kutusu'na taşı: {tasks}",
+  "Move to {project}: {tasks}": "{project} projesine taşı: {tasks}",
+  "No date: {tasks}": "Tarih yok: {tasks}",
+  "Priority p{n}: {tasks}": "Öncelik p{n}: {tasks}",
+  "Rename {tasks} to {title}": "{tasks} adını {title} olarak değiştir",
+  "Sort the list by {how}": "Listeyi sırala: {how}",
+  "Unknown task {reference}": "Bilinmeyen görev {reference}"
 }

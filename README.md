@@ -462,7 +462,7 @@ Press `A`, or click Assistant in the header, to open a chat pane on the right. I
 * Ollama for Windows, when Dolisty itself runs inside WSL;
 * any other address typed in Settings → Assistant.
 
-Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them; the assistant never changes your list by itself.
+Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks (complete, delete, change priority or date, move to a project, rename, sort the list), each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant.
 
 ## Languages
 

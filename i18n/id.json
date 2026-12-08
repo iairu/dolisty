@@ -813,5 +813,20 @@
   "Use this passphrase": "Gunakan frasa sandi ini",
   "User name": "Nama pengguna",
   "Waiting to sync.": "Menunggu sinkronisasi.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud dan lainnya)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud dan lainnya)",
+  "Applied": "Diterapkan",
+  "Apply": "Terapkan",
+  "Apply all": "Terapkan semua",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Terapkan perubahan asisten tanpa bertanya (Urungkan tetap bisa membatalkannya)",
+  "Complete: {tasks}": "Selesaikan: {tasks}",
+  "Delete: {tasks}": "Hapus: {tasks}",
+  "Due {date}: {tasks}": "Jatuh tempo {date}: {tasks}",
+  "Make this change; Undo takes it back": "Lakukan perubahan ini; Urungkan membatalkannya",
+  "Move to the Inbox: {tasks}": "Pindahkan ke Kotak Masuk: {tasks}",
+  "Move to {project}: {tasks}": "Pindahkan ke {project}: {tasks}",
+  "No date: {tasks}": "Tanpa tanggal: {tasks}",
+  "Priority p{n}: {tasks}": "Prioritas p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Ganti nama {tasks} menjadi {title}",
+  "Sort the list by {how}": "Urutkan daftar menurut: {how}",
+  "Unknown task {reference}": "Tugas tidak dikenal {reference}"
 }

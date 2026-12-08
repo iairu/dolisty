@@ -894,5 +894,20 @@
   "Use this passphrase": "Ennek a jelmondatnak a használata",
   "User name": "Felhasználónév",
   "Waiting to sync.": "Szinkronizálásra vár.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud és mások)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud és mások)",
+  "Applied": "Alkalmazva",
+  "Apply": "Alkalmaz",
+  "Apply all": "Összes alkalmazása",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Az asszisztens módosításainak alkalmazása kérdés nélkül (a Visszavonás továbbra is visszaállítja őket)",
+  "Complete: {tasks}": "Elvégezve: {tasks}",
+  "Delete: {tasks}": "Törlés: {tasks}",
+  "Due {date}: {tasks}": "Határidő {date}: {tasks}",
+  "Make this change; Undo takes it back": "A módosítás végrehajtása; a Visszavonás visszaállítja",
+  "Move to the Inbox: {tasks}": "Áthelyezés a Beérkezettekbe: {tasks}",
+  "Move to {project}: {tasks}": "Áthelyezés ide: {project}: {tasks}",
+  "No date: {tasks}": "Nincs dátum: {tasks}",
+  "Priority p{n}: {tasks}": "Prioritás p{n}: {tasks}",
+  "Rename {tasks} to {title}": "{tasks} átnevezése erre: {title}",
+  "Sort the list by {how}": "Lista rendezése: {how}",
+  "Unknown task {reference}": "Ismeretlen feladat: {reference}"
 }

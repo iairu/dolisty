@@ -813,5 +813,20 @@
   "Use this passphrase": "使用此密語",
   "User name": "使用者名稱",
   "Waiting to sync.": "等待同步。",
-  "WebDAV (Nextcloud and others)": "WebDAV（Nextcloud 等）"
+  "WebDAV (Nextcloud and others)": "WebDAV（Nextcloud 等）",
+  "Applied": "已套用",
+  "Apply": "套用",
+  "Apply all": "全部套用",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "不詢問即套用助理的變更（仍可復原）",
+  "Complete: {tasks}": "完成：{tasks}",
+  "Delete: {tasks}": "刪除：{tasks}",
+  "Due {date}: {tasks}": "到期 {date}：{tasks}",
+  "Make this change; Undo takes it back": "進行此變更；可復原",
+  "Move to the Inbox: {tasks}": "移到收件匣：{tasks}",
+  "Move to {project}: {tasks}": "移到 {project}：{tasks}",
+  "No date: {tasks}": "無日期：{tasks}",
+  "Priority p{n}: {tasks}": "優先順序 p{n}：{tasks}",
+  "Rename {tasks} to {title}": "將 {tasks} 重新命名為 {title}",
+  "Sort the list by {how}": "清單排序方式：{how}",
+  "Unknown task {reference}": "未知的任務 {reference}"
 }

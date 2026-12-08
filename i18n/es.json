@@ -894,5 +894,20 @@
   "Use this passphrase": "Usar esta frase de contraseña",
   "User name": "Nombre de usuario",
   "Waiting to sync.": "Esperando para sincronizar.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud y otros)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud y otros)",
+  "Applied": "Aplicado",
+  "Apply": "Aplicar",
+  "Apply all": "Aplicar todo",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Aplicar los cambios del asistente sin preguntar (Deshacer los revierte igualmente)",
+  "Complete: {tasks}": "Completar: {tasks}",
+  "Delete: {tasks}": "Eliminar: {tasks}",
+  "Due {date}: {tasks}": "Vence {date}: {tasks}",
+  "Make this change; Undo takes it back": "Hacer este cambio; Deshacer lo revierte",
+  "Move to the Inbox: {tasks}": "Mover a la Bandeja de entrada: {tasks}",
+  "Move to {project}: {tasks}": "Mover a {project}: {tasks}",
+  "No date: {tasks}": "Sin fecha: {tasks}",
+  "Priority p{n}: {tasks}": "Prioridad p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Renombrar {tasks} a {title}",
+  "Sort the list by {how}": "Ordenar la lista por: {how}",
+  "Unknown task {reference}": "Tarea desconocida {reference}"
 }

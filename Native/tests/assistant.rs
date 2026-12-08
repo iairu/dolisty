@@ -236,10 +236,69 @@ fn the_pane_answers_and_adds_suggested_tasks() {
 
     // Sharing tasks can be switched off.
     h.state_mut().data.settings.assistant.share_tasks = false;
-    assert!(!h.state().assistant_brief().contains("open tasks"));
+    assert!(!h.state_mut().assistant_brief().contains("open tasks"));
 
     // A to close it again.
     h.get_by_label("Close").click();
     h.run_steps(4);
     assert!(!h.state().data.settings.assistant.open);
+}
+
+#[test]
+fn proposed_changes_apply_to_the_referenced_tasks() {
+    use dolisty::ui::assistant_changes::{proposals, Proposal};
+    let noon = NaiveDate::from_ymd_opt(2026, 12, 7)
+        .unwrap()
+        .and_hms_opt(12, 0, 0)
+        .unwrap();
+    let mut app = App::new(demo::data(noon), None);
+    app.fixed_now = Some(noon);
+    let brief = app.assistant_brief();
+    assert!(brief.contains("/done t3 t7"), "{brief}");
+    // The brief lists each open task with its reference.
+    let line = |r: &str| {
+        brief
+            .lines()
+            .find(|l| l.starts_with(&format!("- {r} | ")))
+            .unwrap_or_else(|| panic!("no {r} in {brief}"))
+            .to_string()
+    };
+    let id = |app: &App, r: &str| app.assistant_task(r).unwrap();
+    let (t1, t2, t3, t4) = (
+        id(&app, "t1"),
+        id(&app, "t2"),
+        id(&app, "t3"),
+        id(&app, "t4"),
+    );
+    assert!(line("t1").contains(app.data.task(&t1).unwrap().display_title()));
+
+    let answer = "Here you go:\n/done t1\n/delete t2\n/priority t3 p1\n/due t4 dec 24 9am\n/move t3 #\"Big Clean Up\"\n/sort priority\n/done t999\n";
+    let found = proposals(answer, noon);
+    assert_eq!(found.len(), 7);
+    assert!(app.assistant_describe(&found[6].1).is_err());
+    let before = app.data.tasks.len();
+    for (_, p) in &found {
+        app.assistant_apply(p);
+    }
+    for a in std::mem::take(&mut app.actions) {
+        app.apply(a);
+    }
+    assert!(app.data.task(&t1).unwrap().is_checked);
+    assert!(app.data.task(&t2).is_none());
+    assert!(app.data.tasks.len() < before);
+    let t3 = app.data.task(&t3).unwrap().clone();
+    assert_eq!(t3.priority, 1);
+    assert_eq!(
+        app.data.project_name(t3.project_id.as_deref()),
+        "Big Clean Up"
+    );
+    let t4 = app.data.task(&t4).unwrap().clone();
+    assert_eq!(t4.due_date.unwrap().to_string(), "2026-12-24");
+    assert_eq!(t4.due_time.as_deref(), Some("09:00"));
+    assert_eq!(app.sort, dolisty::core::ops::SortBy::Priority);
+    assert!(matches!(found[0].1, Proposal::Change(..)));
+    // References stay the same for the rest of the conversation.
+    let again = app.assistant_brief();
+    assert!(!again.contains("- t1 | "), "t1 is completed now");
+    assert_eq!(app.assistant_task("t3"), Some(t3.id.clone()));
 }

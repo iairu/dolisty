@@ -3,6 +3,7 @@
 
 pub mod app;
 pub mod assistant;
+pub mod assistant_changes;
 mod chrome;
 pub mod cloud;
 pub mod demo;

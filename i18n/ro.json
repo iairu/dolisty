@@ -921,5 +921,20 @@
   "Use this passphrase": "Folosiți această frază",
   "User name": "Nume de utilizator",
   "Waiting to sync.": "Se așteaptă sincronizarea.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud și altele)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud și altele)",
+  "Applied": "Aplicat",
+  "Apply": "Aplică",
+  "Apply all": "Aplică tot",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Aplică modificările asistentului fără a întreba (Anulare le poate încă reveni)",
+  "Complete: {tasks}": "Finalizează: {tasks}",
+  "Delete: {tasks}": "Șterge: {tasks}",
+  "Due {date}: {tasks}": "Termen {date}: {tasks}",
+  "Make this change; Undo takes it back": "Fă această modificare; Anulare o revine",
+  "Move to the Inbox: {tasks}": "Mută în Inbox: {tasks}",
+  "Move to {project}: {tasks}": "Mută în {project}: {tasks}",
+  "No date: {tasks}": "Fără dată: {tasks}",
+  "Priority p{n}: {tasks}": "Prioritate p{n}: {tasks}",
+  "Rename {tasks} to {title}": "Redenumește {tasks} în {title}",
+  "Sort the list by {how}": "Sortează lista după: {how}",
+  "Unknown task {reference}": "Sarcină necunoscută {reference}"
 }

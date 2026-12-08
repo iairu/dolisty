@@ -894,5 +894,20 @@
   "Use this passphrase": "Diese Passphrase verwenden",
   "User name": "Benutzername",
   "Waiting to sync.": "Wartet auf Synchronisierung.",
-  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud und andere)"
+  "WebDAV (Nextcloud and others)": "WebDAV (Nextcloud und andere)",
+  "Applied": "Übernommen",
+  "Apply": "Übernehmen",
+  "Apply all": "Alle übernehmen",
+  "Apply the assistant's changes without asking (Undo still takes them back)": "Änderungen des Assistenten ohne Nachfrage übernehmen (Rückgängig macht sie weiterhin rückgängig)",
+  "Complete: {tasks}": "Erledigen: {tasks}",
+  "Delete: {tasks}": "Löschen: {tasks}",
+  "Due {date}: {tasks}": "Fällig {date}: {tasks}",
+  "Make this change; Undo takes it back": "Diese Änderung vornehmen; Rückgängig nimmt sie zurück",
+  "Move to the Inbox: {tasks}": "In den Eingang verschieben: {tasks}",
+  "Move to {project}: {tasks}": "Nach {project} verschieben: {tasks}",
+  "No date: {tasks}": "Kein Datum: {tasks}",
+  "Priority p{n}: {tasks}": "Priorität p{n}: {tasks}",
+  "Rename {tasks} to {title}": "{tasks} umbenennen in {title}",
+  "Sort the list by {how}": "Liste sortieren nach: {how}",
+  "Unknown task {reference}": "Unbekannte Aufgabe {reference}"
 }
