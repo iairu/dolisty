@@ -23,6 +23,18 @@ Installers are built by the [Dolisty workflow](.github/workflows/dolisty.yml) an
 
 The window draws its own title bar with minimize, maximize and close buttons, and the layout follows the window size: below 1100 points wide the app switches to compact mode by itself and folds the view options into one menu, and below 760 points the sidebar becomes a drawer behind the menu button.
 
+### New in 0.3
+
+Everything works without a server or an account:
+
+* **Sync over your own network.** Turn on sync in Settings on two computers and type the same pairing code. They find each other on the Wi-Fi or LAN (UDP broadcast on port 47322, then TCP on 47321) and exchange changes encrypted with a key made from the code (ChaCha20-Poly1305). Each task, project and filter is merged on its own, newest edit wins, and deletions travel too. For networks that block broadcasts, add the other computer's address by hand.
+* **Quick add from anywhere.** A global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing. On Windows, Dolisty can close into the tray and keep reminding you.
+* **Command line.** `dolisty add "Call Anna tomorrow 9am p1"`, `dolisty list today`, `dolisty list "@work & p1"`, `dolisty done <id>`, `dolisty import <file>`, `dolisty export-ics <file>`. An open window picks the change up by itself.
+* **Import** from Todoist and TickTick CSV, any CSV with a title column (Microsoft To Do and Outlook exports), .ics to-dos and events, and Dolisty backups.
+* **Calendars.** Write your tasks to an .ics file that any calendar can subscribe to, and show events from .ics files in the week view.
+* **Planning.** Deadlines (`{friday}`) apart from the due date, durations (`for 1h30m`) that size the week view, several reminders per task and a default reminder time, Someday, saved filters with a query language (`(today | overdue) & p1`), an Eisenhower priority matrix, a five-week timeline, and "Plan my day".
+* **Focus and habits.** A focus timer tied to a task, habits with streaks, a logbook of finished tasks, statistics, and project and task templates.
+
 Build it yourself:
 
 ```sh

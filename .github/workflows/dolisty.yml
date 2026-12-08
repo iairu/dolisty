@@ -68,7 +68,7 @@ jobs:
         run: |
           mkdir -p target/shots
           for theme in light dark; do
-            for page in today upcoming board calendar task karma history tags settings; do
+            for page in today upcoming board calendar task karma history tags settings matrix timeline stats habits focus logbook templates plan; do
               DOLISTY_DEMO=1 DOLISTY_PAGE=$page DOLISTY_THEME=$theme \
               DOLISTY_SCREENSHOT=target/shots/$page-$theme.png \
                 timeout 120 xvfb-run -a -s "-screen 0 1240x800x24" target/debug/dolisty

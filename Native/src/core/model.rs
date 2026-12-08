@@ -809,7 +809,10 @@ impl AppData {
         for id in ids {
             match self.tombstones.iter_mut().find(|t| t.id == id) {
                 Some(t) => t.deleted_at = now,
-                None => self.tombstones.push(Tombstone { id, deleted_at: now }),
+                None => self.tombstones.push(Tombstone {
+                    id,
+                    deleted_at: now,
+                }),
             }
         }
     }

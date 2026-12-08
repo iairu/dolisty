@@ -195,7 +195,11 @@ fn doc_hash(doc: &SyncDoc) -> u64 {
 impl Sync {
     /// Start listening and announcing. `wake` is called when a merged copy
     /// arrives, so the window can pick it up.
-    pub fn start(config: Config, data: &AppData, wake: impl Fn() + Send + std::marker::Sync + 'static) -> Sync {
+    pub fn start(
+        config: Config,
+        data: &AppData,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
         let wake: Arc<dyn Fn() + Send + std::marker::Sync> = Arc::new(wake);
         let local = SyncDoc::of(data);
         let last_published = doc_hash(&local);
@@ -268,7 +272,10 @@ impl Sync {
 fn note_peer(shared: &Mutex<Shared>, name: &str, addr: &str, result: Result<(), String>) {
     let mut s = shared.lock().unwrap();
     let peers = &mut s.status.peers;
-    let i = match peers.iter().position(|p| p.addr == addr || (!name.is_empty() && p.name == name)) {
+    let i = match peers
+        .iter()
+        .position(|p| p.addr == addr || (!name.is_empty() && p.name == name))
+    {
         Some(i) => i,
         None => {
             peers.push(Peer {
@@ -387,12 +394,12 @@ fn exchange(
 }
 
 fn resolve(peer: &str, port: u16) -> Option<SocketAddr> {
-    let with_port = if peer.contains(':') && !peer.starts_with('[') && peer.matches(':').count() == 1
-    {
-        peer.to_string()
-    } else {
-        format!("{peer}:{port}")
-    };
+    let with_port =
+        if peer.contains(':') && !peer.starts_with('[') && peer.matches(':').count() == 1 {
+            peer.to_string()
+        } else {
+            format!("{peer}:{port}")
+        };
     with_port.to_socket_addrs().ok()?.next()
 }
 
@@ -431,7 +438,8 @@ fn reach_out(
         };
         if let Some(udp) = &udp {
             // Announce every 5 seconds, and at once after a change.
-            if last_announce.is_none_or(|(at, r)| at.elapsed() >= Duration::from_secs(5) || r != rev)
+            if last_announce
+                .is_none_or(|(at, r)| at.elapsed() >= Duration::from_secs(5) || r != rev)
             {
                 last_announce = Some((Instant::now(), rev));
                 let msg = Announce {
@@ -624,9 +632,6 @@ mod tests {
         thread::sleep(Duration::from_secs(2));
         assert!(sync_b.received().is_empty());
         let status = sync_a.status();
-        assert!(
-            status.peers.iter().any(|p| p.error.is_some()),
-            "{status:?}"
-        );
+        assert!(status.peers.iter().any(|p| p.error.is_some()), "{status:?}");
     }
 }

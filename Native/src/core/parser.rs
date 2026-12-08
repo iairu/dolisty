@@ -49,7 +49,9 @@ static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| {
 
 static DEADLINE: LazyLock<Regex> = LazyLock::new(|| re(r"\{([^{}]+)\}"));
 static DURATION: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"(?i)\bfor\s+(?:(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hours?))?\s*(?:(\d+)\s*(?:m|min|mins|minutes?))?\b")
+    re(
+        r"(?i)\bfor\s+(?:(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hours?))?\s*(?:(\d+)\s*(?:m|min|mins|minutes?))?\b",
+    )
 });
 
 /// Minutes in "1h30m", "90 min", "1.5 hours".
@@ -60,7 +62,10 @@ pub fn parse_duration(text: &str) -> Option<u32> {
         .get(1)
         .map(|m| m.as_str().replace(',', ".").parse().unwrap_or(0.0))
         .unwrap_or(0.0);
-    let minutes: u32 = c.get(2).map(|m| m.as_str().parse().unwrap_or(0)).unwrap_or(0);
+    let minutes: u32 = c
+        .get(2)
+        .map(|m| m.as_str().parse().unwrap_or(0))
+        .unwrap_or(0);
     let total = (hours * 60.0).round() as u32 + minutes;
     (total > 0 && total <= 24 * 60).then_some(total)
 }

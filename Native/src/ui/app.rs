@@ -21,6 +21,11 @@ pub enum Page {
     History,
     Labels,
     Settings,
+    Logbook,
+    Stats,
+    Templates,
+    Habits,
+    Focus,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -28,6 +33,10 @@ pub enum Mode {
     List,
     Board,
     Calendar,
+    /// Eisenhower matrix: urgent against important.
+    Matrix,
+    /// Gantt-style bars over five weeks.
+    Timeline,
 }
 
 impl Mode {
@@ -35,6 +44,8 @@ impl Mode {
         match id {
             "board" => Mode::Board,
             "calendar" => Mode::Calendar,
+            "matrix" => Mode::Matrix,
+            "timeline" => Mode::Timeline,
             _ => Mode::List,
         }
     }
@@ -126,6 +137,16 @@ pub enum Action {
     ClearAll,
     OpenDataFolder,
     Toast(String),
+    /// Park tasks for some day, or bring them back.
+    Someday(Vec<String>, bool),
+    /// Open the filter editor: a new filter, or one to change.
+    EditFilter(Option<String>),
+    SaveFilter(Option<String>, String, String),
+    DeleteFilter(String),
+    /// Save a task or a project as a template.
+    SaveTemplate(Option<String>, Option<String>),
+    FocusOn(String),
+    PlanDay,
 }
 
 pub enum Dialog {
@@ -142,6 +163,18 @@ pub enum Dialog {
         kind: Prompt,
         title: String,
         value: String,
+    },
+    /// A saved filter being made or changed.
+    Filter {
+        id: Option<String>,
+        name: String,
+        query: String,
+    },
+    /// Going through the day's tasks one at a time.
+    PlanDay {
+        ids: Vec<String>,
+        at: usize,
+        planned: usize,
     },
 }
 
@@ -256,6 +289,16 @@ pub struct App {
     pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
     /// The .ics copy as last written.
     pub(crate) ics_written: Option<String>,
+    pub(crate) focus: super::more::FocusTimer,
+    pub(crate) habit_draft: super::more::HabitDraft,
+    pub(crate) logbook_search: String,
+    pub(crate) logbook_rows: usize,
+    pub(crate) stats_days: i64,
+    /// Quick add was opened by the global shortcut while the window was
+    /// hidden (true) or minimised (false): put it back afterwards.
+    pub quick_return: Option<bool>,
+    /// The window is hidden in the tray.
+    pub hidden: bool,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -311,6 +354,13 @@ impl App {
             last_file_check: Instant::now(),
             calendars_read: None,
             ics_written: None,
+            focus: Default::default(),
+            habit_draft: Default::default(),
+            logbook_search: String::new(),
+            logbook_rows: 100,
+            stats_days: 30,
+            quick_return: None,
+            hidden: false,
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -437,6 +487,11 @@ impl App {
             (Page::History, _) => "History Log".into(),
             (Page::Labels, _) => "Tags".into(),
             (Page::Settings, _) => "Settings".into(),
+            (Page::Logbook, _) => "Logbook".into(),
+            (Page::Stats, _) => "Statistics".into(),
+            (Page::Templates, _) => "Templates".into(),
+            (Page::Habits, _) => "Habits".into(),
+            (Page::Focus, _) => "Focus".into(),
             (_, View::Inbox) => "Inbox".into(),
             (_, View::Today) => "Today".into(),
             (_, View::Upcoming) => "Upcoming".into(),
@@ -598,7 +653,9 @@ impl App {
             Action::SetMode(mode) => {
                 self.mode = mode;
                 self.page = Page::Tasks;
-                if let (View::Project(id), true) = (self.view.clone(), mode != Mode::Calendar) {
+                if let (View::Project(id), true) =
+                    (self.view.clone(), matches!(mode, Mode::List | Mode::Board))
+                {
                     if let Some(p) = self.data.projects.iter_mut().find(|p| p.id == id) {
                         p.view_style = if mode == Mode::Board {
                             "board".into()
@@ -917,6 +974,7 @@ impl App {
                 }
             }
             Action::Toast(text) => self.toast(text),
+            other => self.apply_more(other),
         }
     }
 
@@ -1077,6 +1135,8 @@ impl App {
         }
         self.sync_tick(ctx);
         self.files_tick();
+        self.focus_tick(ctx);
+        self.plan_day_tick();
         if self.dirty && self.changed_at.elapsed().as_millis() > 600 {
             self.save_now();
         }
@@ -1203,6 +1263,7 @@ impl App {
                         ('v', 'l') => Some(Action::SetMode(Mode::List)),
                         ('v', 'b') => Some(Action::SetMode(Mode::Board)),
                         ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
+                        ('v', m) => self.more_mode_key(m),
                         ('c', 'p') => Some(Action::Ask(
                             Prompt::NewProject(DEFAULT_GROUP.into()),
                             String::new(),
@@ -1218,11 +1279,7 @@ impl App {
             }
             match c {
                 'g' | 'v' | 'c' => self.pending_key = Some((c, time)),
-                'q' => {
-                    self.dialog = Dialog::QuickAdd;
-                    self.dialog_text.clear();
-                    self.focus_dialog = true;
-                }
+                'q' => self.open_quick_add(),
                 '?' => self.dialog = Dialog::Cheatsheet,
                 'm' => self.toggle_sidebar(),
                 '/' => {
@@ -1242,6 +1299,12 @@ impl App {
                 _ => {}
             }
         }
+    }
+
+    pub fn open_quick_add(&mut self) {
+        self.dialog = Dialog::QuickAdd;
+        self.dialog_text.clear();
+        self.focus_dialog = true;
     }
 
     pub fn close_detail(&mut self) {
@@ -1321,6 +1384,11 @@ impl App {
             Page::History => self.history_page(ui),
             Page::Labels => self.labels_page(ui),
             Page::Settings => self.settings_page(ui),
+            Page::Logbook => self.logbook_page(ui),
+            Page::Stats => self.stats_page(ui),
+            Page::Templates => self.templates_page(ui),
+            Page::Habits => self.habits_page(ui),
+            Page::Focus => self.focus_page(ui),
         }
     }
 
@@ -1363,7 +1431,7 @@ impl App {
         let mut close = false;
         let mut run: Option<Action> = None;
         match &mut self.dialog {
-            Dialog::None => {}
+            Dialog::None | Dialog::Filter { .. } | Dialog::PlanDay { .. } => {}
             Dialog::QuickAdd => {
                 let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
@@ -1461,7 +1529,20 @@ impl App {
                 close |= response.should_close();
             }
         }
+        if let Dialog::Filter { .. } | Dialog::PlanDay { .. } = self.dialog {
+            self.more_dialogs(ctx);
+        }
         if close {
+            if matches!(self.dialog, Dialog::QuickAdd) {
+                match self.quick_return.take() {
+                    Some(true) => {
+                        self.hidden = true;
+                        self.window_cmd.push(egui::ViewportCommand::Visible(false));
+                    }
+                    Some(false) => self.window_cmd.push(egui::ViewportCommand::Minimized(true)),
+                    None => {}
+                }
+            }
             self.dialog = Dialog::None;
         }
         if let Some(action) = run {
@@ -1564,7 +1645,7 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 22] = [
+pub const SHORTCUTS: [(&str, &str); 24] = [
     ("Q", "Quick add from anywhere"),
     ("N", "Type in the add field"),
     ("/", "Search"),
@@ -1577,6 +1658,8 @@ pub const SHORTCUTS: [(&str, &str); 22] = [
     ("V L", "List view"),
     ("V B", "Board view"),
     ("V C", "Calendar view"),
+    ("V M", "Priority matrix"),
+    ("V T", "Timeline"),
     ("C P", "New project"),
     ("C G", "New project group"),
     ("H", "Show or hide completed tasks"),

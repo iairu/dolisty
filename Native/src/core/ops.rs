@@ -571,12 +571,10 @@ impl AppData {
         match view {
             View::Inbox => t.project_id.is_none() && !t.someday,
             View::Today => {
-                t.due_date.is_some_and(|d| d <= today)
-                    || t.deadline.is_some_and(|d| d <= today)
+                t.due_date.is_some_and(|d| d <= today) || t.deadline.is_some_and(|d| d <= today)
             }
             View::Upcoming => {
-                t.due_date.is_some_and(|d| d >= today)
-                    || t.deadline.is_some_and(|d| d >= today)
+                t.due_date.is_some_and(|d| d >= today) || t.deadline.is_some_and(|d| d >= today)
             }
             View::Project(id) => t.project_id.as_deref() == Some(id.as_str()),
             View::Tag(tag) => t.tags.iter().any(|x| x == tag),
@@ -603,8 +601,7 @@ impl AppData {
 
     pub fn view_tasks(&self, view: &View, today: NaiveDate, show_completed: bool) -> Vec<&Task> {
         let query = self.query_for(view, today);
-        let show_completed =
-            show_completed || query.as_ref().is_some_and(|q| q.wants_completed());
+        let show_completed = show_completed || query.as_ref().is_some_and(|q| q.wants_completed());
         let hit: Vec<&Task> = self
             .tasks
             .iter()
@@ -622,7 +619,9 @@ impl AppData {
         let query = self.query_for(view, today);
         self.tasks
             .iter()
-            .filter(|t| !t.is_checked && !t.is_note() && self.matches(t, view, today, query.as_ref()))
+            .filter(|t| {
+                !t.is_checked && !t.is_note() && self.matches(t, view, today, query.as_ref())
+            })
             .count()
     }
 
@@ -841,7 +840,10 @@ impl AppData {
             for &before in offsets {
                 let at = due - Duration::minutes(before as i64);
                 if at <= now && now - at < Duration::hours(12) {
-                    out.push((t.id.clone(), format!("{}@{}", t.id, at.format("%Y%m%d%H%M"))));
+                    out.push((
+                        t.id.clone(),
+                        format!("{}@{}", t.id, at.format("%Y%m%d%H%M")),
+                    ));
                 }
             }
         }

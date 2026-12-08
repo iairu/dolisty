@@ -60,7 +60,11 @@ impl AppData {
         Some(Template {
             name: p.name.clone(),
             kind: "project".into(),
-            sections: self.sections_of(id).iter().map(|s| s.name.clone()).collect(),
+            sections: self
+                .sections_of(id)
+                .iter()
+                .map(|s| s.name.clone())
+                .collect(),
             tasks: tops.iter().map(|t| self.template_task(t, base)).collect(),
             ..Template::default()
         })
@@ -157,7 +161,12 @@ mod tests {
             .and_hms_opt(9, 0, 0)
             .unwrap();
         let mut d = AppData::default();
-        let first = d.add_parsed(parse("Book hall today #Event p1", now), &AddContext::default()).unwrap();
+        let first = d
+            .add_parsed(
+                parse("Book hall today #Event p1", now),
+                &AddContext::default(),
+            )
+            .unwrap();
         let pid = d.task(&first).unwrap().project_id.clone().unwrap();
         d.add_section(&pid, "Week before");
         d.add_parsed(

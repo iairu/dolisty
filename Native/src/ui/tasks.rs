@@ -41,6 +41,10 @@ pub(crate) struct Row {
 }
 
 impl App {
+    pub(crate) fn row_for(&self, t: &Task) -> Row {
+        self.row_of(t, 0)
+    }
+
     fn row_of(&self, t: &Task, depth: usize) -> Row {
         let progress = self.data.subtask_progress(&t.id);
         Row {
@@ -129,7 +133,10 @@ impl App {
             self.pal.p2
         };
         Some((
-            format!("Deadline {}", ops::day_label(deadline, today).to_lowercase()),
+            format!(
+                "Deadline {}",
+                ops::day_label(deadline, today).to_lowercase()
+            ),
             colour,
         ))
     }
@@ -153,6 +160,8 @@ impl App {
             Mode::List => self.list(ui),
             Mode::Board => self.board(ui),
             Mode::Calendar => self.calendar(ui),
+            Mode::Matrix => self.matrix(ui),
+            Mode::Timeline => self.timeline(ui),
         }
     }
 
@@ -203,7 +212,7 @@ impl App {
                                 self.data.settings.show_completed = show;
                                 self.settings_changed();
                             }
-                            if self.mode != Mode::Calendar {
+                            if matches!(self.mode, Mode::List | Mode::Board) {
                                 self.sort_combo(ui);
                                 self.group_combo(ui);
                             }
@@ -231,6 +240,7 @@ impl App {
             egui::Label::new(egui::RichText::new(self.view_title()).font(theme::display(size)))
                 .truncate(),
         );
+        self.plan_day_button(ui);
         if let View::Project(id) = self.view.clone() {
             if widgets::quiet_button(ui, &p, "+ Section").clicked() {
                 self.act(Action::Ask(Prompt::NewSection(id), String::new()));
@@ -248,6 +258,7 @@ impl App {
             (Mode::Calendar, "Calendar", "V C"),
         ];
         if !left_to_right {
+            self.more_modes(ui);
             modes.reverse();
         }
         for (mode, label, keys) in modes {
@@ -270,6 +281,42 @@ impl App {
                 self.act(Action::SetMode(mode));
             }
         }
+        if left_to_right {
+            self.more_modes(ui);
+        }
+    }
+
+    /// The matrix and the timeline, in one menu so the header stays narrow.
+    fn more_modes(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let current = match self.mode {
+            Mode::Matrix => Some("Matrix"),
+            Mode::Timeline => Some("Timeline"),
+            _ => None,
+        };
+        let text = egui::RichText::new(current.unwrap_or("More")).color(if current.is_some() {
+            p.on_accent
+        } else {
+            p.text
+        });
+        let button = egui::Button::new(text)
+            .fill(if current.is_some() {
+                p.accent
+            } else {
+                p.sidebar
+            })
+            .stroke(Stroke::NONE);
+        egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
+            for (mode, label) in [
+                (Mode::Matrix, "Priority matrix  (V M)"),
+                (Mode::Timeline, "Timeline  (V T)"),
+            ] {
+                if ui.selectable_label(self.mode == mode, label).clicked() {
+                    self.act(Action::SetMode(mode));
+                    ui.close();
+                }
+            }
+        });
     }
 
     fn sort_combo(&mut self, ui: &mut Ui) {
@@ -304,7 +351,7 @@ impl App {
         let p = self.pal;
         ui.menu_button("View options", |ui| {
             ui.set_min_width(190.0);
-            if self.mode != Mode::Calendar {
+            if matches!(self.mode, Mode::List | Mode::Board) {
                 ui.label(
                     egui::RichText::new("Group by")
                         .font(theme::mono(10.5))
@@ -563,6 +610,27 @@ impl App {
         }
         if ui.button("Duplicate").clicked() {
             self.act(Action::Duplicate(row.id.clone()));
+            ui.close();
+        }
+        let someday = self.data.task(&row.id).is_some_and(|t| t.someday);
+        if ui
+            .button(if someday {
+                "Back from Someday"
+            } else {
+                "Someday"
+            })
+            .on_hover_text("Park it out of the Inbox until you plan it")
+            .clicked()
+        {
+            self.act(Action::Someday(ids.clone(), !someday));
+            ui.close();
+        }
+        if !row.checked && !row.note && ui.button("Focus on this").clicked() {
+            self.act(Action::FocusOn(row.id.clone()));
+            ui.close();
+        }
+        if ui.button("Save as template").clicked() {
+            self.act(Action::SaveTemplate(Some(row.id.clone()), None));
             ui.close();
         }
         if ui
@@ -1286,7 +1354,8 @@ impl App {
                         row.project = e.source.clone();
                         if !e.all_day {
                             row.time = Some(start.format("%H:%M").to_string());
-                            row.duration = Some(((end - start).num_minutes()).clamp(15, 24 * 60) as u32);
+                            row.duration =
+                                Some(((end - start).num_minutes()).clamp(15, 24 * 60) as u32);
                         }
                         out.entry(day).or_default().push((row, true));
                     }
@@ -1763,7 +1832,12 @@ impl App {
                     })
                     .unwrap_or_default();
                 // A task takes its duration, or most of an hour without one.
-                let span = |row: &Row| row.duration.map(|m| m as f32 / 60.0).unwrap_or(0.9).max(0.4);
+                let span = |row: &Row| {
+                    row.duration
+                        .map(|m| m as f32 / 60.0)
+                        .unwrap_or(0.9)
+                        .max(0.4)
+                };
                 for (n, (row, repeat, at)) in timed.iter().enumerate() {
                     let end = at + span(row);
                     let same: Vec<usize> = timed
@@ -1840,9 +1914,10 @@ impl App {
         painter.galley(pos2(chip.left() + 8.0, title_y), title, text_colour);
         if let (true, Some(time)) = (tall, &row.time) {
             let mut when = recurrence::format_time(time);
-            if let (Some(minutes), Ok(start)) =
-                (row.duration, chrono::NaiveTime::parse_from_str(time, "%H:%M"))
-            {
+            if let (Some(minutes), Ok(start)) = (
+                row.duration,
+                chrono::NaiveTime::parse_from_str(time, "%H:%M"),
+            ) {
                 let end = start + Duration::minutes(minutes as i64);
                 when = format!(
                     "{when} – {}",

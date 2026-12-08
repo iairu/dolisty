@@ -173,7 +173,9 @@ fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
         });
     }
     if let Some(rest) = lower.strip_prefix('#') {
-        return Ok(Term::Project(rest.trim_start_matches('#').trim().to_string()));
+        return Ok(Term::Project(
+            rest.trim_start_matches('#').trim().to_string(),
+        ));
     }
     if let Some(rest) = lower.strip_prefix('@') {
         return Ok(Term::Tag(rest.trim().to_string()));
@@ -292,7 +294,9 @@ fn term_matches(term: &Term, data: &AppData, t: &Task, today: NaiveDate) -> bool
         Term::Priority(p) => t.priority == *p,
         Term::Project(name) => {
             let project = data.project_name(t.project_id.as_deref()).to_lowercase();
-            project == *name || project.replace(' ', "-") == *name || project.replace(' ', "") == *name
+            project == *name
+                || project.replace(' ', "-") == *name
+                || project.replace(' ', "") == *name
         }
         Term::Section(name) => t
             .section_id
@@ -382,10 +386,15 @@ mod tests {
         assert!(parse("today &", now().date()).is_err());
         assert!(parse("(today", now().date()).is_err());
         assert!(parse("date: someday soon", now().date()).is_err());
-        assert!(parse("today p1", now().date()).is_ok(), "two words are one search");
+        assert!(
+            parse("today p1", now().date()).is_ok(),
+            "two words are one search"
+        );
         assert!(parse("!completed & p1", now().date()).is_ok());
         assert!(!parse("p1", now().date()).unwrap().wants_completed());
-        assert!(parse("completed | p1", now().date()).unwrap().wants_completed());
+        assert!(parse("completed | p1", now().date())
+            .unwrap()
+            .wants_completed());
     }
 
     #[test]

@@ -42,7 +42,8 @@ fn icon() -> eframe::egui::IconData {
 }
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
-/// `history`, `tags`, `settings`, `reminder` (a test reminder) or `task`
+/// `history`, `tags`, `settings`, `matrix`, `timeline`, `stats`, `habits`,
+/// `focus`, `logbook`, `templates`, `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 fn open_page(app: &mut App, page: &str) {
     match page {
@@ -61,6 +62,23 @@ fn open_page(app: &mut App, page: &str) {
         "tags" => app.page = Page::Labels,
         "settings" => app.page = Page::Settings,
         "reminder" => app.test_reminder(),
+        "matrix" => {
+            app.view = View::Upcoming;
+            app.mode = Mode::Matrix;
+        }
+        "timeline" => {
+            app.view = View::Upcoming;
+            app.mode = Mode::Timeline;
+        }
+        "stats" => app.page = Page::Stats,
+        "habits" => app.page = Page::Habits,
+        "focus" => app.page = Page::Focus,
+        "logbook" => app.page = Page::Logbook,
+        "templates" => app.page = Page::Templates,
+        "plan" => {
+            app.view = View::Today;
+            app.act(dolisty::ui::app::Action::PlanDay);
+        }
         "week" => {
             app.view = View::Upcoming;
             app.mode = Mode::Calendar;
@@ -90,6 +108,16 @@ fn main() -> eframe::Result<()> {
     if args.iter().any(|a| a == "--version" || a == "-V") {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
+    }
+    if dolisty::cli::wants(&args) {
+        // A release build on Windows has no console of its own; borrow the
+        // terminal it was started from so the output shows up there.
+        #[cfg(windows)]
+        unsafe {
+            use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+        std::process::exit(dolisty::cli::main(&args));
     }
     // Clear icons Windows cached for an older install at the same path.
     #[cfg(windows)]

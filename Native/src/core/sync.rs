@@ -170,12 +170,24 @@ pub fn merge(local: &mut AppData, remote: SyncDoc) -> Merged {
     let mut out = Merged::default();
     out.add(merge_vec(&mut local.tasks, remote.tasks, &graves));
     out.add(merge_vec(&mut local.projects, remote.projects, &graves));
-    out.add(merge_vec(&mut local.project_groups, remote.project_groups, &graves));
+    out.add(merge_vec(
+        &mut local.project_groups,
+        remote.project_groups,
+        &graves,
+    ));
     out.add(merge_vec(&mut local.sections, remote.sections, &graves));
-    out.add(merge_vec(&mut local.action_logs, remote.action_logs, &graves));
+    out.add(merge_vec(
+        &mut local.action_logs,
+        remote.action_logs,
+        &graves,
+    ));
     out.add(merge_vec(&mut local.filters, remote.filters, &graves));
     out.add(merge_vec(&mut local.habits, remote.habits, &graves));
-    out.add(merge_vec(&mut local.focus_sessions, remote.focus_sessions, &graves));
+    out.add(merge_vec(
+        &mut local.focus_sessions,
+        remote.focus_sessions,
+        &graves,
+    ));
     out.add(merge_vec(&mut local.templates, remote.templates, &graves));
     for a in remote.unlocked_achievements {
         if !local.unlocked_achievements.contains(&a) {
@@ -201,7 +213,9 @@ fn hash_of<T: Record>(r: &T) -> u64 {
     let mut copy = r.clone();
     copy.set_stamp(DateTime::<Utc>::UNIX_EPOCH);
     let mut h = DefaultHasher::new();
-    serde_json::to_string(&copy).unwrap_or_default().hash(&mut h);
+    serde_json::to_string(&copy)
+        .unwrap_or_default()
+        .hash(&mut h);
     h.finish()
 }
 
@@ -319,13 +333,18 @@ mod tests {
         };
         assert_eq!(titles(&a), vec!["new", "only a", "only b"]);
         assert_eq!(titles(&a), titles(&b));
-        assert!(!merge(&mut a, SyncDoc::of(&b)).any(), "a second merge changes nothing");
+        assert!(
+            !merge(&mut a, SyncDoc::of(&b)).any(),
+            "a second merge changes nothing"
+        );
     }
 
     #[test]
     fn deletions_travel_and_later_edits_survive_them() {
-        let mut a = AppData::default();
-        a.tasks = vec![task("1", "keep", 0), task("2", "delete me", 0)];
+        let mut a = AppData {
+            tasks: vec![task("1", "keep", 0), task("2", "delete me", 0)],
+            ..Default::default()
+        };
         let mut b = AppData::default();
         merge(&mut b, SyncDoc::of(&a));
         let mut tracker = Tracker::new(&a);
@@ -346,8 +365,10 @@ mod tests {
 
     #[test]
     fn the_tracker_stamps_only_what_changed() {
-        let mut d = AppData::default();
-        d.tasks = vec![task("1", "a", 0), task("2", "b", 0)];
+        let mut d = AppData {
+            tasks: vec![task("1", "a", 0), task("2", "b", 0)],
+            ..Default::default()
+        };
         let mut tracker = Tracker::new(&d);
         assert!(!tracker.stamp(&mut d));
         d.tasks[0].title = "changed".into();
@@ -370,12 +391,18 @@ mod tests {
         a.toggle(&id, chrono::Local::now().naive_local());
         let mut b = AppData::default();
         merge(&mut b, SyncDoc::of(&a));
-        assert_eq!(crate::core::karma::karma(&b, crate::core::ops::today()).completed, 1);
+        assert_eq!(
+            crate::core::karma::karma(&b, crate::core::ops::today()).completed,
+            1
+        );
         let mut tracker = Tracker::new(&a);
         a.toggle(&id, chrono::Local::now().naive_local());
         tracker.stamp(&mut a);
         merge(&mut b, SyncDoc::of(&a));
-        assert_eq!(crate::core::karma::karma(&b, crate::core::ops::today()).completed, 0);
+        assert_eq!(
+            crate::core::karma::karma(&b, crate::core::ops::today()).completed,
+            0
+        );
         assert!(!b.task(&id).unwrap().is_checked);
     }
 }

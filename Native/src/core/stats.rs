@@ -27,7 +27,8 @@ pub struct Stats {
 pub fn stats(data: &AppData, today: NaiveDate, days: i64) -> Stats {
     let from = today - Duration::days(days - 1);
     let local = |t: chrono::DateTime<chrono::Utc>| t.with_timezone(&Local).date_naive();
-    let mut per_day: BTreeMap<NaiveDate, u32> = (0..days).map(|i| (from + Duration::days(i), 0)).collect();
+    let mut per_day: BTreeMap<NaiveDate, u32> =
+        (0..days).map(|i| (from + Duration::days(i), 0)).collect();
     let mut focus: BTreeMap<NaiveDate, u32> = per_day.clone();
     let mut per_project: BTreeMap<String, u32> = BTreeMap::new();
     let mut weekdays = [0u32; 7];
@@ -112,9 +113,15 @@ mod tests {
         let mut d = AppData::default();
         let now = Local::now().naive_local();
         let a = d
-            .add_parsed(crate::core::parser::parse("One today #Work", now), &AddContext::default())
+            .add_parsed(
+                crate::core::parser::parse("One today #Work", now),
+                &AddContext::default(),
+            )
             .unwrap();
-        d.add_parsed(crate::core::parser::parse("Two", now), &AddContext::default());
+        d.add_parsed(
+            crate::core::parser::parse("Two", now),
+            &AddContext::default(),
+        );
         d.toggle(&a, now);
         d.focus_sessions.push(FocusSession {
             minutes: 25,

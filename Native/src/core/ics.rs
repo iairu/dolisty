@@ -101,7 +101,10 @@ pub fn export(data: &AppData) -> String {
         fold("BEGIN:VEVENT", &mut out);
         fold(&format!("UID:{}@dolisty", t.id), &mut out);
         fold(&format!("DTSTAMP:{stamp}"), &mut out);
-        fold(&format!("LAST-MODIFIED:{}", utc_stamp(t.updated_at)), &mut out);
+        fold(
+            &format!("LAST-MODIFIED:{}", utc_stamp(t.updated_at)),
+            &mut out,
+        );
         let start_time = t
             .due_time
             .as_deref()
@@ -112,11 +115,17 @@ pub fn export(data: &AppData) -> String {
                 let end = start + Duration::minutes(t.duration.unwrap_or(30) as i64);
                 // Local times without a zone: the calendar shows them as
                 // the same clock time wherever it is.
-                fold(&format!("DTSTART:{}", start.format("%Y%m%dT%H%M%S")), &mut out);
+                fold(
+                    &format!("DTSTART:{}", start.format("%Y%m%dT%H%M%S")),
+                    &mut out,
+                );
                 fold(&format!("DTEND:{}", end.format("%Y%m%dT%H%M%S")), &mut out);
             }
             None => {
-                fold(&format!("DTSTART;VALUE=DATE:{}", date.format("%Y%m%d")), &mut out);
+                fold(
+                    &format!("DTSTART;VALUE=DATE:{}", date.format("%Y%m%d")),
+                    &mut out,
+                );
                 fold(
                     &format!(
                         "DTEND;VALUE=DATE:{}",
@@ -132,14 +141,20 @@ pub fn export(data: &AppData) -> String {
             description = format!("Deadline {deadline}\n{description}");
         }
         if !description.trim().is_empty() {
-            fold(&format!("DESCRIPTION:{}", escape(description.trim())), &mut out);
+            fold(
+                &format!("DESCRIPTION:{}", escape(description.trim())),
+                &mut out,
+            );
         }
         let project = data.project_name(t.project_id.as_deref());
         let mut categories = vec![escape(&project)];
         categories.extend(t.tags.iter().map(|x| escape(x)));
         fold(&format!("CATEGORIES:{}", categories.join(",")), &mut out);
         if t.priority < 4 {
-            fold(&format!("PRIORITY:{}", [1, 5, 9][t.priority as usize - 1]), &mut out);
+            fold(
+                &format!("PRIORITY:{}", [1, 5, 9][t.priority as usize - 1]),
+                &mut out,
+            );
         }
         if let Some(rule) = t.recurrence_rule.as_ref().filter(|_| t.is_recurring) {
             if let Some(r) = rrule(rule) {
@@ -155,7 +170,10 @@ pub fn export(data: &AppData) -> String {
             for before in offsets {
                 fold("BEGIN:VALARM", &mut out);
                 fold("ACTION:DISPLAY", &mut out);
-                fold(&format!("DESCRIPTION:{}", escape(t.display_title())), &mut out);
+                fold(
+                    &format!("DESCRIPTION:{}", escape(t.display_title())),
+                    &mut out,
+                );
                 fold(&format!("TRIGGER:-PT{before}M"), &mut out);
                 fold("END:VALARM", &mut out);
             }
@@ -222,11 +240,16 @@ fn prop(line: &str) -> Option<Prop> {
 fn when(p: &Prop) -> Option<(NaiveDate, Option<NaiveTime>)> {
     let v = p.value.trim();
     if p.params.iter().any(|(k, v)| k == "VALUE" && v == "DATE") || v.len() == 8 {
-        return NaiveDate::parse_from_str(v, "%Y%m%d").ok().map(|d| (d, None));
+        return NaiveDate::parse_from_str(v, "%Y%m%d")
+            .ok()
+            .map(|d| (d, None));
     }
     if let Some(utc) = v.strip_suffix('Z') {
         let t = NaiveDateTime::parse_from_str(utc, "%Y%m%dT%H%M%S").ok()?;
-        let local = Utc.from_utc_datetime(&t).with_timezone(&Local).naive_local();
+        let local = Utc
+            .from_utc_datetime(&t)
+            .with_timezone(&Local)
+            .naive_local();
         return Some((local.date(), Some(local.time())));
     }
     // A time in a named zone is read as local time: close enough for
@@ -289,7 +312,8 @@ pub fn rule_from(rrule: &str) -> Option<RecurrenceRule> {
             "INTERVAL" => interval = v.parse().unwrap_or(1),
             "BYDAY" => {
                 for d in v.split(',') {
-                    let d = d.trim_start_matches(|c: char| c.is_ascii_digit() || c == '-' || c == '+');
+                    let d =
+                        d.trim_start_matches(|c: char| c.is_ascii_digit() || c == '-' || c == '+');
                     if let Some(i) = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
                         .iter()
                         .position(|x| x.eq_ignore_ascii_case(d))
@@ -381,7 +405,9 @@ fn event(props: &[Prop], source: &str) -> Vec<CalendarEvent> {
             None => start + Duration::hours(1),
         },
     };
-    let uid = get(props, "UID").map(|p| p.value.clone()).unwrap_or_default();
+    let uid = get(props, "UID")
+        .map(|p| p.value.clone())
+        .unwrap_or_default();
     let base = CalendarEvent {
         id: format!("{uid}#{}", start.format("%Y%m%dT%H%M")),
         title: get(props, "SUMMARY")
@@ -415,7 +441,11 @@ fn event(props: &[Prop], source: &str) -> Vec<CalendarEvent> {
     let mut out = vec![base.clone()];
     for day in recurrence::occurrences(&fake, date, window.1)
         .into_iter()
-        .take(count_limit.map(|n| n.saturating_sub(1)).unwrap_or(usize::MAX))
+        .take(
+            count_limit
+                .map(|n| n.saturating_sub(1))
+                .unwrap_or(usize::MAX),
+        )
     {
         if day < window.0 {
             continue;
@@ -437,7 +467,10 @@ fn todo(props: &[Prop]) -> Option<Task> {
     if let Some(p) = get(props, "DESCRIPTION") {
         t.notes = unescape(&p.value);
     }
-    if let Some((d, time)) = get(props, "DUE").or_else(|| get(props, "DTSTART")).and_then(when) {
+    if let Some((d, time)) = get(props, "DUE")
+        .or_else(|| get(props, "DTSTART"))
+        .and_then(when)
+    {
         t.due_date = Some(d);
         t.due_time = time
             .filter(|tm| *tm != NaiveTime::MIN)
@@ -459,7 +492,8 @@ fn todo(props: &[Prop]) -> Option<Task> {
             .filter(|x| !x.is_empty())
             .collect();
     }
-    let done = get(props, "STATUS").is_some_and(|p| p.value.trim().eq_ignore_ascii_case("COMPLETED"))
+    let done = get(props, "STATUS")
+        .is_some_and(|p| p.value.trim().eq_ignore_ascii_case("COMPLETED"))
         || get(props, "COMPLETED").is_some();
     if done {
         t.is_checked = true;
@@ -493,7 +527,10 @@ mod tests {
             standup.end.unwrap() - standup.start.unwrap(),
             Duration::minutes(90)
         );
-        assert!(got.events.iter().any(|e| e.title == "Christmas Eve" && e.all_day));
+        assert!(got
+            .events
+            .iter()
+            .any(|e| e.title == "Christmas Eve" && e.all_day));
         assert_eq!(got.events.iter().filter(|e| e.title == "Choir").count(), 3);
         let todo = &got.todos[0];
         assert_eq!(todo.title, "Pay invoice");
@@ -527,8 +564,11 @@ mod tests {
         assert!(text.contains("TRIGGER:-PT30M"));
         assert!(text.lines().all(|l| l.len() <= 76));
         let back = parse(&text, "x");
-        assert_eq!(back.events.len() > 1, true);
+        assert!(back.events.len() > 1);
         let first = &back.events[0];
-        assert_eq!(first.end.unwrap() - first.start.unwrap(), Duration::hours(1));
+        assert_eq!(
+            first.end.unwrap() - first.start.unwrap(),
+            Duration::hours(1)
+        );
     }
 }

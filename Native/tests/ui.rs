@@ -669,9 +669,73 @@ fn task_properties_sit_in_a_side_pane_or_their_own_tab() {
     let id = t.task("Finish the brand book").id;
     t.app().act(Action::Open(id));
     t.steps();
-    assert!(!t.has("Priority"), "narrow: the properties wait behind a tab");
+    assert!(
+        !t.has("Priority"),
+        "narrow: the properties wait behind a tab"
+    );
     t.click("Properties");
     assert!(t.has("Priority"));
     t.click("P2");
     assert_eq!(t.task("Finish the brand book").priority, 2);
+}
+
+#[test]
+fn matrix_and_timeline_show_the_tasks() {
+    let mut t = start();
+    t.app().act(Action::SetMode(Mode::Matrix));
+    t.steps();
+    assert!(t.has_text("Reply to Mira about the venue"));
+    t.app().act(Action::SetMode(Mode::Timeline));
+    t.steps();
+    assert_eq!(t.app().mode, Mode::Timeline);
+    assert!(t.has_text("Reply to Mira about the venue"));
+}
+
+#[test]
+fn plan_my_day_moves_through_the_tasks() {
+    let mut t = start();
+    t.click("Plan my day");
+    assert!(t.has_text("Today"));
+    let first = match &t.app().dialog {
+        dolisty::ui::app::Dialog::PlanDay { ids, .. } => ids[0].clone(),
+        _ => panic!("no plan dialog"),
+    };
+    t.click_first("Tomorrow");
+    let due = t.app().data.task(&first).unwrap().due_date;
+    assert_eq!(due, NaiveDate::from_ymd_opt(2026, 12, 8));
+}
+
+#[test]
+fn new_pages_open() {
+    let mut t = start();
+    for (label, page) in [
+        ("Focus", Page::Focus),
+        ("Habits", Page::Habits),
+        ("Logbook", Page::Logbook),
+        ("Statistics", Page::Stats),
+        ("Templates", Page::Templates),
+    ] {
+        t.app().act(Action::GoPage(page));
+        t.steps();
+        assert_eq!(t.app().page, page, "{label}");
+    }
+    t.app().act(Action::GoPage(Page::Stats));
+    t.steps();
+    assert!(t.has_text("Completed per day"));
+    t.app().act(Action::EditFilter(None));
+    t.steps();
+    assert!(t.has_text("Quick wins"), "the filter editor shows examples");
+}
+
+#[test]
+fn a_saved_filter_lists_what_matches() {
+    let mut t = start();
+    t.app()
+        .act(Action::SaveFilter(None, "Design".into(), "@design".into()));
+    t.steps();
+    let id = t.app().data.filters[0].id.clone();
+    t.app().act(Action::Go(View::Filter(id)));
+    t.steps();
+    assert!(t.has("App icon in three sizes"));
+    assert!(!t.has("Buy oat milk"));
 }

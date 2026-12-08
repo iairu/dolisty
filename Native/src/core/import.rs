@@ -111,7 +111,12 @@ pub fn loose_datetime(text: &str, today: NaiveDate) -> Option<(NaiveDate, Option
         let local = dt.with_timezone(&Local).naive_local();
         return Some((local.date(), Some(local.format("%H:%M").to_string())));
     }
-    for f in ["%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%d.%m.%Y %H:%M"] {
+    for f in [
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%d %H:%M",
+        "%Y-%m-%dT%H:%M:%S",
+        "%d.%m.%Y %H:%M",
+    ] {
         if let Ok(dt) = NaiveDateTime::parse_from_str(t, f) {
             return Some((dt.date(), Some(dt.format("%H:%M").to_string())));
         }
@@ -133,11 +138,7 @@ pub fn loose_datetime(text: &str, today: NaiveDate) -> Option<(NaiveDate, Option
         let y = if y < 100 { 2000 + y } else { y };
         let (m, d) = if a > 12 { (b, a) } else { (a, b) };
         let date = NaiveDate::from_ymd_opt(y, m, d)?;
-        let time = t
-            .split_whitespace()
-            .skip(1)
-            .collect::<Vec<_>>()
-            .join(" ");
+        let time = t.split_whitespace().skip(1).collect::<Vec<_>>().join(" ");
         let time = super::recurrence::parse_time(&time.to_lowercase().replace(":00 ", " "))
             .or_else(|| {
                 NaiveTime::parse_from_str(&time, "%H:%M:%S")
@@ -228,7 +229,11 @@ pub fn todoist(text: &str, project: &str, now: NaiveDateTime) -> Batch {
                 let duration = cell(row, &idx, &["duration"]);
                 if let Ok(amount) = duration.parse::<u32>() {
                     let unit = cell(row, &idx, &["duration_unit"]).to_lowercase();
-                    t.duration = Some(if unit.starts_with("day") { amount * 1440 } else { amount });
+                    t.duration = Some(if unit.starts_with("day") {
+                        amount * 1440
+                    } else {
+                        amount
+                    });
                 }
                 let deadline = cell(row, &idx, &["deadline"]);
                 if !deadline.is_empty() {
@@ -342,7 +347,15 @@ pub fn generic(text: &str, default_project: Option<&str>, now: NaiveDateTime) ->
         return Batch::default();
     };
     let idx = header_index(header);
-    const TITLE: [&str; 7] = ["title", "subject", "name", "task", "task name", "content", "summary"];
+    const TITLE: [&str; 7] = [
+        "title",
+        "subject",
+        "name",
+        "task",
+        "task name",
+        "content",
+        "summary",
+    ];
     if !TITLE.iter().any(|t| idx.contains_key(*t)) {
         return Batch::default();
     }
@@ -353,8 +366,24 @@ pub fn generic(text: &str, default_project: Option<&str>, now: NaiveDateTime) ->
             continue;
         }
         let mut t = Task::new(title);
-        t.notes = cell(row, &idx, &["notes", "note", "description", "body", "details"]).to_string();
-        let due = cell(row, &idx, &["due date", "due", "duedate", "date", "due_date", "start date"]);
+        t.notes = cell(
+            row,
+            &idx,
+            &["notes", "note", "description", "body", "details"],
+        )
+        .to_string();
+        let due = cell(
+            row,
+            &idx,
+            &[
+                "due date",
+                "due",
+                "duedate",
+                "date",
+                "due_date",
+                "start date",
+            ],
+        );
         if let Some((date, time)) = loose_datetime(due, now.date()) {
             t.due_date = Some(date);
             t.due_time = time.filter(|x| x != "00:00");
@@ -369,13 +398,37 @@ pub fn generic(text: &str, default_project: Option<&str>, now: NaiveDateTime) ->
             .map(|x| x.trim().trim_start_matches('@').replace(' ', "-"))
             .filter(|x| !x.is_empty())
             .collect();
-        let status = cell(row, &idx, &["completed", "status", "done", "is completed", "% complete", "state"]);
-        let completed_on = cell(row, &idx, &["date completed", "completed date", "completed at", "completeddatetime"]);
+        let status = cell(
+            row,
+            &idx,
+            &[
+                "completed",
+                "status",
+                "done",
+                "is completed",
+                "% complete",
+                "state",
+            ],
+        );
+        let completed_on = cell(
+            row,
+            &idx,
+            &[
+                "date completed",
+                "completed date",
+                "completed at",
+                "completeddatetime",
+            ],
+        );
         if truthy(status) || !completed_on.is_empty() {
             t.is_checked = true;
             t.completed_at = Some(Utc::now());
         }
-        let project = cell(row, &idx, &["list", "list name", "project", "folder", "listname"]);
+        let project = cell(
+            row,
+            &idx,
+            &["list", "list name", "project", "folder", "listname"],
+        );
         items.push(Incoming {
             key: format!("csv-{n}"),
             project: if project.is_empty() {
@@ -423,7 +476,12 @@ pub fn read(name: &str, text: &str, now: NaiveDateTime) -> Result<Batch, String>
     let batch = if lower.ends_with(".ics") || text.trim_start().starts_with("BEGIN:VCALENDAR") {
         ics_todos(text, Some(&stem))
     } else {
-        let head = text.lines().take(12).collect::<Vec<_>>().join("\n").to_lowercase();
+        let head = text
+            .lines()
+            .take(12)
+            .collect::<Vec<_>>()
+            .join("\n")
+            .to_lowercase();
         if head.contains("type") && head.contains("content") && head.contains("indent") {
             todoist(text, &stem, now)
         } else if head.contains("list name") && head.contains("title") {
@@ -456,13 +514,16 @@ pub fn apply(data: &mut AppData, batch: Batch) -> Summary {
                 None => data.add_group(name),
             }
         });
-        let project = item.project.as_ref().map(|name| match data.project_by_name(name) {
-            Some(p) => p.id.clone(),
-            None => {
-                out.projects += 1;
-                data.add_project(name, group.as_deref().unwrap_or(DEFAULT_GROUP))
-            }
-        });
+        let project = item
+            .project
+            .as_ref()
+            .map(|name| match data.project_by_name(name) {
+                Some(p) => p.id.clone(),
+                None => {
+                    out.projects += 1;
+                    data.add_project(name, group.as_deref().unwrap_or(DEFAULT_GROUP))
+                }
+            });
         let section = match (&project, &item.section) {
             (Some(pid), Some(name)) => Some(
                 match data
@@ -551,7 +612,14 @@ mod tests {
         assert_eq!(batch.format, "Todoist");
         let mut d = AppData::default();
         let got = apply(&mut d, batch);
-        assert_eq!(got, Summary { tasks: 3, projects: 1, sections: 1 });
+        assert_eq!(
+            got,
+            Summary {
+                tasks: 3,
+                projects: 1,
+                sections: 1
+            }
+        );
         let venue = d.tasks.iter().find(|t| t.title == "Book venue").unwrap();
         assert_eq!(venue.priority, 1);
         assert_eq!(venue.tags, vec!["calls"]);
@@ -598,12 +666,22 @@ mod tests {
         let mut d = AppData::default();
         let got = apply(&mut d, batch);
         assert_eq!(got.tasks, 2);
-        let t = d.tasks.iter().find(|t| t.title == "Renew passport").unwrap();
+        let t = d
+            .tasks
+            .iter()
+            .find(|t| t.title == "Renew passport")
+            .unwrap();
         assert_eq!(t.due_date, NaiveDate::from_ymd_opt(2026, 12, 20));
         assert_eq!(t.priority, 1);
         assert_eq!(t.tags, vec!["Admin", "Travel"]);
         assert_eq!(d.project_name(t.project_id.as_deref()), "Errands");
-        assert!(d.tasks.iter().find(|t| t.title == "Old thing").unwrap().is_checked);
+        assert!(
+            d.tasks
+                .iter()
+                .find(|t| t.title == "Old thing")
+                .unwrap()
+                .is_checked
+        );
         assert!(read("x.csv", "a,b\n1,2", now()).is_err());
     }
 
@@ -612,9 +690,15 @@ mod tests {
         let text = "BEGIN:VCALENDAR\nX-WR-CALNAME:Reminders\nBEGIN:VTODO\nUID:abc\nSUMMARY:Milk\nEND:VTODO\nEND:VCALENDAR\n";
         let mut d = AppData::default();
         apply(&mut d, read("r.ics", text, now()).unwrap());
-        apply(&mut d, read("r.ics", &text.replace("Milk", "Oat milk"), now()).unwrap());
+        apply(
+            &mut d,
+            read("r.ics", &text.replace("Milk", "Oat milk"), now()).unwrap(),
+        );
         assert_eq!(d.tasks.len(), 1);
         assert_eq!(d.tasks[0].title, "Oat milk");
-        assert_eq!(d.project_name(d.tasks[0].project_id.as_deref()), "Reminders");
+        assert_eq!(
+            d.project_name(d.tasks[0].project_id.as_deref()),
+            "Reminders"
+        );
     }
 }
