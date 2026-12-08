@@ -13,6 +13,8 @@ use chrono::{Duration, Local, NaiveDate, NaiveDateTime, TimeZone};
 use dolisty::core::model::{AppData, LocationReminder, Task};
 use dolisty::core::ops::{self, AddContext, GroupBy, SortBy, View};
 use dolisty::core::store::Store;
+use dolisty::cloud::{self, Backend, Pkce};
+use dolisty::core::model::CloudSettings;
 use dolisty::core::sync::{self, Tracker};
 use dolisty::core::{karma, parser, recurrence};
 use dolisty::i18n::t as text;
@@ -220,6 +222,27 @@ pub struct SyncInfo {
     pub error: Option<String>,
 }
 
+/// Cloud sync through the person's own Dropbox or WebDAV storage.
+#[derive(uniffi::Record, Clone, Debug, PartialEq)]
+pub struct CloudInfo {
+    /// Signed in and switched on.
+    pub enabled: bool,
+    /// `dropbox`, `webdav`, or empty before the first sign-in.
+    pub provider: String,
+    pub webdav_url: String,
+    pub webdav_user: String,
+    /// Sync is running now (it runs only while the app is on screen).
+    pub running: bool,
+    pub busy: bool,
+    /// "Last synced at 10:42:05."
+    pub last_sync: Option<String>,
+    pub error: Option<String>,
+    /// The passphrase does not open the file already in the storage.
+    pub wrong_passphrase: bool,
+    /// The sign-in stopped working: sign in again.
+    pub signed_out: bool,
+}
+
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
 pub struct KarmaInfo {
     pub level: u32,
@@ -250,6 +273,9 @@ struct State {
     store: Store,
     tracker: Tracker,
     sync: Option<net::Sync>,
+    cloud: Option<cloud::Sync>,
+    /// A Dropbox sign-in waiting for the code Dropbox shows.
+    pkce: Option<Pkce>,
     /// Broadcast and listen for computers (Android; iOS needs an Apple
     /// entitlement for broadcasts, so it reaches computers by address).
     discovery: bool,
@@ -265,9 +291,36 @@ impl State {
         if let Some(sync) = &mut self.sync {
             sync.publish(&self.data);
         }
+        if let Some(cloud) = &mut self.cloud {
+            cloud.publish(&self.data);
+        }
         if let Err(e) = self.store.save(&self.data) {
             self.note = Some(tf!("Could not save: {error}", error = e));
         }
+    }
+
+    /// The cloud sync settings as the sync needs them, or `None` when off
+    /// (or off screen). The same rules as the desktop's Settings.
+    fn wanted_cloud(&self) -> Option<cloud::Config> {
+        let c = &self.data.settings.cloud;
+        if !self.active || !c.enabled || c.passphrase.trim().is_empty() {
+            return None;
+        }
+        let backend = match c.provider.as_str() {
+            "dropbox" if !c.dropbox_token.is_empty() => Backend::Dropbox {
+                refresh_token: c.dropbox_token.clone(),
+            },
+            "webdav" if !c.webdav_url.trim().is_empty() => Backend::WebDav {
+                folder: c.webdav_url.clone(),
+                user: c.webdav_user.clone(),
+                password: c.webdav_password.clone(),
+            },
+            _ => return None,
+        };
+        Some(cloud::Config {
+            backend,
+            passphrase: c.passphrase.clone(),
+        })
     }
 
     fn wanted_sync(&self) -> Option<net::Config> {
@@ -298,7 +351,16 @@ impl State {
                 self.sync = Some(net::Sync::start(config, &self.data, || {}));
             }
         }
-        let docs = self.sync.as_ref().map(|s| s.received()).unwrap_or_default();
+        let want = self.wanted_cloud();
+        if want.as_ref() != self.cloud.as_ref().map(|s| &s.config) {
+            self.cloud = None;
+            if let Some(config) = want {
+                self.tracker.stamp(&mut self.data);
+                self.cloud = Some(cloud::Sync::start(config, &self.data, || {}));
+            }
+        }
+        let mut docs = self.sync.as_ref().map(|s| s.received()).unwrap_or_default();
+        docs.extend(self.cloud.as_ref().map(|s| s.received()).unwrap_or_default());
         let mut changed = false;
         for doc in docs {
             self.tracker.stamp(&mut self.data);
@@ -310,6 +372,9 @@ impl State {
         if changed {
             if let Some(sync) = &mut self.sync {
                 sync.publish(&self.data);
+            }
+            if let Some(cloud) = &mut self.cloud {
+                cloud.publish(&self.data);
             }
             if let Err(e) = self.store.save(&self.data) {
                 self.note = Some(tf!("Could not save: {error}", error = e));
@@ -592,6 +657,12 @@ impl State {
     }
 }
 
+/// Cloud passphrases are at least 8 characters, as on the desktop.
+fn passphrase_problem(passphrase: &str) -> Option<String> {
+    (passphrase.trim().chars().count() < 8)
+        .then(|| text("Use a passphrase of at least 8 characters.").to_string())
+}
+
 fn code_ok(code: &str) -> bool {
     net::normalise_code(code).len() >= 8
 }
@@ -689,6 +760,8 @@ impl Dolisty {
             store,
             tracker,
             sync: None,
+            cloud: None,
+            pkce: None,
             discovery,
             active: false,
             note,
@@ -1218,6 +1291,140 @@ impl Dolisty {
     /// A new, strong sync code to type on the other computers.
     pub fn new_sync_code(&self) -> String {
         net::new_code()
+    }
+
+    // -- Cloud sync -------------------------------------------------------------
+
+    pub fn cloud_info(&self) -> CloudInfo {
+        let s = self.lock();
+        let c = &s.data.settings.cloud;
+        let status = s.cloud.as_ref().map(|x| x.status()).unwrap_or_default();
+        CloudInfo {
+            enabled: c.enabled,
+            provider: c.provider.clone(),
+            webdav_url: c.webdav_url.clone(),
+            webdav_user: c.webdav_user.clone(),
+            running: s.cloud.is_some(),
+            busy: status.busy,
+            last_sync: status
+                .last_sync
+                .map(|at| tf!("Last synced at {time}.", time = at.format("%H:%M:%S"))),
+            error: status.error,
+            wrong_passphrase: status.wrong_passphrase,
+            signed_out: status.signed_out,
+        }
+    }
+
+    /// The Dropbox page to open for signing in. Dropbox then shows a code
+    /// to paste into [`Dolisty::dropbox_finish`].
+    pub fn dropbox_sign_in_url(&self) -> String {
+        let pkce = Pkce::new();
+        let url = pkce.dropbox_url(None);
+        self.lock().pkce = Some(pkce);
+        url
+    }
+
+    /// Finish the Dropbox sign-in with the code Dropbox showed, and turn
+    /// cloud sync on with `passphrase`. Talks to Dropbox: call it off the
+    /// main thread. Returns an error to show, or `None` when it worked.
+    pub fn dropbox_finish(&self, code: String, passphrase: String) -> Option<String> {
+        if let Some(e) = passphrase_problem(&passphrase) {
+            return Some(e);
+        }
+        let Some(pkce) = self.lock().pkce.clone() else {
+            return Some(text("The Dropbox sign-in did not match; try again.").into());
+        };
+        match pollster::block_on(cloud::dropbox_sign_in(code, pkce, None)) {
+            Ok(token) => {
+                let mut s = self.lock();
+                s.pkce = None;
+                s.data.settings.cloud = CloudSettings {
+                    enabled: true,
+                    provider: "dropbox".into(),
+                    passphrase: passphrase.trim().to_string(),
+                    dropbox_token: token,
+                    ..CloudSettings::default()
+                };
+                s.commit();
+                s.tick();
+                None
+            }
+            Err(e) => Some(e),
+        }
+    }
+
+    /// Check the WebDAV folder and turn cloud sync on with it. Talks to the
+    /// server: call it off the main thread. Returns an error, or `None`.
+    pub fn webdav_connect(
+        &self,
+        url: String,
+        user: String,
+        password: String,
+        passphrase: String,
+    ) -> Option<String> {
+        if let Some(e) = passphrase_problem(&passphrase) {
+            return Some(e);
+        }
+        let url = url.trim().to_string();
+        let user = user.trim().to_string();
+        if let Err(e) = pollster::block_on(cloud::webdav_check(
+            url.clone(),
+            user.clone(),
+            password.clone(),
+        )) {
+            return Some(e);
+        }
+        let mut s = self.lock();
+        s.data.settings.cloud = CloudSettings {
+            enabled: true,
+            provider: "webdav".into(),
+            passphrase: passphrase.trim().to_string(),
+            webdav_url: url,
+            webdav_user: user,
+            webdav_password: password,
+            ..CloudSettings::default()
+        };
+        s.commit();
+        s.tick();
+        None
+    }
+
+    /// Use another passphrase (the one the other devices use).
+    pub fn set_cloud_passphrase(&self, passphrase: String) -> Option<String> {
+        if let Some(e) = passphrase_problem(&passphrase) {
+            return Some(e);
+        }
+        let mut s = self.lock();
+        s.data.settings.cloud.passphrase = passphrase.trim().to_string();
+        s.commit();
+        s.tick();
+        None
+    }
+
+    /// Look for changes in the storage now.
+    pub fn cloud_sync_now(&self) {
+        let mut s = self.lock();
+        s.tick();
+        if let Some(c) = &s.cloud {
+            c.poke();
+        }
+    }
+
+    /// Turn cloud sync off, forget the sign-in, and let Dropbox know.
+    pub fn cloud_sign_out(&self) {
+        let token = {
+            let mut s = self.lock();
+            let c = std::mem::take(&mut s.data.settings.cloud);
+            s.data.settings.cloud.provider = c.provider;
+            s.data.settings.cloud.webdav_url = c.webdav_url;
+            s.data.settings.cloud.webdav_user = c.webdav_user;
+            s.cloud = None;
+            s.commit();
+            c.dropbox_token
+        };
+        if !token.is_empty() {
+            cloud::spawn(cloud::dropbox_sign_out(token));
+        }
     }
 
     // -- Backups ----------------------------------------------------------------

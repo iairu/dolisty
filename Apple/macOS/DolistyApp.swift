@@ -1,0 +1,103 @@
+import AppKit
+import SwiftUI
+
+@main
+struct DolistyMacApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @Environment(\.scenePhase) private var phase
+    @StateObject private var model = AppModel.shared
+
+    var body: some Scene {
+        WindowGroup {
+            MainView()
+                .environmentObject(model)
+                .tint(.brand)
+                .accentColor(.brand)
+                .frame(minWidth: 820, minHeight: 520)
+        }
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Button(L("new_task")) {
+                    NotificationCenter.default.post(name: .dolistyNewTask, object: nil)
+                }
+                .keyboardShortcut("n", modifiers: .command)
+            }
+            CommandMenu(L("lists")) {
+                ForEach(Array(["inbox", "today", "upcoming", "someday", "logbook"].enumerated()), id: \.offset) { i, id in
+                    Button(model.listName(id)) { model.selectedList = id }
+                        .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: .command)
+                }
+                Divider()
+                Button(L("sync_now")) {
+                    model.core.syncNow()
+                    model.core.cloudSyncNow()
+                }
+                .keyboardShortcut("r", modifiers: .command)
+            }
+        }
+
+        Settings {
+            SettingsView()
+                .environmentObject(model)
+                .tint(.brand)
+                .frame(width: 560, height: 680)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NotificationDelegate.shared.start()
+        // Sync runs while Dolisty is open on a Mac, in front or not.
+        AppModel.shared.setActive(true)
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        AppModel.shared.setActive(false)
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+
+/// Three columns: the lists, a list's tasks, and the task picked.
+struct MainView: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        Group {
+            if #available(macOS 13.0, *) {
+                NavigationSplitView {
+                    ListsView().navigationSplitViewColumnWidth(min: 190, ideal: 220)
+                } content: {
+                    tasks.navigationSplitViewColumnWidth(min: 320, ideal: 420)
+                } detail: {
+                    detail
+                }
+            } else {
+                NavigationView {
+                    ListsView().frame(minWidth: 190)
+                    tasks.frame(minWidth: 320)
+                    detail
+                }
+            }
+        }
+        .toasts(model)
+        .onChange(of: model.selectedList) { _ in model.selectedTask = nil }
+    }
+
+    @ViewBuilder private var tasks: some View {
+        if let id = model.selectedList {
+            TasksView(listId: id).id(id)
+        } else {
+            EmptyState(text: L("lists"), systemImage: "sidebar.left")
+        }
+    }
+
+    @ViewBuilder private var detail: some View {
+        if let id = model.selectedTask {
+            TaskView(taskId: id).id(id)
+        } else {
+            EmptyState(text: L("app_name"), systemImage: "checkmark.circle")
+        }
+    }
+}

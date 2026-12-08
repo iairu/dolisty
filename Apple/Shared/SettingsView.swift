@@ -1,0 +1,365 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import UserNotifications
+
+struct SettingsView: View {
+    @EnvironmentObject private var model: AppModel
+    @State private var code = ""
+    @State private var deviceName = ""
+    @State private var newPeer = ""
+    @State private var reminderTime = ""
+    @State private var tick = 0
+    @State private var exporting = false
+    @State private var importing = false
+    @State private var backup = JSONFile(text: "")
+    @State private var notificationsAllowed = true
+
+    var body: some View {
+        let _ = (model.rev, tick)
+        let prefs = model.core.preferences()
+        let sync = model.core.syncInfo()
+        Form {
+            Section(L("reminders")) {
+                Toggle(L("notifications"), isOn: Binding(
+                    get: { prefs.notifications },
+                    set: { on in var p = prefs; p.notifications = on; model.core.setPreferences(prefs: p); model.changed() }
+                ))
+                if !notificationsAllowed {
+                    Button(L("allow_notifications")) { Platform.openSettings() }
+                }
+                TextField(L("default_reminder_time"), text: $reminderTime)
+                    .plainInput(numbers: true)
+                    .submitLabel(.done)
+                    .onSubmit {
+                        var p = prefs
+                        p.defaultReminderTime = reminderTime
+                        model.core.setPreferences(prefs: p)
+                        reminderTime = model.core.preferences().defaultReminderTime
+                        model.changed()
+                    }
+            }
+            Section(L("lists")) {
+                Toggle(L("show_completed"), isOn: Binding(
+                    get: { prefs.showCompleted },
+                    set: { on in var p = prefs; p.showCompleted = on; model.core.setPreferences(prefs: p); model.changed() }
+                ))
+                Toggle(L("game_mode"), isOn: Binding(
+                    get: { prefs.gameMode },
+                    set: { on in var p = prefs; p.gameMode = on; model.core.setPreferences(prefs: p); model.changed() }
+                ))
+            }
+
+            CloudSyncSection(tick: tick)
+
+            Section {
+                Toggle(L("sync_on"), isOn: Binding(get: { sync.enabled }, set: { save(enabled: $0, peers: sync.peers) }))
+                TextField(L("sync_code"), text: $code)
+                    .plainInput()
+                    .submitLabel(.done)
+                    .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
+                if !code.isEmpty && !sync.codeOk {
+                    Text(L("code_short")).font(.footnote).foregroundColor(.brand)
+                }
+                HStack {
+                    Button(L("new_code")) {
+                        code = model.core.newSyncCode()
+                        save(enabled: sync.enabled, peers: sync.peers)
+                    }
+                    Spacer()
+                    Button(L("sync_now")) {
+                        save(enabled: sync.enabled, peers: sync.peers)
+                        model.core.syncNow()
+                    }
+                }
+                .buttonStyle(.borderless)
+                TextField(LP("device_name", mac: "device_name_mac"), text: $deviceName)
+                    .submitLabel(.done)
+                    .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
+            } header: {
+                Text(L("sync"))
+            } footer: {
+                Text(LP("sync_explain", mac: "sync_mac_explain"))
+            }
+            Section {
+                ForEach(sync.peers, id: \.self) { peer in
+                    HStack {
+                        Text(peer)
+                        Spacer()
+                        Button {
+                            save(enabled: sync.enabled, peers: sync.peers.filter { $0 != peer })
+                        } label: { Image(systemName: "xmark.circle.fill").foregroundColor(.secondary) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L("remove"))
+                    }
+                }
+                TextField("192.168.1.20", text: $newPeer)
+                    .plainInput(numbers: true)
+                    .submitLabel(.done)
+                    .onSubmit {
+                        let peer = newPeer.trimmingCharacters(in: .whitespaces)
+                        if !peer.isEmpty { save(enabled: sync.enabled, peers: sync.peers + [peer]) }
+                        newPeer = ""
+                    }
+                if sync.enabled {
+                    if let address = sync.address {
+                        Text(LP("this_phone_at", mac: "this_mac_at").replacingOccurrences(of: "%1$@", with: address))
+                            .font(.footnote)
+                            .textSelection(.enabled)
+                    }
+                    if let error = sync.error { Text(error).foregroundColor(.brand) }
+                    if sync.devices.isEmpty {
+                        Text(L("looking")).font(.footnote).foregroundColor(.secondary)
+                    }
+                    ForEach(sync.devices, id: \.address) { d in
+                        Text("\(d.name): \(d.error ?? d.lastSync ?? "…")")
+                            .font(.footnote)
+                            .foregroundColor(d.error == nil ? .primary : .brand)
+                    }
+                }
+            } header: {
+                Text(L("computers"))
+            } footer: {
+                Text(L("computers_explain"))
+            }
+            Section(L("backup")) {
+                Button(L("export_json")) {
+                    backup = JSONFile(text: model.core.exportJson())
+                    exporting = true
+                }
+                Button(L("import_json")) { importing = true }
+            }
+            Section {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Dolisty \(appVersion)").font(.footnote.weight(.semibold))
+                    Text(LP("about", mac: "about_mac")).font(.footnote).foregroundColor(.secondary)
+                }
+            }
+        }
+        .groupedForm()
+        .navigationTitle(L("settings"))
+        .onAppear {
+            code = sync.code
+            deviceName = sync.deviceName
+            reminderTime = prefs.defaultReminderTime
+            UNUserNotificationCenter.current().getNotificationSettings { s in
+                DispatchQueue.main.async { notificationsAllowed = s.authorizationStatus != .denied }
+            }
+        }
+        .task {
+            // The sync status changes on its own; look again every two seconds.
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                tick += 1
+            }
+        }
+        .fileExporter(isPresented: $exporting, document: backup, contentType: .json, defaultFilename: "dolisty-backup.json") { result in
+            if case .success = result { model.toast(L("exported")) }
+        }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .plainText]) { result in
+            guard case .success(let url) = result else { return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            if let text = try? String(contentsOf: url, encoding: .utf8) {
+                model.toast(model.core.importJson(text: text))
+                model.changed()
+            }
+        }
+    }
+
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+
+    private func save(enabled: Bool, peers: [String]) {
+        model.core.setSync(enabled: enabled, code: code, deviceName: deviceName, peers: peers)
+        model.changed()
+    }
+}
+
+/// Settings → Cloud sync: Dropbox or a WebDAV folder, and the passphrase
+/// that encrypts the file there. The same file, `dolisty.sync`, as the
+/// desktop and web apps, so all of them sync through it.
+struct CloudSyncSection: View {
+    @EnvironmentObject private var model: AppModel
+    let tick: Int
+    @State private var provider = "dropbox"
+    @State private var passphrase = ""
+    @State private var showPassphrase = false
+    @State private var webdavURL = ""
+    @State private var webdavUser = ""
+    @State private var webdavPassword = ""
+    @State private var dropboxCode = ""
+    @State private var waitingForCode = false
+    @State private var working = false
+    @State private var error: String?
+    @State private var loaded = false
+
+    var body: some View {
+        let _ = (model.rev, tick)
+        let info = model.core.cloudInfo()
+        Section {
+            if info.enabled {
+                signedIn(info)
+            } else {
+                signIn
+            }
+            if let error = error {
+                Text(error).font(.footnote).foregroundColor(.brand)
+            }
+        } header: {
+            Text(L("cloud_sync"))
+        } footer: {
+            Text(L("cloud_explain"))
+        }
+        .onAppear {
+            guard !loaded else { return }
+            loaded = true
+            if !info.provider.isEmpty { provider = info.provider }
+            webdavURL = info.webdavUrl
+            webdavUser = info.webdavUser
+        }
+    }
+
+    @ViewBuilder private func signedIn(_ info: CloudInfo) -> some View {
+        HStack {
+            Image(systemName: info.provider == "dropbox" ? "shippingbox" : "server.rack")
+                .foregroundColor(.brand)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(info.provider == "dropbox" ? L("cloud_dropbox") : info.webdavUrl)
+                    .lineLimit(1)
+                Text(info.busy ? L("syncing") : (info.lastSync ?? L("waiting_sync")))
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+            }
+            Spacer()
+            if info.busy { ProgressView() }
+        }
+        if let e = info.error {
+            Text(e).font(.footnote).foregroundColor(.brand)
+        }
+        if info.wrongPassphrase {
+            passphraseField
+            Button(L("use_passphrase")) {
+                error = model.core.setCloudPassphrase(passphrase: passphrase)
+                model.changed()
+            }
+        }
+        Button(L("sync_now")) { model.core.cloudSyncNow() }
+        if info.signedOut {
+            Button(L("sign_in_again")) {
+                provider = info.provider
+                model.core.cloudSignOut()
+                model.changed()
+            }
+        }
+        Button(L("sign_out_cloud"), role: .destructive) {
+            model.core.cloudSignOut()
+            waitingForCode = false
+            model.changed()
+        }
+    }
+
+    @ViewBuilder private var signIn: some View {
+        Picker(L("storage"), selection: $provider) {
+            Text(L("cloud_dropbox")).tag("dropbox")
+            Text(L("cloud_webdav")).tag("webdav")
+        }
+        passphraseField
+        Text(L("passphrase_explain")).font(.footnote).foregroundColor(.secondary)
+        if provider == "webdav" {
+            TextField(L("folder_address"), text: $webdavURL, prompt: Text("https://cloud.example.com/remote.php/dav/files/me/Dolisty"))
+                .plainInput(url: true)
+            Text(L("folder_explain")).font(.footnote).foregroundColor(.secondary)
+            TextField(L("user_name"), text: $webdavUser).plainInput()
+            SecureField(L("app_password"), text: $webdavPassword)
+            Button(L("connect")) {
+                let (u, n, p, pass) = (webdavURL, webdavUser, webdavPassword, passphrase)
+                run { $0.webdavConnect(url: u, user: n, password: p, passphrase: pass) }
+            }
+            .disabled(!passphraseOK || webdavURL.trimmingCharacters(in: .whitespaces).isEmpty || working)
+        } else if waitingForCode {
+            Text(L("dropbox_code_explain")).font(.footnote).foregroundColor(.secondary)
+            HStack {
+                TextField(L("dropbox_code"), text: $dropboxCode).plainInput()
+                Button {
+                    dropboxCode = Platform.pastedText?.trimmingCharacters(in: .whitespacesAndNewlines) ?? dropboxCode
+                } label: { Image(systemName: "doc.on.clipboard") }
+                .buttonStyle(.borderless)
+            }
+            HStack {
+                Button(L("finish_sign_in")) {
+                    let (code, pass) = (dropboxCode, passphrase)
+                    run { $0.dropboxFinish(code: code, passphrase: pass) }
+                }
+                .disabled(dropboxCode.trimmingCharacters(in: .whitespaces).isEmpty || !passphraseOK || working)
+                Spacer()
+                Button(L("cancel")) { waitingForCode = false }
+            }
+            .buttonStyle(.borderless)
+        } else {
+            Button(L("sign_in_dropbox")) {
+                if let url = URL(string: model.core.dropboxSignInUrl()) {
+                    waitingForCode = true
+                    dropboxCode = ""
+                    Platform.open(url)
+                }
+            }
+            .disabled(!passphraseOK)
+        }
+        if !passphrase.isEmpty && !passphraseOK {
+            Text(L("passphrase_short")).font(.footnote).foregroundColor(.brand)
+        }
+        if working { ProgressView() }
+    }
+
+    @ViewBuilder private var passphraseField: some View {
+        HStack {
+            if showPassphrase {
+                TextField(L("passphrase"), text: $passphrase, prompt: Text(L("passphrase_hint"))).plainInput()
+            } else {
+                SecureField(L("passphrase"), text: $passphrase, prompt: Text(L("passphrase_hint")))
+            }
+            Button { showPassphrase.toggle() } label: {
+                Image(systemName: showPassphrase ? "eye.slash" : "eye").foregroundColor(.secondary)
+            }
+            .buttonStyle(.borderless)
+        }
+    }
+
+    private var passphraseOK: Bool {
+        passphrase.trimmingCharacters(in: .whitespaces).count >= 8
+    }
+
+    /// A sign-in that talks to the network, off the main thread.
+    private func run(_ work: @escaping (Dolisty) -> String?) {
+        working = true
+        error = nil
+        let core = model.core
+        model.background({ work(core) }) { problem in
+            working = false
+            error = problem
+            if problem == nil {
+                waitingForCode = false
+                dropboxCode = ""
+                webdavPassword = ""
+                model.toast(L("cloud_on"))
+            }
+            model.changed()
+        }
+    }
+}
+
+struct JSONFile: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    var text: String
+
+    init(text: String) { self.text = text }
+
+    init(configuration: ReadConfiguration) throws {
+        text = configuration.file.regularFileContents.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: Data(text.utf8))
+    }
+}

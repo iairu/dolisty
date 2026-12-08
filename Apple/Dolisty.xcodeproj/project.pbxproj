@@ -1,0 +1,1183 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2B10C788B3FAFD9EEC0D6508 = {
+			isa = PBXBuildFile;
+			fileRef = 75496FC00D3213E6E4C99DE7;
+		};
+		2B9B6E6B30BAFEE9AB4B2EC5 = {
+			isa = PBXBuildFile;
+			fileRef = 47A74B19B5BC5C21C1D03F6D;
+		};
+		339299B6E2849897B382A721 = {
+			isa = PBXBuildFile;
+			fileRef = 75496FC00D3213E6E4C99DE7;
+		};
+		3D206FF954B9D279F2D44F2F = {
+			isa = PBXBuildFile;
+			fileRef = 11D7359DC7140F71399EF718;
+		};
+		4A433DAB14801F9496DB9A0C = {
+			isa = PBXBuildFile;
+			fileRef = DC18A4A9997D8D0F73F9863A;
+		};
+		4B14E9B91BD90213A12294B2 = {
+			isa = PBXBuildFile;
+			fileRef = A01D11BC81ACD39F2EF10171;
+		};
+		5347C9ABD7FABCB00CD301DC = {
+			isa = PBXBuildFile;
+			fileRef = 6618B8A2E4EEC7F84141DEBE;
+		};
+		53926A7DC4DB062A4DB680D5 = {
+			isa = PBXBuildFile;
+			fileRef = 46E22108BD6EDAD9D51EEBC1;
+		};
+		5E2446997F5D87E76457E303 = {
+			isa = PBXBuildFile;
+			fileRef = 544038F14EA9F410E0DA2DF7;
+		};
+		65B947AFB60C1419AC0DC239 = {
+			isa = PBXBuildFile;
+			fileRef = C754711799B8382E911BAA27;
+		};
+		6BF6F816478C0228CE25877D = {
+			isa = PBXBuildFile;
+			fileRef = DA6375B01FB8DD843C3B2050;
+		};
+		6CEB4461EB170CD9427918FC = {
+			isa = PBXBuildFile;
+			fileRef = 11D7359DC7140F71399EF718;
+		};
+		6FC350349E4A19E05193C7FF = {
+			isa = PBXBuildFile;
+			fileRef = 47C4C1DC5CBDB8C6A8D10FE0;
+		};
+		73601D481A9D38E78BCE1494 = {
+			isa = PBXBuildFile;
+			fileRef = D9AD7A0380D26FC886309A78;
+		};
+		78AA6C73644E176DEFB7B567 = {
+			isa = PBXBuildFile;
+			fileRef = 532E7D803284978ACD199967;
+		};
+		7E1AFA860C5723DAADA5FFC7 = {
+			isa = PBXBuildFile;
+			fileRef = 46E22108BD6EDAD9D51EEBC1;
+		};
+		8408F6258884727DA7179778 = {
+			isa = PBXBuildFile;
+			fileRef = D9AD7A0380D26FC886309A78;
+		};
+		A4F58657DF82D3B96D8C02C2 = {
+			isa = PBXBuildFile;
+			fileRef = A01D11BC81ACD39F2EF10171;
+		};
+		A7BF0C10AA192E9F2572AD25 = {
+			isa = PBXBuildFile;
+			fileRef = C754711799B8382E911BAA27;
+		};
+		A90CC3950BA293DEC081C81E = {
+			isa = PBXBuildFile;
+			fileRef = 24813D96BFF9293AF399A348;
+		};
+		BDD5784AFE01210B1393A66D = {
+			isa = PBXBuildFile;
+			fileRef = 74754E50F44A6320DC214CFB;
+		};
+		C7F797306D1299D59D447290 = {
+			isa = PBXBuildFile;
+			fileRef = 544038F14EA9F410E0DA2DF7;
+		};
+		CC0F33DDD0A8DD6EA739C2CC = {
+			isa = PBXBuildFile;
+			fileRef = 6618B8A2E4EEC7F84141DEBE;
+		};
+		CF04BE1A10C0667FDFDA9410 = {
+			isa = PBXBuildFile;
+			fileRef = 0D08117EA75D5BDD4C5547FA;
+		};
+		D0CBEAAC64F80DAE432EAAE7 = {
+			isa = PBXBuildFile;
+			fileRef = 47C4C1DC5CBDB8C6A8D10FE0;
+		};
+		D509899021BD224A5528BA30 = {
+			isa = PBXBuildFile;
+			fileRef = 74754E50F44A6320DC214CFB;
+		};
+		D5784C8037154839C37A56A7 = {
+			isa = PBXBuildFile;
+			fileRef = 9E78E91DBEDCE3C7C1A4D1B3;
+		};
+		E421E574024A7443AF42078C = {
+			isa = PBXBuildFile;
+			fileRef = 9E78E91DBEDCE3C7C1A4D1B3;
+		};
+		E67494EEDE5995C3AA522345 = {
+			isa = PBXBuildFile;
+			fileRef = B2D741802679485A8EDA278D;
+		};
+		EA4E6EAF0EBF411CAEC0C987 = {
+			isa = PBXBuildFile;
+			fileRef = DC18A4A9997D8D0F73F9863A;
+		};
+		EBF5C66BC62EEB956B17DFDB = {
+			isa = PBXBuildFile;
+			fileRef = B2D741802679485A8EDA278D;
+		};
+		FA616B06D53524BC4D0FAEED = {
+			isa = PBXBuildFile;
+			fileRef = 6B76C877FECA20B99DBE2783;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F6166C4D1190394490D9D63E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 340A7F84F369FCE4DE659AFB;
+			remoteInfo = "Dolisty iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		036A183BFCB8D2D59A94CA7B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = ro;
+			path = ro.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		0D08117EA75D5BDD4C5547FA = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		11D7359DC7140F71399EF718 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Platform.swift;
+			sourceTree = "<group>";
+		};
+		20EFFA53D963249AE8282F3B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		24813D96BFF9293AF399A348 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DolistyApp.swift;
+			sourceTree = "<group>";
+		};
+		2E7621B8FD9D0C25BF782C05 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = "pt-BR";
+			path = "pt-BR.lproj/Localizable.strings";
+			sourceTree = "<group>";
+		};
+		382B2C42FAAC86C68E244FC9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = fr;
+			path = fr.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		3B3ED0FF22C40312FDE67360 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = hu;
+			path = hu.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		46E22108BD6EDAD9D51EEBC1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Reminders.swift;
+			sourceTree = "<group>";
+		};
+		47A74B19B5BC5C21C1D03F6D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CoreTests.swift;
+			sourceTree = "<group>";
+		};
+		47C4C1DC5CBDB8C6A8D10FE0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TaskView.swift;
+			sourceTree = "<group>";
+		};
+		47D086096A63CD11DB07C6EC = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = id;
+			path = id.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		52E1EA0E628892A4BE18A9DA = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = de;
+			path = de.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		532E7D803284978ACD199967 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Voice.swift;
+			sourceTree = "<group>";
+		};
+		544038F14EA9F410E0DA2DF7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Toast.swift;
+			sourceTree = "<group>";
+		};
+		57660E10DA57B8829C79DBA3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = sv;
+			path = sv.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		5E8D08712D75126ACA5F186F = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = uk;
+			path = uk.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		64DB3C2666BBD6E97EE1C1EA = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = nl;
+			path = nl.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		6618B8A2E4EEC7F84141DEBE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PlaceView.swift;
+			sourceTree = "<group>";
+		};
+		69F9C9D71B90848E5CEF1FA0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = "zh-Hans";
+			path = "zh-Hans.lproj/Localizable.strings";
+			sourceTree = "<group>";
+		};
+		6A3FDEB2980482B751E5D048 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			path = DolistyCoreFFI.h;
+			sourceTree = "<group>";
+		};
+		6B76C877FECA20B99DBE2783 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DolistyApp.swift;
+			sourceTree = "<group>";
+		};
+		6D41B61D690336CB419285C6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		75496FC00D3213E6E4C99DE7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DolistyCore.swift;
+			sourceTree = "<group>";
+		};
+		75DF820BC4391C10334B2879 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = ko;
+			path = ko.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		7C0C74234C0AE10ED8F6B181 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Dolisty.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7D2F494298E264649DEA154C = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = es;
+			path = es.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		7FEE2F70555CA484ADCB9CAE = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = cs;
+			path = cs.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		8197AA645659E67648FA99A7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Dolisty.entitlements;
+			sourceTree = "<group>";
+		};
+		8F215E25DF753700911C546E = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.module-map";
+			path = module.modulemap;
+			sourceTree = "<group>";
+		};
+		9E78E91DBEDCE3C7C1A4D1B3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsView.swift;
+			sourceTree = "<group>";
+		};
+		A01D11BC81ACD39F2EF10171 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppModel.swift;
+			sourceTree = "<group>";
+		};
+		A2A9123A59C5C7FA4EE4CF91 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = pl;
+			path = pl.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A421FF01943C97DFE02DEBC0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = ja;
+			path = ja.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A576C6884AE4A7F57A3102D2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = it;
+			path = it.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		B147B3EC3D8DFA823113BBBF = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = vi;
+			path = vi.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		B171EE6739A80BB7D0F8C25F = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = en;
+			path = en.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		B2D741802679485A8EDA278D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = QuickAddBar.swift;
+			sourceTree = "<group>";
+		};
+		B4413A2D812ABDAF67B8ED09 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = sk;
+			path = sk.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		C6FE664D1DCA9834A0FD7957 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = hi;
+			path = hi.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		C754711799B8382E911BAA27 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LocationAccess.swift;
+			sourceTree = "<group>";
+		};
+		D5400806AFA697D620185B72 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = DolistyTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		D9AD7A0380D26FC886309A78 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ListsView.swift;
+			sourceTree = "<group>";
+		};
+		DA6375B01FB8DD843C3B2050 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		DC18A4A9997D8D0F73F9863A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TasksView.swift;
+			sourceTree = "<group>";
+		};
+		DC87C08B7EC0D97501BF41F4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = "zh-Hant";
+			path = "zh-Hant.lproj/Localizable.strings";
+			sourceTree = "<group>";
+		};
+		E314DF78F87502B983B3E5FF = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Dolisty.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E6DBD99AB8F4439431B2059E = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = ru;
+			path = ru.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		F113915F425272C1C03EC336 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = tr;
+			path = tr.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4D13D86E2E0769F17BECC1A4 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93BFD2E7BE307A7184B53F3B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98C30716B53C4165F8823903 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2AC8BA37DAC32D5437812408 = {
+			isa = PBXGroup;
+			children = (
+				E314DF78F87502B983B3E5FF,
+				7C0C74234C0AE10ED8F6B181,
+				D5400806AFA697D620185B72,
+			);
+			sourceTree = "<group>";
+			name = Products;
+		};
+		3184AC997C8F88876EF76A8C = {
+			isa = PBXGroup;
+			children = (
+				47A74B19B5BC5C21C1D03F6D,
+			);
+			sourceTree = "<group>";
+			path = Tests;
+		};
+		4BB4DDA056F6DB57003A27FE = {
+			isa = PBXGroup;
+			children = (
+				DA6375B01FB8DD843C3B2050,
+				6B76C877FECA20B99DBE2783,
+				20EFFA53D963249AE8282F3B,
+				532E7D803284978ACD199967,
+			);
+			sourceTree = "<group>";
+			path = iOS;
+		};
+		4EAE695AD1F489F78EA3E1C6 = {
+			isa = PBXGroup;
+			children = (
+				9D10A42589C8F5479091BEBD,
+				647E7164A06FF71518326D10,
+				4BB4DDA056F6DB57003A27FE,
+				9873A5EBF3CF38A74E7816EB,
+				3184AC997C8F88876EF76A8C,
+				78293C213848B86FA7E3E3C8,
+				2AC8BA37DAC32D5437812408,
+			);
+			sourceTree = "<group>";
+		};
+		647E7164A06FF71518326D10 = {
+			isa = PBXGroup;
+			children = (
+				75496FC00D3213E6E4C99DE7,
+				84F8D29D493C0131FEC74D4B,
+			);
+			sourceTree = "<group>";
+			path = Core;
+		};
+		78293C213848B86FA7E3E3C8 = {
+			isa = PBXGroup;
+			children = (
+				74754E50F44A6320DC214CFB,
+			);
+			sourceTree = "<group>";
+			path = Resources;
+		};
+		84F8D29D493C0131FEC74D4B = {
+			isa = PBXGroup;
+			children = (
+				6A3FDEB2980482B751E5D048,
+				8F215E25DF753700911C546E,
+			);
+			sourceTree = "<group>";
+			path = DolistyCoreFFI;
+		};
+		9873A5EBF3CF38A74E7816EB = {
+			isa = PBXGroup;
+			children = (
+				0D08117EA75D5BDD4C5547FA,
+				8197AA645659E67648FA99A7,
+				24813D96BFF9293AF399A348,
+				6D41B61D690336CB419285C6,
+			);
+			sourceTree = "<group>";
+			path = macOS;
+		};
+		9D10A42589C8F5479091BEBD = {
+			isa = PBXGroup;
+			children = (
+				A01D11BC81ACD39F2EF10171,
+				D9AD7A0380D26FC886309A78,
+				C754711799B8382E911BAA27,
+				6618B8A2E4EEC7F84141DEBE,
+				11D7359DC7140F71399EF718,
+				B2D741802679485A8EDA278D,
+				46E22108BD6EDAD9D51EEBC1,
+				9E78E91DBEDCE3C7C1A4D1B3,
+				47C4C1DC5CBDB8C6A8D10FE0,
+				DC18A4A9997D8D0F73F9863A,
+				544038F14EA9F410E0DA2DF7,
+			);
+			sourceTree = "<group>";
+			path = Shared;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		340A7F84F369FCE4DE659AFB = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FC164979FC86C154B04864AA;
+			buildPhases = (
+				91B9D21C8B9893B31DB5676F,
+				7C5DF665B59E4797FD403726,
+				98C30716B53C4165F8823903,
+				96B68C5F07A32A903810DF65,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Dolisty iOS";
+			productName = Dolisty;
+			productReference = E314DF78F87502B983B3E5FF;
+			productType = "com.apple.product-type.application";
+		};
+		EAD339D2F2744DEFF36925C1 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5459CF21EF7A48607DDD8C3;
+			buildPhases = (
+				89F0C40E92F7338E3D32122D,
+				93BFD2E7BE307A7184B53F3B,
+				6B573350C9B4E1F7EC8D7EA8,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5ECFDC9A855B502970FA89F2,
+			);
+			name = DolistyTests;
+			productName = DolistyTests;
+			productReference = D5400806AFA697D620185B72;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F99436A044F18CCEA78D0A6A = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B7F09A19C9EB354DEBDE3AF;
+			buildPhases = (
+				244135B38C56103DC226B350,
+				94FD7143B3027375EF2FC3F0,
+				4D13D86E2E0769F17BECC1A4,
+				8E7F32F02A5777152D882561,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Dolisty macOS";
+			productName = Dolisty;
+			productReference = 7C0C74234C0AE10ED8F6B181;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					340A7F84F369FCE4DE659AFB = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					F99436A044F18CCEA78D0A6A = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					EAD339D2F2744DEFF36925C1 = {
+						CreatedOnToolsVersion = 14.2;
+						TestTargetID = 340A7F84F369FCE4DE659AFB;
+					};
+				};
+			};
+			buildConfigurationList = A1806D8FE767B99D399E13F3;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				cs,
+				de,
+				es,
+				fr,
+				hi,
+				hu,
+				id,
+				it,
+				ja,
+				ko,
+				nl,
+				pl,
+				"pt-BR",
+				ro,
+				ru,
+				sk,
+				sv,
+				tr,
+				uk,
+				vi,
+				"zh-Hans",
+				"zh-Hant",
+				Base,
+			);
+			mainGroup = 4EAE695AD1F489F78EA3E1C6;
+			productRefGroup = 2AC8BA37DAC32D5437812408;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				340A7F84F369FCE4DE659AFB,
+				F99436A044F18CCEA78D0A6A,
+				EAD339D2F2744DEFF36925C1,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6B573350C9B4E1F7EC8D7EA8 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E7F32F02A5777152D882561 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF04BE1A10C0667FDFDA9410,
+				BDD5784AFE01210B1393A66D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96B68C5F07A32A903810DF65 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6BF6F816478C0228CE25877D,
+				D509899021BD224A5528BA30,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		244135B38C56103DC226B350 = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Rust core";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(PROJECT_DIR)/build/rust/$(PLATFORM_NAME)/libdolisty_mobile.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$PROJECT_DIR/Scripts/build-core.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		91B9D21C8B9893B31DB5676F = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Rust core";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(PROJECT_DIR)/build/rust/$(PLATFORM_NAME)/libdolisty_mobile.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$PROJECT_DIR/Scripts/build-core.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7C5DF665B59E4797FD403726 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B14E9B91BD90213A12294B2,
+				8408F6258884727DA7179778,
+				65B947AFB60C1419AC0DC239,
+				CC0F33DDD0A8DD6EA739C2CC,
+				3D206FF954B9D279F2D44F2F,
+				E67494EEDE5995C3AA522345,
+				53926A7DC4DB062A4DB680D5,
+				D5784C8037154839C37A56A7,
+				6FC350349E4A19E05193C7FF,
+				EA4E6EAF0EBF411CAEC0C987,
+				5E2446997F5D87E76457E303,
+				2B10C788B3FAFD9EEC0D6508,
+				FA616B06D53524BC4D0FAEED,
+				78AA6C73644E176DEFB7B567,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		89F0C40E92F7338E3D32122D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B9B6E6B30BAFEE9AB4B2EC5,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94FD7143B3027375EF2FC3F0 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4F58657DF82D3B96D8C02C2,
+				73601D481A9D38E78BCE1494,
+				A7BF0C10AA192E9F2572AD25,
+				5347C9ABD7FABCB00CD301DC,
+				6CEB4461EB170CD9427918FC,
+				EBF5C66BC62EEB956B17DFDB,
+				7E1AFA860C5723DAADA5FFC7,
+				E421E574024A7443AF42078C,
+				D0CBEAAC64F80DAE432EAAE7,
+				4A433DAB14801F9496DB9A0C,
+				C7F797306D1299D59D447290,
+				339299B6E2849897B382A721,
+				A90CC3950BA293DEC081C81E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5ECFDC9A855B502970FA89F2 = {
+			isa = PBXTargetDependency;
+			target = 340A7F84F369FCE4DE659AFB;
+			targetProxy = F6166C4D1190394490D9D63E;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		74754E50F44A6320DC214CFB = {
+			isa = PBXVariantGroup;
+			children = (
+				B171EE6739A80BB7D0F8C25F,
+				7FEE2F70555CA484ADCB9CAE,
+				52E1EA0E628892A4BE18A9DA,
+				7D2F494298E264649DEA154C,
+				382B2C42FAAC86C68E244FC9,
+				C6FE664D1DCA9834A0FD7957,
+				3B3ED0FF22C40312FDE67360,
+				47D086096A63CD11DB07C6EC,
+				A576C6884AE4A7F57A3102D2,
+				A421FF01943C97DFE02DEBC0,
+				75DF820BC4391C10334B2879,
+				64DB3C2666BBD6E97EE1C1EA,
+				A2A9123A59C5C7FA4EE4CF91,
+				2E7621B8FD9D0C25BF782C05,
+				036A183BFCB8D2D59A94CA7B,
+				E6DBD99AB8F4439431B2059E,
+				B4413A2D812ABDAF67B8ED09,
+				57660E10DA57B8829C79DBA3,
+				F113915F425272C1C03EC336,
+				5E8D08712D75126ACA5F186F,
+				B147B3EC3D8DFA823113BBBF,
+				69F9C9D71B90848E5CEF1FA0,
+				DC87C08B7EC0D97501BF41F4,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0AC2FC7FA2B46D8F0595A99D = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = macOS/Dolisty.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ldolisty_mobile",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.mac;
+				PRODUCT_MODULE_NAME = DolistyApp;
+				PRODUCT_NAME = Dolisty;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		2E90775B077C2FEDFB3BF59E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dolisty.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dolisty";
+			};
+			name = Release;
+		};
+		48BC085BBF9BBAAE51532390 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dolisty.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dolisty";
+			};
+			name = Debug;
+		};
+		6AFE22E70BE079CBB63426F8 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 503;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/build/rust/$(PLATFORM_NAME)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 0.5.3;
+				MTL_FAST_MATH = YES;
+				SWIFT_INCLUDE_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Core/DolistyCoreFFI",
+				);
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		80C08A133F6CEE81929B376E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ldolisty_mobile",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios;
+				PRODUCT_MODULE_NAME = DolistyApp;
+				PRODUCT_NAME = Dolisty;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C47D8BBBD1261C3BFC675BD4 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ldolisty_mobile",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios;
+				PRODUCT_MODULE_NAME = DolistyApp;
+				PRODUCT_NAME = Dolisty;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D48F58F8CA231B2301441318 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 503;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/build/rust/$(PLATFORM_NAME)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 0.5.3;
+				MTL_FAST_MATH = YES;
+				SWIFT_INCLUDE_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Core/DolistyCoreFFI",
+				);
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DDCA32275D532B8CF5FC32E1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = macOS/Dolisty.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ldolisty_mobile",
+					"-framework",
+					Security,
+					"-framework",
+					SystemConfiguration,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.mac;
+				PRODUCT_MODULE_NAME = DolistyApp;
+				PRODUCT_NAME = Dolisty;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4B7F09A19C9EB354DEBDE3AF = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDCA32275D532B8CF5FC32E1,
+				0AC2FC7FA2B46D8F0595A99D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1806D8FE767B99D399E13F3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D48F58F8CA231B2301441318,
+				6AFE22E70BE079CBB63426F8,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5459CF21EF7A48607DDD8C3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				48BC085BBF9BBAAE51532390,
+				2E90775B077C2FEDFB3BF59E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FC164979FC86C154B04864AA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C47D8BBBD1261C3BFC675BD4,
+				80C08A133F6CEE81929B376E,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}

@@ -1,7 +1,8 @@
 # Dolisty for phones
 
-Native apps for Android (Kotlin, Jetpack Compose) and iPhone (SwiftUI) on
-top of the desktop app's own Rust code. Everything that is not a screen
+The native Android app (Kotlin, Jetpack Compose) on top of the desktop
+app's own Rust code. The iPhone, iPad and Mac apps (SwiftUI) are in
+[`Apple/`](../Apple/README.md) and use the same Rust core. Everything that is not a screen
 comes from `Native/`: the data file, quick add (`Call Anna tomorrow 9am p1
 #Work`), repeat rules, reminders, translations and Wi-Fi sync. `core/` wraps
 it for the phones with [UniFFI](https://mozilla.github.io/uniffi-rs/), which
@@ -11,8 +12,7 @@ writes the Kotlin and Swift bindings.
 Mobile/
   core/       Rust: the phone API over Native/ (cargo test runs its tests)
   android/    Android Studio / Gradle project
-  ios/        XcodeGen project (project.yml) and the SwiftUI app
-  strings/    the phones' own texts (en.json) -> strings.xml and Localizable.xcstrings
+  strings/    the phones' own texts (en.json) -> strings.xml and the Apple apps' Localizable.strings
 ```
 
 ## What the apps do
@@ -47,16 +47,16 @@ Mobile/
 * The interface in every language of `i18n/`, following the phone's
   language. The phone texts are part of the shared catalogs
   (`python3 Scripts/i18n.py` lists them in `i18n/en.json`); run
-  `python3 Mobile/strings/generate.py` (the Android build and the iOS workflow run it) to write `strings.xml` and `Localizable.xcstrings`.
+  `python3 Mobile/strings/generate.py` (the Android build runs it) to write `strings.xml` and `Apple/Resources/*.lproj/Localizable.strings`.
 
 ## Installing
 
-Every push builds both apps on GitHub Actions ([mobile.yml](../.github/workflows/mobile.yml));
+Every push builds the Android app on GitHub Actions ([mobile.yml](../.github/workflows/mobile.yml)) and the iPhone app with [apple.yml](../.github/workflows/apple.yml);
 download them from the run's artifacts, or from a `dolisty-v*` release.
 
 ### iPhone without a Mac
 
-The workflow builds an unsigned `Dolisty-ios-unsigned.ipa`. iOS only runs
+The Apple workflow builds an unsigned `Dolisty-<version>-ios-unsigned.ipa`. iOS only runs
 signed apps, so sign it with your own Apple ID while installing it, from
 Windows:
 
@@ -99,14 +99,7 @@ cd Mobile/android
 DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest   # on an emulator
 ```
 
-iPhone (a Mac with Xcode 16 or newer):
-
-```sh
-rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
-Mobile/build-ios-core.sh         # Rust core -> ios/Frameworks/DolistyCore.xcframework
-brew install xcodegen && (cd Mobile/ios && xcodegen)
-open Mobile/ios/Dolisty.xcodeproj
-```
+iPhone, iPad and Mac: open `Apple/Dolisty.xcodeproj` (see [`Apple/README.md`](../Apple/README.md)).
 
 The Rust core alone: `cd Mobile/core && cargo test`.
 

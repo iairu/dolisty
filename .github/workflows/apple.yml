@@ -1,0 +1,222 @@
+name: Dolisty for Apple
+
+# The native iPhone/iPad and Mac apps in Apple/ (SwiftUI on the Rust core
+# of Mobile/core): tests on an iPhone simulator, an unsigned .ipa to
+# sideload, and the Mac app in a branded .dmg. A separate job checks the
+# Swift sources against Swift 5.7, the compiler of Xcode 14.2 (macOS 12),
+# and that the committed core bindings and Xcode project are up to date.
+#
+# Releases are built and published locally with Scripts/release_dolisty.sh;
+# the IPA and DMG artifacts of a master run can be attached to one.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'Apple/**'
+      - 'Mobile/core/**'
+      - 'Mobile/strings/**'
+      - 'Native/src/core/**'
+      - 'Native/src/cloud/**'
+      - 'Native/src/net.rs'
+      - 'Native/src/i18n.rs'
+      - 'Native/Cargo.toml'
+      - 'i18n/**'
+      - '.github/workflows/apple.yml'
+  pull_request:
+    paths:
+      - 'Apple/**'
+      - 'Mobile/core/**'
+      - 'Mobile/strings/**'
+      - 'Native/src/core/**'
+      - 'Native/src/cloud/**'
+      - 'Native/src/net.rs'
+      - 'Native/src/i18n.rs'
+      - 'Native/Cargo.toml'
+      - 'i18n/**'
+      - '.github/workflows/apple.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: apple-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  swift57:
+    name: Swift 5.7 (Xcode 14.2) and generated files
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+      - name: Bindings, texts, art and project are up to date
+        run: |
+          Apple/Scripts/update-bindings.sh
+          python3 Mobile/strings/generate.py
+          python3 Apple/Scripts/make-project.py
+          git status --short Apple
+          git diff --exit-code --stat -- Apple ':!Apple/**/*.png' ':!Apple/**/*.icns' || {
+            echo "::error::Run Apple/Scripts/update-bindings.sh, python3 Mobile/strings/generate.py and python3 Apple/Scripts/make-project.py, and commit the result."
+            exit 1
+          }
+      - name: Swift 5.7.3
+        run: |
+          curl -sSfL https://download.swift.org/swift-5.7.3-release/ubuntu2204/swift-5.7.3-RELEASE/swift-5.7.3-RELEASE-ubuntu22.04.tar.gz | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/swift-5.7.3-RELEASE-ubuntu22.04/usr/bin" >> "$GITHUB_PATH"
+      - name: Every Swift file parses with Swift 5.7
+        run: |
+          swiftc --version
+          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/macOS/*.swift Apple/Tests/*.swift Apple/Core/*.swift; do
+            swiftc -parse -swift-version 5 "$f"
+          done
+      - name: The core's bindings compile and run with Swift 5.7
+        run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          cat > "$RUNNER_TEMP/check/main.swift" <<'SWIFT'
+          import Foundation
+          let dir = NSTemporaryDirectory() + UUID().uuidString
+          try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+          let core = Dolisty.open(dir: dir, deviceName: "CI", discovery: false)
+          core.setLanguage(locale: "en")
+          let id = core.add(text: "Dentist tomorrow 10am p1 #Health", listId: "inbox", parentId: nil)!
+          precondition(core.task(id: id)!.title == "Dentist")
+          precondition(!core.cloudInfo().enabled)
+          precondition(core.dropboxSignInUrl().hasPrefix("https://www.dropbox.com/"))
+          print("Swift 5.7 bindings OK:", core.preview(text: "Call Anna tomorrow 9am p1 #Work"))
+          SWIFT
+          swiftc -swift-version 5 -I Apple/Core/DolistyCoreFFI Apple/Core/DolistyCore.swift "$RUNNER_TEMP/check/main.swift" \
+            -L Mobile/core/target/debug -ldolisty_mobile -o "$RUNNER_TEMP/check/run"
+          LD_LIBRARY_PATH=Mobile/core/target/debug "$RUNNER_TEMP/check/run"
+
+  ios:
+    name: iPhone (tests and unsigned IPA)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+          key: ios
+      - name: Xcode
+        run: xcodebuild -version
+      - name: Tests on a simulator
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcodebuild test -project Dolisty.xcodeproj -scheme "Dolisty iOS" -destination "id=$device" \
+            -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO > xcodebuild-test.log 2>&1 || {
+            grep -E "error:|failed|FAILED" xcodebuild-test.log | head -60
+            tail -60 xcodebuild-test.log
+            exit 1
+          }
+          grep -E "Test (Case|Suite).*(passed|failed)|warning: .*Swift" xcodebuild-test.log | tail -20
+      - name: Unsigned IPA for sideloading
+        working-directory: Apple
+        run: |
+          xcodebuild build -project Dolisty.xcodeproj -scheme "Dolisty iOS" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > xcodebuild-ipa.log 2>&1 || {
+            grep -E "error:" xcodebuild-ipa.log | head -60
+            tail -40 xcodebuild-ipa.log
+            exit 1
+          }
+          tail -3 xcodebuild-ipa.log
+          rm -rf Payload && mkdir -p Payload ../dist
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/Dolisty.app Payload/
+          /usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' Payload/Dolisty.app/Info.plist
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Payload/Dolisty.app/Info.plist)
+          name="Dolisty-$version-ios-unsigned.ipa"
+          zip -qr "../dist/$name" Payload
+          ls -la ../dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dolisty-ios
+          path: dist/*.ipa
+
+  macos:
+    name: Mac (DMG)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+          key: macos
+      - name: Build the app (Apple silicon and Intel)
+        working-directory: Apple
+        run: |
+          xcodebuild build -project Dolisty.xcodeproj -scheme "Dolisty macOS" -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO > xcodebuild-mac.log 2>&1 || {
+            grep -E "error:" xcodebuild-mac.log | head -60
+            tail -40 xcodebuild-mac.log
+            exit 1
+          }
+          tail -3 xcodebuild-mac.log
+          app=build/DerivedData/Build/Products/Release/Dolisty.app
+          lipo -info "$app/Contents/MacOS/Dolisty"
+          /usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' "$app/Contents/Info.plist"
+          otool -l "$app/Contents/MacOS/Dolisty" | grep -A3 LC_BUILD_VERSION | grep minos | sort -u
+      - name: Branded disk image
+        working-directory: Apple
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && . "$RUNNER_TEMP/venv/bin/activate"
+          pip install --quiet dmgbuild
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' build/DerivedData/Build/Products/Release/Dolisty.app/Contents/Info.plist)
+          name="Dolisty-$version-macos.dmg"
+          mkdir -p ../dist
+          Scripts/make-dmg.sh build/DerivedData/Build/Products/Release/Dolisty.app "../dist/$name"
+          hdiutil verify "../dist/$name"
+          ls -la ../dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dolisty-macos
+          path: dist/*.dmg
+
+  oldest-xcode:
+    name: Builds with the oldest Xcode here
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim,aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+          key: oldest
+      - name: Pick the oldest Xcode on the machine
+        run: |
+          oldest=$(ls -d /Applications/Xcode_*.app | sort -V | head -1)
+          echo "Using $oldest"
+          sudo xcode-select -s "$oldest"
+          xcodebuild -version
+      - name: iPhone simulator and Mac builds
+        working-directory: Apple
+        run: |
+          build() {
+            xcodebuild build -project Dolisty.xcodeproj -scheme "$1" -destination "$2" \
+              -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES > build.log 2>&1 || {
+              grep -E "error:" build.log | head -60
+              tail -40 build.log
+              exit 1
+            }
+            tail -2 build.log
+          }
+          build "Dolisty iOS" "generic/platform=iOS Simulator"
+          build "Dolisty macOS" "generic/platform=macOS"

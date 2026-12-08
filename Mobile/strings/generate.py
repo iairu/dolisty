@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the phone apps' text: Android strings.xml for each language and
-the iOS string catalog (Localizable.xcstrings).
+the Apple apps' Localizable.strings (Apple/Resources/<language>.lproj).
 
     python3 Mobile/strings/generate.py
 
@@ -9,7 +9,7 @@ name -> English). The translations come from the shared catalogs in
 i18n/<code>.json, keyed by the English text like every other Dolisty text
 (`python3 Scripts/i18n.py` lists these texts in i18n/en.json too). A text
 with no translation shows in English. `{name}` slots become numbered
-format arguments (%1$s on Android, %1$@ on iOS), always passed as strings.
+format arguments (%1$s on Android, %1$@ on Apple), always passed as strings.
 """
 import json
 import os
@@ -96,22 +96,29 @@ with open(os.path.join(res, 'xml', 'locales_config.xml'), 'w', encoding='utf-8')
         f.write('    <locale android:name="%s" />\n' % code)
     f.write('</locale-config>\n')
 
-IOS_CODE = {'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant'}
-catalog = {'sourceLanguage': 'en', 'version': '1.0', 'strings': {}}
-for key in en:
-    locs = {}
-    for code in langs:
+# The Apple apps (Apple/: iPhone, iPad and Mac) read Localizable.strings
+# from one .lproj folder per language, which Xcode 14 builds as well as
+# the newest Xcode (string catalogs need Xcode 15).
+APPLE_CODE = {'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant'}
+
+
+def apple_escape(s):
+    return s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
+
+
+apple = os.path.join(root, 'Apple', 'Resources')
+for code in langs:
+    rows = []
+    for key in en:
         value = translated(code, key)
-        if value is not None:
-            locs[IOS_CODE.get(code, code)] = {
-                'stringUnit': {'state': 'translated', 'value': numbered(value, slots(en[key]), '@')}
-            }
-    catalog['strings'][key] = {'extractionState': 'manual', 'localizations': locs}
-out = os.path.join(mobile, 'ios', 'Dolisty', 'Localizable.xcstrings')
-os.makedirs(os.path.dirname(out), exist_ok=True)
-with open(out, 'w', encoding='utf-8') as f:
-    json.dump(catalog, f, ensure_ascii=False, indent=2, sort_keys=True)
-    f.write('\n')
+        if value is None:
+            continue
+        rows.append('"%s" = "%s";' % (key, apple_escape(numbered(value, slots(en[key]), '@'))))
+    d = os.path.join(apple, APPLE_CODE.get(code, code) + '.lproj')
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'Localizable.strings'), 'w', encoding='utf-8') as f:
+        f.write('/* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/%s.json instead. */\n' % code)
+        f.write('\n'.join(rows) + '\n')
 
 done = {code: sum(1 for k in en if translated(code, k) is not None) for code in langs}
 print('%d texts; translated: %s' % (len(en), ', '.join('%s %d' % kv for kv in done.items())))

@@ -160,3 +160,112 @@ fn a_phone_syncs_with_a_computer_by_address() {
     assert!(app.sync_info().devices.iter().any(|d| d.last_sync.is_some()));
     drop(desk_sync);
 }
+
+#[test]
+fn cloud_passphrase_must_be_long_enough() {
+    let (_d, app) = open();
+    assert!(app
+        .webdav_connect("http://127.0.0.1:9/x".into(), "".into(), "".into(), "short".into())
+        .is_some());
+    assert!(!app.cloud_info().enabled);
+    assert!(app.dropbox_sign_in_url().starts_with("https://www.dropbox.com/oauth2/authorize?"));
+}
+
+/// A WebDAV folder that keeps one file, with ETags and If-Match, enough
+/// for two phones to sync through it.
+fn fake_webdav() -> String {
+    use std::io::{BufRead, BufReader, Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    std::thread::spawn(move || {
+        let mut file: Option<(Vec<u8>, u32)> = None;
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { continue };
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut line = String::new();
+            if reader.read_line(&mut line).is_err() {
+                continue;
+            }
+            let method = line.split(' ').next().unwrap_or("").to_string();
+            let mut len = 0usize;
+            let mut if_match = None;
+            loop {
+                let mut h = String::new();
+                if reader.read_line(&mut h).unwrap_or(0) == 0 || h.trim().is_empty() {
+                    break;
+                }
+                let (k, v) = h.split_once(':').unwrap_or((&h, ""));
+                match k.trim().to_ascii_lowercase().as_str() {
+                    "content-length" => len = v.trim().parse().unwrap_or(0),
+                    "if-match" => if_match = Some(v.trim().to_string()),
+                    _ => {}
+                }
+            }
+            let mut body = vec![0; len];
+            let _ = reader.read_exact(&mut body);
+            let etag = |n: u32| format!("\"v{n}\"");
+            let (status, etag_out, payload) = match (method.as_str(), &file) {
+                ("GET" | "HEAD", None) => ("404 Not Found", None, Vec::new()),
+                ("GET", Some((bytes, n))) => ("200 OK", Some(etag(*n)), bytes.clone()),
+                ("HEAD", Some((_, n))) => ("200 OK", Some(etag(*n)), Vec::new()),
+                ("PUT", current) => {
+                    let ok = match (&if_match, current) {
+                        (Some(m), Some((_, n))) => *m == etag(*n),
+                        (Some(_), None) => false,
+                        (None, _) => true,
+                    };
+                    if ok {
+                        let n = current.as_ref().map(|(_, n)| n + 1).unwrap_or(1);
+                        file = Some((body, n));
+                        ("201 Created", Some(etag(n)), Vec::new())
+                    } else {
+                        ("412 Precondition Failed", None, Vec::new())
+                    }
+                }
+                _ => ("405 Method Not Allowed", None, Vec::new()),
+            };
+            let mut head = format!("HTTP/1.1 {status}\r\nConnection: close\r\n");
+            if let Some(e) = etag_out {
+                head.push_str(&format!("ETag: {e}\r\n"));
+            }
+            let length = if method == "HEAD" { 0 } else { payload.len() };
+            head.push_str(&format!("Content-Length: {length}\r\n\r\n"));
+            let _ = stream.write_all(head.as_bytes());
+            if method != "HEAD" {
+                let _ = stream.write_all(&payload);
+            }
+        }
+    });
+    format!("http://{addr}/Dolisty")
+}
+
+#[test]
+fn two_phones_sync_through_a_webdav_folder() {
+    let url = fake_webdav();
+    let (_a, phone) = open();
+    let (_b, tablet) = open();
+    let pass = "correct horse battery".to_string();
+    assert_eq!(phone.webdav_connect(url.clone(), "me".into(), "pw".into(), pass.clone()), None);
+    assert_eq!(tablet.webdav_connect(url, "me".into(), "pw".into(), pass), None);
+    assert!(phone.cloud_info().enabled);
+    let id = phone.add("Synced through the cloud".into(), "inbox".into(), None).unwrap();
+    phone.set_active(true);
+    tablet.set_active(true);
+    let mut arrived = false;
+    for _ in 0..120 {
+        phone.cloud_sync_now();
+        std::thread::sleep(std::time::Duration::from_millis(250));
+        tablet.cloud_sync_now();
+        std::thread::sleep(std::time::Duration::from_millis(250));
+        tablet.tick();
+        if tablet.task(id.clone()).is_some() {
+            arrived = true;
+            break;
+        }
+    }
+    assert!(arrived, "{:?} / {:?}", phone.cloud_info(), tablet.cloud_info());
+    assert!(tablet.cloud_info().last_sync.is_some());
+    tablet.cloud_sign_out();
+    assert!(!tablet.cloud_info().enabled);
+    assert_eq!(tablet.cloud_info().provider, "webdav");
+}

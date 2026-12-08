@@ -1,0 +1,57 @@
+import SwiftUI
+import UIKit
+
+@main
+struct DolistyApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @Environment(\.scenePhase) private var phase
+    @StateObject private var model = AppModel.shared
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(model)
+                .tint(.brand)
+                .accentColor(.brand)
+        }
+        .onChange(of: phase) { now in
+            model.setActive(now == .active)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        NotificationDelegate.shared.start()
+        return true
+    }
+}
+
+/// The lists, and a list's tasks pushed over them (Today when Dolisty
+/// opens). A task opened from a reminder comes up as a sheet.
+struct RootView: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        NavigationView {
+            ListsView()
+        }
+        .navigationViewStyle(.stack)
+        .toasts(model)
+        .sheet(isPresented: Binding(get: { model.sheetTask != nil }, set: { if !$0 { model.sheetTask = nil } })) {
+            if let id = model.sheetTask {
+                NavigationView {
+                    TaskView(taskId: id)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(L("close")) { model.sheetTask = nil }
+                            }
+                        }
+                }
+                .navigationViewStyle(.stack)
+                .environmentObject(model)
+                .tint(.brand)
+            }
+        }
+    }
+}
