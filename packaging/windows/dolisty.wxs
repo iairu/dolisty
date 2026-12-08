@@ -6,9 +6,10 @@
   candle/light (WiX Toolset v3, Windows) understand. Build with
   packaging/windows/build-msi.sh, which passes these variables:
 
-    Version    product version, taken from Native/Cargo.toml
-    ExePath    path to the built dolisty.exe
-    IconPath   path to the application .ico
+    Version      product version, taken from Native/Cargo.toml
+    FileVersion  the four-part version inside dolisty.exe (Version + ".0")
+    ExePath      path to the built dolisty.exe
+    IconPath     path to the application .ico
 
   The setup wizard (license agreement, Install, progress, Finish) is the
   stock WixUI_Minimal set. It needs the UI extension (the "ui" extension of wixl, or
@@ -50,9 +51,18 @@
       <Directory Id="ProgramFiles64Folder">
         <Directory Id="INSTALLDIR" Name="Dolisty">
           <Component Id="DolistyExe" Guid="B6C1E0B2-3C55-4C0B-8B5A-7C7E2B0D6F11" Win64="yes">
+            <!-- DefaultVersion must be set: wixl does not read the version
+                 out of the exe, and without one the File table calls
+                 dolisty.exe unversioned. Windows Installer never lets an
+                 unversioned file replace a versioned one, so an upgrade
+                 kept the old dolisty.exe at costing time, then removed it
+                 with the old product, and left no exe installed until a
+                 Repair. FileVersion is the exe's own version resource
+                 (winresource, from Cargo.toml), checked by build-msi.sh. -->
             <File Id="DolistyExeFile"
                   Name="dolisty.exe"
                   Source="$(var.ExePath)"
+                  DefaultVersion="$(var.FileVersion)"
                   KeyPath="yes" />
           </Component>
         </Directory>
