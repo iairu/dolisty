@@ -743,6 +743,10 @@ impl App {
                     // The whole bar moves the task; its edges change where
                     // it starts and ends. The edges come later so they win.
                     let body = ui.interact(bar, Id::unique(("timeline-bar", id)), Sense::click_and_drag());
+                    let label = title.clone();
+                    body.widget_info(move || {
+                        egui::WidgetInfo::labeled(egui::accesskit::Role::Button, true, &label)
+                    });
                     let left_zone = Rect::from_min_size(bar.min, vec2(edge, bar.height()));
                     let right_zone = Rect::from_min_size(pos2(bar.right() - edge, bar.top()), vec2(edge, bar.height()));
                     let left = (*from >= start).then(|| {
@@ -753,8 +757,16 @@ impl App {
                         ui.interact(right_zone, Id::unique(("timeline-end", id)), Sense::drag())
                             .on_hover_cursor(egui::CursorIcon::ResizeHorizontal)
                     });
-                    let days_of = |r: &egui::Response| {
-                        r.total_drag_delta().map(|d| (d.x / day_w).round() as i64).unwrap_or(0)
+                    // egui forgets the drag distance on the frame the button
+                    // is let go, so remember it while dragging.
+                    let memo = Id::unique(("timeline-drag-days", id));
+                    let days_of = |r: &egui::Response| match r.total_drag_delta() {
+                        Some(d) => {
+                            let days = (d.x / day_w).round() as i64;
+                            ui.data_mut(|m| m.insert_temp(memo, days));
+                            days
+                        }
+                        None => ui.data_mut(|m| m.remove_temp::<i64>(memo)).unwrap_or(0),
                     };
                     let mut drag: Option<(BarDrag, &egui::Response)> = None;
                     if let Some(r) = left.as_ref().filter(|r| r.dragged() || r.drag_stopped()) {

@@ -852,3 +852,52 @@ fn a_right_click_menu_in_the_drawer_shows_above_it() {
         assert!(above_drawer(&t), "the drawer covers the rename dialog");
     }
 }
+
+#[test]
+fn timeline_bars_resize_and_move_and_stay_that_way() {
+    let mut app = demo_app();
+    app.view = View::Upcoming;
+    app.mode = Mode::Timeline;
+    let mut t = harness(app);
+    let before = t.task("Water the plants");
+    let bar = t
+        .h
+        .get_by_role_and_label(Role::Button, "Water the plants")
+        .rect();
+    let day = (t.h.get_by_role_and_label(Role::Button, "Pay electricity bill").rect().left()
+        - bar.left())
+    .max(1.0);
+    let drag = |t: &mut T, from: egui::Pos2, dx: f32| {
+        t.h.event(egui::Event::PointerMoved(from));
+        t.steps();
+        t.h.event(egui::Event::PointerButton {
+            pos: from,
+            button: egui::PointerButton::Primary,
+            pressed: true,
+            modifiers: Default::default(),
+        });
+        t.steps();
+        for i in 1..=4 {
+            t.h.event(egui::Event::PointerMoved(from + egui::vec2(dx * i as f32 / 4.0, 0.0)));
+            t.steps();
+        }
+        t.h.event(egui::Event::PointerButton {
+            pos: from + egui::vec2(dx, 0.0),
+            button: egui::PointerButton::Primary,
+            pressed: false,
+            modifiers: Default::default(),
+        });
+        t.steps();
+    };
+    // The right end: two more days.
+    drag(&mut t, egui::pos2(bar.right() - 2.0, bar.center().y), day * 2.0);
+    let after = t.task("Water the plants");
+    assert_eq!(after.due_date, before.due_date);
+    assert_eq!(after.duration, Some(3 * 1440));
+    // The middle: one day later, keeping the length.
+    let bar = t.h.get_by_role_and_label(Role::Button, "Water the plants").rect();
+    drag(&mut t, bar.center(), day);
+    let moved = t.task("Water the plants");
+    assert_eq!(moved.due_date, before.due_date.map(|d| d + chrono::Duration::days(1)));
+    assert_eq!(moved.duration, Some(3 * 1440));
+}
