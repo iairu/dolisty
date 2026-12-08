@@ -15,6 +15,7 @@
 
 use super::model::{AppData, Task};
 use super::parser;
+use crate::i18n::{mark, t, tf};
 use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -137,7 +138,7 @@ impl Parser<'_> {
                 self.at += 1;
                 let inner = self.or()?;
                 if self.peek() != Some(&Tok::Close) {
-                    return Err("A bracket is not closed.".into());
+                    return Err(t("A bracket is not closed.").into());
                 }
                 self.at += 1;
                 Ok(inner)
@@ -146,8 +147,8 @@ impl Parser<'_> {
                 self.at += 1;
                 term(&text, self.today).map(Query::Term)
             }
-            Some(Tok::Close) => Err("A closing bracket has no opening one.".into()),
-            Some(Tok::And | Tok::Or) | None => Err("A condition is missing.".into()),
+            Some(Tok::Close) => Err(t("A closing bracket has no opening one.").into()),
+            Some(Tok::And | Tok::Or) | None => Err(t("A condition is missing.").into()),
         }
     }
 }
@@ -155,7 +156,7 @@ impl Parser<'_> {
 fn date_of(text: &str, today: NaiveDate) -> Result<NaiveDate, String> {
     parser::find_date(text.trim(), today)
         .map(|(_, d)| d)
-        .ok_or_else(|| format!("\"{}\" is not a date.", text.trim()))
+        .ok_or_else(|| tf!("\"{text}\" is not a date.", text = text.trim()))
 }
 
 fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
@@ -169,7 +170,12 @@ fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
             "date after" | "due after" => Term::DateAfter(date_of(value, today)?),
             "deadline before" => Term::DeadlineBefore(date_of(value, today)?),
             "search" => Term::Text(value.to_string()),
-            other => return Err(format!("\"{other}:\" is not a known condition.")),
+            other => {
+                return Err(tf!(
+                    "\"{condition}:\" is not a known condition.",
+                    condition = other
+                ))
+            }
         });
     }
     if let Some(rest) = lower.strip_prefix('#') {
@@ -242,7 +248,7 @@ pub fn parse(text: &str, today: NaiveDate) -> Result<Query, String> {
     };
     let q = p.or()?;
     if p.at < toks.len() {
-        return Err("Join conditions with & or |.".into());
+        return Err(t("Join conditions with & or |.").into());
     }
     Ok(q)
 }
@@ -323,12 +329,15 @@ fn term_matches(term: &Term, data: &AppData, t: &Task, today: NaiveDate) -> bool
 
 /// Ready-made filters offered when making a new one.
 pub const EXAMPLES: [(&str, &str); 6] = [
-    ("Urgent", "(today | overdue) & (p1 | p2)"),
-    ("This week", "this week | overdue"),
-    ("Deadlines soon", "deadline before: in 7 days & !completed"),
-    ("Quick wins", "duration & !p1"),
-    ("Undated", "no date & !someday & !subtask"),
-    ("Waiting", "@waiting"),
+    (mark("Urgent"), "(today | overdue) & (p1 | p2)"),
+    (mark("This week"), "this week | overdue"),
+    (
+        mark("Deadlines soon"),
+        "deadline before: in 7 days & !completed",
+    ),
+    (mark("Quick wins"), "duration & !p1"),
+    (mark("Undated"), "no date & !someday & !subtask"),
+    (mark("Waiting"), "@waiting"),
 ];
 
 #[cfg(test)]

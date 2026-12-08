@@ -33,7 +33,10 @@ impl App {
         self.data.calendar_events = events;
         self.calendars_read = Some((Instant::now(), self.data.settings.calendar_files.clone()));
         if !errors.is_empty() {
-            self.toast(format!("Could not read {}", errors.join("; ")));
+            self.toast(crate::i18n::tf!(
+                "Could not read {path}",
+                path = errors.join("; ")
+            ));
         }
     }
 
@@ -67,7 +70,11 @@ impl App {
             Ok(()) => self.ics_written = Some(text),
             Err(e) => {
                 self.ics_written = Some(text);
-                self.toast(format!("Could not write the calendar file {path}: {e}"));
+                self.toast(crate::i18n::tf!(
+                    "Could not write the calendar file {path}: {error}",
+                    path = path,
+                    error = e
+                ));
             }
         }
     }

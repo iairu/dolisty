@@ -1,7 +1,7 @@
 //! Colours, fonts and the stock-widget styling. The default light and dark
 //! palettes are the ones in the Dolisty brand book.
 
-use crate::i18n::Script;
+use crate::i18n::{mark, Script};
 use eframe::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke,
 };
@@ -199,115 +199,115 @@ pub struct Theme {
 pub const THEMES: &[Theme] = &[
     Theme {
         id: "light",
-        name: "Dolisty Light",
+        name: mark("Dolisty Light"),
         pal: Pal::light(),
     },
     Theme {
         id: "dark",
-        name: "Dolisty Dark",
+        name: mark("Dolisty Dark"),
         pal: Pal::dark(),
     },
     Theme {
         id: "nord",
-        name: "Nord",
+        name: mark("Nord"),
         pal: Pal::tinted(
             true, 0x2E3440, 0x3B4252, 0x434C5E, 0x4C566A, 0xECEFF4, 0xB5BECD, 0x88C0D0, 0xB48EAD,
         ),
     },
     Theme {
         id: "dracula",
-        name: "Dracula",
+        name: mark("Dracula"),
         pal: Pal::tinted(
             true, 0x282A36, 0x21222C, 0x343746, 0x44475A, 0xF8F8F2, 0xA7ABC4, 0xFF79C6, 0xBD93F9,
         ),
     },
     Theme {
         id: "solarized",
-        name: "Solarized",
+        name: mark("Solarized"),
         pal: Pal::tinted(
             false, 0xFDF6E3, 0xEEE8D5, 0xE4DDC8, 0xD9D2BD, 0x073642, 0x586E75, 0xB5490F, 0x5B60B8,
         ),
     },
     Theme {
         id: "sepia",
-        name: "Sepia",
+        name: mark("Sepia"),
         pal: Pal::tinted(
             false, 0xF8F1E3, 0xEFE5D0, 0xE5D9C0, 0xD8CBB0, 0x3B2F25, 0x6F5F4F, 0x9A4A1F, 0x6D4AE8,
         ),
     },
     Theme {
         id: "ocean",
-        name: "Ocean",
+        name: mark("Ocean"),
         pal: Pal::tinted(
             true, 0x0F1C2E, 0x14253B, 0x1C3350, 0x25405F, 0xE6F1FF, 0x9DB2CC, 0x4FC3F7, 0x9B86FF,
         ),
     },
     Theme {
         id: "forest",
-        name: "Forest",
+        name: mark("Forest"),
         pal: Pal::tinted(
             true, 0x141F17, 0x1A2A1F, 0x23382A, 0x2D4635, 0xE8F3EA, 0xA3B8A8, 0x7BD88F, 0xC5A3FF,
         ),
     },
     Theme {
         id: "sakura",
-        name: "Sakura",
+        name: mark("Sakura"),
         pal: Pal::tinted(
             false, 0xFFF7FA, 0xFFE9F0, 0xFFDCE7, 0xF7CAD8, 0x3A2630, 0x7A5967, 0xC2376E, 0x7A4AE8,
         ),
     },
     Theme {
         id: "midnight",
-        name: "Midnight",
+        name: mark("Midnight"),
         pal: Pal::tinted(
             true, 0x0B0B14, 0x12121F, 0x1B1B2E, 0x26263D, 0xEDEDF7, 0xA0A0BC, 0x8C7BFF, 0x4FD1C5,
         ),
     },
     Theme {
         id: "matrix",
-        name: "Matrix",
+        name: mark("Matrix"),
         pal: Pal::tinted(
             true, 0x030A04, 0x061208, 0x0B1F0E, 0x123317, 0xC8FACC, 0x6FBF78, 0x00FF41, 0x00FF41,
         ),
     },
     Theme {
         id: "arctic",
-        name: "Arctic",
+        name: mark("Arctic"),
         pal: Pal::tinted(
             false, 0xF7FAFC, 0xEAF1F6, 0xDDE8F0, 0xCFDCE7, 0x18242E, 0x54687A, 0x1767B0, 0x6D4AE8,
         ),
     },
     Theme {
         id: "cyberpunk",
-        name: "Cyberpunk",
+        name: mark("Cyberpunk"),
         pal: Pal::tinted(
             true, 0x0D0D12, 0x15151E, 0x1F1F2B, 0x2B2B3B, 0xF2F2F2, 0xA8A8B8, 0xFCEE0A, 0x00F0FF,
         ),
     },
     Theme {
         id: "pastel",
-        name: "Pastel",
+        name: mark("Pastel"),
         pal: Pal::tinted(
             false, 0xFBF8FF, 0xF1EAFB, 0xE7DDF7, 0xDCCFF0, 0x2E2640, 0x62577A, 0x7E44CF, 0xC4458A,
         ),
     },
     Theme {
         id: "sunset",
-        name: "Sunset",
+        name: mark("Sunset"),
         pal: Pal::tinted(
             true, 0x1E1214, 0x281719, 0x351E21, 0x44262A, 0xFBEDE6, 0xC2A39B, 0xFF8A4C, 0xFF5C8A,
         ),
     },
     Theme {
         id: "space",
-        name: "Deep Space",
+        name: mark("Deep Space"),
         pal: Pal::tinted(
             true, 0x0A0E1A, 0x10162A, 0x182036, 0x222C48, 0xE8ECFF, 0x9CA6C8, 0x7AA2FF, 0xC38BFF,
         ),
     },
     Theme {
         id: "retro98",
-        name: "Retro 98",
+        name: mark("Retro 98"),
         pal: Pal::styled(
             Pal::tinted(
                 false, 0xC0C0C0, 0xC0C0C0, 0xD4D4D4, 0x808080, 0x000000, 0x303030, 0x000080,
@@ -322,7 +322,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "retroXP",
-        name: "Retro XP",
+        name: mark("Retro XP"),
         pal: Pal::styled(
             Pal::tinted(
                 false, 0xFFFFFF, 0xD6DFF7, 0xC1D2EE, 0x7F9DB9, 0x000000, 0x3D4F6E, 0x1C4FC4,
@@ -337,7 +337,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "classic2012",
-        name: "Classic 2012",
+        name: mark("Classic 2012"),
         pal: Pal::styled(
             Pal::tinted(
                 false, 0xE9EBEE, 0xDFE3EE, 0xD3DAE8, 0xBDC7D8, 0x1D2129, 0x4B4F56, 0x3B5998,
@@ -352,7 +352,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "ponyhoof",
-        name: "Ponyhoof",
+        name: mark("Ponyhoof"),
         pal: Pal::styled(
             Pal::tinted(
                 false, 0xFFF6FB, 0xFDE6F3, 0xF9D3EA, 0xF0BCDD, 0x3A1F33, 0x74496A, 0xB0368A,

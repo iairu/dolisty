@@ -7,6 +7,7 @@
 use super::app::{Action, App};
 use super::theme;
 use super::widgets;
+use crate::i18n::{t, tf};
 use crate::sound::{self, Sound};
 use chrono::{Duration, NaiveDateTime};
 use eframe::egui::{
@@ -74,8 +75,8 @@ impl App {
         let time = self.now().format("%H:%M").to_string();
         self.remind(Reminder {
             task_id: String::new(),
-            title: "This is how reminders look".into(),
-            project: "Dolisty".into(),
+            title: t("This is how reminders look").into(),
+            project: t("Dolisty").into(),
             time,
             priority: 1,
             shown_at: None,
@@ -110,7 +111,7 @@ impl App {
             .input(|i| i.viewport().monitor_size)
             .unwrap_or(vec2(1280.0, 800.0));
         let builder = ViewportBuilder::default()
-            .with_title(format!("Dolisty reminder: {}", reminder.title))
+            .with_title(tf!("Dolisty reminder: {title}", title = reminder.title))
             .with_inner_size(SIZE)
             .with_position(pos2(monitor.x - SIZE.x - 16.0, monitor.y - SIZE.y - 64.0))
             .with_decorations(false)
@@ -141,7 +142,7 @@ impl App {
                     }
                 };
                 if class == ViewportClass::EmbeddedWindow {
-                    egui::Window::new("Reminder")
+                    egui::Window::new(t("Reminder"))
                         .id(Id::unique("reminder-embedded"))
                         .title_bar(false)
                         .resizable(false)
@@ -190,7 +191,7 @@ impl App {
             Outcome::Snooze(minutes) => {
                 let until = self.now() + Duration::minutes(minutes);
                 self.snoozed.push((id, until));
-                self.toast(format!("Snoozed until {}.", until.format("%H:%M")));
+                self.toast(tf!("Snoozed until {time}.", time = until.format("%H:%M")));
             }
             Outcome::Open => {
                 ctx.send_viewport_cmd_to(ViewportId::ROOT, ViewportCommand::Minimized(false));
@@ -209,20 +210,20 @@ impl App {
             let (mark, _) = ui.allocate_exact_size(vec2(18.0, 18.0), Sense::hover());
             widgets::paint_mark(ui.painter(), mark, p.accent, p.accent, true);
             ui.label(
-                egui::RichText::new("Reminder")
+                egui::RichText::new(t("Reminder"))
                     .font(theme::semi(12.5))
                     .color(p.muted),
             );
             if !r.time.is_empty() {
                 ui.label(
-                    egui::RichText::new(format!("· due {}", r.time))
+                    egui::RichText::new(tf!("· due {time}", time = r.time))
                         .font(theme::body(12.5))
                         .color(p.muted),
                 );
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if widgets::quiet_button(ui, &p, "Dismiss")
-                    .on_hover_text("Close the reminder")
+                if widgets::quiet_button(ui, &p, t("Dismiss"))
+                    .on_hover_text(t("Close the reminder"))
                     .clicked()
                 {
                     outcome = Some(Outcome::Close);
@@ -231,8 +232,13 @@ impl App {
         });
         // The task: complete it right here.
         ui.horizontal(|ui| {
-            let check =
-                widgets::checkbox(ui, &p, false, r.priority, &format!("Complete {}", r.title));
+            let check = widgets::checkbox(
+                ui,
+                &p,
+                false,
+                r.priority,
+                &tf!("Complete {title}", title = r.title),
+            );
             if check.clicked() {
                 outcome = Some(Outcome::Complete);
             }
@@ -269,21 +275,21 @@ impl App {
         ui.horizontal(|ui| {
             ui.add_space(26.0);
             ui.label(
-                egui::RichText::new("Snooze")
+                egui::RichText::new(t("Snooze"))
                     .font(theme::body(12.5))
                     .color(p.muted),
             );
-            for (label, minutes) in [("10 min", 10), ("30 min", 30), ("1 hour", 60)] {
+            for (label, minutes) in [(t("10 min"), 10), (t("30 min"), 30), (t("1 hour"), 60)] {
                 if ui
                     .button(label)
-                    .on_hover_text(format!("Remind me again in {label}"))
+                    .on_hover_text(tf!("Remind me again in {time}", time = label))
                     .clicked()
                 {
                     outcome = Some(Outcome::Snooze(minutes));
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if !r.task_id.is_empty() && widgets::primary_button(ui, &p, "Open").clicked() {
+                if !r.task_id.is_empty() && widgets::primary_button(ui, &p, t("Open")).clicked() {
                     outcome = Some(Outcome::Open);
                 }
             });

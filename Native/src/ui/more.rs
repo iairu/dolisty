@@ -8,6 +8,8 @@ use super::theme;
 use super::widgets;
 use crate::core::model::{FocusSession, Habit};
 use crate::core::{karma, ops, stats};
+use crate::i18n::LocalFormat;
+use crate::i18n::{t, tf, tn};
 use crate::net;
 use chrono::{Datelike, Duration, Local, NaiveDate, Utc};
 use eframe::egui::{
@@ -120,7 +122,7 @@ impl App {
                     .map(|t| t.display_title().to_string())
                     .unwrap_or_default();
                 let started_at = Utc::now() - Duration::minutes(minutes as i64);
-                self.checkpoint("Focus");
+                self.checkpoint(t("Focus"));
                 self.data.focus_sessions.push(FocusSession {
                     task_id: task,
                     task_name: name,
@@ -131,17 +133,21 @@ impl App {
                 self.touch();
                 self.focus.phase = Phase::Break;
                 self.toast(if self.data.settings.game_mode {
-                    format!(
-                        "Focus done: {minutes} minutes, +{} karma. Time for a break.",
-                        karma::POINTS_PER_FOCUS
+                    tf!(
+                        "Focus done: {minutes} minutes, +{karma} karma. Time for a break.",
+                        minutes = minutes,
+                        karma = karma::POINTS_PER_FOCUS
                     )
                 } else {
-                    format!("Focus done: {minutes} minutes. Time for a break.")
+                    tf!(
+                        "Focus done: {minutes} minutes. Time for a break.",
+                        minutes = minutes
+                    )
                 });
             }
             Phase::Break => {
                 self.focus.phase = Phase::Work;
-                self.toast("Break over. Ready for the next focus period.");
+                self.toast(t("Break over. Ready for the next focus period."));
             }
         }
     }
@@ -155,15 +161,15 @@ impl App {
         Some(format!(
             "{} {}{}",
             if self.focus.phase == Phase::Work {
-                "Focus"
+                t("Focus")
             } else {
-                "Break"
+                t("Break")
             },
             mmss(left),
             if self.focus.running() {
                 ""
             } else {
-                " (paused)"
+                t(" (paused)")
             }
         ))
     }
@@ -204,11 +210,12 @@ impl App {
         let mut reset = false;
         let mut skip = false;
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Focus").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Focus")).font(theme::display(22.0)));
             ui.label(
-                egui::RichText::new(format!(
-                    "Work for {} minutes, then rest for {}. Each finished period earns karma.",
-                    self.data.settings.focus_minutes, self.data.settings.break_minutes
+                egui::RichText::new(tf!(
+                    "Work for {work} minutes, then rest for {rest}. Each finished period earns karma.",
+                    work = self.data.settings.focus_minutes,
+                    rest = self.data.settings.break_minutes
                 ))
                 .color(p.muted),
             );
@@ -247,9 +254,9 @@ impl App {
                 centre + vec2(0.0, 28.0),
                 Align2::CENTER_CENTER,
                 if self.focus.phase == Phase::Work {
-                    "Focus"
+                    t("Focus")
                 } else {
-                    "Break"
+                    t("Break")
                 },
                 theme::mono(12.0),
                 colour,
@@ -259,40 +266,40 @@ impl App {
                     ui,
                     &p,
                     if running {
-                        "Pause"
+                        t("Pause")
                     } else if elapsed > 0.0 {
-                        "Carry on"
+                        t("Carry on")
                     } else {
-                        "Start"
+                        t("Start")
                     },
                 )
                 .clicked();
-                reset = widgets::quiet_button(ui, &p, "Reset").clicked();
+                reset = widgets::quiet_button(ui, &p, t("Reset")).clicked();
                 skip = widgets::quiet_button(
                     ui,
                     &p,
                     if self.focus.phase == Phase::Work {
-                        "Skip to break"
+                        t("Skip to break")
                     } else {
-                        "Skip break"
+                        t("Skip break")
                     },
                 )
                 .clicked();
             });
-            heading(ui, "Working on");
+            heading(ui, t("Working on"));
             let current = self
                 .focus
                 .task_id
                 .as_deref()
                 .and_then(|id| self.data.task(id))
                 .map(|t| t.display_title().to_string())
-                .unwrap_or_else(|| "No task".into());
+                .unwrap_or_else(|| t("No task").into());
             egui::ComboBox::from_id_salt("focus-task")
                 .selected_text(current)
                 .width(ui.available_width().min(420.0))
                 .show_ui(ui, |ui| {
                     if ui
-                        .selectable_label(self.focus.task_id.is_none(), "No task")
+                        .selectable_label(self.focus.task_id.is_none(), t("No task"))
                         .clicked()
                     {
                         self.focus.task_id = None;
@@ -307,25 +314,27 @@ impl App {
                     }
                 });
             ui.label(
-                egui::RichText::new("Lists tasks due today, overdue ones and P1 or P2. Any task can be picked from its menu: Focus on this.")
+                egui::RichText::new(t("Lists tasks due today, overdue ones and P1 or P2. Any task can be picked from its menu: Focus on this."))
                     .font(theme::body(12.0))
                     .color(p.muted),
             );
-            heading(ui, "Today");
+            heading(ui, t("Today"));
             if sessions.is_empty() {
-                ui.label(egui::RichText::new("No focus periods yet today.").color(p.muted));
+                ui.label(egui::RichText::new(t("No focus periods yet today.")).color(p.muted));
             } else {
                 let total: u32 = sessions.iter().map(|s| s.1).sum();
-                ui.label(format!(
-                    "{} period{}, {} minutes",
+                ui.label(tn!(
+                    "{n} period, {minutes} minutes",
+                    "{n} periods, {minutes} minutes",
                     sessions.len(),
-                    if sessions.len() == 1 { "" } else { "s" },
-                    total
+                    minutes = total
                 ));
                 for (at, minutes, name) in &sessions {
                     ui.label(
                         egui::RichText::new(format!(
-                            "{at}  {minutes} min{}",
+                            "{}  {}{}",
+                            at,
+                            tf!("{minutes} min", minutes = minutes),
                             if name.is_empty() {
                                 String::new()
                             } else {
@@ -378,19 +387,21 @@ impl App {
         let mut delete: Option<String> = None;
         let mut add = false;
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Habits").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Habits")).font(theme::display(22.0)));
             ui.label(
-                egui::RichText::new(format!(
-                    "Tick a day off by clicking it. Every tick earns {} karma.",
-                    karma::POINTS_PER_HABIT
+                egui::RichText::new(tf!(
+                    "Tick a day off by clicking it. Every tick earns {karma} karma.",
+                    karma = karma::POINTS_PER_HABIT
                 ))
                 .color(p.muted),
             );
             if habits.is_empty() {
                 ui.add_space(8.0);
                 ui.label(
-                    egui::RichText::new("No habits yet. Add one below, such as \"Read 20 pages\".")
-                        .color(p.muted),
+                    egui::RichText::new(t(
+                        "No habits yet. Add one below, such as \"Read 20 pages\".",
+                    ))
+                    .color(p.muted),
                 );
             }
             for h in &habits {
@@ -400,15 +411,17 @@ impl App {
                     ui.label(egui::RichText::new(&h.name).font(theme::semi(15.0)));
                     let streak = h.streak(today);
                     ui.label(
-                        egui::RichText::new(format!(
-                            "{streak}-day streak · {:.0}% of the last 30 days",
-                            h.rate(today, 30) * 100.0
+                        egui::RichText::new(tn!(
+                            "{n}-day streak · {rate}% of the last 30 days",
+                            "{n}-day streak · {rate}% of the last 30 days",
+                            streak,
+                            rate = format!("{:.0}", h.rate(today, 30) * 100.0)
                         ))
                         .font(theme::body(12.0))
                         .color(p.muted),
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if widgets::quiet_button(ui, &p, "Delete").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Delete")).clicked() {
                             delete = Some(h.id.clone());
                         }
                         let done = h.done_on(today);
@@ -416,7 +429,11 @@ impl App {
                             && widgets::quiet_button(
                                 ui,
                                 &p,
-                                if done { "Done today" } else { "Mark today" },
+                                if done {
+                                    t("Done today")
+                                } else {
+                                    t("Mark today")
+                                },
                             )
                             .clicked()
                         {
@@ -485,8 +502,8 @@ impl App {
                         }
                         let response = response.on_hover_text(format!(
                             "{}{}",
-                            day.format("%A %-d %B"),
-                            if done { ": done" } else { "" }
+                            day.lformat(t("%A %-d %B")),
+                            if done { t(": done") } else { "" }
                         ));
                         if response.clicked() && !future {
                             toggles.push((h.id.clone(), day));
@@ -494,18 +511,26 @@ impl App {
                     }
                 }
             }
-            heading(ui, "New habit");
+            heading(ui, t("New habit"));
             ui.horizontal_wrapped(|ui| {
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut self.habit_draft.name)
-                        .hint_text("Read 20 pages")
+                        .hint_text(t("Read 20 pages"))
                         .desired_width(240.0)
                         .id(Id::unique("habit-name")),
                 );
                 add = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-                for (i, name) in ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
-                    .iter()
-                    .enumerate()
+                for (i, name) in [
+                    t("Su"),
+                    t("Mo"),
+                    t("Tu"),
+                    t("We"),
+                    t("Th"),
+                    t("Fr"),
+                    t("Sa"),
+                ]
+                .iter()
+                .enumerate()
                 {
                     let i = i as u8;
                     let on = self.habit_draft.days.contains(&i);
@@ -517,12 +542,12 @@ impl App {
                         }
                     }
                 }
-                add |= widgets::primary_button(ui, &p, "Add habit").clicked();
+                add |= widgets::primary_button(ui, &p, t("Add habit")).clicked();
             });
             ui.label(
-                egui::RichText::new(
+                egui::RichText::new(t(
                     "Pick days for a habit that is not every day; none picked means every day.",
-                )
+                ))
                 .font(theme::body(12.0))
                 .color(p.muted),
             );
@@ -538,12 +563,12 @@ impl App {
                 ..Habit::default()
             };
             self.habit_draft.name.clear();
-            self.checkpoint("Add habit");
+            self.checkpoint(t("Add habit"));
             self.data.habits.push(habit);
             self.touch();
         }
         if !toggles.is_empty() {
-            self.checkpoint("Tick habit");
+            self.checkpoint(t("Tick habit"));
             for (id, day) in toggles {
                 if let Some(h) = self.data.habits.iter_mut().find(|h| h.id == id) {
                     h.toggle(day);
@@ -552,10 +577,10 @@ impl App {
             self.touch();
         }
         if let Some(id) = delete {
-            self.checkpoint("Delete habit");
+            self.checkpoint(t("Delete habit"));
             self.data.habits.retain(|h| h.id != id);
             self.touch();
-            self.toast("Habit deleted. Ctrl+Z brings it back.");
+            self.toast(t("Habit deleted. Ctrl+Z brings it back."));
         }
     }
 
@@ -590,19 +615,19 @@ impl App {
         let mut reopen: Option<String> = None;
         let mut open: Option<String> = None;
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Logbook").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Logbook")).font(theme::display(22.0)));
             ui.add(
                 egui::TextEdit::singleline(&mut self.logbook_search)
-                    .hint_text("Search finished tasks")
+                    .hint_text(t("Search finished tasks"))
                     .desired_width(320.0)
                     .id(Id::unique("logbook-search")),
             );
             if done.is_empty() {
                 ui.label(
                     egui::RichText::new(if needle.is_empty() {
-                        "Finished tasks show up here, by the day they were done."
+                        t("Finished tasks show up here, by the day they were done.")
                     } else {
-                        "No finished task matches."
+                        t("No finished task matches.")
                     })
                     .color(p.muted),
                 );
@@ -615,8 +640,8 @@ impl App {
                 }
                 ui.horizontal(|ui| {
                     if ui
-                        .small_button("Reopen")
-                        .on_hover_text("Mark as not done")
+                        .small_button(t("Reopen"))
+                        .on_hover_text(t("Mark as not done"))
                         .clicked()
                     {
                         reopen = Some(id.clone());
@@ -626,7 +651,7 @@ impl App {
                             egui::Label::new(egui::RichText::new(title).strikethrough())
                                 .sense(Sense::click()),
                         )
-                        .on_hover_text("Open")
+                        .on_hover_text(t("Open"))
                         .clicked()
                     {
                         open = Some(id.clone());
@@ -638,7 +663,7 @@ impl App {
                     );
                 });
             }
-            if total > self.logbook_rows && ui.button("Show more").clicked() {
+            if total > self.logbook_rows && ui.button(t("Show more")).clicked() {
                 self.logbook_rows += 100;
             }
         });
@@ -657,63 +682,63 @@ impl App {
         let s = stats::stats(&self.data, today, days);
         page_frame(ui, |ui| {
             ui.horizontal(|ui| {
-                ui.label(egui::RichText::new("Statistics").font(theme::display(22.0)));
+                ui.label(egui::RichText::new(t("Statistics")).font(theme::display(22.0)));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    for (n, label) in [(90, "90 days"), (30, "30 days"), (14, "14 days")] {
+                    for (n, label) in [(90, t("90 days")), (30, t("30 days")), (14, t("14 days"))] {
                         ui.selectable_value(&mut self.stats_days, n, label);
                     }
                 });
             });
             ui.horizontal_wrapped(|ui| {
                 let avg = s.completed as f32 / days as f32;
-                self.stat_tile(ui, "COMPLETED", &s.completed.to_string(), None);
-                self.stat_tile(ui, "PER DAY", &format!("{avg:.1}"), None);
-                self.stat_tile(ui, "ADDED", &s.created.to_string(), None);
+                self.stat_tile(ui, t("COMPLETED"), &s.completed.to_string(), None);
+                self.stat_tile(ui, t("PER DAY"), &format!("{avg:.1}"), None);
+                self.stat_tile(ui, t("ADDED"), &s.created.to_string(), None);
                 let on_time = if s.on_time.1 == 0 {
                     "–".to_string()
                 } else {
                     format!("{:.0}%", 100.0 * s.on_time.0 as f32 / s.on_time.1 as f32)
                 };
-                self.stat_tile(ui, "ON TIME", &on_time, None);
+                self.stat_tile(ui, t("ON TIME"), &on_time, None);
                 self.stat_tile(
                     ui,
-                    "OPEN",
-                    &format!("{} ({} late)", s.open, s.overdue),
+                    t("OPEN"),
+                    &tf!("{open} ({late} late)", open = s.open, late = s.overdue),
                     None,
                 );
                 self.stat_tile(
                     ui,
-                    "FOCUS",
+                    t("FOCUS"),
                     &crate::core::parser::format_duration(s.focus_minutes),
                     None,
                 );
             });
-            heading(ui, "Completed per day");
+            heading(ui, t("Completed per day"));
             self.bar_chart(ui, &s.per_day, p.accent);
             if s.focus_minutes > 0 {
-                heading(ui, "Focus minutes per day");
+                heading(ui, t("Focus minutes per day"));
                 self.bar_chart(ui, &s.focus_per_day, p.p3);
             }
             if let Some(best) = s.best_weekday {
                 let names = [
-                    "Sundays",
-                    "Mondays",
-                    "Tuesdays",
-                    "Wednesdays",
-                    "Thursdays",
-                    "Fridays",
-                    "Saturdays",
+                    t("Sundays"),
+                    t("Mondays"),
+                    t("Tuesdays"),
+                    t("Wednesdays"),
+                    t("Thursdays"),
+                    t("Fridays"),
+                    t("Saturdays"),
                 ];
                 ui.label(
-                    egui::RichText::new(format!(
-                        "You finish the most on {}.",
-                        names[best as usize]
+                    egui::RichText::new(tf!(
+                        "You finish the most on {days}.",
+                        days = names[best as usize]
                     ))
                     .color(p.muted),
                 );
             }
             if !s.per_project.is_empty() {
-                heading(ui, "By project");
+                heading(ui, t("By project"));
                 let top = s.per_project.first().map(|x| x.1).unwrap_or(1).max(1) as f32;
                 let width = ui.available_width().min(560.0);
                 for (name, n) in s.per_project.iter().take(12) {
@@ -797,7 +822,7 @@ impl App {
             }
         }
         if let Some((day, n)) = hovered {
-            response.on_hover_text(format!("{}: {n}", day.format("%A %-d %B")));
+            response.on_hover_text(format!("{}: {n}", day.lformat(crate::i18n::t("%A %-d %B"))));
         }
     }
 
@@ -827,14 +852,14 @@ impl App {
         let mut use_it: Option<String> = None;
         let mut delete: Option<String> = None;
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Templates").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Templates")).font(theme::display(22.0)));
             ui.label(
-                egui::RichText::new("Save a task with its subtasks, or a whole project, from its right-click menu. Dates are kept relative to the day you use the template.")
+                egui::RichText::new(t("Save a task with its subtasks, or a whole project, from its right-click menu. Dates are kept relative to the day you use the template."))
                     .color(p.muted),
             );
             if templates.is_empty() {
                 ui.add_space(8.0);
-                ui.label(egui::RichText::new("No templates yet.").color(p.muted));
+                ui.label(egui::RichText::new(t("No templates yet.")).color(p.muted));
             }
             for (id, name, kind, n) in &templates {
                 ui.add_space(6.0);
@@ -842,21 +867,25 @@ impl App {
                     ui.label(egui::RichText::new(name).font(theme::semi(14.5)));
                     ui.label(
                         egui::RichText::new(format!(
-                            "{} · {n} task{}",
-                            if kind == "project" { "Project" } else { "Task" },
-                            if *n == 1 { "" } else { "s" }
+                            "{} · {}",
+                            if kind == "project" {
+                                t("Project")
+                            } else {
+                                t("Task")
+                            },
+                            tn!("{n} task", "{n} tasks", *n)
                         ))
                         .font(theme::body(12.0))
                         .color(p.muted),
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if widgets::quiet_button(ui, &p, "Delete").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Delete")).clicked() {
                             delete = Some(id.clone());
                         }
                         let label = if kind == "project" {
-                            "Make a project".to_string()
+                            t("Make a project").to_string()
                         } else {
-                            format!("Add to {target_name}")
+                            tf!("Add to {project}", project = target_name)
                         };
                         if widgets::primary_button(ui, &p, &label).clicked() {
                             use_it = Some(id.clone());
@@ -868,7 +897,7 @@ impl App {
         if let Some(id) = use_it {
             let today = self.today();
             let mut result = (None, Vec::new());
-            self.checkpoint("Use template");
+            self.checkpoint(t("Use template"));
             result = {
                 let r = self.data.use_template(&id, today, target.clone());
                 if r.1.is_empty() {
@@ -879,10 +908,10 @@ impl App {
             };
             self.touch();
             let (project, made) = result;
-            self.toast(format!(
-                "Made {} task{} from the template.",
-                made.len(),
-                if made.len() == 1 { "" } else { "s" }
+            self.toast(tn!(
+                "Made {n} task from the template.",
+                "Made {n} tasks from the template.",
+                made.len()
             ));
             match project.or(target) {
                 Some(pid) => self.act(Action::Go(ops::View::Project(pid))),
@@ -890,7 +919,7 @@ impl App {
             }
         }
         if let Some(id) = delete {
-            self.checkpoint("Delete template");
+            self.checkpoint(t("Delete template"));
             self.data.templates.retain(|t| t.id != id);
             self.touch();
         }
@@ -905,11 +934,12 @@ impl App {
         };
         if let Some(tpl) = tpl {
             let name = tpl.name.clone();
-            self.checkpoint("Save template");
+            self.checkpoint(t("Save template"));
             self.data.templates.push(tpl);
             self.touch();
-            self.toast(format!(
-                "Saved \"{name}\" as a template. Find it under Templates."
+            self.toast(tf!(
+                "Saved \"{name}\" as a template. Find it under Templates.",
+                name = name
             ));
         }
     }
@@ -922,12 +952,12 @@ impl App {
         let mut reload = false;
         let s = &mut self.data.settings;
 
-        heading(ui, "Reminders and focus");
+        heading(ui, t("Reminders and focus"));
         egui::Grid::new("settings-more-reminders")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label("Tasks with only a date");
+                ui.label(t("Tasks with only a date"));
                 ui.vertical(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut s.default_reminder_time)
@@ -936,75 +966,77 @@ impl App {
                             .id(Id::unique("default-reminder-time")),
                     );
                     ui.label(
-                        egui::RichText::new("Remind at this time on the day. Empty: no reminder.")
-                            .font(theme::body(12.0))
-                            .color(p.muted),
+                        egui::RichText::new(t(
+                            "Remind at this time on the day. Empty: no reminder.",
+                        ))
+                        .font(theme::body(12.0))
+                        .color(p.muted),
                     );
                 });
                 ui.end_row();
-                ui.label("Focus timer");
+                ui.label(t("Focus timer"));
                 ui.horizontal(|ui| {
                     ui.add(
                         egui::DragValue::new(&mut s.focus_minutes)
                             .range(5..=180)
-                            .suffix(" min work"),
+                            .suffix(t(" min work")),
                     );
                     ui.add(
                         egui::DragValue::new(&mut s.break_minutes)
                             .range(1..=60)
-                            .suffix(" min break"),
+                            .suffix(t(" min break")),
                     );
                 });
                 ui.end_row();
-                ui.label("Planning");
+                ui.label(t("Planning"));
                 ui.checkbox(
                     &mut s.plan_day_prompt,
-                    "Offer \"Plan my day\" on the first start of each day",
+                    t("Offer \"Plan my day\" on the first start of each day"),
                 );
                 ui.end_row();
             });
 
-        heading(ui, "Sync between computers");
+        heading(ui, t("Sync between computers"));
         ui.label(
-            egui::RichText::new("Computers on the same network with the same sync code keep the same tasks. Nothing goes through a server: they talk to each other directly, encrypted with the code.")
+            egui::RichText::new(t("Computers on the same network with the same sync code keep the same tasks. Nothing goes through a server: they talk to each other directly, encrypted with the code."))
                 .font(theme::body(12.5))
                 .color(p.muted),
         );
-        ui.checkbox(&mut s.sync.enabled, "Sync with my other computers");
+        ui.checkbox(&mut s.sync.enabled, t("Sync with my other computers"));
         egui::Grid::new("settings-sync")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label("Sync code");
+                ui.label(t("Sync code"));
                 ui.horizontal(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut s.sync.code)
-                            .hint_text("Type the same code on each computer")
+                            .hint_text(t("Type the same code on each computer"))
                             .desired_width(240.0)
                             .id(Id::unique("sync-code")),
                     );
-                    if ui.button("New code").clicked() {
+                    if ui.button(t("New code")).clicked() {
                         s.sync.code = net::new_code();
                     }
-                    if !s.sync.code.is_empty() && ui.button("Copy").clicked() {
+                    if !s.sync.code.is_empty() && ui.button(t("Copy")).clicked() {
                         ui.ctx().copy_text(s.sync.code.clone());
                     }
                 });
                 ui.end_row();
-                ui.label("This computer's name");
+                ui.label(t("This computer's name"));
                 ui.add(
                     egui::TextEdit::singleline(&mut s.sync.device_name)
                         .desired_width(240.0)
                         .id(Id::unique("sync-name")),
                 );
                 ui.end_row();
-                ui.label("Other computers");
+                ui.label(t("Other computers"));
                 ui.vertical(|ui| {
                     let mut text = s.sync.peers.join(", ");
                     if ui
                         .add(
                             egui::TextEdit::singleline(&mut text)
-                                .hint_text("Found by themselves; or type addresses")
+                                .hint_text(t("Found by themselves; or type addresses"))
                                 .desired_width(320.0)
                                 .id(Id::unique("sync-peers")),
                         )
@@ -1018,7 +1050,7 @@ impl App {
                             .collect();
                     }
                     ui.label(
-                        egui::RichText::new("Only needed where the network blocks discovery, such as some office or guest networks. Example: 192.168.1.20")
+                        egui::RichText::new(t("Only needed where the network blocks discovery, such as some office or guest networks. Example: 192.168.1.20"))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
@@ -1027,9 +1059,9 @@ impl App {
             });
         if s.sync.enabled && net::normalise_code(&s.sync.code).len() < 8 {
             ui.label(
-                egui::RichText::new(
+                egui::RichText::new(t(
                     "Use a code of at least 8 letters or digits; New code makes a strong one.",
-                )
+                ))
                 .color(p.accent_text),
             );
         }
@@ -1039,14 +1071,14 @@ impl App {
             }
             ui.label(
                 egui::RichText::new(match status.port {
-                    Some(port) => format!("Listening on port {port}. Allow Dolisty through the firewall if the system asks."),
-                    None => "Not listening.".into(),
+                    Some(port) => tf!("Listening on port {port}. Allow Dolisty through the firewall if the system asks.", port = port),
+                    None => t("Not listening.").into(),
                 })
                 .font(theme::body(12.0))
                 .color(p.muted),
             );
             if status.peers.is_empty() {
-                ui.label(egui::RichText::new("Looking for other computers…").color(p.muted));
+                ui.label(egui::RichText::new(t("Looking for other computers…")).color(p.muted));
             }
             for peer in &status.peers {
                 let name = if peer.name.is_empty() {
@@ -1055,54 +1087,54 @@ impl App {
                     &peer.name
                 };
                 let state = match (&peer.last_sync, &peer.error) {
-                    (_, Some(e)) => format!("not synced: {e}"),
-                    (Some(at), None) => format!("synced {}", at.format("%H:%M:%S")),
-                    (None, None) => "found".into(),
+                    (_, Some(e)) => tf!("not synced: {error}", error = e),
+                    (Some(at), None) => tf!("synced {time}", time = at.format("%H:%M:%S")),
+                    (None, None) => t("found").into(),
                 };
                 ui.label(format!("{name} ({})  {state}", peer.addr));
             }
         }
 
-        heading(ui, "Calendars");
+        heading(ui, t("Calendars"));
         egui::Grid::new("settings-calendars")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label("Keep an .ics copy");
+                ui.label(t("Keep an .ics copy"));
                 ui.vertical(|ui| {
                     ui.horizontal(|ui| {
                         ui.label(if s.ics_export.is_empty() {
-                            "Off".to_string()
+                            t("Off").to_string()
                         } else {
                             s.ics_export.clone()
                         });
-                        if ui.button("Choose file…").clicked() {
+                        if ui.button(t("Choose file…")).clicked() {
                             if let Some(path) = rfd::FileDialog::new()
                                 .set_file_name("dolisty.ics")
-                                .add_filter("Calendar", &["ics"])
+                                .add_filter(t("Calendar"), &["ics"])
                                 .save_file()
                             {
                                 s.ics_export = path.display().to_string();
                             }
                         }
-                        if !s.ics_export.is_empty() && ui.button("Stop").clicked() {
+                        if !s.ics_export.is_empty() && ui.button(t("Stop")).clicked() {
                             s.ics_export.clear();
                         }
                     });
                     ui.label(
-                        egui::RichText::new("Dated tasks, rewritten after every change. Subscribe to the file from Outlook, Thunderbird or Apple Calendar, or keep it in a synced folder.")
+                        egui::RichText::new(t("Dated tasks, rewritten after every change. Subscribe to the file from Outlook, Thunderbird or Apple Calendar, or keep it in a synced folder."))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
                 });
                 ui.end_row();
-                ui.label("Show events from");
+                ui.label(t("Show events from"));
                 ui.vertical(|ui| {
                     let mut remove = None;
                     for (i, path) in s.calendar_files.iter().enumerate() {
                         ui.horizontal(|ui| {
                             ui.label(path);
-                            if ui.small_button("Remove").clicked() {
+                            if ui.small_button(t("Remove")).clicked() {
                                 remove = Some(i);
                             }
                         });
@@ -1111,9 +1143,9 @@ impl App {
                         s.calendar_files.remove(i);
                     }
                     ui.horizontal(|ui| {
-                        if ui.button("Add .ics file…").clicked() {
+                        if ui.button(t("Add .ics file…")).clicked() {
                             if let Some(paths) = rfd::FileDialog::new()
-                                .add_filter("Calendar", &["ics"])
+                                .add_filter(t("Calendar"), &["ics"])
                                 .pick_files()
                             {
                                 for path in paths {
@@ -1124,32 +1156,32 @@ impl App {
                                 }
                             }
                         }
-                        if !s.calendar_files.is_empty() && ui.button("Read again").clicked() {
+                        if !s.calendar_files.is_empty() && ui.button(t("Read again")).clicked() {
                             reload = true;
                         }
                     });
                     ui.label(
-                        egui::RichText::new("Events show greyed in the calendar views, read again every 10 minutes. Export a calendar as .ics from Google, Outlook or Apple Calendar.")
+                        egui::RichText::new(t("Events show greyed in the calendar views, read again every 10 minutes. Export a calendar as .ics from Google, Outlook or Apple Calendar."))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
                 });
                 ui.end_row();
             });
-        if ui.button("Export dated tasks as .ics…").clicked() {
+        if ui.button(t("Export dated tasks as .ics…")).clicked() {
             export_ics = true;
         }
 
-        heading(ui, "Quick add from anywhere");
+        heading(ui, t("Quick add from anywhere"));
         egui::Grid::new("settings-hotkey")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label("Shortcut");
+                ui.label(t("Shortcut"));
                 ui.vertical(|ui| {
                     egui::ComboBox::from_id_salt("global-hotkey")
                         .selected_text(if s.global_hotkey.is_empty() {
-                            "Off"
+                            t("Off")
                         } else {
                             s.global_hotkey.as_str()
                         })
@@ -1157,23 +1189,23 @@ impl App {
                             for key in ["Ctrl+Alt+Space", "Ctrl+Shift+Space", "Ctrl+Alt+A", "Ctrl+Shift+A", "Alt+Shift+Q"] {
                                 ui.selectable_value(&mut s.global_hotkey, key.to_string(), key);
                             }
-                            ui.selectable_value(&mut s.global_hotkey, String::new(), "Off");
+                            ui.selectable_value(&mut s.global_hotkey, String::new(), t("Off"));
                         });
                     ui.label(
-                        egui::RichText::new(crate::hotkey::NOTE)
+                        egui::RichText::new(t(crate::hotkey::NOTE))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
                 });
                 ui.end_row();
                 if crate::hotkey::HAS_TRAY {
-                    ui.label("Closing the window");
-                    ui.checkbox(&mut s.close_to_tray, "Keep Dolisty running in the tray, for reminders, sync and the shortcut");
+                    ui.label(t("Closing the window"));
+                    ui.checkbox(&mut s.close_to_tray, t("Keep Dolisty running in the tray, for reminders, sync and the shortcut"));
                     ui.end_row();
                 }
-                ui.label("Command line");
+                ui.label(t("Command line"));
                 ui.label(
-                    egui::RichText::new("dolisty add \"Buy milk tmrw p1\", dolisty list today, dolisty done <id>, dolisty import <file>. A running Dolisty picks the changes up.")
+                    egui::RichText::new(t("dolisty add \"Buy milk tmrw p1\", dolisty list today, dolisty done <id>, dolisty import <file>. A running Dolisty picks the changes up."))
                         .font(theme::body(12.0))
                         .color(p.muted),
                 );

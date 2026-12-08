@@ -7,6 +7,8 @@ use super::widgets;
 use crate::core::model::Task;
 use crate::core::ops::{self, AddContext, Group, GroupBy, SortBy, Target, View};
 use crate::core::{parser, recurrence, store};
+use crate::i18n::LocalFormat;
+use crate::i18n::{t, tf, tn};
 use chrono::{Datelike, Duration, NaiveDate, Timelike};
 use eframe::egui::accesskit::Role;
 use eframe::egui::{
@@ -133,9 +135,9 @@ impl App {
             self.pal.p2
         };
         Some((
-            format!(
-                "Deadline {}",
-                ops::day_label(deadline, today).to_lowercase()
+            tf!(
+                "Deadline {day}",
+                day = ops::day_label(deadline, today).to_lowercase()
             ),
             colour,
         ))
@@ -148,7 +150,7 @@ impl App {
             ui.horizontal(|ui| {
                 ui.add_space(20.0);
                 ui.label(egui::RichText::new(note).color(self.pal.accent_text));
-                if widgets::quiet_button(ui, &self.pal, "Dismiss").clicked() {
+                if widgets::quiet_button(ui, &self.pal, t("Dismiss")).clicked() {
                     self.load_note = None;
                 }
             });
@@ -197,16 +199,20 @@ impl App {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if self.layout == Layout::Wide {
                             let dark = p.dark;
-                            if widgets::quiet_button(ui, &p, if dark { "Light" } else { "Dark" })
-                                .on_hover_text("Switch between the light and dark theme")
-                                .clicked()
+                            if widgets::quiet_button(
+                                ui,
+                                &p,
+                                if dark { t("Light") } else { t("Dark") },
+                            )
+                            .on_hover_text(t("Switch between the light and dark theme"))
+                            .clicked()
                             {
                                 self.flip_theme();
                             }
                             let mut show = self.data.settings.show_completed;
                             if ui
-                                .checkbox(&mut show, "Completed")
-                                .on_hover_text("Show completed tasks (H)")
+                                .checkbox(&mut show, t("Completed"))
+                                .on_hover_text(t("Show completed tasks (H)"))
                                 .changed()
                             {
                                 self.data.settings.show_completed = show;
@@ -230,8 +236,8 @@ impl App {
         let p = self.pal;
         if !self.chrome
             && !self.data.settings.sidebar_open
-            && widgets::quiet_button(ui, &p, "Menu")
-                .on_hover_text("Show the sidebar (M)")
+            && widgets::quiet_button(ui, &p, t("Menu"))
+                .on_hover_text(t("Show the sidebar (M)"))
                 .clicked()
         {
             self.toggle_sidebar();
@@ -242,7 +248,7 @@ impl App {
         );
         self.plan_day_button(ui);
         if let View::Project(id) = self.view.clone() {
-            if widgets::quiet_button(ui, &p, "+ Section").clicked() {
+            if widgets::quiet_button(ui, &p, t("+ Section")).clicked() {
                 self.act(Action::Ask(Prompt::NewSection(id), String::new()));
             }
         }
@@ -253,9 +259,9 @@ impl App {
     fn mode_switch(&mut self, ui: &mut Ui, hints: bool, left_to_right: bool) {
         let p = self.pal;
         let mut modes = [
-            (Mode::List, "List", "V L"),
-            (Mode::Board, "Board", "V B"),
-            (Mode::Calendar, "Calendar", "V C"),
+            (Mode::List, t("List"), "V L"),
+            (Mode::Board, t("Board"), "V B"),
+            (Mode::Calendar, t("Calendar"), "V C"),
         ];
         if !left_to_right {
             self.more_modes(ui);
@@ -290,11 +296,11 @@ impl App {
     fn more_modes(&mut self, ui: &mut Ui) {
         let p = self.pal;
         let current = match self.mode {
-            Mode::Matrix => Some("Matrix"),
-            Mode::Timeline => Some("Timeline"),
+            Mode::Matrix => Some(t("Matrix")),
+            Mode::Timeline => Some(t("Timeline")),
             _ => None,
         };
-        let text = egui::RichText::new(current.unwrap_or("More")).color(if current.is_some() {
+        let text = egui::RichText::new(current.unwrap_or(t("More"))).color(if current.is_some() {
             p.on_accent
         } else {
             p.text
@@ -308,8 +314,8 @@ impl App {
             .stroke(Stroke::NONE);
         egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
             for (mode, label) in [
-                (Mode::Matrix, "Priority matrix  (V M)"),
-                (Mode::Timeline, "Timeline  (V T)"),
+                (Mode::Matrix, t("Priority matrix  (V M)")),
+                (Mode::Timeline, t("Timeline  (V T)")),
             ] {
                 if ui.selectable_label(self.mode == mode, label).clicked() {
                     self.act(Action::SetMode(mode));
@@ -321,7 +327,7 @@ impl App {
 
     fn sort_combo(&mut self, ui: &mut Ui) {
         egui::ComboBox::from_id_salt("sort-by")
-            .selected_text(format!("Sort: {}", self.sort.label()))
+            .selected_text(tf!("Sort: {sort}", sort = self.sort.label()))
             .width(118.0)
             .show_ui(ui, |ui| {
                 for s in SortBy::ALL {
@@ -329,12 +335,12 @@ impl App {
                 }
             })
             .response
-            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Sort by"));
+            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Sort by")));
     }
 
     fn group_combo(&mut self, ui: &mut Ui) {
         egui::ComboBox::from_id_salt("group-by")
-            .selected_text(format!("Group: {}", self.group.label()))
+            .selected_text(tf!("Group: {group}", group = self.group.label()))
             .width(128.0)
             .show_ui(ui, |ui| {
                 for g in GroupBy::ALL {
@@ -342,18 +348,18 @@ impl App {
                 }
             })
             .response
-            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Group by"));
+            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Group by")));
     }
 
     /// Grouping, sorting, completed tasks and the theme switch, in one menu
     /// for windows too small to show them side by side.
     fn view_options_menu(&mut self, ui: &mut Ui) {
         let p = self.pal;
-        ui.menu_button("View options", |ui| {
+        ui.menu_button(t("View options"), |ui| {
             ui.set_min_width(190.0);
             if matches!(self.mode, Mode::List | Mode::Board) {
                 ui.label(
-                    egui::RichText::new("Group by")
+                    egui::RichText::new(t("Group by"))
                         .font(theme::mono(10.5))
                         .color(p.muted),
                 );
@@ -362,7 +368,7 @@ impl App {
                 }
                 ui.separator();
                 ui.label(
-                    egui::RichText::new("Sort by")
+                    egui::RichText::new(t("Sort by"))
                         .font(theme::mono(10.5))
                         .color(p.muted),
                 );
@@ -372,13 +378,17 @@ impl App {
                 ui.separator();
             }
             let mut show = self.data.settings.show_completed;
-            if ui.checkbox(&mut show, "Show completed").changed() {
+            if ui.checkbox(&mut show, t("Show completed")).changed() {
                 self.data.settings.show_completed = show;
                 self.settings_changed();
             }
             let dark = p.dark;
             if ui
-                .button(if dark { "Light theme" } else { "Dark theme" })
+                .button(if dark {
+                    t("Light theme")
+                } else {
+                    t("Dark theme")
+                })
                 .clicked()
             {
                 self.flip_theme();
@@ -399,9 +409,9 @@ impl App {
             })
             .show(ui, |ui| {
                 let hint = if self.narrow() {
-                    "Add a task"
+                    t("Add a task")
                 } else {
-                    "Add a task, e.g. \"Buy milk tmrw p1 #Personal\""
+                    t("Add a task, e.g. \"Buy milk tmrw p1 #Personal\"")
                 };
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut self.quick)
@@ -444,7 +454,7 @@ impl App {
                             if known {
                                 format!("#{project}")
                             } else {
-                                format!("#{project} (new project)")
+                                tf!("#{project} (new project)", project = project)
                             },
                             p.muted,
                         ));
@@ -484,19 +494,19 @@ impl App {
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(
-                        egui::RichText::new(format!("{} selected", ids.len()))
+                        egui::RichText::new(tf!("{n} selected", n = ids.len()))
                             .font(theme::semi(13.0)),
                     );
-                    if ui.button("Complete").clicked() {
+                    if ui.button(t("Complete")).clicked() {
                         self.act(Action::Complete(ids.clone()));
                     }
-                    ui.menu_button("Priority", |ui| self.priority_menu(ui, &ids));
-                    ui.menu_button("Date", |ui| self.date_menu(ui, &ids));
-                    ui.menu_button("Move to", |ui| self.move_menu(ui, &ids));
-                    if ui.button("Delete").clicked() {
+                    ui.menu_button(t("Priority"), |ui| self.priority_menu(ui, &ids));
+                    ui.menu_button(t("Date"), |ui| self.date_menu(ui, &ids));
+                    ui.menu_button(t("Move to"), |ui| self.move_menu(ui, &ids));
+                    if ui.button(t("Delete")).clicked() {
                         self.act(Action::AskDelete(ids.clone()));
                     }
-                    if widgets::quiet_button(ui, &p, "Clear").clicked() {
+                    if widgets::quiet_button(ui, &p, t("Clear")).clicked() {
                         self.act(Action::ClearSelection);
                     }
                 });
@@ -505,10 +515,10 @@ impl App {
 
     fn priority_menu(&mut self, ui: &mut Ui, ids: &[String]) {
         for (pr, label) in [
-            (1u8, "Priority 1"),
-            (2, "Priority 2"),
-            (3, "Priority 3"),
-            (4, "No priority"),
+            (1u8, t("Priority 1")),
+            (2, t("Priority 2")),
+            (3, t("Priority 3")),
+            (4, t("No priority")),
         ] {
             if ui
                 .button(egui::RichText::new(label).color(self.pal.priority(pr).gamma_multiply(1.0)))
@@ -523,10 +533,10 @@ impl App {
     fn date_menu(&mut self, ui: &mut Ui, ids: &[String]) {
         let today = self.today();
         for (label, date) in [
-            ("Today", Some(today)),
-            ("Tomorrow", Some(today + Duration::days(1))),
-            ("Next week", Some(today + Duration::days(7))),
-            ("No date", None),
+            (t("Today"), Some(today)),
+            (t("Tomorrow"), Some(today + Duration::days(1))),
+            (t("Next week"), Some(today + Duration::days(7))),
+            (t("No date"), None),
         ] {
             if ui.button(label).clicked() {
                 self.act(Action::Due(ids.to_vec(), date));
@@ -536,7 +546,7 @@ impl App {
     }
 
     fn move_menu(&mut self, ui: &mut Ui, ids: &[String]) {
-        if ui.button("Inbox").clicked() {
+        if ui.button(t("Inbox")).clicked() {
             self.act(Action::Move(ids.to_vec(), None, None));
             ui.close();
         }
@@ -560,7 +570,7 @@ impl App {
                 }
             } else {
                 ui.menu_button(&name, |ui| {
-                    if ui.button("No section").clicked() {
+                    if ui.button(t("No section")).clicked() {
                         self.act(Action::Move(ids.to_vec(), Some(id.clone()), None));
                         ui.close();
                     }
@@ -577,7 +587,7 @@ impl App {
 
     pub(crate) fn task_menu(&mut self, ui: &mut Ui, row: &Row) {
         if row.id.starts_with("event:") {
-            ui.label(format!("An event from {}", row.project));
+            ui.label(tf!("An event from {calendar}", calendar = row.project));
             return;
         }
         let ids = if self.selected.contains(&row.id) && self.selected.len() > 1 {
@@ -585,59 +595,59 @@ impl App {
         } else {
             vec![row.id.clone()]
         };
-        if ui.button("Open").clicked() {
+        if ui.button(t("Open")).clicked() {
             self.act(Action::Open(row.id.clone()));
             ui.close();
         }
         if !row.note
             && ui
                 .button(if row.checked {
-                    "Mark as not done"
+                    t("Mark as not done")
                 } else {
-                    "Complete"
+                    t("Complete")
                 })
                 .clicked()
         {
             self.act(Action::Toggle(row.id.clone(), None));
             ui.close();
         }
-        ui.menu_button("Priority", |ui| self.priority_menu(ui, &ids));
-        ui.menu_button("Date", |ui| self.date_menu(ui, &ids));
-        ui.menu_button("Move to", |ui| self.move_menu(ui, &ids));
-        if row.has_parent && ui.button("Make a top-level task").clicked() {
+        ui.menu_button(t("Priority"), |ui| self.priority_menu(ui, &ids));
+        ui.menu_button(t("Date"), |ui| self.date_menu(ui, &ids));
+        ui.menu_button(t("Move to"), |ui| self.move_menu(ui, &ids));
+        if row.has_parent && ui.button(t("Make a top-level task")).clicked() {
             self.act(Action::SetParent(row.id.clone(), None));
             ui.close();
         }
-        if ui.button("Duplicate").clicked() {
+        if ui.button(t("Duplicate")).clicked() {
             self.act(Action::Duplicate(row.id.clone()));
             ui.close();
         }
         let someday = self.data.task(&row.id).is_some_and(|t| t.someday);
         if ui
             .button(if someday {
-                "Back from Someday"
+                t("Back from Someday")
             } else {
-                "Someday"
+                t("Someday")
             })
-            .on_hover_text("Park it out of the Inbox until you plan it")
+            .on_hover_text(t("Park it out of the Inbox until you plan it"))
             .clicked()
         {
             self.act(Action::Someday(ids.clone(), !someday));
             ui.close();
         }
-        if !row.checked && !row.note && ui.button("Focus on this").clicked() {
+        if !row.checked && !row.note && ui.button(t("Focus on this")).clicked() {
             self.act(Action::FocusOn(row.id.clone()));
             ui.close();
         }
-        if ui.button("Save as template").clicked() {
+        if ui.button(t("Save as template")).clicked() {
             self.act(Action::SaveTemplate(Some(row.id.clone()), None));
             ui.close();
         }
         if ui
             .button(if self.selected.contains(&row.id) {
-                "Deselect"
+                t("Deselect")
             } else {
-                "Select"
+                t("Select")
             })
             .clicked()
         {
@@ -646,7 +656,7 @@ impl App {
         }
         ui.separator();
         if ui
-            .button(egui::RichText::new("Delete").color(self.pal.accent_text))
+            .button(egui::RichText::new(t("Delete")).color(self.pal.accent_text))
             .clicked()
         {
             self.act(Action::AskDelete(ids));
@@ -701,7 +711,7 @@ impl App {
         if let Target::Section(Some(section)) = &group.target {
             let (section, label) = (section.clone(), group.label.clone());
             response.context_menu(|ui| {
-                if ui.button("Rename section").clicked() {
+                if ui.button(t("Rename section")).clicked() {
                     self.act(Action::Ask(
                         Prompt::RenameSection(section.clone()),
                         label.clone(),
@@ -709,8 +719,8 @@ impl App {
                     ui.close();
                 }
                 if ui
-                    .button("Delete section")
-                    .on_hover_text("Its tasks stay in the project")
+                    .button(t("Delete section"))
+                    .on_hover_text(t("Its tasks stay in the project"))
                     .clicked()
                 {
                     self.act(Action::DeleteSection(section.clone()));
@@ -770,16 +780,18 @@ impl App {
         };
         let text = match &self.view {
             View::Filter(_) if filter_error.is_some() => filter_error.as_deref().unwrap_or(""),
-            View::Filter(_) => "No task matches this filter.",
-            View::Someday => "Nothing parked for some day. Right-click a task and choose Someday.",
-            View::Inbox => "The Inbox is empty. Type a task above and press Enter.",
-            View::Today => "Nothing due today.",
-            View::Upcoming => {
-                "Nothing scheduled. Add a date to a task, e.g. \"friday\" or \"12.12.\""
+            View::Filter(_) => t("No task matches this filter."),
+            View::Someday => {
+                t("Nothing parked for some day. Right-click a task and choose Someday.")
             }
-            View::Project(_) => "No tasks in this project yet.",
-            View::Tag(_) => "No open tasks carry this tag.",
-            View::Search(_) => "No task matches that search.",
+            View::Inbox => t("The Inbox is empty. Type a task above and press Enter."),
+            View::Today => t("Nothing due today."),
+            View::Upcoming => {
+                t("Nothing scheduled. Add a date to a task, e.g. \"friday\" or \"12.12.\"")
+            }
+            View::Project(_) => t("No tasks in this project yet."),
+            View::Tag(_) => t("No open tasks carry this tag."),
+            View::Search(_) => t("No task matches that search."),
         };
         ui.add_space(48.0);
         ui.vertical_centered(|ui| {
@@ -817,17 +829,17 @@ impl App {
             let title = row.title.clone();
             response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &title));
             if let Some(check) = &check {
-                let (label, checked) = (format!("Complete {}", row.title), row.checked);
+                let (label, checked) = (tf!("Complete {title}", title = row.title), row.checked);
                 check.widget_info(move || {
                     WidgetInfo::selected(Role::CheckBox, true, checked, &label)
                 });
             }
             if let Some(arrow) = &arrow {
-                let label = format!(
-                    "{} subtasks of {}",
-                    if row.collapsed { "Show" } else { "Hide" },
-                    row.title
-                );
+                let label = if row.collapsed {
+                    tf!("Show subtasks of {title}", title = row.title)
+                } else {
+                    tf!("Hide subtasks of {title}", title = row.title)
+                };
                 arrow.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
             }
         }
@@ -945,7 +957,7 @@ impl App {
             }
             if !narrow
                 && !matches!(self.view, View::Project(_))
-                && row.project != "Inbox"
+                && row.project != t("Inbox")
                 && row.depth == 0
             {
                 let r = painter.text(
@@ -959,21 +971,13 @@ impl App {
             }
             let mut marks = Vec::new();
             if row.has_notes {
-                marks.push("Notes".to_string());
+                marks.push(t("Notes").to_string());
             }
             if row.comments > 0 {
-                marks.push(format!(
-                    "{} comment{}",
-                    row.comments,
-                    if row.comments == 1 { "" } else { "s" }
-                ));
+                marks.push(tn!("{n} comment", "{n} comments", row.comments));
             }
             if row.files > 0 {
-                marks.push(format!(
-                    "{} file{}",
-                    row.files,
-                    if row.files == 1 { "" } else { "s" }
-                ));
+                marks.push(tn!("{n} file", "{n} files", row.files));
             }
             if !marks.is_empty() && !narrow {
                 let r = painter.text(
@@ -1086,9 +1090,9 @@ impl App {
                     groups.push(Group {
                         key: pr.to_string(),
                         label: if pr == 4 {
-                            "No priority".into()
+                            t("No priority").into()
                         } else {
-                            format!("Priority {pr}")
+                            tf!("Priority {n}", n = pr)
                         },
                         overdue: false,
                         target: Target::Priority(pr),
@@ -1119,7 +1123,7 @@ impl App {
                                 ui.vertical(|ui| {
                                     ui.horizontal(|ui| {
                                         let label = if group.label.is_empty() {
-                                            "Tasks"
+                                            t("Tasks")
                                         } else {
                                             &group.label
                                         };
@@ -1187,7 +1191,7 @@ impl App {
             .unwrap_or_default();
         let edit = ui.add(
             egui::TextEdit::singleline(&mut text)
-                .hint_text("+ Add task")
+                .hint_text(t("+ Add task"))
                 .desired_width(f32::INFINITY),
         );
         if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) && !text.trim().is_empty() {
@@ -1227,7 +1231,7 @@ impl App {
             meta.push((format!("{}/{}", row.progress.0, row.progress.1), p.muted));
         }
         if row.repeat.is_some() {
-            meta.push(("Repeats".into(), p.p3));
+            meta.push((t("Repeats").into(), p.p3));
         }
         if let Some(deadline) = self.deadline_chip(row) {
             meta.push(deadline);
@@ -1254,7 +1258,7 @@ impl App {
             let label = row.title.clone();
             response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
             if let Some(check) = &check {
-                let (label, checked) = (format!("Complete {}", row.title), row.checked);
+                let (label, checked) = (tf!("Complete {title}", title = row.title), row.checked);
                 check.widget_info(move || {
                     WidgetInfo::selected(Role::CheckBox, true, checked, &label)
                 });
@@ -1376,17 +1380,17 @@ impl App {
         let side = if self.narrow() { 12.0 } else { 20.0 };
         ui.horizontal(|ui| {
             ui.add_space(side);
-            if ui.button("‹").on_hover_text("Earlier").clicked() {
+            if ui.button("‹").on_hover_text(t("Earlier")).clicked() {
                 self.month = if self.week_view {
                     self.month - Duration::days(7)
                 } else {
                     widgets::shift_month(self.month, -1)
                 };
             }
-            if ui.button("Today").clicked() {
+            if ui.button(t("Today")).clicked() {
                 self.month = today;
             }
-            if ui.button("›").on_hover_text("Later").clicked() {
+            if ui.button("›").on_hover_text(t("Later")).clicked() {
                 self.month = if self.week_view {
                     self.month + Duration::days(7)
                 } else {
@@ -1394,19 +1398,19 @@ impl App {
                 };
             }
             let label = if self.week_view {
-                format!(
-                    "Week of {}",
-                    week_start(self.month, first_dow).format("%-d %B %Y")
+                tf!(
+                    "Week of {date}",
+                    date = week_start(self.month, first_dow).lformat(t("%-d %B %Y"))
                 )
             } else {
-                self.month.format("%B %Y").to_string()
+                self.month.lformat(crate::i18n::t("%B %Y")).to_string()
             };
             ui.label(egui::RichText::new(label).font(theme::semi(15.0)));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.add_space(side);
                 let was_week = self.week_view;
-                ui.selectable_value(&mut self.week_view, true, "Week");
-                ui.selectable_value(&mut self.week_view, false, "Month");
+                ui.selectable_value(&mut self.week_view, true, t("Week"));
+                ui.selectable_value(&mut self.week_view, false, t("Month"));
                 // From the current month, the week view opens on this week.
                 if self.week_view
                     && !was_week
@@ -1463,7 +1467,7 @@ impl App {
                 cell,
             );
             let response = ui.interact(rect, Id::unique(("cal-day", i)), Sense::click());
-            let label = day.format("%-d %B %Y").to_string();
+            let label = day.lformat(t("%-d %B %Y")).to_string();
             response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
             let in_month = self.week_view || day.month() == self.month.month();
             let dropping = response.dnd_hover_payload::<TaskDrag>().is_some();
@@ -1597,7 +1601,7 @@ impl App {
                 ui.painter().text(
                     pos2(rect.left() + 8.0, rect.bottom() - 10.0),
                     Align2::LEFT_CENTER,
-                    format!("+{} more", list.len() - shown),
+                    tf!("+{n} more", n = list.len() - shown),
                     theme::body(11.0),
                     p.muted,
                 );
@@ -1688,14 +1692,17 @@ impl App {
         ui.painter().text(
             pos2(area.left() + GUTTER - 8.0, pinned_top + LINE / 2.0 + 2.0),
             Align2::RIGHT_CENTER,
-            "all day",
+            t("all day"),
             theme::body(10.5),
             p.muted,
         );
         for (i, day) in days.iter().enumerate() {
             let cell = Rect::from_min_size(pos2(x_of(i), pinned_top), vec2(col, pinned_h));
             let response = ui.interact(cell, Id::unique(("week-all-day", i)), Sense::click());
-            let label = format!("All day {}", day.format("%A %-d %B"));
+            let label = tf!(
+                "All day {date}",
+                date = day.lformat(crate::i18n::t("%A %-d %B"))
+            );
             response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
             let dropping = response.dnd_hover_payload::<TaskDrag>().is_some();
             ui.painter().rect_stroke(
@@ -1721,7 +1728,7 @@ impl App {
                 ui.painter().text(
                     pos2(cell.left() + 8.0, cell.bottom() - LINE / 2.0 - 2.0),
                     Align2::LEFT_CENTER,
-                    format!("+{} more", list.len() - room),
+                    tf!("+{n} more", n = list.len() - room),
                     theme::body(11.0),
                     p.muted,
                 );
@@ -1961,7 +1968,7 @@ impl App {
                     let block = ui.scope(|ui| {
                         let (rect, response) = ui
                             .allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
-                        let label = day.format("%A %-d %B").to_string();
+                        let label = day.lformat(t("%A %-d %B")).to_string();
                         response
                             .widget_info(move || WidgetInfo::labeled(Role::Heading, true, &label));
                         let painter = ui.painter();
@@ -1969,7 +1976,7 @@ impl App {
                         painter.text(
                             pos2(rect.left() + 12.0, rect.center().y + 2.0),
                             Align2::LEFT_CENTER,
-                            day.format("%a %-d %b").to_string(),
+                            day.lformat(t("%a %-d %b")).to_string(),
                             theme::semi(13.5),
                             colour,
                         );
@@ -1985,7 +1992,7 @@ impl App {
                         }
                         if list.is_empty() {
                             ui.label(
-                                egui::RichText::new("      Nothing planned")
+                                egui::RichText::new(t("      Nothing planned"))
                                     .font(theme::body(12.0))
                                     .color(p.muted),
                             );

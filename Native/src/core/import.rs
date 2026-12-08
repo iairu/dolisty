@@ -491,8 +491,9 @@ pub fn read(name: &str, text: &str, now: NaiveDateTime) -> Result<Batch, String>
         }
     };
     if batch.items.is_empty() {
-        return Err(format!(
-            "No tasks found in {name}. Dolisty reads Todoist and TickTick exports, .ics files, and CSV files with a Title, Subject or Name column."
+        return Err(crate::i18n::tf!(
+            "No tasks found in {name}. Dolisty reads Todoist and TickTick exports, .ics files, and CSV files with a Title, Subject or Name column.",
+            name = name
         ));
     }
     Ok(batch)

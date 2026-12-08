@@ -5,6 +5,7 @@ use super::app::App;
 use super::tasks::file_label;
 use super::theme;
 use super::widgets;
+use crate::i18n::{t, tf};
 use eframe::egui::{self, vec2, CornerRadius, Id, Sense, TextureHandle, Ui};
 use std::collections::HashMap;
 use std::path::Path;
@@ -142,12 +143,12 @@ impl App {
         };
         let response = response
             .on_hover_cursor(egui::CursorIcon::ZoomIn)
-            .on_hover_text("Click to view it larger");
+            .on_hover_text(t("Click to view it larger"));
         response.widget_info(|| {
             egui::WidgetInfo::labeled(
                 egui::accesskit::Role::Button,
                 true,
-                format!("Preview {label}"),
+                tf!("Preview {name}", name = label),
             )
         });
         if response.clicked() {
@@ -174,14 +175,18 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new(&label).font(theme::semi(15.0)));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if widgets::quiet_button(ui, &p, "Close").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Close")).clicked() {
                             keep = false;
                         }
-                        if ui.button("Open in its app").clicked() {
+                        if ui.button(t("Open in its app")).clicked() {
                             if let Some(store) = &self.store {
                                 let path = store.attachment_path(&stored);
                                 if let Err(e) = open::that(&path) {
-                                    self.toast(format!("Could not open {}: {e}", path.display()));
+                                    self.toast(tf!(
+                                        "Could not open {path}: {error}",
+                                        path = path.display(),
+                                        error = e
+                                    ));
                                 }
                             }
                         }

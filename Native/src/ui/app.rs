@@ -9,6 +9,7 @@ use crate::core::model::*;
 use crate::core::ops::{self, AddContext, GroupBy, SortBy, Target, View};
 use crate::core::parser;
 use crate::core::store::{self, Store};
+use crate::i18n::{mark, t, tf, tn};
 use chrono::{Duration, NaiveDate};
 use eframe::egui::{self, vec2, Align2, Color32, CornerRadius, Id, Key, Pos2, Stroke, Ui};
 use std::collections::{BTreeSet, HashSet};
@@ -313,6 +314,7 @@ impl App {
     pub fn new(data: AppData, store: Option<Store>) -> App {
         let today = ops::today();
         let settings = data.settings.clone();
+        crate::i18n::set(&settings.language);
         App {
             store,
             history: History::default(),
@@ -455,7 +457,7 @@ impl App {
                 .ok();
             if let Err(e) = result {
                 self.toasts.push(Toast {
-                    text: format!("Could not save: {e}"),
+                    text: tf!("Could not save: {error}", error = e),
                     until: -1.0,
                     karma: false,
                 });
@@ -487,29 +489,29 @@ impl App {
 
     pub fn view_title(&self) -> String {
         match (&self.page, &self.view) {
-            (Page::Karma, _) => "Karma & Activity".into(),
-            (Page::History, _) => "History Log".into(),
-            (Page::Labels, _) => "Tags".into(),
-            (Page::Settings, _) => "Settings".into(),
-            (Page::Logbook, _) => "Logbook".into(),
-            (Page::Stats, _) => "Statistics".into(),
-            (Page::Templates, _) => "Templates".into(),
-            (Page::Habits, _) => "Habits".into(),
-            (Page::Focus, _) => "Focus".into(),
-            (_, View::Inbox) => "Inbox".into(),
-            (_, View::Today) => "Today".into(),
-            (_, View::Upcoming) => "Upcoming".into(),
+            (Page::Karma, _) => t("Karma & Activity").into(),
+            (Page::History, _) => t("History Log").into(),
+            (Page::Labels, _) => t("Tags").into(),
+            (Page::Settings, _) => t("Settings").into(),
+            (Page::Logbook, _) => t("Logbook").into(),
+            (Page::Stats, _) => t("Statistics").into(),
+            (Page::Templates, _) => t("Templates").into(),
+            (Page::Habits, _) => t("Habits").into(),
+            (Page::Focus, _) => t("Focus").into(),
+            (_, View::Inbox) => t("Inbox").into(),
+            (_, View::Today) => t("Today").into(),
+            (_, View::Upcoming) => t("Upcoming").into(),
             (_, View::Project(id)) => self.data.project_name(Some(id)),
             (_, View::Tag(tag)) => format!("@{tag}"),
-            (_, View::Search(q)) => format!("Search: {q}"),
-            (_, View::Someday) => "Someday".into(),
+            (_, View::Search(q)) => tf!("Search: {query}", query = q),
+            (_, View::Someday) => t("Someday").into(),
             (_, View::Filter(id)) => self
                 .data
                 .filters
                 .iter()
                 .find(|f| f.id == *id)
                 .map(|f| f.name.clone())
-                .unwrap_or_else(|| "Filter".into()),
+                .unwrap_or_else(|| t("Filter").into()),
         }
     }
 
@@ -549,7 +551,7 @@ impl App {
     /// Edit the open task. Consecutive edits to the same field share one undo step.
     pub fn edit_task(&mut self, id: &str, field: &str, change: impl FnOnce(&mut Task)) {
         self.history
-            .checkpoint(&format!("Edit {field}"), &self.data);
+            .checkpoint(&tf!("Edit {field}", field = field), &self.data);
         self.data.edit(id, field, change);
         self.touch();
     }
@@ -595,30 +597,38 @@ impl App {
         let after = karma::karma(&self.data, today);
         if after.level.level > before.level.level {
             self.toasts.push(Toast {
-                text: format!(
-                    "Level {}. Next level at {} karma.",
-                    after.level.level, after.level.next
+                text: tf!(
+                    "Level {level}. Next level at {karma} karma.",
+                    level = after.level.level,
+                    karma = after.level.next
                 ),
                 until: -1.0,
                 karma: true,
             });
         } else if before.today == 0 && after.today == 1 {
             self.toasts.push(Toast {
-                text: format!("Done. +{} karma. First one today.", karma::POINTS_PER_TASK),
+                text: tf!(
+                    "Done. +{karma} karma. First one today.",
+                    karma = karma::POINTS_PER_TASK
+                ),
                 until: -1.0,
                 karma: true,
             });
         }
         if after.streak > before.streak && after.streak >= 2 {
             self.toasts.push(Toast {
-                text: format!("{}-day streak.", after.streak),
+                text: tn!("{n}-day streak.", "{n}-day streak.", after.streak),
                 until: -1.0,
                 karma: true,
             });
         }
         for a in unlocked {
             self.toasts.push(Toast {
-                text: format!("Unlocked: {}. {}.", a.title, a.description),
+                text: tf!(
+                    "Unlocked: {title}. {description}.",
+                    title = t(a.title),
+                    description = t(a.description)
+                ),
                 until: -1.0,
                 karma: true,
             });
@@ -675,7 +685,7 @@ impl App {
                 if parsed.title.trim().is_empty() {
                     return;
                 }
-                self.history.checkpoint("Add task", &self.data);
+                self.history.checkpoint(t("Add task"), &self.data);
                 if self.data.add_parsed(parsed, &ctx).is_some() {
                     self.touch();
                 } else {
@@ -685,7 +695,7 @@ impl App {
             Action::Toggle(id, at) => {
                 let before = karma::karma(&self.data, now.date());
                 let mut result = Default::default();
-                self.change("Complete task", |d| result = d.toggle(&id, now));
+                self.change(t("Complete task"), |d| result = d.toggle(&id, now));
                 let result: ops::Toggled = result;
                 if result.completed {
                     self.after_completion(before, at);
@@ -695,16 +705,16 @@ impl App {
                         .and_then(|n| self.data.task(n))
                         .and_then(|t| t.due_date)
                     {
-                        self.toast(format!(
-                            "Repeats {}.",
-                            ops::day_label(next, now.date()).to_lowercase()
+                        self.toast(tf!(
+                            "Repeats {day}.",
+                            day = ops::day_label(next, now.date()).to_lowercase()
                         ));
                     }
                 }
             }
             Action::Complete(ids) => {
                 let before = karma::karma(&self.data, now.date());
-                self.change("Complete tasks", |d| {
+                self.change(t("Complete tasks"), |d| {
                     for id in &ids {
                         if d.task(id).is_some_and(|t| !t.is_checked) {
                             d.toggle(id, now);
@@ -724,34 +734,36 @@ impl App {
                 }
                 let nested: usize = ids.iter().map(|id| self.data.descendants(id).len()).sum();
                 let title = if ids.len() == 1 {
-                    format!(
-                        "Delete \"{}\"?",
-                        self.data
+                    tf!(
+                        "Delete \"{title}\"?",
+                        title = self
+                            .data
                             .task(&ids[0])
                             .map(|t| t.display_title().to_string())
                             .unwrap_or_default()
                     )
                 } else {
-                    format!("Delete {} tasks?", ids.len())
+                    tn!("Delete {n} task?", "Delete {n} tasks?", ids.len())
                 };
                 let body = if nested > 0 {
-                    format!(
-                        "{nested} subtask{} will be deleted too. You can undo this with Ctrl+Z.",
-                        if nested == 1 { "" } else { "s" }
+                    tn!(
+                        "{n} subtask will be deleted too. You can undo this with Ctrl+Z.",
+                        "{n} subtasks will be deleted too. You can undo this with Ctrl+Z.",
+                        nested
                     )
                 } else {
-                    "You can undo this with Ctrl+Z.".to_string()
+                    t("You can undo this with Ctrl+Z.").to_string()
                 };
                 self.dialog = Dialog::Confirm {
                     title,
                     body,
-                    confirm: "Delete".into(),
+                    confirm: t("Delete").into(),
                     action: Box::new(Action::Delete(ids)),
                 };
             }
             Action::Delete(ids) => {
                 let mut removed = 0;
-                self.change("Delete task", |d| {
+                self.change(t("Delete task"), |d| {
                     for id in &ids {
                         removed += d.delete_task(id);
                     }
@@ -764,28 +776,28 @@ impl App {
                     self.detail = None;
                 }
                 self.selected.clear();
-                self.toast(format!(
-                    "Deleted {removed} task{}. Ctrl+Z brings {} back.",
-                    if removed == 1 { "" } else { "s" },
-                    if removed == 1 { "it" } else { "them" }
+                self.toast(tn!(
+                    "Deleted {n} task. Ctrl+Z brings it back.",
+                    "Deleted {n} tasks. Ctrl+Z brings them back.",
+                    removed
                 ));
             }
             Action::Priority(ids, priority) => {
-                self.change("Change priority", |d| {
+                self.change(t("Change priority"), |d| {
                     for id in &ids {
                         d.edit(id, "priority", |t| t.priority = priority);
                     }
                 });
             }
             Action::Due(ids, date) => {
-                self.change("Change date", |d| {
+                self.change(t("Change date"), |d| {
                     for id in &ids {
                         d.edit(id, "dueDate", |t| t.due_date = date);
                     }
                 });
             }
             Action::Move(ids, project, section) => {
-                self.change("Move task", |d| {
+                self.change(t("Move task"), |d| {
                     for id in &ids {
                         d.move_task(id, project.clone(), section.clone());
                     }
@@ -794,18 +806,20 @@ impl App {
             }
             Action::Drop(id, target) => {
                 if target != Target::Nothing {
-                    self.change("Move task", |d| d.apply_target(&id, &target));
+                    self.change(t("Move task"), |d| d.apply_target(&id, &target));
                 }
             }
             Action::SetParent(id, parent) => {
                 let mut ok = false;
-                self.change("Nest task", |d| ok = d.set_parent(&id, parent.as_deref()));
+                self.change(t("Nest task"), |d| {
+                    ok = d.set_parent(&id, parent.as_deref())
+                });
                 if !ok {
                     self.history.discard();
-                    self.toast("A task cannot go under one of its own subtasks.");
+                    self.toast(t("A task cannot go under one of its own subtasks."));
                 }
             }
-            Action::Duplicate(id) => self.change("Duplicate task", |d| {
+            Action::Duplicate(id) => self.change(t("Duplicate task"), |d| {
                 d.duplicate_task(&id);
             }),
             Action::Collapse(id) => self.edit_quietly(&id, |t| t.collapsed = !t.collapsed),
@@ -819,27 +833,27 @@ impl App {
                 Some(label) => {
                     self.touch();
                     self.after_history();
-                    self.toast(format!("Undone: {label}."));
+                    self.toast(tf!("Undone: {label}.", label = label));
                 }
-                None => self.toast("Nothing to undo."),
+                None => self.toast(t("Nothing to undo.")),
             },
             Action::Redo => match self.history.redo(&mut self.data) {
                 Some(label) => {
                     self.touch();
                     self.after_history();
-                    self.toast(format!("Redone: {label}."));
+                    self.toast(tf!("Redone: {label}.", label = label));
                 }
-                None => self.toast("Nothing to redo."),
+                None => self.toast(t("Nothing to redo.")),
             },
             Action::Ask(kind, value) => {
                 let title = match &kind {
-                    Prompt::NewProject(_) => "New project",
-                    Prompt::RenameProject(_) => "Rename project",
-                    Prompt::NewGroup => "New project group",
-                    Prompt::RenameGroup(_) => "Rename group",
-                    Prompt::NewSection(_) => "New section",
-                    Prompt::RenameSection(_) => "Rename section",
-                    Prompt::RenameTag(_) => "Rename tag",
+                    Prompt::NewProject(_) => t("New project"),
+                    Prompt::RenameProject(_) => t("Rename project"),
+                    Prompt::NewGroup => t("New project group"),
+                    Prompt::RenameGroup(_) => t("Rename group"),
+                    Prompt::NewSection(_) => t("New section"),
+                    Prompt::RenameSection(_) => t("Rename section"),
+                    Prompt::RenameTag(_) => t("Rename tag"),
                 };
                 self.dialog = Dialog::Prompt {
                     kind,
@@ -856,33 +870,33 @@ impl App {
                 match kind {
                     Prompt::NewProject(group) => {
                         let mut id = String::new();
-                        self.change("Add project", |d| id = d.add_project(&value, &group));
+                        self.change(t("Add project"), |d| id = d.add_project(&value, &group));
                         self.apply(Action::Go(View::Project(id)));
                     }
-                    Prompt::RenameProject(id) => self.change("Rename project", |d| {
+                    Prompt::RenameProject(id) => self.change(t("Rename project"), |d| {
                         if let Some(p) = d.projects.iter_mut().find(|p| p.id == id) {
                             p.name = value;
                         }
                     }),
-                    Prompt::NewGroup => self.change("Add group", |d| {
+                    Prompt::NewGroup => self.change(t("Add group"), |d| {
                         d.add_group(&value);
                     }),
-                    Prompt::RenameGroup(id) => self.change("Rename group", |d| {
+                    Prompt::RenameGroup(id) => self.change(t("Rename group"), |d| {
                         if let Some(g) = d.project_groups.iter_mut().find(|g| g.id == id) {
                             g.name = value;
                         }
                     }),
-                    Prompt::NewSection(project) => self.change("Add section", |d| {
+                    Prompt::NewSection(project) => self.change(t("Add section"), |d| {
                         d.add_section(&project, &value);
                     }),
-                    Prompt::RenameSection(id) => self.change("Rename section", |d| {
+                    Prompt::RenameSection(id) => self.change(t("Rename section"), |d| {
                         if let Some(s) = d.sections.iter_mut().find(|s| s.id == id) {
                             s.name = value;
                         }
                     }),
                     Prompt::RenameTag(old) => {
                         let new = value.trim_start_matches('@').replace(' ', "-");
-                        self.change("Rename tag", |d| {
+                        self.change(t("Rename tag"), |d| {
                             for t in &mut d.tasks {
                                 if let Some(i) = t.tags.iter().position(|x| *x == old) {
                                     if t.tags.contains(&new) {
@@ -908,36 +922,39 @@ impl App {
                     .filter(|t| t.project_id.as_deref() == Some(id.as_str()))
                     .count();
                 let body = if count > 0 {
-                    format!(
-                        "Its {count} task{} move to the Inbox.",
-                        if count == 1 { "" } else { "s" }
+                    tn!(
+                        "Its {n} task moves to the Inbox.",
+                        "Its {n} tasks move to the Inbox.",
+                        count
                     )
                 } else {
-                    "It has no tasks.".to_string()
+                    t("It has no tasks.").to_string()
                 };
                 self.dialog = Dialog::Confirm {
-                    title: format!("Delete project \"{name}\"?"),
+                    title: tf!("Delete project \"{name}\"?", name = name),
                     body,
-                    confirm: "Delete project".into(),
+                    confirm: t("Delete project").into(),
                     action: Box::new(Action::DeleteProject(id)),
                 };
             }
             Action::DeleteProject(id) => {
-                self.change("Delete project", |d| d.delete_project(&id));
+                self.change(t("Delete project"), |d| d.delete_project(&id));
                 if self.view == View::Project(id) {
                     self.view = View::Inbox;
                 }
             }
-            Action::DeleteGroup(id) => self.change("Delete group", |d| d.delete_group(&id)),
+            Action::DeleteGroup(id) => self.change(t("Delete group"), |d| d.delete_group(&id)),
             Action::ToggleGroup(id) => {
                 if let Some(g) = self.data.project_groups.iter_mut().find(|g| g.id == id) {
                     g.is_collapsed = !g.is_collapsed;
                     self.touch();
                 }
             }
-            Action::DeleteSection(id) => self.change("Delete section", |d| d.delete_section(&id)),
+            Action::DeleteSection(id) => {
+                self.change(t("Delete section"), |d| d.delete_section(&id))
+            }
             Action::DeleteTag(tag) => {
-                self.change("Delete tag", |d| {
+                self.change(t("Delete tag"), |d| {
                     for t in &mut d.tasks {
                         t.tags.retain(|x| *x != tag);
                     }
@@ -950,9 +967,9 @@ impl App {
             Action::Import => self.import(),
             Action::AskClearAll => {
                 self.dialog = Dialog::Confirm {
-                    title: "Delete all data?".into(),
-                    body: format!("This removes {} tasks, {} projects and all karma. Export a backup first if you might want them back. This cannot be undone.", self.data.tasks.len(), self.data.projects.len()),
-                    confirm: "Delete everything".into(),
+                    title: t("Delete all data?").into(),
+                    body: tf!("This removes {tasks} tasks, {projects} projects and all karma. Export a backup first if you might want them back. This cannot be undone.", tasks = self.data.tasks.len(), projects = self.data.projects.len()),
+                    confirm: t("Delete everything").into(),
                     action: Box::new(Action::ClearAll),
                 };
             }
@@ -967,13 +984,17 @@ impl App {
                 self.selected.clear();
                 self.view = View::Inbox;
                 self.touch();
-                self.toast("All data deleted.");
+                self.toast(t("All data deleted."));
             }
             Action::OpenDataFolder => {
                 if let Some(store) = &self.store {
                     let _ = std::fs::create_dir_all(&store.dir);
                     if let Err(e) = open::that(&store.dir) {
-                        self.toast(format!("Could not open {}: {e}", store.dir.display()));
+                        self.toast(tf!(
+                            "Could not open {path}: {error}",
+                            path = store.dir.display(),
+                            error = e
+                        ));
                     }
                 }
             }
@@ -1038,15 +1059,19 @@ impl App {
             return;
         };
         match std::fs::write(&path, text) {
-            Ok(()) => self.toast(format!("Exported to {}.", path.display())),
-            Err(e) => self.toast(format!("Could not write {}: {e}", path.display())),
+            Ok(()) => self.toast(tf!("Exported to {path}.", path = path.display())),
+            Err(e) => self.toast(tf!(
+                "Could not write {path}: {error}",
+                path = path.display(),
+                error = e
+            )),
         }
     }
 
     fn import(&mut self) {
         let Some(paths) = rfd::FileDialog::new()
             .add_filter(
-                "Dolisty backup, Todoist, TickTick, CSV or .ics",
+                t("Dolisty backup, Todoist, TickTick, CSV or .ics"),
                 &["json", "csv", "ics", "txt"],
             )
             .pick_files()
@@ -1057,7 +1082,11 @@ impl App {
             let text = match std::fs::read(&path) {
                 Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
                 Err(e) => {
-                    self.toast(format!("Could not read {}: {e}", path.display()));
+                    self.toast(tf!(
+                        "Could not read {path}: {error}",
+                        path = path.display(),
+                        error = e
+                    ));
                     continue;
                 }
             };
@@ -1079,35 +1108,39 @@ impl App {
             Ok(batch) => {
                 let format = batch.format;
                 let mut got = Default::default();
-                self.change("Import", |d| got = crate::core::import::apply(d, batch));
+                self.change(t("Import"), |d| got = crate::core::import::apply(d, batch));
                 let got: crate::core::import::Summary = got;
-                self.toast(format!(
-                    "Imported {} task{} from {format}{}.",
-                    got.tasks,
-                    if got.tasks == 1 { "" } else { "s" },
-                    if got.projects > 0 {
-                        format!(
-                            ", into {} new project{}",
-                            got.projects,
-                            if got.projects == 1 { "" } else { "s" }
-                        )
-                    } else {
-                        String::new()
-                    }
-                ));
+                self.toast(if got.projects > 0 {
+                    tn!(
+                        "Imported {n} task from {format}, into {projects} new projects.",
+                        "Imported {n} tasks from {format}, into {projects} new projects.",
+                        got.tasks,
+                        format = format,
+                        projects = got.projects
+                    )
+                } else {
+                    tn!(
+                        "Imported {n} task from {format}.",
+                        "Imported {n} tasks from {format}.",
+                        got.tasks,
+                        format = format
+                    )
+                });
             }
             Err(e) => self.toast(e),
         }
     }
 
     pub fn import_text(&mut self, text: &str) {
-        self.history.checkpoint("Import", &self.data);
+        self.history.checkpoint(t("Import"), &self.data);
         match store::import_json(&mut self.data, text) {
             Ok(got) => {
                 self.touch();
-                self.toast(format!(
-                    "Imported {} new and {} updated tasks, {} new projects.",
-                    got.tasks_added, got.tasks_updated, got.projects
+                self.toast(tf!(
+                    "Imported {added} new and {updated} updated tasks, {projects} new projects.",
+                    added = got.tasks_added,
+                    updated = got.tasks_updated,
+                    projects = got.projects
                 ));
             }
             Err(e) => {
@@ -1198,7 +1231,11 @@ impl App {
             )
         });
         if let Err(e) = result {
-            self.toast(format!("Auto export to {} failed: {e}", folder.display()));
+            self.toast(tf!(
+                "Auto export to {path} failed: {error}",
+                path = folder.display(),
+                error = e
+            ));
         }
     }
 
@@ -1461,19 +1498,19 @@ impl App {
             Dialog::QuickAdd => {
                 let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
-                    ui.label(egui::RichText::new("Quick add").font(theme::display(18.0)));
+                    ui.label(egui::RichText::new(t("Quick add")).font(theme::display(18.0)));
                     let edit = ui.add(egui::TextEdit::singleline(&mut self.dialog_text).hint_text("Buy milk tmrw p1 #Personal").desired_width(f32::INFINITY).id(Id::unique("quick-add-input")));
                     if self.focus_dialog {
                         edit.request_focus();
                         self.focus_dialog = false;
                     }
                     let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-                    ui.label(egui::RichText::new("p1 to p4 sets priority, #name a project, @name a tag. Dates and repeats are read from the text.").color(p.muted).font(theme::body(12.0)));
+                    ui.label(egui::RichText::new(t("p1 to p4 sets priority, #name a project, @name a tag. Dates and repeats are read from the text.")).color(p.muted).font(theme::body(12.0)));
                     ui.add_space(4.0);
                     let mut add = enter;
                     ui.horizontal(|ui| {
-                        add |= widgets::primary_button(ui, &p, "Add task").clicked();
-                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                        add |= widgets::primary_button(ui, &p, t("Add task")).clicked();
+                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
                             close = true;
                         }
                     });
@@ -1492,11 +1529,13 @@ impl App {
             Dialog::Cheatsheet => {
                 let response = egui::Modal::new(Id::unique("cheatsheet")).show(ctx, |ui| {
                     ui.set_width(dialog_width(460.0, ctx));
-                    ui.label(egui::RichText::new("Keyboard shortcuts").font(theme::display(18.0)));
+                    ui.label(
+                        egui::RichText::new(t("Keyboard shortcuts")).font(theme::display(18.0)),
+                    );
                     ui.add_space(4.0);
                     shortcut_table(ui, &p);
                     ui.add_space(6.0);
-                    if widgets::quiet_button(ui, &p, "Close").clicked() {
+                    if widgets::quiet_button(ui, &p, t("Close")).clicked() {
                         close = true;
                     }
                 });
@@ -1518,7 +1557,7 @@ impl App {
                             run = Some((**action).clone());
                             close = true;
                         }
-                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
                             close = true;
                         }
                     });
@@ -1531,7 +1570,7 @@ impl App {
                     ui.label(egui::RichText::new(title.as_str()).font(theme::display(17.0)));
                     let edit = ui.add(
                         egui::TextEdit::singleline(value)
-                            .hint_text("Name")
+                            .hint_text(t("Name"))
                             .desired_width(f32::INFINITY)
                             .id(Id::unique("prompt-input")),
                     );
@@ -1542,8 +1581,8 @@ impl App {
                     let mut ok = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
-                        ok |= widgets::primary_button(ui, &p, "Save").clicked();
-                        if widgets::quiet_button(ui, &p, "Cancel").clicked() {
+                        ok |= widgets::primary_button(ui, &p, t("Save")).clicked();
+                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
                             close = true;
                         }
                     });
@@ -1672,30 +1711,30 @@ impl App {
 }
 
 pub const SHORTCUTS: [(&str, &str); 24] = [
-    ("Q", "Quick add from anywhere"),
-    ("N", "Type in the add field"),
-    ("/", "Search"),
-    ("G I", "Go to Inbox"),
-    ("G T", "Go to Today"),
-    ("G U", "Go to Upcoming"),
-    ("G K", "Karma & Activity"),
-    ("G H", "History Log"),
-    ("G L", "Tags"),
-    ("V L", "List view"),
-    ("V B", "Board view"),
-    ("V C", "Calendar view"),
-    ("V M", "Priority matrix"),
-    ("V T", "Timeline"),
-    ("C P", "New project"),
-    ("C G", "New project group"),
-    ("H", "Show or hide completed tasks"),
-    ("M", "Show or hide the sidebar"),
-    (",", "Settings"),
-    ("?", "This list"),
-    ("Ctrl+Z", "Undo"),
-    ("Ctrl+Y", "Redo"),
-    ("Del", "Delete the selected tasks"),
-    ("Esc", "Close, or clear the selection"),
+    ("Q", mark("Quick add from anywhere")),
+    ("N", mark("Type in the add field")),
+    ("/", mark("Search")),
+    ("G I", mark("Go to Inbox")),
+    ("G T", mark("Go to Today")),
+    ("G U", mark("Go to Upcoming")),
+    ("G K", mark("Karma & Activity")),
+    ("G H", mark("History Log")),
+    ("G L", mark("Tags")),
+    ("V L", mark("List view")),
+    ("V B", mark("Board view")),
+    ("V C", mark("Calendar view")),
+    ("V M", mark("Priority matrix")),
+    ("V T", mark("Timeline")),
+    ("C P", mark("New project")),
+    ("C G", mark("New project group")),
+    ("H", mark("Show or hide completed tasks")),
+    ("M", mark("Show or hide the sidebar")),
+    (",", mark("Settings")),
+    ("?", mark("This list")),
+    ("Ctrl+Z", mark("Undo")),
+    ("Ctrl+Y", mark("Redo")),
+    ("Del", mark("Delete the selected tasks")),
+    ("Esc", mark("Close, or clear the selection")),
 ];
 
 pub fn shortcut_table(ui: &mut Ui, p: &Pal) {
@@ -1705,7 +1744,7 @@ pub fn shortcut_table(ui: &mut Ui, p: &Pal) {
         .show(ui, |ui| {
             for (keys, what) in SHORTCUTS {
                 widgets::keycap(ui, p, keys);
-                ui.label(what);
+                ui.label(t(what));
                 ui.end_row();
             }
         });

@@ -234,6 +234,12 @@ pub fn set(code: &str) {
     DEFAULT.store(index, Ordering::Relaxed);
 }
 
+/// Use `code` on this thread only (tests).
+pub fn set_thread(code: &str) {
+    let index = index_of(&resolve(code)).unwrap_or(0);
+    CURRENT.with(|c| c.set(Some(index)));
+}
+
 fn index_of(code: &str) -> Option<usize> {
     LANGS.iter().position(|l| l.code == code)
 }
@@ -374,6 +380,68 @@ pub fn plural(one: &'static str, other: &'static str, n: i64, args: &[(&str, Str
     fill(text, &all)
 }
 
+/// The current language for chrono's month and day names.
+pub fn chrono_locale() -> chrono::Locale {
+    use chrono::Locale as L;
+    match current().code {
+        "cs" => L::cs_CZ,
+        "de" => L::de_DE,
+        "es" => L::es_ES,
+        "fr" => L::fr_FR,
+        "id" => L::id_ID,
+        "it" => L::it_IT,
+        "hu" => L::hu_HU,
+        "nl" => L::nl_NL,
+        "pl" => L::pl_PL,
+        "pt-BR" => L::pt_BR,
+        "ro" => L::ro_RO,
+        "sk" => L::sk_SK,
+        "sv" => L::sv_SE,
+        "vi" => L::vi_VN,
+        "tr" => L::tr_TR,
+        "ru" => L::ru_RU,
+        "uk" => L::uk_UA,
+        "hi" => L::hi_IN,
+        "ja" => L::ja_JP,
+        "ko" => L::ko_KR,
+        "zh-CN" => L::zh_CN,
+        "zh-TW" => L::zh_TW,
+        _ => L::en_US,
+    }
+}
+
+/// Dates with month and day names in the current language. Pass the
+/// pattern through [`t`] so each language can order it its own way:
+/// `day.lformat(t("%-d %b %Y"))`.
+pub trait LocalFormat {
+    fn lformat(&self, pattern: &str) -> String;
+}
+
+impl LocalFormat for chrono::NaiveDate {
+    fn lformat(&self, pattern: &str) -> String {
+        self.format_localized(pattern, chrono_locale()).to_string()
+    }
+}
+
+impl LocalFormat for chrono::NaiveDateTime {
+    fn lformat(&self, pattern: &str) -> String {
+        use chrono::TimeZone;
+        chrono::Utc
+            .from_utc_datetime(self)
+            .format_localized(pattern, chrono_locale())
+            .to_string()
+    }
+}
+
+impl<Tz: chrono::TimeZone> LocalFormat for chrono::DateTime<Tz>
+where
+    Tz::Offset: std::fmt::Display,
+{
+    fn lformat(&self, pattern: &str) -> String {
+        self.format_localized(pattern, chrono_locale()).to_string()
+    }
+}
+
 /// Translated text with values: `tf!("Due {date}", date = d)`.
 #[macro_export]
 macro_rules! tf {
@@ -438,12 +506,12 @@ mod tests {
 
     #[test]
     fn translates_on_this_thread() {
-        set("sk");
+        set_thread("sk");
         assert_eq!(current().code, "sk");
         assert_eq!(t("Settings"), "Nastavenia");
         assert_eq!(tn!("{n} task", "{n} tasks", 3), "3 úlohy");
         assert_eq!(tn!("{n} task", "{n} tasks", 5), "5 úloh");
-        set("en");
+        set_thread("en");
         assert_eq!(t("Settings"), "Settings");
         assert_eq!(tn!("{n} task", "{n} tasks", 1), "1 task");
     }

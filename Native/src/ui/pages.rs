@@ -5,7 +5,8 @@ use super::theme::{self, THEMES};
 use super::widgets;
 use crate::core::karma;
 use crate::core::ops::{GroupBy, SortBy, View};
-use crate::i18n::{t, tf};
+use crate::i18n::LocalFormat;
+use crate::i18n::{t, tf, tn};
 use chrono::Local;
 use eframe::egui::accesskit::Role;
 use eframe::egui::{
@@ -94,17 +95,19 @@ impl App {
                     l.project_name.clone(),
                     l.timestamp
                         .with_timezone(&Local)
-                        .format("%-d %b, %H:%M")
+                        .lformat(t("%-d %b, %H:%M"))
                         .to_string(),
                 )
             })
             .collect();
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Karma & Activity").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Karma & Activity")).font(theme::display(22.0)));
             if !self.data.settings.game_mode {
                 ui.label(
-                    egui::RichText::new("Game mode is off. Turn it on in Settings to earn karma.")
-                        .color(p.muted),
+                    egui::RichText::new(t(
+                        "Game mode is off. Turn it on in Settings to earn karma.",
+                    ))
+                    .color(p.muted),
                 );
             }
             // Level and the EXP bar.
@@ -123,21 +126,25 @@ impl App {
             painter.text(
                 rect.left_top() + vec2(16.0, 12.0),
                 Align2::LEFT_TOP,
-                format!("LVL {}", k.level.level),
+                tf!("LVL {level}", level = k.level.level),
                 theme::mono(12.0),
                 p.karma,
             );
             painter.text(
                 rect.left_top() + vec2(16.0, 30.0),
                 Align2::LEFT_TOP,
-                format!("{} karma", k.points),
+                tf!("{points} karma", points = k.points),
                 theme::display(22.0),
                 p.text,
             );
             painter.text(
                 rect.right_top() + vec2(-16.0, 38.0),
                 Align2::RIGHT_TOP,
-                format!("{} to level {}", k.level.next - k.points, k.level.level + 1),
+                tf!(
+                    "{points} to level {level}",
+                    points = k.level.next - k.points,
+                    level = k.level.level + 1
+                ),
                 theme::body(12.5),
                 p.muted,
             );
@@ -156,28 +163,23 @@ impl App {
             );
 
             ui.horizontal_wrapped(|ui| {
+                self.stat_tile(ui, t("STREAK"), &tn!("{n} day", "{n} days", k.streak), None);
                 self.stat_tile(
                     ui,
-                    "STREAK",
-                    &format!("{} day{}", k.streak, if k.streak == 1 { "" } else { "s" }),
-                    None,
-                );
-                self.stat_tile(
-                    ui,
-                    "TODAY",
+                    t("TODAY"),
                     &format!("{} / {}", k.today, karma::DAILY_GOAL),
                     Some(k.today as f32 / karma::DAILY_GOAL as f32),
                 );
                 self.stat_tile(
                     ui,
-                    "LAST 7 DAYS",
+                    t("LAST 7 DAYS"),
                     &format!("{} / {}", k.week, karma::WEEKLY_GOAL),
                     Some(k.week as f32 / karma::WEEKLY_GOAL as f32),
                 );
-                self.stat_tile(ui, "COMPLETED", &k.completed.to_string(), None);
+                self.stat_tile(ui, t("COMPLETED"), &k.completed.to_string(), None);
             });
 
-            heading(ui, "Last seven days");
+            heading(ui, t("Last seven days"));
             let (rect, _) = ui
                 .allocate_exact_size(vec2(ui.available_width().min(640.0), 120.0), Sense::hover());
             let painter = ui.painter();
@@ -196,7 +198,7 @@ impl App {
             painter.text(
                 pos2(rect.right(), goal_y - 2.0),
                 Align2::RIGHT_BOTTOM,
-                format!("goal {}", karma::DAILY_GOAL),
+                tf!("goal {n}", n = karma::DAILY_GOAL),
                 theme::body(10.5),
                 p.muted,
             );
@@ -228,7 +230,7 @@ impl App {
                 painter.text(
                     pos2(x, rect.bottom() - 4.0),
                     Align2::CENTER_BOTTOM,
-                    day.format("%a").to_string(),
+                    day.lformat(crate::i18n::t("%a")).to_string(),
                     theme::body(11.0),
                     p.muted,
                 );
@@ -236,10 +238,10 @@ impl App {
 
             heading(
                 ui,
-                &format!(
-                    "Achievements  {} / {}",
-                    achievements.iter().filter(|a| a.2).count(),
-                    achievements.len()
+                &tf!(
+                    "Achievements  {done} / {all}",
+                    done = achievements.iter().filter(|a| a.2).count(),
+                    all = achievements.len()
                 ),
             );
             ui.horizontal_wrapped(|ui| {
@@ -261,13 +263,13 @@ impl App {
                     painter.text(
                         rect.left_top() + vec2(12.0, 9.0),
                         Align2::LEFT_TOP,
-                        a.title,
+                        t(a.title),
                         theme::semi(13.0),
                         if *unlocked { p.text } else { p.muted },
                     );
                     let description = widgets::fit(
                         painter,
-                        a.description,
+                        t(a.description),
                         theme::body(11.5),
                         p.muted,
                         rect.width() - 24.0,
@@ -294,23 +296,23 @@ impl App {
                         rect.right_bottom() + vec2(-12.0, -8.0),
                         Align2::RIGHT_BOTTOM,
                         if *unlocked {
-                            "Unlocked".to_string()
+                            t("Unlocked").to_string()
                         } else {
                             format!("{} / {}", (*value).min(a.target), a.target)
                         },
                         theme::mono(10.5),
                         if *unlocked { p.karma } else { p.muted },
                     );
-                    response.on_hover_text(format!("{}: {}", a.category, a.description));
+                    response.on_hover_text(format!("{}: {}", t(a.category), t(a.description)));
                 }
             });
 
-            heading(ui, "Recently completed");
+            heading(ui, t("Recently completed"));
             if recent.is_empty() {
                 ui.label(
-                    egui::RichText::new(
+                    egui::RichText::new(t(
                         "Nothing completed yet. Tick a task to earn your first 10 karma.",
-                    )
+                    ))
                     .color(p.muted),
                 );
             }
@@ -343,15 +345,15 @@ impl App {
             .take(self.history_rows)
             .map(|l| {
                 let what = match l.action_type.as_str() {
-                    "created" => "Created",
-                    "completed" => "Completed",
-                    "uncompleted" => "Reopened",
-                    "deleted" => "Deleted",
-                    "updated" => "Updated",
-                    "renamed" => "Renamed",
-                    "moved" => "Moved",
-                    "undo" => "Undid",
-                    "redo" => "Redid",
+                    "created" => t("Created"),
+                    "completed" => t("Completed"),
+                    "uncompleted" => t("Reopened"),
+                    "deleted" => t("Deleted"),
+                    "updated" => t("Updated"),
+                    "renamed" => t("Renamed"),
+                    "moved" => t("Moved"),
+                    "undo" => t("Undid"),
+                    "redo" => t("Redid"),
                     other => other,
                 };
                 (
@@ -360,39 +362,36 @@ impl App {
                     l.field_changed.clone(),
                     l.timestamp
                         .with_timezone(&Local)
-                        .format("%-d %b %Y, %H:%M")
+                        .lformat(t("%-d %b %Y, %H:%M"))
                         .to_string(),
                 )
             })
             .collect();
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("History Log").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("History Log")).font(theme::display(22.0)));
             ui.horizontal(|ui| {
                 if ui
-                    .add_enabled(self.history.can_undo(), egui::Button::new("Undo"))
+                    .add_enabled(self.history.can_undo(), egui::Button::new(t("Undo")))
                     .on_hover_text("Ctrl+Z")
                     .clicked()
                 {
                     self.act(Action::Undo);
                 }
                 if ui
-                    .add_enabled(self.history.can_redo(), egui::Button::new("Redo"))
+                    .add_enabled(self.history.can_redo(), egui::Button::new(t("Redo")))
                     .on_hover_text("Ctrl+Y")
                     .clicked()
                 {
                     self.act(Action::Redo);
                 }
                 ui.label(
-                    egui::RichText::new(format!(
-                        "{total} action{} recorded",
-                        if total == 1 { "" } else { "s" }
-                    ))
-                    .color(p.muted),
+                    egui::RichText::new(tn!("{n} action recorded", "{n} actions recorded", total))
+                        .color(p.muted),
                 );
             });
             ui.add_space(6.0);
             if rows.is_empty() {
-                ui.label(egui::RichText::new("Nothing has happened yet.").color(p.muted));
+                ui.label(egui::RichText::new(t("Nothing has happened yet.")).color(p.muted));
             }
             for (what, name, field, when) in rows {
                 ui.horizontal(|ui| {
@@ -405,7 +404,7 @@ impl App {
                         ),
                     );
                     ui.label(if name.is_empty() {
-                        "(no name)".to_string()
+                        t("(no name)").to_string()
                     } else {
                         name
                     });
@@ -432,7 +431,7 @@ impl App {
             }
             if total > self.history_rows
                 && ui
-                    .button(format!("Show more ({} older)", total - self.history_rows))
+                    .button(tf!("Show more ({n} older)", n = total - self.history_rows))
                     .clicked()
             {
                 self.history_rows += 20;
@@ -444,16 +443,16 @@ impl App {
         let p = self.pal;
         let tags = self.data.tags();
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Tags").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Tags")).font(theme::display(22.0)));
             ui.label(
-                egui::RichText::new(
+                egui::RichText::new(t(
                     "Type @name in a task to tag it. Click a tag to see its tasks.",
-                )
+                ))
                 .color(p.muted),
             );
             ui.add_space(6.0);
             if tags.is_empty() {
-                ui.label(egui::RichText::new("No tags yet.").color(p.muted));
+                ui.label(egui::RichText::new(t("No tags yet.")).color(p.muted));
             }
             for (tag, count) in tags {
                 ui.horizontal(|ui| {
@@ -462,15 +461,17 @@ impl App {
                     {
                         self.act(Action::Go(View::Tag(tag.clone())));
                     }
-                    ui.label(egui::RichText::new(format!("{count} open")).color(p.muted));
+                    ui.label(
+                        egui::RichText::new(tf!("{count} open", count = count)).color(p.muted),
+                    );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if widgets::quiet_button(ui, &p, "Remove")
-                            .on_hover_text("Remove this tag from all tasks")
+                        if widgets::quiet_button(ui, &p, t("Remove"))
+                            .on_hover_text(t("Remove this tag from all tasks"))
                             .clicked()
                         {
                             self.act(Action::DeleteTag(tag.clone()));
                         }
-                        if widgets::quiet_button(ui, &p, "Rename").clicked() {
+                        if widgets::quiet_button(ui, &p, t("Rename")).clicked() {
                             self.act(Action::Ask(Prompt::RenameTag(tag.clone()), tag.clone()));
                         }
                     });
@@ -486,9 +487,9 @@ impl App {
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
         page_frame(ui, |ui| {
-            ui.label(egui::RichText::new("Settings").font(theme::display(22.0)));
+            ui.label(egui::RichText::new(t("Settings")).font(theme::display(22.0)));
 
-            heading(ui, "Appearance");
+            heading(ui, t("Appearance"));
             let s = &mut self.data.settings;
             egui::Grid::new("settings-appearance")
                 .num_columns(2)
@@ -535,17 +536,17 @@ impl App {
                             }
                         })
                         .response
-                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Language"));
+                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Language")));
                     ui.end_row();
-                    ui.label("Theme");
+                    ui.label(t("Theme"));
                     let current = if s.theme == "system" {
-                        "Match the system"
+                        t("Match the system")
                     } else {
                         THEMES
                             .iter()
-                            .find(|t| t.id == s.theme)
-                            .map(|t| t.name)
-                            .unwrap_or("Dolisty Light")
+                            .find(|th| th.id == s.theme)
+                            .map(|th| t(th.name))
+                            .unwrap_or(t("Dolisty Light"))
                     };
                     egui::ComboBox::from_id_salt("theme")
                         .selected_text(current)
@@ -554,16 +555,16 @@ impl App {
                             ui.selectable_value(
                                 &mut s.theme,
                                 "system".to_string(),
-                                "Match the system",
+                                t("Match the system"),
                             );
-                            for t in THEMES {
-                                ui.selectable_value(&mut s.theme, t.id.to_string(), t.name);
+                            for th in THEMES {
+                                ui.selectable_value(&mut s.theme, th.id.to_string(), t(th.name));
                             }
                         })
                         .response
-                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Theme"));
+                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Theme")));
                     ui.end_row();
-                    for (label, dark) in [("Light theme", false), ("Dark theme", true)] {
+                    for (label, dark) in [(t("Light theme"), false), (t("Dark theme"), true)] {
                         ui.label(label);
                         let slot = if dark {
                             &mut s.last_dark_theme
@@ -572,25 +573,27 @@ impl App {
                         };
                         let name = THEMES
                             .iter()
-                            .find(|t| t.id == *slot)
-                            .map(|t| t.name)
-                            .unwrap_or("Dolisty");
+                            .find(|th| th.id == *slot)
+                            .map(|th| t(th.name))
+                            .unwrap_or(t("Dolisty"));
                         let mut picked = None;
                         egui::ComboBox::from_id_salt(label)
                             .selected_text(name)
                             .width(200.0)
                             .show_ui(ui, |ui| {
-                                for t in THEMES.iter().filter(|t| t.pal.dark == dark) {
+                                for th in THEMES.iter().filter(|th| th.pal.dark == dark) {
                                     if ui
-                                        .selectable_value(slot, t.id.to_string(), t.name)
+                                        .selectable_value(slot, th.id.to_string(), t(th.name))
                                         .changed()
                                     {
-                                        picked = Some(t.id.to_string());
+                                        picked = Some(th.id.to_string());
                                     }
                                 }
                             })
                             .response
-                            .on_hover_text("Used by the light/dark switch and by Match the system")
+                            .on_hover_text(t(
+                                "Used by the light/dark switch and by Match the system",
+                            ))
                             .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, label));
                         // Showing a theme of the same kind: switch to the new pick.
                         if let Some(id) = picked {
@@ -600,22 +603,24 @@ impl App {
                         }
                         ui.end_row();
                     }
-                    ui.label("Text size");
+                    ui.label(t("Text size"));
                     ui.horizontal(|ui| {
-                        for (id, label) in
-                            [("small", "Small"), ("medium", "Medium"), ("large", "Large")]
-                        {
+                        for (id, label) in [
+                            ("small", t("Small")),
+                            ("medium", t("Medium")),
+                            ("large", t("Large")),
+                        ] {
                             ui.selectable_value(&mut s.font_size, id.to_string(), label);
                         }
                     });
                     ui.end_row();
-                    ui.label("Layout");
+                    ui.label(t("Layout"));
                     ui.vertical(|ui| {
-                        ui.checkbox(&mut s.compact_mode, "Compact mode");
+                        ui.checkbox(&mut s.compact_mode, t("Compact mode"));
                         let note = if auto_compact {
-                            "On by itself right now: the window is small."
+                            t("On by itself right now: the window is small.")
                         } else {
-                            "Also switches on by itself while the window is small."
+                            t("Also switches on by itself while the window is small.")
                         };
                         ui.label(
                             egui::RichText::new(note)
@@ -624,38 +629,38 @@ impl App {
                         );
                     });
                     ui.end_row();
-                    ui.label("Shortcuts");
-                    ui.checkbox(&mut s.keyboard_hints, "Show keyboard hints on buttons");
+                    ui.label(t("Shortcuts"));
+                    ui.checkbox(&mut s.keyboard_hints, t("Show keyboard hints on buttons"));
                     ui.end_row();
-                    ui.label("Motion");
-                    ui.checkbox(&mut s.animations, "Animations");
+                    ui.label(t("Motion"));
+                    ui.checkbox(&mut s.animations, t("Animations"));
                     ui.end_row();
                 });
 
-            heading(ui, "Game mode");
+            heading(ui, t("Game mode"));
             ui.checkbox(
                 &mut s.game_mode,
-                "Earn karma, levels and achievements for completed tasks",
+                t("Earn karma, levels and achievements for completed tasks"),
             );
-            ui.checkbox(&mut s.sparkles, "Sparkle when a task is completed");
+            ui.checkbox(&mut s.sparkles, t("Sparkle when a task is completed"));
 
-            heading(ui, "Preferences");
+            heading(ui, t("Preferences"));
             egui::Grid::new("settings-preferences")
                 .num_columns(2)
                 .spacing(vec2(24.0, 10.0))
                 .show(ui, |ui| {
-                    ui.label("Default view");
+                    ui.label(t("Default view"));
                     ui.horizontal(|ui| {
                         for (id, label) in [
-                            ("list", "List"),
-                            ("board", "Board"),
-                            ("calendar", "Calendar"),
+                            ("list", t("List")),
+                            ("board", t("Board")),
+                            ("calendar", t("Calendar")),
                         ] {
                             ui.selectable_value(&mut s.default_view, id.to_string(), label);
                         }
                     });
                     ui.end_row();
-                    ui.label("Default sort");
+                    ui.label(t("Default sort"));
                     egui::ComboBox::from_id_salt("default-sort")
                         .selected_text(SortBy::from_id(&s.default_sort).label())
                         .show_ui(ui, |ui| {
@@ -668,9 +673,9 @@ impl App {
                             }
                         })
                         .response
-                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Default sort"));
+                        .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Default sort")));
                     ui.end_row();
-                    ui.label("Default grouping");
+                    ui.label(t("Default grouping"));
                     egui::ComboBox::from_id_salt("default-group")
                         .selected_text(GroupBy::from_id(&s.default_group_by).label())
                         .show_ui(ui, |ui| {
@@ -684,19 +689,19 @@ impl App {
                         })
                         .response
                         .widget_info(|| {
-                            WidgetInfo::labeled(Role::ComboBox, true, "Default grouping")
+                            WidgetInfo::labeled(Role::ComboBox, true, t("Default grouping"))
                         });
                     ui.end_row();
-                    ui.label("Week starts on");
+                    ui.label(t("Week starts on"));
                     ui.horizontal(|ui| {
-                        ui.selectable_value(&mut s.first_day_of_week, 1, "Monday");
-                        ui.selectable_value(&mut s.first_day_of_week, 0, "Sunday");
+                        ui.selectable_value(&mut s.first_day_of_week, 1, t("Monday"));
+                        ui.selectable_value(&mut s.first_day_of_week, 0, t("Sunday"));
                     });
                     ui.end_row();
-                    ui.label("Deleting");
-                    ui.checkbox(&mut s.confirm_delete, "Ask before deleting tasks");
+                    ui.label(t("Deleting"));
+                    ui.checkbox(&mut s.confirm_delete, t("Ask before deleting tasks"));
                     ui.end_row();
-                    ui.label("Reminders");
+                    ui.label(t("Reminders"));
                     ui.vertical(|ui| {
                         let mode = if !s.notifications {
                             "off"
@@ -708,55 +713,58 @@ impl App {
                         let mut picked = mode;
                         egui::ComboBox::from_id_salt("reminder-mode")
                             .selected_text(match mode {
-                                "off" => "Off",
-                                "manual" => "Keep until I close it",
-                                _ => "Close after 8 seconds",
+                                "off" => t("Off"),
+                                "manual" => t("Keep until I close it"),
+                                _ => t("Close after 8 seconds"),
                             })
                             .width(220.0)
                             .show_ui(ui, |ui| {
-                                ui.selectable_value(&mut picked, "timeout", "Close after 8 seconds");
-                                ui.selectable_value(&mut picked, "manual", "Keep until I close it");
-                                ui.selectable_value(&mut picked, "off", "Off");
+                                ui.selectable_value(&mut picked, "timeout", t("Close after 8 seconds"));
+                                ui.selectable_value(&mut picked, "manual", t("Keep until I close it"));
+                                ui.selectable_value(&mut picked, "off", t("Off"));
                             })
                             .response
-                            .on_hover_text("A window in the corner of the screen when a task with a time comes due")
-                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, "Reminders"));
+                            .on_hover_text(t("A window in the corner of the screen when a task with a time comes due"))
+                            .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Reminders")));
                         if picked != mode {
                             s.notifications = picked != "off";
                             if picked != "off" {
                                 s.notification_mode = picked.to_string();
                             }
                         }
-                        ui.checkbox(&mut s.notification_sound, "Play a sound with each reminder");
-                        if ui.button("Show a test reminder").clicked() {
+                        ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"));
+                        if ui.button(t("Show a test reminder")).clicked() {
                             test_reminder = true;
                         }
                     });
                     ui.end_row();
-                    ui.label("Sounds");
-                    ui.checkbox(&mut s.completion_sound, "Play a sound when a task is completed");
+                    ui.label(t("Sounds"));
+                    ui.checkbox(&mut s.completion_sound, t("Play a sound when a task is completed"));
                     ui.end_row();
                 });
 
-            heading(ui, "Auto export");
-            ui.checkbox(&mut s.auto_export.enabled, "Write a backup file on a timer");
+            heading(ui, t("Auto export"));
+            ui.checkbox(
+                &mut s.auto_export.enabled,
+                t("Write a backup file on a timer"),
+            );
             if s.auto_export.enabled {
                 ui.horizontal(|ui| {
-                    ui.label("Every");
+                    ui.label(t("Every"));
                     ui.add(
                         egui::DragValue::new(&mut s.auto_export.interval_minutes)
                             .range(1..=1440)
-                            .suffix(" min"),
+                            .suffix(t(" min")),
                     );
-                    ui.checkbox(&mut s.auto_export.on_exit, "and when Dolisty closes");
+                    ui.checkbox(&mut s.auto_export.on_exit, t("and when Dolisty closes"));
                 });
                 ui.horizontal(|ui| {
                     ui.label(if s.auto_export.folder.is_empty() {
-                        "No folder chosen".to_string()
+                        t("No folder chosen").to_string()
                     } else {
                         s.auto_export.folder.clone()
                     });
-                    if ui.button("Choose folder…").clicked() {
+                    if ui.button(t("Choose folder…")).clicked() {
                         if let Some(folder) = rfd::FileDialog::new().pick_folder() {
                             s.auto_export.folder = folder.display().to_string();
                         }
@@ -764,9 +772,9 @@ impl App {
                 });
                 if s.auto_export.folder.is_empty() {
                     ui.label(
-                        egui::RichText::new(
+                        egui::RichText::new(t(
                             "Choose a folder to start. The file is dolisty_backup_auto.json.",
-                        )
+                        ))
                         .color(p.muted),
                     );
                 }
@@ -774,44 +782,47 @@ impl App {
 
             self.settings_more(ui);
 
-            heading(ui, "Data");
+            heading(ui, t("Data"));
             ui.horizontal_wrapped(|ui| {
-                if ui.button("Export JSON backup…").clicked() {
+                if ui.button(t("Export JSON backup…")).clicked() {
                     self.actions.push(Action::Export(Export::Json));
                 }
-                if ui.button("Export CSV…").clicked() {
+                if ui.button(t("Export CSV…")).clicked() {
                     self.actions.push(Action::Export(Export::Csv));
                 }
                 if ui
-                    .button("Import…")
-                    .on_hover_text("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, and .ics to-do lists")
+                    .button(t("Import…"))
+                    .on_hover_text(t("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, and .ics to-do lists"))
                     .clicked()
                 {
                     self.actions.push(Action::Import);
                 }
-                if data_dir.is_some() && ui.button("Open data folder").clicked() {
+                if data_dir.is_some() && ui.button(t("Open data folder")).clicked() {
                     self.actions.push(Action::OpenDataFolder);
                 }
             });
             match &data_dir {
                 Some(dir) => ui.label(
-                    egui::RichText::new(format!("Your data is stored on this computer in {dir}"))
-                        .font(theme::body(12.0))
-                        .color(p.muted),
+                    egui::RichText::new(tf!(
+                        "Your data is stored on this computer in {dir}",
+                        dir = dir
+                    ))
+                    .font(theme::body(12.0))
+                    .color(p.muted),
                 ),
                 None => ui.label(
-                    egui::RichText::new("Demo mode: nothing is saved.")
+                    egui::RichText::new(t("Demo mode: nothing is saved."))
                         .font(theme::body(12.0))
                         .color(p.muted),
                 ),
             };
 
-            heading(ui, "Keyboard shortcuts");
+            heading(ui, t("Keyboard shortcuts"));
             shortcut_table(ui, &p);
 
-            heading(ui, "Danger zone");
+            heading(ui, t("Danger zone"));
             if ui
-                .button(egui::RichText::new("Delete all data…").color(p.accent_text))
+                .button(egui::RichText::new(t("Delete all data…")).color(p.accent_text))
                 .clicked()
             {
                 self.actions.push(Action::AskClearAll);

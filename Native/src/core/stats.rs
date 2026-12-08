@@ -42,7 +42,7 @@ pub fn stats(data: &AppData, today: NaiveDate, days: i64) -> Stats {
             "completed" => {
                 *per_day.entry(day).or_default() += 1;
                 let project = if log.project_name.is_empty() {
-                    "Inbox".to_string()
+                    crate::i18n::t("Inbox").to_string()
                 } else {
                     log.project_name.clone()
                 };
