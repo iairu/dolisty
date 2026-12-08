@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/fr.json instead. -->
+<resources>
+    <string name="action_done">Fait</string>
+    <string name="add">Ajouter</string>
+    <string name="add_time">Heure</string>
+    <string name="app_name">Dolisty</string>
+    <string name="cancel">Annuler</string>
+    <string name="channel_reminders">Rappels</string>
+    <string name="clear">Effacer</string>
+    <string name="close">Fermer</string>
+    <string name="date">Date</string>
+    <string name="delete">Supprimer</string>
+    <string name="done">Fait</string>
+    <string name="duplicate">Dupliquer</string>
+    <string name="list_inbox">Boîte de réception</string>
+    <string name="list_logbook">Journal</string>
+    <string name="list_someday">Un jour</string>
+    <string name="list_today">Aujourd’hui</string>
+    <string name="list_upcoming">À venir</string>
+    <string name="new_code">Nouveau code</string>
+    <string name="no_date">Sans date</string>
+    <string name="notes_hint">Notes</string>
+    <string name="priority">Priorité</string>
+    <string name="priority_none">Aucun</string>
+    <string name="project">Projet</string>
+    <string name="reminders">Rappels</string>
+    <string name="remove">Retirer</string>
+    <string name="repeat">Répéter</string>
+    <string name="repeats">Répétition</string>
+    <string name="save">Enregistrer</string>
+    <string name="search">Rechercher</string>
+    <string name="settings">Paramètres</string>
+    <string name="subtasks">Sous-tâches</string>
+    <string name="sync_code">Code de synchronisation</string>
+    <string name="tags">Étiquettes</string>
+    <string name="task">Tâche</string>
+</resources>

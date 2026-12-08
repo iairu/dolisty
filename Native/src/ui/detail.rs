@@ -616,6 +616,22 @@ impl App {
                 }
             }
         });
+        if let Some(place) = &task.location {
+            // Set on a phone: shown here, and can be taken off.
+            ui.horizontal_wrapped(|ui| {
+                if widgets::chip(
+                    ui,
+                    &format!("📍 {}  ×", place.describe()),
+                    p.p3,
+                    p.p3.gamma_multiply(0.14),
+                )
+                .on_hover_text(t("A location reminder from the phone app. Click to remove it."))
+                .clicked()
+                {
+                    self.edit_task(&task.id, "location", |t| t.location = None);
+                }
+            });
+        }
         let mut someday = task.someday;
         if ui
             .checkbox(&mut someday, t("Someday"))

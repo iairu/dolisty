@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/sk.json instead. -->
+<resources>
+    <string name="action_done">Hotovo</string>
+    <string name="add">Pridať</string>
+    <string name="add_time">Čas</string>
+    <string name="app_name">Dolisty</string>
+    <string name="cancel">Zrušiť</string>
+    <string name="channel_reminders">Pripomienky</string>
+    <string name="clear">Vymazať</string>
+    <string name="close">Zavrieť</string>
+    <string name="date">Dátum</string>
+    <string name="delete">Vymazať</string>
+    <string name="done">Hotovo</string>
+    <string name="duplicate">Duplikovať</string>
+    <string name="list_inbox">Doručené</string>
+    <string name="list_logbook">Denník</string>
+    <string name="list_someday">Niekedy</string>
+    <string name="list_today">Dnes</string>
+    <string name="list_upcoming">Nadchádzajúce</string>
+    <string name="new_code">Nový kód</string>
+    <string name="no_date">Bez dátumu</string>
+    <string name="notes_hint">Poznámky</string>
+    <string name="priority">Priorita</string>
+    <string name="priority_none">Žiadne</string>
+    <string name="project">Projekt</string>
+    <string name="reminders">Pripomienky</string>
+    <string name="remove">Odstrániť</string>
+    <string name="repeat">Opakovať</string>
+    <string name="repeats">Opakuje sa</string>
+    <string name="save">Uložiť</string>
+    <string name="search">Hľadať</string>
+    <string name="settings">Nastavenia</string>
+    <string name="subtasks">Podúlohy</string>
+    <string name="sync_code">Kód synchronizácie</string>
+    <string name="tags">Štítky</string>
+    <string name="task">Úloha</string>
+</resources>

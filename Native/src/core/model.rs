@@ -240,6 +240,53 @@ pub struct Task {
     /// Parked for some day: kept out of the Inbox until it is planned.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub someday: bool,
+    /// Remind on arriving at, or leaving, a place. Set on a phone; the
+    /// desktop keeps it and shows it, but cannot tell where you are.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub location: Option<LocationReminder>,
+}
+
+/// A place a task reminds you at.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LocationReminder {
+    /// What the place is called, such as "Home" or an address.
+    pub name: String,
+    pub latitude: f64,
+    pub longitude: f64,
+    /// How close counts as there, in metres.
+    pub radius: f64,
+    /// Remind on leaving instead of on arriving.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub on_leave: bool,
+}
+
+impl Default for LocationReminder {
+    fn default() -> Self {
+        LocationReminder {
+            name: String::new(),
+            latitude: 0.0,
+            longitude: 0.0,
+            radius: 150.0,
+            on_leave: false,
+        }
+    }
+}
+
+impl LocationReminder {
+    /// "Arriving at Home", "Leaving Work".
+    pub fn describe(&self) -> String {
+        let place = if self.name.trim().is_empty() {
+            format!("{:.4}, {:.4}", self.latitude, self.longitude)
+        } else {
+            self.name.trim().to_string()
+        };
+        if self.on_leave {
+            crate::tf!("Leaving {place}", place = place)
+        } else {
+            crate::tf!("Arriving at {place}", place = place)
+        }
+    }
 }
 
 impl Default for Task {
@@ -272,6 +319,7 @@ impl Default for Task {
             duration: None,
             reminders: Vec::new(),
             someday: false,
+            location: None,
         }
     }
 }
@@ -888,6 +936,24 @@ mod tests {
         assert_eq!(back.tags, t.tags);
         assert!(back.is_note());
         assert_eq!(back.display_title(), "just a note");
+    }
+
+    #[test]
+    fn a_location_reminder_reads_back_and_is_left_out_when_unset() {
+        let mut t = Task::new("Buy bread");
+        assert!(!serde_json::to_string(&t).unwrap().contains("location"));
+        t.location = Some(LocationReminder {
+            name: "Bakery".into(),
+            latitude: 48.1486,
+            longitude: 17.1077,
+            on_leave: true,
+            ..LocationReminder::default()
+        });
+        let json = serde_json::to_string(&t).unwrap();
+        assert!(json.contains("\"onLeave\":true"));
+        let back: Task = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.location, t.location);
+        assert_eq!(back.location.unwrap().describe(), "Leaving Bakery");
     }
 
     #[test]

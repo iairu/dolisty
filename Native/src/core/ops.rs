@@ -826,6 +826,21 @@ impl AppData {
     /// each of its own reminders before it; a task with a date but no time
     /// reminds at the default reminder time, if Settings set one.
     pub fn reminders_due(&self, now: NaiveDateTime) -> Vec<(String, String)> {
+        self.reminder_times(now - Duration::hours(12), now)
+            .into_iter()
+            .filter(|(_, _, at)| *at > now - Duration::hours(12))
+            .map(|(id, key, _)| (id, key))
+            .collect()
+    }
+
+    /// Every reminder from `from` to `until` (both included), as (task id,
+    /// a key naming this one reminder, when). Phones use it to hand the
+    /// coming reminders to the system ahead of time.
+    pub fn reminder_times(
+        &self,
+        from: NaiveDateTime,
+        until: NaiveDateTime,
+    ) -> Vec<(String, String, NaiveDateTime)> {
         let default_time = recurrence::parse_time(&self.settings.default_reminder_time)
             .and_then(|t| chrono::NaiveTime::parse_from_str(&t, "%H:%M").ok());
         let mut out = Vec::new();
@@ -849,14 +864,16 @@ impl AppData {
             };
             for &before in offsets {
                 let at = due - Duration::minutes(before as i64);
-                if at <= now && now - at < Duration::hours(12) {
+                if at >= from && at <= until {
                     out.push((
                         t.id.clone(),
                         format!("{}@{}", t.id, at.format("%Y%m%d%H%M")),
+                        at,
                     ));
                 }
             }
         }
+        out.sort_by_key(|(_, _, at)| *at);
         out
     }
 }

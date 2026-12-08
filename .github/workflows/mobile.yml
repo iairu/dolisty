@@ -1,0 +1,178 @@
+name: Dolisty mobile
+
+# The phone apps in Mobile/: the Rust core's tests, the Android app (built,
+# then run on an emulator), and the iPhone app (tested on a simulator, then
+# built for a real iPhone without signing, as an .ipa to sideload).
+#
+# A tag "dolisty-v<version>" also adds the APK and the IPA to that release.
+
+on:
+  push:
+    branches: [master]
+    tags: ['dolisty-v*']
+    paths:
+      - 'Mobile/**'
+      - 'Native/src/core/**'
+      - 'Native/src/net.rs'
+      - 'Native/src/i18n.rs'
+      - 'Native/Cargo.toml'
+      - 'i18n/**'
+      - '.github/workflows/mobile.yml'
+  pull_request:
+    paths:
+      - 'Mobile/**'
+      - 'Native/src/core/**'
+      - 'Native/src/net.rs'
+      - 'Native/src/i18n.rs'
+      - 'Native/Cargo.toml'
+      - 'i18n/**'
+      - '.github/workflows/mobile.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  core:
+    name: Rust core tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+      - name: Core without the desktop window
+        working-directory: Native
+        run: cargo test --no-default-features --lib
+      - name: Phone core
+        working-directory: Mobile/core
+        run: cargo test
+      - name: Texts are in step
+        run: |
+          python3 Mobile/strings/generate.py
+          git diff --exit-code -- Mobile/android/app/src/main/res Mobile/ios/Dolisty/Localizable.xcstrings
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+      - name: Android NDK and cargo-ndk
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;29.0.14206865" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+          cargo install cargo-ndk --locked
+      - name: Build the APK
+        working-directory: Mobile/android
+        run: |
+          ./gradlew assembleRelease --console=plain
+          mkdir -p ../../dist
+          cp app/build/outputs/apk/release/app-release.apk "../../dist/Dolisty-${GITHUB_REF_NAME#dolisty-v}-android.apk" || cp app/build/outputs/apk/release/app-release.apk ../../dist/Dolisty-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolisty-android
+          path: dist/*.apk
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          working-directory: Mobile/android
+          script: DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest --console=plain
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: android-test-report
+          path: Mobile/android/app/build/reports
+
+  ios:
+    name: iPhone
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+      - name: Rust core as an XCFramework
+        run: Mobile/build-ios-core.sh
+      - name: Xcode project
+        working-directory: Mobile/ios
+        run: |
+          brew install xcodegen
+          xcodegen
+      - name: Tests on a simulator
+        working-directory: Mobile/ios
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcodebuild test -project Dolisty.xcodeproj -scheme Dolisty -destination "id=$device" \
+            CODE_SIGNING_ALLOWED=NO | tail -40
+          exit ${PIPESTATUS[0]}
+      - name: Unsigned IPA for sideloading
+        working-directory: Mobile/ios
+        run: |
+          xcodebuild build -project Dolisty.xcodeproj -scheme Dolisty -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -20
+          mkdir -p Payload ../../dist
+          cp -R build/Build/Products/Release-iphoneos/Dolisty.app Payload/
+          name="Dolisty-${GITHUB_REF_NAME#dolisty-v}-ios-unsigned.ipa"
+          case "$GITHUB_REF_NAME" in dolisty-v*) ;; *) name="Dolisty-ios-unsigned.ipa";; esac
+          zip -qr "../../dist/$name" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolisty-ios
+          path: dist/*.ipa
+
+  release:
+    name: Add to the release
+    if: startsWith(github.ref, 'refs/tags/dolisty-v')
+    needs: [core, android, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Upload the APK and IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The desktop workflow creates the release; wait for it, or make it.
+          for i in $(seq 1 30); do
+            gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 && break
+            sleep 60
+          done
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Dolisty ${GITHUB_REF_NAME#dolisty-}" --notes ""
+          gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber

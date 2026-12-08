@@ -16,7 +16,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = [ROOT / "Native" / "src"]
+SOURCES = [ROOT / "Native" / "src", ROOT / "Mobile" / "core" / "src"]
+# The phone apps' own screens: their English text, by resource name.
+MOBILE = ROOT / "Mobile" / "strings" / "en.json"
 OUT = ROOT / "i18n"
 
 STR = r'"((?:[^"\\]|\\.)*)"'
@@ -46,6 +48,9 @@ def collect():
                 single[unescape(m.group(1))] = None
             for m in PLURAL.finditer(text):
                 plural[unescape(m.group(2))] = unescape(m.group(1))
+    if MOBILE.exists():
+        for text in json.loads(MOBILE.read_text(encoding="utf-8")).values():
+            single[text] = None
     return single, plural
 
 

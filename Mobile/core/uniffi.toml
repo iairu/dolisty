@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "app.dolisty.core"
+
+[bindings.swift]
+module_name = "DolistyCore"
+ffi_module_name = "DolistyCoreFFI"
+ffi_module_filename = "DolistyCoreFFI"

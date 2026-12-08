@@ -1071,7 +1071,11 @@ impl App {
             }
             ui.label(
                 egui::RichText::new(match status.port {
-                    Some(port) => tf!("Listening on port {port}. Allow Dolisty through the firewall if the system asks.", port = port),
+                    Some(port) => match net::local_address() {
+                        // A phone on the same Wi-Fi types this address in.
+                        Some(ip) => tf!("Listening at {address}. Phones add this address in their sync settings. Allow Dolisty through the firewall if the system asks.", address = if port == net::PORT { ip.to_string() } else { format!("{ip}:{port}") }),
+                        None => tf!("Listening on port {port}. Allow Dolisty through the firewall if the system asks.", port = port),
+                    },
                     None => t("Not listening.").into(),
                 })
                 .font(theme::body(12.0))
