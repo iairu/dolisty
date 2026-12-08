@@ -80,7 +80,15 @@ val buildRust by tasks.registering(Exec::class) {
     outputs.dir(generatedKotlin)
     outputs.dir(jniLibs)
 }
-tasks.named("preBuild") { dependsOn(buildRust) }
+// The texts in every language, from Mobile/strings and the i18n/ catalogs.
+val generateStrings by tasks.registering(Exec::class) {
+    workingDir = rootDir.parentFile
+    commandLine("python3", "strings/generate.py")
+    inputs.dir(rootDir.parentFile.resolve("strings"))
+    inputs.dir(rootDir.parentFile.resolve("../i18n"))
+    outputs.dir(layout.projectDirectory.dir("src/main/res"))
+}
+tasks.named("preBuild") { dependsOn(buildRust, generateStrings) }
 
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2025.10.01")

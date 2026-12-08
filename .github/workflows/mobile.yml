@@ -57,10 +57,6 @@ jobs:
       - name: Phone core
         working-directory: Mobile/core
         run: cargo test
-      - name: Texts are in step
-        run: |
-          python3 Mobile/strings/generate.py
-          git diff --exit-code -- Mobile/android/app/src/main/res Mobile/ios/Dolisty/Localizable.xcstrings
 
   android:
     name: Android
@@ -128,6 +124,7 @@ jobs:
       - name: Xcode project
         working-directory: Mobile/ios
         run: |
+          python3 ../strings/generate.py
           brew install xcodegen
           xcodegen
       - name: Tests on a simulator

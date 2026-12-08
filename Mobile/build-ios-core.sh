@@ -26,4 +26,5 @@ xcodebuild -create-xcframework \
   -library target/aarch64-apple-ios/release/libdolisty_mobile.a -headers "$out/headers" \
   -library "$out/sim/libdolisty_mobile.a" -headers "$out/headers" \
   -output "$here/ios/Frameworks/DolistyCore.xcframework"
-echo "Built ios/Frameworks/DolistyCore.xcframework"
+python3 "$here/strings/generate.py"
+echo "Built ios/Frameworks/DolistyCore.xcframework and the texts"

@@ -162,11 +162,9 @@ struct TaskView: View {
                     }
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack {
-                            ForEach([(0, "+0"), (10, "+10m"), (30, "+30m"), (60, "+1h"), (1440, "+1d")], id: \.0) { m, label in
-                                if !task.reminders.contains(where: { $0.minutes == Int32(m) }) {
-                                    Button(label) { edit { _ = model.core.addReminderMinutes(id: taskId, minutes: Int32(m)) } }
-                                        .buttonStyle(.bordered)
-                                }
+                            ForEach(reminderChoices.filter { m in !task.reminders.contains(where: { $0.minutes == m.minutes }) }, id: \.minutes) { choice in
+                                Button(choice.label) { edit { _ = model.core.addReminderMinutes(id: taskId, minutes: choice.minutes) } }
+                                    .buttonStyle(.bordered)
                             }
                         }
                     }
@@ -246,6 +244,15 @@ struct TaskView: View {
         return preset.first { lower.hasPrefix($0) } ?? "custom"
     }
 }
+
+/// Quick reminder buttons: minutes before the due time.
+private let reminderChoices: [ReminderItem] = [
+    ReminderItem(minutes: 0, label: "+0"),
+    ReminderItem(minutes: 10, label: "+10m"),
+    ReminderItem(minutes: 30, label: "+30m"),
+    ReminderItem(minutes: 60, label: "+1h"),
+    ReminderItem(minutes: 1440, label: "+1d"),
+]
 
 private let dayFormat: DateFormatter = {
     let f = DateFormatter()
