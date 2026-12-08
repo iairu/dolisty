@@ -33,6 +33,7 @@
   <a href="#build-from-source">Build from source</a> ·
   <a href="#roadmap">Roadmap</a> ·
   <a href="https://dolisty.app/trust">Privacy</a> ·
+  <a href="https://dolisty.app/brand">Brand book</a> ·
   <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
 </p>
 
@@ -167,7 +168,7 @@ All screenshots are taken automatically by CI from the demo data on every build,
 
 ## How Dolisty compares
 
-From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
+From the [comparison on dolisty.app](https://dolisty.app/#compare), which also has a page for each app ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
@@ -543,9 +544,8 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 Being worked on now:
 
 * **Cloud sync** through Dropbox or a WebDAV server, as an option next to Wi-Fi sync.
-* **Brand book** on the website at dolisty.app/brand.
 
-Landed after 0.3.0: the Ollama assistant, 22 languages, plain-text list import and export, the Android and iPhone apps with voice capture and location reminders, the web app at [dolisty.app/app](https://dolisty.app/app/), the [privacy and trust page](https://dolisty.app/trust), and the move to [dolisty.app](https://dolisty.app).
+Landed after 0.3.0: the Ollama assistant, 22 languages, plain-text list import and export, the Android and iPhone apps with voice capture and location reminders, the web app at [dolisty.app/app](https://dolisty.app/app/), the [privacy and trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), comparison pages against each app, and the move to [dolisty.app](https://dolisty.app).
 
 Next:
 
@@ -562,7 +562,7 @@ Next:
 | [`Mobile/`](Mobile/) | The Android (Kotlin, Compose) and iPhone (SwiftUI) apps, and `core/`, the phone API over `Native/` |
 | [`i18n/`](i18n/) | Translation catalogs shared by every Dolisty app |
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
-| [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust) and the built web app in `app/`, plain files with no build step |
+| [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |
 | [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages, Windows install test, release), `mobile.yml` (Android and iPhone), `web-app.yml` (WebAssembly), plus the legacy `release.yml` and `web_deploy.yml` |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
@@ -578,7 +578,7 @@ The mark is a red tick breaking out of a ring. Assets in [`_Assets/`](_Assets/):
 * `dolisty-mark.svg`, `dolisty-mark-small.svg` (16 to 24 px): the mark on its own
 * `dolisty-icon.svg`, `dolisty-icon-small.svg` (24 to 32 px), `dolisty-icon-tiny.svg` (16 to 20 px), `dolisty-icon.png`: the app icon
 
-Colours and type: **Tick Red `#E8321F`**, Bricolage Grotesque for headings, Instrument Sans for text, JetBrains Mono for code. The full brand book is coming to dolisty.app/brand.
+Colours and type: **Tick Red `#E8321F`**, Bricolage Grotesque for headings, Instrument Sans for text, JetBrains Mono for code. The full brand book, with the logo and its construction, the palette, type, interface rules and voice, is at [dolisty.app/brand](https://dolisty.app/brand).
 
 ## Security
 
