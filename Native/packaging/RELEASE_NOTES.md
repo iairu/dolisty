@@ -1,19 +1,24 @@
-## Dolisty 0.2.3
+## Dolisty 0.4.0
 
-**Windows:** download `Dolisty-0.2.1-x64.msi` (or the zip that holds it) and run it. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. Uninstall it from Apps & features.
+**Windows:** download `Dolisty-0.4.0-x64.msi` (or the zip that holds it) and run it. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. Uninstall it from Apps & features.
 
 **Linux:** use the AppImage (`chmod +x` and run it) or install the `.deb`.
 
-### What's new
+**Android:** install `Dolisty-0.4.0-android.apk` (allow installs from your browser or file manager when Android asks).
 
-* **App icon fixed after upgrading.** Windows could keep showing the blank icon it had cached for an older Dolisty. Dolisty now refreshes the icon cache, and the Start menu shortcut uses the icon inside Dolisty.exe.
-* **Properties on the left.** In the task window, priority, date, time, repeat, project, section and tags sit in a pane on the left, next to the notes. In a narrow window they get a Properties tab.
-* **One page for the task.** Notes, subtasks (with a progress bar), files and comments are on one page, and the mind map has its own tab. Notes show as formatted text, and a click switches to editing.
-* **Reminders in their own window.** When a task with a time comes due, a small window appears in the corner of the screen. From there you can complete the task, snooze it for 10 or 30 minutes or 1 hour, or open it. The window closes after 8 seconds or stays until you close it, and it can play a sound. You'll find the settings under Settings → Reminders.
-* **File previews.** Attached pictures and text files show a preview in the task, and a click opens them larger.
-* **Week timetable.** The week calendar has hourly slots and an all-day row. Drop a task on an hour to move it there, or double-click a slot to add a task at that time.
-* **More themes.** Retro 98, Retro XP, Classic 2012 and Ponyhoof each have their own title bar and controls. Cyberpunk, Pastel, Sunset and Deep Space are new too. The light/dark switch remembers your favourite light and dark themes.
-* **Smaller touches.** You can search comments, play a sound when you complete a task, and see a softly animated highlight when you hover over a task.
-* From 0.2.1: the title bar is inside the window, the icon comes in every size, and the layout fits small windows.
+These builds are not code-signed, so Windows SmartScreen may warn about an unknown publisher (choose *More info* → *Run anyway*).
+
+### What's new since 0.2.3
+
+* **Cloud sync.** Keep devices in step through your own Dropbox or a WebDAV folder. The sync file is end-to-end encrypted with a passphrase only you know, and devices never overwrite each other's changes.
+* **Sync over your local network.** Dolisty finds other copies on the same network and exchanges tasks over an encrypted connection, merging the newest edits.
+* **22 languages.** The whole interface is translated: Slovak, Czech, German, French, Spanish, Italian, Portuguese (Brazil), Polish, Russian, Ukrainian, Dutch, Hungarian, Romanian, Swedish, Turkish, Japanese, Korean, Chinese (Simplified and Traditional), Indonesian, Vietnamese and Hindi. Dates use the chosen language too.
+* **Assistant.** A side pane answered by a local Ollama model on your computer (or in WSL). Suggested tasks get an Add button.
+* **Planning views.** Priority matrix, a five-week timeline, Plan my day, saved filters, focus timer with karma, habits, logbook, statistics and templates.
+* **Quick add from anywhere.** A global shortcut opens quick add over any app, and Windows gets a tray icon.
+* **Command line.** `dolisty add`, `list`, `done`, `import` and `export-ics`.
+* **More ways in and out.** Import from Todoist, TickTick and CSV; export and import `.ics` calendars; paste and export dashed, indented task lists; CSV export that imports back.
+* **Deadlines, durations and someday**, plus reminders a set time before a task is due.
+* **Phone and browser.** Dolisty now also runs on Android and iPhone, and in the browser at [dolisty.app](https://dolisty.app), with the same data model and sync.
 
 Your tasks stay in one file on your computer (`%APPDATA%\Dolisty\data.json` on Windows). To bring tasks over from the old 2DoListy app, export a JSON backup there and import it in Dolisty under Settings → Data.

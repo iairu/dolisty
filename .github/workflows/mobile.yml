@@ -4,12 +4,12 @@ name: Dolisty mobile
 # then run on an emulator), and the iPhone app (tested on a simulator, then
 # built for a real iPhone without signing, as an .ipa to sideload).
 #
-# A tag "dolisty-v<version>" also adds the APK and the IPA to that release.
+# Releases are built and published locally with Scripts/release_dolisty.sh,
+# so a "dolisty-v<version>" tag starts no workflow here.
 
 on:
   push:
     branches: [master]
-    tags: ['dolisty-v*']
     paths:
       - 'Mobile/**'
       - 'Native/src/core/**'
