@@ -5,6 +5,7 @@ pub mod app;
 mod chrome;
 pub mod demo;
 mod detail;
+mod integrations;
 mod pages;
 mod preview;
 pub mod reminder;

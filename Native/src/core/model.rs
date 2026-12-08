@@ -581,7 +581,8 @@ pub struct AppData {
     pub habits: Vec<Habit>,
     pub focus_sessions: Vec<FocusSession>,
     pub templates: Vec<Template>,
-    /// Events read from the calendar files in Settings (not synced).
+    /// Events read from the calendar files in Settings (not saved or synced).
+    #[serde(skip)]
     pub calendar_events: Vec<CalendarEvent>,
     /// Records deleted here, so sync can delete them elsewhere too.
     pub tombstones: Vec<Tombstone>,

@@ -87,6 +87,7 @@ pub enum Prompt {
 pub enum Export {
     Json,
     Csv,
+    Ics,
 }
 
 #[derive(Clone, Debug)]
@@ -251,6 +252,10 @@ pub struct App {
     /// When the data file was last written by this window.
     pub(crate) file_written: Option<std::time::SystemTime>,
     pub(crate) last_file_check: Instant,
+    /// When calendar files were last read, and which.
+    pub(crate) calendars_read: Option<(Instant, Vec<String>)>,
+    /// The .ics copy as last written.
+    pub(crate) ics_written: Option<String>,
     dirty: bool,
     changed_at: Instant,
     last_due_check: Option<Instant>,
@@ -304,6 +309,8 @@ impl App {
             sync: None,
             file_written: None,
             last_file_check: Instant::now(),
+            calendars_read: None,
+            ics_written: None,
             dirty: false,
             changed_at: Instant::now(),
             last_due_check: None,
@@ -402,6 +409,7 @@ impl App {
             }
         }
         self.dirty = false;
+        self.write_ics_copy();
     }
 
     /// Where a task typed into quick add lands, given what is on screen.
@@ -954,6 +962,11 @@ impl App {
                 format!("dolisty_export_{}.csv", self.today()),
                 "csv",
             ),
+            Export::Ics => (
+                crate::core::ics::export(&self.data),
+                "dolisty.ics".to_string(),
+                "ics",
+            ),
         };
         let Some(path) = rfd::FileDialog::new()
             .set_file_name(&name)
@@ -969,17 +982,60 @@ impl App {
     }
 
     fn import(&mut self) {
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("Dolisty backup", &["json"])
-            .pick_file()
+        let Some(paths) = rfd::FileDialog::new()
+            .add_filter(
+                "Dolisty backup, Todoist, TickTick, CSV or .ics",
+                &["json", "csv", "ics", "txt"],
+            )
+            .pick_files()
         else {
             return;
         };
-        let text = match std::fs::read_to_string(&path) {
-            Ok(text) => text,
-            Err(e) => return self.toast(format!("Could not read {}: {e}", path.display())),
-        };
-        self.import_text(&text);
+        for path in paths {
+            let text = match std::fs::read(&path) {
+                Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
+                Err(e) => {
+                    self.toast(format!("Could not read {}: {e}", path.display()));
+                    continue;
+                }
+            };
+            let name = path
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            if name.to_lowercase().ends_with(".json") {
+                self.import_text(&text);
+            } else {
+                self.import_other(&name, &text);
+            }
+        }
+    }
+
+    /// Tasks from another app's export.
+    pub fn import_other(&mut self, name: &str, text: &str) {
+        match crate::core::import::read(name, text, self.now()) {
+            Ok(batch) => {
+                let format = batch.format;
+                let mut got = Default::default();
+                self.change("Import", |d| got = crate::core::import::apply(d, batch));
+                let got: crate::core::import::Summary = got;
+                self.toast(format!(
+                    "Imported {} task{} from {format}{}.",
+                    got.tasks,
+                    if got.tasks == 1 { "" } else { "s" },
+                    if got.projects > 0 {
+                        format!(
+                            ", into {} new project{}",
+                            got.projects,
+                            if got.projects == 1 { "" } else { "s" }
+                        )
+                    } else {
+                        String::new()
+                    }
+                ));
+            }
+            Err(e) => self.toast(e),
+        }
     }
 
     pub fn import_text(&mut self, text: &str) {
@@ -1020,6 +1076,7 @@ impl App {
             self.applied_theme = Some((pal, size));
         }
         self.sync_tick(ctx);
+        self.files_tick();
         if self.dirty && self.changed_at.elapsed().as_millis() > 600 {
             self.save_now();
         }

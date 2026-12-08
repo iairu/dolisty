@@ -6,6 +6,9 @@ use chrono::{DateTime, Datelike, Duration, Local, NaiveDate, Timelike, Utc, Week
 use std::collections::BTreeSet;
 
 pub const POINTS_PER_TASK: u32 = 10;
+/// Karma for each finished focus period and each habit ticked off.
+pub const POINTS_PER_FOCUS: u32 = 5;
+pub const POINTS_PER_HABIT: u32 = 2;
 pub const DAILY_GOAL: u32 = 5;
 pub const WEEKLY_GOAL: u32 = 25;
 
@@ -167,7 +170,10 @@ pub fn streak(logs: &[ActionLog], today: NaiveDate) -> u32 {
 pub fn karma(data: &AppData, today: NaiveDate) -> Karma {
     let times: Vec<chrono::NaiveDateTime> = completed(&data.action_logs).collect();
     let on = |d: NaiveDate| times.iter().filter(|t| t.date() == d).count() as u32;
-    let points = times.len() as u32 * POINTS_PER_TASK;
+    let habit_days: usize = data.habits.iter().map(|h| h.done.len()).sum();
+    let points = times.len() as u32 * POINTS_PER_TASK
+        + data.focus_sessions.len() as u32 * POINTS_PER_FOCUS
+        + habit_days as u32 * POINTS_PER_HABIT;
     Karma {
         completed: times.len() as u32,
         points,

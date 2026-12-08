@@ -1,4 +1,5 @@
 pub mod filter;
+pub mod habits;
 pub mod history;
 pub mod ics;
 pub mod import;
@@ -8,5 +9,7 @@ pub mod model;
 pub mod ops;
 pub mod parser;
 pub mod recurrence;
+pub mod stats;
 pub mod store;
 pub mod sync;
+pub mod templates;
