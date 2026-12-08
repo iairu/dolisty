@@ -1,6 +1,7 @@
 //! Colours, fonts and the stock-widget styling. The default light and dark
 //! palettes are the ones in the Dolisty brand book.
 
+use crate::i18n::Script;
 use eframe::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke,
 };
@@ -406,7 +407,154 @@ pub fn mono(size: f32) -> FontId {
 }
 
 pub fn install_fonts(ctx: &egui::Context) {
+    install_fonts_with(ctx, &[]);
+}
+
+/// Font files that cover a script, from the computer's own fonts: Dolisty
+/// bundles Latin, Cyrillic and Greek only. Each is a path and the face
+/// index inside a font collection.
+fn system_fonts(script: Script) -> &'static [(&'static str, u32)] {
+    match script {
+        Script::Bundled => &[],
+        Script::Japanese => &[
+            ("C:\\Windows\\Fonts\\YuGothM.ttc", 0),
+            ("C:\\Windows\\Fonts\\meiryo.ttc", 0),
+            ("C:\\Windows\\Fonts\\msgothic.ttc", 0),
+            ("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc", 0),
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
+            ("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 0),
+            (
+                "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                0,
+            ),
+            ("/usr/share/fonts/truetype/fonts-japanese-gothic.ttf", 0),
+        ],
+        Script::Korean => &[
+            ("C:\\Windows\\Fonts\\malgun.ttf", 0),
+            ("/System/Library/Fonts/AppleSDGothicNeo.ttc", 0),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 1),
+            ("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 1),
+            (
+                "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                1,
+            ),
+            ("/usr/share/fonts/truetype/nanum/NanumGothic.ttf", 0),
+        ],
+        Script::ChineseSimplified => &[
+            ("C:\\Windows\\Fonts\\msyh.ttc", 0),
+            ("C:\\Windows\\Fonts\\simsun.ttc", 0),
+            ("/System/Library/Fonts/PingFang.ttc", 0),
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc", 0),
+            ("/System/Library/Fonts/STHeiti Light.ttc", 0),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
+            ("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 2),
+            (
+                "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                2,
+            ),
+            ("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", 0),
+            (
+                "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+                0,
+            ),
+        ],
+        Script::ChineseTraditional => &[
+            ("C:\\Windows\\Fonts\\msjh.ttc", 0),
+            ("C:\\Windows\\Fonts\\mingliu.ttc", 0),
+            ("/System/Library/Fonts/PingFang.ttc", 2),
+            ("/System/Library/Fonts/STHeiti Light.ttc", 0),
+            ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 3),
+            ("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 3),
+            (
+                "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                3,
+            ),
+            ("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", 0),
+            (
+                "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+                0,
+            ),
+        ],
+        Script::Devanagari => &[
+            ("C:\\Windows\\Fonts\\Nirmala.ttc", 0),
+            ("C:\\Windows\\Fonts\\Nirmala.ttf", 0),
+            ("C:\\Windows\\Fonts\\mangal.ttf", 0),
+            ("/System/Library/Fonts/Kohinoor.ttc", 0),
+            ("/System/Library/Fonts/Supplemental/ITFDevanagari.ttc", 0),
+            ("/System/Library/Fonts/Supplemental/DevanagariMT.ttc", 0),
+            (
+                "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+                0,
+            ),
+            ("/usr/share/fonts/noto/NotoSansDevanagari-Regular.ttf", 0),
+            (
+                "/usr/share/fonts/google-noto/NotoSansDevanagari-Regular.ttf",
+                0,
+            ),
+            (
+                "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+                0,
+            ),
+        ],
+    }
+}
+
+/// The first font for `script` found on this computer, read once.
+fn system_font(script: Script) -> Option<FontData> {
+    use std::sync::{Mutex, OnceLock};
+    type Cache = Mutex<Vec<(Script, Option<(egui::epaint::text::Blob, u32)>)>>;
+    static CACHE: OnceLock<Cache> = OnceLock::new();
+    let cache = CACHE.get_or_init(Default::default);
+    let mut cache = cache.lock().ok()?;
+    if let Some((_, found)) = cache.iter().find(|(s, _)| *s == script) {
+        return found
+            .clone()
+            .map(|(blob, index)| FontData::from_blob(blob, index));
+    }
+    let found = system_fonts(script).iter().find_map(|(path, index)| {
+        let bytes = std::fs::read(path).ok()?;
+        let blob: egui::epaint::text::Blob = Arc::new(bytes);
+        Some((blob, *index))
+    });
+    cache.push((script, found.clone()));
+    found.map(|(blob, index)| FontData::from_blob(blob, index))
+}
+
+/// The scripts beyond the bundled fonts, `first` ahead of the others:
+/// Chinese, Japanese and Korean share characters drawn differently.
+pub fn scripts_for(first: Script, all: bool) -> Vec<Script> {
+    let mut out = vec![first];
+    if all {
+        out.extend([
+            Script::Japanese,
+            Script::Korean,
+            Script::ChineseSimplified,
+            Script::ChineseTraditional,
+            Script::Devanagari,
+        ]);
+    }
+    out.retain(|s| *s != Script::Bundled);
+    let mut seen = Vec::new();
+    out.retain(|s| {
+        let new = !seen.contains(s);
+        seen.push(*s);
+        new
+    });
+    out
+}
+
+/// The bundled fonts, followed by the computer's fonts for `scripts`.
+pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script]) {
     let mut fonts = FontDefinitions::default();
+    let mut extra: Vec<String> = Vec::new();
+    for script in scripts {
+        if let Some(data) = system_font(*script) {
+            let name = format!("system-{script:?}");
+            fonts.font_data.insert(name.clone(), Arc::new(data));
+            extra.push(name);
+        }
+    }
     let mut add = |name: &str, bytes: &'static [u8]| {
         fonts
             .font_data
@@ -440,11 +588,12 @@ pub fn install_fonts(ctx: &egui::Context) {
         "mono",
         include_bytes!("../../assets/fonts/JetBrainsMono-Medium.ttf"),
     );
-    let fallback_prop = fonts
+    let mut fallback_prop = fonts
         .families
         .get(&FontFamily::Proportional)
         .cloned()
         .unwrap_or_default();
+    fallback_prop.extend(extra);
     let fallback_mono = fonts
         .families
         .get(&FontFamily::Monospace)
