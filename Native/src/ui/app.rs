@@ -99,10 +99,13 @@ pub enum Export {
     Json,
     Csv,
     Ics,
+    Outline,
 }
 
 #[derive(Clone, Debug)]
 pub enum Action {
+    /// Several pasted lines: a dashed or indented list becomes tasks.
+    AddOutline(String, AddContext),
     Go(View),
     GoPage(Page),
     SetMode(Mode),
@@ -673,6 +676,19 @@ impl App {
                     }
                 }
             }
+            Action::AddOutline(text, ctx) => {
+                self.history.checkpoint("Add pasted tasks", &self.data);
+                let n = crate::core::outline::add(&mut self.data, &text, &ctx, now);
+                if n == 0 {
+                    self.history.discard();
+                    return;
+                }
+                self.touch();
+                self.toast(format!(
+                    "Added {n} task{} from the pasted list. Ctrl+Z takes them back.",
+                    if n == 1 { "" } else { "s" }
+                ));
+            }
             Action::Add(text, ctx) => {
                 let parsed = parser::parse(&text, now);
                 if parsed.title.trim().is_empty() {
@@ -1032,6 +1048,11 @@ impl App {
                 "dolisty.ics".to_string(),
                 "ics",
             ),
+            Export::Outline => (
+                crate::core::outline::export(&self.data, self.data.settings.show_completed),
+                format!("dolisty_tasks_{}.txt", self.today()),
+                "txt",
+            ),
         };
         let Some(path) = rfd::FileDialog::new()
             .set_file_name(&name)
@@ -1049,8 +1070,8 @@ impl App {
     fn import(&mut self) {
         let Some(paths) = rfd::FileDialog::new()
             .add_filter(
-                "Dolisty backup, Todoist, TickTick, CSV or .ics",
-                &["json", "csv", "ics", "txt"],
+                "Dolisty backup, Todoist, TickTick, CSV, .ics or a text list",
+                &["json", "csv", "ics", "txt", "md"],
             )
             .pick_files()
         else {
@@ -1494,12 +1515,16 @@ impl App {
         let p = self.pal;
         let mut close = false;
         let mut run: Option<Action> = None;
+        let mut pasted: Option<String> = None;
         match &mut self.dialog {
             Dialog::None | Dialog::Filter { .. } | Dialog::PlanDay { .. } => {}
             Dialog::QuickAdd => {
                 let response = egui::Modal::new(Id::unique("quick-add")).show(ctx, |ui| {
                     ui.set_width(dialog_width(520.0, ctx));
                     ui.label(egui::RichText::new("Quick add").font(theme::display(18.0)));
+                    if let Some(text) = pasted_outline(ui.ctx(), Id::unique("quick-add-input")) {
+                        pasted = Some(text);
+                    }
                     let edit = ui.add(egui::TextEdit::singleline(&mut self.dialog_text).hint_text("Buy milk tmrw p1 #Personal").desired_width(f32::INFINITY).id(Id::unique("quick-add-input")));
                     if self.focus_dialog {
                         edit.request_focus();
@@ -1595,6 +1620,10 @@ impl App {
         }
         if let Dialog::Filter { .. } | Dialog::PlanDay { .. } = self.dialog {
             self.more_dialogs(ctx);
+        }
+        if let Some(text) = pasted {
+            run = Some(Action::AddOutline(text, AddContext::default()));
+            close = true;
         }
         if close {
             if matches!(self.dialog, Dialog::QuickAdd) {
@@ -1758,4 +1787,21 @@ pub fn week_from(from: NaiveDate) -> Vec<NaiveDate> {
 /// A dialog's width: as designed, or the window's width less a margin.
 fn dialog_width(designed: f32, ctx: &egui::Context) -> f32 {
     designed.min(ctx.content_rect().width() - 56.0).max(200.0)
+}
+
+/// A paste of several lines into the add field with this id: taken out of
+/// the input, so the field does not squash it into one title.
+pub(crate) fn pasted_outline(ctx: &egui::Context, id: Id) -> Option<String> {
+    if !ctx.memory(|m| m.has_focus(id)) {
+        return None;
+    }
+    ctx.input_mut(|i| {
+        let at = i.events.iter().position(
+            |e| matches!(e, egui::Event::Paste(t) if crate::core::outline::is_outline(t)),
+        )?;
+        match i.events.remove(at) {
+            egui::Event::Paste(t) => Some(t),
+            _ => None,
+        }
+    })
 }
