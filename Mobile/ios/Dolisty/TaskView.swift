@@ -64,7 +64,7 @@ struct TaskView: View {
                     task.dueLabel ?? L("no_date"),
                     selection: Binding(
                         get: { dayDate(task.dueDate) ?? Date() },
-                        set: { edit { _ = model.core.setDue(id: taskId, date: dayString($0), time: task.dueTime) } }
+                        set: { day in edit { _ = model.core.setDue(id: taskId, date: dayString(day), time: task.dueTime) } }
                     ),
                     displayedComponents: .date
                 )
@@ -78,7 +78,7 @@ struct TaskView: View {
                             L("add_time"),
                             selection: Binding(
                                 get: { timeDate(task.dueTime) },
-                                set: { edit { _ = model.core.setDue(id: taskId, date: task.dueDate, time: timeString($0)) } }
+                                set: { time in edit { _ = model.core.setDue(id: taskId, date: task.dueDate, time: timeString(time)) } }
                             ),
                             displayedComponents: .hourAndMinute
                         )

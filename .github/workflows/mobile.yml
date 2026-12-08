@@ -132,8 +132,12 @@ jobs:
         run: |
           device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
           xcodebuild test -project Dolisty.xcodeproj -scheme Dolisty -destination "id=$device" \
-            CODE_SIGNING_ALLOWED=NO | tail -40
-          exit ${PIPESTATUS[0]}
+            CODE_SIGNING_ALLOWED=NO > xcodebuild.log 2>&1 || {
+            grep -E "error:|failed|FAILED" xcodebuild.log | head -60
+            tail -40 xcodebuild.log
+            exit 1
+          }
+          tail -40 xcodebuild.log
       - name: Unsigned IPA for sideloading
         working-directory: Mobile/ios
         run: |
