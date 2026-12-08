@@ -6,7 +6,7 @@
 
 **Android:** install `Dolisty-0.4.0-android.apk` (allow installs from your browser or file manager when Android asks).
 
-These builds are not code-signed, so Windows SmartScreen may warn about an unknown publisher (choose *More info* → *Run anyway*).
+These builds are not code-signed, so Windows SmartScreen may warn about an unknown publisher (choose *More info* → *Run anyway*). The Android APK is signed with a development key, so a later APK signed with a release key will need Dolisty uninstalled first (export a backup before that).
 
 ### What's new since 0.2.3
 
