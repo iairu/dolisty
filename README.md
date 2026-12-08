@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://dolisty.vercel.app"><strong>Website</strong></a> ·
+  <a href="https://dolisty.app"><strong>Website</strong></a> ·
   <a href="#download">Download</a> ·
   <a href="#features">Features</a> ·
   <a href="#build-from-source">Build from source</a> ·
@@ -156,7 +156,7 @@ All screenshots are taken automatically by CI from the demo data on every build,
 
 ## How Dolisty compares
 
-From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
+From the [comparison on dolisty.app](https://dolisty.app/#compare): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
@@ -261,10 +261,10 @@ Other apps were checked against their help pages and changelogs on 8 December 20
 | --- | --- | --- |
 | **Windows** 10 / 11, 64-bit | `Dolisty-<version>-x64.msi` (also as a `.zip`) | Setup wizard with license page; installs for all users and adds a Start menu entry. Uninstall from Apps & features. |
 | **Linux** x86-64 | `.AppImage` or `.deb` | AppImage runs on any distribution: `chmod +x` it and start it. |
-| **Any browser**, phones included | [dolisty.vercel.app/app](https://dolisty.vercel.app/app/) | Nothing to install. Tasks stay in that browser only (no server, no account); export a backup to move them. Can be added to the Home Screen and works offline. No network sync or global shortcut. See [`Native/web/`](Native/web/README.md). |
+| **Any browser**, phones included | [dolisty.app/app](https://dolisty.app/app/) | Nothing to install. Tasks stay in that browser only (no server, no account); export a backup to move them. Can be added to the Home Screen and works offline. No network sync or global shortcut. See [`Native/web/`](Native/web/README.md). |
 | **macOS** | build from source | `cargo run --release` in `Native/`. A signed `.dmg` is not offered yet (see [Project status](#project-status)). |
 
-Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.vercel.app) links straight to the newest ones.
+Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.app) links straight to the newest ones.
 
 > [!NOTE]
 > **No 0.3 release has been published yet.** Until the first `dolisty-v*` tag is pushed, the newest installers are the build artifacts of the latest successful [Dolisty workflow run](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml) on `master` (`dolisty-windows-installer`, `dolisty-x86_64-unknown-linux-gnu`). You need to be signed in to GitHub to download them. The `v0.1.0` release on the Releases page is the old Svelte/Tauri app.
@@ -417,7 +417,7 @@ Everything lives in one JSON file you can back up, version, or read with any too
 
 Set `DOLISTY_HOME` to keep it somewhere else. Attached files are copied into the same folder.
 
-Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns sync off. See [Privacy and trust](https://dolisty.vercel.app/trust) for the full data inventory, GDPR and CCPA notice, and SOC 2 readiness.
+Nothing is ever sent to us: no account, no telemetry. Settings → Data → Delete all data erases the tasks and attached files on that computer and turns sync off. See [Privacy and trust](https://dolisty.app/trust) for the full data inventory, GDPR and CCPA notice, and SOC 2 readiness.
 
 **Coming from 2DoListy?** Export a JSON backup there (Settings → Data → Export JSON) and import it in Dolisty (Settings → Data → Import JSON backup).
 
@@ -489,7 +489,7 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 Being worked on now:
 
 * **More translations:** catalogs for 15 more languages are in place and waiting for translators.
-* **Web app** that runs locally in the browser, at [dolisty.vercel.app/app](https://dolisty.vercel.app/app).
+* **Web app** that runs locally in the browser, at [dolisty.app/app](https://dolisty.app/app).
 * **Mobile app.**
 
 Already landed after 0.3.0: the Ollama assistant pane, the translation system with Slovak, Czech, German, French, Spanish, Italian and Portuguese (Brazil), and plain-text list import and export.
@@ -507,7 +507,7 @@ Later:
 | [`Native/`](Native/) | **The Dolisty app** (Rust + egui): `src/core` for the data model, parser, filters, recurrence, karma, sync and importers; `src/ui` for the interface; `tests/` for UI tests |
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`i18n/`](i18n/) | Translation catalogs shared by every Dolisty app |
-| [`website/`](website/) | The promo site at [dolisty.vercel.app](https://dolisty.vercel.app), plain HTML with no build step |
+| [`website/`](website/) | The promo site at [dolisty.app](https://dolisty.app), plain HTML with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark, app icons and screenshots |
 | [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (tests, packages, Windows install test, release), plus the legacy `release.yml` and `web_deploy.yml` |
 | `Web/`, `Tauri/`, `Scripts/` | The legacy Svelte web app and its Tauri shell |
