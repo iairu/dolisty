@@ -52,7 +52,7 @@ web-time = "1"
 # The desktop app: window system, file dialogs, network sync, global shortcut.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 eframe = { version = "0.38", default-features = false, features = ["wayland", "x11", "clipboard"], optional = true }
-dirs = "6"
+dirs = "7"
 open = { version = "5", optional = true }
 rfd = { version = "0.16", default-features = false, features = ["xdg-portal", "tokio"], optional = true }
 socket2 = { version = "0.6", features = ["all"] }
