@@ -188,8 +188,8 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <span class="eyebrow">Privacy and trust</span>
     <h1>Your tasks <em>never reach us.</em></h1>
-    <p class="lead">Dolisty has no server, no accounts and no tracking. Your list lives in a file on your own device, sync goes straight from one of your devices to another over your own network, and the assistant runs on your own computer. This page explains exactly what that means for the GDPR, the CCPA and SOC 2, without overstating any of it.</p>
-    <div class="facts"><span>No account</span><span>No cloud copy</span><span>No analytics</span><span>No cookies</span><span>Open source</span></div>
+    <p class="lead">Dolisty has no server, no accounts and no tracking. Your list lives in a file on your own device, sync goes straight from one of your devices to another over your own network or, if you choose, through your own Dropbox or WebDAV storage, encrypted before it leaves the device. The assistant runs on your own computer. This page explains exactly what that means for the GDPR, the CCPA and SOC 2, without overstating any of it.</p>
+    <div class="facts"><span>No account</span><span>No Dolisty cloud</span><span>No analytics</span><span>No cookies</span><span>Open source</span></div>
 
     <div class="cards">
       <div class="card">
@@ -262,6 +262,13 @@ footer a:hover { color: var(--ink); }
           <td data-label="How to remove it">Turn off sync; delete data on each device. Delete all data turns sync off so other devices cannot send the deleted tasks back.</td>
         </tr>
         <tr>
+          <td>Cloud sync (optional)</td>
+          <td data-label="Where it is kept">Only if you turn it on in Settings → Cloud sync. One file, <code>dolisty.sync</code>, in storage you already have: the Dolisty folder under <em>Apps</em> in your Dropbox (Dolisty can see nothing else there), or a WebDAV folder you name (Nextcloud, ownCloud, a NAS). It holds the same tasks, projects, filters, habits and karma log as network sync, never settings or attached files, encrypted on your device with a key derived from your passphrase (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305). Your Dropbox sign-in token, or WebDAV password, and the passphrase are kept in the app's settings on each device and are never synced or exported. The app talks to Dropbox or your server directly; nothing passes through us.</td>
+          <td data-label="Who can see it">Your devices that know the passphrase. The storage provider holds only encrypted bytes, and sees the file's size, when it changes and the IP address of each device, as for any file you keep there. We see nothing.</td>
+          <td data-label="How long">Until you delete the file; the provider's own retention (for example Dropbox's version history and deleted-file recovery) applies</td>
+          <td data-label="How to remove it">Settings → Cloud sync → Turn off and sign out (this also revokes Dropbox's token); then delete <code>dolisty.sync</code> from your storage. Delete all data turns cloud sync off but leaves the encrypted file in your storage.</td>
+        </tr>
+        <tr>
           <td>Assistant chat</td>
           <td data-label="Where it is kept">Sent to the Ollama server you use: by default on the same computer or your own network. With "share tasks" on (the default), today's date and your open tasks go along. The conversation is kept in memory only and is not saved.</td>
           <td data-label="Who can see it">Your Ollama server. If you type in an address on someone else's machine, they can see what you send.</td>
@@ -284,7 +291,7 @@ footer a:hover { color: var(--ink); }
         </tr>
         <tr>
           <td>Web app</td>
-          <td data-label="Where it is kept">Your browser's local storage on that device. Nothing is uploaded.</td>
+          <td data-label="Where it is kept">Your browser's local storage on that device, including the cloud sync sign-in if you turn cloud sync on. Nothing is uploaded unless you turn on cloud sync.</td>
           <td data-label="Who can see it">Only you, in that browser</td>
           <td data-label="How long">Until you clear it</td>
           <td data-label="How to remove it">Delete data in the app, or clear this site's data in the browser</td>
@@ -305,7 +312,7 @@ footer a:hover { color: var(--ink); }
         </tr>
       </tbody>
     </table>
-    <div class="note"><p><strong>What is not on this list:</strong> no accounts, no analytics or telemetry, no crash reporting, no advertising IDs, no cookies, no fingerprinting, no third-party fonts or scripts on this site, and the desktop app contains no code that talks to the internet at all.</p></div>
+    <div class="note"><p><strong>What is not on this list:</strong> no accounts, no analytics or telemetry, no crash reporting, no advertising IDs, no cookies, no fingerprinting, no third-party fonts or scripts on this site. The apps talk to the internet only when you turn on cloud sync, and then only to the storage you chose.</p></div>
   </div>
 </section>
 
@@ -329,17 +336,18 @@ footer a:hover { color: var(--ink); }
     <ul>
       <li><strong>Vercel Inc.</strong> hosts this website and processes the server logs on our behalf. <a href="https://vercel.com/legal/privacy">Vercel privacy notice</a>.</li>
       <li><strong>GitHub, Inc.</strong> hosts the source code, releases, issues and security reports. When this site loads, your browser asks GitHub's public API for the newest release, and downloads come from GitHub. GitHub handles those requests as its own controller. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+      <li><strong>Dropbox, or your WebDAV server</strong>, only if you turn on cloud sync. You sign in with your own account and are that provider's customer under its own terms; we have no access to your account or your file, and the file is encrypted before it is uploaded, so the provider cannot read your tasks. <a href="https://www.dropbox.com/privacy">Dropbox privacy policy</a>.</li>
       <li><strong>Ollama</strong> is software you install and run yourself. Dolisty talks to the Ollama server you point it at; it is not a service we operate.</li>
     </ul>
 
     <h3>International transfers</h3>
-    <p>Vercel and GitHub are based in the United States. Both are certified under the EU-U.S. Data Privacy Framework (with the UK Extension and the Swiss-U.S. framework), which the European Commission recognises as giving adequate protection (GDPR Art. 45). App data is never transferred anywhere by us.</p>
+    <p>Vercel and GitHub are based in the United States. Both are certified under the EU-U.S. Data Privacy Framework (with the UK Extension and the Swiss-U.S. framework), which the European Commission recognises as giving adequate protection (GDPR Art. 45). App data is never transferred anywhere by us. If you turn on cloud sync with Dropbox (a U.S. company), your encrypted file is stored under your own agreement with Dropbox.</p>
 
     <h3>How long we keep it</h3>
     <p>Server logs are kept only for Vercel's standard log retention on our plan and are then deleted automatically; we keep no copies. Messages and issues stay on GitHub until they are deleted.</p>
 
     <h3>Cookies and similar technology</h3>
-    <p>This website sets no cookies and uses no local storage, analytics, pixels or fingerprinting, so there is nothing to consent to and no cookie banner. Fonts and images are served from this site itself. The web app stores your list in your browser's local storage only because you asked it to keep your list; that storage never leaves your device (ePrivacy "strictly necessary" exemption).</p>
+    <p>This website sets no cookies and uses no local storage, analytics, pixels or fingerprinting, so there is nothing to consent to and no cookie banner. Fonts and images are served from this site itself. The web app stores your list (and, with cloud sync on, your storage sign-in) in your browser's local storage only because you asked it to keep your list; that storage never leaves your device (ePrivacy "strictly necessary" exemption).</p>
 
     <h3>Children</h3>
     <p>Dolisty is a general-purpose tool and does not knowingly collect data from anyone, including children. Because we collect nothing through the apps, there is nothing to collect from a child either.</p>
@@ -368,7 +376,7 @@ footer a:hover { color: var(--ink); }
       <div class="step">
         <h3>Erase (right to erasure, right to delete)</h3>
         <p class="path">Settings → Data → Delete all data…</p>
-        <p>Removes every task, project, karma point and attached file on that device and turns sync off, so other devices cannot send the data back. Repeat on each device, and delete any backups you saved. On phones, uninstalling removes everything.</p>
+        <p>Removes every task, project, karma point and attached file on that device and turns network and cloud sync off, so other devices cannot send the data back. Repeat on each device, delete any backups you saved, and if you used cloud sync, delete <code>dolisty.sync</code> from your Dropbox or WebDAV folder. On phones, uninstalling removes everything.</p>
       </div>
       <div class="step">
         <h3>Correct (rectification)</h3>
@@ -377,8 +385,8 @@ footer a:hover { color: var(--ink); }
       </div>
       <div class="step">
         <h3>Restrict, object or opt out</h3>
-        <p class="path">Settings → Sync · Settings → Assistant</p>
-        <p>Turn off sync, switch off sharing tasks with the assistant, or revoke location and microphone permissions. There is no sale, sharing or targeted advertising to opt out of.</p>
+        <p class="path">Settings → Sync · Settings → Cloud sync · Settings → Assistant</p>
+        <p>Turn off sync or cloud sync, switch off sharing tasks with the assistant, or revoke location and microphone permissions. There is no sale, sharing or targeted advertising to opt out of.</p>
       </div>
     </div>
     <div class="prose">
@@ -404,7 +412,7 @@ footer a:hover { color: var(--ink); }
         <tr><td>Identifiers (IP address)</td><td data-label="Collected?" class="st warn">Yes, website logs only</td><td data-label="Source and purpose">Your browser, when you visit; to serve and secure the site</td><td data-label="Disclosed to">Vercel, as service provider</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
         <tr><td>Internet or network activity (pages requested, browser, referrer)</td><td data-label="Collected?" class="st warn">Yes, website logs only</td><td data-label="Source and purpose">Same as above</td><td data-label="Disclosed to">Vercel, as service provider</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
         <tr><td>Contents of messages you send us</td><td data-label="Collected?" class="st warn">Only if you write to us</td><td data-label="Source and purpose">You; to answer you</td><td data-label="Disclosed to">GitHub hosts them</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
-        <tr><td>Your tasks and app content</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">Stays on your devices</td><td data-label="Disclosed to">Nobody</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+        <tr><td>Your tasks and app content</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">Stays on your devices; with cloud sync, an encrypted copy sits in your own storage account, unreadable to us and to the provider</td><td data-label="Disclosed to">Nobody</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
         <tr><td>Sensitive personal information (including precise geolocation)</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">Location reminders stay on your phone</td><td data-label="Disclosed to">Nobody</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
         <tr><td>Commercial, biometric, financial, employment, education, inferences</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">—</td><td data-label="Disclosed to">—</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
       </tbody>
@@ -429,8 +437,8 @@ footer a:hover { color: var(--ink); }
     <table class="tbl stack">
       <thead><tr><th>Area (criteria)</th><th>What is in place</th><th>Status</th><th>What remains</th></tr></thead>
       <tbody>
-        <tr><td>Data minimisation and confidentiality (C1, P-series)</td><td data-label="What is in place">Local-first design: no server, no account, no telemetry. The desktop app has no HTTP client at all.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Formal written data classification policy</td></tr>
-        <tr><td>Encryption (CC6.1, CC6.7)</td><td data-label="What is in place">Sync encrypted end to end with ChaCha20-Poly1305 and a PBKDF2-derived key; the website is HTTPS only with HSTS.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">An independent cryptography review of the sync protocol</td></tr>
+        <tr><td>Data minimisation and confidentiality (C1, P-series)</td><td data-label="What is in place">Local-first design: no server, no account, no telemetry. The apps make HTTPS requests only for optional cloud sync, and only to the storage the person chose.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Formal written data classification policy</td></tr>
+        <tr><td>Encryption (CC6.1, CC6.7)</td><td data-label="What is in place">Network sync and cloud sync encrypted end to end with ChaCha20-Poly1305 and a PBKDF2-derived key; the website is HTTPS only with HSTS.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">An independent cryptography review of both sync protocols</td></tr>
         <tr><td>Change management (CC8.1)</td><td data-label="What is in place">Every change lands through a pull request; CI builds, runs the test suite and Clippy with warnings as errors, and checks the Windows installer on a real Windows runner.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Required second reviewer and branch protection (hard with one maintainer); merging only after checks pass</td></tr>
         <tr><td>Vulnerability management (CC7.1)</td><td data-label="What is in place">Pinned dependencies (<code>Cargo.lock</code>, <code>package-lock.json</code>); automated dependency update pull requests (Dependabot); public <a href="https://github.com/iairu/dolisty/blob/master/SECURITY.md">security policy</a> and <a href="/.well-known/security.txt">security.txt</a>.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Dependency audit in CI (cargo-audit, npm audit), periodic penetration test</td></tr>
         <tr><td>Secure development (CC8.1)</td><td data-label="What is in place">Memory-safe Rust core; atomic file writes; unreadable data files are set aside, never overwritten; attachments cannot escape their folder (tested).</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Written secure coding standard; fuzzing of the importers and sync parser</td></tr>
@@ -463,6 +471,7 @@ footer a:hover { color: var(--ink); }
     <h2>Security</h2>
     <ul>
       <li><strong>Sync</strong> only talks to devices on your own network that know your pairing code. The key is derived from the code with PBKDF2, and every message is encrypted and authenticated with ChaCha20-Poly1305. Pick a long code and treat it like a password.</li>
+      <li><strong>Cloud sync</strong> encrypts the whole file on your device before upload, with a key derived from your passphrase (PBKDF2-SHA256, 600,000 rounds, random salt) and ChaCha20-Poly1305, which also detects any tampering. A device with the wrong passphrase refuses the file and never overwrites it. Dropbox sign-in uses OAuth with PKCE and an app-folder-only permission, so Dolisty cannot see the rest of your Dropbox and holds no Dropbox password. Pick a long passphrase: anyone who has both your file and your passphrase can read your tasks.</li>
       <li><strong>Your data file</strong> is as safe as your device. Use your operating system's disk encryption (BitLocker, FileVault, LUKS) and a screen lock. Backups you save are not encrypted by Dolisty.</li>
       <li><strong>The assistant</strong> reaches only the Ollama address you set. Keep Ollama on your own computer or network; anything you send to someone else's server is visible to them.</li>
       <li><strong>This website</strong> is static, sends strict security headers, and loads nothing from third parties except the GitHub API call that finds the latest release.</li>

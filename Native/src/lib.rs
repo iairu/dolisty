@@ -1,5 +1,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod cli;
+#[cfg(feature = "cloud")]
+pub mod cloud;
 pub mod core;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;

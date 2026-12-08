@@ -220,6 +220,35 @@ pub fn open_url(url: &str) {
     }
 }
 
+/// The app's own address, without a query (the Dropbox redirect address).
+pub fn page_address() -> String {
+    window()
+        .map(|w| {
+            let l = w.location();
+            format!("{}{}", l.origin().unwrap_or_default(), l.pathname().unwrap_or_default())
+        })
+        .unwrap_or_default()
+}
+
+/// Leave for another page in this tab (signing in to Dropbox).
+pub fn go_to(url: &str) {
+    if let Some(w) = window() {
+        let _ = w.location().set_href(url);
+    }
+}
+
+/// Take `code` and `state` off the address after a sign-in came back.
+fn take_sign_in(query: &str) -> Option<(String, String)> {
+    let code = crate::cloud::query_value(query, "code")?;
+    let state = crate::cloud::query_value(query, "state").unwrap_or_default();
+    if let Some(w) = window() {
+        if let Ok(history) = w.history() {
+            let _ = history.replace_state_with_url(&JsValue::NULL, "", Some(&page_address()));
+        }
+    }
+    Some((code, state))
+}
+
 /// Play a short WAV tone.
 pub fn play_wav(wav: &[u8]) {
     use base64_lite::encode;
@@ -337,7 +366,7 @@ pub use base64_lite::{decode as base64_decode, encode as base64_encode};
 /// Start the app on the page's canvas (`<canvas id="dolisty">`).
 pub fn start() {
     console_error_panic_hook::set_once();
-    let _ = log::set_max_level(log::LevelFilter::Warn);
+    log::set_max_level(log::LevelFilter::Warn);
     persist_storage();
     wasm_bindgen_futures::spawn_local(async {
         let Some(document) = window().and_then(|w| w.document()) else {
@@ -359,6 +388,7 @@ pub fn start() {
             .split('&')
             .find_map(|kv| kv.strip_prefix("page="))
             .map(str::to_string);
+        let mut sign_in = take_sign_in(&query);
         let result = eframe::WebRunner::new()
             .start(
                 canvas,
@@ -369,6 +399,9 @@ pub fn start() {
                     let mut app = app(demo);
                     if let Some(page) = &page {
                         crate::ui::open_page(&mut app, page);
+                    }
+                    if let Some((code, state)) = sign_in.take() {
+                        app.finish_cloud_redirect(code, state, page_address());
                     }
                     Ok(Box::new(crate::ui::Window::new(app, None)))
                 }),

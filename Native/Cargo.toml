@@ -27,7 +27,10 @@ required-features = ["gui"]
 # build on (see Mobile/).
 [features]
 default = ["gui"]
-gui = ["dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys"]
+gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys"]
+# Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
+# with ureq; the web app uses the browser's fetch.
+cloud = ["dep:ureq", "dep:rustls", "dep:pollster"]
 
 [dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "default_fonts"], optional = true }
@@ -55,6 +58,9 @@ rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "t
 socket2 = { version = "0.6", features = ["all"] }
 global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+pollster = { version = "0.4", optional = true }
 
 # The web app (Web/app, served at dolisty.vercel.app/app): the same interface
 # compiled to WebAssembly, with the data kept in the browser's storage.
@@ -66,7 +72,7 @@ getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "HtmlInputElement", "HtmlAudioElement", "HtmlMediaElement", "Storage", "Blob", "BlobPropertyBag", "Url", "File", "FileList", "FileReader", "Event", "Location", "Navigator", "StorageManager", "Notification", "NotificationOptions", "NotificationPermission", "MediaQueryList", "CssStyleDeclaration", "Request", "RequestInit", "Response", "ReadableStream", "ReadableStreamDefaultReader", "AbortController", "AbortSignal"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "HtmlInputElement", "HtmlAudioElement", "HtmlMediaElement", "Storage", "Blob", "BlobPropertyBag", "Url", "File", "FileList", "FileReader", "Event", "Location", "Navigator", "StorageManager", "Notification", "NotificationOptions", "NotificationPermission", "MediaQueryList", "CssStyleDeclaration", "Request", "RequestInit", "Response", "ReadableStream", "ReadableStreamDefaultReader", "AbortController", "AbortSignal", "Headers", "History"] }
 log = "0.4"
 console_error_panic_hook = "0.1"
 

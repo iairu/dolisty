@@ -761,3 +761,35 @@ fn pasting_a_dashed_list_adds_tasks_and_subtasks() {
     assert!(t.task("Clean up").parent_id.is_none());
     assert!(t.app().quick.is_empty(), "nothing is left in the field");
 }
+
+#[test]
+fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
+    // Tall enough that the whole Settings page is on screen.
+    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Cloud sync"));
+    assert!(t.has("Sign in with Dropbox"));
+    t.click("Sign in with Dropbox");
+    assert!(
+        t.app().cloud_ui.pkce.is_none(),
+        "no sign-in without a passphrase"
+    );
+    assert!(t.has("WebDAV (Nextcloud and others)"));
+    t.app().cloud_ui.provider = "webdav".into();
+    t.steps();
+    assert!(t.has("Folder address"));
+    t.app().cloud_ui.passphrase = "a long passphrase".into();
+    t.app().cloud_ui.webdav_url = "http://127.0.0.1:9/nowhere".into();
+    t.steps();
+    t.click("Connect");
+    assert!(t.app().cloud_ui.waiting.is_some() || t.app().cloud_ui.error.is_some());
+    let start = std::time::Instant::now();
+    while t.app().cloud_ui.waiting.is_some() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(20));
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        t.steps();
+    }
+    assert!(t.app().cloud_ui.error.is_some(), "the failed check is shown");
+    assert!(!t.app().data.settings.cloud.enabled);
+}

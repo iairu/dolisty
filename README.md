@@ -37,7 +37,7 @@
   </picture>
 </p>
 
-Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust with a native interface ([egui](https://github.com/emilk/egui)): no browser engine inside, no account, no cloud. It opens instantly and keeps all your tasks in one JSON file on your computer.
+Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust with a native interface ([egui](https://github.com/emilk/egui)): no browser engine inside, no account, no Dolisty cloud. It opens instantly and keeps all your tasks in one JSON file on your computer.
 
 ## Contents
 
@@ -54,6 +54,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Assistant (Ollama)](#assistant-ollama)
 * [Languages](#languages)
 * [Sync between your computers](#sync-between-your-computers)
+* [Cloud sync (Dropbox, WebDAV)](#cloud-sync-dropbox-webdav)
 * [Build from source](#build-from-source)
 * [Roadmap](#roadmap)
 * [Repository layout](#repository-layout)
@@ -72,7 +73,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
 * **Speaks your language:** the whole interface is translatable, available in English, Slovak, Czech, German, French, Spanish, Italian and Portuguese (Brazil), with 15 more languages ready for translators.
-* **Yours:** one JSON file on disk, optional encrypted sync over your own Wi-Fi or LAN, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
+* **Yours:** one JSON file on disk, optional encrypted sync over your own Wi-Fi or LAN or through your own Dropbox or WebDAV storage, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
 
 ## Screenshots
 
@@ -458,6 +459,18 @@ No server and no account. Turn on sync in Settings on two computers and type the
 * Changes are encrypted with a key made from the code (PBKDF2 → ChaCha20-Poly1305).
 * Each task, project and filter is merged on its own: the newest edit wins, and deletions travel too.
 * On networks that block broadcasts, add the other computer's address by hand.
+
+## Cloud sync (Dropbox, WebDAV)
+
+For devices that are not on the same network, and for the [web app](https://dolisty.app/app/), Dolisty can sync through storage you already have. Still no Dolisty server and no account. Turn it on in **Settings → Cloud sync** on each device:
+
+1. Pick **Dropbox** or **WebDAV** (Nextcloud, ownCloud, a NAS and others).
+2. Type a passphrase, the same on every device. It encrypts your data before it leaves the device (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), so the provider only stores bytes it cannot read. Nobody can recover a forgotten passphrase.
+3. **Dropbox:** click *Sign in with Dropbox* and allow Dolisty. The web app comes straight back; the desktop app asks you to paste the code Dropbox shows. Dolisty only gets its own folder (*Apps* in your Dropbox), never the rest. **WebDAV:** type the folder's address, user name and an app password, and click *Connect*. For the web app, the server must allow the page's origin (CORS).
+
+Dolisty keeps one file, `dolisty.sync`, in that folder. Each device reads it every 30 seconds and a few seconds after you change something, merges it with its own copy exactly like network sync (the newest edit of each record wins), and writes the result back only if nobody else wrote in the meantime. A device with the wrong passphrase refuses the file and never overwrites it. Settings and attached files are not synced. The sign-in token stays in that device's settings.
+
+Why these two: Dropbox is the only big provider whose sign-in works entirely in a browser with no server of ours (OAuth with PKCE, CORS on the API) and stays signed in. Google Drive's browser sign-in needs a server-held secret or a new sign-in every hour, OneDrive signs browser apps out every 24 hours, MEGA has no OAuth (it would need your password), and iCloud needs Apple's paid developer program. WebDAV covers everyone who hosts their own. Builds can use their own Dropbox app with `DOLISTY_DROPBOX_KEY=<app key>`.
 
 ## Build from source
 

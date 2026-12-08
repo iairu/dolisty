@@ -546,6 +546,27 @@ pub struct Settings {
     pub plan_day_last: String,
     pub sync: SyncSettings,
     pub assistant: AssistantSettings,
+    pub cloud: CloudSettings,
+}
+
+/// Sync through the person's own cloud storage (see `crate::cloud`). The
+/// sign-in and the passphrase stay on this device: settings are never
+/// synced or exported.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CloudSettings {
+    pub enabled: bool,
+    /// `dropbox` or `webdav`.
+    pub provider: String,
+    /// Encrypts the file in the cloud; the same on every device.
+    pub passphrase: String,
+    /// Dropbox's long-lived refresh token. Empty: not signed in.
+    pub dropbox_token: String,
+    /// The WebDAV folder (`https://cloud.example.com/remote.php/dav/files/me/Dolisty`).
+    pub webdav_url: String,
+    pub webdav_user: String,
+    /// Best an app password, not the account's own.
+    pub webdav_password: String,
 }
 
 /// The assistant pane, answered by a local Ollama server.
@@ -642,6 +663,7 @@ impl Default for Settings {
             plan_day_prompt: false,
             plan_day_last: String::new(),
             sync: SyncSettings::default(),
+            cloud: CloudSettings::default(),
             assistant: AssistantSettings::default(),
         }
     }
