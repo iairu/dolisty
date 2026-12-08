@@ -196,8 +196,10 @@ impl App {
                     self.header_title(ui, 22.0);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if !self.data.settings.assistant.open
-                            && widgets::quiet_button(ui, &p, "Assistant")
-                                .on_hover_text("Ask a local Ollama model about your tasks (A)")
+                            && widgets::quiet_button(ui, &p, crate::i18n::t("Assistant"))
+                                .on_hover_text(crate::i18n::t(
+                                    "Ask a local Ollama model about your tasks (A)",
+                                ))
                                 .clicked()
                         {
                             self.toggle_assistant();
@@ -391,7 +393,7 @@ impl App {
                 self.flip_theme();
                 ui.close();
             }
-            if ui.button("Assistant").clicked() {
+            if ui.button(crate::i18n::t("Assistant")).clicked() {
                 self.toggle_assistant();
                 ui.close();
             }

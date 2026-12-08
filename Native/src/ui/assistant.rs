@@ -11,6 +11,7 @@ use super::app::{Action, App};
 use super::theme;
 use super::widgets;
 use crate::core::ops::AddContext;
+use crate::i18n::{t, t_dyn, tf, tn};
 use crate::ollama::{self, Event, Message, Server};
 use eframe::egui::{self, vec2, Color32, CornerRadius, Id, Key, Ui};
 use std::collections::HashSet;
@@ -222,7 +223,7 @@ impl App {
         self.assistant.thinking = false;
         if let Some(last) = self.assistant.turns.last_mut() {
             if !last.from_user && last.text.is_empty() {
-                last.text = "Stopped.".into();
+                last.text = t("Stopped.").into();
                 last.failed = true;
             }
         }
@@ -307,17 +308,17 @@ impl App {
         let mut add: Vec<((usize, usize), String)> = Vec::new();
 
         ui.horizontal(|ui| {
-            ui.label(egui::RichText::new("Assistant").font(theme::display(18.0)));
+            ui.label(egui::RichText::new(t("Assistant")).font(theme::display(18.0)));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if widgets::quiet_button(ui, &p, "Close")
-                    .on_hover_text("Hide the assistant (A)")
+                if widgets::quiet_button(ui, &p, t("Close"))
+                    .on_hover_text(t("Hide the assistant (A)"))
                     .clicked()
                 {
                     close = true;
                 }
                 if !self.assistant.turns.is_empty()
-                    && widgets::quiet_button(ui, &p, "New chat")
-                        .on_hover_text("Start the conversation over")
+                    && widgets::quiet_button(ui, &p, t("New chat"))
+                        .on_hover_text(t("Start the conversation over"))
                         .clicked()
                 {
                     self.assistant_stop();
@@ -347,18 +348,18 @@ impl App {
                 if self.assistant.turns.is_empty() {
                     ui.add_space(8.0);
                     ui.label(
-                        egui::RichText::new(
+                        egui::RichText::new(t(
                             "Ask about your tasks, plan the day, or break a big task into steps. \
                              Everything stays on this computer.",
-                        )
+                        ))
                         .color(p.muted),
                     );
                     if ready {
                         ui.add_space(8.0);
                         for prompt in [
-                            "Plan my day",
-                            "What is overdue or due soon?",
-                            "Break the open task into subtasks",
+                            t("Plan my day"),
+                            t("What is overdue or due soon?"),
+                            t("Break the open task into subtasks"),
                         ] {
                             if ui.button(prompt).clicked() {
                                 self.assistant.input = prompt.into();
@@ -394,9 +395,9 @@ impl App {
                             ui.spinner();
                             ui.label(
                                 egui::RichText::new(if self.assistant.thinking {
-                                    "Thinking…"
+                                    t("Thinking…")
                                 } else {
-                                    "Writing…"
+                                    t("Writing…")
                                 })
                                 .color(p.muted),
                             );
@@ -418,10 +419,10 @@ impl App {
                             let done = self.assistant.added.contains(&(i, n));
                             ui.horizontal(|ui| {
                                 let can_add = !done && !(busy && last);
-                                let label = if done { "Added" } else { "Add" };
+                                let label = if done { t("Added") } else { t("Add") };
                                 if ui
                                     .add_enabled(can_add, egui::Button::new(label).small())
-                                    .on_hover_text("Add this task to the Inbox")
+                                    .on_hover_text(t("Add this task to the Inbox"))
                                     .clicked()
                                 {
                                     add.push(((i, n), task.clone()));
@@ -445,7 +446,7 @@ impl App {
                         .iter()
                         .filter(|(n, _)| !self.assistant.added.contains(&(i, *n)))
                         .collect();
-                    if open.len() >= 2 && !(busy && last) && ui.button("Add all").clicked() {
+                    if open.len() >= 2 && !(busy && last) && ui.button(t("Add all")).clicked() {
                         add.extend(open.iter().map(|(n, t)| ((i, *n), t.clone())));
                     }
                 }
@@ -454,9 +455,9 @@ impl App {
         ui.add_space(6.0);
         let busy = self.assistant.busy();
         let hint = if ready {
-            "Ask anything. Enter sends, Shift+Enter adds a line."
+            t("Ask anything. Enter sends, Shift+Enter adds a line.")
         } else {
-            "Waiting for Ollama…"
+            t("Waiting for Ollama…")
         };
         let edit = ui.add_enabled(
             ready,
@@ -484,13 +485,13 @@ impl App {
         }
         ui.horizontal(|ui| {
             if busy {
-                if widgets::quiet_button(ui, &p, "Stop").clicked() {
+                if widgets::quiet_button(ui, &p, t("Stop")).clicked() {
                     stop = true;
                 }
             } else {
                 let can = ready && !self.assistant.input.trim().is_empty();
                 ui.add_enabled_ui(can, |ui| {
-                    if widgets::primary_button(ui, &p, "Send").clicked() {
+                    if widgets::primary_button(ui, &p, t("Send")).clicked() {
                         send = true;
                     }
                 });
@@ -524,21 +525,24 @@ impl App {
         if self.assistant.searching() && self.assistant.server.is_none() {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(small("Looking for Ollama…", p.muted));
+                ui.label(small(t("Looking for Ollama…"), p.muted));
             });
             return;
         }
         if let Some(server) = self.assistant.server.clone() {
             if server.models.is_empty() {
                 ui.label(small(
-                    &format!("Ollama {} has no models yet.", server.version),
+                    &tf!(
+                        "Ollama {version} has no models yet.",
+                        version = server.version
+                    ),
                     p.accent_text,
                 ));
                 ui.label(small(
-                    "Download one in a terminal, for example: ollama pull llama3.2",
+                    t("Download one in a terminal, for example: ollama pull llama3.2"),
                     p.muted,
                 ));
-                if ui.button("Check again").clicked() {
+                if ui.button(t("Check again")).clicked() {
                     self.assistant.search_again();
                 }
                 return;
@@ -549,8 +553,8 @@ impl App {
                 egui::Layout::right_to_left(egui::Align::Center),
                 |ui| {
                     if ui
-                        .small_button("Refresh")
-                        .on_hover_text("Look for Ollama and its models again")
+                        .small_button(t("Refresh"))
+                        .on_hover_text(t("Look for Ollama and its models again"))
                         .clicked()
                     {
                         self.assistant.search_again();
@@ -566,9 +570,9 @@ impl App {
                             }
                         })
                         .response
-                        .on_hover_text("The model that answers")
+                        .on_hover_text(t("The model that answers"))
                         .widget_info(|| {
-                            egui::WidgetInfo::labeled(egui::Role::ComboBox, true, "Model")
+                            egui::WidgetInfo::labeled(egui::Role::ComboBox, true, t("Model"))
                         });
                     if *model != before {
                         self.settings_changed();
@@ -576,11 +580,11 @@ impl App {
                 },
             );
             ui.label(small(
-                &format!(
-                    "Ollama {} at {} ({})",
-                    server.version,
-                    server.url.trim_start_matches("http://"),
-                    server.found_by
+                &tf!(
+                    "Ollama {version} at {address} ({source})",
+                    version = server.version,
+                    address = server.url.trim_start_matches("http://"),
+                    source = t_dyn(&server.found_by)
                 ),
                 p.muted,
             ));
@@ -588,18 +592,18 @@ impl App {
         }
         if let Some(tried) = self.assistant.not_found.clone() {
             ui.label(small(
-                "Ollama is not running, or could not be reached.",
+                t("Ollama is not running, or could not be reached."),
                 p.accent_text,
             ));
             ui.add_space(2.0);
             for line in [
-                "Install it from ollama.com and start it (Windows, macOS and Linux).",
-                "In WSL, run ollama serve inside WSL. If Windows cannot reach it, start it with OLLAMA_HOST=0.0.0.0 ollama serve.",
-                "Elsewhere on the network: type its address in Settings, under Assistant.",
+                t("Install it from ollama.com and start it (Windows, macOS and Linux)."),
+                t("In WSL, run ollama serve inside WSL. If Windows cannot reach it, start it with OLLAMA_HOST=0.0.0.0 ollama serve."),
+                t("Elsewhere on the network: type its address in Settings, under Assistant."),
             ] {
                 ui.label(small(&format!("•  {line}"), p.muted));
             }
-            egui::CollapsingHeader::new(small("Addresses tried", p.muted))
+            egui::CollapsingHeader::new(small(t("Addresses tried"), p.muted))
                 .id_salt("assistant-tried")
                 .show(ui, |ui| {
                     for (url, why) in &tried {
@@ -607,10 +611,10 @@ impl App {
                     }
                 });
             ui.horizontal(|ui| {
-                if ui.button("Try again").clicked() {
+                if ui.button(t("Try again")).clicked() {
                     self.assistant.search_again();
                 }
-                if ui.button("Settings").clicked() {
+                if ui.button(t("Settings")).clicked() {
                     self.act(Action::GoPage(super::app::Page::Settings));
                 }
             });
@@ -620,48 +624,49 @@ impl App {
     /// The Assistant section of the Settings page.
     pub(crate) fn settings_assistant(&mut self, ui: &mut Ui) {
         let p = self.pal;
-        super::pages::heading(ui, "Assistant");
+        super::pages::heading(ui, t("Assistant"));
         let before = self.data.settings.assistant.clone();
         let a = &mut self.data.settings.assistant;
-        ui.checkbox(&mut a.open, "Show the assistant pane (A)");
+        ui.checkbox(&mut a.open, t("Show the assistant pane (A)"));
         egui::Grid::new("settings-assistant")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label("Ollama address");
+                ui.label(t("Ollama address"));
                 ui.add(
                     egui::TextEdit::singleline(&mut a.url)
-                        .hint_text("Automatic")
+                        .hint_text(t("Automatic"))
                         .desired_width(240.0),
                 )
-                .on_hover_text(
+                .on_hover_text(t(
                     "Leave empty to look on this computer, in WSL and at OLLAMA_HOST. \
                      Or type host:port, such as 192.168.1.20:11434.",
-                );
+                ));
                 ui.end_row();
             });
         ui.checkbox(
             &mut a.share_tasks,
-            "Tell the model about my open tasks, so it can plan with them",
+            t("Tell the model about my open tasks, so it can plan with them"),
         );
         let url_ok = a.url.trim().is_empty() || ollama::normalise_url(&a.url).is_some();
         if !url_ok {
             ui.label(
-                egui::RichText::new("This is not an address Ollama can be reached at.")
+                egui::RichText::new(t("This is not an address Ollama can be reached at."))
                     .color(p.accent_text),
             );
         }
         let status = match (&self.assistant.server, self.assistant.searching()) {
-            (_, true) => "Looking for Ollama…".to_string(),
-            (Some(s), _) => format!(
-                "Connected to Ollama {} at {}, {} model{}.",
-                s.version,
-                s.url.trim_start_matches("http://"),
-                s.models.len(),
-                if s.models.len() == 1 { "" } else { "s" }
+            (_, true) => t("Looking for Ollama…").to_string(),
+            (Some(s), _) => tf!(
+                "Connected to Ollama {version} at {address}, {models}.",
+                version = s.version,
+                address = s.url.trim_start_matches("http://"),
+                models = tn!("{n} model", "{n} models", s.models.len())
             ),
-            (None, _) if self.assistant.not_found.is_some() => "Ollama was not found.".into(),
-            (None, _) => "Not looked for yet.".into(),
+            (None, _) if self.assistant.not_found.is_some() => {
+                t("Ollama was not found.").to_string()
+            }
+            (None, _) => t("Not looked for yet.").to_string(),
         };
         ui.horizontal(|ui| {
             ui.label(
@@ -669,16 +674,14 @@ impl App {
                     .font(theme::body(12.0))
                     .color(p.muted),
             );
-            if ui.button("Find Ollama").clicked() {
+            if ui.button(t("Find Ollama")).clicked() {
                 self.assistant.search_again();
                 // Settings may be open with the pane closed: search anyway.
                 self.assistant_find_now(ui.ctx());
             }
         });
         ui.label(
-            egui::RichText::new(
-                "Answers come from Ollama on your own computer or network; nothing is sent elsewhere.",
-            )
+            egui::RichText::new(t("Answers come from Ollama on your own computer or network; nothing is sent elsewhere."))
             .font(theme::body(12.0))
             .color(p.muted),
         );

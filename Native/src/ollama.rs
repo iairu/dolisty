@@ -133,7 +133,7 @@ pub fn candidates(custom: &str) -> Vec<Candidate> {
     };
     if !custom.trim().is_empty() {
         // An address typed in Settings is the only one tried.
-        push(normalise_url(custom), "Settings");
+        push(normalise_url(custom), crate::i18n::mark("Settings"));
         return out;
     }
     if let Ok(host) = std::env::var("OLLAMA_HOST") {
@@ -141,15 +141,15 @@ pub fn candidates(custom: &str) -> Vec<Candidate> {
     }
     push(
         Some(format!("http://127.0.0.1:{DEFAULT_PORT}")),
-        "this computer",
+        crate::i18n::mark("this computer"),
     );
     #[cfg(windows)]
     for ip in wsl_addresses() {
-        push(normalise_url(&ip), "WSL");
+        push(normalise_url(&ip), crate::i18n::mark("WSL"));
     }
     #[cfg(target_os = "linux")]
     if let Some(ip) = windows_host_from_wsl() {
-        push(normalise_url(&ip), "Windows");
+        push(normalise_url(&ip), crate::i18n::mark("Windows"));
     }
     out
 }
