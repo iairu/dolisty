@@ -71,6 +71,12 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .top nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
+.top nav a { white-space: nowrap; }
+.menu-btn { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; padding: 0 11px; flex-direction: column; justify-content: center; gap: 4px; margin-left: auto; }
+.menu-btn span { display: block; height: 2px; border-radius: 1px; background: var(--ink); transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 16px var(--font-body); text-decoration: none; border-radius: 12px; padding: 13px 20px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: transform .15s, background .15s, border-color .15s; }
 .btn:hover { transform: translateY(-1px); }
 .btn.primary { background: var(--red); color: var(--on-red); }
@@ -281,7 +287,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
 @media (max-width: 980px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile.wide { grid-column: span 2; grid-template-columns: minmax(0, 1fr); }
-  .focus, .cmp-top { grid-template-columns: minmax(0, 1fr); }
+  .cmp-top { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
@@ -289,6 +295,73 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   .cmp { font-size: 13px; } .cmp th, .cmp td { padding: 7px 6px; } .cmp td.c { width: auto; }
   .cbar { grid-template-columns: 6.2em minmax(0, 1fr) 3em; }
   .dev i { width: 76px; height: 52px; }
+}
+
+
+/* responsive refinements */
+@media (max-width: 1240px) { .float { display: none; } }
+@media (max-width: 1000px) {
+  .top .wrap { gap: 12px; }
+  .menu-btn { display: flex; order: 3; margin-left: 0; }
+  .top .btn.small { margin-left: auto; }
+  .top nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column; gap: 0; margin: 0; padding: 8px 18px 16px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px -18px rgba(0,0,0,.35); font-size: 17px; }
+  .top nav.open { display: flex; }
+  .top nav a { padding: 12px 6px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .top nav a:last-child { border-bottom: 0; }
+  .grid .feat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 980px) {
+  .local { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .local p { max-width: 62ch; }
+  .path span { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 980px) and (min-width: 721px) { .bento .tile:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 720px) {
+  .grid .feat:last-child:nth-child(odd) { grid-column: auto; }
+  .focus { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .shell { font-size: 12px; padding: 14px 16px; }
+  .path span { white-space: normal; overflow-wrap: anywhere; }
+  .path b { display: block; min-width: 0; }
+  /* comparison: one feature per block, six dots underneath */
+  .cmp-scroll { overflow: visible; border-radius: 12px; }
+  .cmp, .cmp thead, .cmp tbody { display: block; }
+  .cmp thead { position: sticky; top: 64px; z-index: 2; }
+  .cmp tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cmp thead th:first-child { display: none; }
+  .cmp thead th { white-space: normal; font-size: 11px; line-height: 1.2; padding: 10px 2px; text-align: center; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+  .cmp thead th.me { background: color-mix(in srgb, var(--red) 6%, var(--paper)); }
+  .cmp td { display: block; }
+  .cmp td.f { grid-column: 1 / -1; border-bottom: 0; padding: 10px 12px 2px; min-width: 0; font-size: 14px; }
+  .cmp td.c { width: auto; padding: 6px 0 10px; }
+  .cmp tr.cat td { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .stats { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stats div { display: flex; align-items: baseline; gap: 10px; }
+  .stats b { font-size: 24px; }
+  .keys div { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .keys .k { min-width: 0; }
+  .qinput { font-size: 14px; padding: 14px; }
+  .qresult .when { margin-left: 0; width: 100%; }
+  .tile { padding: 22px; }
+  .dl { border-radius: 22px; padding: 28px 20px; }
+  .plat { padding: 14px; gap: 12px; }
+  .ctas { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+  .ctas .btn { justify-content: center; }
+  .facts { font-size: 12px; gap: 4px 16px; }
+  .tab { padding: 8px 13px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .top .btn.small { padding: 8px 11px; }
+  .wm { font-size: 22px; }
+  .cbar { grid-template-columns: 5.6em minmax(0, 1fr) 2.8em; gap: 8px; }
+  .cmp thead th { font-size: 10px; letter-spacing: -.01em; padding: 8px 1px; }
+}
+.habit { container-type: inline-size; }
+@container (max-width: 360px) {
+  .hrow { grid-template-columns: minmax(0, 1fr) repeat(7, 13px); gap: 4px; }
+  .hd { width: 13px; height: 13px; border-radius: 4px; }
+  .hrow em { display: none; }
 }
 
 /* reveal */
@@ -301,11 +374,8 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   .vcap { position: static; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .float { display: none; }
 }
 @media (max-width: 720px) {
-  .top nav { display: none; }
-  .top .btn { margin-left: auto; }
   .grid, .local { grid-template-columns: minmax(0, 1fr); }
   .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .legend { grid-template-columns: minmax(0, 1fr); }
@@ -338,13 +408,14 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
 <header class="top" id="top">
   <div class="wrap">
     <a class="lockup" href="#" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
-    <nav aria-label="Sections">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Sections" id="site-nav">
       <a href="#quick-add">Quick add</a>
       <a href="#views">Views</a>
       <a href="#features">Features</a>
       <a href="#new">New in 0.3</a>
       <a href="#compare">Compare</a>
-      <a href="https://github.com/iairu/twodolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
     </nav>
     <a class="btn primary small" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
   </div>
@@ -360,7 +431,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
       <p class="lead">Dolisty is a fast desktop task manager for people who run their day from the keyboard. Tasks inside tasks, a mind map for each one, list, board, calendar, matrix and timeline views, a focus timer and habits, and a game mode that pays you in karma for every tick. Now it syncs between your computers without a cloud.</p>
       <div class="ctas">
         <a class="btn primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="hero-dl-label">Download Dolisty</span></a>
-        <a class="btn ghost" href="https://github.com/iairu/twodolisty"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub</a>
+        <a class="btn ghost" href="https://github.com/iairu/dolisty"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub</a>
       </div>
       <div class="facts"><span>Version 0.3</span><span>Starts instantly</span><span>No account</span><span>Syncs over your own network</span><span>MIT licensed</span></div>
     </div>
@@ -445,7 +516,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
     <div class="head rv">
       <div class="eyebrow">New in 0.3</div>
       <h2>Catch tasks anywhere. Plan further ahead.</h2>
-      <p class="lead">The biggest Dolisty release yet: sync between your computers, quick add from any app, a command line, importers from other apps, and planning tools that used to need a subscription elsewhere.</p>
+      <p class="lead">The biggest Dolisty release yet: sync between your computers, quick add from any app, a command line, importers, a private AI assistant, five more languages, and planning tools that used to need a subscription elsewhere.</p>
     </div>
     <div class="bento rv">
       <div class="tile wide sync">
@@ -478,6 +549,9 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
       <div class="tile"><span class="badge">Schedule</span><h3>Deadlines, lengths, early reminders</h3><p>A deadline apart from the day you plan to do it, typed as <code>{friday}</code>, and a length, typed as <code>for 1h30m</code>, so the week view draws real blocks. Add as many reminders ahead of time as you like.</p></div>
       <div class="tile"><span class="badge">Filters</span><h3>Saved filters</h3><p>Build smart lists with a small query language and pin them in the sidebar. The editor shows a live count as you type.</p><code class="q">(today | overdue) &amp; p1 &amp; !#Errands</code></div>
       <div class="tile"><span class="badge">Calendar</span><h3>Calendar feeds</h3><p>Write your dated tasks to an .ics file any calendar app can subscribe to, and show events from .ics files in Dolisty's week view.</p></div>
+      <div class="tile"><span class="badge">Assistant</span><h3>An assistant that stays home</h3><p>Ask about your day, what's overdue, or how to break a task down. It runs on your own Ollama, sees only what you allow, and its suggested tasks go in with one click.</p></div>
+      <div class="tile"><span class="badge">Languages</span><h3>In your language</h3><p>The whole interface in English, Slovak, Czech, German, French and Spanish, with dates and plurals done properly. More languages are on the way.</p></div>
+      <div class="tile"><span class="badge">Text lists</span><h3>Paste a list, get tasks</h3><p>Paste dashed, indented lines from any note and they become tasks with subtasks. Export them back the same way, or as a CSV that imports cleanly.</p></div>
       <div class="tile"><span class="badge">Lists</span><h3>Someday, Logbook and templates</h3><p>A Someday list for ideas without a date, a searchable Logbook of everything you finished, and templates that copy a whole project or task in one go.</p></div>
     </div>
   </div>
@@ -586,7 +660,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
     <div class="head rv">
       <div class="eyebrow">Compare</div>
       <h2>How Dolisty stacks up.</h2>
-      <p class="lead">Dolisty 0.3 against five popular task managers, across <span id="cN"></span> features. The others are scored on their current paid plans, so a feature behind a paywall still counts. Dolisty is free.</p>
+      <p class="lead">Dolisty against five popular task managers, across <span id="cN"></span> features. The others are scored on their current paid plans, so a feature behind a paywall still counts. Dolisty is free.</p>
     </div>
     <div class="cmp-top rv">
       <div>
@@ -594,9 +668,9 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
         <div class="dots-legend"><span><i class="dot y"></i>Has it</span><span><i class="dot p"></i>Partly</span><span><i class="dot n"></i>Missing</span><span class="muted">A partial counts as half.</span></div>
       </div>
       <div class="leads">
-        <div><h3>Only in Dolisty</h3><p>A mind map for every task, unlimited subtask levels, and sync between computers with no account and no server.</p></div>
+        <div><h3>Only in Dolisty</h3><p>A mind map for every task, unlimited subtask levels, sync between computers with no account and no server, and an AI assistant that runs on your own machine.</p></div>
         <div><h3>Free, local, open</h3><p>Every feature below is included. Things is also account-free, but it is Apple-only and paid.</p></div>
-        <div><h3>Still missing</h3><p>Mobile apps, a web app, sharing with other people, an AI assistant and location reminders. Dolisty is a desktop app for one person.</p></div>
+        <div><h3>Still missing</h3><p>Mobile apps, a web app, sharing with other people, location reminders and capture from email. Dolisty is a desktop app for one person.</p></div>
       </div>
     </div>
     <div class="filters" id="cFlt" role="group" aria-label="Filter the comparison">
@@ -623,17 +697,17 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
           <div class="plat" data-os="windows">
             <svg class="os" aria-hidden="true"><use href="#i-win"/></svg>
             <div><b>Windows</b><span>Setup wizard, 64-bit</span></div>
-            <div class="acts" id="dl-win"><a class="btn primary small" href="https://github.com/iairu/twodolisty/releases">Get .msi</a></div>
+            <div class="acts" id="dl-win"><a class="btn primary small" href="https://github.com/iairu/dolisty/releases">Get .msi</a></div>
           </div>
           <div class="plat" data-os="linux">
             <svg class="os" aria-hidden="true"><use href="#i-linux"/></svg>
             <div><b>Linux</b><span>AppImage for any distribution, or a .deb</span></div>
-            <div class="acts" id="dl-linux"><a class="btn primary small" href="https://github.com/iairu/twodolisty/releases">AppImage</a><a class="btn ghost small" href="https://github.com/iairu/twodolisty/releases">.deb</a></div>
+            <div class="acts" id="dl-linux"><a class="btn primary small" href="https://github.com/iairu/dolisty/releases">AppImage</a><a class="btn ghost small" href="https://github.com/iairu/dolisty/releases">.deb</a></div>
           </div>
           <div class="plat" data-os="mac">
             <svg class="os" aria-hidden="true"><use href="#i-apple"/></svg>
             <div><b>macOS</b><span>Build from source with Rust: <code>cargo run --release</code> in <code>Native/</code></span></div>
-            <div class="acts"><a class="btn ghost small" href="https://github.com/iairu/twodolisty#native-app-windows-linux">How to build</a></div>
+            <div class="acts"><a class="btn ghost small" href="https://github.com/iairu/dolisty#native-app-windows-linux">How to build</a></div>
           </div>
         </div>
         <p class="note">Installers are published on GitHub with every Dolisty release. Windows may ask for permission to install for all users.</p>
@@ -649,18 +723,23 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
     <a class="lockup sm" href="#" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
     <span>Free and open source under the MIT license. Other apps are named only for comparison and belong to their owners.</span>
     <nav aria-label="Footer">
-      <a href="https://github.com/iairu/twodolisty">GitHub</a>
-      <a href="https://github.com/iairu/twodolisty/releases">Releases</a>
-      <a href="https://github.com/iairu/twodolisty/issues">Report a problem</a>
-      <a href="https://github.com/iairu/twodolisty/blob/master/LICENSE">License</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
+      <a href="https://github.com/iairu/dolisty/blob/master/LICENSE">License</a>
     </nav>
   </div>
 </footer>
 
 <script>
 (function () {
-  var REPO = "iairu/twodolisty";
+  var REPO = "iairu/dolisty";
   var RELEASES = "https://github.com/" + REPO + "/releases";
+
+  // Menu on narrow screens
+  var menuBtn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
+  menuBtn.addEventListener("click", function () { var open = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(open)); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 
   // Sticky bar border
   var top = document.getElementById("top");
@@ -766,8 +845,8 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
     ["Capture", [
       ["Quick add with natural language", "yyypyy", "Dolisty reads dates, times, deadlines, lengths, p1 to p4, #project, @tag and repeats. Things reads dates only."],
       ["Quick add from any app (global shortcut)", "yyynyp", "Dolisty: Ctrl+Alt+Space by default, and a tray icon on Windows.", 1],
-      ["Capture from email, browser or chat", "nyyyyy", "Forwarding addresses, browser extensions, Outlook flags, Mail to Things, WhatsApp."],
-      ["Voice or AI capture", "nyynpy", ""],
+      ["Capture from email, browser or chat", "nyyyyy", "Forwarding addresses, browser extensions, Outlook flags, Mail to Things, WhatsApp. Dolisty can paste a whole list from anywhere, but has no inbox address or extension."],
+      ["Voice or AI capture", "pyynpy", "Dolisty's assistant suggests tasks you can add with one click; no voice input.", 1],
       ["Task and project templates", "yyynpy", "Things duplicates projects or uses Shortcuts.", 1]]],
     ["Organize", [
       ["Projects or lists", "yyyyyy", ""],
@@ -805,7 +884,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
       ["Habit tracker", "ynynnn", "", 1],
       ["Points, levels, streaks, achievements", "yypnnn", "Dolisty game mode, Todoist Karma, TickTick achievement score."],
       ["Productivity statistics", "yyynnn", "", 1],
-      ["AI assistant", "nyynny", ""]]],
+      ["AI assistant", "yyynny", "Dolisty's runs on your own computer through Ollama, so nothing leaves it.", 1]]],
     ["Platforms and data", [
       ["Sync between devices", "pyyyyy", "Dolisty syncs computers on the same network, encrypted, with no account. The others sync through their own cloud.", 1],
       ["Mobile apps", "nyyypy", "Things is iPhone and iPad only."],
@@ -824,7 +903,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
       ["Drag and drop", "yyyyyy", ""],
       ["Multi-select and bulk edit", "yyynyp", ""],
       ["Themes", "yyyppp", "Dolisty has 20."],
-      ["Languages other than English", "nyyyyy", ""]]]
+      ["Languages other than English", "yyyyyy", "Dolisty: Slovak, Czech, German, French and Spanish so far.", 1]]]
   ];
   var rows = [];
   CMP.forEach(function (c) { c[1].forEach(function (f) { rows.push({ c: c[0], n: f[0], s: f[1], note: f[2], nw: f[3] }); }); });
@@ -843,7 +922,8 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
     bo.observe(barsEl);
   } else grow();
   var L = { y: "Has it", p: "Partly", n: "Missing" };
-  document.getElementById("cHead").innerHTML = "<th>Feature</th>" + APPS.map(function (a, i) { return '<th class="c' + (i === 0 ? " me" : "") + '">' + a + "</th>"; }).join("");
+  var HEAD = { "TickTick": "Tick&shy;Tick", "Things 3": "Things 3", "MS To Do": "MS To Do" };
+  document.getElementById("cHead").innerHTML = "<th>Feature</th>" + APPS.map(function (a, i) { return '<th class="c' + (i === 0 ? " me" : "") + '">' + (HEAD[a] || a) + "</th>"; }).join("");
   var lead = function (r) { return r.s[0] === "y" && r.s.slice(1).split("").filter(function (x) { return x === "y"; }).length <= 1; };
   var F = "all";
   var drawCmp = function () {

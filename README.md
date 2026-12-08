@@ -13,10 +13,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iairu/twodolisty/actions/workflows/dolisty.yml"><img alt="Build" src="https://github.com/iairu/twodolisty/actions/workflows/dolisty.yml/badge.svg?branch=master"></a>
+  <a href="https://github.com/iairu/dolisty/actions/workflows/dolisty.yml"><img alt="Build" src="https://github.com/iairu/dolisty/actions/workflows/dolisty.yml/badge.svg?branch=master"></a>
   <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-E8321F">
   <img alt="Windows and Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20(source)-1a1a1a">
   <img alt="Rust and egui" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20egui-1a1a1a">
+  <a href="https://github.com/iairu/dolisty/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/iairu/dolisty?style=flat&logo=github&color=E8321F"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1a1a1a"></a>
 </p>
 
@@ -26,7 +27,7 @@
   <a href="#features">Features</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="#roadmap">Roadmap</a> ·
-  <a href="https://github.com/iairu/twodolisty/issues">Report a problem</a>
+  <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
 </p>
 
 <p align="center">
@@ -42,6 +43,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 
 * [Highlights](#highlights)
 * [Screenshots](#screenshots)
+* [How Dolisty compares](#how-dolisty-compares)
 * [Download](#download)
 * [Project status](#project-status)
 * [Features](#features)
@@ -50,12 +52,14 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Command line](#command-line)
 * [Your data](#your-data)
 * [Assistant (Ollama)](#assistant-ollama)
+* [Languages](#languages)
 * [Sync between your computers](#sync-between-your-computers)
 * [Build from source](#build-from-source)
 * [Roadmap](#roadmap)
 * [Repository layout](#repository-layout)
 * [Brand](#brand)
 * [Legacy web and Tauri app](#legacy-web-and-tauri-app)
+* [Star history](#star-history)
 * [License](#license)
 
 ## Highlights
@@ -66,7 +70,9 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Planning built in:** deadlines apart from due dates, durations, multiple reminders, Someday, saved filters with a query language, and "Plan my day".
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
-* **Yours:** one JSON file on disk, optional encrypted sync over your own Wi-Fi or LAN, import from Todoist, TickTick, Microsoft To Do and .ics, and a command line.
+* **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
+* **Speaks your language:** the whole interface is translatable, available in English, Slovak, Czech, German, French, Spanish, Italian and Portuguese (Brazil), with 15 more languages ready for translators.
+* **Yours:** one JSON file on disk, optional encrypted sync over your own Wi-Fi or LAN, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
 
 ## Screenshots
 
@@ -148,6 +154,107 @@ All screenshots are taken automatically by CI from the demo data on every build,
   </tr>
 </table>
 
+## How Dolisty compares
+
+From the [comparison on dolisty.vercel.app](https://dolisty.vercel.app/#compare): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
+
+| App | Score | | Has it | Partly |
+| --- | ---: | --- | ---: | ---: |
+| TickTick | 91% | `██████████████████░░` | 48 | 4 |
+| **Dolisty** | **85%** | `█████████████████░░░` | 44 | 6 |
+| Todoist | 85% | `█████████████████░░░` | 46 | 2 |
+| Any.do | 66% | `█████████████░░░░░░░` | 29 | 15 |
+| Things 3 | 55% | `███████████░░░░░░░░░` | 24 | 13 |
+| MS To Do | 46% | `█████████░░░░░░░░░░░` | 18 | 15 |
+
+**By category** (points out of the number of features; 🏆 marks the best score):
+
+| Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Capture | 5 | 3.5 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 |
+| Organize | 11 | 11 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 |
+| Schedule | 8 | 7 🏆 | 7 🏆 | 7 🏆 | 3.5 | 5.5 | 6 |
+| Views | 9 | 8.5 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 |
+| Focus and motivation | 5 | 5 🏆 | 3 | 4.5 | 0 | 0 | 1 |
+| Platforms and data | 11 | 6 | 9.5 🏆 | 9.5 🏆 | 7.5 | 5.5 | 8 |
+| Interface | 6 | 6 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 |
+
+**Dolisty has, most others don't:** Eisenhower matrix · Timeline · Mind map per task · Focus or Pomodoro timer · Habit tracker · Points, levels, streaks, achievements · Works without an account · Free, open source.
+
+**Dolisty missing or partial:** Capture from email, browser or chat · Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Sync between devices (partly) · Mobile apps · Desktop on Windows, macOS and Linux (partly) · Web app · Sharing and assignees · API, automation or command line (partly) · Tray, widgets or menu bar (partly).
+
+Other apps were checked against their help pages and changelogs on 8 December 2026. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.
+
+<details>
+<summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing; <sup>0.3</sup> = new or improved in Dolisty 0.3)</summary>
+
+| Feature | Dolisty | Todoist | TickTick | MS To Do | Things 3 | Any.do |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Capture** | | | | | | |
+| Quick add with natural language | ● | ● | ● | ◐ | ● | ● |
+| Quick add from any app (global shortcut) <sup>0.3</sup> | ● | ● | ● | ○ | ● | ◐ |
+| Capture from email, browser or chat | ○ | ● | ● | ● | ● | ● |
+| Voice or AI capture <sup>0.3</sup> | ◐ | ● | ● | ○ | ◐ | ● |
+| Task and project templates <sup>0.3</sup> | ● | ● | ● | ○ | ◐ | ● |
+| **Organize** | | | | | | |
+| Projects or lists | ● | ● | ● | ● | ● | ● |
+| Folders or groups of projects | ● | ● | ● | ● | ● | ◐ |
+| Sections or headings | ● | ● | ● | ○ | ● | ● |
+| Subtasks | ● | ● | ● | ◐ | ◐ | ◐ |
+| Tags | ● | ● | ● | ○ | ● | ● |
+| Priorities | ● | ● | ● | ◐ | ○ | ◐ |
+| Saved filters or smart lists <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ◐ |
+| Markdown notes | ● | ● | ● | ◐ | ● | ◐ |
+| Attachments with previews | ● | ● | ● | ● | ○ | ● |
+| Comments | ● | ● | ● | ○ | ○ | ● |
+| Notes without a checkbox | ● | ● | ● | ○ | ○ | ○ |
+| **Schedule** | | | | | | |
+| Due date and time | ● | ● | ● | ● | ● | ● |
+| Recurring tasks | ● | ● | ● | ● | ● | ● |
+| Deadline apart from the do date <sup>0.3</sup> | ● | ● | ● | ○ | ● | ○ |
+| Durations or time estimates <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ○ |
+| Reminders with snooze | ● | ● | ● | ● | ● | ● |
+| Early or multiple reminders <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ● |
+| Location reminders | ○ | ● | ● | ○ | ○ | ● |
+| Someday or later list <sup>0.3</sup> | ● | ○ | ○ | ○ | ● | ● |
+| **Views** | | | | | | |
+| Today, upcoming and inbox | ● | ● | ● | ● | ● | ● |
+| Kanban board | ● | ● | ● | ○ | ○ | ● |
+| Calendar, month and week | ● | ● | ● | ○ | ◐ | ● |
+| Calendar sync <sup>0.3</sup> | ◐ | ● | ● | ● | ◐ | ● |
+| Eisenhower matrix <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
+| Timeline <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
+| Daily planning <sup>0.3</sup> | ● | ◐ | ◐ | ● | ● | ● |
+| Logbook of finished tasks <sup>0.3</sup> | ● | ● | ● | ● | ● | ◐ |
+| Mind map per task | ● | ○ | ○ | ○ | ○ | ○ |
+| **Focus and motivation** | | | | | | |
+| Focus or Pomodoro timer <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
+| Habit tracker <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
+| Points, levels, streaks, achievements | ● | ● | ◐ | ○ | ○ | ○ |
+| Productivity statistics <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ○ |
+| AI assistant <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ● |
+| **Platforms and data** | | | | | | |
+| Sync between devices <sup>0.3</sup> | ◐ | ● | ● | ● | ● | ● |
+| Mobile apps | ○ | ● | ● | ● | ◐ | ● |
+| Desktop on Windows, macOS and Linux | ◐ | ● | ● | ◐ | ◐ | ◐ |
+| Web app | ○ | ● | ● | ● | ○ | ● |
+| Works without an account | ● | ◐ | ◐ | ◐ | ● | ◐ |
+| Export and backups | ● | ● | ● | ◐ | ◐ | ◐ |
+| Import from other apps <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ◐ |
+| Sharing and assignees | ○ | ● | ● | ● | ○ | ● |
+| API, automation or command line <sup>0.3</sup> | ◐ | ● | ● | ◐ | ◐ | ● |
+| Tray, widgets or menu bar <sup>0.3</sup> | ◐ | ● | ● | ◐ | ● | ● |
+| Free, open source | ● | ○ | ○ | ◐ | ○ | ○ |
+| **Interface** | | | | | | |
+| Undo and redo | ● | ● | ◐ | ● | ● | ◐ |
+| Keyboard shortcuts | ● | ● | ● | ◐ | ● | ◐ |
+| Drag and drop | ● | ● | ● | ● | ● | ● |
+| Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ |
+| Themes | ● | ● | ● | ◐ | ◐ | ◐ |
+| Languages other than English <sup>0.3</sup> | ● | ● | ● | ● | ● | ● |
+
+</details>
+
 ## Download
 
 | Platform | Package | Notes |
@@ -156,10 +263,10 @@ All screenshots are taken automatically by CI from the demo data on every build,
 | **Linux** x86-64 | `.AppImage` or `.deb` | AppImage runs on any distribution: `chmod +x` it and start it. |
 | **macOS** | build from source | `cargo run --release` in `Native/`. A signed `.dmg` is not offered yet (see [Project status](#project-status)). |
 
-Installers are published on the [Releases page](https://github.com/iairu/twodolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.vercel.app) links straight to the newest ones.
+Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.vercel.app) links straight to the newest ones.
 
 > [!NOTE]
-> **No 0.3 release has been published yet.** Until the first `dolisty-v*` tag is pushed, the newest installers are the build artifacts of the latest successful [Dolisty workflow run](https://github.com/iairu/twodolisty/actions/workflows/dolisty.yml) on `master` (`dolisty-windows-installer`, `dolisty-x86_64-unknown-linux-gnu`). You need to be signed in to GitHub to download them. The `v0.1.0` release on the Releases page is the old Svelte/Tauri app.
+> **No 0.3 release has been published yet.** Until the first `dolisty-v*` tag is pushed, the newest installers are the build artifacts of the latest successful [Dolisty workflow run](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml) on `master` (`dolisty-windows-installer`, `dolisty-x86_64-unknown-linux-gnu`). You need to be signed in to GitHub to download them. The `v0.1.0` release on the Releases page is the old Svelte/Tauri app.
 
 ## Project status
 
@@ -180,7 +287,7 @@ What still needs a human:
 * **Local network sync** is covered by unit tests; real-world testing on more networks is welcome.
 * **macOS installers** are switched off in CI until they have been tried on a real Mac. Building from source works.
 
-Found a problem? [Open an issue](https://github.com/iairu/twodolisty/issues).
+Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
 
 ## Features
 
@@ -237,8 +344,9 @@ The last four bring their own title bars and controls.
 
 ### Import, export and calendars
 
-* **Import** from Todoist and TickTick CSV, any CSV with a title column (Microsoft To Do and Outlook exports), `.ics` to-dos and events, and Dolisty or 2DoListy JSON backups.
-* **Export** JSON or CSV at any time, with optional automatic export.
+* **Import** from Todoist and TickTick CSV, any CSV with a title column (Microsoft To Do and Outlook exports), `.ics` to-dos and events, `.txt` and `.md` lists, and Dolisty or 2DoListy JSON backups.
+* **Paste a list:** paste several lines into the add field, and a dashed (`-`, `*`, `1.`, `[ ]`) or tab-indented list becomes tasks with subtasks. A line ending in `:` becomes a project or section, and each line can use quick-add syntax. <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes the whole paste back.
+* **Export** JSON, a CSV that imports back into Dolisty, or an outline (open tasks as a dashed, tab-indented list in the same format), at any time, with optional automatic export.
 * **Calendar feed:** write tasks with dates to an `.ics` file any calendar app can subscribe to.
 
 ## Quick add syntax
@@ -288,8 +396,11 @@ dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
 dolisty list today                          # today (default), inbox, upcoming, someday, all
 dolisty list "@work & p1"                   # or any filter query
 dolisty done 3f2a                           # the first characters of the id shown by list
-dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, backups
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
 dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
 dolisty help
 ```
 
@@ -317,6 +428,24 @@ Press `A`, or click Assistant in the header, to open a chat pane on the right. I
 * any other address typed in Settings → Assistant.
 
 Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them; the assistant never changes your list by itself.
+
+## Languages
+
+The whole interface, including dates, plurals, the history log, karma, filters and repeats, goes through shared translation catalogs in [`i18n/`](i18n/). Choose a language under Settings → Appearance → Language, or let Dolisty match the system. Languages other than English use 24-hour times.
+
+| Language | State |
+| --- | --- |
+| English | ✅ complete |
+| Slovak (slovenčina) | ✅ complete |
+| Czech (čeština) | ✅ complete |
+| German (Deutsch) | ✅ complete |
+| French (français) | ✅ complete |
+| Spanish (español) | ✅ complete |
+| Italian (italiano) | ✅ complete |
+| Portuguese, Brazil (português) | ✅ complete |
+| Dutch, Hindi, Hungarian, Indonesian, Japanese, Korean, Polish, Romanian, Russian, Swedish, Turkish, Ukrainian, Vietnamese, Chinese (Simplified and Traditional) | 📝 catalogs ready, translations welcome |
+
+A missing text falls back to English. See [`i18n/README.md`](i18n/README.md) for how to add or improve a translation; `python3 Scripts/i18n.py` reports coverage.
 
 ## Sync between your computers
 
@@ -356,9 +485,11 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 
 Being worked on now:
 
-* **Translations** of the interface.
+* **More translations:** catalogs for 15 more languages are in place and waiting for translators.
 * **Web app** that runs locally in the browser, at [dolisty.vercel.app/app](https://dolisty.vercel.app/app).
 * **Mobile app.**
+
+Already landed after 0.3.0: the Ollama assistant pane, the translation system with Slovak, Czech, German, French, Spanish, Italian and Portuguese (Brazil), and plain-text list import and export.
 
 Later:
 
@@ -372,6 +503,7 @@ Later:
 | --- | --- |
 | [`Native/`](Native/) | **The Dolisty app** (Rust + egui): `src/core` for the data model, parser, filters, recurrence, karma, sync and importers; `src/ui` for the interface; `tests/` for UI tests |
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
+| [`i18n/`](i18n/) | Translation catalogs shared by every Dolisty app |
 | [`website/`](website/) | The promo site at [dolisty.vercel.app](https://dolisty.vercel.app), plain HTML with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark, app icons and screenshots |
 | [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (tests, packages, Windows install test, release), plus the legacy `release.yml` and `web_deploy.yml` |
@@ -402,3 +534,17 @@ explains how to install the .ipa from Windows without a Mac.
 
 The original 2DoListy app, written in Svelte (`Web/`) with a Tauri shell (`Tauri/`), still builds with `release.yml` on `v*` tags, but it is no longer developed. The native app covers all of its features. See [`TAURI_MIGRATION.md`](TAURI_MIGRATION.md) and [`Scripts/README.md`](Scripts/README.md) for how it was built.
 
+## Star history
+
+<a href="https://star-history.com/#iairu/dolisty&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=iairu/dolisty&type=Date&theme=dark">
+    <img alt="Star history chart for iairu/dolisty" src="https://api.star-history.com/svg?repos=iairu/dolisty&type=Date" width="640">
+  </picture>
+</a>
+
+If Dolisty is useful to you, a ⭐ helps other people find it.
+
+## License
+
+[MIT](LICENSE) © 2026 Ondrej Špánik. Other apps are named only for comparison and belong to their owners.
