@@ -1,6 +1,6 @@
 ## Dolisty 0.5.3
 
-**Windows:** download `Dolisty-0.5.3-x64.msi` (or the zip that holds it) and run it. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users and adds it to the Start menu. It replaces an installed 0.4.0 and keeps your tasks. Uninstall it from Apps & features.
+**Windows:** download `Dolisty-0.5.3-x64.msi` (or the zip that holds it) and run it. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users and adds it to the Start menu. It replaces an installed 0.4.0 or any 0.5 and keeps your tasks. Uninstall it from Apps & features.
 
 **Linux:** use the AppImage (`chmod +x` and run it) or install the `.deb`.
 
@@ -9,6 +9,10 @@
 **Web:** open [dolisty.app/app](https://dolisty.app/app), or unzip `Dolisty-0.5.3-web.zip` and serve the `app` folder from any static web server.
 
 These builds are not code-signed, so Windows SmartScreen may warn about an unknown publisher (choose *More info* → *Run anyway*). The Android APK is signed with a development key.
+
+### What's fixed in 0.5.3
+
+* **Upgrading installs the new version.** Installing over an older Dolisty removed the old version but could leave the new one missing until you ran the installer again and chose *Repair*. The installer now replaces `dolisty.exe` in one go.
 
 ### What's new since 0.4.0
 
