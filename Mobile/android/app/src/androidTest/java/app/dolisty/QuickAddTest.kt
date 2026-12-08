@@ -28,6 +28,11 @@ class QuickAddTest {
     @Test
     fun addsATaskFromQuickAddAndOpensIt() {
         val title = "Water the plants " + System.nanoTime()
+        // A task due tomorrow is listed under Upcoming, not Today.
+        compose.onNodeWithContentDescription("Lists").performClick()
+        compose.waitUntil(5000) { compose.onAllNodesWithText("Upcoming").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Upcoming").onFirst().performClick()
+        compose.waitForIdle()
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("$title tomorrow 9pm p1 #Home")
         compose.waitForIdle()
         compose.onNodeWithText("P1").assertIsDisplayed()
