@@ -82,7 +82,7 @@ static DAYS: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)^(\d+)\s*(?:d|days?)$")
 
 /// "1h 30m", "45m", and whole days as "3d".
 pub fn format_duration(minutes: u32) -> String {
-    if minutes >= 1440 && minutes % 1440 == 0 {
+    if minutes >= 1440 && minutes.is_multiple_of(1440) {
         return format!("{}d", minutes / 1440);
     }
     match (minutes / 60, minutes % 60) {
