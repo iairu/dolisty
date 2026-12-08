@@ -942,5 +942,11 @@
   "Priority p{n}: {tasks}": "Приоритет p{n}: {tasks}",
   "Rename {tasks} to {title}": "Переименовать {tasks} в {title}",
   "Sort the list by {how}": "Сортировать список по: {how}",
-  "Unknown task {reference}": "Неизвестная задача {reference}"
+  "Unknown task {reference}": "Неизвестная задача {reference}",
+  "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Dolisty для Mac. Ваши задачи остаются на этом Mac и на ваших собственных устройствах; ничего не уходит на сервер Dolisty.",
+  "This Mac's name": "Имя этого Mac",
+  "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Разрешите Dolisty на странице Dropbox, затем скопируйте код, который покажет Dropbox, и вставьте его сюда.",
+  "New task": "Новая задача",
+  "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Введите тот же код, что и в Dolisty на других ваших компьютерах и телефонах. Они синхронизируются по Wi-Fi или сети, зашифрованные этим кодом.",
+  "This Mac is at {address}.": "Этот Mac доступен по адресу {address}."
 }

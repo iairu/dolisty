@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/pl.json instead. */
 "about" = "Dolisty na telefon. Twoje zadania zostają na tym telefonie i na Twoich komputerach; nic nie trafia na serwer.";
+"about_mac" = "Dolisty na Maca. Twoje zadania zostają na tym Macu i na Twoich własnych urządzeniach; nic nie trafia na serwer Dolisty.";
 "action_done" = "Gotowe";
 "add" = "Dodaj";
 "add_place" = "Dodaj miejsce";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Przypominaj o zadaniach z datą bez godziny o";
 "delete" = "Usuń";
 "device_name" = "Nazwa tego telefonu";
+"device_name_mac" = "Nazwa tego Maca";
 "done" = "Gotowe";
 "dropbox_code" = "Kod z Dropboxa";
+"dropbox_code_explain" = "Zezwól Dolisty na stronie Dropboxa, potem skopiuj kod pokazany przez Dropbox i wklej go tutaj.";
 "duplicate" = "Duplikuj";
 "empty_list" = "Nic tu nie ma. Ciesz się spokojem.";
 "empty_search" = "Żadne zadanie nie pasuje.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Dyktowanie zadań wymaga mikrofonu.";
 "new_code" = "Nowy kod";
 "new_project" = "Nowy projekt…";
+"new_task" = "Nowe zadanie";
 "no_date" = "Bez daty";
 "no_location_fix" = "Nie udało się ustalić, gdzie jesteś. Czy lokalizacja jest włączona?";
 "no_time" = "Bez godziny";
@@ -113,12 +117,14 @@
 "sync" = "Synchronizuj z komputerami";
 "sync_code" = "Kod synchronizacji";
 "sync_explain" = "Wpisz ten sam kod co w ustawieniach Dolisty na komputerze. Telefon i komputer synchronizują się przez Twoje Wi-Fi, szyfrowane tym kodem.";
+"sync_mac_explain" = "Wpisz ten sam kod co w Dolisty na innych komputerach i telefonach. Synchronizują się przez Wi-Fi lub sieć, szyfrowane tym kodem.";
 "sync_now" = "Synchronizuj teraz";
 "sync_on" = "Synchronizacja przez Wi-Fi";
 "syncing" = "Synchronizacja…";
 "tags" = "Etykiety";
 "tags_hint" = "dom, sprawunki";
 "task" = "Zadanie";
+"this_mac_at" = "Ten Mac ma adres %1$@.";
 "this_phone_at" = "Ten telefon jest pod %1$@.";
 "toast_deleted" = "Usunięto.";
 "toast_done" = "Gotowe.";

@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/ro.json instead. */
 "about" = "Dolisty pentru telefoane. Sarcinile rămân pe acest telefon și pe calculatoarele dvs.; nimic nu ajunge pe un server.";
+"about_mac" = "Dolisty pentru Mac. Sarcinile tale rămân pe acest Mac și pe dispozitivele tale; nimic nu ajunge pe un server Dolisty.";
 "action_done" = "Gata";
 "add" = "Adăugați";
 "add_place" = "Adăugați un loc";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Amintește sarcinile cu dată fără oră la";
 "delete" = "Ștergeți";
 "device_name" = "Numele acestui telefon";
+"device_name_mac" = "Numele acestui Mac";
 "done" = "Gata";
 "dropbox_code" = "Cod de la Dropbox";
+"dropbox_code_explain" = "Permite Dolisty pe pagina Dropbox, apoi copiază codul afișat de Dropbox și lipește-l aici.";
 "duplicate" = "Duplicați";
 "empty_list" = "Nimic aici. Bucurați-vă de liniște.";
 "empty_search" = "Nicio sarcină nu corespunde.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Captura vocală are nevoie de microfon.";
 "new_code" = "Cod nou";
 "new_project" = "Proiect nou…";
+"new_task" = "Sarcină nouă";
 "no_date" = "Fără dată";
 "no_location_fix" = "Nu s-a putut afla unde sunteți. Este activată localizarea?";
 "no_time" = "Fără oră";
@@ -113,12 +117,14 @@
 "sync" = "Sincronizare cu calculatoarele dvs.";
 "sync_code" = "Cod de sincronizare";
 "sync_explain" = "Tastați același cod ca în setările Dolisty de pe calculator. Telefonul și calculatorul se sincronizează prin Wi-Fi, criptat cu codul.";
+"sync_mac_explain" = "Scrie același cod ca în Dolisty de pe celelalte calculatoare și telefoane. Se sincronizează prin Wi-Fi sau rețea, criptate cu acest cod.";
 "sync_now" = "Sincronizați acum";
 "sync_on" = "Sincronizare prin Wi-Fi";
 "syncing" = "Se sincronizează…";
 "tags" = "Etichete";
 "tags_hint" = "acasă, comision";
 "task" = "Sarcină";
+"this_mac_at" = "Acest Mac este la %1$@.";
 "this_phone_at" = "Acest telefon este la %1$@.";
 "toast_deleted" = "Șters.";
 "toast_done" = "Gata.";

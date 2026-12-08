@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/id.json instead. */
 "about" = "Dolisty untuk ponsel. Tugasmu tetap di ponsel ini dan di komputermu sendiri; tidak ada yang dikirim ke server.";
+"about_mac" = "Dolisty untuk Mac. Tugas Anda tetap di Mac ini dan di perangkat Anda sendiri; tidak ada yang dikirim ke server Dolisty.";
 "action_done" = "Selesai";
 "add" = "Tambah";
 "add_place" = "Tambah tempat";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Ingatkan tugas bertanggal tanpa waktu pada";
 "delete" = "Hapus";
 "device_name" = "Nama ponsel ini";
+"device_name_mac" = "Nama Mac ini";
 "done" = "Selesai";
 "dropbox_code" = "Kode dari Dropbox";
+"dropbox_code_explain" = "Izinkan Dolisty di halaman Dropbox, lalu salin kode yang ditampilkan Dropbox dan tempel di sini.";
 "duplicate" = "Duplikat";
 "empty_list" = "Tidak ada apa-apa di sini. Nikmati ketenangannya.";
 "empty_search" = "Tidak ada tugas yang cocok.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Input suara memerlukan mikrofon.";
 "new_code" = "Kode baru";
 "new_project" = "Proyek baru…";
+"new_task" = "Tugas baru";
 "no_date" = "Tanpa tanggal";
 "no_location_fix" = "Tidak dapat menemukan lokasimu. Apakah lokasi aktif?";
 "no_time" = "Tanpa waktu";
@@ -113,12 +117,14 @@
 "sync" = "Sinkronkan dengan komputermu";
 "sync_code" = "Kode sinkronisasi";
 "sync_explain" = "Ketik kode yang sama seperti di pengaturan Dolisty di komputermu. Ponsel dan komputer disinkronkan lewat Wi-Fi-mu, dienkripsi dengan kode itu.";
+"sync_mac_explain" = "Ketik kode yang sama seperti di Dolisty pada komputer dan ponsel Anda yang lain. Semuanya disinkronkan lewat Wi-Fi atau jaringan Anda, dienkripsi dengan kode itu.";
 "sync_now" = "Sinkronkan sekarang";
 "sync_on" = "Sinkronkan lewat Wi-Fi";
 "syncing" = "Menyinkronkan…";
 "tags" = "Label";
 "tags_hint" = "rumah, urusan";
 "task" = "Tugas";
+"this_mac_at" = "Mac ini ada di %1$@.";
 "this_phone_at" = "Ponsel ini ada di %1$@.";
 "toast_deleted" = "Dihapus.";
 "toast_done" = "Selesai.";

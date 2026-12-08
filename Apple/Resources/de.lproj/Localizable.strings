@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/de.json instead. */
 "about" = "Dolisty fürs Handy. Deine Aufgaben bleiben auf diesem Handy und auf deinen eigenen Computern; nichts geht an einen Server.";
+"about_mac" = "Dolisty für Mac. Deine Aufgaben bleiben auf diesem Mac und auf deinen eigenen Geräten; nichts geht an einen Dolisty-Server.";
 "action_done" = "Erledigt";
 "add" = "Hinzufügen";
 "add_place" = "Ort hinzufügen";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Aufgaben mit Datum ohne Uhrzeit erinnern um";
 "delete" = "Löschen";
 "device_name" = "Name dieses Handys";
+"device_name_mac" = "Name dieses Macs";
 "done" = "Erledigt";
 "dropbox_code" = "Code von Dropbox";
+"dropbox_code_explain" = "Erlaube Dolisty auf der Dropbox-Seite, kopiere dann den Code, den Dropbox anzeigt, und füge ihn hier ein.";
 "duplicate" = "Duplizieren";
 "empty_list" = "Hier ist nichts. Genieße die Ruhe.";
 "empty_search" = "Keine Aufgabe passt.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Spracheingabe braucht das Mikrofon.";
 "new_code" = "Neuer Code";
 "new_project" = "Neues Projekt…";
+"new_task" = "Neue Aufgabe";
 "no_date" = "Kein Datum";
 "no_location_fix" = "Dein Standort wurde nicht gefunden. Ist die Ortung an?";
 "no_time" = "Keine Uhrzeit";
@@ -113,12 +117,14 @@
 "sync" = "Mit deinen Computern synchronisieren";
 "sync_code" = "Sync-Code";
 "sync_explain" = "Gib denselben Code ein wie in den Dolisty-Einstellungen auf deinem Computer. Handy und Computer synchronisieren über dein WLAN, mit dem Code verschlüsselt.";
+"sync_mac_explain" = "Gib denselben Code ein wie in Dolisty auf deinen anderen Computern und Telefonen. Sie synchronisieren sich über dein WLAN oder Netzwerk, verschlüsselt mit dem Code.";
 "sync_now" = "Jetzt synchronisieren";
 "sync_on" = "Über WLAN synchronisieren";
 "syncing" = "Synchronisiert…";
 "tags" = "Schlagwörter";
 "tags_hint" = "Zuhause, Besorgung";
 "task" = "Aufgabe";
+"this_mac_at" = "Dieser Mac ist unter %1$@ erreichbar.";
 "this_phone_at" = "Dieses Handy ist unter %1$@.";
 "toast_deleted" = "Gelöscht.";
 "toast_done" = "Erledigt.";

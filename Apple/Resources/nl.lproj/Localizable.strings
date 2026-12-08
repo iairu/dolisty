@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/nl.json instead. */
 "about" = "Dolisty voor telefoons. Je taken blijven op deze telefoon en op je eigen computers; niets gaat naar een server.";
+"about_mac" = "Dolisty voor Mac. Je taken blijven op deze Mac en op je eigen apparaten; niets gaat naar een Dolisty-server.";
 "action_done" = "Klaar";
 "add" = "Toevoegen";
 "add_place" = "Plaats toevoegen";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Herinner aan taken met datum zonder tijd om";
 "delete" = "Verwijderen";
 "device_name" = "Naam van deze telefoon";
+"device_name_mac" = "Naam van deze Mac";
 "done" = "Klaar";
 "dropbox_code" = "Code van Dropbox";
+"dropbox_code_explain" = "Sta Dolisty toe op de Dropbox-pagina, kopieer daarna de code die Dropbox toont en plak die hier.";
 "duplicate" = "Dupliceren";
 "empty_list" = "Niets hier. Geniet van de rust.";
 "empty_search" = "Geen taken komen overeen.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Spraakinvoer heeft de microfoon nodig.";
 "new_code" = "Nieuwe code";
 "new_project" = "Nieuw project…";
+"new_task" = "Nieuwe taak";
 "no_date" = "Geen datum";
 "no_location_fix" = "Kon niet vinden waar je bent. Staat locatie aan?";
 "no_time" = "Geen tijd";
@@ -113,12 +117,14 @@
 "sync" = "Synchroniseren met je computers";
 "sync_code" = "Synccode";
 "sync_explain" = "Typ dezelfde code als in de Dolisty-instellingen op je computer. De telefoon en de computer synchroniseren via je wifi, versleuteld met de code.";
+"sync_mac_explain" = "Typ dezelfde code als in Dolisty op je andere computers en telefoons. Ze synchroniseren via je wifi of netwerk, versleuteld met de code.";
 "sync_now" = "Nu synchroniseren";
 "sync_on" = "Synchroniseren via wifi";
 "syncing" = "Synchroniseren…";
 "tags" = "Labels";
 "tags_hint" = "thuis, boodschap";
 "task" = "Taak";
+"this_mac_at" = "Deze Mac is bereikbaar op %1$@.";
 "this_phone_at" = "Deze telefoon is op %1$@.";
 "toast_deleted" = "Verwijderd.";
 "toast_done" = "Klaar.";

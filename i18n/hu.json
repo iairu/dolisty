@@ -915,5 +915,11 @@
   "Priority p{n}: {tasks}": "Prioritás p{n}: {tasks}",
   "Rename {tasks} to {title}": "{tasks} átnevezése erre: {title}",
   "Sort the list by {how}": "Lista rendezése: {how}",
-  "Unknown task {reference}": "Ismeretlen feladat: {reference}"
+  "Unknown task {reference}": "Ismeretlen feladat: {reference}",
+  "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Dolisty Machez. A feladataid ezen a Macen és a saját eszközeiden maradnak; semmi sem kerül Dolisty-szerverre.",
+  "This Mac's name": "Ennek a Macnek a neve",
+  "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Engedélyezd a Dolistyt a Dropbox oldalán, majd másold ki a Dropbox által mutatott kódot, és illeszd be ide.",
+  "New task": "Új feladat",
+  "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Írd be ugyanazt a kódot, mint a Dolistyban a többi számítógépeden és telefonodon. A Wi-Fi-n vagy a hálózaton szinkronizálnak, a kóddal titkosítva.",
+  "This Mac is at {address}.": "Ez a Mac itt érhető el: {address}."
 }

@@ -942,5 +942,11 @@
   "Priority p{n}: {tasks}": "Prioritate p{n}: {tasks}",
   "Rename {tasks} to {title}": "Redenumește {tasks} în {title}",
   "Sort the list by {how}": "Sortează lista după: {how}",
-  "Unknown task {reference}": "Sarcină necunoscută {reference}"
+  "Unknown task {reference}": "Sarcină necunoscută {reference}",
+  "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Dolisty pentru Mac. Sarcinile tale rămân pe acest Mac și pe dispozitivele tale; nimic nu ajunge pe un server Dolisty.",
+  "This Mac's name": "Numele acestui Mac",
+  "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Permite Dolisty pe pagina Dropbox, apoi copiază codul afișat de Dropbox și lipește-l aici.",
+  "New task": "Sarcină nouă",
+  "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Scrie același cod ca în Dolisty de pe celelalte calculatoare și telefoane. Se sincronizează prin Wi-Fi sau rețea, criptate cu acest cod.",
+  "This Mac is at {address}.": "Acest Mac este la {address}."
 }

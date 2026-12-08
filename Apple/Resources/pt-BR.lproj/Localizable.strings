@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/pt-BR.json instead. */
 "about" = "Dolisty para celulares. Suas tarefas ficam neste celular e nos seus próprios computadores; nada passa por um servidor.";
+"about_mac" = "Dolisty para Mac. Suas tarefas ficam neste Mac e nos seus próprios dispositivos; nada vai para um servidor do Dolisty.";
 "action_done" = "Feito";
 "add" = "Adicionar";
 "add_place" = "Adicionar um local";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Lembrar tarefas com data e sem horário às";
 "delete" = "Excluir";
 "device_name" = "Nome deste celular";
+"device_name_mac" = "Nome deste Mac";
 "done" = "Feito";
 "dropbox_code" = "Código do Dropbox";
+"dropbox_code_explain" = "Permita o Dolisty na página do Dropbox, depois copie o código que o Dropbox mostrar e cole aqui.";
 "duplicate" = "Duplicar";
 "empty_list" = "Nada aqui. Aproveite a calma.";
 "empty_search" = "Nenhuma tarefa corresponde.";
@@ -66,6 +69,7 @@
 "mic_denied" = "A captura por voz precisa do microfone.";
 "new_code" = "Novo código";
 "new_project" = "Novo projeto…";
+"new_task" = "Nova tarefa";
 "no_date" = "Sem data";
 "no_location_fix" = "Não foi possível descobrir onde você está. A localização está ativada?";
 "no_time" = "Sem horário";
@@ -113,12 +117,14 @@
 "sync" = "Sincronizar com seus computadores";
 "sync_code" = "Código de sincronização";
 "sync_explain" = "Digite o mesmo código das configurações do Dolisty no seu computador. O celular e o computador sincronizam pelo seu Wi-Fi, criptografados com o código.";
+"sync_mac_explain" = "Digite o mesmo código do Dolisty nos seus outros computadores e celulares. Eles sincronizam pelo seu Wi-Fi ou rede, criptografados com o código.";
 "sync_now" = "Sincronizar agora";
 "sync_on" = "Sincronizar pelo Wi-Fi";
 "syncing" = "Sincronizando…";
 "tags" = "Etiquetas";
 "tags_hint" = "casa, recado";
 "task" = "Tarefa";
+"this_mac_at" = "Este Mac está em %1$@.";
 "this_phone_at" = "Este celular está em %1$@.";
 "toast_deleted" = "Excluído.";
 "toast_done" = "Feito.";

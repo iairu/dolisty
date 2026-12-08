@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/sk.json instead. */
 "about" = "Dolisty pre telefóny. Vaše úlohy zostávajú v tomto telefóne a vo vašich počítačoch; nič nejde na server.";
+"about_mac" = "Dolisty pre Mac. Vaše úlohy zostávajú v tomto Macu a vo vašich vlastných zariadeniach; nič nejde na server Dolisty.";
 "action_done" = "Hotovo";
 "add" = "Pridať";
 "add_place" = "Pridať miesto";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Pripomínať úlohy s dátumom bez času o";
 "delete" = "Vymazať";
 "device_name" = "Názov tohto telefónu";
+"device_name_mac" = "Názov tohto Macu";
 "done" = "Hotovo";
 "dropbox_code" = "Kód z Dropboxu";
+"dropbox_code_explain" = "Povoľte Dolisty na stránke Dropboxu, potom skopírujte kód, ktorý Dropbox zobrazí, a vložte ho sem.";
 "duplicate" = "Duplikovať";
 "empty_list" = "Nič tu nie je. Užite si pokoj.";
 "empty_search" = "Žiadna úloha nevyhovuje.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Hlasové zadávanie potrebuje mikrofón.";
 "new_code" = "Nový kód";
 "new_project" = "Nový projekt…";
+"new_task" = "Nová úloha";
 "no_date" = "Bez dátumu";
 "no_location_fix" = "Nepodarilo sa zistiť, kde ste. Je zapnutá poloha?";
 "no_time" = "Bez času";
@@ -113,12 +117,14 @@
 "sync" = "Synchronizácia s vašimi počítačmi";
 "sync_code" = "Kód synchronizácie";
 "sync_explain" = "Zadajte rovnaký kód ako v nastaveniach Dolisty v počítači. Telefón a počítač sa synchronizujú cez vašu Wi-Fi, šifrovane týmto kódom.";
+"sync_mac_explain" = "Zadajte rovnaký kód ako v Dolisty na vašich ďalších počítačoch a telefónoch. Synchronizujú sa cez Wi-Fi alebo sieť, šifrované týmto kódom.";
 "sync_now" = "Synchronizovať teraz";
 "sync_on" = "Synchronizácia cez Wi-Fi";
 "syncing" = "Synchronizuje sa…";
 "tags" = "Štítky";
 "tags_hint" = "domov, vybavovačky";
 "task" = "Úloha";
+"this_mac_at" = "Tento Mac je na adrese %1$@.";
 "this_phone_at" = "Tento telefón je na %1$@.";
 "toast_deleted" = "Odstránené.";
 "toast_done" = "Hotovo.";

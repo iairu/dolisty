@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/ko.json instead. */
 "about" = "휴대폰용 Dolisty. 작업은 이 휴대폰과 내 컴퓨터에만 있으며 서버로 가지 않습니다.";
+"about_mac" = "Mac용 Dolisty. 할 일은 이 Mac과 내 기기에만 남고, Dolisty 서버로는 아무것도 가지 않습니다.";
 "action_done" = "완료";
 "add" = "추가";
 "add_place" = "장소 추가";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "시간 없는 날짜 작업 알림 시각";
 "delete" = "삭제";
 "device_name" = "이 휴대폰 이름";
+"device_name_mac" = "이 Mac의 이름";
 "done" = "완료";
 "dropbox_code" = "Dropbox 코드";
+"dropbox_code_explain" = "Dropbox 페이지에서 Dolisty를 허용한 뒤, Dropbox가 보여 주는 코드를 복사해 여기에 붙여 넣으세요.";
 "duplicate" = "복제";
 "empty_list" = "아무것도 없습니다. 여유를 즐기세요.";
 "empty_search" = "일치하는 작업이 없습니다.";
@@ -66,6 +69,7 @@
 "mic_denied" = "음성 입력에는 마이크가 필요합니다.";
 "new_code" = "새 코드";
 "new_project" = "새 프로젝트…";
+"new_task" = "새 할 일";
 "no_date" = "날짜 없음";
 "no_location_fix" = "현재 위치를 찾을 수 없습니다. 위치가 켜져 있나요?";
 "no_time" = "시간 없음";
@@ -113,12 +117,14 @@
 "sync" = "내 컴퓨터와 동기화";
 "sync_code" = "동기화 코드";
 "sync_explain" = "컴퓨터의 Dolisty 설정과 같은 코드를 입력하세요. 휴대폰과 컴퓨터는 Wi-Fi로, 코드로 암호화하여 동기화합니다.";
+"sync_mac_explain" = "다른 컴퓨터와 휴대폰의 Dolisty와 같은 코드를 입력하세요. Wi-Fi나 네트워크를 통해 이 코드로 암호화되어 동기화됩니다.";
 "sync_now" = "지금 동기화";
 "sync_on" = "Wi-Fi로 동기화";
 "syncing" = "동기화 중…";
 "tags" = "태그";
 "tags_hint" = "집, 심부름";
 "task" = "작업";
+"this_mac_at" = "이 Mac의 주소는 %1$@입니다.";
 "this_phone_at" = "이 휴대폰의 주소는 %1$@입니다.";
 "toast_deleted" = "삭제했습니다.";
 "toast_done" = "완료했습니다.";

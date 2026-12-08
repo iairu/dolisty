@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/ja.json instead. */
 "about" = "スマートフォン用 Dolisty。タスクはこのスマートフォンとご自身のコンピューターにだけ保存され、サーバーには送られません。";
+"about_mac" = "Mac 版 Dolisty。タスクはこの Mac とあなた自身のデバイスにだけ保存され、Dolisty のサーバーには何も送られません。";
 "action_done" = "完了";
 "add" = "追加";
 "add_place" = "場所を追加";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "時刻のない日付付きタスクの通知時刻";
 "delete" = "削除";
 "device_name" = "このスマートフォンの名前";
+"device_name_mac" = "この Mac の名前";
 "done" = "完了";
 "dropbox_code" = "Dropbox のコード";
+"dropbox_code_explain" = "Dropbox のページで Dolisty を許可し、表示されたコードをコピーしてここに貼り付けてください。";
 "duplicate" = "複製";
 "empty_list" = "何もありません。のんびりしましょう。";
 "empty_search" = "一致するタスクはありません。";
@@ -66,6 +69,7 @@
 "mic_denied" = "音声入力にはマイクが必要です。";
 "new_code" = "新しいコード";
 "new_project" = "新しいプロジェクト…";
+"new_task" = "新しいタスク";
 "no_date" = "日付なし";
 "no_location_fix" = "現在地がわかりませんでした。位置情報はオンですか?";
 "no_time" = "時刻なし";
@@ -113,12 +117,14 @@
 "sync" = "コンピューターと同期";
 "sync_code" = "同期コード";
 "sync_explain" = "コンピューターの Dolisty 設定と同じコードを入力してください。スマートフォンとコンピューターは Wi-Fi 経由で、コードで暗号化して同期します。";
+"sync_mac_explain" = "ほかのコンピューターやスマートフォンの Dolisty と同じコードを入力してください。Wi-Fi やネットワーク経由で、このコードで暗号化して同期します。";
 "sync_now" = "今すぐ同期";
 "sync_on" = "Wi-Fi で同期";
 "syncing" = "同期中…";
 "tags" = "タグ";
 "tags_hint" = "自宅、用事";
 "task" = "タスク";
+"this_mac_at" = "この Mac のアドレスは %1$@ です。";
 "this_phone_at" = "このスマートフォンのアドレスは %1$@ です。";
 "toast_deleted" = "削除しました。";
 "toast_done" = "完了しました。";

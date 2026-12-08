@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/sv.json instead. */
 "about" = "Dolisty för mobilen. Dina uppgifter stannar på den här telefonen och på dina egna datorer; inget går till en server.";
+"about_mac" = "Dolisty för Mac. Dina uppgifter stannar på den här Macen och på dina egna enheter; inget skickas till en Dolisty-server.";
 "action_done" = "Klar";
 "add" = "Lägg till";
 "add_place" = "Lägg till en plats";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Påminn om daterade uppgifter utan tid kl.";
 "delete" = "Radera";
 "device_name" = "Den här telefonens namn";
+"device_name_mac" = "Den här Macens namn";
 "done" = "Klar";
 "dropbox_code" = "Kod från Dropbox";
+"dropbox_code_explain" = "Tillåt Dolisty på Dropbox-sidan, kopiera sedan koden som Dropbox visar och klistra in den här.";
 "duplicate" = "Duplicera";
 "empty_list" = "Inget här. Njut av lugnet.";
 "empty_search" = "Inga uppgifter matchar.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Röstinmatning behöver mikrofonen.";
 "new_code" = "Ny kod";
 "new_project" = "Nytt projekt…";
+"new_task" = "Ny uppgift";
 "no_date" = "Inget datum";
 "no_location_fix" = "Kunde inte hitta var du är. Är platstjänster på?";
 "no_time" = "Ingen tid";
@@ -113,12 +117,14 @@
 "sync" = "Synka med dina datorer";
 "sync_code" = "Synkkod";
 "sync_explain" = "Skriv samma kod som i Dolistys inställningar på datorn. Telefonen och datorn synkar via ditt wifi, krypterat med koden.";
+"sync_mac_explain" = "Skriv samma kod som i Dolisty på dina andra datorer och telefoner. De synkar över ditt wifi eller nätverk, krypterat med koden.";
 "sync_now" = "Synka nu";
 "sync_on" = "Synka via wifi";
 "syncing" = "Synkar…";
 "tags" = "Etiketter";
 "tags_hint" = "hemma, ärende";
 "task" = "Uppgift";
+"this_mac_at" = "Den här Macen finns på %1$@.";
 "this_phone_at" = "Den här telefonen finns på %1$@.";
 "toast_deleted" = "Raderad.";
 "toast_done" = "Klart.";

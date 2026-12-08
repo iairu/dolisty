@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/zh-TW.json instead. */
 "about" = "手機版 Dolisty。你的任務只儲存在這支手機和你自己的電腦上;不會傳送到伺服器。";
+"about_mac" = "Mac 版 Dolisty。你的任務只會留在這台 Mac 和你自己的裝置上，不會傳到任何 Dolisty 伺服器。";
 "action_done" = "完成";
 "add" = "新增";
 "add_place" = "新增地點";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "有日期但無時間的任務提醒時間";
 "delete" = "刪除";
 "device_name" = "這支手機的名稱";
+"device_name_mac" = "這台 Mac 的名稱";
 "done" = "完成";
 "dropbox_code" = "Dropbox 代碼";
+"dropbox_code_explain" = "在 Dropbox 頁面上允許 Dolisty，然後複製 Dropbox 顯示的代碼並貼到這裡。";
 "duplicate" = "複製";
 "empty_list" = "這裡什麼都沒有。享受這份寧靜吧。";
 "empty_search" = "沒有符合的任務。";
@@ -66,6 +69,7 @@
 "mic_denied" = "語音輸入需要麥克風。";
 "new_code" = "新同步碼";
 "new_project" = "新增專案…";
+"new_task" = "新任務";
 "no_date" = "無日期";
 "no_location_fix" = "無法確定你的位置。定位服務已開啟嗎?";
 "no_time" = "無時間";
@@ -113,12 +117,14 @@
 "sync" = "與你的電腦同步";
 "sync_code" = "同步碼";
 "sync_explain" = "輸入與電腦上 Dolisty 設定中相同的同步碼。手機和電腦透過 Wi-Fi 同步,並以同步碼加密。";
+"sync_mac_explain" = "輸入與其他電腦和手機上的 Dolisty 相同的代碼。它們透過你的 Wi-Fi 或網路同步，並以該代碼加密。";
 "sync_now" = "立即同步";
 "sync_on" = "透過 Wi-Fi 同步";
 "syncing" = "正在同步…";
 "tags" = "標籤";
 "tags_hint" = "家裡、跑腿";
 "task" = "任務";
+"this_mac_at" = "這台 Mac 的位址是 %1$@。";
 "this_phone_at" = "這支手機的位址是 %1$@。";
 "toast_deleted" = "已刪除。";
 "toast_done" = "完成。";

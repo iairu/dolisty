@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/fr.json instead. */
 "about" = "Dolisty pour téléphone. Vos tâches restent sur ce téléphone et sur vos propres ordinateurs ; rien ne passe par un serveur.";
+"about_mac" = "Dolisty pour Mac. Vos tâches restent sur ce Mac et sur vos propres appareils ; rien ne part vers un serveur Dolisty.";
 "action_done" = "Fait";
 "add" = "Ajouter";
 "add_place" = "Ajouter un lieu";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Rappeler les tâches datées sans heure à";
 "delete" = "Supprimer";
 "device_name" = "Nom de ce téléphone";
+"device_name_mac" = "Nom de ce Mac";
 "done" = "Fait";
 "dropbox_code" = "Code de Dropbox";
+"dropbox_code_explain" = "Autorisez Dolisty sur la page Dropbox, puis copiez le code affiché par Dropbox et collez-le ici.";
 "duplicate" = "Dupliquer";
 "empty_list" = "Rien ici. Profitez du calme.";
 "empty_search" = "Aucune tâche ne correspond.";
@@ -66,6 +69,7 @@
 "mic_denied" = "La saisie vocale a besoin du micro.";
 "new_code" = "Nouveau code";
 "new_project" = "Nouveau projet…";
+"new_task" = "Nouvelle tâche";
 "no_date" = "Sans date";
 "no_location_fix" = "Impossible de trouver où vous êtes. La localisation est-elle activée ?";
 "no_time" = "Sans heure";
@@ -113,12 +117,14 @@
 "sync" = "Synchroniser avec vos ordinateurs";
 "sync_code" = "Code de synchronisation";
 "sync_explain" = "Tapez le même code que dans les réglages de Dolisty sur votre ordinateur. Le téléphone et l'ordinateur se synchronisent par votre Wi-Fi, chiffrés avec ce code.";
+"sync_mac_explain" = "Saisissez le même code que dans Dolisty sur vos autres ordinateurs et téléphones. Ils se synchronisent par votre Wi-Fi ou votre réseau, chiffrés avec le code.";
 "sync_now" = "Synchroniser maintenant";
 "sync_on" = "Synchroniser par Wi-Fi";
 "syncing" = "Synchronisation…";
 "tags" = "Étiquettes";
 "tags_hint" = "maison, course";
 "task" = "Tâche";
+"this_mac_at" = "Ce Mac est à l’adresse %1$@.";
 "this_phone_at" = "Ce téléphone est à %1$@.";
 "toast_deleted" = "Supprimé.";
 "toast_done" = "Terminé.";

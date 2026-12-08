@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/zh-CN.json instead. */
 "about" = "手机版 Dolisty。你的任务只保存在这部手机和你自己的电脑上;不会发送到服务器。";
+"about_mac" = "Mac 版 Dolisty。你的任务只保存在这台 Mac 和你自己的设备上，不会发送到任何 Dolisty 服务器。";
 "action_done" = "完成";
 "add" = "添加";
 "add_place" = "添加地点";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "有日期但无时间的任务提醒时间";
 "delete" = "删除";
 "device_name" = "这部手机的名称";
+"device_name_mac" = "这台 Mac 的名称";
 "done" = "完成";
 "dropbox_code" = "Dropbox 代码";
+"dropbox_code_explain" = "在 Dropbox 页面上允许 Dolisty，然后复制 Dropbox 显示的代码并粘贴到这里。";
 "duplicate" = "复制";
 "empty_list" = "这里什么都没有。享受这份宁静吧。";
 "empty_search" = "没有匹配的任务。";
@@ -66,6 +69,7 @@
 "mic_denied" = "语音输入需要麦克风。";
 "new_code" = "新同步码";
 "new_project" = "新建项目…";
+"new_task" = "新任务";
 "no_date" = "无日期";
 "no_location_fix" = "无法确定你的位置。定位已开启吗?";
 "no_time" = "无时间";
@@ -113,12 +117,14 @@
 "sync" = "与你的电脑同步";
 "sync_code" = "同步码";
 "sync_explain" = "输入与电脑上 Dolisty 设置中相同的同步码。手机和电脑通过 Wi-Fi 同步,并用同步码加密。";
+"sync_mac_explain" = "输入与其他电脑和手机上的 Dolisty 相同的代码。它们通过你的 Wi-Fi 或网络同步，并用该代码加密。";
 "sync_now" = "立即同步";
 "sync_on" = "通过 Wi-Fi 同步";
 "syncing" = "正在同步…";
 "tags" = "标签";
 "tags_hint" = "家里,跑腿";
 "task" = "任务";
+"this_mac_at" = "这台 Mac 的地址是 %1$@。";
 "this_phone_at" = "这部手机的地址是 %1$@。";
 "toast_deleted" = "已删除。";
 "toast_done" = "完成。";

@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/tr.json instead. */
 "about" = "Telefonlar için Dolisty. Görevleriniz bu telefonda ve kendi bilgisayarlarınızda kalır; hiçbir şey sunucuya gitmez.";
+"about_mac" = "Mac için Dolisty. Görevleriniz bu Mac'te ve kendi cihazlarınızda kalır; hiçbir şey bir Dolisty sunucusuna gitmez.";
 "action_done" = "Tamam";
 "add" = "Ekle";
 "add_place" = "Yer ekle";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Saati olmayan tarihli görevleri şu saatte hatırlat";
 "delete" = "Sil";
 "device_name" = "Bu telefonun adı";
+"device_name_mac" = "Bu Mac'in adı";
 "done" = "Tamam";
 "dropbox_code" = "Dropbox'tan gelen kod";
+"dropbox_code_explain" = "Dropbox sayfasında Dolisty'ye izin verin, ardından Dropbox'ın gösterdiği kodu kopyalayıp buraya yapıştırın.";
 "duplicate" = "Çoğalt";
 "empty_list" = "Burada bir şey yok. Sakinliğin tadını çıkarın.";
 "empty_search" = "Eşleşen görev yok.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Sesle görev ekleme için mikrofon gerekir.";
 "new_code" = "Yeni kod";
 "new_project" = "Yeni proje…";
+"new_task" = "Yeni görev";
 "no_date" = "Tarih yok";
 "no_location_fix" = "Nerede olduğunuz bulunamadı. Konum açık mı?";
 "no_time" = "Saat yok";
@@ -113,12 +117,14 @@
 "sync" = "Bilgisayarlarınızla eşitleyin";
 "sync_code" = "Eşitleme kodu";
 "sync_explain" = "Bilgisayarınızdaki Dolisty ayarlarındaki kodun aynısını yazın. Telefon ve bilgisayar Wi-Fi üzerinden, kodla şifrelenerek eşitlenir.";
+"sync_mac_explain" = "Diğer bilgisayarlarınızdaki ve telefonlarınızdaki Dolisty ile aynı kodu yazın. Wi-Fi veya ağınız üzerinden, bu kodla şifrelenerek eşitlenirler.";
 "sync_now" = "Şimdi eşitle";
 "sync_on" = "Wi-Fi üzerinden eşitle";
 "syncing" = "Eşitleniyor…";
 "tags" = "Etiketler";
 "tags_hint" = "ev, iş";
 "task" = "Görev";
+"this_mac_at" = "Bu Mac'in adresi %1$@.";
 "this_phone_at" = "Bu telefonun adresi %1$@.";
 "toast_deleted" = "Silindi.";
 "toast_done" = "Tamam.";

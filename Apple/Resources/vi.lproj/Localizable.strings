@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/vi.json instead. */
 "about" = "Dolisty cho điện thoại. Các việc của bạn chỉ ở trên điện thoại này và máy tính của bạn; không gửi gì lên máy chủ.";
+"about_mac" = "Dolisty cho Mac. Công việc của bạn chỉ ở trên máy Mac này và các thiết bị của riêng bạn; không gì được gửi đến máy chủ Dolisty.";
 "action_done" = "Xong";
 "add" = "Thêm";
 "add_place" = "Thêm địa điểm";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Nhắc các việc có ngày nhưng không có giờ lúc";
 "delete" = "Xoá";
 "device_name" = "Tên điện thoại này";
+"device_name_mac" = "Tên của máy Mac này";
 "done" = "Xong";
 "dropbox_code" = "Mã từ Dropbox";
+"dropbox_code_explain" = "Cho phép Dolisty trên trang Dropbox, rồi sao chép mã Dropbox hiển thị và dán vào đây.";
 "duplicate" = "Nhân bản";
 "empty_list" = "Không có gì ở đây. Tận hưởng sự yên tĩnh.";
 "empty_search" = "Không có việc nào khớp.";
@@ -66,6 +69,7 @@
 "mic_denied" = "Nhập bằng giọng nói cần micrô.";
 "new_code" = "Mã mới";
 "new_project" = "Dự án mới…";
+"new_task" = "Việc mới";
 "no_date" = "Không có ngày";
 "no_location_fix" = "Không xác định được vị trí của bạn. Định vị có đang bật không?";
 "no_time" = "Không có giờ";
@@ -113,12 +117,14 @@
 "sync" = "Đồng bộ với máy tính của bạn";
 "sync_code" = "Mã đồng bộ";
 "sync_explain" = "Nhập cùng mã như trong cài đặt Dolisty trên máy tính. Điện thoại và máy tính đồng bộ qua Wi-Fi của bạn, được mã hoá bằng mã đó.";
+"sync_mac_explain" = "Nhập cùng mã như trong Dolisty trên các máy tính và điện thoại khác của bạn. Chúng đồng bộ qua Wi-Fi hoặc mạng của bạn, được mã hóa bằng mã đó.";
 "sync_now" = "Đồng bộ ngay";
 "sync_on" = "Đồng bộ qua Wi-Fi";
 "syncing" = "Đang đồng bộ…";
 "tags" = "Nhãn";
 "tags_hint" = "nhà, việc vặt";
 "task" = "Việc";
+"this_mac_at" = "Máy Mac này ở %1$@.";
 "this_phone_at" = "Điện thoại này ở %1$@.";
 "toast_deleted" = "Đã xoá.";
 "toast_done" = "Xong.";

@@ -954,5 +954,11 @@
   "Priority p{n}: {tasks}": "Priorita p{n}: {tasks}",
   "Rename {tasks} to {title}": "Premenovať {tasks} na {title}",
   "Sort the list by {how}": "Zoradiť zoznam podľa: {how}",
-  "Unknown task {reference}": "Neznáma úloha {reference}"
+  "Unknown task {reference}": "Neznáma úloha {reference}",
+  "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Dolisty pre Mac. Vaše úlohy zostávajú v tomto Macu a vo vašich vlastných zariadeniach; nič nejde na server Dolisty.",
+  "This Mac's name": "Názov tohto Macu",
+  "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Povoľte Dolisty na stránke Dropboxu, potom skopírujte kód, ktorý Dropbox zobrazí, a vložte ho sem.",
+  "New task": "Nová úloha",
+  "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Zadajte rovnaký kód ako v Dolisty na vašich ďalších počítačoch a telefónoch. Synchronizujú sa cez Wi-Fi alebo sieť, šifrované týmto kódom.",
+  "This Mac is at {address}.": "Tento Mac je na adrese {address}."
 }

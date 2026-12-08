@@ -942,5 +942,11 @@
   "Priority p{n}: {tasks}": "Priorytet p{n}: {tasks}",
   "Rename {tasks} to {title}": "Zmień nazwę {tasks} na {title}",
   "Sort the list by {how}": "Sortuj listę według: {how}",
-  "Unknown task {reference}": "Nieznane zadanie {reference}"
+  "Unknown task {reference}": "Nieznane zadanie {reference}",
+  "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Dolisty na Maca. Twoje zadania zostają na tym Macu i na Twoich własnych urządzeniach; nic nie trafia na serwer Dolisty.",
+  "This Mac's name": "Nazwa tego Maca",
+  "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Zezwól Dolisty na stronie Dropboxa, potem skopiuj kod pokazany przez Dropbox i wklej go tutaj.",
+  "New task": "Nowe zadanie",
+  "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Wpisz ten sam kod co w Dolisty na innych komputerach i telefonach. Synchronizują się przez Wi-Fi lub sieć, szyfrowane tym kodem.",
+  "This Mac is at {address}.": "Ten Mac ma adres {address}."
 }

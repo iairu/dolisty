@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/it.json instead. */
 "about" = "Dolisty per telefoni. Le tue attività restano su questo telefono e sui tuoi computer; nulla passa da un server.";
+"about_mac" = "Dolisty per Mac. Le tue attività restano su questo Mac e sui tuoi dispositivi; niente va a un server Dolisty.";
 "action_done" = "Fatto";
 "add" = "Aggiungi";
 "add_place" = "Aggiungi un luogo";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Ricorda le attività con data senza ora alle";
 "delete" = "Elimina";
 "device_name" = "Nome di questo telefono";
+"device_name_mac" = "Nome di questo Mac";
 "done" = "Fatto";
 "dropbox_code" = "Codice da Dropbox";
+"dropbox_code_explain" = "Consenti Dolisty nella pagina di Dropbox, poi copia il codice che Dropbox mostra e incollalo qui.";
 "duplicate" = "Duplica";
 "empty_list" = "Qui non c'è niente. Goditi la calma.";
 "empty_search" = "Nessuna attività corrisponde.";
@@ -66,6 +69,7 @@
 "mic_denied" = "La dettatura delle attività richiede il microfono.";
 "new_code" = "Nuovo codice";
 "new_project" = "Nuovo progetto…";
+"new_task" = "Nuova attività";
 "no_date" = "Senza data";
 "no_location_fix" = "Impossibile trovare dove sei. La localizzazione è attiva?";
 "no_time" = "Senza ora";
@@ -113,12 +117,14 @@
 "sync" = "Sincronizza con i tuoi computer";
 "sync_code" = "Codice di sincronizzazione";
 "sync_explain" = "Digita lo stesso codice delle impostazioni di Dolisty sul computer. Telefono e computer si sincronizzano tramite il tuo Wi-Fi, cifrati con il codice.";
+"sync_mac_explain" = "Scrivi lo stesso codice di Dolisty sugli altri tuoi computer e telefoni. Si sincronizzano tramite la tua Wi-Fi o rete, cifrati con il codice.";
 "sync_now" = "Sincronizza ora";
 "sync_on" = "Sincronizza via Wi-Fi";
 "syncing" = "Sincronizzazione…";
 "tags" = "Etichette";
 "tags_hint" = "casa, commissione";
 "task" = "Attività";
+"this_mac_at" = "Questo Mac è all’indirizzo %1$@.";
 "this_phone_at" = "Questo telefono è su %1$@.";
 "toast_deleted" = "Eliminato.";
 "toast_done" = "Fatto.";

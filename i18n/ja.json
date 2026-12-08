@@ -834,5 +834,11 @@
   "Priority p{n}: {tasks}": "優先度 p{n}: {tasks}",
   "Rename {tasks} to {title}": "{tasks} の名前を {title} に変更",
   "Sort the list by {how}": "リストの並べ替え: {how}",
-  "Unknown task {reference}": "不明なタスク {reference}"
+  "Unknown task {reference}": "不明なタスク {reference}",
+  "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Mac 版 Dolisty。タスクはこの Mac とあなた自身のデバイスにだけ保存され、Dolisty のサーバーには何も送られません。",
+  "This Mac's name": "この Mac の名前",
+  "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Dropbox のページで Dolisty を許可し、表示されたコードをコピーしてここに貼り付けてください。",
+  "New task": "新しいタスク",
+  "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "ほかのコンピューターやスマートフォンの Dolisty と同じコードを入力してください。Wi-Fi やネットワーク経由で、このコードで暗号化して同期します。",
+  "This Mac is at {address}.": "この Mac のアドレスは {address} です。"
 }

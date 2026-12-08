@@ -1,5 +1,6 @@
 /* Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/hu.json instead. */
 "about" = "Dolisty telefonra. A feladatai ezen a telefonon és a saját számítógépein maradnak; semmi sem kerül szerverre.";
+"about_mac" = "Dolisty Machez. A feladataid ezen a Macen és a saját eszközeiden maradnak; semmi sem kerül Dolisty-szerverre.";
 "action_done" = "Kész";
 "add" = "Hozzáadás";
 "add_place" = "Hely hozzáadása";
@@ -34,8 +35,10 @@
 "default_reminder_time" = "Időpont nélküli dátumos feladatok emlékeztetése ekkor:";
 "delete" = "Törlés";
 "device_name" = "E telefon neve";
+"device_name_mac" = "Ennek a Macnek a neve";
 "done" = "Kész";
 "dropbox_code" = "Kód a Dropboxtól";
+"dropbox_code_explain" = "Engedélyezd a Dolistyt a Dropbox oldalán, majd másold ki a Dropbox által mutatott kódot, és illeszd be ide.";
 "duplicate" = "Másolat";
 "empty_list" = "Itt nincs semmi. Élvezze a nyugalmat.";
 "empty_search" = "Egy feladat sem egyezik.";
@@ -66,6 +69,7 @@
 "mic_denied" = "A hangalapú bevitelhez mikrofon kell.";
 "new_code" = "Új kód";
 "new_project" = "Új projekt…";
+"new_task" = "Új feladat";
 "no_date" = "Nincs dátum";
 "no_location_fix" = "Nem sikerült megállapítani, hol van. Be van kapcsolva a helymeghatározás?";
 "no_time" = "Nincs időpont";
@@ -113,12 +117,14 @@
 "sync" = "Szinkronizálás a számítógépeivel";
 "sync_code" = "Szinkronkód";
 "sync_explain" = "Írja be ugyanazt a kódot, mint a számítógépen a Dolisty beállításaiban. A telefon és a számítógép a Wi-Fi-n szinkronizál, a kóddal titkosítva.";
+"sync_mac_explain" = "Írd be ugyanazt a kódot, mint a Dolistyban a többi számítógépeden és telefonodon. A Wi-Fi-n vagy a hálózaton szinkronizálnak, a kóddal titkosítva.";
 "sync_now" = "Szinkronizálás most";
 "sync_on" = "Szinkronizálás Wi-Fi-n";
 "syncing" = "Szinkronizálás…";
 "tags" = "Címkék";
 "tags_hint" = "otthon, ügyintézés";
 "task" = "Feladat";
+"this_mac_at" = "Ez a Mac itt érhető el: %1$@.";
 "this_phone_at" = "Ez a telefon itt érhető el: %1$@.";
 "toast_deleted" = "Törölve.";
 "toast_done" = "Kész.";
