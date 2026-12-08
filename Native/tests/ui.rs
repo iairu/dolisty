@@ -901,3 +901,35 @@ fn timeline_bars_resize_and_move_and_stay_that_way() {
     assert_eq!(moved.due_date, before.due_date.map(|d| d + chrono::Duration::days(1)));
     assert_eq!(moved.duration, Some(3 * 1440));
 }
+
+#[test]
+fn a_project_takes_a_colour_from_the_palette() {
+    let mut t = start();
+    t.h.get_by_label("Home")
+        .click_button(egui::PointerButton::Secondary);
+    t.steps();
+    t.click("Colour");
+    assert_eq!(
+        t.h.query_all_by_label_contains("#").count(),
+        20,
+        "a 5 × 4 palette"
+    );
+    t.click("#2BB3C0");
+    let home = t
+        .app()
+        .data
+        .projects
+        .iter()
+        .find(|p| p.name == "Home")
+        .unwrap()
+        .color
+        .clone();
+    assert_eq!(home, "#2BB3C0");
+    // Undo puts the old colour back.
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_ne!(
+        t.app().data.projects.iter().find(|p| p.name == "Home").unwrap().color,
+        "#2BB3C0"
+    );
+}
