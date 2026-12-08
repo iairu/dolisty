@@ -76,6 +76,16 @@ pub fn key_for(code: &str) -> [u8; 32] {
     key
 }
 
+/// This computer's address on the local network, for typing into a phone
+/// (phones often cannot use discovery). Connecting a UDP socket sends
+/// nothing; it only asks the system which address it would send from.
+pub fn local_address() -> Option<IpAddr> {
+    let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0)).ok()?;
+    socket.connect((Ipv4Addr::new(10, 254, 254, 254), 9)).ok()?;
+    let ip = socket.local_addr().ok()?.ip();
+    (!ip.is_unspecified() && !ip.is_loopback()).then_some(ip)
+}
+
 /// Codes are compared without case, spaces or dashes.
 pub fn normalise_code(code: &str) -> String {
     code.chars()

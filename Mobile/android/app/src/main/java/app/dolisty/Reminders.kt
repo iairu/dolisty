@@ -1,0 +1,136 @@
+package app.dolisty
+
+import android.Manifest
+import android.app.AlarmManager
+import android.app.Notification
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import app.dolisty.core.Dolisty
+
+/**
+ * Time reminders. The core lists the reminders of the next two weeks; each
+ * becomes an alarm that shows a notification, even with the app closed.
+ * Alarms that are no longer wanted are cancelled by their key.
+ */
+object Reminders {
+    private const val PREFS = "reminders"
+    private const val KEYS = "scheduled"
+
+    fun schedule(context: Context, core: Dolisty) {
+        val am = context.getSystemService(AlarmManager::class.java)
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val before = prefs.getStringSet(KEYS, emptySet()) ?: emptySet()
+        val alarms = core.alarms(24u * 14u, 200u)
+        val now = System.currentTimeMillis()
+        val wanted = HashSet<String>()
+        for (a in alarms) {
+            val at = a.atEpoch * 1000
+            if (at < now - 60_000) continue
+            wanted.add(a.key)
+            val intent = Intent(context, ReminderReceiver::class.java)
+                .putExtra(EXTRA_KEY, a.key)
+                .putExtra(EXTRA_TASK, a.taskId)
+                .putExtra(EXTRA_TITLE, a.title)
+                .putExtra(EXTRA_BODY, a.body)
+            val pi = PendingIntent.getBroadcast(
+                context, a.key.hashCode(), intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
+            if (exact) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            } else {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            }
+        }
+        for (key in before - wanted) {
+            val pi = PendingIntent.getBroadcast(
+                context, key.hashCode(), Intent(context, ReminderReceiver::class.java),
+                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+            )
+            if (pi != null) am.cancel(pi)
+        }
+        prefs.edit().putStringSet(KEYS, wanted).apply()
+    }
+
+    fun canNotify(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    /** Show a reminder with a "Done" button that ticks the task off. */
+    fun show(context: Context, channel: String, id: Int, taskId: String, title: String, body: String) {
+        if (!canNotify(context)) return
+        val open = PendingIntent.getActivity(
+            context, id,
+            Intent(context, MainActivity::class.java)
+                .putExtra(EXTRA_TASK, taskId)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val done = PendingIntent.getBroadcast(
+            context, id,
+            Intent(context, DoneReceiver::class.java).putExtra(EXTRA_TASK, taskId).putExtra(EXTRA_NOTIFICATION, id),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val n = NotificationCompat.Builder(context, channel)
+            .setSmallIcon(R.drawable.ic_notify)
+            .setColor(0xFFE8321F.toInt())
+            .setContentTitle(title)
+            .setContentText(body)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+            .addAction(R.drawable.ic_notify, context.getString(R.string.action_done), done)
+            .build()
+        context.getSystemService(NotificationManager::class.java).notify(id, n)
+    }
+
+    const val EXTRA_KEY = "key"
+    const val EXTRA_TASK = "task"
+    const val EXTRA_TITLE = "title"
+    const val EXTRA_BODY = "body"
+    const val EXTRA_NOTIFICATION = "notification"
+}
+
+class ReminderReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val key = intent.getStringExtra(Reminders.EXTRA_KEY) ?: return
+        val task = intent.getStringExtra(Reminders.EXTRA_TASK) ?: return
+        val app = DolistyApp.of(context)
+        // Ticked off or deleted since it was scheduled: stay quiet.
+        val detail = app.core.task(task) ?: return
+        if (detail.checked) return
+        Reminders.show(
+            context, DolistyApp.CHANNEL_REMINDERS, key.hashCode(), task,
+            intent.getStringExtra(Reminders.EXTRA_TITLE) ?: detail.title,
+            intent.getStringExtra(Reminders.EXTRA_BODY) ?: "",
+        )
+    }
+}
+
+/** The "Done" button on a reminder. */
+class DoneReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val task = intent.getStringExtra(Reminders.EXTRA_TASK) ?: return
+        val app = DolistyApp.of(context)
+        if (app.core.task(task)?.checked == false) app.core.toggle(task)
+        context.getSystemService(NotificationManager::class.java)
+            .cancel(intent.getIntExtra(Reminders.EXTRA_NOTIFICATION, 0))
+        app.refreshSystem()
+    }
+}
+
+/** Alarms and proximity alerts do not survive a restart; set them again. */
+class BootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        DolistyApp.of(context).refreshSystem()
+    }
+}
