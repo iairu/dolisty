@@ -109,6 +109,10 @@ impl Store {
     pub fn remove_attachment(&self, stored: &str) {
         let _ = fs::remove_file(self.attachment_path(stored));
     }
+    /// Delete every attached file, for "Delete all data".
+    pub fn remove_all_attachments(&self) {
+        let _ = fs::remove_dir_all(self.attachments_dir());
+    }
 }
 
 /// The name shown for a stored attachment (without the id prefix).
@@ -482,5 +486,20 @@ mod tests {
         );
         store.remove_attachment(&stored);
         assert!(!store.attachment_path(&stored).exists());
+    }
+
+    #[test]
+    fn delete_all_removes_every_attachment() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path().join("home"));
+        let source = dir.path().join("a.txt");
+        fs::write(&source, "a").unwrap();
+        store.attach(&source).unwrap();
+        store.attach(&source).unwrap();
+        store.remove_all_attachments();
+        assert!(!store.attachments_dir().exists());
+        // A second call on a missing folder is fine.
+        store.remove_all_attachments();
+        assert!(source.exists());
     }
 }

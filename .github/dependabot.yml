@@ -1,0 +1,18 @@
+# Weekly pull requests for dependency updates, including security fixes.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /Native
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: cargo
+    directory: /Mobile/core
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /Web
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5

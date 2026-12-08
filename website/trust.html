@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and trust · Dolisty</title>
+<meta name="description" content="How Dolisty handles your data: everything stays on your devices. Our privacy notice for GDPR and CCPA, your rights and how to use them, and an honest SOC 2 readiness report.">
+<meta name="theme-color" content="#E8321F">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy and trust · Dolisty">
+<meta property="og:description" content="Your tasks never reach us. GDPR and CCPA privacy notice, your rights, and an honest SOC 2 readiness report.">
+<meta property="og:image" content="https://dolisty.vercel.app/assets/og.png">
+<meta property="og:url" content="https://dolisty.vercel.app/trust">
+<link rel="canonical" href="https://dolisty.vercel.app/trust">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root {
+  --red: #E8321F; --red-text: #B8230F; --on-red: #FFFFFF;
+  --ink: #1C1718; --muted: #6B6163; --paper: #FFFFFF; --fog: #F6F3F3; --line: #E6E0E0;
+  --ok: #157F3B; --warn: #A15C00; --no: #B8230F;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --red: #FF5B47; --red-text: #FF7A68; --on-red: #1C1718;
+    --ink: #F4EEEE; --muted: #A99E9F; --paper: #171313; --fog: #211C1C; --line: #352D2D;
+    --ok: #4ADE80; --warn: #F5A524; --no: #FF7A68;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: var(--red-text); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 750; letter-spacing: -.03em; }
+h3 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; margin-top: 36px; }
+p, ul, ol { margin: 14px 0 0; }
+ul, ol { padding-left: 1.3em; }
+li + li { margin-top: 6px; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--fog); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; overflow-wrap: anywhere; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.prose { max-width: 76ch; }
+.muted { color: var(--muted); }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--red-text); letter-spacing: .02em; display: block; margin-bottom: 14px; }
+section { padding: clamp(56px, 8vw, 96px) 0 0; }
+section:last-of-type { padding-bottom: clamp(56px, 8vw, 96px); }
+
+/* brand */
+.mark { display: block; flex: none; }
+.lockup { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+.lockup .mark { width: 30px; height: 30px; margin-top: -6px; }
+.wm { font-family: var(--font-display); font-weight: 350; letter-spacing: -.03em; font-size: 24px; line-height: 1; }
+.wm b { font-weight: 750; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.top nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.top nav a:hover { color: var(--ink); }
+.menu-btn { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; padding: 0 11px; flex-direction: column; justify-content: center; gap: 4px; margin-left: auto; }
+.menu-btn span { display: block; height: 2px; border-radius: 1px; background: var(--ink); transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* hero */
+.hero { padding: clamp(48px, 7vw, 88px) 0 0; }
+.hero h1 { font-size: clamp(42px, 7.4vw, 88px); font-weight: 800; letter-spacing: -.045em; line-height: .98; max-width: 14ch; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 60ch; margin-top: 22px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: 26px; }
+.facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: 1px; }
+
+/* status cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.card { background: var(--fog); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h3 { margin: 0; font-size: 24px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.card a.more { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.badge { align-self: flex-start; font: 600 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.badge.ok { color: var(--ok); } .badge.warn { color: var(--warn); } .badge.no { color: var(--no); }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.tbl thead th { font: 600 12px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--line); }
+.tbl td:first-child { font-weight: 600; }
+.tbl .st { white-space: nowrap; font-weight: 600; }
+.st.ok { color: var(--ok); } .st.warn { color: var(--warn); } .st.no { color: var(--no); }
+.scroll { overflow-x: auto; }
+
+/* callouts and steps */
+.note { background: var(--fog); border-left: 4px solid var(--red); border-radius: 0 14px 14px 0; padding: 16px 20px; margin-top: 22px; max-width: 76ch; }
+.note p:first-child { margin-top: 0; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.step { border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; min-width: 0; }
+.step h3 { margin: 0 0 4px; font-size: 18px; }
+.step p { margin-top: 6px; font-size: 15.5px; color: var(--muted); }
+.step .path { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.toc a { font: 600 14px var(--font-body); color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+.toc a:hover { border-color: var(--ink); }
+.updated { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+/* footer */
+footer { padding: 48px 0 64px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; margin-left: auto; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+.lockup.sm .mark { width: 22px; height: 22px; margin-top: -4px; }
+.lockup.sm .wm { font-size: 18px; }
+
+@media (max-width: 900px) {
+  .top .wrap { gap: 12px; }
+  .menu-btn { display: flex; }
+  .top nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column; gap: 0; margin: 0; padding: 8px 18px 16px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px -18px rgba(0,0,0,.35); font-size: 17px; }
+  .top nav.open { display: flex; }
+  .top nav a { padding: 12px 6px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .top nav a:last-child { border-bottom: 0; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  /* Tables become one card per row. */
+  .tbl.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tbl.stack, .tbl.stack tbody, .tbl.stack tr, .tbl.stack td { display: block; width: 100%; }
+  .tbl.stack tr { border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; margin-bottom: 12px; }
+  .tbl.stack td { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .tbl.stack td:last-child { border-bottom: 0; }
+  .tbl.stack td[data-label]::before { content: attr(data-label); display: block; font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+  .tbl.stack td:first-child { font-size: 17px; }
+  .tbl.stack td:first-child::before { display: none; }
+  .card { padding: 22px; }
+}
+@media (max-width: 360px) {
+  .wm { font-size: 22px; }
+  .wrap { padding: 0 14px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/>
+      <path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/>
+    </mask>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/>
+      <path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Sections" id="site-nav">
+      <a href="#data">Your data</a>
+      <a href="#privacy">Privacy notice</a>
+      <a href="#rights">Your rights</a>
+      <a href="#ccpa">California</a>
+      <a href="#soc2">SOC 2</a>
+      <a href="#security">Security</a>
+      <a href="/">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Privacy and trust</span>
+    <h1>Your tasks <em>never reach us.</em></h1>
+    <p class="lead">Dolisty has no server, no accounts and no tracking. Your list lives in a file on your own device, sync goes straight from one of your devices to another over your own network, and the assistant runs on your own computer. This page explains exactly what that means for the GDPR, the CCPA and SOC 2, without overstating any of it.</p>
+    <div class="facts"><span>No account</span><span>No cloud copy</span><span>No analytics</span><span>No cookies</span><span>Open source</span></div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="badge ok">Built to comply</span>
+        <h3>GDPR</h3>
+        <p>Your app data never reaches us, so we hold none of it. The website keeps only the short-lived server logs any site needs, through our host. You can see, export and erase everything yourself, in the app.</p>
+        <a class="more" href="#privacy">Privacy notice →</a>
+      </div>
+      <div class="card">
+        <span class="badge ok">No sale, no sharing</span>
+        <h3>CCPA / CPRA</h3>
+        <p>We do not sell or share personal information, do not use it for advertising and collect no sensitive information. We honour every request anyway, even where the law may not strictly apply to a free open-source project.</p>
+        <a class="more" href="#ccpa">California notice →</a>
+      </div>
+      <div class="card">
+        <span class="badge warn">Not audited</span>
+        <h3>SOC 2 Type II</h3>
+        <p>Dolisty has <strong>no</strong> SOC 2 report. Only an independent CPA firm can issue one, after watching controls work for months. We publish the controls we have and the gaps that remain, so you can judge for yourself.</p>
+        <a class="more" href="#soc2">Readiness report →</a>
+      </div>
+    </div>
+
+    <p class="updated">Last updated 8 December 2026 · <a href="https://github.com/iairu/dolisty/commits/master/website/trust.html">Change history</a></p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#data">What data exists</a>
+      <a href="#privacy">Privacy notice</a>
+      <a href="#rights">Your rights</a>
+      <a href="#ccpa">California (CCPA)</a>
+      <a href="#soc2">SOC 2 readiness</a>
+      <a href="#security">Security</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <span class="eyebrow">Data inventory</span>
+    <h2>What data exists, and where it lives</h2>
+    <p class="prose muted">Every piece of personal data that Dolisty or this website touches. "We" means the Dolisty maintainer. Wherever the answer is "only you", we have no copy and no way to read it.</p>
+    <table class="tbl stack">
+      <thead><tr><th>Data</th><th>Where it is kept</th><th>Who can see it</th><th>How long</th><th>How to remove it</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Tasks, projects, notes, comments, mind maps, habits, karma and settings</td>
+          <td data-label="Where it is kept">One file on your device: <code>data.json</code> in the Dolisty data folder (Windows <code>%APPDATA%\Dolisty</code>, Linux <code>~/.local/share/Dolisty</code>, macOS <code>~/Library/Application Support/Dolisty</code>), or the phone app's private storage</td>
+          <td data-label="Who can see it">Only you, and anyone with access to your device</td>
+          <td data-label="How long">Until you delete it</td>
+          <td data-label="How to remove it">Settings → Data → Delete all data, or delete the data folder, or uninstall the phone app</td>
+        </tr>
+        <tr>
+          <td>Attached files</td>
+          <td data-label="Where it is kept">Copied into <code>attachments/</code> next to <code>data.json</code></td>
+          <td data-label="Who can see it">Only you</td>
+          <td data-label="How long">Until you remove the attachment or delete all data</td>
+          <td data-label="How to remove it">Remove it from the task, or Delete all data (which now erases the whole attachments folder)</td>
+        </tr>
+        <tr>
+          <td>Backups and exports</td>
+          <td data-label="Where it is kept">Only where you save them: JSON, CSV, .ics or text exports, and the optional timed auto-export file <code>dolisty_backup_auto.json</code> in a folder you choose</td>
+          <td data-label="Who can see it">You, and whoever can open that folder (for example a cloud drive you chose)</td>
+          <td data-label="How long">Until you delete the files</td>
+          <td data-label="How to remove it">Delete the files; turn off Settings → Data → Auto export</td>
+        </tr>
+        <tr>
+          <td>Sync between your devices</td>
+          <td data-label="Where it is kept">Sent directly between your own devices on your Wi-Fi or LAN (UDP 47322 to find each other, TCP 47321 to talk). Encrypted with a key derived from your pairing code (PBKDF2, then ChaCha20-Poly1305). Never passes through us.</td>
+          <td data-label="Who can see it">Only devices that know your pairing code</td>
+          <td data-label="How long">Nothing is stored in transit; each device keeps its own copy</td>
+          <td data-label="How to remove it">Turn off sync; delete data on each device. Delete all data turns sync off so other devices cannot send the deleted tasks back.</td>
+        </tr>
+        <tr>
+          <td>Assistant chat</td>
+          <td data-label="Where it is kept">Sent to the Ollama server you use: by default on the same computer or your own network. With "share tasks" on (the default), today's date and your open tasks go along. The conversation is kept in memory only and is not saved.</td>
+          <td data-label="Who can see it">Your Ollama server. If you type in an address on someone else's machine, they can see what you send.</td>
+          <td data-label="How long">Until you close the app; Ollama's own logs follow your Ollama settings</td>
+          <td data-label="How to remove it">Close the pane or the app; switch off task sharing in Settings → Assistant</td>
+        </tr>
+        <tr>
+          <td>Location (phones, optional)</td>
+          <td data-label="Where it is kept">Only when you add a location reminder. The place is stored with the task; your position is checked by the phone's own system (Android location service, iOS region monitoring).</td>
+          <td data-label="Who can see it">You and your phone's operating system. Dolisty sends it nowhere.</td>
+          <td data-label="How long">Until you remove the reminder</td>
+          <td data-label="How to remove it">Remove the reminder; revoke location permission in the phone's settings</td>
+        </tr>
+        <tr>
+          <td>Voice (phones, optional)</td>
+          <td data-label="Where it is kept">Recognised on the phone. iOS uses on-device recognition only. Android uses its on-device recogniser, or else the system recogniser asked to stay offline; on some phones that recogniser belongs to the phone's maker or Google and is covered by their terms.</td>
+          <td data-label="Who can see it">Your phone; Dolisty keeps only the resulting text in the task</td>
+          <td data-label="How long">Audio is not stored by Dolisty</td>
+          <td data-label="How to remove it">Revoke microphone permission</td>
+        </tr>
+        <tr>
+          <td>Web app</td>
+          <td data-label="Where it is kept">Your browser's local storage on that device. Nothing is uploaded.</td>
+          <td data-label="Who can see it">Only you, in that browser</td>
+          <td data-label="How long">Until you clear it</td>
+          <td data-label="How to remove it">Delete data in the app, or clear this site's data in the browser</td>
+        </tr>
+        <tr>
+          <td>Visiting this website</td>
+          <td data-label="Where it is kept">Our host Vercel records each request in its server logs: IP address, time, page, browser and referring page. Your browser also asks GitHub for the newest release to set the download links, and downloads come from GitHub.</td>
+          <td data-label="Who can see it">Vercel (as our processor) and GitHub (for its own request)</td>
+          <td data-label="How long">For the short time Vercel keeps logs on our plan. We do not copy, export or analyse them.</td>
+          <td data-label="How to remove it">Ask us; see <a href="#rights">your rights</a></td>
+        </tr>
+        <tr>
+          <td>Bug reports and messages</td>
+          <td data-label="Where it is kept">GitHub issues, discussions and security reports you choose to send</td>
+          <td data-label="Who can see it">Issues are public; security reports are private between you and the maintainer</td>
+          <td data-label="How long">As long as the issue exists</td>
+          <td data-label="How to remove it">Edit or delete your own comments on GitHub, or ask us</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note"><p><strong>What is not on this list:</strong> no accounts, no analytics or telemetry, no crash reporting, no advertising IDs, no cookies, no fingerprinting, no third-party fonts or scripts on this site, and the desktop app contains no code that talks to the internet at all.</p></div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap"><div class="prose">
+    <span class="eyebrow">Privacy notice</span>
+    <h2>Privacy notice</h2>
+    <p>This notice covers the Dolisty apps (desktop, phone and web) and this website, dolisty.vercel.app. It is written to meet the information duties of the EU and UK General Data Protection Regulation (Articles 13 and 14) and the California Consumer Privacy Act as amended by the CPRA.</p>
+
+    <h3>Who is responsible</h3>
+    <p>Dolisty is a free, open-source project maintained by Ondrej Špánik ("we"). For the website's server logs and for messages you send us, we are the controller. For everything you keep in the apps, we are neither controller nor processor: the data stays on your devices and we cannot access it. If you use Dolisty for your own organisation's work, your organisation is the controller of that data. See <a href="#contact">Contact</a> for how to reach us.</p>
+
+    <h3>What we process and why</h3>
+    <ul>
+      <li><strong>Server logs of this website</strong> (IP address, time, requested page, browser and referrer), to deliver the site and keep it secure. Legal basis: our legitimate interest in running a working, secure website (GDPR Art. 6(1)(f)).</li>
+      <li><strong>Messages, bug reports and requests you send us</strong>, to answer them. Legal basis: legitimate interest, or our legal obligation (Art. 6(1)(c)) when it is a request about your rights.</li>
+    </ul>
+    <p>We do not process app data, we do not profile anyone, we make no automated decisions with legal or similar effects, and we never sell, rent or share personal information for advertising.</p>
+
+    <h3>Who else receives data</h3>
+    <ul>
+      <li><strong>Vercel Inc.</strong> hosts this website and processes the server logs on our behalf. <a href="https://vercel.com/legal/privacy">Vercel privacy notice</a>.</li>
+      <li><strong>GitHub, Inc.</strong> hosts the source code, releases, issues and security reports. When this site loads, your browser asks GitHub's public API for the newest release, and downloads come from GitHub. GitHub handles those requests as its own controller. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+      <li><strong>Ollama</strong> is software you install and run yourself. Dolisty talks to the Ollama server you point it at; it is not a service we operate.</li>
+    </ul>
+
+    <h3>International transfers</h3>
+    <p>Vercel and GitHub are based in the United States. Both are certified under the EU-U.S. Data Privacy Framework (with the UK Extension and the Swiss-U.S. framework), which the European Commission recognises as giving adequate protection (GDPR Art. 45). App data is never transferred anywhere by us.</p>
+
+    <h3>How long we keep it</h3>
+    <p>Server logs are kept only for Vercel's standard log retention on our plan and are then deleted automatically; we keep no copies. Messages and issues stay on GitHub until they are deleted.</p>
+
+    <h3>Cookies and similar technology</h3>
+    <p>This website sets no cookies and uses no local storage, analytics, pixels or fingerprinting, so there is nothing to consent to and no cookie banner. Fonts and images are served from this site itself. The web app stores your list in your browser's local storage only because you asked it to keep your list; that storage never leaves your device (ePrivacy "strictly necessary" exemption).</p>
+
+    <h3>Children</h3>
+    <p>Dolisty is a general-purpose tool and does not knowingly collect data from anyone, including children. Because we collect nothing through the apps, there is nothing to collect from a child either.</p>
+
+    <h3>Security</h3>
+    <p>See <a href="#security">Security</a> below for how sync is encrypted and how to report a vulnerability.</p>
+
+    <h3>Changes</h3>
+    <p>We will update this page when anything here changes, and every change is visible in the <a href="https://github.com/iairu/dolisty/commits/master/website/trust.html">public change history</a>. A change that collects new data will be announced in the release notes before it ships.</p>
+  </div></div>
+</section>
+
+<section id="rights">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eyebrow">Your rights</span>
+      <h2>Your rights, and how to use them</h2>
+      <p>Under the GDPR you have the right to access, rectify, erase, restrict and object to processing of your data, to receive it in a portable format, and to complain to a data protection authority. Under the CCPA you have the right to know, delete, correct, opt out of sale or sharing, limit use of sensitive information, and not be treated differently for using these rights. Because your app data never leaves your devices, you can use almost all of these rights yourself, at once, with no request to anyone:</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>See and get a copy (access, portability, right to know)</h3>
+        <p class="path">Settings → Data → Export JSON backup…</p>
+        <p>Every task, project, note and setting in an open, documented JSON format. CSV, .ics and plain-text exports are there too. <code>data.json</code> itself is human-readable.</p>
+      </div>
+      <div class="step">
+        <h3>Erase (right to erasure, right to delete)</h3>
+        <p class="path">Settings → Data → Delete all data…</p>
+        <p>Removes every task, project, karma point and attached file on that device and turns sync off, so other devices cannot send the data back. Repeat on each device, and delete any backups you saved. On phones, uninstalling removes everything.</p>
+      </div>
+      <div class="step">
+        <h3>Correct (rectification)</h3>
+        <p class="path">Edit any task, project or setting</p>
+        <p>Everything is editable in place; with sync on, the correction reaches your other devices.</p>
+      </div>
+      <div class="step">
+        <h3>Restrict, object or opt out</h3>
+        <p class="path">Settings → Sync · Settings → Assistant</p>
+        <p>Turn off sync, switch off sharing tasks with the assistant, or revoke location and microphone permissions. There is no sale, sharing or targeted advertising to opt out of.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <h3>For data we hold (website logs and messages)</h3>
+      <p>Write to us as described under <a href="#contact">Contact</a>. We answer within one month under the GDPR and within 45 days under the CCPA, free of charge. We may ask for details that let us find the right log lines (for example the IP address and time of your visit), and we use them only for your request. You may send a request through an authorised agent. We will never treat you differently for using any of these rights.</p>
+      <h3>Complaints</h3>
+      <p>You can complain to the data protection authority where you live or work, or where you believe the law was broken. In the EU, the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">European Data Protection Board lists every authority</a>; in California, the <a href="https://cppa.ca.gov/">California Privacy Protection Agency</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ccpa">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eyebrow">California</span>
+      <h2>Notice for California residents</h2>
+      <p>Dolisty is a free, non-commercial open-source project and may not be a "business" that the CCPA applies to. We still follow it. In the past 12 months:</p>
+    </div>
+    <div class="scroll">
+    <table class="tbl stack">
+      <thead><tr><th>CCPA category</th><th>Collected?</th><th>Source and purpose</th><th>Disclosed to</th><th>Sold or shared?</th></tr></thead>
+      <tbody>
+        <tr><td>Identifiers (IP address)</td><td data-label="Collected?" class="st warn">Yes, website logs only</td><td data-label="Source and purpose">Your browser, when you visit; to serve and secure the site</td><td data-label="Disclosed to">Vercel, as service provider</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+        <tr><td>Internet or network activity (pages requested, browser, referrer)</td><td data-label="Collected?" class="st warn">Yes, website logs only</td><td data-label="Source and purpose">Same as above</td><td data-label="Disclosed to">Vercel, as service provider</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+        <tr><td>Contents of messages you send us</td><td data-label="Collected?" class="st warn">Only if you write to us</td><td data-label="Source and purpose">You; to answer you</td><td data-label="Disclosed to">GitHub hosts them</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+        <tr><td>Your tasks and app content</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">Stays on your devices</td><td data-label="Disclosed to">Nobody</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+        <tr><td>Sensitive personal information (including precise geolocation)</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">Location reminders stay on your phone</td><td data-label="Disclosed to">Nobody</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+        <tr><td>Commercial, biometric, financial, employment, education, inferences</td><td data-label="Collected?" class="st ok">No</td><td data-label="Source and purpose">—</td><td data-label="Disclosed to">—</td><td data-label="Sold or shared?" class="st ok">No</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note"><p><strong>We do not sell or share personal information</strong> and have not done so in the past 12 months, including of consumers under 16. We do not use or disclose sensitive personal information. Global Privacy Control signals are respected automatically: there is no sale, sharing or cross-context advertising for them to switch off.</p></div>
+  </div>
+</section>
+
+<section id="soc2">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eyebrow">SOC 2 readiness</span>
+      <h2>SOC 2 Type II: where Dolisty honestly stands</h2>
+      <p>A SOC 2 Type II report is an attestation by an independent CPA firm, under the AICPA's standards, that a service organisation's controls were designed well and actually worked over an observation period, usually 3 to 12 months. It cannot be self-declared.</p>
+    </div>
+    <div class="note"><p><strong>Status: Dolisty has not been audited and holds no SOC 2 report, Type I or Type II.</strong> No auditor has been engaged yet. Anyone who tells you Dolisty is "SOC 2 compliant" or "SOC 2 certified" is wrong.</p></div>
+    <div class="prose">
+      <p>It also helps to know what SOC 2 would cover. SOC 2 examines a <em>service</em>: the systems a company runs that hold its customers' data. Dolisty runs no such service. Your data never enters any system we operate, so the usual core of a SOC 2 audit (access to customer databases, cloud infrastructure, backups of customer data) has nothing to look at. What remains in scope is how the software is built, released and secured, and this website. Here is how those controls map to the Trust Services Criteria today:</p>
+    </div>
+    <div class="scroll">
+    <table class="tbl stack">
+      <thead><tr><th>Area (criteria)</th><th>What is in place</th><th>Status</th><th>What remains</th></tr></thead>
+      <tbody>
+        <tr><td>Data minimisation and confidentiality (C1, P-series)</td><td data-label="What is in place">Local-first design: no server, no account, no telemetry. The desktop app has no HTTP client at all.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Formal written data classification policy</td></tr>
+        <tr><td>Encryption (CC6.1, CC6.7)</td><td data-label="What is in place">Sync encrypted end to end with ChaCha20-Poly1305 and a PBKDF2-derived key; the website is HTTPS only with HSTS.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">An independent cryptography review of the sync protocol</td></tr>
+        <tr><td>Change management (CC8.1)</td><td data-label="What is in place">Every change lands through a pull request; CI builds, runs the test suite and Clippy with warnings as errors, and checks the Windows installer on a real Windows runner.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Required second reviewer and branch protection (hard with one maintainer); merging only after checks pass</td></tr>
+        <tr><td>Vulnerability management (CC7.1)</td><td data-label="What is in place">Pinned dependencies (<code>Cargo.lock</code>, <code>package-lock.json</code>); automated dependency update pull requests (Dependabot); public <a href="https://github.com/iairu/dolisty/blob/master/SECURITY.md">security policy</a> and <a href="/.well-known/security.txt">security.txt</a>.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Dependency audit in CI (cargo-audit, npm audit), periodic penetration test</td></tr>
+        <tr><td>Secure development (CC8.1)</td><td data-label="What is in place">Memory-safe Rust core; atomic file writes; unreadable data files are set aside, never overwritten; attachments cannot escape their folder (tested).</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">Written secure coding standard; fuzzing of the importers and sync parser</td></tr>
+        <tr><td>Release integrity (CC8.1, PI1)</td><td data-label="What is in place">Releases are built by GitHub Actions from tagged source, never on a personal machine.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Code signing for Windows and macOS, signed checksums, build provenance attestations and an SBOM</td></tr>
+        <tr><td>Logical access (CC6.1–CC6.3)</td><td data-label="What is in place">One maintainer with write access to the repository and hosting.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Documented, evidenced enforcement of two-factor authentication and a quarterly access review</td></tr>
+        <tr><td>Website security (CC6.6)</td><td data-label="What is in place">Static site, no server code, no forms. Content-Security-Policy, HSTS, frame and permission restrictions; no third-party scripts or fonts.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">—</td></tr>
+        <tr><td>Availability (A1)</td><td data-label="What is in place">The app works fully offline, so an outage on our side cannot lock you out of your list. Optional timed backups to a folder you choose.</td><td data-label="Status" class="st ok">In place</td><td data-label="What remains">—</td></tr>
+        <tr><td>Governance, risk and vendors (CC1–CC5, CC9)</td><td data-label="What is in place">This page; vendors limited to GitHub and Vercel, both with their own SOC 2 Type II reports.</td><td data-label="Status" class="st no">Not started</td><td data-label="What remains">Written information security policy, risk assessment, vendor review, incident response plan, business continuity plan</td></tr>
+        <tr><td>Incident response (CC7.3–CC7.5)</td><td data-label="What is in place">Private vulnerability reports through GitHub; fixes ship in a new release with notes.</td><td data-label="Status" class="st warn">Partial</td><td data-label="What remains">Written plan with response times, tested at least yearly</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="prose">
+      <h3>The road to a real SOC 2 Type II report</h3>
+      <ol>
+        <li><strong>Close the gaps above:</strong> write the policies, turn on branch protection and dependency audits, sign releases, and start keeping evidence (access reviews, change approvals, incident drills).</li>
+        <li><strong>Readiness assessment</strong> with a CPA firm or compliance platform to confirm scope (Security criteria, likely plus Confidentiality) and find anything missed.</li>
+        <li><strong>Type I report:</strong> the auditor checks that the controls are designed properly at one point in time.</li>
+        <li><strong>Observation period</strong> of at least 3 months, usually 6 to 12, during which every control must run and leave evidence.</li>
+        <li><strong>Type II report</strong> issued by the auditor. Only then will this page say Dolisty has one, and we will share it on request under NDA, as is usual.</li>
+      </ol>
+      <p>We have not committed to this timeline. If your organisation needs a SOC 2 report before adopting Dolisty, tell us; demand is what would justify the audit's cost. In the meantime, because Dolisty keeps your data on hardware you already control, your own organisation's controls (device encryption, endpoint management, backups) are what actually protect it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap"><div class="prose">
+    <span class="eyebrow">Security</span>
+    <h2>Security</h2>
+    <ul>
+      <li><strong>Sync</strong> only talks to devices on your own network that know your pairing code. The key is derived from the code with PBKDF2, and every message is encrypted and authenticated with ChaCha20-Poly1305. Pick a long code and treat it like a password.</li>
+      <li><strong>Your data file</strong> is as safe as your device. Use your operating system's disk encryption (BitLocker, FileVault, LUKS) and a screen lock. Backups you save are not encrypted by Dolisty.</li>
+      <li><strong>The assistant</strong> reaches only the Ollama address you set. Keep Ollama on your own computer or network; anything you send to someone else's server is visible to them.</li>
+      <li><strong>This website</strong> is static, sends strict security headers, and loads nothing from third parties except the GitHub API call that finds the latest release.</li>
+    </ul>
+    <h3>Reporting a vulnerability</h3>
+    <p>Please report security problems privately through <a href="https://github.com/iairu/dolisty/security/advisories/new">GitHub's private vulnerability reporting</a>, not in a public issue. We aim to reply within 7 days and to ship a fix for a confirmed serious issue within 30 days, and we credit reporters who want it. Details are in <a href="https://github.com/iairu/dolisty/blob/master/SECURITY.md">SECURITY.md</a> and <a href="/.well-known/security.txt">security.txt</a>.</p>
+  </div></div>
+</section>
+
+<section id="contact">
+  <div class="wrap"><div class="prose">
+    <span class="eyebrow">Contact</span>
+    <h2>Contact</h2>
+    <p>Dolisty is maintained by Ondrej Špánik. For privacy questions and requests about your rights, <a href="https://github.com/iairu/dolisty/issues/new?title=Privacy%20request">open an issue titled "Privacy request"</a> <strong>without any personal details in it</strong>; we will reply there with a private way to continue. For anything sensitive or security related, use <a href="https://github.com/iairu/dolisty/security/advisories/new">private vulnerability reporting</a>, which only the maintainer can read.</p>
+    <p class="muted">This page describes how Dolisty works and our privacy practices. It is not legal advice and is not a certification of compliance with any law or standard.</p>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="lockup sm" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
+      <a href="https://github.com/iairu/dolisty/blob/master/LICENSE">License</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
+  btn.addEventListener("click", function () { var open = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+})();
+</script>
+</body>
+</html>
