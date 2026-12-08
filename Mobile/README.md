@@ -47,7 +47,7 @@ Mobile/
 * The interface in every language of `i18n/`, following the phone's
   language. The phone texts are part of the shared catalogs
   (`python3 Scripts/i18n.py` lists them in `i18n/en.json`); run
-  `python3 Mobile/strings/generate.py` after translating.
+  `python3 Mobile/strings/generate.py` (the Android build and the iOS workflow run it) to write `strings.xml` and `Localizable.xcstrings`.
 
 ## Installing
 

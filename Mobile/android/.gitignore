@@ -5,3 +5,6 @@ local.properties
 *.iml
 /app/src/main/jniLibs/
 /app/build/
+# Written by Mobile/strings/generate.py at build time
+/app/src/main/res/values*/strings.xml
+/app/src/main/res/xml/locales_config.xml
