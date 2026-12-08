@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dolisty: the to-do list where finishing feels like something</title>
-<meta name="description" content="Dolisty is a fast, native to-do app for Windows and Linux. Nested tasks, a mind map per task, list, board and calendar views, reminders, 20 themes and a game mode with karma and streaks. Free, open source, no account.">
+<meta name="description" content="Dolisty is a fast, native to-do app for Windows and Linux. Nested tasks, a mind map per task, list, board, calendar, matrix and timeline views, quick add from anywhere, sync over your own network, focus timer, habits and a game mode with karma. Free, open source, no account.">
 <meta name="theme-color" content="#E8321F">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -108,7 +108,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .qinput { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-family: var(--font-mono); font-size: clamp(14px, 1.6vw, 17px); min-height: 58px; display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
 .qinput .caret { display: inline-block; width: 2px; height: 1.2em; background: var(--red); margin-left: 1px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.tok-d { color: var(--p3); } .tok-p { color: var(--red-text); font-weight: 600; } .tok-t { color: var(--p2); } .tok-r { color: var(--karma); } .tok-h { color: #16A34A; }
+.tok-d { color: var(--p3); } .tok-p { color: var(--red-text); font-weight: 600; } .tok-t { color: var(--p2); } .tok-r { color: var(--karma); } .tok-dl { color: var(--red-text); text-decoration: underline dotted; } .tok-du { color: var(--muted); } .tok-h { color: #16A34A; }
 @media (prefers-color-scheme: dark) { .tok-h { color: #4ADE80; } }
 .qresult { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; transition: opacity .3s; }
 .ring { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); flex: none; }
@@ -120,7 +120,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .legend code { font-family: var(--font-mono); font-size: 13px; }
 .keys { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
 .keys div { display: flex; gap: 14px; align-items: center; font-size: 15px; }
-.keys .k { display: flex; gap: 4px; min-width: 76px; }
+.keys .k { display: flex; gap: 4px; min-width: 150px; }
 
 /* views */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -201,6 +201,96 @@ footer a:hover { color: var(--ink); }
 .lockup.sm .mark { width: 22px; height: 22px; margin-top: -4px; }
 .lockup.sm .wm { font-size: 18px; }
 
+
+/* new in 0.3 */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tile { background: var(--fog); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tile p { color: var(--muted); font-size: 15.5px; }
+.tile code { font-family: var(--font-mono); font-size: .9em; background: var(--paper); padding: 1px 6px; border-radius: 5px; }
+.tile code.q { display: block; margin-top: 4px; padding: 10px 12px; border-radius: 10px; font-size: 13px; color: var(--ink); overflow-x: auto; white-space: nowrap; }
+.tile.wide { grid-column: span 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; padding: 32px; }
+.tile-text { display: flex; flex-direction: column; gap: 10px; }
+.tile.wide h3 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; }
+.badge { align-self: flex-start; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .03em; color: var(--red-text); background: color-mix(in srgb, var(--red) 11%, transparent); padding: 3px 9px; border-radius: 999px; }
+.sync { background: linear-gradient(135deg, color-mix(in srgb, var(--red) 9%, var(--fog)), var(--fog) 60%); }
+.sync-art { display: flex; align-items: center; justify-content: center; gap: 0; padding: 12px 0; }
+.dev { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); flex: none; }
+.dev i { width: 104px; height: 70px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); position: relative; display: block; }
+.dev i::before { content: ""; position: absolute; left: 12px; top: 14px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--red); box-shadow: 0 16px 0 -0px transparent; }
+.dev i::after { content: ""; position: absolute; left: 28px; right: 12px; top: 17px; height: 4px; border-radius: 2px; background: var(--line); box-shadow: 0 14px 0 var(--line), -16px 14px 0 var(--line); }
+.link { position: relative; flex: 1; max-width: 200px; min-width: 90px; height: 2px; background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 12px); margin: 0 10px 22px; }
+.pkt { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--red); animation: pkt 2.6s ease-in-out infinite; }
+.pkt.b { background: var(--p3); animation-direction: reverse; animation-delay: -1.3s; }
+@keyframes pkt { 0% { left: 0; } 100% { left: calc(100% - 12px); } }
+.lock { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.term { background: #1C1718; color: #F4EEEE; }
+.term p { color: #A99E9F; }
+.term .badge { color: #FF7A68; background: rgba(255,91,71,.14); }
+.shell { margin: 0; background: #0E0B0B; border: 1px solid #352D2D; border-radius: 14px; padding: 18px 20px; font: 13.5px/1.75 var(--font-mono); color: #F4EEEE; overflow-x: auto; }
+.shell .pr { color: #FF5B47; user-select: none; }
+.shell .out { color: #A99E9F; }
+
+/* focus row */
+.focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(48px, 7vw, 80px); }
+.ftile { display: flex; flex-direction: column; gap: 10px; }
+.ftile p { color: var(--muted); font-size: 15.5px; }
+.ftile .window, .habit { margin-bottom: 8px; }
+.window.small { border-radius: 10px; }
+.habit { aspect-ratio: 1240 / 800; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 7% 7%; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.hrow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(7, 16px) 92px; gap: 6px; align-items: center; font-size: 13px; }
+.hrow b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd { width: 16px; height: 16px; border-radius: 5px; background: var(--fog); border: 1px solid var(--line); }
+.hd.on { background: var(--karma); border-color: var(--karma); }
+.hrow em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: right; }
+
+/* compare */
+.cmp-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-bottom: 40px; }
+.bars { display: grid; gap: 10px; }
+.cbar { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 3.2em; gap: 12px; align-items: center; }
+.cbar .nm { font-weight: 600; }
+.track { height: 30px; background: var(--fog); border-radius: 6px; display: flex; overflow: hidden; }
+.track i { display: block; height: 100%; transition: width .9s ease; }
+.track .y { background: var(--ink); opacity: .78; } .track .p { background: var(--ink); opacity: .25; }
+.cbar.me .track .y { background: var(--red); opacity: 1; } .cbar.me .track .p { background: var(--red); opacity: .35; }
+.cbar.me .nm, .cbar.me .v { color: var(--red-text); }
+.cbar .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.dots-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); margin-top: 16px; }
+.dots-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; }
+.dot.y { background: var(--ink); } .dot.p { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 2px solid var(--ink); } .dot.n { border: 2px solid var(--line); }
+td.me .dot.y { background: var(--red); } td.me .dot.p { background: linear-gradient(90deg, var(--red) 50%, transparent 50%); border-color: var(--red); } td.me .dot.n { border-color: var(--red); }
+.leads { display: flex; flex-direction: column; gap: 20px; }
+.leads > div { border-top: 2px solid var(--red); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.leads p { color: var(--muted); font-size: 15.5px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filters button { font: 500 15px var(--font-body); min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cmp-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
+.cmp th, .cmp td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cmp thead th { font-size: 14px; white-space: nowrap; position: sticky; top: 0; background: var(--paper); }
+.cmp thead th.me { color: var(--red-text); }
+.cmp td.c, .cmp th.c { text-align: center; width: 5.2em; }
+.cmp td.me { background: color-mix(in srgb, var(--red) 6%, transparent); }
+.cmp td.f { min-width: 14em; }
+.cmp td.f small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.cmp td.f .new { font-family: var(--font-mono); font-size: 10.5px; color: var(--red-text); border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.cmp tr.cat td { background: var(--fog); font-weight: 700; font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 12px; }
+.cmp tbody tr:last-child td { border-bottom: 0; }
+.small-note { font-size: 13px; margin-top: 14px; max-width: 80ch; }
+@media (max-width: 980px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile.wide { grid-column: span 2; grid-template-columns: minmax(0, 1fr); }
+  .focus, .cmp-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .tile.wide { grid-column: span 1; padding: 24px; }
+  .cmp { font-size: 13px; } .cmp th, .cmp td { padding: 7px 6px; } .cmp td.c { width: auto; }
+  .cbar { grid-template-columns: 6.2em minmax(0, 1fr) 3em; }
+  .dev i { width: 76px; height: 52px; }
+}
+
 /* reveal */
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .rv.in { opacity: 1; transform: none; }
@@ -252,8 +342,8 @@ footer a:hover { color: var(--ink); }
       <a href="#quick-add">Quick add</a>
       <a href="#views">Views</a>
       <a href="#features">Features</a>
-      <a href="#game-mode">Game mode</a>
-      <a href="#themes">Themes</a>
+      <a href="#new">New in 0.3</a>
+      <a href="#compare">Compare</a>
       <a href="https://github.com/iairu/twodolisty">GitHub</a>
     </nav>
     <a class="btn primary small" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
@@ -267,12 +357,12 @@ footer a:hover { color: var(--ink); }
     <div class="hero-text">
       <div class="eyebrow">Free, open source, native for Windows and Linux</div>
       <h1>The to-do list where finishing <em>feels like something.</em></h1>
-      <p class="lead">Dolisty is a fast desktop task manager for people who run their day from the keyboard. Tasks inside tasks, a mind map for each one, board and calendar views, and a game mode that pays you in karma for every tick.</p>
+      <p class="lead">Dolisty is a fast desktop task manager for people who run their day from the keyboard. Tasks inside tasks, a mind map for each one, list, board, calendar, matrix and timeline views, a focus timer and habits, and a game mode that pays you in karma for every tick. Now it syncs between your computers without a cloud.</p>
       <div class="ctas">
         <a class="btn primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="hero-dl-label">Download Dolisty</span></a>
         <a class="btn ghost" href="https://github.com/iairu/twodolisty"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub</a>
       </div>
-      <div class="facts"><span>Starts instantly</span><span>No account</span><span>Your tasks stay on your computer</span><span>MIT licensed</span></div>
+      <div class="facts"><span>Version 0.3</span><span>Starts instantly</span><span>No account</span><span>Syncs over your own network</span><span>MIT licensed</span></div>
     </div>
     <div class="stage rv">
       <div class="window">
@@ -293,13 +383,13 @@ footer a:hover { color: var(--ink); }
       <div class="head" style="margin-bottom:0">
         <div class="eyebrow">Quick add</div>
         <h2>Type it the way you'd say it.</h2>
-        <p class="lead">Press <span class="kbd">Q</span> anywhere in the app and write one line. Dolisty reads the date, time, priority, project, tags and repeat out of it, so you never open a form.</p>
+        <p class="lead">Press <span class="kbd">Ctrl</span> <span class="kbd">Alt</span> <span class="kbd">Space</span> in any app, or <span class="kbd">Q</span> inside Dolisty, and write one line. Dolisty reads the date, time, deadline, length, priority, project, tags and repeat out of it, so you never open a form.</p>
       </div>
       <div class="keys">
-        <div><span class="k"><span class="kbd">Q</span></span>Quick add a task</div>
+        <div><span class="k"><span class="kbd">Ctrl</span><span class="kbd">Alt</span><span class="kbd">Space</span></span>Quick add from any app</div>
+        <div><span class="k"><span class="kbd">Q</span></span>Quick add inside Dolisty</div>
         <div><span class="k"><span class="kbd">G</span><span class="kbd">T</span></span>Go to Today</div>
-        <div><span class="k"><span class="kbd">G</span><span class="kbd">U</span></span>Go to Upcoming</div>
-        <div><span class="k"><span class="kbd">V</span><span class="kbd">B</span></span>Switch to the board</div>
+                <div><span class="k"><span class="kbd">V</span><span class="kbd">B</span></span>Switch to the board</div>
         <div><span class="k"><span class="kbd">Ctrl</span><span class="kbd">Z</span></span>Undo anything, from a tick to a deleted project</div>
       </div>
     </div>
@@ -312,7 +402,8 @@ footer a:hover { color: var(--ink); }
         <div><code class="tok-h">#Work</code><span class="muted">project</span></div>
         <div><code class="tok-t">@errands</code><span class="muted">tag</span></div>
         <div><code class="tok-r">every 3 days</code><span class="muted">repeat</span></div>
-        <div><code>!note</code><span class="muted">a line without a checkbox</span></div>
+        <div><code class="tok-dl">{friday}</code><span class="muted">deadline</span></div>
+        <div><code class="tok-du">for 1h30m</code><span class="muted">how long it takes</span></div>
       </div>
     </div>
   </div>
@@ -322,13 +413,16 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">Views</div>
-      <h2>One list. Four ways to look at it.</h2>
-      <p class="lead">Switch between a list, a board and a calendar with two keys. The task window keeps everything about a task on one page.</p>
+      <h2>One list. Every way to look at it.</h2>
+      <p class="lead">A list, a board, a calendar, a priority matrix and a timeline, each two keys away. Plan my day walks you through what needs a date, and the task window keeps everything about a task on one page.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="App views">
       <button class="tab" role="tab" aria-selected="true" data-view="upcoming">List <span class="kbd">V L</span></button>
       <button class="tab" role="tab" aria-selected="false" data-view="board">Board <span class="kbd">V B</span></button>
       <button class="tab" role="tab" aria-selected="false" data-view="calendar">Calendar <span class="kbd">V C</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="matrix">Matrix <span class="kbd">V M</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="timeline">Timeline <span class="kbd">V T</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-view="plan">Plan my day</button>
       <button class="tab" role="tab" aria-selected="false" data-view="task">Task window</button>
     </div>
     <div class="views">
@@ -342,6 +436,49 @@ footer a:hover { color: var(--ink); }
         <h3 id="view-title"></h3>
         <p id="view-text"></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">New in 0.3</div>
+      <h2>Catch tasks anywhere. Plan further ahead.</h2>
+      <p class="lead">The biggest Dolisty release yet: sync between your computers, quick add from any app, a command line, importers from other apps, and planning tools that used to need a subscription elsewhere.</p>
+    </div>
+    <div class="bento rv">
+      <div class="tile wide sync">
+        <div class="tile-text">
+          <span class="badge">Sync</span>
+          <h3>Your computers, in sync. No cloud in between.</h3>
+          <p>Turn on sync on each computer and type the same pairing code. They find each other on your network and swap changes directly, encrypted with a key made from that code. Each task merges on its own, so edits on two machines don't overwrite each other, and deletions follow.</p>
+        </div>
+        <div class="sync-art" aria-hidden="true">
+          <div class="dev"><i></i><span>Desktop</span></div>
+          <div class="link"><span class="pkt"></span><span class="pkt b"></span><span class="lock">encrypted</span></div>
+          <div class="dev"><i></i><span>Laptop</span></div>
+        </div>
+      </div>
+      <div class="tile wide term">
+        <div class="tile-text">
+          <span class="badge">Command line</span>
+          <h3>Dolisty in your terminal</h3>
+          <p>Add, list and complete tasks from a script or a shell, with the same quick-add syntax. The open window picks up the change right away.</p>
+        </div>
+        <pre class="shell" aria-label="Command line example"><span class="pr">$</span> dolisty add "Pay rent fri p1 #Home"
+<span class="out">Added 3f2a9c1e  Pay rent  [Fri]</span>
+<span class="pr">$</span> dolisty list "p1 | (today &amp; @work)"
+<span class="pr">$</span> dolisty done 3f2a
+<span class="pr">$</span> dolisty import todoist.csv
+<span class="pr">$</span> dolisty export-ics ~/tasks.ics</pre>
+      </div>
+      <div class="tile"><span class="badge">Capture</span><h3>Quick add from any app</h3><p><span class="kbd">Ctrl</span> <span class="kbd">Alt</span> <span class="kbd">Space</span> opens a small quick-add box over whatever you're doing. You can change the shortcut. On Windows, Dolisty can close into the tray and keep running.</p></div>
+      <div class="tile"><span class="badge">Import</span><h3>Bring your tasks along</h3><p>Import from Todoist, TickTick, Microsoft To Do and Outlook exports, any CSV, or calendar files. Projects, sections, tags and repeats come across, and you can import several files at once.</p></div>
+      <div class="tile"><span class="badge">Schedule</span><h3>Deadlines, lengths, early reminders</h3><p>A deadline apart from the day you plan to do it, typed as <code>{friday}</code>, and a length, typed as <code>for 1h30m</code>, so the week view draws real blocks. Add as many reminders ahead of time as you like.</p></div>
+      <div class="tile"><span class="badge">Filters</span><h3>Saved filters</h3><p>Build smart lists with a small query language and pin them in the sidebar. The editor shows a live count as you type.</p><code class="q">(today | overdue) &amp; p1 &amp; !#Errands</code></div>
+      <div class="tile"><span class="badge">Calendar</span><h3>Calendar feeds</h3><p>Write your dated tasks to an .ics file any calendar app can subscribe to, and show events from .ics files in Dolisty's week view.</p></div>
+      <div class="tile"><span class="badge">Lists</span><h3>Someday, Logbook and templates</h3><p>A Someday list for ideas without a date, a searchable Logbook of everything you finished, and templates that copy a whole project or task in one go.</p></div>
     </div>
   </div>
 </section>
@@ -387,6 +524,26 @@ footer a:hover { color: var(--ink); }
       <p class="muted" style="margin-top:18px;font-size:15px">Prefer it quiet? Game mode is one switch in Settings.</p>
     </div>
   </div>
+  <div class="wrap">
+    <div class="focus rv">
+      <div class="ftile">
+        <div class="window small"><picture><source srcset="assets/shots/focus-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/focus-light.webp" width="1240" height="800" loading="lazy" alt="Focus timer counting down 25 minutes, with a task picker below"></picture></div>
+        <h3>Focus timer</h3><p>Work and break periods you set yourself, tied to a task. Each finished period earns karma.</p>
+      </div>
+      <div class="ftile">
+        <div class="window small"><picture><source srcset="assets/shots/stats-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/stats-light.webp" width="1240" height="800" loading="lazy" alt="Statistics: tasks completed per day over 30 days, focus minutes and a breakdown by project"></picture></div>
+        <h3>Statistics</h3><p>Completed per day, focus minutes, work by project and how often you finish on time, over 14, 30 or 90 days.</p>
+      </div>
+      <div class="ftile">
+        <div class="habit" aria-hidden="true">
+          <div class="hrow"><b>Read 20 pages</b><span class="hd on"></span><span class="hd on"></span><span class="hd on"></span><span class="hd"></span><span class="hd on"></span><span class="hd on"></span><span class="hd on"></span><em>5-day streak</em></div>
+          <div class="hrow"><b>Stretch</b><span class="hd on"></span><span class="hd"></span><span class="hd on"></span><span class="hd on"></span><span class="hd"></span><span class="hd on"></span><span class="hd on"></span><em>2-day streak</em></div>
+          <div class="hrow"><b>Practice piano</b><span class="hd"></span><span class="hd on"></span><span class="hd"></span><span class="hd on"></span><span class="hd"></span><span class="hd on"></span><span class="hd"></span><em>Tue, Thu, Sat</em></div>
+        </div>
+        <h3>Habits</h3><p>Habits for every day or chosen weekdays, with streaks and a completion rate. Every tick earns karma too.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="themes">
@@ -404,23 +561,51 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">Yours</div>
-      <h2>No account. No cloud. One file.</h2>
+      <h2>No account. No cloud. Still in sync.</h2>
     </div>
     <div class="local rv">
       <div>
         <h3>Your tasks live on your computer</h3>
-        <p>Everything is kept in a single JSON file you can back up, sync with your own folder, or read with any tool.</p>
+        <p>Everything is kept in a single JSON file you can back up or read with any tool. To share it between computers, turn on sync on each and enter the same pairing code: they find each other on your network and swap changes, encrypted, task by task.</p>
         <div class="path"><span><b>Windows</b>%APPDATA%\Dolisty\data.json</span><span><b>Linux</b>~/.local/share/Dolisty/data.json</span><span><b>macOS</b>~/Library/Application Support/Dolisty/data.json</span></div>
       </div>
       <div>
         <h3>Native, not a web page</h3>
-        <p>Written in Rust with a native interface. No browser engine inside, so it opens instantly and stays light. Every Windows build is installed, started and uninstalled on a clean machine before it is released.</p>
+        <p>Written in Rust with a native interface. No browser engine inside, so it opens instantly and stays light. On Windows it can close into the tray and keep reminders running. Every Windows build is installed, started and uninstalled on a clean machine before it is released.</p>
       </div>
       <div>
         <h3>Free and open source</h3>
-        <p>MIT licensed, with the full source on GitHub. Export JSON or CSV whenever you like. Coming from 2DoListy? Export a JSON backup there and import it under Settings → Data.</p>
+        <p>MIT licensed, with the full source on GitHub. Export JSON or CSV whenever you like, or publish your tasks as a calendar feed. Coming from Todoist, TickTick, Microsoft To Do or 2DoListy? Import their export under Settings → Data.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Compare</div>
+      <h2>How Dolisty stacks up.</h2>
+      <p class="lead">Dolisty 0.3 against five popular task managers, across <span id="cN"></span> features. The others are scored on their current paid plans, so a feature behind a paywall still counts. Dolisty is free.</p>
+    </div>
+    <div class="cmp-top rv">
+      <div>
+        <div class="bars" id="cBars"></div>
+        <div class="dots-legend"><span><i class="dot y"></i>Has it</span><span><i class="dot p"></i>Partly</span><span><i class="dot n"></i>Missing</span><span class="muted">A partial counts as half.</span></div>
+      </div>
+      <div class="leads">
+        <div><h3>Only in Dolisty</h3><p>A mind map for every task, unlimited subtask levels, and sync between computers with no account and no server.</p></div>
+        <div><h3>Free, local, open</h3><p>Every feature below is included. Things is also account-free, but it is Apple-only and paid.</p></div>
+        <div><h3>Still missing</h3><p>Mobile apps, a web app, sharing with other people, an AI assistant and location reminders. Dolisty is a desktop app for one person.</p></div>
+      </div>
+    </div>
+    <div class="filters" id="cFlt" role="group" aria-label="Filter the comparison">
+      <button type="button" aria-pressed="true" data-f="all">All features</button>
+      <button type="button" aria-pressed="false" data-f="lead">Dolisty has, most others don't</button>
+      <button type="button" aria-pressed="false" data-f="miss">Dolisty missing or partial</button>
+    </div>
+    <div class="cmp-scroll"><table class="cmp"><thead><tr id="cHead"></tr></thead><tbody id="cBody"></tbody></table></div>
+    <p class="muted small-note">Other apps checked against their help pages and changelogs on 8 December 2026. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.</p>
   </div>
 </section>
 
@@ -462,7 +647,7 @@ footer a:hover { color: var(--ink); }
 <footer>
   <div class="wrap">
     <a class="lockup sm" href="#" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
-    <span>Free and open source under the MIT license.</span>
+    <span>Free and open source under the MIT license. Other apps are named only for comparison and belong to their owners.</span>
     <nav aria-label="Footer">
       <a href="https://github.com/iairu/twodolisty">GitHub</a>
       <a href="https://github.com/iairu/twodolisty/releases">Releases</a>
@@ -495,7 +680,8 @@ footer a:hover { color: var(--ink); }
     { parts: [["Buy oat milk ", ""], ["tmrw", "tok-d"], [" ", ""], ["@errands", "tok-t"]], title: "Buy oat milk", ring: "", chips: [["@errands", "var(--p2)"]], when: "Tomorrow" },
     { parts: [["Ship release notes ", ""], ["fri 3pm", "tok-d"], [" ", ""], ["p1", "tok-p"], [" ", ""], ["#Launch", "tok-h"]], title: "Ship release notes", ring: "p1", chips: [["Launch", "var(--muted)"]], when: "Fri 3:00 PM" },
     { parts: [["Water the plants ", ""], ["every 3 days", "tok-r"], [" ", ""], ["@home", "tok-t"]], title: "Water the plants", ring: "", chips: [["Every 3 days", "var(--p3)"], ["@home", "var(--p2)"]], when: "Today" },
-    { parts: [["Weekly review ", ""], ["every friday 4pm", "tok-r"], [" ", ""], ["p2", "tok-p"]], title: "Weekly review", ring: "p2", chips: [["Every Fri at 4 PM", "var(--p3)"]], when: "Fri 4:00 PM" }
+    { parts: [["Weekly review ", ""], ["every friday 4pm", "tok-r"], [" ", ""], ["p2", "tok-p"]], title: "Weekly review", ring: "p2", chips: [["Every Fri at 4 PM", "var(--p3)"]], when: "Fri 4:00 PM" },
+    { parts: [["Write the report ", ""], ["tmrw", "tok-d"], [" ", ""], ["{friday}", "tok-dl"], [" ", ""], ["for 1h30m", "tok-du"]], title: "Write the report", ring: "", chips: [["Deadline Fri", "var(--red-text)"], ["1h 30m", "var(--muted)"]], when: "Tomorrow" }
   ];
   var qtext = document.getElementById("qtext"), qres = document.getElementById("qresult");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -532,10 +718,13 @@ footer a:hover { color: var(--ink); }
 
   // Views tabs
   var views = {
-    upcoming: ["List", "Today, Upcoming and Inbox, grouped by date, project, section or priority. Overdue tasks rise to the top, and subtasks fold under their parent."],
+    upcoming: ["List", "Today, Upcoming, Inbox, Someday and your saved filters, grouped by date, project, section or priority. Overdue tasks rise to the top, and subtasks fold under their parent."],
     board: ["Board", "Columns by date, section or project. Drag a card across to reschedule or move it. Add a task straight into any column."],
     calendar: ["Calendar", "A month to see what's coming, and a week with hourly slots and an all-day row. Drop a task on an hour to schedule it, or double-click a slot to add one."],
-    task: ["Task window", "Priority, date, repeat, project and tags on the left. Notes, subtasks with a progress bar, files and comments on the right, and the mind map one tab away."]
+    matrix: ["Priority matrix", "Important and urgent, sorted into four boxes: do first, schedule, fit in, later. Drag a task to another box and its priority or date changes to match."],
+    timeline: ["Timeline", "Five weeks of tasks as bars, grouped by project. Drag a bar to shift its dates."],
+    plan: ["Plan my day", "Steps through late, due and important undated tasks one at a time. Send each to Today, Tomorrow, Next week or Someday, mark it done, or skip it."],
+    task: ["Task window", "Priority, date, time, repeat, deadline, length, reminders and project on the left. Notes, subtasks with a progress bar, files and comments on the right, and the mind map one tab away."]
   };
   var vImg = document.getElementById("view-img"), vDark = document.getElementById("view-dark");
   function show(v) {
@@ -568,6 +757,110 @@ footer a:hover { color: var(--ink); }
   document.getElementById("themes-grid").innerHTML = T.map(function (t) {
     return '<div class="theme' + (t[4] ? " " + t[4] : "") + '" style="background:' + t[1] + ";color:" + t[2] + ";--a:" + t[3] + '"><div class="rows" aria-hidden="true"><i></i><i></i><i></i></div><span>' + t[0] + "</span></div>";
   }).join("");
+
+
+  // Comparison
+  var APPS = ["Dolisty", "Todoist", "TickTick", "MS To Do", "Things 3", "Any.do"];
+  // y has, p partial, n missing; order = APPS; last field 1 = new or improved in Dolisty 0.3
+  var CMP = [
+    ["Capture", [
+      ["Quick add with natural language", "yyypyy", "Dolisty reads dates, times, deadlines, lengths, p1 to p4, #project, @tag and repeats. Things reads dates only."],
+      ["Quick add from any app (global shortcut)", "yyynyp", "Dolisty: Ctrl+Alt+Space by default, and a tray icon on Windows.", 1],
+      ["Capture from email, browser or chat", "nyyyyy", "Forwarding addresses, browser extensions, Outlook flags, Mail to Things, WhatsApp."],
+      ["Voice or AI capture", "nyynpy", ""],
+      ["Task and project templates", "yyynpy", "Things duplicates projects or uses Shortcuts.", 1]]],
+    ["Organize", [
+      ["Projects or lists", "yyyyyy", ""],
+      ["Folders or groups of projects", "yyyyyp", ""],
+      ["Sections or headings", "yyynyy", ""],
+      ["Subtasks", "yyyppp", "Dolisty: unlimited levels. Todoist 4, TickTick 5. To Do, Things and Any.do allow one."],
+      ["Tags", "yyynyy", ""],
+      ["Priorities", "yyypnp", "To Do has only an Important star."],
+      ["Saved filters or smart lists", "yyyppp", "Dolisty: a query language with and, or, not and brackets, and an editor with a live count.", 1],
+      ["Markdown notes", "yyypyp", ""],
+      ["Attachments with previews", "yyyyny", ""],
+      ["Comments", "yyynny", ""],
+      ["Notes without a checkbox", "yyynnn", ""]]],
+    ["Schedule", [
+      ["Due date and time", "yyyyyy", ""],
+      ["Recurring tasks", "yyyyyy", ""],
+      ["Deadline apart from the do date", "yyynyn", "", 1],
+      ["Durations or time estimates", "yyynnn", "Dolisty draws tasks with a length as blocks in the week view.", 1],
+      ["Reminders with snooze", "yyyyyy", ""],
+      ["Early or multiple reminders", "yyyppy", "To Do and Things allow one reminder per task.", 1],
+      ["Location reminders", "nyynny", ""],
+      ["Someday or later list", "ynnnyy", "", 1]]],
+    ["Views", [
+      ["Today, upcoming and inbox", "yyyyyy", ""],
+      ["Kanban board", "yyynny", ""],
+      ["Calendar, month and week", "yyynpy", ""],
+      ["Calendar sync", "pyyypy", "Dolisty writes an .ics feed and shows events from .ics files, but doesn't connect to a Google or Outlook account.", 1],
+      ["Eisenhower matrix", "ynynnn", "", 1],
+      ["Timeline", "ynynnn", "", 1],
+      ["Daily planning", "yppyyy", "Dolisty Plan my day, To Do My Day, Things This Evening, Any.do Plan my Day.", 1],
+      ["Logbook of finished tasks", "yyyyyp", "", 1],
+      ["Mind map per task", "ynnnnn", "Only Dolisty."]]],
+    ["Focus and motivation", [
+      ["Focus or Pomodoro timer", "ynynnn", "", 1],
+      ["Habit tracker", "ynynnn", "", 1],
+      ["Points, levels, streaks, achievements", "yypnnn", "Dolisty game mode, Todoist Karma, TickTick achievement score."],
+      ["Productivity statistics", "yyynnn", "", 1],
+      ["AI assistant", "nyynny", ""]]],
+    ["Platforms and data", [
+      ["Sync between devices", "pyyyyy", "Dolisty syncs computers on the same network, encrypted, with no account. The others sync through their own cloud.", 1],
+      ["Mobile apps", "nyyypy", "Things is iPhone and iPad only."],
+      ["Desktop on Windows, macOS and Linux", "pyyppp", "Dolisty ships Windows and Linux builds; macOS builds from source."],
+      ["Web app", "nyyyny", ""],
+      ["Works without an account", "ypppyp", ""],
+      ["Export and backups", "yyyppp", ""],
+      ["Import from other apps", "yyyppp", "Dolisty reads Todoist, TickTick, To Do and Outlook exports, CSV and .ics.", 1],
+      ["Sharing and assignees", "nyyyny", ""],
+      ["API, automation or command line", "pyyppy", "Dolisty has a command line. Todoist and TickTick have full APIs.", 1],
+      ["Tray, widgets or menu bar", "pyypyy", "Dolisty has a tray icon on Windows.", 1],
+      ["Free, open source", "ynnpnn", "To Do is free but closed and retires in 2027. The others are paid for the features counted here."]]],
+    ["Interface", [
+      ["Undo and redo", "yypyyp", ""],
+      ["Keyboard shortcuts", "yyypyp", "Dolisty shows key hints on its buttons."],
+      ["Drag and drop", "yyyyyy", ""],
+      ["Multi-select and bulk edit", "yyynyp", ""],
+      ["Themes", "yyyppp", "Dolisty has 20."],
+      ["Languages other than English", "nyyyyy", ""]]]
+  ];
+  var rows = [];
+  CMP.forEach(function (c) { c[1].forEach(function (f) { rows.push({ c: c[0], n: f[0], s: f[1], note: f[2], nw: f[3] }); }); });
+  var N = rows.length;
+  var score = function (i) { return rows.reduce(function (a, r) { return a + (r.s[i] === "y" ? 1 : r.s[i] === "p" ? .5 : 0); }, 0); };
+  var cnt = function (i, k) { return rows.filter(function (r) { return r.s[i] === k; }).length; };
+  document.getElementById("cN").textContent = N;
+  var order = APPS.map(function (a, i) { return i; }).sort(function (a, b) { return score(b) - score(a); });
+  var barsEl = document.getElementById("cBars");
+  barsEl.innerHTML = order.map(function (i) {
+    return '<div class="cbar' + (i === 0 ? " me" : "") + '"><span class="nm">' + APPS[i] + '</span><span class="track" title="' + cnt(i, "y") + " yes, " + cnt(i, "p") + ' partly"><i class="y" data-w="' + (cnt(i, "y") / N * 100) + '" style="width:0"></i><i class="p" data-w="' + (cnt(i, "p") / N * 50) + '" style="width:0"></i></span><span class="v">' + Math.round(score(i) / N * 100) + "%</span></div>";
+  }).join("");
+  var grow = function () { barsEl.querySelectorAll("i[data-w]").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); };
+  if ("IntersectionObserver" in window && !reduce) {
+    var bo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { grow(); bo.disconnect(); } }, { threshold: .3 });
+    bo.observe(barsEl);
+  } else grow();
+  var L = { y: "Has it", p: "Partly", n: "Missing" };
+  document.getElementById("cHead").innerHTML = "<th>Feature</th>" + APPS.map(function (a, i) { return '<th class="c' + (i === 0 ? " me" : "") + '">' + a + "</th>"; }).join("");
+  var lead = function (r) { return r.s[0] === "y" && r.s.slice(1).split("").filter(function (x) { return x === "y"; }).length <= 1; };
+  var F = "all";
+  var drawCmp = function () {
+    var out = "", last = "";
+    rows.filter(function (r) { return F === "all" || (F === "miss" ? r.s[0] !== "y" : lead(r)); }).forEach(function (r) {
+      if (r.c !== last) { out += '<tr class="cat"><td colspan="7">' + r.c + "</td></tr>"; last = r.c; }
+      out += '<tr><td class="f">' + r.n + (r.nw ? '<span class="new">new in 0.3</span>' : "") + (r.note ? "<small>" + r.note + "</small>" : "") + "</td>" +
+        r.s.split("").map(function (k, i) { return '<td class="c' + (i === 0 ? " me" : "") + '"><i class="dot ' + k + '" role="img" aria-label="' + APPS[i] + ": " + L[k] + '" title="' + L[k] + '"></i></td>'; }).join("") + "</tr>";
+    });
+    document.getElementById("cBody").innerHTML = out;
+  };
+  drawCmp();
+  document.getElementById("cFlt").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; F = b.dataset.f;
+    document.querySelectorAll("#cFlt button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    drawCmp();
+  });
 
   // OS detection
   var ua = navigator.userAgent, os = /Windows/.test(ua) ? "windows" : /Mac OS X|Macintosh/.test(ua) ? "mac" : /Linux|X11/.test(ua) && !/Android/.test(ua) ? "linux" : "";
