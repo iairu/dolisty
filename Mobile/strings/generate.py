@@ -88,6 +88,7 @@ for code in langs:
         f.write('<!-- Written by Mobile/strings/generate.py. Edit Mobile/strings/en.json and i18n/%s.json instead. -->\n' % code)
         f.write('<resources>\n' + '\n'.join(rows) + '\n</resources>\n')
 
+os.makedirs(os.path.join(res, 'xml'), exist_ok=True)
 with open(os.path.join(res, 'xml', 'locales_config.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n')
     f.write('<locale-config xmlns:android="http://schemas.android.com/apk/res/android">\n')
