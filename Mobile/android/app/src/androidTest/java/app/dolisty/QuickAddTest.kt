@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -40,7 +41,7 @@ class QuickAddTest {
         compose.waitUntil(5000) { compose.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(title).performClick()
         compose.waitUntil(5000) { compose.onAllNodesWithText("Priority").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Home").assertIsDisplayed()
+        compose.onNodeWithText("Home").performScrollTo().assertIsDisplayed()
         val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as DolistyApp
         assert(app.core.alarms(48u, 100u).any { it.title == title })
     }
