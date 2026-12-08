@@ -88,7 +88,7 @@ jobs:
           ./gradlew assembleRelease --console=plain
           mkdir -p ../../dist
           cp app/build/outputs/apk/release/app-release.apk "../../dist/Dolisty-${GITHUB_REF_NAME#dolisty-v}-android.apk" || cp app/build/outputs/apk/release/app-release.apk ../../dist/Dolisty-android.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dolisty-android
           path: dist/*.apk
@@ -106,7 +106,7 @@ jobs:
           disable-animations: true
           working-directory: Mobile/android
           script: DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest --console=plain
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: android-test-report
@@ -148,7 +148,7 @@ jobs:
           name="Dolisty-${GITHUB_REF_NAME#dolisty-v}-ios-unsigned.ipa"
           case "$GITHUB_REF_NAME" in dolisty-v*) ;; *) name="Dolisty-ios-unsigned.ipa";; esac
           zip -qr "../../dist/$name" Payload
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dolisty-ios
           path: dist/*.ipa

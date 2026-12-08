@@ -52,7 +52,7 @@ jobs:
           zip -r ../../2DoListy-Web.zip .
 
       - name: Upload Web Build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-build-zip
           path: 2DoListy-Web.zip
@@ -118,7 +118,7 @@ jobs:
           npm run build -- --target x86_64-apple-darwin
 
       - name: Upload macOS App
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos-app-intel
           path: Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/macos/*.app
@@ -133,7 +133,7 @@ jobs:
             Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/2DoListy-macOS-Intel.dmg
 
       - name: Upload macOS DMG
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos-dmg-intel
           path: Tauri/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
@@ -199,7 +199,7 @@ jobs:
           npm run build -- --target aarch64-apple-darwin
 
       - name: Upload macOS App
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos-app-arm
           path: Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/macos/*.app
@@ -214,7 +214,7 @@ jobs:
             Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/2DoListy-macOS-ARM.dmg
 
       - name: Upload macOS DMG
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos-dmg-arm
           path: Tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
@@ -309,14 +309,14 @@ jobs:
           npm run build -- --target x86_64-pc-windows-msvc
 
       - name: Upload Windows Installer (NSIS)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-nsis
           path: Tauri/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
           retention-days: 1
 
       - name: Upload Windows MSI
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-msi
           path: Tauri/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
