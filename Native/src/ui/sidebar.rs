@@ -662,6 +662,14 @@ impl App {
                                 ));
                                 ui.close();
                             }
+                            ui.menu_button(t("Colour"), |ui| {
+                                if let Some(hex) = colour_grid(ui, &p, colour) {
+                                    self.checkpoint(t("Change project colour"));
+                                    self.data.recolour_project(&id, hex);
+                                    self.settings_changed();
+                                    ui.close();
+                                }
+                            });
                             if ui.button(t("Add section")).clicked() {
                                 self.act(Action::Ask(
                                     Prompt::NewSection(id.clone()),
@@ -720,4 +728,36 @@ impl App {
                 ui.add_space(12.0);
             });
     }
+}
+
+/// The 5 × 4 grid of project colours. Returns the one clicked.
+fn colour_grid(ui: &mut Ui, p: &Pal, current: Color32) -> Option<&'static str> {
+    let mut picked = None;
+    let size = 26.0;
+    let gap = 6.0;
+    for row in crate::core::model::PROJECT_COLOURS.chunks(5) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = gap;
+            for hex in row {
+                let colour = theme::parse_hex(hex).unwrap_or(p.muted);
+                let (rect, response) = ui.allocate_exact_size(vec2(size, size), Sense::click());
+                let response = response.on_hover_cursor(egui::CursorIcon::PointingHand);
+                let label = hex.to_string();
+                response.widget_info(move || {
+                    egui::WidgetInfo::labeled(egui::accesskit::Role::Button, true, &label)
+                });
+                let painter = ui.painter();
+                let radius = if response.hovered() { size / 2.0 } else { size / 2.0 - 2.0 };
+                painter.circle_filled(rect.center(), radius, colour);
+                if colour == current {
+                    painter.circle_stroke(rect.center(), size / 2.0 - 7.0, Stroke::new(2.0, Color32::WHITE));
+                }
+                if response.clicked() {
+                    picked = Some(*hex);
+                }
+            }
+        });
+        ui.add_space(gap - ui.spacing().item_spacing.y);
+    }
+    picked
 }

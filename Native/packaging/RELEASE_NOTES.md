@@ -1,11 +1,12 @@
-## Dolisty 0.5.1
+## Dolisty 0.5.2
 
-**Windows:** download `Dolisty-0.5.1-windows-x64-msi.zip`, unzip it and run `Dolisty-0.5.1-x64.msi`. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. It replaces an installed 0.4.0 or 0.5.0 and keeps your tasks. Uninstall it from Apps & features.
+**Windows:** download `Dolisty-0.5.2-windows-x64-msi.zip`, unzip it and run `Dolisty-0.5.2-x64.msi`. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users (Windows asks for permission) and adds it to the Start menu. It replaces an installed 0.4.0 or any 0.5 and keeps your tasks. Uninstall it from Apps & features.
 
 This build is not code-signed, so Windows SmartScreen may warn about an unknown publisher (choose *More info* → *Run anyway*).
 
 ### What's new since 0.4.0
 
+* **Project colours.** Right-click a project in the sidebar and pick *Colour* to choose any of 20 colours from a 5 × 4 palette. The new colour shows everywhere: sidebar, timeline and calendar. Undo puts the old one back.
 * **Calendar in project colours.** Month and week views colour tasks by their project (grey outside any project). A Project / Priority switch at the top of the calendar brings back priority colours.
 * **Timeline changes stick.** Resizing or moving a bar on the timeline is saved (in 0.5.0 the bar snapped back). The task details show the new duration, such as `3d`, and the days the task covers on the timeline. Durations can be typed in days too (`3d`).
 * **Timeline in project colours.** Each bar on the timeline takes its project's colour, with a matching dot by the project name. Tasks outside any project, such as the Inbox, stay grey.

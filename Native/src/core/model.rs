@@ -500,6 +500,15 @@ impl Default for AutoExport {
     }
 }
 
+/// The colours a project can take, in rows of five: warm, green, blue,
+/// purple and pink, then earthy and neutral.
+pub const PROJECT_COLOURS: [&str; 20] = [
+    "#E8321F", "#E07B00", "#F2B705", "#7CB518", "#1E9E6A", //
+    "#0F8B8D", "#2BB3C0", "#5B8DEF", "#2468D8", "#1F3A93", //
+    "#6D4AE8", "#9B59B6", "#C2378A", "#E85D8A", "#F28B82", //
+    "#8D5524", "#B08968", "#6B6163", "#95A5A6", "#2F3640",
+];
+
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {

@@ -435,6 +435,16 @@ impl AppData {
         );
     }
 
+    /// Give a project a new colour, a `#RRGGBB` hex.
+    pub fn recolour_project(&mut self, id: &str, colour: &str) {
+        if let Some(pr) = self.projects.iter_mut().find(|pr| pr.id == id) {
+            if !pr.color.eq_ignore_ascii_case(colour) {
+                pr.color = colour.to_string();
+                pr.updated_at = Utc::now();
+            }
+        }
+    }
+
     pub fn add_project(&mut self, name: &str, group: &str) -> String {
         let palette = [
             "#E8321F", "#E07B00", "#2468D8", "#6D4AE8", "#1E9E6A", "#C2378A", "#6B6163",

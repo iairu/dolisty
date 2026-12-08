@@ -639,6 +639,8 @@
   "Rename": "Rename",
   "Rename group": "Rename group",
   "Rename project": "Rename project",
+  "Colour": "Colour",
+  "Change project colour": "Change project colour",
   "Rename section": "Rename section",
   "Rename tag": "Rename tag",
   "Rename {tasks} to {title}": "Rename {tasks} to {title}",
