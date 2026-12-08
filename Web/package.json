@@ -32,6 +32,6 @@
     "@tauri-apps/plugin-notification": "^2.3.3",
     "chrono-node": "^2.9.0",
     "flexsearch": "^0.8.212",
-    "svelte-dnd-action": "^0.9.69"
+    "svelte-dnd-action": "^0.9.81"
   }
 }
