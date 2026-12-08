@@ -78,7 +78,7 @@ jobs:
               test -s target/shots/$page-$theme.png
             done
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dolisty-screenshots
           path: Native/target/shots
@@ -142,7 +142,7 @@ jobs:
             chmod 755 "$HOME"/.cache/.cargo-packager/AppImage/AppRun-*
           fi
           cargo packager --release --target ${{ matrix.target }} --formats ${{ matrix.formats }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dolisty-${{ matrix.target }}
           if-no-files-found: error
@@ -175,7 +175,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 wixl zip
       - name: Build the installer
         run: CARGO_BUILD_FLAGS=--locked packaging/windows/build-msi.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dolisty-windows-installer
           if-no-files-found: error
@@ -194,14 +194,14 @@ jobs:
           sparse-checkout: |
             /packaging/windows/
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dolisty-windows-installer
           path: dist
       - name: Install, check, uninstall
         shell: pwsh
         run: packaging\windows\verify-install.ps1 -Msi (Get-ChildItem dist\*.msi).FullName -Out report
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: dolisty-windows-install-report
@@ -220,11 +220,11 @@ jobs:
           sparse-checkout: |
             /Native/packaging/RELEASE_NOTES.md
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dolisty-windows-installer
           path: installers
