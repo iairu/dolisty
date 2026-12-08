@@ -1,6 +1,6 @@
 [package]
 name = "dolisty-mobile"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 description = "The Rust core of the Dolisty phone apps: the desktop app's data model, quick add, reminders and Wi-Fi sync, behind a UniFFI interface for Kotlin and Swift"
 license = "MIT"
