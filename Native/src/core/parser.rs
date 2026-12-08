@@ -59,6 +59,11 @@ static DURATION: LazyLock<Regex> = LazyLock::new(|| {
 
 /// Minutes in "1h30m", "90 min", "1.5 hours".
 pub fn parse_duration(text: &str) -> Option<u32> {
+    // Whole days, as the timeline sets them: "3d", "2 days".
+    if let Some(c) = DAYS.captures(text.trim()) {
+        let days: u32 = c[1].parse().ok()?;
+        return (1..=366).contains(&days).then_some(days * 1440);
+    }
     let text = format!("for {}", text.trim());
     let c = DURATION.captures(&text)?;
     let hours: f32 = c
@@ -73,8 +78,13 @@ pub fn parse_duration(text: &str) -> Option<u32> {
     (total > 0 && total <= 24 * 60).then_some(total)
 }
 
-/// "1h 30m", "45m".
+static DAYS: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)^(\d+)\s*(?:d|days?)$"));
+
+/// "1h 30m", "45m", and whole days as "3d".
 pub fn format_duration(minutes: u32) -> String {
+    if minutes >= 1440 && minutes.is_multiple_of(1440) {
+        return format!("{}d", minutes / 1440);
+    }
     match (minutes / 60, minutes % 60) {
         (0, m) => format!("{m}m"),
         (h, 0) => format!("{h}h"),
@@ -437,6 +447,10 @@ mod tests {
         assert_eq!(p("Vote for the plan").title, "Vote for the plan");
         assert_eq!(parse_duration("1.5h"), Some(90));
         assert_eq!(format_duration(90), "1h 30m");
+        assert_eq!(format_duration(3 * 1440), "3d");
+        assert_eq!(parse_duration("3d"), Some(3 * 1440));
+        assert_eq!(parse_duration("2 days"), Some(2 * 1440));
+        assert_eq!(parse_duration("24h"), Some(1440));
     }
 
     #[test]

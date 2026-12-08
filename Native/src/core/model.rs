@@ -534,6 +534,8 @@ pub struct Settings {
     pub default_group_by: String,
     /// 0 = Sunday, 1 = Monday.
     pub first_day_of_week: u8,
+    /// What colours tasks in the calendar: `project` or `priority`.
+    pub calendar_colour: String,
     pub show_completed: bool,
     pub sidebar_open: bool,
     pub auto_export: AutoExport,
@@ -664,6 +666,7 @@ impl Default for Settings {
             default_sort: "default".into(),
             default_group_by: "date".into(),
             first_day_of_week: 1,
+            calendar_colour: "project".into(),
             show_completed: false,
             sidebar_open: true,
             auto_export: AutoExport::default(),

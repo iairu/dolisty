@@ -509,11 +509,23 @@ impl App {
             }
         });
         field_label(ui, &p, t("Duration"));
+        // The timeline changes the duration too: show the saved one unless
+        // the field is being typed in.
+        let duration_id = Id::unique("detail-duration");
+        if !ui.memory(|m| m.has_focus(duration_id)) {
+            let saved = task
+                .duration
+                .map(crate::core::parser::format_duration)
+                .unwrap_or_default();
+            if d.duration_input != saved {
+                d.duration_input = saved;
+            }
+        }
         let edit = ui.add(
             egui::TextEdit::singleline(&mut d.duration_input)
-                .hint_text("45m, 1h 30m")
+                .hint_text("45m, 1h 30m, 3d")
                 .desired_width(full)
-                .id(Id::unique("detail-duration")),
+                .id(duration_id),
         );
         if edit.lost_focus() {
             let typed = d.duration_input.trim().to_string();
@@ -541,6 +553,18 @@ impl App {
                         .unwrap_or_default();
                 }
             }
+        }
+        if let Some((from, to)) = super::planning::timeline_span(task).filter(|(f, t)| t > f) {
+            ui.label(
+                egui::RichText::new(tf!(
+                    "On the timeline: {from} – {to}, {days} days",
+                    from = from.lformat(t("%a %-d %b")),
+                    to = to.lformat(t("%a %-d %b")),
+                    days = (to - from).num_days() + 1
+                ))
+                .color(p.muted)
+                .size(12.0),
+            );
         }
         field_label(ui, &p, t("Reminders"));
         ui.horizontal_wrapped(|ui| {

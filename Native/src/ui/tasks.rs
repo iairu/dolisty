@@ -40,6 +40,8 @@ pub(crate) struct Row {
     pub has_parent: bool,
     pub deadline: Option<NaiveDate>,
     pub duration: Option<u32>,
+    /// The project's colour; `None` outside any project.
+    pub project_colour: Option<Color32>,
 }
 
 impl App {
@@ -74,6 +76,21 @@ impl App {
             has_parent: t.parent_id.is_some(),
             deadline: t.deadline,
             duration: t.duration,
+            project_colour: t
+                .project_id
+                .as_deref()
+                .and_then(|id| self.data.project(id))
+                .and_then(|pr| theme::parse_hex(&pr.color)),
+        }
+    }
+
+    /// A task's colour in the calendar: its project's (grey outside any
+    /// project) or its priority's, as chosen in the calendar.
+    fn calendar_colour(&self, row: &Row) -> Color32 {
+        if self.data.settings.calendar_colour == "priority" {
+            self.pal.priority(row.priority)
+        } else {
+            row.project_colour.unwrap_or(self.pal.muted)
         }
     }
 
@@ -1497,7 +1514,7 @@ impl App {
             // Leave room for the Month and Week switch on the right; a long
             // label is cut short rather than drawn under it.
             let switch_font = egui::TextStyle::Button.resolve(ui.style());
-            let switch: f32 = [t("Week"), t("Month")]
+            let switch: f32 = [t("Week"), t("Month"), t("Project"), t("Priority"), "|"]
                 .iter()
                 .map(|text| {
                     ui.painter()
@@ -1524,6 +1541,19 @@ impl App {
                 let was_week = self.week_view;
                 ui.selectable_value(&mut self.week_view, true, t("Week"));
                 ui.selectable_value(&mut self.week_view, false, t("Month"));
+                ui.separator();
+                let before = self.data.settings.calendar_colour.clone();
+                let colour = &mut self.data.settings.calendar_colour;
+                if colour != "priority" {
+                    *colour = "project".into();
+                }
+                ui.selectable_value(colour, "priority".to_string(), t("Priority"))
+                    .on_hover_text(t("Colour tasks by priority"));
+                ui.selectable_value(colour, "project".to_string(), t("Project"))
+                    .on_hover_text(t("Colour tasks by project"));
+                if self.data.settings.calendar_colour != before {
+                    self.settings_changed();
+                }
                 // From the current month, the week view opens on this week.
                 if self.week_view
                     && !was_week
@@ -1618,7 +1648,7 @@ impl App {
                 // Too narrow for titles: a dot per task, and a tap opens that week.
                 let painter = ui.painter();
                 for (n, (row, repeat)) in list.iter().take(4).enumerate() {
-                    let colour = p.priority(row.priority);
+                    let colour = self.calendar_colour(row);
                     let centre = pos2(rect.left() + 9.0 + n as f32 * 10.0, rect.top() + 34.0);
                     painter.circle_filled(
                         centre,
@@ -1667,7 +1697,7 @@ impl App {
                 );
                 let label = row.title.clone();
                 chip_response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
-                let colour = p.priority(row.priority);
+                let colour = self.calendar_colour(row);
                 let painter = ui.painter();
                 let fill = if *repeat {
                     colour.gamma_multiply(0.07)
@@ -1956,7 +1986,7 @@ impl App {
                     row.duration
                         .map(|m| m as f32 / 60.0)
                         .unwrap_or(0.9)
-                        .max(0.4)
+                        .clamp(0.4, 24.0)
                 };
                 for (n, (row, repeat, at)) in timed.iter().enumerate() {
                     let end = at + span(row);
@@ -1999,7 +2029,7 @@ impl App {
         let response = ui.interact(chip, Id::unique(salt), Sense::click_and_drag());
         let label = row.title.clone();
         response.widget_info(move || WidgetInfo::labeled(Role::Button, true, &label));
-        let colour = p.priority(row.priority);
+        let colour = self.calendar_colour(row);
         let painter = ui.painter();
         let fill = if repeat {
             colour.gamma_multiply(0.07)
@@ -2120,7 +2150,7 @@ impl App {
                                 WidgetInfo::labeled(Role::Button, true, &label)
                             });
                             let chip = chip.shrink2(vec2(12.0, 2.0));
-                            let colour = p.priority(row.priority);
+                            let colour = self.calendar_colour(row);
                             let painter = ui.painter();
                             painter.rect_filled(
                                 chip,

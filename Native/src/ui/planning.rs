@@ -11,8 +11,86 @@ use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
 use chrono::{Datelike, Duration, NaiveDate};
 use eframe::egui::{
-    self, pos2, vec2, Align2, CornerRadius, Id, Rect, Sense, Stroke, StrokeKind, Ui,
+    self, pos2, vec2, Align2, Color32, CornerRadius, Id, Rect, Sense, Stroke, StrokeKind, Ui,
 };
+
+/// A task as a bar on the timeline.
+struct TimelineRow {
+    id: String,
+    title: String,
+    project: String,
+    colour: Color32,
+    from: NaiveDate,
+    to: NaiveDate,
+    has_deadline: bool,
+}
+
+/// What dragging a timeline bar does.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum BarDrag {
+    Move,
+    Start,
+    End,
+}
+
+/// The days a task covers on the timeline: from its date (or deadline) to
+/// its deadline, or as many days as its duration runs.
+pub fn timeline_span(t: &Task) -> Option<(NaiveDate, NaiveDate)> {
+    let from = t.due_date.or(t.deadline)?;
+    let mut to = t.deadline.unwrap_or(from).max(from);
+    if let Some(minutes) = t.duration {
+        to = to.max(from + Duration::days(((minutes as i64) - 1).max(0) / 1440));
+    }
+    Some((from, to))
+}
+
+/// Sets the duration so the bar ends on `to`, keeping a short duration
+/// (an hour's work) when the bar is one day and nothing needs stretching.
+fn fit_duration(t: &mut Task, to: NaiveDate) {
+    let Some(from) = t.due_date.or(t.deadline) else {
+        return;
+    };
+    let days = (to - from).num_days().max(0) + 1;
+    let by_deadline = t.deadline.unwrap_or(from).max(from);
+    let minutes = t.duration.unwrap_or(0) as i64;
+    if by_deadline == to {
+        if minutes > 1440 && minutes > days * 1440 {
+            t.duration = Some((days * 1440) as u32);
+        }
+    } else if days == 1 {
+        if minutes > 1440 {
+            t.duration = Some(1440);
+        }
+    } else {
+        t.duration = Some((days * 1440) as u32);
+    }
+}
+
+/// Drags the start of a timeline bar by `days`; the end stays put.
+pub fn resize_start(t: &mut Task, days: i64) {
+    let Some((from, to)) = timeline_span(t) else {
+        return;
+    };
+    let new_from = (from + Duration::days(days)).min(to);
+    t.due_date = Some(new_from);
+    fit_duration(t, to);
+}
+
+/// Drags the end of a timeline bar by `days`; the start stays put. A task
+/// with a date and a later deadline moves its deadline, any other task
+/// gets a duration of that many days.
+pub fn resize_end(t: &mut Task, days: i64) {
+    let Some((from, to)) = timeline_span(t) else {
+        return;
+    };
+    let new_to = (to + Duration::days(days)).max(from);
+    if let (Some(due), Some(deadline)) = (t.due_date, t.deadline) {
+        if deadline > due {
+            t.deadline = Some(new_to);
+        }
+    }
+    fit_duration(t, new_to);
+}
 
 /// Where a task sits in the matrix.
 pub fn urgent(t: &Task, today: NaiveDate) -> bool {
@@ -550,31 +628,34 @@ impl App {
                 .font(theme::semi(14.0)),
             );
         });
-        let mut rows: Vec<(String, String, String, NaiveDate, NaiveDate, u8, bool)> = self
+        let mut rows: Vec<TimelineRow> = self
             .data
             .view_tasks(&self.view, today, false)
             .into_iter()
             .filter(|t| !t.is_note())
             .filter_map(|t| {
-                let from = t.due_date.or(t.deadline)?;
-                let mut to = t.deadline.unwrap_or(from).max(from);
-                if let Some(minutes) = t.duration {
-                    to = to.max(from + Duration::days(((minutes as i64) - 1) / 1440));
-                }
-                (to >= start && from <= end).then(|| {
-                    (
-                        t.id.clone(),
-                        t.display_title().to_string(),
-                        self.data.project_name(t.project_id.as_deref()),
-                        from,
-                        to,
-                        t.priority,
-                        t.deadline.is_some(),
-                    )
+                let (from, to) = timeline_span(t)?;
+                (to >= start && from <= end).then(|| TimelineRow {
+                    id: t.id.clone(),
+                    title: t.display_title().to_string(),
+                    project: self.data.project_name(t.project_id.as_deref()),
+                    // The project's colour; grey for tasks outside any
+                    // project, such as the Inbox.
+                    colour: t
+                        .project_id
+                        .as_deref()
+                        .and_then(|id| self.data.project(id))
+                        .and_then(|pr| theme::parse_hex(&pr.color))
+                        .unwrap_or(p.muted),
+                    from,
+                    to,
+                    has_deadline: t.deadline.is_some(),
                 })
             })
             .collect();
-        rows.sort_by(|a, b| a.2.cmp(&b.2).then(a.3.cmp(&b.3)).then(a.1.cmp(&b.1)));
+        rows.sort_by(|a, b| {
+            a.project.cmp(&b.project).then(a.from.cmp(&b.from)).then(a.title.cmp(&b.title))
+        });
         let label_w = if self.narrow() { 120.0 } else { 220.0 };
         let avail = ui.available_width() - side * 2.0;
         let day_w = ((avail - label_w) / DAYS as f32).max(18.0);
@@ -587,9 +668,9 @@ impl App {
                 let mut projects = 0;
                 let mut last = String::new();
                 for r in &rows {
-                    if r.2 != last {
+                    if r.project != last {
                         projects += 1;
-                        last = r.2.clone();
+                        last = r.project.clone();
                     }
                 }
                 let height = 30.0 + rows.len() as f32 * row_h + projects as f32 * 24.0 + 20.0;
@@ -634,12 +715,16 @@ impl App {
                 }
                 let mut y = origin.y + 30.0;
                 let mut last = String::new();
-                let mut moved: Option<(String, i64)> = None;
-                for (id, title, project, from, to, priority, has_deadline) in &rows {
+                let mut change: Option<(String, BarDrag, i64)> = None;
+                let edge = 6.0_f32.min(day_w / 3.0);
+                for row in &rows {
+                    let TimelineRow { id, title, project, colour, from, to, has_deadline } = row;
+                    let colour = *colour;
                     if *project != last {
                         last = project.clone();
+                        painter.circle_filled(pos2(origin.x + 4.0, y + 13.0), 4.0, colour);
                         painter.text(
-                            pos2(origin.x, y + 6.0),
+                            pos2(origin.x + 14.0, y + 6.0),
                             Align2::LEFT_TOP,
                             project,
                             theme::semi(12.5),
@@ -655,45 +740,93 @@ impl App {
                         pos2(grid_left + a * day_w + 2.0, y + 4.0),
                         pos2(grid_left + b * day_w - 2.0, y + row_h - 4.0),
                     );
-                    let response = ui.interact(bar, Id::unique(("timeline-bar", id)), Sense::click_and_drag());
-                    let colour = p.priority(*priority);
-                    let shift = if response.dragged() {
-                        response
-                            .total_drag_delta()
-                            .map(|d| (d.x / day_w).round())
-                            .unwrap_or(0.0)
-                    } else {
-                        0.0
+                    // The whole bar moves the task; its edges change where
+                    // it starts and ends. The edges come later so they win.
+                    let body = ui.interact(bar, Id::unique(("timeline-bar", id)), Sense::click_and_drag());
+                    let label = title.clone();
+                    body.widget_info(move || {
+                        egui::WidgetInfo::labeled(egui::accesskit::Role::Button, true, &label)
+                    });
+                    let left_zone = Rect::from_min_size(bar.min, vec2(edge, bar.height()));
+                    let right_zone = Rect::from_min_size(pos2(bar.right() - edge, bar.top()), vec2(edge, bar.height()));
+                    let left = (*from >= start).then(|| {
+                        ui.interact(left_zone, Id::unique(("timeline-start", id)), Sense::drag())
+                            .on_hover_cursor(egui::CursorIcon::ResizeHorizontal)
+                    });
+                    let right = (*to <= end).then(|| {
+                        ui.interact(right_zone, Id::unique(("timeline-end", id)), Sense::drag())
+                            .on_hover_cursor(egui::CursorIcon::ResizeHorizontal)
+                    });
+                    // egui forgets the drag distance on the frame the button
+                    // is let go, so remember it while dragging.
+                    let memo = Id::unique(("timeline-drag-days", id));
+                    let days_of = |r: &egui::Response| match r.total_drag_delta() {
+                        Some(d) => {
+                            let days = (d.x / day_w).round() as i64;
+                            ui.data_mut(|m| m.insert_temp(memo, days));
+                            days
+                        }
+                        None => ui.data_mut(|m| m.remove_temp::<i64>(memo)).unwrap_or(0),
                     };
-                    let shown = bar.translate(vec2(shift * day_w, 0.0));
+                    let mut drag: Option<(BarDrag, &egui::Response)> = None;
+                    if let Some(r) = left.as_ref().filter(|r| r.dragged() || r.drag_stopped()) {
+                        drag = Some((BarDrag::Start, r));
+                    } else if let Some(r) = right.as_ref().filter(|r| r.dragged() || r.drag_stopped()) {
+                        drag = Some((BarDrag::End, r));
+                    } else if body.dragged() || body.drag_stopped() {
+                        drag = Some((BarDrag::Move, &body));
+                    }
+                    let mut shown = bar;
+                    if let Some((kind, r)) = drag {
+                        let days = days_of(r);
+                        let px = days as f32 * day_w;
+                        match kind {
+                            BarDrag::Move => shown = bar.translate(vec2(px, 0.0)),
+                            BarDrag::Start => {
+                                let days = days.min((*to - *from).num_days());
+                                shown.min.x = bar.min.x + days as f32 * day_w;
+                            }
+                            BarDrag::End => {
+                                let days = days.max(-(*to - *from).num_days());
+                                shown.max.x = bar.max.x + days as f32 * day_w;
+                            }
+                        }
+                        if r.drag_stopped() && days != 0 {
+                            change = Some((id.clone(), kind, days));
+                        }
+                    }
+                    let active = drag.is_some();
+                    let hot = body.hovered()
+                        || active
+                        || left.as_ref().is_some_and(|r| r.hovered())
+                        || right.as_ref().is_some_and(|r| r.hovered());
                     painter.rect_filled(
                         shown,
                         CornerRadius::same(5),
-                        colour.gamma_multiply(if response.hovered() || response.dragged() { 0.5 } else { 0.3 }),
+                        colour.gamma_multiply(if hot { 0.55 } else { 0.35 }),
                     );
                     painter.rect_filled(
                         Rect::from_min_size(shown.min, vec2(4.0, shown.height())),
                         CornerRadius::same(2),
                         colour,
                     );
-                    if *has_deadline {
-                        painter.circle_filled(pos2(shown.right() - 6.0, shown.center().y), 3.5, p.accent);
+                    if hot && right.is_some() {
+                        painter.rect_filled(
+                            Rect::from_min_size(pos2(shown.right() - 4.0, shown.top()), vec2(4.0, shown.height())),
+                            CornerRadius::same(2),
+                            colour,
+                        );
                     }
-                    let response = response.on_hover_text(format!(
+                    if *has_deadline {
+                        painter.circle_filled(pos2(shown.right() - 9.0, shown.center().y), 3.5, p.accent);
+                    }
+                    let body = body.on_hover_text(format!(
                         "{title}\n{}{}",
                         from.lformat(t("%a %-d %b")),
                         if to != from { format!(" – {}", to.lformat(crate::i18n::t("%a %-d %b"))) } else { String::new() }
                     ));
-                    if response.clicked() {
+                    if body.clicked() {
                         self.act(Action::Open(id.clone()));
-                    }
-                    if response.drag_stopped() {
-                        if let Some(d) = response.total_drag_delta() {
-                            let days = (d.x / day_w).round() as i64;
-                            if days != 0 {
-                                moved = Some((id.clone(), days));
-                            }
-                        }
                     }
                     painter.hline(
                         origin.x..=(grid_left + DAYS as f32 * day_w),
@@ -711,11 +844,18 @@ impl App {
                         p.muted,
                     );
                 }
-                if let Some((id, days)) = moved {
-                    self.checkpoint(t("Move on timeline"));
-                    self.data.edit(&id, "dueDate", |t| {
-                        t.due_date = t.due_date.map(|d| d + Duration::days(days));
-                        t.deadline = t.deadline.map(|d| d + Duration::days(days));
+                if let Some((id, kind, days)) = change {
+                    self.checkpoint(match kind {
+                        BarDrag::Move => t("Move on timeline"),
+                        BarDrag::Start | BarDrag::End => t("Resize on timeline"),
+                    });
+                    self.data.edit(&id, "dueDate", |task| match kind {
+                        BarDrag::Move => {
+                            task.due_date = task.due_date.map(|d| d + Duration::days(days));
+                            task.deadline = task.deadline.map(|d| d + Duration::days(days));
+                        }
+                        BarDrag::Start => resize_start(task, days),
+                        BarDrag::End => resize_end(task, days),
                     });
                     self.touch();
                 }
@@ -784,5 +924,37 @@ mod tests {
         assert_eq!(titles, vec!["Late", "Due", "Important", "Inbox thing"]);
         let t = d.tasks.iter().find(|t| t.title == "Important").unwrap();
         assert!(important(t) && !urgent(t, now.date()));
+    }
+
+    #[test]
+    fn timeline_resizing() {
+        let day = |d| NaiveDate::from_ymd_opt(2026, 12, d).unwrap();
+        // A dated task without a deadline stretches by duration.
+        let mut a = Task::new("Paint");
+        a.due_date = Some(day(7));
+        a.duration = Some(30);
+        assert_eq!(timeline_span(&a), Some((day(7), day(7))));
+        resize_end(&mut a, 2);
+        assert_eq!(timeline_span(&a), Some((day(7), day(9))));
+        assert_eq!(a.duration, Some(3 * 1440));
+        resize_start(&mut a, 1);
+        assert_eq!(timeline_span(&a), Some((day(8), day(9))));
+        resize_end(&mut a, -5);
+        assert_eq!(timeline_span(&a), Some((day(8), day(8))));
+        assert_eq!(a.duration, Some(1440));
+        // A date and a later deadline move the deadline.
+        let mut b = Task::new("Report");
+        b.due_date = Some(day(7));
+        b.deadline = Some(day(10));
+        resize_end(&mut b, 1);
+        assert_eq!((b.deadline, b.duration), (Some(day(11)), None));
+        resize_start(&mut b, -2);
+        assert_eq!(timeline_span(&b), Some((day(5), day(11))));
+        // A deadline alone gains a start date when its start is dragged.
+        let mut c = Task::new("Tax");
+        c.deadline = Some(day(20));
+        resize_start(&mut c, -3);
+        assert_eq!(timeline_span(&c), Some((day(17), day(20))));
+        assert_eq!(c.due_date, Some(day(17)));
     }
 }
