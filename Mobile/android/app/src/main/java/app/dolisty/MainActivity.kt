@@ -37,6 +37,11 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent?) {
         intent ?: return
         intent.getStringExtra(Reminders.EXTRA_TASK)?.let { state.openTask(it) }
+        if (intent.getBooleanExtra(Demo.EXTRA, false)) {
+            val id = Demo.seed(state.core)
+            state.changed()
+            if (intent.getBooleanExtra(Demo.EXTRA_OPEN, false)) id?.let { state.openTask(it) }
+        }
         if (intent.action == Intent.ACTION_SEND) {
             intent.getStringExtra(Intent.EXTRA_TEXT)?.let { state.quickText = it.trim() }
         }

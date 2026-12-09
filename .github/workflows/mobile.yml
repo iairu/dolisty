@@ -104,7 +104,13 @@ jobs:
           target: google_apis
           disable-animations: true
           working-directory: Mobile/android
-          script: DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest --console=plain
+          script: |
+            DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest --console=plain
+            ./screenshots.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-android
+          path: Mobile/android/build/shots/*.png
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

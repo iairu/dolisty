@@ -114,6 +114,18 @@ Assert ($class -ne [IntPtr]::Zero) 'the window class has the icon too'
 Stop-Process -Id $app.Id -Force
 Start-Sleep -Seconds 2
 
+# Screenshots of the installed app with the sample tasks, for the docs and
+# videos (DOLISTY_DEMO never touches the saved file).
+foreach ($page in @('today', 'task', 'board', 'calendar')) {
+  $env:DOLISTY_DEMO = '1'; $env:DOLISTY_PAGE = $page
+  $shot = Start-Process $exe -PassThru
+  Start-Sleep -Seconds 8
+  Save-Screenshot "app-demo-$page.png"
+  Stop-Process -Id $shot.Id -Force
+  Start-Sleep -Seconds 2
+}
+Remove-Item Env:DOLISTY_DEMO, Env:DOLISTY_PAGE
+
 # 5. Uninstall removes it again.
 $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`"$Out\uninstall.log`"" -Wait -PassThru
 Assert ($p.ExitCode -eq 0) "msiexec uninstall exit code is 0 (got $($p.ExitCode))"
