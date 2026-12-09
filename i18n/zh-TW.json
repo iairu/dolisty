@@ -840,5 +840,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "在 Dropbox 頁面上允許 Dolisty，然後複製 Dropbox 顯示的代碼並貼到這裡。",
   "New task": "新任務",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "輸入與其他電腦和手機上的 Dolisty 相同的代碼。它們透過你的 Wi-Fi 或網路同步，並以該代碼加密。",
-  "This Mac is at {address}.": "這台 Mac 的位址是 {address}。"
+  "This Mac is at {address}.": "這台 Mac 的位址是 {address}。",
+  "Every day": "每天",
+  "Link": "連結",
+  "New node": "新節點",
+  "Photo": "照片",
+  "Put under another task…": "移到另一個任務下…",
+  "View": "檢視"
 }

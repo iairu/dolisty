@@ -364,6 +364,7 @@ private struct HabitEditor: View {
                 Section(T("Colour")) { ColourGrid(selected: $colour) }
             }
             .groupedForm()
+            .themedBackground()
             .navigationTitle(habit == nil ? T("New habit") : T("Edit"))
             .inlineTitle()
             .toolbar {

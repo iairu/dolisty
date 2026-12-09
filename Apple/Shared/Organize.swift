@@ -42,7 +42,7 @@ extension View {
         sheet(item: item) { what in
             OrganizeSheet(what: what)
                 .environmentObject(AppModel.shared)
-                .tint(.brand)
+                .themed(AppModel.shared)
         }
     }
 
@@ -144,6 +144,7 @@ struct OrganizeSheet: View {
                 }
             }
             .groupedForm()
+            .themedBackground()
             .navigationTitle(title)
             .inlineTitle()
             .toolbar {

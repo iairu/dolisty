@@ -840,5 +840,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Dropbox 페이지에서 Dolisty를 허용한 뒤, Dropbox가 보여 주는 코드를 복사해 여기에 붙여 넣으세요.",
   "New task": "새 할 일",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "다른 컴퓨터와 휴대폰의 Dolisty와 같은 코드를 입력하세요. Wi-Fi나 네트워크를 통해 이 코드로 암호화되어 동기화됩니다.",
-  "This Mac is at {address}.": "이 Mac의 주소는 {address}입니다."
+  "This Mac is at {address}.": "이 Mac의 주소는 {address}입니다.",
+  "Every day": "매일",
+  "Link": "연결",
+  "New node": "새 노드",
+  "Photo": "사진",
+  "Put under another task…": "다른 작업 아래로 이동…",
+  "View": "보기"
 }

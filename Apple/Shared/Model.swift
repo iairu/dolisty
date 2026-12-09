@@ -73,6 +73,8 @@ struct DSettings: Decodable {
     var calendarFiles: [String]?
     var icsExport: String?
     var calendarColour: String?
+    var globalHotkey: String?
+    var closeToTray: Bool?
     var assistant: DAssistant?
 
     var focusLength: Int { max(1, focusMinutes ?? 25) }
@@ -80,6 +82,8 @@ struct DSettings: Decodable {
 }
 
 struct DAssistant: Decodable {
+    var open: Bool?
+    var width: Double?
     var url: String?
     var model: String?
     var shareTasks: Bool?
@@ -309,9 +313,10 @@ struct ListLook: Equatable {
     static func of(_ listId: String, model: AppModel) -> ListLook {
         let defaults = UserDefaults.standard
         let stored = defaults.dictionary(forKey: "look." + listId) as? [String: String] ?? [:]
-        var group = stored["group"] ?? ListLook.defaultGroup(listId)
+        let prefs = model.data.prefs
+        var group = stored["group"] ?? ListLook.defaultGroup(listId, prefs: prefs)
         if group.isEmpty { group = "none" }
-        var mode = stored["mode"] ?? "list"
+        var mode = stored["mode"] ?? prefs.defaultView ?? "list"
         if !modes.contains(mode) { mode = "list" }
         if listId.hasPrefix("project:") {
             let id = String(listId.dropFirst("project:".count))
@@ -322,7 +327,7 @@ struct ListLook: Equatable {
                 mode = "list"
             }
         }
-        return ListLook(mode: mode, group: group, sort: stored["sort"] ?? "default")
+        return ListLook(mode: mode, group: group, sort: stored["sort"] ?? prefs.defaultSort ?? "default")
     }
 
     func save(_ listId: String, model: AppModel) {
@@ -335,11 +340,11 @@ struct ListLook: Equatable {
         }
     }
 
-    static func defaultGroup(_ listId: String) -> String {
+    static func defaultGroup(_ listId: String, prefs: DSettings) -> String {
         if listId.hasPrefix("project:") { return "section" }
         switch listId {
         case "inbox", "someday": return "none"
-        default: return "date"
+        default: return prefs.defaultGroupBy ?? "date"
         }
     }
 

@@ -840,5 +840,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Cho phép Dolisty trên trang Dropbox, rồi sao chép mã Dropbox hiển thị và dán vào đây.",
   "New task": "Việc mới",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Nhập cùng mã như trong Dolisty trên các máy tính và điện thoại khác của bạn. Chúng đồng bộ qua Wi-Fi hoặc mạng của bạn, được mã hóa bằng mã đó.",
-  "This Mac is at {address}.": "Máy Mac này ở {address}."
+  "This Mac is at {address}.": "Máy Mac này ở {address}.",
+  "Every day": "Mỗi ngày",
+  "Link": "Liên kết",
+  "New node": "Nút mới",
+  "Photo": "Ảnh",
+  "Put under another task…": "Đặt dưới một việc khác…",
+  "View": "Chế độ xem"
 }

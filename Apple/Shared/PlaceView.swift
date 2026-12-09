@@ -65,6 +65,7 @@ struct PlaceView: View {
                 }
             }
             .groupedForm()
+            .themedBackground()
             .navigationTitle(L("place_title"))
             .inlineTitle()
             .toolbar {

@@ -921,5 +921,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Engedélyezd a Dolistyt a Dropbox oldalán, majd másold ki a Dropbox által mutatott kódot, és illeszd be ide.",
   "New task": "Új feladat",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Írd be ugyanazt a kódot, mint a Dolistyban a többi számítógépeden és telefonodon. A Wi-Fi-n vagy a hálózaton szinkronizálnak, a kóddal titkosítva.",
-  "This Mac is at {address}.": "Ez a Mac itt érhető el: {address}."
+  "This Mac is at {address}.": "Ez a Mac itt érhető el: {address}.",
+  "Every day": "Minden nap",
+  "Link": "Összekötés",
+  "New node": "Új csomópont",
+  "Photo": "Fotó",
+  "Put under another task…": "Áthelyezés egy másik feladat alá…",
+  "View": "Nézet"
 }

@@ -262,6 +262,7 @@ struct TaskView: View {
             AttachmentsSection(taskId: taskId)
         }
         .groupedForm()
+        .themedBackground()
         .navigationTitle(L("task"))
         .inlineTitle()
         .toolbar {
@@ -337,6 +338,7 @@ private struct NewProjectSheet: View {
                     .onSubmit(save)
             }
             .groupedForm()
+            .themedBackground()
             .navigationTitle(L("new_project"))
             .inlineTitle()
             .toolbar {

@@ -395,3 +395,18 @@ fn matrix_timeline_calendar_and_plan_my_day() {
     assert!(app.plan_step(a.clone(), "tomorrow".into()));
     assert!(app.task(a).unwrap().due_date.unwrap() > today);
 }
+
+#[test]
+fn assistant_lines_are_read_and_applied() {
+    let (_d, app) = open();
+    let a = app.add("Call the plumber".into(), "inbox".into(), None).unwrap();
+    let brief = app.assistant_brief(true, None);
+    assert!(brief.contains("t1 | Call the plumber"));
+    let lines = app.assistant_lines("Sure!\n/done t1\n+ Buy milk today\n/priority t9 p1".into());
+    assert_eq!(lines.len(), 3);
+    assert!(lines[0].ok && lines[1].ok && !lines[2].ok);
+    assert!(app.assistant_apply("/done t1".into()));
+    assert!(app.task(a).unwrap().checked);
+    assert!(app.assistant_apply("+ Buy milk today".into()));
+    assert!(app.tasks("today".into(), false).iter().any(|s| s.tasks.iter().any(|t| t.title == "Buy milk")));
+}

@@ -948,5 +948,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Разрешите Dolisty на странице Dropbox, затем скопируйте код, который покажет Dropbox, и вставьте его сюда.",
   "New task": "Новая задача",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Введите тот же код, что и в Dolisty на других ваших компьютерах и телефонах. Они синхронизируются по Wi-Fi или сети, зашифрованные этим кодом.",
-  "This Mac is at {address}.": "Этот Mac доступен по адресу {address}."
+  "This Mac is at {address}.": "Этот Mac доступен по адресу {address}.",
+  "Every day": "Каждый день",
+  "Link": "Связать",
+  "New node": "Новый узел",
+  "Photo": "Фото",
+  "Put under another task…": "Переместить под другую задачу…",
+  "View": "Вид"
 }

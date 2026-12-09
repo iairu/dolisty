@@ -134,16 +134,17 @@ extension View {
 }
 
 extension Color {
-    /// Dolisty red, from the brand book (#E8321F).
-    static let brand = Color(red: 232 / 255, green: 50 / 255, blue: 31 / 255)
+    /// The theme's accent: Dolisty red from the brand book (#E8321F) in
+    /// the Dolisty themes.
+    static var brand: Color { ThemeState.color { $0.accent } }
     /// Ink (#1C1718).
     static let ink = Color(red: 28 / 255, green: 23 / 255, blue: 24 / 255)
 
     static func priority(_ p: UInt8) -> Color {
         switch p {
         case 1: return .brand
-        case 2: return Color(red: 224 / 255, green: 123 / 255, blue: 0)
-        case 3: return Color(red: 36 / 255, green: 104 / 255, blue: 216 / 255)
+        case 2: return ThemeState.color { $0.p2 }
+        case 3: return ThemeState.color { $0.p3 }
         default: return .secondary
         }
     }

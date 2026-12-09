@@ -948,5 +948,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Povolte Dolisty na stránce Dropboxu, pak zkopírujte kód, který Dropbox zobrazí, a vložte ho sem.",
   "New task": "Nový úkol",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Zadejte stejný kód jako v Dolisty na vašich dalších počítačích a telefonech. Synchronizují se přes Wi-Fi nebo síť, šifrovaně tímto kódem.",
-  "This Mac is at {address}.": "Tento Mac je na adrese {address}."
+  "This Mac is at {address}.": "Tento Mac je na adrese {address}.",
+  "Every day": "Každý den",
+  "Link": "Propojit",
+  "New node": "Nový uzel",
+  "Photo": "Fotka",
+  "Put under another task…": "Přesunout pod jiný úkol…",
+  "View": "Zobrazení"
 }

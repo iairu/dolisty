@@ -42,6 +42,7 @@ private func isCompact() -> Bool {
 /// a day (or an hour) to move it there; tap a day or an hour to add there.
 struct CalendarView: View {
     @EnvironmentObject private var model: AppModel
+    @ObservedObject private var feeds = CalendarFeeds.shared
     let listId: String
     let showCompleted: Bool
     @AppStorage("calendar.week") private var week = false
@@ -70,6 +71,7 @@ struct CalendarView: View {
         .sheet(item: $adding) { at in
             AddTaskSheet(listId: listId, day: at.day, time: at.time).environmentObject(model)
         }
+        .onAppear { feeds.refreshIfOld() }
         #if os(iOS)
         .background(
             NavigationLink(
@@ -160,6 +162,7 @@ struct CalendarView: View {
                             MonthCell(
                                 day: day,
                                 tasks: byDay[day] ?? [],
+                                events: feeds.on(day),
                                 inMonth: day.hasPrefix(monthPrefix),
                                 picked: day == picked,
                                 compact: compact,
@@ -193,7 +196,17 @@ struct CalendarView: View {
                     .font(.title3)
                     .accessibilityLabel(T("Add task"))
             }
-            if tasks.isEmpty {
+            ForEach(feeds.on(picked), id: \.key) { e in
+                HStack {
+                    Text(e.time ?? "").font(.caption.monospacedDigit()).frame(width: 44, alignment: .leading)
+                    Text(e.title ?? "")
+                    Spacer()
+                }
+                .foregroundColor(.secondary)
+                .padding(8)
+                .background(RoundedRectangle(cornerRadius: 8).fill(Color.secondary.opacity(0.08)))
+            }
+            if tasks.isEmpty && feeds.on(picked).isEmpty {
                 Text(L("empty_list")).font(.callout).foregroundColor(.secondary)
             }
             ForEach(tasks, id: \.id) { row in
@@ -207,6 +220,7 @@ struct CalendarView: View {
 private struct MonthCell: View {
     let day: String
     let tasks: [TaskRow]
+    let events: [CalendarFeeds.Event]
     let inMonth: Bool
     let picked: Bool
     let compact: Bool
@@ -227,9 +241,21 @@ private struct MonthCell: View {
                     ForEach(tasks.prefix(4), id: \.id) { t in
                         Circle().fill(Color.priority(t.priority)).frame(width: 5, height: 5)
                     }
+                    ForEach(events.prefix(2), id: \.key) { _ in
+                        Circle().fill(Color.secondary.opacity(0.5)).frame(width: 5, height: 5)
+                    }
                 }
                 .frame(height: 6)
             } else {
+                ForEach(events.prefix(2), id: \.key) { e in
+                    Text((e.time.map { $0 + " " } ?? "") + (e.title ?? ""))
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                        .padding(.horizontal, 4)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(RoundedRectangle(cornerRadius: 3).fill(Color.secondary.opacity(0.12)))
+                }
                 ForEach(tasks.prefix(4), id: \.id) { t in
                     Text(t.title)
                         .font(.caption2)
@@ -264,6 +290,7 @@ private struct MonthCell: View {
 /// Seven days side by side, hour by hour.
 private struct WeekGrid: View {
     @EnvironmentObject private var model: AppModel
+    @ObservedObject private var feeds = CalendarFeeds.shared
     let listId: String
     let start: String
     let showCompleted: Bool
@@ -285,6 +312,14 @@ private struct WeekGrid: View {
                         Text(dayDate(day).map { weekdayShort.string(from: $0) + " " + dayNumber(day) } ?? day)
                             .font(.caption.weight(day == dayString(Date()) ? .bold : .regular))
                             .foregroundColor(day == dayString(Date()) ? .brand : .primary)
+                        ForEach(feeds.on(day).filter { $0.time == nil }.prefix(2), id: \.key) { e in
+                            Text(e.title ?? "")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                                .lineLimit(1)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(RoundedRectangle(cornerRadius: 3).fill(Color.secondary.opacity(0.12)))
+                        }
                         ForEach((byDay[day] ?? []).filter { $0.dueTime == nil }.prefix(3), id: \.id) { t in
                             chip(t)
                         }
@@ -308,8 +343,11 @@ private struct WeekGrid: View {
                         HStack(alignment: .top, spacing: 0) {
                             Color.clear.frame(width: gutter)
                             ForEach(days, id: \.self) { day in
-                                timed((byDay[day] ?? []).filter { $0.dueTime != nil })
-                                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                                ZStack(alignment: .topLeading) {
+                                    events(feeds.on(day).filter { $0.time != nil })
+                                    timed((byDay[day] ?? []).filter { $0.dueTime != nil })
+                                }
+                                .frame(maxWidth: .infinity, alignment: .topLeading)
                             }
                         }
                     }
@@ -373,6 +411,25 @@ private struct WeekGrid: View {
         }
     }
 
+    private func events(_ list: [CalendarFeeds.Event]) -> some View {
+        ZStack(alignment: .topLeading) {
+            Color.clear
+            ForEach(list, id: \.key) { e in
+                Text(e.title ?? "")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                    .lineLimit(2)
+                    .padding(3)
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                    .frame(height: CGFloat(e.minutes) / 60 * hourHeight - 2, alignment: .topLeading)
+                    .background(RoundedRectangle(cornerRadius: 4).fill(Color.secondary.opacity(0.14)))
+                    .padding(.horizontal, 1)
+                    .offset(y: CGFloat(minutesOf(e.time)) / 60 * hourHeight)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
     private func chip(_ t: TaskRow) -> some View {
         Text(t.title)
             .font(.caption2)
@@ -408,6 +465,7 @@ struct AddTaskSheet: View {
                     .foregroundColor(.secondary)
             }
             .groupedForm()
+            .themedBackground()
             .navigationTitle(T("Add task"))
             .inlineTitle()
             .toolbar {

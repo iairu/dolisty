@@ -921,5 +921,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Dropbox पेज पर Dolisty को अनुमति दें, फिर Dropbox द्वारा दिखाया गया कोड कॉपी करके यहाँ पेस्ट करें।",
   "New task": "नया कार्य",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "अपने दूसरे कंप्यूटरों और फ़ोनों पर Dolisty में जो कोड है वही यहाँ लिखें। वे आपके Wi-Fi या नेटवर्क पर, इस कोड से एन्क्रिप्ट होकर सिंक होते हैं।",
-  "This Mac is at {address}.": "यह Mac {address} पर है।"
+  "This Mac is at {address}.": "यह Mac {address} पर है।",
+  "Every day": "हर दिन",
+  "Link": "जोड़ें",
+  "New node": "नया नोड",
+  "Photo": "फ़ोटो",
+  "Put under another task…": "किसी दूसरे कार्य के नीचे रखें…",
+  "View": "दृश्य"
 }

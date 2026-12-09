@@ -16,6 +16,7 @@ struct ListsView: View {
                 content(lists)
             }
             .listStyle(.sidebar)
+            .themedBackground()
             .toolbar {
                 ToolbarItem { addMenu }
             }
@@ -24,6 +25,7 @@ struct ListsView: View {
                 content(lists)
             }
             .listStyle(.insetGrouped)
+            .themedBackground()
             .navigationTitle(L("app_name"))
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
@@ -131,6 +133,8 @@ struct ListsView: View {
         var out = [("page:focus", FocusClock.shared.active ? T("Focus") + " " + mmss(FocusClock.shared.left) : T("Focus")), ("page:habits", T("Habits"))]
         if model.data.prefs.gameMode ?? true { out.append(("page:karma", T("Karma & Activity"))) }
         out.append(("page:stats", T("Statistics")))
+        out.append(("page:templates", T("Templates")))
+        out.append(("page:assistant", T("Assistant")))
         out.append(("page:history", T("History Log")))
         return out
     }
@@ -179,11 +183,12 @@ struct ListsView: View {
 
     @ViewBuilder private func row(_ item: ListItem) -> some View {
         #if os(macOS)
-        ListRow(item: item).tag(item.id)
+        ListRow(item: item).tag(item.id).themedRow()
         #else
         NavigationLink(tag: item.id, selection: $model.selectedList, destination: { ListDestination(id: item.id) }) {
             ListRow(item: item)
         }
+        .themedRow()
         #endif
     }
 }
@@ -200,6 +205,8 @@ struct ListDestination: View {
         case "page:habits": HabitsView()
         case "page:karma": KarmaView()
         case "page:stats": StatsView()
+        case "page:templates": TemplatesView()
+        case "page:assistant": AssistantView()
         default: TasksView(listId: id)
         }
     }
@@ -236,6 +243,8 @@ private struct ListRow: View {
         case "page:habits": Image(systemName: "repeat.circle").foregroundColor(.green)
         case "page:karma": Image(systemName: "rosette").foregroundColor(.orange)
         case "page:stats": Image(systemName: "chart.bar").foregroundColor(.blue)
+        case "page:templates": Image(systemName: "square.on.square").foregroundColor(.secondary)
+        case "page:assistant": Image(systemName: "sparkles").foregroundColor(.purple)
         default:
             switch item.kind {
             case "filter": Image(systemName: "line.3.horizontal.decrease").foregroundColor(Color(hex: item.color))

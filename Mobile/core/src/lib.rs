@@ -27,6 +27,8 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 mod more;
 mod plan;
+mod assistant;
+pub use assistant::*;
 pub use plan::*;
 mod voice;
 pub use more::*;
@@ -298,6 +300,8 @@ struct State {
     /// The app is on screen. Sync only runs then.
     active: bool,
     note: Option<String>,
+    /// The assistant's short task references (`t3` is the third).
+    assistant_refs: Vec<String>,
 }
 
 impl State {
@@ -787,6 +791,7 @@ impl Dolisty {
             cloud: None,
             pkce: None,
             history: History::default(),
+            assistant_refs: Vec::new(),
             discovery,
             active: false,
             note,

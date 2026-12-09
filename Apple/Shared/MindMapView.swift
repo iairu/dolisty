@@ -302,6 +302,7 @@ private struct RenameNode: View {
                 TextField(T("Name"), text: $title).onSubmit(done)
             }
             .groupedForm()
+            .themedBackground()
             .navigationTitle(T("Rename"))
             .inlineTitle()
             .toolbar {

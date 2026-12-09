@@ -840,5 +840,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Dropbox のページで Dolisty を許可し、表示されたコードをコピーしてここに貼り付けてください。",
   "New task": "新しいタスク",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "ほかのコンピューターやスマートフォンの Dolisty と同じコードを入力してください。Wi-Fi やネットワーク経由で、このコードで暗号化して同期します。",
-  "This Mac is at {address}.": "この Mac のアドレスは {address} です。"
+  "This Mac is at {address}.": "この Mac のアドレスは {address} です。",
+  "Every day": "毎日",
+  "Link": "つなぐ",
+  "New node": "新しいノード",
+  "Photo": "写真",
+  "Put under another task…": "別のタスクの下に移動…",
+  "View": "表示"
 }

@@ -11,8 +11,7 @@ struct DolistyApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(model)
-                .tint(.brand)
-                .accentColor(.brand)
+                .themed(model)
         }
         .onChange(of: phase) { now in
             model.setActive(now == .active)
@@ -41,7 +40,7 @@ struct RootView: View {
         .sparkles(model)
         .confirmations(model)
         .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
-            PlanDaySheet().environmentObject(model).tint(.brand)
+            PlanDaySheet().environmentObject(model).themed(model)
         }
         .sheet(isPresented: Binding(get: { model.sheetTask != nil }, set: { if !$0 { model.sheetTask = nil } })) {
             if let id = model.sheetTask {
@@ -55,7 +54,7 @@ struct RootView: View {
                 }
                 .navigationViewStyle(.stack)
                 .environmentObject(model)
-                .tint(.brand)
+                .themed(model)
             }
         }
     }

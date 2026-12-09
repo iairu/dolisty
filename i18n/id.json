@@ -840,5 +840,11 @@
   "Allow Dolisty on the Dropbox page, then copy the code Dropbox shows and paste it here.": "Izinkan Dolisty di halaman Dropbox, lalu salin kode yang ditampilkan Dropbox dan tempel di sini.",
   "New task": "Tugas baru",
   "Type the same code as in Dolisty on your other computers and phones. They sync over your Wi-Fi or network, encrypted with the code.": "Ketik kode yang sama seperti di Dolisty pada komputer dan ponsel Anda yang lain. Semuanya disinkronkan lewat Wi-Fi atau jaringan Anda, dienkripsi dengan kode itu.",
-  "This Mac is at {address}.": "Mac ini ada di {address}."
+  "This Mac is at {address}.": "Mac ini ada di {address}.",
+  "Every day": "Setiap hari",
+  "Link": "Tautkan",
+  "New node": "Node baru",
+  "Photo": "Foto",
+  "Put under another task…": "Taruh di bawah tugas lain…",
+  "View": "Tampilan"
 }

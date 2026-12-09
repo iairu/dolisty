@@ -155,6 +155,18 @@ struct TasksView: View {
                 model.core.setPreferences(prefs: prefs)
                 model.changed()
             }))
+            if listId != "logbook", !listId.hasPrefix("page:") {
+                Divider()
+                Button {
+                    let text = Platform.pastedText ?? ""
+                    let n = model.core.addPasted(text: text, listId: listId, parentId: nil)
+                    if n > 0 {
+                        model.changed()
+                    } else {
+                        model.toast(L("not_understood"))
+                    }
+                } label: { Label(T("Add pasted tasks"), systemImage: "doc.on.clipboard") }
+            }
             #if os(iOS)
             Divider()
             Button { model.undo() } label: { Label(T("Undo"), systemImage: "arrow.uturn.backward") }
@@ -202,11 +214,13 @@ struct TasksView: View {
             rows(columns, manual: manual)
         }
         .listStyle(.inset)
+        .themedBackground()
         #else
         List(selection: $selection) {
             rows(columns, manual: manual)
         }
         .listStyle(.plain)
+        .themedBackground()
         .environment(\.editMode, .constant(selecting ? .active : .inactive))
         #endif
     }
@@ -215,7 +229,7 @@ struct TasksView: View {
         ForEach(columns, id: \.key) { column in
             Section {
                 ForEach(column.tasks, id: \.id) { row in
-                    TaskRowView(row: row).tag(row.id)
+                    TaskRowView(row: row).tag(row.id).themedRow()
                 }
                 .onMove(perform: mover(column, manual: manual))
             } header: {
@@ -409,6 +423,12 @@ struct TaskMenu: View {
             Label(T("Move to"), systemImage: "folder")
         }
         Button { FocusClock.shared.focus(on: row.id) } label: { Label(T("Focus on this"), systemImage: "timer") }
+        Button {
+            if model.core.saveTemplate(kind: "task", id: row.id) != nil {
+                model.toast(T("Saved \"{name}\" as a template. Find it under Templates.", ["name": row.title]))
+                model.changed()
+            }
+        } label: { Label(T("Save as template"), systemImage: "square.on.square") }
         Button {
             if let copy = model.core.duplicate(id: row.id) {
                 model.changed()

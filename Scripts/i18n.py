@@ -28,6 +28,7 @@ STR = r'"((?:[^"\\]|\\.)*)"'
 SINGLE = re.compile(r'(?<![A-Za-z0-9_])(?:t|mark|tr|t_dyn)\(\s*' + STR, re.S)
 FORMAT = re.compile(r'(?<![A-Za-z0-9_])tf!\(\s*' + STR, re.S)
 PLURAL = re.compile(r'(?<![A-Za-z0-9_])tn!\(\s*' + STR + r'\s*,\s*' + STR, re.S)
+SWIFT_PLURAL = re.compile(r'(?<![A-Za-z0-9_])TN\(\s*' + STR + r'\s*,\s*' + STR, re.S)
 
 
 def unescape(s):
@@ -54,8 +55,11 @@ def collect():
     for path in sorted(APPLE.rglob("*.swift")):
         if "Core" in path.parts:
             continue
-        for m in SWIFT.finditer(path.read_text(encoding="utf-8")):
+        source = path.read_text(encoding="utf-8")
+        for m in SWIFT.finditer(source):
             single[unescape(m.group(1))] = None
+        for m in SWIFT_PLURAL.finditer(source):
+            plural[unescape(m.group(2))] = unescape(m.group(1))
     if MOBILE.exists():
         for text in json.loads(MOBILE.read_text(encoding="utf-8")).values():
             single[text] = None

@@ -11,8 +11,7 @@ struct DolistyMacApp: App {
         WindowGroup {
             MainView()
                 .environmentObject(model)
-                .tint(.brand)
-                .accentColor(.brand)
+                .themed(model)
                 .frame(minWidth: 820, minHeight: 520)
         }
         .commands {
@@ -58,7 +57,7 @@ struct DolistyMacApp: App {
         Settings {
             SettingsView()
                 .environmentObject(model)
-                .tint(.brand)
+                .themed(model)
                 .frame(width: 560, height: 680)
         }
     }
@@ -67,6 +66,7 @@ struct DolistyMacApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NotificationDelegate.shared.start()
+        MacExtras.shared.start()
         // Sync runs while Dolisty is open on a Mac, in front or not.
         AppModel.shared.setActive(true)
     }
@@ -75,7 +75,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppModel.shared.setActive(false)
     }
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    /// With "Keep Dolisty running" on, it stays in the menu bar for quick
+    /// add, reminders and sync when its window closes.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        !(AppModel.shared.data.prefs.closeToTray ?? false)
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag { MacExtras.shared.openMain() }
+        return true
+    }
 }
 
 /// Three columns: the lists, a list's tasks, and the task picked.
@@ -104,7 +113,7 @@ struct MainView: View {
         .sparkles(model)
         .confirmations(model)
         .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
-            PlanDaySheet().environmentObject(model).tint(.brand)
+            PlanDaySheet().environmentObject(model).themed(model)
         }
         .onChange(of: model.selectedList) { _ in model.selectedTask = nil }
     }

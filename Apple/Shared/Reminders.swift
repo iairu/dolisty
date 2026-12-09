@@ -13,10 +13,27 @@ enum Reminders {
     static let doneAction = "done"
     private static let prefix = "dolisty."
 
+    static let snoozePrefix = "snooze."
+
     static func registerCategories() {
         let done = UNNotificationAction(identifier: doneAction, title: L("action_done"), options: [])
-        let cat = UNNotificationCategory(identifier: category, actions: [done], intentIdentifiers: [], options: [])
+        // Snooze: the same reminder again in 10, 30 or 60 minutes.
+        let snoozes = [10, 30, 60].map { m in
+            UNNotificationAction(identifier: snoozePrefix + String(m), title: T("Remind me again in {time}", ["time": m == 60 ? "1h" : "\(m)m"]), options: [])
+        }
+        let cat = UNNotificationCategory(identifier: category, actions: [done] + snoozes, intentIdentifiers: [], options: [])
         UNUserNotificationCenter.current().setNotificationCategories([cat])
+    }
+
+    static func snooze(_ request: UNNotificationRequest, minutes: Int) {
+        guard let content = request.content.mutableCopy() as? UNMutableNotificationContent else { return }
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(minutes * 60), repeats: false)
+        let id = "snoozed." + request.identifier + "." + String(Int(Date().timeIntervalSince1970))
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        let until = Date().addingTimeInterval(TimeInterval(minutes * 60))
+        let f = DateFormatter()
+        f.timeStyle = .short
+        DispatchQueue.main.async { AppModel.shared.toast(T("Snoozed until {time}.", ["time": f.string(from: until)])) }
     }
 
     /// Ask once, the first time there is something to remind of.
@@ -86,6 +103,10 @@ enum Reminders {
     /// What a tap on a reminder (or its Done button) does.
     static func handle(_ response: UNNotificationResponse) {
         guard let taskId = response.notification.request.content.userInfo["task"] as? String else { return }
+        if response.actionIdentifier.hasPrefix(snoozePrefix), let minutes = Int(response.actionIdentifier.dropFirst(snoozePrefix.count)) {
+            snooze(response.notification.request, minutes: minutes)
+            return
+        }
         DispatchQueue.main.async {
             let model = AppModel.shared
             if response.actionIdentifier == doneAction {

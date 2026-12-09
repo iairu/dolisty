@@ -664,7 +664,12 @@ impl Dolisty {
             return match dolisty::core::store::import_json(&mut s.data, &text_) {
                 Ok(got) => {
                     s.commit();
-                    format!("{got:?}")
+                    tf!(
+                        "Imported {added} new and {updated} updated tasks, {projects} new projects.",
+                        added = got.tasks_added,
+                        updated = got.tasks_updated,
+                        projects = got.projects
+                    )
                 }
                 Err(e) => {
                     s.history.discard();

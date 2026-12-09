@@ -9,9 +9,6 @@ struct SettingsView: View {
     @State private var newPeer = ""
     @State private var reminderTime = ""
     @State private var tick = 0
-    @State private var exporting = false
-    @State private var importing = false
-    @State private var backup = JSONFile(text: "")
     @State private var notificationsAllowed = true
 
     var body: some View {
@@ -19,6 +16,8 @@ struct SettingsView: View {
         let prefs = model.core.preferences()
         let sync = model.core.syncInfo()
         Form {
+            AppearanceSection()
+            PreferencesSection()
             Section(L("reminders")) {
                 Toggle(L("notifications"), isOn: Binding(
                     get: { prefs.notifications },
@@ -42,10 +41,6 @@ struct SettingsView: View {
                 Toggle(L("show_completed"), isOn: Binding(
                     get: { prefs.showCompleted },
                     set: { on in var p = prefs; p.showCompleted = on; model.core.setPreferences(prefs: p); model.changed() }
-                ))
-                Toggle(L("game_mode"), isOn: Binding(
-                    get: { prefs.gameMode },
-                    set: { on in var p = prefs; p.gameMode = on; model.core.setPreferences(prefs: p); model.changed() }
                 ))
             }
 
@@ -121,13 +116,12 @@ struct SettingsView: View {
             } footer: {
                 Text(L("computers_explain"))
             }
-            Section(L("backup")) {
-                Button(L("export_json")) {
-                    backup = JSONFile(text: model.core.exportJson())
-                    exporting = true
-                }
-                Button(L("import_json")) { importing = true }
-            }
+            CalendarsSection()
+            AssistantSection()
+            #if os(macOS)
+            HotkeySection()
+            #endif
+            DataSection()
             Section {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Dolisty \(appVersion)").font(.footnote.weight(.semibold))
@@ -136,6 +130,7 @@ struct SettingsView: View {
             }
         }
         .groupedForm()
+        .themedBackground()
         .navigationTitle(L("settings"))
         .onAppear {
             code = sync.code
@@ -150,18 +145,6 @@ struct SettingsView: View {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 tick += 1
-            }
-        }
-        .fileExporter(isPresented: $exporting, document: backup, contentType: .json, defaultFilename: "dolisty-backup.json") { result in
-            if case .success = result { model.toast(L("exported")) }
-        }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .plainText]) { result in
-            guard case .success(let url) = result else { return }
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            if let text = try? String(contentsOf: url, encoding: .utf8) {
-                model.toast(model.core.importJson(text: text))
-                model.changed()
             }
         }
     }

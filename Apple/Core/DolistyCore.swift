@@ -891,6 +891,28 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func webdavConnect(url: String, user: String, password: String, passphrase: String)  -> String?
     
+    /**
+     * Carry out one line of an answer. False when its tasks are gone.
+     */
+    func assistantApply(line: String)  -> Bool
+    
+    /**
+     * What the model is told before the conversation: how to suggest
+     * tasks and, when `share_tasks`, the open tasks with references and
+     * how to change them. `open_task` is the task on screen, if any.
+     */
+    func assistantBrief(shareTasks: Bool, openTask: String?)  -> String
+    
+    /**
+     * The lines of an answer the user can apply, each described.
+     */
+    func assistantLines(answer: String)  -> [AssistantLine]
+    
+    /**
+     * Start the references over (a new conversation).
+     */
+    func assistantReset() 
+    
     func achievements()  -> [AchievementInfo]
     
     /**
@@ -1820,6 +1842,59 @@ open func webdavConnect(url: String, user: String, password: String, passphrase:
 })
 }
     
+    /**
+     * Carry out one line of an answer. False when its tasks are gone.
+     */
+open func assistantApply(line: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_assistant_apply(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(line),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * What the model is told before the conversation: how to suggest
+     * tasks and, when `share_tasks`, the open tasks with references and
+     * how to change them. `open_task` is the task on screen, if any.
+     */
+open func assistantBrief(shareTasks: Bool, openTask: String?) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_assistant_brief(
+            self.uniffiCloneHandle(),
+        FfiConverterBool.lower(shareTasks),
+        FfiConverterOptionString.lower(openTask),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The lines of an answer the user can apply, each described.
+     */
+open func assistantLines(answer: String) -> [AssistantLine]  {
+    return try!  FfiConverterSequenceTypeAssistantLine.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_assistant_lines(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(answer),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Start the references over (a new conversation).
+     */
+open func assistantReset()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_assistant_reset(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
 open func achievements() -> [AchievementInfo]  {
     return try!  FfiConverterSequenceTypeAchievementInfo.lift(try! rustCall() {
         uniffiCallStatus in
@@ -2733,6 +2808,89 @@ public func FfiConverterTypeAlarm_lift(_ buf: RustBuffer) throws -> Alarm {
 #endif
 @Sendable public func FfiConverterTypeAlarm_lower(_ value: Alarm) -> RustBuffer {
     return FfiConverterTypeAlarm.lower(value)
+}
+
+
+/**
+ * One line of an answer the user can apply.
+ */
+public struct AssistantLine: Equatable, Hashable {
+    /**
+     * The line's number in the answer, from 0.
+     */
+    public var line: UInt32
+    /**
+     * The line as written, to pass to `assistant_apply`.
+     */
+    public var text: String
+    /**
+     * What applying it does, in words (or why it cannot).
+     */
+    public var describe: String
+    public var ok: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The line's number in the answer, from 0.
+         */line: UInt32, 
+        /**
+         * The line as written, to pass to `assistant_apply`.
+         */text: String, 
+        /**
+         * What applying it does, in words (or why it cannot).
+         */describe: String, ok: Bool) {
+        self.line = line
+        self.text = text
+        self.describe = describe
+        self.ok = ok
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AssistantLine: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAssistantLine: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AssistantLine {
+        return
+            try AssistantLine(
+                line: FfiConverterUInt32.read(from: &buf), 
+                text: FfiConverterString.read(from: &buf), 
+                describe: FfiConverterString.read(from: &buf), 
+                ok: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AssistantLine, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.line, into: &buf)
+        FfiConverterString.write(value.text, into: &buf)
+        FfiConverterString.write(value.describe, into: &buf)
+        FfiConverterBool.write(value.ok, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAssistantLine_lift(_ buf: RustBuffer) throws -> AssistantLine {
+    return try FfiConverterTypeAssistantLine.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAssistantLine_lower(_ value: AssistantLine) -> RustBuffer {
+    return FfiConverterTypeAssistantLine.lower(value)
 }
 
 
@@ -4648,6 +4806,31 @@ fileprivate struct FfiConverterSequenceTypeAlarm: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeAssistantLine: FfiConverterRustBuffer {
+    typealias SwiftType = [AssistantLine]
+
+    public static func write(_ value: [AssistantLine], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeAssistantLine.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [AssistantLine] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [AssistantLine]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeAssistantLine.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeColumn: FfiConverterRustBuffer {
     typealias SwiftType = [Column]
 
@@ -5120,6 +5303,18 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_webdav_connect() != 19876) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_assistant_apply() != 15581) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_assistant_brief() != 32168) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_assistant_lines() != 54951) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_assistant_reset() != 24674) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_achievements() != 22183) {

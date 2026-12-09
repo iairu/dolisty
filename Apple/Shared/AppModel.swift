@@ -43,11 +43,13 @@ final class AppModel: ObservableObject {
         #endif
         core = Dolisty.open(dir: dir.path, deviceName: Platform.deviceName, discovery: discovery)
         message = core.takeNote()
+        ThemeState.update(data.prefs)
     }
 
     /// Call after changing the data.
     func changed() {
         rev += 1
+        ThemeState.update(data.prefs)
         Reminders.schedule(core)
     }
 
@@ -113,7 +115,19 @@ final class AppModel: ObservableObject {
         changed()
     }
 
+    /// Delete a task, asking first when Settings say so.
     func delete(_ id: String) {
+        if data.prefs.confirmDelete ?? true {
+            let title = core.task(id: id)?.title ?? ""
+            confirm = Confirm(title: T("Delete \"{title}\"?", ["title": title]), button: T("Delete")) {
+                self.deleteNow(id)
+            }
+        } else {
+            deleteNow(id)
+        }
+    }
+
+    func deleteNow(_ id: String) {
         _ = core.delete(id: id)
         if selectedTask == id { selectedTask = nil }
         toast(L("toast_deleted"))
@@ -134,6 +148,8 @@ final class AppModel: ObservableObject {
         case "page:habits": return T("Habits")
         case "page:karma": return T("Karma & Activity")
         case "page:stats": return T("Statistics")
+        case "page:templates": return T("Templates")
+        case "page:assistant": return T("Assistant")
         default:
             if id.hasPrefix("query:") { return String(id.dropFirst("query:".count)) }
             return core.lists().first { $0.id == id }?.name ?? L("list_today")
