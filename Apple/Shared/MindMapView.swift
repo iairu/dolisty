@@ -192,8 +192,12 @@ struct MindMapView: View {
             .frame(width: CGFloat(node.width) * zoom, height: CGFloat(node.height) * zoom)
             .minimumScaleFactor(0.5)
             .background(
-                RoundedRectangle(cornerRadius: 12 * zoom)
-                    .fill(node.isMain ? tint.opacity(0.9) : tint.opacity(0.14))
+                // The tint over the theme's background, so links stay behind.
+                ZStack {
+                    RoundedRectangle(cornerRadius: 12 * zoom).fill(ThemeState.color { $0.bg })
+                    RoundedRectangle(cornerRadius: 12 * zoom)
+                        .fill(node.isMain ? tint.opacity(0.9) : tint.opacity(0.14))
+                }
             )
             .foregroundColor(node.isMain ? .white : .primary)
             .overlay(
