@@ -274,7 +274,7 @@ pub async fn dropbox_sign_in(
         pairs.push(("redirect_uri", r));
     }
     let response = http::send(Request::form(
-        "https://api.dropboxapi.com/oauth2/token",
+        &api("https://api.dropboxapi.com/oauth2/token"),
         form(&pairs),
     ))
     .await?;
@@ -288,10 +288,30 @@ pub async fn dropbox_sign_in(
 /// Let go of a refresh token, so it stops working (best effort).
 pub async fn dropbox_sign_out(refresh_token: String) {
     if let Ok(access) = dropbox_access(&refresh_token).await {
-        let mut req = Request::new("POST", "https://api.dropboxapi.com/2/auth/token/revoke");
+        let mut req = Request::new(
+            "POST",
+            &api("https://api.dropboxapi.com/2/auth/token/revoke"),
+        );
         req.header("Authorization", &format!("Bearer {access}"));
         let _ = http::send(req).await;
     }
+}
+
+/// A Dropbox API address. The phone and Mac apps' tests point Dropbox at
+/// a stand-in on the same machine with
+/// `DOLISTY_DROPBOX_TEST_SERVER=http://127.0.0.1:<port>`, to sync two
+/// devices end to end without an account; anything but a loopback address
+/// is ignored.
+fn api(url: &str) -> String {
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Ok(base) = std::env::var("DOLISTY_DROPBOX_TEST_SERVER") {
+        let base = base.trim_end_matches('/');
+        let local = base.starts_with("http://127.0.0.1:") || base.starts_with("http://localhost:");
+        if let (true, Some(i)) = (local, url.find(".com/")) {
+            return format!("{base}{}", &url[i + 4..]);
+        }
+    }
+    url.to_string()
 }
 
 fn dropbox_error(r: &Response) -> String {
@@ -304,7 +324,7 @@ fn dropbox_error(r: &Response) -> String {
 
 async fn dropbox_access(refresh_token: &str) -> Result<String, Failure> {
     let response = http::send(Request::form(
-        "https://api.dropboxapi.com/oauth2/token",
+        &api("https://api.dropboxapi.com/oauth2/token"),
         form(&[
             ("grant_type", "refresh_token"),
             ("refresh_token", refresh_token),
@@ -396,8 +416,10 @@ impl Store {
     async fn version(&mut self) -> Result<Option<String>, Failure> {
         match self.backend.clone() {
             Backend::Dropbox { .. } => {
-                let mut req =
-                    Request::new("POST", "https://api.dropboxapi.com/2/files/get_metadata");
+                let mut req = Request::new(
+                    "POST",
+                    &api("https://api.dropboxapi.com/2/files/get_metadata"),
+                );
                 req.header("Content-Type", "application/json");
                 req.body = format!("{{\"path\":\"/{FILE_NAME}\"}}").into_bytes();
                 let r = self.dropbox(req).await?;
@@ -424,8 +446,10 @@ impl Store {
     async fn get(&mut self) -> Result<Option<Remote>, Failure> {
         match self.backend.clone() {
             Backend::Dropbox { .. } => {
-                let mut req =
-                    Request::new("POST", "https://content.dropboxapi.com/2/files/download");
+                let mut req = Request::new(
+                    "POST",
+                    &api("https://content.dropboxapi.com/2/files/download"),
+                );
                 req.header("Dropbox-API-Arg", &format!("{{\"path\":\"/{FILE_NAME}\"}}"));
                 let r = self.dropbox(req).await?;
                 match r.status {
@@ -472,7 +496,10 @@ impl Store {
                     Some(rev) => format!("{{\".tag\":\"update\",\"update\":\"{rev}\"}}"),
                     None => "\"add\"".into(),
                 };
-                let mut req = Request::new("POST", "https://content.dropboxapi.com/2/files/upload");
+                let mut req = Request::new(
+                    "POST",
+                    &api("https://content.dropboxapi.com/2/files/upload"),
+                );
                 req.header(
                     "Dropbox-API-Arg",
                     &format!("{{\"path\":\"/{FILE_NAME}\",\"mode\":{mode},\"autorename\":false,\"mute\":true}}"),

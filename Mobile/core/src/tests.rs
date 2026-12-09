@@ -2,21 +2,34 @@ use super::*;
 
 fn open() -> (tempfile::TempDir, Arc<Dolisty>) {
     let dir = tempfile::tempdir().unwrap();
-    let app = Dolisty::open(dir.path().to_string_lossy().into(), "Test phone".into(), false);
+    let app = Dolisty::open(
+        dir.path().to_string_lossy().into(),
+        "Test phone".into(),
+        false,
+    );
     (dir, app)
 }
 
 #[test]
 fn quick_add_lands_in_the_right_list_and_is_saved() {
     let (dir, app) = open();
-    let id = app.add("Buy milk tomorrow 9am p1 #Errands @shop".into(), "inbox".into(), None).unwrap();
+    let id = app
+        .add(
+            "Buy milk tomorrow 9am p1 #Errands @shop".into(),
+            "inbox".into(),
+            None,
+        )
+        .unwrap();
     let t = app.task(id.clone()).unwrap();
     assert_eq!(t.title, "Buy milk");
     assert_eq!(t.priority, 1);
     assert_eq!(t.due_time.as_deref(), Some("09:00"));
     assert_eq!(t.project_name, "Errands");
     assert_eq!(t.tags, vec!["shop".to_string()]);
-    assert!(app.lists().iter().any(|l| l.kind == "project" && l.name == "Errands" && l.count == 1));
+    assert!(app
+        .lists()
+        .iter()
+        .any(|l| l.kind == "project" && l.name == "Errands" && l.count == 1));
     // Reopened from disk, it is still there.
     let again = Dolisty::open(dir.path().to_string_lossy().into(), "x".into(), false);
     assert!(again.task(id).is_some());
@@ -26,22 +39,32 @@ fn quick_add_lands_in_the_right_list_and_is_saved() {
 #[test]
 fn today_and_someday_lists_take_their_context() {
     let (_d, app) = open();
-    app.add("Water plants".into(), "today".into(), None).unwrap();
-    app.add("Learn piano".into(), "someday".into(), None).unwrap();
+    app.add("Water plants".into(), "today".into(), None)
+        .unwrap();
+    app.add("Learn piano".into(), "someday".into(), None)
+        .unwrap();
     let today = app.tasks("today".into(), false);
     assert_eq!(today.iter().map(|g| g.tasks.len()).sum::<usize>(), 1);
     assert_eq!(today[0].title, "Today");
     let someday = app.tasks("someday".into(), false);
     assert_eq!(someday[0].tasks[0].title, "Learn piano");
-    assert!(app.tasks("inbox".into(), false).iter().all(|g| g.tasks.iter().all(|t| t.title != "Learn piano")));
+    assert!(app
+        .tasks("inbox".into(), false)
+        .iter()
+        .all(|g| g.tasks.iter().all(|t| t.title != "Learn piano")));
 }
 
 #[test]
 fn subtasks_follow_their_parent_and_toggling_moves_to_the_logbook() {
     let (_d, app) = open();
     let parent = app.add("Trip".into(), "inbox".into(), None).unwrap();
-    app.add("Pack".into(), "inbox".into(), Some(parent.clone())).unwrap();
-    let rows: Vec<_> = app.tasks("inbox".into(), false).into_iter().flat_map(|g| g.tasks).collect();
+    app.add("Pack".into(), "inbox".into(), Some(parent.clone()))
+        .unwrap();
+    let rows: Vec<_> = app
+        .tasks("inbox".into(), false)
+        .into_iter()
+        .flat_map(|g| g.tasks)
+        .collect();
     assert_eq!(rows.len(), 2);
     assert_eq!((rows[0].depth, rows[1].depth), (0, 1));
     assert_eq!(rows[0].subtasks_total, 1);
@@ -53,7 +76,9 @@ fn subtasks_follow_their_parent_and_toggling_moves_to_the_logbook() {
 #[test]
 fn repeating_tasks_come_back() {
     let (_d, app) = open();
-    let id = app.add("Stretch every day".into(), "inbox".into(), None).unwrap();
+    let id = app
+        .add("Stretch every day".into(), "inbox".into(), None)
+        .unwrap();
     let got = app.toggle(id);
     assert_eq!(got.next_due.as_deref(), Some("Tomorrow"));
 }
@@ -61,7 +86,9 @@ fn repeating_tasks_come_back() {
 #[test]
 fn alarms_cover_due_times_and_reminders() {
     let (_d, app) = open();
-    let id = app.add("Dentist tomorrow 10am".into(), "inbox".into(), None).unwrap();
+    let id = app
+        .add("Dentist tomorrow 10am".into(), "inbox".into(), None)
+        .unwrap();
     assert!(app.add_reminder(id.clone(), "1h".into()));
     let alarms = app.alarms(72, 60);
     let mine: Vec<_> = alarms.iter().filter(|a| a.task_id == id).collect();
@@ -69,7 +96,13 @@ fn alarms_cover_due_times_and_reminders() {
     assert_eq!(mine[1].at_epoch - mine[0].at_epoch, 3600);
     assert!(mine[0].body.starts_with("Tomorrow"));
     assert!(app.remove_reminder(id.clone(), 60));
-    assert_eq!(app.alarms(72, 60).iter().filter(|a| a.task_id == id).count(), 1);
+    assert_eq!(
+        app.alarms(72, 60)
+            .iter()
+            .filter(|a| a.task_id == id)
+            .count(),
+        1
+    );
     // Off in preferences: nothing.
     let mut prefs = app.preferences();
     prefs.notifications = false;
@@ -82,13 +115,25 @@ fn location_reminders_become_geofences() {
     let (_d, app) = open();
     let id = app.add("Buy bread".into(), "inbox".into(), None).unwrap();
     assert!(!app.has_location_reminders(None));
-    app.set_location(id.clone(), Some(Place { name: "Bakery".into(), latitude: 48.1, longitude: 17.1, radius: 10.0, on_leave: false }));
+    app.set_location(
+        id.clone(),
+        Some(Place {
+            name: "Bakery".into(),
+            latitude: 48.1,
+            longitude: 17.1,
+            radius: 10.0,
+            on_leave: false,
+        }),
+    );
     assert!(app.has_location_reminders(None));
     assert!(!app.has_location_reminders(Some(id.clone())));
     let fences = app.geofences();
     assert_eq!(fences.len(), 1);
     assert_eq!(fences[0].body, "Arriving at Bakery");
-    assert_eq!(fences[0].place.radius, 50.0, "clamped to a radius the systems can watch");
+    assert_eq!(
+        fences[0].place.radius, 50.0,
+        "clamped to a radius the systems can watch"
+    );
     assert!(app.tasks("inbox".into(), false)[0].tasks[0].has_location);
     assert_eq!(app.recent_places().len(), 1);
     app.toggle(id);
@@ -100,9 +145,15 @@ fn editing_a_task() {
     let (_d, app) = open();
     let id = app.add("Draft".into(), "inbox".into(), None).unwrap();
     assert!(app.set_due_text(id.clone(), "next friday 3pm".into()));
-    assert_eq!(app.task(id.clone()).unwrap().due_time.as_deref(), Some("15:00"));
+    assert_eq!(
+        app.task(id.clone()).unwrap().due_time.as_deref(),
+        Some("15:00")
+    );
     assert!(app.set_repeat(id.clone(), Some("every week".into())));
-    assert_eq!(app.task(id.clone()).unwrap().repeat.as_deref(), Some("Weekly at 3 PM"));
+    assert_eq!(
+        app.task(id.clone()).unwrap().repeat.as_deref(),
+        Some("Weekly at 3 PM")
+    );
     assert!(!app.set_repeat(id.clone(), None));
     app.set_due(id.clone(), None, None);
     assert!(app.task(id.clone()).unwrap().due_date.is_none());
@@ -119,45 +170,80 @@ fn editing_a_task() {
 fn preview_shows_what_quick_add_reads() {
     let (_d, app) = open();
     let chips = app.preview("Call Anna tomorrow 9am p2 #Work".into());
-    assert!(chips.contains(&"Tomorrow 9 AM".to_string()) || chips.iter().any(|c| c.starts_with("Tomorrow")), "{chips:?}");
+    assert!(
+        chips.contains(&"Tomorrow 9 AM".to_string())
+            || chips.iter().any(|c| c.starts_with("Tomorrow")),
+        "{chips:?}"
+    );
     assert!(chips.contains(&"P2".to_string()));
     assert!(chips.contains(&"#Work".to_string()));
 }
 
 #[test]
 fn spoken_text_becomes_quick_add_text() {
-    assert_eq!(normalise_spoken("call Anna tomorrow at 9 a.m. priority one.".into()), "Call Anna tomorrow at 9am p1");
-    assert_eq!(normalise_spoken("Gym at 6 PM hashtag health".into()), "Gym at 6pm #health");
-    assert_eq!(normalise_spoken("pay rent at 5 o'clock tag home".into()), "Pay rent at 5:00 @home");
+    assert_eq!(
+        normalise_spoken("call Anna tomorrow at 9 a.m. priority one.".into()),
+        "Call Anna tomorrow at 9am p1"
+    );
+    assert_eq!(
+        normalise_spoken("Gym at 6 PM hashtag health".into()),
+        "Gym at 6pm #health"
+    );
+    assert_eq!(
+        normalise_spoken("pay rent at 5 o'clock tag home".into()),
+        "Pay rent at 5:00 @home"
+    );
 }
 
 #[test]
 fn a_phone_syncs_with_a_computer_by_address() {
     use dolisty::core::model::Task as CoreTask;
     let (_d, app) = open();
-    app.add("From the phone".into(), "inbox".into(), None).unwrap();
+    app.add("From the phone".into(), "inbox".into(), None)
+        .unwrap();
     // The "computer": the desktop's own sync, listening on a test port.
     let mut desk = AppData::default();
     desk.tasks.push(CoreTask::new("From the desktop"));
     let desk_sync = net::Sync::start(
-        net::Config { code: "correct horse battery".into(), device_id: "zzz".into(), device_name: "Desk".into(), peers: vec![], port: 47381, discovery: false },
+        net::Config {
+            code: "correct horse battery".into(),
+            device_id: "zzz".into(),
+            device_name: "Desk".into(),
+            peers: vec![],
+            port: 47381,
+            discovery: false,
+        },
         &desk,
         || {},
     );
     std::thread::sleep(std::time::Duration::from_millis(200));
     app.set_active(true);
-    app.set_sync(true, "correct horse battery".into(), "".into(), vec!["127.0.0.1:47381".into()]);
+    app.set_sync(
+        true,
+        "correct horse battery".into(),
+        "".into(),
+        vec!["127.0.0.1:47381".into()],
+    );
     let mut ok = false;
     for _ in 0..40 {
         std::thread::sleep(std::time::Duration::from_millis(150));
         app.tick();
-        if app.tasks("inbox".into(), false).iter().flat_map(|g| &g.tasks).any(|t| t.title == "From the desktop") {
+        if app
+            .tasks("inbox".into(), false)
+            .iter()
+            .flat_map(|g| &g.tasks)
+            .any(|t| t.title == "From the desktop")
+        {
             ok = true;
             break;
         }
     }
     assert!(ok, "{:?}", app.sync_info());
-    assert!(app.sync_info().devices.iter().any(|d| d.last_sync.is_some()));
+    assert!(app
+        .sync_info()
+        .devices
+        .iter()
+        .any(|d| d.last_sync.is_some()));
     drop(desk_sync);
 }
 
@@ -165,10 +251,17 @@ fn a_phone_syncs_with_a_computer_by_address() {
 fn cloud_passphrase_must_be_long_enough() {
     let (_d, app) = open();
     assert!(app
-        .webdav_connect("http://127.0.0.1:9/x".into(), "".into(), "".into(), "short".into())
+        .webdav_connect(
+            "http://127.0.0.1:9/x".into(),
+            "".into(),
+            "".into(),
+            "short".into()
+        )
         .is_some());
     assert!(!app.cloud_info().enabled);
-    assert!(app.dropbox_sign_in_url().starts_with("https://www.dropbox.com/oauth2/authorize?"));
+    assert!(app
+        .dropbox_sign_in_url()
+        .starts_with("https://www.dropbox.com/oauth2/authorize?"));
 }
 
 /// A WebDAV folder that keeps one file, with ETags and If-Match, enough
@@ -245,10 +338,18 @@ fn two_phones_sync_through_a_webdav_folder() {
     let (_a, phone) = open();
     let (_b, tablet) = open();
     let pass = "correct horse battery".to_string();
-    assert_eq!(phone.webdav_connect(url.clone(), "me".into(), "pw".into(), pass.clone()), None);
-    assert_eq!(tablet.webdav_connect(url, "me".into(), "pw".into(), pass), None);
+    assert_eq!(
+        phone.webdav_connect(url.clone(), "me".into(), "pw".into(), pass.clone()),
+        None
+    );
+    assert_eq!(
+        tablet.webdav_connect(url, "me".into(), "pw".into(), pass),
+        None
+    );
     assert!(phone.cloud_info().enabled);
-    let id = phone.add("Synced through the cloud".into(), "inbox".into(), None).unwrap();
+    let id = phone
+        .add("Synced through the cloud".into(), "inbox".into(), None)
+        .unwrap();
     phone.set_active(true);
     tablet.set_active(true);
     let mut arrived = false;
@@ -263,7 +364,12 @@ fn two_phones_sync_through_a_webdav_folder() {
             break;
         }
     }
-    assert!(arrived, "{:?} / {:?}", phone.cloud_info(), tablet.cloud_info());
+    assert!(
+        arrived,
+        "{:?} / {:?}",
+        phone.cloud_info(),
+        tablet.cloud_info()
+    );
     assert!(tablet.cloud_info().last_sync.is_some());
     tablet.cloud_sign_out();
     assert!(!tablet.cloud_info().enabled);
@@ -273,22 +379,75 @@ fn two_phones_sync_through_a_webdav_folder() {
 #[test]
 fn records_are_created_patched_and_deleted_as_json() {
     let (_d, app) = open();
-    let pid = app.create_record("project".into(), r##"{"name":"Garden","color":"#2e9e44"}"##.into(), "Add project".into()).unwrap();
-    let sid = app.create_record("section".into(), format!(r#"{{"name":"Spring","projectId":"{pid}"}}"#), "Add section".into()).unwrap();
-    assert!(app.patch_record("project".into(), pid.clone(), r#"{"name":"Allotment","isFavorite":true}"#.into(), "Rename".into()));
+    let pid = app
+        .create_record(
+            "project".into(),
+            r##"{"name":"Garden","color":"#2e9e44"}"##.into(),
+            "Add project".into(),
+        )
+        .unwrap();
+    let sid = app
+        .create_record(
+            "section".into(),
+            format!(r#"{{"name":"Spring","projectId":"{pid}"}}"#),
+            "Add section".into(),
+        )
+        .unwrap();
+    assert!(app.patch_record(
+        "project".into(),
+        pid.clone(),
+        r#"{"name":"Allotment","isFavorite":true}"#.into(),
+        "Rename".into()
+    ));
     let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
-    let p = data["projects"].as_array().unwrap().iter().find(|p| p["id"] == pid.as_str()).unwrap();
+    let p = data["projects"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == pid.as_str())
+        .unwrap();
     assert_eq!(p["name"], "Allotment");
     assert_eq!(p["isFavorite"], true);
     // An empty section is still a column on the board.
-    let cols = app.columns(format!("project:{pid}"), "section".into(), "default".into(), false, true);
-    assert!(cols.iter().any(|c| c.target == format!("section:{sid}") && c.tasks.is_empty()));
-    let id = app.add("Dig beds".into(), format!("project:{pid}"), None).unwrap();
+    let cols = app.columns(
+        format!("project:{pid}"),
+        "section".into(),
+        "default".into(),
+        false,
+        true,
+    );
+    assert!(cols
+        .iter()
+        .any(|c| c.target == format!("section:{sid}") && c.tasks.is_empty()));
+    let id = app
+        .add("Dig beds".into(), format!("project:{pid}"), None)
+        .unwrap();
     assert!(app.drop_on(id.clone(), format!("section:{sid}")));
-    let cols = app.columns(format!("project:{pid}"), "section".into(), "default".into(), false, true);
-    assert_eq!(cols.iter().find(|c| c.target == format!("section:{sid}")).unwrap().tasks[0].id, id);
-    assert!(app.patch_record("task".into(), id.clone(), r#"{"deadline":"2030-01-02","duration":90}"#.into(), "Edit".into()));
-    assert_eq!(app.task(id.clone()).unwrap().duration_label.as_deref(), Some("1h 30m"));
+    let cols = app.columns(
+        format!("project:{pid}"),
+        "section".into(),
+        "default".into(),
+        false,
+        true,
+    );
+    assert_eq!(
+        cols.iter()
+            .find(|c| c.target == format!("section:{sid}"))
+            .unwrap()
+            .tasks[0]
+            .id,
+        id
+    );
+    assert!(app.patch_record(
+        "task".into(),
+        id.clone(),
+        r#"{"deadline":"2030-01-02","duration":90}"#.into(),
+        "Edit".into()
+    ));
+    assert_eq!(
+        app.task(id.clone()).unwrap().duration_label.as_deref(),
+        Some("1h 30m")
+    );
     assert!(app.delete_record("project".into(), pid, "Delete project".into()));
     // Its tasks move to the Inbox, as on the desktop.
     assert_eq!(app.task(id).unwrap().project_id, None);
@@ -314,7 +473,14 @@ fn undo_and_redo_every_change() {
 fn pasted_lists_focus_habits_stats_and_mind_maps() {
     let (_d, app) = open();
     assert!(app.is_outline("- Trip\n\t- Book train\n\t- Pack".into()));
-    assert_eq!(app.add_pasted("- Trip\n\t- Book train\n\t- Pack".into(), "inbox".into(), None), 3);
+    assert_eq!(
+        app.add_pasted(
+            "- Trip\n\t- Book train\n\t- Pack".into(),
+            "inbox".into(),
+            None
+        ),
+        3
+    );
     let trip = app.tasks("inbox".into(), false)[0].tasks[0].clone();
     assert_eq!(trip.subtasks_total, 2);
     app.add_focus(Some(trip.id.clone()), 25);
@@ -322,14 +488,26 @@ fn pasted_lists_focus_habits_stats_and_mind_maps() {
     let st = app.stats(14);
     assert_eq!(st.focus_minutes, 25);
     assert_eq!(st.per_day.len(), 14);
-    assert!(app.achievements().iter().any(|a| a.id == "first_task" && a.unlocked));
-    let hid = app.create_record("habit".into(), r#"{"name":"Read"}"#.into(), "Add habit".into()).unwrap();
+    assert!(app
+        .achievements()
+        .iter()
+        .any(|a| a.id == "first_task" && a.unlocked));
+    let hid = app
+        .create_record(
+            "habit".into(),
+            r#"{"name":"Read"}"#.into(),
+            "Add habit".into(),
+        )
+        .unwrap();
     assert!(app.toggle_habit(hid.clone(), ops::today().format("%Y-%m-%d").to_string()));
     assert_eq!(app.habit_streak(hid), 1);
-    let map: serde_json::Value = serde_json::from_str(&app.mind_map(trip.id.clone()).unwrap()).unwrap();
+    let map: serde_json::Value =
+        serde_json::from_str(&app.mind_map(trip.id.clone()).unwrap()).unwrap();
     assert_eq!(map["nodes"].as_array().unwrap().len(), 3);
     assert!(app.set_mind_map(trip.id.clone(), map.to_string()));
-    assert!(app.import_file("list.txt".into(), "- Milk\n- Eggs".into()).contains('2'));
+    assert!(app
+        .import_file("list.txt".into(), "- Milk\n- Eggs".into())
+        .contains('2'));
     assert!(app.export_as("outline".into()).contains("Milk"));
     assert!(app.export_as("ics".into()).contains("BEGIN:VCALENDAR"));
     let tpl = app.save_template("task".into(), trip.id).unwrap();
@@ -342,15 +520,27 @@ fn tags_are_renamed_deleted_and_combined() {
     let (_d, app) = open();
     app.add("Call Ann @work @phone".into(), "inbox".into(), None);
     app.add("Write report @work".into(), "inbox".into(), None);
-    let both = app.columns("query:@work & @phone".into(), "none".into(), "default".into(), false, false);
+    let both = app.columns(
+        "query:@work & @phone".into(),
+        "none".into(),
+        "default".into(),
+        false,
+        false,
+    );
     assert_eq!(both.iter().map(|c| c.tasks.len()).sum::<usize>(), 1);
     assert!(app.data_json().find("__query").is_none());
     assert!(app.rename_tag("phone".into(), "@calls".into()));
-    assert!(app.tag_counts().iter().any(|t| t.name == "calls" && t.count == 1));
+    assert!(app
+        .tag_counts()
+        .iter()
+        .any(|t| t.name == "calls" && t.count == 1));
     assert!(app.delete_tag("work".into()));
     assert!(!app.tag_counts().iter().any(|t| t.name == "work"));
     assert_eq!(app.undo().as_deref().is_some(), true);
-    assert!(app.tag_counts().iter().any(|t| t.name == "work" && t.count == 2));
+    assert!(app
+        .tag_counts()
+        .iter()
+        .any(|t| t.name == "work" && t.count == 2));
 }
 
 #[test]
@@ -361,7 +551,10 @@ fn many_tasks_change_at_once_and_comments() {
     assert_eq!(app.bulk(vec![a.clone(), b.clone()], "priority:1".into()), 2);
     let p = app.add_project("Home".into()).unwrap();
     assert_eq!(app.bulk(vec![a.clone()], format!("move:{p}/")), 1);
-    assert_eq!(app.task(a.clone()).unwrap().project_id.as_deref(), Some(p.as_str()));
+    assert_eq!(
+        app.task(a.clone()).unwrap().project_id.as_deref(),
+        Some(p.as_str())
+    );
     assert_eq!(app.task(a.clone()).unwrap().priority, 1);
     assert_eq!(app.bulk(vec![a.clone(), b.clone()], "complete".into()), 2);
     assert!(app.task(b.clone()).unwrap().checked);
@@ -376,21 +569,34 @@ fn many_tasks_change_at_once_and_comments() {
 #[test]
 fn matrix_timeline_calendar_and_plan_my_day() {
     let (_d, app) = open();
-    let a = app.add("Pay rent today p1".into(), "inbox".into(), None).unwrap();
+    let a = app
+        .add("Pay rent today p1".into(), "inbox".into(), None)
+        .unwrap();
     let b = app.add("Read a book".into(), "inbox".into(), None).unwrap();
     let m = app.matrix("inbox".into());
     assert_eq!(m.len(), 4);
     assert!(m[0].tasks.iter().any(|t| t.id == a));
     assert!(m[3].tasks.iter().any(|t| t.id == b));
     assert!(app.matrix_drop(b.clone(), true, true));
-    assert!(app.matrix("inbox".into())[0].tasks.iter().any(|t| t.id == b));
+    assert!(app.matrix("inbox".into())[0]
+        .tasks
+        .iter()
+        .any(|t| t.id == b));
     let today = app.task(a.clone()).unwrap().due_date.unwrap();
     let start = app.week_start(today.clone());
     assert_eq!(app.timeline("inbox".into(), start.clone(), 35).len(), 2);
     assert!(app.timeline_drag(a.clone(), "end".into(), 2));
-    let bar = app.timeline("inbox".into(), start.clone(), 35).into_iter().find(|x| x.id == a).unwrap();
+    let bar = app
+        .timeline("inbox".into(), start.clone(), 35)
+        .into_iter()
+        .find(|x| x.id == a)
+        .unwrap();
     assert!(bar.to > bar.from);
-    assert_eq!(app.calendar("today".into(), start.clone(), "2999-01-01".into(), false).len(), 2);
+    assert_eq!(
+        app.calendar("today".into(), start.clone(), "2999-01-01".into(), false)
+            .len(),
+        2
+    );
     assert!(!app.plan_day().is_empty());
     assert!(app.plan_step(a.clone(), "tomorrow".into()));
     assert!(app.task(a).unwrap().due_date.unwrap() > today);
@@ -399,7 +605,9 @@ fn matrix_timeline_calendar_and_plan_my_day() {
 #[test]
 fn assistant_lines_are_read_and_applied() {
     let (_d, app) = open();
-    let a = app.add("Call the plumber".into(), "inbox".into(), None).unwrap();
+    let a = app
+        .add("Call the plumber".into(), "inbox".into(), None)
+        .unwrap();
     let brief = app.assistant_brief(true, None);
     assert!(brief.contains("t1 | Call the plumber"));
     let lines = app.assistant_lines("Sure!\n/done t1\n+ Buy milk today\n/priority t9 p1".into());
@@ -408,20 +616,82 @@ fn assistant_lines_are_read_and_applied() {
     assert!(app.assistant_apply("/done t1".into()));
     assert!(app.task(a).unwrap().checked);
     assert!(app.assistant_apply("+ Buy milk today".into()));
-    assert!(app.tasks("today".into(), false).iter().any(|s| s.tasks.iter().any(|t| t.title == "Buy milk")));
+    assert!(app
+        .tasks("today".into(), false)
+        .iter()
+        .any(|s| s.tasks.iter().any(|t| t.title == "Buy milk")));
 }
 
 #[test]
 fn delete_all_data_keeps_settings_and_stops_sync() {
     let (_d, app) = open();
-    app.add("Call the plumber".into(), "inbox".into(), None).unwrap();
+    app.add("Call the plumber".into(), "inbox".into(), None)
+        .unwrap();
     app.add_project("Work".into()).unwrap();
     let mut prefs = app.preferences();
     prefs.show_completed = true;
     app.set_preferences(prefs);
     app.clear_all();
-    assert!(app.tasks("inbox".into(), true).iter().all(|s| s.tasks.is_empty()));
+    assert!(app
+        .tasks("inbox".into(), true)
+        .iter()
+        .all(|s| s.tasks.is_empty()));
     assert!(app.data_json().contains("\"projects\":[]"));
     assert!(app.preferences().show_completed);
     assert!(!app.undo_info().can_undo);
+}
+
+/// Two devices sync through Dropbox, end to end, against the stand-in in
+/// `Apple/Scripts/mock-dropbox.py` (CI starts it and sets
+/// `DOLISTY_DROPBOX_TEST_SERVER`; skipped without it).
+#[test]
+fn two_devices_sync_through_dropbox() {
+    if std::env::var("DOLISTY_DROPBOX_TEST_SERVER").is_err() {
+        return;
+    }
+    let (_da, a) = open();
+    let (_db, b) = open();
+    for app in [&a, &b] {
+        app.set_active(true);
+        app.dropbox_sign_in_url();
+        assert_eq!(
+            app.dropbox_finish("test-code".into(), "maple-otter-42".into()),
+            None
+        );
+    }
+    a.add("Synced through Dropbox".into(), "inbox".into(), None)
+        .unwrap();
+    let seen = |app: &Dolisty, title: &str| {
+        app.tasks("inbox".into(), false)
+            .iter()
+            .any(|s| s.tasks.iter().any(|t| t.title == title))
+    };
+    let mut ok = false;
+    for _ in 0..120 {
+        a.cloud_sync_now();
+        a.tick();
+        b.cloud_sync_now();
+        b.tick();
+        if seen(&b, "Synced through Dropbox") {
+            ok = true;
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+    }
+    assert!(ok, "b never got the task: {:?}", b.cloud_info());
+    b.add("And back again".into(), "inbox".into(), None)
+        .unwrap();
+    ok = false;
+    for _ in 0..120 {
+        b.cloud_sync_now();
+        b.tick();
+        a.cloud_sync_now();
+        a.tick();
+        if seen(&a, "And back again") {
+            ok = true;
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+    }
+    assert!(ok, "a never got the task back: {:?}", a.cloud_info());
 }

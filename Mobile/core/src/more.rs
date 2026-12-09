@@ -74,7 +74,11 @@ pub struct UndoInfo {
 fn target_string(t: &Target) -> String {
     match t {
         Target::Nothing => String::new(),
-        Target::Date(d) => format!("date:{}", d.map(|d| d.format("%Y-%m-%d").to_string()).unwrap_or_default()),
+        Target::Date(d) => format!(
+            "date:{}",
+            d.map(|d| d.format("%Y-%m-%d").to_string())
+                .unwrap_or_default()
+        ),
         Target::Project(p) => format!("project:{}", p.clone().unwrap_or_default()),
         Target::Section(s) => format!("section:{}", s.clone().unwrap_or_default()),
         Target::Priority(p) => format!("priority:{p}"),
@@ -94,9 +98,15 @@ fn target_of(s: &str) -> Option<Target> {
 }
 
 /// Edit one record of a list of records by its `id`.
-fn patch_in<T: serde::Serialize + serde::de::DeserializeOwned>(list: &mut [T], id: &str, patch: &Value) -> bool {
+fn patch_in<T: serde::Serialize + serde::de::DeserializeOwned>(
+    list: &mut [T],
+    id: &str,
+    patch: &Value,
+) -> bool {
     for item in list.iter_mut() {
-        let Ok(mut v) = serde_json::to_value(&*item) else { continue };
+        let Ok(mut v) = serde_json::to_value(&*item) else {
+            continue;
+        };
         if v.get("id").and_then(Value::as_str) != Some(id) {
             continue;
         }
@@ -118,7 +128,10 @@ fn patch_in<T: serde::Serialize + serde::de::DeserializeOwned>(list: &mut [T], i
     false
 }
 
-fn create_in<T: serde::Serialize + serde::de::DeserializeOwned>(list: &mut Vec<T>, json: &Value) -> Option<String> {
+fn create_in<T: serde::Serialize + serde::de::DeserializeOwned>(
+    list: &mut Vec<T>,
+    json: &Value,
+) -> Option<String> {
     let mut v = json.clone();
     let obj = v.as_object_mut()?;
     let id = match obj.get("id").and_then(Value::as_str) {
@@ -140,16 +153,31 @@ impl State {
         self.history.checkpoint(label, &self.data);
     }
 
-    fn columns(&self, list_id: &str, group: GroupBy, sort: SortBy, show_completed: bool, with_empty: bool) -> Vec<Column> {
+    fn columns(
+        &self,
+        list_id: &str,
+        group: GroupBy,
+        sort: SortBy,
+        show_completed: bool,
+        with_empty: bool,
+    ) -> Vec<Column> {
         let today = ops::today();
         if list_id == "logbook" {
             return self
                 .logbook(today)
                 .into_iter()
-                .map(|s| Column { key: s.title.clone(), title: s.title, overdue: false, target: String::new(), tasks: s.tasks })
+                .map(|s| Column {
+                    key: s.title.clone(),
+                    title: s.title,
+                    overdue: false,
+                    target: String::new(),
+                    tasks: s.tasks,
+                })
                 .collect();
         }
-        let Some(view) = view_of(list_id) else { return Vec::new() };
+        let Some(view) = view_of(list_id) else {
+            return Vec::new();
+        };
         let list_project = match &view {
             View::Project(id) => Some(id.clone()),
             _ => None,
@@ -160,13 +188,27 @@ impl State {
             let mut rows = Vec::new();
             for id in &g.task_ids {
                 if let Some(t) = self.data.task(id) {
-                    self.rows_with_children(t, 0, list_project.as_deref(), today, show_completed, &mut rows, &mut seen);
+                    self.rows_with_children(
+                        t,
+                        0,
+                        list_project.as_deref(),
+                        today,
+                        show_completed,
+                        &mut rows,
+                        &mut seen,
+                    );
                 }
             }
             if rows.is_empty() && !with_empty {
                 continue;
             }
-            out.push(Column { key: g.key, title: g.label, overdue: g.overdue, target: target_string(&g.target), tasks: rows });
+            out.push(Column {
+                key: g.key,
+                title: g.label,
+                overdue: g.overdue,
+                target: target_string(&g.target),
+                tasks: rows,
+            });
         }
         out
     }
@@ -214,7 +256,9 @@ impl Dolisty {
 
     /// Change some fields of a record (see [`Dolisty::create_record`]).
     pub fn patch_record(&self, kind: String, id: String, json: String, label: String) -> bool {
-        let Ok(patch) = serde_json::from_str::<Value>(&json) else { return false };
+        let Ok(patch) = serde_json::from_str::<Value>(&json) else {
+            return false;
+        };
         let mut s = self.lock();
         s.checkpoint(&label);
         let d = &mut s.data;
@@ -270,9 +314,13 @@ impl Dolisty {
     /// Change some settings (camelCase keys of `settings` in data.json).
     /// Sync and cloud settings are left alone: they have their own calls.
     pub fn patch_settings(&self, json: String) -> bool {
-        let Ok(Value::Object(patch)) = serde_json::from_str::<Value>(&json) else { return false };
+        let Ok(Value::Object(patch)) = serde_json::from_str::<Value>(&json) else {
+            return false;
+        };
         let mut s = self.lock();
-        let Ok(mut v) = serde_json::to_value(&s.data.settings) else { return false };
+        let Ok(mut v) = serde_json::to_value(&s.data.settings) else {
+            return false;
+        };
         if let Some(obj) = v.as_object_mut() {
             for (k, x) in patch {
                 if k != "sync" && k != "cloud" {
@@ -295,7 +343,14 @@ impl Dolisty {
     /// A list grouped by `group` (none, date, project, section, priority)
     /// and sorted by `sort` (default, date, priority, name). `with_empty`
     /// keeps empty groups, such as a project's empty sections on a board.
-    pub fn columns(&self, list_id: String, group: String, sort: String, show_completed: bool, with_empty: bool) -> Vec<Column> {
+    pub fn columns(
+        &self,
+        list_id: String,
+        group: String,
+        sort: String,
+        show_completed: bool,
+        with_empty: bool,
+    ) -> Vec<Column> {
         let mut s = self.lock();
         // `query:@work & @home`: an unsaved filter, such as several tags
         // at once. It is added for the moment of reading and taken out.
@@ -305,11 +360,23 @@ impl Dolisty {
                 query: query.to_string(),
                 ..Default::default()
             });
-            let out = s.columns("filter:__query", GroupBy::from_id(&group), SortBy::from_id(&sort), show_completed, with_empty);
+            let out = s.columns(
+                "filter:__query",
+                GroupBy::from_id(&group),
+                SortBy::from_id(&sort),
+                show_completed,
+                with_empty,
+            );
             s.data.filters.retain(|f| f.id != "__query");
             out
         } else {
-            s.columns(&list_id, GroupBy::from_id(&group), SortBy::from_id(&sort), show_completed, with_empty)
+            s.columns(
+                &list_id,
+                GroupBy::from_id(&group),
+                SortBy::from_id(&sort),
+                show_completed,
+                with_empty,
+            )
         };
         drop(s);
         // Every priority is a column on a board, so tasks can be dropped on an empty one.
@@ -317,8 +384,18 @@ impl Dolisty {
             for pr in 1..=4u8 {
                 let target = format!("priority:{pr}");
                 if !out.iter().any(|c| c.target == target) {
-                    let title = if pr == 4 { text("No priority").to_string() } else { tf!("Priority {n}", n = pr) };
-                    out.push(Column { key: pr.to_string(), title, overdue: false, target, tasks: Vec::new() });
+                    let title = if pr == 4 {
+                        text("No priority").to_string()
+                    } else {
+                        tf!("Priority {n}", n = pr)
+                    };
+                    out.push(Column {
+                        key: pr.to_string(),
+                        title,
+                        overdue: false,
+                        target,
+                        tasks: Vec::new(),
+                    });
                 }
             }
             out.sort_by(|a, b| a.target.cmp(&b.target));
@@ -328,12 +405,32 @@ impl Dolisty {
             if let Some(View::Project(pid)) = view_of(&list_id) {
                 let s = self.lock();
                 for sec in s.data.sections_of(&pid) {
-                    if !out.iter().any(|c| c.target == format!("section:{}", sec.id)) {
-                        out.push(Column { key: format!("s{}", sec.sort_order), title: sec.name.clone(), overdue: false, target: format!("section:{}", sec.id), tasks: Vec::new() });
+                    if !out
+                        .iter()
+                        .any(|c| c.target == format!("section:{}", sec.id))
+                    {
+                        out.push(Column {
+                            key: format!("s{}", sec.sort_order),
+                            title: sec.name.clone(),
+                            overdue: false,
+                            target: format!("section:{}", sec.id),
+                            tasks: Vec::new(),
+                        });
                     }
                 }
-                let order: Vec<String> = s.data.sections_of(&pid).iter().map(|x| format!("section:{}", x.id)).collect();
-                out.sort_by_key(|c| order.iter().position(|o| *o == c.target).map(|p| p + 1).unwrap_or(0));
+                let order: Vec<String> = s
+                    .data
+                    .sections_of(&pid)
+                    .iter()
+                    .map(|x| format!("section:{}", x.id))
+                    .collect();
+                out.sort_by_key(|c| {
+                    order
+                        .iter()
+                        .position(|o| *o == c.target)
+                        .map(|p| p + 1)
+                        .unwrap_or(0)
+                });
             }
         }
         out
@@ -341,7 +438,9 @@ impl Dolisty {
 
     /// Drop a task on a column (see [`Column::target`]).
     pub fn drop_on(&self, id: String, target: String) -> bool {
-        let Some(t) = target_of(&target) else { return false };
+        let Some(t) = target_of(&target) else {
+            return false;
+        };
         let mut s = self.lock();
         if s.data.task(&id).is_none() {
             return false;
@@ -353,7 +452,12 @@ impl Dolisty {
     }
 
     /// Move a task to a project (or the Inbox) and section.
-    pub fn move_to(&self, id: String, project_id: Option<String>, section_id: Option<String>) -> bool {
+    pub fn move_to(
+        &self,
+        id: String,
+        project_id: Option<String>,
+        section_id: Option<String>,
+    ) -> bool {
         let mut s = self.lock();
         if s.data.task(&id).is_none() {
             return false;
@@ -381,12 +485,19 @@ impl Dolisty {
     /// siblings in the manual order.
     pub fn reorder(&self, id: String, before_id: Option<String>) -> bool {
         let mut s = self.lock();
-        let Some(t) = s.data.task(&id).cloned() else { return false };
+        let Some(t) = s.data.task(&id).cloned() else {
+            return false;
+        };
         let mut siblings: Vec<(String, f64)> = s
             .data
             .tasks
             .iter()
-            .filter(|x| x.id != id && x.parent_id == t.parent_id && x.project_id == t.project_id && x.section_id == t.section_id)
+            .filter(|x| {
+                x.id != id
+                    && x.parent_id == t.parent_id
+                    && x.project_id == t.project_id
+                    && x.section_id == t.section_id
+            })
             .map(|x| (x.id.clone(), x.kanban_order))
             .collect();
         siblings.sort_by(|a, b| a.1.total_cmp(&b.1));
@@ -449,7 +560,10 @@ impl Dolisty {
                         let sec = (!sec.is_empty()).then(|| sec.to_string());
                         s.data.move_task(id, p, sec);
                         n += 1;
-                    } else if let Some(p) = a.strip_prefix("priority:").and_then(|p| p.parse::<u8>().ok()) {
+                    } else if let Some(p) = a
+                        .strip_prefix("priority:")
+                        .and_then(|p| p.parse::<u8>().ok())
+                    {
                         s.data.edit(id, "priority", |t| t.priority = p.clamp(1, 4));
                         n += 1;
                     } else if let Some(target) = target_of(a) {
@@ -477,12 +591,18 @@ impl Dolisty {
             return false;
         }
         self.edit(&id, "comments", |t| {
-            t.comments.push(dolisty::core::model::Comment { text: body, author, ..Default::default() })
+            t.comments.push(dolisty::core::model::Comment {
+                text: body,
+                author,
+                ..Default::default()
+            })
         })
     }
 
     pub fn delete_comment(&self, id: String, comment_id: String) -> bool {
-        self.edit(&id, "comments", |t| t.comments.retain(|c| c.id != comment_id))
+        self.edit(&id, "comments", |t| {
+            t.comments.retain(|c| c.id != comment_id)
+        })
     }
 
     /// Rename a tag on every task (merging when the new name is taken).
@@ -532,7 +652,15 @@ impl Dolisty {
 
     /// Every tag with its count of open tasks.
     pub fn tag_counts(&self) -> Vec<NameCount> {
-        self.lock().data.tags().into_iter().map(|(name, n)| NameCount { name, count: n as u32 }).collect()
+        self.lock()
+            .data
+            .tags()
+            .into_iter()
+            .map(|(name, n)| NameCount {
+                name,
+                count: n as u32,
+            })
+            .collect()
     }
 
     /// An error for a saved filter's query, or `None` when it reads.
@@ -553,7 +681,10 @@ impl Dolisty {
 
     pub fn undo_info(&self) -> UndoInfo {
         let s = self.lock();
-        UndoInfo { can_undo: s.history.can_undo(), can_redo: s.history.can_redo() }
+        UndoInfo {
+            can_undo: s.history.can_undo(),
+            can_redo: s.history.can_redo(),
+        }
     }
 
     /// Returns what was undone.
@@ -596,11 +727,22 @@ impl Dolisty {
         let today = ops::today();
         let st = stats::stats(&s.data, today, days.clamp(1, 366) as i64);
         let k = karma::karma(&s.data, today);
-        let days = |v: Vec<(NaiveDate, u32)>| v.into_iter().map(|(d, c)| DayCount { day: d.format("%Y-%m-%d").to_string(), count: c }).collect();
+        let days = |v: Vec<(NaiveDate, u32)>| {
+            v.into_iter()
+                .map(|(d, c)| DayCount {
+                    day: d.format("%Y-%m-%d").to_string(),
+                    count: c,
+                })
+                .collect()
+        };
         StatsInfo {
             per_day: days(st.per_day),
             focus_per_day: days(st.focus_per_day),
-            per_project: st.per_project.into_iter().map(|(n, c)| NameCount { name: n, count: c }).collect(),
+            per_project: st
+                .per_project
+                .into_iter()
+                .map(|(n, c)| NameCount { name: n, count: c })
+                .collect(),
             completed: st.completed,
             created: st.created,
             on_time: st.on_time.0,
@@ -619,7 +761,11 @@ impl Dolisty {
     /// counts in the statistics.
     pub fn add_focus(&self, task_id: Option<String>, minutes: u32) {
         let mut s = self.lock();
-        let name = task_id.as_deref().and_then(|id| s.data.task(id)).map(|t| t.display_title().to_string()).unwrap_or_default();
+        let name = task_id
+            .as_deref()
+            .and_then(|id| s.data.task(id))
+            .map(|t| t.display_title().to_string())
+            .unwrap_or_default();
         s.checkpoint(text("Focus"));
         s.data.focus_sessions.push(FocusSession {
             id: dolisty::core::model::new_id(),
@@ -635,7 +781,9 @@ impl Dolisty {
 
     /// Tick a habit done (or not) on a day (`YYYY-MM-DD`).
     pub fn toggle_habit(&self, id: String, day: String) -> bool {
-        let Some(day) = parse_day(&day) else { return false };
+        let Some(day) = parse_day(&day) else {
+            return false;
+        };
         let mut s = self.lock();
         s.checkpoint(text("Tick habit"));
         let Some(h) = s.data.habits.iter_mut().find(|h| h.id == id) else {
@@ -649,7 +797,12 @@ impl Dolisty {
 
     pub fn habit_streak(&self, id: String) -> u32 {
         let s = self.lock();
-        s.data.habits.iter().find(|h| h.id == id).map(|h| h.streak(ops::today())).unwrap_or(0)
+        s.data
+            .habits
+            .iter()
+            .find(|h| h.id == id)
+            .map(|h| h.streak(ops::today()))
+            .unwrap_or(0)
     }
 
     // -- Import, export, templates ----------------------------------------------
@@ -683,7 +836,12 @@ impl Dolisty {
                 s.checkpoint(text("Import"));
                 let got = import::apply(&mut s.data, batch);
                 s.commit();
-                tf!("Imported {tasks} tasks, {projects} projects and {sections} sections.", tasks = got.tasks, projects = got.projects, sections = got.sections)
+                tf!(
+                    "Imported {tasks} tasks, {projects} projects and {sections} sections.",
+                    tasks = got.tasks,
+                    projects = got.projects,
+                    sections = got.sections
+                )
             }
             Err(e) => e,
         }
@@ -692,7 +850,10 @@ impl Dolisty {
     /// Several pasted lines (a dashed or indented list) as tasks with
     /// subtasks, where quick add was. Returns how many were added.
     pub fn add_pasted(&self, text_: String, list_id: String, parent_id: Option<String>) -> u32 {
-        let mut ctx = AddContext { parent_id, ..AddContext::default() };
+        let mut ctx = AddContext {
+            parent_id,
+            ..AddContext::default()
+        };
         match view_of(&list_id) {
             Some(View::Project(id)) => ctx.project_id = Some(id),
             Some(View::Today) => ctx.due_date = Some(ops::today()),
@@ -730,7 +891,11 @@ impl Dolisty {
     /// Save a task (and its subtasks) or a project as a template.
     pub fn save_template(&self, kind: String, id: String) -> Option<String> {
         let mut s = self.lock();
-        let mut tpl = if kind == "project" { s.data.template_of_project(&id)? } else { s.data.template_of_task(&id)? };
+        let mut tpl = if kind == "project" {
+            s.data.template_of_project(&id)?
+        } else {
+            s.data.template_of_task(&id)?
+        };
         s.checkpoint(text("Save template"));
         tpl.id = dolisty::core::model::new_id();
         let tid = tpl.id.clone();
@@ -742,7 +907,12 @@ impl Dolisty {
     /// Make a template's tasks, starting `start` (`YYYY-MM-DD`). A task
     /// template lands in `project_id`. Returns the first new task, or the
     /// new project as `project:<id>`.
-    pub fn use_template(&self, id: String, start: String, project_id: Option<String>) -> Option<String> {
+    pub fn use_template(
+        &self,
+        id: String,
+        start: String,
+        project_id: Option<String>,
+    ) -> Option<String> {
         let start = parse_day(&start).unwrap_or_else(ops::today);
         let mut s = self.lock();
         s.checkpoint(text("Use template"));
@@ -752,7 +922,9 @@ impl Dolisty {
             return None;
         }
         s.commit();
-        project.map(|p| format!("project:{p}")).or_else(|| made.first().cloned())
+        project
+            .map(|p| format!("project:{p}"))
+            .or_else(|| made.first().cloned())
     }
 
     // -- Mind map and attachments -----------------------------------------------
@@ -762,13 +934,20 @@ impl Dolisty {
     pub fn mind_map(&self, id: String) -> Option<String> {
         let s = self.lock();
         let t = s.data.task(&id)?;
-        let subs: Vec<(String, String)> = s.data.children(&id).iter().map(|c| (c.id.clone(), c.display_title().to_string())).collect();
+        let subs: Vec<(String, String)> = s
+            .data
+            .children(&id)
+            .iter()
+            .map(|c| (c.id.clone(), c.display_title().to_string()))
+            .collect();
         let layout = mindmap::sync(t.node_layout.clone(), t.display_title(), &subs);
         serde_json::to_string(&layout).ok()
     }
 
     pub fn set_mind_map(&self, id: String, json: String) -> bool {
-        let Ok(layout) = serde_json::from_str::<NodeLayout>(&json) else { return false };
+        let Ok(layout) = serde_json::from_str::<NodeLayout>(&json) else {
+            return false;
+        };
         let mut s = self.lock();
         if s.data.task(&id).is_none() {
             return false;
@@ -779,7 +958,11 @@ impl Dolisty {
             if let Some(sub) = &n.sub_task_id {
                 if let Some(t) = s.data.task_mut(sub) {
                     if !n.title.trim().is_empty() && t.display_title() != n.title {
-                        t.title = if t.is_note() { format!("!{}", n.title) } else { n.title.clone() };
+                        t.title = if t.is_note() {
+                            format!("!{}", n.title)
+                        } else {
+                            n.title.clone()
+                        };
                     }
                 }
             }
@@ -799,7 +982,8 @@ impl Dolisty {
         let stored = s.store.attach(std::path::Path::new(&path)).ok()?;
         s.checkpoint(text("Edit task"));
         let name = stored.clone();
-        s.data.edit(&id, "attachments", |t| t.attachments.push(name));
+        s.data
+            .edit(&id, "attachments", |t| t.attachments.push(name));
         s.commit();
         Some(stored)
     }
@@ -817,18 +1001,27 @@ impl Dolisty {
 
     /// Where a stored attachment is on disk.
     pub fn attachment_path(&self, stored: String) -> String {
-        self.lock().store.attachment_path(&stored).to_string_lossy().into_owned()
+        self.lock()
+            .store
+            .attachment_path(&stored)
+            .to_string_lossy()
+            .into_owned()
     }
 
     pub fn detach(&self, id: String, stored: String) -> bool {
         let mut s = self.lock();
         s.checkpoint(text("Edit task"));
-        let ok = s.data.task(&id).is_some_and(|t| t.attachments.contains(&stored));
+        let ok = s
+            .data
+            .task(&id)
+            .is_some_and(|t| t.attachments.contains(&stored));
         if !ok {
             s.history.discard();
             return false;
         }
-        s.data.edit(&id, "attachments", |t| t.attachments.retain(|a| a != &stored));
+        s.data.edit(&id, "attachments", |t| {
+            t.attachments.retain(|a| a != &stored)
+        });
         let still_used = s.data.tasks.iter().any(|t| t.attachments.contains(&stored));
         if !still_used {
             s.store.remove_attachment(&stored);
@@ -851,7 +1044,10 @@ impl Dolisty {
 
     /// The 20-colour palette projects are coloured from.
     pub fn palette(&self) -> Vec<String> {
-        dolisty::core::model::PROJECT_COLOURS.iter().map(|c| c.to_string()).collect()
+        dolisty::core::model::PROJECT_COLOURS
+            .iter()
+            .map(|c| c.to_string())
+            .collect()
     }
 
     /// Events of a calendar file (.ics), for the calendar view: JSON list
@@ -867,7 +1063,10 @@ impl Dolisty {
 fn intern(s: String) -> &'static str {
     use std::sync::{Mutex, OnceLock};
     static KEPT: OnceLock<Mutex<HashSet<&'static str>>> = OnceLock::new();
-    let mut kept = KEPT.get_or_init(|| Mutex::new(HashSet::new())).lock().unwrap_or_else(|e| e.into_inner());
+    let mut kept = KEPT
+        .get_or_init(|| Mutex::new(HashSet::new()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner());
     if let Some(found) = kept.get(s.as_str()) {
         return found;
     }

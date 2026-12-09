@@ -151,6 +151,23 @@ jobs:
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyLists > /dev/null
           sleep 8
           xcrun simctl io "$device" screenshot "../screenshots/ios-lists.png"
+      - name: Dropbox sync in the iPhone app
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; print(next(x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v))")
+          python3 Scripts/mock-dropbox.py 9917 2> mock-dropbox.log &
+          sleep 1
+          data=$(xcrun simctl get_app_container "$device" app.dolisty.ios data)
+          out="$data/tmp/cloud-check.txt"
+          rm -f "$out"
+          xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyCloudCheck "$out" -DolistyDropboxServer http://127.0.0.1:9917 > /dev/null
+          for i in $(seq 1 120); do [ -s "$out" ] && break; sleep 1; done
+          cat "$out" || { echo "No answer from the app"; exit 1; }
+          # Dropbox itself answered the made-up sign-in code (so the app
+          # reaches it over TLS), and two devices synced both ways.
+          grep -q '^real-dropbox: Dropbox 4' "$out"
+          grep -q '^a-to-b: ok' "$out"
+          grep -q '^b-to-a: ok' "$out"
       - name: Unsigned IPA for sideloading
         working-directory: Apple
         run: |
@@ -205,6 +222,21 @@ jobs:
           lipo -info "$app/Contents/MacOS/Dolisty"
           /usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' "$app/Contents/Info.plist"
           otool -l "$app/Contents/MacOS/Dolisty" | grep -A3 LC_BUILD_VERSION | grep minos | sort -u
+      - name: Dropbox sync in the Mac app
+        working-directory: Apple
+        run: |
+          python3 Scripts/mock-dropbox.py 9917 2> mock-dropbox.log &
+          sleep 1
+          out=/tmp/dolisty-cloud-check.txt
+          rm -f "$out"
+          build/DerivedData/Build/Products/Release/Dolisty.app/Contents/MacOS/Dolisty -DolistyCloudCheck "$out" -DolistyDropboxServer http://127.0.0.1:9917 &
+          for i in $(seq 1 120); do [ -s "$out" ] && break; sleep 1; done
+          cat "$out" || { echo "No answer from the app"; exit 1; }
+          # Dropbox itself answered the made-up sign-in code (so the app
+          # reaches it over TLS), and two devices synced both ways.
+          grep -q '^real-dropbox: Dropbox 4' "$out"
+          grep -q '^a-to-b: ok' "$out"
+          grep -q '^b-to-a: ok' "$out"
       - name: Screenshot of the Mac app
         working-directory: Apple
         continue-on-error: true

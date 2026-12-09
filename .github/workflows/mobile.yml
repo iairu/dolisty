@@ -54,9 +54,12 @@ jobs:
       - name: Core without the desktop window
         working-directory: Native
         run: cargo test --no-default-features --lib
-      - name: Phone core
+      - name: Phone core (with two devices syncing through a stand-in Dropbox)
         working-directory: Mobile/core
-        run: cargo test
+        run: |
+          python3 ../../Apple/Scripts/mock-dropbox.py 9917 2> /dev/null &
+          sleep 1
+          DOLISTY_DROPBOX_TEST_SERVER=http://127.0.0.1:9917 cargo test
 
   android:
     name: Android

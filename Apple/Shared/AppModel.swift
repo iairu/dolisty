@@ -30,6 +30,7 @@ final class AppModel: ObservableObject {
     var dataCache: (rev: Int, data: DData)?
 
     private init() {
+        CloudCheck.runIfAsked()
         // The same folder the desktop app uses on a Mac
         // (~/Library/Application Support/Dolisty); in the iPhone's own
         // sandbox on iOS.
