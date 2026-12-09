@@ -846,5 +846,17 @@
   "New node": "新しいノード",
   "Photo": "写真",
   "Put under another task…": "別のタスクの下に移動…",
-  "View": "表示"
+  "View": "表示",
+  "Add a comment": "コメントを追加",
+  "Ask anything": "何でも聞いてください",
+  "Attach files…": "ファイルを添付…",
+  "Attachments": "添付ファイル",
+  "Break length: {minutes} min": "休憩の長さ: {minutes}分",
+  "Fit": "全体を表示",
+  "Focus length: {minutes} min": "集中の長さ: {minutes}分",
+  "Move down": "下へ移動",
+  "Move under another task": "別のタスクの下へ移動",
+  "Move up": "上へ移動",
+  "Preview": "プレビュー",
+  "Saturday": "土曜日"
 }

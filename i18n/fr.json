@@ -927,5 +927,17 @@
   "New node": "Nouveau nœud",
   "Photo": "Photo",
   "Put under another task…": "Placer sous une autre tâche…",
-  "View": "Affichage"
+  "View": "Affichage",
+  "Add a comment": "Ajouter un commentaire",
+  "Ask anything": "Demandez ce que vous voulez",
+  "Attach files…": "Joindre des fichiers…",
+  "Attachments": "Pièces jointes",
+  "Break length: {minutes} min": "Durée de la pause : {minutes} min",
+  "Fit": "Ajuster",
+  "Focus length: {minutes} min": "Durée de concentration : {minutes} min",
+  "Move down": "Descendre",
+  "Move under another task": "Placer sous une autre tâche",
+  "Move up": "Monter",
+  "Preview": "Aperçu",
+  "Saturday": "Samedi"
 }

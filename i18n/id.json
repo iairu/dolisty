@@ -846,5 +846,17 @@
   "New node": "Node baru",
   "Photo": "Foto",
   "Put under another task…": "Taruh di bawah tugas lain…",
-  "View": "Tampilan"
+  "View": "Tampilan",
+  "Add a comment": "Tambahkan komentar",
+  "Ask anything": "Tanyakan apa saja",
+  "Attach files…": "Lampirkan file…",
+  "Attachments": "Lampiran",
+  "Break length: {minutes} min": "Lama istirahat: {minutes} mnt",
+  "Fit": "Paskan",
+  "Focus length: {minutes} min": "Lama fokus: {minutes} mnt",
+  "Move down": "Pindah ke bawah",
+  "Move under another task": "Pindahkan ke bawah tugas lain",
+  "Move up": "Pindah ke atas",
+  "Preview": "Pratinjau",
+  "Saturday": "Sabtu"
 }

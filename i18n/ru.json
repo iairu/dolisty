@@ -954,5 +954,17 @@
   "New node": "Новый узел",
   "Photo": "Фото",
   "Put under another task…": "Переместить под другую задачу…",
-  "View": "Вид"
+  "View": "Вид",
+  "Add a comment": "Добавить комментарий",
+  "Ask anything": "Спросите что угодно",
+  "Attach files…": "Прикрепить файлы…",
+  "Attachments": "Вложения",
+  "Break length: {minutes} min": "Длина перерыва: {minutes} мин",
+  "Fit": "Вписать",
+  "Focus length: {minutes} min": "Длина фокуса: {minutes} мин",
+  "Move down": "Переместить вниз",
+  "Move under another task": "Переместить под другую задачу",
+  "Move up": "Переместить вверх",
+  "Preview": "Предпросмотр",
+  "Saturday": "Суббота"
 }

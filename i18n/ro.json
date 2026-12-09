@@ -954,5 +954,17 @@
   "New node": "Nod nou",
   "Photo": "Fotografie",
   "Put under another task…": "Mută sub altă sarcină…",
-  "View": "Vizualizare"
+  "View": "Vizualizare",
+  "Add a comment": "Adaugă un comentariu",
+  "Ask anything": "Întreabă orice",
+  "Attach files…": "Atașează fișiere…",
+  "Attachments": "Atașamente",
+  "Break length: {minutes} min": "Durata pauzei: {minutes} min",
+  "Fit": "Potrivește",
+  "Focus length: {minutes} min": "Durata concentrării: {minutes} min",
+  "Move down": "Mută în jos",
+  "Move under another task": "Mută sub altă sarcină",
+  "Move up": "Mută în sus",
+  "Preview": "Previzualizare",
+  "Saturday": "Sâmbătă"
 }

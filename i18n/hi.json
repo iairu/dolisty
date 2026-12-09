@@ -927,5 +927,17 @@
   "New node": "नया नोड",
   "Photo": "फ़ोटो",
   "Put under another task…": "किसी दूसरे कार्य के नीचे रखें…",
-  "View": "दृश्य"
+  "View": "दृश्य",
+  "Add a comment": "टिप्पणी जोड़ें",
+  "Ask anything": "कुछ भी पूछें",
+  "Attach files…": "फ़ाइलें जोड़ें…",
+  "Attachments": "अटैचमेंट",
+  "Break length: {minutes} min": "ब्रेक की अवधि: {minutes} मिनट",
+  "Fit": "फ़िट करें",
+  "Focus length: {minutes} min": "फ़ोकस की अवधि: {minutes} मिनट",
+  "Move down": "नीचे ले जाएँ",
+  "Move under another task": "किसी दूसरे कार्य के नीचे ले जाएँ",
+  "Move up": "ऊपर ले जाएँ",
+  "Preview": "पूर्वावलोकन",
+  "Saturday": "शनिवार"
 }

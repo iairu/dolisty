@@ -927,5 +927,17 @@
   "New node": "Neuer Knoten",
   "Photo": "Foto",
   "Put under another task…": "Unter eine andere Aufgabe verschieben…",
-  "View": "Ansicht"
+  "View": "Ansicht",
+  "Add a comment": "Kommentar hinzufügen",
+  "Ask anything": "Frag einfach",
+  "Attach files…": "Dateien anhängen…",
+  "Attachments": "Anhänge",
+  "Break length: {minutes} min": "Pausenlänge: {minutes} Min.",
+  "Fit": "Einpassen",
+  "Focus length: {minutes} min": "Fokuslänge: {minutes} Min.",
+  "Move down": "Nach unten",
+  "Move under another task": "Unter eine andere Aufgabe verschieben",
+  "Move up": "Nach oben",
+  "Preview": "Vorschau",
+  "Saturday": "Samstag"
 }

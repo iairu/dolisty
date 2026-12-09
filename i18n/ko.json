@@ -846,5 +846,17 @@
   "New node": "새 노드",
   "Photo": "사진",
   "Put under another task…": "다른 작업 아래로 이동…",
-  "View": "보기"
+  "View": "보기",
+  "Add a comment": "댓글 추가",
+  "Ask anything": "무엇이든 물어보세요",
+  "Attach files…": "파일 첨부…",
+  "Attachments": "첨부 파일",
+  "Break length: {minutes} min": "휴식 시간: {minutes}분",
+  "Fit": "화면에 맞추기",
+  "Focus length: {minutes} min": "집중 시간: {minutes}분",
+  "Move down": "아래로 이동",
+  "Move under another task": "다른 작업 아래로 이동",
+  "Move up": "위로 이동",
+  "Preview": "미리 보기",
+  "Saturday": "토요일"
 }

@@ -846,5 +846,17 @@
   "New node": "新節點",
   "Photo": "照片",
   "Put under another task…": "移到另一個任務下…",
-  "View": "檢視"
+  "View": "檢視",
+  "Add a comment": "新增留言",
+  "Ask anything": "想問什麼都可以",
+  "Attach files…": "附加檔案…",
+  "Attachments": "附件",
+  "Break length: {minutes} min": "休息長度：{minutes} 分鐘",
+  "Fit": "符合視窗",
+  "Focus length: {minutes} min": "專注長度：{minutes} 分鐘",
+  "Move down": "下移",
+  "Move under another task": "移到另一個任務下",
+  "Move up": "上移",
+  "Preview": "預覽",
+  "Saturday": "星期六"
 }

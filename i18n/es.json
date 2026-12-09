@@ -927,5 +927,17 @@
   "New node": "Nuevo nodo",
   "Photo": "Foto",
   "Put under another task…": "Poner debajo de otra tarea…",
-  "View": "Vista"
+  "View": "Vista",
+  "Add a comment": "Añadir un comentario",
+  "Ask anything": "Pregunta lo que quieras",
+  "Attach files…": "Adjuntar archivos…",
+  "Attachments": "Adjuntos",
+  "Break length: {minutes} min": "Duración del descanso: {minutes} min",
+  "Fit": "Ajustar",
+  "Focus length: {minutes} min": "Duración del enfoque: {minutes} min",
+  "Move down": "Bajar",
+  "Move under another task": "Mover bajo otra tarea",
+  "Move up": "Subir",
+  "Preview": "Vista previa",
+  "Saturday": "Sábado"
 }

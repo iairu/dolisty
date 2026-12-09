@@ -954,5 +954,17 @@
   "New node": "Nowy węzeł",
   "Photo": "Zdjęcie",
   "Put under another task…": "Przenieś pod inne zadanie…",
-  "View": "Widok"
+  "View": "Widok",
+  "Add a comment": "Dodaj komentarz",
+  "Ask anything": "Zapytaj o cokolwiek",
+  "Attach files…": "Dołącz pliki…",
+  "Attachments": "Załączniki",
+  "Break length: {minutes} min": "Długość przerwy: {minutes} min",
+  "Fit": "Dopasuj",
+  "Focus length: {minutes} min": "Długość skupienia: {minutes} min",
+  "Move down": "Przenieś w dół",
+  "Move under another task": "Przenieś pod inne zadanie",
+  "Move up": "Przenieś w górę",
+  "Preview": "Podgląd",
+  "Saturday": "Sobota"
 }

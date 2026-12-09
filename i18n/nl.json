@@ -927,5 +927,17 @@
   "New node": "Nieuw knooppunt",
   "Photo": "Foto",
   "Put under another task…": "Onder een andere taak zetten…",
-  "View": "Weergave"
+  "View": "Weergave",
+  "Add a comment": "Opmerking toevoegen",
+  "Ask anything": "Vraag maar raak",
+  "Attach files…": "Bestanden bijvoegen…",
+  "Attachments": "Bijlagen",
+  "Break length: {minutes} min": "Pauzeduur: {minutes} min",
+  "Fit": "Passend maken",
+  "Focus length: {minutes} min": "Focusduur: {minutes} min",
+  "Move down": "Omlaag",
+  "Move under another task": "Onder een andere taak plaatsen",
+  "Move up": "Omhoog",
+  "Preview": "Voorbeeld",
+  "Saturday": "Zaterdag"
 }

@@ -927,5 +927,17 @@
   "New node": "Ny nod",
   "Photo": "Foto",
   "Put under another task…": "Lägg under en annan uppgift…",
-  "View": "Vy"
+  "View": "Vy",
+  "Add a comment": "Lägg till en kommentar",
+  "Ask anything": "Fråga vad som helst",
+  "Attach files…": "Bifoga filer…",
+  "Attachments": "Bilagor",
+  "Break length: {minutes} min": "Paslängd: {minutes} min",
+  "Fit": "Anpassa",
+  "Focus length: {minutes} min": "Fokuslängd: {minutes} min",
+  "Move down": "Flytta ned",
+  "Move under another task": "Flytta under en annan uppgift",
+  "Move up": "Flytta upp",
+  "Preview": "Förhandsgranska",
+  "Saturday": "Lördag"
 }

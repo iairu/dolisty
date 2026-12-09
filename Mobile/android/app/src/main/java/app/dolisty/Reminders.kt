@@ -79,6 +79,14 @@ object Reminders {
             Intent(context, DoneReceiver::class.java).putExtra(EXTRA_TASK, taskId).putExtra(EXTRA_NOTIFICATION, id),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+        // Snooze: the same reminder again in 10 minutes or an hour.
+        fun snooze(minutes: Int) = PendingIntent.getBroadcast(
+            context, id * 31 + minutes,
+            Intent(context, SnoozeReceiver::class.java)
+                .putExtra(EXTRA_TASK, taskId).putExtra(EXTRA_NOTIFICATION, id)
+                .putExtra(EXTRA_TITLE, title).putExtra(EXTRA_BODY, body).putExtra(EXTRA_MINUTES, minutes),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
         val n = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notify)
             .setColor(0xFFE8321F.toInt())
@@ -89,6 +97,8 @@ object Reminders {
             .setAutoCancel(true)
             .setContentIntent(open)
             .addAction(R.drawable.ic_notify, context.getString(R.string.action_done), done)
+            .addAction(R.drawable.ic_notify, app.dolisty.ui.T("Remind me again in {time}", "time" to "10m"), snooze(10))
+            .addAction(R.drawable.ic_notify, app.dolisty.ui.T("Remind me again in {time}", "time" to "1h"), snooze(60))
             .build()
         context.getSystemService(NotificationManager::class.java).notify(id, n)
     }
@@ -98,6 +108,7 @@ object Reminders {
     const val EXTRA_TITLE = "title"
     const val EXTRA_BODY = "body"
     const val EXTRA_NOTIFICATION = "notification"
+    const val EXTRA_MINUTES = "minutes"
 }
 
 class ReminderReceiver : BroadcastReceiver() {
@@ -125,6 +136,33 @@ class DoneReceiver : BroadcastReceiver() {
         context.getSystemService(NotificationManager::class.java)
             .cancel(intent.getIntExtra(Reminders.EXTRA_NOTIFICATION, 0))
         app.refreshSystem()
+    }
+}
+
+/** "Remind me again in …" on a reminder: the same notification again, later. */
+class SnoozeReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val task = intent.getStringExtra(Reminders.EXTRA_TASK) ?: return
+        val minutes = intent.getIntExtra(Reminders.EXTRA_MINUTES, 10)
+        val notification = intent.getIntExtra(Reminders.EXTRA_NOTIFICATION, 0)
+        context.getSystemService(NotificationManager::class.java).cancel(notification)
+        val at = System.currentTimeMillis() + minutes * 60_000L
+        val key = "snooze.$task.$at"
+        val pi = PendingIntent.getBroadcast(
+            context, key.hashCode(),
+            Intent(context, ReminderReceiver::class.java)
+                .putExtra(Reminders.EXTRA_KEY, key)
+                .putExtra(Reminders.EXTRA_TASK, task)
+                .putExtra(Reminders.EXTRA_TITLE, intent.getStringExtra(Reminders.EXTRA_TITLE))
+                .putExtra(Reminders.EXTRA_BODY, intent.getStringExtra(Reminders.EXTRA_BODY)),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val am = context.getSystemService(AlarmManager::class.java)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()) {
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        } else {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        }
     }
 }
 

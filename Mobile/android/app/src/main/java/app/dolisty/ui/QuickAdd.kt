@@ -56,6 +56,8 @@ fun QuickAdd(
     text: String,
     onText: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** Above a list, under its controls, rather than at the bottom of the screen. */
+    top: Boolean = false,
 ) {
     val context = LocalContext.current
     val voice = remember { Voice(context) }
@@ -95,8 +97,8 @@ fun QuickAdd(
         state.changed()
     }
 
-    Surface(tonalElevation = 3.dp, modifier = modifier.fillMaxWidth()) {
-        Column(Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+    Surface(tonalElevation = if (top) 0.dp else 3.dp, color = if (top) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface, modifier = modifier.fillMaxWidth()) {
+        Column((if (top) Modifier else Modifier.navigationBarsPadding()).padding(horizontal = 12.dp, vertical = if (top) 4.dp else 8.dp)) {
             if (chips.isNotEmpty()) {
                 Row(
                     Modifier.horizontalScroll(rememberScrollState()).padding(bottom = 4.dp),

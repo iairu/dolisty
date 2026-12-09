@@ -846,5 +846,17 @@
   "New node": "Nút mới",
   "Photo": "Ảnh",
   "Put under another task…": "Đặt dưới một việc khác…",
-  "View": "Chế độ xem"
+  "View": "Chế độ xem",
+  "Add a comment": "Thêm bình luận",
+  "Ask anything": "Hỏi bất cứ điều gì",
+  "Attach files…": "Đính kèm tệp…",
+  "Attachments": "Tệp đính kèm",
+  "Break length: {minutes} min": "Thời gian nghỉ: {minutes} phút",
+  "Fit": "Vừa khung",
+  "Focus length: {minutes} min": "Thời gian tập trung: {minutes} phút",
+  "Move down": "Chuyển xuống",
+  "Move under another task": "Chuyển vào dưới một việc khác",
+  "Move up": "Chuyển lên",
+  "Preview": "Xem trước",
+  "Saturday": "Thứ Bảy"
 }

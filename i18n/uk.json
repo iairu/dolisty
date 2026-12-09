@@ -954,5 +954,17 @@
   "New node": "Новий вузол",
   "Photo": "Фото",
   "Put under another task…": "Перемістити під інше завдання…",
-  "View": "Вигляд"
+  "View": "Вигляд",
+  "Add a comment": "Додати коментар",
+  "Ask anything": "Запитайте що завгодно",
+  "Attach files…": "Прикріпити файли…",
+  "Attachments": "Вкладення",
+  "Break length: {minutes} min": "Тривалість перерви: {minutes} хв",
+  "Fit": "Вписати",
+  "Focus length: {minutes} min": "Тривалість фокусу: {minutes} хв",
+  "Move down": "Перемістити вниз",
+  "Move under another task": "Перемістити під інше завдання",
+  "Move up": "Перемістити вгору",
+  "Preview": "Попередній перегляд",
+  "Saturday": "Субота"
 }

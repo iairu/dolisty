@@ -927,5 +927,17 @@
   "New node": "Új csomópont",
   "Photo": "Fotó",
   "Put under another task…": "Áthelyezés egy másik feladat alá…",
-  "View": "Nézet"
+  "View": "Nézet",
+  "Add a comment": "Megjegyzés hozzáadása",
+  "Ask anything": "Kérdezz bármit",
+  "Attach files…": "Fájlok csatolása…",
+  "Attachments": "Mellékletek",
+  "Break length: {minutes} min": "Szünet hossza: {minutes} perc",
+  "Fit": "Igazítás",
+  "Focus length: {minutes} min": "Fókusz hossza: {minutes} perc",
+  "Move down": "Lejjebb",
+  "Move under another task": "Áthelyezés egy másik feladat alá",
+  "Move up": "Feljebb",
+  "Preview": "Előnézet",
+  "Saturday": "Szombat"
 }

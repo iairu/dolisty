@@ -21,6 +21,8 @@ SOURCES = [ROOT / "Native" / "src", ROOT / "Mobile" / "core" / "src"]
 MOBILE = ROOT / "Mobile" / "strings" / "en.json"
 # The Apple apps also use the shared texts directly: T("English text").
 APPLE = ROOT / "Apple"
+# And the Android app: T("English text") in Kotlin.
+ANDROID = ROOT / "Mobile" / "android" / "app" / "src" / "main"
 SWIFT = re.compile(r'(?<![A-Za-z0-9_])T\(\s*' + r'"((?:[^"\\]|\\.)*)"', re.S)
 OUT = ROOT / "i18n"
 
@@ -52,7 +54,7 @@ def collect():
                 single[unescape(m.group(1))] = None
             for m in PLURAL.finditer(text):
                 plural[unescape(m.group(2))] = unescape(m.group(1))
-    for path in sorted(APPLE.rglob("*.swift")):
+    for path in sorted(list(APPLE.rglob("*.swift")) + list(ANDROID.rglob("*.kt"))):
         if "Core" in path.parts:
             continue
         source = path.read_text(encoding="utf-8")

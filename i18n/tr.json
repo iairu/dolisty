@@ -927,5 +927,17 @@
   "New node": "Yeni düğüm",
   "Photo": "Fotoğraf",
   "Put under another task…": "Başka bir görevin altına taşı…",
-  "View": "Görünüm"
+  "View": "Görünüm",
+  "Add a comment": "Yorum ekle",
+  "Ask anything": "Ne istersen sor",
+  "Attach files…": "Dosya ekle…",
+  "Attachments": "Ekler",
+  "Break length: {minutes} min": "Mola süresi: {minutes} dk",
+  "Fit": "Sığdır",
+  "Focus length: {minutes} min": "Odak süresi: {minutes} dk",
+  "Move down": "Aşağı taşı",
+  "Move under another task": "Başka bir görevin altına taşı",
+  "Move up": "Yukarı taşı",
+  "Preview": "Önizleme",
+  "Saturday": "Cumartesi"
 }

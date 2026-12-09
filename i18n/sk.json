@@ -966,5 +966,17 @@
   "New node": "Nový uzol",
   "Photo": "Fotka",
   "Put under another task…": "Presunúť pod inú úlohu…",
-  "View": "Zobrazenie"
+  "View": "Zobrazenie",
+  "Add a comment": "Pridať komentár",
+  "Ask anything": "Opýtajte sa čokoľvek",
+  "Attach files…": "Priložiť súbory…",
+  "Attachments": "Prílohy",
+  "Break length: {minutes} min": "Dĺžka prestávky: {minutes} min",
+  "Fit": "Prispôsobiť",
+  "Focus length: {minutes} min": "Dĺžka sústredenia: {minutes} min",
+  "Move down": "Posunúť nadol",
+  "Move under another task": "Presunúť pod inú úlohu",
+  "Move up": "Posunúť nahor",
+  "Preview": "Náhľad",
+  "Saturday": "Sobota"
 }

@@ -16,6 +16,7 @@ class DolistyApp : Application() {
     override fun onCreate() {
         super.onCreate()
         core = Dolisty.open(filesDir.absolutePath, deviceName(), true)
+        app.dolisty.ui.Texts.core = core
         createChannels()
     }
 

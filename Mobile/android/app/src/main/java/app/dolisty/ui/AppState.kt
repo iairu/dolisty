@@ -1,10 +1,12 @@
 package app.dolisty.ui
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.dolisty.DolistyApp
+import app.dolisty.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,6 +22,9 @@ sealed interface Screen {
     data object Settings : Screen
 }
 
+/** A question before something is deleted. */
+class Confirm(val title: String, val message: String? = null, val button: String, val action: () -> Unit)
+
 /**
  * What the screens share. The data itself lives in the Rust core; [rev]
  * goes up after every change, and screens read the core again when it does.
@@ -28,6 +33,11 @@ class AppState(val app: DolistyApp) {
     val core get() = app.core
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var ticker: Job? = null
+    private val looks = app.getSharedPreferences("looks", Context.MODE_PRIVATE)
+
+    init {
+        Texts.core = app.core
+    }
 
     var rev by mutableIntStateOf(0)
         private set
@@ -37,8 +47,27 @@ class AppState(val app: DolistyApp) {
     var message by mutableStateOf<String?>(null)
     var quickText by mutableStateOf("")
     var search by mutableStateOf<String?>(null)
+    var confirm by mutableStateOf<Confirm?>(null)
+    var organize by mutableStateOf<Organize?>(null)
+    var planning by mutableStateOf(false)
+    /** A task opened on its mind map (for the store screenshots). */
+    var mindMapFirst = false
+    /** Goes up with each completed task, for the sparkle. */
+    var sparkle by mutableIntStateOf(0)
+        private set
 
     val screen get() = stack.last()
+
+    private var cache: Pair<Int, DData>? = null
+
+    /** The data at this revision (read again after a change). */
+    val data: DData
+        get() {
+            cache?.let { if (it.first == rev) return it.second }
+            val d = DData.parse(core.dataJson())
+            cache = rev to d
+            return d
+        }
 
     /** Call after changing the data. */
     fun changed() {
@@ -58,10 +87,138 @@ class AppState(val app: DolistyApp) {
         stack = stack + screen
     }
 
+    /** Show a list (or page), with the task screens closed. */
+    fun show(list: String) {
+        listId = list
+        search = null
+        stack = listOf(Screen.Lists)
+    }
+
     fun back(): Boolean {
         if (stack.size <= 1) return false
         stack = stack.dropLast(1)
         return true
+    }
+
+    // -- Changes ------------------------------------------------------------
+
+    /** Add a record (task, project, group, section, filter, habit, template); `label` names it for undo. */
+    fun create(kind: String, fields: Map<String, Any?>, label: String): String? {
+        val id = core.createRecord(kind, jsonText(fields), label)
+        if (id != null) changed()
+        return id
+    }
+
+    /** Change some fields of a record; null clears a field. */
+    fun patch(kind: String, id: String, fields: Map<String, Any?>, label: String): Boolean {
+        val ok = core.patchRecord(kind, id, jsonText(fields), label)
+        if (ok) changed()
+        return ok
+    }
+
+    fun remove(kind: String, id: String, label: String): Boolean {
+        val ok = core.deleteRecord(kind, id, label)
+        if (ok) {
+            if (kind == "project" && listId == "project:$id") listId = "inbox"
+            if (kind == "filter" && listId == "filter:$id") listId = "today"
+            changed()
+        }
+        return ok
+    }
+
+    fun patchSettings(fields: Map<String, Any?>) {
+        if (core.patchSettings(jsonText(fields))) changed()
+    }
+
+    fun undo() {
+        core.undo()?.let {
+            toast(T("Undone: {label}.", "label" to it))
+            changed()
+        }
+    }
+
+    fun redo() {
+        core.redo()?.let {
+            toast(T("Redone: {label}.", "label" to it))
+            changed()
+        }
+    }
+
+    /** Mark a task done (or not), with the toast that says what happened. */
+    fun toggle(id: String) {
+        val got = core.toggle(id)
+        if (got.completed) {
+            toast(got.nextDue?.let { app.getString(R.string.toast_repeat, it) } ?: app.getString(R.string.toast_done))
+            val prefs = data.prefs
+            if (prefs.gameMode && prefs.sparkles && prefs.animations) sparkle++
+            if (prefs.completionSound) Sounds.done()
+        }
+        changed()
+    }
+
+    /** Delete a task, asking first when Settings say so. */
+    fun delete(id: String, after: () -> Unit = {}) {
+        if (data.prefs.confirmDelete) {
+            val title = core.task(id)?.title ?: ""
+            confirm = Confirm(T("Delete \"{title}\"?", "title" to title), button = T("Delete")) {
+                deleteNow(id)
+                after()
+            }
+        } else {
+            deleteNow(id)
+            after()
+        }
+    }
+
+    fun deleteNow(id: String) {
+        core.delete(id)
+        toast(app.getString(R.string.toast_deleted))
+        changed()
+    }
+
+    fun moveTo(id: String, project: String?, section: String?) {
+        if (core.moveTo(id, project, section)) changed()
+    }
+
+    // -- How each list is shown, kept on this phone -------------------------
+
+    fun look(list: String): ListLook {
+        val prefs = data.prefs
+        val stored = looks.getString(list, null)?.split("|")
+        var mode = stored?.getOrNull(0) ?: prefs.defaultView
+        if (mode !in ListLook.modes) mode = "list"
+        var group = stored?.getOrNull(1) ?: ListLook.defaultGroup(list, prefs)
+        if (group.isEmpty()) group = "none"
+        val sort = stored?.getOrNull(2) ?: prefs.defaultSort
+        if (list.startsWith("project:")) {
+            // A project's list or board choice is its own, and syncs.
+            val style = data.project(list.removePrefix("project:"))?.viewStyle
+            if (style == "board") mode = "board" else if (mode == "board") mode = "list"
+        }
+        return ListLook(mode, group, sort)
+    }
+
+    fun saveLook(list: String, look: ListLook) {
+        looks.edit().putString(list, "${look.mode}|${look.group}|${look.sort}").apply()
+        if (list.startsWith("project:") && (look.mode == "list" || look.mode == "board")) {
+            val id = list.removePrefix("project:")
+            if ((data.project(id)?.viewStyle == "board") != (look.mode == "board")) {
+                patch("project", id, mapOf("viewStyle" to look.mode), T("View"))
+                return
+            }
+        }
+        rev++
+    }
+
+    /** The name a list shows. */
+    fun listName(id: String): String = when (id) {
+        "inbox" -> app.getString(R.string.list_inbox)
+        "today" -> app.getString(R.string.list_today)
+        "upcoming" -> app.getString(R.string.list_upcoming)
+        "someday" -> app.getString(R.string.list_someday)
+        "logbook" -> app.getString(R.string.list_logbook)
+        else -> pageName(id) ?: if (id.startsWith("query:")) id.removePrefix("query:")
+        else core.lists().firstOrNull { it.id == id }?.name ?: app.getString(R.string.list_today)
     }
 
     /** On screen: sync runs and is polled; off screen: it stops. */
@@ -69,12 +226,52 @@ class AppState(val app: DolistyApp) {
         ticker?.cancel()
         scope.launch(Dispatchers.IO) { core.setActive(active) }
         if (!active) return
+        if (core.planDayDue()) planning = true
+        Focus.catchUp(this)
         ticker = scope.launch {
             while (isActive) {
                 val changed = withContext(Dispatchers.IO) { core.tick() }
                 if (changed) changed()
-                delay(1500)
+                Focus.check(this@AppState)
+                delay(1000)
             }
         }
     }
+
+    /** Work that may wait on the network, off the main thread. */
+    fun <T> background(work: () -> T, then: (T) -> Unit) {
+        scope.launch {
+            val got = withContext(Dispatchers.IO) { work() }
+            then(got)
+        }
+    }
+}
+
+/** List, board, calendar, matrix or timeline; grouping and sorting. */
+data class ListLook(val mode: String, val group: String, val sort: String) {
+    /** What a board's columns are: a project's sections, otherwise the list's grouping (by priority when it has none). */
+    val boardGroup: String get() = if (group == "none" || group == "section") "priority" else group
+
+    companion object {
+        val modes = listOf("list", "board", "calendar", "matrix", "timeline")
+
+        fun defaultGroup(list: String, prefs: DSettings): String = when {
+            list.startsWith("project:") -> "section"
+            list == "inbox" || list == "someday" -> "none"
+            else -> prefs.defaultGroupBy
+        }
+    }
+}
+
+/** The pages under the lists, as in the desktop's sidebar. */
+fun pageName(id: String): String? = when (id) {
+    "page:tags" -> T("Tags")
+    "page:history" -> T("History Log")
+    "page:focus" -> T("Focus")
+    "page:habits" -> T("Habits")
+    "page:karma" -> T("Karma & Activity")
+    "page:stats" -> T("Statistics")
+    "page:templates" -> T("Templates")
+    "page:assistant" -> T("Assistant")
+    else -> null
 }

@@ -11,6 +11,14 @@ import app.dolisty.core.Dolisty
 object Demo {
     const val EXTRA = "dolisty.demo"
     const val EXTRA_OPEN = "dolisty.openTask"
+    /** Show this list first ("today", "page:stats", …). */
+    const val EXTRA_LIST = "dolisty.list"
+    /** Show the list as list, board, calendar, matrix or timeline. */
+    const val EXTRA_MODE = "dolisty.mode"
+    /** Open the task on its mind map. */
+    const val EXTRA_MAP = "dolisty.mindMap"
+    /** Use this theme ("nord", "system", …). */
+    const val EXTRA_THEME = "dolisty.theme"
     private const val REPORT = "Finish the quarterly report"
 
     /** Adds the sample tasks (once) and returns the one worth opening. */
@@ -43,6 +51,25 @@ object Demo {
         add("Plan the team offsite", work, 3, due = "next week")
         add("Read the book club novel", "inbox", 4)
         add("Clean out the garage", "someday", 4)
+        // Deadlines and lengths, so the timeline and the week have bars.
+        val day = java.time.LocalDate.now()
+        report?.let {
+            core.setDeadline(it, day.plusDays(3).toString())
+            core.setDuration(it, 90u)
+        }
+        val workId = work.removePrefix("project:")
+        core.columns(work, "none", "default", false, false).flatMap { it.tasks }.forEach { t ->
+            when (t.title) {
+                "Prepare the slides for the client" -> core.setDeadline(t.id, day.plusDays(6).toString())
+                "Plan the team offsite" -> core.setDeadline(t.id, day.plusDays(12).toString())
+                "Review pull requests" -> core.setDuration(t.id, 45u)
+            }
+        }
+        // A habit with a streak, and a section on the Work board.
+        val done = (1..4).map { "\"" + day.minusDays(it.toLong()) + "\"" }.joinToString(",")
+        core.createRecord("habit", "{\"name\":\"Read 20 pages\",\"color\":\"#1E9E6A\",\"daysOfWeek\":[],\"done\":[$done],\"sortOrder\":1}", "Add habit")
+        core.createRecord("section", "{\"name\":\"Next up\",\"projectId\":\"$workId\",\"sortOrder\":1}", "Add section")
+        core.addFocus(report, 25u)
         return report
     }
 }
