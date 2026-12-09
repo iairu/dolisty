@@ -84,7 +84,7 @@ location reminders on iPhone, on-device voice capture on iPhone, Wi-Fi sync
 with your computers, karma, JSON backup), plus:
 
 * **Cloud sync through Dropbox or WebDAV** (Settings → Cloud sync): the same
-  encrypted `dolisty.sync` file and passphrase as the desktop and web apps,
+  encrypted sync file and passphrase as the desktop and web apps,
   so an iPhone, a Mac, a Windows PC and the web app all stay the same. The
   Dropbox sign-in opens Dropbox in the browser, which shows a code to paste
   back, like the desktop app.

@@ -160,7 +160,7 @@ struct SettingsView: View {
 }
 
 /// Settings → Cloud sync: Dropbox or a WebDAV folder, and the passphrase
-/// that encrypts the file there. The same file, `dolisty.sync`, as the
+/// that encrypts the file there. The same encrypted file as the
 /// desktop and web apps, so all of them sync through it.
 struct CloudSyncSection: View {
     @EnvironmentObject private var model: AppModel
