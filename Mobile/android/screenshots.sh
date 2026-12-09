@@ -14,6 +14,7 @@ shot() { # name, extra am arguments
 }
 adb shell cmd uimode night no
 shot android-today --es dolisty.list today --es dolisty.mode list
+shot android-drawer --es dolisty.list today --es dolisty.mode list --ez dolisty.drawer true
 shot android-task --ez dolisty.openTask true
 shot android-mindmap --ez dolisty.openTask true --ez dolisty.mindMap true
 shot android-board --es dolisty.list project:Work --es dolisty.mode board

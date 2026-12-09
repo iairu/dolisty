@@ -52,6 +52,8 @@ class AppState(val app: DolistyApp) {
     var planning by mutableStateOf(false)
     /** A task opened on its mind map (for the store screenshots). */
     var mindMapFirst = false
+    /** Start with the lists drawer open (for the store screenshots). */
+    var drawerFirst = false
     /** Goes up with each completed task, for the sparkle. */
     var sparkle by mutableIntStateOf(0)
         private set

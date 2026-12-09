@@ -131,6 +131,12 @@ fun ListScreen(state: AppState) {
     val listId = state.listId
     val page = listId.startsWith("page:")
 
+    LaunchedEffect(Unit) {
+        if (state.drawerFirst) {
+            state.drawerFirst = false
+            drawer.open()
+        }
+    }
     LaunchedEffect(state.message) {
         state.message?.let {
             snackbar.showSnackbar(it)

@@ -19,6 +19,8 @@ object Demo {
     const val EXTRA_MAP = "dolisty.mindMap"
     /** Use this theme ("nord", "system", …). */
     const val EXTRA_THEME = "dolisty.theme"
+    /** Start with the lists drawer open. */
+    const val EXTRA_DRAWER = "dolisty.drawer"
     private const val REPORT = "Finish the quarterly report"
 
     /** Adds the sample tasks (once) and returns the one worth opening. */

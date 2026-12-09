@@ -53,6 +53,7 @@ class MainActivity : ComponentActivity() {
             }
             intent.getStringExtra(Demo.EXTRA_MODE)?.let { mode -> state.saveLook(state.listId, state.look(state.listId).copy(mode = mode)) }
             state.mindMapFirst = intent.getBooleanExtra(Demo.EXTRA_MAP, false)
+            state.drawerFirst = intent.getBooleanExtra(Demo.EXTRA_DRAWER, false)
             if (intent.getBooleanExtra(Demo.EXTRA_OPEN, false)) id?.let { state.openTask(it) }
         }
         if (intent.action == Intent.ACTION_SEND) {

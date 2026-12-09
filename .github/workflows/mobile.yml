@@ -102,6 +102,8 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          # A phone-sized screen (1080 × 2400), for screenshots worth showing.
+          profile: pixel_6
           disable-animations: true
           working-directory: Mobile/android
           script: |

@@ -112,7 +112,11 @@ fun QuickAdd(
                     value = text,
                     onValueChange = onText,
                     placeholder = {
-                        Text(stringResource(if (listening) R.string.listening else if (parentId != null) R.string.add_subtask_hint else R.string.quick_add_hint))
+                        Text(
+                            stringResource(if (listening) R.string.listening else if (parentId != null) R.string.add_subtask_hint else R.string.quick_add_hint),
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
                     },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

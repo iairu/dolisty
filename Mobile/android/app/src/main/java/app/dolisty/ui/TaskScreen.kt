@@ -95,7 +95,8 @@ fun TaskScreen(state: AppState, id: String) {
     var dateOpen by remember { mutableStateOf(false) }
     var timeOpen by remember { mutableStateOf(false) }
     var tab by remember(id) { mutableStateOf(if (state.mindMapFirst) "map" else "details") }
-    var preview by remember(id) { mutableStateOf(false) }
+    // Notes open as formatted text; a tap edits them.
+    var preview by remember(id) { mutableStateOf(task.notes.isNotBlank()) }
     var parentOpen by remember { mutableStateOf(false) }
     val notUnderstood = stringResource(R.string.not_understood)
 
