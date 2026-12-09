@@ -48,6 +48,10 @@ struct TasksView: View {
             }
         }
         .navigationTitle(model.listName(listId))
+        #if os(iOS)
+        // A large title would hide behind the controls above the tasks.
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
         .searchable(text: $search, prompt: L("search_hint"))
         .safeAreaInset(edge: .top, spacing: 0) {
             header(current, mode: mode)
@@ -190,7 +194,9 @@ struct TasksView: View {
             controlRow(current, mode: mode, compact: true)
         }
         #else
-        controlRow(current, mode: mode, compact: false)
+        ScrollView(.horizontal, showsIndicators: false) {
+            controlRow(current, mode: mode, compact: false)
+        }
         #endif
     }
 
@@ -204,7 +210,9 @@ struct TasksView: View {
                     Button { setLook { $0.mode = m.0 } } label: {
                         HStack(spacing: 4) {
                             Image(systemName: m.2)
-                            if !compact { Text(m.1) }
+                            // The chosen view says its name; the others are icons
+                            // (with the name on hover and for VoiceOver).
+                            if active { Text(m.1).lineLimit(1) }
                         }
                         .font(.callout.weight(active ? .semibold : .regular))
                         .foregroundColor(active ? .white : .primary)
@@ -221,9 +229,10 @@ struct TasksView: View {
             }
             .padding(2)
             .background(Color.secondary.opacity(0.12), in: Capsule())
+            .fixedSize()
             Spacer(minLength: 8)
             if grouping {
-                dropdown(T("Group: {group}", ["group": label(of: current.group, in: groupChoices)]), help: T("Group by")) {
+                dropdown(compact ? label(of: current.group, in: groupChoices) : T("Group: {group}", ["group": label(of: current.group, in: groupChoices)]), icon: "list.bullet.indent", help: T("Group by")) {
                     Picker(T("Group by"), selection: Binding(get: { current.group }, set: { g in setLook { $0.group = g } })) {
                         ForEach(groupChoices, id: \.0) { choice in Text(choice.1).tag(choice.0) }
                     }
@@ -231,7 +240,7 @@ struct TasksView: View {
                 }
             }
             if sorting {
-                dropdown(T("Sort: {sort}", ["sort": label(of: current.sort, in: sortChoices)]), help: T("Sort by")) {
+                dropdown(compact ? label(of: current.sort, in: sortChoices) : T("Sort: {sort}", ["sort": label(of: current.sort, in: sortChoices)]), icon: "arrow.up.arrow.down", help: T("Sort by")) {
                     Picker(T("Sort by"), selection: Binding(get: { current.sort }, set: { s in setLook { $0.sort = s } })) {
                         ForEach(sortChoices, id: \.0) { choice in Text(choice.1).tag(choice.0) }
                     }
@@ -251,9 +260,10 @@ struct TasksView: View {
         .padding(.vertical, 6)
     }
 
-    private func dropdown<Content: View>(_ title: String, help: String, @ViewBuilder content: () -> Content) -> some View {
+    private func dropdown<Content: View>(_ title: String, icon: String, help: String, @ViewBuilder content: () -> Content) -> some View {
         Menu(content: content) {
             HStack(spacing: 4) {
+                Image(systemName: icon).font(.caption)
                 Text(title).lineLimit(1)
                 Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
             }

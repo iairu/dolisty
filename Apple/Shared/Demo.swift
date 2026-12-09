@@ -36,7 +36,7 @@ enum Demo {
         _ = add("Pay the electricity bill", home, priority: 1, due: "yesterday")
         _ = add("Call the dentist", home, priority: 2, due: "today 14:30")
         _ = add("Review pull requests", work, priority: 2, due: "today")
-        _ = add("Prepare the slides for Monday", work, priority: 3, due: "today")
+        _ = add("Prepare the slides for the client", work, priority: 3, due: "today")
         _ = add("Water the plants", home, priority: 4, due: "today")
         _ = add("Buy a birthday present for Anna", home, priority: 3, due: "today")
         _ = add("Book flights for the trip", home, priority: 2, due: "tomorrow")
