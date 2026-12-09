@@ -102,6 +102,9 @@ struct MainView: View {
         }
         .toasts(model)
         .confirmations(model)
+        .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
+            PlanDaySheet().environmentObject(model).tint(.brand)
+        }
         .onChange(of: model.selectedList) { _ in model.selectedTask = nil }
     }
 

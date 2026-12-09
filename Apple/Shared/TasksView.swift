@@ -22,12 +22,21 @@ struct TasksView: View {
         let current = look ?? ListLook.of(listId, model: model)
         let showCompleted = model.core.preferences().showCompleted
         let id = search.isEmpty ? listId : "search:" + search
-        let board = current.board && search.isEmpty && listId != "logbook"
+        let mode = search.isEmpty && listId != "logbook" ? current.mode : "list"
+        let board = mode == "board"
         let group = board ? (isProject ? "section" : current.boardGroup) : current.group
-        let columns = model.core.columns(listId: id, group: group, sort: current.sort, showCompleted: showCompleted, withEmpty: board)
+        let columns = mode == "list" || board
+            ? model.core.columns(listId: id, group: group, sort: current.sort, showCompleted: showCompleted, withEmpty: board)
+            : []
         Group {
             if board {
                 BoardView(listId: listId, columns: columns, organize: $organize)
+            } else if mode == "calendar" {
+                CalendarView(listId: listId, showCompleted: showCompleted)
+            } else if mode == "matrix" {
+                MatrixView(listId: listId)
+            } else if mode == "timeline" {
+                TimelineView(listId: listId)
             } else if columns.isEmpty {
                 EmptyState(
                     text: search.isEmpty ? L("empty_list") : L("empty_search"),
@@ -51,9 +60,16 @@ struct TasksView: View {
             model.core.cloudSyncNow()
         }
         .toolbar {
+            if listId == "today" {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { model.planning = true } label: { Image(systemName: "sun.max") }
+                        .help(T("Plan my day"))
+                        .accessibilityLabel(T("Plan my day"))
+                }
+            }
             #if os(iOS)
             ToolbarItem(placement: .navigationBarTrailing) {
-                if !board {
+                if mode == "list" {
                     Button(selecting ? T("Done") : T("Select")) {
                         if selecting { endSelecting() } else { selecting = true }
                     }
@@ -109,12 +125,15 @@ struct TasksView: View {
     private func optionsMenu(_ current: ListLook, showCompleted: Bool) -> some View {
         Menu {
             if listId != "logbook" {
-                Picker(T("View"), selection: Binding(get: { current.board }, set: { b in setLook { $0.board = b } })) {
-                    Label(T("List"), systemImage: "list.bullet").tag(false)
-                    Label(T("Board"), systemImage: "rectangle.split.3x1").tag(true)
+                Picker(T("View"), selection: Binding(get: { current.mode }, set: { m in setLook { $0.mode = m } })) {
+                    Label(T("List"), systemImage: "list.bullet").tag("list")
+                    Label(T("Board"), systemImage: "rectangle.split.3x1").tag("board")
+                    Label(T("Calendar"), systemImage: "calendar").tag("calendar")
+                    Label(T("Matrix"), systemImage: "square.grid.2x2").tag("matrix")
+                    Label(T("Timeline"), systemImage: "chart.bar.xaxis").tag("timeline")
                 }
                 .pickerStyle(.inline)
-                if !(current.board && isProject) {
+                if current.mode == "list" || (current.board && !isProject) {
                     Picker(T("Group by"), selection: Binding(get: { current.group }, set: { g in setLook { $0.group = g } })) {
                         ForEach(groupChoices, id: \.0) { choice in
                             Text(choice.1).tag(choice.0)
@@ -155,8 +174,18 @@ struct TasksView: View {
                 Button { organize = .newFilter(query: String(listId.dropFirst("query:".count))) } label: { Label(T("Save filter"), systemImage: "line.3.horizontal.decrease.circle") }
             }
         } label: {
-            Image(systemName: current.board ? "rectangle.split.3x1" : "line.3.horizontal.decrease.circle")
+            Image(systemName: modeIcon(current.mode))
                 .accessibilityLabel(T("View"))
+        }
+    }
+
+    private func modeIcon(_ mode: String) -> String {
+        switch mode {
+        case "board": return "rectangle.split.3x1"
+        case "calendar": return "calendar"
+        case "matrix": return "square.grid.2x2"
+        case "timeline": return "chart.bar.xaxis"
+        default: return "line.3.horizontal.decrease.circle"
         }
     }
 

@@ -19,6 +19,8 @@ final class AppModel: ObservableObject {
     @Published var sheetTask: String?
     /// A question before deleting (projects, many tasks).
     @Published var confirm: Confirm?
+    /// "Plan my day" on screen.
+    @Published var planning = false
     private var timer: Timer?
     /// The decoded data and the revision it is of (see `data`).
     var dataCache: (rev: Int, data: DData)?
@@ -76,6 +78,8 @@ final class AppModel: ObservableObject {
         let core = core
         DispatchQueue.global(qos: .utility).async { core.setActive(active: active) }
         if active {
+            // Offered once a day when Settings ask for it.
+            if core.planDayDue() { planning = true }
             timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
                 DispatchQueue.global(qos: .utility).async {
                     if core.tick() {

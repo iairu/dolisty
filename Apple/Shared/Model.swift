@@ -253,29 +253,40 @@ func jsonText(_ fields: [String: Any]) -> String {
     return String(decoding: data, as: UTF8.self)
 }
 
-/// Per-list view choices, kept on this device: list or board, grouping
-/// and sorting. A project's list/board choice is its own (synced).
+/// Per-list view choices, kept on this device: list, board, calendar,
+/// matrix or timeline, grouping and sorting. A project's list/board
+/// choice is its own (synced).
 struct ListLook: Equatable {
-    var board: Bool
+    var mode: String
     var group: String
     var sort: String
+
+    var board: Bool { mode == "board" }
+
+    static let modes = ["list", "board", "calendar", "matrix", "timeline"]
 
     static func of(_ listId: String, model: AppModel) -> ListLook {
         let defaults = UserDefaults.standard
         let stored = defaults.dictionary(forKey: "look." + listId) as? [String: String] ?? [:]
         var group = stored["group"] ?? ListLook.defaultGroup(listId)
         if group.isEmpty { group = "none" }
-        var board = stored["mode"] == "board"
+        var mode = stored["mode"] ?? "list"
+        if !modes.contains(mode) { mode = "list" }
         if listId.hasPrefix("project:") {
             let id = String(listId.dropFirst("project:".count))
-            board = model.data.project(id)?.viewStyle == "board"
+            let style = model.data.project(id)?.viewStyle
+            if style == "board" {
+                mode = "board"
+            } else if mode == "board" {
+                mode = "list"
+            }
         }
-        return ListLook(board: board, group: group, sort: stored["sort"] ?? "default")
+        return ListLook(mode: mode, group: group, sort: stored["sort"] ?? "default")
     }
 
     func save(_ listId: String, model: AppModel) {
-        UserDefaults.standard.set(["mode": board ? "board" : "list", "group": group, "sort": sort], forKey: "look." + listId)
-        if listId.hasPrefix("project:") {
+        UserDefaults.standard.set(["mode": mode, "group": group, "sort": sort], forKey: "look." + listId)
+        if listId.hasPrefix("project:"), mode == "list" || mode == "board" {
             let id = String(listId.dropFirst("project:".count))
             if (model.data.project(id)?.viewStyle == "board") != board {
                 model.patch("project", id, ["viewStyle": board ? "board" : "list"], label: T("View"))
