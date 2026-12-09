@@ -17,7 +17,11 @@ final class AppModel: ObservableObject {
     @Published var selectedTask: String?
     /// A task opened from a reminder, shown over everything on iOS.
     @Published var sheetTask: String?
+    /// A question before deleting (projects, many tasks).
+    @Published var confirm: Confirm?
     private var timer: Timer?
+    /// The decoded data and the revision it is of (see `data`).
+    var dataCache: (rev: Int, data: DData)?
 
     private init() {
         // The same folder the desktop app uses on a Mac
@@ -108,7 +112,10 @@ final class AppModel: ObservableObject {
         case "upcoming": return L("list_upcoming")
         case "someday": return L("list_someday")
         case "logbook": return L("list_logbook")
-        default: return core.lists().first { $0.id == id }?.name ?? L("list_today")
+        case "page:tags": return T("Tags")
+        default:
+            if id.hasPrefix("query:") { return String(id.dropFirst("query:".count)) }
+            return core.lists().first { $0.id == id }?.name ?? L("list_today")
         }
     }
 }

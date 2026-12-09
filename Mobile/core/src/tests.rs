@@ -336,3 +336,19 @@ fn pasted_lists_focus_habits_stats_and_mind_maps() {
     assert!(app.use_template(tpl, "2030-01-01".into(), None).is_some());
     assert_eq!(app.palette().len(), 20);
 }
+
+#[test]
+fn tags_are_renamed_deleted_and_combined() {
+    let (_d, app) = open();
+    app.add("Call Ann @work @phone".into(), "inbox".into(), None);
+    app.add("Write report @work".into(), "inbox".into(), None);
+    let both = app.columns("query:@work & @phone".into(), "none".into(), "default".into(), false, false);
+    assert_eq!(both.iter().map(|c| c.tasks.len()).sum::<usize>(), 1);
+    assert!(app.data_json().find("__query").is_none());
+    assert!(app.rename_tag("phone".into(), "@calls".into()));
+    assert!(app.tag_counts().iter().any(|t| t.name == "calls" && t.count == 1));
+    assert!(app.delete_tag("work".into()));
+    assert!(!app.tag_counts().iter().any(|t| t.name == "work"));
+    assert_eq!(app.undo().as_deref().is_some(), true);
+    assert!(app.tag_counts().iter().any(|t| t.name == "work" && t.count == 2));
+}

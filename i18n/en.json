@@ -378,6 +378,7 @@
     "Imported {n} task from {format}.",
     "Imported {n} tasks from {format}."
   ],
+  "Imported {tasks} tasks, {projects} projects and {sections} sections.": "Imported {tasks} tasks, {projects} projects and {sections} sections.",
   "Import…": "Import…",
   "In the background": "In the background",
   "In the browser, start Ollama with OLLAMA_ORIGINS={origin} so this page may talk to it, and allow the page to reach devices on your network if the browser asks. Chrome and Edge allow this; Safari does not.": "In the browser, start Ollama with OLLAMA_ORIGINS={origin} so this page may talk to it, and allow the page to reach devices on your network if the browser asks. Chrome and Edge allow this; Safari does not.",
@@ -840,6 +841,7 @@
   "Use this passphrase": "Use this passphrase",
   "Used by the light/dark switch and by Match the system": "Used by the light/dark switch and by Match the system",
   "User name": "User name",
+  "View": "View",
   "View options": "View options",
   "Voice capture needs the microphone.": "Voice capture needs the microphone.",
   "Waiting": "Waiting",

@@ -1,0 +1,297 @@
+import Foundation
+import SwiftUI
+
+/// A text from the desktop app's translations, by its English wording
+/// (the same catalogs as Windows, Linux and the web app): T("Rename tag").
+func T(_ english: String) -> String {
+    if let hit = translations[english] { return hit }
+    let value = AppModel.shared.core.translate(key: english)
+    translations[english] = value
+    return value
+}
+
+/// With `{slots}`: T("{count} open", ["count": "3"]).
+func T(_ english: String, _ args: [String: String]) -> String {
+    var out = T(english)
+    for (key, value) in args {
+        out = out.replacingOccurrences(of: "{" + key + "}", with: value)
+    }
+    return out
+}
+
+private var translations: [String: String] = [:]
+
+// The data as the screens read it: Dolisty's JSON (data.json), decoded
+// once per change. Every field is optional so that newer data from
+// another device still reads.
+
+struct DData: Decodable {
+    var tasks: [DTask]?
+    var projects: [DProject]?
+    var projectGroups: [DGroup]?
+    var sections: [DSection]?
+    var filters: [DFilter]?
+    var habits: [DHabit]?
+    var focusSessions: [DFocus]?
+    var templates: [DTemplate]?
+    var actionLogs: [DLog]?
+    var unlockedAchievements: [String]?
+
+    static let empty = DData()
+}
+
+struct DTask: Decodable, Identifiable {
+    var id: String
+    var title: String?
+    var notes: String?
+    var isChecked: Bool?
+    var priority: Int?
+    var dueDate: String?
+    var dueTime: String?
+    var projectId: String?
+    var sectionId: String?
+    var parentId: String?
+    var tags: [String]?
+    var attachments: [String]?
+    var comments: [DComment]?
+    var deadline: String?
+    var duration: Int?
+    var kanbanOrder: Double?
+    var completedAt: String?
+    var createdDate: String?
+    var someday: Bool?
+}
+
+struct DComment: Decodable, Identifiable, Hashable {
+    var id: String
+    var text: String?
+    var createdAt: String?
+    var author: String?
+}
+
+struct DProject: Decodable, Identifiable {
+    var id: String
+    var name: String?
+    var color: String?
+    var viewStyle: String?
+    var isFavorite: Bool?
+    var parentId: String?
+    var sortOrder: Double?
+}
+
+struct DGroup: Decodable, Identifiable {
+    var id: String
+    var name: String?
+    var isCollapsed: Bool?
+    var sortOrder: Double?
+}
+
+struct DSection: Decodable, Identifiable {
+    var id: String
+    var name: String?
+    var projectId: String?
+    var sortOrder: Double?
+}
+
+struct DFilter: Decodable, Identifiable {
+    var id: String
+    var name: String?
+    var query: String?
+    var color: String?
+    var sortOrder: Double?
+}
+
+struct DHabit: Decodable, Identifiable {
+    var id: String
+    var name: String?
+    var color: String?
+    var daysOfWeek: [Int]?
+    var done: [String]?
+    var archived: Bool?
+    var sortOrder: Double?
+}
+
+struct DFocus: Decodable, Identifiable {
+    var id: String
+    var taskId: String?
+    var taskName: String?
+    var startedAt: String?
+    var minutes: Int?
+}
+
+struct DTemplate: Decodable, Identifiable {
+    var id: String
+    var name: String?
+    var kind: String?
+}
+
+struct DLog: Decodable, Identifiable {
+    var id: String
+    var taskId: String?
+    var actionType: String?
+    var timestamp: String?
+    var taskName: String?
+    var projectName: String?
+    var fieldChanged: String?
+}
+
+extension DData {
+    func project(_ id: String?) -> DProject? {
+        guard let id = id else { return nil }
+        return projects?.first { $0.id == id }
+    }
+
+    func task(_ id: String?) -> DTask? {
+        guard let id = id else { return nil }
+        return tasks?.first { $0.id == id }
+    }
+
+    func sections(of project: String?) -> [DSection] {
+        guard let project = project else { return [] }
+        return (sections ?? []).filter { $0.projectId == project }.sorted { ($0.sortOrder ?? 0) < ($1.sortOrder ?? 0) }
+    }
+
+    /// Groups in their order, Default first (the desktop's rules).
+    var orderedGroups: [DGroup] {
+        var groups = (projectGroups ?? []).sorted { a, b in
+            if (a.id == "default") != (b.id == "default") { return a.id == "default" }
+            return (a.sortOrder ?? 0) < (b.sortOrder ?? 0)
+        }
+        if !groups.contains(where: { $0.id == "default" }) {
+            groups.insert(DGroup(id: "default", name: T("Default"), isCollapsed: false, sortOrder: 0), at: 0)
+        }
+        return groups
+    }
+
+    /// A group's projects; those of an unknown group are in Default.
+    func projects(in group: String) -> [DProject] {
+        let known = Set((projectGroups ?? []).map { $0.id })
+        return (projects ?? [])
+            .filter { p in
+                if let g = p.parentId, known.contains(g) { return g == group }
+                return group == "default"
+            }
+            .sorted { ($0.sortOrder ?? 0) < ($1.sortOrder ?? 0) }
+    }
+
+    var orderedFilters: [DFilter] {
+        (filters ?? []).sorted { ($0.sortOrder ?? 0) < ($1.sortOrder ?? 0) }
+    }
+
+    /// The next sort order after every record's.
+    static func nextOrder(_ orders: [Double?]) -> Double {
+        (orders.compactMap { $0 }.max() ?? 0) + 1
+    }
+}
+
+extension AppModel {
+    /// The data at this revision (decoded again after a change).
+    var data: DData {
+        if let cached = dataCache, cached.rev == rev { return cached.data }
+        let json = core.dataJson()
+        let decoded = (try? JSONDecoder().decode(DData.self, from: Data(json.utf8))) ?? .empty
+        dataCache = (rev, decoded)
+        return decoded
+    }
+
+    /// Add a record (task, project, group, section, filter, habit, focus,
+    /// template) with these fields; `label` names it in the undo list.
+    @discardableResult
+    func create(_ kind: String, _ fields: [String: Any], label: String) -> String? {
+        let id = core.createRecord(kind: kind, json: jsonText(fields), label: label)
+        if id != nil { changed() }
+        return id
+    }
+
+    /// Change some fields of a record. NSNull() clears a field.
+    @discardableResult
+    func patch(_ kind: String, _ id: String, _ fields: [String: Any], label: String) -> Bool {
+        let ok = core.patchRecord(kind: kind, id: id, json: jsonText(fields), label: label)
+        if ok { changed() }
+        return ok
+    }
+
+    @discardableResult
+    func remove(_ kind: String, _ id: String, label: String) -> Bool {
+        let ok = core.deleteRecord(kind: kind, id: id, label: label)
+        if ok {
+            if kind == "project", selectedList == "project:" + id { selectedList = "inbox" }
+            if kind == "filter", selectedList == "filter:" + id { selectedList = "today" }
+            changed()
+        }
+        return ok
+    }
+
+    func patchSettings(_ fields: [String: Any]) {
+        if core.patchSettings(json: jsonText(fields)) { changed() }
+    }
+
+    func undo() {
+        if let what = core.undo() {
+            toast(T("Undone: {label}.", ["label": what]))
+            changed()
+        }
+    }
+
+    func redo() {
+        if let what = core.redo() {
+            toast(T("Redone: {label}.", ["label": what]))
+            changed()
+        }
+    }
+}
+
+func jsonText(_ fields: [String: Any]) -> String {
+    guard JSONSerialization.isValidJSONObject(fields),
+          let data = try? JSONSerialization.data(withJSONObject: fields)
+    else { return "{}" }
+    return String(decoding: data, as: UTF8.self)
+}
+
+/// Per-list view choices, kept on this device: list or board, grouping
+/// and sorting. A project's list/board choice is its own (synced).
+struct ListLook: Equatable {
+    var board: Bool
+    var group: String
+    var sort: String
+
+    static func of(_ listId: String, model: AppModel) -> ListLook {
+        let defaults = UserDefaults.standard
+        let stored = defaults.dictionary(forKey: "look." + listId) as? [String: String] ?? [:]
+        var group = stored["group"] ?? ListLook.defaultGroup(listId)
+        if group.isEmpty { group = "none" }
+        var board = stored["mode"] == "board"
+        if listId.hasPrefix("project:") {
+            let id = String(listId.dropFirst("project:".count))
+            board = model.data.project(id)?.viewStyle == "board"
+        }
+        return ListLook(board: board, group: group, sort: stored["sort"] ?? "default")
+    }
+
+    func save(_ listId: String, model: AppModel) {
+        UserDefaults.standard.set(["mode": board ? "board" : "list", "group": group, "sort": sort], forKey: "look." + listId)
+        if listId.hasPrefix("project:") {
+            let id = String(listId.dropFirst("project:".count))
+            if (model.data.project(id)?.viewStyle == "board") != board {
+                model.patch("project", id, ["viewStyle": board ? "board" : "list"], label: T("View"))
+            }
+        }
+    }
+
+    static func defaultGroup(_ listId: String) -> String {
+        if listId.hasPrefix("project:") { return "section" }
+        switch listId {
+        case "inbox", "someday": return "none"
+        default: return "date"
+        }
+    }
+
+    /// What a board's columns are: a project's sections, otherwise the
+    /// list's grouping (by priority when it has none).
+    var boardGroup: String {
+        switch group {
+        case "none", "section": return "priority"
+        default: return group
+        }
+    }
+}

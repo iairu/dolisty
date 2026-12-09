@@ -82,12 +82,13 @@ struct MainView: View {
             }
         }
         .toasts(model)
+        .confirmations(model)
         .onChange(of: model.selectedList) { _ in model.selectedTask = nil }
     }
 
     @ViewBuilder private var tasks: some View {
         if let id = model.selectedList {
-            TasksView(listId: id).id(id)
+            ListDestination(id: id).id(id)
         } else {
             EmptyState(text: L("lists"), systemImage: "sidebar.left")
         }

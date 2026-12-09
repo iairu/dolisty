@@ -955,6 +955,11 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func deleteRecord(kind: String, id: String, label: String)  -> Bool
     
+    /**
+     * Take a tag off every task.
+     */
+    func deleteTag(tag: String)  -> Bool
+    
     func detach(id: String, stored: String)  -> Bool
     
     /**
@@ -1017,6 +1022,11 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func redo()  -> String?
     
     /**
+     * Rename a tag on every task (merging when the new name is taken).
+     */
+    func renameTag(old: String, new: String)  -> Bool
+    
+    /**
      * Put `id` just before `before_id` (or last with `None`) among its
      * siblings in the manual order.
      */
@@ -1040,6 +1050,11 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * Statistics over the last `days` days.
      */
     func stats(days: UInt32)  -> StatsInfo
+    
+    /**
+     * Every tag with its count of open tasks.
+     */
+    func tagCounts()  -> [NameCount]
     
     /**
      * Tick a habit done (or not) on a day (`YYYY-MM-DD`).
@@ -1904,6 +1919,19 @@ open func deleteRecord(kind: String, id: String, label: String) -> Bool  {
 })
 }
     
+    /**
+     * Take a tag off every task.
+     */
+open func deleteTag(tag: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_delete_tag(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(tag),uniffiCallStatus
+    )
+})
+}
+    
 open func detach(id: String, stored: String) -> Bool  {
     return try!  FfiConverterBool.lift(try! rustCall() {
         uniffiCallStatus in
@@ -2076,6 +2104,20 @@ open func redo() -> String?  {
 }
     
     /**
+     * Rename a tag on every task (merging when the new name is taken).
+     */
+open func renameTag(old: String, new: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_rename_tag(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(old),
+        FfiConverterString.lower(new),uniffiCallStatus
+    )
+})
+}
+    
+    /**
      * Put `id` just before `before_id` (or last with `None`) among its
      * siblings in the manual order.
      */
@@ -2149,6 +2191,18 @@ open func stats(days: UInt32) -> StatsInfo  {
     uniffi_dolisty_mobile_fn_method_dolisty_stats(
             self.uniffiCloneHandle(),
         FfiConverterUInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Every tag with its count of open tasks.
+     */
+open func tagCounts() -> [NameCount]  {
+    return try!  FfiConverterSequenceTypeNameCount.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_tag_counts(
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
 }
@@ -4728,6 +4782,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_delete_record() != 60599) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_delete_tag() != 27815) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_detach() != 30247) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -4767,6 +4824,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_redo() != 15472) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_rename_tag() != 21368) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_reorder() != 12973) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -4783,6 +4843,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_stats() != 27761) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_tag_counts() != 14721) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_toggle_habit() != 61045) {

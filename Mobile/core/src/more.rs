@@ -296,7 +296,33 @@ impl Dolisty {
     /// and sorted by `sort` (default, date, priority, name). `with_empty`
     /// keeps empty groups, such as a project's empty sections on a board.
     pub fn columns(&self, list_id: String, group: String, sort: String, show_completed: bool, with_empty: bool) -> Vec<Column> {
-        let mut out = self.lock().columns(&list_id, GroupBy::from_id(&group), SortBy::from_id(&sort), show_completed, with_empty);
+        let mut s = self.lock();
+        // `query:@work & @home`: an unsaved filter, such as several tags
+        // at once. It is added for the moment of reading and taken out.
+        let mut out = if let Some(query) = list_id.strip_prefix("query:") {
+            s.data.filters.push(dolisty::core::model::SavedFilter {
+                id: "__query".into(),
+                query: query.to_string(),
+                ..Default::default()
+            });
+            let out = s.columns("filter:__query", GroupBy::from_id(&group), SortBy::from_id(&sort), show_completed, with_empty);
+            s.data.filters.retain(|f| f.id != "__query");
+            out
+        } else {
+            s.columns(&list_id, GroupBy::from_id(&group), SortBy::from_id(&sort), show_completed, with_empty)
+        };
+        drop(s);
+        // Every priority is a column on a board, so tasks can be dropped on an empty one.
+        if with_empty && group == "priority" {
+            for pr in 1..=4u8 {
+                let target = format!("priority:{pr}");
+                if !out.iter().any(|c| c.target == target) {
+                    let title = if pr == 4 { text("No priority").to_string() } else { tf!("Priority {n}", n = pr) };
+                    out.push(Column { key: pr.to_string(), title, overdue: false, target, tasks: Vec::new() });
+                }
+            }
+            out.sort_by(|a, b| a.target.cmp(&b.target));
+        }
         // A project's sections without tasks are columns too on a board.
         if with_empty && group == "section" {
             if let Some(View::Project(pid)) = view_of(&list_id) {
@@ -377,6 +403,56 @@ impl Dolisty {
         }
         s.commit();
         true
+    }
+
+    /// Rename a tag on every task (merging when the new name is taken).
+    pub fn rename_tag(&self, old: String, new: String) -> bool {
+        let new = new.trim().trim_start_matches('@').replace(' ', "-");
+        if new.is_empty() || new == old {
+            return false;
+        }
+        let mut s = self.lock();
+        s.checkpoint(&text("Rename tag"));
+        let mut changed = false;
+        for t in &mut s.data.tasks {
+            if let Some(i) = t.tags.iter().position(|x| *x == old) {
+                if t.tags.contains(&new) {
+                    t.tags.remove(i);
+                } else {
+                    t.tags[i] = new.clone();
+                }
+                changed = true;
+            }
+        }
+        if changed {
+            s.commit();
+        } else {
+            s.history.discard();
+        }
+        changed
+    }
+
+    /// Take a tag off every task.
+    pub fn delete_tag(&self, tag: String) -> bool {
+        let mut s = self.lock();
+        s.checkpoint(&text("Delete tag"));
+        let mut changed = false;
+        for t in &mut s.data.tasks {
+            let before = t.tags.len();
+            t.tags.retain(|x| *x != tag);
+            changed |= t.tags.len() != before;
+        }
+        if changed {
+            s.commit();
+        } else {
+            s.history.discard();
+        }
+        changed
+    }
+
+    /// Every tag with its count of open tasks.
+    pub fn tag_counts(&self) -> Vec<NameCount> {
+        self.lock().data.tags().into_iter().map(|(name, n)| NameCount { name, count: n as u32 }).collect()
     }
 
     /// An error for a saved filter's query, or `None` when it reads.

@@ -563,6 +563,11 @@ RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_data_json(uint64_t ptr, RustC
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_delete_record(uint64_t ptr, RustBuffer kind, RustBuffer id, RustBuffer label, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_DELETE_TAG
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_DELETE_TAG
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_delete_tag(uint64_t ptr, RustBuffer tag, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_DETACH
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_DETACH
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_detach(uint64_t ptr, RustBuffer id, RustBuffer stored, RustCallStatus *_Nonnull out_status
@@ -628,6 +633,11 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_patch_settings(uint64_t ptr, Rust
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_redo(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RENAME_TAG
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_RENAME_TAG
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_rename_tag(uint64_t ptr, RustBuffer old, RustBuffer new, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REORDER
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_REORDER
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_reorder(uint64_t ptr, RustBuffer id, RustBuffer before_id, RustCallStatus *_Nonnull out_status
@@ -656,6 +666,11 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_parent(uint64_t ptr, RustBuff
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_STATS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_STATS
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_stats(uint64_t ptr, uint32_t days, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_TAG_COUNTS
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_TAG_COUNTS
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_tag_counts(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_TOGGLE_HABIT
@@ -1320,6 +1335,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_delete_record(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_DELETE_TAG
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_DELETE_TAG
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_delete_tag(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_DETACH
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_DETACH
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_detach(void
@@ -1398,6 +1419,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_redo(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RENAME_TAG
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_RENAME_TAG
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_rename_tag(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REORDER
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_REORDER
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_reorder(void
@@ -1431,6 +1458,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_parent(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_STATS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_STATS
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_stats(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_TAG_COUNTS
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_TAG_COUNTS
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_tag_counts(void
     
 );
 #endif

@@ -15,6 +15,10 @@
 			isa = PBXBuildFile;
 			fileRef = 47A74B19B5BC5C21C1D03F6D;
 		};
+		2C1825821D4F3EE96C9A7E23 = {
+			isa = PBXBuildFile;
+			fileRef = BC14B1A3D01046AC43646496;
+		};
 		339299B6E2849897B382A721 = {
 			isa = PBXBuildFile;
 			fileRef = 75496FC00D3213E6E4C99DE7;
@@ -39,6 +43,10 @@
 			isa = PBXBuildFile;
 			fileRef = 46E22108BD6EDAD9D51EEBC1;
 		};
+		5AE94E34955D5DC89EB5B0D2 = {
+			isa = PBXBuildFile;
+			fileRef = 4AADB3435189EFF1C8139F01;
+		};
 		5E2446997F5D87E76457E303 = {
 			isa = PBXBuildFile;
 			fileRef = 544038F14EA9F410E0DA2DF7;
@@ -54,6 +62,10 @@
 		6CEB4461EB170CD9427918FC = {
 			isa = PBXBuildFile;
 			fileRef = 11D7359DC7140F71399EF718;
+		};
+		6D7D5B65F5830A52C2352AAC = {
+			isa = PBXBuildFile;
+			fileRef = A2482CF1B10166630F18CE85;
 		};
 		6FC350349E4A19E05193C7FF = {
 			isa = PBXBuildFile;
@@ -87,9 +99,17 @@
 			isa = PBXBuildFile;
 			fileRef = 24813D96BFF9293AF399A348;
 		};
+		AF9121B3458F80DA418F80C0 = {
+			isa = PBXBuildFile;
+			fileRef = 4AADB3435189EFF1C8139F01;
+		};
 		BDD5784AFE01210B1393A66D = {
 			isa = PBXBuildFile;
 			fileRef = 74754E50F44A6320DC214CFB;
+		};
+		C68E06D27683B9DCE2AF15A2 = {
+			isa = PBXBuildFile;
+			fileRef = A2482CF1B10166630F18CE85;
 		};
 		C7F797306D1299D59D447290 = {
 			isa = PBXBuildFile;
@@ -114,6 +134,10 @@
 		D5784C8037154839C37A56A7 = {
 			isa = PBXBuildFile;
 			fileRef = 9E78E91DBEDCE3C7C1A4D1B3;
+		};
+		E0E0BC88B2199A26E048EB38 = {
+			isa = PBXBuildFile;
+			fileRef = BC14B1A3D01046AC43646496;
 		};
 		E421E574024A7443AF42078C = {
 			isa = PBXBuildFile;
@@ -223,6 +247,12 @@
 			lastKnownFileType = text.plist.strings;
 			name = id;
 			path = id.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		4AADB3435189EFF1C8139F01 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BoardView.swift;
 			sourceTree = "<group>";
 		};
 		52E1EA0E628892A4BE18A9DA = {
@@ -354,6 +384,12 @@
 			path = AppModel.swift;
 			sourceTree = "<group>";
 		};
+		A2482CF1B10166630F18CE85 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Organize.swift;
+			sourceTree = "<group>";
+		};
 		A2A9123A59C5C7FA4EE4CF91 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.strings;
@@ -400,6 +436,12 @@
 			lastKnownFileType = text.plist.strings;
 			name = sk;
 			path = sk.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		BC14B1A3D01046AC43646496 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Model.swift;
 			sourceTree = "<group>";
 		};
 		C6FE664D1DCA9834A0FD7957 = {
@@ -578,8 +620,11 @@
 			isa = PBXGroup;
 			children = (
 				A01D11BC81ACD39F2EF10171,
+				4AADB3435189EFF1C8139F01,
 				D9AD7A0380D26FC886309A78,
 				C754711799B8382E911BAA27,
+				BC14B1A3D01046AC43646496,
+				A2482CF1B10166630F18CE85,
 				6618B8A2E4EEC7F84141DEBE,
 				11D7359DC7140F71399EF718,
 				B2D741802679485A8EDA278D,
@@ -792,8 +837,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				4B14E9B91BD90213A12294B2,
+				AF9121B3458F80DA418F80C0,
 				8408F6258884727DA7179778,
 				65B947AFB60C1419AC0DC239,
+				E0E0BC88B2199A26E048EB38,
+				C68E06D27683B9DCE2AF15A2,
 				CC0F33DDD0A8DD6EA739C2CC,
 				3D206FF954B9D279F2D44F2F,
 				E67494EEDE5995C3AA522345,
@@ -821,8 +869,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				A4F58657DF82D3B96D8C02C2,
+				5AE94E34955D5DC89EB5B0D2,
 				73601D481A9D38E78BCE1494,
 				A7BF0C10AA192E9F2572AD25,
+				2C1825821D4F3EE96C9A7E23,
+				6D7D5B65F5830A52C2352AAC,
 				5347C9ABD7FABCB00CD301DC,
 				6CEB4461EB170CD9427918FC,
 				EBF5C66BC62EEB956B17DFDB,

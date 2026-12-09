@@ -38,6 +38,7 @@ struct RootView: View {
         }
         .navigationViewStyle(.stack)
         .toasts(model)
+        .confirmations(model)
         .sheet(isPresented: Binding(get: { model.sheetTask != nil }, set: { if !$0 { model.sheetTask = nil } })) {
             if let id = model.sheetTask {
                 NavigationView {

@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = [ROOT / "Native" / "src", ROOT / "Mobile" / "core" / "src"]
 # The phone apps' own screens: their English text, by resource name.
 MOBILE = ROOT / "Mobile" / "strings" / "en.json"
+# The Apple apps also use the shared texts directly: T("English text").
+APPLE = ROOT / "Apple"
+SWIFT = re.compile(r'(?<![A-Za-z0-9_])T\(\s*' + r'"((?:[^"\\]|\\.)*)"', re.S)
 OUT = ROOT / "i18n"
 
 STR = r'"((?:[^"\\]|\\.)*)"'
@@ -48,6 +51,11 @@ def collect():
                 single[unescape(m.group(1))] = None
             for m in PLURAL.finditer(text):
                 plural[unescape(m.group(2))] = unescape(m.group(1))
+    for path in sorted(APPLE.rglob("*.swift")):
+        if "Core" in path.parts:
+            continue
+        for m in SWIFT.finditer(path.read_text(encoding="utf-8")):
+            single[unescape(m.group(1))] = None
     if MOBILE.exists():
         for text in json.loads(MOBILE.read_text(encoding="utf-8")).values():
             single[text] = None
