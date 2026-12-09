@@ -62,6 +62,8 @@ struct MindMapView: View {
     @State private var linkFrom: String?
     @State private var renaming: MMNode?
     @State private var newSubtask = ""
+    /// The map was fitted to the view once, so nothing starts off screen.
+    @State private var fitted = false
 
     var body: some View {
         GeometryReader { geo in
@@ -80,6 +82,10 @@ struct MindMapView: View {
                     nodeView(node)
                         .position(position(node, centre))
                 }
+                Color.clear
+                    .frame(width: 0, height: 0)
+                    .onAppear { DispatchQueue.main.async { fit(geo.size) } }
+                    .onChange(of: layout) { _ in fit(geo.size) }
             }
             .clipped()
             .gesture(
@@ -129,6 +135,20 @@ struct MindMapView: View {
         }
         .onAppear(perform: load)
         .onChange(of: model.rev) { _ in reloadIfChanged() }
+    }
+
+    /// Zoom and pan so every node shows, centred, at most at full size.
+    private func fit(_ size: CGSize) {
+        guard !fitted, !layout.nodes.isEmpty, size.width > 40, size.height > 40 else { return }
+        fitted = true
+        let minX = layout.nodes.map { $0.x }.min() ?? 0
+        let maxX = layout.nodes.map { $0.x + $0.width }.max() ?? 0
+        let minY = layout.nodes.map { $0.y }.min() ?? 0
+        let maxY = layout.nodes.map { $0.y + $0.height }.max() ?? 0
+        let w = CGFloat(max(maxX - minX, 1)), h = CGFloat(max(maxY - minY, 1))
+        setZoom(min(1, (size.width - 48) / w, (size.height - 48) / h))
+        offset = CGSize(width: -CGFloat(minX + maxX) / 2 * zoom, height: -CGFloat(minY + maxY) / 2 * zoom)
+        panStart = offset
     }
 
     private func setZoom(_ z: CGFloat) {
