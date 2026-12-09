@@ -135,10 +135,10 @@ jobs:
           mkdir -p ../screenshots
           for look in light dark; do
             xcrun simctl ui "$device" appearance $look
-            xcrun simctl launch "$device" app.dolisty.ios > /dev/null
-            sleep 6
+            sleep 2
+            xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios > /dev/null
+            sleep 8
             xcrun simctl io "$device" screenshot "../screenshots/ios-$look.png"
-            xcrun simctl terminate "$device" app.dolisty.ios || true
           done
       - name: Unsigned IPA for sideloading
         working-directory: Apple
@@ -224,13 +224,13 @@ jobs:
           path: dist/*.dmg
 
   oldest-xcode:
-    name: Builds with the oldest Xcode here
+    name: Mac build with the oldest Xcode here
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-apple-ios,aarch64-apple-darwin
+          targets: aarch64-apple-darwin
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: Mobile/core
@@ -241,9 +241,10 @@ jobs:
           echo "Using $oldest"
           sudo xcode-select -s "$oldest"
           xcodebuild -version
-      # For iPhones (not the simulator: an old Xcode here may have no
-      # simulator runtime of its own) and for the Mac.
-      - name: iPhone and Mac builds
+      # The Mac app only: the asset catalog compiler of an old Xcode here
+      # wants a simulator runtime of its own version, which the machine
+      # does not have. The iPhone side is covered by the Swift 5.7 job.
+      - name: Mac build
         working-directory: Apple
         run: |
           build() {
@@ -255,5 +256,4 @@ jobs:
             }
             tail -2 build.log
           }
-          build "Dolisty iOS" "generic/platform=iOS"
           build "Dolisty macOS" "generic/platform=macOS"
