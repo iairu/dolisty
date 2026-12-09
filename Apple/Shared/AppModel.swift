@@ -43,6 +43,12 @@ final class AppModel: ObservableObject {
         #endif
         core = Dolisty.open(dir: dir.path, deviceName: Platform.deviceName, discovery: discovery)
         message = core.takeNote()
+        if Demo.requested, let id = Demo.seed(core) {
+            rev += 1
+            if Demo.openTask {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.open(task: id) }
+            }
+        }
         ThemeState.update(data.prefs)
     }
 

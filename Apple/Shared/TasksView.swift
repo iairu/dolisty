@@ -1,9 +1,10 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// One list's tasks, under their headings (or as a board), with quick
-/// add at the bottom and the view options (list or board, grouping,
-/// sorting, completed tasks) in the toolbar.
+/// One list's tasks, under their headings (or as a board). Above them,
+/// as in the desktop app: the view switch, Group by and Sort by, then
+/// quick add, or the bulk actions while tasks are picked. The rest of
+/// the options (completed tasks, paste, the project) are in the toolbar.
 struct TasksView: View {
     @EnvironmentObject private var model: AppModel
     let listId: String
@@ -48,12 +49,8 @@ struct TasksView: View {
         }
         .navigationTitle(model.listName(listId))
         .searchable(text: $search, prompt: L("search_hint"))
-        .safeAreaInset(edge: .bottom) {
-            if bulkActive {
-                BulkBar(selection: $selection, done: endSelecting)
-            } else if listId != "logbook" {
-                QuickAddBar(listId: listId, parentId: nil, text: $quickText)
-            }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            header(current, mode: mode)
         }
         .refreshable {
             model.core.syncNow()
@@ -67,15 +64,6 @@ struct TasksView: View {
                         .accessibilityLabel(T("Plan my day"))
                 }
             }
-            #if os(iOS)
-            ToolbarItem(placement: .navigationBarTrailing) {
-                if mode == "list" {
-                    Button(selecting ? T("Done") : T("Select")) {
-                        if selecting { endSelecting() } else { selecting = true }
-                    }
-                }
-            }
-            #endif
             ToolbarItem(placement: .primaryAction) { optionsMenu(current, showCompleted: showCompleted) }
         }
         .organizeSheet($organize)
@@ -124,31 +112,6 @@ struct TasksView: View {
 
     private func optionsMenu(_ current: ListLook, showCompleted: Bool) -> some View {
         Menu {
-            if listId != "logbook" {
-                Picker(T("View"), selection: Binding(get: { current.mode }, set: { m in setLook { $0.mode = m } })) {
-                    Label(T("List"), systemImage: "list.bullet").tag("list")
-                    Label(T("Board"), systemImage: "rectangle.split.3x1").tag("board")
-                    Label(T("Calendar"), systemImage: "calendar").tag("calendar")
-                    Label(T("Matrix"), systemImage: "square.grid.2x2").tag("matrix")
-                    Label(T("Timeline"), systemImage: "chart.bar.xaxis").tag("timeline")
-                }
-                .pickerStyle(.inline)
-                if current.mode == "list" || (current.board && !isProject) {
-                    Picker(T("Group by"), selection: Binding(get: { current.group }, set: { g in setLook { $0.group = g } })) {
-                        ForEach(groupChoices, id: \.0) { choice in
-                            Text(choice.1).tag(choice.0)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                }
-                Picker(T("Sort by"), selection: Binding(get: { current.sort }, set: { s in setLook { $0.sort = s } })) {
-                    Text(T("Default")).tag("default")
-                    Text(T("Date")).tag("date")
-                    Text(T("Priority")).tag("priority")
-                    Text(T("Name")).tag("name")
-                }
-                .pickerStyle(.menu)
-            }
             Toggle(T("Show completed"), isOn: Binding(get: { showCompleted }, set: { on in
                 var prefs = model.core.preferences()
                 prefs.showCompleted = on
@@ -186,19 +149,131 @@ struct TasksView: View {
                 Button { organize = .newFilter(query: String(listId.dropFirst("query:".count))) } label: { Label(T("Save filter"), systemImage: "line.3.horizontal.decrease.circle") }
             }
         } label: {
-            Image(systemName: modeIcon(current.mode))
-                .accessibilityLabel(T("View"))
+            Image(systemName: "ellipsis.circle")
+                .accessibilityLabel(T("More"))
         }
     }
 
-    private func modeIcon(_ mode: String) -> String {
-        switch mode {
-        case "board": return "rectangle.split.3x1"
-        case "calendar": return "calendar"
-        case "matrix": return "square.grid.2x2"
-        case "timeline": return "chart.bar.xaxis"
-        default: return "line.3.horizontal.decrease.circle"
+    // MARK: The header above the tasks
+
+    private var modes: [(String, String, String)] {
+        [
+            ("list", T("List"), "list.bullet"),
+            ("board", T("Board"), "rectangle.split.3x1"),
+            ("calendar", T("Calendar"), "calendar"),
+            ("matrix", T("Matrix"), "square.grid.2x2"),
+            ("timeline", T("Timeline"), "chart.bar.xaxis"),
+        ]
+    }
+
+    @ViewBuilder private func header(_ current: ListLook, mode: String) -> some View {
+        VStack(spacing: 0) {
+            if listId != "logbook" && search.isEmpty {
+                controls(current, mode: mode)
+            }
+            if bulkActive {
+                BulkBar(selection: $selection, done: endSelecting)
+            } else if listId != "logbook" {
+                QuickAddBar(listId: listId, parentId: nil, text: $quickText)
+            }
+            Divider()
         }
+        .background(.bar)
+    }
+
+    /// List, Board, Calendar, Matrix, Timeline; Group by and Sort by;
+    /// on iOS, Select for the bulk actions.
+    @ViewBuilder private func controls(_ current: ListLook, mode: String) -> some View {
+        #if os(iOS)
+        // A phone is narrow: icons only, and the row scrolls sideways.
+        ScrollView(.horizontal, showsIndicators: false) {
+            controlRow(current, mode: mode, compact: true)
+        }
+        #else
+        controlRow(current, mode: mode, compact: false)
+        #endif
+    }
+
+    private func controlRow(_ current: ListLook, mode: String, compact: Bool) -> some View {
+        let grouping = mode == "list" || (mode == "board" && !isProject)
+        let sorting = mode == "list" || mode == "board"
+        return HStack(spacing: 8) {
+            HStack(spacing: 2) {
+                ForEach(modes, id: \.0) { m in
+                    let active = current.mode == m.0
+                    Button { setLook { $0.mode = m.0 } } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: m.2)
+                            if !compact { Text(m.1) }
+                        }
+                        .font(.callout.weight(active ? .semibold : .regular))
+                        .foregroundColor(active ? .white : .primary)
+                        .padding(.horizontal, compact ? 9 : 10)
+                        .padding(.vertical, 5)
+                        .background(active ? Color.brand : Color.clear, in: Capsule())
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .help(m.1)
+                    .accessibilityLabel(m.1)
+                    .accessibilityAddTraits(active ? .isSelected : [])
+                }
+            }
+            .padding(2)
+            .background(Color.secondary.opacity(0.12), in: Capsule())
+            Spacer(minLength: 8)
+            if grouping {
+                dropdown(T("Group: {group}", ["group": label(of: current.group, in: groupChoices)]), help: T("Group by")) {
+                    Picker(T("Group by"), selection: Binding(get: { current.group }, set: { g in setLook { $0.group = g } })) {
+                        ForEach(groupChoices, id: \.0) { choice in Text(choice.1).tag(choice.0) }
+                    }
+                    .pickerStyle(.inline)
+                }
+            }
+            if sorting {
+                dropdown(T("Sort: {sort}", ["sort": label(of: current.sort, in: sortChoices)]), help: T("Sort by")) {
+                    Picker(T("Sort by"), selection: Binding(get: { current.sort }, set: { s in setLook { $0.sort = s } })) {
+                        ForEach(sortChoices, id: \.0) { choice in Text(choice.1).tag(choice.0) }
+                    }
+                    .pickerStyle(.inline)
+                }
+            }
+            #if os(iOS)
+            if mode == "list" {
+                Button(selecting ? T("Done") : T("Select")) {
+                    if selecting { endSelecting() } else { selecting = true }
+                }
+                .font(.callout.weight(.medium))
+            }
+            #endif
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    private func dropdown<Content: View>(_ title: String, help: String, @ViewBuilder content: () -> Content) -> some View {
+        Menu(content: content) {
+            HStack(spacing: 4) {
+                Text(title).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
+            }
+            .font(.callout)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Color.secondary.opacity(0.12), in: Capsule())
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help(help)
+        .accessibilityLabel(help)
+    }
+
+    private func label(of key: String, in choices: [(String, String)]) -> String {
+        choices.first { $0.0 == key }?.1 ?? key
+    }
+
+    private var sortChoices: [(String, String)] {
+        [("default", T("Default")), ("date", T("Date")), ("priority", T("Priority")), ("name", T("Name"))]
     }
 
     private var groupChoices: [(String, String)] {

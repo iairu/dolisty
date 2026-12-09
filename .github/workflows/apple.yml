@@ -136,10 +136,15 @@ jobs:
           for look in light dark; do
             xcrun simctl ui "$device" appearance $look
             sleep 2
-            xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios > /dev/null
+            xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo > /dev/null
             sleep 8
             xcrun simctl io "$device" screenshot "../screenshots/ios-$look.png"
           done
+          xcrun simctl ui "$device" appearance light
+          sleep 2
+          xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask > /dev/null
+          sleep 10
+          xcrun simctl io "$device" screenshot "../screenshots/ios-task.png"
       - name: Unsigned IPA for sideloading
         working-directory: Apple
         run: |
@@ -199,8 +204,8 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p ../screenshots
-          open build/DerivedData/Build/Products/Release/Dolisty.app
-          sleep 8
+          open build/DerivedData/Build/Products/Release/Dolisty.app --args -DolistyDemo -DolistyOpenTask
+          sleep 10
           screencapture -x ../screenshots/macos.png
           osascript -e 'quit app "Dolisty"' || true
       - uses: actions/upload-artifact@v7
