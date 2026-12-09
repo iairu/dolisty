@@ -26,6 +26,8 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 mod more;
+mod plan;
+pub use plan::*;
 mod voice;
 pub use more::*;
 pub use voice::normalise_spoken;

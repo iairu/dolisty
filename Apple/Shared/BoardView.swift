@@ -101,7 +101,7 @@ private struct BoardColumn: View {
             ScrollView(.vertical) {
                 LazyVStack(spacing: 8) {
                     ForEach(column.tasks, id: \.id) { row in
-                        BoardCard(row: row, open: open)
+                        TaskCard(row: row, open: open)
                             .onDrop(of: [taskDragType], isTargeted: nil) { providers in
                                 dropTasks(providers, on: column.target, before: row.id)
                             }
@@ -178,7 +178,7 @@ private struct BoardColumn: View {
 }
 
 /// A task on a board.
-private struct BoardCard: View {
+struct TaskCard: View {
     @EnvironmentObject private var model: AppModel
     let row: TaskRow
     let open: (String) -> Void

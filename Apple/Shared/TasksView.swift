@@ -11,6 +11,11 @@ struct TasksView: View {
     @State private var quickText = ""
     @State private var look: ListLook?
     @State private var organize: Organize?
+    /// Tasks picked for one change to all of them.
+    @State private var selection = Set<String>()
+    #if os(iOS)
+    @State private var selecting = false
+    #endif
 
     var body: some View {
         let _ = model.rev
@@ -35,7 +40,9 @@ struct TasksView: View {
         .navigationTitle(model.listName(listId))
         .searchable(text: $search, prompt: L("search_hint"))
         .safeAreaInset(edge: .bottom) {
-            if listId != "logbook" {
+            if bulkActive {
+                BulkBar(selection: $selection, done: endSelecting)
+            } else if listId != "logbook" {
                 QuickAddBar(listId: listId, parentId: nil, text: $quickText)
             }
         }
@@ -44,13 +51,49 @@ struct TasksView: View {
             model.core.cloudSyncNow()
         }
         .toolbar {
+            #if os(iOS)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if !board {
+                    Button(selecting ? T("Done") : T("Select")) {
+                        if selecting { endSelecting() } else { selecting = true }
+                    }
+                }
+            }
+            #endif
             ToolbarItem(placement: .primaryAction) { optionsMenu(current, showCompleted: showCompleted) }
         }
         .organizeSheet($organize)
         .onChange(of: model.rev) { _ in
             // A project's list/board choice can come from another device.
             if isProject { look = nil }
+            // Tasks deleted or moved away leave the selection.
+            guard !selection.isEmpty else { return }
+            let ids = Set(model.core.columns(listId: listId, group: "none", sort: "default", showCompleted: true, withEmpty: false).flatMap { $0.tasks.map { $0.id } })
+            if !selection.isSubset(of: ids) { selection = selection.intersection(ids) }
         }
+        #if os(macOS)
+        .onChange(of: selection) { now in
+            if now.count == 1 { model.selectedTask = now.first } else if now.isEmpty { model.selectedTask = nil }
+        }
+        .onChange(of: model.selectedTask) { id in
+            if let id = id, !selection.contains(id) { selection = [id] }
+        }
+        #endif
+    }
+
+    private var bulkActive: Bool {
+        #if os(iOS)
+        return selecting
+        #else
+        return selection.count > 1
+        #endif
+    }
+
+    private func endSelecting() {
+        selection = []
+        #if os(iOS)
+        selecting = false
+        #endif
     }
 
     private var isProject: Bool { listId.hasPrefix("project:") }
@@ -93,6 +136,11 @@ struct TasksView: View {
                 model.core.setPreferences(prefs: prefs)
                 model.changed()
             }))
+            #if os(iOS)
+            Divider()
+            Button { model.undo() } label: { Label(T("Undo"), systemImage: "arrow.uturn.backward") }
+                .disabled(!model.core.undoInfo().canUndo)
+            #endif
             if let pid = projectId {
                 Divider()
                 Button { organize = .newSection(project: pid) } label: { Label(T("Add section"), systemImage: "rectangle.split.1x2") }
@@ -121,15 +169,16 @@ struct TasksView: View {
 
     @ViewBuilder private func list(_ columns: [Column], manual: Bool) -> some View {
         #if os(macOS)
-        List(selection: $model.selectedTask) {
+        List(selection: $selection) {
             rows(columns, manual: manual)
         }
         .listStyle(.inset)
         #else
-        List {
+        List(selection: $selection) {
             rows(columns, manual: manual)
         }
         .listStyle(.plain)
+        .environment(\.editMode, .constant(selecting ? .active : .inactive))
         #endif
     }
 

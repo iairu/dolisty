@@ -14,6 +14,8 @@ struct TaskView: View {
     @State private var placeOpen = false
     @State private var newProjectOpen = false
     @State private var newProject = ""
+    @State private var editingNotes = false
+    @State private var parentOpen = false
 
     var body: some View {
         let _ = model.rev
@@ -60,18 +62,28 @@ struct TaskView: View {
                             }
                         }
                 }
-                ZStack(alignment: .topLeading) {
-                    if notes.isEmpty {
-                        Text(L("notes_hint"))
-                            .foregroundColor(.secondary)
-                            .padding(.top, 8)
-                            .padding(.leading, 5)
-                    }
-                    TextEditor(text: $notes)
-                        .frame(minHeight: 70)
-                        .onChange(of: notes) { now in
-                            if loadedId == taskId, now != task.notes { _ = model.core.setNotes(id: taskId, notes: now) }
+                if editingNotes || notes.isEmpty {
+                    ZStack(alignment: .topLeading) {
+                        if notes.isEmpty {
+                            Text(T("Add notes. Markdown works: # heading, - list, **bold**, `code`"))
+                                .foregroundColor(.secondary)
+                                .padding(.top, 8)
+                                .padding(.leading, 5)
                         }
+                        TextEditor(text: $notes)
+                            .frame(minHeight: 70)
+                            .onChange(of: notes) { now in
+                                if loadedId == taskId, now != task.notes { _ = model.core.setNotes(id: taskId, notes: now) }
+                            }
+                    }
+                    if editingNotes {
+                        Button(T("Done")) { editingNotes = false }
+                    }
+                } else {
+                    MarkdownText(text: notes)
+                        .contentShape(Rectangle())
+                        .onTapGesture { editingNotes = true }
+                    Button(T("Edit notes")) { editingNotes = true }
                 }
             }
 
@@ -113,6 +125,8 @@ struct TaskView: View {
                     }
             }
 
+            DeadlineSection(task: task)
+
             Section(L("repeat")) {
                 Picker(L("repeat"), selection: Binding(
                     get: { repeatKey(task.repeat) },
@@ -126,6 +140,7 @@ struct TaskView: View {
                     Text(L("repeat_yearly")).tag("yearly")
                     if repeatKey(task.repeat) == "custom" { Text(task.repeat ?? "").tag("custom") }
                 }
+                CustomRepeatField(task: task)
             }
 
             Section(L("priority")) {
@@ -157,6 +172,10 @@ struct TaskView: View {
                     Text(L("list_inbox")).tag("")
                     ForEach(projects, id: \.id) { Text($0.name).tag($0.id) }
                     Text(L("new_project")).tag("+")
+                }
+                SectionPicker(task: task)
+                Button { parentOpen = true } label: {
+                    Label(parentLabel(task), systemImage: "arrow.turn.down.right")
                 }
                 TextField(L("tags_hint"), text: $tags)
                     .plainInput()
@@ -216,9 +235,18 @@ struct TaskView: View {
 
             Section(L("subtasks")) {
                 ForEach(task.subtasks, id: \.id) { TaskRowView(row: $0, opensOnTap: true) }
+                    .onMove { from, to in
+                        let rows = task.subtasks
+                        guard let i = from.first, i < rows.count else { return }
+                        let before = to < rows.count && rows[to].depth == rows[i].depth ? rows[to].id : nil
+                        if model.core.reorder(id: rows[i].id, beforeId: before) { model.changed() }
+                    }
                 QuickAddBar(listId: "inbox", parentId: taskId, text: $subtaskText)
                     .listRowInsets(EdgeInsets())
             }
+
+            CommentsSection(taskId: taskId)
+            AttachmentsSection(taskId: taskId)
         }
         .groupedForm()
         .navigationTitle(L("task"))
@@ -241,6 +269,9 @@ struct TaskView: View {
                 .accessibilityLabel(L("delete"))
             }
         }
+        .sheet(isPresented: $parentOpen) {
+            ParentPicker(taskId: taskId).environmentObject(model)
+        }
         .sheet(isPresented: $placeOpen) {
             PlaceView(task: task).environmentObject(model)
         }
@@ -251,6 +282,13 @@ struct TaskView: View {
                 }
             }
         }
+    }
+
+    private func parentLabel(_ task: TaskDetail) -> String {
+        if let parent = model.data.task(task.parentId) {
+            return "↳ " + (parent.title ?? "")
+        }
+        return T("Put under another task…")
     }
 
     private func repeatKey(_ described: String?) -> String {

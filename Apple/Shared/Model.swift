@@ -19,6 +19,11 @@ func T(_ english: String, _ args: [String: String]) -> String {
     return out
 }
 
+/// A plural text by its English forms: TN("{n} task", "{n} tasks", 3).
+func TN(_ one: String, _ other: String, _ n: Int) -> String {
+    AppModel.shared.core.translateN(one: one, other: other, n: Int64(n))
+}
+
 private var translations: [String: String] = [:]
 
 // The data as the screens read it: Dolisty's JSON (data.json), decoded

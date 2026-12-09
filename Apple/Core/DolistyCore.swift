@@ -894,6 +894,11 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func achievements()  -> [AchievementInfo]
     
     /**
+     * Add a comment to a task.
+     */
+    func addComment(id: String, text: String, author: String)  -> Bool
+    
+    /**
      * A finished focus period on `task_id` (or none): it earns karma and
      * counts in the statistics.
      */
@@ -917,6 +922,14 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * Where a stored attachment is on disk.
      */
     func attachmentPath(stored: String)  -> String
+    
+    /**
+     * One change to many tasks, undone as one: `complete`, `delete`,
+     * `someday`, `priority:N`, or a drop target (`project:<id>`,
+     * `section:<id>`, `date:YYYY-MM-DD`), or `move:<project>/<section>`.
+     * Returns how many changed.
+     */
+    func bulk(ids: [String], action: String)  -> UInt32
     
     /**
      * Events of a calendar file (.ics), for the calendar view: JSON list
@@ -947,6 +960,8 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * The whole data as Dolisty's JSON (the same as data.json).
      */
     func dataJson()  -> String
+    
+    func deleteComment(id: String, commentId: String)  -> Bool
     
     /**
      * Delete a record, as the desktop does: a project's tasks go to the
@@ -1068,6 +1083,12 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func translate(key: String)  -> String
     
     /**
+     * A plural text by its English forms, with `{n}` filled in:
+     * translate_n("Done. {n} task planned.", "Done. {n} tasks planned.", 3).
+     */
+    func translateN(one: String, other: String, n: Int64)  -> String
+    
+    /**
      * Returns what was undone.
      */
     func undo()  -> String?
@@ -1080,6 +1101,58 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * new project as `project:<id>`.
      */
     func useTemplate(id: String, start: String, projectId: String?)  -> String?
+    
+    /**
+     * A list's tasks dated from `from` to `to` (both included), for the
+     * calendar. Completed ones are in when `show_completed`.
+     */
+    func calendar(listId: String, from: String, to: String, showCompleted: Bool)  -> [TaskRow]
+    
+    /**
+     * The Eisenhower matrix of a list: four columns (do first, schedule,
+     * fit in, later). Their targets are `matrix:<important>:<urgent>`.
+     */
+    func matrix(listId: String)  -> [Column]
+    
+    /**
+     * A task dropped in a box of the matrix: priority 2 or 3 for
+     * important, today or in a week for urgent.
+     */
+    func matrixDrop(id: String, wantImportant: Bool, wantUrgent: Bool)  -> Bool
+    
+    /**
+     * What "Plan my day" goes through: late, due today, deadlines close
+     * by, then undated important tasks and the Inbox.
+     */
+    func planDay()  -> [TaskRow]
+    
+    /**
+     * Whether "Plan my day" should open by itself now (once a day, when
+     * the setting asks for it and there is something to plan). Marks the
+     * day as offered.
+     */
+    func planDayDue()  -> Bool
+    
+    /**
+     * One step of "Plan my day": today, tomorrow, next week, someday or done.
+     */
+    func planStep(id: String, what: String)  -> Bool
+    
+    /**
+     * The bars of a list's dated tasks over `days` days from `start`.
+     */
+    func timeline(listId: String, start: String, days: UInt32)  -> [TimelineBar]
+    
+    /**
+     * Drag a timeline bar `days` days: `move` shifts date and deadline,
+     * `start` and `end` stretch it.
+     */
+    func timelineDrag(id: String, part: String, days: Int32)  -> Bool
+    
+    /**
+     * The first day of the week holding `day`, by the first day of week setting.
+     */
+    func weekStart(day: String)  -> String
     
 }
 /**
@@ -1757,6 +1830,21 @@ open func achievements() -> [AchievementInfo]  {
 }
     
     /**
+     * Add a comment to a task.
+     */
+open func addComment(id: String, text: String, author: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_add_comment(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(text),
+        FfiConverterString.lower(author),uniffiCallStatus
+    )
+})
+}
+    
+    /**
      * A finished focus period on `task_id` (or none): it earns karma and
      * counts in the statistics.
      */
@@ -1822,6 +1910,23 @@ open func attachmentPath(stored: String) -> String  {
     uniffi_dolisty_mobile_fn_method_dolisty_attachment_path(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(stored),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * One change to many tasks, undone as one: `complete`, `delete`,
+     * `someday`, `priority:N`, or a drop target (`project:<id>`,
+     * `section:<id>`, `date:YYYY-MM-DD`), or `move:<project>/<section>`.
+     * Returns how many changed.
+     */
+open func bulk(ids: [String], action: String) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_bulk(
+            self.uniffiCloneHandle(),
+        FfiConverterSequenceString.lower(ids),
+        FfiConverterString.lower(action),uniffiCallStatus
     )
 })
 }
@@ -1898,6 +2003,17 @@ open func dataJson() -> String  {
         uniffiCallStatus in
     uniffi_dolisty_mobile_fn_method_dolisty_data_json(
             self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func deleteComment(id: String, commentId: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_delete_comment(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(commentId),uniffiCallStatus
     )
 })
 }
@@ -2236,6 +2352,22 @@ open func translate(key: String) -> String  {
 }
     
     /**
+     * A plural text by its English forms, with `{n}` filled in:
+     * translate_n("Done. {n} task planned.", "Done. {n} tasks planned.", 3).
+     */
+open func translateN(one: String, other: String, n: Int64) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_translate_n(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(one),
+        FfiConverterString.lower(other),
+        FfiConverterInt64.lower(n),uniffiCallStatus
+    )
+})
+}
+    
+    /**
      * Returns what was undone.
      */
 open func undo() -> String?  {
@@ -2269,6 +2401,138 @@ open func useTemplate(id: String, start: String, projectId: String?) -> String? 
         FfiConverterString.lower(id),
         FfiConverterString.lower(start),
         FfiConverterOptionString.lower(projectId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A list's tasks dated from `from` to `to` (both included), for the
+     * calendar. Completed ones are in when `show_completed`.
+     */
+open func calendar(listId: String, from: String, to: String, showCompleted: Bool) -> [TaskRow]  {
+    return try!  FfiConverterSequenceTypeTaskRow.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(listId),
+        FfiConverterString.lower(from),
+        FfiConverterString.lower(to),
+        FfiConverterBool.lower(showCompleted),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The Eisenhower matrix of a list: four columns (do first, schedule,
+     * fit in, later). Their targets are `matrix:<important>:<urgent>`.
+     */
+open func matrix(listId: String) -> [Column]  {
+    return try!  FfiConverterSequenceTypeColumn.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_matrix(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(listId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A task dropped in a box of the matrix: priority 2 or 3 for
+     * important, today or in a week for urgent.
+     */
+open func matrixDrop(id: String, wantImportant: Bool, wantUrgent: Bool) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_matrix_drop(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterBool.lower(wantImportant),
+        FfiConverterBool.lower(wantUrgent),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * What "Plan my day" goes through: late, due today, deadlines close
+     * by, then undated important tasks and the Inbox.
+     */
+open func planDay() -> [TaskRow]  {
+    return try!  FfiConverterSequenceTypeTaskRow.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_plan_day(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Whether "Plan my day" should open by itself now (once a day, when
+     * the setting asks for it and there is something to plan). Marks the
+     * day as offered.
+     */
+open func planDayDue() -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_plan_day_due(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * One step of "Plan my day": today, tomorrow, next week, someday or done.
+     */
+open func planStep(id: String, what: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_plan_step(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(what),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The bars of a list's dated tasks over `days` days from `start`.
+     */
+open func timeline(listId: String, start: String, days: UInt32) -> [TimelineBar]  {
+    return try!  FfiConverterSequenceTypeTimelineBar.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_timeline(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(listId),
+        FfiConverterString.lower(start),
+        FfiConverterUInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Drag a timeline bar `days` days: `move` shifts date and deadline,
+     * `start` and `end` stretch it.
+     */
+open func timelineDrag(id: String, part: String, days: Int32) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_timeline_drag(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(part),
+        FfiConverterInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The first day of the week holding `day`, by the first day of week setting.
+     */
+open func weekStart(day: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_week_start(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(day),uniffiCallStatus
     )
 })
 }
@@ -3986,6 +4250,93 @@ public func FfiConverterTypeTaskSection_lift(_ buf: RustBuffer) throws -> TaskSe
 }
 
 
+/**
+ * A task as a bar on the timeline.
+ */
+public struct TimelineBar: Equatable, Hashable {
+    public var id: String
+    public var title: String
+    public var project: String
+    public var color: String
+    /**
+     * `YYYY-MM-DD`, both days included.
+     */
+    public var from: String
+    public var to: String
+    public var hasDeadline: Bool
+    public var priority: UInt8
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, title: String, project: String, color: String, 
+        /**
+         * `YYYY-MM-DD`, both days included.
+         */from: String, to: String, hasDeadline: Bool, priority: UInt8) {
+        self.id = id
+        self.title = title
+        self.project = project
+        self.color = color
+        self.from = from
+        self.to = to
+        self.hasDeadline = hasDeadline
+        self.priority = priority
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension TimelineBar: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTimelineBar: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TimelineBar {
+        return
+            try TimelineBar(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                project: FfiConverterString.read(from: &buf), 
+                color: FfiConverterString.read(from: &buf), 
+                from: FfiConverterString.read(from: &buf), 
+                to: FfiConverterString.read(from: &buf), 
+                hasDeadline: FfiConverterBool.read(from: &buf), 
+                priority: FfiConverterUInt8.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TimelineBar, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterString.write(value.project, into: &buf)
+        FfiConverterString.write(value.color, into: &buf)
+        FfiConverterString.write(value.from, into: &buf)
+        FfiConverterString.write(value.to, into: &buf)
+        FfiConverterBool.write(value.hasDeadline, into: &buf)
+        FfiConverterUInt8.write(value.priority, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTimelineBar_lift(_ buf: RustBuffer) throws -> TimelineBar {
+    return try FfiConverterTypeTimelineBar.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTimelineBar_lower(_ value: TimelineBar) -> RustBuffer {
+    return FfiConverterTypeTimelineBar.lower(value)
+}
+
+
 public struct Toggled: Equatable, Hashable {
     public var completed: Bool
     /**
@@ -4568,6 +4919,31 @@ fileprivate struct FfiConverterSequenceTypeTaskSection: FfiConverterRustBuffer {
         return seq
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
+    typealias SwiftType = [TimelineBar]
+
+    public static func write(_ value: [TimelineBar], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTimelineBar.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TimelineBar] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TimelineBar]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTimelineBar.read(from: &buf))
+        }
+        return seq
+    }
+}
 /**
  * Turn dictated text into quick-add text: "Call Anna tomorrow at 9 a.m.
  * priority one." → "Call Anna tomorrow at 9am p1".
@@ -4749,6 +5125,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_achievements() != 22183) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_add_comment() != 12060) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_add_focus() != 26101) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -4764,6 +5143,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_attachment_path() != 63795) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_bulk() != 48397) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_events() != 51684) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -4777,6 +5159,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_data_json() != 46001) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_delete_comment() != 40414) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_delete_record() != 60599) {
@@ -4854,6 +5239,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_translate() != 1550) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_translate_n() != 52079) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_undo() != 10354) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -4861,6 +5249,33 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_use_template() != 34265) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar() != 53059) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_matrix() != 38819) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_matrix_drop() != 47889) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_plan_day() != 39531) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_plan_day_due() != 24762) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_plan_step() != 6647) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_timeline() != 149) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_timeline_drag() != 18892) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_week_start() != 54682) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_constructor_dolisty_open() != 19563) {

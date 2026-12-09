@@ -43,6 +43,13 @@ struct ListsView: View {
             Button { organize = .newProject(group: "default") } label: { Label(T("New project"), systemImage: "folder.badge.plus") }
             Button { organize = .newGroup } label: { Label(T("New project group"), systemImage: "rectangle.stack.badge.plus") }
             Button { organize = .newFilter(query: "") } label: { Label(T("New filter"), systemImage: "line.3.horizontal.decrease.circle") }
+            #if os(iOS)
+            Divider()
+            Button { model.undo() } label: { Label(T("Undo"), systemImage: "arrow.uturn.backward") }
+                .disabled(!model.core.undoInfo().canUndo)
+            Button { model.redo() } label: { Label(T("Redo"), systemImage: "arrow.uturn.forward") }
+                .disabled(!model.core.undoInfo().canRedo)
+            #endif
         } label: {
             Image(systemName: "plus").accessibilityLabel(T("Add project"))
         }
@@ -112,6 +119,16 @@ struct ListsView: View {
             }
             row(ListItem(id: "page:tags", name: T("Tags"), kind: "page", color: "", count: 0))
         }
+        Section {
+            ForEach(pages, id: \.0) { page in
+                row(ListItem(id: page.0, name: page.1, kind: "page", color: "", count: 0))
+            }
+        }
+    }
+
+    /// The pages under the lists, as in the desktop's sidebar.
+    private var pages: [(String, String)] {
+        [("page:history", T("History Log"))]
     }
 
     private func groupHeader(_ group: DGroup, single: Bool) -> some View {
@@ -174,6 +191,7 @@ struct ListDestination: View {
     var body: some View {
         switch id {
         case "page:tags": TagsView()
+        case "page:history": HistoryView()
         default: TasksView(listId: id)
         }
     }
@@ -205,6 +223,7 @@ private struct ListRow: View {
         case "someday": Image(systemName: "moon.zzz").foregroundColor(.indigo)
         case "logbook": Image(systemName: "checkmark.circle").foregroundColor(.green)
         case "page:tags": Image(systemName: "tag.circle").foregroundColor(.secondary)
+        case "page:history": Image(systemName: "clock.arrow.circlepath").foregroundColor(.secondary)
         default:
             switch item.kind {
             case "filter": Image(systemName: "line.3.horizontal.decrease").foregroundColor(Color(hex: item.color))

@@ -352,3 +352,46 @@ fn tags_are_renamed_deleted_and_combined() {
     assert_eq!(app.undo().as_deref().is_some(), true);
     assert!(app.tag_counts().iter().any(|t| t.name == "work" && t.count == 2));
 }
+
+#[test]
+fn many_tasks_change_at_once_and_comments() {
+    let (_d, app) = open();
+    let a = app.add("One".into(), "inbox".into(), None).unwrap();
+    let b = app.add("Two".into(), "inbox".into(), None).unwrap();
+    assert_eq!(app.bulk(vec![a.clone(), b.clone()], "priority:1".into()), 2);
+    let p = app.add_project("Home".into()).unwrap();
+    assert_eq!(app.bulk(vec![a.clone()], format!("move:{p}/")), 1);
+    assert_eq!(app.task(a.clone()).unwrap().project_id.as_deref(), Some(p.as_str()));
+    assert_eq!(app.task(a.clone()).unwrap().priority, 1);
+    assert_eq!(app.bulk(vec![a.clone(), b.clone()], "complete".into()), 2);
+    assert!(app.task(b.clone()).unwrap().checked);
+    app.undo();
+    assert!(!app.task(b.clone()).unwrap().checked);
+    assert!(app.add_comment(a.clone(), "Looks good".into(), "Mac".into()));
+    assert!(app.data_json().contains("Looks good"));
+    assert_eq!(app.bulk(vec![a, b], "delete".into()), 2);
+    assert!(app.tasks("inbox".into(), false).is_empty());
+}
+
+#[test]
+fn matrix_timeline_calendar_and_plan_my_day() {
+    let (_d, app) = open();
+    let a = app.add("Pay rent today p1".into(), "inbox".into(), None).unwrap();
+    let b = app.add("Read a book".into(), "inbox".into(), None).unwrap();
+    let m = app.matrix("inbox".into());
+    assert_eq!(m.len(), 4);
+    assert!(m[0].tasks.iter().any(|t| t.id == a));
+    assert!(m[3].tasks.iter().any(|t| t.id == b));
+    assert!(app.matrix_drop(b.clone(), true, true));
+    assert!(app.matrix("inbox".into())[0].tasks.iter().any(|t| t.id == b));
+    let today = app.task(a.clone()).unwrap().due_date.unwrap();
+    let start = app.week_start(today.clone());
+    assert_eq!(app.timeline("inbox".into(), start.clone(), 35).len(), 2);
+    assert!(app.timeline_drag(a.clone(), "end".into(), 2));
+    let bar = app.timeline("inbox".into(), start.clone(), 35).into_iter().find(|x| x.id == a).unwrap();
+    assert!(bar.to > bar.from);
+    assert_eq!(app.calendar("today".into(), start.clone(), "2999-01-01".into(), false).len(), 2);
+    assert!(!app.plan_day().is_empty());
+    assert!(app.plan_step(a.clone(), "tomorrow".into()));
+    assert!(app.task(a).unwrap().due_date.unwrap() > today);
+}

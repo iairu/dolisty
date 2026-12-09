@@ -22,6 +22,25 @@ struct DolistyMacApp: App {
                 }
                 .keyboardShortcut("n", modifiers: .command)
             }
+            CommandGroup(replacing: .undoRedo) {
+                // In a text field, its own undo; elsewhere, the last change to the tasks.
+                Button(T("Undo")) {
+                    if let text = NSApp.keyWindow?.firstResponder as? NSTextView, text.undoManager?.canUndo == true {
+                        text.undoManager?.undo()
+                    } else {
+                        model.undo()
+                    }
+                }
+                .keyboardShortcut("z", modifiers: .command)
+                Button(T("Redo")) {
+                    if let text = NSApp.keyWindow?.firstResponder as? NSTextView, text.undoManager?.canRedo == true {
+                        text.undoManager?.redo()
+                    } else {
+                        model.redo()
+                    }
+                }
+                .keyboardShortcut("z", modifiers: [.command, .shift])
+            }
             CommandMenu(L("lists")) {
                 ForEach(Array(["inbox", "today", "upcoming", "someday", "logbook"].enumerated()), id: \.offset) { i, id in
                     Button(model.listName(id)) { model.selectedList = id }

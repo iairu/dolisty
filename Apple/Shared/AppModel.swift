@@ -113,6 +113,7 @@ final class AppModel: ObservableObject {
         case "someday": return L("list_someday")
         case "logbook": return L("list_logbook")
         case "page:tags": return T("Tags")
+        case "page:history": return T("History Log")
         default:
             if id.hasPrefix("query:") { return String(id.dropFirst("query:".count)) }
             return core.lists().first { $0.id == id }?.name ?? L("list_today")

@@ -405,6 +405,86 @@ impl Dolisty {
         true
     }
 
+    /// One change to many tasks, undone as one: `complete`, `delete`,
+    /// `someday`, `priority:N`, or a drop target (`project:<id>`,
+    /// `section:<id>`, `date:YYYY-MM-DD`), or `move:<project>/<section>`.
+    /// Returns how many changed.
+    pub fn bulk(&self, ids: Vec<String>, action: String) -> u32 {
+        let mut s = self.lock();
+        let label = match action.as_str() {
+            "complete" => text("Complete task").to_string(),
+            "delete" => text("Delete the selected tasks").to_string(),
+            "someday" => text("Move to Someday").to_string(),
+            a if a.starts_with("priority:") => text("Priority").to_string(),
+            _ => text("Move task").to_string(),
+        };
+        s.checkpoint(&label);
+        let now = ops::now();
+        let today = ops::today();
+        let mut n = 0u32;
+        for id in &ids {
+            let Some(t) = s.data.task(id) else { continue };
+            let checked = t.is_checked;
+            match action.as_str() {
+                "complete" => {
+                    if !checked {
+                        s.data.toggle(id, now);
+                        n += 1;
+                    }
+                }
+                "delete" => n += (s.data.delete_task(id) > 0) as u32,
+                "someday" => {
+                    s.data.edit(id, "someday", |t| {
+                        t.someday = true;
+                        t.due_date = None;
+                        t.due_time = None;
+                    });
+                    n += 1;
+                }
+                a => {
+                    if let Some(rest) = a.strip_prefix("move:") {
+                        // move:<project>/<section>, either may be empty.
+                        let (p, sec) = rest.split_once('/').unwrap_or((rest, ""));
+                        let p = (!p.is_empty()).then(|| p.to_string());
+                        let sec = (!sec.is_empty()).then(|| sec.to_string());
+                        s.data.move_task(id, p, sec);
+                        n += 1;
+                    } else if let Some(p) = a.strip_prefix("priority:").and_then(|p| p.parse::<u8>().ok()) {
+                        s.data.edit(id, "priority", |t| t.priority = p.clamp(1, 4));
+                        n += 1;
+                    } else if let Some(target) = target_of(a) {
+                        s.data.apply_target(id, &target);
+                        n += 1;
+                    }
+                }
+            }
+        }
+        if n > 0 {
+            if action == "complete" {
+                karma::unlock_new(&mut s.data, today);
+            }
+            s.commit();
+        } else {
+            s.history.discard();
+        }
+        n
+    }
+
+    /// Add a comment to a task.
+    pub fn add_comment(&self, id: String, text_: String, author: String) -> bool {
+        let body = text_.trim().to_string();
+        if body.is_empty() {
+            return false;
+        }
+        self.edit(&id, "comments", |t| {
+            t.comments.push(dolisty::core::model::Comment { text: body, author, ..Default::default() })
+        })
+    }
+
+    pub fn delete_comment(&self, id: String, comment_id: String) -> bool {
+        self.edit(&id, "comments", |t| t.comments.retain(|c| c.id != comment_id))
+    }
+
     /// Rename a tag on every task (merging when the new name is taken).
     pub fn rename_tag(&self, old: String, new: String) -> bool {
         let new = new.trim().trim_start_matches('@').replace(' ', "-");
@@ -758,6 +838,12 @@ impl Dolisty {
         dolisty::i18n::t_dyn(&key)
     }
 
+    /// A plural text by its English forms, with `{n}` filled in:
+    /// translate_n("Done. {n} task planned.", "Done. {n} tasks planned.", 3).
+    pub fn translate_n(&self, one: String, other: String, n: i64) -> String {
+        dolisty::i18n::plural(intern(one), intern(other), n, &[])
+    }
+
     /// The 20-colour palette projects are coloured from.
     pub fn palette(&self) -> Vec<String> {
         dolisty::core::model::PROJECT_COLOURS.iter().map(|c| c.to_string()).collect()
@@ -769,4 +855,18 @@ impl Dolisty {
         let parsed = ics::parse(&text_, &source);
         serde_json::to_string(&parsed.events).unwrap_or_else(|_| "[]".into())
     }
+}
+
+/// The plural lookup wants texts that live for the whole run; the few the
+/// screens ask for are kept once each.
+fn intern(s: String) -> &'static str {
+    use std::sync::{Mutex, OnceLock};
+    static KEPT: OnceLock<Mutex<HashSet<&'static str>>> = OnceLock::new();
+    let mut kept = KEPT.get_or_init(|| Mutex::new(HashSet::new())).lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(found) = kept.get(s.as_str()) {
+        return found;
+    }
+    let leaked: &'static str = Box::leak(s.into_boxed_str());
+    kept.insert(leaked);
+    leaked
 }
