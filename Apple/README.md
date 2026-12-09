@@ -88,8 +88,18 @@ with your computers, karma, JSON backup), plus:
   so an iPhone, a Mac, a Windows PC and the web app all stay the same. The
   Dropbox sign-in opens Dropbox in the browser, which shows a code to paste
   back, like the desktop app.
+* **Everything the desktop app organises with** (see `ROADMAP.md`):
+  project groups, sections, saved filters with the query language, tags,
+  group and sort per list, board view, deadlines, durations, custom repeats,
+  Markdown notes, comments, attachments, multi-select, undo and redo with
+  the History Log, a month and week calendar, the Eisenhower matrix, the
+  five-week timeline, Plan my day, the focus timer, habits, achievements,
+  statistics, the per-task mind map, the 20 themes, templates, and import
+  and export of Todoist/TickTick CSV, .ics, outlines and JSON.
 * **On the Mac:** three columns (lists, tasks, the task), ⌘N for a new task,
-  ⌘1 to ⌘5 for the smart lists, ⌘R to sync, ⌘, for Settings. The Mac finds
+  ⌘1 to ⌘5 for the smart lists, ⌘R to sync, ⌘, for Settings, ⌘Z and ⇧⌘Z to undo and redo. Ctrl+Alt+Space
+  quick-adds a task from any app, a menu bar item lists today's tasks, and
+  subscribed .ics calendars and the Ollama assistant work as on Windows. The Mac finds
   computers on the network by itself. It keeps and shows location
   reminders but cannot deliver them (macOS has no place triggers).
 
