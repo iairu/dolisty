@@ -16,6 +16,7 @@ use dolisty::core::store::Store;
 use dolisty::cloud::{self, Backend, Pkce};
 use dolisty::core::model::CloudSettings;
 use dolisty::core::sync::{self, Tracker};
+use dolisty::core::history::History;
 use dolisty::core::{karma, parser, recurrence};
 use dolisty::i18n::t as text;
 use dolisty::net;
@@ -24,7 +25,9 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 
+mod more;
 mod voice;
+pub use more::*;
 pub use voice::normalise_spoken;
 
 uniffi::setup_scaffolding!();
@@ -75,6 +78,15 @@ pub struct TaskRow {
     pub recurring: bool,
     pub has_notes: bool,
     pub has_reminder: bool,
+    /// `YYYY-MM-DD` and `HH:MM`, for calendars and timelines.
+    pub due_date: Option<String>,
+    pub due_time: Option<String>,
+    pub deadline: Option<String>,
+    /// Minutes.
+    pub duration: Option<u32>,
+    pub project_id: Option<String>,
+    pub section_id: Option<String>,
+    pub parent_id: Option<String>,
 }
 
 /// A headed part of a list ("Overdue", "Today", a section).
@@ -276,6 +288,8 @@ struct State {
     cloud: Option<cloud::Sync>,
     /// A Dropbox sign-in waiting for the code Dropbox shows.
     pkce: Option<Pkce>,
+    /// Undo and redo (this session only, like the desktop).
+    history: History,
     /// Broadcast and listen for computers (Android; iOS needs an Apple
     /// entitlement for broadcasts, so it reaches computers by address).
     discovery: bool,
@@ -412,6 +426,13 @@ impl State {
             recurring: t.is_recurring && t.recurrence_rule.is_some(),
             has_notes: !t.notes.trim().is_empty(),
             has_reminder: t.due_time.is_some() || !t.reminders.is_empty(),
+            due_date: t.due_date.map(|d| d.format("%Y-%m-%d").to_string()),
+            due_time: t.due_time.clone(),
+            deadline: t.deadline.map(|d| d.format("%Y-%m-%d").to_string()),
+            duration: t.duration,
+            project_id: t.project_id.clone(),
+            section_id: t.section_id.clone(),
+            parent_id: t.parent_id.clone(),
         }
     }
 
@@ -729,6 +750,7 @@ impl Dolisty {
         if s.data.task(id).is_none() {
             return false;
         }
+        s.checkpoint(&tf!("Edit {field}", field = field));
         s.data.edit(id, field, change);
         s.commit();
         true
@@ -762,6 +784,7 @@ impl Dolisty {
             sync: None,
             cloud: None,
             pkce: None,
+            history: History::default(),
             discovery,
             active: false,
             note,
@@ -818,6 +841,7 @@ impl Dolisty {
             return None;
         }
         let mut s = self.lock();
+        s.checkpoint(text("Add project"));
         let id = s
             .data
             .add_project(name, dolisty::core::model::DEFAULT_GROUP);
@@ -898,7 +922,11 @@ impl Dolisty {
         {
             ctx.project_id = None;
         }
-        let id = s.data.add_parsed(parsed, &ctx)?;
+        s.checkpoint(dolisty::i18n::t("Add task"));
+        let Some(id) = s.data.add_parsed(parsed, &ctx) else {
+            s.history.discard();
+            return None;
+        };
         if list_id == "someday" && ctx.parent_id.is_none() {
             if let Some(t) = s.data.task_mut(&id) {
                 if t.due_date.is_none() {
@@ -918,6 +946,7 @@ impl Dolisty {
 
     pub fn toggle(&self, id: String) -> Toggled {
         let mut s = self.lock();
+        s.checkpoint(text("Complete task"));
         let result = s.data.toggle(&id, ops::now());
         let today = ops::today();
         let next_due = result
@@ -943,16 +972,23 @@ impl Dolisty {
     /// Delete a task and its subtasks. Returns how many went.
     pub fn delete(&self, id: String) -> u32 {
         let mut s = self.lock();
+        s.checkpoint(text("Delete task"));
         let n = s.data.delete_task(&id);
         if n > 0 {
             s.commit();
+        } else {
+            s.history.discard();
         }
         n as u32
     }
 
     pub fn duplicate(&self, id: String) -> Option<String> {
         let mut s = self.lock();
-        let new = s.data.duplicate_task(&id)?;
+        s.checkpoint(text("Duplicate"));
+        let Some(new) = s.data.duplicate_task(&id) else {
+            s.history.discard();
+            return None;
+        };
         s.commit();
         Some(new)
     }
@@ -1040,6 +1076,7 @@ impl Dolisty {
             return false;
         }
         let project_id = project_id.filter(|p| s.data.project(p).is_some());
+        s.checkpoint(text("Move task"));
         s.data.move_task(&id, project_id, None);
         s.commit();
         true
@@ -1436,6 +1473,7 @@ impl Dolisty {
     /// Bring in a Dolisty or old 2DoListy JSON backup. Returns what happened.
     pub fn import_json(&self, text: String) -> String {
         let mut s = self.lock();
+        s.checkpoint(dolisty::i18n::t("Import"));
         match dolisty::core::store::import_json(&mut s.data, &text) {
             Ok(got) => {
                 s.commit();

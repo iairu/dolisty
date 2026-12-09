@@ -449,6 +449,7 @@ dependencies = [
  "chrono",
  "dolisty",
  "pollster",
+ "serde",
  "serde_json",
  "tempfile",
  "uniffi",

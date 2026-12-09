@@ -269,3 +269,70 @@ fn two_phones_sync_through_a_webdav_folder() {
     assert!(!tablet.cloud_info().enabled);
     assert_eq!(tablet.cloud_info().provider, "webdav");
 }
+
+#[test]
+fn records_are_created_patched_and_deleted_as_json() {
+    let (_d, app) = open();
+    let pid = app.create_record("project".into(), r##"{"name":"Garden","color":"#2e9e44"}"##.into(), "Add project".into()).unwrap();
+    let sid = app.create_record("section".into(), format!(r#"{{"name":"Spring","projectId":"{pid}"}}"#), "Add section".into()).unwrap();
+    assert!(app.patch_record("project".into(), pid.clone(), r#"{"name":"Allotment","isFavorite":true}"#.into(), "Rename".into()));
+    let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
+    let p = data["projects"].as_array().unwrap().iter().find(|p| p["id"] == pid.as_str()).unwrap();
+    assert_eq!(p["name"], "Allotment");
+    assert_eq!(p["isFavorite"], true);
+    // An empty section is still a column on the board.
+    let cols = app.columns(format!("project:{pid}"), "section".into(), "default".into(), false, true);
+    assert!(cols.iter().any(|c| c.target == format!("section:{sid}") && c.tasks.is_empty()));
+    let id = app.add("Dig beds".into(), format!("project:{pid}"), None).unwrap();
+    assert!(app.drop_on(id.clone(), format!("section:{sid}")));
+    let cols = app.columns(format!("project:{pid}"), "section".into(), "default".into(), false, true);
+    assert_eq!(cols.iter().find(|c| c.target == format!("section:{sid}")).unwrap().tasks[0].id, id);
+    assert!(app.patch_record("task".into(), id.clone(), r#"{"deadline":"2030-01-02","duration":90}"#.into(), "Edit".into()));
+    assert_eq!(app.task(id.clone()).unwrap().duration_label.as_deref(), Some("1h 30m"));
+    assert!(app.delete_record("project".into(), pid, "Delete project".into()));
+    // Its tasks move to the Inbox, as on the desktop.
+    assert_eq!(app.task(id).unwrap().project_id, None);
+    assert!(app.check_query("today & p1".into()).is_none());
+    assert!(app.check_query("today & (".into()).is_some());
+}
+
+#[test]
+fn undo_and_redo_every_change() {
+    let (_d, app) = open();
+    let id = app.add("Call Anna".into(), "inbox".into(), None).unwrap();
+    app.set_title(id.clone(), "Call Bea".into());
+    assert!(app.undo_info().can_undo);
+    app.undo();
+    assert_eq!(app.task(id.clone()).unwrap().title, "Call Anna");
+    app.undo();
+    assert!(app.task(id.clone()).is_none());
+    app.redo();
+    assert!(app.task(id).is_some());
+}
+
+#[test]
+fn pasted_lists_focus_habits_stats_and_mind_maps() {
+    let (_d, app) = open();
+    assert!(app.is_outline("- Trip\n\t- Book train\n\t- Pack".into()));
+    assert_eq!(app.add_pasted("- Trip\n\t- Book train\n\t- Pack".into(), "inbox".into(), None), 3);
+    let trip = app.tasks("inbox".into(), false)[0].tasks[0].clone();
+    assert_eq!(trip.subtasks_total, 2);
+    app.add_focus(Some(trip.id.clone()), 25);
+    app.toggle(trip.id.clone());
+    let st = app.stats(14);
+    assert_eq!(st.focus_minutes, 25);
+    assert_eq!(st.per_day.len(), 14);
+    assert!(app.achievements().iter().any(|a| a.id == "first_task" && a.unlocked));
+    let hid = app.create_record("habit".into(), r#"{"name":"Read"}"#.into(), "Add habit".into()).unwrap();
+    assert!(app.toggle_habit(hid.clone(), ops::today().format("%Y-%m-%d").to_string()));
+    assert_eq!(app.habit_streak(hid), 1);
+    let map: serde_json::Value = serde_json::from_str(&app.mind_map(trip.id.clone()).unwrap()).unwrap();
+    assert_eq!(map["nodes"].as_array().unwrap().len(), 3);
+    assert!(app.set_mind_map(trip.id.clone(), map.to_string()));
+    assert!(app.import_file("list.txt".into(), "- Milk\n- Eggs".into()).contains('2'));
+    assert!(app.export_as("outline".into()).contains("Milk"));
+    assert!(app.export_as("ics".into()).contains("BEGIN:VCALENDAR"));
+    let tpl = app.save_template("task".into(), trip.id).unwrap();
+    assert!(app.use_template(tpl, "2030-01-01".into(), None).is_some());
+    assert_eq!(app.palette().len(), 20);
+}

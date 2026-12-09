@@ -666,6 +666,24 @@ fileprivate struct FfiConverterString: FfiConverter {
     }
 }
 
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterData: FfiConverterRustBuffer {
+    typealias SwiftType = Data
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Data {
+        let len: Int32 = try readInt(&buf)
+        return Data(try readBytes(&buf, count: Int(len)))
+    }
+
+    public static func write(_ value: Data, into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        writeBytes(&buf, value)
+    }
+}
+
 
 
 
@@ -872,6 +890,181 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * server: call it off the main thread. Returns an error, or `None`.
      */
     func webdavConnect(url: String, user: String, password: String, passphrase: String)  -> String?
+    
+    func achievements()  -> [AchievementInfo]
+    
+    /**
+     * A finished focus period on `task_id` (or none): it earns karma and
+     * counts in the statistics.
+     */
+    func addFocus(taskId: String?, minutes: UInt32) 
+    
+    /**
+     * Several pasted lines (a dashed or indented list) as tasks with
+     * subtasks, where quick add was. Returns how many were added.
+     */
+    func addPasted(text: String, listId: String, parentId: String?)  -> UInt32
+    
+    /**
+     * Copy a file into the attachments folder and add it to the task.
+     * Returns the stored name.
+     */
+    func attach(id: String, path: String)  -> String?
+    
+    func attachBytes(id: String, name: String, bytes: Data)  -> String?
+    
+    /**
+     * Where a stored attachment is on disk.
+     */
+    func attachmentPath(stored: String)  -> String
+    
+    /**
+     * Events of a calendar file (.ics), for the calendar view: JSON list
+     * of `{title, start, end, allDay, location}`.
+     */
+    func calendarEvents(text: String, source: String)  -> String
+    
+    /**
+     * An error for a saved filter's query, or `None` when it reads.
+     */
+    func checkQuery(query: String)  -> String?
+    
+    /**
+     * A list grouped by `group` (none, date, project, section, priority)
+     * and sorted by `sort` (default, date, priority, name). `with_empty`
+     * keeps empty groups, such as a project's empty sections on a board.
+     */
+    func columns(listId: String, group: String, sort: String, showCompleted: Bool, withEmpty: Bool)  -> [Column]
+    
+    /**
+     * Add a record: `kind` is task, project, group, section, filter,
+     * habit, focus or template; `json` its fields (camelCase, as in
+     * data.json; missing ones take their defaults). Returns its id.
+     */
+    func createRecord(kind: String, json: String, label: String)  -> String?
+    
+    /**
+     * The whole data as Dolisty's JSON (the same as data.json).
+     */
+    func dataJson()  -> String
+    
+    /**
+     * Delete a record, as the desktop does: a project's tasks go to the
+     * Inbox, a section's tasks stay in the project, a group's projects
+     * move to the default group.
+     */
+    func deleteRecord(kind: String, id: String, label: String)  -> Bool
+    
+    func detach(id: String, stored: String)  -> Bool
+    
+    /**
+     * Drop a task on a column (see [`Column::target`]).
+     */
+    func dropOn(id: String, target: String)  -> Bool
+    
+    /**
+     * `csv` (imports back into Dolisty), `outline` (open tasks as a
+     * dashed list) or `ics` (tasks with dates, for calendar apps).
+     */
+    func exportAs(format: String)  -> String
+    
+    func habitStreak(id: String)  -> UInt32
+    
+    /**
+     * Bring in a file: Todoist or TickTick CSV, any CSV with a title
+     * column, .ics, a .txt or .md list, or a Dolisty/2DoListy backup.
+     * Returns what happened, to show.
+     */
+    func importFile(name: String, text: String)  -> String
+    
+    /**
+     * Whether text looks like a list to add as several tasks.
+     */
+    func isOutline(text: String)  -> Bool
+    
+    /**
+     * The task's mind map as JSON (`nodes`, `connections`), in line with
+     * its title and subtasks.
+     */
+    func mindMap(id: String)  -> String?
+    
+    /**
+     * Move a task to a project (or the Inbox) and section.
+     */
+    func moveTo(id: String, projectId: String?, sectionId: String?)  -> Bool
+    
+    /**
+     * The 20-colour palette projects are coloured from.
+     */
+    func palette()  -> [String]
+    
+    /**
+     * "1h 30m", "45m", "2h": `None` when not understood.
+     */
+    func parseDuration(text: String)  -> UInt32?
+    
+    /**
+     * Change some fields of a record (see [`Dolisty::create_record`]).
+     */
+    func patchRecord(kind: String, id: String, json: String, label: String)  -> Bool
+    
+    /**
+     * Change some settings (camelCase keys of `settings` in data.json).
+     * Sync and cloud settings are left alone: they have their own calls.
+     */
+    func patchSettings(json: String)  -> Bool
+    
+    func redo()  -> String?
+    
+    /**
+     * Put `id` just before `before_id` (or last with `None`) among its
+     * siblings in the manual order.
+     */
+    func reorder(id: String, beforeId: String?)  -> Bool
+    
+    /**
+     * Save a task (and its subtasks) or a project as a template.
+     */
+    func saveTemplate(kind: String, id: String)  -> String?
+    
+    func setDuration(id: String, minutes: UInt32?)  -> Bool
+    
+    func setMindMap(id: String, json: String)  -> Bool
+    
+    /**
+     * Put a task under another one (`None`: back to the top level).
+     */
+    func setParent(id: String, parentId: String?)  -> Bool
+    
+    /**
+     * Statistics over the last `days` days.
+     */
+    func stats(days: UInt32)  -> StatsInfo
+    
+    /**
+     * Tick a habit done (or not) on a day (`YYYY-MM-DD`).
+     */
+    func toggleHabit(id: String, day: String)  -> Bool
+    
+    /**
+     * The text the core shows for `key` in the current language (any
+     * text of the shared catalogs).
+     */
+    func translate(key: String)  -> String
+    
+    /**
+     * Returns what was undone.
+     */
+    func undo()  -> String?
+    
+    func undoInfo()  -> UndoInfo
+    
+    /**
+     * Make a template's tasks, starting `start` (`YYYY-MM-DD`). A task
+     * template lands in `project_id`. Returns the first new task, or the
+     * new project as `project:<id>`.
+     */
+    func useTemplate(id: String, start: String, projectId: String?)  -> String?
     
 }
 /**
@@ -1539,6 +1732,493 @@ open func webdavConnect(url: String, user: String, password: String, passphrase:
 })
 }
     
+open func achievements() -> [AchievementInfo]  {
+    return try!  FfiConverterSequenceTypeAchievementInfo.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_achievements(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A finished focus period on `task_id` (or none): it earns karma and
+     * counts in the statistics.
+     */
+open func addFocus(taskId: String?, minutes: UInt32)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_add_focus(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionString.lower(taskId),
+        FfiConverterUInt32.lower(minutes),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Several pasted lines (a dashed or indented list) as tasks with
+     * subtasks, where quick add was. Returns how many were added.
+     */
+open func addPasted(text: String, listId: String, parentId: String?) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_add_pasted(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),
+        FfiConverterString.lower(listId),
+        FfiConverterOptionString.lower(parentId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Copy a file into the attachments folder and add it to the task.
+     * Returns the stored name.
+     */
+open func attach(id: String, path: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_attach(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(path),uniffiCallStatus
+    )
+})
+}
+    
+open func attachBytes(id: String, name: String, bytes: Data) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_attach_bytes(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterData.lower(bytes),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Where a stored attachment is on disk.
+     */
+open func attachmentPath(stored: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_attachment_path(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(stored),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Events of a calendar file (.ics), for the calendar view: JSON list
+     * of `{title, start, end, allDay, location}`.
+     */
+open func calendarEvents(text: String, source: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_events(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),
+        FfiConverterString.lower(source),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * An error for a saved filter's query, or `None` when it reads.
+     */
+open func checkQuery(query: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_check_query(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(query),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A list grouped by `group` (none, date, project, section, priority)
+     * and sorted by `sort` (default, date, priority, name). `with_empty`
+     * keeps empty groups, such as a project's empty sections on a board.
+     */
+open func columns(listId: String, group: String, sort: String, showCompleted: Bool, withEmpty: Bool) -> [Column]  {
+    return try!  FfiConverterSequenceTypeColumn.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_columns(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(listId),
+        FfiConverterString.lower(group),
+        FfiConverterString.lower(sort),
+        FfiConverterBool.lower(showCompleted),
+        FfiConverterBool.lower(withEmpty),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Add a record: `kind` is task, project, group, section, filter,
+     * habit, focus or template; `json` its fields (camelCase, as in
+     * data.json; missing ones take their defaults). Returns its id.
+     */
+open func createRecord(kind: String, json: String, label: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_create_record(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(kind),
+        FfiConverterString.lower(json),
+        FfiConverterString.lower(label),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The whole data as Dolisty's JSON (the same as data.json).
+     */
+open func dataJson() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_data_json(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Delete a record, as the desktop does: a project's tasks go to the
+     * Inbox, a section's tasks stay in the project, a group's projects
+     * move to the default group.
+     */
+open func deleteRecord(kind: String, id: String, label: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_delete_record(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(kind),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(label),uniffiCallStatus
+    )
+})
+}
+    
+open func detach(id: String, stored: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_detach(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(stored),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Drop a task on a column (see [`Column::target`]).
+     */
+open func dropOn(id: String, target: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_drop_on(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(target),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * `csv` (imports back into Dolisty), `outline` (open tasks as a
+     * dashed list) or `ics` (tasks with dates, for calendar apps).
+     */
+open func exportAs(format: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_export_as(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(format),uniffiCallStatus
+    )
+})
+}
+    
+open func habitStreak(id: String) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_habit_streak(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Bring in a file: Todoist or TickTick CSV, any CSV with a title
+     * column, .ics, a .txt or .md list, or a Dolisty/2DoListy backup.
+     * Returns what happened, to show.
+     */
+open func importFile(name: String, text: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_import_file(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Whether text looks like a list to add as several tasks.
+     */
+open func isOutline(text: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_is_outline(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The task's mind map as JSON (`nodes`, `connections`), in line with
+     * its title and subtasks.
+     */
+open func mindMap(id: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_mind_map(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Move a task to a project (or the Inbox) and section.
+     */
+open func moveTo(id: String, projectId: String?, sectionId: String?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_move_to(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(projectId),
+        FfiConverterOptionString.lower(sectionId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The 20-colour palette projects are coloured from.
+     */
+open func palette() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_palette(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * "1h 30m", "45m", "2h": `None` when not understood.
+     */
+open func parseDuration(text: String) -> UInt32?  {
+    return try!  FfiConverterOptionUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_parse_duration(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Change some fields of a record (see [`Dolisty::create_record`]).
+     */
+open func patchRecord(kind: String, id: String, json: String, label: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_patch_record(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(kind),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(json),
+        FfiConverterString.lower(label),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Change some settings (camelCase keys of `settings` in data.json).
+     * Sync and cloud settings are left alone: they have their own calls.
+     */
+open func patchSettings(json: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_patch_settings(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(json),uniffiCallStatus
+    )
+})
+}
+    
+open func redo() -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_redo(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Put `id` just before `before_id` (or last with `None`) among its
+     * siblings in the manual order.
+     */
+open func reorder(id: String, beforeId: String?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_reorder(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(beforeId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Save a task (and its subtasks) or a project as a template.
+     */
+open func saveTemplate(kind: String, id: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_save_template(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(kind),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+open func setDuration(id: String, minutes: UInt32?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_duration(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionUInt32.lower(minutes),uniffiCallStatus
+    )
+})
+}
+    
+open func setMindMap(id: String, json: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_mind_map(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(json),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Put a task under another one (`None`: back to the top level).
+     */
+open func setParent(id: String, parentId: String?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_parent(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(parentId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Statistics over the last `days` days.
+     */
+open func stats(days: UInt32) -> StatsInfo  {
+    return try!  FfiConverterTypeStatsInfo_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_stats(
+            self.uniffiCloneHandle(),
+        FfiConverterUInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Tick a habit done (or not) on a day (`YYYY-MM-DD`).
+     */
+open func toggleHabit(id: String, day: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_toggle_habit(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(day),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The text the core shows for `key` in the current language (any
+     * text of the shared catalogs).
+     */
+open func translate(key: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_translate(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(key),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Returns what was undone.
+     */
+open func undo() -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_undo(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func undoInfo() -> UndoInfo  {
+    return try!  FfiConverterTypeUndoInfo_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_undo_info(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Make a template's tasks, starting `start` (`YYYY-MM-DD`). A task
+     * template lands in `project_id`. Returns the first new task, or the
+     * new project as `project:<id>`.
+     */
+open func useTemplate(id: String, start: String, projectId: String?) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_use_template(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(start),
+        FfiConverterOptionString.lower(projectId),uniffiCallStatus
+    )
+})
+}
+    
 
     
 }
@@ -1585,6 +2265,76 @@ public func FfiConverterTypeDolisty_lift(_ handle: UInt64) throws -> Dolisty {
 }
 
 
+
+
+public struct AchievementInfo: Equatable, Hashable {
+    public var id: String
+    public var title: String
+    public var description: String
+    public var value: UInt32
+    public var target: UInt32
+    public var unlocked: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, title: String, description: String, value: UInt32, target: UInt32, unlocked: Bool) {
+        self.id = id
+        self.title = title
+        self.description = description
+        self.value = value
+        self.target = target
+        self.unlocked = unlocked
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension AchievementInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAchievementInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AchievementInfo {
+        return
+            try AchievementInfo(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                description: FfiConverterString.read(from: &buf), 
+                value: FfiConverterUInt32.read(from: &buf), 
+                target: FfiConverterUInt32.read(from: &buf), 
+                unlocked: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: AchievementInfo, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterString.write(value.description, into: &buf)
+        FfiConverterUInt32.write(value.value, into: &buf)
+        FfiConverterUInt32.write(value.target, into: &buf)
+        FfiConverterBool.write(value.unlocked, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAchievementInfo_lift(_ buf: RustBuffer) throws -> AchievementInfo {
+    return try FfiConverterTypeAchievementInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAchievementInfo_lower(_ value: AchievementInfo) -> RustBuffer {
+    return FfiConverterTypeAchievementInfo.lower(value)
+}
 
 
 /**
@@ -1790,6 +2540,143 @@ public func FfiConverterTypeCloudInfo_lift(_ buf: RustBuffer) throws -> CloudInf
 #endif
 @Sendable public func FfiConverterTypeCloudInfo_lower(_ value: CloudInfo) -> RustBuffer {
     return FfiConverterTypeCloudInfo.lower(value)
+}
+
+
+/**
+ * A headed part of a list, with what dropping a task on it changes.
+ */
+public struct Column: Equatable, Hashable {
+    public var key: String
+    public var title: String
+    public var overdue: Bool
+    /**
+     * `date:2026-12-24`, `date:` (no date), `project:<id>`, `project:`
+     * (Inbox), `section:<id>`, `section:`, `priority:2`, or empty.
+     */
+    public var target: String
+    public var tasks: [TaskRow]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(key: String, title: String, overdue: Bool, 
+        /**
+         * `date:2026-12-24`, `date:` (no date), `project:<id>`, `project:`
+         * (Inbox), `section:<id>`, `section:`, `priority:2`, or empty.
+         */target: String, tasks: [TaskRow]) {
+        self.key = key
+        self.title = title
+        self.overdue = overdue
+        self.target = target
+        self.tasks = tasks
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension Column: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeColumn: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Column {
+        return
+            try Column(
+                key: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                overdue: FfiConverterBool.read(from: &buf), 
+                target: FfiConverterString.read(from: &buf), 
+                tasks: FfiConverterSequenceTypeTaskRow.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: Column, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.key, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterBool.write(value.overdue, into: &buf)
+        FfiConverterString.write(value.target, into: &buf)
+        FfiConverterSequenceTypeTaskRow.write(value.tasks, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeColumn_lift(_ buf: RustBuffer) throws -> Column {
+    return try FfiConverterTypeColumn.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeColumn_lower(_ value: Column) -> RustBuffer {
+    return FfiConverterTypeColumn.lower(value)
+}
+
+
+public struct DayCount: Equatable, Hashable {
+    /**
+     * `YYYY-MM-DD`.
+     */
+    public var day: String
+    public var count: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * `YYYY-MM-DD`.
+         */day: String, count: UInt32) {
+        self.day = day
+        self.count = count
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension DayCount: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeDayCount: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> DayCount {
+        return
+            try DayCount(
+                day: FfiConverterString.read(from: &buf), 
+                count: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: DayCount, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.day, into: &buf)
+        FfiConverterUInt32.write(value.count, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeDayCount_lift(_ buf: RustBuffer) throws -> DayCount {
+    return try FfiConverterTypeDayCount.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeDayCount_lower(_ value: DayCount) -> RustBuffer {
+    return FfiConverterTypeDayCount.lower(value)
 }
 
 
@@ -2022,6 +2909,60 @@ public func FfiConverterTypeListItem_lift(_ buf: RustBuffer) throws -> ListItem 
 #endif
 @Sendable public func FfiConverterTypeListItem_lower(_ value: ListItem) -> RustBuffer {
     return FfiConverterTypeListItem.lower(value)
+}
+
+
+public struct NameCount: Equatable, Hashable {
+    public var name: String
+    public var count: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(name: String, count: UInt32) {
+        self.name = name
+        self.count = count
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension NameCount: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeNameCount: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> NameCount {
+        return
+            try NameCount(
+                name: FfiConverterString.read(from: &buf), 
+                count: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: NameCount, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterUInt32.write(value.count, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeNameCount_lift(_ buf: RustBuffer) throws -> NameCount {
+    return try FfiConverterTypeNameCount.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeNameCount_lower(_ value: NameCount) -> RustBuffer {
+    return FfiConverterTypeNameCount.lower(value)
 }
 
 
@@ -2293,6 +3234,114 @@ public func FfiConverterTypeReminderItem_lift(_ buf: RustBuffer) throws -> Remin
 #endif
 @Sendable public func FfiConverterTypeReminderItem_lower(_ value: ReminderItem) -> RustBuffer {
     return FfiConverterTypeReminderItem.lower(value)
+}
+
+
+public struct StatsInfo: Equatable, Hashable {
+    public var perDay: [DayCount]
+    public var focusPerDay: [DayCount]
+    public var perProject: [NameCount]
+    public var completed: UInt32
+    public var created: UInt32
+    public var onTime: UInt32
+    public var withDue: UInt32
+    public var `open`: UInt32
+    public var overdue: UInt32
+    public var focusMinutes: UInt32
+    /**
+     * 0 = Sunday; `None` before anything is done.
+     */
+    public var bestWeekday: UInt32?
+    public var week: UInt32
+    public var dailyGoal: UInt32
+    public var weeklyGoal: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(perDay: [DayCount], focusPerDay: [DayCount], perProject: [NameCount], completed: UInt32, created: UInt32, onTime: UInt32, withDue: UInt32, `open`: UInt32, overdue: UInt32, focusMinutes: UInt32, 
+        /**
+         * 0 = Sunday; `None` before anything is done.
+         */bestWeekday: UInt32?, week: UInt32, dailyGoal: UInt32, weeklyGoal: UInt32) {
+        self.perDay = perDay
+        self.focusPerDay = focusPerDay
+        self.perProject = perProject
+        self.completed = completed
+        self.created = created
+        self.onTime = onTime
+        self.withDue = withDue
+        self.`open` = `open`
+        self.overdue = overdue
+        self.focusMinutes = focusMinutes
+        self.bestWeekday = bestWeekday
+        self.week = week
+        self.dailyGoal = dailyGoal
+        self.weeklyGoal = weeklyGoal
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension StatsInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeStatsInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> StatsInfo {
+        return
+            try StatsInfo(
+                perDay: FfiConverterSequenceTypeDayCount.read(from: &buf), 
+                focusPerDay: FfiConverterSequenceTypeDayCount.read(from: &buf), 
+                perProject: FfiConverterSequenceTypeNameCount.read(from: &buf), 
+                completed: FfiConverterUInt32.read(from: &buf), 
+                created: FfiConverterUInt32.read(from: &buf), 
+                onTime: FfiConverterUInt32.read(from: &buf), 
+                withDue: FfiConverterUInt32.read(from: &buf), 
+                open: FfiConverterUInt32.read(from: &buf), 
+                overdue: FfiConverterUInt32.read(from: &buf), 
+                focusMinutes: FfiConverterUInt32.read(from: &buf), 
+                bestWeekday: FfiConverterOptionUInt32.read(from: &buf), 
+                week: FfiConverterUInt32.read(from: &buf), 
+                dailyGoal: FfiConverterUInt32.read(from: &buf), 
+                weeklyGoal: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: StatsInfo, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeDayCount.write(value.perDay, into: &buf)
+        FfiConverterSequenceTypeDayCount.write(value.focusPerDay, into: &buf)
+        FfiConverterSequenceTypeNameCount.write(value.perProject, into: &buf)
+        FfiConverterUInt32.write(value.completed, into: &buf)
+        FfiConverterUInt32.write(value.created, into: &buf)
+        FfiConverterUInt32.write(value.onTime, into: &buf)
+        FfiConverterUInt32.write(value.withDue, into: &buf)
+        FfiConverterUInt32.write(value.`open`, into: &buf)
+        FfiConverterUInt32.write(value.overdue, into: &buf)
+        FfiConverterUInt32.write(value.focusMinutes, into: &buf)
+        FfiConverterOptionUInt32.write(value.bestWeekday, into: &buf)
+        FfiConverterUInt32.write(value.week, into: &buf)
+        FfiConverterUInt32.write(value.dailyGoal, into: &buf)
+        FfiConverterUInt32.write(value.weeklyGoal, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeStatsInfo_lift(_ buf: RustBuffer) throws -> StatsInfo {
+    return try FfiConverterTypeStatsInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeStatsInfo_lower(_ value: StatsInfo) -> RustBuffer {
+    return FfiConverterTypeStatsInfo.lower(value)
 }
 
 
@@ -2659,6 +3708,19 @@ public struct TaskRow: Equatable, Hashable {
     public var recurring: Bool
     public var hasNotes: Bool
     public var hasReminder: Bool
+    /**
+     * `YYYY-MM-DD` and `HH:MM`, for calendars and timelines.
+     */
+    public var dueDate: String?
+    public var dueTime: String?
+    public var deadline: String?
+    /**
+     * Minutes.
+     */
+    public var duration: UInt32?
+    public var projectId: String?
+    public var sectionId: String?
+    public var parentId: String?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -2677,7 +3739,13 @@ public struct TaskRow: Equatable, Hashable {
          */projectName: String, projectColor: String, tags: [String], 
         /**
          * 0 for a top-level task, 1 for its subtasks, and so on.
-         */depth: UInt32, subtasksDone: UInt32, subtasksTotal: UInt32, collapsed: Bool, hasLocation: Bool, recurring: Bool, hasNotes: Bool, hasReminder: Bool) {
+         */depth: UInt32, subtasksDone: UInt32, subtasksTotal: UInt32, collapsed: Bool, hasLocation: Bool, recurring: Bool, hasNotes: Bool, hasReminder: Bool, 
+        /**
+         * `YYYY-MM-DD` and `HH:MM`, for calendars and timelines.
+         */dueDate: String?, dueTime: String?, deadline: String?, 
+        /**
+         * Minutes.
+         */duration: UInt32?, projectId: String?, sectionId: String?, parentId: String?) {
         self.id = id
         self.title = title
         self.isNote = isNote
@@ -2697,6 +3765,13 @@ public struct TaskRow: Equatable, Hashable {
         self.recurring = recurring
         self.hasNotes = hasNotes
         self.hasReminder = hasReminder
+        self.dueDate = dueDate
+        self.dueTime = dueTime
+        self.deadline = deadline
+        self.duration = duration
+        self.projectId = projectId
+        self.sectionId = sectionId
+        self.parentId = parentId
     }
 
     
@@ -2733,7 +3808,14 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
                 hasLocation: FfiConverterBool.read(from: &buf), 
                 recurring: FfiConverterBool.read(from: &buf), 
                 hasNotes: FfiConverterBool.read(from: &buf), 
-                hasReminder: FfiConverterBool.read(from: &buf)
+                hasReminder: FfiConverterBool.read(from: &buf), 
+                dueDate: FfiConverterOptionString.read(from: &buf), 
+                dueTime: FfiConverterOptionString.read(from: &buf), 
+                deadline: FfiConverterOptionString.read(from: &buf), 
+                duration: FfiConverterOptionUInt32.read(from: &buf), 
+                projectId: FfiConverterOptionString.read(from: &buf), 
+                sectionId: FfiConverterOptionString.read(from: &buf), 
+                parentId: FfiConverterOptionString.read(from: &buf)
         )
     }
 
@@ -2757,6 +3839,13 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
         FfiConverterBool.write(value.recurring, into: &buf)
         FfiConverterBool.write(value.hasNotes, into: &buf)
         FfiConverterBool.write(value.hasReminder, into: &buf)
+        FfiConverterOptionString.write(value.dueDate, into: &buf)
+        FfiConverterOptionString.write(value.dueTime, into: &buf)
+        FfiConverterOptionString.write(value.deadline, into: &buf)
+        FfiConverterOptionUInt32.write(value.duration, into: &buf)
+        FfiConverterOptionString.write(value.projectId, into: &buf)
+        FfiConverterOptionString.write(value.sectionId, into: &buf)
+        FfiConverterOptionString.write(value.parentId, into: &buf)
     }
 }
 
@@ -2902,6 +3991,60 @@ public func FfiConverterTypeToggled_lift(_ buf: RustBuffer) throws -> Toggled {
     return FfiConverterTypeToggled.lower(value)
 }
 
+
+public struct UndoInfo: Equatable, Hashable {
+    public var canUndo: Bool
+    public var canRedo: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(canUndo: Bool, canRedo: Bool) {
+        self.canUndo = canUndo
+        self.canRedo = canRedo
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension UndoInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeUndoInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UndoInfo {
+        return
+            try UndoInfo(
+                canUndo: FfiConverterBool.read(from: &buf), 
+                canRedo: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: UndoInfo, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.canUndo, into: &buf)
+        FfiConverterBool.write(value.canRedo, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeUndoInfo_lift(_ buf: RustBuffer) throws -> UndoInfo {
+    return try FfiConverterTypeUndoInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeUndoInfo_lower(_ value: UndoInfo) -> RustBuffer {
+    return FfiConverterTypeUndoInfo.lower(value)
+}
+
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
@@ -2921,6 +4064,30 @@ fileprivate struct FfiConverterOptionUInt16: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterUInt16.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionUInt32: FfiConverterRustBuffer {
+    typealias SwiftType = UInt32?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterUInt32.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterUInt32.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -3026,6 +4193,31 @@ fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeAchievementInfo: FfiConverterRustBuffer {
+    typealias SwiftType = [AchievementInfo]
+
+    public static func write(_ value: [AchievementInfo], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeAchievementInfo.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [AchievementInfo] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [AchievementInfo]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeAchievementInfo.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeAlarm: FfiConverterRustBuffer {
     typealias SwiftType = [Alarm]
 
@@ -3043,6 +4235,56 @@ fileprivate struct FfiConverterSequenceTypeAlarm: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeAlarm.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeColumn: FfiConverterRustBuffer {
+    typealias SwiftType = [Column]
+
+    public static func write(_ value: [Column], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeColumn.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [Column] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [Column]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeColumn.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeDayCount: FfiConverterRustBuffer {
+    typealias SwiftType = [DayCount]
+
+    public static func write(_ value: [DayCount], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeDayCount.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [DayCount] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [DayCount]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeDayCount.read(from: &buf))
         }
         return seq
     }
@@ -3093,6 +4335,31 @@ fileprivate struct FfiConverterSequenceTypeListItem: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeListItem.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeNameCount: FfiConverterRustBuffer {
+    typealias SwiftType = [NameCount]
+
+    public static func write(_ value: [NameCount], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeNameCount.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [NameCount] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [NameCount]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeNameCount.read(from: &buf))
         }
         return seq
     }
@@ -3423,6 +4690,114 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_webdav_connect() != 19876) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_achievements() != 22183) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_add_focus() != 26101) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_add_pasted() != 63298) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_attach() != 5283) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_attach_bytes() != 56259) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_attachment_path() != 63795) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_events() != 51684) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_check_query() != 1301) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_columns() != 4675) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_create_record() != 14999) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_data_json() != 46001) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_delete_record() != 60599) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_detach() != 30247) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_drop_on() != 817) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_export_as() != 62103) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_habit_streak() != 10621) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_import_file() != 7204) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_is_outline() != 38860) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_mind_map() != 3652) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_move_to() != 16723) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_palette() != 33577) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_parse_duration() != 51813) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_patch_record() != 57932) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_patch_settings() != 52287) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_redo() != 15472) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_reorder() != 12973) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_save_template() != 29626) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_duration() != 52606) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_mind_map() != 12290) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_parent() != 50104) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_stats() != 27761) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_toggle_habit() != 61045) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_translate() != 1550) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_undo() != 10354) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_undo_info() != 53653) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_use_template() != 34265) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_constructor_dolisty_open() != 19563) {
