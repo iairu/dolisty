@@ -379,7 +379,7 @@ fun DataSection(state: AppState) {
     val context = LocalContext.current
     var format by remember { mutableStateOf("json") }
     val exported = stringResource(R.string.exported)
-    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri: Uri? ->
+    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri: Uri? ->
         uri ?: return@rememberLauncherForActivityResult
         val text = if (format == "json") state.core.exportJson() else state.core.exportAs(format)
         context.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) }

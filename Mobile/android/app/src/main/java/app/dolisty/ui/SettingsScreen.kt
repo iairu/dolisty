@@ -119,9 +119,6 @@ fun SettingsScreen(state: AppState) {
             Toggle(stringResource(R.string.show_completed), prefs.showCompleted) {
                 core.setPreferences(prefs.copy(showCompleted = it)); state.changed()
             }
-            Toggle(stringResource(R.string.game_mode), prefs.gameMode) {
-                core.setPreferences(prefs.copy(gameMode = it)); state.changed()
-            }
 
             Heading(T("Appearance"))
             AppearanceSection(state)
