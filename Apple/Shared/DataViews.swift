@@ -29,6 +29,7 @@ struct DataSection: View {
     @State private var file = TextFile(text: "")
     @State private var fileType = UTType.json
     @State private var fileName = "dolisty-backup.json"
+    @State private var deleteAll: Confirm?
 
     var body: some View {
         Section {
@@ -37,10 +38,22 @@ struct DataSection: View {
             Button(T("Export CSV…")) { export("csv", .commaSeparatedText, "dolisty.csv") }
             Button(T("Export text list…")) { export("outline", .plainText, "dolisty.txt") }
             Button(T("Export dated tasks as .ics…")) { export("ics", calendarType, "dolisty.ics") }
+            #if os(macOS)
+            Button(T("Open data folder")) { AppModel.openDataFolder() }
+            #endif
+            Button(T("Delete all data…"), role: .destructive) { askDeleteAll() }
         } header: {
             Text(T("Data"))
         } footer: {
             Text(T("Dolisty and 2DoListy backups, Todoist and TickTick exports, CSV files from Microsoft To Do, Outlook and others, .ics to-do lists, and dashed or indented text lists (.txt, .md)"))
+        }
+        .alert(item: $deleteAll) { c in
+            Alert(
+                title: Text(c.title),
+                message: c.message.map { Text($0) },
+                primaryButton: .destructive(Text(c.button), action: c.action),
+                secondaryButton: .cancel(Text(T("Cancel")))
+            )
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .commaSeparatedText, .plainText, calendarType, markdownType, .text], allowsMultipleSelection: true) { result in
             guard case .success(let urls) = result else { return }
@@ -57,6 +70,25 @@ struct DataSection: View {
         }
         .fileExporter(isPresented: $exporting, document: file, contentType: fileType, defaultFilename: fileName) { result in
             if case .success = result { model.toast(L("exported")) }
+        }
+    }
+
+    /// Everything goes, as on the desktop; the settings stay and sync
+    /// stops. Asked here, not in the main window, since on the Mac this
+    /// is the Settings window.
+    private func askDeleteAll() {
+        let data = model.data
+        deleteAll = Confirm(
+            title: T("Delete all data?"),
+            message: T("This removes {tasks} tasks, {projects} projects and all karma. Export a backup first if you might want them back. This cannot be undone.", [
+                "tasks": String(data.tasks?.count ?? 0),
+                "projects": String(data.projects?.count ?? 0),
+            ]),
+            button: T("Delete everything")
+        ) {
+            model.core.clearAll()
+            model.selectedTask = nil
+            model.changed()
         }
     }
 

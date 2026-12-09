@@ -410,3 +410,18 @@ fn assistant_lines_are_read_and_applied() {
     assert!(app.assistant_apply("+ Buy milk today".into()));
     assert!(app.tasks("today".into(), false).iter().any(|s| s.tasks.iter().any(|t| t.title == "Buy milk")));
 }
+
+#[test]
+fn delete_all_data_keeps_settings_and_stops_sync() {
+    let (_d, app) = open();
+    app.add("Call the plumber".into(), "inbox".into(), None).unwrap();
+    app.add_project("Work".into()).unwrap();
+    let mut prefs = app.preferences();
+    prefs.show_completed = true;
+    app.set_preferences(prefs);
+    app.clear_all();
+    assert!(app.tasks("inbox".into(), true).iter().all(|s| s.tasks.is_empty()));
+    assert!(app.data_json().contains("\"projects\":[]"));
+    assert!(app.preferences().show_completed);
+    assert!(!app.undo_info().can_undo);
+}

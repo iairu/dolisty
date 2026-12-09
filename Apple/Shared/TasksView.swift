@@ -71,6 +71,11 @@ struct TasksView: View {
             ToolbarItem(placement: .primaryAction) { optionsMenu(current, showCompleted: showCompleted) }
         }
         .organizeSheet($organize)
+        #if os(macOS)
+        .onReceive(NotificationCenter.default.publisher(for: .dolistyViewMode)) { note in
+            if let mode = note.object as? String, listId != "logbook" { setLook { $0.mode = mode } }
+        }
+        #endif
         .onChange(of: model.rev) { _ in
             // A project's list/board choice can come from another device.
             if isProject { look = nil }
@@ -379,6 +384,9 @@ struct TaskRowView: View {
                 .contentShape(Rectangle())
                 .onTapGesture { if opensOnTap { model.selectedTask = row.id } }
             #endif
+            if row.subtasksTotal > 0 && !opensOnTap {
+                collapser
+            }
         }
         .padding(.leading, CGFloat(row.depth) * 22)
         .padding(.vertical, 2)
@@ -390,6 +398,26 @@ struct TaskRowView: View {
             Button(role: .destructive) { model.delete(row.id) } label: { Label(L("delete"), systemImage: "trash") }
         }
         .contextMenu { TaskMenu(row: row) }
+    }
+
+    /// Hide or show the subtasks under the row, as on the desktop.
+    private var collapser: some View {
+        let what = row.collapsed
+            ? T("Show subtasks of {title}", ["title": row.title])
+            : T("Hide subtasks of {title}", ["title": row.title])
+        return Button {
+            model.core.toggleCollapsed(id: row.id)
+            model.changed()
+        } label: {
+            Image(systemName: row.collapsed ? "chevron.right" : "chevron.down")
+                .font(.caption.weight(.semibold))
+                .foregroundColor(.secondary)
+                .frame(width: 24, height: 24)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .help(what)
+        .accessibilityLabel(what)
     }
 
     private var label: some View {

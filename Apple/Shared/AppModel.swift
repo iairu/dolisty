@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
     @Published var confirm: Confirm?
     /// "Plan my day" on screen.
     @Published var planning = false
+    /// Help → Keyboard shortcuts (Mac).
+    @Published var shortcutsOpen = false
     /// A burst of sparks after a task is completed (game mode).
     @Published var sparkle: UUID?
     private var timer: Timer?
@@ -45,6 +47,7 @@ final class AppModel: ObservableObject {
         message = core.takeNote()
         if Demo.requested, let id = Demo.seed(core) {
             rev += 1
+            if Demo.lists { selectedList = nil }
             if Demo.openTask {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.open(task: id) }
             }

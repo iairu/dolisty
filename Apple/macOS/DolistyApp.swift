@@ -40,6 +40,19 @@ struct DolistyMacApp: App {
                 }
                 .keyboardShortcut("z", modifiers: [.command, .shift])
             }
+            CommandGroup(after: .toolbar) {
+                ForEach(Array(["list", "board", "calendar", "matrix", "timeline"].enumerated()), id: \.offset) { i, mode in
+                    Button([T("List"), T("Board"), T("Calendar"), T("Matrix"), T("Timeline")][i]) {
+                        NotificationCenter.default.post(name: .dolistyViewMode, object: mode)
+                    }
+                    .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [.command, .option])
+                }
+                Divider()
+            }
+            CommandGroup(replacing: .help) {
+                Button(T("Keyboard shortcuts")) { model.shortcutsOpen = true }
+                    .keyboardShortcut("/", modifiers: .command)
+            }
             CommandMenu(L("lists")) {
                 ForEach(Array(["inbox", "today", "upcoming", "someday", "logbook"].enumerated()), id: \.offset) { i, id in
                     Button(model.listName(id)) { model.selectedList = id }
@@ -67,6 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NotificationDelegate.shared.start()
         MacExtras.shared.start()
+        ThinScrollers.shared.start()
         // Sync runs while Dolisty is open on a Mac, in front or not.
         AppModel.shared.setActive(true)
     }
@@ -112,6 +126,9 @@ struct MainView: View {
         .toasts(model)
         .sparkles(model)
         .confirmations(model)
+        .sheet(isPresented: Binding(get: { model.shortcutsOpen }, set: { model.shortcutsOpen = $0 })) {
+            ShortcutsSheet().environmentObject(model)
+        }
         .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
             PlanDaySheet().environmentObject(model).themed(model)
         }

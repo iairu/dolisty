@@ -965,6 +965,14 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func checkQuery(query: String)  -> String?
     
     /**
+     * Settings → Delete all data, as on the desktop: every task, project,
+     * habit, attachment and all karma go; the settings stay, except that
+     * sync stops so paired devices cannot send the tasks straight back.
+     * Cannot be undone.
+     */
+    func clearAll() 
+    
+    /**
      * A list grouped by `group` (none, date, project, section, priority)
      * and sorted by `sort` (default, date, priority, name). `with_empty`
      * keeps empty groups, such as a project's empty sections on a board.
@@ -2032,6 +2040,20 @@ open func checkQuery(query: String) -> String?  {
         FfiConverterString.lower(query),uniffiCallStatus
     )
 })
+}
+    
+    /**
+     * Settings → Delete all data, as on the desktop: every task, project,
+     * habit, attachment and all karma go; the settings stay, except that
+     * sync stops so paired devices cannot send the tasks straight back.
+     * Cannot be undone.
+     */
+open func clearAll()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_clear_all(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
 }
     
     /**
@@ -5345,6 +5367,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_check_query() != 1301) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_clear_all() != 4833) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_columns() != 4675) {

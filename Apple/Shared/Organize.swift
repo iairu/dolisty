@@ -32,6 +32,7 @@ enum Organize: Identifiable {
 struct Confirm: Identifiable {
     let id = UUID()
     let title: String
+    var message: String? = nil
     let button: String
     let action: () -> Void
 }
@@ -51,6 +52,7 @@ extension View {
         alert(item: Binding(get: { model.confirm }, set: { model.confirm = $0 })) { c in
             Alert(
                 title: Text(c.title),
+                message: c.message.map { Text($0) },
                 primaryButton: .destructive(Text(c.button), action: c.action),
                 secondaryButton: .cancel(Text(T("Cancel")))
             )

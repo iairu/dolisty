@@ -875,3 +875,27 @@ fn intern(s: String) -> &'static str {
     kept.insert(leaked);
     leaked
 }
+
+#[uniffi::export]
+impl Dolisty {
+    /// Settings → Delete all data, as on the desktop: every task, project,
+    /// habit, attachment and all karma go; the settings stay, except that
+    /// sync stops so paired devices cannot send the tasks straight back.
+    /// Cannot be undone.
+    pub fn clear_all(&self) {
+        let mut s = self.lock();
+        s.sync = None;
+        s.cloud = None;
+        let mut settings = s.data.settings.clone();
+        settings.sync.enabled = false;
+        settings.cloud.enabled = false;
+        s.store.remove_all_attachments();
+        s.data = AppData {
+            settings,
+            ..AppData::default()
+        };
+        s.history = History::default();
+        s.assistant_refs.clear();
+        s.commit();
+    }
+}

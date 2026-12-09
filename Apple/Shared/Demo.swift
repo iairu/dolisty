@@ -1,12 +1,17 @@
 import Foundation
 
 /// Sample tasks for screenshots and a first look: started with
-/// `-DolistyDemo` (and `-DolistyOpenTask` to open one of them), and only
+/// `-DolistyDemo` (`-DolistyOpenTask` opens one of them, `-DolistyMindMap`
+/// shows its mind map, `-DolistyLists` starts on the lists), and only
 /// when there are no tasks yet, so real data is never touched.
 enum Demo {
     private static let arguments = ProcessInfo.processInfo.arguments
     static var requested: Bool { arguments.contains("-DolistyDemo") }
     static var openTask: Bool { arguments.contains("-DolistyOpenTask") }
+    /// The opened task shows its mind map.
+    static var mindMap: Bool { arguments.contains("-DolistyMindMap") }
+    /// Start on the lists (the iPhone's first screen) instead of Today.
+    static var lists: Bool { arguments.contains("-DolistyLists") }
 
     /// Adds the sample tasks and returns the one worth opening.
     static func seed(_ core: Dolisty) -> String? {

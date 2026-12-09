@@ -573,6 +573,11 @@ RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_calendar_events(uint64_t ptr,
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_check_query(uint64_t ptr, RustBuffer query, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CLEAR_ALL
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CLEAR_ALL
+void uniffi_dolisty_mobile_fn_method_dolisty_clear_all(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_COLUMNS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_COLUMNS
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_columns(uint64_t ptr, RustBuffer list_id, RustBuffer group, RustBuffer sort, int8_t show_completed, int8_t with_empty, RustCallStatus *_Nonnull out_status
@@ -1429,6 +1434,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_calendar_events(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CHECK_QUERY
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CHECK_QUERY
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_check_query(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CLEAR_ALL
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CLEAR_ALL
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_clear_all(void
     
 );
 #endif

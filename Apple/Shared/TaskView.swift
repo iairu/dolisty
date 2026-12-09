@@ -17,6 +17,8 @@ struct TaskView: View {
     @State private var editingNotes = false
     @State private var parentOpen = false
     @State private var mapOpen = false
+    /// Details or the mind map, the two tabs of the desktop's task.
+    @State private var tab = Demo.mindMap ? "map" : "details"
 
     var body: some View {
         let _ = model.rev
@@ -45,6 +47,64 @@ struct TaskView: View {
     }
 
     @ViewBuilder private func form(_ task: TaskDetail) -> some View {
+        VStack(spacing: 0) {
+            tabs
+            if tab == "map" {
+                MindMapView(taskId: taskId).id(taskId)
+            } else {
+                fields(task)
+            }
+        }
+        .themedBackground()
+        .navigationTitle(L("task"))
+        .inlineTitle()
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button {
+                    if let copy = model.core.duplicate(id: taskId) {
+                        model.changed()
+                        model.open(task: copy)
+                    }
+                } label: { Image(systemName: "plus.square.on.square") }
+                .help(L("duplicate"))
+                .accessibilityLabel(L("duplicate"))
+                Button(role: .destructive) {
+                    model.delete(taskId)
+                    dismiss()
+                } label: { Image(systemName: "trash") }
+                .help(L("delete"))
+                .accessibilityLabel(L("delete"))
+            }
+        }
+        #if os(macOS)
+        .sheet(isPresented: $mapOpen) {
+            SheetContainer {
+                MindMapView(taskId: taskId)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button(T("Done")) { mapOpen = false } }
+                    }
+            }
+            .environmentObject(model)
+            .frame(minWidth: 860, minHeight: 600)
+        }
+        #endif
+        .sheet(isPresented: $parentOpen) {
+            ParentPicker(taskId: taskId).environmentObject(model)
+        }
+        .sheet(isPresented: $placeOpen) {
+            PlaceView(task: task).environmentObject(model)
+        }
+        .sheet(isPresented: $newProjectOpen) {
+            NewProjectSheet(name: $newProject) { name in
+                if let id = model.core.addProject(name: name) {
+                    edit { _ = model.core.setProject(id: taskId, projectId: id) }
+                }
+            }
+        }
+    }
+
+    /// The task's fields, comments and files.
+    private func fields(_ task: TaskDetail) -> some View {
         Form {
             Section {
                 HStack {
@@ -246,68 +306,31 @@ struct TaskView: View {
                     .listRowInsets(EdgeInsets())
             }
 
-            Section {
-                #if os(iOS)
-                NavigationLink(destination: MindMapView(taskId: taskId)) {
-                    Label(T("Edit mind map"), systemImage: "point.3.connected.trianglepath.dotted")
-                }
-                #else
-                Button { mapOpen = true } label: {
-                    Label(T("Edit mind map"), systemImage: "point.3.connected.trianglepath.dotted")
-                }
-                #endif
-            }
-
             CommentsSection(taskId: taskId)
             AttachmentsSection(taskId: taskId)
         }
         .groupedForm()
-        .themedBackground()
-        .navigationTitle(L("task"))
-        .inlineTitle()
-        .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
-                Button {
-                    if let copy = model.core.duplicate(id: taskId) {
-                        model.changed()
-                        model.open(task: copy)
-                    }
-                } label: { Image(systemName: "plus.square.on.square") }
-                .help(L("duplicate"))
-                .accessibilityLabel(L("duplicate"))
-                Button(role: .destructive) {
-                    model.delete(taskId)
-                    dismiss()
-                } label: { Image(systemName: "trash") }
-                .help(L("delete"))
-                .accessibilityLabel(L("delete"))
+    }
+
+    private var tabs: some View {
+        HStack(spacing: 8) {
+            Picker(T("Details"), selection: $tab) {
+                Text(T("Details")).tag("details")
+                Text(T("Mind map")).tag("map")
             }
-        }
-        #if os(macOS)
-        .sheet(isPresented: $mapOpen) {
-            SheetContainer {
-                MindMapView(taskId: taskId)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) { Button(T("Done")) { mapOpen = false } }
-                    }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            #if os(macOS)
+            if tab == "map" {
+                Button { mapOpen = true } label: { Image(systemName: "arrow.up.left.and.arrow.down.right") }
+                    .buttonStyle(.borderless)
+                    .help(T("Mind map"))
+                    .accessibilityLabel(T("Mind map"))
             }
-            .environmentObject(model)
-            .frame(minWidth: 860, minHeight: 600)
+            #endif
         }
-        #endif
-        .sheet(isPresented: $parentOpen) {
-            ParentPicker(taskId: taskId).environmentObject(model)
-        }
-        .sheet(isPresented: $placeOpen) {
-            PlaceView(task: task).environmentObject(model)
-        }
-        .sheet(isPresented: $newProjectOpen) {
-            NewProjectSheet(name: $newProject) { name in
-                if let id = model.core.addProject(name: name) {
-                    edit { _ = model.core.setProject(id: taskId, projectId: id) }
-                }
-            }
-        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
     }
 
     private func parentLabel(_ task: TaskDetail) -> String {

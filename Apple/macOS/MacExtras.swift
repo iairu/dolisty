@@ -263,3 +263,98 @@ struct HotkeySection: View {
         .onAppear { typed = model.data.prefs.globalHotkey ?? "Ctrl+Alt+Space" }
     }
 }
+
+extension AppModel {
+    /// Settings → Open data folder: ~/Library/Application Support/Dolisty,
+    /// shared with the desktop app.
+    static func openDataFolder() {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Dolisty", isDirectory: true)
+        NSWorkspace.shared.open(dir)
+    }
+}
+
+/// Thin scroll bars, like the desktop app's: the overlay style (thin,
+/// shown while scrolling) in every scroll view of Dolisty's windows, also
+/// when a mouse is connected, which would otherwise bring the wide ones.
+final class ThinScrollers {
+    static let shared = ThinScrollers()
+    private var observers: [NSObjectProtocol] = []
+    private var last = Date.distantPast
+
+    func start() {
+        let centre = NotificationCenter.default
+        observers.append(centre.addObserver(forName: NSWindow.didUpdateNotification, object: nil, queue: .main) { [weak self] note in
+            guard let self = self, let window = note.object as? NSWindow else { return }
+            // New lists and panes appear as the window changes; a walk
+            // twice a second catches them without costing anything.
+            guard Date().timeIntervalSince(self.last) > 0.5 else { return }
+            self.last = Date()
+            self.thin(window.contentView)
+        })
+        observers.append(centre.addObserver(forName: NSScroller.preferredScrollerStyleDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.last = .distantPast
+            for window in NSApp.windows { self?.thin(window.contentView) }
+        })
+    }
+
+    private func thin(_ view: NSView?) {
+        guard let view = view else { return }
+        if let scroll = view as? NSScrollView, scroll.scrollerStyle != .overlay {
+            scroll.scrollerStyle = .overlay
+            scroll.verticalScroller?.controlSize = .small
+            scroll.horizontalScroller?.controlSize = .small
+        }
+        for sub in view.subviews { thin(sub) }
+    }
+}
+
+extension Notification.Name {
+    /// View → List, Board, Calendar, Matrix, Timeline (⌥⌘1 to ⌥⌘5); the
+    /// object is the mode.
+    static let dolistyViewMode = Notification.Name("dolisty.viewMode")
+}
+
+/// Help → Keyboard shortcuts.
+struct ShortcutsSheet: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let lists = ["inbox", "today", "upcoming", "someday", "logbook"]
+        let modes = [T("List"), T("Board"), T("Calendar"), T("Matrix"), T("Timeline")]
+        var rows: [(String, String)] = [
+            ("⌘N", L("new_task")),
+            (model.data.prefs.globalHotkey ?? "Ctrl+Alt+Space", T("Quick add from anywhere")),
+        ]
+        for (i, id) in lists.enumerated() { rows.append(("⌘\(i + 1)", model.listName(id))) }
+        for (i, name) in modes.enumerated() { rows.append(("⌥⌘\(i + 1)", name)) }
+        rows += [
+            ("⌘Z", T("Undo")),
+            ("⇧⌘Z", T("Redo")),
+            ("⌘R", L("sync_now")),
+            ("⌘,", L("settings")),
+            ("⌘/", T("Keyboard shortcuts")),
+        ]
+        return VStack(alignment: .leading, spacing: 14) {
+            Text(T("Keyboard shortcuts")).font(.title2.weight(.semibold))
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(rows, id: \.0) { row in
+                    HStack {
+                        Text(row.0)
+                            .font(.system(.body, design: .monospaced))
+                            .frame(width: 150, alignment: .leading)
+                            .foregroundColor(.brand)
+                        Text(row.1)
+                    }
+                }
+            }
+            HStack {
+                Spacer()
+                Button(T("Done")) { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(24)
+        .frame(width: 440)
+    }
+}

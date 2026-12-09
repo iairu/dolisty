@@ -17,6 +17,13 @@ struct ListsView: View {
             }
             .listStyle(.sidebar)
             .themedBackground()
+            .safeAreaInset(edge: .top, spacing: 0) {
+                BrandHeader(size: 22)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 18)
+                    .padding(.top, 4)
+                    .padding(.bottom, 8)
+            }
             .toolbar {
                 ToolbarItem { addMenu }
             }
@@ -27,7 +34,9 @@ struct ListsView: View {
             .listStyle(.insetGrouped)
             .themedBackground()
             .navigationTitle(L("app_name"))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { BrandHeader(size: 26) }
                 ToolbarItemGroup(placement: .primaryAction) {
                     addMenu
                     NavigationLink(destination: SettingsView()) {
