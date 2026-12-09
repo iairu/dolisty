@@ -128,7 +128,11 @@ struct ListsView: View {
 
     /// The pages under the lists, as in the desktop's sidebar.
     private var pages: [(String, String)] {
-        [("page:history", T("History Log"))]
+        var out = [("page:focus", FocusClock.shared.active ? T("Focus") + " " + mmss(FocusClock.shared.left) : T("Focus")), ("page:habits", T("Habits"))]
+        if model.data.prefs.gameMode ?? true { out.append(("page:karma", T("Karma & Activity"))) }
+        out.append(("page:stats", T("Statistics")))
+        out.append(("page:history", T("History Log")))
+        return out
     }
 
     private func groupHeader(_ group: DGroup, single: Bool) -> some View {
@@ -192,6 +196,10 @@ struct ListDestination: View {
         switch id {
         case "page:tags": TagsView()
         case "page:history": HistoryView()
+        case "page:focus": FocusView()
+        case "page:habits": HabitsView()
+        case "page:karma": KarmaView()
+        case "page:stats": StatsView()
         default: TasksView(listId: id)
         }
     }
@@ -224,6 +232,10 @@ private struct ListRow: View {
         case "logbook": Image(systemName: "checkmark.circle").foregroundColor(.green)
         case "page:tags": Image(systemName: "tag.circle").foregroundColor(.secondary)
         case "page:history": Image(systemName: "clock.arrow.circlepath").foregroundColor(.secondary)
+        case "page:focus": Image(systemName: "timer").foregroundColor(.brand)
+        case "page:habits": Image(systemName: "repeat.circle").foregroundColor(.green)
+        case "page:karma": Image(systemName: "rosette").foregroundColor(.orange)
+        case "page:stats": Image(systemName: "chart.bar").foregroundColor(.blue)
         default:
             switch item.kind {
             case "filter": Image(systemName: "line.3.horizontal.decrease").foregroundColor(Color(hex: item.color))

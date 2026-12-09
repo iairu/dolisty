@@ -41,8 +41,49 @@ struct DData: Decodable {
     var templates: [DTemplate]?
     var actionLogs: [DLog]?
     var unlockedAchievements: [String]?
+    var settings: DSettings?
 
     static let empty = DData()
+
+    /// The settings, with the desktop's defaults where a field is missing.
+    var prefs: DSettings { settings ?? DSettings() }
+}
+
+/// The settings the Apple apps read (Settings in model.rs).
+struct DSettings: Decodable {
+    var theme: String?
+    var lastLightTheme: String?
+    var lastDarkTheme: String?
+    var fontSize: String?
+    var compactMode: Bool?
+    var gameMode: Bool?
+    var sparkles: Bool?
+    var animations: Bool?
+    var confirmDelete: Bool?
+    var completionSound: Bool?
+    var notificationSound: Bool?
+    var defaultView: String?
+    var defaultSort: String?
+    var defaultGroupBy: String?
+    var firstDayOfWeek: Int?
+    var showCompleted: Bool?
+    var focusMinutes: Int?
+    var breakMinutes: Int?
+    var planDayPrompt: Bool?
+    var calendarFiles: [String]?
+    var icsExport: String?
+    var calendarColour: String?
+    var assistant: DAssistant?
+
+    var focusLength: Int { max(1, focusMinutes ?? 25) }
+    var breakLength: Int { max(1, breakMinutes ?? 5) }
+}
+
+struct DAssistant: Decodable {
+    var url: String?
+    var model: String?
+    var shareTasks: Bool?
+    var autoApply: Bool?
 }
 
 struct DTask: Decodable, Identifiable {

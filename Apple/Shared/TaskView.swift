@@ -16,6 +16,7 @@ struct TaskView: View {
     @State private var newProject = ""
     @State private var editingNotes = false
     @State private var parentOpen = false
+    @State private var mapOpen = false
 
     var body: some View {
         let _ = model.rev
@@ -245,6 +246,18 @@ struct TaskView: View {
                     .listRowInsets(EdgeInsets())
             }
 
+            Section {
+                #if os(iOS)
+                NavigationLink(destination: MindMapView(taskId: taskId)) {
+                    Label(T("Edit mind map"), systemImage: "point.3.connected.trianglepath.dotted")
+                }
+                #else
+                Button { mapOpen = true } label: {
+                    Label(T("Edit mind map"), systemImage: "point.3.connected.trianglepath.dotted")
+                }
+                #endif
+            }
+
             CommentsSection(taskId: taskId)
             AttachmentsSection(taskId: taskId)
         }
@@ -269,6 +282,18 @@ struct TaskView: View {
                 .accessibilityLabel(L("delete"))
             }
         }
+        #if os(macOS)
+        .sheet(isPresented: $mapOpen) {
+            SheetContainer {
+                MindMapView(taskId: taskId)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button(T("Done")) { mapOpen = false } }
+                    }
+            }
+            .environmentObject(model)
+            .frame(minWidth: 860, minHeight: 600)
+        }
+        #endif
         .sheet(isPresented: $parentOpen) {
             ParentPicker(taskId: taskId).environmentObject(model)
         }

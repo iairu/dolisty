@@ -60,8 +60,8 @@ struct TasksView: View {
             model.core.cloudSyncNow()
         }
         .toolbar {
-            if listId == "today" {
-                ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .primaryAction) {
+                if listId == "today" {
                     Button { model.planning = true } label: { Image(systemName: "sun.max") }
                         .help(T("Plan my day"))
                         .accessibilityLabel(T("Plan my day"))
@@ -408,6 +408,7 @@ struct TaskMenu: View {
         } label: {
             Label(T("Move to"), systemImage: "folder")
         }
+        Button { FocusClock.shared.focus(on: row.id) } label: { Label(T("Focus on this"), systemImage: "timer") }
         Button {
             if let copy = model.core.duplicate(id: row.id) {
                 model.changed()

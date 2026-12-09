@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
     @Published var confirm: Confirm?
     /// "Plan my day" on screen.
     @Published var planning = false
+    /// A burst of sparks after a task is completed (game mode).
+    @Published var sparkle: UUID?
     private var timer: Timer?
     /// The decoded data and the revision it is of (see `data`).
     var dataCache: (rev: Int, data: DData)?
@@ -80,6 +82,7 @@ final class AppModel: ObservableObject {
         if active {
             // Offered once a day when Settings ask for it.
             if core.planDayDue() { planning = true }
+            FocusClock.shared.catchUp()
             timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
                 DispatchQueue.global(qos: .utility).async {
                     if core.tick() {
@@ -97,6 +100,15 @@ final class AppModel: ObservableObject {
         let got = core.toggle(id: id)
         if got.completed {
             toast(got.nextDue.map { L("toast_repeat", $0) } ?? L("toast_done"))
+            let prefs = data.prefs
+            if (prefs.gameMode ?? true) && (prefs.sparkles ?? true) && (prefs.animations ?? true) {
+                let burst = UUID()
+                sparkle = burst
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    if self.sparkle == burst { self.sparkle = nil }
+                }
+            }
+            if prefs.completionSound ?? false { Sound.play(.done) }
         }
         changed()
     }
@@ -118,6 +130,10 @@ final class AppModel: ObservableObject {
         case "logbook": return L("list_logbook")
         case "page:tags": return T("Tags")
         case "page:history": return T("History Log")
+        case "page:focus": return T("Focus")
+        case "page:habits": return T("Habits")
+        case "page:karma": return T("Karma & Activity")
+        case "page:stats": return T("Statistics")
         default:
             if id.hasPrefix("query:") { return String(id.dropFirst("query:".count)) }
             return core.lists().first { $0.id == id }?.name ?? L("list_today")

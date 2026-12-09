@@ -101,6 +101,7 @@ struct MainView: View {
             }
         }
         .toasts(model)
+        .sparkles(model)
         .confirmations(model)
         .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
             PlanDaySheet().environmentObject(model).tint(.brand)
