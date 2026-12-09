@@ -49,7 +49,7 @@
 "find_address" = "찾기";
 "finish_sign_in" = "로그인 완료";
 "folder_address" = "폴더 주소";
-"folder_explain" = "Dolisty는 이 폴더에 파일 하나(dolisty.sync)만 둡니다. 웹 앱에서는 서버가 이 페이지를 허용해야 합니다(CORS).";
+"folder_explain" = "Dolisty는 이 폴더에 암호화된 파일 하나만 둡니다. 웹 앱에서는 서버가 이 페이지를 허용해야 합니다(CORS).";
 "game_mode" = "카르마와 레벨";
 "import_json" = "JSON 가져오기";
 "karma_line" = "레벨 %1$@ · %2$@점 · %3$@일 연속";

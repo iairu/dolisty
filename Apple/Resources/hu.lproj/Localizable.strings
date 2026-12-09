@@ -49,7 +49,7 @@
 "find_address" = "Keresés";
 "finish_sign_in" = "Bejelentkezés befejezése";
 "folder_address" = "Mappa címe";
-"folder_explain" = "A Dolisty egyetlen fájlt tart ebben a mappában, a dolisty.sync-et. A webalkalmazásban a szervernek engedélyeznie kell ezt az oldalt (CORS).";
+"folder_explain" = "A Dolisty egyetlen titkosított fájlt tart ebben a mappában. A webalkalmazásban a szervernek engedélyeznie kell ezt az oldalt (CORS).";
 "game_mode" = "Karma és szintek";
 "import_json" = "JSON importálása";
 "karma_line" = "%1$@. szint · %2$@ pont · %3$@ napos sorozat";

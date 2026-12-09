@@ -1,5 +1,17 @@
 package app.dolisty.ui
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -73,17 +85,34 @@ fun PageContent(state: AppState, id: String) {
     }
 }
 
-/** The Dolisty mark: a ring with a gap, and a tick through it. */
+/** The Dolisty mark from the brand book: a ring with a gap and the tick that leaves through it (120-unit box). */
 @Composable
-fun DolistyMark(modifier: Modifier) {
-    val red = Brand
-    Canvas(modifier) {
-        val w = size.minDimension
-        val stroke = w * 0.12f
-        drawArc(red, startAngle = -40f, sweepAngle = 300f, useCenter = false, style = Stroke(stroke, cap = StrokeCap.Round),
-            topLeft = Offset(stroke / 2, stroke / 2), size = androidx.compose.ui.geometry.Size(w - stroke, w - stroke))
-        drawLine(red, Offset(w * 0.30f, w * 0.52f), Offset(w * 0.46f, w * 0.68f), strokeWidth = stroke, cap = StrokeCap.Round)
-        drawLine(red, Offset(w * 0.46f, w * 0.68f), Offset(w * 0.92f, w * 0.18f), strokeWidth = stroke, cap = StrokeCap.Round)
+fun DolistyMark(modifier: Modifier, color: Color = Brand) {
+    Canvas(modifier.graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)) {
+        val k = size.minDimension / 120f
+        fun p(x: Float, y: Float) = Offset(x * k, y * k)
+        drawCircle(color, radius = 34f * k, center = p(56f, 70f), style = Stroke(12f * k))
+        // The gap the tick leaves through.
+        drawLine(Color.Black, p(64f, 66f), p(98f, 4.8f), strokeWidth = 23f * k, blendMode = BlendMode.Clear)
+        val tick = Path().apply { moveTo(40f * k, 63f * k); lineTo(54f * k, 84f * k); lineTo(94f * k, 12f * k) }
+        drawPath(tick, color, style = Stroke(12f * k, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
+
+/** The logo: the mark, then "dolisty" in lower case with "do" heavy and "listy" light. */
+@Composable
+fun DolistyLogo(modifier: Modifier = Modifier, size: Int = 30) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        DolistyMark(Modifier.size(size.dp))
+        Spacer(Modifier.width((size / 3).dp))
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.ExtraBold)) { append("do") }
+                withStyle(SpanStyle(fontWeight = FontWeight.Light)) { append("listy") }
+            },
+            fontSize = (size * 0.8f).sp,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 

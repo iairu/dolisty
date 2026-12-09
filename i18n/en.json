@@ -258,7 +258,7 @@
   "Dolisty Dark": "Dolisty Dark",
   "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.": "Dolisty for Mac. Your tasks stay on this Mac and on your own devices; nothing goes to a Dolisty server.",
   "Dolisty for phones. Your tasks stay on this phone and on your own computers; nothing goes to a server.": "Dolisty for phones. Your tasks stay on this phone and on your own computers; nothing goes to a server.",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).",
   "Dolisty Light": "Dolisty Light",
   "Dolisty reminder: {title}": "Dolisty reminder: {title}",
   "Dolisty title bar": "Dolisty title bar",

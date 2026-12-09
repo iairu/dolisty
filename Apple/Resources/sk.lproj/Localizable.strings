@@ -49,7 +49,7 @@
 "find_address" = "Hľadať";
 "finish_sign_in" = "Dokončiť prihlásenie";
 "folder_address" = "Adresa priečinka";
-"folder_explain" = "Dolisty si v tomto priečinku uchováva jeden súbor, dolisty.sync. Vo webovej aplikácii musí server túto stránku povoliť (CORS).";
+"folder_explain" = "Dolisty si v tomto priečinku uchováva jeden šifrovaný súbor. Vo webovej aplikácii musí server túto stránku povoliť (CORS).";
 "game_mode" = "Karma a úrovne";
 "import_json" = "Importovať JSON";
 "karma_line" = "Úroveň %1$@ · %2$@ bodov · séria %3$@ dní";

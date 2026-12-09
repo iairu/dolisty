@@ -530,9 +530,7 @@ private fun Drawer(state: AppState, lists: List<ListItem>, pick: (String) -> Uni
     LazyColumn(Modifier.padding(horizontal = 12.dp)) {
         item {
             Row(Modifier.padding(start = 12.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DolistyMark(Modifier.size(30.dp))
-                Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                DolistyLogo(Modifier.weight(1f))
                 IconButton(onClick = { state.undo() }, enabled = undo.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, T("Undo")) }
                 IconButton(onClick = { state.redo() }, enabled = undo.canRedo) { Icon(Icons.AutoMirrored.Filled.Redo, T("Redo")) }
                 AddMenu(state)

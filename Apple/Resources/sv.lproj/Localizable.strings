@@ -49,7 +49,7 @@
 "find_address" = "Sök";
 "finish_sign_in" = "Slutför inloggningen";
 "folder_address" = "Mappens adress";
-"folder_explain" = "Dolisty har en fil, dolisty.sync, i den här mappen. I webbappen måste servern tillåta den här sidan (CORS).";
+"folder_explain" = "Dolisty har en krypterad fil i den här mappen. I webbappen måste servern tillåta den här sidan (CORS).";
 "game_mode" = "Karma och nivåer";
 "import_json" = "Importera JSON";
 "karma_line" = "Nivå %1$@ · %2$@ poäng · svit på %3$@ dagar";

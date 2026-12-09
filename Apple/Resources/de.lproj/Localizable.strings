@@ -49,7 +49,7 @@
 "find_address" = "Suchen";
 "finish_sign_in" = "Anmeldung abschließen";
 "folder_address" = "Ordneradresse";
-"folder_explain" = "Dolisty legt in diesem Ordner eine Datei ab, dolisty.sync. In der Web-App muss der Server diese Seite zulassen (CORS).";
+"folder_explain" = "Dolisty legt in diesem Ordner eine verschlüsselte Datei ab. In der Web-App muss der Server diese Seite zulassen (CORS).";
 "game_mode" = "Karma und Stufen";
 "import_json" = "JSON importieren";
 "karma_line" = "Stufe %1$@ · %2$@ Punkte · %3$@-Tage-Serie";

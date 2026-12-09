@@ -49,7 +49,7 @@
 "find_address" = "Cerca";
 "finish_sign_in" = "Completa l'accesso";
 "folder_address" = "Indirizzo della cartella";
-"folder_explain" = "Dolisty tiene un solo file, dolisty.sync, in questa cartella. Nell'app web il server deve consentire questa pagina (CORS).";
+"folder_explain" = "Dolisty tiene un solo file cifrato in questa cartella. Nell'app web il server deve consentire questa pagina (CORS).";
 "game_mode" = "Karma e livelli";
 "import_json" = "Importa JSON";
 "karma_line" = "Livello %1$@ · %2$@ punti · serie di %3$@ giorni";

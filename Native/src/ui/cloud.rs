@@ -349,7 +349,7 @@ impl App {
                                 .desired_width(360.0)
                                 .id(Id::unique("cloud-webdav-url")),
                         );
-                        ui.label(muted(t("Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).")));
+                        ui.label(muted(t("Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).")));
                     });
                     ui.end_row();
                     ui.label(t("User name"));

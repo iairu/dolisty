@@ -870,7 +870,7 @@
   "Cloud sync is on.": "Bulut eşitleme açık.",
   "Code from Dropbox": "Dropbox'tan gelen kod",
   "Connect": "Bağlan",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty bu klasörde tek bir dosya tutar: dolisty.sync. Web uygulamasında sunucunun bu sayfaya izin vermesi gerekir (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty bu klasörde şifrelenmiş tek bir dosya tutar. Web uygulamasında sunucunun bu sayfaya izin vermesi gerekir (CORS).",
   "Dropbox (Apps folder)": "Dropbox (Uygulamalar klasörü)",
   "Dropbox did not send a sign-in token.": "Dropbox oturum açma belirteci göndermedi.",
   "Finish sign-in": "Oturum açmayı bitir",

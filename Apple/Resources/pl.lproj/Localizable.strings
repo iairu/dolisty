@@ -49,7 +49,7 @@
 "find_address" = "Znajdź";
 "finish_sign_in" = "Dokończ logowanie";
 "folder_address" = "Adres folderu";
-"folder_explain" = "Dolisty trzyma w tym folderze jeden plik, dolisty.sync. W aplikacji webowej serwer musi zezwalać tej stronie (CORS).";
+"folder_explain" = "Dolisty trzyma w tym folderze jeden zaszyfrowany plik. W aplikacji webowej serwer musi zezwalać tej stronie (CORS).";
 "game_mode" = "Karma i poziomy";
 "import_json" = "Importuj JSON";
 "karma_line" = "Poziom %1$@ · %2$@ pkt · seria %3$@ dni";

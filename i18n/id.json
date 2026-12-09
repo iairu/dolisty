@@ -789,7 +789,7 @@
   "Cloud sync is on.": "Sinkronisasi cloud aktif.",
   "Code from Dropbox": "Kode dari Dropbox",
   "Connect": "Hubungkan",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty menyimpan satu file, dolisty.sync, di folder ini. Di aplikasi web, server harus mengizinkan halaman ini (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty menyimpan satu file terenkripsi di folder ini. Di aplikasi web, server harus mengizinkan halaman ini (CORS).",
   "Dropbox (Apps folder)": "Dropbox (folder Aplikasi)",
   "Dropbox did not send a sign-in token.": "Dropbox tidak mengirim token masuk.",
   "Finish sign-in": "Selesaikan masuk",

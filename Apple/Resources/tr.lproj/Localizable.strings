@@ -49,7 +49,7 @@
 "find_address" = "Bul";
 "finish_sign_in" = "Oturum açmayı bitir";
 "folder_address" = "Klasör adresi";
-"folder_explain" = "Dolisty bu klasörde tek bir dosya tutar: dolisty.sync. Web uygulamasında sunucunun bu sayfaya izin vermesi gerekir (CORS).";
+"folder_explain" = "Dolisty bu klasörde şifrelenmiş tek bir dosya tutar. Web uygulamasında sunucunun bu sayfaya izin vermesi gerekir (CORS).";
 "game_mode" = "Karma ve seviyeler";
 "import_json" = "JSON içe aktar";
 "karma_line" = "Seviye %1$@ · %2$@ puan · %3$@ günlük seri";

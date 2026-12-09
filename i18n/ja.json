@@ -789,7 +789,7 @@
   "Cloud sync is on.": "クラウド同期をオンにしました。",
   "Code from Dropbox": "Dropbox のコード",
   "Connect": "接続",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty はこのフォルダーにファイルを 1 つ（dolisty.sync）だけ置きます。Web アプリでは、サーバーがこのページを許可している必要があります（CORS）。",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty はこのフォルダーに暗号化されたファイルを 1 つだけ置きます。Web アプリでは、サーバーがこのページを許可している必要があります（CORS）。",
   "Dropbox (Apps folder)": "Dropbox（アプリ フォルダー）",
   "Dropbox did not send a sign-in token.": "Dropbox からサインイン トークンが届きませんでした。",
   "Finish sign-in": "サインインを完了",

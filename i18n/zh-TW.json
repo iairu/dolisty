@@ -789,7 +789,7 @@
   "Cloud sync is on.": "雲端同步已開啟。",
   "Code from Dropbox": "Dropbox 代碼",
   "Connect": "連線",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty 只在此資料夾中保存一個檔案：dolisty.sync。在網頁版中，伺服器必須允許此頁面（CORS）。",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty 只在此資料夾中保存一個加密檔案。在網頁版中，伺服器必須允許此頁面（CORS）。",
   "Dropbox (Apps folder)": "Dropbox（應用程式資料夾）",
   "Dropbox did not send a sign-in token.": "Dropbox 沒有傳送登入權杖。",
   "Finish sign-in": "完成登入",

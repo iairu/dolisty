@@ -870,7 +870,7 @@
   "Cloud sync is on.": "La synchronisation cloud est activée.",
   "Code from Dropbox": "Code de Dropbox",
   "Connect": "Se connecter",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty conserve un seul fichier, dolisty.sync, dans ce dossier. Dans l'application web, le serveur doit autoriser cette page (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty conserve un seul fichier chiffré dans ce dossier. Dans l'application web, le serveur doit autoriser cette page (CORS).",
   "Dropbox (Apps folder)": "Dropbox (dossier Applications)",
   "Dropbox did not send a sign-in token.": "Dropbox n'a pas envoyé de jeton de connexion.",
   "Finish sign-in": "Terminer la connexion",

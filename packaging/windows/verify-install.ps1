@@ -23,6 +23,10 @@ public static extern uint PrivateExtractIcons(string file, int index, int cx, in
 public static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr wparam, IntPtr lparam);
 [DllImport("user32.dll")]
 public static extern IntPtr GetClassLongPtr(IntPtr hwnd, int index);
+[DllImport("user32.dll")]
+public static extern bool ShowWindow(IntPtr hwnd, int cmd);
+[DllImport("user32.dll")]
+public static extern bool SetForegroundWindow(IntPtr hwnd);
 '@
 
 function Save-Screenshot([string]$name) {
@@ -116,10 +120,20 @@ Start-Sleep -Seconds 2
 
 # Screenshots of the installed app with the sample tasks, for the docs and
 # videos (DOLISTY_DEMO never touches the saved file).
+# A bigger screen first, where the runner allows it.
+try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop; Start-Sleep -Seconds 3 } catch { Write-Host "screen stays at its size: $_" }
 foreach ($page in @('today', 'task', 'board', 'calendar')) {
   $env:DOLISTY_DEMO = '1'; $env:DOLISTY_PAGE = $page
   $shot = Start-Process $exe -PassThru
   Start-Sleep -Seconds 8
+  # The runner's screen is smaller than the app's default window, so
+  # maximize it: the whole window then fits on screen, centred.
+  $shot.Refresh()
+  if ($shot.MainWindowHandle -ne [IntPtr]::Zero) {
+    [Native.Shell]::ShowWindow($shot.MainWindowHandle, 3) | Out-Null
+    [Native.Shell]::SetForegroundWindow($shot.MainWindowHandle) | Out-Null
+    Start-Sleep -Seconds 2
+  }
   Save-Screenshot "app-demo-$page.png"
   Stop-Process -Id $shot.Id -Force
   Start-Sleep -Seconds 2

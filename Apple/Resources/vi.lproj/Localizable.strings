@@ -49,7 +49,7 @@
 "find_address" = "Tìm";
 "finish_sign_in" = "Hoàn tất đăng nhập";
 "folder_address" = "Địa chỉ thư mục";
-"folder_explain" = "Dolisty chỉ giữ một tệp, dolisty.sync, trong thư mục này. Trong ứng dụng web, máy chủ phải cho phép trang này (CORS).";
+"folder_explain" = "Dolisty chỉ giữ một tệp đã mã hóa trong thư mục này. Trong ứng dụng web, máy chủ phải cho phép trang này (CORS).";
 "game_mode" = "Karma và cấp độ";
 "import_json" = "Nhập JSON";
 "karma_line" = "Cấp %1$@ · %2$@ điểm · chuỗi %3$@ ngày";

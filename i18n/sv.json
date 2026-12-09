@@ -870,7 +870,7 @@
   "Cloud sync is on.": "Molnsynk är på.",
   "Code from Dropbox": "Kod från Dropbox",
   "Connect": "Anslut",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty har en fil, dolisty.sync, i den här mappen. I webbappen måste servern tillåta den här sidan (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty har en krypterad fil i den här mappen. I webbappen måste servern tillåta den här sidan (CORS).",
   "Dropbox (Apps folder)": "Dropbox (mappen Appar)",
   "Dropbox did not send a sign-in token.": "Dropbox skickade ingen inloggningstoken.",
   "Finish sign-in": "Slutför inloggningen",

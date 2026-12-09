@@ -789,7 +789,7 @@
   "Cloud sync is on.": "Đã bật đồng bộ qua đám mây.",
   "Code from Dropbox": "Mã từ Dropbox",
   "Connect": "Kết nối",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty chỉ giữ một tệp, dolisty.sync, trong thư mục này. Trong ứng dụng web, máy chủ phải cho phép trang này (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty chỉ giữ một tệp đã mã hóa trong thư mục này. Trong ứng dụng web, máy chủ phải cho phép trang này (CORS).",
   "Dropbox (Apps folder)": "Dropbox (thư mục Ứng dụng)",
   "Dropbox did not send a sign-in token.": "Dropbox không gửi mã đăng nhập.",
   "Finish sign-in": "Hoàn tất đăng nhập",

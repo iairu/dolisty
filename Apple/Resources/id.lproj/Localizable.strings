@@ -49,7 +49,7 @@
 "find_address" = "Cari";
 "finish_sign_in" = "Selesaikan masuk";
 "folder_address" = "Alamat folder";
-"folder_explain" = "Dolisty menyimpan satu file, dolisty.sync, di folder ini. Di aplikasi web, server harus mengizinkan halaman ini (CORS).";
+"folder_explain" = "Dolisty menyimpan satu file terenkripsi di folder ini. Di aplikasi web, server harus mengizinkan halaman ini (CORS).";
 "game_mode" = "Karma dan level";
 "import_json" = "Impor JSON";
 "karma_line" = "Level %1$@ · %2$@ poin · rentetan %3$@ hari";

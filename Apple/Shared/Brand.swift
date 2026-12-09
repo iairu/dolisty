@@ -52,18 +52,20 @@ struct DolistyIcon: View {
     }
 }
 
-/// The icon and the name, for the top of the lists.
+/// The logo, for the top of the lists: the mark in Tick Red, then
+/// "dolisty" in lower case with "do" heavy and "listy" light.
 struct BrandHeader: View {
     var size: CGFloat = 24
 
     var body: some View {
-        HStack(spacing: 8) {
-            DolistyIcon(size: size)
-            Text(L("app_name"))
-                .font(.system(size: size * 0.75, weight: .bold, design: .rounded))
+        HStack(spacing: size * 0.3) {
+            DolistyMark(color: Color(red: 232 / 255, green: 50 / 255, blue: 31 / 255))
+                .frame(width: size, height: size)
+            (Text("do").fontWeight(.heavy) + Text("listy").fontWeight(.light))
+                .font(.system(size: size * 0.85))
                 .foregroundColor(.primary)
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(L("app_name"))
     }
 }

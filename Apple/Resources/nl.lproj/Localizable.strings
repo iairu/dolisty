@@ -49,7 +49,7 @@
 "find_address" = "Zoeken";
 "finish_sign_in" = "Aanmelden voltooien";
 "folder_address" = "Adres van de map";
-"folder_explain" = "Dolisty bewaart één bestand, dolisty.sync, in deze map. In de webapp moet de server deze pagina toestaan (CORS).";
+"folder_explain" = "Dolisty bewaart één versleuteld bestand in deze map. In de webapp moet de server deze pagina toestaan (CORS).";
 "game_mode" = "Karma en niveaus";
 "import_json" = "JSON importeren";
 "karma_line" = "Niveau %1$@ · %2$@ punten · reeks van %3$@ dagen";

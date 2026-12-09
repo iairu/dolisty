@@ -870,7 +870,7 @@
   "Cloud sync is on.": "क्लाउड सिंक चालू है।",
   "Code from Dropbox": "Dropbox से मिला कोड",
   "Connect": "कनेक्ट करें",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty इस फ़ोल्डर में एक ही फ़ाइल रखता है, dolisty.sync। वेब ऐप में सर्वर को इस पेज की अनुमति देनी होगी (CORS)।",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty इस फ़ोल्डर में एक ही एन्क्रिप्टेड फ़ाइल रखता है। वेब ऐप में सर्वर को इस पेज की अनुमति देनी होगी (CORS)।",
   "Dropbox (Apps folder)": "Dropbox (Apps फ़ोल्डर)",
   "Dropbox did not send a sign-in token.": "Dropbox ने साइन-इन टोकन नहीं भेजा।",
   "Finish sign-in": "साइन-इन पूरा करें",

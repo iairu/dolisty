@@ -870,7 +870,7 @@
   "Cloud sync is on.": "A felhőszinkronizálás be van kapcsolva.",
   "Code from Dropbox": "Kód a Dropboxtól",
   "Connect": "Csatlakozás",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "A Dolisty egyetlen fájlt tart ebben a mappában, a dolisty.sync-et. A webalkalmazásban a szervernek engedélyeznie kell ezt az oldalt (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "A Dolisty egyetlen titkosított fájlt tart ebben a mappában. A webalkalmazásban a szervernek engedélyeznie kell ezt az oldalt (CORS).",
   "Dropbox (Apps folder)": "Dropbox (Alkalmazások mappa)",
   "Dropbox did not send a sign-in token.": "A Dropbox nem küldött bejelentkezési tokent.",
   "Finish sign-in": "Bejelentkezés befejezése",

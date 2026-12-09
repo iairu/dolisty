@@ -49,7 +49,7 @@
 "find_address" = "查找";
 "finish_sign_in" = "完成登录";
 "folder_address" = "文件夹地址";
-"folder_explain" = "Dolisty 只在此文件夹中保存一个文件：dolisty.sync。在网页版中，服务器必须允许此页面（CORS）。";
+"folder_explain" = "Dolisty 只在此文件夹中保存一个加密文件。在网页版中，服务器必须允许此页面（CORS）。";
 "game_mode" = "业力与等级";
 "import_json" = "导入 JSON";
 "karma_line" = "等级 %1$@ · %2$@ 分 · 连续 %3$@ 天";

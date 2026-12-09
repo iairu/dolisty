@@ -789,7 +789,7 @@
   "Cloud sync is on.": "클라우드 동기화가 켜졌습니다.",
   "Code from Dropbox": "Dropbox 코드",
   "Connect": "연결",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty는 이 폴더에 파일 하나(dolisty.sync)만 둡니다. 웹 앱에서는 서버가 이 페이지를 허용해야 합니다(CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty는 이 폴더에 암호화된 파일 하나만 둡니다. 웹 앱에서는 서버가 이 페이지를 허용해야 합니다(CORS).",
   "Dropbox (Apps folder)": "Dropbox(앱 폴더)",
   "Dropbox did not send a sign-in token.": "Dropbox가 로그인 토큰을 보내지 않았습니다.",
   "Finish sign-in": "로그인 완료",

@@ -870,7 +870,7 @@
   "Cloud sync is on.": "Cloudsynchronisatie staat aan.",
   "Code from Dropbox": "Code van Dropbox",
   "Connect": "Verbinden",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty bewaart één bestand, dolisty.sync, in deze map. In de webapp moet de server deze pagina toestaan (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty bewaart één versleuteld bestand in deze map. In de webapp moet de server deze pagina toestaan (CORS).",
   "Dropbox (Apps folder)": "Dropbox (map Apps)",
   "Dropbox did not send a sign-in token.": "Dropbox stuurde geen aanmeldtoken.",
   "Finish sign-in": "Aanmelden voltooien",

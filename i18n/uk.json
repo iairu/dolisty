@@ -897,7 +897,7 @@
   "Cloud sync is on.": "Синхронізацію через хмару ввімкнено.",
   "Code from Dropbox": "Код із Dropbox",
   "Connect": "Під'єднати",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty зберігає в цій папці один файл, dolisty.sync. У вебзастосунку сервер має дозволяти цю сторінку (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty зберігає в цій папці один зашифрований файл. У вебзастосунку сервер має дозволяти цю сторінку (CORS).",
   "Dropbox (Apps folder)": "Dropbox (папка «Програми»)",
   "Dropbox did not send a sign-in token.": "Dropbox не надіслав токен входу.",
   "Finish sign-in": "Завершити вхід",

@@ -49,7 +49,7 @@
 "find_address" = "検索";
 "finish_sign_in" = "サインインを完了";
 "folder_address" = "フォルダーのアドレス";
-"folder_explain" = "Dolisty はこのフォルダーにファイルを 1 つ（dolisty.sync）だけ置きます。Web アプリでは、サーバーがこのページを許可している必要があります（CORS）。";
+"folder_explain" = "Dolisty はこのフォルダーに暗号化されたファイルを 1 つだけ置きます。Web アプリでは、サーバーがこのページを許可している必要があります（CORS）。";
 "game_mode" = "カルマとレベル";
 "import_json" = "JSON をインポート";
 "karma_line" = "レベル %1$@ · %2$@ ポイント · %3$@ 日連続";

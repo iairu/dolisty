@@ -897,7 +897,7 @@
   "Cloud sync is on.": "Synchronizace přes cloud je zapnutá.",
   "Code from Dropbox": "Kód z Dropboxu",
   "Connect": "Připojit",
-  "Dolisty keeps one file, dolisty.sync, in this folder. In the web app, the server must allow this page (CORS).": "Dolisty si v této složce uchovává jeden soubor, dolisty.sync. Ve webové aplikaci musí server tuto stránku povolit (CORS).",
+  "Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).": "Dolisty si v této složce uchovává jeden šifrovaný soubor. Ve webové aplikaci musí server tuto stránku povolit (CORS).",
   "Dropbox (Apps folder)": "Dropbox (složka Apps)",
   "Dropbox did not send a sign-in token.": "Dropbox neposlal přihlašovací token.",
   "Finish sign-in": "Dokončit přihlášení",

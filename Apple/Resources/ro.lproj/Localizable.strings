@@ -49,7 +49,7 @@
 "find_address" = "Găsiți";
 "finish_sign_in" = "Finalizați conectarea";
 "folder_address" = "Adresa dosarului";
-"folder_explain" = "Dolisty păstrează un singur fișier, dolisty.sync, în acest dosar. În aplicația web, serverul trebuie să permită această pagină (CORS).";
+"folder_explain" = "Dolisty păstrează un singur fișier criptat în acest dosar. În aplicația web, serverul trebuie să permită această pagină (CORS).";
 "game_mode" = "Karma și niveluri";
 "import_json" = "Importați JSON";
 "karma_line" = "Nivelul %1$@ · %2$@ puncte · serie de %3$@ zile";
