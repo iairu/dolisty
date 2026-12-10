@@ -967,5 +967,7 @@
   "Move under another task": "Mută sub altă sarcină",
   "Move up": "Mută în sus",
   "Preview": "Previzualizare",
-  "Saturday": "Sâmbătă"
+  "Saturday": "Sâmbătă",
+  "Colour by": "Colorează după",
+  "Colour: {colour}": "Culoare: {colour}"
 }

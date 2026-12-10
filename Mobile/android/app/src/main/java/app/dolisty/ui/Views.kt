@@ -70,6 +70,9 @@ import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -130,10 +133,14 @@ fun Modifier.dropTarget(hover: ((Boolean) -> Unit)? = null, drop: (String) -> Un
 /** A task as a card, on a board, a calendar day or in the matrix. */
 @Composable
 fun TaskCard(state: AppState, row: TaskRow, modifier: Modifier = Modifier) {
+    val mark = state.colourMark(row)?.let { if (row.checked) it.copy(alpha = 0.45f) else it }
     Row(
         modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
             .background(MaterialTheme.colorScheme.background, RoundedCornerShape(10.dp))
+            // The colour switch's bar, down the card's left edge.
+            .drawBehind { if (mark != null) drawRect(mark, size = Size(4.dp.toPx(), size.height)) }
             .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
             .dragTask(row.id)
             .clickable { state.openTask(row.id) }
@@ -367,7 +374,7 @@ private fun MonthGrid(
                                 .padding(horizontal = 5.dp, vertical = 1.dp),
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.padding(top = 3.dp)) {
-                            for (t in dayTasks.take(4)) Box(Modifier.size(6.dp).background(priorityColor(t.priority.toInt()), CircleShape))
+                            for (t in dayTasks.take(4)) Box(Modifier.size(6.dp).background(state.taskColour(t.priority, t.projectColor), CircleShape))
                             for (e in events.take(2)) Box(Modifier.size(6.dp).background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), CircleShape))
                         }
                     }
@@ -487,7 +494,7 @@ private fun WeekGrid(state: AppState, listId: String, start: String, showComplet
                                     .fillMaxWidth()
                                     .height(hour * (length / 60f) - 2.dp)
                                     .padding(horizontal = 1.dp)
-                                    .background(parseColor(t.projectColor.ifEmpty { "#E8321F" }).copy(alpha = 0.28f), RoundedCornerShape(4.dp))
+                                    .background((if (t.projectColor.isEmpty() && !state.colourByPriority) Brand else state.taskColour(t.priority, t.projectColor)).copy(alpha = 0.28f), RoundedCornerShape(4.dp))
                                     .dragTask(t.id)
                                     .clickable { state.openTask(t.id) },
                             ) {
@@ -679,7 +686,7 @@ private fun TimelineBarView(state: AppState, bar: app.dolisty.core.TimelineBar, 
             .offset { IntOffset((shownX + 2.dp.toPx()).roundToInt(), 0) }
             .width(with(density) { shownWidth.toDp() })
             .height(24.dp)
-            .background(parseColor(bar.color, Brand), RoundedCornerShape(6.dp))
+            .background(state.taskColour(bar.priority, bar.color), RoundedCornerShape(6.dp))
             .clickable { state.openTask(bar.id) }
             .then(gesture("move")),
         verticalAlignment = Alignment.CenterVertically,

@@ -940,5 +940,7 @@
   "Move under another task": "Sposta sotto un’altra attività",
   "Move up": "Sposta su",
   "Preview": "Anteprima",
-  "Saturday": "Sabato"
+  "Saturday": "Sabato",
+  "Colour by": "Colora per",
+  "Colour: {colour}": "Colore: {colour}"
 }

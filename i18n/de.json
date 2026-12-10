@@ -940,5 +940,7 @@
   "Move under another task": "Unter eine andere Aufgabe verschieben",
   "Move up": "Nach oben",
   "Preview": "Vorschau",
-  "Saturday": "Samstag"
+  "Saturday": "Samstag",
+  "Colour by": "Einfärben nach",
+  "Colour: {colour}": "Farbe: {colour}"
 }

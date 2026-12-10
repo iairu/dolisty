@@ -979,5 +979,7 @@
   "Move under another task": "Presunúť pod inú úlohu",
   "Move up": "Posunúť nahor",
   "Preview": "Náhľad",
-  "Saturday": "Sobota"
+  "Saturday": "Sobota",
+  "Colour by": "Farbiť podľa",
+  "Colour: {colour}": "Farba: {colour}"
 }

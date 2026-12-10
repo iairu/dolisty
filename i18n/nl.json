@@ -940,5 +940,7 @@
   "Move under another task": "Onder een andere taak plaatsen",
   "Move up": "Omhoog",
   "Preview": "Voorbeeld",
-  "Saturday": "Zaterdag"
+  "Saturday": "Zaterdag",
+  "Colour by": "Kleuren op",
+  "Colour: {colour}": "Kleur: {colour}"
 }

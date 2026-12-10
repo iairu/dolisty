@@ -543,7 +543,9 @@ pub struct Settings {
     pub default_group_by: String,
     /// 0 = Sunday, 1 = Monday.
     pub first_day_of_week: u8,
-    /// What colours tasks in the calendar: `project` or `priority`.
+    /// What colours tasks in the list, board, calendar, matrix and
+    /// timeline: `project` or `priority`. (Named for the calendar, where
+    /// the switch started.)
     pub calendar_colour: String,
     pub show_completed: bool,
     pub sidebar_open: bool,

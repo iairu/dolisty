@@ -19,7 +19,10 @@ struct TimelineRow {
     id: String,
     title: String,
     project: String,
+    /// The project's colour, for the project's heading.
     colour: Color32,
+    /// The bar's colour: the project's or the priority's, as switched.
+    bar: Color32,
     from: NaiveDate,
     to: NaiveDate,
     has_deadline: bool,
@@ -565,7 +568,7 @@ impl App {
                     for id in &boxes[i] {
                         if let Some(t) = self.data.task(id) {
                             let row = self.row_for(t);
-                            self.task_row(ui, &row);
+                            self.task_row(ui, &row, true);
                         }
                     }
                 });
@@ -635,18 +638,19 @@ impl App {
             .filter(|t| !t.is_note())
             .filter_map(|t| {
                 let (from, to) = timeline_span(t)?;
+                // The project's colour; grey for tasks outside any
+                // project, such as the Inbox.
+                let project = t
+                    .project_id
+                    .as_deref()
+                    .and_then(|id| self.data.project(id))
+                    .and_then(|pr| theme::parse_hex(&pr.color));
                 (to >= start && from <= end).then(|| TimelineRow {
                     id: t.id.clone(),
                     title: t.display_title().to_string(),
                     project: self.data.project_name(t.project_id.as_deref()),
-                    // The project's colour; grey for tasks outside any
-                    // project, such as the Inbox.
-                    colour: t
-                        .project_id
-                        .as_deref()
-                        .and_then(|id| self.data.project(id))
-                        .and_then(|pr| theme::parse_hex(&pr.color))
-                        .unwrap_or(p.muted),
+                    colour: project.unwrap_or(p.muted),
+                    bar: self.task_colour(t.priority, project),
                     from,
                     to,
                     has_deadline: t.deadline.is_some(),
@@ -718,8 +722,9 @@ impl App {
                 let mut change: Option<(String, BarDrag, i64)> = None;
                 let edge = 6.0_f32.min(day_w / 3.0);
                 for row in &rows {
-                    let TimelineRow { id, title, project, colour, from, to, has_deadline } = row;
+                    let TimelineRow { id, title, project, colour, bar: fill, from, to, has_deadline } = row;
                     let colour = *colour;
+                    let fill = *fill;
                     if *project != last {
                         last = project.clone();
                         painter.circle_filled(pos2(origin.x + 4.0, y + 13.0), 4.0, colour);
@@ -803,18 +808,18 @@ impl App {
                     painter.rect_filled(
                         shown,
                         CornerRadius::same(5),
-                        colour.gamma_multiply(if hot { 0.55 } else { 0.35 }),
+                        fill.gamma_multiply(if hot { 0.55 } else { 0.35 }),
                     );
                     painter.rect_filled(
                         Rect::from_min_size(shown.min, vec2(4.0, shown.height())),
                         CornerRadius::same(2),
-                        colour,
+                        fill,
                     );
                     if hot && right.is_some() {
                         painter.rect_filled(
                             Rect::from_min_size(pos2(shown.right() - 4.0, shown.top()), vec2(4.0, shown.height())),
                             CornerRadius::same(2),
-                            colour,
+                            fill,
                         );
                     }
                     if *has_deadline {

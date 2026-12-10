@@ -859,5 +859,7 @@
   "Move under another task": "移到另一個任務下",
   "Move up": "上移",
   "Preview": "預覽",
-  "Saturday": "星期六"
+  "Saturday": "星期六",
+  "Colour by": "著色方式",
+  "Colour: {colour}": "顏色:{colour}"
 }

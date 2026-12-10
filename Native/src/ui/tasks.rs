@@ -84,13 +84,81 @@ impl App {
         }
     }
 
-    /// A task's colour in the calendar: its project's (grey outside any
-    /// project) or its priority's, as chosen in the calendar.
-    fn calendar_colour(&self, row: &Row) -> Color32 {
-        if self.data.settings.calendar_colour == "priority" {
-            self.pal.priority(row.priority)
+    /// Whether tasks are coloured by priority rather than by project, as
+    /// chosen with the colour switch (shared by every task view).
+    pub(crate) fn colour_by_priority(&self) -> bool {
+        self.data.settings.calendar_colour == "priority"
+    }
+
+    /// A task's colour in the calendar and on the timeline: its project's
+    /// (grey outside any project) or its priority's, as chosen.
+    pub(crate) fn calendar_colour(&self, row: &Row) -> Color32 {
+        self.task_colour(row.priority, row.project_colour)
+    }
+
+    pub(crate) fn task_colour(&self, priority: u8, project: Option<Color32>) -> Color32 {
+        if self.colour_by_priority() {
+            self.pal.priority(priority)
         } else {
-            row.project_colour.unwrap_or(self.pal.muted)
+            project.unwrap_or(self.pal.muted)
+        }
+    }
+
+    /// The bar beside a task in the list, on the board and in the matrix:
+    /// none for a task outside any project, or without a priority.
+    fn colour_mark(&self, row: &Row) -> Option<Color32> {
+        if self.colour_by_priority() {
+            (row.priority < 4).then(|| self.pal.priority(row.priority))
+        } else {
+            row.project_colour
+        }
+    }
+
+    /// Priority or Project: what colours the tasks in every view.
+    pub(crate) fn colour_switch(&mut self, ui: &mut Ui) {
+        let before = self.data.settings.calendar_colour.clone();
+        let colour = &mut self.data.settings.calendar_colour;
+        if colour != "priority" {
+            *colour = "project".into();
+        }
+        ui.selectable_value(colour, "priority".to_string(), t("Priority"))
+            .on_hover_text(t("Colour tasks by priority"));
+        ui.selectable_value(colour, "project".to_string(), t("Project"))
+            .on_hover_text(t("Colour tasks by project"));
+        if self.data.settings.calendar_colour != before {
+            self.settings_changed();
+        }
+    }
+
+    /// The colour switch as a small menu beside Sort and Group (the header
+    /// has little room left).
+    fn colour_menu(&mut self, ui: &mut Ui) {
+        let by_priority = self.colour_by_priority();
+        let mut pick = by_priority;
+        let response = ui
+            .menu_button(t("Colour"), |ui| {
+                ui.set_min_width(150.0);
+                if ui
+                    .selectable_value(&mut pick, false, t("Colour tasks by project"))
+                    .clicked()
+                    || ui
+                        .selectable_value(&mut pick, true, t("Colour tasks by priority"))
+                        .clicked()
+                {
+                    ui.close();
+                }
+            })
+            .response;
+        response
+            .on_hover_text(if by_priority {
+                t("Colour tasks by priority")
+            } else {
+                t("Colour tasks by project")
+            })
+            .widget_info(|| WidgetInfo::labeled(Role::Button, true, t("Colour by")));
+        if pick != by_priority {
+            self.data.settings.calendar_colour = if pick { "priority" } else { "project" }.into();
+            self.settings_changed();
         }
     }
 
@@ -251,6 +319,10 @@ impl App {
                                 if matches!(self.mode, Mode::List | Mode::Board) {
                                     self.sort_combo(ui);
                                     self.group_combo(ui);
+                                }
+                                // The calendar has the switch in its own bar.
+                                if self.mode != Mode::Calendar {
+                                    self.colour_menu(ui);
                                 }
                             } else {
                                 self.view_options_menu(ui);
@@ -434,6 +506,15 @@ impl App {
                 for s in SortBy::ALL {
                     ui.selectable_value(&mut self.sort, s, s.label());
                 }
+                ui.separator();
+            }
+            if self.mode != Mode::Calendar {
+                ui.label(
+                    egui::RichText::new(t("Colour by"))
+                        .font(theme::mono(10.5))
+                        .color(p.muted),
+                );
+                ui.horizontal(|ui| self.colour_switch(ui));
                 ui.separator();
             }
             let mut show = self.data.settings.show_completed;
@@ -850,7 +931,7 @@ impl App {
                         self.rows_under(id, 0, &mut rows);
                     }
                     for row in &rows {
-                        self.task_row(ui, row);
+                        self.task_row(ui, row, true);
                     }
                 }
                 ui.add_space(40.0);
@@ -892,8 +973,11 @@ impl App {
         });
     }
 
-    pub(crate) fn task_row(&mut self, ui: &mut Ui, row: &Row) {
+    /// One line of the list. `mark` adds the colour bar of the colour
+    /// switch (the list and the matrix; not the open task's subtasks).
+    pub(crate) fn task_row(&mut self, ui: &mut Ui, row: &Row, mark: bool) {
         let p = self.pal;
+        let mark = if mark { self.colour_mark(row) } else { None };
         let compact = self.compact();
         let height = if compact { 32.0 } else { 44.0 };
         let (rect, response) =
@@ -1011,6 +1095,22 @@ impl App {
                 rect.bottom(),
                 Stroke::new(1.0, p.line.gamma_multiply(0.7)),
             );
+            if let Some(colour) = mark {
+                // The calendar chip's bar, left of the fold arrow.
+                let x = arrow_rect.left();
+                painter.rect_filled(
+                    Rect::from_min_max(
+                        pos2(x - 3.0, rect.top() + height * 0.22),
+                        pos2(x, rect.bottom() - height * 0.22),
+                    ),
+                    CornerRadius::same(2),
+                    if row.checked {
+                        colour.gamma_multiply(0.45)
+                    } else {
+                        colour
+                    },
+                );
+            }
             if row.kids {
                 widgets::paint_arrow(painter, arrow_rect.center(), row.collapsed, p.muted);
             }
@@ -1312,6 +1412,7 @@ impl App {
 
     fn card(&mut self, ui: &mut Ui, row: &Row) {
         let p = self.pal;
+        let mark = self.colour_mark(row);
         let width = ui.available_width();
         let colour = if row.checked { p.muted } else { p.text };
         let title = {
@@ -1374,6 +1475,23 @@ impl App {
                 Stroke::new(1.0, if response.hovered() { p.muted } else { p.line }),
                 StrokeKind::Inside,
             );
+            if let Some(colour) = mark {
+                // The calendar chip's bar, down the card's left edge.
+                painter.rect_filled(
+                    Rect::from_min_max(rect.min, pos2(rect.left() + 4.0, rect.bottom())),
+                    CornerRadius {
+                        nw: 8,
+                        sw: 8,
+                        ne: 0,
+                        se: 0,
+                    },
+                    if row.checked {
+                        colour.gamma_multiply(0.45)
+                    } else {
+                        colour
+                    },
+                );
+            }
             if let Some(check) = &check {
                 widgets::paint_checkbox(
                     painter,
@@ -1542,18 +1660,7 @@ impl App {
                 ui.selectable_value(&mut self.week_view, true, t("Week"));
                 ui.selectable_value(&mut self.week_view, false, t("Month"));
                 ui.separator();
-                let before = self.data.settings.calendar_colour.clone();
-                let colour = &mut self.data.settings.calendar_colour;
-                if colour != "priority" {
-                    *colour = "project".into();
-                }
-                ui.selectable_value(colour, "priority".to_string(), t("Priority"))
-                    .on_hover_text(t("Colour tasks by priority"));
-                ui.selectable_value(colour, "project".to_string(), t("Project"))
-                    .on_hover_text(t("Colour tasks by project"));
-                if self.data.settings.calendar_colour != before {
-                    self.settings_changed();
-                }
+                self.colour_switch(ui);
                 // From the current month, the week view opens on this week.
                 if self.week_view
                     && !was_week

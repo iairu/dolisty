@@ -859,5 +859,7 @@
   "Move under another task": "Pindahkan ke bawah tugas lain",
   "Move up": "Pindah ke atas",
   "Preview": "Pratinjau",
-  "Saturday": "Sabtu"
+  "Saturday": "Sabtu",
+  "Colour by": "Warnai menurut",
+  "Colour: {colour}": "Warna: {colour}"
 }

@@ -940,5 +940,7 @@
   "Move under another task": "Áthelyezés egy másik feladat alá",
   "Move up": "Feljebb",
   "Preview": "Előnézet",
-  "Saturday": "Szombat"
+  "Saturday": "Szombat",
+  "Colour by": "Színezés",
+  "Colour: {colour}": "Szín: {colour}"
 }

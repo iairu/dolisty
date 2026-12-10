@@ -859,5 +859,7 @@
   "Move under another task": "別のタスクの下へ移動",
   "Move up": "上へ移動",
   "Preview": "プレビュー",
-  "Saturday": "土曜日"
+  "Saturday": "土曜日",
+  "Colour by": "色分け",
+  "Colour: {colour}": "色: {colour}"
 }

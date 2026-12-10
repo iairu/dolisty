@@ -263,6 +263,13 @@ struct TasksView: View {
                     .pickerStyle(.inline)
                 }
             }
+            dropdown(compact ? colourLabel : T("Colour: {colour}", ["colour": colourLabel]), icon: "paintpalette", help: T("Colour by")) {
+                Picker(T("Colour by"), selection: Binding(get: { model.colourByPriority }, set: { model.setColourByPriority($0) })) {
+                    Text(T("Project")).tag(false)
+                    Text(T("Priority")).tag(true)
+                }
+                .pickerStyle(.inline)
+            }
             if sorting {
                 dropdown(compact ? label(of: current.sort, in: sortChoices) : T("Sort: {sort}", ["sort": label(of: current.sort, in: sortChoices)]), icon: "arrow.up.arrow.down", help: T("Sort by")) {
                     Picker(T("Sort by"), selection: Binding(get: { current.sort }, set: { s in setLook { $0.sort = s } })) {
@@ -283,6 +290,8 @@ struct TasksView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
     }
+
+    private var colourLabel: String { model.colourByPriority ? T("Priority") : T("Project") }
 
     private func dropdown<Content: View>(_ title: String, icon: String, help: String, @ViewBuilder content: () -> Content) -> some View {
         Menu(content: content) {
@@ -401,6 +410,15 @@ struct TaskRowView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             TaskCheckbox(row: row)
+                .overlay(alignment: .leading) {
+                    // The colour switch's bar (not on the task screen's subtasks).
+                    if !opensOnTap, let colour = model.colourMark(row) {
+                        RoundedRectangle(cornerRadius: 1.5)
+                            .fill(colour.opacity(row.checked ? 0.45 : 1))
+                            .frame(width: 3, height: 20)
+                            .offset(x: -9)
+                    }
+                }
             #if os(iOS)
             NavigationLink(destination: TaskView(taskId: row.id)) { label }
             #else

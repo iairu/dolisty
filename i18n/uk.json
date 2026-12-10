@@ -967,5 +967,7 @@
   "Move under another task": "Перемістити під інше завдання",
   "Move up": "Перемістити вгору",
   "Preview": "Попередній перегляд",
-  "Saturday": "Субота"
+  "Saturday": "Субота",
+  "Colour by": "Фарбувати за",
+  "Colour: {colour}": "Колір: {colour}"
 }

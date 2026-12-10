@@ -940,5 +940,7 @@
   "Move under another task": "किसी दूसरे कार्य के नीचे ले जाएँ",
   "Move up": "ऊपर ले जाएँ",
   "Preview": "पूर्वावलोकन",
-  "Saturday": "शनिवार"
+  "Saturday": "शनिवार",
+  "Colour by": "इसके अनुसार रंगें",
+  "Colour: {colour}": "रंग: {colour}"
 }

@@ -146,6 +146,8 @@ class DSettings(o: JSONObject) {
     val focusLength = maxOf(1, o.int("focusMinutes") ?: 25)
     val breakLength = maxOf(1, o.int("breakMinutes") ?: 5)
     val planDayPrompt = o.bool("planDayPrompt") ?: false
+    /** What colours tasks in every view: `project` or `priority` (named for the desktop calendar, where the switch started). */
+    val calendarColour = o.str("calendarColour") ?: "project"
     val assistant: JSONObject = o.optJSONObject("assistant") ?: JSONObject()
 }
 

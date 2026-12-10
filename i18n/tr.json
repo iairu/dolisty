@@ -940,5 +940,7 @@
   "Move under another task": "Başka bir görevin altına taşı",
   "Move up": "Yukarı taşı",
   "Preview": "Önizleme",
-  "Saturday": "Cumartesi"
+  "Saturday": "Cumartesi",
+  "Colour by": "Renklendir",
+  "Colour: {colour}": "Renk: {colour}"
 }

@@ -940,5 +940,7 @@
   "Move under another task": "Flytta under en annan uppgift",
   "Move up": "Flytta upp",
   "Preview": "Förhandsgranska",
-  "Saturday": "Lördag"
+  "Saturday": "Lördag",
+  "Colour by": "Färga efter",
+  "Colour: {colour}": "Färg: {colour}"
 }

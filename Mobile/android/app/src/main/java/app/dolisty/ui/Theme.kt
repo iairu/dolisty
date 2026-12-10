@@ -140,3 +140,23 @@ fun DolistyTheme(state: AppState, content: @Composable () -> Unit) {
 
 private fun Color.blend(other: Color, amount: Float) = other.copy(alpha = amount).compositeOver(this)
 private fun Color.luminance(): Float = 0.2126f * red + 0.7152f * green + 0.0722f * blue
+
+// -- Colour by project or priority (one switch for every view) ---------------
+
+/** Tasks are coloured by priority rather than by project, as on the desktop. */
+val AppState.colourByPriority: Boolean get() = data.prefs.calendarColour == "priority"
+
+fun AppState.setColourByPriority(on: Boolean) = patchSettings(mapOf("calendarColour" to if (on) "priority" else "project"))
+
+/** A task's colour in the calendar and on the timeline: its priority's, or its project's (grey outside any project). */
+@Composable
+fun AppState.taskColour(priority: UByte, projectColor: String): Color =
+    if (colourByPriority) priorityColor(priority.toInt()) else parseColor(projectColor.ifEmpty { "#6B6163" })
+
+/** The bar beside a task in the list, on the board and in the matrix: none outside any project, or without a priority. */
+@Composable
+fun AppState.colourMark(row: app.dolisty.core.TaskRow): Color? = when {
+    colourByPriority -> if (row.priority < 4u) priorityColor(row.priority.toInt()) else null
+    row.projectColor.isEmpty() -> null
+    else -> parseColor(row.projectColor)
+}

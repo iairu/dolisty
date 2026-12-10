@@ -967,5 +967,7 @@
   "Move under another task": "Przenieś pod inne zadanie",
   "Move up": "Przenieś w górę",
   "Preview": "Podgląd",
-  "Saturday": "Sobota"
+  "Saturday": "Sobota",
+  "Colour by": "Koloruj według",
+  "Colour: {colour}": "Kolor: {colour}"
 }

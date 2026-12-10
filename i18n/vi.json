@@ -859,5 +859,7 @@
   "Move under another task": "Chuyển vào dưới một việc khác",
   "Move up": "Chuyển lên",
   "Preview": "Xem trước",
-  "Saturday": "Thứ Bảy"
+  "Saturday": "Thứ Bảy",
+  "Colour by": "Tô màu theo",
+  "Colour: {colour}": "Màu: {colour}"
 }

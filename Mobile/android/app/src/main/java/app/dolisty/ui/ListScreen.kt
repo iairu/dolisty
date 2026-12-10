@@ -60,6 +60,7 @@ import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.LibraryAddCheck
 import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.TaskAlt
@@ -105,6 +106,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -336,6 +341,10 @@ private fun Controls(state: AppState, listId: String, look: ListLook, mode: Stri
             Dropdown(groupChoices.firstOrNull { it.first == look.group }?.second ?: look.group, Icons.Outlined.Widgets, T("Group by"), groupChoices) {
                 state.saveLook(listId, look.copy(group = it))
             }
+        }
+        val colourChoices = listOf("project" to T("Project"), "priority" to T("Priority"))
+        Dropdown(if (state.colourByPriority) T("Priority") else T("Project"), Icons.Outlined.Palette, T("Colour by"), colourChoices) {
+            state.setColourByPriority(it == "priority")
         }
         if (sorting) {
             Dropdown(sortChoices.firstOrNull { it.first == look.sort }?.second ?: look.sort, Icons.AutoMirrored.Filled.Sort, T("Sort by"), sortChoices) {
@@ -772,8 +781,11 @@ fun TaskRowView(
     moveDown: (() -> Unit)? = null,
     startSelecting: (() -> Unit)? = null,
     showCollapser: Boolean = true,
+    /** The colour switch's bar beside the checkbox (not on the task screen's subtasks). */
+    mark: Boolean = true,
 ) {
     var menu by remember { mutableStateOf(false) }
+    val markColour = if (mark) state.colourMark(row)?.let { if (row.checked) it.copy(alpha = 0.45f) else it } else null
     Box {
         Row(
             Modifier
@@ -781,6 +793,12 @@ fun TaskRowView(
                 .background(
                     if (selected == true) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                 )
+                .drawBehind {
+                    if (markColour != null && selected == null) {
+                        val x = (16 + row.depth.toInt() * 24 - 9).dp.toPx()
+                        drawRoundRect(markColour, Offset(x, 12.dp.toPx()), Size(3.dp.toPx(), 20.dp.toPx()), CornerRadius(1.5.dp.toPx()))
+                    }
+                }
                 .combinedClickable(
                     onClick = { (onOpen ?: { state.openTask(row.id) })() },
                     onLongClick = if (selected == null) ({ menu = true }) else null,

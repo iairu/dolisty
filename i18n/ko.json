@@ -859,5 +859,7 @@
   "Move under another task": "다른 작업 아래로 이동",
   "Move up": "위로 이동",
   "Preview": "미리 보기",
-  "Saturday": "토요일"
+  "Saturday": "토요일",
+  "Colour by": "색상 기준",
+  "Colour: {colour}": "색상: {colour}"
 }
