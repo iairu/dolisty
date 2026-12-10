@@ -349,8 +349,15 @@ enum FlowCheck {
     }
 
     private static func field(placeholder: String) -> NSTextField? {
-        views(NSTextField.self, in: ui?.contentView).first {
-            $0.isEditable && ($0.placeholderString ?? $0.placeholderAttributedString?.string) == placeholder
+        views(NSTextField.self, in: ui?.contentView).first { field in
+            guard field.isEditable else { return false }
+            let cell = field.cell as? NSTextFieldCell
+            let hints = [
+                field.placeholderString, field.placeholderAttributedString?.string,
+                cell?.placeholderString, cell?.placeholderAttributedString?.string,
+                field.accessibilityPlaceholderValue(), field.accessibilityLabel(),
+            ]
+            return hints.contains { $0 == placeholder }
         }
     }
 

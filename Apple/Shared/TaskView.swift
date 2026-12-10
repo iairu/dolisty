@@ -105,7 +105,7 @@ struct TaskView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L("done"))
-                    TextField(L("task"), text: $title)
+                    TextField(L("task"), text: $title, prompt: Text(L("task")))
                         .labelsHidden()
                         .font(.headline)
                         .onChange(of: title) { now in
@@ -176,7 +176,7 @@ struct TaskView: View {
                     }
                     Button(L("clear"), role: .destructive) { edit { _ = model.core.setDue(id: taskId, date: nil, time: nil) } }
                 }
-                TextField(L("date_hint"), text: $typedDate)
+                TextField(L("date_hint"), text: $typedDate, prompt: Text(L("date_hint")))
                     .labelsHidden()
                     .submitLabel(.done)
                     .onSubmit {
@@ -241,7 +241,7 @@ struct TaskView: View {
                 Button { parentOpen = true } label: {
                     Label(parentLabel(task), systemImage: "arrow.turn.down.right")
                 }
-                TextField(L("tags_hint"), text: $tags)
+                TextField(L("tags_hint"), text: $tags, prompt: Text(L("tags_hint")))
                     .labelsHidden()
                     .plainInput()
                     .submitLabel(.done)
