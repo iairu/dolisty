@@ -379,6 +379,11 @@ struct TagsView: View {
                 .foregroundColor(.secondary)
         }
         .contentShape(Rectangle())
+        #if os(macOS)
+        // As the footer says: a click on the tag shows its tasks (the
+        // circle on the left still picks it for a filter).
+        .onTapGesture { model.selectedList = "query:@" + tag.name }
+        #endif
         .contextMenu { tagMenu(tag.name) }
         .swipeActions {
             Button(role: .destructive) { model.deleteTag(tag.name) } label: { Label(T("Remove"), systemImage: "trash") }

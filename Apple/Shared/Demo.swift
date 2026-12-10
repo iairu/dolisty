@@ -14,6 +14,18 @@ enum Demo {
     static var lists: Bool { arguments.contains("-DolistyLists") }
     /// Open the Settings window on a Mac (`-DolistySettings`), for its screenshot.
     static var settings: Bool { arguments.contains("-DolistySettings") }
+    /// Show Today as a list, board, calendar, matrix or timeline
+    /// (`-DolistyMode board`), for screenshots and the click check.
+    static var mode: String? {
+        guard let i = arguments.firstIndex(of: "-DolistyMode"), i + 1 < arguments.count else { return nil }
+        return arguments[i + 1]
+    }
+    /// Start on this list or page (`-DolistyList page:history`), for the
+    /// click check of the Mac's other pages.
+    static var list: String? {
+        guard let i = arguments.firstIndex(of: "-DolistyList"), i + 1 < arguments.count else { return nil }
+        return arguments[i + 1]
+    }
 
     /// Adds the sample tasks and returns the one worth opening.
     static func seed(_ core: Dolisty) -> String? {
@@ -41,7 +53,7 @@ enum Demo {
             _ = add("Make the charts", work, priority: 3, parent: report)
         }
         _ = add("Pay the electricity bill", home, priority: 1, due: "yesterday")
-        _ = add("Call the dentist", home, priority: 2, due: "today 14:30")
+        let dentist = add("Call the dentist", home, priority: 2, due: "today 14:30")
         _ = add("Review pull requests", work, priority: 2, due: "today")
         _ = add("Prepare the slides for the client", work, priority: 3, due: "today")
         _ = add("Water the plants", home, priority: 4, due: "today")
@@ -50,6 +62,9 @@ enum Demo {
         _ = add("Plan the team offsite", work, priority: 3, due: "next week")
         _ = add("Read the book club novel", "inbox", priority: 4)
         _ = add("Clean out the garage", "someday", priority: 4)
+        // A tag and a habit, so Tags and Habits have something to click.
+        if let dentist = dentist { _ = core.setTags(id: dentist, tags: ["health"]) }
+        _ = core.createRecord(kind: "habit", json: ##"{"name":"Stretch","color":"#1E9E6A","daysOfWeek":[],"sortOrder":1}"##, label: "Add habit")
         return report
     }
 }
