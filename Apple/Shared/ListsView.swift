@@ -69,6 +69,9 @@ struct ListsView: View {
     @ViewBuilder private func content(_ lists: [ListItem]) -> some View {
         let data = model.data
         let counts = Dictionary(lists.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        #if os(iOS)
+        // The level and XP bar sits on top of the iPhone list. On the Mac it
+        // stays on the Karma page only, as in the desktop app.
         if model.core.preferences().gameMode {
             let karma = model.core.karma()
             Section {
@@ -81,6 +84,7 @@ struct ListsView: View {
                 .padding(.vertical, 2)
             }
         }
+        #endif
         Section {
             ForEach(lists.filter { $0.kind == "smart" }, id: \.id) { row($0) }
         }
