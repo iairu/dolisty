@@ -387,20 +387,36 @@ struct ShortcutsSheet: View {
     }
 }
 
-/// Lets the Settings window be resized (macOS 12 keeps it fixed otherwise),
-/// so it can be made small enough for any screen.
+/// Lets the Settings window be resized (macOS keeps it fixed otherwise),
+/// so it can be made small enough for any screen. SwiftUI sets the
+/// window's style again as the window appears and changes size, so the
+/// view puts `.resizable` back each time it is laid out.
 struct ResizableWindow: NSViewRepresentable {
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async {
-            guard let window = view.window else { return }
-            window.styleMask.insert(.resizable)
-            window.minSize = NSSize(width: 600, height: 360)
+    final class Marker: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            apply()
         }
-        return view
+
+        override func layout() {
+            super.layout()
+            apply()
+        }
+
+        func apply() {
+            guard let window = window else { return }
+            if !window.styleMask.contains(.resizable) { window.styleMask.insert(.resizable) }
+            let min = NSSize(width: 600, height: 360)
+            if window.minSize != min { window.minSize = min }
+            if window.maxSize.width < 10_000 { window.maxSize = NSSize(width: 10_000, height: 10_000) }
+        }
     }
 
-    func updateNSView(_ nsView: NSView, context: Context) {}
+    func makeNSView(context: Context) -> NSView { Marker() }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        DispatchQueue.main.async { (nsView as? Marker)?.apply() }
+    }
 }
 
 extension View {
