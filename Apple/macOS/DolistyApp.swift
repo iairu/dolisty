@@ -101,7 +101,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// Three columns: the lists, a list's tasks, and the task picked.
+/// The lists, a list's tasks and, only while a task is open, that task on
+/// the right. With no task open the tasks take the whole width, so no empty
+/// pane sits beside them.
 struct MainView: View {
     @EnvironmentObject private var model: AppModel
 
@@ -110,16 +112,13 @@ struct MainView: View {
             if #available(macOS 13.0, *) {
                 NavigationSplitView {
                     ListsView().navigationSplitViewColumnWidth(min: 190, ideal: 220)
-                } content: {
-                    tasks.navigationSplitViewColumnWidth(min: 320, ideal: 420)
                 } detail: {
-                    detail
+                    main
                 }
             } else {
                 NavigationView {
                     ListsView().frame(minWidth: 190)
-                    tasks.frame(minWidth: 320)
-                    detail
+                    main
                 }
             }
         }
@@ -143,11 +142,24 @@ struct MainView: View {
         }
     }
 
-    @ViewBuilder private var detail: some View {
-        if let id = model.selectedTask {
-            TaskView(taskId: id).id(id)
-        } else {
-            EmptyState(text: L("app_name"), systemImage: "checkmark.circle")
+    /// The tasks, with the open task beside them. The task pane is left out
+    /// entirely when nothing is open rather than showing an empty placeholder.
+    private var main: some View {
+        HSplitView {
+            tasks.frame(minWidth: 320, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
+            if let id = model.selectedTask {
+                TaskView(taskId: id).id(id)
+                    .frame(minWidth: 320, idealWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button { model.selectedTask = nil } label: {
+                                Image(systemName: "sidebar.right")
+                            }
+                            .help(L("close"))
+                            .accessibilityLabel(L("close"))
+                        }
+                    }
+            }
         }
     }
 }
