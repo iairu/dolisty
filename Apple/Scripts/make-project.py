@@ -16,7 +16,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 apple = os.path.dirname(here)
 
 VERSION = '0.5.4'
-BUILD = '503'
+BUILD = '504'
 IOS_MIN = '15.0'
 MAC_MIN = '12.0'
 
