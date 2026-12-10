@@ -286,6 +286,16 @@
       "source": "/app",
       "destination": "/app/",
       "permanent": true
+    },
+    {
+      "source": "/:page(trust|brand|feature-gaps)/",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:dir(letters|vs)/:slug/",
+      "destination": "/:dir/:slug",
+      "permanent": true
     }
   ]
 }
