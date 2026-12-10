@@ -71,7 +71,10 @@ struct DolistyMacApp: App {
             SettingsView()
                 .environmentObject(model)
                 .themed(model)
-                .frame(width: 560, height: 680)
+                // Resizable, down to a size that fits small screens; each
+                // page of Settings scrolls inside it.
+                .frame(minWidth: 600, idealWidth: 780, maxWidth: .infinity,
+                       minHeight: 360, idealHeight: 620, maxHeight: .infinity)
         }
     }
 }
@@ -83,6 +86,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ThinScrollers.shared.start()
         // Sync runs while Dolisty is open on a Mac, in front or not.
         AppModel.shared.setActive(true)
+        if Demo.settings {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                let action = ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 13, minorVersion: 0, patchVersion: 0))
+                    ? "showSettingsWindow:" : "showPreferencesWindow:"
+                NSApp.sendAction(Selector((action)), to: nil, from: nil)
+            }
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

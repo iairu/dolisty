@@ -358,3 +358,34 @@ struct ShortcutsSheet: View {
         .frame(width: 440)
     }
 }
+
+/// Lets the Settings window be resized (macOS 12 keeps it fixed otherwise),
+/// so it can be made small enough for any screen.
+struct ResizableWindow: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        DispatchQueue.main.async {
+            guard let window = view.window else { return }
+            window.styleMask.insert(.resizable)
+            window.minSize = NSSize(width: 600, height: 360)
+        }
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {}
+}
+
+extension View {
+    /// A page of Settings: grouped and scrolling on macOS 13 and later, and
+    /// in a scroll view of its own on macOS 12, whose forms do not scroll.
+    @ViewBuilder func settingsPage() -> some View {
+        if #available(macOS 13.0, *) {
+            self.formStyle(.grouped)
+        } else {
+            ScrollView {
+                self.padding(20)
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+            }
+        }
+    }
+}
