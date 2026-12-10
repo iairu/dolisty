@@ -117,6 +117,7 @@ struct TaskView: View {
                     .accessibilityLabel(L("done"))
                     TextField(L("task"), text: $title)
                         .font(.headline)
+                        .accessibilityIdentifier("task-title")
                         .onChange(of: title) { now in
                             if loadedId == taskId, !now.trimmingCharacters(in: .whitespaces).isEmpty, now != task.title {
                                 _ = model.core.setTitle(id: taskId, title: now)

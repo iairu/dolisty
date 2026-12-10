@@ -313,6 +313,7 @@ private struct HabitRow: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(weekday(day))
+                    .accessibilityIdentifier("habit-day-" + day)
                 }
             }
         }

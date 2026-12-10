@@ -275,6 +275,17 @@ jobs:
             osascript -e 'quit app "Dolisty"' || true
             sleep 3
           done
+      # Calendar (month and week), matrix, timeline, mind map, History,
+      # Tags, Habits, Focus, Karma and Statistics: real clicks, a
+      # screenshot after each and a check of what each click should do.
+      - name: Click through the other views and pages of the Mac app
+        working-directory: Apple
+        continue-on-error: true
+        run: Scripts/click-views.sh build/DerivedData/Build/Products/Release/Dolisty.app ../screenshots/clicks
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-macos-clicks
+          path: screenshots/clicks/*
       - uses: actions/upload-artifact@v7
         with:
           name: screenshots-macos

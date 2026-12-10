@@ -49,6 +49,7 @@ final class AppModel: ObservableObject {
         if Demo.requested, let id = Demo.seed(core) {
             rev += 1
             if Demo.lists { selectedList = nil }
+            if let list = Demo.list { selectedList = list }
             if let mode = Demo.mode {
                 var look = ListLook.of("today", model: self)
                 look.mode = mode
