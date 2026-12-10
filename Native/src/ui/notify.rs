@@ -1,9 +1,9 @@
-//! Reminders as the system's own notifications. On Windows the coming
-//! reminders are handed to Windows ahead of time (see `crate::toast`), so
-//! they come with Dolisty closed or in the tray; the window then only shows
-//! what Windows was not given: snoozes from its own window, place reminders
-//! and the test reminder. Elsewhere this does nothing and reminders show in
-//! Dolisty's own window.
+//! Reminders as the system's own notifications. On Windows and on a Mac the
+//! coming reminders are handed to the system ahead of time (see
+//! `crate::toast` and `crate::macnote`), so they come with Dolisty closed or
+//! in the tray; the window then only shows what the system was not given:
+//! snoozes from its own window, place reminders and the test reminder. On
+//! Linux this does nothing and reminders show in Dolisty's own window.
 
 use super::app::App;
 use super::reminder::Reminder;
@@ -13,13 +13,13 @@ use web_time::Instant;
 /// The system's side of reminders, kept by the app.
 #[derive(Default)]
 pub struct SystemReminders {
-    #[cfg(all(windows, not(target_arch = "wasm32")))]
-    worker: Option<crate::toast::Worker>,
+    #[cfg(any(windows, target_os = "macos"))]
+    worker: Option<crate::sysnote::Worker>,
     /// What was handed over last, so only changes go to the system.
-    #[cfg(all(windows, not(target_arch = "wasm32")))]
+    #[cfg(any(windows, target_os = "macos"))]
     last: Option<(
-        Vec<crate::toast::Note>,
-        crate::toast::Style,
+        Vec<crate::sysnote::Note>,
+        crate::sysnote::Style,
         HashSet<String>,
     )>,
     /// Keys of the reminders the system shows by itself.
@@ -28,15 +28,15 @@ pub struct SystemReminders {
 }
 
 /// How far ahead reminders are handed over, and at most how many.
-#[cfg(all(windows, not(target_arch = "wasm32")))]
+#[cfg(any(windows, target_os = "macos"))]
 const AHEAD_HOURS: i64 = 24 * 14;
-#[cfg(all(windows, not(target_arch = "wasm32")))]
+#[cfg(any(windows, target_os = "macos"))]
 const LIMIT: usize = 200;
 
 impl App {
     /// Whether reminders go to the system's notifications.
     pub(crate) fn system_reminders(&self) -> bool {
-        #[cfg(all(windows, not(target_arch = "wasm32")))]
+        #[cfg(any(windows, target_os = "macos"))]
         {
             self.data.settings.system_notifications
                 && self.fixed_now.is_none()
@@ -47,7 +47,7 @@ impl App {
                     .as_ref()
                     .is_some_and(|w| w.failed.load(std::sync::atomic::Ordering::Relaxed))
         }
-        #[cfg(not(all(windows, not(target_arch = "wasm32"))))]
+        #[cfg(not(any(windows, target_os = "macos")))]
         {
             false
         }
@@ -59,9 +59,9 @@ impl App {
         if !self.system_reminders() {
             return false;
         }
-        #[cfg(all(windows, not(target_arch = "wasm32")))]
+        #[cfg(any(windows, target_os = "macos"))]
         {
-            let style = crate::toast::Style::from_settings(&self.data.settings);
+            let style = crate::sysnote::Style::from_settings(&self.data.settings);
             let mut body = reminder.project.clone();
             if !reminder.time.is_empty() {
                 body = if body.is_empty() {
@@ -70,7 +70,7 @@ impl App {
                     format!("{} · {body}", reminder.time)
                 };
             }
-            let note = crate::toast::Note {
+            let note = crate::sysnote::Note {
                 key: String::new(),
                 task_id: reminder.task_id.clone(),
                 title: reminder.title.clone(),
@@ -79,10 +79,10 @@ impl App {
             };
             self.system
                 .worker
-                .get_or_insert_with(crate::toast::Worker::start)
+                .get_or_insert_with(crate::sysnote::Worker::start)
                 .show(note, style);
         }
-        #[cfg(not(all(windows, not(target_arch = "wasm32"))))]
+        #[cfg(not(any(windows, target_os = "macos")))]
         let _ = reminder;
         true
     }
@@ -101,14 +101,14 @@ impl App {
             return;
         }
         self.system.last_check = Some(Instant::now());
-        #[cfg(all(windows, not(target_arch = "wasm32")))]
+        #[cfg(any(windows, target_os = "macos"))]
         self.hand_over();
     }
 
-    #[cfg(all(windows, not(target_arch = "wasm32")))]
+    #[cfg(any(windows, target_os = "macos"))]
     fn hand_over(&mut self) {
         use crate::core::ops;
-        use crate::toast::{Note, Style};
+        use crate::sysnote::{Note, Style};
         use chrono::{Duration, Local, TimeZone};
         let on = self.data.settings.notifications && self.system_reminders();
         if !on && self.system.worker.is_none() {
@@ -179,13 +179,15 @@ impl App {
         self.system.last = Some((notes.clone(), style.clone(), open.clone()));
         self.system
             .worker
-            .get_or_insert_with(crate::toast::Worker::start)
+            .get_or_insert_with(crate::sysnote::Worker::start)
             .sync(notes, style, open, restyle);
     }
 
     /// A task asked for from a notification while this window was open.
     pub(crate) fn open_requests(&mut self) {
-        #[cfg(all(windows, not(target_arch = "wasm32")))]
+        #[cfg(target_os = "macos")]
+        self.mac_responses();
+        #[cfg(windows)]
         {
             if self.store.is_none() || self.fixed_now.is_some() {
                 return;
@@ -204,6 +206,52 @@ impl App {
             let id = id.trim();
             if !id.is_empty() {
                 self.open_detail(id);
+            }
+        }
+    }
+}
+
+#[cfg(target_os = "macos")]
+impl App {
+    /// The buttons and clicks on the Mac's notifications: complete the
+    /// task, snooze its reminder, or show it.
+    fn mac_responses(&mut self) {
+        use super::app::Action;
+        use crate::macnote::Response;
+        if self.store.is_none() || self.fixed_now.is_some() {
+            return;
+        }
+        for response in crate::macnote::responses() {
+            match response {
+                Response::Done(id) => self.act(Action::Complete(vec![id])),
+                Response::Snooze(minutes, id) => {
+                    let Some(task) = self.data.task(&id).filter(|t| !t.is_checked) else {
+                        continue;
+                    };
+                    let note = crate::macnote::Note {
+                        key: String::new(),
+                        task_id: id.clone(),
+                        title: task.display_title().to_string(),
+                        body: self.data.project_name(task.project_id.as_deref()),
+                        at: chrono::Utc::now().timestamp() + minutes * 60,
+                    };
+                    let style = crate::macnote::Style::from_settings(&self.data.settings);
+                    self.system
+                        .worker
+                        .get_or_insert_with(crate::macnote::Worker::start)
+                        .show(note, style);
+                }
+                Response::Open(id) => {
+                    self.hidden = false;
+                    self.window_cmd
+                        .push(eframe::egui::ViewportCommand::Visible(true));
+                    self.window_cmd
+                        .push(eframe::egui::ViewportCommand::Minimized(false));
+                    self.window_cmd.push(eframe::egui::ViewportCommand::Focus);
+                    if !id.is_empty() {
+                        self.open_detail(&id);
+                    }
+                }
             }
         }
     }
