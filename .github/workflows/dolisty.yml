@@ -6,24 +6,17 @@ name: Dolisty
 # started and uninstalled on a real Windows machine. The macOS dmg is
 # switched off until it has been tried on a real Mac.
 #
-# Releases are built and published locally with Scripts/release_dolisty.sh,
-# not here, so a "dolisty-v<version>" tag starts no workflow (the release job
-# below only runs if someone starts this workflow by hand on such a tag).
+# Every push to master publishes a release through builds.yml once all of
+# CI has passed (Scripts/release_dolisty.sh still builds one locally). The
+# release job below only runs if someone starts this workflow by hand on a
+# "dolisty-v<version>" tag.
 # The older Tauri build keeps its own workflow (release.yml, tags v*).
 #
-# Pull requests and feature branches get only the basic checks; the app
-# builds, installers and their checks run on pushes to develop and master
-# (and on a dolisty-v tag started by hand), the only branches with artifacts.
+# Pull requests and feature branches get only the basic checks. Pushes to
+# develop and master run this workflow through builds.yml, which also builds
+# the apps and, on master, publishes a release once everything has passed.
 
 on:
-  push:
-    branches: [master, develop]
-    paths:
-      - 'Native/**'
-      - 'i18n/**'
-      - 'packaging/windows/**'
-      - 'LICENSE'
-      - '.github/workflows/dolisty.yml'
   pull_request:
     paths:
       - 'Native/**'
@@ -32,6 +25,8 @@ on:
       - 'LICENSE'
       - '.github/workflows/dolisty.yml'
   workflow_dispatch:
+  # Pushes to develop and master run this from builds.yml.
+  workflow_call:
 
 concurrency:
   group: dolisty-${{ github.ref }}
@@ -219,7 +214,7 @@ jobs:
           $current = (Get-ChildItem dist\*.msi).Name -replace '^Dolisty-(.*)-x64\.msi$', '$1'
           $tag = gh api "repos/${{ github.repository }}/releases?per_page=100" `
             --jq '.[] | select(.draft | not) | select(.tag_name | startswith("dolisty-v")) | select(any(.assets[]; .name | endswith("-x64.msi"))) | .tag_name' |
-            Where-Object { $_ -ne "dolisty-v$current" } | Select-Object -First 1
+            Where-Object { $_ -ne "dolisty-v$current" -and -not $_.StartsWith("dolisty-v$current-") } | Select-Object -First 1
           if ($tag) {
             gh release download $tag --repo ${{ github.repository }} --pattern '*-x64.msi' --dir previous
             Write-Host "upgrading from $tag to $current"

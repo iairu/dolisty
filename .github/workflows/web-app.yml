@@ -5,9 +5,9 @@ name: Dolisty web app
 on:
   pull_request:
     paths: ['Native/**', '.github/workflows/web-app.yml']
-  push:
-    branches: [master, develop]
-    paths: ['Native/**', '.github/workflows/web-app.yml']
+  workflow_dispatch:
+  # Pushes to develop and master run this from builds.yml.
+  workflow_call:
 
 jobs:
   wasm:

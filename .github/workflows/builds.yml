@@ -1,0 +1,101 @@
+name: Builds and release
+
+# Pushes to develop and master: every check and every app build (the
+# workflows below, called with all their jobs; pull requests only get the
+# basic checks). On master, once all of them have passed, the apps are
+# published as a GitHub release:
+#
+#   dolisty-v<version>           the first master build of a version
+#                                (the version is Native/Cargo.toml's)
+#   dolisty-v<version>-<commit>  later master builds of the same version
+#
+# The website deploys separately (web_deploy.yml); the older Tauri build
+# keeps release.yml.
+
+on:
+  push:
+    branches: [develop, master]
+  workflow_dispatch:
+
+concurrency:
+  group: builds-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Desktop
+    uses: ./.github/workflows/dolisty.yml
+    # Its own tag-release job asks for this; the workflow keeps the rest read-only.
+    permissions:
+      contents: write
+  apple:
+    name: Apple
+    uses: ./.github/workflows/apple.yml
+  mobile:
+    name: Mobile
+    uses: ./.github/workflows/mobile.yml
+    # Its own tag-release job asks for this; the workflow keeps the rest read-only.
+    permissions:
+      contents: write
+  web:
+    name: Web app
+    uses: ./.github/workflows/web-app.yml
+
+  release:
+    name: Publish the release
+    needs: [desktop, apple, mobile, web]
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /Native/Cargo.toml
+            /Native/packaging/RELEASE_NOTES.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: dolisty-x86_64-unknown-linux-gnu
+          path: installers
+      - uses: actions/download-artifact@v8
+        with:
+          name: dolisty-windows-installer
+          path: installers
+      - uses: actions/download-artifact@v8
+        with:
+          name: dolisty-android
+          path: installers
+      - uses: actions/download-artifact@v8
+        with:
+          name: dolisty-ios
+          path: installers
+      - uses: actions/download-artifact@v8
+        with:
+          name: dolisty-macos
+          path: installers
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Native/Cargo.toml | head -n1)
+          tag="dolisty-v$version" title="Dolisty $version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            short=${GITHUB_SHA::7}
+            tag="$tag-$short" title="$title ($short)"
+          fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "$tag is already released"; exit 0
+          fi
+          (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
+          notes=()
+          if head -n1 Native/packaging/RELEASE_NOTES.md | grep -qF "Dolisty $version"; then
+            notes=(--notes-file Native/packaging/RELEASE_NOTES.md)
+          fi
+          gh release create "$tag" installers/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "$title" --generate-notes "${notes[@]}"
+          echo "Released $tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
