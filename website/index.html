@@ -113,6 +113,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
 .hero h1 { font-size: clamp(46px, 8.4vw, 104px); font-weight: 800; letter-spacing: -.045em; line-height: .98; max-width: 13ch; }
 .hero h1 em { font-style: normal; color: var(--red); }
+.hero h1 .hook { display: inline-block; width: .5em; height: .875em; margin-left: .12em; vertical-align: -.12em; }
 .hero .lead { text-align: center; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
@@ -480,7 +481,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   <div class="wrap">
     <div class="hero-text">
       <div class="eyebrow">Free, open source, native on Windows, Mac, Linux and phones</div>
-      <h1>The to-do list where finishing <em>feels like something.</em></h1>
+      <h1>The to-do list where finishing <em>feels like fishing.</em><svg class="hook" viewBox="0 0 48 84" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--red)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="9" r="6"/><path d="M31 15 V56 A14.5 14.5 0 0 1 2 56 V44"/><path d="M2 44 L10.5 53"/></g></svg></h1>
       <p class="lead">Dolisty is a fast desktop task manager for people who run their day from the keyboard. Tasks inside tasks, a mind map for each one, list, board, calendar, matrix and timeline views, a focus timer and habits, and a game mode that pays you in karma for every tick. Now it syncs your devices over your own network or through your own Dropbox, with no Dolisty account.</p>
       <div class="ctas">
         <a class="btn primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="hero-dl-label">Download Dolisty</span></a>
