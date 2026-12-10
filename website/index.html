@@ -113,7 +113,14 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
 .hero h1 { font-size: clamp(46px, 8.4vw, 104px); font-weight: 800; letter-spacing: -.045em; line-height: .98; max-width: 13ch; }
 .hero h1 em { font-style: normal; color: var(--red); }
-.hero h1 .hook { display: inline-block; width: .5em; height: .875em; margin-left: .12em; vertical-align: -.12em; }
+@media (min-width: 901px) { .hero h1 .nw { white-space: nowrap; } }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: start; }
+@media (min-width: 901px) { .hero-top .hero h1, .hero-top h1 { font-size: clamp(46px, 6.2vw, 88px); max-width: none; } .hero-art { margin-top: 12px; } }
+.hero-art { width: 100%; height: auto; display: block; overflow: visible; }
+.hero-art g { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.hero-art .bob { animation: bob 3.2s ease-in-out infinite; transform-box: view-box; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (max-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1fr); } .hero-art { max-width: 420px; margin: 8px auto 0; } }
 .hero .lead { text-align: center; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
@@ -479,9 +486,10 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
 
 <section class="hero">
   <div class="wrap">
+    <div class="hero-top">
     <div class="hero-text">
       <div class="eyebrow">Free, open source, native on Windows, Mac, Linux and phones</div>
-      <h1>The to-do list where finishing <em>feels like fishing.</em><svg class="hook" viewBox="0 0 48 84" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--red)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="9" r="6"/><path d="M31 15 V56 A14.5 14.5 0 0 1 2 56 V44"/><path d="M2 44 L10.5 53"/></g></svg></h1>
+      <h1>The to-do list <span class="nw">where finishing</span> <em class="nw">feels like fishing.</em></h1>
       <p class="lead">Dolisty is a fast desktop task manager for people who run their day from the keyboard. Tasks inside tasks, a mind map for each one, list, board, calendar, matrix and timeline views, a focus timer and habits, and a game mode that pays you in karma for every tick. Now it syncs your devices over your own network or through your own Dropbox, with no Dolisty account.</p>
       <div class="ctas">
         <a class="btn primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="hero-dl-label">Download Dolisty</span></a>
@@ -489,6 +497,18 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
         <a class="btn ghost" href="https://github.com/iairu/dolisty"><svg aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub</a>
       </div>
       <div class="facts"><span>Version 0.5.3</span><span>Starts instantly</span><span>No account</span><span>Syncs on your terms</span><span>MIT licensed</span></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 560 500" role="img" aria-label="A fishing rod with its line, a float on the water and a hook just above a fish"><g>
+      <path d="M610 104 Q440 40 236 24"/><path d="M610 104 L530 76" style="stroke-width:11"/><path d="M548 84 v14"/><circle cx="548" cy="110" r="12"/><path d="M548 110 l7 -7"/>
+      <path d="M236 24 V200"/>
+      <g class="bob"><circle cx="236" cy="216" r="15"/><path d="M221 216 H251"/><path d="M236 231 V318"/><path d="M236 318 V342 a15 15 0 0 1 -30 0 v-10"/><path d="M206 332 l8 9"/></g>
+      <path d="M-40 224 H219"/><path d="M253 224 H580"/>
+      <path d="M40 252 q13 -9 26 0 q13 9 26 0"/><path d="M420 258 q13 -9 26 0 q13 9 26 0"/>
+      <path d="M262 400 C300 338 420 332 486 396 C420 458 300 458 262 400 Z"/><path d="M486 396 L540 356 L528 396 L540 438 Z"/>
+      <circle cx="296" cy="388" r="5"/><path d="M322 372 q-13 28 0 54"/><path d="M262 400 l15 5"/>
+      <path d="M372 346 q24 -30 58 -8"/><path d="M366 448 q14 20 36 16"/>
+      <circle cx="244" cy="388" r="5"/><circle cx="232" cy="372" r="3.5"/>
+    </g></svg>
     </div>
     <div class="stage rv">
       <div class="window">
