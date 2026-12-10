@@ -166,9 +166,15 @@ final class TapTests: XCTestCase {
             XCTFail("\"\(title)\" is not on screen")
             return false
         }
+        // Scroll towards it: sideways on a board, down in a list.
         var tries = 0
         while !text.isHittable && tries < 6 {
-            app.swipeUp()
+            let screen = app.windows.firstMatch.frame
+            if text.frame.maxX > screen.maxX {
+                app.scrollViews.firstMatch.swipeLeft()
+            } else {
+                app.swipeUp()
+            }
             tries += 1
         }
         guard text.isHittable else {

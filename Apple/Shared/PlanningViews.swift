@@ -624,19 +624,24 @@ struct TimelineView: View {
             if bars.isEmpty {
                 EmptyState(text: T("No dated tasks in these five weeks. Give tasks a date and a deadline to see them as bars."), systemImage: "chart.bar.xaxis")
             } else {
-                ScrollView([.horizontal, .vertical]) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        dayHeader(start)
-                        ZStack(alignment: .topLeading) {
-                            grid(start, rows: bars.count)
-                            ForEach(Array(bars.enumerated()), id: \.element.id) { i, bar in
-                                TimelineBarView(bar: bar, start: start, dayWidth: dayWidth, open: open)
-                                    .offset(y: CGFloat(i) * rowHeight + 3)
+                // From the top left: a scroll view alone centred the bars,
+                // so a phone showed them halfway down an empty screen.
+                GeometryReader { geo in
+                    ScrollView([.horizontal, .vertical]) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            dayHeader(start)
+                            ZStack(alignment: .topLeading) {
+                                grid(start, rows: bars.count)
+                                ForEach(Array(bars.enumerated()), id: \.element.id) { i, bar in
+                                    TimelineBarView(bar: bar, start: start, dayWidth: dayWidth, open: open)
+                                        .offset(y: CGFloat(i) * rowHeight + 3)
+                                }
                             }
+                            .frame(width: dayWidth * CGFloat(days), height: CGFloat(bars.count) * rowHeight + 6, alignment: .topLeading)
                         }
-                        .frame(width: dayWidth * CGFloat(days), height: CGFloat(bars.count) * rowHeight + 6, alignment: .topLeading)
+                        .padding(8)
+                        .frame(minWidth: geo.size.width, minHeight: geo.size.height, alignment: .topLeading)
                     }
-                    .padding(8)
                 }
             }
         }
