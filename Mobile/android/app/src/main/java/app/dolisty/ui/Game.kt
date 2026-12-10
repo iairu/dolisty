@@ -406,7 +406,7 @@ private fun HabitEditor(state: AppState, habit: DHabit?, close: () -> Unit) {
                     }
                 }
                 if (days.isEmpty()) Text(T("Every day"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(T("Colour"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
+                Text(T("Color"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
                 ColourGrid(state, colour) { colour = it }
             }
         },

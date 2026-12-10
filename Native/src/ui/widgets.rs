@@ -97,9 +97,23 @@ pub fn paint_checkbox(
     priority: u8,
     hovered: bool,
 ) {
+    let colour = (priority < 4).then(|| p.priority(priority));
+    paint_checkbox_in(painter, p, centre, checked, colour, hovered);
+}
+
+/// The round checkbox with its ring in `colour` (the priority's or the
+/// project's, as the colour switch says); `None` is the plain grey ring.
+pub fn paint_checkbox_in(
+    painter: &Painter,
+    p: &Pal,
+    centre: Pos2,
+    checked: bool,
+    colour: Option<Color32>,
+    hovered: bool,
+) {
     let size = 18.0;
     if p.look.square_checkbox() {
-        paint_square_checkbox(painter, p, centre, checked, priority, hovered);
+        paint_square_checkbox(painter, p, centre, checked, colour, hovered);
         return;
     }
     if checked {
@@ -112,16 +126,17 @@ pub fn paint_checkbox(
         );
         return;
     }
-    let colour = p.priority(priority);
+    let strong = colour.is_some();
+    let colour = colour.unwrap_or(p.priority(4));
     if hovered {
         painter.circle_filled(centre, size / 2.0, colour.gamma_multiply(0.18));
-    } else if priority < 4 {
+    } else if strong {
         painter.circle_filled(centre, size / 2.0, colour.gamma_multiply(0.08));
     }
     painter.circle_stroke(
         centre,
         size / 2.0 - 1.0,
-        Stroke::new(if priority < 4 { 2.0 } else { 1.6 }, colour),
+        Stroke::new(if strong { 2.0 } else { 1.6 }, colour),
     );
 }
 
@@ -131,7 +146,7 @@ fn paint_square_checkbox(
     p: &Pal,
     centre: Pos2,
     checked: bool,
-    priority: u8,
+    colour: Option<Color32>,
     hovered: bool,
 ) {
     let rect = Rect::from_center_size(centre, vec2(14.0, 14.0));
@@ -155,12 +170,12 @@ fn paint_square_checkbox(
             StrokeKind::Inside,
         );
     }
-    // The priority shows as an inner frame.
-    if priority < 4 && !checked {
+    // The priority (or project) shows as an inner frame.
+    if let Some(colour) = colour.filter(|_| !checked) {
         painter.rect_stroke(
             rect.shrink(2.5),
             CornerRadius::ZERO,
-            Stroke::new(1.5, p.priority(priority)),
+            Stroke::new(1.5, colour),
             StrokeKind::Inside,
         );
     }

@@ -276,6 +276,30 @@ extension AppModel {
         if core.patchSettings(json: jsonText(fields)) { changed() }
     }
 
+    // MARK: Colour by project or priority (one switch for every view)
+
+    /// Tasks are coloured by priority rather than by project, as on the
+    /// desktop (its `calendarColour` setting).
+    var colourByPriority: Bool { data.prefs.calendarColour == "priority" }
+
+    func setColourByPriority(_ on: Bool) {
+        patchSettings(["calendarColour": on ? "priority" : "project"])
+    }
+
+    /// A task's colour in the calendar and on the timeline: its priority's,
+    /// or its project's (grey outside any project).
+    func taskColour(priority: UInt8, projectColor: String) -> Color {
+        if colourByPriority { return .priority(priority) }
+        return Color(hex: projectColor.isEmpty ? "#6B6163" : projectColor)
+    }
+
+    /// The checkbox ring's color in the list, on the board and in the
+    /// matrix: none (grey) outside any project, or without a priority.
+    func checkColour(_ row: TaskRow) -> Color? {
+        if colourByPriority { return row.priority < 4 ? .priority(row.priority) : nil }
+        return row.projectColor.isEmpty ? nil : Color(hex: row.projectColor)
+    }
+
     func undo() {
         if let what = core.undo() {
             toast(T("Undone: {label}.", ["label": what]))

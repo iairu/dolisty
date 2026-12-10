@@ -801,7 +801,7 @@ impl App {
         ui.scope(|ui| {
             ui.spacing_mut().item_spacing.y = 0.0;
             for row in &rows {
-                self.task_row(ui, row);
+                self.task_row(ui, row, false);
             }
         });
         if let Some(text) = super::app::pasted_outline(ui.ctx(), Id::unique("detail-subtask")) {

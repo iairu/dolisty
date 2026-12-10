@@ -218,6 +218,7 @@ struct CalendarView: View {
 }
 
 private struct MonthCell: View {
+    @EnvironmentObject private var model: AppModel
     let day: String
     let tasks: [TaskRow]
     let events: [CalendarFeeds.Event]
@@ -263,7 +264,7 @@ private struct MonthCell: View {
                         .lineLimit(1)
                         .padding(.horizontal, 4)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(RoundedRectangle(cornerRadius: 3).fill(Color(hex: t.projectColor.isEmpty ? "#6B6163" : t.projectColor).opacity(0.18)))
+                        .background(RoundedRectangle(cornerRadius: 3).fill(model.taskColour(priority: t.priority, projectColor: t.projectColor).opacity(0.18)))
                         .onTapGesture { open(t.id) }
                         .onDrag { NSItemProvider(object: t.id as NSString) }
                 }
@@ -399,7 +400,7 @@ private struct WeekGrid: View {
                     .padding(3)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                     .frame(height: length / 60 * hourHeight - 2, alignment: .topLeading)
-                    .background(RoundedRectangle(cornerRadius: 4).fill(Color(hex: t.projectColor.isEmpty ? "#E8321F" : t.projectColor).opacity(0.25)))
+                    .background(RoundedRectangle(cornerRadius: 4).fill((t.projectColor.isEmpty && !model.colourByPriority ? Color.brand : model.taskColour(priority: t.priority, projectColor: t.projectColor)).opacity(0.25)))
                     .overlay(alignment: .leading) {
                         Rectangle().fill(Color.priority(t.priority)).frame(width: 2)
                     }
@@ -724,7 +725,7 @@ private struct TimelineBarView: View {
         }
         .foregroundColor(.white)
         .frame(width: shownWidth, height: 24)
-        .background(RoundedRectangle(cornerRadius: 6).fill(Color(hex: bar.color)))
+        .background(RoundedRectangle(cornerRadius: 6).fill(model.taskColour(priority: bar.priority, projectColor: bar.color)))
         .overlay(alignment: .leading) {
             RoundedRectangle(cornerRadius: 2).fill(Color.priority(bar.priority)).frame(width: 3).padding(.vertical, 3)
         }

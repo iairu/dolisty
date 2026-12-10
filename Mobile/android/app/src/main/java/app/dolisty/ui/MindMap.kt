@@ -276,7 +276,7 @@ fun MindMap(state: AppState, taskId: String) {
                         DropdownMenuItem(text = { Text(T("Link")) }, onClick = { menuFor = null; linkFrom = node.id })
                         for (hex in state.core.palette().take(10)) {
                             DropdownMenuItem(
-                                text = { Text(T("Colour")) },
+                                text = { Text(T("Color")) },
                                 leadingIcon = { Box(Modifier.size(14.dp).background(parseColor(hex), RoundedCornerShape(7.dp))) },
                                 onClick = { menuFor = null; node.color = hex; save() },
                             )

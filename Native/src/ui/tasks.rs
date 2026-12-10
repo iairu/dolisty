@@ -84,13 +84,81 @@ impl App {
         }
     }
 
-    /// A task's colour in the calendar: its project's (grey outside any
-    /// project) or its priority's, as chosen in the calendar.
-    fn calendar_colour(&self, row: &Row) -> Color32 {
-        if self.data.settings.calendar_colour == "priority" {
-            self.pal.priority(row.priority)
+    /// Whether tasks are coloured by priority rather than by project, as
+    /// chosen with the colour switch (shared by every task view).
+    pub(crate) fn colour_by_priority(&self) -> bool {
+        self.data.settings.calendar_colour == "priority"
+    }
+
+    /// A task's colour in the calendar and on the timeline: its project's
+    /// (grey outside any project) or its priority's, as chosen.
+    pub(crate) fn calendar_colour(&self, row: &Row) -> Color32 {
+        self.task_colour(row.priority, row.project_colour)
+    }
+
+    pub(crate) fn task_colour(&self, priority: u8, project: Option<Color32>) -> Color32 {
+        if self.colour_by_priority() {
+            self.pal.priority(priority)
         } else {
-            row.project_colour.unwrap_or(self.pal.muted)
+            project.unwrap_or(self.pal.muted)
+        }
+    }
+
+    /// The checkbox ring's colour in the list, on the board and in the
+    /// matrix: none (grey) outside any project, or without a priority.
+    fn check_colour(&self, row: &Row) -> Option<Color32> {
+        if self.colour_by_priority() {
+            (row.priority < 4).then(|| self.pal.priority(row.priority))
+        } else {
+            row.project_colour
+        }
+    }
+
+    /// Priority or Project: what colours the tasks in every view.
+    pub(crate) fn colour_switch(&mut self, ui: &mut Ui) {
+        let before = self.data.settings.calendar_colour.clone();
+        let colour = &mut self.data.settings.calendar_colour;
+        if colour != "priority" {
+            *colour = "project".into();
+        }
+        ui.selectable_value(colour, "priority".to_string(), t("Priority"))
+            .on_hover_text(t("Color tasks by priority"));
+        ui.selectable_value(colour, "project".to_string(), t("Project"))
+            .on_hover_text(t("Color tasks by project"));
+        if self.data.settings.calendar_colour != before {
+            self.settings_changed();
+        }
+    }
+
+    /// The colour switch as a small menu beside Sort and Group (the header
+    /// has little room left).
+    fn colour_menu(&mut self, ui: &mut Ui) {
+        let by_priority = self.colour_by_priority();
+        let mut pick = by_priority;
+        let response = ui
+            .menu_button(t("Color"), |ui| {
+                ui.set_min_width(150.0);
+                if ui
+                    .selectable_value(&mut pick, false, t("Color tasks by project"))
+                    .clicked()
+                    || ui
+                        .selectable_value(&mut pick, true, t("Color tasks by priority"))
+                        .clicked()
+                {
+                    ui.close();
+                }
+            })
+            .response;
+        response
+            .on_hover_text(if by_priority {
+                t("Color tasks by priority")
+            } else {
+                t("Color tasks by project")
+            })
+            .widget_info(|| WidgetInfo::labeled(Role::Button, true, t("Color by")));
+        if pick != by_priority {
+            self.data.settings.calendar_colour = if pick { "priority" } else { "project" }.into();
+            self.settings_changed();
         }
     }
 
@@ -251,6 +319,10 @@ impl App {
                                 if matches!(self.mode, Mode::List | Mode::Board) {
                                     self.sort_combo(ui);
                                     self.group_combo(ui);
+                                }
+                                // The calendar has the switch in its own bar.
+                                if self.mode != Mode::Calendar {
+                                    self.colour_menu(ui);
                                 }
                             } else {
                                 self.view_options_menu(ui);
@@ -434,6 +506,15 @@ impl App {
                 for s in SortBy::ALL {
                     ui.selectable_value(&mut self.sort, s, s.label());
                 }
+                ui.separator();
+            }
+            if self.mode != Mode::Calendar {
+                ui.label(
+                    egui::RichText::new(t("Color by"))
+                        .font(theme::mono(10.5))
+                        .color(p.muted),
+                );
+                ui.horizontal(|ui| self.colour_switch(ui));
                 ui.separator();
             }
             let mut show = self.data.settings.show_completed;
@@ -850,7 +931,7 @@ impl App {
                         self.rows_under(id, 0, &mut rows);
                     }
                     for row in &rows {
-                        self.task_row(ui, row);
+                        self.task_row(ui, row, true);
                     }
                 }
                 ui.add_space(40.0);
@@ -892,8 +973,16 @@ impl App {
         });
     }
 
-    pub(crate) fn task_row(&mut self, ui: &mut Ui, row: &Row) {
+    /// One line of the list. `switched` colours the checkbox as the colour
+    /// switch says (the list and the matrix); otherwise by priority (the
+    /// open task's subtasks, beside its own checkbox).
+    pub(crate) fn task_row(&mut self, ui: &mut Ui, row: &Row, switched: bool) {
         let p = self.pal;
+        let check_colour = if switched {
+            self.check_colour(row)
+        } else {
+            (row.priority < 4).then(|| p.priority(row.priority))
+        };
         let compact = self.compact();
         let height = if compact { 32.0 } else { 44.0 };
         let (rect, response) =
@@ -1015,12 +1104,12 @@ impl App {
                 widgets::paint_arrow(painter, arrow_rect.center(), row.collapsed, p.muted);
             }
             if let Some(check) = &check {
-                widgets::paint_checkbox(
+                widgets::paint_checkbox_in(
                     painter,
                     &p,
                     check_rect.center(),
                     row.checked,
-                    row.priority,
+                    check_colour,
                     check.hovered(),
                 );
             } else {
@@ -1312,6 +1401,7 @@ impl App {
 
     fn card(&mut self, ui: &mut Ui, row: &Row) {
         let p = self.pal;
+        let check_colour = self.check_colour(row);
         let width = ui.available_width();
         let colour = if row.checked { p.muted } else { p.text };
         let title = {
@@ -1375,12 +1465,12 @@ impl App {
                 StrokeKind::Inside,
             );
             if let Some(check) = &check {
-                widgets::paint_checkbox(
+                widgets::paint_checkbox_in(
                     painter,
                     &p,
                     check_rect.center(),
                     row.checked,
-                    row.priority,
+                    check_colour,
                     check.hovered(),
                 );
             }
@@ -1542,18 +1632,7 @@ impl App {
                 ui.selectable_value(&mut self.week_view, true, t("Week"));
                 ui.selectable_value(&mut self.week_view, false, t("Month"));
                 ui.separator();
-                let before = self.data.settings.calendar_colour.clone();
-                let colour = &mut self.data.settings.calendar_colour;
-                if colour != "priority" {
-                    *colour = "project".into();
-                }
-                ui.selectable_value(colour, "priority".to_string(), t("Priority"))
-                    .on_hover_text(t("Colour tasks by priority"));
-                ui.selectable_value(colour, "project".to_string(), t("Project"))
-                    .on_hover_text(t("Colour tasks by project"));
-                if self.data.settings.calendar_colour != before {
-                    self.settings_changed();
-                }
+                self.colour_switch(ui);
                 // From the current month, the week view opens on this week.
                 if self.week_view
                     && !was_week

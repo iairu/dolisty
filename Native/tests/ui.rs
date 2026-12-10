@@ -908,7 +908,7 @@ fn a_project_takes_a_colour_from_the_palette() {
     t.h.get_by_label("Home")
         .click_button(egui::PointerButton::Secondary);
     t.steps();
-    t.click("Colour");
+    t.click("Color");
     assert_eq!(
         t.h.query_all_by_label_contains("#").count(),
         20,

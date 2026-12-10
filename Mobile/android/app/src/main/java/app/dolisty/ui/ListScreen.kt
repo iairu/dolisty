@@ -60,6 +60,7 @@ import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.LibraryAddCheck
 import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.TaskAlt
@@ -336,6 +337,10 @@ private fun Controls(state: AppState, listId: String, look: ListLook, mode: Stri
             Dropdown(groupChoices.firstOrNull { it.first == look.group }?.second ?: look.group, Icons.Outlined.Widgets, T("Group by"), groupChoices) {
                 state.saveLook(listId, look.copy(group = it))
             }
+        }
+        val colourChoices = listOf("project" to T("Project"), "priority" to T("Priority"))
+        Dropdown(if (state.colourByPriority) T("Priority") else T("Project"), Icons.Outlined.Palette, T("Color by"), colourChoices) {
+            state.setColourByPriority(it == "priority")
         }
         if (sorting) {
             Dropdown(sortChoices.firstOrNull { it.first == look.sort }?.second ?: look.sort, Icons.AutoMirrored.Filled.Sort, T("Sort by"), sortChoices) {
@@ -772,6 +777,8 @@ fun TaskRowView(
     moveDown: (() -> Unit)? = null,
     startSelecting: (() -> Unit)? = null,
     showCollapser: Boolean = true,
+    /** The checkbox follows the color switch; false keeps the priority (the task screen's subtasks). */
+    switched: Boolean = true,
 ) {
     var menu by remember { mutableStateOf(false) }
     Box {
@@ -792,7 +799,7 @@ fun TaskRowView(
                 Checkbox(checked = selected, onCheckedChange = { (onOpen ?: {})() }, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(12.dp))
             }
-            TaskCheck(state, row)
+            TaskCheck(state, row, switched)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -817,20 +824,21 @@ fun TaskRowView(
     }
 }
 
-/** The round checkbox in the priority's colour (notes have none). */
+/** The round checkbox in the project's or the priority's color, as the color switch says; by priority alone when not [switched] (notes have none). */
 @Composable
-fun TaskCheck(state: AppState, row: TaskRow) {
+fun TaskCheck(state: AppState, row: TaskRow, switched: Boolean = true) {
     if (row.isNote) {
         Spacer(Modifier.width(22.dp))
         return
     }
-    val color = priorityColor(row.priority.toInt())
+    val ring = if (switched) state.checkColour(row) else if (row.priority < 4u) priorityColor(row.priority.toInt()) else null
+    val color = ring ?: priorityColor(4)
     Box(
         Modifier
             .padding(top = 1.dp)
             .size(22.dp)
             .border(2.dp, color, CircleShape)
-            .background(if (row.checked) color else color.copy(alpha = if (row.priority < 4u) 0.12f else 0f), CircleShape)
+            .background(if (row.checked) color else color.copy(alpha = if (ring != null) 0.12f else 0f), CircleShape)
             .clickable { state.toggle(row.id) },
         contentAlignment = Alignment.Center,
     ) {

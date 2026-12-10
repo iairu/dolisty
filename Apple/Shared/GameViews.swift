@@ -361,7 +361,7 @@ private struct HabitEditor: View {
                 } footer: {
                     Text(days.isEmpty ? T("Every day") : "")
                 }
-                Section(T("Colour")) { ColourGrid(selected: $colour) }
+                Section(T("Color")) { ColourGrid(selected: $colour) }
             }
             .groupedForm()
             .themedBackground()
