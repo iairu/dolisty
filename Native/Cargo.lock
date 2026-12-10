@@ -954,7 +954,7 @@ dependencies = [
 
 [[package]]
 name = "dolisty"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "chacha20poly1305",
  "chrono",
