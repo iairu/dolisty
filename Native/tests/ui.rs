@@ -933,3 +933,14 @@ fn a_project_takes_a_colour_from_the_palette() {
         "#2BB3C0"
     );
 }
+
+#[test]
+fn the_mac_key_symbols_draw() {
+    // A Mac says ⌘Z and ⇧⌘Z where the others say Ctrl+Z and Ctrl+Y.
+    let mut t = start();
+    let text = dolisty::i18n::mac_keys("Deleted 1 task. Ctrl+Z brings it back, Ctrl+Y does it again. ⌫ ⌥ ⌃");
+    assert!(text.contains("⌘Z") && text.contains("⇧⌘Z"));
+    t.app().toast(text);
+    t.steps();
+    assert!(t.has_text("⇧⌘Z"));
+}
