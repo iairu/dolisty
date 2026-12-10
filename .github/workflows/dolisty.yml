@@ -10,10 +10,14 @@ name: Dolisty
 # not here, so a "dolisty-v<version>" tag starts no workflow (the release job
 # below only runs if someone starts this workflow by hand on such a tag).
 # The older Tauri build keeps its own workflow (release.yml, tags v*).
+#
+# Pull requests and feature branches get only the basic checks; the app
+# builds, installers and their checks run on pushes to develop and master
+# (and on a dolisty-v tag started by hand), the only branches with artifacts.
 
 on:
   push:
-    branches: [master]
+    branches: [master, develop]
     paths:
       - 'Native/**'
       - 'i18n/**'
@@ -31,7 +35,8 @@ on:
 
 concurrency:
   group: dolisty-${{ github.ref }}
-  cancel-in-progress: true
+  # Only superseded PR runs are cancelled: develop and master runs build the apps.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -57,6 +62,7 @@ jobs:
           workspaces: Native
           cache-on-failure: true
       - name: Install system libraries (window smoke test)
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
         run: >
           sudo apt-get update && sudo apt-get install -y
           xvfb libxkbcommon-x11-0 libegl1 libgl1-mesa-dri
@@ -67,6 +73,7 @@ jobs:
         working-directory: Native
         run: cargo clippy --locked --all-targets -- -D warnings
       - name: Open every page in a real window (demo data)
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
         working-directory: Native
         run: |
           mkdir -p target/shots
@@ -79,12 +86,14 @@ jobs:
             done
           done
       - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
         with:
           name: dolisty-screenshots
           path: Native/target/shots
 
   package:
     name: Installer (${{ matrix.name }})
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -159,6 +168,7 @@ jobs:
 
   windows-msi:
     name: Windows installer (MSI with setup wizard)
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -185,6 +195,7 @@ jobs:
 
   windows-install:
     name: Install on Windows (wizard, icons, window, uninstall)
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     needs: windows-msi
     runs-on: windows-latest
     timeout-minutes: 20
