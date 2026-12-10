@@ -5,6 +5,8 @@ The promotional site for Dolisty at https://dolisty.app. Plain HTML, CSS and a l
 * `index.html`: the main page.
 * `trust.html` (served at `/trust`): privacy notice for GDPR and CCPA, the data inventory, how to use your rights, and an honest SOC 2 readiness report. Update its "Last updated" date and the data inventory whenever the apps start handling data differently. Colours, type and the logo follow the Dolisty brand book (Tick Red `#E8321F`, Bricolage Grotesque, Instrument Sans, JetBrains Mono).
 * `vs/*.html` (served at `/vs/todoist`, `/vs/ticktick`, `/vs/microsoft-to-do`, `/vs/things-3`, `/vs/any-do`): one comparison page per app. Generated, do not edit by hand.
+* `feature-gaps.html` (served at `/feature-gaps`): the feature research comparing Dolisty with ten to-do and notes apps, ported from the "Dolisty feature gaps" report with its own styling (Hanken Grotesk, self-hosted in `assets/fonts/`) and the site header on top. Update its data arrays (`D` and `G`) when features ship.
+* `letters/not-the-best.html` and `letters/take-our-code.html` (served at `/letters/...`): two open letters to other to-do app makers, linked from the Letters section of the home page.
 * `brand.html` (served at `/brand`): the brand book: logo, colour, type, interface and voice. `assets/brand/` holds the original logo shown in its first chapter.
 * `404.html`: the not-found page (generated).
 * `sitemap.xml` (generated), `robots.txt` and `llms.txt` (a plain summary for AI search tools).
