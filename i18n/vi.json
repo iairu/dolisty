@@ -859,5 +859,7 @@
   "Move under another task": "Chuyển vào dưới một việc khác",
   "Move up": "Chuyển lên",
   "Preview": "Xem trước",
-  "Saturday": "Thứ Bảy"
+  "Saturday": "Thứ Bảy",
+  "Show them as Windows notifications, also when Dolisty is closed": "Hiển thị dưới dạng thông báo Windows, kể cả khi Dolisty đã đóng",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows hiển thị chúng ở góc màn hình và giữ trong trung tâm thông báo, kèm nút để hoàn thành hoặc tạm hoãn công việc. Tắt: Dolisty hiển thị cửa sổ riêng khi đang chạy."
 }

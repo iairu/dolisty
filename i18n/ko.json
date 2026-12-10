@@ -859,5 +859,7 @@
   "Move under another task": "다른 작업 아래로 이동",
   "Move up": "위로 이동",
   "Preview": "미리 보기",
-  "Saturday": "토요일"
+  "Saturday": "토요일",
+  "Show them as Windows notifications, also when Dolisty is closed": "Dolisty가 닫혀 있어도 Windows 알림으로 표시",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows가 화면 모서리에 표시하고 알림 센터에 보관하며, 작업을 완료하거나 다시 알림할 수 있는 버튼이 있습니다. 끔: Dolisty가 실행 중일 때 자체 창으로 표시합니다."
 }

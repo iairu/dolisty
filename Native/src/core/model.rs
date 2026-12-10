@@ -533,6 +533,10 @@ pub struct Settings {
     pub notification_mode: String,
     /// Play a tone when a reminder appears.
     pub notification_sound: bool,
+    /// Windows: reminders as Windows notifications, handed to Windows ahead
+    /// of time so they come with Dolisty closed, instead of Dolisty's own
+    /// window.
+    pub system_notifications: bool,
     /// Play a short tone when a task is completed.
     pub completion_sound: bool,
     /// `list`, `board` or `calendar`.
@@ -670,6 +674,7 @@ impl Default for Settings {
             notifications: true,
             notification_mode: "timeout".into(),
             notification_sound: true,
+            system_notifications: true,
             completion_sound: false,
             default_view: "list".into(),
             default_sort: "default".into(),

@@ -93,6 +93,12 @@ Assert ($arp.DisplayVersion -match '^\d+\.\d+\.\d+') "Installed apps version ($(
 $v = Start-Process $exe -ArgumentList '--version' -Wait -PassThru
 Assert ($v.ExitCode -eq 0) "dolisty.exe --version exit code is 0 (got $($v.ExitCode))"
 
+# A task with a reminder tomorrow morning: the window hands it to Windows.
+$add = Start-Process $exe -ArgumentList 'add', '"Install check reminder tomorrow 9:00"' -Wait -PassThru -RedirectStandardOutput "$Out\cli-add.txt"
+Assert ($add.ExitCode -eq 0) "dolisty add exit code is 0 (got $($add.ExitCode))"
+$taskId = ((Get-Content "$Out\cli-add.txt" -Raw) -split '\s+')[1]
+Write-Host "added task $taskId"
+
 $app = Start-Process $exe -PassThru -RedirectStandardError "$Out\app-stderr.txt" -RedirectStandardOutput "$Out\app-stdout.txt"
 Start-Sleep -Seconds 12
 Save-Screenshot 'app-running.png'
@@ -117,6 +123,27 @@ Assert ($class -ne [IntPtr]::Zero) 'the window class has the icon too'
 [System.Drawing.Icon]::FromHandle($small).ToBitmap().Save((Join-Path $Out 'window-icon-small.png'))
 Stop-Process -Id $app.Id -Force
 Start-Sleep -Seconds 2
+
+# Reminders as Windows notifications: the window handed the reminder to
+# Windows, which keeps it with Dolisty closed; the notification's links are
+# registered; its Done button completes the task.
+$sched = Start-Process $exe -ArgumentList '--notifications-scheduled' -Wait -PassThru -RedirectStandardOutput "$Out\notifications-scheduled.txt" -RedirectStandardError "$Out\notifications-scheduled-err.txt"
+$scheduled = Get-Content "$Out\notifications-scheduled.txt" -Raw -ErrorAction SilentlyContinue
+Write-Host "scheduled notifications:`n$scheduled"
+Assert ($sched.ExitCode -eq 0) "reading the scheduled notifications works (exit code $($sched.ExitCode): $(Get-Content "$Out\notifications-scheduled-err.txt" -Raw -ErrorAction SilentlyContinue))"
+Assert ($scheduled -match "dolisty\t$taskId") 'the reminder for tomorrow is scheduled with Windows'
+$handler = (Get-ItemProperty 'HKCU:\Software\Classes\dolisty\shell\open\command' -ErrorAction SilentlyContinue).'(default)'
+Assert ($handler -like '*dolisty.exe*%1*') "dolisty: links open dolisty.exe (got '$handler')"
+$aumid = Get-ItemProperty 'HKCU:\Software\Classes\AppUserModelId\app.dolisty.desktop' -ErrorAction SilentlyContinue
+Assert ($aumid.DisplayName -eq 'Dolisty') 'notifications are filed under Dolisty'
+$test = Start-Process $exe -ArgumentList '--notifications-test' -Wait -PassThru -RedirectStandardError "$Out\notifications-test-err.txt"
+Assert ($test.ExitCode -eq 0) "showing a notification works (exit code $($test.ExitCode): $(Get-Content "$Out\notifications-test-err.txt" -Raw -ErrorAction SilentlyContinue))"
+Start-Sleep -Seconds 3
+Save-Screenshot 'notification.png'
+$done = Start-Process $exe -ArgumentList "dolisty:done/$taskId" -Wait -PassThru
+Assert ($done.ExitCode -eq 0) "the Done button's link exits cleanly (got $($done.ExitCode))"
+Start-Process $exe -ArgumentList 'list', 'all' -Wait -RedirectStandardOutput "$Out\cli-list.txt" | Out-Null
+Assert (-not ((Get-Content "$Out\cli-list.txt" -Raw) -match 'Install check reminder')) "the Done button's link completed the task"
 
 # Screenshots of the installed app with the sample tasks, for the docs and
 # videos (DOLISTY_DEMO never touches the saved file).

@@ -940,5 +940,7 @@
   "Move under another task": "Placer sous une autre tâche",
   "Move up": "Monter",
   "Preview": "Aperçu",
-  "Saturday": "Samedi"
+  "Saturday": "Samedi",
+  "Show them as Windows notifications, also when Dolisty is closed": "Les afficher comme notifications Windows, même quand Dolisty est fermé",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows les affiche dans le coin et les garde dans le centre de notifications, avec des boutons pour terminer ou reporter la tâche. Désactivé : Dolisty affiche sa propre fenêtre tant qu’il est ouvert."
 }

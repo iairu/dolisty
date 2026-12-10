@@ -58,6 +58,21 @@ object Reminders {
             if (pi != null) am.cancel(pi)
         }
         prefs.edit().putStringSet(KEYS, wanted).apply()
+        clearDone(context, core)
+    }
+
+    /**
+     * Take reminders of tasks that were ticked off or deleted since (here,
+     * on another device, or with the switch off) out of the notification
+     * shade. Each reminder carries its task's id as its tag.
+     */
+    private fun clearDone(context: Context, core: Dolisty) {
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        val off = !core.preferences().notifications
+        for (n in nm.activeNotifications) {
+            val task = n.tag ?: continue
+            if (off || core.task(task)?.checked != false) nm.cancel(task, n.id)
+        }
     }
 
     fun canNotify(context: Context): Boolean =
@@ -100,7 +115,8 @@ object Reminders {
             .addAction(R.drawable.ic_notify, app.dolisty.ui.T("Remind me again in {time}", "time" to "10m"), snooze(10))
             .addAction(R.drawable.ic_notify, app.dolisty.ui.T("Remind me again in {time}", "time" to "1h"), snooze(60))
             .build()
-        context.getSystemService(NotificationManager::class.java).notify(id, n)
+        // Tagged with the task, so it can be taken away once the task is done.
+        context.getSystemService(NotificationManager::class.java).notify(taskId, id, n)
     }
 
     const val EXTRA_KEY = "key"
@@ -134,7 +150,7 @@ class DoneReceiver : BroadcastReceiver() {
         val app = DolistyApp.of(context)
         if (app.core.task(task)?.checked == false) app.core.toggle(task)
         context.getSystemService(NotificationManager::class.java)
-            .cancel(intent.getIntExtra(Reminders.EXTRA_NOTIFICATION, 0))
+            .cancel(task, intent.getIntExtra(Reminders.EXTRA_NOTIFICATION, 0))
         app.refreshSystem()
     }
 }
@@ -145,7 +161,7 @@ class SnoozeReceiver : BroadcastReceiver() {
         val task = intent.getStringExtra(Reminders.EXTRA_TASK) ?: return
         val minutes = intent.getIntExtra(Reminders.EXTRA_MINUTES, 10)
         val notification = intent.getIntExtra(Reminders.EXTRA_NOTIFICATION, 0)
-        context.getSystemService(NotificationManager::class.java).cancel(notification)
+        context.getSystemService(NotificationManager::class.java).cancel(task, notification)
         val at = System.currentTimeMillis() + minutes * 60_000L
         val key = "snooze.$task.$at"
         val pi = PendingIntent.getBroadcast(

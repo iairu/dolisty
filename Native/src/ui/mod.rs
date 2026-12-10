@@ -10,6 +10,7 @@ pub mod demo;
 mod detail;
 mod integrations;
 mod more;
+mod notify;
 mod pages;
 mod places;
 mod planning;

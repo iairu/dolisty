@@ -1187,14 +1187,15 @@ impl Dolisty {
             return Vec::new();
         }
         let now = ops::now();
-        let today = now.date();
         let until = now + Duration::hours(hours as i64);
         s.data
             .reminder_times(now, until)
             .into_iter()
             .filter_map(|(task_id, key, at)| {
                 let t = s.data.task(&task_id)?;
-                let mut body = due_label(t, today).unwrap_or_default();
+                // Said as on the day it shows ("Today 10:30"), not as
+                // seen from the day it was scheduled.
+                let mut body = due_label(t, at.date()).unwrap_or_default();
                 let project = s.data.project_name(t.project_id.as_deref());
                 if t.project_id.is_some() {
                     body = format!("{body} · {project}");

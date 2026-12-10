@@ -51,6 +51,10 @@ impl App {
         {
             return;
         }
+        // Windows notifications, when Settings ask for them.
+        if self.remind_by_system(&reminder) {
+            return;
+        }
         if self.data.settings.notification_sound && self.fixed_now.is_none() {
             sound::play(Sound::Reminder);
         }
