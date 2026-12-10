@@ -39,6 +39,7 @@
 "done" = "Gata";
 "dropbox_code" = "Cod de la Dropbox";
 "dropbox_code_explain" = "Permite Dolisty pe pagina Dropbox, apoi copiază codul afișat de Dropbox și lipește-l aici.";
+"dropbox_reopen" = "Redeschideți pagina Dropbox";
 "duplicate" = "Duplicați";
 "empty_list" = "Nimic aici. Bucurați-vă de liniște.";
 "empty_search" = "Nicio sarcină nu corespunde.";

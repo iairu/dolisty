@@ -39,6 +39,7 @@
 "done" = "Готово";
 "dropbox_code" = "Код из Dropbox";
 "dropbox_code_explain" = "Разрешите Dolisty на странице Dropbox, затем скопируйте код, который покажет Dropbox, и вставьте его сюда.";
+"dropbox_reopen" = "Снова открыть страницу Dropbox";
 "duplicate" = "Дублировать";
 "empty_list" = "Здесь пусто. Наслаждайтесь покоем.";
 "empty_search" = "Ни одна задача не подходит.";

@@ -39,6 +39,7 @@
 "done" = "Xong";
 "dropbox_code" = "Mã từ Dropbox";
 "dropbox_code_explain" = "Cho phép Dolisty trên trang Dropbox, rồi sao chép mã Dropbox hiển thị và dán vào đây.";
+"dropbox_reopen" = "Mở lại trang Dropbox";
 "duplicate" = "Nhân bản";
 "empty_list" = "Không có gì ở đây. Tận hưởng sự yên tĩnh.";
 "empty_search" = "Không có việc nào khớp.";

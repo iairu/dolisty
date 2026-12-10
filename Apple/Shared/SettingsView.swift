@@ -172,6 +172,10 @@ struct CloudSyncSection: View {
     @State private var webdavUser = ""
     @State private var webdavPassword = ""
     @State private var dropboxCode = ""
+    /// The Dropbox page this sign-in opened, kept to open it again: a new
+    /// address would start a new sign-in and the first page's code would
+    /// no longer match.
+    @State private var dropboxURL: URL?
     @State private var waitingForCode = false
     @State private var working = false
     @State private var error: String?
@@ -262,6 +266,10 @@ struct CloudSyncSection: View {
             .disabled(!passphraseOK || webdavURL.trimmingCharacters(in: .whitespaces).isEmpty || working)
         } else if waitingForCode {
             Text(L("dropbox_code_explain")).font(.footnote).foregroundColor(.secondary)
+            if let url = dropboxURL {
+                Button(L("dropbox_reopen")) { Platform.open(url) }
+                    .buttonStyle(.borderless)
+            }
             HStack {
                 TextField(L("dropbox_code"), text: $dropboxCode).plainInput()
                 Button {
@@ -284,6 +292,7 @@ struct CloudSyncSection: View {
                 if let url = URL(string: model.core.dropboxSignInUrl()) {
                     waitingForCode = true
                     dropboxCode = ""
+                    dropboxURL = url
                     Platform.open(url)
                 }
             }

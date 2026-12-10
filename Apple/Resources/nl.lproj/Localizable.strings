@@ -39,6 +39,7 @@
 "done" = "Klaar";
 "dropbox_code" = "Code van Dropbox";
 "dropbox_code_explain" = "Sta Dolisty toe op de Dropbox-pagina, kopieer daarna de code die Dropbox toont en plak die hier.";
+"dropbox_reopen" = "Dropbox-pagina opnieuw openen";
 "duplicate" = "Dupliceren";
 "empty_list" = "Niets hier. Geniet van de rust.";
 "empty_search" = "Geen taken komen overeen.";

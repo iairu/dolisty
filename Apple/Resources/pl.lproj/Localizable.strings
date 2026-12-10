@@ -39,6 +39,7 @@
 "done" = "Gotowe";
 "dropbox_code" = "Kod z Dropboxa";
 "dropbox_code_explain" = "Zezwól Dolisty na stronie Dropboxa, potem skopiuj kod pokazany przez Dropbox i wklej go tutaj.";
+"dropbox_reopen" = "Otwórz ponownie stronę Dropbox";
 "duplicate" = "Duplikuj";
 "empty_list" = "Nic tu nie ma. Ciesz się spokojem.";
 "empty_search" = "Żadne zadanie nie pasuje.";

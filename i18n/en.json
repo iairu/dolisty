@@ -584,6 +584,7 @@
   "Open data folder": "Open data folder",
   "Open Dolisty": "Open Dolisty",
   "Open in its app": "Open in its app",
+  "Open the Dropbox page again": "Open the Dropbox page again",
   "Open this address in a browser: {url}": "Open this address in a browser: {url}",
   "Opens quick add from any app while Dolisty runs.": "Opens quick add from any app while Dolisty runs.",
   "Opens quick add from any app while Dolisty runs. On Linux this works in X11 sessions; under Wayland, bind the command dolisty --quick-add in the system's keyboard settings.": "Opens quick add from any app while Dolisty runs. On Linux this works in X11 sessions; under Wayland, bind the command dolisty --quick-add in the system's keyboard settings.",

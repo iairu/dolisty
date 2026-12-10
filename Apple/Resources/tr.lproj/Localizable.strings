@@ -39,6 +39,7 @@
 "done" = "Tamam";
 "dropbox_code" = "Dropbox'tan gelen kod";
 "dropbox_code_explain" = "Dropbox sayfasında Dolisty'ye izin verin, ardından Dropbox'ın gösterdiği kodu kopyalayıp buraya yapıştırın.";
+"dropbox_reopen" = "Dropbox sayfasını yeniden aç";
 "duplicate" = "Çoğalt";
 "empty_list" = "Burada bir şey yok. Sakinliğin tadını çıkarın.";
 "empty_search" = "Eşleşen görev yok.";

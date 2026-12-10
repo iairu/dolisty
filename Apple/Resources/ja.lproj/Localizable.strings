@@ -39,6 +39,7 @@
 "done" = "完了";
 "dropbox_code" = "Dropbox のコード";
 "dropbox_code_explain" = "Dropbox のページで Dolisty を許可し、表示されたコードをコピーしてここに貼り付けてください。";
+"dropbox_reopen" = "Dropbox のページをもう一度開く";
 "duplicate" = "複製";
 "empty_list" = "何もありません。のんびりしましょう。";
 "empty_search" = "一致するタスクはありません。";

@@ -39,6 +39,7 @@
 "done" = "Hotovo";
 "dropbox_code" = "Kód z Dropboxu";
 "dropbox_code_explain" = "Povoľte Dolisty na stránke Dropboxu, potom skopírujte kód, ktorý Dropbox zobrazí, a vložte ho sem.";
+"dropbox_reopen" = "Znova otvoriť stránku Dropboxu";
 "duplicate" = "Duplikovať";
 "empty_list" = "Nič tu nie je. Užite si pokoj.";
 "empty_search" = "Žiadna úloha nevyhovuje.";
