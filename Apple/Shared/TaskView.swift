@@ -120,6 +120,8 @@ struct TaskView: View {
                         .onChange(of: title) { now in
                             if loadedId == taskId, !now.trimmingCharacters(in: .whitespaces).isEmpty, now != task.title {
                                 _ = model.core.setTitle(id: taskId, title: now)
+                                // The row in the list follows the new title.
+                                model.changedSoon()
                             }
                         }
                 }
@@ -134,7 +136,14 @@ struct TaskView: View {
                         TextEditor(text: $notes)
                             .frame(minHeight: 70)
                             .onChange(of: notes) { now in
-                                if loadedId == taskId, now != task.notes { _ = model.core.setNotes(id: taskId, notes: now) }
+                                if loadedId == taskId, now != task.notes {
+                                    // Typing into empty notes keeps the editor open
+                                    // (it would turn into the formatted notes after
+                                    // the first letter and lose the typing).
+                                    editingNotes = true
+                                    _ = model.core.setNotes(id: taskId, notes: now)
+                                    model.changedSoon()
+                                }
                             }
                     }
                     if editingNotes {
@@ -241,10 +250,9 @@ struct TaskView: View {
                 TextField(L("tags_hint"), text: $tags)
                     .plainInput()
                     .submitLabel(.done)
-                    .onSubmit {
-                        let list = tags.split(whereSeparator: { $0 == "," || $0 == " " }).map(String.init)
-                        edit { _ = model.core.setTags(id: taskId, tags: list) }
-                    }
+                    .onSubmit { saveTags(task) }
+                    // Typed tags are kept when the task is left without Return.
+                    .onDisappear { saveTags(task) }
             }
 
             Section(L("reminders")) {
@@ -331,6 +339,13 @@ struct TaskView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
+    }
+
+    private func saveTags(_ task: TaskDetail) {
+        guard loadedId == taskId else { return }
+        let list = tags.split(whereSeparator: { $0 == "," || $0 == " " }).map(String.init)
+        guard list != task.tags, model.core.task(id: taskId) != nil else { return }
+        edit { _ = model.core.setTags(id: taskId, tags: list) }
     }
 
     private func parentLabel(_ task: TaskDetail) -> String {

@@ -65,6 +65,13 @@ enum ThemeState {
         id = prefs.theme ?? "system"
         light = prefs.lastLightTheme ?? "light"
         dark = prefs.lastDarkTheme ?? "dark"
+        #if os(macOS)
+        // On a Mac, `preferredColorScheme(nil)` does not take a window back
+        // to the system's look once a light or dark theme was on, so the
+        // whole app (windows, Settings, menus, quick add) is set here.
+        let wanted: NSAppearance? = scheme.map { NSAppearance(named: $0 == .dark ? .darkAqua : .aqua)! }
+        if NSApp != nil, NSApp.appearance?.name != wanted?.name { NSApp.appearance = wanted }
+        #endif
     }
 
     static func find(_ id: String) -> ThemeInfo? { themes.first { $0.id == id } }

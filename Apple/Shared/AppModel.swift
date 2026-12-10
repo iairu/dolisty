@@ -34,8 +34,9 @@ final class AppModel: ObservableObject {
         // The same folder the desktop app uses on a Mac
         // (~/Library/Application Support/Dolisty); in the iPhone's own
         // sandbox on iOS.
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Dolisty", isDirectory: true)
+        let dir = Demo.dataDir.map { URL(fileURLWithPath: $0, isDirectory: true) }
+            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("Dolisty", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         #if os(iOS)
         // iOS lets apps broadcast only with an entitlement Apple grants on
@@ -61,6 +62,17 @@ final class AppModel: ObservableObject {
         rev += 1
         ThemeState.update(data.prefs)
         Reminders.schedule(core)
+    }
+
+    private var pendingChange: DispatchWorkItem?
+
+    /// Call after a change made while typing (a title, notes): the lists
+    /// catch up once the typing pauses, not on every key.
+    func changedSoon() {
+        pendingChange?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.changed() }
+        pendingChange = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
     }
 
     func toast(_ text: String) {

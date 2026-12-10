@@ -275,6 +275,32 @@ jobs:
         with:
           name: dolisty-macos
           path: dist/*.dmg
+      # The everyday flows in the built app (see Apple/macOS/FlowCheck.swift):
+      # menu shortcuts, quick add, editing a task in its pane, subtasks,
+      # complete and undo, Delete and Escape in the list, projects, dropping
+      # on the sidebar, themes, Settings pages and a small window. Every
+      # step leaves a screenshot. Last, so the disk image is built either way.
+      - name: Everyday flows in the Mac app
+        working-directory: Apple
+        run: |
+          out="$RUNNER_TEMP/flow-check"
+          data="$RUNNER_TEMP/flow-data"
+          rm -rf "$out" "$data" && mkdir -p "$out" "$data"
+          build/DerivedData/Build/Products/Release/Dolisty.app/Contents/MacOS/Dolisty \
+            -DolistyFlowCheck "$out" -DolistyDataDir "$data" -DolistyDemo > "$out/app.log" 2>&1 &
+          for i in $(seq 1 300); do grep -qs '^done$' "$out/flow-check.txt" && break; sleep 1; done
+          mkdir -p ../screenshots/flows
+          cp "$out"/*.png ../screenshots/flows/ 2>/dev/null || true
+          cat "$out/flow-check.txt" || { echo "::error::No answer from the app"; tail -50 "$out/app.log"; exit 1; }
+          if grep -q 'FAILED' "$out/flow-check.txt"; then
+            grep 'FAILED' "$out/flow-check.txt" | sed 's/^/::error::/'
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-macos-flows
+          path: screenshots/flows/*.png
 
   oldest-xcode:
     name: Mac build with the oldest Xcode here

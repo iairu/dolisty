@@ -114,6 +114,20 @@ struct TasksView: View {
         #endif
     }
 
+    #if os(macOS)
+    private func deletePicked() {
+        let ids = Array(selection)
+        if ids.count == 1 {
+            model.delete(ids[0])
+        } else if ids.count > 1 {
+            model.confirm = Confirm(title: T("Delete {n} tasks?", ["n": String(ids.count)]), button: T("Delete")) {
+                if model.core.bulk(ids: ids, action: "delete") > 0 { model.changed() }
+                endSelecting()
+            }
+        }
+    }
+    #endif
+
     private var isProject: Bool { listId.hasPrefix("project:") }
     private var projectId: String? { isProject ? String(listId.dropFirst("project:".count)) : nil }
 
@@ -310,6 +324,12 @@ struct TasksView: View {
         }
         .listStyle(.inset)
         .themedBackground()
+        // Delete removes the picked tasks and Escape closes the open task
+        // (or lets go of the picked ones), as in the desktop app.
+        .onDeleteCommand(perform: deletePicked)
+        .onExitCommand {
+            if model.selectedTask != nil { model.selectedTask = nil } else { selection = [] }
+        }
         #else
         List(selection: $selection) {
             rows(columns, manual: manual)

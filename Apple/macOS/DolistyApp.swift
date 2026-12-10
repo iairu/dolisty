@@ -16,9 +16,7 @@ struct DolistyMacApp: App {
         }
         .commands {
             CommandGroup(replacing: .newItem) {
-                Button(L("new_task")) {
-                    NotificationCenter.default.post(name: .dolistyNewTask, object: nil)
-                }
+                Button(L("new_task")) { model.newTask() }
                 .keyboardShortcut("n", modifiers: .command)
             }
             CommandGroup(replacing: .undoRedo) {
@@ -79,6 +77,22 @@ struct DolistyMacApp: App {
     }
 }
 
+extension AppModel {
+    /// File → New Task (⌘N): the cursor in quick add. A page or the
+    /// Logbook has none, so the Inbox opens first.
+    func newTask() {
+        let id = selectedList ?? ""
+        if id.isEmpty || id == "logbook" || id.hasPrefix("page:") {
+            selectedList = "inbox"
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                NotificationCenter.default.post(name: .dolistyNewTask, object: nil)
+            }
+        } else {
+            NotificationCenter.default.post(name: .dolistyNewTask, object: nil)
+        }
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NotificationDelegate.shared.start()
@@ -86,6 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ThinScrollers.shared.start()
         // Sync runs while Dolisty is open on a Mac, in front or not.
         AppModel.shared.setActive(true)
+        FlowCheck.runIfAsked()
         if Demo.settings {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
                 let action = ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 13, minorVersion: 0, patchVersion: 0))
@@ -156,10 +171,11 @@ struct MainView: View {
     /// entirely when nothing is open rather than showing an empty placeholder.
     private var main: some View {
         HSplitView {
-            tasks.frame(minWidth: 320, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
+            // Both panes fit beside the sidebar in the smallest window.
+            tasks.frame(minWidth: 300, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
             if let id = model.selectedTask {
                 TaskView(taskId: id).id(id)
-                    .frame(minWidth: 320, idealWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(minWidth: 300, idealWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
                             Button { model.selectedTask = nil } label: {

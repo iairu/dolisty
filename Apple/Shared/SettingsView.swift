@@ -181,13 +181,9 @@ struct SettingsView: View {
             TextField(L("default_reminder_time"), text: $reminderTime)
                 .plainInput(numbers: true)
                 .submitLabel(.done)
-                .onSubmit {
-                    var p = prefs
-                    p.defaultReminderTime = reminderTime
-                    model.core.setPreferences(prefs: p)
-                    reminderTime = model.core.preferences().defaultReminderTime
-                    model.changed()
-                }
+                .onSubmit(saveReminderTime)
+                // Kept when another page of Settings is picked without Return.
+                .onDisappear { if reminderTime != model.core.preferences().defaultReminderTime { saveReminderTime() } }
         }
     }
 
@@ -218,6 +214,10 @@ struct SettingsView: View {
             TextField(LP("device_name", mac: "device_name_mac"), text: $deviceName)
                 .submitLabel(.done)
                 .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
+                .onDisappear {
+                    let now = model.core.syncInfo()
+                    if deviceName != now.deviceName || code != now.code { save(enabled: now.enabled, peers: now.peers) }
+                }
         } header: {
             Text(L("sync"))
         } footer: {
@@ -270,6 +270,14 @@ struct SettingsView: View {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
+    private func saveReminderTime() {
+        var p = model.core.preferences()
+        p.defaultReminderTime = reminderTime
+        model.core.setPreferences(prefs: p)
+        reminderTime = model.core.preferences().defaultReminderTime
+        model.changed()
+    }
+
     private func save(enabled: Bool, peers: [String]) {
         model.core.setSync(enabled: enabled, code: code, deviceName: deviceName, peers: peers)
         model.changed()
@@ -292,8 +300,8 @@ struct CloudSyncSection: View {
     /// The Dropbox page this sign-in opened, kept to open it again: a new
     /// address would start a new sign-in and the first page's code would
     /// no longer match.
-    @State private var dropboxURL: URL?
-    @State private var waitingForCode = false
+    @State private var dropboxURL: URL? = DropboxSignIn.url
+    @State private var waitingForCode = DropboxSignIn.url != nil
     @State private var working = false
     @State private var error: String?
     @State private var loaded = false
@@ -401,7 +409,10 @@ struct CloudSyncSection: View {
                 }
                 .disabled(dropboxCode.trimmingCharacters(in: .whitespaces).isEmpty || !passphraseOK || working)
                 Spacer()
-                Button(L("cancel")) { waitingForCode = false }
+                Button(L("cancel")) {
+                    waitingForCode = false
+                    DropboxSignIn.url = nil
+                }
             }
             .buttonStyle(.borderless)
         } else {
@@ -410,6 +421,7 @@ struct CloudSyncSection: View {
                     waitingForCode = true
                     dropboxCode = ""
                     dropboxURL = url
+                    DropboxSignIn.url = url
                     Platform.open(url)
                 }
             }
@@ -449,6 +461,7 @@ struct CloudSyncSection: View {
             error = problem
             if problem == nil {
                 waitingForCode = false
+                DropboxSignIn.url = nil
                 dropboxCode = ""
                 webdavPassword = ""
                 model.toast(L("cloud_on"))
@@ -456,6 +469,13 @@ struct CloudSyncSection: View {
             model.changed()
         }
     }
+}
+
+/// A Dropbox sign-in waiting for its code. Kept outside Settings so that
+/// closing the Settings window to copy the code from the browser does not
+/// lose it: a new sign-in page would not accept the first page's code.
+enum DropboxSignIn {
+    static var url: URL?
 }
 
 struct JSONFile: FileDocument {

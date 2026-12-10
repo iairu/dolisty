@@ -14,6 +14,11 @@ enum Demo {
     static var lists: Bool { arguments.contains("-DolistyLists") }
     /// Open the Settings window on a Mac (`-DolistySettings`), for its screenshot.
     static var settings: Bool { arguments.contains("-DolistySettings") }
+    /// Keep the data in this folder instead of the usual one
+    /// (`-DolistyDataDir <folder>`), so checks never touch real data.
+    static var dataDir: String? {
+        arguments.firstIndex(of: "-DolistyDataDir").flatMap { $0 + 1 < arguments.count ? arguments[$0 + 1] : nil }
+    }
 
     /// Adds the sample tasks and returns the one worth opening.
     static func seed(_ core: Dolisty) -> String? {
