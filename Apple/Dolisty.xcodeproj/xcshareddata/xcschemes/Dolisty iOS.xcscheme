@@ -38,6 +38,16 @@
                ReferencedContainer = "container:Dolisty.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "281C7BC06802FDCD5911DFEE"
+               BuildableName = "DolistyUITests.xctest"
+               BlueprintName = "DolistyUITests"
+               ReferencedContainer = "container:Dolisty.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
