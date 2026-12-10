@@ -127,7 +127,7 @@ const C = [
     about: "Things 3 by Cultured Code is a much-loved, carefully designed task manager for Mac, iPhone, iPad and Apple Vision, sold as a one-time purchase per platform. Like Dolisty, it needs no account.",
     pick: "Pick Things 3 if you live entirely on Apple devices and want its calm design and iCloud-style sync through Things Cloud.",
     move: "Dolisty has no importer for Things' own database yet. Paste a list from Things (it copies tasks as plain lines) into Dolisty and each line becomes a task, with indented lines as subtasks. Any CSV file also imports.",
-    extra: [["Does Dolisty run on a Mac?", "Yes, in two ways: open the web app at dolisty.app/app in Safari or any browser, or build the native app from source with <code>cargo run --release</code> in <code>Native/</code>. There is no signed Mac download yet."]] },
+    extra: [["Does Dolisty run on a Mac?", "Yes. Download the native Mac app for macOS 12 or newer from the download section (Apple silicon and Intel), or open the web app at dolisty.app/app in Safari or any browser. The Mac app is not notarized yet, so the first time, right-click it and choose Open. iPhone and iPad get a native app to sideload too."]] },
   { i: 5, slug: "any-do", name: "Any.do",
     about: "Any.do is a task manager and planner with a daily planning ritual, a calendar, WhatsApp reminders and shared family lists, on phones, the web and desktop. Most of its extras need a Premium subscription.",
     pick: "Pick Any.do if you want to share lists with family or a team, or get reminders through WhatsApp.",

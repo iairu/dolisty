@@ -1,9 +1,9 @@
 # Dolisty
 
-> Dolisty is a free, open-source (MIT) to-do list and task manager. Native apps for Windows and Linux written in Rust, a web app that runs in any browser (offline too) at https://dolisty.app/app/, and Android and iPhone builds to sideload. No account; tasks stay in one JSON file on the user's device and sync between computers over the local network, encrypted, with a pairing code.
+> Dolisty is a free, open-source (MIT) to-do list and task manager. Native apps for Windows and Linux written in Rust, a native Mac app, a web app that runs in any browser (offline too) at https://dolisty.app/app/, and native Android and iPhone apps to sideload. No account; tasks stay in one JSON file on the user's device and sync between computers over the local network, encrypted, with a pairing code.
 
 Key facts:
-- Version 0.3. Free, no paid plan, no ads, no account.
+- Version 0.5.3. Free, no paid plan, no ads, no account.
 - Nested subtasks with no depth limit and a mind map for every task.
 - Views: list, board (kanban), calendar (month and week), Eisenhower matrix, timeline, Plan my day, Someday, Logbook.
 - Natural-language quick add: dates, times, deadlines ({friday}), durations (for 1h30m), priorities p1-p4, #project, @tag, repeats. Global shortcut Ctrl+Alt+Space.
