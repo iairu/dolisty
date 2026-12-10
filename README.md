@@ -567,6 +567,7 @@ Work happens on feature branches, which are squash-merged into `develop`; `devel
 
 - **Pull requests and feature branches** run only the basic checks: unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, and the Swift 5.7 and generated-files check.
 - **Pushes to `develop` and `master`** also build the apps and keep them as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. No other branch gets app artifacts, so to try a build of a feature, merge it into `develop`.
+- **Every push to `master`** is published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`). The first build of a version is tagged `dolisty-v<version>` (the version in `Native/Cargo.toml`), later ones of the same version `dolisty-v<version>-<commit>`.
 
 ## Roadmap
 

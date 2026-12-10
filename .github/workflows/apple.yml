@@ -6,27 +6,14 @@ name: Dolisty for Apple
 # Swift sources against Swift 5.7, the compiler of Xcode 14.2 (macOS 12),
 # and that the committed core bindings and Xcode project are up to date.
 #
-# Releases are built and published locally with Scripts/release_dolisty.sh;
-# the IPA and DMG artifacts of a master run can be attached to one.
+# Every push to master publishes a release, with the IPA and DMG, through
+# builds.yml once all of CI has passed.
 #
-# Pull requests and feature branches get only the basic checks; the app
-# builds, installers and their checks run on pushes to develop and master
-# (and on a dolisty-v tag started by hand), the only branches with artifacts.
+# Pull requests and feature branches get only the basic checks. Pushes to
+# develop and master run this workflow through builds.yml, which also builds
+# the apps and, on master, publishes a release once everything has passed.
 
 on:
-  push:
-    branches: [master, develop]
-    paths:
-      - 'Apple/**'
-      - 'Mobile/core/**'
-      - 'Mobile/strings/**'
-      - 'Native/src/core/**'
-      - 'Native/src/cloud/**'
-      - 'Native/src/net.rs'
-      - 'Native/src/i18n.rs'
-      - 'Native/Cargo.toml'
-      - 'i18n/**'
-      - '.github/workflows/apple.yml'
   pull_request:
     paths:
       - 'Apple/**'
@@ -40,6 +27,8 @@ on:
       - 'i18n/**'
       - '.github/workflows/apple.yml'
   workflow_dispatch:
+  # Pushes to develop and master run this from builds.yml.
+  workflow_call:
 
 concurrency:
   group: apple-${{ github.ref }}
