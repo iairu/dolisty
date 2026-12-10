@@ -1,15 +1,16 @@
-<p align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="_Assets/dolisty-logo-dark.png">
-    <img alt="Dolisty" src="_Assets/dolisty-logo.png" width="380">
+    <img alt="Dolisty: free, open-source to-do list app" src="_Assets/dolisty-logo.png" width="380">
   </picture>
-</p>
+</h1>
 
 <p align="center"><strong>The to-do list where finishing feels like something.</strong></p>
 
 <p align="center">
-  A fast task manager for people who run their day from the keyboard: native on Windows and Linux, on Android and iPhone, and in any browser.<br>
-  Tasks inside tasks, a mind map for each one, board, calendar and timeline views, and a game mode that pays you in karma for every tick.
+  A free, open-source to-do list app and task manager for people who run their day from the keyboard: native on Windows, Mac and Linux, on Android and iPhone, and in any browser.<br>
+  Tasks inside tasks, a mind map for each one, board, calendar and timeline views, and a game mode that pays you in karma for every tick.<br>
+  Local-first and offline: no account, no subscription, your tasks in one file you own. A private alternative to Todoist, TickTick, Microsoft To Do and Things.
 </p>
 
 <p align="center">
@@ -17,9 +18,9 @@
   <a href="https://github.com/iairu/dolisty/actions/workflows/mobile.yml"><img alt="Mobile build" src="https://github.com/iairu/dolisty/actions/workflows/mobile.yml/badge.svg?branch=master"></a>
   <a href="https://github.com/iairu/dolisty/actions/workflows/web-app.yml"><img alt="Web app build" src="https://github.com/iairu/dolisty/actions/workflows/web-app.yml/badge.svg?branch=master"></a>
   <br>
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-E8321F">
-  <img alt="Windows, Linux, Android, iOS and web" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20iOS%20%7C%20Web-1a1a1a">
-  <img alt="22 languages" src="https://img.shields.io/badge/languages-22-1a1a1a">
+  <a href="https://github.com/iairu/dolisty/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/iairu/dolisty?filter=dolisty-v*&label=release&color=E8321F"></a>
+  <img alt="Windows, macOS, Linux, Android, iOS and web" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS%20%7C%20Web-1a1a1a">
+  <img alt="23 languages" src="https://img.shields.io/badge/languages-23-1a1a1a">
   <img alt="Rust and egui" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20egui-1a1a1a">
   <a href="https://github.com/iairu/dolisty/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/iairu/dolisty?style=flat&logo=github&color=E8321F"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1a1a1a"></a>
@@ -84,8 +85,8 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
-* **Speaks 22 languages:** the whole interface, dates and plurals included, on desktop, web and phones.
-* **On every screen you use:** Windows and Linux apps, native Android and iPhone apps, and a web app that installs to the Home Screen and works offline. All of them read the same quick-add syntax and the same data file.
+* **Speaks 23 languages:** the whole interface, dates and plurals included, on desktop, web and phones.
+* **On every screen you use:** Windows, Mac and Linux apps, native Android and iPhone apps, and a web app that installs to the Home Screen and works offline. All of them read the same quick-add syntax and the same data file.
 * **Catch tasks anywhere:** quick add from any app with a global shortcut on the desktop, by voice on the phone, and reminders that fire when you arrive at or leave a place.
 * **Yours:** one JSON file on disk, optional encrypted sync between computers and phones over your own Wi-Fi or LAN, or through your own Dropbox or WebDAV storage, no telemetry, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
 
@@ -180,12 +181,12 @@ All screenshots are taken automatically by CI from the demo data on every build,
 
 ## How Dolisty compares
 
-From the [comparison on dolisty.app](https://dolisty.app/#compare), which also has a page for each app ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)): Dolisty against five popular task managers across **55 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
+From the [comparison on dolisty.app](https://dolisty.app/#compare), which also has a page for each app ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)): Dolisty against five popular task managers across **55 features** in 7 categories. The [feature gaps page](https://dolisty.app/feature-gaps) goes wider, with ten to-do and notes apps including Google Tasks, Apple Reminders, Notion, Evernote and OneNote. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
 | TickTick | 91% | `██████████████████░░` | 48 | 4 |
-| **Dolisty** | **85%** | `█████████████████░░░` | 44 | 6 |
+| **Dolisty** | **90%** | `██████████████████░░` | 47 | 5 |
 | Todoist | 85% | `█████████████████░░░` | 46 | 2 |
 | Any.do | 66% | `█████████████░░░░░░░` | 29 | 15 |
 | Things 3 | 55% | `███████████░░░░░░░░░` | 24 | 13 |
@@ -195,22 +196,19 @@ From the [comparison on dolisty.app](https://dolisty.app/#compare), which also h
 
 | Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Capture | 5 | 3.5 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 |
-| Organize | 11 | 11 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 |
-| Schedule | 8 | 7 🏆 | 7 🏆 | 7 🏆 | 3.5 | 5.5 | 6 |
-| Views | 9 | 8.5 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 |
-| Focus and motivation | 5 | 5 🏆 | 3 | 4.5 | 0 | 0 | 1 |
-| Platforms and data | 11 | 6 | 9.5 🏆 | 9.5 🏆 | 7.5 | 5.5 | 8 |
-| Interface | 6 | 6 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 |
+| Capture | 5 | **3.5** | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 |
+| Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 |
+| Schedule | 8 | **7** 🏆 | 7 🏆 | 7 🏆 | 3.5 | 5.5 | 6 |
+| Views | 9 | **8.5** 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 |
+| Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 |
+| Platforms and data | 11 | **8.5** | 9.5 🏆 | 9.5 🏆 | 7.5 | 5.5 | 8 |
+| Interface | 6 | **6** 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 |
 
 **Dolisty has, most others don't:** Eisenhower matrix · Timeline · Mind map per task · Focus or Pomodoro timer · Habit tracker · Points, levels, streaks, achievements · Works without an account · Free, open source.
 
-**Dolisty missing or partial:** Capture from email, browser or chat · Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Sync between devices (partly) · Mobile apps · Desktop on Windows, macOS and Linux (partly) · Web app · Sharing and assignees · API, automation or command line (partly) · Tray, widgets or menu bar (partly).
+**Dolisty missing or partial:** Capture from email, browser or chat · Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Mobile apps (partly) · Sharing and assignees · API, automation or command line (partly) · Tray, widgets or menu bar (partly).
 
 Other apps were checked against their help pages and changelogs on 8 December 2026. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.
-
-> [!NOTE]
-> The website's scores were taken before the phone apps, the web app, location reminders and voice capture landed, so those rows still count as missing or partial for Dolisty here. Its score today is higher.
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing; <sup>0.3</sup> = new or improved in Dolisty 0.3)</summary>
@@ -291,16 +289,15 @@ Other apps were checked against their help pages and changelogs on 8 December 20
 | **Android** 8 or newer | `Dolisty-android.apk` | Allow installing from your browser or file manager when asked. Test builds are signed with a throwaway key, so a newer build may need the old one uninstalled first. |
 | **iPhone** | `Dolisty-ios-unsigned.ipa` | Not in the App Store. Sideload it with your own Apple ID, from Windows with [Sideloadly](https://sideloadly.io/) (no Mac needed); see [Phone apps](#phone-apps-android-and-iphone). |
 | **Any browser**, phones included | [dolisty.app/app](https://dolisty.app/app/) | Nothing to install. Tasks stay in that browser only (no server, no account). Add it to the Home Screen to use it offline. See [Web app](#web-app). |
-| **macOS** | `Dolisty-<version>-macos.dmg` | Native Mac app for macOS 12 and newer (Apple silicon and Intel), from the [Apple workflow](.github/workflows/apple.yml)'s artifacts. Not notarized yet: the first time, right-click the app and choose Open. See [`Apple/`](Apple/README.md). |
+| **macOS** | `Dolisty-<version>-macos.dmg` | Native Mac app for macOS 12 and newer (Apple silicon and Intel). Not notarized yet: the first time, right-click the app and choose Open. See [`Apple/`](Apple/README.md). |
 
 Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.app) links straight to the newest ones.
 
-> [!NOTE]
-> **No 0.3 release has been published yet.** Until the first `dolisty-v*` tag is pushed, the newest builds are the artifacts of the latest successful run on `master`: `dolisty-windows-installer` and `dolisty-x86_64-unknown-linux-gnu` from the [Dolisty workflow](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml), and `dolisty-android` and `dolisty-ios` from the [mobile workflow](https://github.com/iairu/dolisty/actions/workflows/mobile.yml). You need to be signed in to GitHub to download them. The `v0.1.0` release on the Releases page is the old Svelte/Tauri app.
+The newest release is **[Dolisty 0.5.3](https://github.com/iairu/dolisty/releases/latest)**. Builds from the latest `master` are also kept as artifacts of the [Dolisty](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml), [mobile](https://github.com/iairu/dolisty/actions/workflows/mobile.yml) and [Apple](https://github.com/iairu/dolisty/actions/workflows/apple.yml) workflows (you need to be signed in to GitHub to download them). The `v0.1.0` release is the old Svelte/Tauri app.
 
 ## Project status
 
-Dolisty **0.3.0** is on `master`. Three workflows build and test it on every change; the badges at the top show their current state.
+Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four workflows build and test it on every change; the badges at the top show their current state.
 
 | Workflow | What it checks |
 | --- | --- |

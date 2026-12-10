@@ -7,6 +7,7 @@
 // Run after changing the comparison data (CMP) or the FAQ on the home page:
 //   node Scripts/website_seo.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,11 +15,27 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "website");
 const SITE = "https://dolisty.app";
 const REPO = "https://github.com/iairu/dolisty";
 const TODAY = new Date().toISOString().slice(0, 10);
-const VERSION = (readFileSync(join(ROOT, "..", "Native", "Cargo.toml"), "utf8").match(/^version\s*=\s*"([^"]+)"/m) || [, "0.3.0"])[1];
+const CARGO_VERSION = (readFileSync(join(ROOT, "..", "Native", "Cargo.toml"), "utf8").match(/^version\s*=\s*"([^"]+)"/m) || [, "0.3.0"])[1];
+// Last commit date of a file under website/, or today if it has uncommitted changes. Used for lastmod and dateModified.
+const changed = (rel) => {
+  try {
+    const f = join(ROOT, rel);
+    if (execFileSync("git", ["status", "--porcelain", "--", f], { encoding: "utf8" }).trim()) return TODAY;
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", f], { encoding: "utf8" }).trim() || TODAY;
+  } catch { return TODAY; }
+};
+const created = (rel) => {
+  try { return execFileSync("git", ["log", "--diff-filter=A", "--follow", "--format=%cs", "--", join(ROOT, rel)], { encoding: "utf8" }).trim().split("\n").pop() || TODAY; } catch { return TODAY; }
+};
+// The home page and the generated comparison pages change together, so they share its date.
+const HOME_DATE = changed("index.html");
+const PLATFORMS = "Windows, macOS, Linux, Android, iPhone and the browser";
 const LANGS = ["en", "cs", "de", "es", "fr", "hi", "hu", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ro", "ru", "sk", "sv", "tr", "uk", "vi", "zh-CN", "zh-TW"];
 
 const indexPath = join(ROOT, "index.html");
 let index = readFileSync(indexPath, "utf8");
+// The version people can download: the newest release the download buttons link to, else Cargo.toml's.
+const VERSION = (index.match(/releases\/download\/dolisty-v([0-9][^/"]*)\//) || [, CARGO_VERSION])[1];
 
 // ---- comparison data, read straight from the page's script ----
 const grab = (re, what) => { const m = index.match(re); if (!m) throw new Error("could not find " + what); return Function('"use strict";return (' + m[1] + ")")(); };
@@ -74,13 +91,21 @@ const features = [
   "Command line", "Import from Todoist, TickTick, Microsoft To Do, Outlook, CSV and .ics", "Calendar (.ics) feed export",
   "Private AI assistant through local Ollama", "20 themes", "23 languages",
 ];
+// The two videos in the Watch section, for video results in search.
+const videos = [
+  { id: "intro", name: "Dolisty in 2:43", duration: "PT2M43S", description: "A tour of Dolisty filmed in the real app: views, quick add, the task window and mind map, game mode, themes, sync, and adding the web app to an iPhone Home Screen." },
+  { id: "sync", file: "dolisty-dropbox-sync", name: "Dropbox sync between iPhone and Windows", duration: "PT1M40S", description: "How to sync Dolisty between an iPhone and a Windows PC through your own Dropbox: Settings, Cloud sync, the same passphrase on both, sign in, done." },
+].map((v) => {
+  const file = v.file || "dolisty-" + v.id;
+  return { "@type": "VideoObject", "@id": `${SITE}/#video-${v.id}`, name: v.name, description: v.description, thumbnailUrl: `${SITE}/assets/video/${file}.webp`, contentUrl: `${SITE}/assets/video/${file}.mp4`, embedUrl: `${SITE}/#watch`, uploadDate: created(`assets/video/${file}.mp4`), duration: v.duration, inLanguage: "en", publisher: { "@id": `${SITE}/#org` } };
+});
 const org = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Dolisty", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/assets/icon-512.png`, width: 512, height: 512 }, sameAs: [REPO] };
 const homeLd = {
   "@context": "https://schema.org",
   "@graph": [
     org,
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Dolisty", inLanguage: "en", publisher: { "@id": `${SITE}/#org` } },
-    { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: strip(index.match(/<title>([^<]*)<\/title>/)[1]), isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#app` }, primaryImageOfPage: `${SITE}/assets/og.png`, inLanguage: "en", dateModified: TODAY },
+    { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: strip(index.match(/<title>([^<]*)<\/title>/)[1]), isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#app` }, primaryImageOfPage: `${SITE}/assets/og.png`, inLanguage: "en", dateModified: HOME_DATE, video: [{ "@id": `${SITE}/#video-intro` }, { "@id": `${SITE}/#video-sync` }] },
     {
       "@type": "SoftwareApplication", "@id": `${SITE}/#app`, name: "Dolisty", alternateName: "twodolisty",
       description: strip(index.match(/<meta name="description" content="([^"]*)"/)[1]),
@@ -98,7 +123,8 @@ const homeLd = {
       applicationCategory: "ProductivityApplication", operatingSystem: "Any", browserRequirements: "Requires a modern browser with WebAssembly",
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, isPartOf: { "@id": `${SITE}/#app` },
     },
-    { "@type": "SoftwareSourceCode", "@id": `${SITE}/#source`, name: "Dolisty source code", codeRepository: REPO, programmingLanguage: ["Rust"], license: `${REPO}/blob/master/LICENSE`, targetProduct: { "@id": `${SITE}/#app` } },
+    { "@type": "SoftwareSourceCode", "@id": `${SITE}/#source`, name: "Dolisty source code", codeRepository: REPO, programmingLanguage: ["Rust", "Swift", "Kotlin"], license: `${REPO}/blob/master/LICENSE`, targetProduct: { "@id": `${SITE}/#app` } },
+    ...videos,
     faqLd(faq, `${SITE}/#faq`),
   ],
 };
@@ -137,7 +163,7 @@ const C = [
 const svgDefs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>`;
 const header = (cur) => `<header class="top"><div class="wrap"><a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a><nav aria-label="Site"><a href="/#features" class="opt">Features</a><a href="/#compare"${cur === "compare" ? ' aria-current="page"' : ""}>Compare</a><a href="/#faq">FAQ</a><a href="/feature-gaps" class="opt">Feature gaps</a><a href="${REPO}" class="opt">GitHub</a></nav><a class="btn primary small" href="/#download">Download</a></div></header>`;
 const footer = `<footer><div class="wrap"><a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true" style="width:22px;height:22px;margin-top:-4px"><use href="#mark"/></svg><span class="wm" style="font-size:18px"><b>do</b>listy</span></a><span>Free and open source under the MIT license. Other apps are named only for comparison and belong to their owners.</span><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="${REPO}/releases">Releases</a><a href="/feature-gaps">Feature gaps</a><a href="/letters/not-the-best">Open letters</a><a href="/brand">Brand</a><a href="/trust">Privacy &amp; trust</a></nav><nav aria-label="Comparisons" class="vs-links"><span>Compare:</span>${C.map((c) => `<a href="/vs/${c.slug}">vs ${c.name}</a>`).join("")}</nav></div></footer>`;
-const head = ({ title, desc, path, ld, robots = "index, follow, max-image-preview:large, max-snippet:-1" }) => `<!DOCTYPE html>
+const head = ({ title, desc, path, ld, og = "og.png", ogAlt = "Dolisty: Finishing should feel like something. A free, open-source to-do list app shown on its Today view.", robots = "index, follow, max-image-preview:large, max-snippet:-1" }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -155,14 +181,16 @@ ${path ? `<link rel="canonical" href="${SITE}${path}">\n<link rel="alternate" hr
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-${path ? `<meta property="og:url" content="${SITE}${path}">\n` : ""}<meta property="og:image" content="${SITE}/assets/og.png">
+${path ? `<meta property="og:url" content="${SITE}${path}">\n` : ""}<meta property="og:image" content="${SITE}/assets/${og}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dolisty: Finishing should feel like something. A fast, native to-do app shown on its Today view.">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}/assets/og.png">
+<meta name="twitter:image" content="${SITE}/assets/${og}">
+<meta name="twitter:image:alt" content="${esc(ogAlt)}">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -189,7 +217,7 @@ for (const c of C) {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: desc, inLanguage: "en", dateModified: TODAY, isPartOf: { "@id": `${SITE}/#website` }, about: [{ "@id": `${SITE}/#app` }, { "@type": "SoftwareApplication", name: c.name, applicationCategory: "ProductivityApplication" }], breadcrumb: { "@id": url + "#crumbs" } },
+      { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: desc, inLanguage: "en", datePublished: created(`vs/${c.slug}.html`), dateModified: HOME_DATE, primaryImageOfPage: `${SITE}/assets/og/vs-${c.slug}.png`, isPartOf: { "@id": `${SITE}/#website` }, about: [{ "@id": `${SITE}/#app` }, { "@type": "SoftwareApplication", name: c.name, applicationCategory: "ProductivityApplication" }], breadcrumb: { "@id": url + "#crumbs" } },
       { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: [{ "@type": "ListItem", position: 1, name: "Dolisty", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Compare", item: SITE + "/#compare" }, { "@type": "ListItem", position: 3, name: `Dolisty vs ${c.name}`, item: url }] },
       faqLd(faqs.map(([q, a]) => ({ q, a })), url + "#faq"),
     ],
@@ -200,14 +228,14 @@ for (const c of C) {
     table += `<tr><td class="f">${r.n}${r.note ? "<small>" + r.note + "</small>" : ""}</td>` + [0, i].map((k, j) => `<td class="c${j === 0 ? " me" : ""}"><i class="dot ${r.s[k]}" aria-hidden="true" title="${L[r.s[k]]}"></i><span class="sr">${L[r.s[k]]}</span></td>`).join("") + "</tr>";
   }
   const li = (list) => list.map((r) => `<li>${r.n}${r.note ? `<small>${r.note}</small>` : ""}</li>`).join("");
-  const html = head({ title, desc, path, ld }) + header("compare") + `
+  const html = head({ title, desc, path, ld, og: `og/vs-${c.slug}.png`, ogAlt: `Dolisty vs ${c.name}: ${pct(0)}% to ${pct(i)}% across ${N} features. A free, open-source ${c.name} alternative.` }) + header("compare") + `
 <main>
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/#compare">Compare</a></li><li aria-current="page">vs ${c.name}</li></ol></nav>
   <section class="hero">
     <div class="eyebrow">Dolisty vs ${c.name}</div>
     <h1>A free, open-source ${c.name} alternative</h1>
-    <p class="lead">${c.about} Dolisty is a fast, free to-do app for Windows, Linux, Android and the browser that keeps your tasks on your own device. Here is how the two compare, feature by feature.</p>
+    <p class="lead">${c.about} Dolisty is a fast, free to-do list app for ${PLATFORMS} that keeps your tasks on your own device. Here is how the two compare, feature by feature.</p>
     <div class="score">
       <div class="me"><b>${pct(0)}%</b><span>Dolisty, ${cnt(0, "y")} of ${N} features, ${cnt(0, "p")} more in part</span></div>
       <div><b>${pct(i)}%</b><span>${c.name}, ${cnt(i, "y")} of ${N} features, ${cnt(i, "p")} more in part</span></div>
@@ -246,7 +274,7 @@ for (const c of C) {
     <div class="others">${C.filter((o) => o !== c).map((o) => `<a class="btn ghost small" href="/vs/${o.slug}">Dolisty vs ${o.name}</a>`).join("")}<a class="btn ghost small" href="/#compare">All six apps side by side</a></div>
   </section>
   <section>
-    <div class="cta-band"><div><h2>Try Dolisty in a minute.</h2><p>Free for Windows, Linux, Android and any browser. No account, no sign-up, and your ${c.name} tasks come along.</p></div><div class="ctas"><a class="btn primary" href="/#download">Download</a><a class="btn ghost" href="/app/">Open in the browser</a></div></div>
+    <div class="cta-band"><div><h2>Try Dolisty in a minute.</h2><p>Free for Windows, macOS, Linux, Android, iPhone and any browser. No account, no sign-up, and your ${c.name} tasks come along.</p></div><div class="ctas"><a class="btn primary" href="/#download">Download</a><a class="btn ghost" href="/app/">Open in the browser</a></div></div>
   </section>
 </div>
 </main>
@@ -257,7 +285,37 @@ ${footer}
   writeFileSync(join(ROOT, "vs", c.slug + ".html"), html);
 }
 
-// ---- 4. 404 ----
+// ---- 4. JSON-LD for the hand-written pages ----
+// Reads each page's own title, description, canonical URL and preview image, so only the page needs editing.
+const handPages = [
+  { file: "feature-gaps.html", type: "Article", crumb: "Feature gaps", section: "Research" },
+  { file: "letters/not-the-best.html", type: "Article", crumb: "We don't want to be the best", section: "Open letters" },
+  { file: "letters/take-our-code.html", type: "Article", crumb: "You're free to take our code", section: "Open letters" },
+  { file: "trust.html", type: "WebPage", crumb: "Privacy and trust" },
+];
+for (const hp of handPages) {
+  const f = join(ROOT, hp.file);
+  if (!existsSync(f)) continue;
+  let src = readFileSync(f, "utf8");
+  const meta = (re, what) => { const m = src.match(re); if (!m) throw new Error(`${hp.file}: no ${what}`); return strip(m[1]).replace(/&#8217;/g, "\u2019").replace(/&#039;|&#39;/g, "'"); };
+  const url = meta(/<link rel="canonical" href="([^"]+)"/, "canonical");
+  const title = meta(/<title>([^<]*)<\/title>/, "title");
+  const desc = meta(/<meta name="description" content="([^"]*)"/, "description");
+  const image = meta(/<meta property="og:image" content="([^"]+)"/, "og:image");
+  const crumbs = [{ "@type": "ListItem", position: 1, name: "Dolisty", item: SITE + "/" }];
+  if (hp.section === "Open letters") crumbs.push({ "@type": "ListItem", position: 2, name: "Open letters", item: SITE + "/#letters" });
+  crumbs.push({ "@type": "ListItem", position: crumbs.length + 1, name: hp.crumb, item: url });
+  const page = { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: desc, inLanguage: "en", isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": `${SITE}/#app` }, primaryImageOfPage: image, breadcrumb: { "@id": url + "#crumbs" }, datePublished: created(hp.file), dateModified: changed(hp.file) };
+  const graph = [page, { "@type": "BreadcrumbList", "@id": url + "#crumbs", itemListElement: crumbs }];
+  if (hp.type === "Article") {
+    graph.push({ "@type": "Article", "@id": url + "#article", headline: title.replace(/ · .*$/, "").slice(0, 110), description: desc, url, mainEntityOfPage: { "@id": url + "#webpage" }, image, inLanguage: "en", articleSection: hp.section, datePublished: page.datePublished, dateModified: page.dateModified, author: org, publisher: org });
+  }
+  const tag = "<!--JSONLD-->" + ldTag({ "@context": "https://schema.org", "@graph": graph });
+  src = src.includes("<!--JSONLD-->") ? src.replace(/<!--JSONLD-->(<script type="application\/ld\+json">[\s\S]*?<\/script>)?/, tag) : src.replace("</head>", tag + "\n</head>");
+  writeFileSync(f, src);
+}
+
+// ---- 5. 404 ----
 writeFileSync(join(ROOT, "404.html"), head({ title: "Page not found · Dolisty", desc: "This page does not exist. Head back to Dolisty, the free, open-source to-do app.", robots: "noindex, follow" }) + header("") + `
 <main><div class="wrap"><section class="hero" style="min-height:52vh;justify-content:center">
   <div class="eyebrow">404</div>
@@ -270,7 +328,7 @@ ${footer}
 </html>
 `);
 
-// ---- 5. sitemap ----
+// ---- 6. sitemap ----
 const pages = [
   ["/", "1.0", "weekly"], ["/app/", "0.8", "weekly"],
   ...C.map((c) => [`/vs/${c.slug}`, "0.7", "monthly"]),
@@ -278,9 +336,10 @@ const pages = [
   ["/brand", "0.4", "yearly"], ["/trust", "0.4", "yearly"],
 ].filter(([p]) => p === "/" || p === "/app/" || existsSync(join(ROOT, p.replace(/^\//, "") + (p.endsWith("/") ? "index.html" : ".html"))));
 const img = (p) => p === "/" ? shots.map((s) => `\n    <image:image><image:loc>${s}</image:loc></image:image>`).join("") : "";
+const fileOf = (p) => p === "/" ? "index.html" : p === "/app/" ? "app/index.html" : p.replace(/^\//, "") + ".html";
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${pages.map(([p, pr, f]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${pr}</priority>${img(p)}\n  </url>`).join("\n")}
+${pages.map(([p, pr, f]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${p === "/" || p.startsWith("/vs/") ? HOME_DATE : changed(fileOf(p))}</lastmod>\n    <changefreq>${f}</changefreq>\n    <priority>${pr}</priority>${img(p)}\n  </url>`).join("\n")}
 </urlset>
 `);
 console.log(`ok: ${N} features, Dolisty ${pct(0)}%, ${C.map((c) => c.name + " " + pct(c.i) + "%").join(", ")}; ${faq.length} FAQ; ${pages.length} sitemap URLs`);
