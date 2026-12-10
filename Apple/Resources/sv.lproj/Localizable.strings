@@ -39,6 +39,7 @@
 "done" = "Klar";
 "dropbox_code" = "Kod från Dropbox";
 "dropbox_code_explain" = "Tillåt Dolisty på Dropbox-sidan, kopiera sedan koden som Dropbox visar och klistra in den här.";
+"dropbox_reopen" = "Öppna Dropbox-sidan igen";
 "duplicate" = "Duplicera";
 "empty_list" = "Inget här. Njut av lugnet.";
 "empty_search" = "Inga uppgifter matchar.";

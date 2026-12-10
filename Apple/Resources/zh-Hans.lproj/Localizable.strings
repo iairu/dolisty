@@ -39,6 +39,7 @@
 "done" = "完成";
 "dropbox_code" = "Dropbox 代码";
 "dropbox_code_explain" = "在 Dropbox 页面上允许 Dolisty，然后复制 Dropbox 显示的代码并粘贴到这里。";
+"dropbox_reopen" = "重新打开 Dropbox 页面";
 "duplicate" = "复制";
 "empty_list" = "这里什么都没有。享受这份宁静吧。";
 "empty_search" = "没有匹配的任务。";

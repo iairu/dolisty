@@ -39,6 +39,7 @@
 "done" = "完成";
 "dropbox_code" = "Dropbox 代碼";
 "dropbox_code_explain" = "在 Dropbox 頁面上允許 Dolisty，然後複製 Dropbox 顯示的代碼並貼到這裡。";
+"dropbox_reopen" = "重新開啟 Dropbox 頁面";
 "duplicate" = "複製";
 "empty_list" = "這裡什麼都沒有。享受這份寧靜吧。";
 "empty_search" = "沒有符合的任務。";

@@ -39,6 +39,7 @@
 "done" = "पूरा";
 "dropbox_code" = "Dropbox से मिला कोड";
 "dropbox_code_explain" = "Dropbox पेज पर Dolisty को अनुमति दें, फिर Dropbox द्वारा दिखाया गया कोड कॉपी करके यहाँ पेस्ट करें।";
+"dropbox_reopen" = "Dropbox पेज फिर से खोलें";
 "duplicate" = "डुप्लिकेट";
 "empty_list" = "यहाँ कुछ नहीं है। शांति का आनंद लें।";
 "empty_search" = "कोई कार्य मेल नहीं खाता।";

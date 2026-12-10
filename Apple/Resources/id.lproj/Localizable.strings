@@ -39,6 +39,7 @@
 "done" = "Selesai";
 "dropbox_code" = "Kode dari Dropbox";
 "dropbox_code_explain" = "Izinkan Dolisty di halaman Dropbox, lalu salin kode yang ditampilkan Dropbox dan tempel di sini.";
+"dropbox_reopen" = "Buka lagi halaman Dropbox";
 "duplicate" = "Duplikat";
 "empty_list" = "Tidak ada apa-apa di sini. Nikmati ketenangannya.";
 "empty_search" = "Tidak ada tugas yang cocok.";

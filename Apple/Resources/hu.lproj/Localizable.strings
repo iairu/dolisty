@@ -39,6 +39,7 @@
 "done" = "Kész";
 "dropbox_code" = "Kód a Dropboxtól";
 "dropbox_code_explain" = "Engedélyezd a Dolistyt a Dropbox oldalán, majd másold ki a Dropbox által mutatott kódot, és illeszd be ide.";
+"dropbox_reopen" = "A Dropbox oldal újbóli megnyitása";
 "duplicate" = "Másolat";
 "empty_list" = "Itt nincs semmi. Élvezze a nyugalmat.";
 "empty_search" = "Egy feladat sem egyezik.";

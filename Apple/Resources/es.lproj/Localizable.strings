@@ -39,6 +39,7 @@
 "done" = "Hecho";
 "dropbox_code" = "Código de Dropbox";
 "dropbox_code_explain" = "Permite Dolisty en la página de Dropbox, luego copia el código que muestra Dropbox y pégalo aquí.";
+"dropbox_reopen" = "Volver a abrir la página de Dropbox";
 "duplicate" = "Duplicar";
 "empty_list" = "Aquí no hay nada. Disfruta de la calma.";
 "empty_search" = "Ninguna tarea coincide.";
