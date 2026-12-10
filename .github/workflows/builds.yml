@@ -47,7 +47,15 @@ jobs:
   release:
     name: Publish the release
     needs: [desktop, apple, mobile, web]
-    if: github.ref == 'refs/heads/master'
+    # The iPhone IPA and the Mac DMG come from GitHub's Mac runners, which
+    # are sometimes not handed out at all: the release goes ahead without
+    # them (the Mac job in dolisty.yml may fail without failing Desktop).
+    # The other desktop, Android and web builds must pass.
+    if: >-
+      always() && github.ref == 'refs/heads/master'
+      && needs.desktop.result == 'success'
+      && needs.mobile.result == 'success'
+      && needs.web.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -71,10 +79,14 @@ jobs:
           name: dolisty-android
           path: installers
       - uses: actions/download-artifact@v8
+        # Only there when its Mac runner job ran.
+        continue-on-error: true
         with:
           name: dolisty-ios
           path: installers
       - uses: actions/download-artifact@v8
+        # Only there when its Mac runner job ran.
+        continue-on-error: true
         with:
           name: dolisty-macos
           path: installers
