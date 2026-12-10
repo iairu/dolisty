@@ -291,7 +291,7 @@ Other apps were checked against their help pages and changelogs on 8 December 20
 | **Android** 8 or newer | `Dolisty-android.apk` | Allow installing from your browser or file manager when asked. Test builds are signed with a throwaway key, so a newer build may need the old one uninstalled first. |
 | **iPhone** | `Dolisty-ios-unsigned.ipa` | Not in the App Store. Sideload it with your own Apple ID, from Windows with [Sideloadly](https://sideloadly.io/) (no Mac needed); see [Phone apps](#phone-apps-android-and-iphone). |
 | **Any browser**, phones included | [dolisty.app/app](https://dolisty.app/app/) | Nothing to install. Tasks stay in that browser only (no server, no account). Add it to the Home Screen to use it offline. See [Web app](#web-app). |
-| **macOS** | build from source | `cargo run --release` in `Native/`, or use the web app. A signed `.dmg` is not offered yet. |
+| **macOS** | `Dolisty-<version>-macos.dmg` | Native Mac app for macOS 12 and newer (Apple silicon and Intel), from the [Apple workflow](.github/workflows/apple.yml)'s artifacts. Not notarized yet: the first time, right-click the app and choose Open. See [`Apple/`](Apple/README.md). |
 
 Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.app) links straight to the newest ones.
 
@@ -305,7 +305,8 @@ Dolisty **0.3.0** is on `master`. Three workflows build and test it on every cha
 | Workflow | What it checks |
 | --- | --- |
 | [Dolisty](.github/workflows/dolisty.yml) (desktop) | `cargo test` (core logic and UI tests with `egui_kittest`) and `cargo clippy`; opens all 17 pages in light and dark in a real window and saves a screenshot of each; builds the AppImage and `.deb` and starts the packaged app; cross-builds the Windows MSI, then installs it on a clean Windows runner, checks the icons and window, and uninstalls it; publishes everything on a `dolisty-v*` tag |
-| [Dolisty mobile](.github/workflows/mobile.yml) | Tests the shared Rust core; builds the Android APK and runs its tests on an emulator; builds the iPhone app, runs its tests on a simulator and packs an unsigned `.ipa` |
+| [Dolisty mobile](.github/workflows/mobile.yml) | Tests the shared Rust core; builds the Android APK and runs its tests on an emulator |
+| [Dolisty for Apple](.github/workflows/apple.yml) | Builds the native iPhone/iPad and Mac apps, runs their tests on a simulator, packs an unsigned `.ipa` and a branded `.dmg`, and checks the sources against Xcode 14.2's Swift 5.7 |
 | [Dolisty web app](.github/workflows/web-app.yml) | Builds the WebAssembly app that is served at [dolisty.app/app](https://dolisty.app/app/) |
 
 | Platform | State |
@@ -315,7 +316,7 @@ Dolisty **0.3.0** is on `master`. Three workflows build and test it on every cha
 | Web app | ✅ Live at [dolisty.app/app](https://dolisty.app/app/). |
 | Android | 🧪 Built and tested on an emulator in CI; sideload the APK. Not in Google Play. |
 | iPhone | 🧪 Built and tested on a simulator in CI; sideload the unsigned `.ipa`. Not in the App Store or TestFlight. |
-| macOS | 🛠 Build from source. Installers are switched off until they have been tried on a real Mac. |
+| macOS | 🧪 Native SwiftUI app (macOS 12+) built in CI as a `.dmg`; not notarized yet. |
 | Sync | ✅ Covered by unit tests on desktop and phones; real-world testing on more networks is welcome. |
 
 Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
@@ -439,7 +440,7 @@ dolisty help
 
 ## Phone apps (Android and iPhone)
 
-Native apps, Kotlin with Jetpack Compose on Android and SwiftUI on iPhone, on top of the desktop app's own Rust code (through [UniFFI](https://mozilla.github.io/uniffi-rs/)). Quick add, repeat rules, reminders, translations and sync are the same code as on the desktop. Source and build steps: [`Mobile/`](Mobile/README.md).
+Native apps, Kotlin with Jetpack Compose on Android and SwiftUI on iPhone, on top of the desktop app's own Rust code (through [UniFFI](https://mozilla.github.io/uniffi-rs/)). Quick add, repeat rules, reminders, translations and sync are the same code as on the desktop. Source and build steps: [`Mobile/`](Mobile/README.md) for Android, [`Apple/`](Apple/README.md) for iPhone, iPad and Mac (one Xcode project, iOS 15 and macOS 12 or newer).
 
 * **Lists:** Inbox, Today, Upcoming, Someday, Logbook, projects, saved filters and tags, with subtasks, search, and swipe to complete or delete.
 * **Quick add** with a live preview of what it reads, and a task screen for date and time, repeat, priority, project, tags, reminders, place and subtasks.
@@ -501,7 +502,7 @@ No server and no account. Turn on sync in Settings on two or more computers or p
 
 ## Cloud sync (Dropbox, WebDAV)
 
-For devices that are not on the same network, and for the [web app](#web-app), Dolisty can sync through storage you already have. Still no Dolisty server and no account. Turn it on in **Settings → Cloud sync** on each device (the desktop app and the web app; the Android and iPhone apps do not have it yet, but the web app installs on phones):
+For devices that are not on the same network, and for the [web app](#web-app), Dolisty can sync through storage you already have. Still no Dolisty server and no account. Turn it on in **Settings → Cloud sync** on each device (the desktop app, the web app, and the iPhone, iPad and Mac apps; the Android app does not have it yet, but the web app installs on phones):
 
 1. Pick **Dropbox** or **WebDAV** (Nextcloud, ownCloud, a NAS and others).
 2. Type a passphrase, the same on every device. It encrypts your data before it leaves the device (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), so the provider only stores bytes it cannot read. Nobody can recover a forgotten passphrase.
@@ -555,11 +556,11 @@ The web app and the phone apps:
 ```sh
 Scripts/build_web_app.sh                     # WebAssembly build into website/app (needs trunk)
 cd Mobile/android && ./gradlew assembleDebug # Android APK (Android SDK, NDK and cargo-ndk)
-Mobile/build-ios-core.sh                     # iPhone: Rust core as an XCFramework, then open the Xcode project (Mac)
+open Apple/Dolisty.xcodeproj                 # iPhone, iPad and Mac (Xcode 14.2+ and Rust; the core builds itself)
 cd Mobile/core && cargo test                 # the phones' Rust core on its own
 ```
 
-See [`Native/web/README.md`](Native/web/README.md) and [`Mobile/README.md`](Mobile/README.md#building) for the toolchains.
+See [`Native/web/README.md`](Native/web/README.md), [`Mobile/README.md`](Mobile/README.md#building) and [`Apple/README.md`](Apple/README.md) for the toolchains.
 
 Installers are made with [cargo-packager](https://github.com/crabnebula-dev/cargo-packager) (AppImage, deb) and WiX (the Windows MSI, see [`packaging/windows/`](packaging/windows/)). On Windows, Dolisty falls back to Direct3D when there is no usable OpenGL driver.
 
@@ -571,7 +572,7 @@ Next:
 
 * Publishing the first release (`dolisty-v0.3.0`) with desktop installers, the APK and the `.ipa`.
 * Signed phone builds: Google Play, and TestFlight or the App Store.
-* macOS `.dmg` installers, once tested on a real Mac.
+* A notarized macOS `.dmg`, once there is a Developer ID.
 * Sharing lists and tasks with other people.
 
 ## Repository layout
@@ -579,12 +580,13 @@ Next:
 | Path | What's there |
 | --- | --- |
 | [`Native/`](Native/) | **The Dolisty app** (Rust + egui): `src/core` for the data model, parser, filters, recurrence, karma, sync and importers; `src/ui` for the interface; `tests/` for UI tests; `web/` for the WebAssembly build |
-| [`Mobile/`](Mobile/) | The Android (Kotlin, Compose) and iPhone (SwiftUI) apps, and `core/`, the phone API over `Native/` |
+| [`Mobile/`](Mobile/) | The Android app (Kotlin, Compose), and `core/`, the phone API over `Native/` that the Apple apps use too |
+| [`Apple/`](Apple/) | The native iPhone, iPad and Mac apps (SwiftUI), one Xcode project |
 | [`i18n/`](i18n/) | Translation catalogs shared by every Dolisty app |
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |
-| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages, Windows install test, release), `mobile.yml` (Android and iPhone), `web-app.yml` (WebAssembly), plus the legacy `release.yml` and `web_deploy.yml` |
+| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages, Windows install test, release), `mobile.yml` (Android), `apple.yml` (iPhone, iPad and Mac), `web-app.yml` (WebAssembly), plus the legacy `release.yml` and `web_deploy.yml` |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
 | `Web/`, `Tauri/`, `Scripts/` | The legacy Svelte web app and its Tauri shell; `Scripts/` also holds the web app and translation helpers |
 

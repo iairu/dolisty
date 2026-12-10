@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import app.dolisty.ui.AppState
 import app.dolisty.ui.DolistyRoot
 import app.dolisty.ui.DolistyTheme
+import app.dolisty.ui.Screen
 
 class MainActivity : ComponentActivity() {
     private lateinit var state: AppState
@@ -22,7 +23,7 @@ class MainActivity : ComponentActivity() {
         app.core.takeNote()?.let { state.toast(it) }
         handle(intent)
         setContent {
-            DolistyTheme {
+            DolistyTheme(state) {
                 DolistyRoot(state)
             }
         }
@@ -37,6 +38,24 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent?) {
         intent ?: return
         intent.getStringExtra(Reminders.EXTRA_TASK)?.let { state.openTask(it) }
+        if (intent.getBooleanExtra(Demo.EXTRA, false)) {
+            val id = Demo.seed(state.core)
+            state.changed()
+            intent.getStringExtra(Demo.EXTRA_THEME)?.let { state.patchSettings(mapOf("theme" to it)) }
+            intent.getStringExtra(Demo.EXTRA_LIST)?.let { list ->
+                // A project by its name: "project:Work".
+                val named = if (list.startsWith("project:")) {
+                    state.data.projects.firstOrNull { it.name == list.removePrefix("project:") }?.let { "project:" + it.id }
+                } else {
+                    null
+                }
+                if (list == "settings") state.open(Screen.Settings) else state.show(named ?: list)
+            }
+            intent.getStringExtra(Demo.EXTRA_MODE)?.let { mode -> state.saveLook(state.listId, state.look(state.listId).copy(mode = mode)) }
+            state.mindMapFirst = intent.getBooleanExtra(Demo.EXTRA_MAP, false)
+            state.drawerFirst = intent.getBooleanExtra(Demo.EXTRA_DRAWER, false)
+            if (intent.getBooleanExtra(Demo.EXTRA_OPEN, false)) id?.let { state.openTask(it) }
+        }
         if (intent.action == Intent.ACTION_SEND) {
             intent.getStringExtra(Intent.EXTRA_TEXT)?.let { state.quickText = it.trim() }
         }

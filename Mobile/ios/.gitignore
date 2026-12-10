@@ -1,8 +1,0 @@
-/build-core/
-/Frameworks/
-/Dolisty/Generated/
-/Dolisty.xcodeproj/
-/build/
-DerivedData/
-*.ipa
-/Dolisty/Localizable.xcstrings

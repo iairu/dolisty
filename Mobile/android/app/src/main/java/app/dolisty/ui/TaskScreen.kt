@@ -26,11 +26,16 @@ import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Label
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.WbTwilight
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Bookmarks
+import androidx.compose.material.icons.outlined.LowPriority
+import androidx.compose.material3.Tab
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Checkbox
@@ -89,7 +94,10 @@ fun TaskScreen(state: AppState, id: String) {
     var placeOpen by remember { mutableStateOf(false) }
     var dateOpen by remember { mutableStateOf(false) }
     var timeOpen by remember { mutableStateOf(false) }
-    val deletedText = stringResource(R.string.toast_deleted)
+    var tab by remember(id) { mutableStateOf(if (state.mindMapFirst) "map" else "details") }
+    // Notes open as formatted text; a tap edits them.
+    var preview by remember(id) { mutableStateOf(task.notes.isNotBlank()) }
+    var parentOpen by remember { mutableStateOf(false) }
     val notUnderstood = stringResource(R.string.not_understood)
 
     // Typed text is saved half a second after the last key.
@@ -120,27 +128,31 @@ fun TaskScreen(state: AppState, id: String) {
                     IconButton(onClick = { state.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
                 },
                 actions = {
+                    IconButton(onClick = { Focus.focusOn(state, id) }) { Icon(Icons.Outlined.Timer, T("Focus on this")) }
+                    IconButton(onClick = { state.saveTemplate("task", id, task.title) }) { Icon(Icons.Outlined.Bookmarks, T("Save as template")) }
                     IconButton(onClick = { core.duplicate(id)?.let { state.changed(); state.openTask(it) } }) {
                         Icon(Icons.Filled.ContentCopy, stringResource(R.string.duplicate))
                     }
-                    IconButton(onClick = {
-                        core.delete(id)
-                        state.toast(deletedText)
-                        state.changed()
-                        state.back()
-                    }) { Icon(Icons.Filled.Delete, stringResource(R.string.delete)) }
+                    IconButton(onClick = { state.delete(id) { state.back() } }) { Icon(Icons.Filled.Delete, stringResource(R.string.delete)) }
                 },
             )
         },
         bottomBar = {
-            QuickAdd(state, "inbox", parentId = id, text = subtaskText, onText = { subtaskText = it }, modifier = Modifier.imePadding())
+            if (tab == "details") QuickAdd(state, "inbox", parentId = id, text = subtaskText, onText = { subtaskText = it }, modifier = Modifier.imePadding())
         },
     ) { padding ->
-        Column(
-            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        Column(Modifier.padding(padding).fillMaxSize()) {
+        PrimaryTabRow(selectedTabIndex = if (tab == "map") 1 else 0) {
+            Tab(selected = tab == "details", onClick = { tab = "details" }, text = { Text(T("Details")) })
+            Tab(selected = tab == "map", onClick = { tab = "map" }, text = { Text(T("Mind map")) })
+        }
+        if (tab == "map") {
+            MindMap(state, id)
+        } else Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = task.checked, onCheckedChange = { edit { core.toggle(id) } })
+                Checkbox(checked = task.checked, onCheckedChange = { state.toggle(id) })
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
@@ -149,13 +161,20 @@ fun TaskScreen(state: AppState, id: String) {
                 )
             }
             Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = notes,
-                onValueChange = { notes = it },
-                placeholder = { Text(stringResource(R.string.notes_hint)) },
-                minLines = 2,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            if (preview && notes.isNotBlank()) {
+                Column(Modifier.fillMaxWidth().clickable { preview = false }.padding(4.dp)) { MarkdownText(notes) }
+            } else {
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    placeholder = { Text(stringResource(R.string.notes_hint)) },
+                    minLines = 2,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (notes.isNotBlank()) {
+                FilterChip(selected = preview, onClick = { preview = !preview }, label = { Text(T("Preview")) })
+            }
 
             Field(Icons.Outlined.CalendarMonth, stringResource(R.string.date)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -188,6 +207,10 @@ fun TaskScreen(state: AppState, id: String) {
                 )
             }
 
+            Field(Icons.Outlined.Flag, T("Deadline") + " · " + T("Duration")) {
+                DeadlineAndDuration(state, task)
+            }
+
             Field(Icons.Outlined.Repeat, stringResource(R.string.repeat)) {
                 task.repeat?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -207,9 +230,10 @@ fun TaskScreen(state: AppState, id: String) {
                         )
                     }
                 }
+                CustomRepeatField(state, task)
             }
 
-            Field(Icons.Outlined.Flag, stringResource(R.string.priority)) {
+            Field(Icons.Outlined.LowPriority, stringResource(R.string.priority)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (p in 1..4) {
                         FilterChip(
@@ -223,9 +247,13 @@ fun TaskScreen(state: AppState, id: String) {
 
             Field(Icons.Outlined.Folder, stringResource(R.string.project)) {
                 ProjectPicker(state, task)
+                SectionPicker(state, task)
+                TextButton(onClick = { parentOpen = true }) {
+                    Text(if (task.parentId != null) T("Move to") + ": " + (core.task(task.parentId!!)?.title ?: "") else T("Move under another task"))
+                }
             }
 
-            Field(Icons.Outlined.Label, stringResource(R.string.tags)) {
+            Field(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.tags)) {
                 var tags by remember(id, rev) { mutableStateOf(task.tags.joinToString(", ")) }
                 OutlinedTextField(
                     value = tags,
@@ -288,15 +316,29 @@ fun TaskScreen(state: AppState, id: String) {
             if (task.subtasks.isNotEmpty()) {
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
                 Text(stringResource(R.string.subtasks), style = MaterialTheme.typography.titleSmall)
-                val doneText = stringResource(R.string.toast_done)
-                val againText = stringResource(R.string.toast_repeat)
-                for (row in task.subtasks) {
-                    TaskRowView(row, onToggle = { toggle(state, row.id, doneText, againText) }, onOpen = { state.openTask(row.id) })
+                task.subtasks.forEachIndexed { i, row ->
+                    TaskRowView(
+                        state, row,
+                        moveUp = if (i > 0) ({ if (core.reorder(row.id, task.subtasks[i - 1].id)) state.changed() }) else null,
+                        moveDown = if (i < task.subtasks.size - 1) ({ if (core.reorder(row.id, task.subtasks.getOrNull(i + 2)?.id)) state.changed() }) else null,
+                        showCollapser = false,
+                    )
                 }
             }
+
+            HorizontalDivider(Modifier.padding(vertical = 12.dp))
+            Text(T("Comments"), style = MaterialTheme.typography.titleSmall)
+            Comments(state, id)
+
+            HorizontalDivider(Modifier.padding(vertical = 12.dp))
+            Text(T("Attachments"), style = MaterialTheme.typography.titleSmall)
+            Attachments(state, id)
             Spacer(Modifier.height(24.dp))
         }
+        }
     }
+
+    if (parentOpen) ParentPicker(state, id) { parentOpen = false }
 
     if (placeOpen) {
         PlaceSheet(state, task, onClose = { placeOpen = false })

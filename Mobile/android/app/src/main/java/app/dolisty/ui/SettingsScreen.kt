@@ -63,7 +63,6 @@ fun SettingsScreen(state: AppState) {
     var deviceName by remember { mutableStateOf(sync.deviceName) }
     var newPeer by remember { mutableStateOf("") }
     var reminderTime by remember { mutableStateOf(prefs.defaultReminderTime) }
-    val exported = stringResource(R.string.exported)
 
     // The sync status changes on its own; look again every two seconds.
     LaunchedEffect(Unit) {
@@ -73,17 +72,6 @@ fun SettingsScreen(state: AppState) {
         }
     }
     val notifyPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { tick++ }
-    val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
-        uri ?: return@rememberLauncherForActivityResult
-        context.contentResolver.openOutputStream(uri)?.use { it.write(core.exportJson().toByteArray()) }
-        state.toast(exported)
-    }
-    val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-        uri ?: return@rememberLauncherForActivityResult
-        val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } ?: return@rememberLauncherForActivityResult
-        state.toast(core.importJson(text))
-        state.changed()
-    }
     fun saveSync(enabled: Boolean = sync.enabled, peers: List<String> = sync.peers) {
         core.setSync(enabled, code, deviceName, peers)
         state.changed()
@@ -131,9 +119,12 @@ fun SettingsScreen(state: AppState) {
             Toggle(stringResource(R.string.show_completed), prefs.showCompleted) {
                 core.setPreferences(prefs.copy(showCompleted = it)); state.changed()
             }
-            Toggle(stringResource(R.string.game_mode), prefs.gameMode) {
-                core.setPreferences(prefs.copy(gameMode = it)); state.changed()
-            }
+
+            Heading(T("Appearance"))
+            AppearanceSection(state)
+
+            Heading(T("Preferences"))
+            PreferencesSection(state)
 
             Heading(stringResource(R.string.sync))
             Text(stringResource(R.string.sync_explain), style = MaterialTheme.typography.bodySmall)
@@ -200,11 +191,17 @@ fun SettingsScreen(state: AppState) {
                 }
             }
 
-            Heading(stringResource(R.string.backup))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { export.launch("dolisty-backup.json") }) { Text(stringResource(R.string.export_json)) }
-                OutlinedButton(onClick = { import.launch(arrayOf("application/json", "text/*")) }) { Text(stringResource(R.string.import_json)) }
-            }
+            Heading(stringResource(R.string.cloud_sync))
+            CloudSection(state)
+
+            Heading(T("Calendars"))
+            CalendarsSection(state)
+
+            Heading(T("Assistant"))
+            AssistantSection(state)
+
+            Heading(T("Data"))
+            DataSection(state)
             Spacer(Modifier.height(24.dp))
             Text(stringResource(R.string.about), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

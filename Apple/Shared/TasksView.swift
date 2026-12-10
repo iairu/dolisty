@@ -1,0 +1,558 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// One list's tasks, under their headings (or as a board). Above them,
+/// as in the desktop app: the view switch, Group by and Sort by, then
+/// quick add, or the bulk actions while tasks are picked. The rest of
+/// the options (completed tasks, paste, the project) are in the toolbar.
+struct TasksView: View {
+    @EnvironmentObject private var model: AppModel
+    let listId: String
+    @State private var search = ""
+    @State private var quickText = ""
+    @State private var look: ListLook?
+    @State private var organize: Organize?
+    /// Tasks picked for one change to all of them.
+    @State private var selection = Set<String>()
+    #if os(iOS)
+    @State private var selecting = false
+    #endif
+
+    var body: some View {
+        let _ = model.rev
+        let current = look ?? ListLook.of(listId, model: model)
+        let showCompleted = model.core.preferences().showCompleted
+        let id = search.isEmpty ? listId : "search:" + search
+        let mode = search.isEmpty && listId != "logbook" ? current.mode : "list"
+        let board = mode == "board"
+        let group = board ? (isProject ? "section" : current.boardGroup) : current.group
+        let columns = mode == "list" || board
+            ? model.core.columns(listId: id, group: group, sort: current.sort, showCompleted: showCompleted, withEmpty: board)
+            : []
+        Group {
+            if board {
+                BoardView(listId: listId, columns: columns, organize: $organize)
+            } else if mode == "calendar" {
+                CalendarView(listId: listId, showCompleted: showCompleted)
+            } else if mode == "matrix" {
+                MatrixView(listId: listId)
+            } else if mode == "timeline" {
+                TimelineView(listId: listId)
+            } else if columns.isEmpty {
+                EmptyState(
+                    text: search.isEmpty ? L("empty_list") : L("empty_search"),
+                    systemImage: search.isEmpty ? "checkmark.circle" : "magnifyingglass"
+                )
+            } else {
+                list(columns, manual: current.sort == "default" && search.isEmpty)
+            }
+        }
+        .navigationTitle(model.listName(listId))
+        #if os(iOS)
+        // A large title would hide behind the controls above the tasks.
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+        .searchable(text: $search, prompt: L("search_hint"))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            header(current, mode: mode)
+        }
+        .refreshable {
+            model.core.syncNow()
+            model.core.cloudSyncNow()
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                if listId == "today" {
+                    Button { model.planning = true } label: { Image(systemName: "sun.max") }
+                        .help(T("Plan my day"))
+                        .accessibilityLabel(T("Plan my day"))
+                }
+            }
+            ToolbarItem(placement: .primaryAction) { optionsMenu(current, showCompleted: showCompleted) }
+        }
+        .organizeSheet($organize)
+        #if os(macOS)
+        .onReceive(NotificationCenter.default.publisher(for: .dolistyViewMode)) { note in
+            if let mode = note.object as? String, listId != "logbook" { setLook { $0.mode = mode } }
+        }
+        #endif
+        .onChange(of: model.rev) { _ in
+            // A project's list/board choice can come from another device.
+            if isProject { look = nil }
+            // Tasks deleted or moved away leave the selection.
+            guard !selection.isEmpty else { return }
+            let ids = Set(model.core.columns(listId: listId, group: "none", sort: "default", showCompleted: true, withEmpty: false).flatMap { $0.tasks.map { $0.id } })
+            if !selection.isSubset(of: ids) { selection = selection.intersection(ids) }
+        }
+        #if os(macOS)
+        .onChange(of: selection) { now in
+            if now.count == 1 { model.selectedTask = now.first } else if now.isEmpty { model.selectedTask = nil }
+        }
+        .onChange(of: model.selectedTask) { id in
+            if let id = id, !selection.contains(id) { selection = [id] }
+        }
+        #endif
+    }
+
+    private var bulkActive: Bool {
+        #if os(iOS)
+        return selecting
+        #else
+        return selection.count > 1
+        #endif
+    }
+
+    private func endSelecting() {
+        selection = []
+        #if os(iOS)
+        selecting = false
+        #endif
+    }
+
+    private var isProject: Bool { listId.hasPrefix("project:") }
+    private var projectId: String? { isProject ? String(listId.dropFirst("project:".count)) : nil }
+
+    private func setLook(_ change: (inout ListLook) -> Void) {
+        var next = look ?? ListLook.of(listId, model: model)
+        change(&next)
+        next.save(listId, model: model)
+        look = next
+    }
+
+    private func optionsMenu(_ current: ListLook, showCompleted: Bool) -> some View {
+        Menu {
+            Toggle(T("Show completed"), isOn: Binding(get: { showCompleted }, set: { on in
+                var prefs = model.core.preferences()
+                prefs.showCompleted = on
+                model.core.setPreferences(prefs: prefs)
+                model.changed()
+            }))
+            if listId != "logbook", !listId.hasPrefix("page:") {
+                Divider()
+                Button {
+                    let text = Platform.pastedText ?? ""
+                    let n = model.core.addPasted(text: text, listId: listId, parentId: nil)
+                    if n > 0 {
+                        model.changed()
+                    } else {
+                        model.toast(L("not_understood"))
+                    }
+                } label: { Label(T("Add pasted tasks"), systemImage: "doc.on.clipboard") }
+            }
+            #if os(iOS)
+            Divider()
+            Button { model.undo() } label: { Label(T("Undo"), systemImage: "arrow.uturn.backward") }
+                .disabled(!model.core.undoInfo().canUndo)
+            #endif
+            if let pid = projectId {
+                Divider()
+                Button { organize = .newSection(project: pid) } label: { Label(T("Add section"), systemImage: "rectangle.split.1x2") }
+                Button { organize = .editProject(pid) } label: { Label(T("Edit"), systemImage: "pencil") }
+            }
+            if listId.hasPrefix("filter:") {
+                Divider()
+                Button { organize = .editFilter(String(listId.dropFirst("filter:".count))) } label: { Label(T("Edit filter"), systemImage: "pencil") }
+            }
+            if listId.hasPrefix("query:") {
+                Divider()
+                Button { organize = .newFilter(query: String(listId.dropFirst("query:".count))) } label: { Label(T("Save filter"), systemImage: "line.3.horizontal.decrease.circle") }
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .accessibilityLabel(T("More"))
+        }
+    }
+
+    // MARK: The header above the tasks
+
+    private var modes: [(String, String, String)] {
+        [
+            ("list", T("List"), "list.bullet"),
+            ("board", T("Board"), "rectangle.split.3x1"),
+            ("calendar", T("Calendar"), "calendar"),
+            ("matrix", T("Matrix"), "square.grid.2x2"),
+            ("timeline", T("Timeline"), "chart.bar.xaxis"),
+        ]
+    }
+
+    @ViewBuilder private func header(_ current: ListLook, mode: String) -> some View {
+        VStack(spacing: 0) {
+            if listId != "logbook" && search.isEmpty {
+                controls(current, mode: mode)
+            }
+            if bulkActive {
+                BulkBar(selection: $selection, done: endSelecting)
+            } else if listId != "logbook" {
+                QuickAddBar(listId: listId, parentId: nil, text: $quickText)
+            }
+            Divider()
+        }
+        .background(.bar)
+    }
+
+    /// List, Board, Calendar, Matrix, Timeline; Group by and Sort by;
+    /// on iOS, Select for the bulk actions.
+    @ViewBuilder private func controls(_ current: ListLook, mode: String) -> some View {
+        #if os(iOS)
+        // A phone is narrow: icons only, and the row scrolls sideways.
+        ScrollView(.horizontal, showsIndicators: false) {
+            controlRow(current, mode: mode, compact: true)
+        }
+        #else
+        ScrollView(.horizontal, showsIndicators: false) {
+            controlRow(current, mode: mode, compact: false)
+        }
+        #endif
+    }
+
+    private func controlRow(_ current: ListLook, mode: String, compact: Bool) -> some View {
+        let grouping = mode == "list" || (mode == "board" && !isProject)
+        let sorting = mode == "list" || mode == "board"
+        return HStack(spacing: 8) {
+            HStack(spacing: 2) {
+                ForEach(modes, id: \.0) { m in
+                    let active = current.mode == m.0
+                    Button { setLook { $0.mode = m.0 } } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: m.2)
+                            // The chosen view says its name; the others are icons
+                            // (with the name on hover and for VoiceOver).
+                            if active { Text(m.1).lineLimit(1) }
+                        }
+                        .font(.callout.weight(active ? .semibold : .regular))
+                        .foregroundColor(active ? .white : .primary)
+                        .padding(.horizontal, compact ? 9 : 10)
+                        .padding(.vertical, 5)
+                        .background(active ? Color.brand : Color.clear, in: Capsule())
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .help(m.1)
+                    .accessibilityLabel(m.1)
+                    .accessibilityAddTraits(active ? .isSelected : [])
+                }
+            }
+            .padding(2)
+            .background(Color.secondary.opacity(0.12), in: Capsule())
+            .fixedSize()
+            Spacer(minLength: 8)
+            if grouping {
+                dropdown(compact ? label(of: current.group, in: groupChoices) : T("Group: {group}", ["group": label(of: current.group, in: groupChoices)]), icon: "list.bullet.indent", help: T("Group by")) {
+                    Picker(T("Group by"), selection: Binding(get: { current.group }, set: { g in setLook { $0.group = g } })) {
+                        ForEach(groupChoices, id: \.0) { choice in Text(choice.1).tag(choice.0) }
+                    }
+                    .pickerStyle(.inline)
+                }
+            }
+            if sorting {
+                dropdown(compact ? label(of: current.sort, in: sortChoices) : T("Sort: {sort}", ["sort": label(of: current.sort, in: sortChoices)]), icon: "arrow.up.arrow.down", help: T("Sort by")) {
+                    Picker(T("Sort by"), selection: Binding(get: { current.sort }, set: { s in setLook { $0.sort = s } })) {
+                        ForEach(sortChoices, id: \.0) { choice in Text(choice.1).tag(choice.0) }
+                    }
+                    .pickerStyle(.inline)
+                }
+            }
+            #if os(iOS)
+            if mode == "list" {
+                Button(selecting ? T("Done") : T("Select")) {
+                    if selecting { endSelecting() } else { selecting = true }
+                }
+                .font(.callout.weight(.medium))
+            }
+            #endif
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+    }
+
+    private func dropdown<Content: View>(_ title: String, icon: String, help: String, @ViewBuilder content: () -> Content) -> some View {
+        Menu(content: content) {
+            HStack(spacing: 4) {
+                Image(systemName: icon).font(.caption)
+                Text(title).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
+            }
+            .font(.callout)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Color.secondary.opacity(0.12), in: Capsule())
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help(help)
+        .accessibilityLabel(help)
+    }
+
+    private func label(of key: String, in choices: [(String, String)]) -> String {
+        choices.first { $0.0 == key }?.1 ?? key
+    }
+
+    private var sortChoices: [(String, String)] {
+        [("default", T("Default")), ("date", T("Date")), ("priority", T("Priority")), ("name", T("Name"))]
+    }
+
+    private var groupChoices: [(String, String)] {
+        var out = [("date", T("Date")), ("priority", T("Priority")), ("project", T("Project"))]
+        if isProject { out.append(("section", T("Section"))) }
+        out.append(("none", T("None")))
+        return out
+    }
+
+    @ViewBuilder private func list(_ columns: [Column], manual: Bool) -> some View {
+        #if os(macOS)
+        List(selection: $selection) {
+            rows(columns, manual: manual)
+        }
+        .listStyle(.inset)
+        .themedBackground()
+        #else
+        List(selection: $selection) {
+            rows(columns, manual: manual)
+        }
+        .listStyle(.plain)
+        .themedBackground()
+        .environment(\.editMode, .constant(selecting ? .active : .inactive))
+        #endif
+    }
+
+    @ViewBuilder private func rows(_ columns: [Column], manual: Bool) -> some View {
+        ForEach(columns, id: \.key) { column in
+            Section {
+                ForEach(column.tasks, id: \.id) { row in
+                    TaskRowView(row: row).tag(row.id).themedRow()
+                }
+                .onMove(perform: mover(column, manual: manual))
+            } header: {
+                header(column)
+            }
+        }
+    }
+
+    @ViewBuilder private func header(_ column: Column) -> some View {
+        if !column.title.isEmpty {
+            HStack {
+                Text(column.title).foregroundColor(column.overdue ? .brand : .primary)
+                Spacer()
+                if column.target.hasPrefix("section:"), column.target.count > "section:".count {
+                    let section = String(column.target.dropFirst("section:".count))
+                    Menu {
+                        Button { organize = .renameSection(section) } label: { Label(T("Rename section"), systemImage: "pencil") }
+                        Button(role: .destructive) { model.deleteSection(section) } label: { Label(T("Delete section"), systemImage: "trash") }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                }
+            }
+            .contentShape(Rectangle())
+            .onDrop(of: [taskDragType], isTargeted: nil) { providers in
+                dropTasks(providers, on: column.target, before: nil)
+            }
+        }
+    }
+
+    private func mover(_ column: Column, manual: Bool) -> ((IndexSet, Int) -> Void)? {
+        guard manual else { return nil }
+        return { from, to in move(column, from: from, to: to) }
+    }
+
+    private func move(_ column: Column, from: IndexSet, to: Int) {
+        guard let first = from.first, first < column.tasks.count else { return }
+        let id = column.tasks[first].id
+        let before = to < column.tasks.count ? column.tasks[to].id : nil
+        if model.core.reorder(id: id, beforeId: before) { model.changed() }
+    }
+}
+
+/// A task in a list: the round checkbox in its priority's colour, the
+/// title, and a line of what it has (date, repeat, subtasks, project).
+struct TaskRowView: View {
+    @EnvironmentObject private var model: AppModel
+    let row: TaskRow
+    /// In the task screen's subtasks, a tap opens the subtask.
+    var opensOnTap = false
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            TaskCheckbox(row: row)
+            #if os(iOS)
+            NavigationLink(destination: TaskView(taskId: row.id)) { label }
+            #else
+            label
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture { if opensOnTap { model.selectedTask = row.id } }
+            #endif
+            if row.subtasksTotal > 0 && !opensOnTap {
+                collapser
+            }
+        }
+        .padding(.leading, CGFloat(row.depth) * 22)
+        .padding(.vertical, 2)
+        .onDrag { NSItemProvider(object: row.id as NSString) }
+        .swipeActions(edge: .leading) {
+            Button { model.toggle(row.id) } label: { Label(L("done"), systemImage: "checkmark") }.tint(.green)
+        }
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive) { model.delete(row.id) } label: { Label(L("delete"), systemImage: "trash") }
+        }
+        .contextMenu { TaskMenu(row: row) }
+    }
+
+    /// Hide or show the subtasks under the row, as on the desktop.
+    private var collapser: some View {
+        let what = row.collapsed
+            ? T("Show subtasks of {title}", ["title": row.title])
+            : T("Hide subtasks of {title}", ["title": row.title])
+        return Button {
+            model.core.toggleCollapsed(id: row.id)
+            model.changed()
+        } label: {
+            Image(systemName: row.collapsed ? "chevron.right" : "chevron.down")
+                .font(.caption.weight(.semibold))
+                .foregroundColor(.secondary)
+                .frame(width: 24, height: 24)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .help(what)
+        .accessibilityLabel(what)
+    }
+
+    private var label: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(row.title)
+                .fontWeight(row.isNote ? .semibold : .regular)
+                .strikethrough(row.checked)
+                .foregroundColor(row.checked ? .secondary : .primary)
+            TaskMeta(row: row)
+        }
+    }
+}
+
+/// The round checkbox in the priority's colour (notes have none).
+struct TaskCheckbox: View {
+    @EnvironmentObject private var model: AppModel
+    let row: TaskRow
+
+    var body: some View {
+        if row.isNote {
+            Color.clear.frame(width: 22, height: 22)
+        } else {
+            let color = Color.priority(row.priority)
+            Button { model.toggle(row.id) } label: {
+                ZStack {
+                    Circle()
+                        .fill(row.checked ? color : color.opacity(row.priority < 4 ? 0.12 : 0))
+                    Circle()
+                        .strokeBorder(color, lineWidth: 2)
+                    if row.checked {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundColor(.white)
+                    }
+                }
+                .frame(width: 22, height: 22)
+                .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("done"))
+        }
+    }
+}
+
+/// What a task has, in one small line.
+struct TaskMeta: View {
+    let row: TaskRow
+
+    var body: some View {
+        let has = row.dueLabel != nil || !row.projectName.isEmpty || !row.tags.isEmpty || row.recurring
+            || row.hasLocation || row.hasNotes || row.subtasksTotal > 0 || row.deadlineLabel != nil
+        if has {
+            HStack(spacing: 8) {
+                if let due = row.dueLabel {
+                    Label(due, systemImage: row.hasReminder ? "alarm" : "calendar")
+                        .foregroundColor(row.overdue ? .brand : .brand.opacity(0.85))
+                }
+                if row.recurring { Image(systemName: "repeat") }
+                if let deadline = row.deadlineLabel { Label(deadline, systemImage: "flag") }
+                if row.subtasksTotal > 0 { Text("\(row.subtasksDone)/\(row.subtasksTotal)") }
+                if row.hasLocation { Image(systemName: "location") }
+                if row.hasNotes { Image(systemName: "note.text") }
+                ForEach(row.tags.prefix(3), id: \.self) { Text("@" + $0).foregroundColor(.blue) }
+                if !row.projectName.isEmpty {
+                    Spacer(minLength: 4)
+                    Text(row.projectName)
+                    Circle().fill(Color(hex: row.projectColor)).frame(width: 7, height: 7)
+                }
+            }
+            .font(.caption)
+            .foregroundColor(.secondary)
+            .lineLimit(1)
+            .labelStyle(.titleAndIcon)
+        }
+    }
+}
+
+/// A task's menu: done, priority, move to a project or section,
+/// duplicate, delete.
+struct TaskMenu: View {
+    @EnvironmentObject private var model: AppModel
+    let row: TaskRow
+
+    var body: some View {
+        Button { model.toggle(row.id) } label: { Label(L("done"), systemImage: "checkmark") }
+        Menu {
+            ForEach(1...4, id: \.self) { p in
+                Button {
+                    if model.core.setPriority(id: row.id, priority: UInt8(p)) { model.changed() }
+                } label: {
+                    Text(p == 4 ? T("No priority") : T("Priority {n}", ["n": String(p)]))
+                }
+            }
+        } label: {
+            Label(T("Priority"), systemImage: "flag")
+        }
+        Menu {
+            Button(L("list_inbox")) { move(to: nil, section: nil) }
+            let data = model.data
+            ForEach(data.orderedGroups) { g in
+                ForEach(data.projects(in: g.id)) { p in
+                    let sections = data.sections(of: p.id)
+                    if sections.isEmpty {
+                        Button(p.name ?? "") { move(to: p.id, section: nil) }
+                    } else {
+                        Menu(p.name ?? "") {
+                            Button(T("No section")) { move(to: p.id, section: nil) }
+                            ForEach(sections) { s in
+                                Button(s.name ?? "") { move(to: p.id, section: s.id) }
+                            }
+                        }
+                    }
+                }
+            }
+        } label: {
+            Label(T("Move to"), systemImage: "folder")
+        }
+        Button { FocusClock.shared.focus(on: row.id) } label: { Label(T("Focus on this"), systemImage: "timer") }
+        Button {
+            if model.core.saveTemplate(kind: "task", id: row.id) != nil {
+                model.toast(T("Saved \"{name}\" as a template. Find it under Templates.", ["name": row.title]))
+                model.changed()
+            }
+        } label: { Label(T("Save as template"), systemImage: "square.on.square") }
+        Button {
+            if let copy = model.core.duplicate(id: row.id) {
+                model.changed()
+                model.open(task: copy)
+            }
+        } label: { Label(L("duplicate"), systemImage: "plus.square.on.square") }
+        Divider()
+        Button(role: .destructive) { model.delete(row.id) } label: { Label(L("delete"), systemImage: "trash") }
+    }
+
+    private func move(to project: String?, section: String?) {
+        if model.core.moveTo(id: row.id, projectId: project, sectionId: section) { model.changed() }
+    }
+}

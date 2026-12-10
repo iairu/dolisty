@@ -1,8 +1,8 @@
 name: Dolisty mobile
 
-# The phone apps in Mobile/: the Rust core's tests, the Android app (built,
-# then run on an emulator), and the iPhone app (tested on a simulator, then
-# built for a real iPhone without signing, as an .ipa to sideload).
+# The phone core and the Android app in Mobile/: the Rust core's tests and
+# the Android app (built, then run on an emulator). The iPhone, iPad and Mac
+# apps are in Apple/, built by apple.yml.
 #
 # Releases are built and published locally with Scripts/release_dolisty.sh,
 # so a "dolisty-v<version>" tag starts no workflow here.
@@ -54,9 +54,12 @@ jobs:
       - name: Core without the desktop window
         working-directory: Native
         run: cargo test --no-default-features --lib
-      - name: Phone core
+      - name: Phone core (with two devices syncing through a stand-in Dropbox)
         working-directory: Mobile/core
-        run: cargo test
+        run: |
+          python3 ../../Apple/Scripts/mock-dropbox.py 9917 2> /dev/null &
+          sleep 1
+          DOLISTY_DROPBOX_TEST_SERVER=http://127.0.0.1:9917 cargo test
 
   android:
     name: Android
@@ -99,65 +102,27 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          # A phone-sized screen (1080 × 2400), for screenshots worth showing.
+          profile: pixel_6
           disable-animations: true
           working-directory: Mobile/android
-          script: DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest --console=plain
+          script: |
+            DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest --console=plain
+            ./screenshots.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-android
+          path: Mobile/android/build/shots/*.png
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: android-test-report
           path: Mobile/android/app/build/reports
 
-  ios:
-    name: iPhone
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: Mobile/core
-      - name: Rust core as an XCFramework
-        run: Mobile/build-ios-core.sh
-      - name: Xcode project
-        working-directory: Mobile/ios
-        run: |
-          python3 ../strings/generate.py
-          brew install xcodegen
-          xcodegen
-      - name: Tests on a simulator
-        working-directory: Mobile/ios
-        run: |
-          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
-          xcodebuild test -project Dolisty.xcodeproj -scheme Dolisty -destination "id=$device" \
-            CODE_SIGNING_ALLOWED=NO > xcodebuild.log 2>&1 || {
-            grep -E "error:|failed|FAILED" xcodebuild.log | head -60
-            tail -40 xcodebuild.log
-            exit 1
-          }
-          tail -40 xcodebuild.log
-      - name: Unsigned IPA for sideloading
-        working-directory: Mobile/ios
-        run: |
-          xcodebuild build -project Dolisty.xcodeproj -scheme Dolisty -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -20
-          mkdir -p Payload ../../dist
-          cp -R build/Build/Products/Release-iphoneos/Dolisty.app Payload/
-          name="Dolisty-${GITHUB_REF_NAME#dolisty-v}-ios-unsigned.ipa"
-          case "$GITHUB_REF_NAME" in dolisty-v*) ;; *) name="Dolisty-ios-unsigned.ipa";; esac
-          zip -qr "../../dist/$name" Payload
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dolisty-ios
-          path: dist/*.ipa
-
   release:
     name: Add to the release
     if: startsWith(github.ref, 'refs/tags/dolisty-v')
-    needs: [core, android, ios]
+    needs: [core, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -166,7 +131,7 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Upload the APK and IPA
+      - name: Upload the APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

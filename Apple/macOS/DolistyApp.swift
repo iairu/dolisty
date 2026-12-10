@@ -1,0 +1,153 @@
+import AppKit
+import SwiftUI
+
+@main
+struct DolistyMacApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @Environment(\.scenePhase) private var phase
+    @StateObject private var model = AppModel.shared
+
+    var body: some Scene {
+        WindowGroup {
+            MainView()
+                .environmentObject(model)
+                .themed(model)
+                .frame(minWidth: 820, minHeight: 520)
+        }
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Button(L("new_task")) {
+                    NotificationCenter.default.post(name: .dolistyNewTask, object: nil)
+                }
+                .keyboardShortcut("n", modifiers: .command)
+            }
+            CommandGroup(replacing: .undoRedo) {
+                // In a text field, its own undo; elsewhere, the last change to the tasks.
+                Button(T("Undo")) {
+                    if let text = NSApp.keyWindow?.firstResponder as? NSTextView, text.undoManager?.canUndo == true {
+                        text.undoManager?.undo()
+                    } else {
+                        model.undo()
+                    }
+                }
+                .keyboardShortcut("z", modifiers: .command)
+                Button(T("Redo")) {
+                    if let text = NSApp.keyWindow?.firstResponder as? NSTextView, text.undoManager?.canRedo == true {
+                        text.undoManager?.redo()
+                    } else {
+                        model.redo()
+                    }
+                }
+                .keyboardShortcut("z", modifiers: [.command, .shift])
+            }
+            CommandGroup(after: .toolbar) {
+                ForEach(Array(["list", "board", "calendar", "matrix", "timeline"].enumerated()), id: \.offset) { i, mode in
+                    Button([T("List"), T("Board"), T("Calendar"), T("Matrix"), T("Timeline")][i]) {
+                        NotificationCenter.default.post(name: .dolistyViewMode, object: mode)
+                    }
+                    .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [.command, .option])
+                }
+                Divider()
+            }
+            CommandGroup(replacing: .help) {
+                Button(T("Keyboard shortcuts")) { model.shortcutsOpen = true }
+                    .keyboardShortcut("/", modifiers: .command)
+            }
+            CommandMenu(L("lists")) {
+                ForEach(Array(["inbox", "today", "upcoming", "someday", "logbook"].enumerated()), id: \.offset) { i, id in
+                    Button(model.listName(id)) { model.selectedList = id }
+                        .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: .command)
+                }
+                Divider()
+                Button(L("sync_now")) {
+                    model.core.syncNow()
+                    model.core.cloudSyncNow()
+                }
+                .keyboardShortcut("r", modifiers: .command)
+            }
+        }
+
+        Settings {
+            SettingsView()
+                .environmentObject(model)
+                .themed(model)
+                .frame(width: 560, height: 680)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NotificationDelegate.shared.start()
+        MacExtras.shared.start()
+        ThinScrollers.shared.start()
+        // Sync runs while Dolisty is open on a Mac, in front or not.
+        AppModel.shared.setActive(true)
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        AppModel.shared.setActive(false)
+    }
+
+    /// With "Keep Dolisty running" on, it stays in the menu bar for quick
+    /// add, reminders and sync when its window closes.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        !(AppModel.shared.data.prefs.closeToTray ?? false)
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag { MacExtras.shared.openMain() }
+        return true
+    }
+}
+
+/// Three columns: the lists, a list's tasks, and the task picked.
+struct MainView: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        Group {
+            if #available(macOS 13.0, *) {
+                NavigationSplitView {
+                    ListsView().navigationSplitViewColumnWidth(min: 190, ideal: 220)
+                } content: {
+                    tasks.navigationSplitViewColumnWidth(min: 320, ideal: 420)
+                } detail: {
+                    detail
+                }
+            } else {
+                NavigationView {
+                    ListsView().frame(minWidth: 190)
+                    tasks.frame(minWidth: 320)
+                    detail
+                }
+            }
+        }
+        .toasts(model)
+        .sparkles(model)
+        .confirmations(model)
+        .sheet(isPresented: Binding(get: { model.shortcutsOpen }, set: { model.shortcutsOpen = $0 })) {
+            ShortcutsSheet().environmentObject(model)
+        }
+        .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
+            PlanDaySheet().environmentObject(model).themed(model)
+        }
+        .onChange(of: model.selectedList) { _ in model.selectedTask = nil }
+    }
+
+    @ViewBuilder private var tasks: some View {
+        if let id = model.selectedList {
+            ListDestination(id: id).id(id)
+        } else {
+            EmptyState(text: L("lists"), systemImage: "sidebar.left")
+        }
+    }
+
+    @ViewBuilder private var detail: some View {
+        if let id = model.selectedTask {
+            TaskView(taskId: id).id(id)
+        } else {
+            EmptyState(text: L("app_name"), systemImage: "checkmark.circle")
+        }
+    }
+}
