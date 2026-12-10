@@ -54,6 +54,44 @@ fn main() -> eframe::Result<()> {
         }
         std::process::exit(dolisty::cli::main(&args));
     }
+    // Checks of Windows notifications for the installer test
+    // (packaging/windows/verify-install.ps1).
+    #[cfg(windows)]
+    if let Some(check) = args
+        .first()
+        .filter(|a| *a == "--notifications-scheduled" || *a == "--notifications-test")
+    {
+        unsafe {
+            use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+        let result = if check == "--notifications-test" {
+            dolisty::toast::show_test()
+        } else {
+            dolisty::toast::scheduled().map(|lines| {
+                for line in lines {
+                    println!("{line}");
+                }
+            })
+        };
+        if let Err(e) = result {
+            eprintln!("Windows notifications failed: {e}");
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
+    // A button or a click on a reminder notification (Windows starts
+    // dolisty.exe with a `dolisty:` link): complete, snooze or open.
+    #[cfg(windows)]
+    let open_task = match args.first().filter(|a| a.to_ascii_lowercase().starts_with("dolisty:")) {
+        Some(link) => match dolisty::toast::activate(link) {
+            dolisty::toast::Next::Exit => return Ok(()),
+            dolisty::toast::Next::Window(id) => Some(id),
+        },
+        None => None,
+    };
+    #[cfg(not(windows))]
+    let open_task: Option<String> = None;
     // Clear icons Windows cached for an older install at the same path.
     #[cfg(windows)]
     dolisty::win::refresh_shell_icons(
@@ -70,11 +108,11 @@ fn main() -> eframe::Result<()> {
     // Windows machines without an OpenGL 2 driver (virtual machines, remote
     // desktop, old graphics drivers) cannot start the first renderer; the
     // second one draws through Direct3D, in software if it has to.
-    let result = run(eframe::Renderer::Glow, demo, screenshot.clone());
+    let result = run(eframe::Renderer::Glow, demo, screenshot.clone(), open_task.clone());
     #[cfg(windows)]
     let result = result.or_else(|first| {
         eprintln!("OpenGL start failed ({first}); trying Direct3D");
-        run(eframe::Renderer::Wgpu, demo, screenshot)
+        run(eframe::Renderer::Wgpu, demo, screenshot, open_task)
     });
     if let Err(error) = &result {
         // A release build on Windows has no console, so say it in a dialog.
@@ -89,7 +127,7 @@ fn main() -> eframe::Result<()> {
 }
 
 /// What the window shows: the saved tasks, or the demo set.
-fn load(demo: bool) -> App {
+fn load(demo: bool, open_task: Option<String>) -> App {
     let mut app = if demo {
         let now = ops::now();
         let mut app = App::new(demo::data(now), None);
@@ -109,6 +147,10 @@ fn load(demo: bool) -> App {
     if let Ok(page) = std::env::var(PAGE_ENV) {
         dolisty::ui::open_page(&mut app, &page);
     }
+    // Started from a reminder notification: that task.
+    if let Some(id) = open_task.filter(|id| !id.is_empty()) {
+        app.open_detail(&id);
+    }
     app
 }
 
@@ -116,8 +158,9 @@ fn run(
     renderer: eframe::Renderer,
     demo: bool,
     screenshot: Option<std::path::PathBuf>,
+    open_task: Option<String>,
 ) -> eframe::Result<()> {
-    let app = load(demo);
+    let app = load(demo, open_task);
     // DOLISTY_SIZE=WIDTHxHEIGHT opens the window at that size (screenshots).
     let size = std::env::var(SIZE_ENV)
         .ok()

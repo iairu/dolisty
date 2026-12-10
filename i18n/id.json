@@ -861,5 +861,7 @@
   "Preview": "Pratinjau",
   "Saturday": "Sabtu",
   "Color by": "Warnai menurut",
-  "Color: {color}": "Warna: {color}"
+  "Color: {color}": "Warna: {color}",
+  "Show them as Windows notifications, also when Dolisty is closed": "Tampilkan sebagai notifikasi Windows, juga saat Dolisty ditutup",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows menampilkannya di sudut layar dan menyimpannya di pusat notifikasi, dengan tombol untuk menyelesaikan atau menunda tugas. Mati: Dolisty menampilkan jendelanya sendiri selama berjalan."
 }

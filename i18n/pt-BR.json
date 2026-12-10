@@ -942,5 +942,7 @@
   "Preview": "Pré-visualizar",
   "Saturday": "Sábado",
   "Color by": "Colorir por",
-  "Color: {color}": "Cor: {color}"
+  "Color: {color}": "Cor: {color}",
+  "Show them as Windows notifications, also when Dolisty is closed": "Mostrar como notificações do Windows, mesmo com o Dolisty fechado",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "O Windows mostra os lembretes no canto e os mantém na central de notificações, com botões para concluir ou adiar a tarefa. Desligado: o Dolisty mostra a própria janela enquanto está aberto."
 }

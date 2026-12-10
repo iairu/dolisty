@@ -1,9 +1,10 @@
 # Dolisty
 
-> Dolisty is a free, open-source (MIT) to-do list and task manager. Native apps for Windows and Linux written in Rust, a native Mac app, a web app that runs in any browser (offline too) at https://dolisty.app/app/, and native Android and iPhone apps to sideload. No account; tasks stay in one JSON file on the user's device and sync between computers over the local network, encrypted, with a pairing code.
+> Dolisty is a free, open-source (MIT) to-do list app and task manager for Windows, macOS, Linux, Android, iPhone and the web. The Windows and Linux apps are written in Rust, the Mac, iPhone and iPad apps are native SwiftUI, the Android app is native Kotlin, and the web app at https://dolisty.app/app/ runs in any browser, offline too. No account: tasks stay in one JSON file on the user's device and sync between devices end-to-end encrypted, over the local network with a pairing code or through the user's own Dropbox or WebDAV folder.
 
 Key facts:
-- Version 0.5.3. Free, no paid plan, no ads, no account.
+- Version 0.5.3 (December 2026). Free, no paid plan, no ads, no account, no telemetry.
+- Downloads: .msi for Windows, .dmg for macOS 12+, AppImage and .deb for Linux, .apk for Android 8+, .ipa for iOS 15+ (sideloaded, not in the app stores yet).
 - Nested subtasks with no depth limit and a mind map for every task.
 - Views: list, board (kanban), calendar (month and week), Eisenhower matrix, timeline, Plan my day, Someday, Logbook.
 - Natural-language quick add: dates, times, deadlines ({friday}), durations (for 1h30m), priorities p1-p4, #project, @tag, repeats. Global shortcut Ctrl+Alt+Space.
@@ -12,6 +13,7 @@ Key facts:
 - Command line (dolisty add/list/done/import/export-ics), saved filters with a query language.
 - Private AI assistant through a local Ollama install; nothing leaves the computer.
 - 20 themes, 23 interface languages.
+- Alternatives it is often compared with: Todoist, TickTick, Microsoft To Do, Things 3, Any.do, Google Tasks, Apple Reminders, Notion, Evernote, OneNote.
 
 ## Pages
 - [Home](https://dolisty.app/): features, screenshots, comparison with five popular apps, FAQ, downloads

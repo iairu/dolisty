@@ -12,7 +12,7 @@ The promotional site for Dolisty at https://dolisty.app. Plain HTML, CSS and a l
 * `sitemap.xml` (generated), `robots.txt` and `llms.txt` (a plain summary for AI search tools).
 * `assets/site.css`: shared styles for the subpages.
 * `assets/shots/`: app screenshots in light and dark, taken from the `dolisty-screenshots` artifact of the Dolisty workflow (demo data, 1240 × 800). The page shows the dark ones when the visitor's system is in dark mode.
-* `assets/og.png`: the link preview image.
+* `assets/og.png` and `assets/og/*.png`: the link preview images (1200 × 630), one per page. Regenerate them with `node Scripts/website_og.mjs` after a score, version or headline changes; it also writes `_Assets/github-social-preview.png` for the repository's social preview.
 * `assets/video/`: the intro video and the Dropbox sync how-to (H.264 MP4, no sound, with a WebP poster each), shown in the Watch section of the home page. The masters are 1080p; these copies are re-encoded for the web.
 * Icons: `favicon.ico`, `apple-touch-icon.png` (also under `assets/`, and `apple-touch-icon-precomposed.png` for older iPhones) and `assets/icon-512.png` use the glass home-screen icon described in the brand book; the flat `assets/icon.svg` stays the browser tab icon. The web app's copies live in `Native/web/` (sources for `trunk build`) and `app/` (the built output). Keep both in step.
 * `assets/fonts/`: the three brand fonts, self-hosted so a visit sends nothing to Google (SIL Open Font License).
@@ -35,4 +35,6 @@ node Scripts/website_seo.mjs
 
 It prerenders the comparison table into `index.html` (so it reads without JavaScript), rewrites the JSON-LD block (Organization, WebSite, SoftwareApplication, WebApplication, SoftwareSourceCode, FAQPage), regenerates `vs/*.html`, `404.html` and `sitemap.xml`, and prints the scores. Commit the results.
 
-Every page has a unique title and description, a canonical URL on dolisty.app, Open Graph and Twitter cards, and one `h1`. The site is English only, so `hreflang` lists `en` and `x-default`; add per-language URLs if the site is ever translated.
+It also writes the JSON-LD for the hand-written pages (`feature-gaps`, the letters, `trust`: WebPage, BreadcrumbList and Article) from each page's own title, description, canonical URL and `og:image`, so edit those in the page and run the script. Dates come from git: `datePublished` is the commit that added the file and `dateModified` and the sitemap's `lastmod` are its last commit (today while it has uncommitted changes), so run it just before committing.
+
+Every page has a unique title and description, a canonical URL on dolisty.app, Open Graph and Twitter cards, and one `h1`. Keep titles under about 60 characters and descriptions under about 160. URLs have no trailing slash (`vercel.json` redirects one away) except `/app/`, which needs it for the web app's scope. The site is English only, so `hreflang` lists `en` and `x-default`; add per-language URLs if the site is ever translated.

@@ -942,5 +942,7 @@
   "Preview": "Förhandsgranska",
   "Saturday": "Lördag",
   "Color by": "Färga efter",
-  "Color: {color}": "Färg: {color}"
+  "Color: {color}": "Färg: {color}",
+  "Show them as Windows notifications, also when Dolisty is closed": "Visa dem som Windows-aviseringar, även när Dolisty är stängt",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows visar dem i hörnet och sparar dem i meddelandecentret, med knappar för att slutföra eller snooza uppgiften. Av: Dolisty visar sitt eget fönster medan det körs."
 }

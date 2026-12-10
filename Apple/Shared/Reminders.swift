@@ -90,12 +90,37 @@ enum Reminders {
         #endif
 
         let center = UNUserNotificationCenter.current()
+        let notificationsOn = core.preferences().notifications
+        // A task still waiting to be done (snoozes and shown reminders of
+        // others go away).
+        let isOpen: (Any?) -> Bool = { task in
+            guard notificationsOn, let id = task as? String else { return false }
+            return core.task(id: id)?.checked == false
+        }
         center.getPendingNotificationRequests { pending in
             let wanted = Set(requests.map { $0.identifier })
-            let stale = pending.map { $0.identifier }.filter { $0.hasPrefix(prefix) && !wanted.contains($0) }
-            center.removePendingNotificationRequests(withIdentifiers: stale)
+            let stale = pending.filter { r in
+                let id = r.identifier
+                if id.hasPrefix(prefix) { return !wanted.contains(id) }
+                // Snoozed reminders of tasks done since.
+                if id.hasPrefix("snoozed.") { return !isOpen(r.content.userInfo["task"]) }
+                return false
+            }
+            center.removePendingNotificationRequests(withIdentifiers: stale.map { $0.identifier })
             for r in requests {
                 center.add(r)
+            }
+        }
+        // Reminders in Notification Center of tasks done since, here or on
+        // another device.
+        center.getDeliveredNotifications { delivered in
+            let done = delivered.filter { n in
+                let id = n.request.identifier
+                guard id.hasPrefix(prefix) || id.hasPrefix("snoozed.") else { return false }
+                return !isOpen(n.request.content.userInfo["task"])
+            }
+            if !done.isEmpty {
+                center.removeDeliveredNotifications(withIdentifiers: done.map { $0.request.identifier })
             }
         }
     }

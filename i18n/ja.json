@@ -861,5 +861,7 @@
   "Preview": "プレビュー",
   "Saturday": "土曜日",
   "Color by": "色分け",
-  "Color: {color}": "色: {color}"
+  "Color: {color}": "色: {color}",
+  "Show them as Windows notifications, also when Dolisty is closed": "Dolisty を閉じていても Windows の通知として表示する",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows が画面の隅に表示し、通知センターに残します。タスクを完了またはスヌーズするボタン付きです。オフ: Dolisty の実行中は Dolisty 自身のウィンドウで表示します。"
 }

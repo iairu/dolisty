@@ -861,5 +861,7 @@
   "Preview": "预览",
   "Saturday": "星期六",
   "Color by": "着色方式",
-  "Color: {color}": "颜色:{color}"
+  "Color: {color}": "颜色:{color}",
+  "Show them as Windows notifications, also when Dolisty is closed": "以 Windows 通知显示，即使 Dolisty 已关闭",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows 会在屏幕角落显示提醒，并保留在通知中心，附带完成或稍后提醒任务的按钮。关闭：Dolisty 运行时显示自己的窗口。"
 }

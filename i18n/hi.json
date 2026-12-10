@@ -942,5 +942,7 @@
   "Preview": "पूर्वावलोकन",
   "Saturday": "शनिवार",
   "Color by": "इसके अनुसार रंगें",
-  "Color: {color}": "रंग: {color}"
+  "Color: {color}": "रंग: {color}",
+  "Show them as Windows notifications, also when Dolisty is closed": "इन्हें Windows सूचनाओं के रूप में दिखाएँ, Dolisty बंद होने पर भी",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows इन्हें कोने में दिखाता है और सूचना केंद्र में रखता है, कार्य पूरा करने या स्नूज़ करने के बटनों के साथ। बंद: Dolisty चलते समय अपनी ही विंडो दिखाता है।"
 }
