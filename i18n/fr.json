@@ -356,8 +356,8 @@
   "Move on timeline": "Déplacer sur la frise",
   "Open the Dropbox page again": "Rouvrir la page Dropbox",
   "Resize on timeline": "Redimensionner sur la chronologie",
-  "Colour tasks by priority": "Colorer les tâches par priorité",
-  "Colour tasks by project": "Colorer les tâches par projet",
+  "Color tasks by priority": "Colorer les tâches par priorité",
+  "Color tasks by project": "Colorer les tâches par projet",
   "On the timeline: {from} – {to}, {days} days": "Sur la chronologie : {from} – {to}, {days} jours",
   "Move project": "Déplacer le projet",
   "Move task": "Déplacer la tâche",
@@ -485,8 +485,8 @@
   "Rename": "Renommer",
   "Rename group": "Renommer le groupe",
   "Rename project": "Renommer le projet",
-  "Colour": "Couleur",
-  "Change project colour": "Changer la couleur du projet",
+  "Color": "Couleur",
+  "Change project color": "Changer la couleur du projet",
   "Rename section": "Renommer la section",
   "Rename tag": "Renommer l’étiquette",
   "Renamed": "Renommée",
@@ -941,6 +941,6 @@
   "Move up": "Monter",
   "Preview": "Aperçu",
   "Saturday": "Samedi",
-  "Colour by": "Colorer par",
-  "Colour: {colour}": "Couleur : {colour}"
+  "Color by": "Colorer par",
+  "Color: {color}": "Couleur : {color}"
 }

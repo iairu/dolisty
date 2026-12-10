@@ -243,7 +243,7 @@ struct MindMapView: View {
                         update(node.id) { $0.color = "" }
                         save()
                     }
-                } label: { Label(T("Colour"), systemImage: "paintpalette") }
+                } label: { Label(T("Color"), systemImage: "paintpalette") }
                 Button {
                     layout.connections.removeAll { $0.fromId == node.id || $0.toId == node.id }
                     save()

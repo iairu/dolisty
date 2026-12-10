@@ -205,17 +205,6 @@ struct TaskCard: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .strokeBorder(Color.secondary.opacity(0.18))
         )
-        .overlay {
-            // The colour switch's bar, down the card's left edge.
-            if let colour = model.colourMark(row) {
-                HStack(spacing: 0) {
-                    Rectangle().fill(colour.opacity(row.checked ? 0.45 : 1)).frame(width: 4)
-                    Spacer(minLength: 0)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .allowsHitTesting(false)
-            }
-        }
         .contentShape(Rectangle())
         .onTapGesture { open(row.id) }
         .onDrag { NSItemProvider(object: row.id as NSString) }

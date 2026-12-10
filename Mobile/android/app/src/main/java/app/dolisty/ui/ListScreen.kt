@@ -106,10 +106,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -343,7 +339,7 @@ private fun Controls(state: AppState, listId: String, look: ListLook, mode: Stri
             }
         }
         val colourChoices = listOf("project" to T("Project"), "priority" to T("Priority"))
-        Dropdown(if (state.colourByPriority) T("Priority") else T("Project"), Icons.Outlined.Palette, T("Colour by"), colourChoices) {
+        Dropdown(if (state.colourByPriority) T("Priority") else T("Project"), Icons.Outlined.Palette, T("Color by"), colourChoices) {
             state.setColourByPriority(it == "priority")
         }
         if (sorting) {
@@ -781,11 +777,10 @@ fun TaskRowView(
     moveDown: (() -> Unit)? = null,
     startSelecting: (() -> Unit)? = null,
     showCollapser: Boolean = true,
-    /** The colour switch's bar beside the checkbox (not on the task screen's subtasks). */
-    mark: Boolean = true,
+    /** The checkbox follows the color switch; false keeps the priority (the task screen's subtasks). */
+    switched: Boolean = true,
 ) {
     var menu by remember { mutableStateOf(false) }
-    val markColour = if (mark) state.colourMark(row)?.let { if (row.checked) it.copy(alpha = 0.45f) else it } else null
     Box {
         Row(
             Modifier
@@ -793,12 +788,6 @@ fun TaskRowView(
                 .background(
                     if (selected == true) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                 )
-                .drawBehind {
-                    if (markColour != null && selected == null) {
-                        val x = (16 + row.depth.toInt() * 24 - 9).dp.toPx()
-                        drawRoundRect(markColour, Offset(x, 12.dp.toPx()), Size(3.dp.toPx(), 20.dp.toPx()), CornerRadius(1.5.dp.toPx()))
-                    }
-                }
                 .combinedClickable(
                     onClick = { (onOpen ?: { state.openTask(row.id) })() },
                     onLongClick = if (selected == null) ({ menu = true }) else null,
@@ -810,7 +799,7 @@ fun TaskRowView(
                 Checkbox(checked = selected, onCheckedChange = { (onOpen ?: {})() }, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(12.dp))
             }
-            TaskCheck(state, row)
+            TaskCheck(state, row, switched)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -835,20 +824,21 @@ fun TaskRowView(
     }
 }
 
-/** The round checkbox in the priority's colour (notes have none). */
+/** The round checkbox in the project's or the priority's color, as the color switch says; by priority alone when not [switched] (notes have none). */
 @Composable
-fun TaskCheck(state: AppState, row: TaskRow) {
+fun TaskCheck(state: AppState, row: TaskRow, switched: Boolean = true) {
     if (row.isNote) {
         Spacer(Modifier.width(22.dp))
         return
     }
-    val color = priorityColor(row.priority.toInt())
+    val ring = if (switched) state.checkColour(row) else if (row.priority < 4u) priorityColor(row.priority.toInt()) else null
+    val color = ring ?: priorityColor(4)
     Box(
         Modifier
             .padding(top = 1.dp)
             .size(22.dp)
             .border(2.dp, color, CircleShape)
-            .background(if (row.checked) color else color.copy(alpha = if (row.priority < 4u) 0.12f else 0f), CircleShape)
+            .background(if (row.checked) color else color.copy(alpha = if (ring != null) 0.12f else 0f), CircleShape)
             .clickable { state.toggle(row.id) },
         contentAlignment = Alignment.Center,
     ) {

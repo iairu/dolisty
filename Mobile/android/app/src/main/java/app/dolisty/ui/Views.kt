@@ -70,9 +70,6 @@ import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -133,14 +130,10 @@ fun Modifier.dropTarget(hover: ((Boolean) -> Unit)? = null, drop: (String) -> Un
 /** A task as a card, on a board, a calendar day or in the matrix. */
 @Composable
 fun TaskCard(state: AppState, row: TaskRow, modifier: Modifier = Modifier) {
-    val mark = state.colourMark(row)?.let { if (row.checked) it.copy(alpha = 0.45f) else it }
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
             .background(MaterialTheme.colorScheme.background, RoundedCornerShape(10.dp))
-            // The colour switch's bar, down the card's left edge.
-            .drawBehind { if (mark != null) drawRect(mark, size = Size(4.dp.toPx(), size.height)) }
             .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
             .dragTask(row.id)
             .clickable { state.openTask(row.id) }

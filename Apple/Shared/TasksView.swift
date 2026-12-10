@@ -263,8 +263,8 @@ struct TasksView: View {
                     .pickerStyle(.inline)
                 }
             }
-            dropdown(compact ? colourLabel : T("Colour: {colour}", ["colour": colourLabel]), icon: "paintpalette", help: T("Colour by")) {
-                Picker(T("Colour by"), selection: Binding(get: { model.colourByPriority }, set: { model.setColourByPriority($0) })) {
+            dropdown(compact ? colourLabel : T("Color: {color}", ["color": colourLabel]), icon: "paintpalette", help: T("Color by")) {
+                Picker(T("Color by"), selection: Binding(get: { model.colourByPriority }, set: { model.setColourByPriority($0) })) {
                     Text(T("Project")).tag(false)
                     Text(T("Priority")).tag(true)
                 }
@@ -409,16 +409,8 @@ struct TaskRowView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            TaskCheckbox(row: row)
-                .overlay(alignment: .leading) {
-                    // The colour switch's bar (not on the task screen's subtasks).
-                    if !opensOnTap, let colour = model.colourMark(row) {
-                        RoundedRectangle(cornerRadius: 1.5)
-                            .fill(colour.opacity(row.checked ? 0.45 : 1))
-                            .frame(width: 3, height: 20)
-                            .offset(x: -9)
-                    }
-                }
+            // The task screen's subtasks keep the priority, beside the task's own checkbox.
+            TaskCheckbox(row: row, switched: !opensOnTap)
             #if os(iOS)
             NavigationLink(destination: TaskView(taskId: row.id)) { label }
             #else
@@ -474,20 +466,24 @@ struct TaskRowView: View {
     }
 }
 
-/// The round checkbox in the priority's colour (notes have none).
+/// The round checkbox in the project's or the priority's color, as the
+/// color switch says (notes have none).
 struct TaskCheckbox: View {
     @EnvironmentObject private var model: AppModel
     let row: TaskRow
+    /// false: always by priority.
+    var switched = true
 
     var body: some View {
         if row.isNote {
             Color.clear.frame(width: 22, height: 22)
         } else {
-            let color = Color.priority(row.priority)
+            let ring = switched ? model.checkColour(row) : (row.priority < 4 ? Color.priority(row.priority) : nil)
+            let color = ring ?? Color.priority(4)
             Button { model.toggle(row.id) } label: {
                 ZStack {
                     Circle()
-                        .fill(row.checked ? color : color.opacity(row.priority < 4 ? 0.12 : 0))
+                        .fill(row.checked ? color : color.opacity(ring != nil ? 0.12 : 0))
                     Circle()
                         .strokeBorder(color, lineWidth: 2)
                     if row.checked {

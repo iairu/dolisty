@@ -111,7 +111,7 @@ struct OrganizeSheet: View {
                         .onSubmit(save)
                 }
                 if isProject {
-                    Section(T("Colour")) {
+                    Section(T("Color")) {
                         ColourGrid(selected: $colour)
                     }
                     if model.data.orderedGroups.count > 1 {
@@ -140,7 +140,7 @@ struct OrganizeSheet: View {
                     } footer: {
                         Text(T("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, recurring, someday, subtask, has notes, duration, completed, or words to search for."))
                     }
-                    Section(T("Colour")) {
+                    Section(T("Color")) {
                         ColourGrid(selected: $colour)
                     }
                 }

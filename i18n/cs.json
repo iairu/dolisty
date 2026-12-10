@@ -368,8 +368,8 @@
   "Move on timeline": "Přesunout na časové ose",
   "Open the Dropbox page again": "Znovu otevřít stránku Dropboxu",
   "Resize on timeline": "Změnit délku na časové ose",
-  "Colour tasks by priority": "Barvit úkoly podle priority",
-  "Colour tasks by project": "Barvit úkoly podle projektu",
+  "Color tasks by priority": "Barvit úkoly podle priority",
+  "Color tasks by project": "Barvit úkoly podle projektu",
   "On the timeline: {from} – {to}, {days} days": "Na časové ose: {from} – {to}, dní: {days}",
   "Move project": "Přesunout projekt",
   "Move task": "Přesunout úkol",
@@ -497,8 +497,8 @@
   "Rename": "Přejmenovat",
   "Rename group": "Přejmenovat skupinu",
   "Rename project": "Přejmenovat projekt",
-  "Colour": "Barva",
-  "Change project colour": "Změnit barvu projektu",
+  "Color": "Barva",
+  "Change project color": "Změnit barvu projektu",
   "Rename section": "Přejmenovat sekci",
   "Rename tag": "Přejmenovat štítek",
   "Renamed": "Přejmenováno",
@@ -968,6 +968,6 @@
   "Move up": "Posunout nahoru",
   "Preview": "Náhled",
   "Saturday": "Sobota",
-  "Colour by": "Barvit podle",
-  "Colour: {colour}": "Barva: {colour}"
+  "Color by": "Barvit podle",
+  "Color: {color}": "Barva: {color}"
 }

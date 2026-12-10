@@ -322,7 +322,7 @@ fun TaskScreen(state: AppState, id: String) {
                         moveUp = if (i > 0) ({ if (core.reorder(row.id, task.subtasks[i - 1].id)) state.changed() }) else null,
                         moveDown = if (i < task.subtasks.size - 1) ({ if (core.reorder(row.id, task.subtasks.getOrNull(i + 2)?.id)) state.changed() }) else null,
                         showCollapser = false,
-                        mark = false,
+                        switched = false,
                     )
                 }
             }

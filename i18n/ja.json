@@ -320,8 +320,8 @@
   "Move on timeline": "タイムライン上で移動",
   "Open the Dropbox page again": "Dropbox のページをもう一度開く",
   "Resize on timeline": "タイムラインで期間を変更",
-  "Colour tasks by priority": "優先度でタスクを色分け",
-  "Colour tasks by project": "プロジェクトでタスクを色分け",
+  "Color tasks by priority": "優先度でタスクを色分け",
+  "Color tasks by project": "プロジェクトでタスクを色分け",
   "On the timeline: {from} – {to}, {days} days": "タイムライン: {from} – {to}、{days} 日間",
   "Move project": "プロジェクトを移動",
   "Move task": "タスクを移動",
@@ -449,8 +449,8 @@
   "Rename": "名前を変更",
   "Rename group": "グループ名を変更",
   "Rename project": "プロジェクト名を変更",
-  "Colour": "色",
-  "Change project colour": "プロジェクトの色を変更",
+  "Color": "色",
+  "Change project color": "プロジェクトの色を変更",
   "Rename section": "セクション名を変更",
   "Rename tag": "タグ名を変更",
   "Renamed": "名前を変更",
@@ -860,6 +860,6 @@
   "Move up": "上へ移動",
   "Preview": "プレビュー",
   "Saturday": "土曜日",
-  "Colour by": "色分け",
-  "Colour: {colour}": "色: {colour}"
+  "Color by": "色分け",
+  "Color: {color}": "色: {color}"
 }

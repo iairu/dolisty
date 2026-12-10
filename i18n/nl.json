@@ -356,8 +356,8 @@
   "Move on timeline": "Verplaatsen op tijdlijn",
   "Open the Dropbox page again": "Dropbox-pagina opnieuw openen",
   "Resize on timeline": "Lengte wijzigen op tijdlijn",
-  "Colour tasks by priority": "Taken kleuren op prioriteit",
-  "Colour tasks by project": "Taken kleuren op project",
+  "Color tasks by priority": "Taken kleuren op prioriteit",
+  "Color tasks by project": "Taken kleuren op project",
   "On the timeline: {from} – {to}, {days} days": "Op de tijdlijn: {from} – {to}, {days} dagen",
   "Move project": "Project verplaatsen",
   "Move task": "Taak verplaatsen",
@@ -485,8 +485,8 @@
   "Rename": "Hernoemen",
   "Rename group": "Groep hernoemen",
   "Rename project": "Project hernoemen",
-  "Colour": "Kleur",
-  "Change project colour": "Projectkleur wijzigen",
+  "Color": "Kleur",
+  "Change project color": "Projectkleur wijzigen",
   "Rename section": "Sectie hernoemen",
   "Rename tag": "Label hernoemen",
   "Renamed": "Hernoemd",
@@ -941,6 +941,6 @@
   "Move up": "Omhoog",
   "Preview": "Voorbeeld",
   "Saturday": "Zaterdag",
-  "Colour by": "Kleuren op",
-  "Colour: {colour}": "Kleur: {colour}"
+  "Color by": "Kleuren op",
+  "Color: {color}": "Kleur: {color}"
 }

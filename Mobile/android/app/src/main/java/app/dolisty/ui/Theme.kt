@@ -153,9 +153,9 @@ fun AppState.setColourByPriority(on: Boolean) = patchSettings(mapOf("calendarCol
 fun AppState.taskColour(priority: UByte, projectColor: String): Color =
     if (colourByPriority) priorityColor(priority.toInt()) else parseColor(projectColor.ifEmpty { "#6B6163" })
 
-/** The bar beside a task in the list, on the board and in the matrix: none outside any project, or without a priority. */
+/** The checkbox ring's color in the list, on the board and in the matrix: none (grey) outside any project, or without a priority. */
 @Composable
-fun AppState.colourMark(row: app.dolisty.core.TaskRow): Color? = when {
+fun AppState.checkColour(row: app.dolisty.core.TaskRow): Color? = when {
     colourByPriority -> if (row.priority < 4u) priorityColor(row.priority.toInt()) else null
     row.projectColor.isEmpty() -> null
     else -> parseColor(row.projectColor)

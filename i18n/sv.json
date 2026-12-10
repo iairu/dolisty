@@ -356,8 +356,8 @@
   "Move on timeline": "Flytta på tidslinjen",
   "Open the Dropbox page again": "Öppna Dropbox-sidan igen",
   "Resize on timeline": "Ändra längd på tidslinjen",
-  "Colour tasks by priority": "Färga uppgifter efter prioritet",
-  "Colour tasks by project": "Färga uppgifter efter projekt",
+  "Color tasks by priority": "Färga uppgifter efter prioritet",
+  "Color tasks by project": "Färga uppgifter efter projekt",
   "On the timeline: {from} – {to}, {days} days": "På tidslinjen: {from} – {to}, {days} dagar",
   "Move project": "Flytta projekt",
   "Move task": "Flytta uppgift",
@@ -485,8 +485,8 @@
   "Rename": "Byt namn",
   "Rename group": "Byt namn på grupp",
   "Rename project": "Byt namn på projekt",
-  "Colour": "Färg",
-  "Change project colour": "Ändra projektets färg",
+  "Color": "Färg",
+  "Change project color": "Ändra projektets färg",
   "Rename section": "Byt namn på avsnitt",
   "Rename tag": "Byt namn på etikett",
   "Renamed": "Namn bytt",
@@ -941,6 +941,6 @@
   "Move up": "Flytta upp",
   "Preview": "Förhandsgranska",
   "Saturday": "Lördag",
-  "Colour by": "Färga efter",
-  "Colour: {colour}": "Färg: {colour}"
+  "Color by": "Färga efter",
+  "Color: {color}": "Färg: {color}"
 }

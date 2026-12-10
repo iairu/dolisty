@@ -662,9 +662,9 @@ impl App {
                                 ));
                                 ui.close();
                             }
-                            ui.menu_button(t("Colour"), |ui| {
+                            ui.menu_button(t("Color"), |ui| {
                                 if let Some(hex) = colour_grid(ui, &p, colour) {
-                                    self.checkpoint(t("Change project colour"));
+                                    self.checkpoint(t("Change project color"));
                                     self.data.recolour_project(&id, hex);
                                     self.settings_changed();
                                     ui.close();

@@ -248,7 +248,7 @@ private fun OrganizeDialog(state: AppState, what: Organize) {
                     )
                 }
                 if (isProject || isFilter) {
-                    Text(T("Colour"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
+                    Text(T("Color"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
                     ColourGrid(state, colour) { colour = it }
                 }
                 if (isProject && d.orderedGroups.size > 1) {

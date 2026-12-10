@@ -356,8 +356,8 @@
   "Move on timeline": "टाइमलाइन पर खिसकाएँ",
   "Open the Dropbox page again": "Dropbox पेज फिर से खोलें",
   "Resize on timeline": "टाइमलाइन पर अवधि बदलें",
-  "Colour tasks by priority": "कार्यों को प्राथमिकता के अनुसार रंगें",
-  "Colour tasks by project": "कार्यों को प्रोजेक्ट के अनुसार रंगें",
+  "Color tasks by priority": "कार्यों को प्राथमिकता के अनुसार रंगें",
+  "Color tasks by project": "कार्यों को प्रोजेक्ट के अनुसार रंगें",
   "On the timeline: {from} – {to}, {days} days": "टाइमलाइन पर: {from} – {to}, {days} दिन",
   "Move project": "प्रोजेक्ट खिसकाएँ",
   "Move task": "कार्य खिसकाएँ",
@@ -485,8 +485,8 @@
   "Rename": "नाम बदलें",
   "Rename group": "समूह का नाम बदलें",
   "Rename project": "प्रोजेक्ट का नाम बदलें",
-  "Colour": "रंग",
-  "Change project colour": "प्रोजेक्ट का रंग बदलें",
+  "Color": "रंग",
+  "Change project color": "प्रोजेक्ट का रंग बदलें",
   "Rename section": "सेक्शन का नाम बदलें",
   "Rename tag": "टैग का नाम बदलें",
   "Renamed": "नाम बदला गया",
@@ -941,6 +941,6 @@
   "Move up": "ऊपर ले जाएँ",
   "Preview": "पूर्वावलोकन",
   "Saturday": "शनिवार",
-  "Colour by": "इसके अनुसार रंगें",
-  "Colour: {colour}": "रंग: {colour}"
+  "Color by": "इसके अनुसार रंगें",
+  "Color: {color}": "रंग: {color}"
 }

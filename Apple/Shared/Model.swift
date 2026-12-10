@@ -293,9 +293,9 @@ extension AppModel {
         return Color(hex: projectColor.isEmpty ? "#6B6163" : projectColor)
     }
 
-    /// The bar beside a task in the list, on the board and in the matrix:
-    /// none outside any project, or without a priority.
-    func colourMark(_ row: TaskRow) -> Color? {
+    /// The checkbox ring's color in the list, on the board and in the
+    /// matrix: none (grey) outside any project, or without a priority.
+    func checkColour(_ row: TaskRow) -> Color? {
         if colourByPriority { return row.priority < 4 ? .priority(row.priority) : nil }
         return row.projectColor.isEmpty ? nil : Color(hex: row.projectColor)
     }

@@ -368,8 +368,8 @@
   "Move on timeline": "Переместить на шкале времени",
   "Open the Dropbox page again": "Снова открыть страницу Dropbox",
   "Resize on timeline": "Изменить длительность на шкале времени",
-  "Colour tasks by priority": "Окрашивать задачи по приоритету",
-  "Colour tasks by project": "Окрашивать задачи по проекту",
+  "Color tasks by priority": "Окрашивать задачи по приоритету",
+  "Color tasks by project": "Окрашивать задачи по проекту",
   "On the timeline: {from} – {to}, {days} days": "На шкале времени: {from} – {to}, дней: {days}",
   "Move project": "Переместить проект",
   "Move task": "Переместить задачу",
@@ -497,8 +497,8 @@
   "Rename": "Переименовать",
   "Rename group": "Переименовать группу",
   "Rename project": "Переименовать проект",
-  "Colour": "Цвет",
-  "Change project colour": "Изменить цвет проекта",
+  "Color": "Цвет",
+  "Change project color": "Изменить цвет проекта",
   "Rename section": "Переименовать раздел",
   "Rename tag": "Переименовать метку",
   "Renamed": "Переименовано",
@@ -968,6 +968,6 @@
   "Move up": "Переместить вверх",
   "Preview": "Предпросмотр",
   "Saturday": "Суббота",
-  "Colour by": "Окрашивать по",
-  "Colour: {colour}": "Цвет: {colour}"
+  "Color by": "Окрашивать по",
+  "Color: {color}": "Цвет: {color}"
 }

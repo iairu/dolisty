@@ -368,8 +368,8 @@
   "Move on timeline": "Mutați pe cronologie",
   "Open the Dropbox page again": "Redeschideți pagina Dropbox",
   "Resize on timeline": "Redimensionare pe cronologie",
-  "Colour tasks by priority": "Colorează sarcinile după prioritate",
-  "Colour tasks by project": "Colorează sarcinile după proiect",
+  "Color tasks by priority": "Colorează sarcinile după prioritate",
+  "Color tasks by project": "Colorează sarcinile după proiect",
   "On the timeline: {from} – {to}, {days} days": "Pe cronologie: {from} – {to}, {days} zile",
   "Move project": "Mutați proiectul",
   "Move task": "Mutați sarcina",
@@ -497,8 +497,8 @@
   "Rename": "Redenumiți",
   "Rename group": "Redenumiți grupul",
   "Rename project": "Redenumiți proiectul",
-  "Colour": "Culoare",
-  "Change project colour": "Schimbă culoarea proiectului",
+  "Color": "Culoare",
+  "Change project color": "Schimbă culoarea proiectului",
   "Rename section": "Redenumiți secțiunea",
   "Rename tag": "Redenumiți eticheta",
   "Renamed": "Redenumită",
@@ -968,6 +968,6 @@
   "Move up": "Mută în sus",
   "Preview": "Previzualizare",
   "Saturday": "Sâmbătă",
-  "Colour by": "Colorează după",
-  "Colour: {colour}": "Culoare: {colour}"
+  "Color by": "Colorează după",
+  "Color: {color}": "Culoare: {color}"
 }

@@ -320,8 +320,8 @@
   "Move on timeline": "在時間軸上移動",
   "Open the Dropbox page again": "重新開啟 Dropbox 頁面",
   "Resize on timeline": "在時間軸上調整時長",
-  "Colour tasks by priority": "依優先順序為任務著色",
-  "Colour tasks by project": "依專案為任務著色",
+  "Color tasks by priority": "依優先順序為任務著色",
+  "Color tasks by project": "依專案為任務著色",
   "On the timeline: {from} – {to}, {days} days": "時間軸上：{from} – {to}，共 {days} 天",
   "Move project": "移動專案",
   "Move task": "移動任務",
@@ -449,8 +449,8 @@
   "Rename": "重新命名",
   "Rename group": "重新命名群組",
   "Rename project": "重新命名專案",
-  "Colour": "顏色",
-  "Change project colour": "變更專案顏色",
+  "Color": "顏色",
+  "Change project color": "變更專案顏色",
   "Rename section": "重新命名區段",
   "Rename tag": "重新命名標籤",
   "Renamed": "已重新命名",
@@ -860,6 +860,6 @@
   "Move up": "上移",
   "Preview": "預覽",
   "Saturday": "星期六",
-  "Colour by": "著色方式",
-  "Colour: {colour}": "顏色:{colour}"
+  "Color by": "著色方式",
+  "Color: {color}": "顏色:{color}"
 }

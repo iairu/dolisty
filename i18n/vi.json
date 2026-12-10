@@ -320,8 +320,8 @@
   "Move on timeline": "Di chuyển trên dòng thời gian",
   "Open the Dropbox page again": "Mở lại trang Dropbox",
   "Resize on timeline": "Đổi độ dài trên dòng thời gian",
-  "Colour tasks by priority": "Tô màu công việc theo mức ưu tiên",
-  "Colour tasks by project": "Tô màu công việc theo dự án",
+  "Color tasks by priority": "Tô màu công việc theo mức ưu tiên",
+  "Color tasks by project": "Tô màu công việc theo dự án",
   "On the timeline: {from} – {to}, {days} days": "Trên dòng thời gian: {from} – {to}, {days} ngày",
   "Move project": "Di chuyển dự án",
   "Move task": "Di chuyển việc",
@@ -449,8 +449,8 @@
   "Rename": "Đổi tên",
   "Rename group": "Đổi tên nhóm",
   "Rename project": "Đổi tên dự án",
-  "Colour": "Màu",
-  "Change project colour": "Đổi màu dự án",
+  "Color": "Màu",
+  "Change project color": "Đổi màu dự án",
   "Rename section": "Đổi tên mục",
   "Rename tag": "Đổi tên nhãn",
   "Renamed": "Đã đổi tên",
@@ -860,6 +860,6 @@
   "Move up": "Chuyển lên",
   "Preview": "Xem trước",
   "Saturday": "Thứ Bảy",
-  "Colour by": "Tô màu theo",
-  "Colour: {colour}": "Màu: {colour}"
+  "Color by": "Tô màu theo",
+  "Color: {color}": "Màu: {color}"
 }

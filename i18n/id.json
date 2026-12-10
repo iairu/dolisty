@@ -320,8 +320,8 @@
   "Move on timeline": "Pindahkan di linimasa",
   "Open the Dropbox page again": "Buka lagi halaman Dropbox",
   "Resize on timeline": "Ubah panjang di linimasa",
-  "Colour tasks by priority": "Warnai tugas menurut prioritas",
-  "Colour tasks by project": "Warnai tugas menurut proyek",
+  "Color tasks by priority": "Warnai tugas menurut prioritas",
+  "Color tasks by project": "Warnai tugas menurut proyek",
   "On the timeline: {from} – {to}, {days} days": "Di linimasa: {from} – {to}, {days} hari",
   "Move project": "Pindahkan proyek",
   "Move task": "Pindahkan tugas",
@@ -449,8 +449,8 @@
   "Rename": "Ganti nama",
   "Rename group": "Ganti nama grup",
   "Rename project": "Ganti nama proyek",
-  "Colour": "Warna",
-  "Change project colour": "Ubah warna proyek",
+  "Color": "Warna",
+  "Change project color": "Ubah warna proyek",
   "Rename section": "Ganti nama bagian",
   "Rename tag": "Ganti nama label",
   "Renamed": "Nama diganti",
@@ -860,6 +860,6 @@
   "Move up": "Pindah ke atas",
   "Preview": "Pratinjau",
   "Saturday": "Sabtu",
-  "Colour by": "Warnai menurut",
-  "Colour: {colour}": "Warna: {colour}"
+  "Color by": "Warnai menurut",
+  "Color: {color}": "Warna: {color}"
 }

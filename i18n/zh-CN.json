@@ -320,8 +320,8 @@
   "Move on timeline": "在时间线上移动",
   "Open the Dropbox page again": "重新打开 Dropbox 页面",
   "Resize on timeline": "在时间线上调整时长",
-  "Colour tasks by priority": "按优先级为任务着色",
-  "Colour tasks by project": "按项目为任务着色",
+  "Color tasks by priority": "按优先级为任务着色",
+  "Color tasks by project": "按项目为任务着色",
   "On the timeline: {from} – {to}, {days} days": "时间线上：{from} – {to}，共 {days} 天",
   "Move project": "移动项目",
   "Move task": "移动任务",
@@ -449,8 +449,8 @@
   "Rename": "重命名",
   "Rename group": "重命名分组",
   "Rename project": "重命名项目",
-  "Colour": "颜色",
-  "Change project colour": "更改项目颜色",
+  "Color": "颜色",
+  "Change project color": "更改项目颜色",
   "Rename section": "重命名分区",
   "Rename tag": "重命名标签",
   "Renamed": "已重命名",
@@ -860,6 +860,6 @@
   "Move up": "上移",
   "Preview": "预览",
   "Saturday": "星期六",
-  "Colour by": "着色方式",
-  "Colour: {colour}": "颜色:{colour}"
+  "Color by": "着色方式",
+  "Color: {color}": "颜色:{color}"
 }
