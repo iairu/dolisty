@@ -256,6 +256,18 @@ jobs:
           sleep 10
           screencapture -x ../screenshots/macos-settings.png
           osascript -e 'quit app "Dolisty"' || true
+      # A click on a task in the list must open it beside the list.
+      - name: Click a task in the Mac app
+        working-directory: Apple
+        continue-on-error: true
+        run: |
+          open build/DerivedData/Build/Products/Release/Dolisty.app --args -DolistyDemo
+          sleep 10
+          screencapture -x ../screenshots/macos-before-click.png
+          Scripts/click-task.sh "Water the plants"
+          sleep 3
+          screencapture -x ../screenshots/macos-after-click.png
+          osascript -e 'quit app "Dolisty"' || true
       - uses: actions/upload-artifact@v7
         with:
           name: screenshots-macos
