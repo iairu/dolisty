@@ -46,16 +46,13 @@ jobs:
 
   release:
     name: Publish the release
-    needs: [desktop, apple, mobile, web]
-    # The iPhone IPA and the Mac DMG come from GitHub's Mac runners, which
-    # are sometimes not handed out at all: the release goes ahead without
-    # them (the Mac job in dolisty.yml may fail without failing Desktop).
-    # The other desktop, Android and web builds must pass.
-    if: >-
-      always() && github.ref == 'refs/heads/master'
-      && needs.desktop.result == 'success'
-      && needs.mobile.result == 'success'
-      && needs.web.result == 'success'
+    # Not the Apple builds: GitHub's Mac runners can take long to be handed
+    # out, or never are. The .ipa and .dmg are added once they are built
+    # (apple-files below).
+    needs: [desktop, mobile, web]
+    if: github.ref == 'refs/heads/master'
+    outputs:
+      tag: ${{ steps.publish.outputs.tag }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -78,19 +75,8 @@ jobs:
         with:
           name: dolisty-android
           path: installers
-      - uses: actions/download-artifact@v8
-        # Only there when its Mac runner job ran.
-        continue-on-error: true
-        with:
-          name: dolisty-ios
-          path: installers
-      - uses: actions/download-artifact@v8
-        # Only there when its Mac runner job ran.
-        continue-on-error: true
-        with:
-          name: dolisty-macos
-          path: installers
       - name: Create the release
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -101,8 +87,9 @@ jobs:
             tag="$tag-$short" title="$title ($short)"
           fi
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            echo "$tag is already released"; exit 0
+            echo "$tag is already released"; echo "tag=$tag" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
           (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
           notes=()
           if head -n1 Native/packaging/RELEASE_NOTES.md | grep -qF "Dolisty $version"; then
@@ -111,3 +98,34 @@ jobs:
           gh release create "$tag" installers/* --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "$title" --generate-notes "${notes[@]}"
           echo "Released $tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+
+  apple-files:
+    name: Add the Mac and iPhone apps to the release
+    needs: [release, apple]
+    # Whatever the Mac runners managed to build.
+    if: always() && needs.release.result == 'success' && needs.release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: dolisty-macos
+          path: apple
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: dolisty-ios
+          path: apple
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          shopt -s nullglob
+          files=(apple/*)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::warning::No Mac or iPhone build to add to $TAG"; exit 0
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
