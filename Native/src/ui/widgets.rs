@@ -217,9 +217,15 @@ pub fn checkbox(ui: &mut Ui, p: &Pal, checked: bool, priority: u8, label: &str) 
 
 /// A keyboard hint drawn as a keycap, e.g. `G I`.
 pub fn keycap(ui: &mut Ui, p: &Pal, keys: &str) -> Response {
+    // A Mac says ⌘ for Ctrl, and its Delete key is ⌫.
+    let keys = if cfg!(target_os = "macos") {
+        crate::i18n::mac_keys(keys).replace("Del", "⌫")
+    } else {
+        keys.to_string()
+    };
     let galley = ui
         .painter()
-        .layout_no_wrap(keys.to_string(), theme::mono(10.0), p.muted);
+        .layout_no_wrap(keys, theme::mono(10.0), p.muted);
     let (rect, response) = ui.allocate_exact_size(galley.size() + vec2(10.0, 5.0), Sense::hover());
     if ui.is_rect_visible(rect) {
         let painter = ui.painter();

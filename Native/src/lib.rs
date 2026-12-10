@@ -19,6 +19,19 @@ pub mod web;
 pub mod toast;
 #[cfg(all(windows, feature = "gui"))]
 pub mod win;
+#[cfg(all(target_os = "macos", feature = "gui"))]
+pub mod mac;
+#[cfg(all(target_os = "macos", feature = "gui"))]
+pub mod macnote;
+/// Reminders handed to the system's notifications: Windows notifications or
+/// the Mac's Notification Centre, with the same interface.
+#[cfg(all(any(windows, target_os = "macos"), feature = "gui"))]
+pub mod sysnote {
+    #[cfg(target_os = "macos")]
+    pub use crate::macnote::*;
+    #[cfg(windows)]
+    pub use crate::toast::*;
+}
 
 // The web app uses stand-ins with the same names for the parts a browser
 // cannot do (global shortcut, network sync).

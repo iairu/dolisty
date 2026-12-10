@@ -1,3 +1,24 @@
+## Dolisty 0.5.5
+
+**Windows:** download `Dolisty-0.5.5-x64.msi` (or the zip that holds it) and run it. It replaces any installed 0.4 or 0.5 and keeps your tasks.
+
+**Mac:** download `Dolisty-0.5.5-macos.dmg` (or `Dolisty-0.5.5-macos-dmg.zip` if your browser will not hand over a `.dmg`), open it and drag Dolisty to Applications. It runs on Apple silicon and Intel Macs with macOS 11 or newer, and replaces the earlier Mac app in place with the same tasks. It is not notarized yet: the first time, right-click Dolisty and choose *Open*.
+
+**Linux:** use the AppImage (`chmod +x` and run it) or install the `.deb`.
+
+**Android:** install `Dolisty-0.5.5-android.apk`. **iPhone:** sideload `Dolisty-0.5.5-ios-unsigned.ipa` (for example with Sideloadly).
+
+These builds are not code-signed, so Windows SmartScreen and macOS Gatekeeper may warn the first time. The Android APK is signed with a development key.
+
+### What's new in 0.5.5
+
+* **The Mac app is now the same app as on Windows and Linux.** Every view works exactly as it does on Windows; a click on a task in the list opens its details just like on the board. It has the Mac's own window buttons, a full menu bar with the usual shortcuts (⌘N, ⌘, ⌘Z, ⌘F, ⌘1–3 and more), shortcut hints written the Mac way (⌘Z, ⇧⌘Z, ⌫), and reminders in Notification Centre with *Done* and *Snooze* buttons, even when Dolisty is closed.
+* **Reminders as real Windows notifications**, handed to Windows ahead of time so they come with Dolisty closed, with buttons to complete or snooze the task.
+* **Colour by project or priority** in the list, board, matrix and timeline.
+* **Menu and notification texts** translated into all 22 languages.
+
+Your tasks stay in one file on your computer (`%APPDATA%\Dolisty\data.json` on Windows, `~/Library/Application Support/Dolisty/data.json` on a Mac).
+
 ## Dolisty 0.5.3
 
 **Windows:** download `Dolisty-0.5.3-x64.msi` (or the zip that holds it) and run it. The setup wizard shows the license, asks you to accept it, then installs Dolisty for all users and adds it to the Start menu. It replaces an installed 0.4.0 or any 0.5 and keeps your tasks. Uninstall it from Apps & features.

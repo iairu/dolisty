@@ -257,6 +257,14 @@ pub struct App {
     pub load_note: Option<String>,
     /// Draw the title bar and window buttons (the system ones are off).
     pub chrome: bool,
+    /// The system draws the window's edges, corners and buttons (the Mac's
+    /// red, yellow and green buttons at the top left, over Dolisty's own
+    /// title bar): the bar leaves room for them and draws no buttons of
+    /// its own.
+    pub system_frame: bool,
+    /// Where each task row and card was drawn this frame, for the click
+    /// check in the real window (`DOLISTY_FLOW`); `None` when not kept.
+    pub drawn_rows: Option<Vec<(&'static str, String, egui::Rect)>>,
     /// How wide the window is, set every frame.
     pub layout: Layout,
     /// The window is short: compact rows.
@@ -357,6 +365,8 @@ impl App {
             history_rows: 5,
             load_note: None,
             chrome: true,
+            system_frame: false,
+            drawn_rows: None,
             layout: Layout::Wide,
             short: false,
             drawer_open: false,
@@ -1383,7 +1393,9 @@ impl App {
                 i.key_pressed(Key::Z),
                 i.key_pressed(Key::Y),
                 i.key_pressed(Key::Escape),
-                i.key_pressed(Key::Delete),
+                // A Mac's Delete key is Backspace.
+                i.key_pressed(Key::Delete)
+                    || (cfg!(target_os = "macos") && i.key_pressed(Key::Backspace)),
                 i.time,
             )
         });
@@ -1482,6 +1494,70 @@ impl App {
         }
     }
 
+    /// A command from the Mac's menu bar. The editing ones go to the text
+    /// field being typed in, if there is one: they come back as the input
+    /// the keys would have given, for the window to hand to egui.
+    pub fn menu_command(&mut self, command: super::MenuCommand, typing: bool) -> Vec<egui::Event> {
+        use super::MenuCommand as C;
+        let key = |key: Key, shift: bool| egui::Event::Key {
+            key,
+            physical_key: None,
+            pressed: true,
+            repeat: false,
+            modifiers: egui::Modifiers {
+                shift,
+                ..egui::Modifiers::COMMAND
+            },
+        };
+        match command {
+            C::Settings => self.act(Action::GoPage(Page::Settings)),
+            C::NewTask => self.open_quick_add(),
+            C::NewProject => self.act(Action::Ask(
+                Prompt::NewProject(DEFAULT_GROUP.into()),
+                String::new(),
+            )),
+            C::Import => self.act(Action::Import),
+            C::ExportJson => self.act(Action::Export(Export::Json)),
+            C::Undo if typing => return vec![key(Key::Z, false)],
+            C::Undo => self.act(Action::Undo),
+            C::Redo if typing => return vec![key(Key::Z, true)],
+            C::Redo => self.act(Action::Redo),
+            C::Cut => return vec![egui::Event::Cut],
+            C::Copy => return vec![egui::Event::Copy],
+            C::SelectAll => return vec![key(Key::A, false)],
+            C::Paste => {} // the window reads the clipboard
+            C::Find => {
+                if self.narrow() {
+                    self.drawer_open = true;
+                } else {
+                    self.data.settings.sidebar_open = true;
+                }
+                self.focus_search = true;
+            }
+            C::Inbox => self.act(Action::Go(View::Inbox)),
+            C::Today => self.act(Action::Go(View::Today)),
+            C::Upcoming => self.act(Action::Go(View::Upcoming)),
+            C::List => self.act(Action::SetMode(Mode::List)),
+            C::Board => self.act(Action::SetMode(Mode::Board)),
+            C::Calendar => self.act(Action::SetMode(Mode::Calendar)),
+            C::Matrix => self.act(Action::SetMode(Mode::Matrix)),
+            C::Timeline => self.act(Action::SetMode(Mode::Timeline)),
+            C::Sidebar => self.toggle_sidebar(),
+            C::Completed => {
+                self.data.settings.show_completed = !self.data.settings.show_completed;
+                self.settings_changed();
+            }
+            C::Assistant => self.toggle_assistant(),
+            C::Shortcuts => self.dialog = Dialog::Cheatsheet,
+            C::Website => {
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = open::that("https://dolisty.app");
+            }
+            C::Quit | C::CloseWindow => {} // the window's
+        }
+        Vec::new()
+    }
+
     pub fn open_quick_add(&mut self) {
         self.dialog = Dialog::QuickAdd;
         self.dialog_text.clear();
@@ -1492,9 +1568,21 @@ impl App {
         self.detail = None;
     }
 
+    /// Keep where a task row or card was drawn (see `drawn_rows`).
+    pub(crate) fn note_row(&mut self, kind: &'static str, id: &str, rect: egui::Rect, ui: &Ui) {
+        if let Some(rows) = &mut self.drawn_rows {
+            if ui.is_rect_visible(rect) {
+                rows.push((kind, id.to_string(), rect.intersect(ui.clip_rect())));
+            }
+        }
+    }
+
     /// One frame.
     pub fn draw(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
+        if let Some(rows) = &mut self.drawn_rows {
+            rows.clear();
+        }
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
@@ -1578,7 +1666,7 @@ impl App {
         self.drawer(&ctx, page);
         if let Some(bar) = bar {
             self.titlebar(&ctx, bar);
-            if !crate::WEB {
+            if !crate::WEB && !self.system_frame {
                 self.window_edges(ui, full);
             }
         }

@@ -373,14 +373,14 @@ impl App {
             ui.horizontal(|ui| {
                 if ui
                     .add_enabled(self.history.can_undo(), egui::Button::new(t("Undo")))
-                    .on_hover_text("Ctrl+Z")
+                    .on_hover_text(crate::i18n::keys("Ctrl+Z"))
                     .clicked()
                 {
                     self.act(Action::Undo);
                 }
                 if ui
                     .add_enabled(self.history.can_redo(), egui::Button::new(t("Redo")))
-                    .on_hover_text("Ctrl+Y")
+                    .on_hover_text(crate::i18n::keys("Ctrl+Y"))
                     .clicked()
                 {
                     self.act(Action::Redo);
@@ -749,6 +749,12 @@ impl App {
                                 t("Show them as Windows notifications, also when Dolisty is closed"),
                             )
                             .on_hover_text(t("Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
+                        } else if cfg!(target_os = "macos") {
+                            ui.checkbox(
+                                &mut s.system_notifications,
+                                t("Show them in Notification Centre, also when Dolisty is closed"),
+                            )
+                            .on_hover_text(t("macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
                         }
                         ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"));
                         if ui.button(t("Show a test reminder")).clicked() {

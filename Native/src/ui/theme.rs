@@ -594,6 +594,9 @@ pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script]) {
         .cloned()
         .unwrap_or_default();
     fallback_prop.extend(extra);
+    // The Mac's key symbols (⌘ ⇧ ⌥ ⌃) in hints and messages: the bundled
+    // monospace font has them, the text fonts do not.
+    fallback_prop.push("mono".into());
     let fallback_mono = fonts
         .families
         .get(&FontFamily::Monospace)

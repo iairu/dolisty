@@ -29,7 +29,19 @@ case "$1" in
     hdiutil attach "$image" -nobrowse -readonly -mountpoint "$work/mnt" >/dev/null
     trap 'hdiutil detach "$work/mnt" >/dev/null || true' EXIT
     app=$(ls -d "$work/mnt"/*.app | head -1)
-    "$app/Contents/MacOS/dolisty" --version
+    "$app/Contents/MacOS/Dolisty" --version
+    lipo -info "$app/Contents/MacOS/Dolisty" | grep -q arm64
+    lipo -info "$app/Contents/MacOS/Dolisty" | grep -q x86_64
+    codesign --verify "$app"
+    # First start from the disk image: it must draw a window with an empty
+    # list and keep its data in the folder it is given.
+    export DOLISTY_HOME="$work/home"
+    DOLISTY_SCREENSHOT="$work/first-run.png" "$app/Contents/MacOS/Dolisty" &
+    pid=$!
+    for _ in $(seq 1 120); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+    kill "$pid" 2>/dev/null || true
+    test -s "$work/first-run.png"
+    echo "Mac first run ok"
     ;;
   *windows*)
     image=$(ls "$out"/*.msi | head -1)

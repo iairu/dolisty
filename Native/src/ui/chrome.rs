@@ -20,6 +20,8 @@ use eframe::egui::{
 
 pub const TITLEBAR_H: f32 = 36.0;
 const BUTTON_W: f32 = 46.0;
+/// The room the Mac's window buttons take at the left of the bar.
+const MAC_BUTTONS_W: f32 = 70.0;
 const EDGE: f32 = 5.0;
 
 impl App {
@@ -77,8 +79,10 @@ impl App {
             painter.hline(bar.x_range(), bar.bottom() - 0.5, Stroke::new(1.0, p.line));
         }
 
-        // The web app lives in a browser tab, which has its own buttons.
-        let buttons = if crate::WEB { 0.0 } else { BUTTON_W * 3.0 };
+        // The web app lives in a browser tab, which has its own buttons;
+        // on a Mac the system's buttons sit at the left of the bar.
+        let own_buttons = !crate::WEB && !self.system_frame;
+        let buttons = if own_buttons { BUTTON_W * 3.0 } else { 0.0 };
         let strip = Rect::from_min_max(bar.min, pos2(bar.right() - buttons, bar.bottom()));
         let drag = ui.interact(strip, Id::unique("titlebar-drag"), Sense::click_and_drag());
         drag.widget_info(|| WidgetInfo::labeled(Role::TitleBar, true, t("Dolisty title bar")));
@@ -101,7 +105,7 @@ impl App {
         } else {
             p.hover
         };
-        let mut x = bar.left() + 8.0;
+        let mut x = bar.left() + if self.system_frame { MAC_BUTTONS_W } else { 8.0 };
         if self.wants_menu_button() {
             let r = Rect::from_min_size(pos2(x, bar.top() + 4.0), vec2(36.0, bar.height() - 8.0));
             let response = ui.interact(r, Id::unique("titlebar-menu"), Sense::click());
@@ -167,7 +171,7 @@ impl App {
         for (i, label) in [t("Minimize window"), maximise, t("Close window")]
             .into_iter()
             .enumerate()
-            .filter(|_| !crate::WEB)
+            .filter(|_| own_buttons)
         {
             let r = Rect::from_min_size(
                 pos2(bar.right() - BUTTON_W * (3 - i) as f32, bar.top()),
