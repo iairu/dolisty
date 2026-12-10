@@ -1,5 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#endif
 
 /// One list's tasks, under their headings (or as a board). Above them,
 /// as in the desktop app: the view switch, Group by and Sort by, then
@@ -384,10 +387,14 @@ struct TaskRowView: View {
             #if os(iOS)
             NavigationLink(destination: TaskView(taskId: row.id)) { label }
             #else
+            // A click opens the task. A plain .onTapGesture here swallowed
+            // the click before the list could select the row, so nothing
+            // opened; a simultaneous tap leaves the list its click (and
+            // Command or Shift for picking several tasks).
             label
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
-                .onTapGesture { if opensOnTap { model.selectedTask = row.id } }
+                .simultaneousGesture(TapGesture().onEnded { open() })
             #endif
             if row.subtasksTotal > 0 && !opensOnTap {
                 collapser
@@ -404,6 +411,14 @@ struct TaskRowView: View {
         }
         .contextMenu { TaskMenu(row: row) }
     }
+
+    #if os(macOS)
+    private func open() {
+        let picking = NSEvent.modifierFlags.intersection([.command, .shift])
+        if !picking.isEmpty && !opensOnTap { return }
+        model.selectedTask = row.id
+    }
+    #endif
 
     /// Hide or show the subtasks under the row, as on the desktop.
     private var collapser: some View {

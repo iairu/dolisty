@@ -49,6 +49,11 @@ final class AppModel: ObservableObject {
         if Demo.requested, let id = Demo.seed(core) {
             rev += 1
             if Demo.lists { selectedList = nil }
+            if let mode = Demo.mode {
+                var look = ListLook.of("today", model: self)
+                look.mode = mode
+                look.save("today", model: self)
+            }
             if Demo.openTask {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.open(task: id) }
             }

@@ -14,6 +14,12 @@ enum Demo {
     static var lists: Bool { arguments.contains("-DolistyLists") }
     /// Open the Settings window on a Mac (`-DolistySettings`), for its screenshot.
     static var settings: Bool { arguments.contains("-DolistySettings") }
+    /// Show Today as a list, board, calendar, matrix or timeline
+    /// (`-DolistyMode board`), for screenshots and the click check.
+    static var mode: String? {
+        guard let i = arguments.firstIndex(of: "-DolistyMode"), i + 1 < arguments.count else { return nil }
+        return arguments[i + 1]
+    }
 
     /// Adds the sample tasks and returns the one worth opening.
     static func seed(_ core: Dolisty) -> String? {

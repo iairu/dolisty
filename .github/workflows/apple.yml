@@ -256,6 +256,25 @@ jobs:
           sleep 10
           screencapture -x ../screenshots/macos-settings.png
           osascript -e 'quit app "Dolisty"' || true
+      # A click on a task must open it beside the tasks, in every view,
+      # and a click on another task must switch to that one.
+      - name: Click tasks in each view of the Mac app
+        working-directory: Apple
+        continue-on-error: true
+        run: |
+          for mode in list board calendar matrix timeline; do
+            open build/DerivedData/Build/Products/Release/Dolisty.app --args -DolistyDemo -DolistyMode $mode
+            sleep 10
+            screencapture -x ../screenshots/click-$mode-0.png
+            Scripts/click-task.sh "Water the plants" || true
+            sleep 3
+            screencapture -x ../screenshots/click-$mode-1.png
+            Scripts/click-task.sh "Review pull requests" || true
+            sleep 3
+            screencapture -x ../screenshots/click-$mode-2.png
+            osascript -e 'quit app "Dolisty"' || true
+            sleep 3
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: screenshots-macos
