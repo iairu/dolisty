@@ -1,10 +1,12 @@
 name: Dolisty
 
 # The native Dolisty app in Native/: tests, a real window on every page, and
-# the installers: Linux AppImage and deb (cargo-packager), and the Windows
-# MSI with its setup wizard (packaging/windows/), which is then installed,
-# started and uninstalled on a real Windows machine. The macOS dmg is
-# switched off until it has been tried on a real Mac.
+# the installers: Linux AppImage and deb (cargo-packager), the Windows MSI
+# with its setup wizard (packaging/windows/), which is then installed,
+# started and uninstalled on a real Windows machine, and the Mac app
+# (packaging/macos/: one Dolisty.app for Apple silicon and Intel in a
+# branded .dmg, and a zip of the .dmg), whose clicks are checked in a real
+# window on a Mac.
 #
 # Releases are built and published locally with Scripts/release_dolisty.sh,
 # not here, so a "dolisty-v<version>" tag starts no workflow (the release job
@@ -95,17 +97,6 @@ jobs:
             os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             formats: appimage,deb
-          # The macOS installers are switched off until they have been tried on a
-          # real Mac. To bring them back, uncomment these entries (the steps
-          # below, verify.sh and the release job already handle dmg).
-          # - name: macOS dmg (Apple silicon)
-          #   os: macos-latest
-          #   target: aarch64-apple-darwin
-          #   formats: dmg
-          # - name: macOS dmg (Intel)
-          #   os: macos-15-intel
-          #   target: x86_64-apple-darwin
-          #   formats: dmg
     defaults:
       run:
         shell: bash
@@ -156,6 +147,94 @@ jobs:
         env:
           APPIMAGE_EXTRACT_AND_RUN: '1'
         run: packaging/verify.sh "${{ matrix.target }}"
+
+  macos:
+    name: Mac app (universal .dmg, clicks in a real window)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Native
+          cache-on-failure: true
+          key: macos
+      - name: Unit and UI tests on a Mac
+        working-directory: Native
+        run: cargo test --locked
+      - name: Clippy on a Mac
+        working-directory: Native
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Build the app and the disk image (Apple silicon and Intel)
+        working-directory: Native
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && . "$RUNNER_TEMP/venv/bin/activate"
+          pip install --quiet dmgbuild
+          packaging/macos/build-app.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dolisty-macos
+          if-no-files-found: error
+          path: |
+            Native/target/installers/*.dmg
+            Native/target/installers/*-macos-dmg.zip
+      - name: Check the disk image holds a Dolisty that starts
+        working-directory: Native
+        run: packaging/verify.sh aarch64-apple-darwin
+      # A click on a task in the list, in Upcoming and on the board opens
+      # Edit details, Escape closes them, the menu bar's commands switch
+      # views (src/ui/flow.rs). Every step leaves a screenshot.
+      - name: Clicks in the real window
+        working-directory: Native
+        run: |
+          out="$RUNNER_TEMP/flow"
+          rm -rf "$out" && mkdir -p "$out"
+          DOLISTY_DEMO=1 DOLISTY_FLOW="$out" DOLISTY_HOME="$RUNNER_TEMP/flow-home" \
+            target/installers/Dolisty.app/Contents/MacOS/Dolisty > "$out/app.log" 2>&1 &
+          pid=$!
+          for i in $(seq 1 180); do grep -qs '^done$' "$out/flow-check.txt" && break; kill -0 $pid 2>/dev/null || break; sleep 1; done
+          kill $pid 2>/dev/null || true
+          mkdir -p ../screenshots/flows
+          cp "$out"/*.png ../screenshots/flows/ 2>/dev/null || true
+          cat "$out/flow-check.txt" || { echo "::error::No answer from the app"; tail -50 "$out/app.log"; exit 1; }
+          grep -q '^done$' "$out/flow-check.txt" || { echo "::error::The click check did not finish"; tail -50 "$out/app.log"; exit 1; }
+          if grep -q 'FAILED' "$out/flow-check.txt"; then
+            grep 'FAILED' "$out/flow-check.txt" | sed 's/^/::error::/'
+            exit 1
+          fi
+      - name: Screenshots of the app (pages, and the whole screen with the menu bar)
+        working-directory: Native
+        run: |
+          mkdir -p ../screenshots
+          app=target/installers/Dolisty.app/Contents/MacOS/Dolisty
+          for theme in light dark; do
+            for page in today board calendar task settings matrix timeline; do
+              DOLISTY_DEMO=1 DOLISTY_PAGE=$page DOLISTY_THEME=$theme DOLISTY_HOME="$RUNNER_TEMP/shot-home" \
+              DOLISTY_SCREENSHOT=../screenshots/$page-$theme.png "$app" &
+              pid=$!
+              for i in $(seq 1 60); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+              kill $pid 2>/dev/null || true
+              test -s ../screenshots/$page-$theme.png
+            done
+          done
+          # The real window as macOS draws it: menu bar, the red, yellow and
+          # green buttons, the shadow.
+          DOLISTY_DEMO=1 DOLISTY_HOME="$RUNNER_TEMP/shot-home" "$app" &
+          pid=$!
+          sleep 8
+          osascript -e 'tell application "System Events" to set frontmost of (first process whose unix id is '"$pid"') to true' || true
+          sleep 2
+          screencapture -x ../screenshots/macos-screen.png || true
+          kill $pid 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-macos
+          path: screenshots
 
   windows-msi:
     name: Windows installer (MSI with setup wizard)
@@ -229,7 +308,7 @@ jobs:
   release:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/dolisty-v')
-    needs: [test, package, windows-install]
+    needs: [test, package, macos, windows-install]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -246,6 +325,10 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: dolisty-windows-installer
+          path: installers
+      - uses: actions/download-artifact@v8
+        with:
+          name: dolisty-macos
           path: installers
       - name: Create the release
         env:

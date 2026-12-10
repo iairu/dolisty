@@ -987,6 +987,7 @@ impl App {
         let height = if compact { 32.0 } else { 44.0 };
         let (rect, response) =
             ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::click_and_drag());
+        self.note_row("list", &row.id, rect, ui);
         // The same task can be on screen twice: in the list and in the open task's subtasks.
         let id = ui.scope_id().with(("task-row", &row.id));
         let narrow = self.narrow();
@@ -1434,6 +1435,7 @@ impl App {
         let height = title.size().y + if meta.is_empty() { 20.0 } else { 40.0 };
         let (rect, response) =
             ui.allocate_exact_size(vec2(width, height.max(40.0)), Sense::click_and_drag());
+        self.note_row("board", &row.id, rect, ui);
         let check_rect = Rect::from_center_size(
             pos2(rect.left() + 18.0, rect.top() + 19.0),
             vec2(24.0, 24.0),

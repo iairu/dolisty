@@ -1,13 +1,16 @@
 name: Dolisty for Apple
 
-# The native iPhone/iPad and Mac apps in Apple/ (SwiftUI on the Rust core
-# of Mobile/core): tests on an iPhone simulator, an unsigned .ipa to
-# sideload, and the Mac app in a branded .dmg. A separate job checks the
-# Swift sources against Swift 5.7, the compiler of Xcode 14.2 (macOS 12),
-# and that the committed core bindings and Xcode project are up to date.
+# The native iPhone/iPad app in Apple/ (SwiftUI on the Rust core of
+# Mobile/core): tests on an iPhone simulator and an unsigned .ipa to
+# sideload. A separate job checks the Swift sources against Swift 5.7, the
+# compiler of Xcode 14.2, and that the committed core bindings and Xcode
+# project are up to date.
+#
+# The Mac app is no longer the SwiftUI one: it is the same Rust app as on
+# Windows and Linux, built in dolisty.yml (Native/packaging/macos/).
 #
 # Releases are built and published locally with Scripts/release_dolisty.sh;
-# the IPA and DMG artifacts of a master run can be attached to one.
+# the IPA artifact of a master run can be attached to one.
 
 on:
   push:
@@ -194,145 +197,3 @@ jobs:
         with:
           name: screenshots-ios
           path: screenshots/*.png
-
-  macos:
-    name: Mac (DMG)
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin,x86_64-apple-darwin
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: Mobile/core
-          key: macos
-      - name: Build the app (Apple silicon and Intel)
-        working-directory: Apple
-        run: |
-          xcodebuild build -project Dolisty.xcodeproj -scheme "Dolisty macOS" -configuration Release \
-            -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
-            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO > xcodebuild-mac.log 2>&1 || {
-            grep -E "error:" xcodebuild-mac.log | head -60
-            tail -40 xcodebuild-mac.log
-            exit 1
-          }
-          tail -3 xcodebuild-mac.log
-          app=build/DerivedData/Build/Products/Release/Dolisty.app
-          lipo -info "$app/Contents/MacOS/Dolisty"
-          /usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' "$app/Contents/Info.plist"
-          otool -l "$app/Contents/MacOS/Dolisty" | grep -A3 LC_BUILD_VERSION | grep minos | sort -u
-      - name: Dropbox sync in the Mac app
-        working-directory: Apple
-        run: |
-          python3 Scripts/mock-dropbox.py 9917 2> mock-dropbox.log &
-          sleep 1
-          out=/tmp/dolisty-cloud-check.txt
-          rm -f "$out"
-          build/DerivedData/Build/Products/Release/Dolisty.app/Contents/MacOS/Dolisty -DolistyCloudCheck "$out" -DolistyDropboxServer http://127.0.0.1:9917 &
-          for i in $(seq 1 120); do [ -s "$out" ] && break; sleep 1; done
-          cat "$out" || { echo "No answer from the app"; exit 1; }
-          # Dropbox itself answered the made-up sign-in code (so the app
-          # reaches it over TLS), and two devices synced both ways.
-          grep -q '^real-dropbox: Dropbox 4' "$out"
-          grep -q '^a-to-b: ok' "$out"
-          grep -q '^b-to-a: ok' "$out"
-      - name: Screenshot of the Mac app
-        working-directory: Apple
-        continue-on-error: true
-        run: |
-          mkdir -p ../screenshots
-          open build/DerivedData/Build/Products/Release/Dolisty.app --args -DolistyDemo -DolistyOpenTask
-          sleep 10
-          screencapture -x ../screenshots/macos.png
-          osascript -e 'quit app "Dolisty"' || true
-          sleep 3
-          open build/DerivedData/Build/Products/Release/Dolisty.app --args -DolistyDemo -DolistyOpenTask -DolistyMindMap
-          sleep 10
-          screencapture -x ../screenshots/macos-mindmap.png
-          osascript -e 'quit app "Dolisty"' || true
-          sleep 3
-          open build/DerivedData/Build/Products/Release/Dolisty.app --args -DolistyDemo -DolistySettings
-          sleep 10
-          screencapture -x ../screenshots/macos-settings.png
-          osascript -e 'quit app "Dolisty"' || true
-      - uses: actions/upload-artifact@v7
-        with:
-          name: screenshots-macos
-          path: screenshots/*.png
-      - name: Branded disk image
-        working-directory: Apple
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv" && . "$RUNNER_TEMP/venv/bin/activate"
-          pip install --quiet dmgbuild
-          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' build/DerivedData/Build/Products/Release/Dolisty.app/Contents/Info.plist)
-          name="Dolisty-$version-macos.dmg"
-          mkdir -p ../dist
-          Scripts/make-dmg.sh build/DerivedData/Build/Products/Release/Dolisty.app "../dist/$name"
-          hdiutil verify "../dist/$name"
-          ls -la ../dist
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dolisty-macos
-          path: dist/*.dmg
-      # The everyday flows in the built app (see Apple/macOS/FlowCheck.swift):
-      # menu shortcuts, quick add, editing a task in its pane, subtasks,
-      # complete and undo, Delete and Escape in the list, projects, dropping
-      # on the sidebar, themes, Settings pages and a small window. Every
-      # step leaves a screenshot. Last, so the disk image is built either way.
-      - name: Everyday flows in the Mac app
-        working-directory: Apple
-        run: |
-          out="$RUNNER_TEMP/flow-check"
-          data="$RUNNER_TEMP/flow-data"
-          rm -rf "$out" "$data" && mkdir -p "$out" "$data"
-          build/DerivedData/Build/Products/Release/Dolisty.app/Contents/MacOS/Dolisty \
-            -DolistyFlowCheck "$out" -DolistyDataDir "$data" -DolistyDemo > "$out/app.log" 2>&1 &
-          for i in $(seq 1 300); do grep -qs '^done$' "$out/flow-check.txt" && break; sleep 1; done
-          mkdir -p ../screenshots/flows
-          cp "$out"/*.png ../screenshots/flows/ 2>/dev/null || true
-          cat "$out/flow-check.txt" || { echo "::error::No answer from the app"; tail -50 "$out/app.log"; exit 1; }
-          if grep -q 'FAILED' "$out/flow-check.txt"; then
-            grep 'FAILED' "$out/flow-check.txt" | sed 's/^/::error::/'
-            exit 1
-          fi
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: screenshots-macos-flows
-          path: screenshots/flows/*.png
-
-  oldest-xcode:
-    name: Mac build with the oldest Xcode here
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: Mobile/core
-          key: oldest
-      - name: Pick the oldest Xcode on the machine
-        run: |
-          oldest=$(ls -d /Applications/Xcode_*.app | sort -V | head -1)
-          echo "Using $oldest"
-          sudo xcode-select -s "$oldest"
-          xcodebuild -version
-      # The Mac app only: the asset catalog compiler of an old Xcode here
-      # wants a simulator runtime of its own version, which the machine
-      # does not have. The iPhone side is covered by the Swift 5.7 job.
-      - name: Mac build
-        working-directory: Apple
-        run: |
-          build() {
-            xcodebuild build -project Dolisty.xcodeproj -scheme "$1" -destination "$2" \
-              -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES > build.log 2>&1 || {
-              grep -E "error:" build.log | head -60
-              tail -40 build.log
-              exit 1
-            }
-            tail -2 build.log
-          }
-          build "Dolisty macOS" "generic/platform=macOS"

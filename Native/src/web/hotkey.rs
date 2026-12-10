@@ -11,6 +11,7 @@ pub enum Event {
     QuickAdd,
     Show,
     Quit,
+    Menu(crate::ui::MenuCommand),
 }
 
 pub struct Hotkeys;
@@ -23,6 +24,7 @@ impl Hotkeys {
         false
     }
     pub fn set(&mut self, _spec: &str) {}
+    pub fn keep_tray(&mut self, _on: bool) {}
     pub fn events(&mut self) -> Vec<Event> {
         Vec::new()
     }

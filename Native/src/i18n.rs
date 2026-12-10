@@ -297,15 +297,38 @@ fn lookup(index: usize, key: &str) -> Option<&'static Entry> {
 
 /// The translation of a fixed text.
 pub fn t(key: &'static str) -> &'static str {
-    tr(key).unwrap_or(key)
+    keys(tr(key).unwrap_or(key))
+}
+
+/// On a Mac, shortcuts are said the Mac way: "⌘Z" where the other systems
+/// say "Ctrl+Z" (and German "Strg+Z"). Elsewhere the text as it is.
+pub fn keys(text: &'static str) -> &'static str {
+    if !cfg!(target_os = "macos") || !(text.contains("Ctrl+") || text.contains("Strg+")) {
+        return text;
+    }
+    use std::sync::Mutex;
+    static MAC: OnceLock<Mutex<HashMap<&'static str, &'static str>>> = OnceLock::new();
+    let Ok(mut cache) = MAC.get_or_init(Default::default).lock() else {
+        return text;
+    };
+    cache
+        .entry(text)
+        .or_insert_with(|| leak(mac_keys(text)))
+}
+
+/// "Ctrl+Y" (redo) becomes "⇧⌘Z", any other "Ctrl+" becomes "⌘".
+pub fn mac_keys(text: &str) -> String {
+    text.replace("Ctrl+Y", "⇧⌘Z")
+        .replace("Ctrl+", "⌘")
+        .replace("Strg+", "⌘")
 }
 
 /// The translation of a text that is not known at compile time, such as a
 /// label kept in data. `None` when the language has none.
 pub fn tr(key: &str) -> Option<&'static str> {
     match lookup(current_index(), key)? {
-        Entry::One(s) => Some(s),
-        Entry::Forms(f) => f.first().copied(),
+        Entry::One(s) => Some(keys(s)),
+        Entry::Forms(f) => f.first().copied().map(keys),
     }
 }
 
@@ -378,7 +401,7 @@ pub fn plural(one: &'static str, other: &'static str, n: i64, args: &[(&str, Str
     };
     let mut all = vec![("n", n.to_string())];
     all.extend(args.iter().cloned());
-    fill(text, &all)
+    fill(keys(text), &all)
 }
 
 /// The current language for chrono's month and day names.

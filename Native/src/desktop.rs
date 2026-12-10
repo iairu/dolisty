@@ -13,14 +13,15 @@ const THEME_ENV: &str = "DOLISTY_THEME";
 const SIZE_ENV: &str = "DOLISTY_SIZE";
 
 /// The window icon. On Windows it is set from the exe's icon resource
-/// instead (see `dolisty::win`), in exactly the sizes Windows asks for; an
-/// empty icon here stops eframe from putting its own scaled copy over it.
-#[cfg(windows)]
+/// instead (see `dolisty::win`), in exactly the sizes Windows asks for, and
+/// on a Mac the Dock shows the app bundle's icon (Dolisty.icns); an empty
+/// icon here stops eframe from putting its own scaled copy over either.
+#[cfg(any(windows, target_os = "macos"))]
 fn icon() -> eframe::egui::IconData {
     eframe::egui::IconData::default()
 }
 
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "macos")))]
 fn icon() -> eframe::egui::IconData {
     // The same mark the installers use.
     let png = include_bytes!("../packaging/icons/256x256.png");
@@ -92,6 +93,10 @@ fn main() -> eframe::Result<()> {
     };
     #[cfg(not(windows))]
     let open_task: Option<String> = None;
+    // Answers to reminders reach Notification Centre's delegate, also the
+    // one that started Dolisty: be it before the window opens.
+    #[cfg(target_os = "macos")]
+    dolisty::macnote::install();
     // Clear icons Windows cached for an older install at the same path.
     #[cfg(windows)]
     dolisty::win::refresh_shell_icons(
@@ -141,6 +146,7 @@ fn load(demo: bool, open_task: Option<String>) -> App {
         app.load_note = note;
         app
     };
+    app.system_frame = cfg!(target_os = "macos");
     if let Ok(theme) = std::env::var(THEME_ENV) {
         app.data.settings.theme = theme;
     }
@@ -173,12 +179,22 @@ fn run(
     let viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Dolisty")
         .with_app_id("app.dolisty.desktop")
-        // Dolisty draws its own title bar (ui/chrome.rs).
-        .with_decorations(false)
         .with_resizable(true)
         .with_min_inner_size([400.0, 480.0])
         .with_inner_size(size)
         .with_icon(Arc::new(icon()));
+    // Dolisty draws its own title bar (ui/chrome.rs). On a Mac the system
+    // keeps its window buttons, edges, corners and shadow, drawn over the
+    // top of Dolisty's bar, as Mac apps do.
+    let viewport = if cfg!(target_os = "macos") {
+        viewport
+            .with_decorations(true)
+            .with_fullsize_content_view(true)
+            .with_titlebar_shown(false)
+            .with_title_shown(false)
+    } else {
+        viewport.with_decorations(false)
+    };
     let options = eframe::NativeOptions {
         viewport,
         renderer,

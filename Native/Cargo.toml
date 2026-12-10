@@ -27,7 +27,7 @@ required-features = ["gui"]
 # build on (see Mobile/).
 [features]
 default = ["gui"]
-gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys", "dep:windows"]
+gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
 cloud = ["dep:ureq", "dep:rustls", "dep:pollster"]
@@ -86,6 +86,18 @@ tray-icon = { version = "0.28.0", default-features = false, optional = true }
 windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Media_Audio", "Win32_System_Console", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
 # Reminders as Windows notifications, scheduled ahead (src/toast.rs).
 windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
+
+# The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
+# tray-icon), reminders in Notification Centre, and the clipboard for the
+# Edit menu.
+[target.'cfg(target_os = "macos")'.dependencies]
+tray-icon = { version = "0.28.0", default-features = false, optional = true }
+arboard = { version = "3.7", default-features = false, optional = true }
+objc2 = { version = "0.6", optional = true }
+block2 = { version = "0.6", optional = true }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator"], optional = true }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication"], optional = true }
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNNotification", "UNNotificationAction", "UNNotificationCategory", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"], optional = true }
 
 [dev-dependencies]
 egui_kittest = "0.38"

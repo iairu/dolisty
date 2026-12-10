@@ -18,11 +18,44 @@ mod preview;
 pub mod reminder;
 mod sidebar;
 mod syncing;
+mod flow;
 mod tasks;
 pub mod theme;
 pub mod widgets;
 
 pub use app::{App, Page};
+
+/// What an item of the Mac's menu bar asks for (see `crate::mac`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MenuCommand {
+    Settings,
+    Quit,
+    NewTask,
+    NewProject,
+    Import,
+    ExportJson,
+    CloseWindow,
+    Undo,
+    Redo,
+    Cut,
+    Copy,
+    Paste,
+    SelectAll,
+    Find,
+    Inbox,
+    Today,
+    Upcoming,
+    List,
+    Board,
+    Calendar,
+    Matrix,
+    Timeline,
+    Sidebar,
+    Completed,
+    Assistant,
+    Shortcuts,
+    Website,
+}
 
 use eframe::egui::{self, Ui};
 use std::path::PathBuf;
@@ -38,6 +71,10 @@ pub struct Window {
     shot_done: Arc<AtomicBool>,
     hotkeys: Option<crate::hotkey::Hotkeys>,
     quitting: bool,
+    /// Input for egui from the Mac's Edit menu, handed over next frame.
+    inject: Vec<egui::Event>,
+    /// The check of everyday clicks in the real window (`DOLISTY_FLOW`).
+    flow: Option<flow::Flow>,
 }
 
 impl Window {
@@ -49,6 +86,8 @@ impl Window {
             shot_done: Default::default(),
             hotkeys: None,
             quitting: false,
+            inject: Vec::new(),
+            flow: flow::Flow::from_env(),
         }
     }
 }
@@ -56,14 +95,25 @@ impl Window {
 impl Window {
     /// The global shortcut, the tray icon, and closing into the tray.
     fn desktop(&mut self, ctx: &egui::Context) {
-        if self.screenshot.is_some() || self.app.fixed_now.is_some() {
+        // Demo data and screenshots leave the system alone, but a Mac
+        // still gets its menu bar.
+        let demo = self.screenshot.is_some() || self.app.fixed_now.is_some();
+        if demo && !cfg!(target_os = "macos") {
             return;
         }
         let hotkeys = self.hotkeys.get_or_insert_with(|| {
+            #[cfg(target_os = "macos")]
+            crate::macnote::set_wake({
+                let wake = ctx.clone();
+                move || wake.request_repaint()
+            });
             let wake = ctx.clone();
             crate::hotkey::Hotkeys::new(move || wake.request_repaint())
         });
-        hotkeys.set(&self.app.data.settings.global_hotkey);
+        if !demo {
+            hotkeys.set(&self.app.data.settings.global_hotkey);
+            hotkeys.keep_tray(self.app.data.settings.close_to_tray);
+        }
         let tray = hotkeys.has_tray();
         for event in hotkeys.events() {
             let minimised = ctx.input(|i| i.viewport().minimized.unwrap_or(false));
@@ -76,9 +126,23 @@ impl Window {
                     self.show(ctx);
                 }
                 crate::hotkey::Event::Show => self.show(ctx),
-                crate::hotkey::Event::Quit => {
+                crate::hotkey::Event::Quit
+                | crate::hotkey::Event::Menu(MenuCommand::Quit) => {
                     self.quitting = true;
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+                crate::hotkey::Event::Menu(MenuCommand::CloseWindow) => {
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+                crate::hotkey::Event::Menu(MenuCommand::Paste) => {
+                    if let Some(text) = clipboard_text() {
+                        self.inject.push(egui::Event::Paste(text));
+                    }
+                }
+                crate::hotkey::Event::Menu(command) => {
+                    let typing = ctx.egui_wants_keyboard_input();
+                    let input = self.app.menu_command(command, typing);
+                    self.inject.extend(input);
                 }
             }
         }
@@ -86,6 +150,7 @@ impl Window {
             && tray
             && self.app.data.settings.close_to_tray
             && !self.quitting
+            && !demo
         {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
@@ -106,7 +171,22 @@ impl Window {
     }
 }
 
+/// The clipboard's text, for the Mac's Edit > Paste.
+fn clipboard_text() -> Option<String> {
+    #[cfg(target_os = "macos")]
+    return arboard::Clipboard::new().ok()?.get_text().ok();
+    #[cfg(not(target_os = "macos"))]
+    None
+}
+
 impl eframe::App for Window {
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        raw_input.events.append(&mut self.inject);
+        if let Some(flow) = &mut self.flow {
+            flow.input(ctx, &mut self.app, raw_input);
+        }
+    }
+
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
@@ -114,6 +194,12 @@ impl eframe::App for Window {
         self.app.draw(ui);
         for cmd in self.app.window_cmd.drain(..) {
             ctx.send_viewport_cmd(cmd);
+        }
+        if !self.inject.is_empty() {
+            ctx.request_repaint();
+        }
+        if let Some(flow) = &mut self.flow {
+            flow.after_frame(&ctx, &mut self.app);
         }
         self.frames += 1;
         if let Some(path) = self.screenshot.clone() {

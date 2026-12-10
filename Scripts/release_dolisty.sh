@@ -7,6 +7,10 @@
 #   Windows MSI and its zip  (packaging/windows/build-msi.sh: mingw-w64 + wixl)
 #   Android APK              (only with --android; needs ANDROID_HOME with
 #                             NDK 29.0.14206865, cargo-ndk and JDK 17+)
+#   macOS .dmg and its zip   (only with --mac: a Mac app needs a Mac to build,
+#                             so this takes the dolisty-macos artifact of the
+#                             newest successful dolisty.yml run on master,
+#                             which Native/packaging/macos/build-app.sh made)
 # then creates the release "dolisty-v<version>" on the commit that origin's
 # master points to (the tag is made by GitHub, and no workflow listens for it).
 #
@@ -20,15 +24,16 @@
 # build them on Ubuntu 22.04 (glibc 2.35, as the old CI did) or in an
 # ubuntu:22.04 container to keep them running on older distributions.
 #
-# Usage: Scripts/release_dolisty.sh [--android] [--no-publish]
+# Usage: Scripts/release_dolisty.sh [--android] [--mac] [--no-publish]
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 repo="${DOLISTY_REPO:-iairu/dolisty}"
-android=0 publish=1
+android=0 mac=0 publish=1
 for a in "$@"; do
   case "$a" in
     --android) android=1 ;;
+    --mac) mac=1 ;;
     --no-publish) publish=0 ;;
     *) echo "unknown option $a" >&2; exit 2 ;;
   esac
@@ -62,6 +67,17 @@ cp "$root/dist/Dolisty-$version-x64.msi" "$root/dist/Dolisty-$version-windows-x6
 if [ "$android" = 1 ]; then
   (cd "$root/Mobile/android" && ./gradlew assembleRelease --console=plain)
   cp "$root/Mobile/android/app/build/outputs/apk/release/app-release.apk" "$out/Dolisty-$version-android.apk"
+fi
+
+# macOS, from CI
+if [ "$mac" = 1 ]; then
+  run="$(gh run list --repo "$repo" --workflow dolisty.yml --branch master --status success \
+    --limit 1 --json databaseId --jq '.[0].databaseId')"
+  gh run download "$run" --repo "$repo" --name dolisty-macos --dir "$out"
+  ls "$out"/*"$version"*-macos.dmg >/dev/null || {
+    echo "the newest Mac build is not version $version" >&2
+    exit 1
+  }
 fi
 
 (cd "$out" && sha256sum -- * > SHA256SUMS.txt)
