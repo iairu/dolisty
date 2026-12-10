@@ -12,6 +12,8 @@ enum Demo {
     static var mindMap: Bool { arguments.contains("-DolistyMindMap") }
     /// Start on the lists (the iPhone's first screen) instead of Today.
     static var lists: Bool { arguments.contains("-DolistyLists") }
+    /// Open the Settings window on a Mac (`-DolistySettings`), for its screenshot.
+    static var settings: Bool { arguments.contains("-DolistySettings") }
 
     /// Adds the sample tasks and returns the one worth opening.
     static func seed(_ core: Dolisty) -> String? {

@@ -2,6 +2,51 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UserNotifications
 
+/// The parts of Settings. On a Mac each one is a page of its own, picked in
+/// the sidebar, so every setting has its place and the page scrolls when
+/// the window is small. On a phone they follow one another in one list.
+enum SettingsPane: String, CaseIterable, Identifiable {
+    case appearance, preferences, reminders, cloud, computers, calendars, assistant, quickAdd, data
+
+    var id: String { rawValue }
+
+    static var shown: [SettingsPane] {
+        #if os(macOS)
+        return allCases
+        #else
+        return allCases.filter { $0 != .quickAdd }
+        #endif
+    }
+
+    var title: String {
+        switch self {
+        case .appearance: return T("Appearance")
+        case .preferences: return T("Preferences")
+        case .reminders: return L("reminders")
+        case .cloud: return L("cloud_sync")
+        case .computers: return L("computers")
+        case .calendars: return T("Calendars")
+        case .assistant: return T("Assistant")
+        case .quickAdd: return T("Quick add")
+        case .data: return T("Data")
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .appearance: return "paintbrush"
+        case .preferences: return "slider.horizontal.3"
+        case .reminders: return "bell"
+        case .cloud: return "icloud"
+        case .computers: return "desktopcomputer"
+        case .calendars: return "calendar"
+        case .assistant: return "sparkles"
+        case .quickAdd: return "keyboard"
+        case .data: return "externaldrive"
+        }
+    }
+}
+
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @State private var code = ""
@@ -10,142 +55,214 @@ struct SettingsView: View {
     @State private var reminderTime = ""
     @State private var tick = 0
     @State private var notificationsAllowed = true
+    @AppStorage("settings.pane") private var paneID = SettingsPane.appearance.rawValue
 
     var body: some View {
         let _ = (model.rev, tick)
         let prefs = model.core.preferences()
         let sync = model.core.syncInfo()
+        content
+            .onAppear {
+                code = sync.code
+                deviceName = sync.deviceName
+                reminderTime = prefs.defaultReminderTime
+                UNUserNotificationCenter.current().getNotificationSettings { s in
+                    DispatchQueue.main.async { notificationsAllowed = s.authorizationStatus != .denied }
+                }
+            }
+            .task {
+                // The sync status changes on its own; look again every two seconds.
+                while !Task.isCancelled {
+                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                    tick += 1
+                }
+            }
+    }
+
+    #if os(macOS)
+    private var pane: SettingsPane {
+        SettingsPane(rawValue: paneID) ?? .appearance
+    }
+
+    /// A sidebar of the parts of Settings, and the picked one beside it in
+    /// a page of its own that scrolls.
+    private var content: some View {
+        HStack(spacing: 0) {
+            VStack(spacing: 0) {
+                List(selection: Binding<SettingsPane?>(
+                    get: { pane },
+                    set: { if let p = $0 { paneID = p.rawValue } }
+                )) {
+                    ForEach(SettingsPane.shown) { p in
+                        Label(p.title, systemImage: p.icon).tag(Optional(p))
+                    }
+                }
+                .listStyle(.sidebar)
+                Divider()
+                about.padding(12)
+            }
+            .frame(width: 210)
+            Divider()
+            Form {
+                sections(pane)
+            }
+            .settingsPage()
+            .themedBackground()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // A new page starts at its top.
+            .id(pane)
+        }
+        .background(ResizableWindow())
+        .navigationTitle(pane.title)
+    }
+    #else
+    private var content: some View {
         Form {
-            AppearanceSection()
-            PreferencesSection()
-            Section(L("reminders")) {
-                Toggle(L("notifications"), isOn: Binding(
-                    get: { prefs.notifications },
-                    set: { on in var p = prefs; p.notifications = on; model.core.setPreferences(prefs: p); model.changed() }
-                ))
-                if !notificationsAllowed {
-                    Button(L("allow_notifications")) { Platform.openSettings() }
-                }
-                TextField(L("default_reminder_time"), text: $reminderTime)
-                    .plainInput(numbers: true)
-                    .submitLabel(.done)
-                    .onSubmit {
-                        var p = prefs
-                        p.defaultReminderTime = reminderTime
-                        model.core.setPreferences(prefs: p)
-                        reminderTime = model.core.preferences().defaultReminderTime
-                        model.changed()
-                    }
-            }
-            Section(L("lists")) {
-                Toggle(L("show_completed"), isOn: Binding(
-                    get: { prefs.showCompleted },
-                    set: { on in var p = prefs; p.showCompleted = on; model.core.setPreferences(prefs: p); model.changed() }
-                ))
-            }
-
-            CloudSyncSection(tick: tick)
-
-            Section {
-                Toggle(L("sync_on"), isOn: Binding(get: { sync.enabled }, set: { save(enabled: $0, peers: sync.peers) }))
-                TextField(L("sync_code"), text: $code)
-                    .plainInput()
-                    .submitLabel(.done)
-                    .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
-                if !code.isEmpty && !sync.codeOk {
-                    Text(L("code_short")).font(.footnote).foregroundColor(.brand)
-                }
-                HStack {
-                    Button(L("new_code")) {
-                        code = model.core.newSyncCode()
-                        save(enabled: sync.enabled, peers: sync.peers)
-                    }
-                    Spacer()
-                    Button(L("sync_now")) {
-                        save(enabled: sync.enabled, peers: sync.peers)
-                        model.core.syncNow()
-                    }
-                }
-                .buttonStyle(.borderless)
-                TextField(LP("device_name", mac: "device_name_mac"), text: $deviceName)
-                    .submitLabel(.done)
-                    .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
-            } header: {
-                Text(L("sync"))
-            } footer: {
-                Text(LP("sync_explain", mac: "sync_mac_explain"))
-            }
-            Section {
-                ForEach(sync.peers, id: \.self) { peer in
-                    HStack {
-                        Text(peer)
-                        Spacer()
-                        Button {
-                            save(enabled: sync.enabled, peers: sync.peers.filter { $0 != peer })
-                        } label: { Image(systemName: "xmark.circle.fill").foregroundColor(.secondary) }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(L("remove"))
-                    }
-                }
-                TextField("192.168.1.20", text: $newPeer)
-                    .plainInput(numbers: true)
-                    .submitLabel(.done)
-                    .onSubmit {
-                        let peer = newPeer.trimmingCharacters(in: .whitespaces)
-                        if !peer.isEmpty { save(enabled: sync.enabled, peers: sync.peers + [peer]) }
-                        newPeer = ""
-                    }
-                if sync.enabled {
-                    if let address = sync.address {
-                        Text(LP("this_phone_at", mac: "this_mac_at").replacingOccurrences(of: "%1$@", with: address))
-                            .font(.footnote)
-                            .textSelection(.enabled)
-                    }
-                    if let error = sync.error { Text(error).foregroundColor(.brand) }
-                    if sync.devices.isEmpty {
-                        Text(L("looking")).font(.footnote).foregroundColor(.secondary)
-                    }
-                    ForEach(sync.devices, id: \.address) { d in
-                        Text("\(d.name): \(d.error ?? d.lastSync ?? "…")")
-                            .font(.footnote)
-                            .foregroundColor(d.error == nil ? .primary : .brand)
-                    }
-                }
-            } header: {
-                Text(L("computers"))
-            } footer: {
-                Text(L("computers_explain"))
-            }
-            CalendarsSection()
-            AssistantSection()
-            #if os(macOS)
-            HotkeySection()
-            #endif
-            DataSection()
-            Section {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Dolisty \(appVersion)").font(.footnote.weight(.semibold))
-                    Text(LP("about", mac: "about_mac")).font(.footnote).foregroundColor(.secondary)
-                }
-            }
+            ForEach(SettingsPane.shown) { sections($0) }
+            Section { about }
         }
         .groupedForm()
         .themedBackground()
         .navigationTitle(L("settings"))
-        .onAppear {
-            code = sync.code
-            deviceName = sync.deviceName
-            reminderTime = prefs.defaultReminderTime
-            UNUserNotificationCenter.current().getNotificationSettings { s in
-                DispatchQueue.main.async { notificationsAllowed = s.authorizationStatus != .denied }
-            }
+    }
+    #endif
+
+    private var about: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Dolisty \(appVersion)").font(.footnote.weight(.semibold))
+            Text(LP("about", mac: "about_mac"))
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .task {
-            // The sync status changes on its own; look again every two seconds.
-            while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 2_000_000_000)
-                tick += 1
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private func sections(_ pane: SettingsPane) -> some View {
+        switch pane {
+        case .appearance: AppearanceSection()
+        case .preferences: preferences
+        case .reminders: reminders
+        case .cloud: CloudSyncSection(tick: tick)
+        case .computers: computers
+        case .calendars: CalendarsSection()
+        case .assistant: AssistantSection()
+        case .quickAdd:
+            #if os(macOS)
+            HotkeySection()
+            #else
+            EmptyView()
+            #endif
+        case .data: DataSection()
+        }
+    }
+
+    @ViewBuilder private var preferences: some View {
+        let prefs = model.core.preferences()
+        PreferencesSection()
+        Section(L("lists")) {
+            Toggle(L("show_completed"), isOn: Binding(
+                get: { prefs.showCompleted },
+                set: { on in var p = prefs; p.showCompleted = on; model.core.setPreferences(prefs: p); model.changed() }
+            ))
+        }
+    }
+
+    @ViewBuilder private var reminders: some View {
+        let prefs = model.core.preferences()
+        Section(L("reminders")) {
+            Toggle(L("notifications"), isOn: Binding(
+                get: { prefs.notifications },
+                set: { on in var p = prefs; p.notifications = on; model.core.setPreferences(prefs: p); model.changed() }
+            ))
+            if !notificationsAllowed {
+                Button(L("allow_notifications")) { Platform.openSettings() }
             }
+            TextField(L("default_reminder_time"), text: $reminderTime)
+                .plainInput(numbers: true)
+                .submitLabel(.done)
+                .onSubmit {
+                    var p = prefs
+                    p.defaultReminderTime = reminderTime
+                    model.core.setPreferences(prefs: p)
+                    reminderTime = model.core.preferences().defaultReminderTime
+                    model.changed()
+                }
+        }
+    }
+
+    @ViewBuilder private var computers: some View {
+        let _ = tick
+        let sync = model.core.syncInfo()
+        Section {
+            Toggle(L("sync_on"), isOn: Binding(get: { sync.enabled }, set: { save(enabled: $0, peers: sync.peers) }))
+            TextField(L("sync_code"), text: $code)
+                .plainInput()
+                .submitLabel(.done)
+                .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
+            if !code.isEmpty && !sync.codeOk {
+                Text(L("code_short")).font(.footnote).foregroundColor(.brand)
+            }
+            HStack {
+                Button(L("new_code")) {
+                    code = model.core.newSyncCode()
+                    save(enabled: sync.enabled, peers: sync.peers)
+                }
+                Spacer()
+                Button(L("sync_now")) {
+                    save(enabled: sync.enabled, peers: sync.peers)
+                    model.core.syncNow()
+                }
+            }
+            .buttonStyle(.borderless)
+            TextField(LP("device_name", mac: "device_name_mac"), text: $deviceName)
+                .submitLabel(.done)
+                .onSubmit { save(enabled: sync.enabled, peers: sync.peers) }
+        } header: {
+            Text(L("sync"))
+        } footer: {
+            Text(LP("sync_explain", mac: "sync_mac_explain"))
+        }
+        Section {
+            ForEach(sync.peers, id: \.self) { peer in
+                HStack {
+                    Text(peer)
+                    Spacer()
+                    Button {
+                        save(enabled: sync.enabled, peers: sync.peers.filter { $0 != peer })
+                    } label: { Image(systemName: "xmark.circle.fill").foregroundColor(.secondary) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(L("remove"))
+                }
+            }
+            TextField("192.168.1.20", text: $newPeer)
+                .plainInput(numbers: true)
+                .submitLabel(.done)
+                .onSubmit {
+                    let peer = newPeer.trimmingCharacters(in: .whitespaces)
+                    if !peer.isEmpty { save(enabled: sync.enabled, peers: sync.peers + [peer]) }
+                    newPeer = ""
+                }
+            if sync.enabled {
+                if let address = sync.address {
+                    Text(LP("this_phone_at", mac: "this_mac_at").replacingOccurrences(of: "%1$@", with: address))
+                        .font(.footnote)
+                        .textSelection(.enabled)
+                }
+                if let error = sync.error { Text(error).foregroundColor(.brand) }
+                if sync.devices.isEmpty {
+                    Text(L("looking")).font(.footnote).foregroundColor(.secondary)
+                }
+                ForEach(sync.devices, id: \.address) { d in
+                    Text("\(d.name): \(d.error ?? d.lastSync ?? "…")")
+                        .font(.footnote)
+                        .foregroundColor(d.error == nil ? .primary : .brand)
+                }
+            }
+        } header: {
+            Text(L("computers"))
+        } footer: {
+            Text(L("computers_explain"))
         }
     }
 
