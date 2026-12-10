@@ -122,11 +122,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// The lists, a list's tasks and, only while a task is open, that task on
-/// the right. With no task open the tasks take the whole width, so no empty
-/// pane sits beside them.
+/// The lists and a list's tasks. An open task shows in an "Edit details"
+/// popup over them, as on the desktop and the other platforms.
 struct MainView: View {
     @EnvironmentObject private var model: AppModel
+    /// The window's size, so the popup fits inside it.
+    @State private var size = CGSize(width: 1100, height: 720)
 
     var body: some View {
         Group {
@@ -134,18 +135,26 @@ struct MainView: View {
                 NavigationSplitView {
                     ListsView().navigationSplitViewColumnWidth(min: 190, ideal: 220)
                 } detail: {
-                    main
+                    tasks
                 }
             } else {
                 NavigationView {
                     ListsView().frame(minWidth: 190)
-                    main
+                    tasks
                 }
             }
         }
+        .background(GeometryReader { g in
+            Color.clear
+                .onAppear { size = g.size }
+                .onChange(of: g.size) { size = $0 }
+        })
         .toasts(model)
         .sparkles(model)
         .confirmations(model)
+        .sheet(isPresented: Binding(get: { model.selectedTask != nil }, set: { if !$0 { model.selectedTask = nil } })) {
+            TaskPopup(window: size).environmentObject(model).themed(model)
+        }
         .sheet(isPresented: Binding(get: { model.shortcutsOpen }, set: { model.shortcutsOpen = $0 })) {
             ShortcutsSheet().environmentObject(model)
         }
@@ -158,32 +167,31 @@ struct MainView: View {
     @ViewBuilder private var tasks: some View {
         if let id = model.selectedList {
             ListDestination(id: id).id(id)
+                .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
         } else {
             EmptyState(text: L("lists"), systemImage: "sidebar.left")
         }
     }
+}
 
-    /// The tasks, with the open task beside them. The task pane is left out
-    /// entirely when nothing is open rather than showing an empty placeholder.
-    private var main: some View {
-        HSplitView {
-            // Both panes fit beside the sidebar in the smallest window.
-            tasks.frame(minWidth: 260, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
+/// "Edit details": the open task in a popup sized to the window, its
+/// fields scrolling inside it (also on macOS 12).
+private struct TaskPopup: View {
+    @EnvironmentObject private var model: AppModel
+    let window: CGSize
+
+    var body: some View {
+        Group {
             if let id = model.selectedTask {
                 TaskView(taskId: id).id(id)
-                    .frame(minWidth: 280, idealWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
-                    .toolbar {
-                        ToolbarItem(placement: .primaryAction) {
-                            Button { model.selectedTask = nil } label: {
-                                Image(systemName: "sidebar.right")
-                            }
-                            // Escape closes the open task, as in the desktop app.
-                            .keyboardShortcut(.cancelAction)
-                            .help(L("close"))
-                            .accessibilityLabel(L("close"))
-                        }
-                    }
+            } else {
+                // Closing: nothing to show while the popup slides away.
+                Color.clear
             }
         }
+        .frame(
+            width: min(760, max(480, window.width - 80)),
+            height: min(720, max(360, window.height - 60))
+        )
     }
 }

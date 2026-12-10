@@ -78,13 +78,14 @@ enum FlowCheck {
             model.selectedTask = taskId
             return nil
         }
-        step("task-pane-shown") {
-            expect(field(value: "Buy milk") != nil, "the pane has no title field with the task's title")
+        step("task-popup-shown") {
+            expect(main?.attachedSheet != nil, "no Edit details popup")
+                ?? expect(field(value: "Buy milk") != nil, "the popup has no title field with the task's title")
         }
-        step("shot-task-pane") { shot("03-task-pane") }
+        step("shot-task-popup") { shot("03-task-popup") }
         step("rename-title", wait: 1.5) {
             guard let title = field(value: "Buy milk") else { return "no title field" }
-            main?.makeFirstResponder(title)
+            title.window?.makeFirstResponder(title)
             guard let editor = fieldEditor() else { return "the title field takes no cursor" }
             editor.selectAll(nil)
             editor.insertText("Buy oat milk", replacementRange: NSRange(location: NSNotFound, length: 0))
@@ -96,7 +97,7 @@ enum FlowCheck {
         }
         step("type-notes", wait: 1) {
             guard let notes = textViews().first(where: { $0.string.isEmpty }) else { return "no empty notes editor" }
-            main?.makeFirstResponder(notes)
+            notes.window?.makeFirstResponder(notes)
             notes.insertText("O", replacementRange: NSRange(location: NSNotFound, length: 0))
             return nil
         }
@@ -112,9 +113,9 @@ enum FlowCheck {
             expect(model.core.task(id: taskId)?.notes == "Oat or almond", "notes are \(model.core.task(id: taskId)?.notes ?? "-")")
         }
         step("add-subtask", wait: 1.5) {
-            main?.makeFirstResponder(nil)
+            ui?.makeFirstResponder(nil)
             guard let sub = reveal(placeholder: L("add_subtask_hint")) else { return "no subtask field" }
-            main?.makeFirstResponder(sub)
+            sub.window?.makeFirstResponder(sub)
             guard let editor = fieldEditor() else { return "the subtask field takes no cursor" }
             editor.insertText("Check the date", replacementRange: NSRange(location: NSNotFound, length: 0))
             editor.insertNewline(nil)
@@ -128,7 +129,7 @@ enum FlowCheck {
 
         // Complete, then ⌘Z brings it back.
         step("complete", wait: 1) {
-            main?.makeFirstResponder(nil)
+            ui?.makeFirstResponder(nil)
             model.toggle(taskId)
             return expect(model.core.task(id: taskId)?.checked == true, "not completed")
         }
@@ -136,21 +137,21 @@ enum FlowCheck {
             press("z") ?? expect(model.core.task(id: taskId)?.checked == false, "still completed after ⌘Z")
         }
 
-        // Escape in the list closes the task; Delete asks, then deletes.
-        step("escape-closes-task", wait: 1) {
-            if let table = tableView() { main?.makeFirstResponder(table) }
-            return key(53, "\u{1b}")
+        // Escape closes the popup; deleting asks first.
+        step("escape-closes-task", wait: 1.5) {
+            guard let popup = main?.attachedSheet else { return "no popup" }
+            popup.makeFirstResponder(nil)
+            return key(53, "\u{1b}", in: popup)
         }
-        step("task-closed") { expect(model.selectedTask == nil, "the task is still open") }
-        step("delete-key-asks", wait: 1.5) {
-            model.selectedTask = taskId
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                if let table = tableView() { main?.makeFirstResponder(table) }
-                NSApp.sendAction(#selector(NSText.delete(_:)), to: nil, from: nil)
-            }
+        step("task-closed") {
+            expect(model.selectedTask == nil, "the task is still open")
+                ?? expect(main?.attachedSheet == nil, "the popup is still up")
+        }
+        step("delete-asks", wait: 1.5) {
+            model.delete(taskId)
             return nil
         }
-        step("delete-confirm-shown") { expect(model.confirm != nil, "Delete in the list asked nothing") }
+        step("delete-confirm-shown") { expect(model.confirm != nil, "deleting asked nothing") }
         step("shot-delete-confirm") { shot("05-delete-confirm") }
         step("delete-confirmed", wait: 1.5) {
             guard let confirm = model.confirm else { return "no question" }
@@ -231,10 +232,15 @@ enum FlowCheck {
             guard let w = main else { return "no window" }
             return expect(w.frame.width <= 900, "the window does not get down to its smallest size (\(Int(w.frame.width)) wide)")
         }
+        step("small-window-popup-fits") {
+            guard let w = main, let popup = w.attachedSheet else { return "no popup" }
+            return expect(popup.frame.height <= w.frame.height, "the popup is taller (\(Int(popup.frame.height))) than the window (\(Int(w.frame.height)))")
+        }
         step("shot-small-window") { shot("09-small-window") }
 
         // Help → Keyboard shortcuts (⌘/).
         step("cmd-slash-shortcuts", wait: 1.5) {
+            model.selectedTask = nil
             main?.setFrame(NSRect(x: 40, y: 40, width: 1180, height: 760), display: true)
             return press("/")
         }
@@ -297,9 +303,12 @@ enum FlowCheck {
         return NSApp.mainMenu?.performKeyEquivalent(with: event) == true ? nil : "no menu item for the shortcut"
     }
 
-    /// A key pressed in the main window, the way the system delivers it.
-    private static func key(_ code: UInt16, _ chars: String) -> String? {
-        guard let w = main, let event = NSEvent.keyEvent(
+    /// The window being worked in: the popup when one is up.
+    private static var ui: NSWindow? { main?.attachedSheet ?? main }
+
+    /// A key pressed in a window, the way the system delivers it.
+    private static func key(_ code: UInt16, _ chars: String, in window: NSWindow? = nil) -> String? {
+        guard let w = window ?? main, let event = NSEvent.keyEvent(
             with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
             windowNumber: w.windowNumber, context: nil, characters: chars,
             charactersIgnoringModifiers: chars, isARepeat: false, keyCode: code
@@ -336,41 +345,27 @@ enum FlowCheck {
     }
 
     private static func field(value: String) -> NSTextField? {
-        views(NSTextField.self, in: main?.contentView).first { $0.isEditable && $0.stringValue == value }
+        views(NSTextField.self, in: ui?.contentView).first { $0.isEditable && $0.stringValue == value }
     }
 
     private static func field(placeholder: String) -> NSTextField? {
-        views(NSTextField.self, in: main?.contentView).first {
+        views(NSTextField.self, in: ui?.contentView).first {
             $0.isEditable && ($0.placeholderString ?? $0.placeholderAttributedString?.string) == placeholder
         }
     }
 
     private static func textViews() -> [NSTextView] {
-        views(NSTextView.self, in: main?.contentView).filter { $0.isEditable && !$0.isFieldEditor }
+        views(NSTextView.self, in: ui?.contentView).filter { $0.isEditable && !$0.isFieldEditor }
     }
 
-    /// The tables of the main window from left to right: the sidebar, the
-    /// tasks, then the task pane's form.
-    private static func tables() -> [NSTableView] {
-        views(NSTableView.self, in: main?.contentView)
-            .filter { $0.window != nil && $0.frame.width > 0 }
-            .sorted { $0.convert($0.bounds, to: nil).minX < $1.convert($1.bounds, to: nil).minX }
-    }
-
-    /// The task list.
-    private static func tableView() -> NSTableView? {
-        let all = tables()
-        return all.count > 1 ? all[1] : nil
-    }
-
-    /// A field of the task pane further down than the window shows: the
-    /// pane is scrolled row by row until it is drawn.
+    /// A field of the popup further down than it shows: the popup is
+    /// scrolled until the field is drawn.
     private static func reveal(placeholder: String) -> NSTextField? {
         if let hit = field(placeholder: placeholder) { return hit }
-        // The task pane's form: the scroll view furthest to the right.
-        guard let scroll = views(NSScrollView.self, in: main?.contentView)
+        // The popup's form: its tallest scroll view.
+        guard let scroll = views(NSScrollView.self, in: ui?.contentView)
             .filter({ $0.frame.height > 200 && $0.documentView != nil })
-            .max(by: { $0.convert($0.bounds, to: nil).minX < $1.convert($1.bounds, to: nil).minX }),
+            .max(by: { $0.frame.height < $1.frame.height }),
             let doc = scroll.documentView else { return nil }
         var y: CGFloat = 0
         while y < doc.bounds.height {
@@ -398,7 +393,14 @@ enum FlowCheck {
         let file = out.appendingPathComponent(name + ".png")
         let capture = Process()
         capture.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-        capture.arguments = ["-x", "-o", "-l", String(w.windowNumber), file.path]
+        if w.attachedSheet != nil, let screen = NSScreen.screens.first {
+            // The window with its popup: the part of the screen it covers.
+            let f = w.frame
+            let rect = "\(Int(f.minX)),\(Int(screen.frame.height - f.maxY)),\(Int(f.width)),\(Int(f.height))"
+            capture.arguments = ["-x", "-R", rect, file.path]
+        } else {
+            capture.arguments = ["-x", "-o", "-l", String(w.windowNumber), file.path]
+        }
         try? capture.run()
         capture.waitUntilExit()
         if capture.terminationStatus == 0, FileManager.default.fileExists(atPath: file.path) { return nil }

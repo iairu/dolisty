@@ -58,24 +58,14 @@ struct TaskView: View {
         .themedBackground()
         .navigationTitle(L("task"))
         .inlineTitle()
+        #if os(iOS)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
-                Button {
-                    if let copy = model.core.duplicate(id: taskId) {
-                        model.changed()
-                        model.open(task: copy)
-                    }
-                } label: { Image(systemName: "plus.square.on.square") }
-                .help(L("duplicate"))
-                .accessibilityLabel(L("duplicate"))
-                Button(role: .destructive) {
-                    model.delete(taskId)
-                    dismiss()
-                } label: { Image(systemName: "trash") }
-                .help(L("delete"))
-                .accessibilityLabel(L("delete"))
+                duplicateButton
+                deleteButton
             }
         }
+        #endif
         #if os(macOS)
         .sheet(isPresented: $mapOpen) {
             SheetContainer {
@@ -325,6 +315,34 @@ struct TaskView: View {
         .groupedForm()
     }
 
+    private var duplicateButton: some View {
+        Button {
+            if let copy = model.core.duplicate(id: taskId) {
+                model.changed()
+                model.open(task: copy)
+            }
+        } label: { Image(systemName: "plus.square.on.square") }
+        .help(L("duplicate"))
+        .accessibilityLabel(L("duplicate"))
+    }
+
+    private var deleteButton: some View {
+        Button(role: .destructive) {
+            #if os(macOS)
+            // The question shows in the main window, so the popup closes first.
+            let id = taskId
+            model.selectedTask = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { model.delete(id) }
+            #else
+            model.delete(taskId)
+            dismiss()
+            #endif
+        } label: { Image(systemName: "trash") }
+        .help(L("delete"))
+        .accessibilityLabel(L("delete"))
+    }
+
+    /// Details or the mind map; on a Mac, also the popup's buttons and Close.
     private var tabs: some View {
         HStack(spacing: 8) {
             Picker(T("Details"), selection: $tab) {
@@ -333,15 +351,23 @@ struct TaskView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
+            .fixedSize()
             #if os(macOS)
             if tab == "map" {
                 Button { mapOpen = true } label: { Image(systemName: "arrow.up.left.and.arrow.down.right") }
-                    .buttonStyle(.borderless)
                     .help(T("Mind map"))
                     .accessibilityLabel(T("Mind map"))
             }
+            Spacer()
+            duplicateButton
+            deleteButton
+            Button(T("Close")) { model.selectedTask = nil }
+                // Escape closes it, as in the desktop app.
+                .keyboardShortcut(.cancelAction)
+                .help("Esc")
             #endif
         }
+        .buttonStyle(.borderless)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
     }
@@ -411,7 +437,12 @@ extension View {
         if #available(macOS 13.0, *) {
             self.formStyle(.grouped)
         } else {
-            self.padding()
+            // A form does not scroll on macOS 12: it gets a scroll view of
+            // its own, so long ones (a task's fields) can be scrolled.
+            ScrollView {
+                self.padding()
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+            }
         }
         #else
         self
