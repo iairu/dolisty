@@ -49,7 +49,9 @@ struct QuickAddBar: View {
                         .foregroundColor(.brand)
                 }
                 .buttonStyle(.plain)
-                .keyboardShortcut(.return, modifiers: .command)
+                // ⌘↩ for the list's quick add only: the task pane's subtask
+                // field is on screen at the same time.
+                .submitShortcut(parentId == nil)
                 .disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
                 .accessibilityLabel(L("add"))
             }
@@ -103,6 +105,12 @@ struct QuickAddBar: View {
         )
     }
     #endif
+}
+
+private extension View {
+    @ViewBuilder func submitShortcut(_ on: Bool) -> some View {
+        if on { self.keyboardShortcut(.return, modifiers: .command) } else { self }
+    }
 }
 
 extension Notification.Name {

@@ -136,8 +136,14 @@ final class MacExtras: NSObject {
     @objc func openTask(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? String else { return }
         openMain()
-        AppModel.shared.selectedList = "today"
-        DispatchQueue.main.async { AppModel.shared.selectedTask = id }
+        let model = AppModel.shared
+        if model.selectedList == "today" {
+            model.selectedTask = id
+        } else {
+            // Switching lists closes the open task, so open it once Today is on screen.
+            model.selectedList = "today"
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { model.selectedTask = id }
+        }
     }
 
     @objc func completeTask(_ sender: NSMenuItem) {
@@ -243,14 +249,9 @@ struct HotkeySection: View {
     var body: some View {
         Section(T("Quick add from anywhere")) {
             TextField("Ctrl+Alt+Space", text: $typed)
-                .onSubmit {
-                    let spec = typed.trimmingCharacters(in: .whitespaces)
-                    if MacExtras.parse(spec) == nil {
-                        problem = T("{shortcut} is not a shortcut Dolisty knows", ["shortcut": spec])
-                    } else {
-                        problem = nil
-                        model.patchSettings(["globalHotkey": spec])
-                    }
+                .onSubmit(save)
+                .onDisappear {
+                    if typed.trimmingCharacters(in: .whitespaces) != (model.data.prefs.globalHotkey ?? "Ctrl+Alt+Space") { save() }
                 }
             if let problem = problem {
                 Text(problem).font(.footnote).foregroundColor(.brand)
@@ -262,14 +263,25 @@ struct HotkeySection: View {
         }
         .onAppear { typed = model.data.prefs.globalHotkey ?? "Ctrl+Alt+Space" }
     }
+
+    private func save() {
+        let spec = typed.trimmingCharacters(in: .whitespaces)
+        if MacExtras.parse(spec) == nil {
+            problem = T("{shortcut} is not a shortcut Dolisty knows", ["shortcut": spec])
+        } else {
+            problem = nil
+            model.patchSettings(["globalHotkey": spec])
+        }
+    }
 }
 
 extension AppModel {
     /// Settings → Open data folder: ~/Library/Application Support/Dolisty,
     /// shared with the desktop app.
     static func openDataFolder() {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Dolisty", isDirectory: true)
+        let dir = Demo.dataDir.map { URL(fileURLWithPath: $0, isDirectory: true) }
+            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("Dolisty", isDirectory: true)
         NSWorkspace.shared.open(dir)
     }
 }
@@ -330,6 +342,8 @@ struct ShortcutsSheet: View {
         for (i, id) in lists.enumerated() { rows.append(("⌘\(i + 1)", model.listName(id))) }
         for (i, name) in modes.enumerated() { rows.append(("⌥⌘\(i + 1)", name)) }
         rows += [
+            ("⌫", T("Delete the selected tasks")),
+            ("Esc", T("Close, or clear the selection")),
             ("⌘Z", T("Undo")),
             ("⇧⌘Z", T("Redo")),
             ("⌘R", L("sync_now")),

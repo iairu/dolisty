@@ -196,13 +196,48 @@ struct ListsView: View {
 
     @ViewBuilder private func row(_ item: ListItem) -> some View {
         #if os(macOS)
-        ListRow(item: item).tag(item.id).themedRow()
+        if let target = Self.dropTarget(item.id) {
+            ListRow(item: item).tag(item.id).themedRow()
+                // A task dragged onto a project or the Inbox, Today or
+                // Someday moves there, as in the desktop's sidebar.
+                .onDrop(of: [taskDragType], isTargeted: nil) { providers in
+                    loadDraggedTask(providers) { id in _ = Self.drop(id, on: target) }
+                }
+        } else {
+            ListRow(item: item).tag(item.id).themedRow()
+        }
         #else
         NavigationLink(tag: item.id, selection: $model.selectedList, destination: { ListDestination(id: item.id) }) {
             ListRow(item: item)
         }
         .themedRow()
         #endif
+    }
+}
+
+extension ListsView {
+    /// What dropping a task on a list in the sidebar does, if anything.
+    static func dropTarget(_ listId: String) -> String? {
+        switch listId {
+        case "inbox": return "project:"
+        case "today": return "today"
+        case "someday": return "someday"
+        default: return listId.hasPrefix("project:") ? listId : nil
+        }
+    }
+
+    /// Move a task to a sidebar list (see `dropTarget`).
+    @discardableResult
+    static func drop(_ id: String, on target: String) -> Bool {
+        let model = AppModel.shared
+        let ok: Bool
+        switch target {
+        case "today": ok = model.core.dropOn(id: id, target: "date:" + dayString(Date()))
+        case "someday": ok = model.core.setSomeday(id: id, someday: true)
+        default: ok = model.core.dropOn(id: id, target: target)
+        }
+        if ok { model.changed() }
+        return ok
     }
 }
 

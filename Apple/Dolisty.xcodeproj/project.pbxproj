@@ -235,6 +235,10 @@
 			isa = PBXBuildFile;
 			fileRef = 74754E50F44A6320DC214CFB;
 		};
+		D52843C86B862B5E8B2EFFD6 = {
+			isa = PBXBuildFile;
+			fileRef = E6C9E657FC131BB239BE230E;
+		};
 		D5784C8037154839C37A56A7 = {
 			isa = PBXBuildFile;
 			fileRef = 9E78E91DBEDCE3C7C1A4D1B3;
@@ -702,6 +706,12 @@
 			path = Dolisty.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		E6C9E657FC131BB239BE230E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FlowCheck.swift;
+			sourceTree = "<group>";
+		};
 		E6DBD99AB8F4439431B2059E = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.strings;
@@ -817,6 +827,7 @@
 				0D08117EA75D5BDD4C5547FA,
 				8197AA645659E67648FA99A7,
 				24813D96BFF9293AF399A348,
+				E6C9E657FC131BB239BE230E,
 				6D41B61D690336CB419285C6,
 				63357912FF42B28FEE0D4DC6,
 			);
@@ -1133,6 +1144,7 @@
 				C7F797306D1299D59D447290,
 				339299B6E2849897B382A721,
 				A90CC3950BA293DEC081C81E,
+				D52843C86B862B5E8B2EFFD6,
 				335722245BAF4DDF565A657D,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
