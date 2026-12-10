@@ -6,7 +6,7 @@ on:
   pull_request:
     paths: ['Native/**', '.github/workflows/web-app.yml']
   push:
-    branches: [master]
+    branches: [master, develop]
     paths: ['Native/**', '.github/workflows/web-app.yml']
 
 jobs:

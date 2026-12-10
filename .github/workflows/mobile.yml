@@ -6,10 +6,14 @@ name: Dolisty mobile
 #
 # Releases are built and published locally with Scripts/release_dolisty.sh,
 # so a "dolisty-v<version>" tag starts no workflow here.
+#
+# Pull requests and feature branches get only the basic checks; the app
+# builds, installers and their checks run on pushes to develop and master
+# (and on a dolisty-v tag started by hand), the only branches with artifacts.
 
 on:
   push:
-    branches: [master]
+    branches: [master, develop]
     paths:
       - 'Mobile/**'
       - 'Native/src/core/**'
@@ -31,7 +35,7 @@ on:
 
 concurrency:
   group: mobile-${{ github.ref }}
-  # Only superseded PR runs are cancelled: master runs build the apps.
+  # Only superseded PR runs are cancelled: develop and master runs build the apps.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -63,6 +67,7 @@ jobs:
 
   android:
     name: Android
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
