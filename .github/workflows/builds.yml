@@ -93,10 +93,24 @@ jobs:
           (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
           notes=()
           if head -n1 Native/packaging/RELEASE_NOTES.md | grep -qF "Dolisty $version"; then
-            notes=(--notes-file Native/packaging/RELEASE_NOTES.md)
+            # Only this version's section: the lines up to the next "## " heading.
+            awk 'NR > 1 && /^## / { exit } { print }' Native/packaging/RELEASE_NOTES.md > notes.md
+            notes=(--notes-file notes.md)
           fi
-          gh release create "$tag" installers/* --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "$title" --generate-notes "${notes[@]}"
+          # GitHub's release API sometimes answers 500. Try again, and leave out the
+          # generated changelog after the first try, since that is the slow part.
+          for try in 1 2 3 4; do
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              gh release upload "$tag" installers/* --repo "$GITHUB_REPOSITORY" --clobber && break
+            else
+              generate=(--generate-notes)
+              [ "$try" -gt 1 ] && [ ${#notes[@]} -gt 0 ] && generate=()
+              gh release create "$tag" installers/* --repo "$GITHUB_REPOSITORY" \
+                --target "$GITHUB_SHA" --title "$title" "${generate[@]}" "${notes[@]}" && break
+            fi
+            [ "$try" -eq 4 ] && exit 1
+            sleep $((try * 30))
+          done
           echo "Released $tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
 
   apple-files:
