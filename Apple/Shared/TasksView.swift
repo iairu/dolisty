@@ -89,7 +89,12 @@ struct TasksView: View {
             if now.count == 1 { model.selectedTask = now.first } else if now.isEmpty { model.selectedTask = nil }
         }
         .onChange(of: model.selectedTask) { id in
-            if let id = id, !selection.contains(id) { selection = [id] }
+            if let id = id {
+                if !selection.contains(id) { selection = [id] }
+            } else if selection.count == 1 {
+                // The task pane was closed: let the same row open it again.
+                selection = []
+            }
         }
         #endif
     }
