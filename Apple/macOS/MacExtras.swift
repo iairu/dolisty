@@ -133,6 +133,20 @@ final class MacExtras: NSObject {
         NSApp.sendAction(Selector(("newWindowForTab:")), to: nil, from: nil)
     }
 
+    /// Dolisty → Settings…, as if chosen from the menu: newer macOS
+    /// versions ignore `showSettingsWindow:` sent from code.
+    static func openSettings() {
+        NSApp.activate(ignoringOtherApps: true)
+        if let menu = NSApp.mainMenu?.items.first?.submenu,
+           let i = menu.items.firstIndex(where: { $0.keyEquivalent == "," && $0.keyEquivalentModifierMask == .command }) {
+            menu.performActionForItem(at: i)
+            return
+        }
+        let action = ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 13, minorVersion: 0, patchVersion: 0))
+            ? "showSettingsWindow:" : "showPreferencesWindow:"
+        NSApp.sendAction(Selector((action)), to: nil, from: nil)
+    }
+
     @objc func openTask(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? String else { return }
         openMain()

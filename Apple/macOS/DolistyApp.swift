@@ -102,11 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppModel.shared.setActive(true)
         FlowCheck.runIfAsked()
         if Demo.settings {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                let action = ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 13, minorVersion: 0, patchVersion: 0))
-                    ? "showSettingsWindow:" : "showPreferencesWindow:"
-                NSApp.sendAction(Selector((action)), to: nil, from: nil)
-            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { MacExtras.openSettings() }
         }
     }
 
@@ -172,15 +168,17 @@ struct MainView: View {
     private var main: some View {
         HSplitView {
             // Both panes fit beside the sidebar in the smallest window.
-            tasks.frame(minWidth: 300, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
+            tasks.frame(minWidth: 260, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
             if let id = model.selectedTask {
                 TaskView(taskId: id).id(id)
-                    .frame(minWidth: 300, idealWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(minWidth: 280, idealWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
                             Button { model.selectedTask = nil } label: {
                                 Image(systemName: "sidebar.right")
                             }
+                            // Escape closes the open task, as in the desktop app.
+                            .keyboardShortcut(.cancelAction)
                             .help(L("close"))
                             .accessibilityLabel(L("close"))
                         }
