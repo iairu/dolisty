@@ -77,7 +77,7 @@ jobs:
       - name: Every Swift file parses with Swift 5.7
         run: |
           swiftc --version
-          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/macOS/*.swift Apple/Tests/*.swift; do
+          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/macOS/*.swift Apple/Tests/*.swift Apple/UITests/*.swift; do
             swiftc -parse -swift-version 5 "$f"
           done
       - name: The core's bindings compile and run with Swift 5.7
@@ -118,6 +118,7 @@ jobs:
         run: |
           device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
           xcodebuild test -project Dolisty.xcodeproj -scheme "Dolisty iOS" -destination "id=$device" \
+            -skip-testing:DolistyUITests \
             -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO > xcodebuild-test.log 2>&1 || {
             grep -E "error:|failed|FAILED" xcodebuild-test.log | head -60
             tail -60 xcodebuild-test.log
@@ -190,10 +191,31 @@ jobs:
         with:
           name: dolisty-ios
           path: dist/*.ipa
+      # Taps a task in every view of a list (list, board, calendar, matrix,
+      # timeline), a subtask, a mind map node, every page and Settings,
+      # checking each opens and that going back leaves a working screen.
+      # A screenshot of every step lands in screenshots-ios-taps.
+      - name: Tap through the iPhone app (UI tests)
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; print(next(x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v))")
+          mkdir -p ../screenshots/taps
+          TEST_RUNNER_SCREENSHOT_DIR="$PWD/../screenshots/taps" xcodebuild test -project Dolisty.xcodeproj -scheme "Dolisty iOS" \
+            -destination "id=$device" -only-testing:DolistyUITests -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO > xcodebuild-uitest.log 2>&1 && ok=1 || ok=0
+          grep -E "error:|Test Case .*(passed|failed)" xcodebuild-uitest.log | head -80
+          ls ../screenshots/taps | head -100
+          if [ "$ok" != 1 ]; then tail -40 xcodebuild-uitest.log; exit 1; fi
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: screenshots-ios
           path: screenshots/*.png
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-ios-taps
+          path: screenshots/taps/*.png
 
   macos:
     name: Mac (DMG)
