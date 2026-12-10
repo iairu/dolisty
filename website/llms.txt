@@ -21,6 +21,9 @@ Key facts:
 - [Dolisty vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do)
 - [Dolisty vs Things 3](https://dolisty.app/vs/things-3)
 - [Dolisty vs Any.do](https://dolisty.app/vs/any-do)
+- [Feature gaps](https://dolisty.app/feature-gaps): Dolisty compared feature by feature with ten to-do and notes apps, what it leads on and what is missing
+- [Open letter: We don't want to be the best](https://dolisty.app/letters/not-the-best): why Dolisty asks every to-do app to make export one click
+- [Open letter: You're free to take our code](https://dolisty.app/letters/take-our-code): the MIT-licensed parts other apps can reuse
 - [Brand book](https://dolisty.app/brand): logo, colours, type, voice
 - [Privacy and trust](https://dolisty.app/trust): GDPR and CCPA notice, data inventory, SOC 2 readiness
 

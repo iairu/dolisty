@@ -138,10 +138,8 @@ enum FlowCheck {
 
         // Escape in the list closes the task; Delete asks, then deletes.
         step("escape-closes-task", wait: 1) {
-            guard let table = tableView() else { return "no task list" }
-            main?.makeFirstResponder(table)
-            NSApp.sendAction(#selector(NSResponder.cancelOperation(_:)), to: nil, from: nil)
-            return nil
+            if let table = tableView() { main?.makeFirstResponder(table) }
+            return key(53, "\u{1b}")
         }
         step("task-closed") { expect(model.selectedTask == nil, "the task is still open") }
         step("delete-key-asks", wait: 1.5) {
@@ -180,9 +178,9 @@ enum FlowCheck {
             return expect(model.core.task(id: id)?.projectId == projectId, "the task is not in the project")
         }
         step("drop-on-today") {
-            guard let id = model.core.add(text: "Dropped on Today", listId: "inbox", parentId: nil) else { return "no task" }
+            guard let id = model.core.add(text: "Moved by a drop", listId: "inbox", parentId: nil) else { return "no task" }
             guard ListsView.drop(id, on: "today") else { return "the drop did nothing" }
-            return expect(find("Dropped on Today", in: "today") != nil, "the task is not in Today")
+            return expect(find("Moved by a drop", in: "today") != nil, "the task is not in Today")
         }
         step("opt-cmd-2-board", wait: 2) {
             press("2", [.command, .option])
@@ -251,12 +249,8 @@ enum FlowCheck {
         for (n, pane) in SettingsPane.shown.enumerated() {
             step("settings-\(pane.rawValue)", wait: 2) {
                 UserDefaults.standard.set(pane.rawValue, forKey: "settings.pane")
-                if settingsWindow() == nil {
-                    let action = ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 13, minorVersion: 0, patchVersion: 0))
-                        ? "showSettingsWindow:" : "showPreferencesWindow:"
-                    NSApp.sendAction(Selector((action)), to: nil, from: nil)
-                }
-                return nil
+                // ⌘, the first time, as a person would open it.
+                return settingsWindow() == nil ? press(",") : nil
             }
             step("shot-settings-\(pane.rawValue)") {
                 guard let w = settingsWindow() else { return "no Settings window" }
@@ -301,6 +295,18 @@ enum FlowCheck {
             charactersIgnoringModifiers: key, isARepeat: false, keyCode: 0
         ) else { return "no key event" }
         return NSApp.mainMenu?.performKeyEquivalent(with: event) == true ? nil : "no menu item for the shortcut"
+    }
+
+    /// A key pressed in the main window, the way the system delivers it.
+    private static func key(_ code: UInt16, _ chars: String) -> String? {
+        guard let w = main, let event = NSEvent.keyEvent(
+            with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+            windowNumber: w.windowNumber, context: nil, characters: chars,
+            charactersIgnoringModifiers: chars, isARepeat: false, keyCode: code
+        ) else { return "no key event" }
+        w.makeKeyAndOrderFront(nil)
+        NSApp.sendEvent(event)
+        return nil
     }
 
     private static func find(_ title: String, in list: String = "search:") -> TaskRow? {
@@ -361,12 +367,17 @@ enum FlowCheck {
     /// pane is scrolled row by row until it is drawn.
     private static func reveal(placeholder: String) -> NSTextField? {
         if let hit = field(placeholder: placeholder) { return hit }
-        for table in tables().dropFirst(2) {
-            for row in 0..<table.numberOfRows {
-                table.scrollRowToVisible(row)
-                RunLoop.current.run(mode: .default, before: Date().addingTimeInterval(0.05))
-                if let hit = field(placeholder: placeholder) { return hit }
-            }
+        // The task pane's form: the scroll view furthest to the right.
+        guard let scroll = views(NSScrollView.self, in: main?.contentView)
+            .filter({ $0.frame.height > 200 && $0.documentView != nil })
+            .max(by: { $0.convert($0.bounds, to: nil).minX < $1.convert($1.bounds, to: nil).minX }),
+            let doc = scroll.documentView else { return nil }
+        var y: CGFloat = 0
+        while y < doc.bounds.height {
+            y += scroll.contentView.bounds.height * 0.6
+            doc.scroll(NSPoint(x: 0, y: doc.isFlipped ? y : max(0, doc.bounds.height - y)))
+            RunLoop.current.run(mode: .default, before: Date().addingTimeInterval(0.15))
+            if let hit = field(placeholder: placeholder) { return hit }
         }
         return nil
     }

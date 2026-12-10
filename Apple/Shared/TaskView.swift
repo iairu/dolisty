@@ -116,6 +116,7 @@ struct TaskView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(L("done"))
                     TextField(L("task"), text: $title)
+                        .labelsHidden()
                         .font(.headline)
                         .onChange(of: title) { now in
                             if loadedId == taskId, !now.trimmingCharacters(in: .whitespaces).isEmpty, now != task.title {
@@ -125,26 +126,20 @@ struct TaskView: View {
                             }
                         }
                 }
-                if editingNotes || notes.isEmpty {
+                // `task.notes` (what is saved), not the typed text, so the first
+                // letter typed into empty notes neither swaps the editor out
+                // nor goes unsaved.
+                if editingNotes || task.notes.isEmpty {
                     ZStack(alignment: .topLeading) {
+                        TextEditor(text: $notes)
+                            .frame(minHeight: 70)
                         if notes.isEmpty {
                             Text(T("Add notes. Markdown works: # heading, - list, **bold**, `code`"))
                                 .foregroundColor(.secondary)
                                 .padding(.top, 8)
                                 .padding(.leading, 5)
+                                .allowsHitTesting(false)
                         }
-                        TextEditor(text: $notes)
-                            .frame(minHeight: 70)
-                            .onChange(of: notes) { now in
-                                if loadedId == taskId, now != task.notes {
-                                    // Typing into empty notes keeps the editor open
-                                    // (it would turn into the formatted notes after
-                                    // the first letter and lose the typing).
-                                    editingNotes = true
-                                    _ = model.core.setNotes(id: taskId, notes: now)
-                                    model.changedSoon()
-                                }
-                            }
                     }
                     if editingNotes {
                         Button(T("Done")) { editingNotes = false }
@@ -154,6 +149,14 @@ struct TaskView: View {
                         .contentShape(Rectangle())
                         .onTapGesture { editingNotes = true }
                     Button(T("Edit notes")) { editingNotes = true }
+                }
+            }
+            .onChange(of: notes) { now in
+                if loadedId == taskId, now != task.notes {
+                    // Typing keeps the editor open until Done.
+                    editingNotes = true
+                    _ = model.core.setNotes(id: taskId, notes: now)
+                    model.changedSoon()
                 }
             }
 
@@ -184,6 +187,7 @@ struct TaskView: View {
                     Button(L("clear"), role: .destructive) { edit { _ = model.core.setDue(id: taskId, date: nil, time: nil) } }
                 }
                 TextField(L("date_hint"), text: $typedDate)
+                    .labelsHidden()
                     .submitLabel(.done)
                     .onSubmit {
                         if model.core.setDueText(id: taskId, text: typedDate) {
@@ -248,6 +252,7 @@ struct TaskView: View {
                     Label(parentLabel(task), systemImage: "arrow.turn.down.right")
                 }
                 TextField(L("tags_hint"), text: $tags)
+                    .labelsHidden()
                     .plainInput()
                     .submitLabel(.done)
                     .onSubmit { saveTags(task) }

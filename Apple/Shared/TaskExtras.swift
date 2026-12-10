@@ -37,6 +37,7 @@ struct DeadlineSection: View {
                 Text(T("Duration"))
                 Spacer()
                 TextField(task.durationLabel ?? "30m, 1h 30m", text: $durationText)
+                    .labelsHidden()
                     .plainInput()
                     .multilineTextAlignment(.trailing)
                     .submitLabel(.done)
@@ -75,6 +76,7 @@ struct CustomRepeatField: View {
 
     var body: some View {
         TextField(task.repeat ?? T("Every {n} weeks", ["n": "2"]), text: $typed)
+            .labelsHidden()
             .submitLabel(.done)
             .onSubmit {
                 let text = typed.trimmingCharacters(in: .whitespaces)
@@ -187,6 +189,7 @@ struct CommentsSection: View {
             }
             HStack {
                 TextField(T("Write a comment"), text: $typed)
+                    .labelsHidden()
                     .submitLabel(.send)
                     .onSubmit(add)
                 Button(action: add) {
