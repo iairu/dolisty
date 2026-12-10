@@ -8,20 +8,17 @@ name: Dolisty
 # branded .dmg, and a zip of the .dmg), whose clicks are checked in a real
 # window on a Mac.
 #
-# Releases are built and published locally with Scripts/release_dolisty.sh,
-# not here, so a "dolisty-v<version>" tag starts no workflow (the release job
-# below only runs if someone starts this workflow by hand on such a tag).
+# Every push to master publishes a release through builds.yml once all of
+# CI has passed (Scripts/release_dolisty.sh still builds one locally). The
+# release job below only runs if someone starts this workflow by hand on a
+# "dolisty-v<version>" tag.
 # The older Tauri build keeps its own workflow (release.yml, tags v*).
+#
+# Pull requests and feature branches get only the basic checks. Pushes to
+# develop and master run this workflow through builds.yml, which also builds
+# the apps and, on master, publishes a release once everything has passed.
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - 'Native/**'
-      - 'i18n/**'
-      - 'packaging/windows/**'
-      - 'LICENSE'
-      - '.github/workflows/dolisty.yml'
   pull_request:
     paths:
       - 'Native/**'
@@ -30,10 +27,13 @@ on:
       - 'LICENSE'
       - '.github/workflows/dolisty.yml'
   workflow_dispatch:
+  # Pushes to develop and master run this from builds.yml.
+  workflow_call:
 
 concurrency:
   group: dolisty-${{ github.ref }}
-  cancel-in-progress: true
+  # Only superseded PR runs are cancelled: develop and master runs build the apps.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -59,6 +59,7 @@ jobs:
           workspaces: Native
           cache-on-failure: true
       - name: Install system libraries (window smoke test)
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
         run: >
           sudo apt-get update && sudo apt-get install -y
           xvfb libxkbcommon-x11-0 libegl1 libgl1-mesa-dri
@@ -69,6 +70,7 @@ jobs:
         working-directory: Native
         run: cargo clippy --locked --all-targets -- -D warnings
       - name: Open every page in a real window (demo data)
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
         working-directory: Native
         run: |
           mkdir -p target/shots
@@ -81,12 +83,14 @@ jobs:
             done
           done
       - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
         with:
           name: dolisty-screenshots
           path: Native/target/shots
 
   package:
     name: Installer (${{ matrix.name }})
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
@@ -150,6 +154,7 @@ jobs:
 
   macos:
     name: Mac app (universal .dmg, clicks in a real window)
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -238,6 +243,7 @@ jobs:
 
   windows-msi:
     name: Windows installer (MSI with setup wizard)
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -264,6 +270,7 @@ jobs:
 
   windows-install:
     name: Install on Windows (wizard, icons, window, uninstall)
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     needs: windows-msi
     runs-on: windows-latest
     timeout-minutes: 20
@@ -287,7 +294,7 @@ jobs:
           $current = (Get-ChildItem dist\*.msi).Name -replace '^Dolisty-(.*)-x64\.msi$', '$1'
           $tag = gh api "repos/${{ github.repository }}/releases?per_page=100" `
             --jq '.[] | select(.draft | not) | select(.tag_name | startswith("dolisty-v")) | select(any(.assets[]; .name | endswith("-x64.msi"))) | .tag_name' |
-            Where-Object { $_ -ne "dolisty-v$current" } | Select-Object -First 1
+            Where-Object { $_ -ne "dolisty-v$current" -and -not $_.StartsWith("dolisty-v$current-") } | Select-Object -First 1
           if ($tag) {
             gh release download $tag --repo ${{ github.repository }} --pattern '*-x64.msi' --dir previous
             Write-Host "upgrading from $tag to $current"

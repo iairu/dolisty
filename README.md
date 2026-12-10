@@ -564,6 +564,14 @@ See [`Native/web/README.md`](Native/web/README.md), [`Mobile/README.md`](Mobile/
 
 Installers are made with [cargo-packager](https://github.com/crabnebula-dev/cargo-packager) (AppImage, deb) and WiX (the Windows MSI, see [`packaging/windows/`](packaging/windows/)). On Windows, Dolisty falls back to Direct3D when there is no usable OpenGL driver.
 
+### Branches and CI
+
+Work happens on feature branches, which are squash-merged into `develop`; `develop` is merged into `master` once it has 10 or more commits since the last merge and its CI is green, and stays around afterwards.
+
+- **Pull requests and feature branches** run only the basic checks: unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, and the Swift 5.7 and generated-files check.
+- **Pushes to `develop` and `master`** also build the apps and keep them as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. No other branch gets app artifacts, so to try a build of a feature, merge it into `develop`.
+- **Every push to `master`** is published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`). The first build of a version is tagged `dolisty-v<version>` (the version in `Native/Cargo.toml`), later ones of the same version `dolisty-v<version>-<commit>`.
+
 ## Roadmap
 
 Landed after 0.3.0: cloud sync through Dropbox or WebDAV, the Ollama assistant, 22 languages, plain-text list import and export, the Android and iPhone apps with voice capture and location reminders, the web app at [dolisty.app/app](https://dolisty.app/app/), the [privacy and trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), comparison pages against each app, and the move to [dolisty.app](https://dolisty.app).

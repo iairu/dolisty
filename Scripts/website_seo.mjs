@@ -37,8 +37,23 @@ let index = readFileSync(indexPath, "utf8");
 // The version people can download: the newest release the download buttons link to, else Cargo.toml's.
 const VERSION = (index.match(/releases\/download\/dolisty-v([0-9][^/"]*)\//) || [, CARGO_VERSION])[1];
 
-// ---- comparison data, read straight from the page's script ----
-const grab = (re, what) => { const m = index.match(re); if (!m) throw new Error("could not find " + what); return Function('"use strict";return (' + m[1] + ")")(); };
+// ---- comparison data ----
+// The feature gaps page (website/feature-gaps.html, data in its APPS and D arrays) is the one source.
+// The home page shows the same rows for its first six apps, so both pages give the same percentages.
+const grabFrom = (src, re, what) => { const m = src.match(re); if (!m) throw new Error("could not find " + what); return Function('"use strict";return (' + m[1] + ")")(); };
+const grab = (re, what) => grabFrom(index, re, what);
+{
+  const gaps = readFileSync(join(ROOT, "feature-gaps.html"), "utf8");
+  const GAPPS = grabFrom(gaps, /const APPS=(\[[^\]]*\]);/, "APPS in feature-gaps.html");
+  const D = grabFrom(gaps, /const D=(\[[\s\S]*?\n\]);/, "D in feature-gaps.html");
+  const HOME_APPS = grab(/var APPS = (\[[^\]]*\]);/, "APPS");
+  const cols = HOME_APPS.map((a) => { const i = GAPPS.indexOf(a); if (i < 0) throw new Error(a + " is not on the feature gaps page"); return i; });
+  const lit = (t) => JSON.stringify(t);
+  const cmp = "[\n" + D.map(([cat, fs]) => `    [${lit(cat)}, [\n` + fs.map(([n, st, note]) => `      [${lit(n)}, ${lit(cols.map((i) => st[i]).join(""))}, ${lit(note)}]`).join(",\n") + "\n    ]]").join(",\n") + "\n  ]";
+  const re = /var CMP = \[[\s\S]*?\n  \];/;
+  if (!re.test(index)) throw new Error("could not find CMP");
+  index = index.replace(re, () => "var CMP = " + cmp + ";");
+}
 const APPS = grab(/var APPS = (\[[^\]]*\]);/, "APPS");
 const CMP = grab(/var CMP = (\[[\s\S]*?\n  \]);/, "CMP");
 const rows = [];

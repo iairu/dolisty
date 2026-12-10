@@ -9,23 +9,14 @@ name: Dolisty for Apple
 # The Mac app is no longer the SwiftUI one: it is the same Rust app as on
 # Windows and Linux, built in dolisty.yml (Native/packaging/macos/).
 #
-# Releases are built and published locally with Scripts/release_dolisty.sh;
-# the IPA artifact of a master run can be attached to one.
+# Every push to master publishes a release, with the IPA, through
+# builds.yml once all of CI has passed.
+#
+# Pull requests and feature branches get only the basic checks. Pushes to
+# develop and master run this workflow through builds.yml, which also builds
+# the apps and, on master, publishes a release once everything has passed.
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - 'Apple/**'
-      - 'Mobile/core/**'
-      - 'Mobile/strings/**'
-      - 'Native/src/core/**'
-      - 'Native/src/cloud/**'
-      - 'Native/src/net.rs'
-      - 'Native/src/i18n.rs'
-      - 'Native/Cargo.toml'
-      - 'i18n/**'
-      - '.github/workflows/apple.yml'
   pull_request:
     paths:
       - 'Apple/**'
@@ -39,6 +30,8 @@ on:
       - 'i18n/**'
       - '.github/workflows/apple.yml'
   workflow_dispatch:
+  # Pushes to develop and master run this from builds.yml.
+  workflow_call:
 
 concurrency:
   group: apple-${{ github.ref }}
@@ -55,6 +48,7 @@ jobs:
   swift57:
     name: Swift 5.7 (Xcode 14.2) and generated files
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -104,6 +98,8 @@ jobs:
 
   ios:
     name: iPhone (tests and unsigned IPA)
+    timeout-minutes: 90
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4

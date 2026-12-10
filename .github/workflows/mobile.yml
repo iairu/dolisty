@@ -4,20 +4,14 @@ name: Dolisty mobile
 # the Android app (built, then run on an emulator). The iPhone, iPad and Mac
 # apps are in Apple/, built by apple.yml.
 #
-# Releases are built and published locally with Scripts/release_dolisty.sh,
-# so a "dolisty-v<version>" tag starts no workflow here.
+# Every push to master publishes a release, with this APK, through
+# builds.yml once all of CI has passed.
+#
+# Pull requests and feature branches get only the basic checks. Pushes to
+# develop and master run this workflow through builds.yml, which also builds
+# the apps and, on master, publishes a release once everything has passed.
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - 'Mobile/**'
-      - 'Native/src/core/**'
-      - 'Native/src/net.rs'
-      - 'Native/src/i18n.rs'
-      - 'Native/Cargo.toml'
-      - 'i18n/**'
-      - '.github/workflows/mobile.yml'
   pull_request:
     paths:
       - 'Mobile/**'
@@ -28,10 +22,12 @@ on:
       - 'i18n/**'
       - '.github/workflows/mobile.yml'
   workflow_dispatch:
+  # Pushes to develop and master run this from builds.yml.
+  workflow_call:
 
 concurrency:
   group: mobile-${{ github.ref }}
-  # Only superseded PR runs are cancelled: master runs build the apps.
+  # Only superseded PR runs are cancelled: develop and master runs build the apps.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -45,6 +41,7 @@ jobs:
   core:
     name: Rust core tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -63,6 +60,8 @@ jobs:
 
   android:
     name: Android
+    timeout-minutes: 90
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -86,7 +85,8 @@ jobs:
         run: |
           ./gradlew assembleRelease --console=plain
           mkdir -p ../../dist
-          cp app/build/outputs/apk/release/app-release.apk "../../dist/Dolisty-${GITHUB_REF_NAME#dolisty-v}-android.apk" || cp app/build/outputs/apk/release/app-release.apk ../../dist/Dolisty-android.apk
+          version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -n1)
+          cp app/build/outputs/apk/release/app-release.apk "../../dist/Dolisty-$version-android.apk"
       - uses: actions/upload-artifact@v7
         with:
           name: dolisty-android
