@@ -940,5 +940,7 @@
   "Move under another task": "Başka bir görevin altına taşı",
   "Move up": "Yukarı taşı",
   "Preview": "Önizleme",
-  "Saturday": "Cumartesi"
+  "Saturday": "Cumartesi",
+  "Show them as Windows notifications, also when Dolisty is closed": "Dolisty kapalıyken de Windows bildirimi olarak göster",
+  "Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "Windows bunları köşede gösterir ve bildirim merkezinde tutar; görevi tamamlamak veya ertelemek için düğmeler bulunur. Kapalı: Dolisty çalışırken kendi penceresini gösterir."
 }

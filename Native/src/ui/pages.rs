@@ -743,6 +743,13 @@ impl App {
                                 s.notification_mode = picked.to_string();
                             }
                         }
+                        if cfg!(windows) {
+                            ui.checkbox(
+                                &mut s.system_notifications,
+                                t("Show them as Windows notifications, also when Dolisty is closed"),
+                            )
+                            .on_hover_text(t("Windows shows them in the corner and keeps them in the notification centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
+                        }
                         ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"));
                         if ui.button(t("Show a test reminder")).clicked() {
                             test_reminder = true;

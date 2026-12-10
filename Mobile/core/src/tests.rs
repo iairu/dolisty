@@ -94,7 +94,25 @@ fn alarms_cover_due_times_and_reminders() {
     let mine: Vec<_> = alarms.iter().filter(|a| a.task_id == id).collect();
     assert_eq!(mine.len(), 2);
     assert_eq!(mine[1].at_epoch - mine[0].at_epoch, 3600);
-    assert!(mine[0].body.starts_with("Tomorrow"));
+    // Worded for the day it shows, which is the dentist's day.
+    assert!(mine[0].body.starts_with("Today"), "{}", mine[0].body);
+    let early = app
+        .add(
+            format!(
+                "Flight {} 7am",
+                (chrono::Local::now().date_naive() + chrono::Duration::days(2)).format("%Y-%m-%d")
+            ),
+            "inbox".into(),
+            None,
+        )
+        .unwrap();
+    assert!(app.add_reminder(early.clone(), "1d".into()));
+    let flight: Vec<_> = app
+        .alarms(72, 60)
+        .into_iter()
+        .filter(|a| a.task_id == early)
+        .collect();
+    assert!(flight[0].body.starts_with("Tomorrow"), "{}", flight[0].body);
     assert!(app.remove_reminder(id.clone(), 60));
     assert_eq!(
         app.alarms(72, 60)

@@ -282,6 +282,8 @@ pub struct App {
     pub reminders: std::collections::VecDeque<super::reminder::Reminder>,
     /// Snoozed reminders: task id and when to show it again.
     pub snoozed: Vec<(String, chrono::NaiveDateTime)>,
+    /// Reminders handed to the system's notifications (Windows).
+    pub(crate) system: super::notify::SystemReminders,
     /// Stamps changed records so sync knows which copy is newer.
     tracker: crate::core::sync::Tracker,
     /// Sync with other computers, while it is switched on.
@@ -372,6 +374,7 @@ impl App {
             preview_open: None,
             reminders: Default::default(),
             snoozed: Vec::new(),
+            system: Default::default(),
             tracker: crate::core::sync::Tracker::new(&data),
             sync: None,
             cloud: None,
@@ -1319,6 +1322,8 @@ impl App {
             self.last_due_check = Some(Instant::now());
             self.check_due(first);
         }
+        self.system_tick();
+        self.open_requests();
         let auto = self.data.settings.auto_export.clone();
         if auto.enabled
             && !auto.folder.is_empty()
@@ -1359,8 +1364,9 @@ impl App {
         let now = self.now();
         self.wake_snoozed(now);
         for (id, key) in self.data.reminders_due(now) {
-            let fresh = self.notified.insert(key);
-            if fresh && !first {
+            let fresh = self.notified.insert(key.clone());
+            // Windows shows the ones it was handed by itself.
+            if fresh && !first && !self.system.handed.contains(&key) {
                 if let Some(reminder) = self.reminder_for(&id) {
                     self.remind(reminder);
                 }
