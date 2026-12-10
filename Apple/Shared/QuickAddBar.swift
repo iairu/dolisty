@@ -30,7 +30,10 @@ struct QuickAddBar: View {
                 }
             }
             HStack(spacing: 8) {
-                TextField(placeholder, text: $text)
+                TextField(placeholder, text: $text, prompt: Text(placeholder))
+                    // In a form (a task's subtasks) the hint shows inside the
+                    // field, not as a label beside it.
+                    .labelsHidden()
                     .textFieldStyle(.roundedBorder)
                     .focused($focused)
                     .submitLabel(.done)
