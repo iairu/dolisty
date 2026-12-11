@@ -1049,5 +1049,8 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 задаёт приоритет, #имя — проект, @имя — метку, +имя — для кого она. Даты и повторы читаются из текста (на английском).",
   "Dolisty cannot open {link}.": "Dolisty не может открыть {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty не удалось прочитать {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "На Mac можно также открыть файл .eml в Dolisty, перетащить его на Dolisty в Dock или выделить текст в любом приложении и выбрать «Save to Dolisty» в меню «Службы» этого приложения."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "На Mac можно также открыть файл .eml в Dolisty, перетащить его на Dolisty в Dock или выделить текст в любом приложении и выбрать «Save to Dolisty» в меню «Службы» этого приложения.",
+  "Get help on GitHub": "Помощь на GitHub",
+  "Submit feedback…": "Отправить отзыв…",
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Вопросы, проблемы и идеи принимаются в GitHub Issues. Создайте новый issue, и мы вам ответим."
 }

@@ -136,6 +136,15 @@ struct SettingsView: View {
                 .font(.footnote)
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            Text(T("Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you."))
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
+            Link(T("Get help on GitHub"), destination: Support.getHelp)
+                .font(.footnote)
+            Link(T("Submit feedback…"), destination: Support.feedback(version: appVersion))
+                .font(.footnote)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

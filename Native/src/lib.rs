@@ -20,6 +20,7 @@ pub mod net;
 pub mod ollama;
 #[cfg(feature = "gui")]
 pub mod sound;
+pub mod support;
 #[cfg(all(windows, feature = "gui"))]
 pub mod toast;
 #[cfg(feature = "gui")]

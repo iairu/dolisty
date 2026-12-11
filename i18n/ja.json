@@ -939,5 +939,8 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1〜p4 で優先度、#名前 でプロジェクト、@名前 でタグ、+名前 で担当を設定します。日付と繰り返しは文中から読み取られます(英語)。",
   "Dolisty cannot open {link}.": "Dolisty は {link} を開けません。",
   "Dolisty could not read {name}: {error}": "Dolisty は {name} を読み込めませんでした: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac では、.eml ファイルを Dolisty で開いたり、Dock の Dolisty にドロップしたり、任意のアプリでテキストを選択してそのアプリの「サービス」メニューから「Save to Dolisty」を選んだりすることもできます。"
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac では、.eml ファイルを Dolisty で開いたり、Dock の Dolisty にドロップしたり、任意のアプリでテキストを選択してそのアプリの「サービス」メニューから「Save to Dolisty」を選んだりすることもできます。",
+  "Get help on GitHub": "GitHub でヘルプを見る",
+  "Submit feedback…": "フィードバックを送信…",
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "質問、不具合、アイデアは GitHub Issues へどうぞ。新しい Issue を作成していただければ、こちらからお返事します。"
 }

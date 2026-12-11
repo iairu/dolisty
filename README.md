@@ -36,7 +36,7 @@
   <a href="#roadmap">Roadmap</a> ·
   <a href="https://dolisty.app/trust">Privacy</a> ·
   <a href="https://dolisty.app/brand">Brand book</a> ·
-  <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
+  <a href="#support">Get help</a>
 </p>
 
 <p align="center">
@@ -55,6 +55,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Screenshots](#screenshots)
 * [How Dolisty compares](#how-dolisty-compares)
 * [Download](#download)
+* [Support](#support)
 * [Project status](#project-status)
 * [Features](#features)
 * [Quick add syntax](#quick-add-syntax)
@@ -353,6 +354,17 @@ Installers are published on the [Releases page](https://github.com/iairu/dolisty
 
 The newest release is **[Dolisty 0.5.3](https://github.com/iairu/dolisty/releases/latest)**. Builds from the latest `master` are also kept as artifacts of the [Dolisty](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml), [mobile](https://github.com/iairu/dolisty/actions/workflows/mobile.yml) and [Apple](https://github.com/iairu/dolisty/actions/workflows/apple.yml) workflows (you need to be signed in to GitHub to download them). The `v0.1.0` release is the old Svelte/Tauri app.
 
+## Support
+
+[GitHub Issues](https://github.com/iairu/dolisty/issues) is where you get help with Dolisty. **[Open a new issue](https://github.com/iairu/dolisty/issues/new/choose) and we will get back to you.** Pick the kind of issue that fits:
+
+* **[Report a problem](https://github.com/iairu/dolisty/issues/new?template=bug_report.yml)**: something doesn't work the way it should.
+* **[Suggest an idea](https://github.com/iairu/dolisty/issues/new?template=feature_request.yml)**: a feature or a change you'd like (check [Feature gaps](https://dolisty.app/feature-gaps) first).
+* **[Ask a question](https://github.com/iairu/dolisty/issues/new?template=question.yml)**: how something works or how to set it up.
+* **[Send feedback](https://github.com/iairu/dolisty/issues/new?template=feedback.yml)**: anything else you'd like to tell us.
+
+The apps link here too: **Help → Submit feedback…** in the Mac menu bar, and the **Help** section of Settings on Windows, Linux, the web app, Android and iPhone, which open a new issue with your version and platform filled in. The [documentation](https://dolisty.app/docs) covers setting up and using every feature. Please report security problems privately (see [Security](#security)), not in a public issue.
+
 ## Project status
 
 Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four workflows build and test it on every change; the badges at the top show their current state.
@@ -374,7 +386,7 @@ Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four
 | macOS | 🧪 The desktop app (macOS 11+, Apple silicon and Intel) built and click-tested in CI as a `.dmg`; not notarized yet. |
 | Sync | ✅ Covered by unit tests on desktop and phones; real-world testing on more networks is welcome. |
 
-Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
+Found a problem or have a question? [Open a new issue](https://github.com/iairu/dolisty/issues/new/choose) and we will get back to you (see [Support](#support)).
 
 ## Features
 
