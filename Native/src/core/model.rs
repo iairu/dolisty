@@ -594,6 +594,9 @@ pub struct Settings {
     pub shares: Vec<ShareSettings>,
     /// Claude's access through `dolisty mcp` (see `crate::mcp`).
     pub mcp: McpSettings,
+    /// Addresses told about task changes made on this device (see
+    /// `core::webhook`). Kept on this device, like the other settings.
+    pub webhooks: Vec<crate::core::webhook::Webhook>,
 }
 
 /// Let Claude (Claude Desktop, Claude Code) read and manage tasks through
@@ -749,6 +752,7 @@ impl Default for Settings {
             shares: Vec::new(),
             assistant: AssistantSettings::default(),
             mcp: McpSettings::default(),
+            webhooks: Vec::new(),
         }
     }
 }

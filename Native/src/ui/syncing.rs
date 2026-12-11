@@ -35,7 +35,10 @@ impl App {
         // Changes made here since the last save get their stamps first, so
         // they win over older copies from elsewhere.
         self.stamp_changes();
+        // Webhooks hear about this window's own changes, not the merged ones.
+        self.hooks_fire();
         let merged = sync::merge(&mut self.data, doc);
+        self.hooks_rebase();
         if merged.any() {
             self.reset_tracker();
             self.after_history();
