@@ -3,7 +3,7 @@
 > Dolisty is a free, open-source (MIT) to-do list app and task manager for Windows, macOS, Linux, Android, iPhone and the web. The Windows, Mac and Linux apps are written in Rust, the iPhone and iPad apps are native SwiftUI, the Android app is native Kotlin, and the web app at https://dolisty.app/app/ runs in any browser, offline too. No account: tasks stay in one JSON file on the user's device and sync between devices end-to-end encrypted, over the local network with a pairing code or through the user's own Dropbox or WebDAV folder.
 
 Key facts:
-- Version 0.5.7 (December 2026). Free, no paid plan, no ads, no account, no telemetry.
+- Version 0.5.8 (December 2026). Free, no paid plan, no ads, no account, no telemetry.
 - Downloads: .msi for Windows, .dmg for macOS 11+, AppImage and .deb for Linux, .apk for Android 8+, .ipa for iOS 15+ (sideloaded, not in the app stores yet).
 - Nested subtasks with no depth limit and a mind map for every task.
 - Views: list, board (kanban), calendar (month and week), Eisenhower matrix, timeline, Plan my day, Someday, Logbook.
