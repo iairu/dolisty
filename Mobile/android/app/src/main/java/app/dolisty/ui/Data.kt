@@ -169,20 +169,16 @@ class DData(root: JSONObject) {
     fun sectionsOf(project: String?): List<DSection> =
         if (project == null) emptyList() else sections.filter { it.projectId == project }.sortedBy { it.sortOrder ?: 0.0 }
 
-    /** Groups in their order, Default first (the desktop's rules). */
+    /** The drawer's groups and their projects, in the core's order (the desktop's rules: Default first, unknown groups' projects in Default). */
+    private val coreGroups by lazy { Texts.core.projectGroups() }
+
     val orderedGroups: List<DGroup> by lazy {
-        val sorted = groups.sortedWith(compareBy({ it.id != "default" }, { it.sortOrder ?: 0.0 }))
-        if (sorted.any { it.id == "default" }) sorted else listOf(DGroup("default", T("Default"), 0.0)) + sorted
+        coreGroups.map { g -> DGroup(g.id, g.name, groups.firstOrNull { it.id == g.id }?.sortOrder) }
     }
 
-    /** A group's projects; those of an unknown group are in Default. */
-    fun projectsIn(group: String): List<DProject> {
-        val known = groups.map { it.id }.toSet()
-        return projects.filter { p ->
-            val g = p.parentId
-            if (g != null && g in known) g == group else group == "default"
-        }.sortedBy { it.sortOrder ?: 0.0 }
-    }
+    /** A group's projects, in order. */
+    fun projectsIn(group: String): List<DProject> =
+        coreGroups.firstOrNull { it.id == group }?.projectIds?.mapNotNull { project(it) } ?: emptyList()
 
     companion object {
         fun parse(json: String): DData = try {
@@ -190,9 +186,6 @@ class DData(root: JSONObject) {
         } catch (_: Exception) {
             DData(JSONObject())
         }
-
-        /** The next sort order after every record's. */
-        fun nextOrder(orders: List<Double?>): Double = (orders.filterNotNull().maxOrNull() ?: 0.0) + 1
     }
 }
 

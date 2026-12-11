@@ -553,18 +553,11 @@ impl App {
             );
         });
         if add && !self.habit_draft.name.trim().is_empty() {
-            let mut days = std::mem::take(&mut self.habit_draft.days);
-            days.sort_unstable();
-            let palette = ["#1E9E6A", "#2468D8", "#6D4AE8", "#E07B00", "#C2378A"];
-            let habit = Habit {
-                name: self.habit_draft.name.trim().to_string(),
-                days_of_week: if days.len() == 7 { Vec::new() } else { days },
-                color: palette[self.data.habits.len() % palette.len()].into(),
-                ..Habit::default()
-            };
+            let days = std::mem::take(&mut self.habit_draft.days);
+            let name = self.habit_draft.name.clone();
             self.habit_draft.name.clear();
             self.checkpoint(t("Add habit"));
-            self.data.habits.push(habit);
+            self.data.new_habit(&name, None, &days);
             self.touch();
         }
         if !toggles.is_empty() {

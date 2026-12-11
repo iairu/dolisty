@@ -201,36 +201,24 @@ extension DData {
         return (sections ?? []).filter { $0.projectId == project }.sorted { ($0.sortOrder ?? 0) < ($1.sortOrder ?? 0) }
     }
 
-    /// Groups in their order, Default first (the desktop's rules).
+    /// Groups in their order, Default first, from the core (the desktop's rules).
     var orderedGroups: [DGroup] {
-        var groups = (projectGroups ?? []).sorted { a, b in
-            if (a.id == "default") != (b.id == "default") { return a.id == "default" }
-            return (a.sortOrder ?? 0) < (b.sortOrder ?? 0)
+        let known = projectGroups ?? []
+        return AppModel.shared.core.projectGroups().map { g in
+            DGroup(id: g.id, name: g.name, isCollapsed: known.first { $0.id == g.id }?.isCollapsed ?? false,
+                   sortOrder: known.first { $0.id == g.id }?.sortOrder)
         }
-        if !groups.contains(where: { $0.id == "default" }) {
-            groups.insert(DGroup(id: "default", name: T("Default"), isCollapsed: false, sortOrder: 0), at: 0)
-        }
-        return groups
     }
 
-    /// A group's projects; those of an unknown group are in Default.
+    /// A group's projects in order; those of an unknown group are in Default.
     func projects(in group: String) -> [DProject] {
-        let known = Set((projectGroups ?? []).map { $0.id })
-        return (projects ?? [])
-            .filter { p in
-                if let g = p.parentId, known.contains(g) { return g == group }
-                return group == "default"
-            }
-            .sorted { ($0.sortOrder ?? 0) < ($1.sortOrder ?? 0) }
+        guard let ids = AppModel.shared.core.projectGroups().first(where: { $0.id == group })?.projectIds else { return [] }
+        let all = projects ?? []
+        return ids.compactMap { id in all.first { $0.id == id } }
     }
 
     var orderedFilters: [DFilter] {
         (filters ?? []).sorted { ($0.sortOrder ?? 0) < ($1.sortOrder ?? 0) }
-    }
-
-    /// The next sort order after every record's.
-    static func nextOrder(_ orders: [Double?]) -> Double {
-        (orders.compactMap { $0 }.max() ?? 0) + 1
     }
 }
 

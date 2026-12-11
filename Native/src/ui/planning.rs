@@ -5,7 +5,7 @@ use super::app::{Action, App, Dialog, Mode, Page, TaskDrag};
 use super::theme;
 use super::widgets;
 use crate::core::filter;
-use crate::core::model::{SavedFilter, Task};
+use crate::core::model::Task;
 use crate::core::ops::{self, View};
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
@@ -179,18 +179,13 @@ impl App {
                         f.query = query;
                         f.id.clone()
                     }
-                    None => {
-                        let palette = ["#2468D8", "#6D4AE8", "#1E9E6A", "#C2378A", "#E07B00"];
-                        let f = SavedFilter {
-                            name,
-                            query,
-                            color: palette[self.data.filters.len() % palette.len()].into(),
-                            ..SavedFilter::default()
-                        };
-                        let id = f.id.clone();
-                        self.data.filters.push(f);
-                        id
-                    }
+                    None => match self.data.new_filter(&name, &query, None) {
+                        Some(id) => id,
+                        None => {
+                            self.history.discard();
+                            return;
+                        }
+                    },
                 };
                 self.touch();
                 self.apply(Action::Go(View::Filter(id)));
