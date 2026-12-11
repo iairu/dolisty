@@ -2,12 +2,17 @@ name: Builds and release
 
 # Pushes to develop and master: every check and every app build (the
 # workflows below, called with all their jobs; pull requests only get the
-# basic checks). On master, once all of them have passed, the apps are
-# published as a GitHub release:
+# basic checks).
 #
-#   dolisty-v<version>           the first master build of a version
-#                                (the version is Native/Cargo.toml's)
-#   dolisty-v<version>-<commit>  later master builds of the same version
+# Releases: only a merged develop -> master pull request publishes one,
+# once all of the builds below have passed. It is named after the version
+# in Native/Cargo.toml: "dolisty-v<version>", "Dolisty <version>". Any other
+# push to master (a website fix, a hotfix PR from another branch, a direct
+# push) is built and tested but publishes nothing. If that version already
+# has a release the job fails instead of publishing a copy: bump the version
+# on develop first (Scripts/version.sh bump). release-pr.yml checks this on
+# the release PR before it is merged. Re-running a release run for the same
+# commit finishes that release.
 #
 # After a release, the "website" job points dolisty.app's download links
 # at it and commits that to master. The website itself deploys through
@@ -60,39 +65,58 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /Native/Cargo.toml
-            /Native/packaging/RELEASE_NOTES.md
-          sparse-checkout-cone-mode: false
+      - name: Is this a release?
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The pull request this commit merged into master, if it came from develop.
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq \
+            '[.[] | select(.base.ref == "master" and .head.ref == "develop"
+                 and .head.repo.full_name == .base.repo.full_name
+                 and .merged_at != null and .merge_commit_sha == "'"$GITHUB_SHA"'")][0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "Not a develop -> master release PR merge: no release." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version=$(Scripts/version.sh check)
+          tag="dolisty-v$version"
+          # A tag that already exists is fine only on this very commit (a re-run).
+          if existing=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha 2> /dev/null); then
+            if [ "$existing" != "$GITHUB_SHA" ]; then
+              echo "::error::$tag is already released (from ${existing::7}). Release PR #$pr did not bump the version. Bump it on develop (Scripts/version.sh bump) and open a new release PR; nothing was published."
+              exit 1
+            fi
+            echo "$tag is this commit's release: finishing it."
+          fi
+          { echo "release=true"; echo "version=$version"; echo "tag=$tag"; echo "pr=$pr"; } >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v8
+        if: steps.gate.outputs.release == 'true'
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
       - uses: actions/download-artifact@v8
+        if: steps.gate.outputs.release == 'true'
         with:
           name: dolisty-windows-installer
           path: installers
       - uses: actions/download-artifact@v8
+        if: steps.gate.outputs.release == 'true'
         with:
           name: dolisty-android
           path: installers
       - name: Create the release
         id: publish
+        if: steps.gate.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          version: ${{ steps.gate.outputs.version }}
+          tag: ${{ steps.gate.outputs.tag }}
         run: |
-          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Native/Cargo.toml | head -n1)
-          tag="dolisty-v$version" title="Dolisty $version"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            short=${GITHUB_SHA::7}
-            tag="$tag-$short" title="$title ($short)"
-          fi
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            echo "$tag is already released"; echo "tag=$tag" >> "$GITHUB_OUTPUT"; exit 0
-          fi
+          title="Dolisty $version"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
           notes=()

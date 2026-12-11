@@ -1,0 +1,43 @@
+name: Release PR
+
+# Pull requests into master. Only a merged develop -> master pull request
+# publishes a release (builds.yml), named after develop's version:
+# "dolisty-v<version>". Every release has its own version, never a
+# commit-suffixed copy of an old one, so this check fails a release PR
+# whose version is already released or not written the same everywhere.
+# Fix it on develop with Scripts/version.sh bump (see that script).
+#
+# Pull requests into master from any other branch (website fixes, hotfixes)
+# never publish a release; this only says so.
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Release version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Not a release
+        if: github.head_ref != 'develop' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "Merging ${{ github.head_ref }} into master publishes no release: only develop -> master pull requests do." | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        if: github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository
+      - name: The version is new and the same everywhere
+        if: github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(Scripts/version.sh check)
+          tag="dolisty-v$version"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" > /dev/null 2>&1; then
+            echo "::error::$tag is already released. Bump the version on develop first (Scripts/version.sh bump, in its own pull request), then this release PR will publish it."
+            exit 1
+          fi
+          echo "Merging this publishes **Dolisty $version** ($tag)." | tee -a "$GITHUB_STEP_SUMMARY"
