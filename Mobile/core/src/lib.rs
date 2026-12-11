@@ -264,6 +264,9 @@ pub struct CloudInfo {
     pub wrong_passphrase: bool,
     /// The sign-in stopped working: sign in again.
     pub signed_out: bool,
+    /// The App key of the person's own Dropbox app, or empty for
+    /// Dolisty's (see [`Dolisty::set_dropbox_app_key`]).
+    pub dropbox_app_key: String,
 }
 
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
@@ -339,6 +342,7 @@ impl State {
         let backend = match c.provider.as_str() {
             "dropbox" if !c.dropbox_token.is_empty() => Backend::Dropbox {
                 refresh_token: c.dropbox_token.clone(),
+                app_key: c.dropbox_app_key.clone(),
             },
             "webdav" if !c.webdav_url.trim().is_empty() => Backend::WebDav {
                 folder: c.webdav_url.clone(),
@@ -1398,15 +1402,53 @@ impl Dolisty {
             error: status.error,
             wrong_passphrase: status.wrong_passphrase,
             signed_out: status.signed_out,
+            dropbox_app_key: c.dropbox_app_key.clone(),
         }
+    }
+
+    /// Sign in to Dropbox through the person's own Dropbox app from now on
+    /// (empty: Dolisty's), for when Dolisty's app cannot link more people.
+    /// Only before signing in: a sign-in belongs to the app it was made
+    /// with. Returns an error to show, or `None`.
+    pub fn set_dropbox_app_key(&self, key: String) -> Option<String> {
+        let key = key.trim().to_string();
+        if !cloud::dropbox_key_ok(&key) {
+            return Some(
+                text("That does not look like an App key: it is letters and digits, like 1a2b3c4d5e6f7g8.")
+                    .into(),
+            );
+        }
+        let mut s = self.lock();
+        let c = &s.data.settings.cloud;
+        if c.enabled && !c.dropbox_token.is_empty() && c.dropbox_app_key != key {
+            return Some(text("Turn cloud sync off first, then sign in with the other app.").into());
+        }
+        s.data.settings.cloud.dropbox_app_key = key;
+        s.commit();
+        None
+    }
+
+    /// The steps for making a Dropbox app of one's own, for the phone and
+    /// Mac apps (they need no redirect address: Dropbox shows a code).
+    pub fn own_dropbox_app_steps(&self) -> Vec<String> {
+        [
+            "1. In the Dropbox App Console, choose Create app, then Scoped access and App folder. Name it anything without the word Dropbox, for example \"Dolisty sync\" and your name.",
+            "2. On the Permissions tab, tick files.content.read and files.content.write, then Submit.",
+            "3. Leave Allow public clients on. This app needs no redirect address; the web app needs its own page's address under OAuth 2 Redirect URIs.",
+            "4. Copy the App key from the Settings tab here (never the App secret). Use the same key on every device: each Dropbox app has its own folder, so devices on different apps do not see each other.",
+        ]
+        .into_iter()
+        .map(|step| text(step).to_string())
+        .collect()
     }
 
     /// The Dropbox page to open for signing in. Dropbox then shows a code
     /// to paste into [`Dolisty::dropbox_finish`].
     pub fn dropbox_sign_in_url(&self) -> String {
-        let pkce = Pkce::new();
+        let mut s = self.lock();
+        let pkce = Pkce::with_key(&s.data.settings.cloud.dropbox_app_key);
         let url = pkce.dropbox_url(None);
-        self.lock().pkce = Some(pkce);
+        s.pkce = Some(pkce);
         url
     }
 
@@ -1420,6 +1462,7 @@ impl Dolisty {
         let Some(pkce) = self.lock().pkce.clone() else {
             return Some(text("The Dropbox sign-in did not match; try again.").into());
         };
+        let app_key = pkce.app_key.clone();
         match pollster::block_on(cloud::dropbox_sign_in(code, pkce, None)) {
             Ok(token) => {
                 let mut s = self.lock();
@@ -1429,6 +1472,7 @@ impl Dolisty {
                     provider: "dropbox".into(),
                     passphrase: passphrase.trim().to_string(),
                     dropbox_token: token,
+                    dropbox_app_key: app_key,
                     ..CloudSettings::default()
                 };
                 s.commit();
@@ -1468,6 +1512,7 @@ impl Dolisty {
             webdav_url: url,
             webdav_user: user,
             webdav_password: password,
+            dropbox_app_key: s.data.settings.cloud.dropbox_app_key.clone(),
             ..CloudSettings::default()
         };
         s.commit();
@@ -1504,12 +1549,14 @@ impl Dolisty {
             s.data.settings.cloud.provider = c.provider;
             s.data.settings.cloud.webdav_url = c.webdav_url;
             s.data.settings.cloud.webdav_user = c.webdav_user;
+            s.data.settings.cloud.dropbox_app_key = c.dropbox_app_key.clone();
             s.cloud = None;
             s.commit();
-            c.dropbox_token
+            (c.dropbox_token, c.dropbox_app_key)
         };
+        let (token, app_key) = token;
         if !token.is_empty() {
-            cloud::spawn(cloud::dropbox_sign_out(token));
+            cloud::spawn(cloud::dropbox_sign_out(token, app_key));
         }
     }
 

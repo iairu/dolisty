@@ -20,12 +20,33 @@ pub struct CloudUi {
     pub webdav_url: String,
     pub webdav_user: String,
     pub webdav_password: String,
+    /// The App key of the person's own Dropbox app (empty: Dolisty's).
+    pub dropbox_app_key: String,
+    /// The "Use your own Dropbox app" steps are open.
+    pub own_app_open: bool,
     /// The desktop sign-in: Dropbox shows a code to paste back.
     pub pkce: Option<Pkce>,
     pub code: String,
     /// A sign-in or a server check under way.
     pub waiting: Option<Receiver<Result<CloudSettings, String>>>,
     pub error: Option<String>,
+}
+
+/// The steps for making a Dropbox app of one's own, for this platform.
+fn own_app_steps() -> Vec<String> {
+    let mut steps = vec![
+        t("1. In the Dropbox App Console, choose Create app, then Scoped access and App folder. Name it anything without the word Dropbox, for example \"Dolisty sync\" and your name.").to_string(),
+        t("2. On the Permissions tab, tick files.content.read and files.content.write, then Submit.").to_string(),
+    ];
+    #[cfg(target_arch = "wasm32")]
+    steps.push(tf!(
+        "3. On the Settings tab, add this page under OAuth 2 Redirect URIs: {address}",
+        address = crate::web::page_address()
+    ));
+    #[cfg(not(target_arch = "wasm32"))]
+    steps.push(t("3. Leave Allow public clients on. This app needs no redirect address; the web app needs its own page's address under OAuth 2 Redirect URIs.").to_string());
+    steps.push(t("4. Copy the App key from the Settings tab here (never the App secret). Use the same key on every device: each Dropbox app has its own folder, so devices on different apps do not see each other.").to_string());
+    steps
 }
 
 #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
@@ -42,6 +63,7 @@ impl App {
         let backend = match c.provider.as_str() {
             "dropbox" if !c.dropbox_token.is_empty() => Backend::Dropbox {
                 refresh_token: c.dropbox_token.clone(),
+                app_key: c.dropbox_app_key.clone(),
             },
             "webdav" if !c.webdav_url.trim().is_empty() => Backend::WebDav {
                 folder: c.webdav_url.clone(),
@@ -123,6 +145,7 @@ impl App {
         let pkce = Pkce {
             verifier: field("verifier"),
             state,
+            app_key: field("app_key"),
         };
         let passphrase = field("passphrase");
         self.cloud_ui.passphrase = passphrase.clone();
@@ -142,6 +165,7 @@ impl App {
         self.cloud_ui.waiting = Some(rx);
         self.cloud_ui.error = None;
         cloud::spawn(async move {
+            let app_key = pkce.app_key.clone();
             let result = cloud::dropbox_sign_in(code, pkce, redirect)
                 .await
                 .map(|token| CloudSettings {
@@ -149,6 +173,7 @@ impl App {
                     provider: "dropbox".into(),
                     passphrase,
                     dropbox_token: token,
+                    dropbox_app_key: app_key,
                     ..CloudSettings::default()
                 });
             let _ = tx.send(result);
@@ -156,13 +181,20 @@ impl App {
     }
 
     fn dropbox_start(&mut self) {
-        let pkce = Pkce::new();
+        // Signing in again keeps the app the token was made for.
+        let key = if self.data.settings.cloud.enabled {
+            self.data.settings.cloud.dropbox_app_key.clone()
+        } else {
+            self.cloud_ui.dropbox_app_key.trim().to_string()
+        };
+        let pkce = Pkce::with_key(&key);
         #[cfg(target_arch = "wasm32")]
         {
             let redirect = crate::web::page_address();
             let pending = serde_json::json!({
                 "verifier": pkce.verifier,
                 "state": pkce.state,
+                "app_key": pkce.app_key,
                 "passphrase": self.cloud_ui.passphrase.trim(),
             });
             let _ = crate::web::write_key(PENDING_KEY, &pending.to_string());
@@ -191,6 +223,7 @@ impl App {
             webdav_url: self.cloud_ui.webdav_url.trim().to_string(),
             webdav_user: self.cloud_ui.webdav_user.trim().to_string(),
             webdav_password: self.cloud_ui.webdav_password.clone(),
+            dropbox_app_key: self.cloud_ui.dropbox_app_key.trim().to_string(),
             ..CloudSettings::default()
         };
         cloud::spawn(async move {
@@ -209,12 +242,18 @@ impl App {
         let c = std::mem::take(&mut self.data.settings.cloud);
         self.cloud = None;
         if !c.dropbox_token.is_empty() {
-            cloud::spawn(cloud::dropbox_sign_out(c.dropbox_token));
+            cloud::spawn(cloud::dropbox_sign_out(
+                c.dropbox_token,
+                c.dropbox_app_key.clone(),
+            ));
         }
+        // The own Dropbox app stays picked for the next sign-in.
+        self.data.settings.cloud.dropbox_app_key = c.dropbox_app_key.clone();
         self.cloud_ui = CloudUi {
             provider: c.provider,
             webdav_url: c.webdav_url,
             webdav_user: c.webdav_user,
+            dropbox_app_key: c.dropbox_app_key,
             ..CloudUi::default()
         };
         self.settings_changed();
@@ -244,6 +283,12 @@ impl App {
                 _ => c.webdav_url.clone(),
             };
             ui.label(tf!("Syncing with {place}.", place = place));
+            if c.provider == "dropbox" && !c.dropbox_app_key.trim().is_empty() {
+                ui.label(muted(&tf!(
+                    "Through your own Dropbox app ({key}).",
+                    key = c.dropbox_app_key.trim()
+                )));
+            }
             let line = if status.busy {
                 t("Syncing…").to_string()
             } else if let Some(at) = status.last_sync {
@@ -310,6 +355,8 @@ impl App {
             } else {
                 c.provider.clone()
             };
+            self.cloud_ui.dropbox_app_key = c.dropbox_app_key.clone();
+            self.cloud_ui.own_app_open = !c.dropbox_app_key.trim().is_empty();
         }
         let waiting = self.cloud_ui.waiting.is_some();
         egui::Grid::new("settings-cloud")
@@ -367,7 +414,9 @@ impl App {
                 }
             });
         let pass_ok = self.cloud_ui.passphrase.trim().chars().count() >= MIN_PASSPHRASE;
-        let dropbox_ready = !cloud::DROPBOX_APP_KEY.is_empty();
+        let key_ok = cloud::dropbox_key_ok(&self.cloud_ui.dropbox_app_key);
+        let dropbox_ready =
+            key_ok && !cloud::dropbox_key(&self.cloud_ui.dropbox_app_key).is_empty();
         ui.add_space(4.0);
         ui.horizontal(|ui| {
             if self.cloud_ui.provider == "dropbox" {
@@ -397,13 +446,59 @@ impl App {
                     .color(p.accent_text),
             );
         }
-        if self.cloud_ui.provider == "dropbox" && !dropbox_ready {
+        if self.cloud_ui.provider == "dropbox" && key_ok && !dropbox_ready {
             ui.label(muted(t("This build of Dolisty has no Dropbox app key.")));
+        }
+        if self.cloud_ui.provider == "dropbox" {
+            self.own_dropbox_app(ui);
         }
         self.dropbox_code_box(ui);
         if let Some(e) = &self.cloud_ui.error {
             ui.label(egui::RichText::new(e).color(p.accent_text));
         }
+    }
+
+    /// "Use your own Dropbox app": an App key of the person's own, with the
+    /// steps to make one. Dropbox lets an app link only a limited number of
+    /// people until it approves the app, so this keeps sync working for
+    /// anyone who meets that limit.
+    fn own_dropbox_app(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let small = |text: String| {
+            egui::RichText::new(text)
+                .font(theme::body(12.0))
+                .color(p.muted)
+        };
+        ui.add_space(6.0);
+        egui::CollapsingHeader::new(t("Use your own Dropbox app"))
+            .id_salt("cloud-own-dropbox-app")
+            .open(self.cloud_ui.own_app_open.then_some(true))
+            .show(ui, |ui| {
+                ui.label(small(t("Optional. Dropbox lets a new app link only a limited number of people until it approves the app. If signing in fails for that reason, make a Dropbox app of your own in a few minutes; only you will use it.").into()));
+                for step in own_app_steps() {
+                    ui.label(small(step));
+                }
+                ui.hyperlink_to(
+                    t("Open the Dropbox App Console"),
+                    "https://www.dropbox.com/developers/apps",
+                );
+                ui.horizontal(|ui| {
+                    ui.label(t("App key"));
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.cloud_ui.dropbox_app_key)
+                            .hint_text(t("Empty: Dolisty's own app"))
+                            .desired_width(240.0)
+                            .id(Id::unique("cloud-dropbox-app-key")),
+                    );
+                });
+                if !cloud::dropbox_key_ok(&self.cloud_ui.dropbox_app_key) {
+                    ui.label(
+                        egui::RichText::new(t("That does not look like an App key: it is letters and digits, like 1a2b3c4d5e6f7g8."))
+                            .color(p.accent_text),
+                    );
+                }
+            });
+        self.cloud_ui.own_app_open = false;
     }
 
     /// The desktop sign-in: paste the code Dropbox shows.

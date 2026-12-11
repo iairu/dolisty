@@ -580,6 +580,15 @@ For devices that are not on the same network, and for the [web app](#web-app), D
 2. Type a passphrase, the same on every device. It encrypts your data before it leaves the device (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), so the provider only stores bytes it cannot read. Nobody can recover a forgotten passphrase.
 3. **Dropbox:** click *Sign in with Dropbox* and allow Dolisty. The web app comes straight back; the desktop app asks you to paste the code Dropbox shows. Dolisty only gets its own folder (*Apps* in your Dropbox), never the rest. **WebDAV:** type the folder's address, user name and an app password, and click *Connect*. For the web app, the server must allow the page's origin (CORS).
 
+**Your own Dropbox app (optional).** Dropbox lets an app link only a limited number of people until it approves the app for production. If signing in to Dropbox fails for that reason, open *Use your own Dropbox app* under the sign-in button and make one for yourself in the [Dropbox App Console](https://www.dropbox.com/developers/apps):
+
+1. *Create app* → *Scoped access* → *App folder*. Any name without the word "Dropbox" (Dropbox's naming rules), for example "Dolisty sync Anna".
+2. *Permissions* tab: tick `files.content.read` and `files.content.write`, then *Submit*.
+3. *Settings* tab: leave *Allow public clients (PKCE)* on. The desktop, Android, iPhone and Mac apps need no redirect URI (Dropbox shows a code to paste). The web app needs its own address under *OAuth 2 Redirect URIs* (for the hosted one, `https://dolisty.app/app/`); Settings shows the exact address.
+4. Copy the *App key* (never the App secret) into Dolisty, on every device. Each Dropbox app has its own folder (*Apps/&lt;your app's name&gt;*), so devices on different apps do not see each other's file.
+
+The app stays in development status, which is fine: it is linked only to your own account. The key is kept with the sign-in and stays when you sign out.
+
 Dolisty keeps one file, `dolisty.sync`, in that folder. Each device reads it every 30 seconds and a few seconds after you change something, merges it with its own copy exactly like network sync (the newest edit of each record wins), and writes the result back only if nobody else wrote in the meantime. A device with the wrong passphrase refuses the file and never overwrites it. Settings and attached files are not synced. The sign-in token stays in that device's settings.
 
 Why these two: Dropbox is the only big provider whose sign-in works entirely in a browser with no server of ours (OAuth with PKCE, CORS on the API) and stays signed in. Google Drive's browser sign-in needs a server-held secret or a new sign-in every hour, OneDrive signs browser apps out every 24 hours, MEGA has no OAuth (it would need your password), and iCloud needs Apple's paid developer program. WebDAV covers everyone who hosts their own. Builds can use their own Dropbox app with `DOLISTY_DROPBOX_KEY=<app key>`.

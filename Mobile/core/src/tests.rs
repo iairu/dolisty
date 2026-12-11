@@ -282,6 +282,24 @@ fn cloud_passphrase_must_be_long_enough() {
         .starts_with("https://www.dropbox.com/oauth2/authorize?"));
 }
 
+#[test]
+fn own_dropbox_app_key() {
+    let (_d, app) = open();
+    assert_eq!(app.cloud_info().dropbox_app_key, "");
+    assert!(app.set_dropbox_app_key("not a key".into()).is_some());
+    assert!(app.set_dropbox_app_key(" abc123def456ghi ".into()).is_none());
+    assert_eq!(app.cloud_info().dropbox_app_key, "abc123def456ghi");
+    assert!(app
+        .dropbox_sign_in_url()
+        .contains("client_id=abc123def456ghi&"));
+    // Signing out keeps the app picked for the next sign-in.
+    app.cloud_sign_out();
+    assert_eq!(app.cloud_info().dropbox_app_key, "abc123def456ghi");
+    assert_eq!(app.own_dropbox_app_steps().len(), 4);
+    assert!(app.set_dropbox_app_key("".into()).is_none());
+    assert!(!app.dropbox_sign_in_url().contains("abc123def456ghi"));
+}
+
 /// A WebDAV folder that keeps one file, with ETags and If-Match, enough
 /// for two phones to sync through it.
 fn fake_webdav() -> String {
