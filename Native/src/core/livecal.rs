@@ -38,7 +38,11 @@ pub fn etag_of(text: &str) -> String {
 
 fn wrap(components: &[String]) -> String {
     let mut out = String::new();
-    for l in ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Dolisty//Dolisty//EN"] {
+    for l in [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Dolisty//Dolisty//EN",
+    ] {
         ics::fold(l, &mut out);
     }
     for c in components {
@@ -62,7 +66,10 @@ pub fn read(path: &str, text: &str) -> Items {
         }
         let p = ics::prop(&line);
         let name = p.as_ref().map(|p| p.name.clone()).unwrap_or_default();
-        let value = p.as_ref().map(|p| p.value.trim().to_ascii_uppercase()).unwrap_or_default();
+        let value = p
+            .as_ref()
+            .map(|p| p.value.trim().to_ascii_uppercase())
+            .unwrap_or_default();
         match current.as_mut() {
             None => {
                 if name == "BEGIN" && value != "VCALENDAR" {
@@ -189,16 +196,27 @@ pub fn round(snap: &Snapshot, file: Option<&str>, name: &str, now: DateTime<Utc>
     let path = snap.calendar_url.as_str();
     let kind = snap.kind.unwrap_or(Kind::Event);
     let mut items = file.map(|f| read(path, f)).unwrap_or_default();
-    let listing: HashMap<String, String> =
-        items.items.iter().map(|(h, t)| (h.clone(), etag_of(t))).collect();
-    let known: HashMap<&str, &str> =
-        snap.links.iter().map(|l| (l.href.as_str(), l.etag.as_str())).collect();
+    let listing: HashMap<String, String> = items
+        .items
+        .iter()
+        .map(|(h, t)| (h.clone(), etag_of(t)))
+        .collect();
+    let known: HashMap<&str, &str> = snap
+        .links
+        .iter()
+        .map(|l| (l.href.as_str(), l.etag.as_str()))
+        .collect();
     let mut fetched: HashMap<String, (String, Remote)> = HashMap::new();
     let mut events = Vec::new();
     for (href, text) in &items.items {
         let etag = &listing[href];
-        let Some(remote) = plan::parse(text) else { continue };
-        if remote.kind == Kind::Event && !snap.adopt && !(remote.uid.ends_with("@dolisty") && remote.kind == kind) {
+        let Some(remote) = plan::parse(text) else {
+            continue;
+        };
+        if remote.kind == Kind::Event
+            && !snap.adopt
+            && !(remote.uid.ends_with("@dolisty") && remote.kind == kind)
+        {
             events.extend(ics::parse(text, name).events);
         }
         if known.get(href.as_str()) != Some(&etag.as_str()) {
@@ -206,8 +224,11 @@ pub fn round(snap: &Snapshot, file: Option<&str>, name: &str, now: DateTime<Utc>
         }
     }
     let steps = plan::plan(snap, &listing, &fetched);
-    let locals: HashMap<&str, &plan::Local> =
-        snap.locals.iter().map(|l| (l.task_id.as_str(), l)).collect();
+    let locals: HashMap<&str, &plan::Local> = snap
+        .locals
+        .iter()
+        .map(|l| (l.task_id.as_str(), l))
+        .collect();
     let mut links = snap.links.clone();
     let mut for_app = Vec::new();
     let mut written: Vec<String> = Vec::new();
@@ -218,16 +239,37 @@ pub fn round(snap: &Snapshot, file: Option<&str>, name: &str, now: DateTime<Utc>
     };
     for step in steps {
         match step {
-            Step::Push { task_id, uid, href, base, .. } => {
-                let Some(local) = locals.get(task_id.as_str()) else { continue };
+            Step::Push {
+                task_id,
+                uid,
+                href,
+                base,
+                ..
+            } => {
+                let Some(local) = locals.get(task_id.as_str()) else {
+                    continue;
+                };
                 let base = base.or_else(|| items.items.get(&href).cloned());
-                let text = plan::render(&uid, &local.item, kind, &local.reminders, base.as_deref(), now);
+                let text = plan::render(
+                    &uid,
+                    &local.item,
+                    kind,
+                    &local.reminders,
+                    base.as_deref(),
+                    now,
+                );
                 items.items.insert(href.clone(), text);
                 written.push(href.clone());
                 sent += 1;
                 set_link(
                     &mut links,
-                    CalDavLink { task_id, uid, href, etag: String::new(), hash: local.fingerprint.clone() },
+                    CalDavLink {
+                        task_id,
+                        uid,
+                        href,
+                        etag: String::new(),
+                        hash: local.fingerprint.clone(),
+                    },
                 );
             }
             Step::Delete { task_id, href } => {
@@ -236,11 +278,34 @@ pub fn round(snap: &Snapshot, file: Option<&str>, name: &str, now: DateTime<Utc>
                 sent += 1;
             }
             Step::Unlink { task_id } => links.retain(|l| l.task_id != task_id),
-            Step::Relink { task_id, uid, href, etag, hash } => {
-                set_link(&mut links, CalDavLink { task_id, uid, href, etag, hash })
+            Step::Relink {
+                task_id,
+                uid,
+                href,
+                etag,
+                hash,
+            } => set_link(
+                &mut links,
+                CalDavLink {
+                    task_id,
+                    uid,
+                    href,
+                    etag,
+                    hash,
+                },
+            ),
+            Step::Pull {
+                ref task_id,
+                ref href,
+                ref etag,
+                ref remote,
             }
-            Step::Pull { ref task_id, ref href, ref etag, ref remote }
-            | Step::Create { ref task_id, ref href, ref etag, ref remote } => {
+            | Step::Create {
+                ref task_id,
+                ref href,
+                ref etag,
+                ref remote,
+            } => {
                 let uid = links
                     .iter()
                     .find(|l| l.task_id == *task_id)
@@ -323,7 +388,14 @@ mod tests {
         let s = d.settings.calendar_syncs[0].clone();
         let snap = snapshot(d, &s, today());
         let r = round(&snap, file, "Upcoming", now());
-        take_in(d, "live", r.steps, r.links, &snap, today().and_hms_opt(9, 0, 0).unwrap());
+        take_in(
+            d,
+            "live",
+            r.steps,
+            r.links,
+            &snap,
+            today().and_hms_opt(9, 0, 0).unwrap(),
+        );
         r.text
     }
 
@@ -341,7 +413,10 @@ mod tests {
         let text = sync(&mut d, None).expect("the file is written");
         assert!(text.contains("X-WR-CALNAME:Upcoming"));
         assert!(text.contains("DTSTART:20261214T100000") && text.contains("DTEND:20261214T113000"));
-        assert!(text.contains("DTSTART;VALUE=DATE:20261215") && text.contains("DTEND;VALUE=DATE:20261218"));
+        assert!(
+            text.contains("DTSTART;VALUE=DATE:20261215")
+                && text.contains("DTEND;VALUE=DATE:20261218")
+        );
         assert!(!text.contains("Last week"), "only the view's tasks");
         assert_eq!(d.settings.calendar_syncs[0].links.len(), 2);
 
@@ -365,7 +440,10 @@ mod tests {
         assert_eq!(m.duration, Some(120));
         let t = d.task("t1").unwrap();
         assert_eq!(t.duration, Some(5 * 1440));
-        assert!(d.task("caldav-lunch-1").is_none(), "other apps' events only show");
+        assert!(
+            d.task("caldav-lunch-1").is_none(),
+            "other apps' events only show"
+        );
         // Taking the changes in leaves nothing to send back.
         let file = after.unwrap_or(edited.clone());
         assert_eq!(sync(&mut d, Some(&file)), None);
@@ -432,7 +510,11 @@ mod tests {
             "END:VCALENDAR",
             "BEGIN:VEVENT\r\nUID:meet-1\r\nDTSTART:20261216T120000\r\nDTEND:20261216T133000\r\nSUMMARY:Lunch with Eva\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:trip-1\r\nDTSTART;VALUE=DATE:20261220\r\nDTEND;VALUE=DATE:20261223\r\nSUMMARY:Ski trip\r\nEND:VEVENT\r\nEND:VCALENDAR",
         );
-        assert_eq!(sync(&mut d, Some(&more)), None, "taking in changes nothing there");
+        assert_eq!(
+            sync(&mut d, Some(&more)),
+            None,
+            "taking in changes nothing there"
+        );
         let lunch = d.task("caldav-meet-1").expect("an event became a task");
         assert_eq!(lunch.due_time.as_deref(), Some("12:00"));
         assert_eq!(lunch.duration, Some(90));
@@ -448,6 +530,9 @@ mod tests {
         // Ticked off: it stays in the calendar.
         d.toggle("caldav-meet-1", today().and_hms_opt(9, 0, 0).unwrap());
         let ticked = sync(&mut d, Some(&after));
-        assert!(ticked.as_deref().unwrap_or(&after).contains("Lunch with Eva and Jan"));
+        assert!(ticked
+            .as_deref()
+            .unwrap_or(&after)
+            .contains("Lunch with Eva and Jan"));
     }
 }

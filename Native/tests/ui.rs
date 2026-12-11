@@ -134,7 +134,8 @@ fn today_lists_overdue_and_today_with_subtasks() {
 
 #[test]
 fn sidebar_moves_between_views_and_pages() {
-    let mut t = start();
+    // Tall enough for every project above the sidebar's foot.
+    let mut t = harness_sized(demo_app(), 1240.0, 900.0);
     t.click("Inbox");
     assert_eq!(t.app().view, View::Inbox);
     assert!(t.has("Buy oat milk"));
@@ -149,6 +150,7 @@ fn sidebar_moves_between_views_and_pages() {
     for (label, page) in [
         ("Karma & Activity", Page::Karma),
         ("History Log", Page::History),
+        ("Integrations", Page::Integrations),
         ("Settings", Page::Settings),
     ] {
         t.click_first(label);
@@ -309,6 +311,7 @@ fn every_page_draws_in_every_theme() {
             Page::History,
             Page::Labels,
             Page::Settings,
+            Page::Integrations,
         ] {
             t.app().page = page;
             t.steps();
@@ -798,19 +801,56 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
 }
 
 #[test]
-fn claude_access_is_off_until_turned_on_in_settings() {
+fn ai_access_is_off_until_turned_on_in_integrations() {
     let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
     t.app().page = Page::Settings;
     t.steps();
-    assert!(t.has("Claude (MCP)"));
+    // Settings points to the page.
+    t.click("Open Integrations");
+    assert_eq!(t.app().page, Page::Integrations);
+    assert!(t.has("AI apps (MCP)"));
     assert!(!t.app().data.settings.mcp.enabled);
-    assert!(!t.has("Copy settings"), "no setup until it is on");
-    t.click("Let Claude use Dolisty");
+    assert!(!t.has_text("claude mcp add"), "no setup until it is on");
+    t.click("Let AI apps use Dolisty");
     assert!(t.app().data.settings.mcp.enabled);
-    assert!(t.has("Copy settings"));
     assert!(t.has_text("claude mcp add --scope user dolisty"));
-    t.click("Read only: Claude can look at tasks but not change them");
+    assert!(t.has_text("codex mcp add dolisty"));
+    assert!(t.has("Cursor"));
+    assert!(t.has("VS Code (GitHub Copilot)"));
+    t.click("Read only: AI apps can look at tasks but not change them");
     assert!(t.app().data.settings.mcp.read_only);
+}
+
+#[test]
+fn integrations_page_sets_up_webhooks_and_opens_each_card() {
+    let mut t = harness_sized(demo_app(), 1240.0, 4000.0);
+    t.click_first("Integrations");
+    assert_eq!(t.app().page, Page::Integrations);
+    t.click_first("Webhooks");
+    assert_eq!(
+        t.app().integration,
+        dolisty::ui::connect::Integration::Webhooks
+    );
+    t.click("Add a webhook");
+    assert_eq!(t.app().data.settings.webhooks.len(), 1);
+    t.app().data.settings.webhooks[0].url = "https://hooks.slack.com/services/T/B/x".into();
+    t.steps();
+    assert!(t.has_text("Slack message"));
+    t.click("Sign requests");
+    assert_eq!(t.app().data.settings.webhooks[0].secret.len(), 48);
+    t.click("a task is deleted");
+    assert!(t.app().data.settings.webhooks[0].wants("task.deleted"));
+    t.click("Remove");
+    assert!(t.app().data.settings.webhooks.is_empty());
+    // Every card opens, and those kept in Settings lead there.
+    for which in dolisty::ui::connect::Integration::ALL {
+        t.app().integration = which;
+        t.steps();
+    }
+    t.app().integration = dolisty::ui::connect::Integration::Calendars;
+    t.steps();
+    t.click("Open calendar settings");
+    assert_eq!(t.app().page, Page::Settings);
 }
 
 #[test]
@@ -1033,7 +1073,10 @@ fn calendar_sync_finds_calendars_and_starts() {
     };
     wait(&mut t);
     if live.is_none() {
-        assert!(t.app().caldav_ui.error.is_some(), "the failed search is shown");
+        assert!(
+            t.app().caldav_ui.error.is_some(),
+            "the failed search is shown"
+        );
         assert!(t.app().data.settings.calendar_syncs.is_empty());
         return;
     }
@@ -1057,7 +1100,14 @@ fn calendar_sync_finds_calendars_and_starts() {
     t.click("Stop");
     assert!(t.app().data.settings.calendar_syncs.is_empty());
     let _ = std::process::Command::new("curl")
-        .args(["-s", "-u", &format!("{}:{}", s.user, s.password), "-X", "DELETE", &s.calendar_url])
+        .args([
+            "-s",
+            "-u",
+            &format!("{}:{}", s.user, s.password),
+            "-X",
+            "DELETE",
+            &s.calendar_url,
+        ])
         .status();
 }
 
@@ -1110,19 +1160,32 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     t.app().caldav_ui.google_map = [("inbox".to_string(), 0usize)].into();
     t.steps();
     assert!(t.has("Projects and their Google calendars"));
-    t.h.get_by_role_and_label(Role::CheckBox, &first_project.name).click();
+    t.h.get_by_role_and_label(Role::CheckBox, &first_project.name)
+        .click();
     t.steps();
     t.click("Gym");
     t.steps();
-    let gym = t.app().data.projects.iter().find(|p| p.name == "Gym").expect("made").id.clone();
+    let gym = t
+        .app()
+        .data
+        .projects
+        .iter()
+        .find(|p| p.name == "Gym")
+        .expect("made")
+        .id
+        .clone();
     let map = t.app().caldav_ui.google_map.clone();
     assert_eq!(map.get(&format!("project:{}", first_project.id)), Some(&1));
     assert_eq!(map.get(&format!("project:{gym}")), Some(&2));
     t.click("Start syncing the ticked projects");
     let syncs = t.app().data.settings.calendar_syncs.clone();
     assert_eq!(syncs.len(), 3);
-    assert!(syncs.iter().all(|s| s.service == "google" && s.kind == "event"));
-    assert!(syncs.iter().any(|s| s.view == "inbox" && s.calendar_url.contains("someone@gmail.com")));
+    assert!(syncs
+        .iter()
+        .all(|s| s.service == "google" && s.kind == "event"));
+    assert!(syncs
+        .iter()
+        .any(|s| s.view == "inbox" && s.calendar_url.contains("someone@gmail.com")));
     // Every event a task, as a choice.
     t.click("Every event is a task");
     assert!(t.app().data.settings.calendar_events_as_tasks);
@@ -1136,7 +1199,11 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("upcoming.ics");
     let _ = std::fs::remove_file(&path);
-    t.app().live_file_start("upcoming", path.display().to_string(), dolisty::core::caldav::Kind::Event);
+    t.app().live_file_start(
+        "upcoming",
+        path.display().to_string(),
+        dolisty::core::caldav::Kind::Event,
+    );
     t.app().fixed_now = None;
     let wait = |t: &mut T, what: &dyn Fn(&mut T) -> bool| {
         let start = std::time::Instant::now();
@@ -1151,11 +1218,21 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     assert!(text.contains("X-WR-CALNAME:Dolisty · Upcoming"), "{text}");
     assert!(!t.app().data.settings.calendar_syncs[0].links.is_empty());
     // Another app renames the first event.
-    let line = text.lines().find(|l| l.starts_with("SUMMARY:")).unwrap().to_string();
+    let line = text
+        .lines()
+        .find(|l| l.starts_with("SUMMARY:"))
+        .unwrap()
+        .to_string();
     let edited = text.replacen(&line, "SUMMARY:Renamed elsewhere", 1);
     std::thread::sleep(std::time::Duration::from_millis(1100));
     std::fs::write(&path, edited).unwrap();
-    wait(&mut t, &|t| t.app().data.tasks.iter().any(|x| x.title == "Renamed elsewhere"));
+    wait(&mut t, &|t| {
+        t.app()
+            .data
+            .tasks
+            .iter()
+            .any(|x| x.title == "Renamed elsewhere")
+    });
     t.app().page = Page::Settings;
     t.steps();
     assert!(t.has("Show the file"));

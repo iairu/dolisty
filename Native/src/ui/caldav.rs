@@ -125,13 +125,19 @@ async fn google_find(user: String, password: String, ids: Vec<String>) -> Result
     };
     let principal = google_address(&user).replace("/events/", "/user/");
     if let Ok(f) = caldav::discover(account(principal)).await {
-        found.calendars.extend(f.calendars.into_iter().filter(|c| c.events));
+        found
+            .calendars
+            .extend(f.calendars.into_iter().filter(|c| c.events));
     }
     let mut wanted = vec![user.clone()];
     wanted.extend(ids);
     for id in wanted {
         let url = caldav::canonical(&google_address(&id));
-        if found.calendars.iter().any(|c| caldav::canonical(&c.url) == url) {
+        if found
+            .calendars
+            .iter()
+            .any(|c| caldav::canonical(&c.url) == url)
+        {
             continue;
         }
         match caldav::discover(account(google_address(&id))).await {
@@ -263,7 +269,13 @@ impl App {
     /// The tasks as they are now, to every sync that is on.
     pub(crate) fn caldav_publish(&self) {
         for (id, sync) in &self.caldav {
-            if let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.id == *id) {
+            if let Some(s) = self
+                .data
+                .settings
+                .calendar_syncs
+                .iter()
+                .find(|s| s.id == *id)
+            {
                 sync.publish(self.sync_snapshot(s));
             }
         }
@@ -351,11 +363,19 @@ impl App {
             if self.caldav.iter().any(|(i, _)| *i == id) {
                 continue;
             }
-            let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.id == id) else {
+            let Some(s) = self
+                .data
+                .settings
+                .calendar_syncs
+                .iter()
+                .find(|s| s.id == id)
+            else {
                 continue;
             };
             let wake = ctx.clone();
-            let sync = caldav::Sync::start(config, self.sync_snapshot(s), move || wake.request_repaint());
+            let sync = caldav::Sync::start(config, self.sync_snapshot(s), move || {
+                wake.request_repaint()
+            });
             self.caldav.push((id, sync));
         }
         let outcomes: Vec<(String, caldav::Outcome)> = self
@@ -364,7 +384,13 @@ impl App {
             .filter_map(|(id, s)| s.take().map(|o| (id.clone(), o)))
             .collect();
         for (id, outcome) in outcomes {
-            self.caldav_take_in(&id, outcome.steps, outcome.links, &outcome.based_on, outcome.events);
+            self.caldav_take_in(
+                &id,
+                outcome.steps,
+                outcome.links,
+                &outcome.based_on,
+                outcome.events,
+            );
         }
         #[cfg(not(target_arch = "wasm32"))]
         self.live_files_tick();
@@ -396,7 +422,13 @@ impl App {
         based_on: &Snapshot,
         events: Option<Vec<crate::core::model::CalendarEvent>>,
     ) {
-        let Some(at) = self.data.settings.calendar_syncs.iter().position(|s| s.id == id) else {
+        let Some(at) = self
+            .data
+            .settings
+            .calendar_syncs
+            .iter()
+            .position(|s| s.id == id)
+        else {
             return;
         };
         let before_links = self.data.settings.calendar_syncs[at].links.clone();
@@ -405,7 +437,13 @@ impl App {
         }
         let now = self.now();
         let changed = plan::take_in(&mut self.data, id, steps, links, based_on, now);
-        if let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.id == id) {
+        if let Some(s) = self
+            .data
+            .settings
+            .calendar_syncs
+            .iter()
+            .find(|s| s.id == id)
+        {
             let snap = self.sync_snapshot(s);
             if let Some((_, sync)) = self.caldav.iter().find(|(i, _)| i == id) {
                 sync.taken_in(snap.clone());
@@ -445,17 +483,22 @@ impl App {
             .filter(|s| s.enabled && s.service == "file" && !s.calendar_url.trim().is_empty())
             .cloned()
             .collect();
-        self.live_files.retain(|id, _| files.iter().any(|f| f.id == *id));
+        self.live_files
+            .retain(|id, _| files.iter().any(|f| f.id == *id));
         for s in files {
             let snap = self.sync_snapshot(&s);
             let path = std::path::PathBuf::from(s.calendar_url.trim());
             let modified = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
             let state = self.live_files.entry(s.id.clone()).or_default();
-            let quiet = state.at.is_some_and(|a| a.elapsed() < Duration::from_millis(1500));
+            let quiet = state
+                .at
+                .is_some_and(|a| a.elapsed() < Duration::from_millis(1500));
             let due = state.poke
                 || state.snap.as_ref() != Some(&snap)
                 || state.modified != modified
-                || state.at.is_none_or(|a| a.elapsed() >= Duration::from_secs(60));
+                || state
+                    .at
+                    .is_none_or(|a| a.elapsed() >= Duration::from_secs(60));
             if !due || (quiet && !state.poke) {
                 continue;
             }
@@ -471,7 +514,8 @@ impl App {
                     continue;
                 }
             };
-            let round = livecal::round(&snap, file.as_deref(), &s.calendar_name, chrono::Utc::now());
+            let round =
+                livecal::round(&snap, file.as_deref(), &s.calendar_name, chrono::Utc::now());
             let mut error = None;
             if let Some(text) = &round.text {
                 if let Err(e) = std::fs::write(&path, text) {
@@ -530,7 +574,10 @@ impl App {
     /// The pairs to offer first: the main calendar with the Inbox, and each
     /// calendar with the project of its name, if there is one. Calendars
     /// already synced are left out.
-    fn google_default_map(&self, calendars: &[Calendar]) -> std::collections::BTreeMap<String, usize> {
+    fn google_default_map(
+        &self,
+        calendars: &[Calendar],
+    ) -> std::collections::BTreeMap<String, usize> {
         let user = self.caldav_ui.user.trim().to_lowercase();
         let mut map = std::collections::BTreeMap::new();
         for (i, cal) in calendars.iter().enumerate() {
@@ -551,7 +598,8 @@ impl App {
                 .iter()
                 .find(|p| p.name.trim().eq_ignore_ascii_case(cal.name.trim()))
             {
-                map.entry(View::Project(p.id.clone()).sync_id()).or_insert(i);
+                map.entry(View::Project(p.id.clone()).sync_id())
+                    .or_insert(i);
             }
         }
         map
@@ -563,7 +611,9 @@ impl App {
         let mut started = 0;
         let mut used: Vec<String> = Vec::new();
         for (view, i) in self.caldav_ui.google_map.clone() {
-            let Some(cal) = calendars.get(i) else { continue };
+            let Some(cal) = calendars.get(i) else {
+                continue;
+            };
             let url = caldav::canonical(&cal.url);
             let taken = used.contains(&url)
                 || self
@@ -613,7 +663,9 @@ impl App {
                 .color(p.muted)
         };
         ui.add_space(6.0);
-        ui.label(egui::RichText::new(t("Projects and their Google calendars")).font(theme::semi(13.0)));
+        ui.label(
+            egui::RichText::new(t("Projects and their Google calendars")).font(theme::semi(13.0)),
+        );
         ui.label(muted(t("Tick the projects to sync and choose each one's calendar. Projects left unticked stay out of Google Calendar.")));
         let mut rows: Vec<(String, String)> = vec![(View::Inbox.sync_id(), t("Inbox").to_string())];
         let mut projects: Vec<(String, String)> = self
@@ -657,7 +709,12 @@ impl App {
                     }
                     if let Some(at) = self.caldav_ui.google_map.get_mut(&view) {
                         egui::ComboBox::from_id_salt(("google-cal", &view))
-                            .selected_text(calendars.get(*at).map(|c| c.name.clone()).unwrap_or_default())
+                            .selected_text(
+                                calendars
+                                    .get(*at)
+                                    .map(|c| c.name.clone())
+                                    .unwrap_or_default(),
+                            )
                             .show_ui(ui, |ui| {
                                 for (i, c) in calendars.iter().enumerate() {
                                     ui.selectable_value(at, i, &c.name);
@@ -673,8 +730,13 @@ impl App {
         let names: Vec<String> = calendars
             .iter()
             .filter(|c| {
-                google_id_of(&c.url).is_none_or(|id| id.to_lowercase() != self.caldav_ui.user.trim().to_lowercase())
-                    && !self.data.projects.iter().any(|p| p.name.trim().eq_ignore_ascii_case(c.name.trim()))
+                google_id_of(&c.url)
+                    .is_none_or(|id| id.to_lowercase() != self.caldav_ui.user.trim().to_lowercase())
+                    && !self
+                        .data
+                        .projects
+                        .iter()
+                        .any(|p| p.name.trim().eq_ignore_ascii_case(c.name.trim()))
             })
             .map(|c| c.name.clone())
             .collect();
@@ -694,7 +756,9 @@ impl App {
             let id = self.data.add_project(&name, "");
             self.touch();
             if let Some(i) = calendars.iter().position(|c| c.name == name) {
-                self.caldav_ui.google_map.insert(View::Project(id).sync_id(), i);
+                self.caldav_ui
+                    .google_map
+                    .insert(View::Project(id).sync_id(), i);
             }
         }
         ui.label(muted(t("Google's address for calendar apps cannot make calendars: for a new one, make it in Google Calendar, tick it at calendar.google.com/calendar/u/0/syncselect and find calendars again.")));
@@ -755,7 +819,11 @@ impl App {
                 .map(str::to_string)
                 .collect();
             crate::cloud::spawn(async move {
-                let _ = tx.send(google_find(account.user, account.password, ids).await.map(Answer::Found));
+                let _ = tx.send(
+                    google_find(account.user, account.password, ids)
+                        .await
+                        .map(Answer::Found),
+                );
             });
             return;
         }
@@ -779,7 +847,11 @@ impl App {
     fn caldav_start(&mut self, cal: Calendar) {
         let account = self.caldav_account();
         let ui = &self.caldav_ui;
-        let kind = if ui.service == Service::Google { Kind::Event } else { ui.kind };
+        let kind = if ui.service == Service::Google {
+            Kind::Event
+        } else {
+            ui.kind
+        };
         self.data.settings.calendar_syncs.push(CalDavSettings {
             id: new_id(),
             enabled: true,
@@ -845,7 +917,13 @@ impl App {
         }
         if service == Service::Google {
             // The Gmail address of a Google sync already on.
-            if let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.service == "google") {
+            if let Some(s) = self
+                .data
+                .settings
+                .calendar_syncs
+                .iter()
+                .find(|s| s.service == "google")
+            {
                 if self.caldav_ui.user.is_empty() {
                     self.caldav_ui.user = s.user.clone();
                 }
@@ -862,7 +940,13 @@ impl App {
         let name: String = self
             .view_name(&view)
             .chars()
-            .map(|c| if c.is_alphanumeric() || c == '-' || c == ' ' { c } else { '-' })
+            .map(|c| {
+                if c.is_alphanumeric() || c == '-' || c == ' ' {
+                    c
+                } else {
+                    '-'
+                }
+            })
             .collect();
         let Some(path) = rfd::FileDialog::new()
             .set_file_name(format!("Dolisty {}.ics", name.trim()))
@@ -1236,7 +1320,13 @@ impl App {
                 let name: String = self
                     .view_name(&self.caldav_ui.view)
                     .chars()
-                    .map(|c| if c.is_alphanumeric() || c == '-' || c == ' ' { c } else { '-' })
+                    .map(|c| {
+                        if c.is_alphanumeric() || c == '-' || c == ' ' {
+                            c
+                        } else {
+                            '-'
+                        }
+                    })
                     .collect();
                 if let Some(path) = rfd::FileDialog::new()
                     .set_file_name(format!("Dolisty {}.ics", name.trim()))
@@ -1255,7 +1345,10 @@ impl App {
             self.caldav_ui.kind = kind;
             ui.add_space(4.0);
             if ui
-                .add_enabled(!self.caldav_ui.file.is_empty(), egui::Button::new(t("Start calendar sync")))
+                .add_enabled(
+                    !self.caldav_ui.file.is_empty(),
+                    egui::Button::new(t("Start calendar sync")),
+                )
                 .clicked()
             {
                 let view = self.caldav_ui.view.clone();
@@ -1283,7 +1376,9 @@ impl App {
             self.caldav_find();
         }
         if let Some(e) = &self.caldav_ui.error {
-            let e = if service == Service::Google && e == t("The server refused the user name or password.") {
+            let e = if service == Service::Google
+                && e == t("The server refused the user name or password.")
+            {
                 t("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead.")
             } else {
                 e.as_str()
@@ -1368,7 +1463,10 @@ impl App {
                 Kind::Todo => cal.todos,
             };
             if ui
-                .add_enabled(fits && !waiting, egui::Button::new(t("Start calendar sync")))
+                .add_enabled(
+                    fits && !waiting,
+                    egui::Button::new(t("Start calendar sync")),
+                )
                 .clicked()
             {
                 start = Some(cal.clone());

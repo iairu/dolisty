@@ -49,7 +49,11 @@ fn block<T>(f: impl std::future::Future<Output = T>) -> T {
 }
 
 fn snap(data: &AppData) -> plan::Snapshot {
-    plan::snapshot(data, &data.settings.calendar_syncs[0], chrono::Local::now().date_naive())
+    plan::snapshot(
+        data,
+        &data.settings.calendar_syncs[0],
+        chrono::Local::now().date_naive(),
+    )
 }
 
 /// A device: its data, and its sync.
@@ -90,12 +94,23 @@ impl Device {
         loop {
             if let Some(out) = self.sync.take() {
                 let now = chrono::Local::now().naive_local();
-                plan::take_in(&mut self.data, "cal", out.steps, out.links, &out.based_on, now);
+                plan::take_in(
+                    &mut self.data,
+                    "cal",
+                    out.steps,
+                    out.links,
+                    &out.based_on,
+                    now,
+                );
                 self.sync.taken_in(snap(&self.data));
                 assert_eq!(self.sync.status().error, None);
                 return out.events;
             }
-            assert!(start.elapsed() < Duration::from_secs(30), "sync took too long: {:?}", self.sync.status());
+            assert!(
+                start.elapsed() < Duration::from_secs(30),
+                "sync took too long: {:?}",
+                self.sync.status()
+            );
             std::thread::sleep(Duration::from_millis(50));
         }
     }
@@ -112,9 +127,7 @@ impl Device {
     }
 
     fn href(&self, id: &str) -> String {
-        self.data
-            .settings
-            .calendar_syncs[0]
+        self.data.settings.calendar_syncs[0]
             .links
             .iter()
             .find(|l| l.task_id == id)
@@ -137,8 +150,13 @@ fn events_both_ways_between_two_devices() {
     let Some((_, acc)) = server() else { return };
     let found = block(caldav::discover(acc.clone())).expect("discover");
     let home = found.home.clone().expect("a calendar home");
-    let cal = block(caldav::make_calendar(acc.clone(), home, "Dolisty events".into(), Kind::Event))
-        .expect("make a calendar");
+    let cal = block(caldav::make_calendar(
+        acc.clone(),
+        home,
+        "Dolisty events".into(),
+        Kind::Event,
+    ))
+    .expect("make a calendar");
     let found = block(caldav::discover(acc.clone())).unwrap();
     assert!(found.calendars.iter().any(|c| c.url == cal.url && c.events));
     // A calendar's own address works too.
@@ -174,10 +192,25 @@ fn events_both_ways_between_two_devices() {
         .replace("DTEND:20261214T100000", "DTEND:20261216T120000")
         .replace("END:VEVENT", "LOCATION:Main street 1\r\nEND:VEVENT");
     let moved = moved.replace(
-        &text.lines().find(|l| l.starts_with("LAST-MODIFIED")).unwrap().to_string(),
+        &text
+            .lines()
+            .find(|l| l.starts_with("LAST-MODIFIED"))
+            .unwrap()
+            .to_string(),
         &format!("LAST-MODIFIED:{}", Utc::now().format("%Y%m%dT%H%M%SZ")),
     );
-    curl(&acc, &["-X", "PUT", "-H", "Content-Type: text/calendar", "--data-binary", &moved, &href]);
+    curl(
+        &acc,
+        &[
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            &moved,
+            &href,
+        ],
+    );
     a.round();
     let t = a.data.task(&dentist).unwrap();
     assert_eq!(t.title, "Dentist (Dr. Novak)");
@@ -186,7 +219,9 @@ fn events_both_ways_between_two_devices() {
     assert_eq!(t.duration, Some(60));
 
     // Edited here: sent back, keeping the place.
-    a.data.edit(&dentist, "title", |t| t.title = "Dentist, bring card".into());
+    a.data.edit(&dentist, "title", |t| {
+        t.title = "Dentist, bring card".into()
+    });
     a.round();
     let text = curl(&acc, &[&href]);
     assert!(text.contains("SUMMARY:Dentist\\, bring card"), "{text}");
@@ -201,7 +236,18 @@ fn events_both_ways_between_two_devices() {
 
     // Another app's event shows as an event, not as a task.
     let meeting = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:meeting-1@example\r\nDTSTAMP:20261201T000000Z\r\nDTSTART:20261217T130000\r\nDTEND:20261217T140000\r\nSUMMARY:Team meeting\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
-    curl(&acc, &["-X", "PUT", "-H", "Content-Type: text/calendar", "--data-binary", meeting, &format!("{}meeting.ics", cal.url)]);
+    curl(
+        &acc,
+        &[
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            meeting,
+            &format!("{}meeting.ics", cal.url),
+        ],
+    );
     let events = a.round().expect("events");
     assert!(events.iter().any(|e| e.title == "Team meeting"));
     assert!(a.task("Team meeting").is_none());
@@ -230,7 +276,13 @@ fn events_both_ways_between_two_devices() {
 fn todos_with_their_tick_and_subtasks() {
     let Some((_, acc)) = server() else { return };
     let home = block(caldav::discover(acc.clone())).unwrap().home.unwrap();
-    let cal = block(caldav::make_calendar(acc.clone(), home, "Dolisty to-dos".into(), Kind::Todo)).unwrap();
+    let cal = block(caldav::make_calendar(
+        acc.clone(),
+        home,
+        "Dolisty to-dos".into(),
+        Kind::Todo,
+    ))
+    .unwrap();
     let mut a = AppData::default();
     let parent = dated("Plan trip", 20, None);
     let mut child = Task::new("Book hotel");
@@ -242,22 +294,57 @@ fn todos_with_their_tick_and_subtasks() {
     a.tasks.push(child);
     let mut a = Device::new(a, &acc, &cal, Kind::Todo);
     a.round();
-    assert_eq!(a.data.settings.calendar_syncs[0].links.len(), 2, "undated tasks too");
+    assert_eq!(
+        a.data.settings.calendar_syncs[0].links.len(),
+        2,
+        "undated tasks too"
+    );
     let text = curl(&acc, &[&a.href("hotel")]);
-    assert!(text.contains("BEGIN:VTODO") && text.contains("STATUS:NEEDS-ACTION"), "{text}");
+    assert!(
+        text.contains("BEGIN:VTODO") && text.contains("STATUS:NEEDS-ACTION"),
+        "{text}"
+    );
     assert!(text.contains(&format!("RELATED-TO;RELTYPE=PARENT:{}@dolisty", parent.id)));
     assert!(text.contains("PRIORITY:1") && text.contains("CATEGORIES:travel"));
 
     // A to-do made in another app becomes a task; ticked there, ticked here.
     let todo = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VTODO\r\nUID:nc-42\r\nDTSTAMP:20261201T000000Z\r\nSUMMARY:Water plants\r\nDUE;VALUE=DATE:20261218\r\nSTATUS:NEEDS-ACTION\r\nEND:VTODO\r\nEND:VCALENDAR\r\n";
     let todo_href = format!("{}nc-42.ics", cal.url);
-    curl(&acc, &["-X", "PUT", "-H", "Content-Type: text/calendar", "--data-binary", todo, &todo_href]);
+    curl(
+        &acc,
+        &[
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            todo,
+            &todo_href,
+        ],
+    );
     a.round();
     let plants = a.data.task("caldav-nc-42").expect("imported").clone();
     assert_eq!(plants.title, "Water plants");
     assert_eq!(plants.due_date, NaiveDate::from_ymd_opt(2026, 12, 18));
-    let done = todo.replace("STATUS:NEEDS-ACTION", &format!("STATUS:COMPLETED\r\nLAST-MODIFIED:{}", Utc::now().format("%Y%m%dT%H%M%SZ")));
-    curl(&acc, &["-X", "PUT", "-H", "Content-Type: text/calendar", "--data-binary", &done, &todo_href]);
+    let done = todo.replace(
+        "STATUS:NEEDS-ACTION",
+        &format!(
+            "STATUS:COMPLETED\r\nLAST-MODIFIED:{}",
+            Utc::now().format("%Y%m%dT%H%M%SZ")
+        ),
+    );
+    curl(
+        &acc,
+        &[
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            &done,
+            &todo_href,
+        ],
+    );
     a.round();
     assert!(a.data.task("caldav-nc-42").unwrap().is_checked);
 
@@ -277,8 +364,14 @@ fn todos_with_their_tick_and_subtasks() {
 
 #[test]
 fn finds_calendars_through_well_known() {
-    let Ok(other) = std::env::var("DOLISTY_CALDAV_WELL_KNOWN") else { return };
+    let Ok(other) = std::env::var("DOLISTY_CALDAV_WELL_KNOWN") else {
+        return;
+    };
     let Some((_, acc)) = server() else { return };
-    let found = block(caldav::discover(Account { server: other, ..acc })).expect("discover");
+    let found = block(caldav::discover(Account {
+        server: other,
+        ..acc
+    }))
+    .expect("discover");
     assert!(found.home.is_some());
 }

@@ -64,7 +64,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Phone apps (Android and iPhone)](#phone-apps-android-and-iphone)
 * [Web app](#web-app)
 * [Assistant (Ollama)](#assistant-ollama)
-* [Claude (MCP)](#claude-mcp)
+* [Integrations: AI apps (MCP) and webhooks](#integrations-ai-apps-mcp-and-webhooks)
 * [Languages](#languages)
 * [Sync](#sync)
 * [Cloud sync (Dropbox, WebDAV)](#cloud-sync-dropbox-webdav)
@@ -563,15 +563,31 @@ Pick any installed model in the pane (`ollama pull llama3.2` installs one). The 
 
 Try "Reschedule what is overdue", "Break the open task into subtasks" or "Tag everything I can do from home with @home". The phones and the Apple apps have the same assistant and the same changes.
 
-## Claude (MCP)
+## Integrations: AI apps (MCP) and webhooks
 
-Dolisty has a built-in [MCP](https://modelcontextprotocol.io) server, so Claude Desktop, Claude Code and other MCP clients can read and manage your tasks. It is off until you turn on **Settings → Claude (MCP) → Let Claude use Dolisty**, on Windows, Mac and Linux. There the **Add to Claude Desktop** button writes Dolisty into Claude Desktop's settings (restart Claude Desktop afterwards), **Copy settings** gives the same block to paste by hand, and the Claude Code line is ready to copy:
+**Integrations** in the sidebar (above Settings) gathers everything Dolisty connects to, each as a card that says whether it is on: AI apps (MCP), webhooks, calendars, cloud sync, sync over Wi-Fi, the Ollama assistant, the browser bookmark and email, the command line and `dolisty:` links, and import and export. AI apps and webhooks are set up there; the others open their setup in place or in Settings.
+
+### AI apps (MCP)
+
+Dolisty has a built-in [MCP](https://modelcontextprotocol.io) server, so Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex and any other MCP client can read and manage your tasks. It is off until you turn on **Integrations → AI apps (MCP) → Let AI apps use Dolisty**, on Windows, Mac and Linux. For each app it finds on the computer, **Add to this app** writes Dolisty into that app's MCP settings file (keeping everything else in it; a file with comments is left for you), **Remove** takes it out again, and **Copy settings** gives the block to paste by hand. Claude Code and Codex get a line to run once:
 
 ```sh
 claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp
 ```
 
-Claude starts `dolisty mcp` itself and talks to it over standard input and output; no network port is opened. It works on the same data file as the window, which picks up the changes by itself. The tools are `list_tasks` (a view or any filter query), `get_task`, `list_projects`, `add_task` (quick-add syntax, subtasks), `add_task_list`, `update_task`, `complete_task`, `delete_task` and `add_project`. With **Read only** on, Claude gets only the first three. Turning the setting off stops Claude's access at once: the server refuses to start, and one already running refuses every call. What Claude reads is sent to Claude, so leave it off if your tasks must stay on this computer.
+The app starts `dolisty mcp` itself and talks to it over standard input and output; no network port is opened. It works on the same data file as the window, which picks up the changes by itself. The tools are `list_tasks` (a view or any filter query), `get_task`, `list_projects`, `add_task` (quick-add syntax, subtasks), `add_task_list`, `update_task`, `complete_task`, `delete_task` and `add_project`. With **Read only** on, the app gets only the first three. Turning the setting off stops every app's access at once: the server refuses to start, and one already running refuses every call. What the app reads is sent to its AI service, so leave it off if your tasks must stay on this computer.
+
+### Webhooks
+
+Each webhook is a web address that Dolisty posts to when a task is added, completed, reopened, changed or deleted, on the desktop and in the web app. Pick the events, optionally one project, and **Send a test**. Only changes made on that device are sent (a change that arrives by sync was sent by the device it was made on), straight from the device, at most 50 after one save.
+
+* **Zapier, Make, n8n, Pipedream, Home Assistant** or your own server get JSON: `{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}`, with the event also in the `X-Dolisty-Event` header.
+* **IFTTT** (`maker.ifttt.com/trigger/…`) gets `value1` (title), `value2` (event) and `value3` (due date or project).
+* **Slack** and **Discord** incoming webhooks get a short message, such as "Completed: Send the invoice (Work)".
+* **Sign requests** adds `X-Dolisty-Signature: sha256=<HMAC-SHA256 of the body>` with a secret shown in the app, as GitHub signs its webhooks.
+
+Webhooks are kept with the device's other settings: they are not synced or exported. In the web app the browser may block services that refuse requests from web pages (Slack does); the desktop app can post anywhere.
 
 ## Languages
 

@@ -606,6 +606,9 @@ pub struct Settings {
     /// device through cloud sync (see `core::sync::SharedSettings`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<DateTime<Utc>>,
+    /// Addresses told about task changes made on this device (see
+    /// `core::webhook`). Kept on this device, like the other settings.
+    pub webhooks: Vec<crate::core::webhook::Webhook>,
 }
 
 /// Two-way sync of a calendar view with a calendar on a CalDAV server
@@ -832,6 +835,7 @@ impl Default for Settings {
             shares: Vec::new(),
             assistant: AssistantSettings::default(),
             mcp: McpSettings::default(),
+            webhooks: Vec::new(),
             calendar_syncs: Vec::new(),
             calendar_events_as_tasks: false,
             updated_at: None,

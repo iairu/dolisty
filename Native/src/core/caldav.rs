@@ -176,7 +176,13 @@ pub fn task_id_for(uid: &str) -> String {
         _ => format!(
             "caldav-{}",
             uid.chars()
-                .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' { c } else { '_' })
+                .map(
+                    |c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' {
+                        c
+                    } else {
+                        '_'
+                    }
+                )
                 .collect::<String>()
         ),
     }
@@ -225,7 +231,11 @@ fn master(text: &str) -> Option<(Kind, Vec<Prop>)> {
         let value = p.value.trim().to_ascii_uppercase();
         match p.name.as_str() {
             "BEGIN" if current.is_none() && (value == "VEVENT" || value == "VTODO") => {
-                let kind = if value == "VTODO" { Kind::Todo } else { Kind::Event };
+                let kind = if value == "VTODO" {
+                    Kind::Todo
+                } else {
+                    Kind::Event
+                };
                 current = Some((kind, Vec::new()));
                 depth = 0;
             }
@@ -255,17 +265,25 @@ fn stamp(p: &Prop) -> Option<DateTime<Utc>> {
 }
 
 fn minute(t: NaiveTime) -> NaiveTime {
-    t.with_second(0).and_then(|t| t.with_nanosecond(0)).unwrap_or(t)
+    t.with_second(0)
+        .and_then(|t| t.with_nanosecond(0))
+        .unwrap_or(t)
 }
 
 /// Read an item. `None` for something that is neither an event nor a to-do.
 pub fn parse(text: &str) -> Option<Remote> {
     let (kind, props) = master(text)?;
     let get = |name: &str| props.iter().find(|p| p.name == name);
-    let uid = get("UID").map(|p| p.value.trim().to_string()).unwrap_or_default();
+    let uid = get("UID")
+        .map(|p| p.value.trim().to_string())
+        .unwrap_or_default();
     let mut item = Item {
-        title: get("SUMMARY").map(|p| ics::unescape(&p.value)).unwrap_or_default(),
-        notes: get("DESCRIPTION").map(|p| ics::unescape(&p.value)).unwrap_or_default(),
+        title: get("SUMMARY")
+            .map(|p| ics::unescape(&p.value))
+            .unwrap_or_default(),
+        notes: get("DESCRIPTION")
+            .map(|p| ics::unescape(&p.value))
+            .unwrap_or_default(),
         priority: 4,
         ..Item::default()
     };
@@ -293,11 +311,14 @@ pub fn parse(text: &str) -> Option<Remote> {
         );
     }
     if let (Kind::Event, Some(date), None) = (kind, item.date, item.time) {
-        let end = get("DTEND").and_then(ics::when).map(|(d, _)| d).or_else(|| {
-            get("DURATION")
-                .and_then(|p| ics::duration_of(&p.value))
-                .map(|d| date + Duration::days(d.num_days()))
-        });
+        let end = get("DTEND")
+            .and_then(ics::when)
+            .map(|(d, _)| d)
+            .or_else(|| {
+                get("DURATION")
+                    .and_then(|p| ics::duration_of(&p.value))
+                    .map(|d| date + Duration::days(d.num_days()))
+            });
         item.days = end
             .map(|e| (e - date).num_days())
             .filter(|d| *d > 1)
@@ -334,7 +355,9 @@ pub fn parse(text: &str) -> Option<Remote> {
             .filter(|v| !v.is_empty());
     }
     item.rrule = get("RRULE").and_then(|p| canonical_rule(&p.value));
-    let modified = get("LAST-MODIFIED").or_else(|| get("DTSTAMP")).and_then(stamp);
+    let modified = get("LAST-MODIFIED")
+        .or_else(|| get("DTSTAMP"))
+        .and_then(stamp);
     Some(Remote {
         uid,
         kind,
@@ -430,7 +453,10 @@ fn props_of(item: &Item, kind: Kind, now: DateTime<Utc>) -> Vec<String> {
         }
     }
     if item.priority < 4 {
-        out.push(format!("PRIORITY:{}", [1, 5, 9][item.priority as usize - 1]));
+        out.push(format!(
+            "PRIORITY:{}",
+            [1, 5, 9][item.priority as usize - 1]
+        ));
     }
     if !item.tags.is_empty() {
         let tags: Vec<String> = item.tags.iter().map(|t| ics::escape(t)).collect();
@@ -530,7 +556,10 @@ pub fn render(
         for before in reminders {
             ics::fold("BEGIN:VALARM", &mut out);
             ics::fold("ACTION:DISPLAY", &mut out);
-            ics::fold(&format!("DESCRIPTION:{}", ics::escape(&item.title)), &mut out);
+            ics::fold(
+                &format!("DESCRIPTION:{}", ics::escape(&item.title)),
+                &mut out,
+            );
             ics::fold(&format!("TRIGGER:-PT{}M", before.max(&0)), &mut out);
             ics::fold("END:VALARM", &mut out);
         }
@@ -580,7 +609,10 @@ pub fn apply(remote: &Item, now: &Item, kind: Kind, task: &mut Task) -> Applied 
         task.duration = remote.minutes;
         out.changed = true;
     }
-    if kind == Kind::Event && remote.time.is_none() && (remote.days != now.days || remote.date != now.date) {
+    if kind == Kind::Event
+        && remote.time.is_none()
+        && (remote.days != now.days || remote.date != now.date)
+    {
         if let Some(from) = task.due_date {
             let want = remote.days.unwrap_or(1);
             if (span_end(task, from) - from).num_days() + 1 != want as i64 {
@@ -723,13 +755,18 @@ pub fn snapshot(data: &AppData, s: &CalDavSettings, today: NaiveDate) -> Snapsho
 pub fn pending(snap: &Snapshot) -> bool {
     let links: HashMap<&str, &CalDavLink> =
         snap.links.iter().map(|l| (l.task_id.as_str(), l)).collect();
-    snap.locals.iter().any(|l| match links.get(l.task_id.as_str()) {
-        Some(link) => link.hash != l.fingerprint,
-        None => l.wanted,
-    }) || {
-        let here: HashSet<&str> = snap.locals.iter().map(|l| l.task_id.as_str()).collect();
-        snap.links.iter().any(|l| !here.contains(l.task_id.as_str()))
-    }
+    snap.locals
+        .iter()
+        .any(|l| match links.get(l.task_id.as_str()) {
+            Some(link) => link.hash != l.fingerprint,
+            None => l.wanted,
+        })
+        || {
+            let here: HashSet<&str> = snap.locals.iter().map(|l| l.task_id.as_str()).collect();
+            snap.links
+                .iter()
+                .any(|l| !here.contains(l.task_id.as_str()))
+        }
 }
 
 /// The items to read: new ones, and ones whose ETag moved.
@@ -801,8 +838,11 @@ pub fn plan(
     fetched: &HashMap<String, (String, Remote)>,
 ) -> Vec<Step> {
     let kind = Kind::or_default(snap.kind);
-    let locals: HashMap<&str, &Local> =
-        snap.locals.iter().map(|l| (l.task_id.as_str(), l)).collect();
+    let locals: HashMap<&str, &Local> = snap
+        .locals
+        .iter()
+        .map(|l| (l.task_id.as_str(), l))
+        .collect();
     let mut steps = Vec::new();
     let mut handled: HashSet<String> = HashSet::new();
     // An item the server keeps at another address than it was sent to
@@ -1020,7 +1060,13 @@ pub fn take_in(
     now: chrono::NaiveDateTime,
 ) -> usize {
     let kind = Kind::or_default(based_on.kind);
-    let Some(settings) = data.settings.calendar_syncs.iter().find(|s| s.id == sync_id).cloned() else {
+    let Some(settings) = data
+        .settings
+        .calendar_syncs
+        .iter()
+        .find(|s| s.id == sync_id)
+        .cloned()
+    else {
         return 0;
     };
     let today = now.date();
@@ -1143,7 +1189,12 @@ pub fn take_in(
         }
     }
     // Remember the pulled and new tasks as they are now.
-    let Some(at) = data.settings.calendar_syncs.iter().position(|s| s.id == sync_id) else {
+    let Some(at) = data
+        .settings
+        .calendar_syncs
+        .iter()
+        .position(|s| s.id == sync_id)
+    else {
         return changed;
     };
     data.settings.calendar_syncs[at].links = links;
@@ -1284,11 +1335,17 @@ mod tests {
         assert_eq!(copy.title, "Call mum and dad");
         assert_eq!(copy.due_date, NaiveDate::from_ymd_opt(2026, 12, 15));
         assert_eq!(copy.duration, Some(60));
-        assert_eq!(fingerprint(&Item::of(&copy, Kind::Event, None)), fingerprint(&theirs));
+        assert_eq!(
+            fingerprint(&Item::of(&copy, Kind::Event, None)),
+            fingerprint(&theirs)
+        );
         let todo = Item::of(&t, Kind::Todo, None);
         let mut ticked = todo.clone();
         ticked.done = true;
-        assert_eq!(apply(&ticked, &todo, Kind::Todo, &mut copy).done, Some(true));
+        assert_eq!(
+            apply(&ticked, &todo, Kind::Todo, &mut copy).done,
+            Some(true)
+        );
     }
 
     fn snap(locals: Vec<Local>, links: Vec<CalDavLink>) -> Snapshot {
@@ -1328,7 +1385,14 @@ mod tests {
     fn remote_of(l: &Local, title: &str, modified: DateTime<Utc>) -> Remote {
         let mut item = l.item.clone();
         item.title = title.into();
-        let text = render(&uid_for(&l.task_id), &item, Kind::Event, &[], None, modified);
+        let text = render(
+            &uid_for(&l.task_id),
+            &item,
+            Kind::Event,
+            &[],
+            None,
+            modified,
+        );
         parse(&text).unwrap()
     }
 
@@ -1345,32 +1409,71 @@ mod tests {
         let g = local(&done);
         let links = vec![
             link(&b, "b1"),
-            CalDavLink { hash: "old".into(), ..link(&c, "c1") },
+            CalDavLink {
+                hash: "old".into(),
+                ..link(&c, "c1")
+            },
             link(&d, "d1"),
             link(&e, "e1"),
             f_link.clone(),
             link(&g, "g1"),
         ];
-        let s = snap(vec![a.clone(), b.clone(), c.clone(), d.clone(), e.clone(), g.clone()], links.clone());
+        let s = snap(
+            vec![
+                a.clone(),
+                b.clone(),
+                c.clone(),
+                d.clone(),
+                e.clone(),
+                g.clone(),
+            ],
+            links.clone(),
+        );
         let mut listing: HashMap<String, String> = HashMap::new();
         for l in &links {
             if l.task_id != e.task_id {
-                listing.insert(l.href.clone(), if l.task_id == d.task_id { "d2".into() } else { l.etag.clone() });
+                listing.insert(
+                    l.href.clone(),
+                    if l.task_id == d.task_id {
+                        "d2".into()
+                    } else {
+                        l.etag.clone()
+                    },
+                );
             }
         }
         listing.insert("https://dav.example/cal/meeting.ics".into(), "m1".into());
         let fetch = to_fetch(&links, &listing);
         assert_eq!(fetch.len(), 2);
         let mut fetched = HashMap::new();
-        fetched.insert(link(&d, "").href, ("d2".to_string(), remote_of(&d, "edited there!", now())));
+        fetched.insert(
+            link(&d, "").href,
+            ("d2".to_string(), remote_of(&d, "edited there!", now())),
+        );
         let meeting = parse("BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:m@google\r\nDTSTART:20261214T120000\r\nSUMMARY:Meeting\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n").unwrap();
-        fetched.insert("https://dav.example/cal/meeting.ics".into(), ("m1".to_string(), meeting));
+        fetched.insert(
+            "https://dav.example/cal/meeting.ics".into(),
+            ("m1".to_string(), meeting),
+        );
         let steps = plan(&s, &listing, &fetched);
-        let find = |id: &str| steps.iter().filter(|s| format!("{s:?}").contains(&format!("task_id: \"{id}\""))).cloned().collect::<Vec<_>>();
-        assert!(matches!(&find(&a.task_id)[..], [Step::Push { if_match: None, .. }]));
+        let find = |id: &str| {
+            steps
+                .iter()
+                .filter(|s| format!("{s:?}").contains(&format!("task_id: \"{id}\"")))
+                .cloned()
+                .collect::<Vec<_>>()
+        };
+        assert!(matches!(
+            &find(&a.task_id)[..],
+            [Step::Push { if_match: None, .. }]
+        ));
         assert!(find(&b.task_id).is_empty());
-        assert!(matches!(&find(&c.task_id)[..], [Step::Push { if_match: Some(e), .. }] if e == "c1"));
-        assert!(matches!(&find(&d.task_id)[..], [Step::Pull { remote, .. }] if remote.item.title == "edited there!"));
+        assert!(
+            matches!(&find(&c.task_id)[..], [Step::Push { if_match: Some(e), .. }] if e == "c1")
+        );
+        assert!(
+            matches!(&find(&d.task_id)[..], [Step::Pull { remote, .. }] if remote.item.title == "edited there!")
+        );
         assert!(matches!(&find(&e.task_id)[..], [Step::DeleteTask { .. }]));
         assert!(matches!(&find(&f_link.task_id)[..], [Step::Delete { .. }]));
         // A finished event leaves the calendar.
@@ -1388,10 +1491,30 @@ mod tests {
         lk.hash = "old".into();
         let s = snap(vec![l.clone()], vec![lk.clone()]);
         let listing: HashMap<String, String> = [(lk.href.clone(), "2".to_string())].into();
-        let older: HashMap<_, _> = [(lk.href.clone(), ("2".to_string(), remote_of(&l, "theirs", now() - Duration::hours(1))))].into();
-        assert!(matches!(&plan(&s, &listing, &older)[..], [Step::Push { .. }]));
-        let newer: HashMap<_, _> = [(lk.href.clone(), ("2".to_string(), remote_of(&l, "theirs", now() + Duration::hours(1))))].into();
-        assert!(matches!(&plan(&s, &listing, &newer)[..], [Step::Pull { .. }]));
+        let older: HashMap<_, _> = [(
+            lk.href.clone(),
+            (
+                "2".to_string(),
+                remote_of(&l, "theirs", now() - Duration::hours(1)),
+            ),
+        )]
+        .into();
+        assert!(matches!(
+            &plan(&s, &listing, &older)[..],
+            [Step::Push { .. }]
+        ));
+        let newer: HashMap<_, _> = [(
+            lk.href.clone(),
+            (
+                "2".to_string(),
+                remote_of(&l, "theirs", now() + Duration::hours(1)),
+            ),
+        )]
+        .into();
+        assert!(matches!(
+            &plan(&s, &listing, &newer)[..],
+            [Step::Pull { .. }]
+        ));
     }
 
     #[test]
@@ -1403,14 +1526,23 @@ mod tests {
         let fetched: HashMap<_, _> = [(href.clone(), ("1".to_string(), remote))].into();
         // Not here: it becomes a task.
         let s = snap(vec![], vec![]);
-        assert!(matches!(&plan(&s, &listing, &fetched)[..], [Step::Create { .. }]));
+        assert!(matches!(
+            &plan(&s, &listing, &fetched)[..],
+            [Step::Create { .. }]
+        ));
         // Here and the same: linked, nothing sent.
         let s = snap(vec![l.clone()], vec![]);
-        assert!(matches!(&plan(&s, &listing, &fetched)[..], [Step::Relink { .. }]));
+        assert!(matches!(
+            &plan(&s, &listing, &fetched)[..],
+            [Step::Relink { .. }]
+        ));
         // Deleted here: deleted there.
         let mut s = snap(vec![], vec![]);
         s.buried.insert(l.task_id.clone());
-        assert!(matches!(&plan(&s, &listing, &fetched)[..], [Step::Delete { .. }]));
+        assert!(matches!(
+            &plan(&s, &listing, &fetched)[..],
+            [Step::Delete { .. }]
+        ));
     }
 
     #[test]
@@ -1432,7 +1564,10 @@ mod tests {
         assert!(!wanted(&t, &s, false, false));
         assert!(wanted(&t, &s, false, true));
         s.view = "project:work".into();
-        assert!(!wanted(&t, &s, false, true), "moved out of the project: it leaves");
+        assert!(
+            !wanted(&t, &s, false, true),
+            "moved out of the project: it leaves"
+        );
         t.is_checked = true;
         assert!(!wanted(&t, &s, true, true));
     }
@@ -1449,7 +1584,10 @@ mod tests {
         tagged.tags = vec!["phone".into()];
         d.tasks = vec![work, old, tagged];
         let ids = |view: &str| {
-            let s = CalDavSettings { view: view.into(), ..CalDavSettings::default() };
+            let s = CalDavSettings {
+                view: view.into(),
+                ..CalDavSettings::default()
+            };
             let mut v: Vec<String> = snapshot(&d, &s, today)
                 .locals
                 .into_iter()
@@ -1493,7 +1631,12 @@ mod tests {
         let mut remote = Item::of(&t, Kind::Event, None);
         remote.days = None;
         let mut copy = t.clone();
-        apply(&remote, &Item::of(&t, Kind::Event, None), Kind::Event, &mut copy);
+        apply(
+            &remote,
+            &Item::of(&t, Kind::Event, None),
+            Kind::Event,
+            &mut copy,
+        );
         assert_eq!(copy.duration, None);
         // A timed event over two days keeps its length in minutes.
         let mut night = task("Night shift");
@@ -1505,7 +1648,11 @@ mod tests {
         assert_eq!(parse(&text).unwrap().item, item);
         // A one-day event's fingerprint has no days in it, so items synced
         // before multi-day events are not sent again.
-        assert!(!serde_json::to_string(&Item::of(&task("x"), Kind::Event, None)).unwrap().contains("days"));
+        assert!(
+            !serde_json::to_string(&Item::of(&task("x"), Kind::Event, None))
+                .unwrap()
+                .contains("days")
+        );
     }
 
     #[test]
@@ -1552,7 +1699,10 @@ mod tests {
     #[test]
     fn new_items_are_named_after_their_uid() {
         assert_eq!(
-            href_for("https://www.google.com/calendar/dav/me@gmail.com/events/", "a1 b@dolisty"),
+            href_for(
+                "https://www.google.com/calendar/dav/me@gmail.com/events/",
+                "a1 b@dolisty"
+            ),
             "https://www.google.com/calendar/dav/me@gmail.com/events/a1%20b@dolisty.ics"
         );
     }

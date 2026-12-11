@@ -10,6 +10,7 @@ mod chrome;
 #[cfg(not(target_arch = "wasm32"))]
 mod claude;
 pub mod cloud;
+pub mod connect;
 pub mod demo;
 mod detail;
 mod flow;
@@ -28,6 +29,7 @@ mod tasks;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;
+pub mod webhooks;
 pub mod widgets;
 
 pub use app::{App, Page};
@@ -314,7 +316,7 @@ impl eframe::App for Window {
 
 /// `DOLISTY_PAGE`: `today`, `upcoming`, `board`, `calendar`, `karma`,
 /// `history`, `tags`, `settings`, `matrix`, `timeline`, `stats`, `habits`,
-/// `focus`, `logbook`, `templates`, `plan`, `reminder` (a test reminder) or `task`
+/// `focus`, `logbook`, `templates`, `integrations` (`integrations-ai`, `integrations-webhooks`), `plan`, `reminder` (a test reminder) or `task`
 /// (the first open task's details).
 pub fn open_page(app: &mut App, page: &str) {
     match page {
@@ -346,6 +348,36 @@ pub fn open_page(app: &mut App, page: &str) {
         "focus" => app.page = crate::ui::Page::Focus,
         "logbook" => app.page = crate::ui::Page::Logbook,
         "templates" => app.page = crate::ui::Page::Templates,
+        "integrations" => app.page = crate::ui::Page::Integrations,
+        "integrations-ai" => {
+            app.page = crate::ui::Page::Integrations;
+            app.data.settings.mcp.enabled = true;
+        }
+        "integrations-webhooks" => {
+            use crate::core::webhook::{self, Webhook};
+            app.page = crate::ui::Page::Integrations;
+            app.integration = connect::Integration::Webhooks;
+            app.data.settings.webhooks = vec![
+                Webhook {
+                    name: "Zapier: done tasks to Google Sheets".into(),
+                    url: "https://hooks.zapier.com/hooks/catch/1234567/abcdefg/".into(),
+                    events: vec![webhook::COMPLETED.into()],
+                    ..Default::default()
+                },
+                Webhook {
+                    name: "Team channel".into(),
+                    url: "https://hooks.slack.com/services/T0000/B0000/XXXXXXXX".into(),
+                    events: vec![webhook::ADDED.into(), webhook::COMPLETED.into()],
+                    project_id: app
+                        .data
+                        .projects
+                        .iter()
+                        .find(|p| p.name == "Launch")
+                        .map(|p| p.id.clone()),
+                    ..Default::default()
+                },
+            ];
+        }
         "plan" => {
             app.view = crate::core::ops::View::Today;
             app.act(crate::ui::app::Action::PlanDay);

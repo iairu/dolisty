@@ -35,16 +35,24 @@ impl App {
         // Changes made here since the last save get their stamps first, so
         // they win over older copies from elsewhere.
         self.stamp_changes();
+        // Webhooks hear about this window's own changes, not the merged ones.
+        self.hooks_fire();
         // Settings from your other devices, when newer than these.
         let mut doc = doc;
         let mut settings_changed = false;
         if let Some(theirs) = doc.settings.take() {
-            if self.data.settings.updated_at.is_none_or(|mine| theirs.updated_at > mine) {
+            if self
+                .data
+                .settings
+                .updated_at
+                .is_none_or(|mine| theirs.updated_at > mine)
+            {
                 self.data.settings = theirs.apply(&self.data.settings);
                 settings_changed = true;
             }
         }
         let merged = sync::merge(&mut self.data, doc);
+        self.hooks_rebase();
         if settings_changed && !merged.any() {
             self.touch();
             return true;

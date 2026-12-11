@@ -1648,17 +1648,25 @@ impl App {
                     n => tf!("Synced · {n}", n = n),
                 }
             };
-            let switch: f32 = [t("Week"), t("Month"), t("Project"), t("Priority"), "|", "|", sync_label.as_str()]
-                .iter()
-                .map(|text| {
-                    ui.painter()
-                        .layout_no_wrap(text.to_string(), switch_font.clone(), p.text)
-                        .size()
-                        .x
-                        + ui.spacing().button_padding.x * 2.0
-                        + ui.spacing().item_spacing.x
-                })
-                .sum();
+            let switch: f32 = [
+                t("Week"),
+                t("Month"),
+                t("Project"),
+                t("Priority"),
+                "|",
+                "|",
+                sync_label.as_str(),
+            ]
+            .iter()
+            .map(|text| {
+                ui.painter()
+                    .layout_no_wrap(text.to_string(), switch_font.clone(), p.text)
+                    .size()
+                    .x
+                    + ui.spacing().button_padding.x * 2.0
+                    + ui.spacing().item_spacing.x
+            })
+            .sum();
             let room = (ui.available_width() - switch - side - 8.0).max(40.0);
             ui.allocate_ui_with_layout(
                 vec2(room, ui.spacing().interact_size.y),

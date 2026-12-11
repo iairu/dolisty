@@ -27,6 +27,8 @@ pub enum Page {
     Templates,
     Habits,
     Focus,
+    /// AI apps, webhooks, calendars, sync and the other connections.
+    Integrations,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -307,7 +309,8 @@ pub struct App {
     pub caldav_ui: super::caldav::CalDavUi,
     /// Other apps' events in the synced calendars, shown like followed
     /// calendars, by sync.
-    pub(crate) caldav_events: std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
+    pub(crate) caldav_events:
+        std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
     pub(crate) share_ui: super::share::ShareUi,
     /// When the data file was last written by this window.
@@ -348,6 +351,10 @@ pub struct App {
     pub(crate) header_row_needs: f32,
     /// The assistant pane's conversation and its Ollama connection.
     pub assistant: super::assistant::Assistant,
+    /// The tasks as webhooks last saw them; `None` while none is on.
+    pub(crate) hook_seen: Option<crate::core::webhook::Snapshot>,
+    /// The integration open on the Integrations page.
+    pub integration: super::connect::Integration,
 }
 
 impl App {
@@ -427,6 +434,8 @@ impl App {
             wide_header_needs: 0.0,
             header_row_needs: 0.0,
             assistant: Default::default(),
+            hook_seen: None,
+            integration: Default::default(),
             data,
         }
     }
@@ -530,6 +539,7 @@ impl App {
         }
         self.dirty = false;
         self.write_ics_copy();
+        self.hooks_fire();
     }
 
     /// Where a task typed into quick add lands, given what is on screen.
@@ -562,6 +572,7 @@ impl App {
             (Page::Templates, _) => t("Templates").into(),
             (Page::Habits, _) => t("Habits").into(),
             (Page::Focus, _) => t("Focus").into(),
+            (Page::Integrations, _) => t("Integrations").into(),
             (_, View::Inbox) => t("Inbox").into(),
             (_, View::Today) => t("Today").into(),
             (_, View::Upcoming) => t("Upcoming").into(),
@@ -1335,6 +1346,7 @@ impl App {
         self.caldav_tick(ctx);
         self.share_tick(ctx);
         self.files_tick();
+        self.hooks_tick();
         self.focus_tick(ctx);
         self.plan_day_tick();
         #[cfg(target_arch = "wasm32")]
@@ -1732,6 +1744,7 @@ impl App {
             Page::Templates => self.templates_page(ui),
             Page::Habits => self.habits_page(ui),
             Page::Focus => self.focus_page(ui),
+            Page::Integrations => self.integrations_page(ui),
         }
     }
 

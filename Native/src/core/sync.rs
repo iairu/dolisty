@@ -56,6 +56,9 @@ pub const DEVICE_ONLY: &[&str] = &[
     "updatedAt",
     "globalHotkey",
     "closeToTray",
+    // Each device posts only its own changes; synced webhooks would post
+    // every change once per device.
+    "webhooks",
 ];
 
 fn is_address(path: &str) -> bool {
@@ -88,7 +91,10 @@ impl SharedSettings {
         obj.insert("calendarSyncs".into(), serde_json::to_value(syncs).ok()?);
         let feeds: Vec<&String> = s.calendar_files.iter().filter(|f| is_address(f)).collect();
         obj.insert("calendarFiles".into(), serde_json::to_value(feeds).ok()?);
-        Some(SharedSettings { updated_at, settings: v })
+        Some(SharedSettings {
+            updated_at,
+            settings: v,
+        })
     }
 
     /// These settings, taken into a device's own: what belongs to the
@@ -116,10 +122,20 @@ impl SharedSettings {
                 c
             })
             .collect();
-        syncs.extend(local.calendar_syncs.iter().filter(|c| c.service == "file").cloned());
+        syncs.extend(
+            local
+                .calendar_syncs
+                .iter()
+                .filter(|c| c.service == "file")
+                .cloned(),
+        );
         out.calendar_syncs = syncs;
-        let mut files: Vec<String> =
-            local.calendar_files.iter().filter(|f| !is_address(f)).cloned().collect();
+        let mut files: Vec<String> = local
+            .calendar_files
+            .iter()
+            .filter(|f| !is_address(f))
+            .cloned()
+            .collect();
         for f in out.calendar_files {
             if is_address(&f) && !files.contains(&f) {
                 files.push(f);
@@ -281,7 +297,11 @@ pub fn merge(local: &mut AppData, remote: SyncDoc) -> Merged {
     let mut out = Merged::default();
     // Settings: the newer copy wins.
     if let Some(theirs) = remote.settings {
-        if local.shared_settings.as_ref().is_none_or(|mine| theirs.updated_at > mine.updated_at) {
+        if local
+            .shared_settings
+            .as_ref()
+            .is_none_or(|mine| theirs.updated_at > mine.updated_at)
+        {
             local.shared_settings = Some(theirs);
         }
     }
@@ -535,7 +555,10 @@ mod tests {
         };
         laptop.cloud.provider = "dropbox".into();
         laptop.cloud.dropbox_token = "laptop-token".into();
-        laptop.calendar_files = vec!["/home/me/work.ics".into(), "https://example.com/feed.ics".into()];
+        laptop.calendar_files = vec![
+            "/home/me/work.ics".into(),
+            "https://example.com/feed.ics".into(),
+        ];
         laptop.calendar_syncs = vec![
             CalDavSettings {
                 id: "g1".into(),
@@ -545,7 +568,10 @@ mod tests {
                 password: "app pass word here".into(),
                 calendar_url: "https://www.google.com/calendar/dav/me@gmail.com/events/".into(),
                 view: "project:work".into(),
-                links: vec![CalDavLink { task_id: "t".into(), ..CalDavLink::default() }],
+                links: vec![CalDavLink {
+                    task_id: "t".into(),
+                    ..CalDavLink::default()
+                }],
                 ..CalDavSettings::default()
             },
             CalDavSettings {
@@ -555,13 +581,22 @@ mod tests {
                 ..CalDavSettings::default()
             },
         ];
-        assert!(SharedSettings::of(&laptop).is_none(), "never changed: nothing to share");
+        assert!(
+            SharedSettings::of(&laptop).is_none(),
+            "never changed: nothing to share"
+        );
         laptop.updated_at = Some(at(5));
         let shared = SharedSettings::of(&laptop).unwrap();
         let text = serde_json::to_string(&shared).unwrap();
-        assert!(!text.contains("laptop-token"), "how a device reaches the cloud stays there");
+        assert!(
+            !text.contains("laptop-token"),
+            "how a device reaches the cloud stays there"
+        );
         assert!(!text.contains("/home/me"), "files on the laptop stay there");
-        assert!(text.contains("app pass word here"), "the sign-in goes, inside the encrypted file");
+        assert!(
+            text.contains("app pass word here"),
+            "the sign-in goes, inside the encrypted file"
+        );
 
         // The desktop has its own Dropbox sign-in, a live file and links.
         let mut desk = Settings {
@@ -583,14 +618,35 @@ mod tests {
         assert_eq!(after.updated_at, Some(at(5)));
         let ids: Vec<&str> = after.calendar_syncs.iter().map(|c| c.id.as_str()).collect();
         assert_eq!(ids, vec!["g1", "f2"]);
-        assert!(after.calendar_syncs[0].links.is_empty(), "each device keeps its own links");
-        assert_eq!(after.calendar_files, vec!["C:/cal.ics", "https://example.com/feed.ics"]);
+        assert!(
+            after.calendar_syncs[0].links.is_empty(),
+            "each device keeps its own links"
+        );
+        assert_eq!(
+            after.calendar_files,
+            vec!["C:/cal.ics", "https://example.com/feed.ics"]
+        );
 
         // Merging copies keeps the newer settings.
         let mut merged = AppData::default();
-        merge(&mut merged, SyncDoc { settings: Some(shared.clone()), ..SyncDoc::default() });
-        let older = SharedSettings { updated_at: at(2), settings: serde_json::json!({"theme": "sakura"}) };
-        merge(&mut merged, SyncDoc { settings: Some(older), ..SyncDoc::default() });
+        merge(
+            &mut merged,
+            SyncDoc {
+                settings: Some(shared.clone()),
+                ..SyncDoc::default()
+            },
+        );
+        let older = SharedSettings {
+            updated_at: at(2),
+            settings: serde_json::json!({"theme": "sakura"}),
+        };
+        merge(
+            &mut merged,
+            SyncDoc {
+                settings: Some(older),
+                ..SyncDoc::default()
+            },
+        );
         assert_eq!(SyncDoc::from_data(merged).settings, Some(shared));
     }
 }

@@ -39,7 +39,9 @@ mod tests {
     #[test]
     fn feedback_url_names_the_template_and_version() {
         let url = super::feedback_url();
-        assert!(url.starts_with("https://github.com/iairu/dolisty/issues/new?template=feedback.yml&version="));
+        assert!(url.starts_with(
+            "https://github.com/iairu/dolisty/issues/new?template=feedback.yml&version="
+        ));
         assert!(url.contains(env!("CARGO_PKG_VERSION")));
         assert!(!url.contains(' '));
     }

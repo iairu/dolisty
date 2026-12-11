@@ -135,7 +135,9 @@ pub fn host(url: &str) -> String {
 }
 
 fn xml_escape(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
 }
 
 // ---------------------------------------------------------------- requests
@@ -186,7 +188,10 @@ async fn dav(
             req.header(k, v);
         }
         if let Some(b) = &body {
-            if !headers.iter().any(|(k, _)| k.eq_ignore_ascii_case("content-type")) {
+            if !headers
+                .iter()
+                .any(|(k, _)| k.eq_ignore_ascii_case("content-type"))
+            {
                 req.header("Content-Type", "application/xml; charset=utf-8");
             }
             req.body = b.clone().into_bytes();
@@ -199,9 +204,7 @@ async fn dav(
                 };
                 url = join(&url, &to);
             }
-            401 | 403 if method == "PROPFIND" || method == "REPORT" => {
-                return Err(Failure::SignIn)
-            }
+            401 | 403 if method == "PROPFIND" || method == "REPORT" => return Err(Failure::SignIn),
             401 => return Err(Failure::SignIn),
             0 => {
                 return Err(Failure::Other(
@@ -211,7 +214,9 @@ async fn dav(
             _ => return Ok((r, url)),
         }
     }
-    Err(Failure::Other(t("The server kept sending Dolisty elsewhere.").into()))
+    Err(Failure::Other(
+        t("The server kept sending Dolisty elsewhere.").into(),
+    ))
 }
 
 fn status_error(what: &str, r: &Response) -> Failure {
@@ -222,7 +227,11 @@ fn status_error(what: &str, r: &Response) -> Failure {
         .take(3)
         .collect::<Vec<_>>()
         .join(" ");
-    Failure::Other(format!("{what}: HTTP {} {}", r.status, detail.trim()).trim().to_string())
+    Failure::Other(
+        format!("{what}: HTTP {} {}", r.status, detail.trim())
+            .trim()
+            .to_string(),
+    )
 }
 
 // ---------------------------------------------------------------- answers
@@ -322,7 +331,9 @@ fn entries(body: &[u8]) -> Result<Vec<Entry>, String> {
                                     matches!(
                                         n.tag_name().name(),
                                         "write" | "write-content" | "all" | "bind"
-                                    ) && n.parent().is_some_and(|x| x.tag_name().name() == "privilege")
+                                    ) && n
+                                        .parent()
+                                        .is_some_and(|x| x.tag_name().name() == "privilege")
                                 }));
                             }
                             _ => {}
@@ -396,7 +407,10 @@ async fn discover_inner(acc: &Account) -> Result<Found, Failure> {
                         home,
                     });
                 }
-                home = list.iter().find_map(|e| e.home.clone()).map(|h| join(&at, &h));
+                home = list
+                    .iter()
+                    .find_map(|e| e.home.clone())
+                    .map(|h| join(&at, &h));
                 principal = list
                     .iter()
                     .find_map(|e| e.principal.clone())
@@ -416,10 +430,15 @@ async fn discover_inner(acc: &Account) -> Result<Found, Failure> {
             }));
         };
         let (list, at) = propfind(acc, &principal, "0").await?;
-        home = list.iter().find_map(|e| e.home.clone()).map(|h| join(&at, &h));
+        home = list
+            .iter()
+            .find_map(|e| e.home.clone())
+            .map(|h| join(&at, &h));
     }
     let Some(home) = home else {
-        return Err(Failure::Other(t("No calendars found at this address.").into()));
+        return Err(Failure::Other(
+            t("No calendars found at this address.").into(),
+        ));
     };
     let (list, at) = propfind(acc, &home, "1").await?;
     let calendars: Vec<Calendar> = list
@@ -436,7 +455,12 @@ async fn discover_inner(acc: &Account) -> Result<Found, Failure> {
 }
 
 /// Make a new calendar for Dolisty's tasks in the account.
-pub async fn make_calendar(acc: Account, home: String, name: String, kind: Kind) -> Result<Calendar, String> {
+pub async fn make_calendar(
+    acc: Account,
+    home: String,
+    name: String,
+    kind: Kind,
+) -> Result<Calendar, String> {
     let mut id = [0u8; 6];
     let _ = getrandom::fill(&mut id);
     let slug: String = id.iter().map(|b| format!("{b:02x}")).collect();
@@ -448,7 +472,10 @@ pub async fn make_calendar(acc: Account, home: String, name: String, kind: Kind)
     // Both kinds first, so the person can switch later; some servers take
     // only one.
     for comps in [vec!["VEVENT", "VTODO"], vec![own]] {
-        let set: String = comps.iter().map(|c| format!(r#"<c:comp name="{c}"/>"#)).collect();
+        let set: String = comps
+            .iter()
+            .map(|c| format!(r#"<c:comp name="{c}"/>"#))
+            .collect();
         let body = format!(
             r#"<?xml version="1.0" encoding="utf-8"?><c:mkcalendar xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:set><d:prop><d:displayname>{}</d:displayname><c:supported-calendar-component-set>{set}</c:supported-calendar-component-set></d:prop></d:set></c:mkcalendar>"#,
             xml_escape(&name)
@@ -473,7 +500,8 @@ pub async fn make_calendar(acc: Account, home: String, name: String, kind: Kind)
 
 /// Every item in the calendar: address → ETag.
 async fn list(acc: &Account, calendar: &str) -> Result<HashMap<String, String>, Failure> {
-    let body = r#"<d:propfind xmlns:d="DAV:"><d:prop><d:getetag/><d:resourcetype/></d:prop></d:propfind>"#;
+    let body =
+        r#"<d:propfind xmlns:d="DAV:"><d:prop><d:getetag/><d:resourcetype/></d:prop></d:propfind>"#;
     let (r, at) = dav(acc, "PROPFIND", calendar, Some("1"), Some(body.into()), &[]).await?;
     if r.status == 404 {
         return Err(Failure::Other(t("The calendar is no longer there.").into()));
@@ -501,7 +529,9 @@ async fn read(
 ) -> Result<HashMap<String, (String, String)>, Failure> {
     let mut out = HashMap::new();
     for chunk in hrefs.chunks(BATCH) {
-        let mut body = String::from(r#"<?xml version="1.0" encoding="utf-8"?><c:calendar-multiget xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop>"#);
+        let mut body = String::from(
+            r#"<?xml version="1.0" encoding="utf-8"?><c:calendar-multiget xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/><c:calendar-data/></d:prop>"#,
+        );
         for h in chunk {
             body.push_str(&format!("<d:href>{}</d:href>", xml_escape(path_of(h))));
         }
@@ -542,7 +572,12 @@ enum Put {
     Conflict,
 }
 
-async fn put(acc: &Account, href: &str, text: String, if_match: Option<&str>) -> Result<Put, Failure> {
+async fn put(
+    acc: &Account,
+    href: &str,
+    text: String,
+    if_match: Option<&str>,
+) -> Result<Put, Failure> {
     let cond: (&str, &str) = match if_match {
         Some(e) if !e.is_empty() => ("If-Match", e),
         Some(_) => ("X-Dolisty", "1"),
@@ -637,7 +672,11 @@ impl Drop for Sync {
 }
 
 impl Sync {
-    pub fn start(config: Config, snap: Snapshot, wake: impl Fn() + Send + std::marker::Sync + 'static) -> Sync {
+    pub fn start(
+        config: Config,
+        snap: Snapshot,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
         let shared = Arc::new(Mutex::new(Shared {
             snap,
             rev: 1,
@@ -686,7 +725,10 @@ impl Sync {
     }
 
     pub fn status(&self) -> Status {
-        self.shared.lock().map(|s| s.status.clone()).unwrap_or_default()
+        self.shared
+            .lock()
+            .map(|s| s.status.clone())
+            .unwrap_or_default()
     }
 
     /// Sync now (the Sync now button).
@@ -700,7 +742,11 @@ impl Sync {
 /// Events of other apps, kept between rounds: address → (ETag, events).
 type Foreign = HashMap<String, (String, Vec<CalendarEvent>)>;
 
-async fn run(config: Config, shared: Arc<Mutex<Shared>>, wake: Arc<dyn Fn() + Send + std::marker::Sync>) {
+async fn run(
+    config: Config,
+    shared: Arc<Mutex<Shared>>,
+    wake: Arc<dyn Fn() + Send + std::marker::Sync>,
+) {
     let mut sent_rev = 0u64;
     let mut last_look = web_time::Instant::now();
     let mut foreign: Foreign = HashMap::new();
@@ -713,9 +759,8 @@ async fn run(config: Config, shared: Arc<Mutex<Shared>>, wake: Arc<dyn Fn() + Se
         if stop {
             return;
         }
-        let due = poke
-            || last_look.elapsed() >= POLL
-            || (rev != sent_rev && edited.elapsed() >= SETTLE);
+        let due =
+            poke || last_look.elapsed() >= POLL || (rev != sent_rev && edited.elapsed() >= SETTLE);
         if waiting || !due {
             sleep(Duration::from_millis(400)).await;
             continue;
@@ -788,7 +833,11 @@ async fn round(
     // Read what is new or changed (other apps' events only when they change).
     let wanted: Vec<String> = plan::to_fetch(&links, &listing)
         .into_iter()
-        .filter(|h| foreign.get(h).is_none_or(|(e, _)| e.is_empty() || Some(e) != listing.get(h)))
+        .filter(|h| {
+            foreign
+                .get(h)
+                .is_none_or(|(e, _)| e.is_empty() || Some(e) != listing.get(h))
+        })
         .collect();
     let files = read(acc, &config.calendar_url, &wanted).await?;
     let mut fetched: HashMap<String, (String, Remote)> = HashMap::new();
@@ -806,7 +855,9 @@ async fn round(
         } else {
             etag
         };
-        let Some(remote) = plan::parse(&text) else { continue };
+        let Some(remote) = plan::parse(&text) else {
+            continue;
+        };
         let ours = remote.uid.ends_with("@dolisty") && remote.kind == kind;
         if remote.kind == Kind::Event && !ours && !snap.adopt {
             let events = crate::core::ics::parse(&text, &config.calendar_name).events;
@@ -817,8 +868,11 @@ async fn round(
     }
 
     let steps = plan::plan(&snap, &listing, &fetched);
-    let locals: HashMap<&str, &plan::Local> =
-        snap.locals.iter().map(|l| (l.task_id.as_str(), l)).collect();
+    let locals: HashMap<&str, &plan::Local> = snap
+        .locals
+        .iter()
+        .map(|l| (l.task_id.as_str(), l))
+        .collect();
     let mut for_app = Vec::new();
     let mut sent = 0;
     let mut failed: Option<String> = None;
@@ -836,7 +890,9 @@ async fn round(
                 mut if_match,
                 mut base,
             } => {
-                let Some(local) = locals.get(task_id.as_str()) else { continue };
+                let Some(local) = locals.get(task_id.as_str()) else {
+                    continue;
+                };
                 if if_match.is_some() && base.is_none() {
                     // Read it first, to keep what other apps put in it.
                     match get(acc, &href).await {
@@ -853,7 +909,14 @@ async fn round(
                         }
                     }
                 }
-                let text = plan::render(&uid, &local.item, kind, &local.reminders, base.as_deref(), now);
+                let text = plan::render(
+                    &uid,
+                    &local.item,
+                    kind,
+                    &local.reminders,
+                    base.as_deref(),
+                    now,
+                );
                 match put(acc, &href, text, if_match.as_deref()).await {
                     Ok(Put::Done(etag)) => {
                         sent += 1;
@@ -983,19 +1046,34 @@ mod tests {
 
     #[test]
     fn addresses() {
-        assert_eq!(with_scheme("caldav.fastmail.com"), "https://caldav.fastmail.com");
         assert_eq!(
-            join("https://caldav.icloud.com/", "https://p42-caldav.icloud.com/123/calendars/"),
+            with_scheme("caldav.fastmail.com"),
+            "https://caldav.fastmail.com"
+        );
+        assert_eq!(
+            join(
+                "https://caldav.icloud.com/",
+                "https://p42-caldav.icloud.com/123/calendars/"
+            ),
             "https://p42-caldav.icloud.com/123/calendars/"
         );
         assert_eq!(
-            join("https://dav.example/remote.php/dav/", "/remote.php/dav/calendars/me%40x.org/home/"),
+            join(
+                "https://dav.example/remote.php/dav/",
+                "/remote.php/dav/calendars/me%40x.org/home/"
+            ),
             "https://dav.example/remote.php/dav/calendars/me@x.org/home/"
         );
-        assert_eq!(join("https://dav.example/a/b/", "c.ics"), "https://dav.example/a/b/c.ics");
+        assert_eq!(
+            join("https://dav.example/a/b/", "c.ics"),
+            "https://dav.example/a/b/c.ics"
+        );
         assert_eq!(canonical("https://x/a%20b%2fc"), "https://x/a%20b%2Fc");
         assert_eq!(path_of("https://x.org/a/b.ics"), "/a/b.ics");
-        assert_eq!(host("https://caldav.fastmail.com/dav/calendars/"), "caldav.fastmail.com");
+        assert_eq!(
+            host("https://caldav.fastmail.com/dav/calendars/"),
+            "caldav.fastmail.com"
+        );
     }
 
     #[test]
