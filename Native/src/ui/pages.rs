@@ -813,6 +813,8 @@ impl App {
             self.settings_assistant(ui);
             #[cfg(not(target_arch = "wasm32"))]
             self.settings_claude(ui);
+            #[cfg(not(target_arch = "wasm32"))]
+            self.settings_terminal(ui);
 
             heading(ui, t("Data"));
             ui.horizontal_wrapped(|ui| {

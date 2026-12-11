@@ -20,6 +20,9 @@ pub mod net;
 pub mod ollama;
 #[cfg(feature = "gui")]
 pub mod sound;
+/// Settings → Terminal command: put `dolisty` on the PATH.
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod terminal;
 #[cfg(all(windows, feature = "gui"))]
 pub mod toast;
 #[cfg(feature = "gui")]
