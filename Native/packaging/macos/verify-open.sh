@@ -22,6 +22,17 @@ data="$home/data.json"
 log="$work/app.log"
 
 lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+# Only this copy may answer: quit every other Dolisty and unregister every
+# other Dolisty.app Launch Services knows (such as one on a disk image an
+# earlier step mounted), or a link can start that one instead.
+pkill -x Dolisty 2>/dev/null || true
+"$lsregister" -dump 2>/dev/null | sed -n 's/^path: *\(.*Dolisty\.app\)\( (0x[0-9a-f]*)\)\{0,1\}$/\1/p' | sort -u |
+  while IFS= read -r other; do
+    if [ "$other" != "$app" ]; then
+      echo "unregistering $other"
+      "$lsregister" -u "$other" 2>/dev/null || true
+    fi
+  done || true
 "$lsregister" -f "$app"
 
 pid=""
@@ -56,8 +67,12 @@ open --env DOLISTY_HOME="$home" --stdout "$log" --stderr "$log" \
   "dolisty:add?title=Cold%20start%20page&url=https%3A%2F%2Fexample.com%2Fcold&text=Picked%20text"
 saved "Cold start page" "a dolisty: link starts Dolisty and adds the page"
 grep -q "https://example.com/cold" "$data"
-pid="$(pgrep -f "$app/Contents/MacOS/Dolisty" | head -1)"
-test -n "$pid"
+pid="$(pgrep -f "$app/Contents/MacOS/Dolisty" | head -1 || true)"
+if [ -z "$pid" ]; then
+  echo "::error::the link was not opened by $app; running Dolisty processes:"
+  pgrep -lf Dolisty || true
+  exit 1
+fi
 
 # 2. A link while Dolisty runs goes to that Dolisty, not a new one.
 open "dolisty:add?title=Running%20page&url=https%3A%2F%2Fexample.com%2Frunning"
