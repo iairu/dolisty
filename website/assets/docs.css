@@ -210,3 +210,4 @@ details.faq > :last-child { margin-bottom: 14px; }
   .os-tabs__bar { display: none; }
   .js .os-tabs__label { display: block; }
 }
+.prose p a, .prose li a { overflow-wrap: anywhere; }

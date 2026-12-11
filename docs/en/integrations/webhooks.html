@@ -1,0 +1,45 @@
+<!--
+title: Webhooks
+new: 0.5.7
+seo: Webhooks for Zapier, Make, n8n and Slack
+description: Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.
+-->
+<p>A webhook is a web address Dolisty posts to when a task is added, completed, reopened, changed or deleted. Use it to add a row to a sheet with Zapier or Make, run an n8n workflow, flash a light with Home Assistant, or post to a Slack or Discord channel.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Webhooks work in the Windows, Mac and Linux apps and can post to any address.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhooks work in the web app too, but the browser may block services that refuse requests from web pages. Slack does; use the desktop app for Slack.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android and iPhone">
+<p>The phone apps do not send webhooks. Changes you make on a phone are not sent by your computer either, because each device sends only its own changes.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Add a webhook</h2>
+<ol class="steps">
+<li>Open <span class="path">Integrations</span> in the sidebar and click the <span class="path">Webhooks</span> card.</li>
+<li>Give the webhook a name and paste the address from the service, such as Zapier's <em>Catch Hook</em> URL or a Slack incoming webhook.</li>
+<li>Under <span class="path">Send when</span>, tick the events: <em>a task is added</em>, <em>a task is completed</em>, <em>a task is reopened</em>, <em>a task changes</em>, <em>a task is deleted</em>.</li>
+<li>Optionally limit it to one <span class="path">Project</span>.</li>
+<li>Click <span class="path">Send a test</span> and check that the service received it. <span class="path">Remove</span> deletes the webhook; the tick box in front of its name pauses it.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="The Webhooks setup: a Zapier webhook sending completed tasks to a Google Sheet, and a Slack webhook for the Launch project, each with Send when, Project, Sign requests, Send a test and Remove"><figcaption>Two webhooks: completed tasks to Zapier, and new and completed tasks in the Launch project to Slack.</figcaption></figure>
+
+<h2>What gets sent</h2>
+<p>Dolisty recognises the service from its address and sends what it expects:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> or your own server get JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. The event is also in the <code>X-Dolisty-Event</code> header.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) gets <code>value1</code> (the title), <code>value2</code> (the event) and <code>value3</code> (the due date or project).</li>
+<li><b>Slack</b> and <b>Discord</b> incoming webhooks get a short message, such as <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Signed requests</h3>
+<p>Click <span class="path">Sign requests</span> to add an <code>X-Dolisty-Signature: sha256=…</code> header: the HMAC-SHA256 of the body with a secret the app shows you, the way GitHub signs its webhooks. Check it on your server to be sure a request came from your Dolisty.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Only changes made on this device are sent. A change that arrives by sync was already sent by the device it was made on, so nothing is sent twice.</li>
+<li>Requests go straight from your device to the address, never through a Dolisty server. At most 50 are sent after one save, so a big import does not flood a channel.</li>
+<li>Webhooks are kept with the device's own settings. They are not synced to your other devices and not included in exports.</li>
+</ul>

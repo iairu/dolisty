@@ -9,7 +9,7 @@ export const sections = [
   { slug: "views", pages: ["list", "board", "calendar", "matrix", "timeline", "plan-my-day"] },
   { slug: "focus", pages: ["focus-timer", "habits", "karma", "statistics"] },
   { slug: "sync", pages: ["wifi-sync", "cloud-sync", "shared-projects"] },
-  { slug: "integrations", pages: ["integrations-page", "calendar-feeds", "google-calendar", "assistant", "claude-mcp", "save-from-other-apps", "command-line"] },
+  { slug: "integrations", pages: ["integrations-page", "calendar-feeds", "google-calendar", "assistant", "claude-mcp", "webhooks", "save-from-other-apps", "command-line"] },
   { slug: "data", pages: ["import", "export-and-backups", "privacy"] },
   { slug: "customize", pages: ["themes-and-appearance", "languages", "keyboard-shortcuts", "settings"] },
   { slug: "help", pages: ["troubleshooting", "whats-new"] },

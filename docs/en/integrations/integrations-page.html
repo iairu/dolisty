@@ -3,22 +3,39 @@ title: The Integrations page
 nav: Integrations page
 new: 0.5.7
 seo: The Integrations page in Dolisty
-description: One page in Dolisty's sidebar for every connection to other apps: calendar feeds, Google Calendar, the assistant, Claude and the command line.
+description: One page in Dolisty's sidebar for every connection: AI apps (MCP), webhooks, calendars, sync, the assistant, the command line and import.
 -->
-<p>Dolisty 0.5.7 gathers every connection to other apps on one page. Open <span class="path">Integrations</span> in the sidebar, below <span class="path">Karma &amp; Activity</span>.</p>
-<p>Each integration shows whether it is on, a short line on what it does, and a button to set it up or change it. The settings are the same ones that are in Settings; the Integrations page is the easy way to find them.</p>
+<p>Dolisty 0.5.7 gathers everything it connects to on one page. Click <span class="path">Integrations</span>, with the plug icon, in the sidebar. In a wide window it sits at the foot of the sidebar just above <span class="path">Settings</span>; in a narrow window or the sidebar drawer it comes after the PLAN pages. Settings also has an <span class="path">Open Integrations</span> button.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="The Integrations page: nine cards for AI apps (MCP), Webhooks, Calendars, Cloud sync, Sync over Wi-Fi, Ollama assistant, Browser and email, Command line and links, and Import and export, each with an On, Off or Ready chip"><figcaption>The Integrations page in the desktop app. Click a card to open its setup below the cards.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac and Linux">
+<p>All nine cards work on the desktop.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>The web app has the page too. Cards for things only the desktop app can do, such as AI apps and Sync over Wi-Fi, say <em>Desktop app only</em> or <em>Not in the web app</em>. The Command line card shows the web app's <code>?add&amp;text=</code> address instead.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android and iPhone">
+<p>The phone apps do not have the Integrations page. Cloud sync, Wi-Fi sync and the assistant are in the phone's Settings.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>The cards</h2>
+<p>Each card says in one line what it does and carries a chip that shows its state: <b>On</b>, <b>Off</b>, <b>Ready</b> (works without setup), <b>Desktop app only</b> or <b>Not in the web app</b>.</p>
 <table>
-<thead><tr><th>Card</th><th>Read more</th></tr></thead>
+<thead><tr><th>Card</th><th>What it does</th><th>Read more</th></tr></thead>
 <tbody>
-<tr><td>Calendar feed (.ics)</td><td><a href="/docs/integrations/calendar-feeds">Calendar feeds</a></td></tr>
-<tr><td>Calendars you follow</td><td><a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">Show other calendars in Dolisty</a></td></tr>
-<tr><td>Google Calendar</td><td><a href="/docs/integrations/google-calendar">Google Calendar sync</a></td></tr>
-<tr><td>Assistant (Ollama)</td><td><a href="/docs/integrations/assistant">Assistant</a></td></tr>
-<tr><td>Claude (MCP)</td><td><a href="/docs/integrations/claude-mcp">Claude (MCP)</a></td></tr>
-<tr><td>Save to Dolisty</td><td><a href="/docs/integrations/save-from-other-apps">Save from other apps</a></td></tr>
-<tr><td>Cloud sync</td><td><a href="/docs/sync/cloud-sync">Cloud sync</a></td></tr>
-<tr><td>Command line</td><td><a href="/docs/integrations/command-line">Command line</a></td></tr>
+<tr><td>AI apps (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio and Codex read and manage your tasks. Desktop only.</td><td><a href="/docs/integrations/claude-mcp">AI apps and Claude (MCP)</a></td></tr>
+<tr><td>Webhooks</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord hear about changes.</td><td><a href="/docs/integrations/webhooks">Webhooks</a></td></tr>
+<tr><td>Calendars</td><td>A status line, <span class="path">Open calendar settings</span> and <code>.ics</code> export.</td><td><a href="/docs/integrations/calendar-feeds">Calendar feeds</a>, <a href="/docs/integrations/google-calendar">Google Calendar sync</a></td></tr>
+<tr><td>Cloud sync</td><td>Dropbox or WebDAV, with its settings shown in place.</td><td><a href="/docs/sync/cloud-sync">Cloud sync</a></td></tr>
+<tr><td>Sync over Wi-Fi</td><td>Opens the Wi-Fi sync settings. Desktop only.</td><td><a href="/docs/sync/wifi-sync">Wi-Fi sync</a></td></tr>
+<tr><td>Ollama assistant</td><td>The assistant's settings, shown in place.</td><td><a href="/docs/integrations/assistant">Assistant</a></td></tr>
+<tr><td>Browser and email</td><td>The Save to Dolisty bookmark and dropping <code>.eml</code> files.</td><td><a href="/docs/integrations/save-from-other-apps">Save from other apps</a></td></tr>
+<tr><td>Command line and links</td><td><code>dolisty</code> examples and <code>dolisty:add</code> links.</td><td><a href="/docs/integrations/command-line">Command line</a></td></tr>
+<tr><td>Import and export</td><td><span class="path">Import…</span>, CSV and JSON export.</td><td><a href="/docs/data/import">Import</a>, <a href="/docs/data/export-and-backups">Export</a></td></tr>
 </tbody>
 </table>
-<p>Cards for integrations your platform cannot use, such as Claude in the web app, say so instead of offering a button.</p>
+<p>Everything on the page runs from your own device. Nothing goes through a Dolisty server.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="The Integrations page in a dark theme"><figcaption>The same page in a dark theme.</figcaption></figure>
 <div class="callout"><p><b>Missing an integration?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Suggest one on GitHub</a>. Dolisty adds only integrations that work without a Dolisty account or server.</p></div>
