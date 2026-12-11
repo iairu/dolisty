@@ -1,0 +1,41 @@
+<!--
+title: 集成页面
+nav: 集成页面
+new: 0.5.7
+seo: Dolisty 集成页面
+description: Dolisty 侧边栏中汇集所有连接的页面：AI 应用（MCP）、Webhook、日历、同步、助手、命令行和导入。
+-->
+<p>Dolisty 0.5.7 把它能连接的一切都汇集到一个页面上。点击侧边栏中带插头图标的 <span class="path">集成</span>。在宽窗口中，它位于侧边栏底部、<span class="path">设置</span> 的正上方；在窄窗口或侧边栏抽屉中，它位于“计划”页面之后。设置中也有一个 <span class="path">打开集成</span> 按钮。</p>
+<figure><img src="/assets/docs/integrations.webp" alt="集成页面：AI 应用（MCP）、Webhook、日历、云同步、通过 Wi-Fi 同步、Ollama 助手、浏览器和邮件、命令行和链接、导入和导出九张卡片，每张都带有开、关或就绪标签"><figcaption>桌面应用中的集成页面。点击一张卡片，它的设置会在卡片下方打开。</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac 和 Linux">
+<p>九张卡片在桌面版上都可以使用。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>网页应用也有这个页面。对于只有桌面应用才能做的事情（例如 AI 应用和通过 Wi-Fi 同步），卡片上会显示<em>仅限桌面应用</em>或<em>网页应用中没有</em>。“命令行和链接”卡片则会显示网页应用的 <code>?add&amp;text=</code> 地址。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>手机应用没有集成页面。云同步、Wi-Fi 同步和助手位于手机应用的设置中。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>卡片</h2>
+<p>每张卡片用一句话说明它的作用，并带有一个显示状态的标签：<b>开</b>、<b>关</b>、<b>就绪</b>（无需设置即可使用）、<b>仅限桌面应用</b>或<b>网页应用中没有</b>。</p>
+<table>
+<thead><tr><th>卡片</th><th>作用</th><th>了解更多</th></tr></thead>
+<tbody>
+<tr><td>AI 应用 (MCP)</td><td>让 Claude Desktop、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、LM Studio 和 Codex 读取并管理你的任务。仅限桌面版。</td><td><a href="/docs/integrations/claude-mcp">AI 应用和 Claude（MCP）</a></td></tr>
+<tr><td>Webhook</td><td>让 Zapier、Make、n8n、IFTTT、Home Assistant、Slack 和 Discord 获知变化。</td><td><a href="/docs/integrations/webhooks">Webhook</a></td></tr>
+<tr><td>日历</td><td>一行状态信息、<span class="path">打开日历设置</span> 和 <code>.ics</code> 导出。</td><td><a href="/docs/integrations/calendar-feeds">日历订阅源</a>、<a href="/docs/integrations/google-calendar">Google 日历同步</a></td></tr>
+<tr><td>云同步</td><td>Dropbox 或 WebDAV，设置直接在卡片下方显示。</td><td><a href="/docs/sync/cloud-sync">云同步</a></td></tr>
+<tr><td>通过 Wi-Fi 同步</td><td>打开 Wi-Fi 同步设置。仅限桌面版。</td><td><a href="/docs/sync/wifi-sync">Wi-Fi 同步</a></td></tr>
+<tr><td>Ollama 助手</td><td>助手的设置，直接在卡片下方显示。</td><td><a href="/docs/integrations/assistant">助手</a></td></tr>
+<tr><td>浏览器和邮件</td><td>“保存到 Dolisty”书签以及拖放 <code>.eml</code> 文件。</td><td><a href="/docs/integrations/save-from-other-apps">从其他应用保存</a></td></tr>
+<tr><td>命令行和链接</td><td><code>dolisty</code> 示例和 <code>dolisty:add</code> 链接。</td><td><a href="/docs/integrations/command-line">命令行</a></td></tr>
+<tr><td>导入和导出</td><td><span class="path">导入…</span>、CSV 和 JSON 导出。</td><td><a href="/docs/data/import">导入</a>、<a href="/docs/data/export-and-backups">导出</a></td></tr>
+</tbody>
+</table>
+<p>页面上的一切都在你自己的设备上运行。不会经过任何 Dolisty 服务器。</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="深色主题下的集成页面"><figcaption>深色主题下的同一页面。</figcaption></figure>
+<div class="callout"><p><b>缺少某个集成？</b><a href="https://github.com/iairu/dolisty/issues/new/choose">在 GitHub 上提出建议</a>。Dolisty 只添加无需 Dolisty 账号或服务器即可工作的集成。</p></div>

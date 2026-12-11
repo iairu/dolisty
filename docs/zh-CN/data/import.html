@@ -1,0 +1,39 @@
+<!--
+title: 导入
+seo: 从 Todoist、滴答清单等导入任务
+description: 从 Todoist、TickTick、CSV、.ics 日历、文本列表和备份导入任务到 Dolisty，或直接粘贴列表。
+-->
+<p>打开 <span class="path">设置 → 数据 → 导入…</span> 并选择一个文件。Dolisty 会自动识别格式，并把任务添加到你已有的任务中；不会替换任何内容，整个导入算作一步撤销。在终端中，<code>dolisty import &lt;file&gt;</code> 的作用相同。</p>
+
+<h2>格式</h2>
+<table>
+<thead><tr><th>文件</th><th>导入的内容</th></tr></thead>
+<tbody>
+<tr><td>Todoist CSV（作为模板导出的项目）</td><td>任务、按缩进识别的子任务、分区、优先级、标签、日期、重复规则、描述</td></tr>
+<tr><td>TickTick 备份 CSV</td><td>清单和文件夹（作为项目）、标签、子任务、优先级、日期、重复规则、已完成的任务</td></tr>
+<tr><td>任何带标题列的 CSV（Microsoft To Do 和 Outlook 导出、Any.do、Google Tasks、电子表格）</td><td>标题；如果存在相应的列，还包括到期日期和时间、优先级、标签、备注和完成状态</td></tr>
+<tr><td><code>.ics</code> 日历</td><td>待办事项和日程，作为带日期和时间的任务</td></tr>
+<tr><td><code>.txt</code> 和 <code>.md</code> 列表</td><td>每行一个任务，可带子任务、项目和分区，规则见下文</td></tr>
+<tr><td>Dolisty JSON 备份或 Dolisty CSV</td><td>全部内容</td></tr>
+<tr><td>2DoListy JSON 备份</td><td>旧应用中的全部内容</td></tr>
+</tbody>
+</table>
+<p>每个应用的导出功能在哪里，请参阅<a href="/docs/getting-started/switching">从其他应用迁移</a>。</p>
+
+<h2>粘贴列表</h2>
+<p>把多行文字粘贴到添加输入框中，每一行都会变成一个任务。<code>.txt</code> 和 <code>.md</code> 文件以及 <code>dolisty add-list</code> 也使用同样的规则：</p>
+<ul>
+<li>行首的短横线、星号、加号、圆点、数字或复选框（<code>-</code>、<code>*</code>、<code>+</code>、<code>•</code>、<code>1.</code>、<code>[ ]</code>、<code>[x]</code>）表示一个任务；<code>[x]</code> 表示已完成的任务。</li>
+<li>在某个任务下方用制表符或空格缩进的行是它的子任务。</li>
+<li>以 <code>:</code> 结尾且没有短横线的行是标题：位于最左边时是项目，位于项目下方时是分区。</li>
+<li>任务下方没有短横线的行是它的备注。</li>
+<li>每个任务行都可以使用<a href="/docs/tasks/quick-add">快速添加语法</a>。</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>会创建一个项目 <em>Trip to Lisbon</em>，其中有一个分区 <em>Before</em>，分区下的任务带有一个子任务，另外还有一个不属于任何分区的任务。<kbd>Ctrl</kbd> <kbd>Z</kbd> 可以撤销整次粘贴。</p>

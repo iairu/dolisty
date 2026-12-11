@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-docs="/zh-tw/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty 疑難排解與常見問題 · Dolisty 說明文件</title>
+<meta name="description" content="Dolisty 常見問題解答：安裝程式警告、收不到提醒、同步連不上、PowerShell 中的 dolisty 指令、網頁 App 的任務不見了。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/help/troubleshooting">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/help/troubleshooting">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/help/troubleshooting">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/help/troubleshooting">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/help/troubleshooting">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/help/troubleshooting">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Dolisty 疑難排解與常見問題 · Dolisty 說明文件">
+<meta property="og:description" content="Dolisty 常見問題解答：安裝程式警告、收不到提醒、同步連不上、PowerShell 中的 dolisty 指令、網頁 App 的任務不見了。">
+<meta property="og:url" content="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 說明文件：適用於 Windows、Mac、Linux、Android、iPhone 和網頁的所有功能指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty 疑難排解與常見問題 · Dolisty 說明文件">
+<meta name="twitter:description" content="Dolisty 常見問題解答：安裝程式警告、收不到提醒、同步連不上、PowerShell 中的 dolisty 指令、網頁 App 的任務不見了。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-tw/docs/help/troubleshooting#page","url":"https://dolisty.app/zh-tw/docs/help/troubleshooting","name":"疑難排解與常見問題","headline":"疑難排解與常見問題","description":"Dolisty 常見問題解答：安裝程式警告、收不到提醒、同步連不上、PowerShell 中的 dolisty 指令、網頁 App 的任務不見了。","inLanguage":"zh-TW","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/help/troubleshooting#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"說明文件","item":"https://dolisty.app/zh-tw/docs"},{"@type":"ListItem","position":3,"name":"取得協助","item":"https://dolisty.app/zh-tw/docs/help"},{"@type":"ListItem","position":4,"name":"疑難排解","item":"https://dolisty.app/zh-tw/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows 顯示「Windows 已保護您的電腦」。Dolisty 安全嗎？","acceptedAnswer":{"@type":"Answer","text":"安裝程式目前還沒有用付費的程式碼簽署憑證簽署，所以 SmartScreen 不認得它。它是由 GitHub Actions 從公開原始碼建置的。點一下其他資訊，然後點仍要執行。"}},{"@type":"Question","name":"macOS 顯示無法打開 Dolisty，因為無法驗證開發者。","acceptedAnswer":{"@type":"Answer","text":"Mac App 目前還沒有經過公證。在「應用程式」中的 Dolisty 上按右鍵並選擇打開，然後再按一次打開。在 macOS 15 及更新版本中，請前往「系統設定」的「隱私權與安全性」，並點按 Dolisty 旁的強制打開。"}},{"@type":"Question","name":"Android 無法在我的舊版 Dolisty 上安裝更新。","acceptedAnswer":{"@type":"Answer","text":"測試版是用一次性的金鑰簽署的，所以較新的版本可能無法更新較舊的版本。請從設定匯出 JSON 備份、解除安裝 Dolisty、安裝新的 APK，然後匯入備份。"}},{"@type":"Question","name":"我側載的 iPhone App 打不開了。","acceptedAnswer":{"@type":"Answer","text":"用免費 Apple ID 簽署的 App 會在 7 天後過期。連接手機並用 Sideloadly 重新簽署 App（或讓 Sideloadly 透過 Wi-Fi 重新整理它）。你的任務會保留下來。"}},{"@type":"Question","name":"PowerShell 顯示「The term 'dolisty' is not recognized」。","acceptedAnswer":{"@type":"Answer","text":"請開啟一個新的 PowerShell 視窗：安裝期間已經開啟的視窗看不到新的 PATH。如果仍然失敗，請在 Dolisty 中開啟「設定 → 終端機指令」，點一下「新增 dolisty 指令」（或「修復」），然後開啟新視窗。Dolisty 0.5.6 及更舊的版本不會把自己加入 PATH；請更新到 0.5.7。"}},{"@type":"Question","name":"如何在 Mac 上使用命令列？","acceptedAnswer":{"@type":"Answer","text":"開啟「設定 → 終端機指令」，並點一下「新增 dolisty 指令」。它會把 App 內的程式連結到 /usr/local/bin/dolisty，並可能要求你輸入管理員密碼。接著開啟新的終端機視窗。"}},{"@type":"Question","name":"在 Windows 或 Mac 上收不到提醒。","acceptedAnswer":{"@type":"Answer","text":"確認系統設定中已允許 Dolisty 的通知，並且「請勿打擾」或「專注模式」已關閉。在 Dolisty 中，「設定 → 偏好設定 → 顯示測試提醒」會立即顯示一則提醒。任務需要有時間，或是有日期並在設定中設好預設提醒時間，才會提醒你。"}},{"@type":"Question","name":"在 Android 上提醒來得很晚，或根本沒有來。","acceptedAnswer":{"@type":"Answer","text":"在 Dolisty 的設定中允許精確提醒，並在手機的設定中把 Dolisty 的電池使用設為「不受限制」。有些手機會為了省電而停止 App 的鬧鐘。"}},{"@type":"Question","name":"網頁 App 關閉後不會提醒我。","acceptedAnswer":{"@type":"Answer","text":"瀏覽器不允許已關閉的頁面提醒你。請讓網頁 App 保持開啟（安裝後可以在背景中執行），或使用桌面或手機 App。"}},{"@type":"Question","name":"我的電腦用 Wi-Fi 同步找不到彼此。","acceptedAnswer":{"@type":"Answer","text":"確認兩台電腦使用完全相同的同步碼，並且在同一個網路上，同時在私人網路上允許 Dolisty 通過防火牆。辦公室和訪客網路經常會封鎖探索功能：請在「其他電腦」下輸入另一台電腦的位址。跨網路時，請使用雲端同步。"}},{"@type":"Question","name":"登入 Dropbox 失敗。","acceptedAnswer":{"@type":"Answer","text":"Dropbox 會限制新 App 能連結的人數。花幾分鐘建立你自己的 Dropbox App，並把它的 App key 貼到「使用你自己的 Dropbox App」下；請參閱雲端同步頁面。"}},{"@type":"Question","name":"雲端同步顯示無法讀取檔案。","acceptedAnswer":{"@type":"Answer","text":"這台裝置的密語與寫入檔案時使用的密語不同。請輸入與其他裝置相同的密語。Dolisty 絕不會覆寫它無法讀取的檔案。"}},{"@type":"Question","name":"Android 有雲端同步嗎？","acceptedAnswer":{"@type":"Answer","text":"目前還沒有。請使用與電腦之間的 Wi-Fi 同步，或在手機上安裝具備雲端同步的網頁 App。"}},{"@type":"Question","name":"我在網頁 App 中的任務不見了。","acceptedAnswer":{"@type":"Answer","text":"網頁 App 把任務存放在瀏覽器的儲存空間中。清除網站資料、使用私密視窗或另一個瀏覽器時，內容都會是空的；而且除非網頁 App 已加入主畫面或 Dock，否則 Safari 會刪除七天內沒有開啟過的網站的儲存資料。請還原備份，或開啟雲端同步，讓另一台裝置保有一份副本。"}},{"@type":"Question","name":"我的資料在哪裡？要如何備份？","acceptedAnswer":{"@type":"Answer","text":"在一個名為 data.json 的檔案中：Windows 上位於 %APPDATA%\\Dolisty，Mac 上位於 ~/Library/Application Support/Dolisty，Linux 上位於 ~/.local/share/Dolisty。複製這個檔案，或在設定中開啟「自動匯出」。"}},{"@type":"Question","name":"如何搬到新電腦？","acceptedAnswer":{"@type":"Answer","text":"在舊電腦上匯出 JSON 備份，然後在新電腦上匯入；或在兩台電腦上設定 Wi-Fi 同步或雲端同步，讓它們自行同步。"}},{"@type":"Question","name":"Dolisty 真的免費嗎？","acceptedAnswer":{"@type":"Answer","text":"是的。它以 MIT 授權開放原始碼，沒有付費方案、沒有廣告、不需要帳號，也沒有遙測。"}},{"@type":"Question","name":"Dolisty 有上架 App Store 或 Google Play 嗎？","acceptedAnswer":{"@type":"Answer","text":"目前還沒有。Android APK 和 iPhone IPA 都在下載頁面上，網頁 App 則可以在任何手機上使用。"}},{"@type":"Question","name":"助理顯示 Ollama 沒有在執行。","acceptedAnswer":{"@type":"Answer","text":"從 ollama.com 安裝 Ollama、啟動它並下載一個模型，然後點一下「重試」。在網頁 App 中，請用 OLLAMA_ORIGINS=https://dolisty.app 啟動 Ollama，讓頁面可以與它通訊。"}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到主要內容</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-tw/docs">說明文件</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜尋說明文件"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜尋說明文件</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">網頁 App</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>繁體中文</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">下載</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="說明文件選單"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="說明文件章節">
+    <div class="tabs__in">
+      <a href="/zh-tw/docs/getting-started">開始使用</a>
+      <a href="/zh-tw/docs/tasks">任務</a>
+      <a href="/zh-tw/docs/organize">整理</a>
+      <a href="/zh-tw/docs/views">檢視</a>
+      <a href="/zh-tw/docs/focus">專注與遊戲模式</a>
+      <a href="/zh-tw/docs/sync">同步與共用</a>
+      <a href="/zh-tw/docs/integrations">整合</a>
+      <a href="/zh-tw/docs/data">你的資料</a>
+      <a href="/zh-tw/docs/customize">自訂</a>
+      <a href="/zh-tw/docs/help" aria-current="true">取得協助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="說明文件">
+    <nav>
+<a class="side__home" href="/zh-tw/docs">說明文件首頁</a>
+<details class="side__sec"><summary>開始使用</summary><ul><li><a href="/zh-tw/docs/getting-started">概覽</a></li><li><a href="/zh-tw/docs/getting-started/install">安裝 Dolisty</a></li><li><a href="/zh-tw/docs/getting-started/first-steps">最初的十分鐘</a></li><li><a href="/zh-tw/docs/getting-started/web-app">網頁 App</a></li><li><a href="/zh-tw/docs/getting-started/phone-apps">手機 App</a></li><li><a href="/zh-tw/docs/getting-started/switching">從其他 App 轉移</a></li></ul></details>
+<details class="side__sec"><summary>任務</summary><ul><li><a href="/zh-tw/docs/tasks">概覽</a></li><li><a href="/zh-tw/docs/tasks/quick-add">快速新增</a></li><li><a href="/zh-tw/docs/tasks/task-window">任務視窗</a></li><li><a href="/zh-tw/docs/tasks/subtasks-and-mind-map">子任務與心智圖</a></li><li><a href="/zh-tw/docs/tasks/dates-and-repeats">日期與重複</a></li><li><a href="/zh-tw/docs/tasks/reminders">提醒</a></li><li><a href="/zh-tw/docs/tasks/notes-files-comments">備註、檔案和留言</a></li><li><a href="/zh-tw/docs/tasks/bulk-undo-history">批次編輯、復原與歷史記錄</a></li><li><a href="/zh-tw/docs/tasks/templates">範本</a></li></ul></details>
+<details class="side__sec"><summary>整理</summary><ul><li><a href="/zh-tw/docs/organize">概覽</a></li><li><a href="/zh-tw/docs/organize/smart-views">智慧檢視</a></li><li><a href="/zh-tw/docs/organize/projects-and-sections">專案、區段和群組</a></li><li><a href="/zh-tw/docs/organize/tags">標籤</a></li><li><a href="/zh-tw/docs/organize/filters">已儲存的篩選器</a></li></ul></details>
+<details class="side__sec"><summary>檢視</summary><ul><li><a href="/zh-tw/docs/views">概覽</a></li><li><a href="/zh-tw/docs/views/list">清單檢視</a></li><li><a href="/zh-tw/docs/views/board">看板檢視</a></li><li><a href="/zh-tw/docs/views/calendar">行事曆檢視</a></li><li><a href="/zh-tw/docs/views/matrix">優先順序矩陣</a></li><li><a href="/zh-tw/docs/views/timeline">時間軸</a></li><li><a href="/zh-tw/docs/views/plan-my-day">規劃我的一天</a></li></ul></details>
+<details class="side__sec"><summary>專注與遊戲模式</summary><ul><li><a href="/zh-tw/docs/focus">概覽</a></li><li><a href="/zh-tw/docs/focus/focus-timer">專注計時器</a></li><li><a href="/zh-tw/docs/focus/habits">習慣</a></li><li><a href="/zh-tw/docs/focus/karma">業力與成就</a></li><li><a href="/zh-tw/docs/focus/statistics">統計</a></li></ul></details>
+<details class="side__sec"><summary>同步與共用</summary><ul><li><a href="/zh-tw/docs/sync">概覽</a></li><li><a href="/zh-tw/docs/sync/wifi-sync">Wi-Fi 同步</a></li><li><a href="/zh-tw/docs/sync/cloud-sync">雲端同步</a></li><li><a href="/zh-tw/docs/sync/shared-projects">共用專案</a></li></ul></details>
+<details class="side__sec"><summary>整合</summary><ul><li><a href="/zh-tw/docs/integrations">概覽</a></li><li><a href="/zh-tw/docs/integrations/integrations-page">整合頁面 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/calendar-feeds">行事曆訂閱</a></li><li><a href="/zh-tw/docs/integrations/google-calendar">Google 日曆同步 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/assistant">助理（Ollama）</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp">AI App (MCP)</a></li><li><a href="/zh-tw/docs/integrations/webhooks">Webhook <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/save-from-other-apps">從其他 App 儲存</a></li><li><a href="/zh-tw/docs/integrations/command-line">命令列</a></li></ul></details>
+<details class="side__sec"><summary>你的資料</summary><ul><li><a href="/zh-tw/docs/data">概覽</a></li><li><a href="/zh-tw/docs/data/import">匯入</a></li><li><a href="/zh-tw/docs/data/export-and-backups">匯出與備份</a></li><li><a href="/zh-tw/docs/data/privacy">資料位置與隱私</a></li></ul></details>
+<details class="side__sec"><summary>自訂</summary><ul><li><a href="/zh-tw/docs/customize">概覽</a></li><li><a href="/zh-tw/docs/customize/themes-and-appearance">主題與外觀</a></li><li><a href="/zh-tw/docs/customize/languages">語言</a></li><li><a href="/zh-tw/docs/customize/keyboard-shortcuts">鍵盤快速鍵</a></li><li><a href="/zh-tw/docs/customize/settings">設定參考</a></li></ul></details>
+<details class="side__sec" open><summary>取得協助</summary><ul><li><a href="/zh-tw/docs/help">概覽</a></li><li><a href="/zh-tw/docs/help/troubleshooting" aria-current="page">疑難排解</a></li><li><a href="/zh-tw/docs/help/whats-new">新功能</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="導覽路徑"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-tw/docs">說明文件</a></li><li><a href="/zh-tw/docs/help">取得協助</a></li><li><span aria-current="page">疑難排解</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>疑難排解與常見問題</h1>
+        <p class="lede">Dolisty 常見問題解答：安裝程式警告、收不到提醒、同步連不上、PowerShell 中的 dolisty 指令、網頁 App 的任務不見了。</p>
+      </header>
+      <div class="prose">
+<p>最常見的問題及解決方法。如果你的問題不在這裡，請<a href="/zh-tw/docs/help">在 GitHub 上開一個 issue</a>。</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>安裝</h2>
+<details class="faq"><summary>Windows 顯示「Windows 已保護您的電腦」。Dolisty 安全嗎？</summary>
+<p>安裝程式目前還沒有用付費的程式碼簽署憑證簽署，所以 SmartScreen 不認得它。它是由 GitHub Actions 從公開原始碼建置的。點一下<b>其他資訊</b>，然後點<b>仍要執行</b>。</p></details>
+<details class="faq"><summary>macOS 顯示無法打開 Dolisty，因為無法驗證開發者。</summary>
+<p>Mac App 目前還沒有經過公證。在「應用程式」中的 Dolisty 上按右鍵並選擇<b>打開</b>，然後再按一次<b>打開</b>。在 macOS 15 及更新版本中，請前往「系統設定」的「隱私權與安全性」，並點按 Dolisty 旁的<b>強制打開</b>。</p></details>
+<details class="faq"><summary>Android 無法在我的舊版 Dolisty 上安裝更新。</summary>
+<p>測試版是用一次性的金鑰簽署的，所以較新的版本可能無法更新較舊的版本。請從設定匯出 JSON 備份、解除安裝 Dolisty、安裝新的 APK，然後匯入備份。</p></details>
+<details class="faq"><summary>我側載的 iPhone App 打不開了。</summary>
+<p>用免費 Apple ID 簽署的 App 會在 7 天後過期。連接手機並用 Sideloadly 重新簽署 App（或讓 Sideloadly 透過 Wi-Fi 重新整理它）。你的任務會保留下來。</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>命令列</h2>
+<details class="faq"><summary>PowerShell 顯示「The term 'dolisty' is not recognized」。</summary>
+<p>請開啟一個新的 PowerShell 視窗：安裝期間已經開啟的視窗看不到新的 PATH。如果仍然失敗，請在 Dolisty 中開啟「設定 → 終端機指令」，點一下「新增 dolisty 指令」（或「修復」），然後開啟新視窗。Dolisty 0.5.6 及更舊的版本不會把自己加入 PATH；請更新到 0.5.7。</p></details>
+<details class="faq"><summary>如何在 Mac 上使用命令列？</summary>
+<p>開啟「設定 → 終端機指令」，並點一下「新增 dolisty 指令」。它會把 App 內的程式連結到 <code>/usr/local/bin/dolisty</code>，並可能要求你輸入管理員密碼。接著開啟新的終端機視窗。</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>提醒</h2>
+<details class="faq"><summary>在 Windows 或 Mac 上收不到提醒。</summary>
+<p>確認系統設定中已允許 Dolisty 的通知，並且「請勿打擾」或「專注模式」已關閉。在 Dolisty 中，「設定 → 偏好設定 → 顯示測試提醒」會立即顯示一則提醒。任務需要有時間，或是有日期並在設定中設好預設提醒時間，才會提醒你。</p></details>
+<details class="faq"><summary>在 Android 上提醒來得很晚，或根本沒有來。</summary>
+<p>在 Dolisty 的設定中允許精確提醒，並在手機的設定中把 Dolisty 的電池使用設為「不受限制」。有些手機會為了省電而停止 App 的鬧鐘。</p></details>
+<details class="faq"><summary>網頁 App 關閉後不會提醒我。</summary>
+<p>瀏覽器不允許已關閉的頁面提醒你。請讓網頁 App 保持開啟（安裝後可以在背景中執行），或使用桌面或手機 App。</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>同步</h2>
+<details class="faq"><summary>我的電腦用 Wi-Fi 同步找不到彼此。</summary>
+<p>確認兩台電腦使用完全相同的同步碼，並且在同一個網路上，同時在私人網路上允許 Dolisty 通過防火牆。辦公室和訪客網路經常會封鎖探索功能：請在「其他電腦」下輸入另一台電腦的位址。跨網路時，請使用雲端同步。</p></details>
+<details class="faq"><summary>登入 Dropbox 失敗。</summary>
+<p>Dropbox 會限制新 App 能連結的人數。花幾分鐘建立你自己的 Dropbox App，並把它的 App key 貼到「使用你自己的 Dropbox App」下；請參閱雲端同步頁面。</p></details>
+<details class="faq"><summary>雲端同步顯示無法讀取檔案。</summary>
+<p>這台裝置的密語與寫入檔案時使用的密語不同。請輸入與其他裝置相同的密語。Dolisty 絕不會覆寫它無法讀取的檔案。</p></details>
+<details class="faq"><summary>Android 有雲端同步嗎？</summary>
+<p>目前還沒有。請使用與電腦之間的 Wi-Fi 同步，或在手機上安裝具備雲端同步的網頁 App。</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>資料</h2>
+<details class="faq"><summary>我在網頁 App 中的任務不見了。</summary>
+<p>網頁 App 把任務存放在瀏覽器的儲存空間中。清除網站資料、使用私密視窗或另一個瀏覽器時，內容都會是空的；而且除非網頁 App 已加入主畫面或 Dock，否則 Safari 會刪除七天內沒有開啟過的網站的儲存資料。請還原備份，或開啟雲端同步，讓另一台裝置保有一份副本。</p></details>
+<details class="faq"><summary>我的資料在哪裡？要如何備份？</summary>
+<p>在一個名為 data.json 的檔案中：Windows 上位於 %APPDATA%\Dolisty，Mac 上位於 ~/Library/Application Support/Dolisty，Linux 上位於 ~/.local/share/Dolisty。複製這個檔案，或在設定中開啟「自動匯出」。</p></details>
+<details class="faq"><summary>如何搬到新電腦？</summary>
+<p>在舊電腦上匯出 JSON 備份，然後在新電腦上匯入；或在兩台電腦上設定 Wi-Fi 同步或雲端同步，讓它們自行同步。</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>其他問題</h2>
+<details class="faq"><summary>Dolisty 真的免費嗎？</summary>
+<p>是的。它以 MIT 授權開放原始碼，沒有付費方案、沒有廣告、不需要帳號，也沒有遙測。</p></details>
+<details class="faq"><summary>Dolisty 有上架 App Store 或 Google Play 嗎？</summary>
+<p>目前還沒有。Android APK 和 iPhone IPA 都在下載頁面上，網頁 App 則可以在任何手機上使用。</p></details>
+<details class="faq"><summary>助理顯示 Ollama 沒有在執行。</summary>
+<p>從 ollama.com 安裝 Ollama、啟動它並下載一個模型，然後點一下「重試」。在網頁 App 中，請用 OLLAMA_ORIGINS=https://dolisty.app 啟動 Ollama，讓頁面可以與它通訊。</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新於 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-TW/help/troubleshooting.html">在 GitHub 上編輯此頁</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有錯誤或缺漏嗎？告訴我們</a>
+      </div>
+      <nav class="pager" aria-label="上一頁和下一頁">
+        <a class="pager__prev" href="/zh-tw/docs/help" rel="prev"><span>上一頁</span><b>取得協助</b></a>
+        <a class="pager__next" href="/zh-tw/docs/help/whats-new" rel="next"><span>下一頁</span><b>新功能</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本頁內容">
+    <p class="toc__title">本頁內容</p>
+    <nav><ul><li class="l2"><a href="#installing">安裝</a></li><li class="l2"><a href="#command-line">命令列</a></li><li class="l2"><a href="#reminders">提醒</a></li><li class="l2"><a href="#sync">同步</a></li><li class="l2"><a href="#data">資料</a></li><li class="l2"><a href="#everything-else">其他問題</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="找不到「{q}」的相關結果。試試其他字詞，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;到 GitHub 上提問&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜尋說明文件">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜尋說明文件，例如 重複、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜尋說明文件"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>輸入文字即可搜尋所有頁面，或跳到某個章節：</p>
+        <div class="search__quick"><a href="/zh-tw/docs/getting-started">開始使用</a><a href="/zh-tw/docs/tasks">任務</a><a href="/zh-tw/docs/organize">整理</a><a href="/zh-tw/docs/views">檢視</a><a href="/zh-tw/docs/focus">專注與遊戲模式</a><a href="/zh-tw/docs/sync">同步與共用</a><a href="/zh-tw/docs/integrations">整合</a><a href="/zh-tw/docs/data">你的資料</a><a href="/zh-tw/docs/customize">自訂</a><a href="/zh-tw/docs/help">取得協助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>以 MIT 授權免費開放原始碼。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-tw/docs">說明文件</a>
+      <a href="/zh-tw/docs/help">取得協助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交意見回饋</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">發行版本</a>
+      <a href="/feature-gaps">功能缺口</a>
+      <a href="/trust">隱私與信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>繁體中文</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!--
+title: 日历订阅源（.ics）
+nav: 日历订阅源
+seo: 日历订阅：实时 .ics 导出和订阅
+description: 把 Dolisty 日历视图保存为双向同步的实时 .ics 文件，并显示 Google、Outlook 和 iCloud 日历的日程。
+-->
+<p>Dolisty 支持 iCalendar（<code>.ics</code>），这是所有日历应用都能读取的格式。日历订阅源是双向的：把你的任务输出到其他日历，也把其他日历的日程带进 Dolisty 的日历视图。</p>
+
+<h2>日历视图的实时 .ics 文件</h2>
+<div class="callout new"><p><b>0.5.7 新增。</b>任何日历视图（即将到来、某个项目、某个标签或已保存的筛选器）都可以保存在一个双向同步的实时 <code>.ics</code> 文件中。仅限桌面版。</p></div>
+<ol class="steps">
+<li>打开你想要的列表，并切换到<a href="/docs/views/calendar">日历视图</a>（<kbd>V</kbd> <kbd>C</kbd>）。</li>
+<li>点击日历栏右端的 <span class="path">同步…</span>，选择 <span class="path">保存在实时 .ics 文件中…</span>。</li>
+<li>选择文件的保存位置。Dolisty 会立即把该视图的任务写入文件，并在每次更改后重写。带时间的任务会变成相应<a href="/docs/tasks/dates-and-repeats#durations">时长</a>的日程，只有日期的任务会变成全天日程，跨越多天的任务会保留其长度。</li>
+<li>在 Thunderbird、Evolution、Outlook 或 Apple 日历中把该文件作为日历打开，或者把它放在一个同步文件夹中。</li>
+</ol>
+<p>它是双向的：每当文件在磁盘上发生变化时，Dolisty 都会重新读取它（大约 2 秒内，至少每分钟一次），所以在会写入该文件的应用（例如 Thunderbird 或 Evolution）中移动、重命名或编辑日程，都会修改 Dolisty 中的任务。订阅该文件的应用会被要求每 15 分钟刷新一次。<span class="path">设置 → 日历同步</span> 中会列出它，并提供 <span class="path">立即同步</span>、<span class="path">停止</span> 和 <span class="path">显示文件</span>。</p>
+<p>Google 日历的<em>通过网址添加</em>订阅是只读的，并且需要一个公开地址，所以对于 Google，请改用 <a href="/docs/integrations/google-calendar">Google 日历同步</a>。</p>
+
+<h2>保留所有带日期任务的 .ics 副本</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>在 <span class="path">设置 → 日历 → 保留 .ics 副本</span> 中点击 <span class="path">选择文件…</span>。Dolisty 会把所有带日期的任务写入该文件，并在每次更改后重写。在 Outlook、Thunderbird 或 Apple 日历中订阅该文件，或者把它放在同步文件夹中。<span class="path">停止</span> 会关闭此功能。<span class="path">将有日期的任务导出为 .ics…</span> 则会写入一份一次性的副本。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>网页应用无法持续更新文件，但 <span class="path">设置 → 日历 → 将有日期的任务导出为 .ics…</span> 可以下载一份副本，你可以把它导入任何日历。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>手机应用不会写入 <code>.ics</code> 文件。请在电脑上保留订阅源，或者使用网页应用的导出功能。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>在命令行中，<code>dolisty export-ics ~/tasks.ics</code> 会写入同样的文件，可直接用于定时脚本。</p>
+
+<h2>在 Dolisty 中显示其他日历</h2>
+<p>其他日历中的日程可以灰色显示在 Dolisty 的日历视图中，与你的任务并列。它们每 10 分钟重新读取一次，Dolisty 绝不会修改它们。</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="设置中的日历：显示日程来源，以及添加 .ics 文件和将有日期的任务导出为 .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>通过地址</b>（桌面版）：把日历的私密 iCal 地址（<code>https://…</code> 或 <code>webcal://…</code>）粘贴到 <span class="path">设置 → 日历 → 显示日程来源</span> 中，然后点击 <span class="path">订阅</span>。在 Google 日历中，打开该日历的 <span class="path">设置和共享</span>，复制<em>iCal 格式的私密地址</em>。在 Outlook 中，发布日历（<span class="path">设置 → 日历 → 共享日历 → 发布日历</span>）并复制其 ICS 链接。在 iCloud 中，把日历共享为公开日历并复制其链接。</li>
+<li><b>从文件：</b>点击 <span class="path">添加 .ics 文件…</span>，选择一个导出为 <code>.ics</code> 的日历。</li>
+</ul>
+<p><span class="path">重新读取</span> 会立即刷新；<span class="path">移除</span> 会停止订阅某个日历。如果想把日历中的日程作为任务导入，请<a href="/docs/data/import">导入</a>该 <code>.ics</code> 文件。</p>

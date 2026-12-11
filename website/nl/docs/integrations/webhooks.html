@@ -3,13 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webhooks for Zapier, Make, n8n and Slack · Dolisty-documentatie</title>
-<meta name="description" content="Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.">
-<meta name="robots" content="noindex, follow">
+<title>Webhooks voor Zapier, Make, n8n en Slack · Dolisty-documentatie</title>
+<meta name="description" content="Stuur wijzigingen in Dolisty-taken naar Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord of je eigen server, met optionele HMAC-ondertekening.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E8321F">
 <link rel="canonical" href="https://dolisty.app/nl/docs/integrations/webhooks">
-
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/webhooks">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/webhooks">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/webhooks">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/webhooks">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/webhooks">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/webhooks">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/webhooks">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/webhooks">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/webhooks">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
@@ -36,8 +59,10 @@
 <meta property="og:locale:alternate" content="hi_IN">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:title" content="Webhooks for Zapier, Make, n8n and Slack · Dolisty-documentatie">
-<meta property="og:description" content="Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Webhooks voor Zapier, Make, n8n en Slack · Dolisty-documentatie">
+<meta property="og:description" content="Stuur wijzigingen in Dolisty-taken naar Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord of je eigen server, met optionele HMAC-ondertekening.">
 <meta property="og:url" content="https://dolisty.app/nl/docs/integrations/webhooks">
 <meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
 <meta property="og:image:type" content="image/png">
@@ -45,15 +70,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dolisty-documentatie: handleidingen voor elke functie op Windows, Mac, Linux, Android, iPhone en het web.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Webhooks for Zapier, Make, n8n and Slack · Dolisty-documentatie">
-<meta name="twitter:description" content="Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.">
+<meta name="twitter:title" content="Webhooks voor Zapier, Make, n8n en Slack · Dolisty-documentatie">
+<meta name="twitter:description" content="Stuur wijzigingen in Dolisty-taken naar Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord of je eigen server, met optionele HMAC-ondertekening.">
 <meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/docs.css">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/nl/docs/integrations/webhooks#page","url":"https://dolisty.app/nl/docs/integrations/webhooks","name":"Webhooks","headline":"Webhooks","description":"Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/nl/docs/integrations/webhooks#page","url":"https://dolisty.app/nl/docs/integrations/webhooks","name":"Webhooks","headline":"Webhooks","description":"Stuur wijzigingen in Dolisty-taken naar Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord of je eigen server, met optionele HMAC-ondertekening.","inLanguage":"nl","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/webhooks#page"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentatie","item":"https://dolisty.app/nl/docs"},{"@type":"ListItem","position":3,"name":"Integraties","item":"https://dolisty.app/nl/docs/integrations"},{"@type":"ListItem","position":4,"name":"Webhooks","item":"https://dolisty.app/nl/docs/integrations/webhooks"}]}</script>
 </head>
 <body>
@@ -68,7 +93,7 @@
       <a href="/#features" class="opt">Functies</a>
       <a href="/app/" class="opt">Webapp</a>
       <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
-      <details class="lang lang--top"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <details class="lang lang--top"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
       <a class="btn" href="/#download">Downloaden</a>
     </nav>
     <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentatiemenu"><span></span><span></span><span></span></button>
@@ -98,77 +123,77 @@
 <details class="side__sec"><summary>Weergaven</summary><ul><li><a href="/nl/docs/views">Overzicht</a></li><li><a href="/nl/docs/views/list">Lijstweergave</a></li><li><a href="/nl/docs/views/board">Bordweergave</a></li><li><a href="/nl/docs/views/calendar">Agendaweergave</a></li><li><a href="/nl/docs/views/matrix">Prioriteitenmatrix</a></li><li><a href="/nl/docs/views/timeline">Tijdlijn</a></li><li><a href="/nl/docs/views/plan-my-day">Plan mijn dag</a></li></ul></details>
 <details class="side__sec"><summary>Focus en spelmodus</summary><ul><li><a href="/nl/docs/focus">Overzicht</a></li><li><a href="/nl/docs/focus/focus-timer">Focustimer</a></li><li><a href="/nl/docs/focus/habits">Gewoonten</a></li><li><a href="/nl/docs/focus/karma">Karma en prestaties</a></li><li><a href="/nl/docs/focus/statistics">Statistieken</a></li></ul></details>
 <details class="side__sec"><summary>Synchroniseren en delen</summary><ul><li><a href="/nl/docs/sync">Overzicht</a></li><li><a href="/nl/docs/sync/wifi-sync">Synchroniseren via wifi</a></li><li><a href="/nl/docs/sync/cloud-sync">Cloudsynchronisatie</a></li><li><a href="/nl/docs/sync/shared-projects">Gedeelde projecten</a></li></ul></details>
-<details class="side__sec" open><summary>Integraties</summary><ul><li><a href="/nl/docs/integrations">Overzicht</a></li><li><a href="/nl/docs/integrations/integrations-page">Pagina Integraties <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/calendar-feeds">Agendafeeds</a></li><li><a href="/nl/docs/integrations/google-calendar">Synchroniseren met Google Agenda <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/assistant">Assistent (Ollama)</a></li><li><a href="/nl/docs/integrations/claude-mcp">AI-apps (MCP)</a></li><li><a href="/nl/docs/integrations/webhooks" aria-current="page">Webhooks <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/save-from-other-apps">Save from other apps</a></li><li><a href="/nl/docs/integrations/command-line">Opdrachtregel</a></li></ul></details>
+<details class="side__sec" open><summary>Integraties</summary><ul><li><a href="/nl/docs/integrations">Overzicht</a></li><li><a href="/nl/docs/integrations/integrations-page">Pagina Integraties <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/calendar-feeds">Agendafeeds</a></li><li><a href="/nl/docs/integrations/google-calendar">Synchroniseren met Google Agenda <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/assistant">Assistent (Ollama)</a></li><li><a href="/nl/docs/integrations/claude-mcp">AI-apps (MCP)</a></li><li><a href="/nl/docs/integrations/webhooks" aria-current="page">Webhooks <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/save-from-other-apps">Opslaan vanuit andere apps</a></li><li><a href="/nl/docs/integrations/command-line">Opdrachtregel</a></li></ul></details>
 <details class="side__sec"><summary>Je gegevens</summary><ul><li><a href="/nl/docs/data">Overzicht</a></li><li><a href="/nl/docs/data/import">Importeren</a></li><li><a href="/nl/docs/data/export-and-backups">Exporteren en back-ups</a></li><li><a href="/nl/docs/data/privacy">Opslaglocatie en privacy</a></li></ul></details>
 <details class="side__sec"><summary>Aanpassen</summary><ul><li><a href="/nl/docs/customize">Overzicht</a></li><li><a href="/nl/docs/customize/themes-and-appearance">Thema's en weergave</a></li><li><a href="/nl/docs/customize/languages">Talen</a></li><li><a href="/nl/docs/customize/keyboard-shortcuts">Sneltoetsen</a></li><li><a href="/nl/docs/customize/settings">Overzicht van instellingen</a></li></ul></details>
 <details class="side__sec"><summary>Hulp krijgen</summary><ul><li><a href="/nl/docs/help">Overzicht</a></li><li><a href="/nl/docs/help/troubleshooting">Problemen oplossen</a></li><li><a href="/nl/docs/help/whats-new">Wat is er nieuw</a></li></ul></details>
     </nav>
   </aside>
   <main class="content" id="content">
-    <article lang="en">
+    <article>
       <nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Dolisty</a></li><li><a href="/nl/docs">Documentatie</a></li><li><a href="/nl/docs/integrations">Integraties</a></li><li><span aria-current="page">Webhooks</span></li></ol></nav>
-      <div class="callout warn" lang="nl"><p>Deze pagina is nog niet vertaald en wordt daarom in het Engels getoond.</p></div>
+      
       <header class="doc-head">
         <h1>Webhooks</h1><span class="badge-new">Nieuw in 0.5.7</span>
-        <p class="lede">Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.</p>
+        <p class="lede">Stuur wijzigingen in Dolisty-taken naar Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord of je eigen server, met optionele HMAC-ondertekening.</p>
       </header>
       <div class="prose">
-<p>A webhook is a web address Dolisty posts to when a task is added, completed, reopened, changed or deleted. Use it to add a row to a sheet with Zapier or Make, run an n8n workflow, flash a light with Home Assistant, or post to a Slack or Discord channel.</p>
+<p>Een webhook is een webadres waar Dolisty een bericht naartoe stuurt als een taak wordt toegevoegd, voltooid, heropend, gewijzigd of verwijderd. Gebruik het om met Zapier of Make een rij aan een spreadsheet toe te voegen, een n8n-workflow te starten, een lamp te laten knipperen met Home Assistant of een bericht in een Slack- of Discord-kanaal te plaatsen.</p>
 <div class="os-tabs" data-os-group>
-<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Desktop</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">Webapp</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android and iPhone</button></div>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Desktop</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">Webapp</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android en iPhone</button></div>
 <div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Desktop</p>
-<p>Webhooks work in the Windows, Mac and Linux apps and can post to any address.</p>
+<p>Webhooks werken in de apps voor Windows, Mac en Linux en kunnen naar elk adres versturen.</p>
 </div>
 <div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">Webapp</p>
-<p>Webhooks work in the web app too, but the browser may block services that refuse requests from web pages. Slack does; use the desktop app for Slack.</p>
+<p>Webhooks werken ook in de webapp, maar de browser kan diensten blokkeren die verzoeken van webpagina's weigeren. Slack doet dat; gebruik voor Slack de desktopapp.</p>
 </div>
-<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android and iPhone</p>
-<p>The phone apps do not send webhooks. Changes you make on a phone are not sent by your computer either, because each device sends only its own changes.</p>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android en iPhone</p>
+<p>De telefoonapps versturen geen webhooks. Wijzigingen die je op een telefoon maakt, worden ook niet door je computer verstuurd, want elk apparaat verstuurt alleen zijn eigen wijzigingen.</p>
 </div>
 </div>
 
-<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>Add a webhook</h2>
+<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>Een webhook toevoegen</h2>
 <ol class="steps">
-<li>Open <span class="path">Integrations</span> in the sidebar and click the <span class="path">Webhooks</span> card.</li>
-<li>Give the webhook a name and paste the address from the service, such as Zapier's <em>Catch Hook</em> URL or a Slack incoming webhook.</li>
-<li>Under <span class="path">Send when</span>, tick the events: <em>a task is added</em>, <em>a task is completed</em>, <em>a task is reopened</em>, <em>a task changes</em>, <em>a task is deleted</em>.</li>
-<li>Optionally limit it to one <span class="path">Project</span>.</li>
-<li>Click <span class="path">Send a test</span> and check that the service received it. <span class="path">Remove</span> deletes the webhook; the tick box in front of its name pauses it.</li>
+<li>Open <span class="path">Integraties</span> in de zijbalk en klik op de kaart <span class="path">Webhooks</span>.</li>
+<li>Geef de webhook een naam en plak het adres van de dienst, zoals de <em>Catch Hook</em>-URL van Zapier of een inkomende webhook van Slack.</li>
+<li>Vink onder <span class="path">Versturen als</span> de gebeurtenissen aan: <em>een taak wordt toegevoegd</em>, <em>een taak wordt voltooid</em>, <em>een taak wordt heropend</em>, <em>een taak verandert</em>, <em>een taak wordt verwijderd</em>.</li>
+<li>Beperk hem eventueel tot één <span class="path">Project</span>.</li>
+<li>Klik op <span class="path">Test versturen</span> en controleer of de dienst hem heeft ontvangen. <span class="path">Verwijderen</span> verwijdert de webhook; met het vinkje voor de naam zet je hem op pauze.</li>
 </ol>
-<figure><img src="/assets/docs/integrations-webhooks.webp" alt="The Webhooks setup: a Zapier webhook sending completed tasks to a Google Sheet, and a Slack webhook for the Launch project, each with Send when, Project, Sign requests, Send a test and Remove" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Two webhooks: completed tasks to Zapier, and new and completed tasks in the Launch project to Slack.</figcaption></figure>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Het instellen van webhooks: een Zapier-webhook die voltooide taken naar een Google-spreadsheet stuurt, en een Slack-webhook voor het project Launch, elk met Versturen als, Project, Verzoeken ondertekenen, Test versturen en Verwijderen" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Twee webhooks: voltooide taken naar Zapier, en nieuwe en voltooide taken in het project Launch naar Slack.</figcaption></figure>
 
-<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>What gets sent</h2>
-<p>Dolisty recognises the service from its address and sends what it expects:</p>
+<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>Wat er wordt verstuurd</h2>
+<p>Dolisty herkent de dienst aan het adres en stuurt wat die verwacht:</p>
 <ul>
-<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> or your own server get JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. The event is also in the <code>X-Dolisty-Event</code> header.</li>
-<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) gets <code>value1</code> (the title), <code>value2</code> (the event) and <code>value3</code> (the due date or project).</li>
-<li><b>Slack</b> and <b>Discord</b> incoming webhooks get a short message, such as <em>Completed: Send the invoice (Work)</em>.</li>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> of je eigen server krijgen JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. De gebeurtenis staat ook in de header <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) krijgt <code>value1</code> (de titel), <code>value2</code> (de gebeurtenis) en <code>value3</code> (de datum of het project).</li>
+<li>Inkomende webhooks van <b>Slack</b> en <b>Discord</b> krijgen een kort bericht, zoals <em>Voltooid: Send the invoice (Work)</em>.</li>
 </ul>
-<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>Signed requests</h3>
-<p>Click <span class="path">Sign requests</span> to add an <code>X-Dolisty-Signature: sha256=…</code> header: the HMAC-SHA256 of the body with a secret the app shows you, the way GitHub signs its webhooks. Check it on your server to be sure a request came from your Dolisty.</p>
+<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>Ondertekende verzoeken</h3>
+<p>Klik op <span class="path">Verzoeken ondertekenen</span> om een header <code>X-Dolisty-Signature: sha256=…</code> toe te voegen: de HMAC-SHA256 van de inhoud met een geheim dat de app je toont, zoals GitHub zijn webhooks ondertekent. Controleer hem op je server om zeker te weten dat een verzoek van jouw Dolisty komt.</p>
 
-<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>Good to know</h2>
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>Goed om te weten</h2>
 <ul>
-<li>Only changes made on this device are sent. A change that arrives by sync was already sent by the device it was made on, so nothing is sent twice.</li>
-<li>Requests go straight from your device to the address, never through a Dolisty server. At most 50 are sent after one save, so a big import does not flood a channel.</li>
-<li>Webhooks are kept with the device's own settings. They are not synced to your other devices and not included in exports.</li>
+<li>Alleen wijzigingen die op dit apparaat zijn gemaakt, worden verstuurd. Een wijziging die via synchronisatie binnenkomt, is al verstuurd door het apparaat waarop ze is gemaakt, dus niets wordt twee keer verstuurd.</li>
+<li>Verzoeken gaan rechtstreeks van je apparaat naar het adres, nooit via een server van Dolisty. Na één keer opslaan worden er maximaal 50 verstuurd, zodat een grote import een kanaal niet overspoelt.</li>
+<li>Webhooks worden bewaard bij de eigen instellingen van het apparaat. Ze worden niet naar je andere apparaten gesynchroniseerd en zitten niet in exports.</li>
 </ul>
 
       </div>
       <div class="doc-meta">
         <span>Bijgewerkt op 2026-12-11</span>
-        <a href="https://github.com/iairu/dolisty/blob/develop/docs/en/integrations/webhooks.html">Deze pagina bewerken op GitHub</a>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/nl/integrations/webhooks.html">Deze pagina bewerken op GitHub</a>
         <a href="https://github.com/iairu/dolisty/issues/new/choose">Klopt er iets niet of mis je iets? Laat het ons weten</a>
       </div>
       <nav class="pager" aria-label="Vorige en volgende pagina">
         <a class="pager__prev" href="/nl/docs/integrations/claude-mcp" rel="prev"><span>Vorige</span><b>AI-apps (MCP)</b></a>
-        <a class="pager__next" href="/nl/docs/integrations/save-from-other-apps" rel="next"><span>Volgende</span><b>Save from other apps</b></a>
+        <a class="pager__next" href="/nl/docs/integrations/save-from-other-apps" rel="next"><span>Volgende</span><b>Opslaan vanuit andere apps</b></a>
       </nav>
     </article>
   </main>
   <aside class="toc" aria-label="Op deze pagina">
     <p class="toc__title">Op deze pagina</p>
-    <nav><ul><li class="l2"><a href="#add-a-webhook">Add a webhook</a></li><li class="l2"><a href="#what-gets-sent">What gets sent</a></li><li class="l3"><a href="#signed-requests">Signed requests</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+    <nav><ul><li class="l2"><a href="#add-a-webhook">Een webhook toevoegen</a></li><li class="l2"><a href="#what-gets-sent">Wat er wordt verstuurd</a></li><li class="l3"><a href="#signed-requests">Ondertekende verzoeken</a></li><li class="l2"><a href="#good-to-know">Goed om te weten</a></li></ul></nav>
   </aside>
 </div>
 <div class="search" id="search" hidden data-none="Niets gevonden voor “{q}”. Probeer een ander woord, of &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;stel je vraag op GitHub&lt;/a&gt;.">
@@ -196,7 +221,7 @@
       <a href="/feature-gaps">Ontbrekende functies</a>
       <a href="/trust">Privacy en vertrouwen</a>
     </nav>
-    <details class="lang lang--foot"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+    <details class="lang lang--foot"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
   </div>
 </footer>
 <script src="/assets/docs.js" defer></script>

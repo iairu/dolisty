@@ -1,0 +1,50 @@
+<!--
+title: 通过 Dropbox 或 WebDAV 云同步
+nav: 云同步
+seo: 通过自己的 Dropbox 或 WebDAV 云同步
+description: 通过你自己的 Dropbox 或 WebDAV 存储（Nextcloud、NAS）随时随地同步 Dolisty，用你的口令端到端加密。无需账号。
+-->
+<p>对于不在同一网络中的设备，以及<a href="/docs/getting-started/web-app">网页应用</a>，Dolisty 会通过你已有的存储进行同步：你的 Dropbox，或任何 WebDAV 服务器，例如 Nextcloud、ownCloud 或 NAS。仍然没有 Dolisty 服务器，也没有账号。</p>
+<p>你的数据在离开设备之前就会用你的口令加密（PBKDF2-SHA256 迭代 600,000 次，然后使用 ChaCha20-Poly1305），所以存储服务商只保存它无法读取的字节。</p>
+
+<h2>设置</h2>
+<p>在每台设备上都执行以下操作：桌面应用、网页应用，以及 iPhone 和 iPad 应用。Android 应用目前还不支持云同步；请改为在 Android 上安装网页应用。</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="桌面版和网页版">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="设置中的云同步：存储选择 Dropbox 或 WebDAV、口令、使用 Dropbox 登录，以及使用你自己的 Dropbox 应用" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<p>打开设置，然后打开 <span class="path">云同步</span>。步骤与下面相同。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>暂不支持。请使用 <a href="/docs/sync/wifi-sync">Wi-Fi 同步</a>，或者在手机上安装支持云同步的<a href="https://dolisty.app/app/">网页应用</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>打开 <span class="path">设置 → 云同步</span>，选择 <span class="path">Dropbox（应用文件夹）</span> 或 <span class="path">WebDAV（Nextcloud 等）</span>。</li>
+<li>输入至少 8 个字符的口令，每台设备上都要相同。没有人能找回它：没有口令，云端的副本就无法读取（你设备上的任务会保留）。</li>
+<li><b>Dropbox：</b>点击 <span class="path">使用 Dropbox 登录</span> 并授权 Dolisty。网页应用会直接返回；桌面应用会显示 <span class="path">Dropbox 代码</span>，把 Dropbox 显示的代码粘贴到这里，然后点击 <span class="path">完成登录</span>。Dolisty 只能看到它自己的文件夹（<em>Apps/Dolisty</em>），绝不会看到你 Dropbox 中的其他内容。<br><b>WebDAV：</b>输入 <span class="path">文件夹地址</span>（对于 Nextcloud，是 <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>）、你的用户名和一个应用密码，然后点击 <span class="path">连接</span>。对于网页应用，服务器必须允许来自 <code>https://dolisty.app</code> 的请求（CORS）。</li>
+<li>设置中会显示<em>云同步已开启</em>以及上次同步的时间。<span class="path">立即同步</span> 会马上同步。</li>
+</ol>
+
+<h2>工作原理</h2>
+<ul>
+<li>Dolisty 在该文件夹中只保存一个文件：<code>dolisty.sync</code>。</li>
+<li>每台设备每 30 秒以及在你做出更改几秒后读取它，与自己的任务合并（每条记录以最新的修改为准），并且只有在期间没有其他设备写入时才写回。</li>
+<li>口令错误的设备会拒绝该文件，并且绝不会覆盖它。</li>
+<li>设置和附加的文件不会同步。登录信息保存在该设备的设置中。</li>
+<li><span class="path">关闭并退出登录</span> 会停止同步并忘记登录信息；你的任务会保留在设备上。</li>
+</ul>
+
+<h2>使用你自己的 Dropbox 应用</h2>
+<p>在 Dropbox 批准之前，一个新应用只能被有限数量的人关联。如果因此登录失败，你可以花几分钟创建一个自己的 Dropbox 应用；只有你会使用它。打开登录按钮下方的 <span class="path">使用你自己的 Dropbox 应用</span>：</p>
+<ol class="steps">
+<li>点击 <span class="path">打开 Dropbox 应用控制台</span>，然后选择 <span class="path">Create app → Scoped access → App folder</span>。名字随意，但不能包含“Dropbox”一词，例如 <em>Dolisty sync Anna</em>。</li>
+<li>在 <span class="path">Permissions</span> 标签页中勾选 <code>files.content.read</code> 和 <code>files.content.write</code>，然后点击 <span class="path">Submit</span>。</li>
+<li>在 <span class="path">Settings</span> 标签页中，保持 <span class="path">Allow public clients (PKCE)</span> 开启。桌面和手机应用不需要重定向地址。对于网页应用，请在 <span class="path">OAuth 2 Redirect URIs</span> 下添加 <code>https://dolisty.app/app/</code>。</li>
+<li>在每台设备上，把 <span class="path">App key</span>（绝不是 App secret）复制到 Dolisty 中的 <span class="path">App key</span>。使用不同 Dropbox 应用的设备彼此看不到，因为每个应用都有自己的文件夹。</li>
+</ol>
+<p>该应用可以一直处于开发状态：它只关联你自己的账号。</p>
+
+<h2>为什么是 Dropbox 和 WebDAV</h2>
+<p>在大型服务商中，只有 Dropbox 的登录可以完全在浏览器中完成、中间不需要服务器，并且能保持登录状态。Google Drive 的浏览器登录需要由服务器保管的密钥，或者每小时重新登录一次；OneDrive 每 24 小时就会让浏览器应用退出登录；MEGA 需要你的密码；iCloud 需要加入 Apple 的付费开发者计划。WebDAV 则适用于所有自建存储的用户。</p>

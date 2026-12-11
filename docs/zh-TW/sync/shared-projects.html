@@ -1,0 +1,34 @@
+<!--
+title: 共用專案
+seo: 共用專案與指派任務
+description: 透過大家都能存取的 WebDAV 資料夾中的加密檔案，與他人共用一個 Dolisty 專案。用 +Name 指派任務，並看到是誰留言。
+-->
+<p>專案可以和其他人共用，每個人在任何平台上使用自己的 Dolisty。依然沒有 Dolisty 伺服器，也不需要帳號：專案存放在一個加密檔案中，位於每個成員都能存取的 WebDAV 資料夾，例如共用的 Nextcloud 資料夾或 NAS。你的其他專案不會被共用。</p>
+
+<h2>共用專案</h2>
+<ol class="steps">
+<li>設定 <span class="path">設定 → 共用專案 → 你的名字</span>，讓其他人知道留言是誰寫的、任務是給誰的。</li>
+<li>在側邊欄中的專案上按右鍵，並選擇<span class="path">共用專案…</span>。</li>
+<li>輸入<span class="path">檔案位址</span>（例如 <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>；資料夾位址則會在其中使用 <code>dolisty.share</code>）、你的<span class="path">使用者名稱</span>和<span class="path">應用程式密碼</span>，以及至少 8 個字元的密語。點一下<span class="path">共用</span>。</li>
+<li>把位址和密語傳給其他人，例如使用<span class="path">複製位址</span>。</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="設定中的共用專案：你的名字和加入共用專案" style="width:min(100%,820px)"></figure>
+
+<h2>加入共用專案</h2>
+<p>在 <span class="path">設定 → 共用專案</span> 中，點一下<span class="path">加入共用專案…</span>，貼上別人傳給你的位址和密語，登入同一個 WebDAV 伺服器，然後點<span class="path">加入</span>。讀取完成後，專案就會出現。</p>
+
+<h2>指派任務</h2>
+<ul>
+<li>在快速新增中輸入 <code>+Anna</code>，或在任務視窗的<span class="path">負責人</span>中選擇一個人。</li>
+<li>用 <code>assigned to me</code>、<code>+Anna</code>、<code>assigned</code> 或 <code>unassigned</code> 篩選。現成的<span class="path">指派給我</span>篩選器在 <span class="path">+ 篩選器</span> 中點一下即可建立。</li>
+<li><a href="/docs/integrations/command-line">命令列</a>和 <a href="/docs/integrations/claude-mcp">Claude</a> 也能顯示和設定負責人。</li>
+</ul>
+
+<h2>運作方式</h2>
+<ul>
+<li>只有該專案的任務、區段和留言會放進檔案，並像<a href="/docs/sync/cloud-sync">雲端同步</a>一樣加密。</li>
+<li>每項變更都會逐個任務合併（最新的編輯會勝出）。刪除只會在專案內部生效，被移出專案的任務也會從其他人的副本中消失。</li>
+<li>共用會在 App 開啟時進行，在手機上則是在 App 顯示於螢幕上時進行。</li>
+<li>專案共用設定中的<span class="path">停止共用</span>會離開共用檔案；任務會留在你的裝置上。</li>
+<li>Dropbox 的應用程式資料夾無法共用，所以共用需要 WebDAV。</li>
+</ul>

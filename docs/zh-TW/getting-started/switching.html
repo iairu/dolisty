@@ -1,0 +1,33 @@
+<!--
+title: 從其他 App 轉移
+seo: 從 Todoist、TickTick、To Do 轉移到 Dolisty
+description: 把任務從 Todoist、TickTick、Microsoft To Do、Outlook、Any.do、Things 或純文字清單匯入 Dolisty。
+-->
+<p>Dolisty 可以從大多數待辦清單 App 匯入資料，讓你不必重新輸入就能轉換。所有匯入都透過 <span class="path">設定 → 資料 → 匯入…</span>（或在<a href="/docs/integrations/command-line">命令列</a>中執行 <code>dolisty import &lt;file&gt;</code>）進行，它會自動辨識檔案。匯入的任務會加到你現有的任務中，不會取代任何東西。</p>
+
+<table>
+<thead><tr><th>來源</th><th>在那裡匯出</th><th>會帶過來的內容</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>每個專案：<span class="path">⋯ → 匯出為範本 → 匯出為檔案</span>（CSV）</td><td>任務、子任務、區段、優先順序、標籤、日期和重複規則</td></tr>
+<tr><td>TickTick</td><td><span class="path">設定 → 帳戶 → 備份與匯入 → 生成備份</span>（CSV）</td><td>清單、資料夾、標籤、子任務、優先順序、日期和重複規則</td></tr>
+<tr><td>Microsoft To Do 和 Outlook</td><td>在 Outlook 的 <span class="path">匯入和匯出 → 匯出至檔案 → CSV</span> 中匯出「工作」資料夾</td><td>標題、到期日、備註、類別和清單</td></tr>
+<tr><td>Any.do</td><td>從 Any.do 設定匯出的 CSV</td><td>標題、到期日和備註</td></tr>
+<tr><td>Things 3、Apple 提醒事項、Google Tasks、筆記 App</td><td>選取任務並複製</td><td>貼到新增欄位：每行一個任務，縮排的行成為子任務</td></tr>
+<tr><td>任何行事曆</td><td><code>.ics</code> 檔案</td><td>待辦事項和活動會成為附有日期的任務</td></tr>
+<tr><td>2DoListy</td><td><span class="path">設定 → 資料 → 匯出 JSON</span></td><td>全部</td></tr>
+<tr><td>試算表</td><td>另存為 CSV，並包含名為 <em>title</em>、<em>task</em>、<em>name</em> 或 <em>subject</em> 的欄</td><td>標題，以及存在對應欄位時的到期日、時間、優先順序、標籤、備註和完成狀態</td></tr>
+</tbody>
+</table>
+
+<p>各種格式的詳細說明，請參閱<a href="/docs/data/import">匯入</a>。</p>
+
+<h2>運作方式不同的地方</h2>
+<ul>
+<li><b>不需要帳號。</b>你的任務存放在你裝置上的一個檔案中。若要使用多台裝置，請設定<a href="/docs/sync">同步</a>。</li>
+<li><b>Labels 就是標籤。</b>輸入時寫成 <code>@tag</code>。在側邊欄中可以同時用多個標籤篩選。</li>
+<li><b>優先順序從 p1（最高）到 p4（無），</b>和 Todoist 一樣。TickTick 的高、中、低會變成 p1、p2 和 p3。</li>
+<li><b>截止日期和到期日是分開的。</b>截止日期請寫在大括號中：<code>{friday}</code>。</li>
+<li><b>快速新增和 Todoist 的很接近。</b>差異請參閱<a href="/docs/tasks/quick-add">快速新增</a>。</li>
+</ul>
+
+<p><a href="https://dolisty.app/vs/todoist">Todoist</a>、<a href="https://dolisty.app/vs/ticktick">TickTick</a>、<a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>、<a href="https://dolisty.app/vs/things-3">Things 3</a> 和 <a href="https://dolisty.app/vs/any-do">Any.do</a> 的比較頁面，列出了 Dolisty 與它們相比有哪些功能、缺少哪些功能。</p>

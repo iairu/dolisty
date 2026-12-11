@@ -1,0 +1,34 @@
+<!--
+title: 共享项目
+seo: 共享项目和分配任务
+description: 通过大家都能访问的 WebDAV 文件夹中的加密文件，与他人共享一个 Dolisty 项目。用 +Name 分配任务，并查看评论者。
+-->
+<p>一个项目可以与其他人共享，每个人在任何平台上使用自己的 Dolisty。仍然没有 Dolisty 服务器，也没有账号：项目保存在一个加密文件中，放在每位成员都能访问的 WebDAV 文件夹里，例如共享的 Nextcloud 文件夹或 NAS。你的其他项目不会被共享。</p>
+
+<h2>共享项目</h2>
+<ol class="steps">
+<li>设置 <span class="path">设置 → 共享项目 → 你的名字</span>，这样其他人就能看到评论是谁写的、任务是给谁的。</li>
+<li>在侧边栏中右键点击项目，选择 <span class="path">共享项目…</span>。</li>
+<li>输入 <span class="path">文件地址</span>（例如 <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>；如果是文件夹地址，会在其中使用 <code>dolisty.share</code>）、你的 <span class="path">用户名</span> 和 <span class="path">应用密码</span>，以及至少 8 个字符的口令。点击 <span class="path">共享</span>。</li>
+<li>把地址和口令发给其他人，例如使用 <span class="path">复制地址</span>。</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="设置中的共享项目：你的名字和加入共享项目" style="width:min(100%,820px)"></figure>
+
+<h2>加入共享项目</h2>
+<p>在 <span class="path">设置 → 共享项目</span> 中点击 <span class="path">加入共享项目…</span>，粘贴别人发给你的地址和口令，登录同一个 WebDAV 服务器，然后点击 <span class="path">加入</span>。项目读取完成后就会出现。</p>
+
+<h2>分配任务</h2>
+<ul>
+<li>在快速添加中输入 <code>+Anna</code>，或在任务窗口的 <span class="path">负责人</span> 中选择一个人。</li>
+<li>用 <code>assigned to me</code>、<code>+Anna</code>、<code>assigned</code> 或 <code>unassigned</code> 筛选。在 <span class="path">+ 筛选器</span> 中点一下即可使用现成的 <span class="path">分配给我</span> 筛选器。</li>
+<li><a href="/docs/integrations/command-line">命令行</a>和 <a href="/docs/integrations/claude-mcp">Claude</a> 也能显示和设置负责人。</li>
+</ul>
+
+<h2>工作原理</h2>
+<ul>
+<li>只有该项目的任务、分区和评论会写入文件，加密方式与<a href="/docs/sync/cloud-sync">云同步</a>相同。</li>
+<li>每次更改都会逐个任务合并（最新的修改生效）。删除操作只在项目内部生效；移出项目的任务会从其他人的副本中消失。</li>
+<li>共享在应用打开期间运行；在手机上则是应用显示在屏幕上时运行。</li>
+<li>在项目的共享设置中点击 <span class="path">停止共享</span> 会退出共享文件；任务会保留在你的设备上。</li>
+<li>Dropbox 的应用文件夹无法共享，所以共享需要使用 WebDAV。</li>
+</ul>

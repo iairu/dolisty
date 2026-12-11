@@ -1,0 +1,41 @@
+<!--
+title: 整合頁面
+nav: 整合頁面
+new: 0.5.7
+seo: Dolisty 的整合頁面
+description: Dolisty 側邊欄中集中所有連接的一個頁面：AI App (MCP)、Webhook、行事曆、同步、助理、命令列和匯入。
+-->
+<p>Dolisty 0.5.7 把它能連接的所有東西集中在一個頁面上。點一下側邊欄中帶有插頭圖示的<span class="path">整合</span>。在寬視窗中，它位於側邊欄底部、<span class="path">設定</span>的正上方；在窄視窗或側邊欄抽屜中，它則位於「規劃」頁面之後。設定中也有一個<span class="path">開啟整合</span>按鈕。</p>
+<figure><img src="/assets/docs/integrations.webp" alt="整合頁面：九張卡片，分別是 AI App (MCP)、Webhook、行事曆、雲端同步、透過 Wi-Fi 同步、Ollama 助理、瀏覽器和郵件、命令列和連結，以及匯入和匯出，每張都有開、關或就緒標記"><figcaption>桌面 App 中的整合頁面。點一下卡片，就會在卡片下方開啟它的設定。</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac 和 Linux">
+<p>九張卡片在桌面版上都能使用。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>網頁 App 也有這個頁面。只有桌面 App 才能做到的功能，例如 AI App 和透過 Wi-Fi 同步，其卡片會標示<em>僅限桌面 App</em>或<em>網頁 App 中沒有</em>。命令列卡片則改為顯示網頁 App 的 <code>?add&amp;text=</code> 網址。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>手機 App 沒有整合頁面。雲端同步、Wi-Fi 同步和助理都在手機的設定中。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>卡片</h2>
+<p>每張卡片都用一行字說明它的功能，並帶有一個顯示狀態的標記：<b>開</b>、<b>關</b>、<b>就緒</b>（不需設定即可使用）、<b>僅限桌面 App</b>或<b>網頁 App 中沒有</b>。</p>
+<table>
+<thead><tr><th>卡片</th><th>功能</th><th>延伸閱讀</th></tr></thead>
+<tbody>
+<tr><td>AI App (MCP)</td><td>讓 Claude Desktop、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、LM Studio 和 Codex 讀取和管理你的任務。僅限桌面版。</td><td><a href="/docs/integrations/claude-mcp">AI App 與 Claude (MCP)</a></td></tr>
+<tr><td>Webhook</td><td>讓 Zapier、Make、n8n、IFTTT、Home Assistant、Slack 和 Discord 得知變更。</td><td><a href="/docs/integrations/webhooks">Webhook</a></td></tr>
+<tr><td>行事曆</td><td>狀態列、<span class="path">開啟行事曆設定</span>和 <code>.ics</code> 匯出。</td><td><a href="/docs/integrations/calendar-feeds">行事曆訂閱</a>、<a href="/docs/integrations/google-calendar">Google 日曆同步</a></td></tr>
+<tr><td>雲端同步</td><td>Dropbox 或 WebDAV，設定直接顯示在卡片中。</td><td><a href="/docs/sync/cloud-sync">雲端同步</a></td></tr>
+<tr><td>透過 Wi-Fi 同步</td><td>開啟 Wi-Fi 同步設定。僅限桌面版。</td><td><a href="/docs/sync/wifi-sync">Wi-Fi 同步</a></td></tr>
+<tr><td>Ollama 助理</td><td>助理的設定，直接顯示在卡片中。</td><td><a href="/docs/integrations/assistant">助理</a></td></tr>
+<tr><td>瀏覽器和郵件</td><td>「儲存到 Dolisty」書籤，以及拖放 <code>.eml</code> 檔案。</td><td><a href="/docs/integrations/save-from-other-apps">從其他 App 儲存</a></td></tr>
+<tr><td>命令列和連結</td><td><code>dolisty</code> 範例和 <code>dolisty:add</code> 連結。</td><td><a href="/docs/integrations/command-line">命令列</a></td></tr>
+<tr><td>匯入和匯出</td><td><span class="path">匯入…</span>、CSV 和 JSON 匯出。</td><td><a href="/docs/data/import">匯入</a>、<a href="/docs/data/export-and-backups">匯出</a></td></tr>
+</tbody>
+</table>
+<p>這個頁面上的所有功能都在你自己的裝置上執行。不會經過任何 Dolisty 伺服器。</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="深色主題下的整合頁面"><figcaption>深色主題下的同一個頁面。</figcaption></figure>
+<div class="callout"><p><b>缺少某個整合？</b><a href="https://github.com/iairu/dolisty/issues/new/choose">到 GitHub 上提出建議</a>。Dolisty 只會加入不需要 Dolisty 帳號或伺服器就能運作的整合。</p></div>

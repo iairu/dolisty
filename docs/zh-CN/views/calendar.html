@@ -1,0 +1,32 @@
+<!--
+title: 日历视图
+seo: 日历视图：月视图和周时间表
+description: 在月历或按小时排列的周时间表中查看任务，把任务拖到另一天或另一个时段，并显示其他日历中的日程。
+-->
+<p>按 <kbd>V</kbd> <kbd>C</kbd> 或点击 <span class="path">日历</span>，即可在日历中查看当前列表。右上角的 <span class="path">月</span> 和 <span class="path">周</span> 用于在月网格和按小时排列的时间表之间切换；<span class="path">‹</span>、<span class="path">今天</span> 和 <span class="path">›</span> 用于前后翻动时间。</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="桌面版和网页版">
+<figure><img src="/assets/docs/desktop-calendar.webp" alt="月历，任务显示在各自的日期上，按项目着色"></figure>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<figure class="phone"><img src="/assets/docs/android-calendar.webp" alt="Android 上的月历，每个任务显示为一个圆点，下方列出所选日期的任务"></figure>
+<p>在手机上，月视图中每个任务显示为一个圆点；点按某一天即可在日历下方列出它的任务。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>月</h2>
+<p>每一天都会列出它的任务，带时间的任务还会显示时间。如果某天的任务太多放不下，会显示<em>还有 4 项</em>之类的提示；点击即可查看全部。把任务拖到另一天即可移动它。</p>
+
+<h2>周时间表</h2>
+<p>周视图顶部有一行全天任务，下方是小时网格。带时间的任务位于对应的时间；带<a href="/docs/tasks/dates-and-repeats#durations">时长</a>的任务会占满相应的长度，所以周视图也可以用作时间块规划工具。</p>
+<ul>
+<li><b>把任务拖到某个小时上</b>，即可为它设定该日期和时间。</li>
+<li><b>双击空白时段</b>即可在那里添加任务。</li>
+<li><b>拖动块的下边缘</b>即可更改它的时长。</li>
+</ul>
+
+<h2>颜色</h2>
+<p>日期旁边的 <span class="path">项目</span> 和 <span class="path">优先级</span> 用于切换任务按项目颜色还是按优先级着色。</p>
+
+<h2>其他日历中的日程</h2>
+<p>其他日历中的日程可以灰色显示在这里，与你的任务并列：添加 Google、Outlook 或 iCloud 日历的地址，或者一个 <code>.ics</code> 文件即可。在桌面版上，日历栏右端的 <span class="path">同步…</span> 按钮还可以让该视图与 Google 日历、iCloud、Fastmail、Nextcloud 或实时 <code>.ics</code> 文件双向保持同步。请参阅<a href="/docs/integrations/calendar-feeds">日历订阅源</a>和 <a href="/docs/integrations/google-calendar">Google 日历同步</a>。</p>

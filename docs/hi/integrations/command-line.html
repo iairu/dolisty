@@ -1,0 +1,72 @@
+<!--
+title: कमांड लाइन
+seo: Dolisty कमांड लाइन (CLI) संदर्भ
+description: PowerShell, Terminal या स्क्रिप्ट से Dolisty चलाएँ: त्वरित जोड़ से कार्य जोड़ें, फ़िल्टर से सूची देखें, पूरा करें, आयात करें, CSV, टेक्स्ट और .ics निर्यात करें।
+-->
+<p>विंडो खोलने वाला वही <code>dolisty</code> प्रोग्राम टर्मिनल या स्क्रिप्ट में भी काम करता है, उसी डेटा फ़ाइल पर। खुली विंडो बदलावों को अपने आप ले लेती है।</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>कमांड</h2>
+<table>
+<thead><tr><th>कमांड</th><th>क्या करती है</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>एक कार्य जोड़ती है। <a href="/docs/tasks/quick-add">त्वरित जोड़ सिंटैक्स</a> काम करता है: तारीखें, समय, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>।</td></tr>
+<tr><td><code>list [what]</code></td><td>खुले कार्य दिखाती है: <code>today</code> (डिफ़ॉल्ट), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, या कोई <a href="/docs/organize/filters">फ़िल्टर क्वेरी</a>, जैसे <code>"p1 | (today &amp; @work)"</code>। हर पंक्ति कार्य की छोटी ID से शुरू होती है।</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>किसी कार्य को उसकी ID के पहले अक्षरों से पूरा करती है।</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Todoist, TickTick या To Do/Outlook की CSV, कोई <code>.ics</code>, कोई <code>.txt</code> या <code>.md</code> सूची, या Dolisty का बैकअप या CSV आयात करती है। <a href="/docs/data/import">आयात</a> देखें।</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>तारीख वाले कार्य एक iCalendar फ़ाइल में लिखती है।</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>हर कार्य एक ऐसी CSV में लिखती है जो वापस आयात हो सकती है।</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>खुले कार्य डैश वाली, टैब से इंडेंट की गई सूची के रूप में लिखती है।</td></tr>
+<tr><td><code>add-list [file]</code></td><td>किसी फ़ाइल से, या स्टैंडर्ड इनपुट से, डैश वाली या इंडेंट की गई सूची जोड़ती है।</td></tr>
+<tr><td><code>mcp</code></td><td>Claude और दूसरे AI ऐप के लिए <a href="/docs/integrations/claude-mcp">MCP सर्वर</a> चलाती है (केवल तब जब इंटीग्रेशन में चालू हो)।</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>मदद और संस्करण।</td></tr>
+</tbody>
+</table>
+
+<h2>इसे अपने प्लेटफ़ॉर्म पर चलाएँ</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>0.5.7 में नया।</b> इंस्टॉलर <code>C:\Program Files\Dolisty\</code> को सिस्टम <code>PATH</code> में जोड़ता है (और अनइंस्टॉल करने पर फिर से हटा देता है), इसलिए <code>dolisty</code> PowerShell, Windows Terminal और Command Prompt में काम करता है। यह कमांड पूरी होने तक रुकता है, उसका आउटपुट उसी विंडो में दिखाता है और एग्ज़िट कोड आपकी स्क्रिप्ट को लौटाता है।</p></div>
+<p>इंस्टॉल करने के बाद एक <em>नई</em> टर्मिनल विंडो खोलें, क्योंकि पहले से खुली विंडो को बदलाव नहीं दिखता, और <code>dolisty help</code> टाइप करें।</p>
+<p>अगर PowerShell अब भी <em>The term 'dolisty' is not recognized</em> कहता है, तो नीचे बताया गया बटन इस्तेमाल करें, या प्रोग्राम को उसके पूरे पाथ से चलाएँ:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>प्रोग्राम ऐप के अंदर है। सेटिंग्स में <span class="path">dolisty कमांड जोड़ें</span> पर क्लिक करें (नीचे देखें), जो इसे <code>/usr/local/bin/dolisty</code> से जोड़ता है। macOS आपका एडमिनिस्ट्रेटर पासवर्ड माँग सकता है। फिर एक नई Terminal विंडो खोलें और <code>dolisty help</code> टाइप करें।</p>
+<p>यही काम हाथ से करने के लिए:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p><code>.deb</code> पैकेज <code>/usr/bin/dolisty</code> इंस्टॉल करता है, इसलिए कुछ करने की ज़रूरत नहीं है। AppImage के साथ, सेटिंग्स में <span class="path">dolisty कमांड जोड़ें</span> पर क्लिक करें (नीचे देखें)। यह <code>~/.local/bin/dolisty</code> को AppImage से जोड़ता है। अगर अभी तक कुछ भी <code>~/.local/bin</code> को आपके <code>PATH</code> में नहीं डालता, तो यह <code>~/.profile</code> में एक पंक्ति जोड़ता है, और आपको एक बार साइन आउट करके फिर साइन इन करना होगा।</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="फ़ोन और वेब">
+<p>कमांड लाइन केवल Windows, Mac और Linux पर है। दूसरी जगहों पर स्क्रिप्ट से कार्य जोड़ने के लिए <code>dolisty:add?title=…</code> लिंक या <code>https://dolisty.app/app/?add&amp;title=…</code> खोलें; <a href="/docs/integrations/save-from-other-apps">दूसरे ऐप्स से सहेजें</a> देखें।</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>इसे सेटिंग्स से सेट करें</h2>
+<p>Windows, Mac और Linux पर <span class="path">सेटिंग्स → टर्मिनल कमांड</span> दिखाता है कि टर्मिनल Dolisty को ढूँढ पाता है या नहीं:</p>
+<ul>
+<li><b>तैयार: नया टर्मिनल Dolisty की यही कॉपी चलाता है।</b> कुछ नहीं करना है। बाद में कुछ बदल जाए तो काम आने के लिए बटन पर <span class="path">ठीक करें</span> लिखा होता है।</li>
+<li><b>टर्मिनल Dolisty की कोई दूसरी कॉपी चलाता है</b>, उसके बाद उसका पाथ। आपके <code>PATH</code> में कोई पुराना इंस्टॉलेशन पहले आता है। कमांड को इस कॉपी की ओर करने के लिए बटन पर क्लिक करें।</li>
+<li><b>सेट नहीं है: टर्मिनल को अभी dolisty नहीं मिलता।</b> <span class="path">dolisty कमांड जोड़ें</span> पर क्लिक करें।</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="सेटिंग्स में टर्मिनल कमांड सेक्शन, जिसमें 'सेट नहीं है: टर्मिनल को अभी dolisty नहीं मिलता।' लिखा है और dolisty कमांड जोड़ें बटन है"><figcaption>कमांड सेट होने से पहले सेटिंग्स → टर्मिनल कमांड।</figcaption></figure>
+<p>Windows पर बटन Dolisty का फ़ोल्डर आपके अपने यूज़र <code>PATH</code> में जोड़ता है, बिना एडमिनिस्ट्रेटर अधिकारों के, और <em>हो गया। नई टर्मिनल विंडो खोलें और dolisty help टाइप करें।</em> दिखाता है।</p>
+
+<h2>स्क्रिप्टिंग</h2>
+<ul>
+<li>डिफ़ॉल्ट के अलावा कोई दूसरा डेटा फ़ोल्डर इस्तेमाल करने के लिए <code>DOLISTY_HOME</code> सेट करें।</li>
+<li>सूची पाइप से भेजें: <code>cat todo.md | dolisty add-list</code>।</li>
+<li>Task Scheduler, launchd या cron से हर घंटे कैलेंडर निर्यात करें: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>।</li>
+<li><code>dolisty --quick-add</code> त्वरित जोड़ विंडो खोलता है, आपके अपने कीबोर्ड शॉर्टकट के लिए (Wayland में उपयोगी)।</li>
+</ul>

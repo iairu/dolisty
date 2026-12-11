@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi 同步
+seo: 透過 Wi-Fi 在電腦和手機之間同步
+description: 用共用的同步碼在同一個 Wi-Fi 或區域網路上的電腦和手機之間同步 Dolisty：沒有伺服器、不需帳號、經過加密、自動尋找裝置。
+-->
+<p>在同一個網路上、知道同一組同步碼的裝置，會保有相同的任務。它們彼此直接通訊，並以從同步碼產生的金鑰加密；不會經過任何伺服器，不論是我們的還是別人的。</p>
+
+<h2>開啟同步</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac 和 Linux">
+<ol class="steps">
+<li>開啟 <span class="path">設定 → 電腦間同步</span>，並勾選<span class="path">與我的其他電腦同步</span>。</li>
+<li>在第一台裝置上點一下<span class="path">新同步碼</span>，然後點<span class="path">複製</span>。在其他每台裝置上輸入或貼上同一組同步碼。</li>
+<li>你也可以在<span class="path">此電腦的名稱</span>下為每台裝置命名。</li>
+<li>裝置會在幾秒鐘內找到彼此，並在<span class="path">其他電腦</span>下列出對方。</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>開啟設定（齒輪），找到<span class="path">同步</span>。</li>
+<li>開啟同步，並輸入與電腦上相同的同步碼。</li>
+<li>Android 會自動找到同一個 Wi-Fi 上的電腦。</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<ol class="steps">
+<li>開啟設定，找到<span class="path">同步</span>。</li>
+<li>開啟同步，並輸入與電腦上相同的同步碼。</li>
+<li>輸入電腦的位址，這個位址顯示在電腦的 <span class="path">設定 → 電腦間同步</span> 下（例如 <code>192.168.1.20</code>）。iOS 不允許 App 在網路上探索彼此。</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>瀏覽器無法開啟連到其他裝置的網路連線，所以網頁 App 無法使用 Wi-Fi 同步。請改用<a href="/docs/sync/cloud-sync">雲端同步</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>運作方式</h2>
+<ul>
+<li>裝置會在連接埠 <b>47322</b> 上以 UDP 廣播宣告自己，並透過連接埠 <b>47321</b> 上的 TCP 進行同步。</li>
+<li>所有內容都以 ChaCha20-Poly1305 加密，金鑰由同步碼經 PBKDF2 產生。使用其他同步碼的裝置什麼都讀不到。</li>
+<li>每個任務、專案和篩選器都會個別合併：最新的編輯會勝出，刪除也會同步過去。</li>
+<li>同步會在 App 開啟時進行；原本關機的裝置在重新上線後會趕上進度。</li>
+</ul>
+
+<h2>裝置找不到彼此時</h2>
+<ul>
+<li>有些辦公室、飯店和訪客網路會封鎖廣播，或讓裝置彼此隔離。請在<span class="path">其他電腦</span>下輸入另一台裝置的位址，例如 <code>192.168.1.20</code>。</li>
+<li>當 Windows 或 macOS 詢問時，請在私人網路上允許 Dolisty 通過防火牆。</li>
+<li>確認每台裝置的同步碼完全相同。</li>
+<li>如果裝置位於不同的網路，請使用<a href="/docs/sync/cloud-sync">雲端同步</a>。</li>
+</ul>

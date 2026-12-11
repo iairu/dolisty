@@ -1,0 +1,35 @@
+<!--
+title: 日期、重複、截止日期和時長
+nav: 日期與重複
+seo: 到期日、重複任務、截止日期與時長
+description: 為任務設定日期和時間，讓它每隔幾小時、幾天、幾週或幾個月重複，設定與執行日分開的截止日期，並標明需要多久。
+-->
+<p>Dolisty 在任務上記錄四種時間，每一種都是選用的：你打算做的<b>日期</b>（和時間）、<b>重複</b>規則、必須完成的<b>截止日期</b>，以及<b>時長</b>。</p>
+
+<h2>日期和時間</h2>
+<p>在<a href="/docs/tasks/quick-add">快速新增</a>中輸入（<code>friday 3pm</code>），或在任務視窗的<span class="path">日期</span>和<span class="path">時間</span>欄位中輸入。有日期的任務會在當天出現在<a href="/docs/organize/smart-views">「今天」或「即將到來」</a>中，也會出現在<a href="/docs/views/calendar">行事曆</a>上；有時間的任務在提醒開啟時，還會在那個時間提醒你。過去的日期會變成紅色，並把任務移到「今天」頂端的<em>已逾期</em>。</p>
+<p>若要快速變更日期，可以在任務上按右鍵並使用<span class="path">日期</span>（今天、明天、下週、無日期，或自行輸入），在行事曆或「即將到來」中把它拖到另一天，或使用<a href="/docs/views/plan-my-day">規劃我的一天</a>。</p>
+<p>時間在英文中顯示為 9:00 AM，在其他所有語言中顯示為 09:00。一週從星期一或星期日開始，可在 <span class="path">設定 → 偏好設定</span> 中選擇。</p>
+
+<h2>重複</h2>
+<p>重複任務有一條規則。當你勾選完成它時，它不會消失：它會移到下一個日期，而這次完成會被記錄下來、賺取業力，並計入統計。</p>
+<table>
+<thead><tr><th>規則</th><th>輸入</th></tr></thead>
+<tbody>
+<tr><td>每隔幾小時</td><td><code>hourly</code>、<code>every 4 hours</code></td></tr>
+<tr><td>每天，或每隔幾天</td><td><code>daily</code>、<code>every day</code>、<code>every 3 days</code></td></tr>
+<tr><td>工作日（星期一到星期五）</td><td><code>weekdays</code>、<code>every weekday</code></td></tr>
+<tr><td>一週中指定的幾天</td><td><code>every friday</code>、<code>every monday and thursday</code></td></tr>
+<tr><td>每隔幾週</td><td><code>weekly</code>、<code>every 2 weeks</code></td></tr>
+<tr><td>每隔幾個月或幾年</td><td><code>monthly</code>、<code>every 3 months</code>、<code>yearly</code></td></tr>
+<tr><td>在固定時間</td><td>加上時間：<code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>任務視窗的<span class="path">重複</span>欄位接受相同的字詞，並在任務上以文字顯示規則（<em>每週五下午 4 點</em>）。<span class="path">停止重複</span>會把它變回一般任務。在手機上，可以選擇每天、工作日、每週、每月或每年，或自行輸入規則。</p>
+<div class="callout"><p>下一個日期是你勾選完成任務那一刻之後，規則所指的下一個日期。設定為每週五的任務，不管你是哪一天完成的，都會在下週五再出現；<code>every 3 days</code> 則會在你勾選後三天再出現。截止日期會與新日期保持相同的間隔。完成的那一份會留在<a href="/docs/organize/smart-views#logbook">日誌</a>中。</p></div>
+
+<h2>截止日期</h2>
+<p>截止日期是某件事必須完成的期限，與你打算做的時間分開。在快速新增中用大括號輸入，例如 <code>{friday}</code> 或 <code>{dec 15}</code>，或在任務視窗的<span class="path">截止日期</span>欄位中輸入。任務可以兩者都有：<em>排在星期一做，星期五前完成</em>。截止日期會以旗標顯示在任務旁邊，過期後變成紅色，也可以用在<a href="/docs/organize/filters">篩選器</a>中（<code>deadline before: friday</code>）。</p>
+
+<h2>時長</h2>
+<p>時長說明一個任務需要多久：在快速新增中輸入 <code>for 45 min</code> 或 <code>for 1h30m</code>，或在任務視窗中輸入 <code>45m</code>、<code>1h 30m</code> 或 <code>3d</code>。同時有時間和時長的任務，會在行事曆的週檢視中佔滿它的長度，並在<a href="/docs/views/timeline">時間軸</a>中橫跨它的天數。在週檢視中拖曳區塊的下緣即可變更時長。</p>

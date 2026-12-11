@@ -1,0 +1,32 @@
+<!--
+title: 備註、檔案和留言
+seo: 任務 Markdown 備註、附件與留言
+description: 在任何任務上撰寫 Markdown 備註、附加可預覽圖片和文字的檔案，並保留可搜尋的留言串，在共用專案中還會顯示作者。
+-->
+<h2>備註</h2>
+<p>每個任務都有備註，以 Markdown 撰寫。開啟任務，點一下<span class="path">備註</span>旁的<span class="path">編輯</span>，寫完後點<span class="path">完成</span>即可看到格式化後的結果。有備註的任務，在任務清單中會顯示<em>備註</em>字樣。</p>
+<table>
+<thead><tr><th>輸入</th><th>顯示為</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>、<code>## Smaller heading</code></td><td>標題</td></tr>
+<tr><td><code>**bold**</code>、<code>*italic*</code>、<code>`code`</code></td><td><b>粗體</b>、<em>斜體</em>、<code>code</code></td></tr>
+<tr><td><code>- item</code> 或 <code>1. item</code></td><td>清單</td></tr>
+<tr><td><code>[text](https://example.com)</code> 或直接貼上網址</td><td>在瀏覽器中開啟的連結</td></tr>
+</tbody>
+</table>
+<p>側邊欄的搜尋和 <code>has notes</code> <a href="/docs/organize/filters">篩選器</a>都會搜尋備註。儲存到 Dolisty 的電子郵件會在備註中保留寄件者、日期和郵件內容；請參閱<a href="/docs/integrations/save-from-other-apps">從其他 App 儲存</a>。</p>
+
+<h2>檔案</h2>
+<p>在桌面版和網頁 App 中，點一下<span class="path">檔案</span>下方的<span class="path">附加檔案…</span>。圖片和文字檔會在任務中預覽，點一下可以放大；其他檔案則可以用<span class="path">開啟</span>在對應的 App 中開啟。<span class="path">移除</span>會把檔案從任務中拿掉。</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>檔案會被複製到 Dolisty 的資料資料夾中，與 <code>data.json</code> 放在一起，所以即使你刪除原始檔案，它仍會跟著任務。請參閱<a href="/docs/data/privacy#where-your-data-is">該資料夾的位置</a>。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>檔案會保存在瀏覽器的儲存空間中，總共最多幾 MB。<span class="path">下載</span>可以把它再存回來。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>附加的檔案不會透過<a href="/docs/sync/cloud-sync">雲端同步</a>同步，雲端同步只傳送任務、專案和篩選器。較大或需要共用的檔案，請放在共用資料夾中，然後把連結貼到備註裡。</p></div>
+
+<h2>留言</h2>
+<p>在<span class="path">留言</span>下方的<span class="path">撰寫留言</span>中輸入，然後點<span class="path">留言</span>（或按 <kbd>Enter</kbd>）。每則留言都附有日期，也可以刪除。留言上方的搜尋欄位可以在很長的討論串中找出字詞，<code>has comments</code> 篩選器則可以找出有任何留言的任務。在<a href="/docs/sync/shared-projects">共用專案</a>中，每則留言都會顯示作者，名稱取自 <span class="path">設定 → 共用專案 → 你的名字</span> 中設定的名字。</p>

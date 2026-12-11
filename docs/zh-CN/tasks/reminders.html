@@ -1,0 +1,52 @@
+<!--
+title: 提醒
+seo: 任务提醒、稍后提醒和地点提醒
+description: 在任务到期时、提前或到达和离开某地时收到提醒。提醒在 Windows、Mac、Linux、Android、iPhone 和网页版上如何工作。
+-->
+<p>带时间的任务会在那个时间提醒你。你还可以添加更早的提醒，为只有日期的任务设置默认提醒时间，并在手机上设置地点提醒。</p>
+
+<h2>添加提醒</h2>
+<p>打开任务，使用 <span class="path">提醒</span>。每个带时间的任务都默认开启 <span class="path">到期时</span>。在 <span class="path">添加:提前 10m、1h、1d</span> 中输入 <code>10m</code>、<code>1h</code> 或 <code>1d</code> 并按 <kbd>Enter</kbd>，即可添加一个更早的提醒；想加多少就加多少。提醒旁边的 × 可以移除它。</p>
+<p>只有日期的任务会在 <span class="path">设置 → 提醒与专注 → 只有日期的任务</span> 中设定的时间提醒（默认 9:00）。如果不希望没有时间的任务提醒，把这个字段留空即可。</p>
+
+<h2>提醒如何送达</h2>
+<div class="os">
+<div data-os="windows">
+<p>提醒以 Windows 通知的形式出现。Dolisty 会提前把即将到来的提醒交给 Windows，所以即使 Dolisty 已关闭或在托盘中，提醒也会准时出现。每条通知都有完成任务或稍后提醒的按钮；点击通知会打开任务。如果通知没有显示，请在 <span class="path">设置 → 系统 → 通知</span> 中允许 Dolisty 的通知，并确认专注助手（请勿打扰）已关闭。</p>
+<p>在 Dolisty 中使用 <span class="path">设置 → 偏好设置 → 提醒 → 显示测试提醒</span>，即可立即查看效果。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>提醒会出现在通知中心。Dolisty 会提前把未来两周的提醒交给 macOS，所以即使 Dolisty 已关闭，提醒也会准时出现。每条提醒都有 <span class="path">完成</span>、<span class="path">稍后提醒 10 分钟</span> 和 <span class="path">稍后提醒 1 小时</span>；点按它会打开任务。请在 macOS 第一次询问时允许通知，或稍后在 <span class="path">系统设置 → 通知 → Dolisty</span> 中允许。如果 macOS 无法显示通知（例如 Dolisty 不是从“应用程序”文件夹运行的），Dolisty 会改为在自己的窗口中显示提醒。</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>屏幕角落会出现一个与主题配色一致的小窗口，显示任务的标题、项目、时间和优先级。你可以在那里完成任务、打开任务，或稍后 10、30 或 60 分钟再提醒。它会在 8 秒后关闭（鼠标指针停在上面时会等待），或者一直显示到你关闭为止，可在 <span class="path">设置 → 偏好设置</span> 中选择（<em>8 秒后关闭</em>或保持显示直到关闭）。除非你关闭声音，否则会播放提示音。提醒需要 Dolisty 保持运行；请让它的窗口保持打开或最小化。</p>
+<p>使用 <span class="path">设置 → 偏好设置 → 提醒 → 显示测试提醒</span> 即可立即查看效果。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>即使应用已关闭，提醒也会以系统通知的形式出现：Dolisty 会把未来两周的提醒交给 Android。每条通知都有一个 <span class="path">完成</span> 按钮。请打开 <span class="path">设置 → 提醒 → 通知</span>，并点按 <span class="path">允许精确提醒</span>，让提醒准时到达；否则 Android 可能会晚几分钟才送达。</p>
+<p>某些手机（小米、华为、三星等）的省电功能会阻止应用的闹钟。如果收不到提醒，请把 Dolisty 的电池使用设为<em>无限制</em>。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<p>即使应用已关闭，提醒也会以系统通知的形式出现：Dolisty 会通过 iOS 安排接下来的提醒，每条都带有 <span class="path">完成</span> 操作。请在 Dolisty 第一次询问时允许通知，或在 <span class="path">设置 → 通知 → Dolisty</span> 中允许。iOS 每个应用最多保留 64 条已安排的通知，所以如果你有很多几周之后的提醒，请时不时打开一下 Dolisty。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>网页应用打开时，提醒会在应用内显示并播放声音。在询问时允许通知（或点击 <span class="path">设置 → 提醒与专注 → 在后台</span>），这样标签页在后台时，提醒也会以系统通知的形式出现。页面关闭后，浏览器无法提醒你。在 iPhone 和 iPad 上，需要把网页应用添加到主屏幕才能收到通知。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>地点提醒</h2>
+<p>任务可以在你<b>到达</b>或<b>离开</b>某个地点时提醒你：打开任务，选择 <span class="path">位置 → 在某地提醒我</span>，为地点起个名字（家、办公室、一个地址），在那里时点按 <span class="path">使用我的位置</span> 或输入其纬度和经度，设置以米为单位的半径，然后选择 <span class="path">到达时</span> 或 <span class="path">离开时</span>。</p>
+<div class="os">
+<div data-os="android">
+<p>设置第一个地点提醒时，Android 会请求位置权限，并请求<em>始终允许</em>，以便在应用关闭时也能提醒你。它不需要 Google Play 服务。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<p>iOS 会请求<em>使用 App 期间</em>的位置权限；这就足够了，因为 iOS 会替 Dolisty 监视这个地点。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>在手机上打开的网页应用会在页面打开期间跟踪手机的位置，并在你到达或离开时提醒你。</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>电脑无法知道自己在哪里，所以在桌面版上你需要输入地点的坐标（或者在手机上设置地点）。桌面版会保存并显示这个地点；任务<a href="/docs/sync">同步</a>到手机后，由手机负责提醒。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->

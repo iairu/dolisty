@@ -1,0 +1,35 @@
+<!--
+title: 日期、重复、截止日期和时长
+nav: 日期和重复
+seo: 到期日期、重复任务、截止日期和时长
+description: 为任务设置日期和时间，让它每隔几小时、几天、几周或几月重复，设置独立于计划日期的截止日期，并注明所需时长。
+-->
+<p>Dolisty 在一个任务上可以记录四种时间，每种都是可选的：你计划做它的<b>日期</b>（和时间）、<b>重复</b>规则、必须完成的<b>截止日期</b>，以及<b>时长</b>。</p>
+
+<h2>日期和时间</h2>
+<p>在<a href="/docs/tasks/quick-add">快速添加</a>中输入（<code>friday 3pm</code>），或者在任务窗口的 <span class="path">日期</span> 和 <span class="path">时间</span> 字段中输入。有日期的任务会在当天出现在<a href="/docs/organize/smart-views">今天或即将到来</a>中，也会出现在<a href="/docs/views/calendar">日历</a>中；有时间的任务在提醒开启时还会在该时间收到提醒。过去的日期会变成红色，任务会移到“今天”顶部的<em>已逾期</em>中。</p>
+<p>要快速更改日期，可以右键点击任务并使用 <span class="path">日期</span>（今天、明天、下周、无日期，或者自己输入），把它拖到日历或“即将到来”中的另一天，或者使用<a href="/docs/views/plan-my-day">计划我的一天</a>。</p>
+<p>时间在英语中显示为 9:00 AM，在其他所有语言中显示为 09:00。每周从星期一还是星期日开始，可以在 <span class="path">设置 → 偏好设置</span> 中选择。</p>
+
+<h2>重复</h2>
+<p>重复任务有一条规则。勾选完成后，它不会消失：它会移到下一个日期，而这次完成会被记录、获得业力，并计入统计。</p>
+<table>
+<thead><tr><th>规则</th><th>输入</th></tr></thead>
+<tbody>
+<tr><td>每隔几小时</td><td><code>hourly</code>、<code>every 4 hours</code></td></tr>
+<tr><td>每天，或每隔几天</td><td><code>daily</code>、<code>every day</code>、<code>every 3 days</code></td></tr>
+<tr><td>工作日（周一到周五）</td><td><code>weekdays</code>、<code>every weekday</code></td></tr>
+<tr><td>一周中的指定几天</td><td><code>every friday</code>、<code>every monday and thursday</code></td></tr>
+<tr><td>每隔几周</td><td><code>weekly</code>、<code>every 2 weeks</code></td></tr>
+<tr><td>每隔几个月或几年</td><td><code>monthly</code>、<code>every 3 months</code>、<code>yearly</code></td></tr>
+<tr><td>在固定时间</td><td>加上时间：<code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>任务窗口的 <span class="path">重复</span> 字段接受同样的词语，并在任务上用文字显示规则（<em>Every Fri at 4 PM</em>）。<span class="path">停止重复</span> 会把它变回普通任务。在手机上，可以选择每天、工作日、每周、每月或每年，也可以输入一条规则。</p>
+<div class="callout"><p>下一个日期是你勾选完成那一刻之后，规则所对应的下一个日期。设为每周五的任务，无论你哪天完成，都会在下周五再次出现；<code>every 3 days</code> 会在你勾选完成三天后再次出现。截止日期与新日期之间保持相同的间隔。已完成的副本会保留在<a href="/docs/organize/smart-views#logbook">日志</a>中。</p></div>
+
+<h2>截止日期</h2>
+<p>截止日期是某件事必须完成的时间，与你计划做它的时间分开。在快速添加中用花括号输入，如 <code>{friday}</code> 或 <code>{dec 15}</code>，或者在任务窗口的 <span class="path">截止日期</span> 字段中输入。一个任务可以两者兼有：<em>周一做，周五前完成</em>。截止日期会带着一个旗帜显示在任务旁边，过期后变成红色，并且可以在<a href="/docs/organize/filters">筛选器</a>中使用（<code>deadline before: friday</code>）。</p>
+
+<h2>时长</h2>
+<p>时长表示一个任务需要多长时间：在快速添加中输入 <code>for 45 min</code> 或 <code>for 1h30m</code>，在任务窗口中输入 <code>45m</code>、<code>1h 30m</code> 或 <code>3d</code>。有时间和时长的任务会在日历周视图中占满对应长度，并在<a href="/docs/views/timeline">时间线</a>中横跨相应的天数。在周视图中拖动块的下边缘即可更改时长。</p>

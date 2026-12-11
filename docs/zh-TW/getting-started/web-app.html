@@ -1,0 +1,33 @@
+<!--
+title: 網頁 App
+seo: Dolisty 網頁版：安裝與離線使用
+description: 在任何瀏覽器中透過 dolisty.app/app 使用 Dolisty：資料存在哪裡、如何安裝成 App，以及哪些功能只有桌面和手機 App 才有。
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> 是編譯成 WebAssembly 的桌面 App。它擁有相同的檢視、快速新增、任務視窗、心智圖、主題、遊戲模式和語言，可以在電腦或手機上的任何新式瀏覽器中使用。</p>
+
+<h2>任務存放在哪裡</h2>
+<p>只存在那個瀏覽器的本機儲存空間中，格式和桌面版的 <code>data.json</code> 相同的 JSON。沒有伺服器，也沒有帳號：不會有任何資料傳送到 dolisty.app。這也代表：</p>
+<ul>
+<li>清除瀏覽器中 dolisty.app 的網站資料，就會刪除你的任務。請保留<a href="/docs/data/export-and-backups">備份</a>，或開啟<a href="/docs/sync/cloud-sync">雲端同步</a>。</li>
+<li>在另一個瀏覽器或私密視窗中開啟時，內容會是空的。</li>
+<li>Safari 會刪除七天內沒有開啟過的網站的儲存資料，除非網頁 App 已加入主畫面或 Dock。請把它加進去。</li>
+</ul>
+
+<h2>安裝</h2>
+<p>安裝後，網頁 App 會在自己的視窗中開啟、可以離線使用，並保留它的儲存資料。在 Chrome 或 Edge 中，點一下網址列中的安裝圖示。在 iPhone 或 iPad 的 Safari 中，點一下 <span class="path">分享 → 加入主畫面</span>；在 Mac 上則是 <span class="path">檔案 → 加入 Dock</span>。在 Android 上，選擇 <span class="path">⋮ → 安裝應用程式</span>。</p>
+
+<h2>瀏覽器中能用的功能</h2>
+<ul>
+<li><b>提醒</b>會在 App 內以音效顯示；在你允許之後，分頁在背景時也會以系統通知顯示。在 iPhone 上，請先把 App 加入主畫面；頁面關閉時，瀏覽器無法提醒你。</li>
+<li><b>地點提醒</b>會在手機上開著 App 時觸發。</li>
+<li><b>語音輸入：</b>新增欄位上的麥克風按鈕會使用瀏覽器的語音辨識功能（如果瀏覽器支援，例如 Chrome、Edge、Safari）。</li>
+<li><b>分享到 Dolisty：</b>Android 上已安裝的網頁 App 會出現在分享選單中，<a href="/docs/integrations/save-from-other-apps">「儲存到 Dolisty」書籤</a>也可以開啟它。</li>
+<li>透過你的 <a href="/docs/sync/cloud-sync">Dropbox 或 WebDAV</a> 儲存空間進行<b>雲端同步</b>，讓它與你的其他裝置保持一致。</li>
+<li><b>助理</b>可以搭配同一台電腦上的 Ollama 使用；請以 <code>OLLAMA_ORIGINS=https://dolisty.app</code> 啟動 Ollama。請參閱<a href="/docs/integrations/assistant">助理</a>。</li>
+</ul>
+
+<h2>只有 App 才能做的事</h2>
+<p>瀏覽器不允許網頁做這些事，所以網頁 App 沒有這些功能：<a href="/docs/sync/wifi-sync">Wi-Fi 同步</a>（請改用雲端同步）、全域快速新增快速鍵、系統匣圖示、<a href="/docs/integrations/command-line">命令列</a>、<a href="/docs/integrations/claude-mcp">Claude (MCP)</a>，以及把檔案寫入資料夾（自動匯出和 <code>.ics</code> 檔案）。</p>
+
+<h2>用範例資料試用</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> 會開啟這份文件中使用的示範任務，不會動到你自己的任務：你在那裡做的任何事都不會被儲存。</p>
