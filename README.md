@@ -320,7 +320,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Habit tracker:** Notion only through templates.
 * **Points, levels, streaks, achievements:** Dolisty game mode, Todoist Karma, TickTick achievement score.
 * **Productivity statistics:** Dolisty: completed per day, focus minutes, by project, on-time rate. Notion only through database charts.
-* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename and sort them after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
+* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, re-note, tag and sort them, and add subtasks, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
 * **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
 * **Mobile apps:** Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only.
 * **Desktop on Windows, macOS and Linux:** Dolisty has Windows, Linux and a native Mac app (macOS 11+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app.
@@ -548,7 +548,19 @@ Press `A`, or click Assistant in the header, to open a chat pane on the right. I
 * Ollama for Windows, when Dolisty itself runs inside WSL;
 * any other address typed in Settings → Assistant.
 
-Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks (complete, delete, change priority or date, move to a project, rename, sort the list), each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant.
+Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks, each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant. The model writes one change per line, and the pane shows each in words:
+
+| Line the model writes | What Apply does |
+| --- | --- |
+| `/due t4 tomorrow 9am` | Reschedules (any date words, with a time if wanted; `none` takes the date off) |
+| `/rename t6 Call the plumber` | Changes the title |
+| `/notes t6 Bring the receipt` | Replaces the notes (`none` clears them) |
+| `/tag t3 @errand` · `/untag t3 @home` | Adds or takes off tags |
+| `/priority t2 p1` · `/move t5 #"Home Renovation"` | Changes the priority or the project |
+| `/subtask t8 Book flights fri p2` | Adds a subtask, read with quick add (button: Add) |
+| `/done t3` · `/delete t9` · `/sort priority` | Completes, deletes, or sorts the list (sorting on the desktop and web only) |
+
+Try "Reschedule what is overdue", "Break the open task into subtasks" or "Tag everything I can do from home with @home". The phones and the Apple apps have the same assistant and the same changes.
 
 ## Claude (MCP)
 

@@ -1024,5 +1024,13 @@
   "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "No Mac você também pode abrir um arquivo .eml com o Dolisty, soltá-lo no Dolisty no Dock, ou selecionar texto em qualquer app e escolher “Save to Dolisty” no menu Serviços desse app.",
   "Get help on GitHub": "Obter ajuda no GitHub",
   "Submit feedback…": "Enviar feedback…",
-  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Dúvidas, problemas e ideias vão para o GitHub Issues. Abra uma nova issue e responderemos a você."
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Dúvidas, problemas e ideias vão para o GitHub Issues. Abra uma nova issue e responderemos a você.",
+  "Add this subtask; Undo takes it back": "Adicionar esta subtarefa; Desfazer a remove",
+  "Clear the notes: {tasks}": "Limpar as notas: {tasks}",
+  "Edit tags": "Editar etiquetas",
+  "Notes of {tasks}: {notes}": "Notas de {tasks}: {notes}",
+  "Reschedule what is overdue": "Reagendar o que está atrasado",
+  "Subtask of {task}: {title}": "Subtarefa de {task}: {title}",
+  "Tag {tasks} with {tags}": "Etiquetar {tasks} com {tags}",
+  "Untag {tags} from {tasks}": "Remover {tags} de {tasks}"
 }

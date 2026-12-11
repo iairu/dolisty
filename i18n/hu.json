@@ -1024,5 +1024,13 @@
   "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Macen egy .eml fájlt a Dolistyvel is megnyithatsz, ráejtheted a Dockban lévő Dolistyre, vagy bármely appban kijelölhetsz szöveget, és az app Szolgáltatások menüjében választhatod a „Save to Dolisty” lehetőséget.",
   "Get help on GitHub": "Segítség a GitHubon",
   "Submit feedback…": "Visszajelzés küldése…",
-  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Kérdések, hibák és ötletek a GitHub Issues oldalára valók. Nyiss egy új issue-t, és válaszolunk."
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Kérdések, hibák és ötletek a GitHub Issues oldalára valók. Nyiss egy új issue-t, és válaszolunk.",
+  "Add this subtask; Undo takes it back": "Részfeladat hozzáadása; a Visszavonás visszaveszi",
+  "Clear the notes: {tasks}": "Jegyzetek törlése: {tasks}",
+  "Edit tags": "Címkék szerkesztése",
+  "Notes of {tasks}: {notes}": "{tasks} jegyzetei: {notes}",
+  "Reschedule what is overdue": "A lejártak átütemezése",
+  "Subtask of {task}: {title}": "{task} részfeladata: {title}",
+  "Tag {tasks} with {tags}": "{tasks} címkézése: {tags}",
+  "Untag {tags} from {tasks}": "{tags} eltávolítása innen: {tasks}"
 }

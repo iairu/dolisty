@@ -211,7 +211,7 @@ fun AssistantPage(state: AppState) {
             if (Assistant.messages.isEmpty()) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (s in listOf(T("Plan my day"), T("What is overdue or due soon?"), T("Break the open task into subtasks"))) {
+                        for (s in listOf(T("Plan my day"), T("What is overdue or due soon?"), T("Break the open task into subtasks"), T("Reschedule what is overdue"))) {
                             OutlinedButton(onClick = { typed = s; send() }, enabled = Assistant.models.isNotEmpty()) { Text(s) }
                         }
                     }

@@ -1024,5 +1024,13 @@
   "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac’te bir .eml dosyasını Dolisty ile de açabilir, Dock’taki Dolisty’nin üzerine bırakabilir veya herhangi bir uygulamada metin seçip o uygulamanın Servisler menüsünden “Save to Dolisty”yi seçebilirsiniz.",
   "Get help on GitHub": "GitHub'da yardım al",
   "Submit feedback…": "Geri bildirim gönder…",
-  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Sorular, sorunlar ve fikirler GitHub Issues'a gider. Yeni bir issue açın, size dönüş yapalım."
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Sorular, sorunlar ve fikirler GitHub Issues'a gider. Yeni bir issue açın, size dönüş yapalım.",
+  "Add this subtask; Undo takes it back": "Bu alt görevi ekle; Geri Al onu kaldırır",
+  "Clear the notes: {tasks}": "Notları temizle: {tasks}",
+  "Edit tags": "Etiketleri düzenle",
+  "Notes of {tasks}: {notes}": "{tasks} notları: {notes}",
+  "Reschedule what is overdue": "Gecikenleri yeniden planla",
+  "Subtask of {task}: {title}": "{task} alt görevi: {title}",
+  "Tag {tasks} with {tags}": "{tasks} görevine {tags} etiketini ekle",
+  "Untag {tags} from {tasks}": "{tasks} görevinden {tags} etiketini kaldır"
 }
