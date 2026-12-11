@@ -45,18 +45,21 @@ fn main() -> eframe::Result<()> {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
-    // Claude's MCP server (Settings → Claude): JSON-RPC over the pipes
+    // The MCP server for Claude and other AI apps (Integrations → AI apps): JSON-RPC over the pipes
     // Claude opened, so no console is borrowed.
     if args.first().is_some_and(|a| a == "mcp") {
         std::process::exit(dolisty::mcp::main());
     }
     if dolisty::cli::wants(&args) {
         // A release build on Windows has no console of its own; borrow the
-        // terminal it was started from so the output shows up there.
+        // terminal it was started from so the output shows up there. Not
+        // when dolisty.com started it: that passes the output on itself.
         #[cfg(windows)]
-        unsafe {
-            use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
-            AttachConsole(ATTACH_PARENT_PROCESS);
+        if std::env::var_os("DOLISTY_CONSOLE").is_none() {
+            unsafe {
+                use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+                AttachConsole(ATTACH_PARENT_PROCESS);
+            }
         }
         std::process::exit(dolisty::cli::main(&args));
     }
@@ -67,9 +70,11 @@ fn main() -> eframe::Result<()> {
         .first()
         .filter(|a| *a == "--notifications-scheduled" || *a == "--notifications-test")
     {
-        unsafe {
-            use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
-            AttachConsole(ATTACH_PARENT_PROCESS);
+        if std::env::var_os("DOLISTY_CONSOLE").is_none() {
+            unsafe {
+                use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+                AttachConsole(ATTACH_PARENT_PROCESS);
+            }
         }
         let result = if check == "--notifications-test" {
             dolisty::toast::show_test()

@@ -35,7 +35,24 @@ pub(crate) fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
 
 pub(crate) fn heading(ui: &mut Ui, text: &str) {
     ui.add_space(12.0);
-    ui.label(egui::RichText::new(text).font(theme::display(16.0)));
+    let shown = ui.label(egui::RichText::new(text).font(theme::display(16.0)));
+    // Asked to open Settings at this section (from the Integrations page).
+    let id = egui::Id::unique(JUMP);
+    if ui.data(|d| d.get_temp::<String>(id)).as_deref() == Some(text) {
+        shown.scroll_to_me(Some(egui::Align::TOP));
+        ui.data_mut(|d| d.remove::<String>(id));
+    }
+}
+
+/// Where Settings should scroll to next: the text of a section heading.
+const JUMP: &str = "settings-jump";
+
+impl App {
+    /// Open Settings scrolled to the section with this heading.
+    pub(crate) fn open_settings_at(&mut self, ctx: &egui::Context, heading: &str) {
+        ctx.data_mut(|d| d.insert_temp(egui::Id::unique(JUMP), heading.to_string()));
+        self.act(Action::GoPage(super::app::Page::Settings));
+    }
 }
 
 impl App {
@@ -811,8 +828,19 @@ impl App {
             self.settings_cloud(ui);
             self.settings_sharing(ui);
             self.settings_assistant(ui);
+
+            heading(ui, t("Integrations"));
+            ui.label(
+                egui::RichText::new(t("AI apps such as Claude and Cursor, webhooks for Zapier, Make, n8n, IFTTT, Slack and Discord, calendars, sync and the other connections are on their own page."))
+                    .font(theme::body(12.0))
+                    .color(p.muted),
+            );
+            if ui.button(t("Open Integrations")).clicked() {
+                self.actions
+                    .push(Action::GoPage(super::app::Page::Integrations));
+            }
             #[cfg(not(target_arch = "wasm32"))]
-            self.settings_claude(ui);
+            self.settings_terminal(ui);
 
             heading(ui, t("Data"));
             ui.horizontal_wrapped(|ui| {
@@ -866,6 +894,23 @@ impl App {
             };
 
             self.settings_capture(ui);
+
+            heading(ui, t("Help"));
+            ui.label(
+                egui::RichText::new(t("Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you."))
+                    .font(theme::body(12.0))
+                    .color(p.muted),
+            );
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(t("Get help on GitHub")).clicked() {
+                    ui.ctx()
+                        .open_url(egui::OpenUrl::new_tab(crate::support::GET_HELP));
+                }
+                if ui.button(t("Submit feedback…")).clicked() {
+                    ui.ctx()
+                        .open_url(egui::OpenUrl::new_tab(crate::support::feedback_url()));
+                }
+            });
 
             heading(ui, t("Keyboard shortcuts"));
             shortcut_table(ui, &p);

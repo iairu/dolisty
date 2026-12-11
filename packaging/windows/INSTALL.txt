@@ -7,6 +7,12 @@ Install
   Dolisty is installed to "C:\Program Files\Dolisty" and a Dolisty shortcut
   is added to the Start menu.
 
+Command line
+  The installer puts Dolisty on the PATH, so a new PowerShell or Command
+  Prompt window runs it by name: dolisty help, dolisty add "Call Anna
+  tomorrow 3pm", dolisty list. If a terminal does not find it, use
+  Settings > Terminal command > Add the dolisty command in Dolisty.
+
   This build is not code-signed, so Windows SmartScreen may show
   "Windows protected your PC". Choose "More info", then "Run anyway".
 

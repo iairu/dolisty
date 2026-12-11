@@ -31,6 +31,7 @@ enum Glyph {
     Logbook,
     Stats,
     Templates,
+    Integrations,
 }
 
 fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color32) {
@@ -156,6 +157,15 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                 );
             }
         }
+        Glyph::Integrations => {
+            // A plug: two prongs over a rounded body and its cord.
+            let body = Rect::from_center_size(centre + vec2(0.0, -0.5), vec2(10.0, 7.0));
+            painter.rect_stroke(body, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            for dx in [-2.5, 2.5] {
+                painter.vline(centre.x + dx, (body.top() - 3.5)..=body.top(), stroke);
+            }
+            painter.vline(centre.x, body.bottom()..=(body.bottom() + 3.5), stroke);
+        }
         Glyph::Templates => {
             let r = Rect::from_center_size(centre + vec2(1.5, 1.5), vec2(10.0, 10.0));
             painter.rect_stroke(r, CornerRadius::same(2), stroke, StrokeKind::Inside);
@@ -172,6 +182,23 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
 }
 
 impl App {
+    fn integrations_row(&mut self, ui: &mut Ui) {
+        if self
+            .nav_row(
+                ui,
+                t("Integrations"),
+                Glyph::Integrations,
+                None,
+                None,
+                self.page == Page::Integrations,
+                0.0,
+            )
+            .clicked()
+        {
+            self.act(Action::GoPage(Page::Integrations));
+        }
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn nav_row(
         &self,
@@ -429,6 +456,11 @@ impl App {
                     .clicked()
                 {
                     self.act(Action::GoPage(Page::History));
+                }
+                // In the narrow drawer it sits with the other pages, to
+                // leave room for the projects.
+                if !self.narrow() {
+                    self.integrations_row(ui);
                 }
                 if self
                     .nav_row(
@@ -733,6 +765,9 @@ impl App {
                     {
                         self.act(Action::GoPage(page));
                     }
+                }
+                if self.narrow() {
+                    self.integrations_row(ui);
                 }
                 ui.add_space(12.0);
             });

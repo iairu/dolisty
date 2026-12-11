@@ -1,0 +1,48 @@
+name: Report a problem
+description: Something in Dolisty doesn't work the way it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. We read every issue and will get back to you here.
+        Please don't paste private task contents; a short example is enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Open Upcoming
+        2. Drag a task to Friday
+        3. The task disappears instead of moving
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Web app (dolisty.app/app)
+        - Android
+        - iPhone or iPad
+        - Command line or Claude (MCP)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dolisty version
+      description: Settings shows it at the bottom, or run `dolisty --version`.
+      placeholder: 0.5.7 on Windows
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, error messages, your system's version or language. Drop images straight in here.

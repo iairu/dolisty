@@ -40,3 +40,7 @@ Key facts:
 ## Source
 - [GitHub repository](https://github.com/iairu/dolisty)
 - [Releases and downloads](https://github.com/iairu/dolisty/releases)
+
+## Support
+- [Get help: open a new GitHub issue](https://github.com/iairu/dolisty/issues/new/choose): GitHub Issues is Dolisty's support desk. Report a problem, suggest an idea, ask a question or send feedback, and the maintainers reply there. The apps link to it from Settings → Help (and Help → Submit feedback… on a Mac).
+- [Report a security vulnerability privately](https://github.com/iairu/dolisty/security/advisories/new)

@@ -7,27 +7,21 @@ name: Dolisty mobile
 # A merged develop -> master release PR publishes a release, with this APK,
 # through builds.yml once all of CI has passed.
 #
-# Pull requests and feature branches get only the basic checks. Pushes to
-# develop and master run this workflow through builds.yml, which also builds
-# the apps and, after a release PR merge into master, publishes a release.
+# CI does not run on feature branches, feature PRs or pushes to develop:
+# builds.yml runs this workflow, with every job, only on develop -> master
+# pull requests and on pushes to master, where a merged release PR then
+# publishes a release.
 
 on:
-  pull_request:
-    paths:
-      - 'Mobile/**'
-      - 'Native/src/core/**'
-      - 'Native/src/net.rs'
-      - 'Native/src/i18n.rs'
-      - 'Native/Cargo.toml'
-      - 'i18n/**'
-      - '.github/workflows/mobile.yml'
   workflow_dispatch:
-  # Pushes to develop and master run this from builds.yml.
+  # CI runs this only from builds.yml: on develop -> master pull requests
+  # (the release PR) and on pushes to master. Feature branches are checked
+  # locally before they are merged into develop.
   workflow_call:
 
 concurrency:
   group: mobile-${{ github.ref }}
-  # Only superseded PR runs are cancelled: develop and master runs build the apps.
+  # Only superseded release-PR runs are cancelled: master runs build the release.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -61,7 +55,7 @@ jobs:
   android:
     name: Android
     timeout-minutes: 90
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v')
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v') || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
