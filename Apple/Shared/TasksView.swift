@@ -53,7 +53,7 @@ struct TasksView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .searchable(text: $search, prompt: L("search_hint"))
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .topBar {
             header(current, mode: mode)
         }
         .refreshable {
@@ -217,6 +217,10 @@ struct TasksView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             controlRow(current, mode: mode, compact: true)
         }
+        // After going back to the lists and into a list again, the
+        // navigation bar can take this row for the screen's scroll view,
+        // and its edge effect fades the whole row out (still tappable).
+        .noScrollEdgeEffect()
         #else
         ScrollView(.horizontal, showsIndicators: false) {
             controlRow(current, mode: mode, compact: false)
