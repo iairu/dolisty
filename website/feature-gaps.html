@@ -145,20 +145,18 @@ html{scroll-padding-top:76px}
 <div class="legend"><span><i class="dot y"></i>Has it</span><span><i class="dot p"></i>Partial or limited</span><span><i class="dot n"></i>Missing</span></div>
 </div>
 </div></header>
-<div class="band" style="padding-block:0"><div class="wrap"><nav class="nav"><a href="#gaps">Gaps: closed and open</a><a href="#ahead">Where Dolisty leads</a><a href="#matrix">Full feature matrix</a><a href="#method">Method and sources</a></nav></div></div>
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="nav"><a href="#matrix">Full feature matrix</a><a href="#ahead">Where Dolisty leads</a><a href="#method">Method and sources</a></nav></div></div>
 
-<section class="band" id="gaps"><div class="wrap">
-<h2>The ten gaps from the first audit, now closed</h2>
-<p>These were ranked by how often a person would feel the gap each day, weighed against effort. All ten have shipped: nine in Dolisty 0.3 (pull requests 7 and 12), and sync was finished with cloud sync in 0.4 (pull request 56).</p>
-<ol class="gaps" id="gapList"></ol>
-<div class="tier">
-<h3>Closed in December</h3>
-<p class="small">Four more gaps closed in the matrix below, and calendar sync narrowed. <b>Sharing and assignees:</b> share a project with other people through an encrypted file in a WebDAV folder you all reach, such as a shared Nextcloud folder; type +Anna to assign a task, see who wrote each comment, and filter with &#8220;assigned to me&#8221;, on the desktop, the web and the phones. <b>Automation:</b> an MCP server lets Claude Desktop and Claude Code read and manage tasks, off until you turn it on, next to the command line and <code>dolisty:add</code> links. <b>Capture from the browser and email:</b> a Save to Dolisty bookmark sends the page you are reading, its link and any selected text to the Inbox of the Windows, Linux or web app; Android and the installed web app take pages, links and email shared from other apps; emails saved as .eml files can be dropped on the window. <b>Home-screen widget:</b> Android shows today&#8217;s tasks, completes them with a tap and opens quick add. <b>Calendars by address:</b> paste the secret iCal address of a Google, Outlook or iCloud calendar and its events stay up to date in the calendar views.</p>
+<section class="band" id="matrix"><div class="wrap">
+<h2>Full feature matrix</h2>
+<p>Dolisty is read from master on 11 December 2026, including the Mac, phone and browser apps. OneNote is scored only on what it offers for to-do lists: To Do tags, Outlook task flags and checklists. Its note-taking features are not counted. Notion and Evernote are scored on their built-in task features and their own calendar apps, not on templates made by other people. Other apps are their current paid tier as of December 2026; features behind a paywall still count as present.</p>
+<div class="filters" id="flt" role="group" aria-label="Filter rows">
+<button id="fAll" aria-pressed="true" data-f="all">All features</button>
+<button id="fMiss" aria-pressed="false" data-f="miss">Dolisty missing or partial</button>
+<button id="fLead" aria-pressed="false" data-f="lead">Dolisty has, most others don't</button>
 </div>
-<div class="tier">
-<h3>Still open</h3>
-<p class="small">Since the first audit, Dolisty has also gained native Android, iPhone, iPad and Mac apps (PRs 22 and 85), cloud sync through Dropbox or WebDAV, encrypted end to end (PR 56), the browser app at dolisty.app/app with place reminders and voice (PRs 49 and 51), an assistant that can change tasks once you approve (PR 63), and 22 languages. What is still open: sharing by invitation without a shared folder, an email forwarding address, live two-way Google or Outlook calendar sync, an iPhone widget, and releases in the app stores. Google Drive and OneDrive sync were left out because their sign-in does not work without a server.</p>
-</div>
+<div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+<div class="legend"><span><i class="dot y"></i>Has it</span><span><i class="dot p"></i>Partial or limited</span><span><i class="dot n"></i>Missing</span></div>
 </div></section>
 
 <section class="band alt" id="ahead"><div class="wrap">
@@ -174,19 +172,7 @@ html{scroll-padding-top:76px}
 </div>
 </div></section>
 
-<section class="band" id="matrix"><div class="wrap">
-<h2>Full feature matrix</h2>
-<p>Dolisty is read from master on 11 December 2026, including the Mac, phone and browser apps. OneNote is scored only on what it offers for to-do lists: To Do tags, Outlook task flags and checklists. Its note-taking features are not counted. Notion and Evernote are scored on their built-in task features and their own calendar apps, not on templates made by other people. Other apps are their current paid tier as of December 2026; features behind a paywall still count as present.</p>
-<div class="filters" id="flt" role="group" aria-label="Filter rows">
-<button id="fAll" aria-pressed="true" data-f="all">All features</button>
-<button id="fMiss" aria-pressed="false" data-f="miss">Dolisty missing or partial</button>
-<button id="fLead" aria-pressed="false" data-f="lead">Dolisty has, most others don't</button>
-</div>
-<div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
-<div class="legend"><span><i class="dot y"></i>Has it</span><span><i class="dot p"></i>Partial or limited</span><span><i class="dot n"></i>Missing</span></div>
-</div></section>
-
-<section class="band alt" id="method"><div class="wrap">
+<section class="band" id="method"><div class="wrap">
 <h2>Method and sources</h2>
 <p>Dolisty features come from the repository's README, the merged pull requests and the source on master (desktop, Mac, <code>Mobile/</code> and the browser build), re-read on 11 December 2026. Competitor features come from each app's help pages and changelogs, checked on 8 and 10 December 2026, plus long-standing behaviour known from their documentation. "Partial" means the feature exists in a reduced form, noted under the row. Product details change often, so treat single cells as a guide and the overall shape as the finding.</p>
 <ul class="src">
@@ -293,18 +279,6 @@ out+=`<tr><td class="f">${r.n}${r.note?`<small>${r.note}</small>`:""}</td>`+[...
 document.getElementById("body").innerHTML=out};
 draw();
 document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;for(const x of document.querySelectorAll("#flt button"))x.setAttribute("aria-pressed",x==b);draw()});
-const G=[
-["Global quick-add hotkey and tray icon","Ctrl+Alt+Space opens quick add over any app, and you can change the shortcut. On Windows, Dolisty can close to the tray and keep reminding you.",["Shipped in 0.3"]],
-["Importers for Microsoft To Do, Todoist and TickTick","Reads Todoist and TickTick exports, any CSV with a title column (To Do and Outlook), .ics files, Dolisty's own CSV, and dashed or tab-indented text lists. Pasting a list into the add field works too.",["Shipped in 0.3"]],
-["Early and multiple reminders","Several reminders per task, such as 10 minutes or a day before, and a default morning time for tasks with only a date.",["Shipped in 0.3"]],
-["Saved filters","Queries such as (today | overdue) & p1 or @work & !someday, saved in the sidebar, with a live count while you edit.",["Shipped in 0.3"]],
-["Deadlines and durations","A deadline separate from the do date, typed as {friday}. Durations are typed as “for 1h30m” and size the blocks in the week view.",["Shipped in 0.3"]],
-["Sync between computers","Over Wi-Fi with a pairing code, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. Records merge one by one, newest edit wins, and no Dolisty server or account is needed.",["Shipped in 0.3 and 0.4"]],
-["Calendar feeds","Writes an .ics file of dated tasks for any calendar to subscribe to, and shows events from .ics files in the week view.",["Shipped in 0.3"]],
-["Focus timer and habits in game mode","A focus timer tied to a task that earns karma, and habits with weekdays, streaks and a completion rate.",["Shipped in 0.3"]],
-["Someday list and logbook","A Someday list that stays out of Inbox, and a searchable logbook of finished tasks by day. Statistics, a priority matrix, a timeline and Plan my day shipped alongside them.",["Shipped in 0.3"]],
-["Templates","Save a project or a task with its subtasks as a template, and create copies with dates shifted to a new start.",["Shipped in 0.3"]]];
-document.getElementById("gapList").innerHTML=G.map(g=>`<li><div><h3>${g[0]}</h3><p>${g[1]}</p></div><div class="tagrow">${g[2].map(t=>`<span class="tag${t.startsWith("Shipped")?" hi":""}">${t}</span>`).join("")}</div></li>`).join("");
 }
 </script>
 </main>
