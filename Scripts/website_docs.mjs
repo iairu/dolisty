@@ -230,6 +230,9 @@ ${panels.map((p, i) => `<div class="os-tabs__panel" role="tabpanel" id="${id}-p$
     return have.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.base}${e.rel}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/docs${e.rel}">`;
   };
   const rel = (page) => STRUCT.find((e) => e.key === page.key).rel;
+  // Links to the rest of the site go to its translation when there is one (Scripts/website_i18n.mjs).
+  const siteHome = L.code !== "en" && existsSync(join(REPO_ROOT, "website-i18n", L.code + ".json")) ? "/" + L.slug : "";
+  const site = (u) => (!siteHome ? u : u === "/" ? siteHome : u.startsWith("/#") ? siteHome + u.slice(1) : siteHome + u);
   const langMenu = (page, where) => `<details class="lang lang--${where}"><summary aria-label="${esc(T.language)}">${ICON_LANG}<span>${esc(L.name)}</span></summary><div class="lang__menu"><p class="lang__title">${esc(T.language)}</p><ul>${LIVE.map((l) => `<li><a href="${l.base}${rel(page)}" hreflang="${l.code}" lang="${l.code}"${l === L ? ' aria-current="true"' : ""}>${esc(l.name)}</a></li>`).join("")}</ul></div></details>`;
 
   function head(page, { title, desc, ld }) {
@@ -281,15 +284,15 @@ ${MARK}
 
   const topbar = (page, cur) => `<header class="top">
   <div class="top__in">
-    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="lockup" href="${site("/")}" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
     <a class="top__docs" href="${L.base}">${esc(T.docs)}</a>
     <button type="button" class="search-btn" data-search-open aria-label="${esc(T.searchLabel)}">${ICON_SEARCH}<span>${esc(T.searchButton)}</span><kbd>Ctrl K</kbd></button>
     <nav class="top__nav" aria-label="Site">
-      <a href="/#features" class="opt">${esc(T.features)}</a>
+      <a href="${site("/#features")}" class="opt">${esc(T.features)}</a>
       <a href="/app/" class="opt">${esc(T.webApp)}</a>
       <a href="${REPO}" class="opt">GitHub</a>
       ${langMenu(page, "top")}
-      <a class="btn" href="/#download">${esc(T.download)}</a>
+      <a class="btn" href="${site("/#download")}">${esc(T.download)}</a>
     </nav>
     <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="${esc(T.menu)}"><span></span><span></span><span></span></button>
   </div>
@@ -315,7 +318,7 @@ ${MARK}
 
   const footer = (page) => `<footer class="foot">
   <div class="foot__in">
-    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="lockup" href="${site("/")}" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
     <span>${esc(T.license)}</span>
     <nav aria-label="Footer">
       <a href="${L.base}">${esc(T.docs)}</a>
@@ -323,7 +326,7 @@ ${MARK}
       <a href="${ISSUES}">${esc(T.feedback)}</a>
       <a href="${REPO}">GitHub</a>
       <a href="${REPO}/releases">${esc(T.releases)}</a>
-      <a href="/feature-gaps">${esc(T.featureGaps)}</a>
+      <a href="${site("/feature-gaps")}">${esc(T.featureGaps)}</a>
       <a href="/trust">${esc(T.privacy)}</a>
     </nav>
     ${langMenu(page, "foot")}

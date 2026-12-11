@@ -1,0 +1,21 @@
+/* The language menu in the header of the home page, the feature gaps page and the open letters.
+   Same look as the one in the docs (assets/docs.css). Written by Scripts/website_i18n.mjs. */
+.lang { --lg-ink: var(--ink, #1C1718); --lg-muted: var(--muted, var(--mut, #6B6163)); --lg-line: var(--line, var(--rule, #E6E0E0)); --lg-paper: var(--paper, var(--bg, #FFFFFF)); --lg-fog: var(--fog, var(--soft, #F6F3F3)); --lg-red: var(--red, #E8321F); --lg-red-text: var(--red-text, var(--redt, #B8230F));
+  position: relative; font-size: 14.5px; flex: none; }
+.lang summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; color: var(--lg-ink); padding: 6px 10px 6px 9px; border: 1px solid var(--lg-line); border-radius: 10px; background: var(--lg-paper); white-space: nowrap; line-height: 1.2; transition: background .15s, border-color .15s; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary svg { color: var(--lg-muted); flex: none; }
+.lang summary::after { content: ""; width: 7px; height: 7px; margin: -3px 1px 0 2px; border-right: 1.6px solid var(--lg-muted); border-bottom: 1.6px solid var(--lg-muted); transform: rotate(45deg); transition: transform .15s; }
+.lang[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.lang summary:hover, .lang[open] summary { background: var(--lg-fog); border-color: color-mix(in srgb, var(--lg-ink) 18%, transparent); }
+.lang summary:focus-visible { outline: 2px solid var(--lg-red); outline-offset: 2px; }
+.lang__menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: max-content; max-width: min(92vw, 440px); padding: 8px; background: var(--lg-paper); border: 1px solid var(--lg-line); border-radius: 14px; box-shadow: 0 2px 6px rgba(28, 23, 24, .06), 0 18px 44px -14px rgba(28, 23, 24, .32); }
+.lang__title { margin: 2px 8px 6px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lg-muted); }
+.lang__menu ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 1px 4px; }
+.lang__menu a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 8px; color: var(--lg-ink); text-decoration: none; white-space: nowrap; font-weight: 400; }
+.lang__menu a:hover, .lang__menu a:focus-visible { background: var(--lg-fog); outline: none; }
+.lang__menu a[aria-current] { background: color-mix(in srgb, var(--lg-red) 10%, transparent); color: var(--lg-red-text); font-weight: 600; }
+.lang__menu a[aria-current]::after { content: ""; width: 5px; height: 10px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+/* Only the globe on narrower screens, where the header gets crowded. */
+@media (max-width: 1180px) { .lang summary span { display: none; } .lang summary { padding: 7px 9px; } }
+@media (max-width: 560px) { .lang__menu ul { grid-template-columns: 1fr 1fr; } .lang__menu ul a { padding: 6px 8px; } .lang__menu { position: fixed; top: 64px; right: 12px; left: 12px; max-width: none; } }
