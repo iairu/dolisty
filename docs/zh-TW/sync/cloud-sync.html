@@ -1,0 +1,50 @@
+<!--
+title: 透過 Dropbox 或 WebDAV 雲端同步
+nav: 雲端同步
+seo: 透過自己的 Dropbox 或 WebDAV 雲端同步
+description: 透過你自己的 Dropbox 或 WebDAV 儲存空間（Nextcloud、NAS）隨處同步 Dolisty，以你的密語進行端對端加密。不需要帳號。
+-->
+<p>對於不在同一個網路上的裝置，以及<a href="/docs/getting-started/web-app">網頁 App</a>，Dolisty 會透過你已經擁有的儲存空間同步：你的 Dropbox，或任何 WebDAV 伺服器，例如 Nextcloud、ownCloud 或 NAS。依然沒有 Dolisty 伺服器，也不需要帳號。</p>
+<p>你的資料在離開裝置之前，就會先在裝置上以你的密語加密（PBKDF2-SHA256 執行 600,000 輪，再用 ChaCha20-Poly1305），所以儲存服務供應商只會保存它無法讀取的位元組。</p>
+
+<h2>設定</h2>
+<p>請在每台裝置上進行設定：桌面 App、網頁 App，以及 iPhone 和 iPad App。Android App 目前還沒有雲端同步；請改在 Android 上安裝網頁 App。</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="桌面版和網頁">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="設定中的雲端同步：儲存空間 Dropbox 或 WebDAV、密語、使用 Dropbox 登入，以及使用你自己的 Dropbox App" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<p>開啟設定，然後開啟<span class="path">雲端同步</span>。步驟和下方相同。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>目前尚未提供。請使用 <a href="/docs/sync/wifi-sync">Wi-Fi 同步</a>，或在手機上安裝具備雲端同步的<a href="https://dolisty.app/app/">網頁 App</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>開啟 <span class="path">設定 → 雲端同步</span>，並選擇 <span class="path">Dropbox（應用程式資料夾）</span>或 <span class="path">WebDAV（Nextcloud 等）</span>。</li>
+<li>輸入至少 8 個字元的密語，每台裝置都要相同。沒有人能找回它：少了它，雲端上的副本就無法讀取（你裝置上的任務仍會保留）。</li>
+<li><b>Dropbox：</b>點一下<span class="path">使用 Dropbox 登入</span>並允許 Dolisty。網頁 App 會直接回到 App；桌面 App 會顯示 <span class="path">Dropbox 代碼</span>，請把 Dropbox 顯示的代碼貼到那裡，然後點<span class="path">完成登入</span>。Dolisty 只能看到它自己的資料夾（<em>Apps/Dolisty</em>），絕對看不到 Dropbox 的其他內容。<br><b>WebDAV：</b>輸入<span class="path">資料夾位址</span>（Nextcloud 的話是 <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>）、你的使用者名稱和應用程式密碼，然後點<span class="path">連線</span>。若要在網頁 App 中使用，伺服器必須允許來自 <code>https://dolisty.app</code> 的請求（CORS）。</li>
+<li>設定中會顯示<em>雲端同步已開啟</em>，以及上次同步的時間。<span class="path">立即同步</span>會馬上同步。</li>
+</ol>
+
+<h2>運作方式</h2>
+<ul>
+<li>Dolisty 會在該資料夾中保存一個檔案：<code>dolisty.sync</code>。</li>
+<li>每台裝置每 30 秒、以及你變更內容後幾秒鐘會讀取它，與自己的任務合併（每筆記錄以最新的編輯為準），並且只在期間沒有其他裝置寫入時才寫回去。</li>
+<li>密語錯誤的裝置會拒絕該檔案，而且絕不會覆寫它。</li>
+<li>設定和附加的檔案不會同步。登入資訊會保留在該裝置的設定中。</li>
+<li><span class="path">關閉並登出</span>會停止同步並忘記登入資訊；你的任務會留在裝置上。</li>
+</ul>
+
+<h2>使用你自己的 Dropbox App</h2>
+<p>Dropbox 在核准新的 App 之前，只允許有限人數連結它。如果因為這個原因而登入失敗，你可以花幾分鐘建立自己的 Dropbox App；只有你會使用它。開啟登入按鈕下方的<span class="path">使用你自己的 Dropbox App</span>：</p>
+<ol class="steps">
+<li>點一下<span class="path">開啟 Dropbox App Console</span>，然後點 <span class="path">Create app → Scoped access → App folder</span>。名稱隨意，但不能包含「Dropbox」這個字，例如 <em>Dolisty sync Anna</em>。</li>
+<li>在 <span class="path">Permissions</span> 分頁中，勾選 <code>files.content.read</code> 和 <code>files.content.write</code>，然後點 <span class="path">Submit</span>。</li>
+<li>在 <span class="path">Settings</span> 分頁中，讓 <span class="path">Allow public clients (PKCE)</span> 保持開啟。桌面和手機 App 不需要重新導向位址。若要用於網頁 App，請在 <span class="path">OAuth 2 Redirect URIs</span> 下加入 <code>https://dolisty.app/app/</code>。</li>
+<li>把 <span class="path">App key</span>（絕對不是 App secret）複製到每台裝置上 Dolisty 中的 <span class="path">App key</span>。使用不同 Dropbox App 的裝置看不到彼此，因為每個 App 都有自己的資料夾。</li>
+</ol>
+<p>這個 App 可以一直維持開發中狀態：它只會連結到你自己的帳號。</p>
+
+<h2>為什麼是 Dropbox 和 WebDAV</h2>
+<p>Dropbox 是唯一一家大型供應商，其登入流程能完全在瀏覽器中完成、中間不需要伺服器，而且能保持登入。Google 雲端硬碟的瀏覽器登入需要由伺服器保管的密鑰，否則每小時就要重新登入一次；OneDrive 每 24 小時就會把瀏覽器 App 登出；MEGA 需要你的密碼；iCloud 則需要 Apple 的付費開發者計畫。WebDAV 則涵蓋了所有自行架設儲存空間的人。</p>

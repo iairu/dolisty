@@ -1,0 +1,57 @@
+<!--
+title: Sorun giderme ve SSS
+nav: Sorun giderme
+seo: Dolisty sorun giderme ve sık sorulan sorular
+description: Sık sorulan Dolisty sorularının yanıtları: kurulum uyarıları, gelmeyen hatırlatıcılar, bağlanmayan eşitleme, PowerShell'de dolisty, web uygulamasında kaybolan görevler.
+-->
+<p>En sık sorulan sorular ve çözümleri. Sorunuz burada yoksa <a href="/docs/help">GitHub'da bir issue açın</a>.</p>
+
+<h2>Kurulum</h2>
+<details class="faq"><summary>Windows "Windows bilgisayarınızı korudu" diyor. Dolisty güvenli mi?</summary>
+<p>Kurulum dosyası henüz ücretli bir kod imzalama sertifikasıyla imzalanmadığı için SmartScreen onu tanımıyor. Dosya, GitHub Actions tarafından herkese açık kaynak koddan derlenir. <b>Ek bilgi</b> öğesine, ardından <b>Yine de çalıştır</b> öğesine tıklayın.</p></details>
+<details class="faq"><summary>macOS, geliştirici doğrulanamadığı için Dolisty'nin açılamayacağını söylüyor.</summary>
+<p>Mac uygulaması henüz noter onaylı değildir. Uygulamalar'da Dolisty'ye sağ tıklayın ve <b>Aç</b> öğesini, ardından yeniden <b>Aç</b> düğmesini seçin. macOS 15 ve sonrasında Sistem Ayarları'nda Gizlilik ve Güvenlik bölümüne gidin ve Dolisty'nin yanındaki <b>Yine de Aç</b> düğmesine tıklayın.</p></details>
+<details class="faq"><summary>Android, güncellemeyi eski Dolisty'min üzerine kurmuyor.</summary>
+<p>Test sürümleri geçici bir anahtarla imzalandığından daha yeni bir sürüm eskisini güncellemeyebilir. Ayarlar'dan bir JSON yedeği dışa aktarın, Dolisty'yi kaldırın, yeni APK'yı kurun ve yedeği içe aktarın.</p></details>
+<details class="faq"><summary>Sideload ettiğim iPhone uygulaması açılmıyor.</summary>
+<p>Ücretsiz bir Apple kimliğiyle imzalanan uygulamaların süresi 7 gün sonra dolar. Telefonu bağlayın ve uygulamayı Sideloadly ile yeniden imzalayın (ya da Sideloadly'nin onu Wi-Fi üzerinden yenilemesine izin verin). Görevleriniz korunur.</p></details>
+
+<h2>Komut satırı</h2>
+<details class="faq"><summary>PowerShell "The term 'dolisty' is not recognized" diyor.</summary>
+<p>Yeni bir PowerShell penceresi açın: kurulum sırasında açık olan pencereler yeni PATH'i görmez. Yine olmuyorsa Dolisty'de Ayarlar → Terminal komutu bölümünü açın, dolisty komutunu ekle (veya Onar) öğesine tıklayın ve yeni bir pencere açın. Dolisty 0.5.6 ve öncesi kendini PATH'e eklemiyordu; 0.5.7'ye güncelleyin.</p></details>
+<details class="faq"><summary>Mac'te komut satırını nasıl kullanırım?</summary>
+<p>Ayarlar → Terminal komutu bölümünü açın ve dolisty komutunu ekle öğesine tıklayın. Bu, uygulamanın içindeki programı <code>/usr/local/bin/dolisty</code> konumuna bağlar ve yönetici parolanızı isteyebilir. Ardından yeni bir Terminal penceresi açın.</p></details>
+
+<h2>Hatırlatıcılar</h2>
+<details class="faq"><summary>Windows'ta veya Mac'te hatırlatıcılar gelmiyor.</summary>
+<p>Sistem ayarlarında Dolisty için bildirimlere izin verildiğini ve Rahatsız Etmeyin ya da Odak modunun kapalı olduğunu kontrol edin. Dolisty'de Ayarlar → Tercihler → Deneme hatırlatıcısı göster hemen bir tane gösterir. Bir görevin size hatırlatabilmesi için bir saati ya da tarihi ve Ayarlar'da belirlenmiş varsayılan bir hatırlatma saati olması gerekir.</p></details>
+<details class="faq"><summary>Android'de hatırlatıcılar geç geliyor ya da hiç gelmiyor.</summary>
+<p>Dolisty'nin Ayarlar'ında Tam zamanlı hatırlatıcılara izin ver seçeneğini kullanın ve telefonun ayarlarında Dolisty'nin pil kullanımını Kısıtlamasız olarak ayarlayın. Bazı telefonlar pil tasarrufu için uygulamaların alarmlarını durdurur.</p></details>
+<details class="faq"><summary>Web uygulaması kapalıyken bana hatırlatmıyor.</summary>
+<p>Tarayıcılar kapalı bir sayfanın size hatırlatmasına izin vermez. Web uygulamasını açık tutun (kurulu olduğunda arka planda kalabilir) ya da masaüstü veya telefon uygulamasını kullanın.</p></details>
+
+<h2>Eşitleme</h2>
+<details class="faq"><summary>Bilgisayarlarım Wi-Fi eşitlemeyle birbirini bulamıyor.</summary>
+<p>İkisinin de tam olarak aynı eşitleme kodunu kullandığını ve aynı ağda olduğunu kontrol edin, özel ağlarda Dolisty'ye güvenlik duvarından izin verin. Ofis ve misafir ağları keşfi çoğu zaman engeller: diğer bilgisayarın adresini Diğer bilgisayarlar altına yazın. Farklı ağlar arasında bulut eşitlemeyi kullanın.</p></details>
+<details class="faq"><summary>Dropbox'ta oturum açılamıyor.</summary>
+<p>Dropbox, yeni bir uygulamanın kaç kişiye bağlanabileceğini sınırlar. Birkaç dakikada kendi Dropbox uygulamanızı oluşturun ve App key değerini Kendi Dropbox uygulamanızı kullanın altına yapıştırın; bulut eşitleme sayfasına bakın.</p></details>
+<details class="faq"><summary>Bulut eşitleme dosyanın okunamadığını söylüyor.</summary>
+<p>O cihazdaki parola ifadesi, dosyanın yazıldığı parola ifadesinden farklıdır. Diğer cihazlarınızdakiyle aynı parola ifadesini yazın. Dolisty okuyamadığı bir dosyanın asla üzerine yazmaz.</p></details>
+<details class="faq"><summary>Android'de bulut eşitleme var mı?</summary>
+<p>Henüz yok. Bilgisayarınızla Wi-Fi eşitlemeyi kullanın ya da telefona bulut eşitlemesi olan web uygulamasını kurun.</p></details>
+
+<h2>Veriler</h2>
+<details class="faq"><summary>Görevlerim web uygulamasından kayboldu.</summary>
+<p>Web uygulaması görevleri tarayıcının depolamasında tutar. Site verilerini temizlemek, gizli bir pencere veya başka bir tarayıcı boş başlar; Safari de web uygulaması Ana Ekranda veya Dock'ta değilse yedi gündür açılmayan sitelerin depolamasını siler. Bir yedeği geri yükleyin ya da başka bir cihazın bir kopya tutması için bulut eşitlemeyi açın.</p></details>
+<details class="faq"><summary>Verilerim nerede ve nasıl yedeklerim?</summary>
+<p>Tek bir dosyada, data.json: Windows'ta %APPDATA%\Dolisty, Mac'te ~/Library/Application Support/Dolisty, Linux'ta ~/.local/share/Dolisty içinde. Onu kopyalayın ya da Ayarlar'da Otomatik dışa aktarma'yı açın.</p></details>
+<details class="faq"><summary>Yeni bir bilgisayara nasıl geçerim?</summary>
+<p>Eskisinde bir JSON yedeği dışa aktarıp yenisinde içe aktarın ya da ikisinde de Wi-Fi veya bulut eşitlemeyi kurup eşitlenmelerini bekleyin.</p></details>
+
+<h2>Diğer her şey</h2>
+<details class="faq"><summary>Dolisty gerçekten ücretsiz mi?</summary>
+<p>Evet. MIT lisansıyla açık kaynaktır; ücretli plan, reklam, hesap ve telemetri yoktur.</p></details>
+<details class="faq"><summary>Dolisty App Store'da veya Google Play'de var mı?</summary>
+<p>Henüz yok. Android APK'sı ve iPhone IPA'sı indirme sayfasındadır; web uygulaması da her telefonda çalışır.</p></details>
+<details class="faq"><summary>Asistan Ollama'nın çalışmadığını söylüyor.</summary>
+<p>Ollama'yı ollama.com adresinden kurun, başlatın ve bir model indirin, ardından Yeniden dene öğesine tıklayın. Web uygulamasında, sayfanın onunla konuşabilmesi için Ollama'yı OLLAMA_ORIGINS=https://dolisty.app ile başlatın.</p></details>

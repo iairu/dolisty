@@ -1,0 +1,82 @@
+<!--
+title: 安裝 Dolisty
+seo: Dolisty 下載安裝教學 Windows Mac Linux 手機
+description: 在 Windows、macOS、Linux、Android 或 iPhone 上安裝 Dolisty，或開啟網頁 App。逐步說明，附常見警告的解法。
+-->
+<p>所有安裝程式都放在<a href="https://dolisty.app/#download">首頁的下載區</a>（一律連結到最新版本），以及 <a href="https://github.com/iairu/dolisty/releases">GitHub 發行版本頁面</a>上。選擇你的平台：</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>下載 <code>Dolisty-&lt;version&gt;-x64.msi</code>（如果你的瀏覽器或公司封鎖 <code>.msi</code> 下載，可以改下載包含它的 <code>.zip</code>）。</li>
+<li>開啟它。安裝精靈會先顯示授權條款，接著為電腦上的所有使用者安裝 Dolisty，並把它加入「開始」功能表。</li>
+<li>如果 Windows SmartScreen 顯示<em>Windows 已保護您的電腦</em>，請點選 <span class="path">其他資訊 → 仍要執行</span>。安裝程式目前還沒有用付費憑證簽署；它是由 GitHub Actions 從公開原始碼建置的。</li>
+<li>從「開始」功能表啟動 <span class="path">Dolisty</span>。</li>
+</ol>
+<p>安裝程式也會把 <code>dolisty</code> 指令加入你的 <code>PATH</code>，讓<a href="/docs/integrations/command-line">命令列</a>能在 PowerShell 和命令提示字元中使用。安裝後請開啟新的終端機視窗。如果仍然找不到 <code>dolisty</code>，請使用 <span class="path">設定 → 終端機指令 → 新增 dolisty 指令</span>。</p>
+<p>若要解除安裝，請開啟 <span class="path">設定 → 應用程式 → 已安裝的應用程式</span>（Windows 10 上是 <span class="path">應用程式與功能</span>），找到 Dolisty 並選擇 <span class="path">解除安裝</span>。你的任務會留在 <code>%APPDATA%\Dolisty</code> 中，直到你刪除該資料夾為止。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>下載 <code>Dolisty-&lt;version&gt;-macos.dmg</code>。它可以在 Apple 晶片和 Intel 的 Mac 上原生執行。</li>
+<li>開啟磁碟映像檔，把 <span class="path">Dolisty</span> 拖到 <span class="path">應用程式</span>。</li>
+<li>這個 App 還沒有經過 Apple 公證，所以第一次開啟時，請在「應用程式」中按右鍵（或按住 Control 鍵點按）Dolisty，選擇 <span class="path">打開</span>，然後再按一次 <span class="path">打開</span>。在 macOS 15 或更新版本中，如果沒有「打開」按鈕，請前往 <span class="path">系統設定 → 隱私權與安全性</span>，向下捲動並點按 Dolisty 旁的 <span class="path">強制打開</span>。</li>
+<li>之後就能像其他 App 一樣開啟它。</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="macOS 上的 Dolisty，顯示「今天」檢視、Mac 選單列和紅綠燈視窗按鈕"><figcaption>Mac 上的 Dolisty。它使用 Mac 選單列、<kbd>⌘</kbd> 快速鍵，並透過通知中心顯示提醒。</figcaption></figure>
+<p>若要解除安裝，請把 Dolisty 從「應用程式」拖到垃圾桶。你的任務會留在 <code>~/Library/Application Support/Dolisty</code> 中。</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>你可以選擇能在任何發行版上執行的 AppImage，或是適用於 Debian、Ubuntu、Linux Mint 及其衍生版本的 <code>.deb</code>。</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>有些發行版需要 <code>libfuse2</code> 才能執行 AppImage（在 Ubuntu 22.04 及更新版本上執行 <code>sudo apt install libfuse2</code>）。</p>
+<h3>Debian 套件</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>這個套件會把 Dolisty 加入你的應用程式選單，並把 <code>dolisty</code> 指令加入你的 <code>PATH</code>。用 <code>sudo apt remove dolisty</code> 即可移除。你的任務會留在 <code>~/.local/share/Dolisty</code> 中。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>在手機上下載 <code>Dolisty-&lt;version&gt;-android.apk</code>。</li>
+<li>開啟下載的檔案。Android 會要求你允許從瀏覽器或檔案管理員安裝 App；只對該 App 允許即可。</li>
+<li>點一下 <span class="path">安裝</span>，然後點 <span class="path">開啟</span>。</li>
+<li>Dolisty 詢問時請允許通知，這樣即使 App 已關閉，提醒也能送達。</li>
+</ol>
+<p>Dolisty 目前還沒有上架 Google Play。測試版是用一次性的金鑰簽署的，所以如果 Android 拒絕更新舊版本，請先解除安裝（解除安裝前請先匯出<a href="/docs/data/export-and-backups">備份</a>）。</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Android 上 Dolisty 的「今天」清單"><img src="/assets/docs/android-drawer.webp" alt="Android App 的側邊選單，包含智慧清單、專案、篩選器、標籤、專注、習慣、業力和統計"><figcaption>Android App：「今天」和側邊選單。</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty 目前還沒有上架 App Store，所以你要用自己的 Apple ID 自行安裝 <code>.ipa</code>。你不需要 Mac：<a href="https://sideloadly.io/">Sideloadly</a> 在 Windows 上也能用。</p>
+<ol class="steps">
+<li>在電腦上下載 <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code>，並安裝 Sideloadly。</li>
+<li>用傳輸線連接 iPhone 或 iPad，並在裝置上點一下 <span class="path">信任</span>。</li>
+<li>把 <code>.ipa</code> 拖進 Sideloadly，輸入你的 Apple ID，然後點選 <span class="path">Start</span>。Sideloadly 會用你的 Apple ID 簽署 App 並安裝。</li>
+<li>在手機上開啟 <span class="path">設定 → 隱私權與安全性 → 開發者模式</span>，並在要求時重新啟動。</li>
+<li>開啟 <span class="path">設定 → 一般 → VPN 與裝置管理</span>，點一下你的 Apple ID 並信任它。</li>
+</ol>
+<p>使用免費的 Apple ID 時，側載的 App 在 7 天後就無法開啟，直到你重新簽署為止。Sideloadly 可以透過 Wi-Fi 自動重新整理 App。重新整理時，你的任務會保留下來。</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="iPhone 上 Dolisty 的「今天」清單"><img src="/assets/docs/ios-lists.webp" alt="iPhone 上的清單總覽：收件匣、今天、即將到來、將來、日誌、專案、篩選器和標籤"><figcaption>iPhone App：「今天」和清單總覽。</figcaption></figure>
+<div class="callout tip"><p>不想側載嗎？在 Safari 中開啟<a href="/docs/getting-started/web-app">網頁 App</a>，並把它加入主畫面。它可以離線使用，並透過 Dropbox 或 WebDAV 同步。</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>不需要安裝：在任何新式瀏覽器中開啟 <a href="https://dolisty.app/app/">dolisty.app/app</a> 即可。若想把它像 App 一樣留在手機或電腦上，可以安裝它：</p>
+<ul>
+<li><b>Chrome 和 Edge：</b>點一下網址列右側的安裝圖示，或選擇 <span class="path">⋮ → 安裝 Dolisty</span>。</li>
+<li><b>iPhone 和 iPad 上的 Safari：</b>點一下 <span class="path">分享 → 加入主畫面</span>。</li>
+<li><b>Mac 上的 Safari：</b><span class="path">檔案 → 加入 Dock</span>。</li>
+<li><b>Android 上的 Chrome：</b><span class="path">⋮ → 加到主畫面</span>或<span class="path">安裝應用程式</span>。</li>
+</ul>
+<p>網頁 App 能做什麼、不能做什麼，請參閱<a href="/docs/getting-started/web-app">網頁 App</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>確認可以正常運作</h2>
+<p>Dolisty 開啟時會顯示空白的「今天」。在頂端的欄位輸入一個任務，例如 <code>Try Dolisty tomorrow 9am p2</code>，然後按 <kbd>Enter</kbd>。它會出現在「即將到來」下，附有日期、時間和橘色的優先順序圓圈。接著請跟著<a href="/docs/getting-started/first-steps">最初的十分鐘</a>操作。</p>
+<p>想先用範例任務四處看看嗎？開啟 <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>：它會載入這裡所有截圖使用的示範資料，而且不會儲存任何東西。</p>
+
+<h2>更新</h2>
+<p>Dolisty 不會自動更新。新版本推出時，請下載並直接安裝在舊版本上：你的任務和設定都會原封不動。在 GitHub 上關注<a href="https://github.com/iairu/dolisty/releases">發行版本頁面</a>（<span class="path">Watch → Custom → Releases</span>），就能得知新版本的消息。網頁 App 則會在你下次開啟時自動更新。</p>
+
+<h2>自行建置</h2>
+<p>Dolisty 以 MIT 授權開放原始碼。<a href="https://github.com/iairu/dolisty#build-from-source">README</a> 說明了如何用 Rust 建置桌面 App、用 Trunk 建置網頁 App、用 Gradle 建置 Android App，以及用 Xcode 建置 iPhone App。</p>

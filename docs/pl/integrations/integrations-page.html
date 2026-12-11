@@ -1,0 +1,41 @@
+<!--
+title: Strona Integracje
+nav: Strona Integracje
+new: 0.5.7
+seo: Strona Integracje w Dolisty
+description: Jedna strona na pasku bocznym Dolisty dla wszystkich połączeń: aplikacje AI (MCP), webhooki, kalendarze, synchronizacja, asystent, wiersz poleceń i import.
+-->
+<p>Dolisty 0.5.7 zbiera wszystko, z czym się łączy, na jednej stronie. Kliknij <span class="path">Integracje</span> z ikoną wtyczki na pasku bocznym. W szerokim oknie ta pozycja jest na dole paska bocznego, tuż nad <span class="path">Ustawienia</span>; w wąskim oknie lub w wysuwanym pasku bocznym jest za stronami z części PLAN. W Ustawieniach jest też przycisk <span class="path">Otwórz Integracje</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Strona Integracje: dziewięć kart dla Aplikacji AI (MCP), Webhooków, Kalendarzy, Synchronizacji w chmurze, Synchronizacji przez Wi-Fi, Asystenta Ollama, Przeglądarki i e-maila, Wiersza poleceń i linków oraz Importu i eksportu, każda z plakietką Wł., Wył. lub Gotowe"><figcaption>Strona Integracje w aplikacji na komputer. Kliknij kartę, aby otworzyć jej konfigurację pod kartami.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac i Linux">
+<p>Na komputerze działa wszystkie dziewięć kart.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplikacja webowa też ma tę stronę. Karty funkcji dostępnych tylko w aplikacji na komputer, takich jak aplikacje AI i synchronizacja przez Wi-Fi, mają plakietkę <em>Tylko aplikacja na komputer</em> lub <em>Nie w aplikacji webowej</em>. Karta Wiersz poleceń pokazuje zamiast tego adres <code>?add&amp;text=</code> aplikacji webowej.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android i iPhone">
+<p>Aplikacje na telefon nie mają strony Integracje. Synchronizacja w chmurze, synchronizacja przez Wi-Fi i asystent są w Ustawieniach telefonu.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Karty</h2>
+<p>Każda karta mówi w jednej linii, do czego służy, i ma plakietkę pokazującą jej stan: <b>Wł.</b>, <b>Wył.</b>, <b>Gotowe</b> (działa bez konfiguracji), <b>Tylko aplikacja na komputer</b> lub <b>Nie w aplikacji webowej</b>.</p>
+<table>
+<thead><tr><th>Karta</th><th>Do czego służy</th><th>Więcej informacji</th></tr></thead>
+<tbody>
+<tr><td>Aplikacje AI (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio i Codex czytają Twoje zadania i nimi zarządzają. Tylko na komputerze.</td><td><a href="/docs/integrations/claude-mcp">Aplikacje AI i Claude (MCP)</a></td></tr>
+<tr><td>Webhooki</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack i Discord dowiadują się o zmianach.</td><td><a href="/docs/integrations/webhooks">Webhooki</a></td></tr>
+<tr><td>Kalendarze</td><td>Linia stanu, <span class="path">Otwórz ustawienia kalendarzy</span> i eksport <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Kanały kalendarza</a>, <a href="/docs/integrations/google-calendar">Synchronizacja z Kalendarzem Google</a></td></tr>
+<tr><td>Synchronizacja w chmurze</td><td>Dropbox lub WebDAV, z ustawieniami wyświetlanymi na miejscu.</td><td><a href="/docs/sync/cloud-sync">Synchronizacja w chmurze</a></td></tr>
+<tr><td>Synchronizacja przez Wi-Fi</td><td>Otwiera ustawienia synchronizacji przez Wi-Fi. Tylko na komputerze.</td><td><a href="/docs/sync/wifi-sync">Synchronizacja przez Wi-Fi</a></td></tr>
+<tr><td>Asystent Ollama</td><td>Ustawienia asystenta, wyświetlane na miejscu.</td><td><a href="/docs/integrations/assistant">Asystent</a></td></tr>
+<tr><td>Przeglądarka i e-mail</td><td>Zakładka Zapisz w Dolisty i upuszczanie plików <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Zapisywanie z innych aplikacji</a></td></tr>
+<tr><td>Wiersz poleceń i linki</td><td>Przykłady użycia <code>dolisty</code> i linki <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Wiersz poleceń</a></td></tr>
+<tr><td>Import i eksport</td><td><span class="path">Importuj…</span>, eksport CSV i JSON.</td><td><a href="/docs/data/import">Import</a>, <a href="/docs/data/export-and-backups">Eksport</a></td></tr>
+</tbody>
+</table>
+<p>Wszystko na tej stronie działa na Twoim własnym urządzeniu. Nic nie przechodzi przez serwer Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Strona Integracje w ciemnym motywie"><figcaption>Ta sama strona w ciemnym motywie.</figcaption></figure>
+<div class="callout"><p><b>Brakuje integracji?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Zaproponuj ją na GitHubie</a>. Dolisty dodaje tylko integracje, które działają bez konta i serwera Dolisty.</p></div>

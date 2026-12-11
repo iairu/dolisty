@@ -1,0 +1,32 @@
+<!--
+title: カレンダービュー
+seo: カレンダービュー:月表示と週の時間割
+description: タスクを月のカレンダーや1時間刻みの週の時間割で表示し、別の日や時間にドラッグ。ほかのカレンダーの予定も表示できます。
+-->
+<p><kbd>V</kbd> <kbd>C</kbd> を押すか<span class="path">カレンダー</span>をクリックすると、現在のリストをカレンダーで表示します。右上の<span class="path">月</span>と<span class="path">週</span>で、月のグリッドと1時間刻みの時間割を切り替えます。<span class="path">‹</span>、<span class="path">今日</span>、<span class="path">›</span> で前後の期間に移動します。</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="デスクトップと Web">
+<figure><img src="/assets/docs/desktop-calendar.webp" alt="月のカレンダー。タスクがそれぞれの日に、プロジェクトの色で表示されている"></figure>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android と iPhone">
+<figure class="phone"><img src="/assets/docs/android-calendar.webp" alt="Android の月のカレンダー。タスクを示す点と、選んだ日のタスクが下に表示されている"></figure>
+<p>スマートフォンでは、月の表示にタスクごとに点が付きます。日をタップすると、その日のタスクがカレンダーの下に一覧表示されます。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>月</h2>
+<p>各日にその日のタスクが並び、時刻のあるタスクには時刻も表示されます。入りきらない日は<em>他 4 件</em>のように表示され、クリックするとすべて表示されます。タスクを別の日にドラッグすると移動できます。</p>
+
+<h2>週の時間割</h2>
+<p>週表示では、上部に終日のタスクの行があり、その下に1時間ごとのグリッドがあります。時刻のあるタスクはその時刻の位置に表示され、<a href="/docs/tasks/dates-and-repeats#durations">所要時間</a>のあるタスクはその長さ分の枠を占めるので、週表示はタイムブロッキングの計画表としても使えます。</p>
+<ul>
+<li><b>タスクを時間帯にドロップする</b>と、その日付と時刻が設定されます。</li>
+<li><b>空いている枠をダブルクリックする</b>と、そこにタスクを追加できます。</li>
+<li>ブロックの<b>下端をドラッグする</b>と、所要時間を変えられます。</li>
+</ul>
+
+<h2>色</h2>
+<p>日付の横にある<span class="path">プロジェクト</span>と<span class="path">優先度</span>で、タスクをプロジェクトの色で表示するか、優先度の色で表示するかを切り替えます。</p>
+
+<h2>ほかのカレンダーの予定</h2>
+<p>ほかのカレンダーの予定を、タスクの横にグレーで表示できます。Google、Outlook、iCloud のカレンダーのアドレスか、<code>.ics</code> ファイルを追加してください。また、デスクトップでは、カレンダーバーの右端にある<span class="path">同期…</span>ボタンで、ビューを Google カレンダー、iCloud、Fastmail、Nextcloud、またはライブの <code>.ics</code> ファイルと双方向に同期できます。<a href="/docs/integrations/calendar-feeds">カレンダーフィード</a>と <a href="/docs/integrations/google-calendar">Google カレンダーとの同期</a>を参照してください。</p>

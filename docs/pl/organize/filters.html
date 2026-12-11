@@ -1,0 +1,51 @@
+<!--
+title: Filtry i język zapytań
+nav: Zapisane filtry
+seo: Zapisane filtry i język zapytań filtrów
+description: Zapisz dowolne wyszukiwanie jako listę na pasku bocznym w języku zapytań Dolisty: daty, terminy, priorytety, projekty, etykiety i osoby, łączone przez i, lub, nie.
+-->
+<p>Filtr to zapisane wyszukiwanie, które pojawia się na pasku bocznym jak osobna lista: <em>pilne w pracy</em>, <em>czekam na innych</em>, <em>szybkie sukcesy</em>. Jego zadania pochodzą ze wszystkich projektów i aktualizują się, gdy zadania się zmieniają.</p>
+
+<h2>Tworzenie filtra</h2>
+<ol class="steps">
+<li>Kliknij <span class="path">+ Filtr</span> na pasku bocznym.</li>
+<li>Nadaj mu nazwę i wpisz zapytanie. Okno na bieżąco liczy pasujące zadania.</li>
+<li>Albo zacznij od gotowego: <span class="path">Pilne</span>, <span class="path">Ten tydzień</span>, <span class="path">Wkrótce terminy</span>, <span class="path">Szybkie sukcesy</span>, <span class="path">Bez daty</span>, <span class="path">Oczekujące</span> lub <span class="path">Przypisane do mnie</span>.</li>
+<li>Kliknij <span class="path">Zapisz filtr</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Okno Nowy filtr z nazwą, zapytaniem (today | overdue) &amp; p1, liczbą pasujących zadań, pomocą do składni i gotowymi filtrami" style="width:min(100%,560px)"></figure>
+<p>Kliknij filtr na pasku bocznym prawym przyciskiem, aby wybrać <span class="path">Edytuj filtr</span> lub <span class="path">Usuń filtr</span>. Filtry działają też w <a href="/docs/integrations/command-line">wierszu poleceń</a> (<code>dolisty list "@work &amp; p1"</code>) i w <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Język zapytań</h2>
+<p>Łącz warunki za pomocą <code>&amp;</code> (i), <code>|</code> (lub) i <code>!</code> (nie), a grupuj je nawiasami.</p>
+<table>
+<thead><tr><th>Warunek</th><th>Dopasowuje</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Według terminu</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Termin w tym zakresie</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Termin w danym dniu, przed nim lub po nim</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Według terminu ostatecznego</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Według priorytetu</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>W projekcie lub sekcji</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Według etykiety</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Według przypisanej osoby, w <a href="/docs/sync/shared-projects">udostępnionych projektach</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Powtarzane, odłożone na Kiedyś lub podzadania</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Zadania z notatkami, plikami lub komentarzami</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Z godziną lub bez, z czasem trwania</td></tr>
+<tr><td><code>completed</code></td><td>Ukończone zadania (w przeciwnym razie tylko otwarte)</td></tr>
+<tr><td><code>search: words</code> lub dowolne inne słowa</td><td>Zadania, których tytuł lub notatki je zawierają</td></tr>
+</tbody>
+</table>
+
+<h2>Przykłady</h2>
+<table>
+<thead><tr><th>Zapytanie</th><th>Pokazuje</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Pilne i ważne, teraz</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Zadania z etykietą work poza projektem Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Zbliżające się terminy ostateczne</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Zadania z określonym czasem, które trzeba jeszcze zaplanować</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Na co czekasz</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Zadania, na które nikt jeszcze nie spojrzał</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi" data-docs="/hi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>त्वरित जोड़ सिंटैक्स: तारीख, प्राथमिकता, दोहराव · Dolisty दस्तावेज़</title>
+<meta name="description" content="एक पंक्ति में कार्य लिखें: Dolisty उससे तारीख, समय, p1 से p4 प्राथमिकता, #प्रोजेक्ट, @टैग, +लोग, दोहराव, {अंतिम तिथि} और अवधि पढ़ लेता है।">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/tasks/quick-add">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/tasks/quick-add">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/tasks/quick-add">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/tasks/quick-add">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/tasks/quick-add">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/tasks/quick-add">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/tasks/quick-add">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/tasks/quick-add">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="त्वरित जोड़ सिंटैक्स: तारीख, प्राथमिकता, दोहराव · Dolisty दस्तावेज़">
+<meta property="og:description" content="एक पंक्ति में कार्य लिखें: Dolisty उससे तारीख, समय, p1 से p4 प्राथमिकता, #प्रोजेक्ट, @टैग, +लोग, दोहराव, {अंतिम तिथि} और अवधि पढ़ लेता है।">
+<meta property="og:url" content="https://dolisty.app/hi/docs/tasks/quick-add">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty दस्तावेज़: Windows, Mac, Linux, Android, iPhone और वेब पर हर सुविधा के लिए गाइड।">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="त्वरित जोड़ सिंटैक्स: तारीख, प्राथमिकता, दोहराव · Dolisty दस्तावेज़">
+<meta name="twitter:description" content="एक पंक्ति में कार्य लिखें: Dolisty उससे तारीख, समय, p1 से p4 प्राथमिकता, #प्रोजेक्ट, @टैग, +लोग, दोहराव, {अंतिम तिथि} और अवधि पढ़ लेता है।">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hi/docs/tasks/quick-add#page","url":"https://dolisty.app/hi/docs/tasks/quick-add","name":"त्वरित जोड़","headline":"त्वरित जोड़","description":"एक पंक्ति में कार्य लिखें: Dolisty उससे तारीख, समय, p1 से p4 प्राथमिकता, #प्रोजेक्ट, @टैग, +लोग, दोहराव, {अंतिम तिथि} और अवधि पढ़ लेता है।","inLanguage":"hi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/tasks/quick-add#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"दस्तावेज़","item":"https://dolisty.app/hi/docs"},{"@type":"ListItem","position":3,"name":"कार्य","item":"https://dolisty.app/hi/docs/tasks"},{"@type":"ListItem","position":4,"name":"त्वरित जोड़","item":"https://dolisty.app/hi/docs/tasks/quick-add"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">सामग्री पर जाएँ</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hi/docs">दस्तावेज़</a>
+    <button type="button" class="search-btn" data-search-open aria-label="दस्तावेज़ों में खोजें"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>दस्तावेज़ों में खोजें</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">सुविधाएँ</a>
+      <a href="/app/" class="opt">वेब ऐप</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><div class="lang__menu"><p class="lang__title">भाषा</p><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">डाउनलोड</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="दस्तावेज़ मेनू"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="दस्तावेज़ों के भाग">
+    <div class="tabs__in">
+      <a href="/hi/docs/getting-started">शुरुआत करें</a>
+      <a href="/hi/docs/tasks" aria-current="true">कार्य</a>
+      <a href="/hi/docs/organize">व्यवस्थित करें</a>
+      <a href="/hi/docs/views">दृश्य</a>
+      <a href="/hi/docs/focus">फ़ोकस और गेम मोड</a>
+      <a href="/hi/docs/sync">सिंक और साझा करना</a>
+      <a href="/hi/docs/integrations">इंटीग्रेशन</a>
+      <a href="/hi/docs/data">आपका डेटा</a>
+      <a href="/hi/docs/customize">अपने अनुसार बनाएँ</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="दस्तावेज़">
+    <nav>
+<a class="side__home" href="/hi/docs">दस्तावेज़ों का मुखपृष्ठ</a>
+<p class="side__title">कार्य</p>
+<ul class="side__list"><li><a href="/hi/docs/tasks">अवलोकन</a></li><li><a href="/hi/docs/tasks/quick-add" aria-current="page">त्वरित जोड़</a></li><li><a href="/hi/docs/tasks/task-window">कार्य विंडो</a></li><li><a href="/hi/docs/tasks/subtasks-and-mind-map">उप-कार्य और माइंड मैप</a></li><li><a href="/hi/docs/tasks/dates-and-repeats">तारीखें और दोहराव</a></li><li><a href="/hi/docs/tasks/reminders">रिमाइंडर</a></li><li><a href="/hi/docs/tasks/notes-files-comments">नोट्स, फ़ाइलें और टिप्पणियाँ</a></li><li><a href="/hi/docs/tasks/bulk-undo-history">एक साथ बदलाव, पूर्ववत और इतिहास</a></li><li><a href="/hi/docs/tasks/templates">टेम्पलेट</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="ब्रेडक्रंब"><ol><li><a href="/">Dolisty</a></li><li><a href="/hi/docs">दस्तावेज़</a></li><li><a href="/hi/docs/tasks">कार्य</a></li><li><span aria-current="page">त्वरित जोड़</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>त्वरित जोड़</h1>
+        <p class="lede">एक पंक्ति में कार्य लिखें: Dolisty उससे तारीख, समय, p1 से p4 प्राथमिकता, #प्रोजेक्ट, @टैग, +लोग, दोहराव, {अंतिम तिथि} और अवधि पढ़ लेता है।</p>
+      </header>
+      <div class="prose">
+<p>त्वरित जोड़ टेक्स्ट की एक पंक्ति को पूरे कार्य में बदल देता है। इसे वैसे ही टाइप करें जैसे आप बोलते, <kbd>Enter</kbd> दबाएँ, और Dolisty शीर्षक से सारी जानकारी निकाल लेता है।</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>यह <em>Draft the landing page copy</em> नाम का कार्य बन जाता है, जो शुक्रवार 10:00 बजे नियत है, दो घंटे लंबा है, प्राथमिकता 2 है, Website प्रोजेक्ट में है, उस पर <em>writing</em> टैग है, और उसकी अंतिम तिथि 15 दिसंबर है।</p>
+
+<h2 id="where-to-type"><a class="anchor" href="#where-to-type" aria-hidden="true" tabindex="-1">#</a>कहाँ टाइप करें</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="प्लेटफ़ॉर्म"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux web">Windows, Linux और वेब</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android और iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux web"><p class="os-tabs__label">Windows, Linux और वेब</p>
+<ul>
+<li>हर सूची के ऊपर <b>जोड़ने का फ़ील्ड</b> (<kbd>N</kbd> से वहाँ पहुँचें)। किसी प्रोजेक्ट, सेक्शन या टैग के अंदर जोड़ा गया कार्य वहीं जाता है।</li>
+<li>मौजूदा पेज के ऊपर <b>त्वरित जोड़</b>: <kbd>Q</kbd> दबाएँ।</li>
+<li><b>किसी भी ऐप से</b> (Windows और Linux): Dolisty चलते समय <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> दबाएँ, भले वह ट्रे में हो। शॉर्टकट को <span class="path">सेटिंग्स → कहीं से भी त्वरित जोड़</span> में बदलें या बंद करें। Linux पर यह X11 सेशन में काम करता है; Wayland में अपने डेस्कटॉप की कीबोर्ड सेटिंग्स में <code>dolisty --quick-add</code> कमांड को किसी की से जोड़ें।</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<ul>
+<li>हर सूची के ऊपर <b>जोड़ने का फ़ील्ड</b> (<kbd>N</kbd> या <kbd>⌘</kbd> <kbd>N</kbd>)।</li>
+<li>मौजूदा पेज के ऊपर <b>त्वरित जोड़</b>: <kbd>Q</kbd> दबाएँ।</li>
+<li><b>किसी भी ऐप से:</b> Dolisty चलते समय <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> दबाएँ (विंडो बंद होने पर भी यह मेनू बार में रह सकता है)। शॉर्टकट को <span class="path">सेटिंग्स → कहीं से भी त्वरित जोड़</span> में बदलें।</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android और iPhone</p>
+<p>किसी भी सूची के ऊपर के फ़ील्ड में टाइप करें। फ़ील्ड के नीचे एक लाइव प्रीव्यू कार्य जोड़ने से पहले दिखाता है कि Dolisty ने क्या पढ़ा (तारीख, प्रोजेक्ट, प्राथमिकता आदि)। टाइप करने के बजाय कार्य बोलने के लिए माइक्रोफ़ोन पर टैप करें; <a href="/hi/docs/getting-started/phone-apps">फ़ोन ऐप</a> देखें।</p>
+</div>
+</div>
+
+<h2 id="what-dolisty-reads"><a class="anchor" href="#what-dolisty-reads" aria-hidden="true" tabindex="-1">#</a>Dolisty क्या पढ़ता है</h2>
+<table>
+<thead><tr><th>आप टाइप करते हैं</th><th>मतलब</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>नियत तारीख</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>अगला वैसा ही दिन</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>आज से गिनी गई तारीख</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>कैलेंडर की तारीख</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>समय</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>प्राथमिकता, p1 सबसे ऊँची; p4 का मतलब कोई नहीं</td></tr>
+<tr><td><code>#Work</code></td><td>प्रोजेक्ट (न हो तो बन जाता है)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>स्पेस वाला प्रोजेक्ट; पहले से मौजूद प्रोजेक्ट बिना उद्धरण चिह्नों के भी काम करता है</td></tr>
+<tr><td><code>@errands</code></td><td>टैग (कई हो सकते हैं)</td></tr>
+<tr><td><code>+Anna</code></td><td><a href="/hi/docs/sync/shared-projects">साझा प्रोजेक्ट</a> में Anna को सौंपा गया</td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/hi/docs/tasks/dates-and-repeats#repeats">दोहराव</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/hi/docs/tasks/dates-and-repeats#deadlines">अंतिम तिथि</a>, नियत तारीख से अलग</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/hi/docs/tasks/dates-and-repeats#durations">अवधि</a></td></tr>
+<tr><td>शुरुआत में <code>!</code></td><td>बिना चेकबॉक्स वाला नोट</td></tr>
+</tbody>
+</table>
+<p>जो शब्द Dolisty नहीं समझता, वे शीर्षक में रहते हैं। त्वरित जोड़ के शब्द हर इंटरफ़ेस भाषा में अंग्रेज़ी में ही होते हैं, इसलिए <code>tomorrow</code> हिन्दी इंटरफ़ेस में भी काम करता है।</p>
+
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>उदाहरण</h2>
+<table>
+<thead><tr><th>टाइप किया</th><th>नतीजा</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>कल, प्राथमिकता 1, प्रोजेक्ट Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>हर शुक्रवार 16:00 बजे दोहराता है</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>आज से शुरू, फिर हर बार पूरा करने के तीन दिन बाद</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>कोई नियत तारीख नहीं, अंतिम तिथि 30 अप्रैल, तीन घंटे लंबा</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Home में एक नोट, बिना चेकबॉक्स के</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Mira को सौंपा गया, शुक्रवार को नियत</td></tr>
+</tbody>
+</table>
+
+<h2 id="notes-without-a-checkbox"><a class="anchor" href="#notes-without-a-checkbox" aria-hidden="true" tabindex="-1">#</a>बिना चेकबॉक्स वाले नोट</h2>
+<p>जिस कार्य का शीर्षक <code>!</code> से शुरू होता है, वह नोट के रूप में दिखता है: न गोला, न कर्म, कुछ भी पूरा करने को नहीं। इसका इस्तेमाल ऐसी जानकारी के लिए करें जो किसी सूची में होनी चाहिए, जैसे दरवाज़े का कोड या कोई लिंक।</p>
+
+<h2 id="paste-many-tasks-at-once"><a class="anchor" href="#paste-many-tasks-at-once" aria-hidden="true" tabindex="-1">#</a>एक साथ कई कार्य पेस्ट करें</h2>
+<p>जोड़ने के फ़ील्ड में कई पंक्तियाँ पेस्ट करें, और हर पंक्ति एक कार्य बन जाएगी। डैश वाली (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) या इंडेंट की गई सूचियाँ अपनी संरचना बनाए रखती हैं: इंडेंट की गई पंक्तियाँ उप-कार्य बनती हैं, और <code>:</code> पर खत्म होने वाली पंक्ति प्रोजेक्ट या सेक्शन बनती है। हर पंक्ति में त्वरित जोड़ सिंटैक्स इस्तेमाल किया जा सकता है। <kbd>Ctrl</kbd> <kbd>Z</kbd> पूरे पेस्ट को वापस ले लेता है। <a href="/hi/docs/data/import#paste-a-list">सूची पेस्ट करें</a> देखें।</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>2026-12-11 को अपडेट किया गया</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hi/tasks/quick-add.html">इस पेज को GitHub पर संपादित करें</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">कुछ गलत है या छूट गया है? हमें बताएँ</a>
+      </div>
+      <nav class="pager" aria-label="पिछला और अगला पेज">
+        <a class="pager__prev" href="/hi/docs/tasks" rel="prev"><span>पिछला</span><b>कार्य</b></a>
+        <a class="pager__next" href="/hi/docs/tasks/task-window" rel="next"><span>अगला</span><b>कार्य विंडो</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="इस पेज पर">
+    <p class="toc__title">इस पेज पर</p>
+    <nav><ul><li class="l2"><a href="#where-to-type">कहाँ टाइप करें</a></li><li class="l2"><a href="#what-dolisty-reads">Dolisty क्या पढ़ता है</a></li><li class="l2"><a href="#examples">उदाहरण</a></li><li class="l2"><a href="#notes-without-a-checkbox">बिना चेकबॉक्स वाले नोट</a></li><li class="l2"><a href="#paste-many-tasks-at-once">एक साथ कई कार्य पेस्ट करें</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” के लिए कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ, या &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub पर पूछें&lt;/a&gt;।">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="दस्तावेज़ों में खोजें">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="दस्तावेज़ों में खोजें, जैसे repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="दस्तावेज़ों में खोजें"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>हर पेज में खोजने के लिए टाइप करें, या किसी भाग पर जाएँ:</p>
+        <div class="search__quick"><a href="/hi/docs/getting-started">शुरुआत करें</a><a href="/hi/docs/tasks">कार्य</a><a href="/hi/docs/organize">व्यवस्थित करें</a><a href="/hi/docs/views">दृश्य</a><a href="/hi/docs/focus">फ़ोकस और गेम मोड</a><a href="/hi/docs/sync">सिंक और साझा करना</a><a href="/hi/docs/integrations">इंटीग्रेशन</a><a href="/hi/docs/data">आपका डेटा</a><a href="/hi/docs/customize">अपने अनुसार बनाएँ</a><a href="/hi/docs/help">मदद पाएँ</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स।</span>
+    <nav aria-label="Footer">
+      <a href="/hi/docs">दस्तावेज़</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">प्रतिक्रिया भेजें</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">रिलीज़</a>
+      <a href="/feature-gaps">कमी वाली सुविधाएँ</a>
+      <a href="/trust">गोपनीयता और भरोसा</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><div class="lang__menu"><p class="lang__title">भाषा</p><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

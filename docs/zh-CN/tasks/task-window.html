@@ -1,0 +1,53 @@
+<!--
+title: 任务窗口
+seo: 任务窗口：任务的所有细节
+description: 打开任务，设置优先级、日期、重复、截止日期、时长、提醒、项目、标签和负责人，并添加备注、子任务、文件和评论。
+-->
+<p>点击任务标题（或在选中的任务上按 <kbd>Enter</kbd>）即可打开它的窗口。关于这个任务的一切都在同一页上：左侧是属性，右侧是备注、子任务、文件和评论。按 <kbd>Esc</kbd> 或点击 <span class="path">关闭</span> 即可关闭；每项更改都会即时保存，并且可以撤销。</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows、Linux 和网页版">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Windows 上的任务窗口：左侧是属性，右侧是备注、子任务、文件和评论"></figure>
+<p>窗口较窄时，属性会移到单独的 <span class="path">属性</span> 标签页中，与 <span class="path">详细信息</span> 和 <span class="path">思维导图</span> 并列。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="macOS 上的任务窗口"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Android 上的一个任务，带有备注、日期、截止日期、时长和重复"></figure>
+<p>点按任务即可打开。顶部的按钮可以开始一段专注时间、把任务另存为模板、复制任务和删除任务。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="iPhone 上的一个任务"></figure>
+<p>点按任务即可打开。在顶部切换 <span class="path">详细信息</span> 和 <span class="path">思维导图</span>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>属性</h2>
+<table>
+<thead><tr><th>字段</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>优先级</td><td>P1（红色）、P2（橙色）、P3（蓝色）或无。任务的圆环显示对应颜色，同时也始终显示文字标签。</td></tr>
+<tr><td>日期和时间</td><td>你计划什么时候做。输入 <code>friday</code>、<code>12.12.</code> 或 <code>in 3 days</code>，以及 <code>9am</code> 或 <code>14:30</code> 这样的时间。</td></tr>
+<tr><td>重复</td><td>输入 <code>every 2 weeks</code> 或 <code>weekdays</code> 这样的规则；<span class="path">停止重复</span> 会移除规则。请参阅<a href="/docs/tasks/dates-and-repeats#repeats">重复</a>。</td></tr>
+<tr><td>截止日期</td><td>必须完成的时间，与你计划做它的日期分开。</td></tr>
+<tr><td>时长</td><td><code>45m</code>、<code>1h 30m</code> 或 <code>3d</code>。决定任务在日历周视图和时间线中的长度。</td></tr>
+<tr><td>提醒</td><td><span class="path">到期时</span>，以及任意多个更早的提醒：输入 <code>10m</code>、<code>1h</code> 或 <code>1d</code>。请参阅<a href="/docs/tasks/reminders">提醒</a>。</td></tr>
+<tr><td>位置</td><td><span class="path">在某地提醒我</span>，在到达或离开时提醒。请参阅<a href="/docs/tasks/reminders#location-reminders">地点提醒</a>。</td></tr>
+<tr><td>将来</td><td>把任务暂存到<a href="/docs/organize/smart-views#someday">将来</a>列表中，移出收件箱。</td></tr>
+<tr><td>项目和分区</td><td>任务所在的位置。收件箱表示不属于任何项目。</td></tr>
+<tr><td>标签</td><td>输入标签并按 <kbd>Enter</kbd>；点击标签上的 × 即可移除。</td></tr>
+<tr><td>负责人</td><td>在<a href="/docs/sync/shared-projects">共享项目</a>中，这个任务是给谁的。</td></tr>
+</tbody>
+</table>
+
+<h2>备注、子任务、文件和评论</h2>
+<ul>
+<li><b>备注</b>使用 Markdown：标题、列表、粗体、链接和代码。点击 <span class="path">编辑</span> 开始编写，点击 <span class="path">完成</span> 查看排版效果。请参阅<a href="/docs/tasks/notes-files-comments">备注、文件和评论</a>。</li>
+<li><b>子任务</b>会显示一个进度条。在 <span class="path">+ 添加子任务,按 Enter</span> 中输入（支持快速添加语法），点击子任务即可打开它自己的窗口。请参阅<a href="/docs/tasks/subtasks-and-mind-map">子任务和思维导图</a>。</li>
+<li><b>文件</b>：<span class="path">附加文件…</span> 会把文件复制到 Dolisty 的数据文件夹中（在网页应用中则复制到浏览器的存储中）。图片和文本文件可以在任务内预览。</li>
+<li><b>评论</b>是任务下方带日期的讨论串，附有搜索框。在共享项目中，每条评论都会显示作者。</li>
+</ul>
+
+<h2>复制和删除</h2>
+<p><span class="path">复制</span> 会连同子任务一起创建一个副本。<span class="path">删除</span> 会移除任务及其子任务；除非你在 <span class="path">设置 → 偏好设置 → 删除</span> 中关闭了确认，Dolisty 会先询问你。两者都可以用 <kbd>Ctrl</kbd> <kbd>Z</kbd> 撤销。</p>
+<p>窗口底部显示任务的创建时间。</p>

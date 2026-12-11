@@ -1,0 +1,34 @@
+<!--
+title: Unde se află datele și confidențialitatea
+nav: Locul datelor și confidențialitate
+seo: Unde păstrează Dolisty datele și confidențialitatea
+description: Unde se află fișierul de date Dolisty pe Windows, macOS, Linux, telefoane și web, cum îl mutați, cum ștergeți tot și ce nu trimite Dolisty niciodată.
+-->
+<h2>Unde se află datele</h2>
+<table>
+<thead><tr><th>Platformă</th><th>Locație</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>În stocarea proprie a aplicației</td></tr>
+<tr><td>Aplicația web</td><td>Stocarea locală a browserului pentru dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Fișierele atașate sunt copiate în același dosar. Setați variabila de mediu <code>DOLISTY_HOME</code> pentru a păstra totul în altă parte, de exemplu într-un dosar sincronizat (cu un fișier într-un dosar sincronizat, folosiți un singur computer odată; pentru mai multe, folosiți <a href="/docs/sync">sincronizarea Dolisty</a>).</p>
+
+<h2>Ce trimite Dolisty și cui</h2>
+<ul>
+<li><b>Nimic către noi.</b> Nu există cont, statistici de utilizare, rapoarte de erori și nici server Dolisty.</li>
+<li><b>Sincronizarea prin Wi-Fi</b> merge doar către propriile dispozitive, criptat.</li>
+<li><b>Sincronizarea prin cloud și proiectele partajate</b> stochează un fișier criptat în dosarul dumneavoastră Dropbox sau WebDAV, pe care furnizorul nu îl poate citi.</li>
+<li><b>Asistentul Ollama</b> comunică doar cu serverul Ollama ales de dumneavoastră.</li>
+<li><b>Calendarele pe care le urmăriți</b> sunt descărcate de la adresele lor; <b>sincronizarea cu Google Calendar</b> comunică cu contul dumneavoastră Google.</li>
+<li><b>Aplicațiile AI (MCP)</b>, când le activați, primesc ce cer să citească.</li>
+<li><b>Webhookurile</b>, când adăugați unul, trimit sarcina modificată la adresa introdusă.</li>
+<li>Aplicația web este servită de gazda dolisty.app ca orice pagină web; sarcinile dumneavoastră nu părăsesc niciodată browserul.</li>
+</ul>
+<p>Pagina <a href="https://dolisty.app/trust">Confidențialitate și încredere</a> conține inventarul complet al datelor, nota privind GDPR și CCPA și o prezentare sinceră a poziției Dolisty față de SOC 2.</p>
+
+<h2>Ștergeți totul</h2>
+<p><span class="path">Setări → Zonă periculoasă → Ștergeți toate datele…</span> șterge sarcinile și fișierele atașate de pe acel dispozitiv și dezactivează sincronizarea prin Wi-Fi și prin cloud. Acțiunea nu poate fi anulată, așa că exportați mai întâi o copie de rezervă dacă s-ar putea să le vreți înapoi. Nu șterge copia din dosarul din cloud și nici pe cele de pe celelalte dispozitive.</p>

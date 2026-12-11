@@ -1,0 +1,31 @@
+<!--
+title: Exportación y copias de seguridad
+seo: Exportar tareas y hacer copias automáticas de Dolisty
+description: Exporta Dolisty como copia JSON, como CSV que se vuelve a importar, como esquema de texto o como calendario .ics, y activa la exportación automática a una carpeta.
+-->
+<h2>Exportar</h2>
+<p>Abre <span class="path">Ajustes → Datos</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Ajustes, Datos: Exportar copia JSON, Exportar CSV, Exportar lista de texto e Importar" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Botón</th><th>Escribe</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Exportar copia JSON…</span></td><td>Todo: tareas, proyectos, secciones, filtros, hábitos, plantillas, historial y ajustes</td><td>Copias de seguridad y pasar a otro dispositivo</td></tr>
+<tr><td><span class="path">Exportar CSV…</span></td><td>Todas las tareas con todos sus campos, en un CSV que se puede volver a importar</td><td>Hojas de cálculo, otras apps</td></tr>
+<tr><td><span class="path">Exportar lista de texto…</span></td><td>Las tareas abiertas como esquema con guiones y sangría con tabuladores</td><td>Apps de notas, correo, imprimir</td></tr>
+<tr><td><span class="path">Exportar tareas con fecha como .ics…</span> (en Calendarios)</td><td>Las tareas con fecha como eventos de calendario</td><td>Apps de calendario; consulta <a href="/docs/integrations/calendar-feeds">Feeds de calendario</a></td></tr>
+</tbody>
+</table>
+<p>Las apps del móvil exportan e importan la misma copia JSON desde sus ajustes. En la app web, el navegador descarga las exportaciones.</p>
+
+<h2>Exportación automática</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Escritorio">
+<p>En <span class="path">Ajustes → Exportación automática</span>, marca <span class="path">Escribir una copia de seguridad periódica</span>, fija cada cuántos minutos y haz clic en <span class="path">Elegir carpeta…</span>. Dolisty escribe ahí una copia JSON con esa frecuencia y al cerrarse. Elige una carpeta que tenga copia de seguridad o se sincronice (OneDrive, iCloud Drive, Dropbox, un NAS) y tendrás copias sin tener que pensar en ellas.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Móviles y web">
+<p>La exportación automática necesita una carpeta donde escribir, así que solo está en las apps de escritorio. En los móviles y en la app web, exporta una copia de vez en cuando o activa la <a href="/docs/sync">sincronización</a> para que otro dispositivo guarde una copia.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Restaurar una copia de seguridad</h2>
+<p>Importa la copia JSON con <span class="path">Ajustes → Datos → Importar…</span>. Sus registros se combinan con lo que ya tienes, así que importar dos veces la misma copia no duplica nada.</p>

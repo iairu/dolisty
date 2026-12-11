@@ -1,0 +1,51 @@
+<!--
+title: Szűrők és a lekérdezőnyelv
+nav: Mentett szűrők
+seo: Mentett szűrők és a szűrők lekérdezőnyelve
+description: Mentsen bármilyen keresést oldalsávlistaként a Dolisty lekérdezőnyelvével: dátumok, határidők, prioritások, projektek, címkék, felelősök, és, vagy, nem.
+-->
+<p>A szűrő egy mentett keresés, amely az oldalsávon önálló listaként jelenik meg: <em>sürgős munka</em>, <em>másokra várva</em>, <em>gyors győzelmek</em>. A feladatai az összes projektből származnak, és frissülnek, ahogy a feladatok változnak.</p>
+
+<h2>Szűrő létrehozása</h2>
+<ol class="steps">
+<li>Kattintson az oldalsávon a <span class="path">+ Szűrő</span> gombra.</li>
+<li>Adjon neki nevet, és írjon be egy lekérdezést. A párbeszédablak gépelés közben megszámolja az illeszkedő feladatokat.</li>
+<li>Vagy induljon ki egy kész szűrőből: <span class="path">Sürgős</span>, <span class="path">Ez a hét</span>, <span class="path">Közelgő határidők</span>, <span class="path">Gyors győzelmek</span>, <span class="path">Dátum nélkül</span>, <span class="path">Várakozik</span> vagy <span class="path">Hozzám rendelt</span>.</li>
+<li>Kattintson a <span class="path">Szűrő mentése</span> gombra.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Az Új szűrő párbeszédablak névvel, a (today | overdue) &amp; p1 lekérdezéssel, az illeszkedő feladatok számával, a szintaxis súgójával és kész szűrőkkel" style="width:min(100%,560px)"></figure>
+<p>Egy szűrőre jobb gombbal kattintva az oldalsávon választhatja a <span class="path">Szűrő szerkesztése</span> vagy a <span class="path">Szűrő törlése</span> lehetőséget. A szűrők a <a href="/docs/integrations/command-line">parancssorban</a> (<code>dolisty list "@work &amp; p1"</code>) és a <a href="/docs/integrations/claude-mcp">Claude-ban</a> is működnek.</p>
+
+<h2>A lekérdezőnyelv</h2>
+<p>A feltételeket a <code>&amp;</code> (és), a <code>|</code> (vagy) és a <code>!</code> (nem) jellel kapcsolhatja össze, és zárójelekkel csoportosíthatja.</p>
+<table>
+<thead><tr><th>Feltétel</th><th>Mire illeszkedik</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Esedékességi dátum szerint</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Az adott időszakban esedékes</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Egy adott dátumon, előtte vagy utána esedékes</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Határidő szerint</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Prioritás szerint</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>Egy projektben vagy szakaszban</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Címke szerint</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Felelős szerint, <a href="/docs/sync/shared-projects">megosztott projektekben</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Ismétlődő, félretett vagy részfeladat</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Jegyzettel, fájllal vagy megjegyzéssel rendelkező feladatok</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Időponttal vagy anélkül, időtartammal</td></tr>
+<tr><td><code>completed</code></td><td>Befejezett feladatok (egyébként csak a nyitottak)</td></tr>
+<tr><td><code>search: words</code>, vagy bármilyen más szó</td><td>Azok a feladatok, amelyek címe vagy jegyzetei tartalmazzák őket</td></tr>
+</tbody>
+</table>
+
+<h2>Példák</h2>
+<table>
+<thead><tr><th>Lekérdezés</th><th>Mit mutat</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Sürgős és fontos, most</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Work címkés feladatok az Errands projekten kívül</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Közelgő határidők</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Méretezett, de még be nem ütemezett feladatok</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Amire vár</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Feladatok, amelyekre még senki sem nézett rá</td></tr>
+</tbody>
+</table>

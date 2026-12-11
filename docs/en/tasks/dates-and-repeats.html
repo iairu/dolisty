@@ -1,0 +1,35 @@
+<!--
+title: Dates, repeats, deadlines and durations
+nav: Dates and repeats
+seo: Due dates, repeats, deadlines and durations
+description: Give tasks a date and time, make them repeat every few hours, days, weeks or months, set a deadline apart from the do date, and say how long they take.
+-->
+<p>Dolisty keeps four kinds of time on a task, and each is optional: the <b>date</b> (and time) you plan to do it, a <b>repeat</b>, a <b>deadline</b> by which it must be done, and a <b>duration</b>.</p>
+
+<h2>Date and time</h2>
+<p>Type them in <a href="/docs/tasks/quick-add">quick add</a> (<code>friday 3pm</code>) or in the task window's <span class="path">Date</span> and <span class="path">Time</span> fields. A task with a date shows in <a href="/docs/organize/smart-views">Today or Upcoming</a> on that day and in the <a href="/docs/views/calendar">calendar</a>; one with a time also gets a reminder at that time if reminders are on. A date in the past turns red and moves the task to <em>Overdue</em> at the top of Today.</p>
+<p>To change dates fast, right-click a task and use <span class="path">Date</span> (today, tomorrow, next week, no date, or type one), drag it to another day in the calendar or Upcoming, or use <a href="/docs/views/plan-my-day">Plan my day</a>.</p>
+<p>Times are shown as 9:00 AM in English and as 09:00 in every other language. The week starts on Monday or Sunday as you choose in <span class="path">Settings → Preferences</span>.</p>
+
+<h2>Repeats</h2>
+<p>A repeating task has one rule. When you tick it off, it does not disappear: it moves to the next date, and the completion is logged, earns karma and counts in the statistics.</p>
+<table>
+<thead><tr><th>Rule</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td>Every few hours</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Every day, or every few days</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Weekdays (Monday to Friday)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Chosen days of the week</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Every few weeks</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Every few months or years</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>At a set time</td><td>add the time: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>The task window's <span class="path">Repeat</span> field takes the same words and shows the rule in words on the task (<em>Every Fri at 4 PM</em>). <span class="path">Stop repeating</span> turns it into an ordinary task. On the phones, pick Daily, Weekdays, Weekly, Monthly or Yearly, or type a rule.</p>
+<div class="callout"><p>The next date is the rule's next date after the moment you tick the task off. A task set for every Friday comes back next Friday, whichever day you did it; <code>every 3 days</code> comes back three days after you ticked it. A deadline keeps the same distance from the new date. The completed copy stays in the <a href="/docs/organize/smart-views#logbook">Logbook</a>.</p></div>
+
+<h2>Deadlines</h2>
+<p>A deadline is when something must be done, apart from when you plan to do it. Type it in braces in quick add, <code>{friday}</code> or <code>{dec 15}</code>, or in the task window's <span class="path">Deadline</span> field. A task can have both: <em>plan it for Monday, due by Friday</em>. The deadline shows next to the task with a flag, turns red once it has passed, and can be used in <a href="/docs/organize/filters">filters</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Durations</h2>
+<p>A duration says how long a task takes: <code>for 45 min</code> or <code>for 1h30m</code> in quick add, or <code>45m</code>, <code>1h 30m</code> or <code>3d</code> in the task window. A task with a time and a duration fills its length in the calendar's week view, and spans its days in the <a href="/docs/views/timeline">timeline</a>. Drag the bottom edge of a block in the week view to change it.</p>

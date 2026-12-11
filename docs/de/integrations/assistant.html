@@ -1,0 +1,64 @@
+<!--
+title: Assistent (Ollama)
+nav: Assistent (Ollama)
+seo: Privater KI-Assistent für deine Aufgaben mit Ollama
+description: Chatte mit einem lokalen KI-Modell über Ollama: Es schlägt Aufgaben vor, plant sie um, bearbeitet sie und fügt Unteraufgaben hinzu, wenn du zustimmst.
+-->
+<p>Drücke <kbd>A</kbd> oder klicke oben rechts auf <span class="path">Assistent</span>, um einen Chatbereich zu öffnen. Antworten kommen von einem Modell, das auf deinem eigenen <a href="https://ollama.com">Ollama</a>-Server läuft, auf deinem Computer oder in deinem Netzwerk. Nichts, was du schreibst, und keine Aufgabe, die es liest, verlässt also dein Netzwerk.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Der Assistentenbereich neben „Heute“: Er hat mit einem Tagesplan und drei vorgeschlagenen Aufgaben geantwortet, jede mit einer Schaltfläche Hinzufügen"></figure>
+
+<h2>Ollama einrichten</h2>
+<ol class="steps">
+<li>Installiere Ollama von <a href="https://ollama.com/download">ollama.com</a> und starte es.</li>
+<li>Installiere ein Modell, zum Beispiel <code>ollama pull llama3.2</code> (klein und schnell) oder <code>ollama pull qwen3:8b</code> (besser beim Planen).</li>
+<li>Öffne den Assistenten in Dolisty. Er findet Ollama von selbst und listet deine Modelle oben im Bereich auf; wähle eines aus.</li>
+</ol>
+<p>Dolisty sucht Ollama in dieser Reihenfolge:</p>
+<ul>
+<li>Auf demselben Computer (<code>127.0.0.1:11434</code>) oder dort, wohin <code>OLLAMA_HOST</code> zeigt.</li>
+<li>In WSL 2, von Windows aus über die localhost-Weiterleitung von WSL erreicht, oder unter der eigenen Adresse der WSL-Maschine (starte es dafür mit <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama für Windows, wenn Dolisty selbst in WSL läuft.</li>
+<li>Jede andere Adresse, die du unter <span class="path">Einstellungen → Assistent → Ollama-Adresse</span> eingibst, etwa ein Computer in deinem Netzwerk.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>In der Web-App muss Ollama der Seite erlauben, mit ihm zu sprechen. Beende Ollama und starte es mit <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (unter Windows setzt du <code>OLLAMA_ORIGINS</code> in den Umgebungsvariablen des Systems und startest Ollama neu). Chrome und Edge lassen die Seite dann Ollama auf demselben Computer erreichen; Safari nicht.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Sonst ist nichts einzurichten: Die Desktop-App spricht direkt mit Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android und iPhone">
+<p>Gib in den Assistenteneinstellungen der App die Adresse deines Ollama-Servers ein (ein Computer in deinem Netzwerk, etwa <code>http://192.168.1.20:11434</code>). Starte Ollama auf diesem Computer mit <code>OLLAMA_HOST=0.0.0.0</code>, damit das Handy es erreichen kann.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Wird Ollama nicht gefunden, sagt der Bereich, warum und wie du es behebst, mit <span class="path">Erneut versuchen</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Der Assistentenbereich meldet, dass Ollama nicht läuft, mit Schritten für Windows, macOS, Linux, WSL und den Browser"></figure>
+
+<h2>Was er kann</h2>
+<p>Das Modell kennt das heutige Datum und deine offenen Aufgaben, sodass es Fragen dazu beantworten und mit ihnen planen kann. Änderungen an Aufgaben kann es nur vorschlagen, solange diese Option eingeschaltet ist (was sie standardmäßig ist): <span class="path">Einstellungen → Assistent → Dem Modell meine offenen Aufgaben mitteilen, damit es damit planen kann</span>.</p>
+<ul>
+<li><b>Neue Aufgaben vorschlagen.</b> Jede läuft durch die Schnelleingabe, sodass Termine, Prioritäten, Projekte und Schlagwörter darin erkannt werden.</li>
+<li><b>Umplanen</b> <span class="badge-new">Neu in 0.5.7</span>: einer Aufgabe ein anderes Datum und eine andere Uhrzeit geben oder ihr Datum entfernen.</li>
+<li><b>Bearbeiten</b> <span class="badge-new">Neu in 0.5.7</span>: eine Aufgabe umbenennen, ihre Notizen ersetzen oder leeren, Schlagwörter hinzufügen oder entfernen, ihre Priorität ändern, sie in ein Projekt oder den Eingang verschieben, sie erledigen oder löschen.</li>
+<li><b>Unteraufgaben hinzufügen</b> <span class="badge-new">Neu in 0.5.7</span> unter einer beliebigen Aufgabe, gelesen mit der Syntax der Schnelleingabe, sodass aus „Book flights fri p2“ eine Unteraufgabe wird, die am Freitag fällig ist und Priorität 2 hat.</li>
+<li><b>Die Liste sortieren</b> (Desktop und Web).</li>
+</ul>
+
+<h2>Vorschläge übernehmen</h2>
+<p>Der Assistent antwortet im Chat, und jede vorgeschlagene Änderung erscheint als Zeile unter der Antwort, in Worten beschrieben, etwa <em>Fällig 2026-12-12 09:00: Reply to Mira about the venue</em>. Jede Zeile hat eine Schaltfläche <span class="path">Übernehmen</span> (<span class="path">Hinzufügen</span> bei neuen Aufgaben und Unteraufgaben), die danach <span class="path">Übernommen</span> bzw. <span class="path">Hinzugefügt</span> anzeigt. Bei zwei oder mehr Zeilen übernimmt <span class="path">Alle übernehmen</span> sie gemeinsam.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Der Assistent schlägt vor, zwei Aufgaben umzuplanen, eine Priorität zu erhöhen, Notizen und ein Schlagwort hinzuzufügen und zwei Unteraufgaben anzulegen, jeweils mit Übernehmen oder Hinzufügen, dazu Alle übernehmen"><figcaption>„Überfälliges neu planen“: Jede vorgeschlagene Änderung wartet auf „Übernehmen“.</figcaption></figure>
+<p>Nichts ändert sich, bevor du eine Schaltfläche drückst, und jede Änderung ist ein Rückgängig-Schritt (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Wenn du ihm vertraust, hake <span class="path">Einstellungen → Assistent → Änderungen des Assistenten ohne Nachfrage übernehmen</span> an; Rückgängig nimmt sie weiterhin zurück.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Dieselben Vorschläge nach Alle übernehmen, jeder als Übernommen oder Hinzugefügt markiert, mit den geänderten Aufgaben in der Liste"></figure>
+
+<h2>Was du fragen kannst</h2>
+<ul>
+<li>„Plane meinen Tag.“ (auch eine Schaltfläche oben im Bereich)</li>
+<li>„Plane Überfälliges neu.“ (auch eine Schaltfläche oben im Bereich)</li>
+<li>„Teile die geöffnete Aufgabe in Unteraufgaben auf.“ (öffne zuerst eine Aufgabe)</li>
+<li>„Verschieb alles zum Launch auf Freitag und mach es zu p1.“</li>
+<li>„Versieh alles, was ich von zu Hause erledigen kann, mit @home.“</li>
+<li>„Füge der Zahnarzt-Aufgabe eine Notiz hinzu: Versichertenkarte mitbringen.“</li>
+<li>„Ich muss bis März das Bad renovieren. Schlag mir die Aufgaben vor.“</li>
+</ul>
+<p><span class="path">Neuer Chat</span> beginnt von vorn; <span class="path">Schließen</span> (oder <kbd>A</kbd>) blendet den Bereich aus. <span class="path">Einstellungen → Assistent → Assistentenbereich zeigen</span> hält ihn geöffnet.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Einstellungen, Assistent: Bereich zeigen, Ollama-Adresse, dem Modell meine offenen Aufgaben mitteilen, Änderungen ohne Nachfrage übernehmen und Ollama suchen" style="width:min(100%,820px)"></figure>

@@ -16,8 +16,8 @@ steps to reproduce and what an attacker could gain.
 
 ## Supported versions
 
-Only the newest `dolisty-v*` release gets security fixes. The legacy web and
-Tauri apps (2DoListy) get fixes only for serious issues.
+Only the newest `dolisty-v*` release gets security fixes. The legacy web app
+(2DoListy) gets fixes only for serious issues.
 
 ## Scope
 

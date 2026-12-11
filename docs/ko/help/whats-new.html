@@ -1,0 +1,43 @@
+<!--
+title: 새로운 기능
+seo: Dolisty의 새로운 기능
+description: 최근 Dolisty 버전의 변경 사항: 연동, Google 캘린더 동기화, 실시간 캘린더 피드, 더 똑똑해진 도우미, 공유 프로젝트 등.
+-->
+<p>최신 변경 사항이 맨 위에 있습니다. 버전별 설치 파일과 전체 릴리스 노트는 <a href="https://github.com/iairu/dolisty/releases">릴리스 페이지</a>에 있습니다.</p>
+
+<h2>0.5.7</h2>
+<ul>
+<li>사이드바에 <b>연동 페이지</b>가 생겼습니다. 다른 앱과의 모든 연결을 한곳에 모았고, Claude뿐 아니라 Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, Codex용 MCP 설정과 Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord용 <a href="/docs/integrations/webhooks">웹훅</a>을 제공합니다. <a href="/docs/integrations/integrations-page">자세히 보기</a></li>
+<li><b>실시간 .ics 파일:</b> 어떤 캘린더 보기든 항상 최신 상태로 유지되고 변경 내용이 다시 동기화되는 <code>.ics</code> 파일로 보관할 수 있습니다. <a href="/docs/integrations/calendar-feeds">자세히 보기</a></li>
+<li><b>Google 캘린더 및 CalDAV 동기화:</b> 모든 캘린더 보기를 양방향으로, 시간이 정해진 작업과 여러 날에 걸친 작업까지 무료로 동기화합니다. iCloud, Fastmail, Nextcloud도 지원합니다. <a href="/docs/integrations/google-calendar">자세히 보기</a></li>
+<li><b>도우미가 일정 변경, 편집, 하위 작업 추가를 지원:</b> 작업을 다른 날짜와 시간으로 옮기고, 이름을 바꾸고, 메모, 태그, 우선순위, 프로젝트를 변경하고, 작업을 하위 작업으로 나눌 수 있습니다. 모두 사용자가 승인한 뒤에 적용됩니다. <a href="/docs/integrations/assistant">자세히 보기</a></li>
+<li><b>PowerShell에서 동작하는 명령줄:</b> Windows 설치 프로그램이 <code>dolisty</code>를 PATH에 추가하고, 설정에는 이를 고치는 버튼이 있습니다. <a href="/docs/integrations/command-line">자세히 보기</a></li>
+<li><b>GitHub Issues를 통한 도움말과 피드백:</b> 설정과 Mac의 도움말 메뉴에서 이용할 수 있습니다. <a href="/docs/help">자세히 보기</a></li>
+<li><b>문서</b>를 dolisty.app/docs에서 제공합니다. 바로 이 페이지들입니다.</li>
+</ul>
+
+<h2>0.5.6</h2>
+<ul>
+<li><b>공유 프로젝트와 담당자:</b> WebDAV 폴더를 통해 모든 플랫폼에서 사용할 수 있습니다. <a href="/docs/sync/shared-projects">자세히 보기</a></li>
+<li><b>Claude(MCP):</b> Claude가 작업을 읽고 관리할 수 있는 선택형 MCP 서버. <a href="/docs/integrations/claude-mcp">자세히 보기</a></li>
+<li><b>다른 앱에서 저장:</b> Dolisty에 저장 북마크, <code>.eml</code> 형식의 이메일, Mac의 서비스 메뉴, Android 공유 시트. <a href="/docs/integrations/save-from-other-apps">자세히 보기</a></li>
+<li>오늘의 작업을 보여 주는 <b>Android 홈 화면 위젯</b>.</li>
+<li>Google, Outlook, iCloud의 <b>캘린더를 주소로 구독</b>. <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">자세히 보기</a></li>
+<li>클라우드 동기화에 <b>내 Dropbox 앱 키</b> 사용. <a href="/docs/sync/cloud-sync#use-your-own-dropbox-app">자세히 보기</a></li>
+<li>휴대폰 앱이 테마와 정리 기능을 데스크톱의 Rust 코어와 공유합니다.</li>
+</ul>
+
+<h2>0.5.5</h2>
+<ul>
+<li><b>Mac 앱이 Windows, Linux와 같은 앱이 되었습니다.</b> Mac 메뉴 막대, <kbd>⌘</kbd> 단축키, 알림 센터의 알림을 지원합니다.</li>
+<li><b>알림이 실제 Windows 알림으로</b> 표시되며, Dolisty를 닫아 두어도 옵니다.</li>
+<li>목록, 보드, 매트릭스, 타임라인에서 <b>프로젝트나 우선순위별 색상</b>.</li>
+</ul>
+
+<h2>0.5.3</h2>
+<ul>
+<li>사이드바, 타임라인, 캘린더에 <b>프로젝트 색상</b> 표시.</li>
+<li><b>타임라인 막대 크기 조절</b>로 날짜와 소요 시간 변경.</li>
+<li><b>도우미가 작업을 직접 처리:</b> 완료, 삭제, 일정 변경, 이동, 이름 바꾸기, 정렬.</li>
+<li>빠른 추가에서 공백이 있는 프로젝트 이름 지원: <code>#"Home Renovation"</code>.</li>
+</ul>

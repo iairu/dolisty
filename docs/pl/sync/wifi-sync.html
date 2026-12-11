@@ -1,0 +1,51 @@
+<!--
+title: Synchronizacja przez Wi-Fi
+seo: Synchronizacja komputerów i telefonów przez Wi-Fi
+description: Synchronizuj Dolisty między komputerami i telefonami w tej samej sieci Wi-Fi lub LAN za pomocą wspólnego kodu: bez serwera, bez konta, z szyfrowaniem i wykrywaniem.
+-->
+<p>Urządzenia w tej samej sieci, które znają ten sam kod synchronizacji, mają te same zadania. Komunikują się bezpośrednio, z szyfrowaniem kluczem utworzonym z kodu; nic nie przechodzi przez serwer, ani nasz, ani niczyj.</p>
+
+<h2>Włączanie</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac i Linux">
+<ol class="steps">
+<li>Otwórz <span class="path">Ustawienia → Synchronizacja między komputerami</span> i zaznacz <span class="path">Synchronizuj z moimi innymi komputerami</span>.</li>
+<li>Na pierwszym urządzeniu kliknij <span class="path">Nowy kod</span>, a potem <span class="path">Kopiuj</span>. Wpisz lub wklej ten sam kod na każdym z pozostałych.</li>
+<li>Opcjonalnie nadaj każdemu urządzeniu nazwę w polu <span class="path">Nazwa tego komputera</span>.</li>
+<li>Urządzenia znajdą się nawzajem w ciągu kilku sekund i pojawią się na liście <span class="path">Inne komputery</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Otwórz Ustawienia (koło zębate) i znajdź <span class="path">Synchronizacja</span>.</li>
+<li>Włącz synchronizację i wpisz ten sam kod co na komputerze.</li>
+<li>Android sam znajduje komputery w tej samej sieci Wi-Fi.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone i iPad">
+<ol class="steps">
+<li>Otwórz Ustawienia i znajdź <span class="path">Synchronizacja</span>.</li>
+<li>Włącz synchronizację i wpisz ten sam kod co na komputerze.</li>
+<li>Wpisz adres komputera widoczny na komputerze w <span class="path">Ustawienia → Synchronizacja między komputerami</span> (np. <code>192.168.1.20</code>). iOS nie pozwala aplikacjom wykrywać się nawzajem w sieci.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Przeglądarki nie mogą otwierać połączeń sieciowych z innymi urządzeniami, więc aplikacja webowa nie może korzystać z synchronizacji przez Wi-Fi. Użyj zamiast niej <a href="/docs/sync/cloud-sync">synchronizacji w chmurze</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Jak to działa</h2>
+<ul>
+<li>Urządzenia ogłaszają się rozgłoszeniem UDP na porcie <b>47322</b> i synchronizują się przez TCP na porcie <b>47321</b>.</li>
+<li>Wszystko jest szyfrowane algorytmem ChaCha20-Poly1305 z kluczem utworzonym z kodu przez PBKDF2. Urządzenie z innym kodem nie odczyta niczego.</li>
+<li>Każde zadanie, projekt i filtr jest scalany osobno: wygrywa najnowsza zmiana, a usunięcia też są przenoszone.</li>
+<li>Synchronizacja działa, gdy aplikacja jest otwarta; urządzenie, które było wyłączone, nadrobi zaległości po powrocie.</li>
+</ul>
+
+<h2>Gdy urządzenia się nie widzą</h2>
+<ul>
+<li>Niektóre sieci biurowe, hotelowe i dla gości blokują rozgłoszenia lub izolują urządzenia od siebie. Wpisz adres drugiego urządzenia w <span class="path">Inne komputery</span>, np. <code>192.168.1.20</code>.</li>
+<li>Gdy Windows lub macOS zapyta, zezwól Dolisty na dostęp przez zaporę w sieciach prywatnych.</li>
+<li>Sprawdź, czy każde urządzenie ma dokładnie ten sam kod.</li>
+<li>Dla urządzeń w różnych sieciach użyj <a href="/docs/sync/cloud-sync">synchronizacji w chmurze</a>.</li>
+</ul>

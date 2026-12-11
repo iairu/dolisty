@@ -1,0 +1,53 @@
+<!--
+title: La finestra dell'attività
+seo: La finestra dell'attività: ogni dettaglio di un'attività
+description: Apri un'attività per impostare priorità, date, ripetizione, scadenza, durata, promemoria, progetto, etichette e assegnatario, e aggiungere note, sottoattività, file e commenti.
+-->
+<p>Fai clic sul titolo di un'attività (o premi <kbd>Enter</kbd> su un'attività selezionata) per aprirne la finestra. Tutto ciò che riguarda l'attività è in un'unica pagina: le proprietà a sinistra, e note, sottoattività, file e commenti a destra. <kbd>Esc</kbd> o <span class="path">Chiudi</span> la chiude; ogni modifica viene salvata mentre la fai e può essere annullata.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux e web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="La finestra dell'attività su Windows con le proprietà a sinistra e note, sottoattività, file e commenti a destra"></figure>
+<p>In una finestra stretta le proprietà passano in una scheda a parte, <span class="path">Proprietà</span>, accanto a <span class="path">Dettagli</span> e <span class="path">Mappa mentale</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="La finestra dell'attività su macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Un'attività su Android con note, data, scadenza, durata e ripetizione"></figure>
+<p>Tocca un'attività per aprirla. I pulsanti in alto avviano un periodo di concentrazione, la salvano come modello, la duplicano e la eliminano.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Un'attività su iPhone"></figure>
+<p>Tocca un'attività per aprirla. Passa da <span class="path">Dettagli</span> a <span class="path">Mappa mentale</span> e viceversa in alto.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Proprietà</h2>
+<table>
+<thead><tr><th>Campo</th><th>Cosa fa</th></tr></thead>
+<tbody>
+<tr><td>Priorità</td><td>P1 (rossa), P2 (arancione), P3 (blu) o Nessuno. Il cerchio dell'attività mostra il colore, e c'è sempre anche l'etichetta testuale.</td></tr>
+<tr><td>Data e Ora</td><td>Quando pensi di farla. Scrivi <code>friday</code>, <code>12.12.</code> o <code>in 3 days</code>, e un orario come <code>9am</code> o <code>14:30</code>.</td></tr>
+<tr><td>Ripeti</td><td>Scrivi una regola come <code>every 2 weeks</code> o <code>weekdays</code>; <span class="path">Smetti di ripetere</span> la rimuove. Vedi <a href="/docs/tasks/dates-and-repeats#repeats">Ripetizioni</a>.</td></tr>
+<tr><td>Scadenza</td><td>Entro quando deve essere fatta, indipendentemente dalla data in cui pensi di farla.</td></tr>
+<tr><td>Durata</td><td><code>45m</code>, <code>1h 30m</code> o <code>3d</code>. Determina la dimensione dell'attività nella vista settimanale del calendario e nella sequenza temporale.</td></tr>
+<tr><td>Promemoria</td><td><span class="path">All'ora di scadenza</span> e un numero qualsiasi di promemoria precedenti: scrivi <code>10m</code>, <code>1h</code> o <code>1d</code>. Vedi <a href="/docs/tasks/reminders">Promemoria</a>.</td></tr>
+<tr><td>Posizione</td><td><span class="path">Ricordamelo in un luogo</span>, all'arrivo o alla partenza. Vedi <a href="/docs/tasks/reminders#location-reminders">Promemoria di luogo</a>.</td></tr>
+<tr><td>Un giorno</td><td>Mette da parte l'attività nell'elenco <a href="/docs/organize/smart-views#someday">Un giorno</a>, fuori dalla Posta in arrivo.</td></tr>
+<tr><td>Progetto e Sezione</td><td>Dove si trova l'attività. Posta in arrivo significa nessun progetto.</td></tr>
+<tr><td>Etichette</td><td>Scrivi un'etichetta e premi <kbd>Enter</kbd>; fai clic sulla × di un'etichetta per rimuoverla.</td></tr>
+<tr><td>Assegnata a</td><td>In un <a href="/docs/sync/shared-projects">progetto condiviso</a>, la persona a cui è destinata l'attività.</td></tr>
+</tbody>
+</table>
+
+<h2>Note, sottoattività, file e commenti</h2>
+<ul>
+<li><b>Le note</b> sono in Markdown: titoli, elenchi, grassetto, link e codice. Fai clic su <span class="path">Modifica</span> per scrivere e su <span class="path">Fatto</span> per vederle formattate. Vedi <a href="/docs/tasks/notes-files-comments">Note, file e commenti</a>.</li>
+<li><b>Le sottoattività</b> compaiono con una barra di avanzamento. Scrivi in <span class="path">+ Aggiungi una sottoattività, premi Invio</span> (funziona la sintassi dell'aggiunta rapida) e fai clic su una sottoattività per aprirne la finestra. Vedi <a href="/docs/tasks/subtasks-and-mind-map">Sottoattività e mappa mentale</a>.</li>
+<li><b>File</b>: <span class="path">Allega un file…</span> copia il file nella cartella dei dati di Dolisty (nell'app web, nella memoria del browser). Immagini e file di testo hanno un'anteprima all'interno dell'attività.</li>
+<li><b>I commenti</b> sono una discussione datata sotto l'attività, con un campo di ricerca. In un progetto condiviso ogni commento mostra chi l'ha scritto.</li>
+</ul>
+
+<h2>Duplicare ed eliminare</h2>
+<p><span class="path">Duplica</span> crea una copia con le sue sottoattività. <span class="path">Elimina</span> rimuove l'attività e le sue sottoattività; Dolisty chiede prima conferma, a meno che tu non l'abbia disattivato in <span class="path">Impostazioni → Preferenze → Eliminazione</span>. Entrambe le azioni si possono annullare con <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>In fondo alla finestra è indicato quando è stata creata l'attività.</p>

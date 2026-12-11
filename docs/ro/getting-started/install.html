@@ -1,0 +1,82 @@
+<!--
+title: Instalați Dolisty
+seo: Instalare Dolisty pe Windows, Mac, Linux și telefon
+description: Descărcați și instalați Dolisty pe Windows, macOS, Linux, Android sau iPhone ori deschideți aplicația web. Pas cu pas, cu soluții pentru avertismente.
+-->
+<p>Toate programele de instalare se găsesc în <a href="https://dolisty.app/#download">secțiunea de descărcare a paginii principale</a>, care trimite mereu la cea mai nouă versiune, și pe <a href="https://github.com/iairu/dolisty/releases">pagina de versiuni de pe GitHub</a>. Alegeți-vă platforma:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Descărcați <code>Dolisty-&lt;version&gt;-x64.msi</code> (sau fișierul <code>.zip</code> care îl conține, dacă browserul sau compania dumneavoastră blochează descărcările <code>.msi</code>).</li>
+<li>Deschideți-l. Asistentul de instalare afișează licența, apoi instalează Dolisty pentru toți utilizatorii computerului și îl adaugă în meniul Start.</li>
+<li>Dacă Windows SmartScreen afișează <em>Windows a protejat PC-ul</em>, faceți clic pe <span class="path">Mai multe informații → Executare oricum</span>. Programul de instalare nu este încă semnat cu un certificat plătit; este construit din codul sursă public de GitHub Actions.</li>
+<li>Porniți <span class="path">Dolisty</span> din meniul Start.</li>
+</ol>
+<p>Programul de instalare adaugă și comanda <code>dolisty</code> în <code>PATH</code>, astfel încât <a href="/docs/integrations/command-line">linia de comandă</a> funcționează în PowerShell și în Command Prompt. După instalare, deschideți o fereastră nouă de terminal. Dacă <code>dolisty</code> tot nu este găsit, folosiți <span class="path">Setări → Comandă în terminal → Adaugă comanda dolisty</span>.</p>
+<p>Pentru dezinstalare, deschideți <span class="path">Setări → Aplicații → Aplicații instalate</span> (pe Windows 10, <span class="path">Aplicații și caracteristici</span>), găsiți Dolisty și alegeți <span class="path">Dezinstalare</span>. Sarcinile rămân în <code>%APPDATA%\Dolisty</code> până când ștergeți acel dosar.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Descărcați <code>Dolisty-&lt;version&gt;-macos.dmg</code>. Rulează nativ pe Mac-uri cu Apple silicon și cu Intel.</li>
+<li>Deschideți imaginea de disc și trageți <span class="path">Dolisty</span> în <span class="path">Aplicații</span>.</li>
+<li>Aplicația nu este încă notarizată de Apple, așa că prima dată faceți clic dreapta (sau Control-clic) pe Dolisty în Aplicații și alegeți <span class="path">Deschide</span>, apoi din nou <span class="path">Deschide</span>. Pe macOS 15 sau mai nou, dacă nu există butonul Deschide, mergeți la <span class="path">Configurări sistem → Confidențialitate și securitate</span>, derulați în jos și faceți clic pe <span class="path">Deschide oricum</span> lângă Dolisty.</li>
+<li>De atunci înainte, îl deschideți ca pe orice altă aplicație.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty pe macOS cu vizualizarea Azi, bara de meniu Mac și butoanele de fereastră în stil semafor"><figcaption>Dolisty pe un Mac. Folosește bara de meniu Mac, comenzile rapide cu <kbd>⌘</kbd> și Centrul de notificări pentru mementouri.</figcaption></figure>
+<p>Pentru dezinstalare, trageți Dolisty din Aplicații în Coș. Sarcinile rămân în <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Alegeți AppImage, care rulează pe orice distribuție, sau pachetul <code>.deb</code> pentru Debian, Ubuntu, Linux Mint și înrudite.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Unele distribuții au nevoie de <code>libfuse2</code> pentru AppImage (<code>sudo apt install libfuse2</code> pe Ubuntu 22.04 și mai nou).</p>
+<h3>Pachet Debian</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>Pachetul adaugă Dolisty în meniul de aplicații și comanda <code>dolisty</code> în <code>PATH</code>. Îl eliminați cu <code>sudo apt remove dolisty</code>. Sarcinile rămân în <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Pe telefon, descărcați <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Deschideți fișierul descărcat. Android vă cere să permiteți instalarea aplicațiilor din browser sau din managerul de fișiere; permiteți-o doar pentru acea aplicație.</li>
+<li>Atingeți <span class="path">Instalați</span>, apoi <span class="path">Deschideți</span>.</li>
+<li>Permiteți notificările când Dolisty le cere, ca mementourile să vă găsească și cu aplicația închisă.</li>
+</ol>
+<p>Dolisty nu este încă pe Google Play. Versiunile de test sunt semnate cu o cheie temporară, așa că, dacă Android refuză să actualizeze o versiune mai veche, dezinstalați-o mai întâi (exportați înainte o <a href="/docs/data/export-and-backups">copie de rezervă</a>).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Lista Azi din Dolisty pe Android"><img src="/assets/docs/android-drawer.webp" alt="Meniul lateral al aplicației Android cu liste inteligente, proiecte, filtre, etichete, concentrare, obiceiuri, karma și statistici"><figcaption>Aplicația Android: Azi și meniul lateral.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty nu este încă în App Store, așa că instalați singur fișierul <code>.ipa</code> cu propriul ID Apple. Nu aveți nevoie de un Mac: <a href="https://sideloadly.io/">Sideloadly</a> funcționează și pe Windows.</p>
+<ol class="steps">
+<li>Descărcați <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> pe computer și instalați Sideloadly.</li>
+<li>Conectați iPhone-ul sau iPad-ul prin cablu și atingeți <span class="path">Încredere</span> pe dispozitiv.</li>
+<li>Trageți fișierul <code>.ipa</code> în Sideloadly, introduceți ID-ul Apple și faceți clic pe <span class="path">Start</span>. Sideloadly semnează aplicația cu ID-ul dumneavoastră Apple și o instalează.</li>
+<li>Pe telefon, activați <span class="path">Configurări → Confidențialitate și securitate → Mod dezvoltator</span> și reporniți când vi se cere.</li>
+<li>Deschideți <span class="path">Configurări → General → VPN și gestionare dispozitiv</span>, atingeți ID-ul Apple și acordați-i încredere.</li>
+</ol>
+<p>Cu un ID Apple gratuit, aplicațiile instalate prin sideloading nu se mai deschid după 7 zile, până când le semnați din nou. Sideloadly poate reîmprospăta aplicația automat prin Wi-Fi. Sarcinile se păstrează la reîmprospătare.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Lista Azi din Dolisty pe un iPhone"><img src="/assets/docs/ios-lists.webp" alt="Lista de liste pe iPhone: Inbox, Azi, Următoare, Cândva, Jurnal, proiecte, filtre și etichete"><figcaption>Aplicația pentru iPhone: Azi și lista de liste.</figcaption></figure>
+<div class="callout tip"><p>Nu vreți sideloading? Deschideți <a href="/docs/getting-started/web-app">aplicația web</a> în Safari și adăugați-o pe ecranul principal. Funcționează offline și se sincronizează prin Dropbox sau WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Nu trebuie instalat nimic: deschideți <a href="https://dolisty.app/app/">dolisty.app/app</a> în orice browser modern. Pentru a o avea pe telefon sau pe computer ca pe o aplicație, instalați-o:</p>
+<ul>
+<li><b>Chrome și Edge:</b> faceți clic pe pictograma de instalare din dreapta barei de adrese sau pe <span class="path">⋮ → Instalați Dolisty</span>.</li>
+<li><b>Safari pe iPhone și iPad:</b> atingeți <span class="path">Partajează → Adaugă pe ecranul principal</span>.</li>
+<li><b>Safari pe Mac:</b> <span class="path">Fișier → Adaugă în Dock</span>.</li>
+<li><b>Chrome pe Android:</b> <span class="path">⋮ → Adăugați pe ecranul de pornire</span> sau <span class="path">Instalați aplicația</span>.</li>
+</ul>
+<p>Citiți <a href="/docs/getting-started/web-app">Aplicația web</a> pentru a afla ce poate și ce nu poate face.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Verificați că funcționează</h2>
+<p>Dolisty se deschide pe Azi, gol. Tastați o sarcină în câmpul de sus, de exemplu <code>Try Dolisty tomorrow 9am p2</code>, și apăsați <kbd>Enter</kbd>. Sarcina apare sub Următoare, cu o dată, o oră și un cerc portocaliu de prioritate. Apoi urmați <a href="/docs/getting-started/first-steps">Primele zece minute</a>.</p>
+<p>Vreți să vă uitați mai întâi prin aplicație cu sarcini de exemplu? Deschideți <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: încarcă datele demonstrative folosite în toate capturile de ecran de aici și nu salvează nimic.</p>
+
+<h2>Actualizare</h2>
+<p>Dolisty nu se actualizează singur. Când apare o versiune nouă, descărcați-o și instalați-o peste cea veche: sarcinile și setările rămân unde sunt. Urmăriți <a href="https://github.com/iairu/dolisty/releases">pagina de versiuni</a> de pe GitHub (<span class="path">Watch → Custom → Releases</span>) pentru a afla de versiunile noi. Aplicația web se actualizează singură data următoare când o deschideți.</p>
+
+<h2>Construiți-o singur</h2>
+<p>Dolisty este open source, sub licența MIT. Fișierul <a href="https://github.com/iairu/dolisty#build-from-source">README</a> explică cum construiți aplicația pentru computer cu Rust, aplicația web cu Trunk, aplicația Android cu Gradle și aplicația pentru iPhone cu Xcode.</p>

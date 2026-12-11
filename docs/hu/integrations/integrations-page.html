@@ -1,0 +1,41 @@
+<!--
+title: Az Integrációk oldal
+nav: Integrációk oldal
+new: 0.5.7
+seo: Az Integrációk oldal a Dolistyban
+description: Egyetlen oldal a Dolisty oldalsávján minden kapcsolathoz: MI-alkalmazások (MCP), webhookok, naptárak, szinkronizálás, asszisztens, parancssor és importálás.
+-->
+<p>A Dolisty 0.5.7 mindent, amihez kapcsolódik, egy oldalon gyűjt össze. Kattintson az oldalsávon a csatlakozó ikonnal jelölt <span class="path">Integrációk</span> elemre. Széles ablakban az oldalsáv alján, közvetlenül a <span class="path">Beállítások</span> fölött található; keskeny ablakban vagy az oldalsáv fiókjában a TERVEZÉS oldalai után következik. A Beállításokban is van egy <span class="path">Integrációk megnyitása</span> gomb.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Az Integrációk oldal: kilenc kártya az MI-alkalmazások (MCP), Webhookok, Naptárak, Felhőszinkronizálás, Szinkronizálás Wi-Fi-n, Ollama-asszisztens, Böngésző és e-mail, Parancssor és linkek, valamint Importálás és exportálás számára, mindegyik Be, Ki vagy Kész jelzéssel"><figcaption>Az Integrációk oldal az asztali alkalmazásban. Kattintson egy kártyára, hogy a kártyák alatt megnyíljon a beállítása.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac és Linux">
+<p>Asztali gépen mind a kilenc kártya működik.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>A webalkalmazásban is megvan az oldal. Azokon a kártyákon, amelyek funkcióira csak az asztali alkalmazás képes, például az MI-alkalmazások és a Szinkronizálás Wi-Fi-n, a <em>Csak asztali alkalmazásban</em> vagy a <em>Nincs a webalkalmazásban</em> felirat áll. A Parancssor kártya helyette a webalkalmazás <code>?add&amp;text=</code> címét mutatja.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android és iPhone">
+<p>A telefonos alkalmazásokban nincs Integrációk oldal. A felhőszinkronizálás, a Wi-Fi-szinkronizálás és az asszisztens a telefon Beállításaiban található.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>A kártyák</h2>
+<p>Minden kártya egy sorban elmondja, mit csinál, és egy jelzés mutatja az állapotát: <b>Be</b>, <b>Ki</b>, <b>Kész</b> (beállítás nélkül működik), <b>Csak asztali alkalmazásban</b> vagy <b>Nincs a webalkalmazásban</b>.</p>
+<table>
+<thead><tr><th>Kártya</th><th>Mit csinál</th><th>Bővebben</th></tr></thead>
+<tbody>
+<tr><td>MI-alkalmazások (MCP)</td><td>A Claude Desktop, a Claude Code, a Cursor, a VS Code, a Windsurf, a Gemini CLI, az LM Studio és a Codex olvashatja és kezelheti a feladatait. Csak asztali gépen.</td><td><a href="/docs/integrations/claude-mcp">MI-alkalmazások és Claude (MCP)</a></td></tr>
+<tr><td>Webhookok</td><td>A Zapier, a Make, az n8n, az IFTTT, a Home Assistant, a Slack és a Discord értesül a változásokról.</td><td><a href="/docs/integrations/webhooks">Webhookok</a></td></tr>
+<tr><td>Naptárak</td><td>Állapotsor, <span class="path">Naptárbeállítások megnyitása</span> és <code>.ics</code> exportálás.</td><td><a href="/docs/integrations/calendar-feeds">Naptárcsatornák</a>, <a href="/docs/integrations/google-calendar">Google Naptár-szinkron</a></td></tr>
+<tr><td>Felhőszinkronizálás</td><td>Dropbox vagy WebDAV, a beállításai helyben megjelenítve.</td><td><a href="/docs/sync/cloud-sync">Felhőszinkronizálás</a></td></tr>
+<tr><td>Szinkronizálás Wi-Fi-n</td><td>Megnyitja a Wi-Fi-szinkronizálás beállításait. Csak asztali gépen.</td><td><a href="/docs/sync/wifi-sync">Wi-Fi-szinkronizálás</a></td></tr>
+<tr><td>Ollama-asszisztens</td><td>Az asszisztens beállításai, helyben megjelenítve.</td><td><a href="/docs/integrations/assistant">Asszisztens</a></td></tr>
+<tr><td>Böngésző és e-mail</td><td>A Mentés a Dolistybe könyvjelző és az <code>.eml</code> fájlok ráejtése.</td><td><a href="/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a></td></tr>
+<tr><td>Parancssor és linkek</td><td><code>dolisty</code> példák és <code>dolisty:add</code> hivatkozások.</td><td><a href="/docs/integrations/command-line">Parancssor</a></td></tr>
+<tr><td>Importálás és exportálás</td><td><span class="path">Importálás…</span>, CSV- és JSON-exportálás.</td><td><a href="/docs/data/import">Importálás</a>, <a href="/docs/data/export-and-backups">Exportálás</a></td></tr>
+</tbody>
+</table>
+<p>Az oldalon minden a saját eszközéről fut. Semmi sem megy át Dolisty-szerveren.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Az Integrációk oldal sötét témával"><figcaption>Ugyanez az oldal sötét témával.</figcaption></figure>
+<div class="callout"><p><b>Hiányzik egy integráció?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Javasolja a GitHubon</a>. A Dolisty csak olyan integrációkat vesz fel, amelyek Dolisty-fiók és -szerver nélkül működnek.</p></div>

@@ -1,0 +1,39 @@
+<!--
+title: İçe aktarma
+seo: Todoist, TickTick ve diğerlerinden görevleri içe aktarma
+description: Görevleri Todoist, TickTick, herhangi bir CSV, .ics takvimleri, .txt ve .md listeleri ile Dolisty veya 2DoListy yedeklerinden Dolisty'ye aktarın ya da bir liste yapıştırın.
+-->
+<p><span class="path">Ayarlar → Veriler → İçe aktar…</span> bölümünü açın ve bir dosya seçin. Dolisty biçimi kendiliğinden tanır ve görevleri mevcut görevlerinize ekler; hiçbir şeyin yerine geçmez ve içe aktarmanın tamamı tek bir geri alma adımıdır. Bir terminalden <code>dolisty import &lt;file&gt;</code> aynı işi yapar.</p>
+
+<h2>Biçimler</h2>
+<table>
+<thead><tr><th>Dosya</th><th>Neler aktarılır</th></tr></thead>
+<tbody>
+<tr><td>Todoist CSV (şablon olarak dışa aktarılmış bir proje)</td><td>Görevler, girintiye göre alt görevler, bölümler, öncelikler, etiketler, tarihler, tekrarlar, açıklamalar</td></tr>
+<tr><td>TickTick yedek CSV'si</td><td>Proje olarak listeler ve klasörler, etiketler, alt görevler, öncelikler, tarihler, tekrarlar, tamamlanan görevler</td></tr>
+<tr><td>Başlık sütunu olan herhangi bir CSV (Microsoft To Do ve Outlook dışa aktarımları, Any.do, Google Tasks, elektronik tablolar)</td><td>Başlık; ayrıca bu sütunlar varsa tarih ve saat, öncelik, etiketler, notlar ve tamamlanma durumu</td></tr>
+<tr><td><code>.ics</code> takvimi</td><td>Tarihli ve saatli görevler olarak yapılacaklar ve etkinlikler</td></tr>
+<tr><td><code>.txt</code> ve <code>.md</code> listeleri</td><td>Aşağıda anlatıldığı gibi alt görevler, projeler ve bölümlerle her satıra bir görev</td></tr>
+<tr><td>Dolisty JSON yedeği veya Dolisty CSV'si</td><td>Her şey</td></tr>
+<tr><td>2DoListy JSON yedeği</td><td>Eski uygulamadaki her şey</td></tr>
+</tbody>
+</table>
+<p>Her uygulamada dışa aktarmayı nerede bulacağınız için <a href="/docs/getting-started/switching">Başka bir uygulamadan geçiş</a> sayfasına bakın.</p>
+
+<h2>Liste yapıştırma</h2>
+<p>Ekleme alanına birkaç satır yapıştırın; her satır bir görev olur. <code>.txt</code> ve <code>.md</code> dosyaları ile <code>dolisty add-list</code> de aynı kurallarla okunur:</p>
+<ul>
+<li>Başta bir tire, yıldız, artı, madde imi, numara veya onay kutusu (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) bir görevi belirtir; <code>[x]</code> tamamlanmış bir görevdir.</li>
+<li>Bir görevin altında sekme veya boşluklarla girintili satırlar onun alt görevleridir.</li>
+<li><code>:</code> ile biten ve tiresi olmayan bir satır bir başlıktır: sol kenardaysa proje, bir projenin altındaysa bölüm.</li>
+<li>Bir görevin altındaki tiresiz satırlar onun notlarıdır.</li>
+<li>Her görev satırında <a href="/docs/tasks/quick-add">hızlı ekleme sözdizimi</a> kullanılabilir.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>Bu liste, <em>Before</em> bölümü olan bir <em>Trip to Lisbon</em> projesi, bu bölümün altında biri alt görevli görevler ve bölümsüz bir görev oluşturur. <kbd>Ctrl</kbd> <kbd>Z</kbd> yapıştırılanın tamamını geri alır.</p>

@@ -1,0 +1,51 @@
+<!--
+title: 筛选器和查询语言
+nav: 已保存的筛选器
+seo: 保存筛选器和筛选查询语法
+description: 用 Dolisty 的查询语言把任何搜索保存为侧边栏列表：日期、截止日期、优先级、项目、标签、负责人，用与、或、非组合。
+-->
+<p>筛选器是一个已保存的搜索，它像独立的列表一样显示在侧边栏中：<em>紧急工作</em>、<em>等待他人</em>、<em>速胜任务</em>。其中的任务来自所有项目，并随任务的变化而更新。</p>
+
+<h2>创建筛选器</h2>
+<ol class="steps">
+<li>点击侧边栏中的 <span class="path">+ 筛选器</span>。</li>
+<li>为它命名，并输入查询。对话框会在你输入时统计匹配的任务数量。</li>
+<li>或者从现成的筛选器开始：<span class="path">紧急</span>、<span class="path">本周</span>、<span class="path">即将截止</span>、<span class="path">速胜任务</span>、<span class="path">无日期</span>、<span class="path">等待中</span> 或 <span class="path">分配给我</span>。</li>
+<li>点击 <span class="path">保存筛选器</span>。</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="新建筛选器对话框：名称、查询 (today | overdue) &amp; p1、匹配任务的数量、语法帮助和现成的筛选器" style="width:min(100%,560px)"></figure>
+<p>在侧边栏中右键点击筛选器，可以 <span class="path">编辑筛选器</span> 或 <span class="path">删除筛选器</span>。筛选器也可以在<a href="/docs/integrations/command-line">命令行</a>（<code>dolisty list "@work &amp; p1"</code>）和 <a href="/docs/integrations/claude-mcp">Claude</a> 中使用。</p>
+
+<h2>查询语言</h2>
+<p>用 <code>&amp;</code>（与）、<code>|</code>（或）和 <code>!</code>（非）连接条件，并用括号分组。</p>
+<table>
+<thead><tr><th>条件</th><th>匹配</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>、<code>tomorrow</code>、<code>overdue</code>、<code>no date</code></td><td>按到期日期</td></tr>
+<tr><td><code>next 7 days</code>、<code>this week</code></td><td>在该范围内到期</td></tr>
+<tr><td><code>date: friday</code>、<code>date before: 20.12.</code>、<code>date after: today</code></td><td>在某日期当天、之前或之后到期</td></tr>
+<tr><td><code>deadline</code>、<code>no deadline</code>、<code>deadline before: friday</code></td><td>按截止日期</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>、<code>no priority</code></td><td>按优先级</td></tr>
+<tr><td><code>#Project</code>、<code>/Section</code></td><td>在某个项目或分区中</td></tr>
+<tr><td><code>@tag</code>、<code>no tags</code></td><td>按标签</td></tr>
+<tr><td><code>assigned to me</code>、<code>assigned: Anna</code>、<code>+Anna</code>、<code>assigned</code>、<code>unassigned</code></td><td>在<a href="/docs/sync/shared-projects">共享项目</a>中按负责人</td></tr>
+<tr><td><code>recurring</code>、<code>someday</code>、<code>subtask</code></td><td>重复任务、暂存到将来的任务或子任务</td></tr>
+<tr><td><code>has notes</code>、<code>has files</code>、<code>has comments</code></td><td>带备注、文件或评论的任务</td></tr>
+<tr><td><code>has time</code>、<code>no time</code>、<code>duration</code></td><td>有时间或没有时间、有时长的任务</td></tr>
+<tr><td><code>completed</code></td><td>已完成的任务（否则只显示未完成的）</td></tr>
+<tr><td><code>search: words</code>，或任何其他词语</td><td>标题或备注中包含这些词的任务</td></tr>
+</tbody>
+</table>
+
+<h2>示例</h2>
+<table>
+<thead><tr><th>查询</th><th>显示</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>现在就要处理的紧急且重要的任务</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>不在 Errands 项目中、带 work 标签的任务</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>即将到来的截止日期</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>已估算时长但尚未安排的任务</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>你在等待的事项</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>没人处理过的任务</td></tr>
+</tbody>
+</table>

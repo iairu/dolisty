@@ -1,0 +1,51 @@
+<!--
+title: फ़िल्टर और क्वेरी भाषा
+nav: सहेजे गए फ़िल्टर
+seo: सहेजे गए फ़िल्टर और फ़िल्टर क्वेरी भाषा
+description: Dolisty की क्वेरी भाषा से किसी भी खोज को साइडबार सूची के रूप में सहेजें: तारीखें, अंतिम तिथियाँ, प्राथमिकताएँ, प्रोजेक्ट, टैग, ज़िम्मेदार व्यक्ति, और, या, नहीं से जुड़े।
+-->
+<p>फ़िल्टर एक सहेजी गई खोज है जो साइडबार में अपनी अलग सूची की तरह दिखती है: <em>तत्काल काम</em>, <em>दूसरों का इंतज़ार</em>, <em>झटपट जीत</em>। इसके कार्य हर प्रोजेक्ट से आते हैं और कार्यों के बदलने के साथ अपडेट होते रहते हैं।</p>
+
+<h2>फ़िल्टर बनाएँ</h2>
+<ol class="steps">
+<li>साइडबार में <span class="path">+ फ़िल्टर</span> पर क्लिक करें।</li>
+<li>उसे एक नाम दें, और एक क्वेरी टाइप करें। टाइप करते समय डायलॉग मेल खाने वाले कार्य गिनता है।</li>
+<li>या किसी तैयार फ़िल्टर से शुरू करें: <span class="path">तत्काल</span>, <span class="path">यह सप्ताह</span>, <span class="path">जल्द अंतिम तिथियाँ</span>, <span class="path">झटपट जीत</span>, <span class="path">बिना तारीख</span>, <span class="path">प्रतीक्षा में</span> या <span class="path">मुझे सौंपे गए</span>।</li>
+<li><span class="path">फ़िल्टर सहेजें</span> पर क्लिक करें।</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="नया फ़िल्टर डायलॉग: नाम, क्वेरी (today | overdue) &amp; p1, मेल खाने वाले कार्यों की संख्या, सिंटैक्स सहायता और तैयार फ़िल्टर" style="width:min(100%,560px)"></figure>
+<p><span class="path">फ़िल्टर संपादित करें</span> या <span class="path">फ़िल्टर हटाएँ</span> के लिए साइडबार में फ़िल्टर पर राइट-क्लिक करें। फ़िल्टर <a href="/docs/integrations/command-line">कमांड लाइन</a> पर (<code>dolisty list "@work &amp; p1"</code>) और <a href="/docs/integrations/claude-mcp">Claude</a> में भी काम करते हैं।</p>
+
+<h2>क्वेरी भाषा</h2>
+<p>शर्तों को <code>&amp;</code> (और), <code>|</code> (या) और <code>!</code> (नहीं) से जोड़ें, और उन्हें कोष्ठकों में समूहित करें।</p>
+<table>
+<thead><tr><th>शर्त</th><th>किससे मेल खाती है</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>नियत तारीख के हिसाब से</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>उस अवधि में नियत</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>किसी तारीख को, उससे पहले या बाद में नियत</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>अंतिम तिथि के हिसाब से</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>प्राथमिकता के हिसाब से</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>किसी प्रोजेक्ट या सेक्शन में</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>टैग के हिसाब से</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td><a href="/docs/sync/shared-projects">साझा प्रोजेक्ट</a> में, ज़िम्मेदार व्यक्ति के हिसाब से</td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>दोहराने वाले, अलग रखे गए, या उप-कार्य</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>नोट्स, फ़ाइलों या टिप्पणियों वाले कार्य</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>समय वाले या बिना समय वाले, अवधि वाले</td></tr>
+<tr><td><code>completed</code></td><td>पूरे हुए कार्य (वरना केवल खुले कार्य)</td></tr>
+<tr><td><code>search: words</code>, या कोई भी दूसरे शब्द</td><td>वे कार्य जिनके शीर्षक या नोट्स में ये शब्द हैं</td></tr>
+</tbody>
+</table>
+
+<h2>उदाहरण</h2>
+<table>
+<thead><tr><th>क्वेरी</th><th>दिखाता है</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>तत्काल और ज़रूरी, अभी</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Errands प्रोजेक्ट के बाहर work टैग वाले कार्य</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>आने वाली अंतिम तिथियाँ</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>अवधि वाले कार्य जिन्हें अभी शेड्यूल करना है</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>आप किन चीज़ों का इंतज़ार कर रहे हैं</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>वे कार्य जिन्हें किसी ने देखा नहीं</td></tr>
+</tbody>
+</table>

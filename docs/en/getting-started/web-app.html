@@ -1,0 +1,33 @@
+<!--
+title: The web app
+seo: Dolisty web app: install it, use it offline
+description: Use Dolisty in any browser at dolisty.app/app: what it stores and where, how to install it as an app, and what only the desktop and phone apps can do.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> is the desktop app compiled to WebAssembly. It has the same views, quick add, task window, mind maps, themes, game mode and languages, in any modern browser, on a computer or a phone.</p>
+
+<h2>Where your tasks are kept</h2>
+<p>Only in that browser, in its local storage, in the same JSON format as the desktop's <code>data.json</code>. There is no server and no account: nothing is sent to dolisty.app. That also means:</p>
+<ul>
+<li>Clearing the browser's site data for dolisty.app deletes your tasks. Keep a <a href="/docs/data/export-and-backups">backup</a>, or turn on <a href="/docs/sync/cloud-sync">cloud sync</a>.</li>
+<li>Another browser, or a private window, starts empty.</li>
+<li>Safari deletes the storage of sites you have not opened for seven days, unless the web app is added to the Home Screen or the Dock. Add it.</li>
+</ul>
+
+<h2>Install it</h2>
+<p>Installed, the web app opens in its own window, works offline and keeps its storage. In Chrome or Edge, click the install icon in the address bar. In Safari on iPhone or iPad, tap <span class="path">Share → Add to Home Screen</span>; on a Mac, <span class="path">File → Add to Dock</span>. On Android, <span class="path">⋮ → Install app</span>.</p>
+
+<h2>What works in the browser</h2>
+<ul>
+<li><b>Reminders</b> show inside the app with a sound, and as system notifications while the tab is in the background once you allow them. On iPhone, add the app to the Home Screen first; browsers cannot remind you when the page is closed.</li>
+<li><b>Location reminders</b> fire while the app is open on a phone.</li>
+<li><b>Voice capture:</b> the microphone button on the add field uses the browser's speech recognition, where the browser has it (Chrome, Edge, Safari).</li>
+<li><b>Sharing to Dolisty:</b> the installed web app on Android appears in the share sheet, and the <a href="/docs/integrations/save-from-other-apps">Save to Dolisty bookmark</a> can open it.</li>
+<li><b>Cloud sync</b> through your <a href="/docs/sync/cloud-sync">Dropbox or WebDAV</a> storage keeps it in step with your other devices.</li>
+<li><b>The assistant</b> works with Ollama on the same computer; start Ollama with <code>OLLAMA_ORIGINS=https://dolisty.app</code>. See <a href="/docs/integrations/assistant">Assistant</a>.</li>
+</ul>
+
+<h2>What only the apps can do</h2>
+<p>Browsers do not let a page do these, so the web app does not have them: <a href="/docs/sync/wifi-sync">Wi-Fi sync</a> (use cloud sync instead), the global quick-add shortcut, the tray icon, the <a href="/docs/integrations/command-line">command line</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a>, and writing files to a folder (automatic export and the <code>.ics</code> file).</p>
+
+<h2>Try it with sample data</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> opens the demo tasks used in these docs without touching your own: nothing you do there is saved.</p>

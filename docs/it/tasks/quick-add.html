@@ -1,0 +1,70 @@
+<!--
+title: Aggiunta rapida
+seo: Sintassi dell'aggiunta rapida: date, priorità, ripetizioni
+description: Scrivi un'attività in una riga: Dolisty ne ricava date, orari, priorità da p1 a p4, #progetti, @etichette, +persone, ripetizioni, {scadenze} e durate.
+-->
+<p>L'aggiunta rapida trasforma una riga di testo in un'attività completa. Scrivila come la diresti, premi <kbd>Enter</kbd>, e Dolisty estrae i dettagli dal titolo.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>diventa un'attività chiamata <em>Draft the landing page copy</em>, per venerdì alle 10:00, della durata di due ore, con priorità 2, nel progetto Website, con l'etichetta <em>writing</em> e una scadenza al 15 dicembre.</p>
+
+<h2>Dove scrivere</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux e web">
+<ul>
+<li>Il <b>campo di aggiunta</b> in cima a ogni elenco (<kbd>N</kbd> ti porta lì). Un'attività aggiunta dentro un progetto, una sezione o un'etichetta va lì.</li>
+<li>L'<b>Aggiunta rapida</b> sopra la pagina corrente: premi <kbd>Q</kbd>.</li>
+<li><b>Da qualsiasi app</b> (Windows e Linux): premi <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> mentre Dolisty è in esecuzione, anche dall'area di notifica. Cambia o disattiva la scorciatoia in <span class="path">Impostazioni → Aggiunta rapida da ovunque</span>. Su Linux funziona nelle sessioni X11; con Wayland, assegna il comando <code>dolisty --quick-add</code> a un tasto nelle impostazioni della tastiera del tuo desktop.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>Il <b>campo di aggiunta</b> in cima a ogni elenco (<kbd>N</kbd> o <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li>L'<b>Aggiunta rapida</b> sopra la pagina corrente: premi <kbd>Q</kbd>.</li>
+<li><b>Da qualsiasi app:</b> premi <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> mentre Dolisty è in esecuzione (può restare nella barra dei menu con la finestra chiusa). Cambia la scorciatoia in <span class="path">Impostazioni → Aggiunta rapida da ovunque</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android e iPhone">
+<p>Scrivi nel campo in cima a qualsiasi elenco. Sotto il campo, un'anteprima in tempo reale mostra cosa ha letto Dolisty (la data, il progetto, la priorità e così via) prima che tu aggiunga l'attività. Tocca il microfono per dettare l'attività; vedi <a href="/docs/getting-started/phone-apps">App per telefono</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Cosa legge Dolisty</h2>
+<table>
+<thead><tr><th>Scrivi</th><th>Significa</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Data</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Il prossimo giorno con quel nome</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Una data a partire da oggi</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Una data del calendario</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Orario</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Priorità, p1 la più alta; p4 significa nessuna</td></tr>
+<tr><td><code>#Work</code></td><td>Progetto (creato se non esiste)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Progetto con spazi; uno esistente funziona anche senza virgolette</td></tr>
+<tr><td><code>@errands</code></td><td>Etichetta (anche più di una)</td></tr>
+<tr><td><code>+Anna</code></td><td>Assegnata ad Anna, in un <a href="/docs/sync/shared-projects">progetto condiviso</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Ripetizione</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Scadenza</a>, distinta dalla data</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Durata</a></td></tr>
+<tr><td><code>!</code> all'inizio</td><td>Una nota senza casella di spunta</td></tr>
+</tbody>
+</table>
+<p>Le parole che Dolisty non capisce restano nel titolo. Le parole dell'aggiunta rapida sono in inglese in ogni lingua dell'interfaccia, quindi <code>tomorrow</code> funziona anche con l'interfaccia in italiano.</p>
+
+<h2>Esempi</h2>
+<table>
+<thead><tr><th>Scritto</th><th>Risultato</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Domani, priorità 1, progetto Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Si ripete ogni venerdì alle 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Inizia oggi, poi ogni tre giorni dopo che la spunti</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Nessuna data, scadenza il 30 aprile, durata tre ore</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Una nota in Home, senza casella di spunta</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Assegnata a Mira, per venerdì</td></tr>
+</tbody>
+</table>
+
+<h2>Note senza casella di spunta</h2>
+<p>Un'attività il cui titolo inizia con <code>!</code> viene mostrata come nota: nessun cerchio, nessun karma, niente da completare. Usala per informazioni che stanno bene in un elenco, come il codice di una porta o un link.</p>
+
+<h2>Incollare molte attività insieme</h2>
+<p>Incolla più righe nel campo di aggiunta e ogni riga diventa un'attività. Gli elenchi puntati (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) o rientrati mantengono la loro struttura: le righe rientrate diventano sottoattività, e una riga che termina con <code>:</code> diventa un progetto o una sezione. Ogni riga può usare la sintassi dell'aggiunta rapida. <kbd>Ctrl</kbd> <kbd>Z</kbd> annulla l'intero incolla. Vedi <a href="/docs/data/import#paste-a-list">Incollare un elenco</a>.</p>

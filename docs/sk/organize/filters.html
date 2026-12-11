@@ -1,0 +1,51 @@
+<!--
+title: Filtre a dopytovací jazyk
+nav: Uložené filtre
+seo: Uložené filtre a dopytovací jazyk filtrov
+description: Uložte ľubovoľné vyhľadávanie ako zoznam v bočnom paneli pomocou dopytovacieho jazyka Dolisty: dátumy, termíny, priority, projekty, štítky, riešitelia, spojené cez a, alebo, nie.
+-->
+<p>Filter je uložené vyhľadávanie, ktoré sa v bočnom paneli zobrazuje ako samostatný zoznam: <em>naliehavá práca</em>, <em>čaká sa na iných</em>, <em>rýchle výhry</em>. Jeho úlohy pochádzajú zo všetkých projektov a aktualizujú sa, keď sa úlohy menia.</p>
+
+<h2>Vytvorenie filtra</h2>
+<ol class="steps">
+<li>Kliknite na <span class="path">+ Filter</span> v bočnom paneli.</li>
+<li>Pomenujte ho a napíšte dopyt. Dialóg už počas písania počíta zodpovedajúce úlohy.</li>
+<li>Alebo začnite od hotového: <span class="path">Naliehavé</span>, <span class="path">Tento týždeň</span>, <span class="path">Blížiace sa termíny</span>, <span class="path">Rýchle výhry</span>, <span class="path">Bez dátumu</span>, <span class="path">Čaká sa</span> alebo <span class="path">Priradené mne</span>.</li>
+<li>Kliknite na <span class="path">Uložiť filter</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Dialóg Nový filter s názvom, dopytom (today | overdue) &amp; p1, počtom zodpovedajúcich úloh, nápovedou k syntaxi a hotovými filtrami" style="width:min(100%,560px)"></figure>
+<p>Pravým kliknutím na filter v bočnom paneli ho môžete <span class="path">Upraviť filter</span> alebo <span class="path">Vymazať filter</span>. Filtre fungujú aj v <a href="/docs/integrations/command-line">príkazovom riadku</a> (<code>dolisty list "@work &amp; p1"</code>) a v aplikácii <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Dopytovací jazyk</h2>
+<p>Podmienky spájajte pomocou <code>&amp;</code> (a), <code>|</code> (alebo) a <code>!</code> (nie) a zoskupujte ich zátvorkami. Názvy podmienok sú v angličtine v každom jazyku rozhrania.</p>
+<table>
+<thead><tr><th>Podmienka</th><th>Vyhovuje</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Podľa dátumu splnenia</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Splatné v danom období</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Splatné v daný deň, pred ním alebo po ňom</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Podľa termínu</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Podľa priority</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>V projekte alebo sekcii</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Podľa štítku</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Podľa riešiteľa, v <a href="/docs/sync/shared-projects">zdieľaných projektoch</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Opakujúce sa, odložené alebo podúlohy</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Úlohy s poznámkami, súbormi alebo komentármi</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>S časom alebo bez času, s trvaním</td></tr>
+<tr><td><code>completed</code></td><td>Splnené úlohy (inak len otvorené)</td></tr>
+<tr><td><code>search: words</code> alebo akékoľvek iné slová</td><td>Úlohy, ktorých názov alebo poznámky ich obsahujú</td></tr>
+</tbody>
+</table>
+
+<h2>Príklady</h2>
+<table>
+<thead><tr><th>Dopyt</th><th>Zobrazí</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Naliehavé a dôležité, teraz</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Úlohy so štítkom work mimo projektu Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Blížiace sa termíny</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Úlohy s odhadnutým trvaním, ktoré treba naplánovať</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Na čo čakáte</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Úlohy, na ktoré sa ešte nikto nepozrel</td></tr>
+</tbody>
+</table>

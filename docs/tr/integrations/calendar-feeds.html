@@ -1,0 +1,41 @@
+<!--
+title: Takvim akışları (.ics)
+nav: Takvim akışları
+seo: Takvim akışları: canlı .ics dışa aktarma ve abonelikler
+description: Herhangi bir Dolisty takvim görünümünü canlı, iki yönlü bir .ics dosyasında tutun, tarihli görevlerin .ics kopyasını saklayın ve Google, Outlook ve iCloud etkinliklerini gösterin.
+-->
+<p>Dolisty, her takvim uygulamasının okuduğu biçim olan iCalendar'ı (<code>.ics</code>) konuşur. Takvim akışları iki yönlüdür: görevleriniz diğer takvimlere gider, diğer takvimlerin etkinlikleri de Dolisty'nin takvim görünümlerine gelir.</p>
+
+<h2>Bir takvim görünümünün canlı .ics dosyası</h2>
+<div class="callout new"><p><b>0.5.7 sürümünde yeni.</b> Herhangi bir takvim görünümü (Yaklaşan, bir proje, bir etiket veya kayıtlı bir filtre), iki yönlü eşitlenen canlı bir <code>.ics</code> dosyasında tutulabilir. Yalnızca masaüstü.</p></div>
+<ol class="steps">
+<li>İstediğiniz listeyi açın ve <a href="/docs/views/calendar">takvim görünümüne</a> (<kbd>V</kbd> <kbd>C</kbd>) geçin.</li>
+<li>Takvim çubuğunun sağ ucundaki <span class="path">Eşitle…</span> öğesine tıklayın ve <span class="path">Canlı bir .ics dosyasında tut…</span> öğesini seçin.</li>
+<li>Dosyanın nereye kaydedileceğini seçin. Dolisty o görünümün görevlerini hemen dosyaya yazar ve her değişiklikten sonra yeniden yazar. Saatli görevler <a href="/docs/tasks/dates-and-repeats#durations">süreleri</a> uzunluğunda etkinliklere, yalnızca tarihi olan görevler tüm gün süren etkinliklere dönüşür; birkaç güne yayılan görevler de uzunluklarını korur.</li>
+<li>Dosyayı Thunderbird, Evolution, Outlook veya Apple Takvim'de bir takvim olarak açın ya da eşitlenen bir klasörde tutun.</li>
+</ol>
+<p>İki yönlüdür: Dolisty, dosya diskte her değiştiğinde (yaklaşık 2 saniye içinde ve en az dakikada bir) onu yeniden okur; böylece Thunderbird veya Evolution gibi dosyaya yazan bir uygulamada bir etkinliği taşımak, yeniden adlandırmak veya düzenlemek, Dolisty'deki görevi değiştirir. Dosyaya abone olan uygulamalardan onu 15 dakikada bir yenilemeleri istenir. <span class="path">Ayarlar → Takvim eşitleme</span> onu <span class="path">Şimdi eşitle</span>, <span class="path">Durdur</span> ve <span class="path">Dosyayı göster</span> ile listeler.</p>
+<p>Google Calendar'ın <em>URL'den</em> aboneliği salt okunurdur ve herkese açık bir adres gerektirir; bu yüzden Google için bunun yerine <a href="/docs/integrations/google-calendar">Google Calendar eşitlemesini</a> kullanın.</p>
+
+<h2>Her tarihli görevin .ics kopyasını tutma</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Masaüstü">
+<p><span class="path">Ayarlar → Takvimler → Bir .ics kopyası tut</span> bölümünde <span class="path">Dosya seç…</span> öğesine tıklayın. Dolisty tarihi olan her görevi o dosyaya yazar ve her değişiklikten sonra yeniden yazar. Dosyaya Outlook, Thunderbird veya Apple Takvim'den abone olun ya da eşitlenen bir klasörde tutun. <span class="path">Durdur</span> bunu kapatır. <span class="path">Tarihli görevleri .ics olarak dışa aktar…</span> ise tek seferlik bir kopya yazar.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Web uygulaması bir dosyayı güncel tutamaz, ancak <span class="path">Ayarlar → Takvimler → Tarihli görevleri .ics olarak dışa aktar…</span> herhangi bir takvime aktarabileceğiniz bir kopya indirir.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android ve iPhone">
+<p>Telefon uygulamaları <code>.ics</code> dosyası yazmaz. Akışı bir bilgisayarda tutun ya da web uygulamasının dışa aktarmasını kullanın.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Komut satırında <code>dolisty export-ics ~/tasks.ics</code> aynı dosyayı, zamanlanmış bir betik için hazır olarak yazar.</p>
+
+<h2>Diğer takvimleri Dolisty'de gösterme</h2>
+<p>Diğer takvimlerinizdeki etkinlikler Dolisty'nin takvim görünümlerinde, görevlerinizin yanında gri olarak görünebilir. 10 dakikada bir yeniden okunurlar ve Dolisty onları asla değiştirmez.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Ayarlar, Takvimler: .ics dosyası ekle ve Tarihli görevleri .ics olarak dışa aktar ile Şuradan etkinlikleri göster" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Adresle</b> (masaüstü): bir takvimin gizli iCal adresini (<code>https://…</code> veya <code>webcal://…</code>) <span class="path">Ayarlar → Takvimler → Şuradan etkinlikleri göster</span> altına yapıştırın ve <span class="path">Takip et</span> öğesine tıklayın. Google Calendar'da takvimin <span class="path">Ayarlar ve paylaşım</span> bölümünü açın ve <em>iCal biçiminde gizli adres</em> değerini kopyalayın. Outlook'ta takvimi yayımlayın (<span class="path">Ayarlar → Takvim → Paylaşılan takvimler → Takvim yayımla</span>) ve ICS bağlantısını kopyalayın. iCloud'da takvimi herkese açık takvim olarak paylaşın ve bağlantısını kopyalayın.</li>
+<li><b>Bir dosyadan:</b> <span class="path">.ics dosyası ekle…</span> öğesine tıklayın ve <code>.ics</code> olarak dışa aktarılmış bir takvim seçin.</li>
+</ul>
+<p><span class="path">Yeniden oku</span> hemen yeniler; <span class="path">Kaldır</span> bir takvimi takip etmeyi bırakır. Bir takvimin etkinliklerini bunun yerine görev olarak getirmek için <code>.ics</code> dosyasını <a href="/docs/data/import">içe aktarın</a>.</p>

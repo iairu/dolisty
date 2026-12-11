@@ -1,0 +1,64 @@
+<!--
+title: Asistan (Ollama)
+nav: Asistan (Ollama)
+seo: Ollama ile görevleriniz için özel bir yapay zekâ asistanı
+description: Ollama üzerinden yerel bir yapay zekâ modeliyle sohbet edin: onayınızdan sonra görev önerir, yeniden planlar, düzenler ve alt görev ekler. Hiçbir şey ağınızdan çıkmaz.
+-->
+<p>Bir sohbet paneli açmak için <kbd>A</kbd> tuşuna basın veya sağ üstteki <span class="path">Asistan</span> öğesine tıklayın. Paneli, bilgisayarınızdaki veya ağınızdaki kendi <a href="https://ollama.com">Ollama</a> sunucunuzda çalışan bir model yanıtlar; böylece yazdığınız hiçbir şey ve okuduğu hiçbir görev oradan çıkmaz.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Bugün'ün yanında asistan paneli: günlük bir plan ve her birinde Ekle düğmesi olan üç önerilen görevle yanıt vermiş"></figure>
+
+<h2>Ollama'yı kurma</h2>
+<ol class="steps">
+<li>Ollama'yı <a href="https://ollama.com/download">ollama.com</a> adresinden kurun ve başlatın.</li>
+<li>Bir model kurun, örneğin <code>ollama pull llama3.2</code> (küçük ve hızlı) veya <code>ollama pull qwen3:8b</code> (planlamada daha iyi).</li>
+<li>Dolisty'de asistanı açın. Ollama'yı kendiliğinden bulur ve modellerinizi panelin üstünde listeler; birini seçin.</li>
+</ol>
+<p>Dolisty Ollama'yı şu sırayla arar:</p>
+<ul>
+<li>Aynı bilgisayarda (<code>127.0.0.1:11434</code>) veya <code>OLLAMA_HOST</code> nereyi gösteriyorsa orada.</li>
+<li>WSL 2 içinde; Windows'tan WSL'in localhost yönlendirmesiyle veya WSL makinesinin kendi adresinden erişilir (bunun için onu <code>OLLAMA_HOST=0.0.0.0 ollama serve</code> ile başlatın).</li>
+<li>Dolisty'nin kendisi WSL içinde çalışırken, Windows için Ollama.</li>
+<li><span class="path">Ayarlar → Asistan → Ollama adresi</span> alanına yazılan, ağınızdaki bir bilgisayar gibi başka herhangi bir adres.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>Web uygulamasında Ollama'nın sayfanın kendisiyle konuşmasına izin vermesi gerekir. Ollama'dan çıkın ve onu <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> ile başlatın (Windows'ta <code>OLLAMA_ORIGINS</code> değişkenini sistemin ortam değişkenlerinde ayarlayın ve Ollama'yı yeniden başlatın). Bundan sonra Chrome ve Edge, sayfanın aynı bilgisayardaki Ollama'ya ulaşmasına izin verir; Safari vermez.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Masaüstü">
+<p>Başka bir şey kurmanız gerekmez: masaüstü uygulaması Ollama ile doğrudan konuşur.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android ve iPhone">
+<p>Ollama sunucunuzun adresini (ağınızdaki bir bilgisayar, örneğin <code>http://192.168.1.20:11434</code>) uygulamanın asistan ayarlarına yazın. Telefonun ona ulaşabilmesi için o bilgisayarda Ollama'yı <code>OLLAMA_HOST=0.0.0.0</code> ile başlatın.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Ollama bulunamazsa panel nedenini ve nasıl düzeltileceğini <span class="path">Yeniden dene</span> düğmesiyle birlikte söyler.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Ollama'nın çalışmadığını söyleyen, Windows, macOS, Linux, WSL ve tarayıcı için adımlar içeren asistan paneli"></figure>
+
+<h2>Neler yapabilir</h2>
+<p>Modele bugünün tarihi ve açık görevleriniz bildirilir; böylece onlar hakkında yanıt verebilir ve onlarla plan yapabilir. Görevlerde değişiklik önermesi yalnızca şu seçenek açıkken (varsayılan olarak açıktır) mümkündür: <span class="path">Ayarlar → Asistan → Modele açık görevlerimi anlat, böylece onlarla plan yapabilsin</span>.</p>
+<ul>
+<li><b>Yeni görevler önerir.</b> Her biri hızlı eklemeden geçer; böylece içlerindeki tarihler, öncelikler, projeler ve etiketler okunur.</li>
+<li><b>Yeniden planlar</b> <span class="badge-new">0.5.7 sürümünde yeni</span>: bir göreve başka bir tarih ve saat verir ya da tarihini kaldırır.</li>
+<li><b>Düzenler</b> <span class="badge-new">0.5.7 sürümünde yeni</span>: bir görevi yeniden adlandırır, notlarını değiştirir veya temizler, etiket ekler ya da kaldırır, önceliğini değiştirir, bir projeye veya Gelen Kutusu'na taşır, tamamlar ya da siler.</li>
+<li>Herhangi bir görevin altına <b>alt görev ekler</b> <span class="badge-new">0.5.7 sürümünde yeni</span>; bunlar hızlı ekleme sözdizimiyle okunur, yani "Book flights fri p2" zamanı cuma olan, öncelik 2'li bir alt görev olur.</li>
+<li><b>Listeyi sıralar</b> (masaüstü ve web).</li>
+</ul>
+
+<h2>Önerdiklerini uygulama</h2>
+<p>Asistan sohbette yanıt verir ve önerdiği her değişiklik, yanıtın altında sözcüklerle açıklanmış bir satır olarak görünür, örneğin <em>Due 2026-12-12 09:00: Reply to Mira about the venue</em>. Her satırda bir <span class="path">Uygula</span> düğmesi (yeni görevler ve alt görevler için <span class="path">Ekle</span>) vardır; bundan sonra düğmede <span class="path">Uygulandı</span> veya <span class="path">Eklendi</span> yazar. İki veya daha fazla satır olduğunda <span class="path">Tümünü uygula</span> hepsini birlikte uygular.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Asistan iki görevi yeniden planlamayı, bir önceliği yükseltmeyi, not eklemeyi, bir etiket eklemeyi ve iki alt görev eklemeyi öneriyor; her birinde Uygula veya Ekle düğmesi ve Tümünü uygula"><figcaption>"Reschedule what is overdue": önerilen her değişiklik Uygula'yı bekler.</figcaption></figure>
+<p>Siz bir düğmeye basana kadar hiçbir şey değişmez ve her değişiklik tek bir geri alma adımıdır (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Ona güveniyorsanız <span class="path">Ayarlar → Asistan → Asistanın değişikliklerini sormadan uygula</span> seçeneğini işaretleyin; geri alma yine de onları geri alır.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Tümünü uygula'dan sonra aynı öneriler; her biri artık Uygulandı veya Eklendi olarak işaretli ve görevler listede değişmiş"></figure>
+
+<h2>Sorabilecekleriniz</h2>
+<ul>
+<li>"Plan my day." (panelin üstünde bir düğme olarak da vardır)</li>
+<li>"Reschedule what is overdue." (panelin üstünde bir düğme olarak da vardır)</li>
+<li>"Break the open task into subtasks." (önce bir görev açın)</li>
+<li>"Move everything about the launch to Friday and make it p1."</li>
+<li>"Tag everything I can do from home with @home."</li>
+<li>"Add a note to the dentist task: bring the insurance card."</li>
+<li>"I need to renovate the bathroom by March. Suggest the tasks."</li>
+</ul>
+<p><span class="path">Yeni sohbet</span> baştan başlar; <span class="path">Kapat</span> (veya <kbd>A</kbd>) paneli gizler. <span class="path">Ayarlar → Asistan → Asistan panelini göster</span> onu açık tutar.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Ayarlar, Asistan: paneli göster, Ollama adresi, modele açık görevlerimi anlat, değişiklikleri sormadan uygula ve Ollama'yı bul" style="width:min(100%,820px)"></figure>

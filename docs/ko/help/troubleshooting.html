@@ -1,0 +1,57 @@
+<!--
+title: 문제 해결 및 자주 묻는 질문
+nav: 문제 해결
+seo: Dolisty 문제 해결 및 자주 묻는 질문
+description: Dolisty 자주 묻는 질문: 설치 경고, 오지 않는 알림, 연결되지 않는 동기화, PowerShell의 dolisty, 웹 앱에서 사라진 작업.
+-->
+<p>가장 자주 묻는 질문과 해결 방법입니다. 찾는 질문이 없다면 <a href="/docs/help">GitHub에 이슈를 등록</a>하세요.</p>
+
+<h2>설치</h2>
+<details class="faq"><summary>Windows에 "Windows의 PC 보호" 메시지가 나옵니다. Dolisty는 안전한가요?</summary>
+<p>설치 프로그램이 아직 유료 코드 서명 인증서로 서명되지 않아서 SmartScreen이 알아보지 못합니다. 설치 프로그램은 GitHub Actions가 공개 소스 코드로 빌드합니다. <b>추가 정보</b>를 클릭한 다음 <b>실행</b>을 클릭하세요.</p></details>
+<details class="faq"><summary>macOS에서 개발자를 확인할 수 없어 Dolisty를 열 수 없다고 나옵니다.</summary>
+<p>Mac 앱은 아직 공증을 받지 않았습니다. 응용 프로그램 폴더에서 Dolisty를 오른쪽 클릭하고 <b>열기</b>를 선택한 다음, 다시 <b>열기</b>를 선택하세요. macOS 15 이상에서는 시스템 설정의 개인정보 보호 및 보안으로 가서 Dolisty 옆의 <b>그래도 열기</b>를 클릭하세요.</p></details>
+<details class="faq"><summary>Android에서 이전 Dolisty 위에 업데이트가 설치되지 않습니다.</summary>
+<p>테스트 빌드는 임시 키로 서명되기 때문에 새 빌드가 이전 빌드를 업데이트하지 못할 수 있습니다. 설정에서 JSON 백업을 내보내고, Dolisty를 삭제한 뒤 새 APK를 설치하고 백업을 가져오세요.</p></details>
+<details class="faq"><summary>사이드로드한 iPhone 앱이 더 이상 열리지 않습니다.</summary>
+<p>무료 Apple ID로 서명한 앱은 7일 뒤에 만료됩니다. 휴대폰을 연결하고 Sideloadly로 앱을 다시 서명하세요(또는 Sideloadly가 Wi-Fi로 갱신하게 하세요). 작업은 그대로 남아 있습니다.</p></details>
+
+<h2>명령줄</h2>
+<details class="faq"><summary>PowerShell에 "The term 'dolisty' is not recognized"라고 나옵니다.</summary>
+<p>새 PowerShell 창을 여세요. 설치하는 동안 열려 있던 창은 새 PATH를 보지 못합니다. 그래도 안 되면 Dolisty에서 설정 → 터미널 명령을 열고 dolisty 명령 추가(또는 복구)를 클릭한 다음 새 창을 여세요. Dolisty 0.5.6 이하는 PATH에 스스로를 추가하지 않았으니 0.5.7로 업데이트하세요.</p></details>
+<details class="faq"><summary>Mac에서 명령줄은 어떻게 쓰나요?</summary>
+<p>설정 → 터미널 명령을 열고 dolisty 명령 추가를 클릭하세요. 앱 안의 프로그램을 <code>/usr/local/bin/dolisty</code>에 연결하며, 관리자 암호를 물어볼 수 있습니다. 그런 다음 새 터미널 창을 여세요.</p></details>
+
+<h2>알림</h2>
+<details class="faq"><summary>Windows나 Mac에서 알림이 오지 않습니다.</summary>
+<p>시스템 설정에서 Dolisty의 알림이 허용되어 있는지, 방해 금지 모드나 집중 모드가 꺼져 있는지 확인하세요. Dolisty의 설정, 환경설정, 테스트 알림 표시를 누르면 지금 바로 알림이 하나 표시됩니다. 작업이 알림을 보내려면 시간이 있거나, 날짜가 있고 설정에서 기본 알림 시간이 정해져 있어야 합니다.</p></details>
+<details class="faq"><summary>Android에서 알림이 늦게 오거나 아예 오지 않습니다.</summary>
+<p>Dolisty 설정에서 정확한 알림을 허용하고, 휴대폰 설정에서 Dolisty의 배터리 사용을 제한 없음으로 설정하세요. 일부 휴대폰은 배터리를 아끼려고 앱의 알람을 멈춥니다.</p></details>
+<details class="faq"><summary>웹 앱을 닫으면 알림이 오지 않습니다.</summary>
+<p>브라우저는 닫힌 페이지가 알림을 보내도록 허용하지 않습니다. 웹 앱을 열어 두거나(설치하면 백그라운드에 둘 수 있습니다), 데스크톱 또는 휴대폰 앱을 사용하세요.</p></details>
+
+<h2>동기화</h2>
+<details class="faq"><summary>Wi-Fi 동기화에서 컴퓨터끼리 서로를 찾지 못합니다.</summary>
+<p>두 컴퓨터가 정확히 같은 동기화 코드를 쓰고 같은 네트워크에 있는지 확인하고, 개인 네트워크에서 방화벽이 Dolisty를 허용하도록 하세요. 회사나 게스트 네트워크는 기기 검색을 막는 경우가 많습니다. 다른 컴퓨터 아래에 상대 컴퓨터의 주소를 입력하세요. 서로 다른 네트워크 사이에서는 클라우드 동기화를 사용하세요.</p></details>
+<details class="faq"><summary>Dropbox 로그인이 실패합니다.</summary>
+<p>Dropbox는 새 앱에 연결할 수 있는 사람 수를 제한합니다. 몇 분이면 나만의 Dropbox 앱을 만들 수 있으니, 그 App key를 내 Dropbox 앱 사용에 붙여 넣으세요. 클라우드 동기화 페이지를 참고하세요.</p></details>
+<details class="faq"><summary>클라우드 동기화에서 파일을 읽을 수 없다고 나옵니다.</summary>
+<p>그 기기의 암호 문구가 파일을 쓸 때 사용한 암호 문구와 다릅니다. 다른 기기와 같은 암호 문구를 입력하세요. Dolisty는 읽을 수 없는 파일을 절대 덮어쓰지 않습니다.</p></details>
+<details class="faq"><summary>Android에도 클라우드 동기화가 있나요?</summary>
+<p>아직 없습니다. 컴퓨터와 Wi-Fi 동기화를 사용하거나, 클라우드 동기화가 있는 웹 앱을 휴대폰에 설치하세요.</p></details>
+
+<h2>데이터</h2>
+<details class="faq"><summary>웹 앱에서 작업이 사라졌습니다.</summary>
+<p>웹 앱은 작업을 브라우저 저장소에 보관합니다. 사이트 데이터를 지우거나, 개인 정보 보호 창이나 다른 브라우저를 쓰면 빈 상태로 시작합니다. 또한 Safari는 웹 앱이 홈 화면이나 Dock에 있지 않으면 7일 동안 열지 않은 사이트의 저장소를 삭제합니다. 백업을 복원하거나, 클라우드 동기화를 켜서 다른 기기에도 사본이 남도록 하세요.</p></details>
+<details class="faq"><summary>내 데이터는 어디에 있고, 어떻게 백업하나요?</summary>
+<p>data.json이라는 파일 하나에 있습니다. Windows에서는 %APPDATA%\Dolisty, Mac에서는 ~/Library/Application Support/Dolisty, Linux에서는 ~/.local/share/Dolisty에 있습니다. 이 파일을 복사하거나, 설정에서 자동 내보내기를 켜세요.</p></details>
+<details class="faq"><summary>새 컴퓨터로 옮기려면 어떻게 하나요?</summary>
+<p>이전 컴퓨터에서 JSON 백업을 내보내 새 컴퓨터에서 가져오거나, 두 컴퓨터 모두에 Wi-Fi 또는 클라우드 동기화를 설정해 동기화되게 하세요.</p></details>
+
+<h2>기타</h2>
+<details class="faq"><summary>Dolisty는 정말 무료인가요?</summary>
+<p>네. MIT 라이선스의 오픈 소스이며, 유료 플랜도, 광고도, 계정도, 원격 측정도 없습니다.</p></details>
+<details class="faq"><summary>Dolisty가 App Store나 Google Play에 있나요?</summary>
+<p>아직 없습니다. Android APK와 iPhone IPA는 다운로드 페이지에 있으며, 웹 앱은 어떤 휴대폰에서든 동작합니다.</p></details>
+<details class="faq"><summary>도우미가 Ollama가 실행 중이 아니라고 합니다.</summary>
+<p>ollama.com에서 Ollama를 설치하고 실행한 다음 모델을 받고, 다시 시도를 클릭하세요. 웹 앱에서는 페이지가 Ollama와 통신할 수 있도록 OLLAMA_ORIGINS=https://dolisty.app으로 Ollama를 실행하세요.</p></details>

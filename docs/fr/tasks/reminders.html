@@ -1,0 +1,52 @@
+<!--
+title: Rappels
+seo: Rappels, report et rappels de lieu
+description: Soyez prévenu à l’heure d’une tâche, avant, ou en arrivant à un lieu ou en le quittant. Les rappels sur Windows, Mac, Linux, Android, iPhone et le web.
+-->
+<p>Une tâche avec une heure vous le rappelle à cette heure-là. Vous pouvez ajouter des rappels plus tôt, une heure par défaut pour les tâches qui n’ont qu’une date et, sur les téléphones, un rappel lié à un lieu.</p>
+
+<h2>Ajouter des rappels</h2>
+<p>Ouvrez la tâche et utilisez <span class="path">Rappels</span>. <span class="path">À l’heure d’échéance</span> est activé pour chaque tâche qui a une heure. Tapez <code>10m</code>, <code>1h</code> ou <code>1d</code> dans <span class="path">Ajouter : 10m, 1h, 1d avant</span> et appuyez sur <kbd>Enter</kbd> pour ajouter un rappel plus tôt ; ajoutez-en autant que vous voulez. Le × à côté d’un rappel le supprime.</p>
+<p>Les tâches qui n’ont qu’une date font leur rappel à l’heure réglée dans <span class="path">Paramètres → Rappels et concentration → Tâches avec seulement une date</span> (9:00 par défaut). Laissez ce champ vide pour ne pas avoir de rappel pour les tâches sans heure.</p>
+
+<h2>Comment les rappels vous parviennent</h2>
+<div class="os">
+<div data-os="windows">
+<p>Les rappels sont des notifications Windows. Dolisty transmet à l’avance les prochains rappels à Windows : ils arrivent donc même quand Dolisty est fermé ou réduit dans la zone de notification. Chacun a des boutons pour terminer la tâche ou la reporter ; cliquer sur la notification ouvre la tâche. Autorisez les notifications de Dolisty dans <span class="path">Paramètres → Système → Notifications</span> si elles ne s’affichent pas, et vérifiez que l’Assistant de concentration (Ne pas déranger) est désactivé.</p>
+<p>Utilisez <span class="path">Paramètres → Préférences → Rappels → Montrer un rappel de test</span> dans Dolisty pour en voir un tout de suite.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Les rappels apparaissent dans le Centre de notifications. Dolisty transmet à l’avance à macOS les rappels des deux semaines à venir : ils arrivent donc même quand Dolisty est fermé. Chacun propose <span class="path">Fait</span>, <span class="path">Reporter de 10 min</span> et <span class="path">Reporter d’1 heure</span> ; cliquer dessus ouvre la tâche. Autorisez les notifications la première fois que macOS le demande, ou plus tard dans <span class="path">Réglages Système → Notifications → Dolisty</span>. Si macOS ne peut pas les afficher (par exemple quand Dolisty est lancé depuis un autre dossier qu’Applications), Dolisty affiche les rappels dans sa propre fenêtre.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Une petite fenêtre aux couleurs du thème apparaît dans le coin de l’écran avec le titre de la tâche, son projet, son heure et sa priorité. De là, vous pouvez terminer la tâche, l’ouvrir ou la reporter de 10, 30 ou 60 minutes. Elle se ferme au bout de 8 secondes (elle attend tant que le pointeur est dessus) ou reste jusqu’à ce que vous la fermiez, selon votre choix dans <span class="path">Paramètres → Préférences</span> (<em>Fermer après 8 secondes</em> ou rester jusqu’à fermeture). Un son est joué, sauf si vous le désactivez. Les rappels ont besoin que Dolisty tourne ; laissez sa fenêtre ouverte ou réduite.</p>
+<p>Utilisez <span class="path">Paramètres → Préférences → Rappels → Montrer un rappel de test</span> pour en voir un tout de suite.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Les rappels sont des notifications système, même quand l’app est fermée : Dolisty transmet à Android les rappels des deux semaines à venir. Chacun a un bouton <span class="path">Fait</span>. Activez <span class="path">Paramètres → Rappels → Notifications</span>, et touchez <span class="path">Autoriser les rappels exacts</span> pour qu’ils arrivent à la minute près ; sans cela, Android peut les délivrer avec quelques minutes de retard.</p>
+<p>Sur certains téléphones (Xiaomi, Huawei, Samsung et d’autres), les économiseurs de batterie bloquent les alarmes des apps. Si les rappels n’arrivent pas, réglez l’utilisation de la batterie de Dolisty sur <em>Non restreinte</em>.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone et iPad">
+<p>Les rappels sont des notifications système, même quand l’app est fermée : Dolisty programme les prochains rappels auprès d’iOS, chacun avec une action <span class="path">Fait</span>. Autorisez les notifications la première fois que Dolisty le demande, ou dans <span class="path">Réglages → Notifications → Dolisty</span>. iOS garde au maximum 64 notifications programmées par app : ouvrez donc Dolisty de temps en temps si vous avez beaucoup de rappels plusieurs semaines à l’avance.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Tant que l’app web est ouverte, les rappels s’affichent dans l’app avec un son. Autorisez les notifications quand on vous le demande (ou cliquez sur <span class="path">Paramètres → Rappels et concentration → En arrière-plan</span>) et ils arrivent aussi comme notifications système quand l’onglet est en arrière-plan. Les navigateurs ne permettent pas de vous rappeler quoi que ce soit quand la page est fermée. Sur iPhone et iPad, les notifications nécessitent que l’app web soit sur l’écran d’accueil.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Rappels de lieu</h2>
+<p>Une tâche peut vous prévenir quand vous <b>arrivez à</b> un lieu ou quand vous le <b>quittez</b> : ouvrez-la, choisissez <span class="path">Localisation → Me le rappeler à un lieu</span>, donnez un nom au lieu (Maison, Bureau, une adresse), touchez <span class="path">Utiliser ma position</span> quand vous y êtes ou tapez sa latitude et sa longitude, réglez le rayon en mètres, et choisissez <span class="path">En arrivant</span> ou <span class="path">En partant</span>.</p>
+<div class="os">
+<div data-os="android">
+<p>Android demande l’accès à la position quand vous créez le premier, ainsi que l’option <em>Toujours autoriser</em> pour pouvoir vous prévenir quand l’app est fermée. Les services Google Play ne sont pas nécessaires.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone et iPad">
+<p>iOS demande l’accès à la position <em>Lorsque l’app est active</em> ; cela suffit, car iOS surveille le lieu pour Dolisty.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>L’app web, ouverte sur un téléphone, suit la position du téléphone tant que la page est ouverte et vous prévient en arrivant ou en partant.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Ordinateur">
+<p>Un ordinateur ne sait pas où il se trouve : sur ordinateur, vous tapez donc les coordonnées du lieu (ou vous réglez le lieu sur le téléphone). L’ordinateur conserve et affiche le lieu ; c’est votre téléphone qui vous prévient une fois la tâche <a href="/docs/sync">synchronisée</a> avec lui.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->

@@ -1,0 +1,57 @@
+<!--
+title: Depanare și întrebări frecvente
+nav: Depanare
+seo: Depanare Dolisty și întrebări frecvente
+description: Răspunsuri la întrebări frecvente despre Dolisty: avertismente la instalare, mementouri lipsă, sincronizare care nu se conectează, dolisty în PowerShell.
+-->
+<p>Cele mai frecvente întrebări, cu soluții. Dacă a dumneavoastră nu este aici, <a href="/docs/help">deschideți un issue pe GitHub</a>.</p>
+
+<h2>Instalare</h2>
+<details class="faq"><summary>Windows afișează „Windows a protejat PC-ul”. Este Dolisty sigur?</summary>
+<p>Programul de instalare nu este încă semnat cu un certificat plătit de semnare a codului, așa că SmartScreen nu îl recunoaște. Este construit din codul sursă public de GitHub Actions. Faceți clic pe <b>Mai multe informații</b>, apoi pe <b>Executare oricum</b>.</p></details>
+<details class="faq"><summary>macOS spune că Dolisty nu poate fi deschis pentru că dezvoltatorul nu poate fi verificat.</summary>
+<p>Aplicația pentru Mac nu este încă notarizată. Faceți clic dreapta pe Dolisty în Aplicații și alegeți <b>Deschide</b>, apoi din nou <b>Deschide</b>. Pe macOS 15 și mai nou, mergeți la Configurări sistem, Confidențialitate și securitate, și faceți clic pe <b>Deschide oricum</b> lângă Dolisty.</p></details>
+<details class="faq"><summary>Android nu instalează actualizarea peste versiunea mai veche de Dolisty.</summary>
+<p>Versiunile de test sunt semnate cu o cheie temporară, așa că o versiune mai nouă s-ar putea să nu o actualizeze pe una mai veche. Exportați o copie de rezervă JSON din Setări, dezinstalați Dolisty, instalați noul APK și importați copia de rezervă.</p></details>
+<details class="faq"><summary>Aplicația instalată prin sideloading pe iPhone nu se mai deschide.</summary>
+<p>Aplicațiile semnate cu un ID Apple gratuit expiră după 7 zile. Conectați telefonul și semnați din nou aplicația cu Sideloadly (sau lăsați Sideloadly s-o reîmprospăteze prin Wi-Fi). Sarcinile se păstrează.</p></details>
+
+<h2>Linia de comandă</h2>
+<details class="faq"><summary>PowerShell afișează „The term 'dolisty' is not recognized”.</summary>
+<p>Deschideți o fereastră PowerShell nouă: ferestrele deschise în timpul instalării nu văd noul PATH. Dacă tot nu merge, deschideți Setări → Comandă în terminal în Dolisty, faceți clic pe Adaugă comanda dolisty (sau Repară) și deschideți o fereastră nouă. Dolisty 0.5.6 și versiunile mai vechi nu se adăugau în PATH; actualizați la 0.5.7.</p></details>
+<details class="faq"><summary>Cum folosesc linia de comandă pe Mac?</summary>
+<p>Deschideți Setări → Comandă în terminal și faceți clic pe Adaugă comanda dolisty. Aceasta leagă programul din interiorul aplicației la <code>/usr/local/bin/dolisty</code> și vă poate cere parola de administrator. Apoi deschideți o fereastră Terminal nouă.</p></details>
+
+<h2>Mementouri</h2>
+<details class="faq"><summary>Mementourile nu apar pe Windows sau pe Mac.</summary>
+<p>Verificați că notificările pentru Dolisty sunt permise în setările sistemului și că Nu deranjați sau Concentrare este dezactivat. În Dolisty, Setări, Preferințe, Afișați un memento de test afișează unul acum. Pentru a vă aminti ceva, o sarcină are nevoie de o oră sau de o dată plus o oră implicită pentru mementouri setată în Setări.</p></details>
+<details class="faq"><summary>Mementourile întârzie pe Android sau nu apar deloc.</summary>
+<p>Permiteți mementouri exacte în Setările Dolisty și setați utilizarea bateriei pentru Dolisty la Nerestricționat în setările telefonului. Unele telefoane opresc alarmele aplicațiilor pentru a economisi bateria.</p></details>
+<details class="faq"><summary>Aplicația web nu îmi amintește nimic când este închisă.</summary>
+<p>Browserele nu permit unei pagini închise să vă amintească ceva. Țineți aplicația web deschisă (instalată, poate rămâne în fundal) sau folosiți aplicația pentru computer ori pentru telefon.</p></details>
+
+<h2>Sincronizare</h2>
+<details class="faq"><summary>Computerele nu se găsesc între ele cu sincronizarea prin Wi-Fi.</summary>
+<p>Verificați că ambele folosesc exact același cod de sincronizare și sunt în aceeași rețea și permiteți accesul Dolisty prin firewall în rețelele private. Rețelele de birou și pentru oaspeți blochează adesea descoperirea: tastați adresa celuilalt computer la Alte calculatoare. Între rețele diferite, folosiți sincronizarea prin cloud.</p></details>
+<details class="faq"><summary>Conectarea la Dropbox eșuează.</summary>
+<p>Dropbox limitează câte persoane poate conecta o aplicație nouă. Creați-vă în câteva minute propria aplicație Dropbox și lipiți cheia ei (App key) la Folosiți propria aplicație Dropbox; vedeți pagina despre sincronizarea prin cloud.</p></details>
+<details class="faq"><summary>Sincronizarea prin cloud spune că fișierul nu poate fi citit.</summary>
+<p>Acel dispozitiv are altă frază de acces decât cea cu care a fost scris fișierul. Tastați aceeași frază de acces ca pe celelalte dispozitive. Dolisty nu suprascrie niciodată un fișier pe care nu îl poate citi.</p></details>
+<details class="faq"><summary>Are Android sincronizare prin cloud?</summary>
+<p>Încă nu. Folosiți sincronizarea prin Wi-Fi cu computerul sau instalați pe telefon aplicația web, care are sincronizare prin cloud.</p></details>
+
+<h2>Date</h2>
+<details class="faq"><summary>Sarcinile au dispărut din aplicația web.</summary>
+<p>Aplicația web păstrează sarcinile în stocarea browserului. După ștergerea datelor de site, într-o fereastră privată sau în alt browser, pornește goală, iar Safari șterge stocarea site-urilor nedeschise de șapte zile, cu excepția cazului în care aplicația web este pe ecranul principal sau în Dock. Restaurați o copie de rezervă sau activați sincronizarea prin cloud, ca un alt dispozitiv să păstreze o copie.</p></details>
+<details class="faq"><summary>Unde sunt datele mele și cum le fac o copie de rezervă?</summary>
+<p>Într-un singur fișier, data.json: în %APPDATA%\Dolisty pe Windows, în ~/Library/Application Support/Dolisty pe Mac, în ~/.local/share/Dolisty pe Linux. Copiați-l sau activați Export automat în Setări.</p></details>
+<details class="faq"><summary>Cum trec pe un computer nou?</summary>
+<p>Exportați o copie de rezervă JSON pe cel vechi și importați-o pe cel nou sau configurați sincronizarea prin Wi-Fi sau prin cloud pe amândouă și lăsați-le să se sincronizeze.</p></details>
+
+<h2>Altele</h2>
+<details class="faq"><summary>Este Dolisty chiar gratuit?</summary>
+<p>Da. Este open source, sub licența MIT, fără abonament plătit, fără reclame, fără cont și fără telemetrie.</p></details>
+<details class="faq"><summary>Este Dolisty în App Store sau în Google Play?</summary>
+<p>Încă nu. APK-ul pentru Android și IPA-ul pentru iPhone sunt pe pagina de descărcare, iar aplicația web funcționează pe orice telefon.</p></details>
+<details class="faq"><summary>Asistentul spune că Ollama nu rulează.</summary>
+<p>Instalați Ollama de pe ollama.com, porniți-l și descărcați un model, apoi faceți clic pe Încercați din nou. În aplicația web, porniți Ollama cu OLLAMA_ORIGINS=https://dolisty.app, ca pagina să poată comunica cu el.</p></details>

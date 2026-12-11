@@ -1,0 +1,70 @@
+<!--
+title: Quick add
+seo: Quick add syntax: dates, priorities, repeats
+description: Type a task in one line: Dolisty reads dates, times, priorities p1 to p4, #projects, @tags, +people, repeats, {deadlines} and durations from it.
+-->
+<p>Quick add turns one line of text into a complete task. Type it the way you would say it, press <kbd>Enter</kbd>, and Dolisty takes the details out of the title.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>becomes a task called <em>Draft the landing page copy</em>, due Friday at 10:00, two hours long, priority 2, in the Website project, tagged <em>writing</em>, with a deadline of 15 December.</p>
+
+<h2>Where to type</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux and web">
+<ul>
+<li>The <b>add field</b> at the top of every list (<kbd>N</kbd> jumps to it). A task added inside a project, section or tag goes there.</li>
+<li><b>Quick add</b> over the current page: press <kbd>Q</kbd>.</li>
+<li><b>From any app</b> (Windows and Linux): press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> while Dolisty runs, even from the tray. Change or turn off the shortcut in <span class="path">Settings → Quick add from anywhere</span>. On Linux this works in X11 sessions; under Wayland, bind the command <code>dolisty --quick-add</code> to a key in your desktop's keyboard settings.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>The <b>add field</b> at the top of every list (<kbd>N</kbd> or <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Quick add</b> over the current page: press <kbd>Q</kbd>.</li>
+<li><b>From any app:</b> press <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> while Dolisty runs (it can stay in the menu bar with its window closed). Change the shortcut in <span class="path">Settings → Quick add from anywhere</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android and iPhone">
+<p>Type in the field at the top of any list. Under the field, a live preview shows what Dolisty read (the date, project, priority and so on) before you add the task. Tap the microphone to say the task instead; see <a href="/docs/getting-started/phone-apps">Phone apps</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>What Dolisty reads</h2>
+<table>
+<thead><tr><th>You type</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Due date</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>The next such day</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>A date from today</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>A calendar date</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Time</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Priority, p1 highest; p4 means none</td></tr>
+<tr><td><code>#Work</code></td><td>Project (made if it does not exist)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Project with spaces; an existing one also works without quotes</td></tr>
+<tr><td><code>@errands</code></td><td>Tag (several allowed)</td></tr>
+<tr><td><code>+Anna</code></td><td>Assigned to Anna, in a <a href="/docs/sync/shared-projects">shared project</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Repeat</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Deadline</a>, apart from the due date</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Duration</a></td></tr>
+<tr><td><code>!</code> at the start</td><td>A note without a checkbox</td></tr>
+</tbody>
+</table>
+<p>Words Dolisty does not understand stay in the title. Quick-add words are English in every interface language, so <code>tomorrow</code> works in the German interface too.</p>
+
+<h2>Examples</h2>
+<table>
+<thead><tr><th>Typed</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Tomorrow, priority 1, project Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Repeats every Friday at 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Starts today, then every three days after you tick it</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>No due date, a deadline of 30 April, three hours long</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>A note in Home, without a checkbox</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Assigned to Mira, due Friday</td></tr>
+</tbody>
+</table>
+
+<h2>Notes without a checkbox</h2>
+<p>A task whose title starts with <code>!</code> is shown as a note: no ring, no karma, nothing to complete. Use it for information that belongs in a list, such as a door code or a link.</p>
+
+<h2>Paste many tasks at once</h2>
+<p>Paste several lines into the add field and each line becomes a task. Dashed (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) or indented lists keep their structure: indented lines become subtasks, and a line ending in <code>:</code> becomes a project or section. Every line can use quick-add syntax. <kbd>Ctrl</kbd> <kbd>Z</kbd> takes the whole paste back. See <a href="/docs/data/import#paste-a-list">Paste a list</a>.</p>

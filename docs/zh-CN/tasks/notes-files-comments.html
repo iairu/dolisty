@@ -1,0 +1,32 @@
+<!--
+title: 备注、文件和评论
+seo: Markdown 任务备注、附件和评论
+description: 为任何任务写 Markdown 备注，附加可预览图片和文本的文件，并保留可搜索的评论串；共享项目中会显示作者。
+-->
+<h2>备注</h2>
+<p>每个任务都有备注，用 Markdown 编写。打开任务，点击 <span class="path">备注</span> 旁边的 <span class="path">编辑</span>，写好后点击 <span class="path">完成</span> 查看排版效果。任务列表会在有备注的任务旁边显示<em>备注</em>。</p>
+<table>
+<thead><tr><th>输入</th><th>显示为</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>、<code>## Smaller heading</code></td><td>标题</td></tr>
+<tr><td><code>**bold**</code>、<code>*italic*</code>、<code>`code`</code></td><td><b>粗体</b>、<em>斜体</em>、<code>code</code></td></tr>
+<tr><td><code>- item</code> 或 <code>1. item</code></td><td>列表</td></tr>
+<tr><td><code>[text](https://example.com)</code> 或直接写网址</td><td>在浏览器中打开的链接</td></tr>
+</tbody>
+</table>
+<p>侧边栏的搜索和 <code>has notes</code> <a href="/docs/organize/filters">筛选器</a>都会搜索备注。保存到 Dolisty 的电子邮件会把发件人、日期和邮件内容保存在备注中；请参阅<a href="/docs/integrations/save-from-other-apps">从其他应用保存</a>。</p>
+
+<h2>文件</h2>
+<p>在桌面版和网页应用中，点击 <span class="path">文件</span> 下方的 <span class="path">附加文件…</span>。图片和文本文件可以在任务内预览，点击后放大显示；其他文件可以用 <span class="path">打开</span> 在各自的应用中打开。<span class="path">移除</span> 会把文件从任务中去掉。</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>文件会被复制到 Dolisty 的数据文件夹中，放在 <code>data.json</code> 旁边，所以即使删除原文件，它也会随任务保留。请参阅<a href="/docs/data/privacy#where-your-data-is">该文件夹的位置</a>。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>文件保存在浏览器的存储中，总共最多几兆字节。<span class="path">下载</span> 可以把它重新保存出来。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>附加的文件不会通过<a href="/docs/sync/cloud-sync">云同步</a>同步，云同步只传输任务、项目和筛选器。大文件或共享文件请放在共享文件夹中，然后把链接粘贴到备注里。</p></div>
+
+<h2>评论</h2>
+<p>在 <span class="path">评论</span> 下方，在 <span class="path">写评论</span> 中输入内容，然后点击 <span class="path">评论</span>（或按 <kbd>Enter</kbd>）。每条评论都带有日期，并且可以删除。上方的搜索框可以在很长的讨论串中查找词语，<code>has comments</code> 筛选器可以找出所有带评论的任务。在<a href="/docs/sync/shared-projects">共享项目</a>中，每条评论都会显示作者，名字取自 <span class="path">设置 → 共享项目 → 你的名字</span> 中的设置。</p>

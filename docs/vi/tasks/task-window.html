@@ -1,0 +1,53 @@
+<!--
+title: Cửa sổ việc
+seo: Cửa sổ việc: mọi chi tiết của một việc
+description: Mở một việc để đặt mức ưu tiên, ngày, lặp lại, hạn chót, thời lượng, lời nhắc, dự án, nhãn và người được giao, rồi thêm ghi chú, việc con, tệp và bình luận.
+-->
+<p>Nhấp vào tiêu đề của một việc (hoặc nhấn <kbd>Enter</kbd> khi đang chọn một việc) để mở cửa sổ của nó. Mọi thứ về việc đó nằm trên một trang: thuộc tính ở bên trái, còn ghi chú, việc con, tệp và bình luận ở bên phải. <kbd>Esc</kbd> hoặc <span class="path">Đóng</span> để đóng cửa sổ; mọi thay đổi được lưu ngay khi bạn thực hiện và đều có thể hoàn tác.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux và web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Cửa sổ việc trên Windows với thuộc tính ở bên trái và ghi chú, việc con, tệp, bình luận ở bên phải"></figure>
+<p>Khi cửa sổ hẹp, các thuộc tính chuyển sang thẻ <span class="path">Thuộc tính</span> riêng, bên cạnh <span class="path">Chi tiết</span> và <span class="path">Sơ đồ tư duy</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="Cửa sổ việc trên macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Một việc trên Android với ghi chú, ngày, hạn chót, thời lượng và lặp lại"></figure>
+<p>Chạm vào một việc để mở nó. Các nút ở trên cùng dùng để bắt đầu một phiên tập trung, lưu việc thành mẫu, nhân bản và xoá việc.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone và iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Một việc trên iPhone"></figure>
+<p>Chạm vào một việc để mở nó. Chuyển giữa <span class="path">Chi tiết</span> và <span class="path">Sơ đồ tư duy</span> ở trên cùng.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Thuộc tính</h2>
+<table>
+<thead><tr><th>Trường</th><th>Tác dụng</th></tr></thead>
+<tbody>
+<tr><td>Ưu tiên</td><td>P1 (đỏ), P2 (cam), P3 (xanh dương) hoặc Không. Vòng tròn của việc hiển thị màu tương ứng, và nhãn chữ cũng luôn hiện.</td></tr>
+<tr><td>Ngày và Giờ</td><td>Khi nào bạn định làm. Gõ <code>friday</code>, <code>12.12.</code> hoặc <code>in 3 days</code>, và giờ như <code>9am</code> hoặc <code>14:30</code>.</td></tr>
+<tr><td>Lặp lại</td><td>Gõ một quy tắc như <code>every 2 weeks</code> hoặc <code>weekdays</code>; <span class="path">Ngừng lặp lại</span> để bỏ quy tắc. Xem <a href="/docs/tasks/dates-and-repeats#repeats">Lặp lại</a>.</td></tr>
+<tr><td>Hạn chót</td><td>Khi nào việc phải xong, tách riêng với ngày bạn định làm.</td></tr>
+<tr><td>Thời lượng</td><td><code>45m</code>, <code>1h 30m</code> hoặc <code>3d</code>. Quyết định độ dài của việc trong chế độ xem tuần của lịch và trên dòng thời gian.</td></tr>
+<tr><td>Lời nhắc</td><td><span class="path">Đúng giờ đến hạn</span>, và thêm bao nhiêu lời nhắc sớm hơn tuỳ ý: gõ <code>10m</code>, <code>1h</code> hoặc <code>1d</code>. Xem <a href="/docs/tasks/reminders">Lời nhắc</a>.</td></tr>
+<tr><td>Vị trí</td><td><span class="path">Nhắc tôi tại một địa điểm</span>, khi đến hoặc khi rời đi. Xem <a href="/docs/tasks/reminders#location-reminders">Lời nhắc theo địa điểm</a>.</td></tr>
+<tr><td>Lúc nào đó</td><td>Để dành việc vào danh sách <a href="/docs/organize/smart-views#someday">Lúc nào đó</a>, ra khỏi Hộp thư đến.</td></tr>
+<tr><td>Dự án và Mục</td><td>Việc nằm ở đâu. Hộp thư đến nghĩa là không thuộc dự án nào.</td></tr>
+<tr><td>Nhãn</td><td>Gõ một nhãn và nhấn <kbd>Enter</kbd>; nhấp dấu × trên nhãn để gỡ nó.</td></tr>
+<tr><td>Giao cho</td><td>Trong một <a href="/docs/sync/shared-projects">dự án chia sẻ</a>, việc này dành cho ai.</td></tr>
+</tbody>
+</table>
+
+<h2>Ghi chú, việc con, tệp và bình luận</h2>
+<ul>
+<li><b>Ghi chú</b> dùng Markdown: tiêu đề, danh sách, chữ đậm, liên kết và mã. Nhấp <span class="path">Sửa</span> để viết và <span class="path">Xong</span> để xem bản đã định dạng. Xem <a href="/docs/tasks/notes-files-comments">Ghi chú, tệp và bình luận</a>.</li>
+<li><b>Việc con</b> hiển thị kèm thanh tiến độ. Gõ vào <span class="path">+ Thêm việc con, nhấn Enter</span> (dùng được cú pháp thêm nhanh), và nhấp vào một việc con để mở cửa sổ riêng của nó. Xem <a href="/docs/tasks/subtasks-and-mind-map">Việc con và sơ đồ tư duy</a>.</li>
+<li><b>Tệp</b>: <span class="path">Đính kèm tệp…</span> sao chép tệp vào thư mục dữ liệu của Dolisty (trong ứng dụng web là vào bộ nhớ của trình duyệt). Ảnh và tệp văn bản được xem trước ngay trong việc.</li>
+<li><b>Bình luận</b> là một chuỗi trao đổi có ghi ngày bên dưới việc, kèm ô tìm kiếm. Trong dự án chia sẻ, mỗi bình luận hiển thị người viết.</li>
+</ul>
+
+<h2>Nhân bản và xoá</h2>
+<p><span class="path">Nhân bản</span> tạo một bản sao kèm các việc con. <span class="path">Xoá</span> gỡ bỏ việc cùng các việc con của nó; Dolisty sẽ hỏi trước, trừ khi bạn đã tắt tuỳ chọn đó trong <span class="path">Cài đặt → Tuỳ chọn → Xoá</span>. Cả hai đều có thể hoàn tác bằng <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>Phía dưới cửa sổ cho biết việc được tạo khi nào.</p>

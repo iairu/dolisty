@@ -1,0 +1,72 @@
+<!--
+title: Ligne de commande
+seo: Référence de la ligne de commande (CLI) de Dolisty
+description: Utilisez Dolisty depuis PowerShell, le Terminal ou un script : ajoutez, listez avec des filtres, terminez, importez et exportez en CSV, texte et .ics.
+-->
+<p>Le même programme <code>dolisty</code> qui ouvre la fenêtre fonctionne aussi dans un terminal ou un script, sur le même fichier de données. Une fenêtre ouverte prend en compte les changements toute seule.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Commandes</h2>
+<table>
+<thead><tr><th>Commande</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Ajoute une tâche. La <a href="/docs/tasks/quick-add">syntaxe de l’ajout rapide</a> fonctionne : dates, heures, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Liste les tâches ouvertes : <code>today</code> (par défaut), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, ou une <a href="/docs/organize/filters">requête de filtre</a> comme <code>"p1 | (today &amp; @work)"</code>. Chaque ligne commence par l’identifiant court de la tâche.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Termine une tâche, désignée par les premiers caractères de son identifiant.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Importe un CSV Todoist, TickTick ou To Do/Outlook, un <code>.ics</code>, une liste <code>.txt</code> ou <code>.md</code>, ou une sauvegarde ou un CSV Dolisty. Voir <a href="/docs/data/import">Importer</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Écrit les tâches datées dans un fichier iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Écrit toutes les tâches dans un CSV qui peut être réimporté.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Écrit les tâches ouvertes sous forme de liste à tirets, en retrait par tabulations.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Ajoute une liste à puces ou en retrait depuis un fichier, ou depuis l’entrée standard.</td></tr>
+<tr><td><code>mcp</code></td><td>Lance le <a href="/docs/integrations/claude-mcp">serveur MCP</a> pour Claude et les autres apps d’IA (seulement s’il est activé dans Intégrations).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>L’aide et la version.</td></tr>
+</tbody>
+</table>
+
+<h2>L’utiliser sur votre plateforme</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>Nouveau dans la 0.5.7.</b> L’installateur ajoute <code>C:\Program Files\Dolisty\</code> au <code>PATH</code> du système (et l’en retire à la désinstallation) : <code>dolisty</code> fonctionne donc dans PowerShell, Windows Terminal et l’Invite de commandes. Il attend la fin de la commande, affiche sa sortie dans la même fenêtre et renvoie le code de sortie à votre script.</p></div>
+<p>Ouvrez une <em>nouvelle</em> fenêtre de terminal après l’installation, car les fenêtres déjà ouvertes ne voient pas le changement, et tapez <code>dolisty help</code>.</p>
+<p>Si PowerShell indique toujours <em>Le terme « dolisty » n’est pas reconnu</em>, utilisez le bouton décrit plus bas, ou appelez le programme par son chemin complet :</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Le programme se trouve dans l’app. Cliquez sur <span class="path">Ajouter la commande dolisty</span> dans les Paramètres (voir plus bas), qui le relie à <code>/usr/local/bin/dolisty</code>. macOS peut demander votre mot de passe administrateur. Ouvrez ensuite une nouvelle fenêtre de Terminal et tapez <code>dolisty help</code>.</p>
+<p>Pour faire la même chose à la main :</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Le <code>.deb</code> installe <code>/usr/bin/dolisty</code> : il n’y a donc rien à faire. Avec l’AppImage, cliquez sur <span class="path">Ajouter la commande dolisty</span> dans les Paramètres (voir plus bas). Le bouton relie <code>~/.local/bin/dolisty</code> à l’AppImage. Si rien ne place encore <code>~/.local/bin</code> dans votre <code>PATH</code>, il ajoute une ligne à <code>~/.profile</code>, et vous devez vous déconnecter puis vous reconnecter une fois.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Téléphones et web">
+<p>La ligne de commande n’existe que sous Windows, Mac et Linux. Pour ajouter des tâches depuis des scripts ailleurs, ouvrez un lien <code>dolisty:add?title=…</code> ou <code>https://dolisty.app/app/?add&amp;title=…</code> ; voir <a href="/docs/integrations/save-from-other-apps">Enregistrer depuis d’autres apps</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>La configurer depuis les Paramètres</h2>
+<p>Sous Windows, Mac et Linux, <span class="path">Paramètres → Commande de terminal</span> indique si un terminal trouve Dolisty :</p>
+<ul>
+<li><b>Prêt : un nouveau terminal lance cette copie de Dolisty.</b> Rien à faire. Le bouton affiche <span class="path">Réparer</span>, au cas où quelque chose changerait plus tard.</li>
+<li><b>Un terminal lance une autre copie de Dolisty</b>, suivi de son chemin. Une installation plus ancienne passe en premier dans votre <code>PATH</code>. Cliquez sur le bouton pour faire pointer la commande vers cette copie.</li>
+<li><b>Non configuré : un terminal ne trouve pas encore dolisty.</b> Cliquez sur <span class="path">Ajouter la commande dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="La section Commande de terminal des Paramètres, qui indique « Non configuré : un terminal ne trouve pas encore dolisty. » avec le bouton Ajouter la commande dolisty"><figcaption>Paramètres → Commande de terminal, avant la configuration de la commande.</figcaption></figure>
+<p>Sous Windows, le bouton ajoute le dossier de Dolisty au <code>PATH</code> de votre propre utilisateur, sans droits d’administrateur, et affiche <em>C’est fait. Ouvrez une nouvelle fenêtre de terminal et tapez dolisty help.</em></p>
+
+<h2>Scripts</h2>
+<ul>
+<li>Définissez <code>DOLISTY_HOME</code> pour utiliser un autre dossier de données que celui par défaut.</li>
+<li>Envoyez une liste par un tube : <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Exportez un calendrier toutes les heures avec le Planificateur de tâches, launchd ou cron : <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> ouvre la fenêtre d’ajout rapide, pour un raccourci clavier de votre choix (pratique sous Wayland).</li>
+</ul>

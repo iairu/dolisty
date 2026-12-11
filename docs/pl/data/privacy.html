@@ -1,0 +1,34 @@
+<!--
+title: Gdzie są Twoje dane i prywatność
+nav: Położenie danych i prywatność
+seo: Gdzie Dolisty przechowuje Twoje dane i prywatność
+description: Gdzie jest plik danych Dolisty na Windows, macOS, Linux, telefonach i w przeglądarce, jak go przenieść, jak usunąć wszystko i czego Dolisty nigdy nie wysyła.
+-->
+<h2>Gdzie są Twoje dane</h2>
+<table>
+<thead><tr><th>Platforma</th><th>Położenie</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>We własnej pamięci aplikacji</td></tr>
+<tr><td>Aplikacja webowa</td><td>W pamięci lokalnej przeglądarki dla dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Załączone pliki są kopiowane do tego samego folderu. Ustaw zmienną środowiskową <code>DOLISTY_HOME</code>, aby trzymać wszystko w innym miejscu, np. w synchronizowanym folderze (z plikiem w synchronizowanym folderze korzystaj tylko na jednym komputerze naraz; dla kilku komputerów użyj <a href="/docs/sync">synchronizacji Dolisty</a>).</p>
+
+<h2>Co Dolisty wysyła i do kogo</h2>
+<ul>
+<li><b>Nic do nas.</b> Nie ma konta, analityki, raportów o awariach ani serwera Dolisty.</li>
+<li><b>Synchronizacja przez Wi-Fi</b> trafia tylko do Twoich własnych urządzeń, zaszyfrowana.</li>
+<li><b>Synchronizacja w chmurze i udostępnione projekty</b> zapisują zaszyfrowany plik w Twoim folderze Dropbox lub WebDAV, którego dostawca nie może odczytać.</li>
+<li><b>Asystent Ollama</b> łączy się tylko z wybranym przez Ciebie serwerem Ollama.</li>
+<li><b>Obserwowane kalendarze</b> są pobierane z ich adresów; <b>synchronizacja z Kalendarzem Google</b> łączy się z Twoim kontem Google.</li>
+<li><b>Aplikacje AI (MCP)</b>, jeśli je włączysz, przekazują aplikacji AI to, o co poprosi.</li>
+<li><b>Webhooki</b>, jeśli je dodasz, wysyłają zmienione zadanie pod wpisany adres.</li>
+<li>Aplikacja webowa jest serwowana przez hosting dolisty.app jak każda strona internetowa; Twoje zadania nigdy nie opuszczają przeglądarki.</li>
+</ul>
+<p>Strona <a href="https://dolisty.app/trust">Prywatność i zaufanie</a> zawiera pełny wykaz danych, informację dotyczącą RODO i CCPA oraz uczciwy opis tego, jak Dolisty ma się do SOC 2.</p>
+
+<h2>Usuwanie wszystkiego</h2>
+<p><span class="path">Ustawienia → Strefa zagrożenia → Usuń wszystkie dane…</span> kasuje zadania i załączone pliki na tym urządzeniu oraz wyłącza synchronizację przez Wi-Fi i w chmurze. Tej operacji nie można cofnąć, więc najpierw wyeksportuj kopię zapasową, jeśli możesz chcieć je odzyskać. Nie usuwa to kopii w folderze w chmurze ani na Twoich innych urządzeniach.</p>

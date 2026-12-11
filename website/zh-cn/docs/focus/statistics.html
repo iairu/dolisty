@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-docs="/zh-cn/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>效率统计 · Dolisty 文档</title>
+<meta name="description" content="Dolisty 的统计：14、30 或 90 天内每天和每个项目完成的任务、新增任务、准时率、未完成和逾期任务以及专注分钟数。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-cn/docs/focus/statistics">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/focus/statistics">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/focus/statistics">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/focus/statistics">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/focus/statistics">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/focus/statistics">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/focus/statistics">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/focus/statistics">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/focus/statistics">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/focus/statistics">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/focus/statistics">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/focus/statistics">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/focus/statistics">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/focus/statistics">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/focus/statistics">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/focus/statistics">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/focus/statistics">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/focus/statistics">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/focus/statistics">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/focus/statistics">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/focus/statistics">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/focus/statistics">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/focus/statistics">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/focus/statistics">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/focus/statistics">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="效率统计 · Dolisty 文档">
+<meta property="og:description" content="Dolisty 的统计：14、30 或 90 天内每天和每个项目完成的任务、新增任务、准时率、未完成和逾期任务以及专注分钟数。">
+<meta property="og:url" content="https://dolisty.app/zh-cn/docs/focus/statistics">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 文档：Windows、Mac、Linux、Android、iPhone 和网页版所有功能的使用指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="效率统计 · Dolisty 文档">
+<meta name="twitter:description" content="Dolisty 的统计：14、30 或 90 天内每天和每个项目完成的任务、新增任务、准时率、未完成和逾期任务以及专注分钟数。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-cn/docs/focus/statistics#page","url":"https://dolisty.app/zh-cn/docs/focus/statistics","name":"统计","headline":"统计","description":"Dolisty 的统计：14、30 或 90 天内每天和每个项目完成的任务、新增任务、准时率、未完成和逾期任务以及专注分钟数。","inLanguage":"zh-CN","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/focus/statistics#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://dolisty.app/zh-cn/docs"},{"@type":"ListItem","position":3,"name":"专注与游戏模式","item":"https://dolisty.app/zh-cn/docs/focus"},{"@type":"ListItem","position":4,"name":"统计","item":"https://dolisty.app/zh-cn/docs/focus/statistics"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-cn/docs">文档</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜索文档"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">网页应用</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><div class="lang__menu"><p class="lang__title">语言</p><ul><li><a href="/docs/focus/statistics" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/focus/statistics" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/focus/statistics" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/focus/statistics" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/focus/statistics" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/focus/statistics" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/focus/statistics" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/focus/statistics" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/focus/statistics" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/focus/statistics" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/focus/statistics" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/focus/statistics" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/focus/statistics" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/focus/statistics" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/focus/statistics" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/focus/statistics" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/focus/statistics" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/focus/statistics" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/focus/statistics" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/focus/statistics" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/focus/statistics" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/focus/statistics" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/focus/statistics" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">下载</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="文档菜单"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="文档分区">
+    <div class="tabs__in">
+      <a href="/zh-cn/docs/getting-started">入门</a>
+      <a href="/zh-cn/docs/tasks">任务</a>
+      <a href="/zh-cn/docs/organize">整理</a>
+      <a href="/zh-cn/docs/views">视图</a>
+      <a href="/zh-cn/docs/focus" aria-current="true">专注与游戏模式</a>
+      <a href="/zh-cn/docs/sync">同步与共享</a>
+      <a href="/zh-cn/docs/integrations">集成</a>
+      <a href="/zh-cn/docs/data">你的数据</a>
+      <a href="/zh-cn/docs/customize">自定义</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="文档">
+    <nav>
+<a class="side__home" href="/zh-cn/docs">文档首页</a>
+<p class="side__title">专注与游戏模式</p>
+<ul class="side__list"><li><a href="/zh-cn/docs/focus">概览</a></li><li><a href="/zh-cn/docs/focus/focus-timer">专注计时器</a></li><li><a href="/zh-cn/docs/focus/habits">习惯</a></li><li><a href="/zh-cn/docs/focus/karma">业力和成就</a></li><li><a href="/zh-cn/docs/focus/statistics" aria-current="page">统计</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="导航路径"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-cn/docs">文档</a></li><li><a href="/zh-cn/docs/focus">专注与游戏模式</a></li><li><span aria-current="page">统计</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>统计</h1>
+        <p class="lede">Dolisty 的统计：14、30 或 90 天内每天和每个项目完成的任务、新增任务、准时率、未完成和逾期任务以及专注分钟数。</p>
+      </header>
+      <div class="prose">
+<p>打开侧边栏<em>计划</em>部分中的 <span class="path">统计</span>，然后选择 <span class="path">14 天</span>、<span class="path">30 天</span> 或 <span class="path">90 天</span>。</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="平台"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux mac web">桌面版和网页版</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios">Android 和 iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux mac web"><p class="os-tabs__label">桌面版和网页版</p>
+<figure><img src="/assets/docs/desktop-stats.webp" alt="统计页面：已完成、每日、已添加、准时、未完成和专注等卡片，以及按天和按项目的图表" width="1240" height="800" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios"><p class="os-tabs__label">Android 和 iPhone</p>
+<figure class="phone"><img src="/assets/docs/android-stats.webp" alt="Android 上的统计" width="540" height="1200" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<table>
+<thead><tr><th>卡片或图表</th><th>显示内容</th></tr></thead>
+<tbody>
+<tr><td>已完成</td><td>该时间段内完成的任务</td></tr>
+<tr><td>每日</td><td>每天的平均数</td></tr>
+<tr><td>已添加</td><td>该时间段内创建的任务</td></tr>
+<tr><td>准时</td><td>有日期的任务中按时完成的比例</td></tr>
+<tr><td>未完成</td><td>当前未完成的任务，以及其中逾期的数量</td></tr>
+<tr><td>专注</td><td>已完成的<a href="/zh-cn/docs/focus/focus-timer">专注时段</a>的分钟数</td></tr>
+<tr><td>每日完成数</td><td>每天一个条形，并标出你完成任务最多的星期几</td></tr>
+<tr><td>每日专注分钟数</td><td>每天一个条形</td></tr>
+<tr><td>按项目</td><td>每个项目完成的任务数</td></tr>
+</tbody>
+</table>
+<p>所有数据都在你的设备上根据历史记录计算得出；不会发送到任何地方。</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新于 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-CN/focus/statistics.html">在 GitHub 上编辑此页</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有错误或遗漏？告诉我们</a>
+      </div>
+      <nav class="pager" aria-label="上一页和下一页">
+        <a class="pager__prev" href="/zh-cn/docs/focus/karma" rel="prev"><span>上一页</span><b>业力和成就</b></a>
+        <a class="pager__next" href="/zh-cn/docs/sync" rel="next"><span>下一页</span><b>同步与共享</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="没有找到与“{q}”相关的内容。换个词试试，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;在 GitHub 上提问&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜索文档，例如 重复、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜索文档"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>输入关键词搜索所有页面，或跳转到某个部分：</p>
+        <div class="search__quick"><a href="/zh-cn/docs/getting-started">入门</a><a href="/zh-cn/docs/tasks">任务</a><a href="/zh-cn/docs/organize">整理</a><a href="/zh-cn/docs/views">视图</a><a href="/zh-cn/docs/focus">专注与游戏模式</a><a href="/zh-cn/docs/sync">同步与共享</a><a href="/zh-cn/docs/integrations">集成</a><a href="/zh-cn/docs/data">你的数据</a><a href="/zh-cn/docs/customize">自定义</a><a href="/zh-cn/docs/help">获取帮助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>基于 MIT 许可证免费开源。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-cn/docs">文档</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交反馈</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">版本发布</a>
+      <a href="/feature-gaps">功能差异</a>
+      <a href="/trust">隐私与信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><div class="lang__menu"><p class="lang__title">语言</p><ul><li><a href="/docs/focus/statistics" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/focus/statistics" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/focus/statistics" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/focus/statistics" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/focus/statistics" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/focus/statistics" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/focus/statistics" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/focus/statistics" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/focus/statistics" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/focus/statistics" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/focus/statistics" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/focus/statistics" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/focus/statistics" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/focus/statistics" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/focus/statistics" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/focus/statistics" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/focus/statistics" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/focus/statistics" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/focus/statistics" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/focus/statistics" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/focus/statistics" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/focus/statistics" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/focus/statistics" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

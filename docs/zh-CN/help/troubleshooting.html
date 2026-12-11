@@ -1,0 +1,57 @@
+<!--
+title: 故障排除和常见问题
+nav: 故障排除
+seo: Dolisty 常见问题与故障排除
+description: Dolisty 常见问题解答：安装警告、收不到提醒、同步连不上、PowerShell 找不到 dolisty、网页版任务丢失。
+-->
+<p>最常见的问题及其解决方法。如果你的问题不在这里，请<a href="/docs/help">在 GitHub 上提交 issue</a>。</p>
+
+<h2>安装</h2>
+<details class="faq"><summary>Windows 提示“Windows 已保护你的电脑”。Dolisty 安全吗？</summary>
+<p>安装程序目前还没有使用付费的代码签名证书签名，所以 SmartScreen 无法识别它。它由 GitHub Actions 从公开源代码构建。请点击<b>更多信息</b>，然后点击<b>仍要运行</b>。</p></details>
+<details class="faq"><summary>macOS 提示无法打开 Dolisty，因为无法验证开发者。</summary>
+<p>Mac 应用目前尚未经过公证。在“应用程序”中右键点按 Dolisty，选择<b>打开</b>，然后再点一次<b>打开</b>。在 macOS 15 及更高版本上，请前往“系统设置”中的“隐私与安全性”，点按 Dolisty 旁边的<b>仍要打开</b>。</p></details>
+<details class="faq"><summary>Android 无法在旧版 Dolisty 上安装更新。</summary>
+<p>测试版本使用临时密钥签名，所以较新的版本可能无法更新较旧的版本。请先在设置中导出 JSON 备份，卸载 Dolisty，安装新的 APK，然后导入备份。</p></details>
+<details class="faq"><summary>我侧载的 iPhone 应用打不开了。</summary>
+<p>用免费 Apple ID 签名的应用会在 7 天后过期。连接手机，用 Sideloadly 重新签名应用（或让 Sideloadly 通过 Wi-Fi 自动刷新）。你的任务会保留。</p></details>
+
+<h2>命令行</h2>
+<details class="faq"><summary>PowerShell 提示“The term 'dolisty' is not recognized”（无法识别 dolisty）。</summary>
+<p>打开一个新的 PowerShell 窗口：安装期间已经打开的窗口看不到新的 PATH。如果仍然不行，请在 Dolisty 中打开 设置 → 终端命令，点击“添加 dolisty 命令”（或“修复”），然后打开一个新窗口。Dolisty 0.5.6 及更早版本不会把自己添加到 PATH；请更新到 0.5.7。</p></details>
+<details class="faq"><summary>如何在 Mac 上使用命令行？</summary>
+<p>打开 设置 → 终端命令，点击“添加 dolisty 命令”。它会把应用内的程序链接到 <code>/usr/local/bin/dolisty</code>，可能会要求输入管理员密码。然后打开一个新的终端窗口。</p></details>
+
+<h2>提醒</h2>
+<details class="faq"><summary>在 Windows 或 Mac 上收不到提醒。</summary>
+<p>确认系统设置中允许 Dolisty 发送通知，并且“请勿打扰”或“专注模式”已关闭。在 Dolisty 中，设置 → 偏好设置 → 显示测试提醒 可以立即显示一条提醒。任务需要有时间，或者有日期并在设置中设定了默认提醒时间，才会提醒你。</p></details>
+<details class="faq"><summary>在 Android 上提醒来得晚，或者根本收不到。</summary>
+<p>在 Dolisty 的设置中允许精确提醒，并在手机设置中把 Dolisty 的电池使用设为“无限制”。有些手机为了省电会阻止应用的闹钟。</p></details>
+<details class="faq"><summary>网页应用关闭后不会提醒我。</summary>
+<p>浏览器不允许已关闭的页面提醒你。请让网页应用保持打开（安装后可以留在后台），或者使用桌面或手机应用。</p></details>
+
+<h2>同步</h2>
+<details class="faq"><summary>使用 Wi-Fi 同步时，我的电脑之间互相找不到。</summary>
+<p>确认两台电脑使用完全相同的同步码，并且在同一网络中，同时在专用网络上允许 Dolisty 通过防火墙。办公室和访客网络通常会阻止设备发现：请在“其他电脑”中输入另一台电脑的地址。如果跨网络，请使用云同步。</p></details>
+<details class="faq"><summary>登录 Dropbox 失败。</summary>
+<p>Dropbox 限制了新应用可以关联的人数。花几分钟创建一个你自己的 Dropbox 应用，并把它的 App key 粘贴到“使用你自己的 Dropbox 应用”下；请参阅云同步页面。</p></details>
+<details class="faq"><summary>云同步提示无法读取文件。</summary>
+<p>这台设备的口令与写入该文件时使用的口令不同。请输入与其他设备相同的口令。Dolisty 绝不会覆盖它无法读取的文件。</p></details>
+<details class="faq"><summary>Android 支持云同步吗？</summary>
+<p>暂不支持。请与电脑进行 Wi-Fi 同步，或者在手机上安装支持云同步的网页应用。</p></details>
+
+<h2>数据</h2>
+<details class="faq"><summary>我的任务从网页应用中消失了。</summary>
+<p>网页应用把任务保存在浏览器的存储中。清除网站数据、使用无痕窗口或换一个浏览器都会从空白开始；而且除非网页应用已添加到主屏幕或程序坞，否则 Safari 会删除七天未打开的网站的存储。请恢复备份，或者开启云同步，让另一台设备保存一份副本。</p></details>
+<details class="faq"><summary>我的数据在哪里，如何备份？</summary>
+<p>在一个文件 data.json 中：Windows 上位于 %APPDATA%\Dolisty，Mac 上位于 ~/Library/Application Support/Dolisty，Linux 上位于 ~/.local/share/Dolisty。复制它，或者在设置中开启自动导出。</p></details>
+<details class="faq"><summary>如何迁移到新电脑？</summary>
+<p>在旧电脑上导出 JSON 备份并在新电脑上导入，或者在两台电脑上都设置 Wi-Fi 同步或云同步，让它们自动同步。</p></details>
+
+<h2>其他问题</h2>
+<details class="faq"><summary>Dolisty 真的免费吗？</summary>
+<p>是的。它基于 MIT 许可证开源，没有付费套餐、没有广告、没有账号，也没有遥测。</p></details>
+<details class="faq"><summary>Dolisty 在 App Store 或 Google Play 上架了吗？</summary>
+<p>还没有。Android APK 和 iPhone IPA 可以在下载页面获取，网页应用则可以在任何手机上使用。</p></details>
+<details class="faq"><summary>助手提示 Ollama 未运行。</summary>
+<p>从 ollama.com 安装 Ollama，启动它并拉取一个模型，然后点击“重试”。在网页应用中，请用 OLLAMA_ORIGINS=https://dolisty.app 启动 Ollama，让页面可以与它通信。</p></details>

@@ -1,0 +1,57 @@
+<!--
+title: Dépannage et FAQ
+nav: Dépannage
+seo: Dépannage Dolisty et questions fréquentes
+description: Réponses aux questions fréquentes sur Dolisty : alertes à l’installation, rappels absents, synchronisation qui échoue, dolisty dans PowerShell, tâches perdues.
+-->
+<p>Les questions les plus fréquentes, avec leurs solutions. Si la vôtre n’y est pas, <a href="/docs/help">ouvrez une issue sur GitHub</a>.</p>
+
+<h2>Installation</h2>
+<details class="faq"><summary>Windows affiche « Windows a protégé votre ordinateur ». Dolisty est-il sûr ?</summary>
+<p>L’installateur n’est pas encore signé avec un certificat de signature de code payant, donc SmartScreen ne le reconnaît pas. Il est compilé à partir du code source public par GitHub Actions. Cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.</p></details>
+<details class="faq"><summary>macOS indique que Dolisty ne peut pas être ouvert car le développeur ne peut pas être vérifié.</summary>
+<p>L’app Mac n’est pas encore notarisée. Faites un clic droit sur Dolisty dans Applications et choisissez <b>Ouvrir</b>, puis de nouveau <b>Ouvrir</b>. Sur macOS 15 et ultérieur, allez dans Réglages Système, Confidentialité et sécurité, et cliquez sur <b>Ouvrir quand même</b> à côté de Dolisty.</p></details>
+<details class="faq"><summary>Android refuse d’installer la mise à jour par-dessus mon ancien Dolisty.</summary>
+<p>Les versions de test sont signées avec une clé jetable, donc une version plus récente peut ne pas mettre à jour une plus ancienne. Exportez une sauvegarde JSON depuis les Paramètres, désinstallez Dolisty, installez le nouvel APK et importez la sauvegarde.</p></details>
+<details class="faq"><summary>Mon app iPhone installée par sideloading ne s’ouvre plus.</summary>
+<p>Les apps signées avec un identifiant Apple gratuit expirent après 7 jours. Branchez le téléphone et signez de nouveau l’app avec Sideloadly (ou laissez Sideloadly la renouveler par Wi-Fi). Vos tâches sont conservées.</p></details>
+
+<h2>Ligne de commande</h2>
+<details class="faq"><summary>PowerShell indique « Le terme 'dolisty' n’est pas reconnu ».</summary>
+<p>Ouvrez une nouvelle fenêtre PowerShell : les fenêtres ouvertes pendant l’installation ne voient pas le nouveau PATH. Si cela échoue encore, ouvrez Paramètres → Commande de terminal dans Dolisty, cliquez sur Ajouter la commande dolisty (ou Réparer) et ouvrez une nouvelle fenêtre. Dolisty 0.5.6 et les versions antérieures ne s’ajoutaient pas au PATH ; passez à la 0.5.7.</p></details>
+<details class="faq"><summary>Comment utiliser la ligne de commande sur un Mac ?</summary>
+<p>Ouvrez Paramètres → Commande de terminal et cliquez sur Ajouter la commande dolisty. Cela crée un lien du programme contenu dans l’app vers <code>/usr/local/bin/dolisty</code> et peut demander votre mot de passe administrateur. Ouvrez ensuite une nouvelle fenêtre de Terminal.</p></details>
+
+<h2>Rappels</h2>
+<details class="faq"><summary>Les rappels n’arrivent pas sur Windows ou Mac.</summary>
+<p>Vérifiez que les notifications de Dolisty sont autorisées dans les réglages du système et que Ne pas déranger ou Concentration est désactivé. Dans Dolisty, Paramètres, Préférences, Montrer un rappel de test en affiche un tout de suite. Pour vous rappeler quelque chose, une tâche a besoin d’une heure, ou d’une date avec une heure de rappel par défaut définie dans les Paramètres.</p></details>
+<details class="faq"><summary>Les rappels arrivent en retard sur Android, ou pas du tout.</summary>
+<p>Activez Autoriser les rappels exacts dans les Paramètres de Dolisty, et réglez l’utilisation de la batterie de Dolisty sur Non restreinte dans les réglages du téléphone. Certains téléphones bloquent les alarmes des apps pour économiser la batterie.</p></details>
+<details class="faq"><summary>L’app web ne me rappelle rien quand elle est fermée.</summary>
+<p>Les navigateurs ne permettent pas à une page fermée d’envoyer des rappels. Gardez l’app web ouverte (installée, elle peut rester en arrière-plan), ou utilisez l’app pour ordinateur ou pour téléphone.</p></details>
+
+<h2>Synchronisation</h2>
+<details class="faq"><summary>Mes ordinateurs ne se trouvent pas avec la synchronisation Wi-Fi.</summary>
+<p>Vérifiez que les deux utilisent exactement le même code de synchronisation et sont sur le même réseau, et autorisez Dolisty dans le pare-feu pour les réseaux privés. Les réseaux de bureau et invités bloquent souvent la détection : saisissez l’adresse de l’autre ordinateur sous Autres ordinateurs. Entre réseaux différents, utilisez la synchronisation cloud.</p></details>
+<details class="faq"><summary>La connexion à Dropbox échoue.</summary>
+<p>Dropbox limite le nombre de personnes qui peuvent lier une nouvelle app. Créez votre propre app Dropbox en quelques minutes et collez sa clé d’app sous Utiliser votre propre app Dropbox ; voir la page sur la synchronisation cloud.</p></details>
+<details class="faq"><summary>La synchronisation cloud indique que le fichier ne peut pas être lu.</summary>
+<p>Cet appareil a une phrase secrète différente de celle avec laquelle le fichier a été écrit. Saisissez la même phrase secrète que sur vos autres appareils. Dolisty n’écrase jamais un fichier qu’il ne peut pas lire.</p></details>
+<details class="faq"><summary>Android a-t-il la synchronisation cloud ?</summary>
+<p>Pas encore. Utilisez la synchronisation Wi-Fi avec votre ordinateur, ou installez sur le téléphone l’app web, qui a la synchronisation cloud.</p></details>
+
+<h2>Données</h2>
+<details class="faq"><summary>Mes tâches ont disparu de l’app web.</summary>
+<p>L’app web conserve les tâches dans le stockage du navigateur. Après un effacement des données du site, dans une fenêtre privée ou dans un autre navigateur, elle démarre vide, et Safari supprime le stockage des sites non ouverts depuis sept jours, sauf si l’app web est sur l’écran d’accueil ou dans le Dock. Restaurez une sauvegarde, ou activez la synchronisation cloud pour qu’un autre appareil garde une copie.</p></details>
+<details class="faq"><summary>Où sont mes données, et comment les sauvegarder ?</summary>
+<p>Dans un seul fichier, data.json : dans %APPDATA%\Dolisty sur Windows, ~/Library/Application Support/Dolisty sur Mac, ~/.local/share/Dolisty sur Linux. Copiez-le, ou activez Export automatique dans les Paramètres.</p></details>
+<details class="faq"><summary>Comment passer à un nouvel ordinateur ?</summary>
+<p>Exportez une sauvegarde JSON sur l’ancien et importez-la sur le nouveau, ou configurez la synchronisation Wi-Fi ou cloud sur les deux et laissez-les se synchroniser.</p></details>
+
+<h2>Tout le reste</h2>
+<details class="faq"><summary>Dolisty est-il vraiment gratuit ?</summary>
+<p>Oui. C’est un logiciel libre sous licence MIT, sans offre payante, sans publicité, sans compte et sans télémétrie.</p></details>
+<details class="faq"><summary>Dolisty est-il sur l’App Store ou Google Play ?</summary>
+<p>Pas encore. L’APK Android et l’IPA iPhone sont sur la page de téléchargement, et l’app web fonctionne sur n’importe quel téléphone.</p></details>
+<details class="faq"><summary>L’assistant indique qu’Ollama n’est pas lancé.</summary>
+<p>Installez Ollama depuis ollama.com, lancez-le et téléchargez un modèle, puis cliquez sur Réessayer. Dans l’app web, lancez Ollama avec OLLAMA_ORIGINS=https://dolisty.app pour que la page puisse communiquer avec lui.</p></details>

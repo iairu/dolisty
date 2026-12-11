@@ -1,0 +1,31 @@
+<!--
+title: Export și copii de rezervă
+seo: Exportați sarcinile și faceți automat copii de rezervă Dolisty
+description: Exportați Dolisty ca copie de rezervă JSON, CSV reimportabil, listă text sau calendar .ics și activați exportul automat periodic într-un dosar.
+-->
+<h2>Export</h2>
+<p>Deschideți <span class="path">Setări → Date</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Setări, Date: Exportați copie de rezervă JSON, Exportați CSV, Exportați listă text și Import" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Buton</th><th>Ce scrie</th><th>La ce folosește</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Exportați copie de rezervă JSON…</span></td><td>Tot: sarcini, proiecte, secțiuni, filtre, obiceiuri, șabloane, istoric și setări</td><td>Copii de rezervă și mutarea pe alt dispozitiv</td></tr>
+<tr><td><span class="path">Exportați CSV…</span></td><td>Fiecare sarcină cu toate câmpurile ei, într-un CSV care se poate importa înapoi</td><td>Foi de calcul, alte aplicații</td></tr>
+<tr><td><span class="path">Exportați listă text…</span></td><td>Sarcinile deschise ca listă cu liniuțe, indentată cu taburi</td><td>Aplicații de notițe, e-mail, imprimare</td></tr>
+<tr><td><span class="path">Exportați sarcinile cu dată ca .ics…</span> (la Calendare)</td><td>Sarcinile cu dată, ca evenimente de calendar</td><td>Aplicații de calendar; vedeți <a href="/docs/integrations/calendar-feeds">Fluxuri de calendar</a></td></tr>
+</tbody>
+</table>
+<p>Aplicațiile pentru telefon exportă și importă aceeași copie de rezervă JSON din Setări. În aplicația web, exporturile sunt descărcate de browser.</p>
+
+<h2>Export automat</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computer">
+<p>În <span class="path">Setări → Export automat</span>, bifați <span class="path">Scrie o copie de rezervă periodic</span>, setați intervalul în minute și faceți clic pe <span class="path">Alegeți dosarul…</span>. Dolisty scrie acolo o copie de rezervă JSON la intervalul ales și la închidere. Alegeți un dosar care are copie de rezervă sau este sincronizat (OneDrive, iCloud Drive, Dropbox, un NAS) și veți avea copii de rezervă la care nu trebuie să vă mai gândiți.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefoane și web">
+<p>Exportul automat are nevoie de un dosar în care să scrie, așa că există doar în aplicațiile pentru computer. Pe telefoane și în aplicația web, exportați din când în când o copie de rezervă sau activați <a href="/docs/sync">sincronizarea</a>, ca un alt dispozitiv să păstreze o copie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Restaurați o copie de rezervă</h2>
+<p>Importați copia de rezervă JSON cu <span class="path">Setări → Date → Import…</span>. Înregistrările ei sunt îmbinate cu ce aveți deja, așa că importarea de două ori a aceleiași copii nu dublează nimic.</p>

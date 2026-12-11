@@ -1,0 +1,61 @@
+<!--
+title: AI ऐप और Claude (MCP)
+nav: AI ऐप (MCP)
+seo: Claude, Cursor और दूसरे AI ऐप के साथ Dolisty
+description: Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio और Codex को MCP के ज़रिए आपके Dolisty कार्य पढ़ने और संभालने दें।
+-->
+<p>Dolisty में एक बिल्ट-इन <a href="https://modelcontextprotocol.io">MCP</a> सर्वर है, इसलिए Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex और कोई भी दूसरा MCP क्लाइंट आपके कहने पर आपके कार्य दिखा, जोड़, बदल और पूरे कर सकता है। जब तक आप इसे चालू नहीं करते, यह बंद रहता है, और यह Windows, Mac और Linux पर चलता है।</p>
+
+<h2>इसे चालू करें</h2>
+<ol class="steps">
+<li>साइडबार में <span class="path">इंटीग्रेशन</span> खोलें और <span class="path">AI ऐप (MCP)</span> कार्ड पर क्लिक करें। संस्करण 0.5.7 में यह <span class="path">सेटिंग्स → Claude (MCP)</span> से यहाँ आ गया।</li>
+<li><span class="path">AI ऐप को Dolisty इस्तेमाल करने दें</span> चुनें।</li>
+<li>चाहें तो <span class="path">केवल पढ़ना: AI ऐप कार्य देख सकते हैं पर बदल नहीं सकते</span> भी चुनें।</li>
+<li>नीचे बताए अनुसार अपना ऐप जोड़ें।</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="इंटीग्रेशन, AI ऐप (MCP): AI ऐप को Dolisty इस्तेमाल करने दें, केवल पढ़ना, और Claude Desktop, Cursor, VS Code और Windsurf, हर एक के साथ सेटिंग कॉपी करें और उसकी सेटिंग्स फ़ाइल कहाँ है"><figcaption>हर ऐप दिखाता है कि Dolisty ने उसे इस कंप्यूटर पर पाया या नहीं, और उसकी सेटिंग्स फ़ाइल कहाँ है।</figcaption></figure>
+
+<h2>कोई ऐप जोड़ें</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI और LM Studio</h3>
+<p>Dolisty को कंप्यूटर पर जो भी ऐप मिलता है, उसके लिए <span class="path">इस ऐप में जोड़ें</span> पर क्लिक करें: Dolisty खुद को उस ऐप की MCP सेटिंग्स फ़ाइल में लिख देता है और उसमें बाकी सब कुछ वैसा ही रखता है (टिप्पणियों वाली फ़ाइल आपके संपादित करने के लिए छोड़ दी जाती है)। ऐप फिर से शुरू करें। Dolisty की जगह बदलने के बाद <span class="path">अपडेट करें</span> एंट्री को ठीक करता है, और <span class="path">हटाएँ</span> उसे फिर से निकाल देता है।</p>
+<p>अगर कोई ऐप <em>इस कंप्यूटर पर नहीं मिला</em> है, तो <span class="path">सेटिंग कॉपी करें</span> पर क्लिक करें और वह ब्लॉक खुद उसकी सेटिंग्स फ़ाइल में चिपकाएँ। पेज हर ऐप के लिए फ़ाइल का नाम बताता है:</p>
+<table>
+<thead><tr><th>ऐप</th><th>सेटिंग्स फ़ाइल</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code और Codex</h3>
+<p>पेज पर दिखाई गई कमांड कॉपी करें और उसे एक बार टर्मिनल में चलाएँ। यह कुछ ऐसी दिखती है, आपके Dolisty के पाथ के साथ:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Windows पर पाथ आमतौर पर <code>"C:\Program Files\Dolisty\dolisty.exe"</code> होता है; Mac पर <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>।</p>
+<h3>कोई भी दूसरा MCP क्लाइंट</h3>
+<p>पेज एक सामान्य कमांड दिखाता है: क्लाइंट को <code>dolisty mcp</code> शुरू करना चाहिए और उससे स्टैंडर्ड इनपुट और आउटपुट पर बात करनी चाहिए।</p>
+
+<h2>ऐप क्या कर सकता है</h2>
+<table>
+<thead><tr><th>टूल</th><th>क्या करता है</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>कोई दृश्य (आज, आगामी, इनबॉक्स…) या कोई भी <a href="/docs/organize/filters">फ़िल्टर क्वेरी</a> दिखाता है</td></tr>
+<tr><td><code>get_task</code></td><td>किसी एक कार्य को उसके नोट्स और उप-कार्यों के साथ पढ़ता है</td></tr>
+<tr><td><code>list_projects</code></td><td>प्रोजेक्ट और सेक्शन दिखाता है</td></tr>
+<tr><td><code>add_task</code></td><td>त्वरित जोड़ सिंटैक्स में एक कार्य जोड़ता है, उप-कार्यों के साथ</td></tr>
+<tr><td><code>add_task_list</code></td><td>डैश वाली या इंडेंट की गई सूची जोड़ता है</td></tr>
+<tr><td><code>update_task</code></td><td>किसी कार्य का शीर्षक, तारीखें, प्राथमिकता, प्रोजेक्ट, टैग, ज़िम्मेदार व्यक्ति, नोट्स बदलता है</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>किसी कार्य को पूरा करता है या हटाता है</td></tr>
+<tr><td><code>add_project</code></td><td>एक प्रोजेक्ट जोड़ता है</td></tr>
+</tbody>
+</table>
+<p><span class="path">केवल पढ़ना</span> चालू होने पर ऐप को केवल पहले तीन मिलते हैं। फिर ऐसी बातें पूछें: "What's on my plate today in Dolisty?" या "Add the action items from this email to my Work project in Dolisty."</p>
+
+<h2>गोपनीयता</h2>
+<ul>
+<li>ऐप <code>dolisty mcp</code> खुद शुरू करता है और उससे स्टैंडर्ड इनपुट और आउटपुट पर बात करता है। कोई नेटवर्क पोर्ट नहीं खोला जाता।</li>
+<li>यह उसी डेटा फ़ाइल पर काम करता है जिस पर विंडो, और विंडो बदलावों को अपने आप ले लेती है।</li>
+<li><span class="path">AI ऐप को Dolisty इस्तेमाल करने दें</span> का चुनाव हटाने से हर ऐप की पहुँच एक साथ बंद हो जाती है: सर्वर शुरू होने से मना कर देता है, और पहले से चल रहा सर्वर हर कॉल से मना कर देता है।</li>
+<li>ऐप जो पढ़ता है वह उसकी AI सेवा, जैसे Claude (Anthropic), को भेजा जाता है, ठीक वैसे ही जैसे आप उसे जो कुछ भी दिखाते हैं। अगर आपके कार्य इसी कंप्यूटर पर रहने चाहिए, तो इसे बंद रखें; <a href="/docs/integrations/assistant">Ollama सहायक</a> सब कुछ लोकल रखता है।</li>
+</ul>

@@ -1,0 +1,35 @@
+<!--
+title: Datum, upprepningar, deadlines och längder
+nav: Datum och upprepningar
+seo: Förfallodatum, upprepningar, deadlines och längder
+description: Ge uppgifter datum och tid, låt dem upprepas med några timmars, dagars, veckors eller månaders mellanrum, sätt en separat deadline och ange hur lång tid de tar.
+-->
+<p>Dolisty håller reda på fyra sorters tid för en uppgift, och alla är valfria: <b>datumet</b> (och tiden) då du planerar att göra den, en <b>upprepning</b>, en <b>deadline</b> då den måste vara klar, och en <b>längd</b>.</p>
+
+<h2>Datum och tid</h2>
+<p>Skriv dem i <a href="/docs/tasks/quick-add">snabbtillägget</a> (<code>friday 3pm</code>) eller i uppgiftsfönstrets fält <span class="path">Datum</span> och <span class="path">Tid</span>. En uppgift med datum visas i <a href="/docs/organize/smart-views">I dag eller Kommande</a> den dagen och i <a href="/docs/views/calendar">kalendern</a>; en uppgift med tid får också en påminnelse vid den tiden om påminnelser är påslagna. Ett datum som har passerat blir rött och flyttar uppgiften till <em>Försenade</em> högst upp i I dag.</p>
+<p>Om du snabbt vill ändra datum högerklickar du på en uppgift och använder <span class="path">Datum</span> (i dag, i morgon, nästa vecka, inget datum, eller skriv ett), drar den till en annan dag i kalendern eller i Kommande, eller använder <a href="/docs/views/plan-my-day">Planera min dag</a>.</p>
+<p>Tider visas som 9:00 AM på engelska och som 09:00 på alla andra språk. Veckan börjar på måndag eller söndag, som du väljer i <span class="path">Inställningar → Inställningar</span>.</p>
+
+<h2>Upprepningar</h2>
+<p>En upprepad uppgift har en regel. När du bockar av den försvinner den inte: den flyttas till nästa datum, och slutförandet loggas, ger karma och räknas i statistiken.</p>
+<table>
+<thead><tr><th>Regel</th><th>Skriv</th></tr></thead>
+<tbody>
+<tr><td>Med några timmars mellanrum</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Varje dag, eller med några dagars mellanrum</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Vardagar (måndag till fredag)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Valda veckodagar</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Med några veckors mellanrum</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Med några månaders eller års mellanrum</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Vid en viss tid</td><td>lägg till tiden: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Uppgiftsfönstrets fält <span class="path">Upprepa</span> tar emot samma ord och visar regeln i klartext på uppgiften (<em>Varje fre kl. 16.00</em>). <span class="path">Sluta upprepa</span> gör den till en vanlig uppgift. På mobilerna väljer du Dagligen, Vardagar, Varje vecka, Varje månad eller Varje år, eller skriver en regel.</p>
+<div class="callout"><p>Nästa datum är regelns nästa datum efter det ögonblick då du bockar av uppgiften. En uppgift som gäller varje fredag kommer tillbaka nästa fredag, oavsett vilken dag du gjorde den; <code>every 3 days</code> kommer tillbaka tre dagar efter att du bockade av den. En deadline behåller samma avstånd till det nya datumet. Den slutförda kopian ligger kvar i <a href="/docs/organize/smart-views#logbook">Loggboken</a>.</p></div>
+
+<h2>Deadlines</h2>
+<p>En deadline anger när något måste vara klart, skilt från när du planerar att göra det. Skriv den inom klammerparenteser i snabbtillägget, <code>{friday}</code> eller <code>{dec 15}</code>, eller i uppgiftsfönstrets fält <span class="path">Deadline</span>. En uppgift kan ha båda: <em>planera den till måndag, klar senast fredag</em>. Deadlinen visas bredvid uppgiften med en flagga, blir röd när den har passerat och kan användas i <a href="/docs/organize/filters">filter</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Längder</h2>
+<p>En längd anger hur lång tid en uppgift tar: <code>for 45 min</code> eller <code>for 1h30m</code> i snabbtillägget, eller <code>45m</code>, <code>1h 30m</code> eller <code>3d</code> i uppgiftsfönstret. En uppgift med tid och längd fyller ut sin längd i kalenderns veckovy och sträcker sig över sina dagar i <a href="/docs/views/timeline">tidslinjen</a>. Dra i nederkanten av ett block i veckovyn för att ändra den.</p>

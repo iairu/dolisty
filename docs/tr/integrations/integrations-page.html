@@ -1,0 +1,41 @@
+<!--
+title: Entegrasyonlar sayfası
+nav: Entegrasyonlar sayfası
+new: 0.5.7
+seo: Dolisty'de Entegrasyonlar sayfası
+description: Dolisty'nin kenar çubuğunda her bağlantı için tek bir sayfa: yapay zekâ uygulamaları (MCP), webhook'lar, takvimler, eşitleme, asistan, komut satırı ve içe aktarma.
+-->
+<p>Dolisty 0.5.7, bağlandığı her şeyi tek bir sayfada toplar. Kenar çubuğunda fiş simgeli <span class="path">Entegrasyonlar</span> öğesine tıklayın. Geniş bir pencerede kenar çubuğunun en altında, <span class="path">Ayarlar</span>'ın hemen üstünde durur; dar bir pencerede veya kenar çubuğu çekmecesinde PLAN sayfalarından sonra gelir. Ayarlar'da da bir <span class="path">Entegrasyonlar'ı aç</span> düğmesi vardır.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Entegrasyonlar sayfası: Yapay zekâ uygulamaları (MCP), Webhook'lar, Takvimler, Bulut eşitleme, Wi-Fi üzerinden eşitle, Ollama asistanı, Tarayıcı ve e-posta, Komut satırı ve bağlantılar ile İçe ve dışa aktarma için, her biri Açık, Kapalı veya Hazır çipli dokuz kart"><figcaption>Masaüstü uygulamasında Entegrasyonlar sayfası. Kurulumunu kartların altında açmak için bir karta tıklayın.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac ve Linux">
+<p>Dokuz kartın tamamı masaüstünde çalışır.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Web uygulamasında da bu sayfa vardır. Yapay zekâ uygulamaları ve Wi-Fi üzerinden eşitleme gibi yalnızca masaüstü uygulamasının yapabildiği şeylerin kartlarında <em>Yalnızca masaüstü uygulaması</em> veya <em>Web uygulamasında yok</em> yazar. Komut satırı kartı bunun yerine web uygulamasının <code>?add&amp;text=</code> adresini gösterir.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android ve iPhone">
+<p>Telefon uygulamalarında Entegrasyonlar sayfası yoktur. Bulut eşitleme, Wi-Fi eşitleme ve asistan, telefonun Ayarlar bölümündedir.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Kartlar</h2>
+<p>Her kart ne yaptığını tek satırda söyler ve durumunu gösteren bir çip taşır: <b>Açık</b>, <b>Kapalı</b>, <b>Hazır</b> (kurulum olmadan çalışır), <b>Yalnızca masaüstü uygulaması</b> veya <b>Web uygulamasında yok</b>.</p>
+<table>
+<thead><tr><th>Kart</th><th>Ne yapar</th><th>Daha fazlası</th></tr></thead>
+<tbody>
+<tr><td>Yapay zekâ uygulamaları (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex görevlerinizi okur ve yönetir. Yalnızca masaüstü.</td><td><a href="/docs/integrations/claude-mcp">Yapay zekâ uygulamaları ve Claude (MCP)</a></td></tr>
+<tr><td>Webhook'lar</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack ve Discord değişikliklerden haberdar olur.</td><td><a href="/docs/integrations/webhooks">Webhook'lar</a></td></tr>
+<tr><td>Takvimler</td><td>Bir durum satırı, <span class="path">Takvim ayarlarını aç</span> ve <code>.ics</code> dışa aktarma.</td><td><a href="/docs/integrations/calendar-feeds">Takvim akışları</a>, <a href="/docs/integrations/google-calendar">Google Calendar eşitlemesi</a></td></tr>
+<tr><td>Bulut eşitleme</td><td>Ayarları yerinde gösterilen Dropbox veya WebDAV.</td><td><a href="/docs/sync/cloud-sync">Bulut eşitleme</a></td></tr>
+<tr><td>Wi-Fi üzerinden eşitle</td><td>Wi-Fi eşitleme ayarlarını açar. Yalnızca masaüstü.</td><td><a href="/docs/sync/wifi-sync">Wi-Fi eşitleme</a></td></tr>
+<tr><td>Ollama asistanı</td><td>Yerinde gösterilen asistan ayarları.</td><td><a href="/docs/integrations/assistant">Asistan</a></td></tr>
+<tr><td>Tarayıcı ve e-posta</td><td>Dolisty'ye kaydet yer imi ve <code>.eml</code> dosyalarını bırakma.</td><td><a href="/docs/integrations/save-from-other-apps">Diğer uygulamalardan kaydet</a></td></tr>
+<tr><td>Komut satırı ve bağlantılar</td><td><code>dolisty</code> örnekleri ve <code>dolisty:add</code> bağlantıları.</td><td><a href="/docs/integrations/command-line">Komut satırı</a></td></tr>
+<tr><td>İçe ve dışa aktarma</td><td><span class="path">İçe aktar…</span>, CSV ve JSON dışa aktarma.</td><td><a href="/docs/data/import">İçe aktarma</a>, <a href="/docs/data/export-and-backups">Dışa aktarma</a></td></tr>
+</tbody>
+</table>
+<p>Sayfadaki her şey kendi cihazınızda çalışır. Hiçbir şey bir Dolisty sunucusundan geçmez.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Koyu temada Entegrasyonlar sayfası"><figcaption>Aynı sayfa koyu temada.</figcaption></figure>
+<div class="callout"><p><b>Bir entegrasyon mu eksik?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">GitHub'da önerin</a>. Dolisty yalnızca Dolisty hesabı veya sunucusu olmadan çalışan entegrasyonları ekler.</p></div>

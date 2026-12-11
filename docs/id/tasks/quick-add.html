@@ -1,0 +1,70 @@
+<!--
+title: Tambah cepat
+seo: Sintaks tambah cepat: tanggal, prioritas, pengulangan
+description: Ketik tugas dalam satu baris: Dolisty membaca tanggal, waktu, prioritas p1 sampai p4, #proyek, @label, +orang, pengulangan, {tenggat}, dan durasi darinya.
+-->
+<p>Tambah cepat mengubah satu baris teks menjadi tugas yang lengkap. Ketik seperti Anda mengucapkannya, tekan <kbd>Enter</kbd>, dan Dolisty mengambil detailnya dari judul.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>menjadi tugas bernama <em>Draft the landing page copy</em>, jatuh tempo hari Jumat pukul 10.00, berdurasi dua jam, prioritas 2, di proyek Website, berlabel <em>writing</em>, dengan tenggat 15 Desember.</p>
+
+<h2>Tempat mengetik</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux, dan web">
+<ul>
+<li><b>Kolom tambah</b> di bagian atas setiap daftar (<kbd>N</kbd> langsung membawa Anda ke sana). Tugas yang ditambahkan di dalam proyek, bagian, atau label akan masuk ke sana.</li>
+<li><b>Tambah cepat</b> di atas halaman yang sedang dibuka: tekan <kbd>Q</kbd>.</li>
+<li><b>Dari aplikasi mana pun</b> (Windows dan Linux): tekan <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> selama Dolisty berjalan, bahkan dari baki sistem. Ubah atau matikan pintasan ini di <span class="path">Pengaturan → Tambah cepat dari mana saja</span>. Di Linux, fitur ini berfungsi di sesi X11; di Wayland, tetapkan perintah <code>dolisty --quick-add</code> ke sebuah tombol di pengaturan keyboard desktop Anda.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li><b>Kolom tambah</b> di bagian atas setiap daftar (<kbd>N</kbd> atau <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Tambah cepat</b> di atas halaman yang sedang dibuka: tekan <kbd>Q</kbd>.</li>
+<li><b>Dari aplikasi mana pun:</b> tekan <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> selama Dolisty berjalan (Dolisty bisa tetap di bilah menu dengan jendelanya ditutup). Ubah pintasan ini di <span class="path">Pengaturan → Tambah cepat dari mana saja</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android dan iPhone">
+<p>Ketik di kolom di bagian atas daftar mana pun. Di bawah kolom itu, pratinjau langsung menunjukkan apa yang dibaca Dolisty (tanggal, proyek, prioritas, dan seterusnya) sebelum Anda menambahkan tugas. Ketuk mikrofon untuk mengucapkan tugas sebagai gantinya; lihat <a href="/docs/getting-started/phone-apps">Aplikasi ponsel</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Yang dibaca Dolisty</h2>
+<table>
+<thead><tr><th>Anda mengetik</th><th>Artinya</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Tanggal jatuh tempo</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Hari tersebut yang berikutnya</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Tanggal dihitung dari hari ini</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Tanggal kalender</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Waktu</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioritas, p1 tertinggi; p4 berarti tanpa prioritas</td></tr>
+<tr><td><code>#Work</code></td><td>Proyek (dibuat jika belum ada)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Proyek dengan spasi; proyek yang sudah ada juga bisa tanpa tanda kutip</td></tr>
+<tr><td><code>@errands</code></td><td>Label (boleh lebih dari satu)</td></tr>
+<tr><td><code>+Anna</code></td><td>Ditugaskan ke Anna, di <a href="/docs/sync/shared-projects">proyek bersama</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Pengulangan</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Tenggat</a>, terpisah dari tanggal jatuh tempo</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Durasi</a></td></tr>
+<tr><td><code>!</code> di awal</td><td>Catatan tanpa kotak centang</td></tr>
+</tbody>
+</table>
+<p>Kata-kata yang tidak dipahami Dolisty tetap menjadi bagian judul. Kata-kata tambah cepat berbahasa Inggris di semua bahasa antarmuka, jadi <code>tomorrow</code> juga berfungsi di antarmuka bahasa Indonesia.</p>
+
+<h2>Contoh</h2>
+<table>
+<thead><tr><th>Diketik</th><th>Hasil</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Besok, prioritas 1, proyek Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Berulang setiap Jumat pukul 16.00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Mulai hari ini, lalu setiap tiga hari setelah Anda mencentangnya</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Tanpa tanggal jatuh tempo, tenggat 30 April, berdurasi tiga jam</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Catatan di Home, tanpa kotak centang</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Ditugaskan ke Mira, jatuh tempo hari Jumat</td></tr>
+</tbody>
+</table>
+
+<h2>Catatan tanpa kotak centang</h2>
+<p>Tugas yang judulnya diawali <code>!</code> ditampilkan sebagai catatan: tanpa lingkaran, tanpa karma, tidak ada yang perlu diselesaikan. Gunakan untuk informasi yang perlu ada di daftar, seperti kode pintu atau tautan.</p>
+
+<h2>Tempel banyak tugas sekaligus</h2>
+<p>Tempelkan beberapa baris ke kolom tambah, dan setiap baris menjadi tugas. Daftar bertanda (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) atau yang menjorok tetap mempertahankan strukturnya: baris yang menjorok menjadi subtugas, dan baris yang diakhiri <code>:</code> menjadi proyek atau bagian. Setiap baris bisa memakai sintaks tambah cepat. <kbd>Ctrl</kbd> <kbd>Z</kbd> membatalkan seluruh tempelan. Lihat <a href="/docs/data/import#paste-a-list">Menempelkan daftar</a>.</p>

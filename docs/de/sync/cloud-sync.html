@@ -1,0 +1,50 @@
+<!--
+title: Cloud-Synchronisierung mit Dropbox oder WebDAV
+nav: Cloud-Synchronisierung
+seo: Cloud-Sync über dein eigenes Dropbox oder WebDAV
+description: Synchronisiere Dolisty überall über deinen eigenen Dropbox- oder WebDAV-Speicher (Nextcloud, NAS), Ende-zu-Ende-verschlüsselt mit deiner Passphrase. Ohne Konto.
+-->
+<p>Für Geräte, die nicht im selben Netzwerk sind, und für die <a href="/docs/getting-started/web-app">Web-App</a> synchronisiert Dolisty über Speicher, den du bereits hast: dein Dropbox oder einen beliebigen WebDAV-Server wie Nextcloud, ownCloud oder ein NAS. Auch hier gibt es keinen Dolisty-Server und kein Konto.</p>
+<p>Deine Daten werden auf dem Gerät mit deiner Passphrase verschlüsselt, bevor sie es verlassen (PBKDF2-SHA256 mit 600.000 Runden, dann ChaCha20-Poly1305). Der Speicheranbieter verwahrt also nur Bytes, die er nicht lesen kann.</p>
+
+<h2>Einrichten</h2>
+<p>Mach das auf jedem Gerät: in den Desktop-Apps, in der Web-App und in der App für iPhone und iPad. Die Android-App hat noch keine Cloud-Synchronisierung; installiere unter Android stattdessen die Web-App.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Desktop und Web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Einstellungen, Cloud-Synchronisierung: Speicher Dropbox oder WebDAV, eine Passphrase, Mit Dropbox anmelden und Eigene Dropbox-App verwenden" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone und iPad">
+<p>Öffne die Einstellungen und dann <span class="path">Cloud-Synchronisierung</span>. Die Schritte sind dieselben wie unten.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Noch nicht verfügbar. Nutze die <a href="/docs/sync/wifi-sync">WLAN-Synchronisierung</a> oder <a href="https://dolisty.app/app/">die Web-App</a>, auf dem Handy installiert; sie hat Cloud-Synchronisierung.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Öffne <span class="path">Einstellungen → Cloud-Synchronisierung</span> und wähle <span class="path">Dropbox (Ordner „Apps“)</span> oder <span class="path">WebDAV (Nextcloud und andere)</span>.</li>
+<li>Gib eine Passphrase mit mindestens 8 Zeichen ein, auf jedem Gerät dieselbe. Niemand kann sie wiederherstellen: Ohne sie lässt sich die Kopie in der Cloud nicht lesen (die Aufgaben auf deinen Geräten bleiben erhalten).</li>
+<li><b>Dropbox:</b> Klicke auf <span class="path">Mit Dropbox anmelden</span> und erlaube Dolisty den Zugriff. Die Web-App kehrt direkt zurück; die Desktop-App zeigt <span class="path">Code von Dropbox</span>, wo du den Code einfügst, den Dropbox anzeigt, und dann auf <span class="path">Anmeldung abschließen</span> klickst. Dolisty sieht nur seinen eigenen Ordner (<em>Apps/Dolisty</em>), niemals den Rest deines Dropbox.<br><b>WebDAV:</b> Gib die <span class="path">Ordneradresse</span> ein (bei Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), deinen Benutzernamen und ein App-Passwort und klicke auf <span class="path">Verbinden</span>. Für die Web-App muss der Server Anfragen von <code>https://dolisty.app</code> erlauben (CORS).</li>
+<li>Die Einstellungen zeigen <em>Cloud-Synchronisierung ist an</em> und den Zeitpunkt der letzten Synchronisierung. <span class="path">Jetzt synchronisieren</span> synchronisiert sofort.</li>
+</ol>
+
+<h2>So funktioniert es</h2>
+<ul>
+<li>Dolisty legt eine einzige Datei, <code>dolisty.sync</code>, in diesem Ordner ab.</li>
+<li>Jedes Gerät liest sie alle 30 Sekunden und ein paar Sekunden nach jeder Änderung, führt sie mit seinen eigenen Aufgaben zusammen (die neueste Änderung jedes Eintrags gewinnt) und schreibt sie nur zurück, wenn in der Zwischenzeit niemand anderes geschrieben hat.</li>
+<li>Ein Gerät mit falscher Passphrase lehnt die Datei ab und überschreibt sie nie.</li>
+<li>Einstellungen und angehängte Dateien werden nicht synchronisiert. Die Anmeldung bleibt in den Einstellungen des jeweiligen Geräts.</li>
+<li><span class="path">Ausschalten und abmelden</span> beendet die Synchronisierung und vergisst die Anmeldung; deine Aufgaben bleiben auf dem Gerät.</li>
+</ul>
+
+<h2>Eigene Dropbox-App verwenden</h2>
+<p>Dropbox lässt eine neue App nur von einer begrenzten Zahl von Personen verknüpfen, bis Dropbox sie freigibt. Schlägt die Anmeldung aus diesem Grund fehl, erstelle in wenigen Minuten eine eigene Dropbox-App, die nur du nutzt. Öffne <span class="path">Eigene Dropbox-App verwenden</span> unter der Anmeldeschaltfläche:</p>
+<ol class="steps">
+<li>Klicke auf <span class="path">Dropbox App Console öffnen</span> und dann auf <span class="path">Create app → Scoped access → App folder</span>. Gib ihr einen beliebigen Namen ohne das Wort „Dropbox“, etwa <em>Dolisty sync Anna</em>.</li>
+<li>Hake auf dem Tab <span class="path">Permissions</span> <code>files.content.read</code> und <code>files.content.write</code> an und klicke auf <span class="path">Submit</span>.</li>
+<li>Lass auf dem Tab <span class="path">Settings</span> die Option <span class="path">Allow public clients (PKCE)</span> eingeschaltet. Die Desktop- und Handy-Apps brauchen keine Weiterleitungsadresse. Für die Web-App trägst du <code>https://dolisty.app/app/</code> unter <span class="path">OAuth 2 Redirect URIs</span> ein.</li>
+<li>Kopiere den <span class="path">App key</span> (niemals das App secret) auf jedem Gerät in Dolisty in das Feld <span class="path">App-Schlüssel</span>. Geräte mit verschiedenen Dropbox-Apps sehen einander nicht, weil jede App ihren eigenen Ordner hat.</li>
+</ol>
+<p>Die App kann im Entwicklungsstatus bleiben: Sie ist nur mit deinem eigenen Konto verknüpft.</p>
+
+<h2>Warum Dropbox und WebDAV</h2>
+<p>Dropbox ist der einzige große Anbieter, dessen Anmeldung vollständig im Browser ohne Server dazwischen funktioniert und angemeldet bleibt. Die Browser-Anmeldung von Google Drive braucht ein auf einem Server hinterlegtes Geheimnis oder jede Stunde eine neue Anmeldung, OneDrive meldet Browser-Apps alle 24 Stunden ab, MEGA bräuchte dein Passwort, und iCloud verlangt Apples kostenpflichtiges Entwicklerprogramm. WebDAV deckt alle ab, die ihren eigenen Speicher betreiben.</p>

@@ -1,0 +1,41 @@
+<!--
+title: Salvar de outros apps
+seo: Salve páginas da web, e-mails e textos no Dolisty
+description: Transforme uma página da web, um trecho, um e-mail ou uma mensagem em tarefa: o favorito Salvar no Dolisty, arquivos .eml, Serviços do Mac e mais.
+-->
+<p>Tudo o que você salva cai na <a href="/docs/organize/smart-views#inbox">Caixa de entrada</a> como tarefa: o título, o link e qualquer texto selecionado ou mensagem nas notas.</p>
+
+<h2>Do navegador: o favorito Salvar no Dolisty</h2>
+<ol class="steps">
+<li>Abra <span class="path">Configurações → Salvar de outros apps</span> e clique em <span class="path">Copiar o favorito “Salvar no Dolisty”</span>.</li>
+<li>No navegador, crie um novo favorito (mostre a barra de favoritos com <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), chame-o de <em>Salvar no Dolisty</em> e cole o texto copiado como endereço.</li>
+<li>Em qualquer página, clique no favorito. O título da página, o endereço dela e qualquer texto que você tenha selecionado viram uma tarefa.</li>
+</ol>
+<p>O favorito funciona em todos os navegadores e vai para o app para Windows, Linux ou Mac (que abre se estiver fechado) ou para o app web. Por trás, ele abre um link <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, que scripts e outros apps também podem abrir; o app web lê os mesmos campos de <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Configurações, Dados e Salvar de outros apps, com o botão para copiar o favorito Salvar no Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>E-mails</h2>
+<p>Salve um e-mail como arquivo <code>.eml</code> e solte-o na janela do Dolisty: o assunto vira o título, e o remetente, a data e a mensagem vão para as notas. Arraste as mensagens direto do Thunderbird ou do Apple Mail, ou use <span class="path">Fazer o download da mensagem</span> no Gmail e <span class="path">Salvar como</span> no Outlook na web.</p>
+
+<h2>Por plataforma</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menu Serviços:</b> selecione um texto em qualquer app e escolha <span class="path">menu do app → Serviços → Salvar no Dolisty</span>, ou clique nele com o botão direito e escolha <span class="path">Serviços → Salvar no Dolisty</span>.</li>
+<li><b>E-mails:</b> abra um arquivo <code>.eml</code> com o Dolisty pelo Finder, ou solte-o no ícone do Dolisty no Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows e Linux">
+<p>O instalador registra o tipo de link <code>dolisty:</code>, para que o favorito e os scripts possam abrir o Dolisty. Solte os arquivos <code>.eml</code> na janela.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Em qualquer app, toque em <span class="path">Compartilhar</span> e escolha <span class="path">Dolisty</span>: uma página da web, um e-mail ou uma mensagem vira uma tarefa.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<p>Use o favorito no Safari: adicione-o como favorito e depois abra-o pelos favoritos quando estiver em uma página. Ele abre o app web, ou o app nativo se o tipo de link estiver registrado.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>No Android, o app web instalado aparece na planilha de compartilhamento. O favorito abre o app web quando nenhum app para computador estiver instalado.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>A captura por voz nos celulares e o atalho global de adição rápida nos computadores são outras formas rápidas de adicionar; veja <a href="/docs/tasks/quick-add#where-to-type">Adição rápida</a>.</p>

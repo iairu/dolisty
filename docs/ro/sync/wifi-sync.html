@@ -1,0 +1,51 @@
+<!--
+title: Sincronizare prin Wi-Fi
+seo: Sincronizare între computere și telefoane prin Wi-Fi
+description: Sincronizați Dolisty între computere și telefoane din aceeași rețea Wi-Fi sau LAN cu un cod comun: fără server, fără cont, criptat, găsite automat.
+-->
+<p>Dispozitivele din aceeași rețea care cunosc același cod de sincronizare au aceleași sarcini. Comunică direct între ele, criptat cu o cheie derivată din cod; nimic nu trece printr-un server, nici al nostru, nici al altcuiva.</p>
+
+<h2>Activați-o</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac și Linux">
+<ol class="steps">
+<li>Deschideți <span class="path">Setări → Sincronizare între calculatoare</span> și bifați <span class="path">Sincronizează cu celelalte calculatoare ale mele</span>.</li>
+<li>Pe primul dispozitiv, faceți clic pe <span class="path">Cod nou</span>, apoi pe <span class="path">Copiați</span>. Tastați sau lipiți același cod pe fiecare dintre celelalte.</li>
+<li>Opțional, dați fiecărui dispozitiv un nume la <span class="path">Numele acestui calculator</span>.</li>
+<li>Dispozitivele se găsesc între ele în câteva secunde și se listează reciproc sub <span class="path">Alte calculatoare</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Deschideți Setări (rotița) și găsiți <span class="path">Sincronizare prin Wi-Fi</span>.</li>
+<li>Activați sincronizarea și tastați același cod ca pe computer.</li>
+<li>Android găsește singur computerele din aceeași rețea Wi-Fi.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone și iPad">
+<ol class="steps">
+<li>Deschideți Setări și găsiți <span class="path">Sincronizare prin Wi-Fi</span>.</li>
+<li>Activați sincronizarea și tastați același cod ca pe computer.</li>
+<li>Tastați adresa computerului, afișată pe computer în <span class="path">Setări → Sincronizare între calculatoare</span> (de exemplu <code>192.168.1.20</code>). iOS nu permite aplicațiilor să se descopere între ele în rețea.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Browserele nu pot deschide conexiuni de rețea către alte dispozitive, așa că aplicația web nu poate folosi sincronizarea prin Wi-Fi. Folosiți în schimb <a href="/docs/sync/cloud-sync">sincronizarea prin cloud</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Cum funcționează</h2>
+<ul>
+<li>Dispozitivele se anunță printr-un broadcast UDP pe portul <b>47322</b> și se sincronizează prin TCP pe portul <b>47321</b>.</li>
+<li>Totul este criptat cu ChaCha20-Poly1305, cu o cheie derivată din cod prin PBKDF2. Un dispozitiv cu alt cod nu poate citi nimic.</li>
+<li>Fiecare sarcină, proiect și filtru este îmbinat separat: câștigă cea mai nouă modificare, iar ștergerile se transmit și ele.</li>
+<li>Sincronizarea rulează cât timp aplicația este deschisă; un dispozitiv care a fost oprit recuperează totul când revine.</li>
+</ul>
+
+<h2>Când dispozitivele nu se găsesc</h2>
+<ul>
+<li>Unele rețele de birou, de hotel sau pentru oaspeți blochează broadcasturile sau izolează dispozitivele. Tastați adresa celuilalt dispozitiv sub <span class="path">Alte calculatoare</span>, de exemplu <code>192.168.1.20</code>.</li>
+<li>Permiteți accesul Dolisty prin firewall când Windows sau macOS întreabă, pentru rețelele private.</li>
+<li>Verificați că fiecare dispozitiv are exact același cod.</li>
+<li>Pentru dispozitive din rețele diferite, folosiți <a href="/docs/sync/cloud-sync">sincronizarea prin cloud</a>.</li>
+</ul>

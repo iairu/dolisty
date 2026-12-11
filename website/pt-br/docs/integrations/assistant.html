@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-docs="/pt-br/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um assistente de IA privado para suas tarefas com o Ollama · Documentação do Dolisty</title>
+<meta name="description" content="Converse com um modelo de IA local pelo Ollama: ele sugere tarefas, reagenda, edita e adiciona subtarefas depois que você aprova. Nada sai da sua rede.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/pt-br/docs/integrations/assistant">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/assistant">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/assistant">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/assistant">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/assistant">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/assistant">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/assistant">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/assistant">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/assistant">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/assistant">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/assistant">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/assistant">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/assistant">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/assistant">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/assistant">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/assistant">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/assistant">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/assistant">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/assistant">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Um assistente de IA privado para suas tarefas com o Ollama · Documentação do Dolisty">
+<meta property="og:description" content="Converse com um modelo de IA local pelo Ollama: ele sugere tarefas, reagenda, edita e adiciona subtarefas depois que você aprova. Nada sai da sua rede.">
+<meta property="og:url" content="https://dolisty.app/pt-br/docs/integrations/assistant">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentação do Dolisty: guias de todos os recursos no Windows, Mac, Linux, Android, iPhone e na web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Um assistente de IA privado para suas tarefas com o Ollama · Documentação do Dolisty">
+<meta name="twitter:description" content="Converse com um modelo de IA local pelo Ollama: ele sugere tarefas, reagenda, edita e adiciona subtarefas depois que você aprova. Nada sai da sua rede.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/pt-br/docs/integrations/assistant#page","url":"https://dolisty.app/pt-br/docs/integrations/assistant","name":"Assistente (Ollama)","headline":"Assistente (Ollama)","description":"Converse com um modelo de IA local pelo Ollama: ele sugere tarefas, reagenda, edita e adiciona subtarefas depois que você aprova. Nada sai da sua rede.","inLanguage":"pt-BR","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/assistant#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentação","item":"https://dolisty.app/pt-br/docs"},{"@type":"ListItem","position":3,"name":"Integrações","item":"https://dolisty.app/pt-br/docs/integrations"},{"@type":"ListItem","position":4,"name":"Assistente (Ollama)","item":"https://dolisty.app/pt-br/docs/integrations/assistant"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Pular para o conteúdo</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/pt-br/docs">Documentação</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Buscar na documentação"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar na documentação</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Recursos</a>
+      <a href="/app/" class="opt">App web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Português (Brasil)</span></summary><div class="lang__menu"><p class="lang__title">Idioma</p><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Baixar</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu da documentação"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Seções da documentação">
+    <div class="tabs__in">
+      <a href="/pt-br/docs/getting-started">Primeiros passos</a>
+      <a href="/pt-br/docs/tasks">Tarefas</a>
+      <a href="/pt-br/docs/organize">Organizar</a>
+      <a href="/pt-br/docs/views">Visualizações</a>
+      <a href="/pt-br/docs/focus">Foco e modo jogo</a>
+      <a href="/pt-br/docs/sync">Sincronização e compartilhamento</a>
+      <a href="/pt-br/docs/integrations" aria-current="true">Integrações</a>
+      <a href="/pt-br/docs/data">Seus dados</a>
+      <a href="/pt-br/docs/customize">Personalizar</a>
+      <a href="/pt-br/docs/help">Obter ajuda</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentação">
+    <nav>
+<a class="side__home" href="/pt-br/docs">Início da documentação</a>
+<p class="side__title">Integrações</p>
+<ul class="side__list"><li><a href="/pt-br/docs/integrations">Visão geral</a></li><li><a href="/pt-br/docs/integrations/integrations-page">Página Integrações <span class="dot-new" title="novo">novo</span></a></li><li><a href="/pt-br/docs/integrations/calendar-feeds">Feeds de calendário</a></li><li><a href="/pt-br/docs/integrations/google-calendar">Sincronização com o Google Agenda <span class="dot-new" title="novo">novo</span></a></li><li><a href="/pt-br/docs/integrations/assistant" aria-current="page">Assistente (Ollama)</a></li><li><a href="/pt-br/docs/integrations/claude-mcp">Apps de IA (MCP)</a></li><li><a href="/pt-br/docs/integrations/webhooks">Webhooks <span class="dot-new" title="novo">novo</span></a></li><li><a href="/pt-br/docs/integrations/save-from-other-apps">Salvar de outros apps</a></li><li><a href="/pt-br/docs/integrations/command-line">Linha de comando</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="/">Dolisty</a></li><li><a href="/pt-br/docs">Documentação</a></li><li><a href="/pt-br/docs/integrations">Integrações</a></li><li><span aria-current="page">Assistente (Ollama)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Assistente (Ollama)</h1>
+        <p class="lede">Converse com um modelo de IA local pelo Ollama: ele sugere tarefas, reagenda, edita e adiciona subtarefas depois que você aprova. Nada sai da sua rede.</p>
+      </header>
+      <div class="prose">
+<p>Pressione <kbd>A</kbd>, ou clique em <span class="path">Assistente</span> no canto superior direito, para abrir um painel de chat. Quem responde é um modelo rodando no seu próprio servidor <a href="https://ollama.com">Ollama</a>, no seu computador ou na sua rede, então nada do que você escreve e nenhuma tarefa que ele lê sai dali.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="O painel do assistente ao lado de Hoje: ele respondeu com um plano para o dia e três tarefas sugeridas, cada uma com um botão Adicionar" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="set-up-ollama"><a class="anchor" href="#set-up-ollama" aria-hidden="true" tabindex="-1">#</a>Configure o Ollama</h2>
+<ol class="steps">
+<li>Instale o Ollama pelo <a href="https://ollama.com/download">ollama.com</a> e inicie-o.</li>
+<li>Instale um modelo, por exemplo <code>ollama pull llama3.2</code> (pequeno e rápido) ou <code>ollama pull qwen3:8b</code> (melhor para planejar).</li>
+<li>Abra o assistente no Dolisty. Ele encontra o Ollama sozinho e lista seus modelos no topo do painel; escolha um.</li>
+</ol>
+<p>O Dolisty procura o Ollama nesta ordem:</p>
+<ul>
+<li>No mesmo computador (<code>127.0.0.1:11434</code>), ou onde <code>OLLAMA_HOST</code> apontar.</li>
+<li>Dentro do WSL 2, acessado a partir do Windows pelo encaminhamento de localhost do WSL, ou no próprio endereço da máquina WSL (para isso, inicie-o com <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>O Ollama para Windows, quando o próprio Dolisty roda dentro do WSL.</li>
+<li>Qualquer outro endereço digitado em <span class="path">Configurações → Assistente → Endereço do Ollama</span>, como um computador da sua rede.</li>
+</ul>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Plataforma"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="web">App web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows mac linux">Computador</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android e iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="web"><p class="os-tabs__label">App web</p>
+<p>No app web, o Ollama precisa permitir que a página converse com ele. Feche o Ollama e inicie-o com <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (no Windows, defina <code>OLLAMA_ORIGINS</code> nas variáveis de ambiente do sistema e reinicie o Ollama). O Chrome e o Edge passam então a deixar a página acessar o Ollama no mesmo computador; o Safari não.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="windows mac linux"><p class="os-tabs__label">Computador</p>
+<p>Não há mais nada para configurar: o app para computador conversa diretamente com o Ollama.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android e iPhone</p>
+<p>Digite o endereço do seu servidor Ollama (um computador da sua rede, como <code>http://192.168.1.20:11434</code>) nas configurações do assistente no app. Inicie o Ollama nesse computador com <code>OLLAMA_HOST=0.0.0.0</code> para que o celular consiga acessá-lo.</p>
+</div>
+</div>
+<p>Se o Ollama não for encontrado, o painel diz o motivo e como resolver, com <span class="path">Tentar de novo</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="O painel do assistente dizendo que o Ollama não está rodando, com passos para Windows, macOS, Linux, WSL e o navegador" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="what-it-can-do"><a class="anchor" href="#what-it-can-do" aria-hidden="true" tabindex="-1">#</a>O que ele pode fazer</h2>
+<p>O modelo recebe a data de hoje e suas tarefas abertas, então pode responder sobre elas e planejar com elas. Ele só pode propor mudanças nas tarefas enquanto esta opção estiver ligada (e ela vem ligada): <span class="path">Configurações → Assistente → Contar ao modelo minhas tarefas abertas, para que ele planeje com elas</span>.</p>
+<ul>
+<li><b>Sugerir novas tarefas.</b> Cada uma passa pela adição rápida, então datas, prioridades, projetos e etiquetas nelas são reconhecidos.</li>
+<li><b>Reagendar</b> <span class="badge-new">Novo na 0.5.7</span>: dar a uma tarefa outra data e outro horário, ou tirar a data dela.</li>
+<li><b>Editar</b> <span class="badge-new">Novo na 0.5.7</span>: renomear uma tarefa, substituir ou apagar as notas dela, adicionar ou remover etiquetas, mudar a prioridade, movê-la para um projeto ou para a Caixa de entrada, concluí-la ou excluí-la.</li>
+<li><b>Adicionar subtarefas</b> <span class="badge-new">Novo na 0.5.7</span> em qualquer tarefa, lidas com a sintaxe da adição rápida, então "Book flights fri p2" vira uma subtarefa para sexta-feira com prioridade 2.</li>
+<li><b>Ordenar a lista</b> (computador e web).</li>
+</ul>
+
+<h2 id="apply-what-it-proposes"><a class="anchor" href="#apply-what-it-proposes" aria-hidden="true" tabindex="-1">#</a>Aplicar o que ele propõe</h2>
+<p>O assistente responde no chat, e cada mudança que ele propõe aparece como uma linha abaixo da resposta, descrita em palavras, como <em>Due 2026-12-12 09:00: Reply to Mira about the venue</em>. Cada linha tem um botão <span class="path">Aplicar</span> (<span class="path">Adicionar</span> para novas tarefas e subtarefas), que depois passa a mostrar <span class="path">Aplicado</span> ou <span class="path">Adicionada</span>. Com duas linhas ou mais, <span class="path">Aplicar tudo</span> aplica todas juntas.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="O assistente propondo reagendar duas tarefas, aumentar uma prioridade, adicionar notas, adicionar uma etiqueta e adicionar duas subtarefas, cada uma com um botão Aplicar ou Adicionar, e Aplicar tudo" width="1440" height="900" loading="lazy" decoding="async"><figcaption>“Reagendar o que está atrasado”: cada mudança proposta espera por Aplicar.</figcaption></figure>
+<p>Nada muda até você pressionar um botão, e cada mudança é um passo de desfazer (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Se você confia nele, marque <span class="path">Configurações → Assistente → Aplicar as mudanças do assistente sem perguntar</span>; desfazer continua revertendo as mudanças.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="As mesmas propostas depois de Aplicar tudo, cada uma marcada como Aplicado ou Adicionada, com as tarefas alteradas na lista" width="1440" height="900" loading="lazy" decoding="async"></figure>
+
+<h2 id="things-to-ask"><a class="anchor" href="#things-to-ask" aria-hidden="true" tabindex="-1">#</a>O que pedir</h2>
+<ul>
+<li>“Planeje meu dia.” (também é um botão no topo do painel)</li>
+<li>“Reagende o que está atrasado.” (também é um botão no topo do painel)</li>
+<li>“Divida a tarefa aberta em subtarefas.” (abra uma tarefa primeiro)</li>
+<li>“Mova tudo sobre o lançamento para sexta e coloque como p1.”</li>
+<li>“Marque com @home tudo o que eu posso fazer em casa.”</li>
+<li>“Adicione uma nota à tarefa do dentista: levar a carteirinha do plano.”</li>
+<li>“Preciso reformar o banheiro até março. Sugira as tarefas.”</li>
+</ul>
+<p><span class="path">Nova conversa</span> recomeça; <span class="path">Fechar</span> (ou <kbd>A</kbd>) oculta o painel. <span class="path">Configurações → Assistente → Mostrar o painel do assistente</span> o mantém aberto.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Configurações, Assistente: mostrar o painel, endereço do Ollama, contar ao modelo minhas tarefas abertas, aplicar mudanças sem perguntar e Encontrar o Ollama" style="width:min(100%,820px)" width="966" height="230" loading="lazy" decoding="async"></figure>
+
+      </div>
+      <div class="doc-meta">
+        <span>Atualizado em 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/pt-BR/integrations/assistant.html">Editar esta página no GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Algo errado ou faltando? Conte para nós</a>
+      </div>
+      <nav class="pager" aria-label="Página anterior e próxima">
+        <a class="pager__prev" href="/pt-br/docs/integrations/google-calendar" rel="prev"><span>Anterior</span><b>Sincronização com o Google Agenda</b></a>
+        <a class="pager__next" href="/pt-br/docs/integrations/claude-mcp" rel="next"><span>Próxima</span><b>Apps de IA (MCP)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Nesta página">
+    <p class="toc__title">Nesta página</p>
+    <nav><ul><li class="l2"><a href="#set-up-ollama">Configure o Ollama</a></li><li class="l2"><a href="#what-it-can-do">O que ele pode fazer</a></li><li class="l2"><a href="#apply-what-it-proposes">Aplicar o que ele propõe</a></li><li class="l2"><a href="#things-to-ask">O que pedir</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nada encontrado para “{q}”. Tente outra palavra ou &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;pergunte no GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Buscar na documentação">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Busque na documentação, ex.: repetir, sincronização, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Buscar na documentação"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Digite para buscar em todas as páginas, ou vá direto para uma seção:</p>
+        <div class="search__quick"><a href="/pt-br/docs/getting-started">Primeiros passos</a><a href="/pt-br/docs/tasks">Tarefas</a><a href="/pt-br/docs/organize">Organizar</a><a href="/pt-br/docs/views">Visualizações</a><a href="/pt-br/docs/focus">Foco e modo jogo</a><a href="/pt-br/docs/sync">Sincronização e compartilhamento</a><a href="/pt-br/docs/integrations">Integrações</a><a href="/pt-br/docs/data">Seus dados</a><a href="/pt-br/docs/customize">Personalizar</a><a href="/pt-br/docs/help">Obter ajuda</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Livre e de código aberto, sob a licença MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/pt-br/docs">Documentação</a>
+      <a href="/pt-br/docs/help">Obter ajuda</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Enviar feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versões</a>
+      <a href="/feature-gaps">Recursos que faltam</a>
+      <a href="/trust">Privacidade e confiança</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Português (Brasil)</span></summary><div class="lang__menu"><p class="lang__title">Idioma</p><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

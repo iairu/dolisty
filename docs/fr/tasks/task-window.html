@@ -1,0 +1,53 @@
+<!--
+title: La fenêtre de tâche
+seo: La fenêtre de tâche : tous les détails d’une tâche
+description: Ouvrez une tâche pour régler priorité, dates, répétition, échéance, durée, rappels, projet, étiquettes et personne attribuée, et ajouter notes et fichiers.
+-->
+<p>Cliquez sur le titre d’une tâche (ou appuyez sur <kbd>Enter</kbd> sur une tâche sélectionnée) pour ouvrir sa fenêtre. Tout ce qui concerne la tâche tient sur une seule page : les propriétés à gauche, et les notes, sous-tâches, fichiers et commentaires à droite. <kbd>Esc</kbd> ou <span class="path">Fermer</span> la ferme ; chaque modification est enregistrée au fur et à mesure et peut être annulée.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux et web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="La fenêtre de tâche sur Windows avec les propriétés à gauche et les notes, sous-tâches, fichiers et commentaires à droite"></figure>
+<p>Dans une fenêtre étroite, les propriétés passent dans leur propre onglet <span class="path">Propriétés</span>, à côté de <span class="path">Détails</span> et <span class="path">Carte mentale</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="La fenêtre de tâche sur macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Une tâche sur Android avec notes, date, échéance, durée et répétition"></figure>
+<p>Touchez une tâche pour l’ouvrir. Les boutons en haut lancent une période de concentration, l’enregistrent comme modèle, la dupliquent et la suppriment.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone et iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Une tâche sur iPhone"></figure>
+<p>Touchez une tâche pour l’ouvrir. Passez de <span class="path">Détails</span> à <span class="path">Carte mentale</span> en haut de l’écran.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Propriétés</h2>
+<table>
+<thead><tr><th>Champ</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td>Priorité</td><td>P1 (rouge), P2 (orange), P3 (bleu) ou Aucune. Le cercle de la tâche en prend la couleur, et le libellé est toujours affiché aussi.</td></tr>
+<tr><td>Date et Heure</td><td>Quand vous prévoyez de la faire. Tapez <code>friday</code>, <code>12.12.</code> ou <code>in 3 days</code>, et une heure comme <code>9am</code> ou <code>14:30</code>.</td></tr>
+<tr><td>Répéter</td><td>Tapez une règle comme <code>every 2 weeks</code> ou <code>weekdays</code> ; <span class="path">Arrêter de répéter</span> la supprime. Voir <a href="/docs/tasks/dates-and-repeats#repeats">Répétitions</a>.</td></tr>
+<tr><td>Échéance</td><td>La date à laquelle elle doit être faite, indépendamment de la date où vous prévoyez de la faire.</td></tr>
+<tr><td>Durée</td><td><code>45m</code>, <code>1h 30m</code> ou <code>3d</code>. Détermine la taille de la tâche dans la vue semaine du calendrier et dans la frise.</td></tr>
+<tr><td>Rappels</td><td><span class="path">À l’heure d’échéance</span>, et autant de rappels antérieurs que vous voulez : tapez <code>10m</code>, <code>1h</code> ou <code>1d</code>. Voir <a href="/docs/tasks/reminders">Rappels</a>.</td></tr>
+<tr><td>Localisation</td><td><span class="path">Me le rappeler à un lieu</span>, en arrivant ou en partant. Voir <a href="/docs/tasks/reminders#location-reminders">Rappels de lieu</a>.</td></tr>
+<tr><td>Un jour</td><td>Range la tâche dans la liste <a href="/docs/organize/smart-views#someday">Un jour</a>, hors de la Boîte de réception.</td></tr>
+<tr><td>Projet et Section</td><td>L’endroit où se trouve la tâche. Boîte de réception signifie aucun projet.</td></tr>
+<tr><td>Étiquettes</td><td>Tapez une étiquette et appuyez sur <kbd>Enter</kbd> ; cliquez sur le × d’une étiquette pour la retirer.</td></tr>
+<tr><td>Attribuée à</td><td>Dans un <a href="/docs/sync/shared-projects">projet partagé</a>, la personne à qui revient la tâche.</td></tr>
+</tbody>
+</table>
+
+<h2>Notes, sous-tâches, fichiers et commentaires</h2>
+<ul>
+<li><b>Les notes</b> sont en Markdown : titres, listes, gras, liens et code. Cliquez sur <span class="path">Modifier</span> pour écrire et sur <span class="path">Fait</span> pour les voir mises en forme. Voir <a href="/docs/tasks/notes-files-comments">Notes, fichiers et commentaires</a>.</li>
+<li><b>Les sous-tâches</b> s’affichent avec une barre de progression. Tapez dans <span class="path">+ Ajouter une sous-tâche, appuyez sur Entrée</span> (la syntaxe de l’ajout rapide fonctionne), et cliquez sur une sous-tâche pour ouvrir sa propre fenêtre. Voir <a href="/docs/tasks/subtasks-and-mind-map">Sous-tâches et carte mentale</a>.</li>
+<li><b>Fichiers</b> : <span class="path">Joindre un fichier…</span> copie le fichier dans le dossier de données de Dolisty (dans l’app web, dans le stockage du navigateur). Les images et les fichiers texte s’affichent en aperçu dans la tâche.</li>
+<li><b>Les commentaires</b> forment un fil daté sous la tâche, avec un champ de recherche. Dans un projet partagé, chaque commentaire indique qui l’a écrit.</li>
+</ul>
+
+<h2>Dupliquer et supprimer</h2>
+<p><span class="path">Dupliquer</span> crée une copie avec ses sous-tâches. <span class="path">Supprimer</span> supprime la tâche et ses sous-tâches ; Dolisty demande d’abord confirmation, sauf si vous l’avez désactivé dans <span class="path">Paramètres → Préférences → Suppression</span>. Les deux peuvent être annulés avec <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>Le bas de la fenêtre indique quand la tâche a été créée.</p>

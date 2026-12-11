@@ -1,0 +1,34 @@
+<!--
+title: Megosztott projektek
+seo: Projekt megosztása és feladatok kiosztása
+description: Osszon meg egy Dolisty-projektet másokkal egy titkosított fájlon át egy közösen elérhető WebDAV-mappában. Feladatkiosztás +Névvel, és látszik, ki írt megjegyzést.
+-->
+<p>Egy projektet megoszthat másokkal, akik mind a saját Dolistyjukat használják, bármilyen platformon. Továbbra sincs Dolisty-szerver és fiók: a projekt egyetlen titkosított fájlban él egy olyan WebDAV-mappában, amelyet minden tag elér, például egy megosztott Nextcloud-mappában vagy egy NAS-on. A többi projektje nincs megosztva.</p>
+
+<h2>Projekt megosztása</h2>
+<ol class="steps">
+<li>Adja meg a <span class="path">Beállítások → Megosztott projektek → A neved</span> mezőt, hogy a többiek lássák, ki írt egy megjegyzést, és kinek szól egy feladat.</li>
+<li>Kattintson jobb gombbal a projektre az oldalsávon, és válassza a <span class="path">Projekt megosztása…</span> lehetőséget.</li>
+<li>Írja be a <span class="path">Fájl címe</span> mezőbe a címet (például <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; mappacím esetén a <code>dolisty.share</code> fájlt használja benne), a <span class="path">Felhasználónév</span> és az <span class="path">Alkalmazásjelszó</span> mezőt, valamint egy legalább 8 karakteres jelmondatot. Kattintson a <span class="path">Megosztás</span> gombra.</li>
+<li>Küldje el a többieknek a címet és a jelmondatot, például a <span class="path">Cím másolása</span> gombbal.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Beállítások, Megosztott projektek: A neved és Csatlakozás megosztott projekthez" style="width:min(100%,820px)"></figure>
+
+<h2>Csatlakozás megosztott projekthez</h2>
+<p>A <span class="path">Beállítások → Megosztott projektek</span> részen kattintson a <span class="path">Csatlakozás megosztott projekthez…</span> gombra, illessze be a kapott címet és jelmondatot, jelentkezzen be ugyanarra a WebDAV-szerverre, és kattintson a <span class="path">Csatlakozás</span> gombra. A projekt megjelenik, amint beolvasta.</p>
+
+<h2>Feladatok kiosztása</h2>
+<ul>
+<li>Írja be a gyors hozzáadásba, hogy <code>+Anna</code>, vagy válasszon egy személyt a feladatablak <span class="path">Felelős</span> mezőjében.</li>
+<li>Szűrjön az <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> vagy <code>unassigned</code> feltétellel. A kész <span class="path">Hozzám rendelt</span> szűrő egy kattintással elérhető a <span class="path">+ Szűrő</span> alatt.</li>
+<li>A <a href="/docs/integrations/command-line">parancssor</a> és a <a href="/docs/integrations/claude-mcp">Claude</a> is mutatja és beállítja a felelőst.</li>
+</ul>
+
+<h2>Hogyan működik</h2>
+<ul>
+<li>Csak az adott projekt feladatai, szakaszai és megjegyzései kerülnek a fájlba, a <a href="/docs/sync/cloud-sync">felhőszinkronizáláshoz</a> hasonlóan titkosítva.</li>
+<li>Minden módosítás feladatonként egyesül (a legújabb módosítás nyer). A törlések a projekten belül maradnak, és a projektből kihelyezett feladat a többiek példányaiból is kikerül.</li>
+<li>A megosztás addig fut, amíg az alkalmazás nyitva van, telefonokon pedig amíg a képernyőn van.</li>
+<li>A projekt megosztási beállításaiban a <span class="path">Megosztás leállítása</span> kilép a megosztott fájlból; a feladatok az eszközén maradnak.</li>
+<li>A Dropbox alkalmazásmappái nem oszthatók meg, ezért a megosztáshoz WebDAV kell.</li>
+</ul>

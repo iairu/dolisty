@@ -1,0 +1,41 @@
+<!--
+title: Feed kalender (.ics)
+nav: Feed kalender
+seo: Feed kalender: ekspor .ics langsung dan langganan
+description: Simpan tampilan kalender Dolisty mana pun dalam file .ics langsung dua arah, simpan salinan .ics tugas bertanggal, dan tampilkan acara dari kalender Google, Outlook, dan iCloud.
+-->
+<p>Dolisty memahami iCalendar (<code>.ics</code>), format yang dibaca setiap aplikasi kalender. Feed kalender berjalan dua arah: tugas Anda keluar ke kalender lain, dan acara dari kalender lain masuk ke tampilan kalender Dolisty.</p>
+
+<h2>File .ics langsung dari tampilan kalender</h2>
+<div class="callout new"><p><b>Baru di 0.5.7.</b> Tampilan kalender mana pun (Mendatang, sebuah proyek, label, atau filter tersimpan) bisa disimpan dalam file <code>.ics</code> langsung yang tersinkron dua arah. Hanya di desktop.</p></div>
+<ol class="steps">
+<li>Buka daftar yang Anda inginkan dan alihkan ke <a href="/docs/views/calendar">tampilan kalender</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klik <span class="path">Sinkronkan…</span> di ujung kanan bilah kalender lalu pilih <span class="path">Simpan dalam file .ics langsung…</span>.</li>
+<li>Pilih tempat menyimpan file. Dolisty langsung menulis tugas-tugas tampilan itu ke dalamnya dan menulisnya ulang setelah setiap perubahan. Tugas berwaktu menjadi acara sesuai <a href="/docs/tasks/dates-and-repeats#durations">durasinya</a>, tugas yang hanya bertanggal menjadi acara sepanjang hari, dan tugas yang membentang beberapa hari tetap mempertahankan panjangnya.</li>
+<li>Buka file itu sebagai kalender di Thunderbird, Evolution, Outlook, atau Apple Calendar, atau simpan di folder yang disinkronkan.</li>
+</ol>
+<p>Sinkronisasinya dua arah: Dolisty membaca file lagi setiap kali file berubah di disk (dalam sekitar 2 detik, dan setidaknya sekali semenit), jadi memindahkan, mengganti nama, atau mengedit acara di aplikasi yang menulis ke file itu, seperti Thunderbird atau Evolution, akan mengubah tugas di Dolisty. Aplikasi yang berlangganan file itu diminta memperbaruinya setiap 15 menit. <span class="path">Pengaturan → Sinkronisasi kalender</span> mencantumkannya dengan <span class="path">Sinkronkan sekarang</span>, <span class="path">Hentikan</span>, dan <span class="path">Tampilkan file</span>.</p>
+<p>Langganan <em>From URL</em> di Google Calendar hanya bisa dibaca dan memerlukan alamat publik, jadi untuk Google, gunakan <a href="/docs/integrations/google-calendar">sinkronisasi Google Calendar</a> sebagai gantinya.</p>
+
+<h2>Simpan salinan .ics dari setiap tugas bertanggal</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Di <span class="path">Pengaturan → Kalender → Simpan salinan .ics</span>, klik <span class="path">Pilih file…</span>. Dolisty menulis setiap tugas bertanggal ke file itu dan menulisnya ulang setelah setiap perubahan. Berlangganan file itu dari Outlook, Thunderbird, atau Apple Calendar, atau simpan di folder yang disinkronkan. <span class="path">Hentikan</span> mematikannya. <span class="path">Ekspor tugas bertanggal sebagai .ics…</span> menulis salinan sekali jadi sebagai gantinya.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplikasi web tidak bisa menjaga sebuah file tetap diperbarui, tetapi <span class="path">Pengaturan → Kalender → Ekspor tugas bertanggal sebagai .ics…</span> mengunduh salinan yang bisa Anda impor ke kalender apa pun.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android dan iPhone">
+<p>Aplikasi ponsel tidak menulis file <code>.ics</code>. Simpan feed di komputer, atau gunakan ekspor dari aplikasi web.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Di baris perintah, <code>dolisty export-ics ~/tasks.ics</code> menulis file yang sama, siap untuk skrip terjadwal.</p>
+
+<h2>Tampilkan kalender lain di Dolisty</h2>
+<p>Acara dari kalender Anda yang lain bisa tampil di tampilan kalender Dolisty, berwarna abu-abu, di samping tugas Anda. Acara dibaca ulang setiap 10 menit dan tidak pernah diubah oleh Dolisty.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Pengaturan, Kalender: Tampilkan acara dari, dengan Tambah file .ics dan Ekspor tugas bertanggal sebagai .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Lewat alamat</b> (desktop): tempelkan alamat iCal rahasia sebuah kalender (<code>https://…</code> atau <code>webcal://…</code>) di bawah <span class="path">Pengaturan → Kalender → Tampilkan acara dari</span> lalu klik <span class="path">Ikuti</span>. Di Google Calendar, buka <span class="path">Settings and sharing</span> kalender itu dan salin <em>Secret address in iCal format</em>. Di Outlook, publikasikan kalender (<span class="path">Settings → Calendar → Shared calendars → Publish a calendar</span>) dan salin tautan ICS-nya. Di iCloud, bagikan kalender sebagai kalender publik dan salin tautannya.</li>
+<li><b>Dari file:</b> klik <span class="path">Tambah file .ics…</span> lalu pilih kalender yang diekspor sebagai <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Baca lagi</span> memperbarui sekarang; <span class="path">Hapus</span> berhenti mengikuti sebuah kalender. Untuk memasukkan acara kalender sebagai tugas, <a href="/docs/data/import">impor</a> file <code>.ics</code>-nya.</p>

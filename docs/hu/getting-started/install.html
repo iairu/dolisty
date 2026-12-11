@@ -1,0 +1,82 @@
+<!--
+title: A Dolisty telepítése
+seo: Dolisty telepítése Windowsra, Macre, Linuxra és telefonra
+description: A Dolisty letöltése és telepítése Windowsra, macOS-re, Linuxra, Androidra vagy iPhone-ra, vagy a webalkalmazás. Lépésről lépésre, a figyelmeztetések megoldásával.
+-->
+<p>Minden telepítő megtalálható a <a href="https://dolisty.app/#download">kezdőlap letöltési részén</a>, amely mindig a legújabb kiadásra mutat, valamint a <a href="https://github.com/iairu/dolisty/releases">GitHub kiadási oldalán</a>. Válassza ki a platformját:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Töltse le a <code>Dolisty-&lt;version&gt;-x64.msi</code> fájlt (vagy az azt tartalmazó <code>.zip</code> fájlt, ha a böngészője vagy a cége letiltja az <code>.msi</code> letöltéseket).</li>
+<li>Nyissa meg. A telepítővarázsló megjeleníti a licencet, majd a számítógép összes felhasználója számára telepíti a Dolistyt, és hozzáadja a Start menühöz.</li>
+<li>Ha a Windows SmartScreen azt írja, hogy <em>A Windows megvédte a számítógépet</em>, kattintson a <span class="path">További információ → Futtatás mindenképp</span> lehetőségre. A telepítő még nincs fizetős tanúsítvánnyal aláírva; a GitHub Actions készíti a nyilvános forráskódból.</li>
+<li>Indítsa el a <span class="path">Dolisty</span> alkalmazást a Start menüből.</li>
+</ol>
+<p>A telepítő a <code>dolisty</code> parancsot is felveszi a <code>PATH</code> változóba, így a <a href="/docs/integrations/command-line">parancssor</a> működik a PowerShellben és a Parancssorban. Telepítés után nyisson új terminálablakot. Ha a <code>dolisty</code> parancs továbbra sem található, használja a <span class="path">Beállítások → Terminálparancs → A dolisty parancs hozzáadása</span> lehetőséget.</p>
+<p>Az eltávolításhoz nyissa meg a <span class="path">Gépház → Alkalmazások → Telepített alkalmazások</span> részt (Windows 10 alatt: <span class="path">Alkalmazások és funkciók</span>), keresse meg a Dolistyt, és válassza az <span class="path">Eltávolítás</span> lehetőséget. A feladatai a <code>%APPDATA%\Dolisty</code> mappában maradnak, amíg azt nem törli.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Töltse le a <code>Dolisty-&lt;version&gt;-macos.dmg</code> fájlt. Natívan fut Apple siliconos és Intel-alapú Maceken is.</li>
+<li>Nyissa meg a lemezképet, és húzza a <span class="path">Dolisty</span> alkalmazást az <span class="path">Alkalmazások</span> mappába.</li>
+<li>Az alkalmazást az Apple még nem hitelesítette (notarizálta), ezért első alkalommal kattintson jobb gombbal (vagy Control-kattintással) a Dolistyra az Alkalmazások mappában, válassza a <span class="path">Megnyitás</span> lehetőséget, majd ismét a <span class="path">Megnyitás</span> gombot. macOS 15 vagy újabb rendszeren, ha nincs Megnyitás gomb, lépjen a <span class="path">Rendszerbeállítások → Adatvédelem és biztonság</span> részre, görgessen le, és kattintson a Dolisty melletti <span class="path">Megnyitás mindenképp</span> gombra.</li>
+<li>Ettől kezdve úgy nyithatja meg, mint bármely más alkalmazást.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="A Dolisty macOS-en a Ma nézettel, a Mac menüsorral és a közlekedési lámpa színű ablakgombokkal"><figcaption>A Dolisty Macen. A Mac menüsort, a <kbd>⌘</kbd> billentyűparancsokat és az emlékeztetőkhöz az Értesítési központot használja.</figcaption></figure>
+<p>Az eltávolításhoz húzza a Dolistyt az Alkalmazások mappából a Kukába. A feladatai a <code>~/Library/Application Support/Dolisty</code> mappában maradnak.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Válassza az AppImage-et, amely bármely disztribúción fut, vagy a <code>.deb</code> csomagot Debianhoz, Ubuntuhoz, Linux Minthez és rokonaikhoz.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Egyes disztribúciókon az AppImage-ekhez szükség van a <code>libfuse2</code> csomagra (Ubuntu 22.04 és újabb rendszeren: <code>sudo apt install libfuse2</code>).</p>
+<h3>Debian-csomag</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>A csomag felveszi a Dolistyt az alkalmazásmenübe, a <code>dolisty</code> parancsot pedig a <code>PATH</code> változóba. Eltávolítani a <code>sudo apt remove dolisty</code> paranccsal lehet. A feladatai a <code>~/.local/share/Dolisty</code> mappában maradnak.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Töltse le a telefonon a <code>Dolisty-&lt;version&gt;-android.apk</code> fájlt.</li>
+<li>Nyissa meg a letöltött fájlt. Az Android engedélyt kér az alkalmazások telepítésére a böngészőből vagy a fájlkezelőből; csak annak az alkalmazásnak engedélyezze.</li>
+<li>Koppintson a <span class="path">Telepítés</span>, majd a <span class="path">Megnyitás</span> gombra.</li>
+<li>Engedélyezze az értesítéseket, amikor a Dolisty kéri, hogy az emlékeztetők akkor is elérjék, amikor az alkalmazás be van zárva.</li>
+</ol>
+<p>A Dolisty még nincs fent a Google Playen. A tesztverziók eldobható kulccsal vannak aláírva, így ha az Android nem hajlandó frissíteni egy régebbi verziót, először távolítsa el azt (előtte exportáljon egy <a href="/docs/data/export-and-backups">biztonsági mentést</a>).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="A Dolisty Ma listája Androidon"><img src="/assets/docs/android-drawer.webp" alt="Az Android-alkalmazás oldalmenüje okos listákkal, projektekkel, szűrőkkel, címkékkel, fókusszal, szokásokkal, karmával és statisztikával"><figcaption>Az Android-alkalmazás: a Ma lista és az oldalmenü.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>A Dolisty még nincs fent az App Store-ban, ezért az <code>.ipa</code> fájlt saját maga telepíti a saját Apple ID-jával. Ehhez nem kell Mac: a <a href="https://sideloadly.io/">Sideloadly</a> Windowson is működik.</p>
+<ol class="steps">
+<li>Töltse le a számítógépére a <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> fájlt, és telepítse a Sideloadlyt.</li>
+<li>Csatlakoztassa kábellel az iPhone-t vagy iPadet, és koppintson rajta a <span class="path">Megbízható</span> gombra.</li>
+<li>Húzza az <code>.ipa</code> fájlt a Sideloadlyba, írja be az Apple ID-ját, és kattintson a <span class="path">Start</span> gombra. A Sideloadly aláírja az alkalmazást az Apple ID-jával, és telepíti.</li>
+<li>A telefonon kapcsolja be a <span class="path">Beállítások → Adatvédelem és biztonság → Fejlesztői mód</span> lehetőséget, és indítsa újra, amikor a rendszer kéri.</li>
+<li>Nyissa meg a <span class="path">Beállítások → Általános → VPN és eszközkezelés</span> részt, koppintson az Apple ID-jára, és jelölje megbízhatónak.</li>
+</ol>
+<p>Ingyenes Apple ID-val a sideloadinggal telepített alkalmazások 7 nap után nem nyílnak meg, amíg újra alá nem írja őket. A Sideloadly Wi-Fi-n keresztül automatikusan frissítheti az alkalmazást. A feladatai a frissítéskor megmaradnak.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="A Dolisty Ma listája iPhone-on"><img src="/assets/docs/ios-lists.webp" alt="A listák listája iPhone-on: Beérkezők, Ma, Közelgő, Valamikor, Napló, projektek, szűrők és címkék"><figcaption>Az iPhone-alkalmazás: a Ma lista és a listák listája.</figcaption></figure>
+<div class="callout tip"><p>Nem szeretne sideloadingot? Nyissa meg <a href="/docs/getting-started/web-app">a webalkalmazást</a> a Safariban, és adja hozzá a Főképernyőhöz. Offline is működik, és Dropboxon vagy WebDAV-on keresztül szinkronizál.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Nem kell semmit telepíteni: nyissa meg a <a href="https://dolisty.app/app/">dolisty.app/app</a> címet bármely modern böngészőben. Ha alkalmazásként szeretné a telefonján vagy a számítógépén tartani, telepítse:</p>
+<ul>
+<li><b>Chrome és Edge:</b> kattintson a címsor jobb oldalán lévő telepítés ikonra, vagy válassza a <span class="path">⋮ → Dolisty telepítése</span> lehetőséget.</li>
+<li><b>Safari iPhone-on és iPaden:</b> koppintson a <span class="path">Megosztás → Főképernyőhöz adás</span> lehetőségre.</li>
+<li><b>Safari Macen:</b> <span class="path">Fájl → Hozzáadás a Dockhoz</span>.</li>
+<li><b>Chrome Androidon:</b> <span class="path">⋮ → Hozzáadás a kezdőképernyőhöz</span> vagy <span class="path">Alkalmazás telepítése</span>.</li>
+</ul>
+<p>Hogy mire képes és mire nem, azt <a href="/docs/getting-started/web-app">A webalkalmazás</a> oldalon olvashatja.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ellenőrizze, hogy működik-e</h2>
+<p>A Dolisty üresen, a Ma nézetben nyílik meg. Írjon be egy feladatot a felül lévő mezőbe, például: <code>Try Dolisty tomorrow 9am p2</code>, és nyomja meg az <kbd>Enter</kbd> billentyűt. A feladat a Közelgő alatt jelenik meg, dátummal, időponttal és narancssárga prioritásgyűrűvel. Ezután kövesse <a href="/docs/getting-started/first-steps">Az első tíz perc</a> útmutatót.</p>
+<p>Előbb mintafeladatokkal nézne körül? Nyissa meg a <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> címet: betölti az itt látható összes képernyőképen használt bemutató adatokat, és semmit sem ment.</p>
+
+<h2>Frissítés</h2>
+<p>A Dolisty nem frissíti magát. Ha megjelenik egy új verzió, töltse le, és telepítse a régi fölé: a feladatai és a beállításai a helyükön maradnak. Az új verziókról úgy értesülhet, ha a GitHubon figyeli a <a href="https://github.com/iairu/dolisty/releases">kiadási oldalt</a> (<span class="path">Watch → Custom → Releases</span>). A webalkalmazás magától frissül, amikor legközelebb megnyitja.</p>
+
+<h2>Saját fordítás</h2>
+<p>A Dolisty nyílt forráskódú, MIT-licenc alatt. A <a href="https://github.com/iairu/dolisty#build-from-source">README</a> leírja, hogyan fordíthatja le az asztali alkalmazást Rusttal, a webalkalmazást Trunkkal, az Android-alkalmazást Gradle-lel és az iPhone-alkalmazást Xcode-dal.</p>

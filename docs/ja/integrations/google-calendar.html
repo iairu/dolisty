@@ -1,0 +1,64 @@
+<!--
+title: Google カレンダーと CalDAV の同期
+nav: Google カレンダーとの同期
+new: 0.5.7
+seo: Dolisty と Google カレンダーを無料で同期
+description: Dolisty の任意のカレンダービューを Google カレンダー、iCloud、Fastmail、Nextcloud と双方向に同期。時刻付き・複数日のタスクにも対応し、有料 API は不要。
+-->
+<p>Dolisty 0.5.7 では、任意のカレンダービューを Google、iCloud、Fastmail、Nextcloud、そのほかの CalDAV サーバーのカレンダーと同期できます。<span class="path">近日中</span>をカレンダービューで開いて同期すると、それらのタスクがスマートフォンや Web の Google カレンダー、そして Google カレンダーを読み込むすべてのアプリに表示されます。向こうで行った変更は Dolisty に戻ってきます。Google とのやり取りは、カレンダーアプリが昔から使っている方法(CalDAV とアプリ パスワード)で行い、Google の有料の Calendar API は使いません。Dolisty のサーバーも不要です。</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac、Linux">
+<p>カレンダー同期はデスクトップアプリにあります。Dolisty を開いている間に動作します。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="スマートフォンと Web">
+<p>カレンダー同期は Windows、Mac、Linux のアプリにしかありません。パソコンで設定すれば、同期されたタスクはスマートフォンの Google カレンダーにも表示されます。<a href="/docs/sync/cloud-sync">クラウド同期</a>を使っている場合、カレンダー同期の設定は暗号化されたファイルに入ってほかのパソコンにも送られます。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>カレンダービューから始める</h2>
+<ol class="steps">
+<li>カレンダーに表示したいリスト(<span class="path">近日中</span>、プロジェクト、タグ、保存したフィルターなど)を開き、<a href="/docs/views/calendar">カレンダービュー</a>(<kbd>V</kbd> <kbd>C</kbd>)に切り替えます。</li>
+<li>カレンダーのバーの右端にある<span class="path">同期…</span>をクリックし、<span class="path">Google カレンダーと同期…</span>または<span class="path">iCloud、Fastmail、Nextcloud、CalDAV と同期…</span>を選びます。</li>
+<li>Dolisty が<span class="path">設定 → カレンダー同期</span>を開きます。<span class="path">カレンダー表示</span>にはそのビューが、<span class="path">同期先</span>にはそのサービスが選ばれた状態になっています。</li>
+</ol>
+<p>同期が始まると、ビューのボタンは<span class="path">同期中 · N</span>と表示されます。<span class="path">設定 → カレンダー同期</span>から始めてビューを選ぶこともできます。すべてのタスク、近日中、今日、インボックス、いつか、任意のプロジェクト、保存したフィルター、タグから選べます。</p>
+
+<h2>Google カレンダーに接続する</h2>
+<p>Google では、カレンダーアプリが<em>アプリ パスワード</em>で接続できます。これは Dolisty 専用の別のパスワードで、いつでも取り消せます。無料で、Google Cloud のプロジェクトも必要ありません。</p>
+<ol class="steps">
+<li>Google アカウントの2段階認証プロセスがまだオンになっていなければ、オンにします。次に Dolisty で<span class="path">アプリ パスワードを作成</span>をクリックすると <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a> が開くので、Dolisty という名前のアプリ パスワードを作成します。</li>
+<li><span class="path">Gmail アドレス</span>と<span class="path">アプリ パスワード</span>を入力します。</li>
+<li>メインのカレンダー以外も同期したい場合(任意):<span class="path">同期するカレンダーを選ぶ</span>(<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>)を開き、カレンダーにチェックを入れて<span class="path">保存</span>をクリックします。続いて、それらの ID を<span class="path">その他のカレンダー</span>に1行に1つずつ貼り付けます。カレンダーの ID は、Google カレンダーの<span class="path">設定 → 対象のカレンダー → カレンダーの統合 → カレンダー ID</span>で確認できます。メインのカレンダーは、この手順なしで見つかります。</li>
+<li><span class="path">カレンダーを探す</span>をクリックします。</li>
+<li>選んだビューに使う Google カレンダーを選び、<span class="path">カレンダー同期を開始</span>をクリックします。</li>
+</ol>
+<p>複数のプロジェクトをそれぞれ別の Google カレンダーと一度に同期するには、代わりに<span class="path">プロジェクトと Google カレンダー</span>を使います。プロジェクトにチェックを入れ、それぞれにカレンダーを選んで、<span class="path">チェックしたプロジェクトの同期を開始</span>をクリックします。<span class="path">新しいプロジェクト:</span>を使うと、まだ対応するプロジェクトがない Google カレンダー用に Dolisty のプロジェクトを作れます。</p>
+<div class="callout warn"><p><b>知っておきたいこと:</b>Google カレンダーが保持できるのは予定だけで、ToDo は保持できません。新しい Google カレンダーは、先に Google カレンダーで作る必要があります。職場や学校のアカウントでは、アプリ パスワードがブロックされていることがよくあります。管理者に問い合わせるか、<a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">ライブ .ics ファイル</a>を使ってください。Google に接続を拒否された場合は、Dolisty がそのことを伝え、代わりにライブファイルを提案します。</p></div>
+
+<h2>iCloud、Fastmail、Nextcloud、そのほかの CalDAV サーバー</h2>
+<p><span class="path">同期先</span>でサービスを選び、アカウント名とアプリ パスワード(iCloud と Fastmail はアカウント設定で、Nextcloud は<span class="path">設定 → セキュリティ</span>で作成します)でサインインして、<span class="path">カレンダーを探す</span>をクリックし、カレンダーを1つ選んで<span class="path">カレンダー同期を開始</span>をクリックします。<span class="path">その他の CalDAV</span>では、サーバーのアドレスも入力します。</p>
+
+<h2>同期される内容</h2>
+<ul>
+<li>同期したビューのタスクだけで、それ以外は同期されません。</li>
+<li>タイトル、メモ、日付と時刻、長さ、優先度、タグ(カテゴリーとして)、繰り返し。</li>
+<li>時刻のあるタスクは、その<a href="/docs/tasks/dates-and-repeats#durations">所要時間</a>の長さの予定になります。日付だけのタスクは終日の予定になります。所要時間が複数日にわたるタスクや、日付より後に締め切りがあるタスクは、その期間にまたがる予定になります。</li>
+<li>どちらのアプリでの編集も反映されます。予定を移動するとタスクの日付と時刻が変わり、予定の名前を変えるとタスクの名前も変わります。両方で変更があった場合は、新しい方の編集が優先されます。</li>
+</ul>
+<p>Dolisty は60秒ごとに変更を確認し、こちらでの編集は約3秒後に送信します。同期ごとに<span class="path">今すぐ同期</span>と<span class="path">停止</span>があります。停止しても、カレンダーはそのまま残ります。</p>
+
+<h2>予定をタスクとして扱う</h2>
+<p><span class="path">設定 → カレンダー同期 → カレンダーの予定</span>で、相手のアプリで作られた予定をどう扱うかを決めます。</p>
+<ul>
+<li><b>タスクの横に表示</b>(既定):<a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">購読しているカレンダー</a>と同じように、Dolisty のカレンダービューにグレーで表示されます。</li>
+<li><b>すべての予定をタスクにする</b>:同期したカレンダーのすべての予定がタスクになり、日付のあるタスクはすべて予定になります(時刻がなければ終日)。タスクを完了しても予定は残ります。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="faq"><summary>Google カレンダーとの同期に費用はかかりますか?</summary>
+<p>かかりません。Dolisty は、Google の有料の Calendar API ではなく、すべての Google アカウントにある CalDAV のアクセスをアプリ パスワードで使います。間に Dolisty のサーバーもありません。</p></details>
+<details class="faq"><summary>Google のパスワードではなく、アプリ パスワードが必要なのはなぜですか?</summary>
+<p>Google は、アプリが通常のパスワードでカレンダーにサインインすることを許可していないためです。アプリ パスワードはこの用途にしか使えず、myaccount.google.com/apppasswords でいつでも取り消せます。保存されるのはパソコン上(クラウド同期を使っている場合は、暗号化された同期ファイルの中)だけです。</p></details>
+<details class="faq"><summary>スマートフォンで同期できますか?</summary>
+<p>カレンダー同期はデスクトップアプリで動作します。同期された予定は、ほかの予定と同じようにスマートフォンの Google カレンダーに表示されます。タスクは <a href="/docs/sync">Dolisty 自身の同期</a>で Dolisty のスマートフォンアプリに届きます。</p></details>

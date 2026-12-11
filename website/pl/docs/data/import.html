@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pl" data-docs="/pl/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import zadań z Todoist, TickTick i innych · Dokumentacja Dolisty</title>
+<meta name="description" content="Importuj zadania do Dolisty z Todoist, TickTick, dowolnego pliku CSV, kalendarzy .ics, list .txt i .md oraz kopii Dolisty lub 2DoListy, albo wklej listę.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/pl/docs/data/import">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/data/import">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/data/import">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/data/import">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/data/import">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/data/import">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/data/import">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/data/import">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/data/import">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/data/import">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/data/import">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/data/import">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/data/import">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/data/import">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/data/import">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/data/import">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/data/import">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/data/import">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/data/import">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/data/import">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/data/import">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/data/import">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/data/import">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/data/import">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/data/import">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Import zadań z Todoist, TickTick i innych · Dokumentacja Dolisty">
+<meta property="og:description" content="Importuj zadania do Dolisty z Todoist, TickTick, dowolnego pliku CSV, kalendarzy .ics, list .txt i .md oraz kopii Dolisty lub 2DoListy, albo wklej listę.">
+<meta property="og:url" content="https://dolisty.app/pl/docs/data/import">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentacja Dolisty: poradniki do każdej funkcji na Windows, Mac, Linux, Android, iPhone i w przeglądarce.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Import zadań z Todoist, TickTick i innych · Dokumentacja Dolisty">
+<meta name="twitter:description" content="Importuj zadania do Dolisty z Todoist, TickTick, dowolnego pliku CSV, kalendarzy .ics, list .txt i .md oraz kopii Dolisty lub 2DoListy, albo wklej listę.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/pl/docs/data/import#page","url":"https://dolisty.app/pl/docs/data/import","name":"Import","headline":"Import","description":"Importuj zadania do Dolisty z Todoist, TickTick, dowolnego pliku CSV, kalendarzy .ics, list .txt i .md oraz kopii Dolisty lub 2DoListy, albo wklej listę.","inLanguage":"pl","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/data/import#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentacja","item":"https://dolisty.app/pl/docs"},{"@type":"ListItem","position":3,"name":"Twoje dane","item":"https://dolisty.app/pl/docs/data"},{"@type":"ListItem","position":4,"name":"Import","item":"https://dolisty.app/pl/docs/data/import"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/pl/docs">Dokumentacja</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Przeszukaj dokumentację"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Szukaj w dokumentacji</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkcje</a>
+      <a href="/app/" class="opt">Aplikacja webowa</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Język"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Polski</span></summary><div class="lang__menu"><p class="lang__title">Język</p><ul><li><a href="/docs/data/import" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/data/import" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/data/import" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/data/import" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/data/import" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/data/import" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/data/import" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/data/import" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/data/import" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/data/import" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/pt-br/docs/data/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/data/import" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/data/import" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/data/import" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/data/import" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/data/import" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/data/import" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/data/import" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/data/import" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/data/import" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/data/import" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/data/import" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/data/import" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Pobierz</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentacji"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sekcje dokumentacji">
+    <div class="tabs__in">
+      <a href="/pl/docs/getting-started">Pierwsze kroki</a>
+      <a href="/pl/docs/tasks">Zadania</a>
+      <a href="/pl/docs/organize">Porządkowanie</a>
+      <a href="/pl/docs/views">Widoki</a>
+      <a href="/pl/docs/focus">Skupienie i tryb gry</a>
+      <a href="/pl/docs/sync">Synchronizacja i udostępnianie</a>
+      <a href="/pl/docs/integrations">Integracje</a>
+      <a href="/pl/docs/data" aria-current="true">Twoje dane</a>
+      <a href="/pl/docs/customize">Dostosowywanie</a>
+      <a href="/pl/docs/help">Uzyskaj pomoc</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentacja">
+    <nav>
+<a class="side__home" href="/pl/docs">Strona główna dokumentacji</a>
+<p class="side__title">Twoje dane</p>
+<ul class="side__list"><li><a href="/pl/docs/data">Przegląd</a></li><li><a href="/pl/docs/data/import" aria-current="page">Import</a></li><li><a href="/pl/docs/data/export-and-backups">Eksport i kopie zapasowe</a></li><li><a href="/pl/docs/data/privacy">Położenie danych i prywatność</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><ol><li><a href="/">Dolisty</a></li><li><a href="/pl/docs">Dokumentacja</a></li><li><a href="/pl/docs/data">Twoje dane</a></li><li><span aria-current="page">Import</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Import</h1>
+        <p class="lede">Importuj zadania do Dolisty z Todoist, TickTick, dowolnego pliku CSV, kalendarzy .ics, list .txt i .md oraz kopii Dolisty lub 2DoListy, albo wklej listę.</p>
+      </header>
+      <div class="prose">
+<p>Otwórz <span class="path">Ustawienia → Dane → Importuj…</span> i wybierz plik. Dolisty samo rozpoznaje format i dodaje zadania do tych, które już masz; nic nie zostaje zastąpione, a cały import to jeden krok cofania. W terminalu to samo robi <code>dolisty import &lt;file&gt;</code>.</p>
+
+<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true" tabindex="-1">#</a>Formaty</h2>
+<table>
+<thead><tr><th>Plik</th><th>Co zostaje przeniesione</th></tr></thead>
+<tbody>
+<tr><td>CSV z Todoist (projekt wyeksportowany jako szablon)</td><td>Zadania, podzadania według wcięć, sekcje, priorytety, etykiety, daty, powtarzanie, opisy</td></tr>
+<tr><td>Kopia zapasowa CSV z TickTick</td><td>Listy i foldery jako projekty, etykiety, podzadania, priorytety, daty, powtarzanie, ukończone zadania</td></tr>
+<tr><td>Dowolny CSV z kolumną tytułu (eksporty z Microsoft To Do i Outlooka, Any.do, Google Tasks, arkusze kalkulacyjne)</td><td>Tytuł, a także termin i godzina, priorytet, etykiety, notatki i stan ukończenia, jeśli takie kolumny istnieją</td></tr>
+<tr><td>Kalendarz <code>.ics</code></td><td>Zadania i wydarzenia jako zadania z datami i godzinami</td></tr>
+<tr><td>Listy <code>.txt</code> i <code>.md</code></td><td>Jedno zadanie w linii, z podzadaniami, projektami i sekcjami, jak opisano poniżej</td></tr>
+<tr><td>Kopia zapasowa JSON lub CSV z Dolisty</td><td>Wszystko</td></tr>
+<tr><td>Kopia zapasowa JSON z 2DoListy</td><td>Wszystko ze starej aplikacji</td></tr>
+</tbody>
+</table>
+<p>Gdzie znaleźć eksport w poszczególnych aplikacjach, opisuje strona <a href="/pl/docs/getting-started/switching">Przejście z innej aplikacji</a>.</p>
+
+<h2 id="paste-a-list"><a class="anchor" href="#paste-a-list" aria-hidden="true" tabindex="-1">#</a>Wklejanie listy</h2>
+<p>Wklej kilka linii do pola dodawania, a każda linia stanie się zadaniem. Te same zasady dotyczą plików <code>.txt</code> i <code>.md</code> oraz polecenia <code>dolisty add-list</code>:</p>
+<ul>
+<li>Myślnik, gwiazdka, plus, punktor, numer lub pole wyboru na początku (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) oznacza zadanie; <code>[x]</code> to zadanie ukończone.</li>
+<li>Linie wcięte tabulatorami lub spacjami pod zadaniem to jego podzadania.</li>
+<li>Linia zakończona <code>:</code> bez myślnika to nagłówek: projekt, jeśli zaczyna się przy lewej krawędzi, a sekcja, jeśli jest pod projektem.</li>
+<li>Linie bez myślnika pod zadaniem to jego notatki.</li>
+<li>W każdej linii zadania można używać <a href="/pl/docs/tasks/quick-add">składni szybkiego dodawania</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>tworzy projekt <em>Trip to Lisbon</em> z sekcją <em>Before</em>, zadaniami w niej (jedno z podzadaniem) oraz zadaniem bez sekcji. <kbd>Ctrl</kbd> <kbd>Z</kbd> cofa całe wklejenie.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Zaktualizowano 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/pl/data/import.html">Edytuj tę stronę na GitHubie</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Coś się nie zgadza lub czegoś brakuje? Daj nam znać</a>
+      </div>
+      <nav class="pager" aria-label="Poprzednia i następna strona">
+        <a class="pager__prev" href="/pl/docs/data" rel="prev"><span>Wstecz</span><b>Twoje dane</b></a>
+        <a class="pager__next" href="/pl/docs/data/export-and-backups" rel="next"><span>Dalej</span><b>Eksport i kopie zapasowe</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p class="toc__title">Na tej stronie</p>
+    <nav><ul><li class="l2"><a href="#formats">Formaty</a></li><li class="l2"><a href="#paste-a-list">Wklejanie listy</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nic nie znaleziono dla „{q}”. Spróbuj innego słowa albo &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;zapytaj na GitHubie&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Przeszukaj dokumentację">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Szukaj w dokumentacji, np. powtarzanie, synchronizacja, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Przeszukaj dokumentację"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Zacznij pisać, aby przeszukać wszystkie strony, albo przejdź do sekcji:</p>
+        <div class="search__quick"><a href="/pl/docs/getting-started">Pierwsze kroki</a><a href="/pl/docs/tasks">Zadania</a><a href="/pl/docs/organize">Porządkowanie</a><a href="/pl/docs/views">Widoki</a><a href="/pl/docs/focus">Skupienie i tryb gry</a><a href="/pl/docs/sync">Synchronizacja i udostępnianie</a><a href="/pl/docs/integrations">Integracje</a><a href="/pl/docs/data">Twoje dane</a><a href="/pl/docs/customize">Dostosowywanie</a><a href="/pl/docs/help">Uzyskaj pomoc</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Bezpłatne i otwarte oprogramowanie na licencji MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/pl/docs">Dokumentacja</a>
+      <a href="/pl/docs/help">Uzyskaj pomoc</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Wyślij opinię</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Wydania</a>
+      <a href="/feature-gaps">Brakujące funkcje</a>
+      <a href="/trust">Prywatność i zaufanie</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Język"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Polski</span></summary><div class="lang__menu"><p class="lang__title">Język</p><ul><li><a href="/docs/data/import" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/data/import" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/data/import" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/data/import" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/data/import" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/data/import" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/data/import" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/data/import" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/data/import" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/data/import" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/pt-br/docs/data/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/data/import" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/data/import" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/data/import" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/data/import" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/data/import" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/data/import" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/data/import" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/data/import" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/data/import" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/data/import" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/data/import" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/data/import" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

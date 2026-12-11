@@ -1,0 +1,41 @@
+<!--
+title: Salvare da altre app
+seo: Salvare pagine web, email e testo in Dolisty
+description: Trasforma una pagina web, una selezione, un'email o un messaggio condiviso in un'attività: il segnalibro Salva in Dolisty, i file .eml, i Servizi del Mac, la condivisione.
+-->
+<p>Tutto ciò che salvi finisce nella <a href="/docs/organize/smart-views#inbox">Posta in arrivo</a> come attività: il titolo, il link e l'eventuale testo selezionato o messaggio nelle note.</p>
+
+<h2>Dal browser: il segnalibro Salva in Dolisty</h2>
+<ol class="steps">
+<li>Apri <span class="path">Impostazioni → Salva da altre app</span> e fai clic su <span class="path">Copia il segnalibro «Salva in Dolisty»</span>.</li>
+<li>Nel browser, crea un nuovo segnalibro (mostra la barra dei preferiti con <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), chiamalo <em>Salva in Dolisty</em> e incolla il testo copiato come indirizzo.</li>
+<li>Su qualsiasi pagina, fai clic sul segnalibro. Il titolo della pagina, il suo indirizzo e l'eventuale testo selezionato diventano un'attività.</li>
+</ol>
+<p>Il segnalibro funziona in ogni browser e apre l'app per Windows, Linux o Mac (che si avvia se è chiusa) oppure l'app web. Dietro le quinte apre un link <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, che possono aprire anche script e altre app; l'app web legge gli stessi campi da <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Impostazioni, Dati e Salva da altre app, con il pulsante per copiare il segnalibro Salva in Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>Email</h2>
+<p>Salva un'email come file <code>.eml</code> e trascinala sulla finestra di Dolisty: l'oggetto diventa il titolo, e mittente, data e messaggio finiscono nelle note. Trascina i messaggi direttamente da Thunderbird o da Mail di Apple, oppure usa <span class="path">Scarica messaggio</span> in Gmail e <span class="path">Salva con nome</span> in Outlook sul web.</p>
+
+<h2>Per piattaforma</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menu Servizi:</b> seleziona del testo in qualsiasi app, poi scegli <span class="path">menu dell'app → Servizi → Salva in Dolisty</span>, oppure fai clic con il tasto destro e scegli <span class="path">Servizi → Salva in Dolisty</span>.</li>
+<li><b>Email:</b> apri un file <code>.eml</code> con Dolisty dal Finder, oppure trascinalo sull'icona di Dolisty nel Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows e Linux">
+<p>Il programma di installazione registra il tipo di link <code>dolisty:</code>, così il segnalibro e gli script possono aprire Dolisty. Trascina i file <code>.eml</code> sulla finestra.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>In qualsiasi app, tocca <span class="path">Condividi</span> e scegli <span class="path">Dolisty</span>: una pagina web, un'email o un messaggio diventa un'attività.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<p>Usa il segnalibro in Safari: aggiungilo ai preferiti, poi aprilo dai preferiti mentre sei su una pagina. Apre l'app web, oppure l'app nativa se il tipo di link è registrato.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>L'app web installata su Android compare nel menu di condivisione. Il segnalibro apre l'app web quando non è installata nessuna app desktop.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>L'inserimento vocale sui telefoni e la scorciatoia globale per l'aggiunta rapida sui computer sono altri modi veloci per inserire attività; vedi <a href="/docs/tasks/quick-add#where-to-type">Aggiunta rapida</a>.</p>

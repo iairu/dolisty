@@ -133,12 +133,13 @@ html{scroll-padding-top:76px}
 <div>
 <div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" stroke-dasharray="170 44" transform="rotate(-62 56 70)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Dolisty feature research · updated 11 Dec 2026</div>
 <h1>Dolisty now ranks first of eleven to-do and notes apps, and it has no cloud of its own</h1>
-<p class="lede">Dolisty covers 99% of the 57 features, ahead of TickTick (91%) and Todoist (88%), and no row is missing outright. It runs on Windows, Linux and Mac, Android and iPhone, and in the browser, with sync over Wi-Fi or through your own Dropbox or WebDAV folder, encrypted end to end. Version 0.5.7 brings two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that every terminal finds, an assistant that edits tasks and adds subtasks, an Integrations page with MCP setup and webhooks, and help on GitHub Issues. The calendar sync brings back something Todoist dropped. Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;. In Dolisty, events can become tasks and tasks become events, with a calendar per project. Help docs are the one partial row left. Rows marked <span class="bld">Building</span> show work in progress, which is not counted until it ships.</p>
+<p class="lede">Dolisty covers 96% of the 57 features, ahead of TickTick (91%) and Todoist (88%), and no row is missing outright. But a row marked as present is not always finished. Five features are partial, and 14 of the 57 are still a work in progress: they work, with rough edges that each row marked <span class="bld">In progress</span> spells out. The phone apps are not in the app stores, calendar sync is desktop only and untested against a real Google account, and the translations have not been reviewed by native speakers.</p>
+<p>Version 0.5.7 adds two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that terminals find, an assistant that edits tasks, an Integrations page with MCP setup and webhooks, and documentation at dolisty.app/docs. The calendar sync brings back something Todoist dropped: Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;.</p>
 <div class="kp">
 <div class="r"><b id="kDol"></b>Dolisty's coverage of the <span id="kN"></span> features</div>
 <div><b id="kMiss"></b>features Dolisty is missing</div>
 <div><b id="kOnly"></b>features Dolisty shares with at most one other app</div>
-<div><b id="kBld"></b>features being built right now</div>
+<div><b id="kBld"></b>features still a work in progress in Dolisty</div>
 </div>
 </div>
 <div>
@@ -152,12 +153,12 @@ html{scroll-padding-top:76px}
 
 <section class="band" id="matrix"><div class="wrap">
 <h2>Full feature matrix</h2>
-<p>Dolisty is read from master and the 0.5.7 work merged into develop on 11 December 2026, including the Mac, phone and browser apps. OneNote is scored only on what it offers for to-do lists: To Do tags, Outlook task flags and checklists. Its note-taking features are not counted. Notion and Evernote are scored on their built-in task features and their own calendar apps, not on templates made by other people. Other apps are their current paid tier as of December 2026; features behind a paywall still count as present.</p>
+<p>Dolisty is read from version 0.5.7 on 11 December 2026, including the Mac, phone and browser apps. OneNote is scored only on what it offers for to-do lists: To Do tags, Outlook task flags and checklists. Its note-taking features are not counted. Notion and Evernote are scored on their built-in task features and their own calendar apps, not on templates made by other people. Other apps are their current paid tier as of December 2026; features behind a paywall still count as present.</p>
 <div class="filters" id="flt" role="group" aria-label="Filter rows">
 <button id="fAll" aria-pressed="true" data-f="all">All features</button>
 <button id="fMiss" aria-pressed="false" data-f="miss">Dolisty missing or partial</button>
 <button id="fLead" aria-pressed="false" data-f="lead">Dolisty has, most others don't</button>
-<button id="fBld" aria-pressed="false" data-f="bld">Being built now</button>
+<button id="fBld" aria-pressed="false" data-f="bld">Dolisty work in progress</button>
 </div>
 <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
 <div class="legend"><span><i class="dot y"></i>Has it</span><span><i class="dot p"></i>Partial or limited</span><span><i class="dot n"></i>Missing</span></div>
@@ -205,7 +206,7 @@ const D=[
 ["Capture",[
 ["Quick add with natural language","yyypyynnppn","Dolisty parses dates, times, p1–p4, #project, @tag, +assignee and repeats. Things parses dates only. Reminders and Notion (@today) read dates."],
 ["Global quick-add hotkey from any app","yyynyppnpnp","Dolisty: Ctrl+Alt+Space by default, and you can change it. Reminders adds from Control Center, the Action button or Siri. OneNote and Evernote have quick-note shortcuts."],
-["Capture from email, browser or chat apps","yyyyyyyyyyy","Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux, Mac and web apps), a Save to Dolisty item in the Mac Services menu, sharing from other apps on Android and to the installed web app, and emails as .eml files dropped on the window or opened with the Mac app. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp."],
+["Capture from email, browser or chat apps","pyyyyyyyyyy","Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux, Mac and web apps), a Save to Dolisty item in the Mac Services menu, sharing from other apps on Android and to the installed web app, and emails as .eml files dropped on the window or opened with the Mac app. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp."],
 ["Voice or AI capture","yyynpyyyyyy","Dolisty phones turn speech into tasks on the device, and the desktop assistant suggests tasks. Todoist has Ramble and Extract tasks, and TickTick has AI Voice Add. Things only works through Siri Shortcuts."],
 ["Task and project templates","yyynpyynyyy","Things duplicates projects or uses Shortcuts."]]],
 ["Organize",[
@@ -233,8 +234,8 @@ const D=[
 ["Today, upcoming and inbox views","yyyyyynpypy","To Do: My Day and Planned."],
 ["Kanban board","yyynnynnyyn","Reminders shows lists as columns."],
 ["Calendar, month and week","yyynpynyyyp","Google Tasks shows in Google Calendar, and Reminders in Apple Calendar."],
-["External calendar sync","yyyypypyyyy","New in 0.5.7: any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux and Mac (not yet on the phones or in the web app). Each project can have its own Google calendar, and an option turns every event into a task. Google works through its CalDAV address with an app password, which Google does not document, so some accounts may refuse it. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks."],
-["Calendar feed other apps subscribe to","yyynnnnnnnn","Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars."],
+["External calendar sync","pyyypypyyyy","New in 0.5.7: any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux and Mac (not yet on the phones or in the web app). Each project can have its own Google calendar, and an option turns every event into a task. Google works through its CalDAV address with an app password, which Google does not document, so some accounts may refuse it. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks."],
+["Calendar feed other apps subscribe to","pyynnnnnnnn","Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars."],
 ["Eisenhower matrix","ynynnnnnnpn","TickTick can save several matrix views. Notion can build one from a database."],
 ["Timeline or Gantt","ynynnnnnnyn","Dolisty: a five-week timeline; drag a bar to move its dates."],
 ["Daily planning ritual","yppyyynnnnn","To Do My Day suggestions, Things This Evening, Any.do Plan my Day."],
@@ -248,13 +249,13 @@ const D=[
 ["AI assistant","yyynnyyypyy","Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, sort, tag and add subtasks to them and edit their notes, on every platform, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions."]]],
 ["Platforms and data",[
 ["Sync across devices","yyyyyyyyyyy","Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud."],
-["Mobile apps","yyyypyyyyyy","Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only."],
+["Mobile apps","pyyypyyyyyy","Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only."],
 ["Desktop on Windows, macOS and Linux","yyyppppnppp","Dolisty has Windows, Linux and a native Mac app (macOS 11+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app."],
 ["Web app","yyyynyyyyyy","Dolisty runs at dolisty.app/app: the same app compiled to WebAssembly and installable as an offline web app. It has Dropbox or WebDAV sync, place reminders and voice capture."],
 ["Works without an account, data stays local","ypppypnnpnn","Reminders works on-device without iCloud."],
 ["Export and backups","yyypppppnyy","Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export. To Do's export tool is promised before retirement."],
 ["Import from other apps","yyyppppnnyy","Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists."],
-["Sharing and assignees","yyyynyypyyy","Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by \"assigned to me\". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared."],
+["Sharing and assignees","pyyynyypyyy","Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by \"assigned to me\". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared."],
 ["API, automation or integrations","yyyppyyypyy","Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts."],
 ["Command line","yynnnnnnnyn","Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools."],
 ["Widgets, tray or menu bar","yyypyyyyyyy","Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet."]]],
@@ -264,12 +265,25 @@ const D=[
 ["Drag and drop","yyyyyyyyyyy",""],
 ["Multi-select and bulk edit","yyynyppnyyp",""],
 ["Themes","yyypppppppp","Dolisty has 20 themes, including retro styles with their own title bars."],
-["Help docs and support","pyyyyyyyyyy","Dolisty answers questions on GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. It has a README and an FAQ, but no help center yet. Every other app has a searchable help center and a support contact."],
+["Help docs and support","yyyyyyyyyyy","Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact."],
 ["Languages other than English","yyyyyyyyyyy","Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English."]]]
 ];
-// Work in progress on 11 Dec 2026: shown on the row, not yet counted in the score.
+// Honest notes on 11 Dec 2026: rows where Dolisty is partial or not ironed out yet.
 const B={
-"Help docs and support":"Being built: a documentation site at dolisty.app/docs, with search and steps for each platform."};
+"Capture from email, browser or chat apps":"Partial: there is no forwarding address for email and no browser extension. Capture works through a bookmark, the share sheet and dropped .eml files.",
+"Global quick-add hotkey from any app":"Not ironed out: the hotkey and the tray icon have not been hand-tested on a real Windows desktop, only in automated builds.",
+"External calendar sync":"Partial: two-way sync is on Windows, Linux and Mac only, not on the phones or in the web app. The Google route has not been tested with a real Google account, and Google may refuse app passwords. It is new in 0.5.7.",
+"Calendar feed other apps subscribe to":"Partial: the feed is a file on your computer, not a web address, so Google Calendar can only read it if you host the file yourself. Desktop only, and new in 0.5.7.",
+"AI assistant":"Not ironed out: you install and run Ollama yourself, and small models sometimes propose wrong edits, which is why each change waits for your approval. Editing notes, tags and subtasks is new in 0.5.7.",
+"Sync across devices":"Not ironed out: the Android app syncs over Wi-Fi only and has no Dropbox or WebDAV sync yet.",
+"Mobile apps":"Partial: neither app is in an app store. Android installs from an APK. The iPhone app must be sideloaded with your own Apple ID and refreshed every 7 days on a free one. Both are tested on an emulator or simulator in automated builds, not widely on real phones.",
+"Desktop on Windows, macOS and Linux":"Not ironed out: the Mac app is not notarized yet, so macOS warns when you first open it.",
+"Sharing and assignees":"Partial: sharing needs a WebDAV folder that every member can sign in to. There are no invitations, no accounts and no sharing through Dropbox.",
+"API, automation or integrations":"Not ironed out: the Integrations page is on desktop and web only, there is no HTTP API, and webhooks send only the changes made on that device. It is new in 0.5.7.",
+"Command line":"Not ironed out: the PATH setup is new in 0.5.7. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.",
+"Widgets, tray or menu bar":"Not ironed out: there is no iPhone widget and no tray icon on Linux.",
+"Help docs and support":"Not ironed out: the docs are new, and the 22 translations were made by AI and not yet reviewed by native speakers. Support is GitHub Issues only, with no email or chat.",
+"Languages other than English":"Not ironed out: the translations were made by AI and not yet reviewed by native speakers, and there is no right-to-left support."};
 const rows=[];D.forEach(([c,fs])=>fs.forEach(f=>rows.push({c,n:f[0],s:f[1],note:f[2]})));
 const N=rows.length;
 const score=i=>rows.reduce((a,r)=>a+(r.s[i]=="y"?1:r.s[i]=="p"?.5:0),0);
@@ -280,6 +294,7 @@ const lead=r=>r.s[0]=="y"&&[...r.s.slice(1)].filter(x=>x=="y").length<=1;
 document.getElementById("kDol").textContent=Math.round(score(0)/N*100)+"%";
 document.getElementById("kN").textContent=N;
 document.getElementById("kBld").textContent=rows.filter(r=>B[r.n]).length;
+if(!Object.keys(B).length){document.getElementById("fBld").hidden=true;document.getElementById("kBld").parentElement.hidden=true}
 document.getElementById("kMiss").textContent=rows.filter(r=>r.s[0]=="n").length;
 document.getElementById("kOnly").textContent=rows.filter(lead).length;
 const L={y:"Has it",p:"Partial",n:"Missing"};
@@ -288,7 +303,7 @@ let F="all";
 const draw=()=>{let out="",last="";
 rows.filter(r=>F=="all"||(F=="bld"?B[r.n]:F=="miss"?r.s[0]!="y":lead(r))).forEach(r=>{
 if(r.c!=last){out+=`<tr class="cat"><td colspan="${APPS.length+1}">${r.c}</td></tr>`;last=r.c}
-out+=`<tr><td class="f">${r.n}${B[r.n]?`<span class="bld">Building</span>`:""}${r.note?`<small>${r.note}</small>`:""}${B[r.n]?`<small class="b">${B[r.n]}</small>`:""}</td>`+[...r.s].map((s,i)=>`<td class="c${i==0?" me":""}"><i class="dot ${s}" role="img" aria-label="${APPS[i]}: ${L[s]}" title="${L[s]}"></i></td>`).join("")+"</tr>"});
+out+=`<tr><td class="f">${r.n}${B[r.n]?`<span class="bld">In progress</span>`:""}${r.note?`<small>${r.note}</small>`:""}${B[r.n]?`<small class="b">${B[r.n]}</small>`:""}</td>`+[...r.s].map((s,i)=>`<td class="c${i==0?" me":""}"><i class="dot ${s}" role="img" aria-label="${APPS[i]}: ${L[s]}" title="${L[s]}"></i></td>`).join("")+"</tr>"});
 document.getElementById("body").innerHTML=out};
 draw();
 document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;for(const x of document.querySelectorAll("#flt button"))x.setAttribute("aria-pressed",x==b);draw()});

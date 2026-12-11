@@ -1,0 +1,44 @@
+<!--
+title: Handy-Apps
+seo: Dolisty für Android und iPhone
+description: Die nativen Android- und iPhone-Apps von Dolisty: Listen, Schnelleingabe per Sprache, Erinnerungen bei geschlossener App, Ortserinnerungen, Widget und Sync.
+-->
+<p>Die Android-App (Kotlin und Jetpack Compose) und die App für iPhone und iPad (SwiftUI) sind native Apps, die auf dem Rust-Code der Desktop-App aufbauen. Schnelleingabe, Wiederholungsregeln, Erinnerungen, Übersetzungen und Synchronisierung sind überall derselbe Code, sodass eine Aufgabe auf jedem Gerät gleich aussieht und sich gleich verhält. Unter <a href="/docs/getting-started/install">Installieren</a> steht, wie du sie auf dein Handy bekommst.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="„Heute“ unter Android mit überfälligen und heutigen Aufgaben"><img src="/assets/docs/android-task.webp" alt="Eine Aufgabe unter Android mit Notizen, Datum, Frist, Dauer und Wiederholung"><img src="/assets/docs/android-board.webp" alt="Ein Projekt als Board unter Android"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone und iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="„Heute“ auf dem iPhone"><img src="/assets/docs/ios-task.webp" alt="Eine Aufgabe auf dem iPhone mit Notizen und Datum"><img src="/assets/docs/ios-mindmap.webp" alt="Die Mindmap einer Aufgabe auf dem iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Was sie können</h2>
+<ul>
+<li><b>Alle Listen:</b> Eingang, Heute, Demnächst, Irgendwann, Logbuch, Projekte, gespeicherte Filter und Schlagwörter, mit Unteraufgaben, Suche sowie den Ansichten Liste, Board, Kalender, Matrix und Zeitleiste.</li>
+<li><b>Schnelleingabe</b> mit einer Live-Vorschau dessen, was erkannt wurde, und ein Aufgabenbildschirm für Datum und Uhrzeit, Wiederholung, Frist, Dauer, Priorität, Projekt, Schlagwörter, Erinnerungen, Ort, Unteraufgaben und die Mindmap.</li>
+<li><b>Wischen</b> über eine Aufgabe, um sie zu erledigen oder zu löschen.</li>
+<li><b>Spracheingabe</b>, direkt auf dem Handy erkannt: Tippe auf das Mikrofon und sag „call Anna tomorrow at 9 a.m. priority one“; aus „priority one“ wird <code>p1</code> und aus „9 a.m.“ wird <code>9am</code>. Wie bei der getippten Schnelleingabe werden dabei englische Wörter erkannt.</li>
+<li><b>Erinnerungen bei geschlossener App:</b> Die Erinnerungen der nächsten zwei Wochen werden an das System übergeben, mit einer Schaltfläche <span class="path">Erledigt</span> in der Mitteilung.</li>
+<li><b>Ortserinnerungen</b>, wenn du an einem Ort ankommst oder ihn verlässt. Siehe <a href="/docs/tasks/reminders#location-reminders">Ortserinnerungen</a>.</li>
+<li><b>Fokus, Gewohnheiten, Karma und Statistik</b>, genau wie auf dem Desktop.</li>
+<li><b>Designs</b> und alle 23 Sprachen.</li>
+</ul>
+
+<h2>Nur unter Android</h2>
+<ul>
+<li><b>Startbildschirm-Widget:</b> Drücke lange auf den Startbildschirm und wähle <span class="path">Widgets → Dolisty</span>. Es zeigt die heutigen Aufgaben; tippe auf einen Kreis, um eine zu erledigen, oder auf <span class="path">+</span>, um eine hinzuzufügen.</li>
+<li><b>An Dolisty teilen:</b> Teile eine Webseite, eine E-Mail oder eine Nachricht aus einer beliebigen App mit Dolisty, und sie landet im Eingang.</li>
+<li><b>Die WLAN-Synchronisierung findet Computer von selbst.</b> Android hat noch keine <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a>; nutze die WLAN-Synchronisierung oder die installierte Web-App mit Cloud-Synchronisierung.</li>
+</ul>
+
+<h2>Nur auf iPhone und iPad</h2>
+<ul>
+<li><b>Cloud-Synchronisierung</b> über Dropbox oder WebDAV.</li>
+<li><b>Liquid Glass</b> ab iOS 26.</li>
+<li>Für die <a href="/docs/sync/wifi-sync">WLAN-Synchronisierung</a> gibst du die Adresse des Computers ein, die auf dem Desktop unter <span class="path">Einstellungen → Zwischen Computern synchronisieren</span> steht; iOS lässt Apps sich nicht von selbst im Netzwerk finden.</li>
+</ul>
+
+<h2>Sichern und umziehen</h2>
+<p>In den Einstellungen auf dem Handy kannst du eine JSON-Sicherung exportieren und importieren, im selben Format wie auf dem Desktop. So ziehst du von einem Handy auf ein anderes um oder startest auf einem Handy mit den Aufgaben deines Desktops, ohne die Synchronisierung einzurichten.</p>

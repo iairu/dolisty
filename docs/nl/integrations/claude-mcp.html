@@ -1,0 +1,61 @@
+<!--
+title: AI-apps en Claude (MCP)
+nav: AI-apps (MCP)
+seo: Dolisty met Claude, Cursor en andere AI-apps
+description: Laat Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio en Codex je taken in Dolisty lezen en beheren via MCP.
+-->
+<p>Dolisty heeft een ingebouwde <a href="https://modelcontextprotocol.io">MCP</a>-server, zodat Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex en elke andere MCP-client je taken kunnen tonen, toevoegen, wijzigen en voltooien als je daarom vraagt. De server staat uit totdat je hem aanzet, en draait op Windows, Mac en Linux.</p>
+
+<h2>Aanzetten</h2>
+<ol class="steps">
+<li>Open <span class="path">Integraties</span> in de zijbalk en klik op de kaart <span class="path">AI-apps (MCP)</span>. In 0.5.7 is dit hierheen verhuisd vanuit <span class="path">Instellingen → Claude (MCP)</span>.</li>
+<li>Vink <span class="path">AI-apps Dolisty laten gebruiken</span> aan.</li>
+<li>Vink desgewenst <span class="path">Alleen lezen: AI-apps kunnen taken zien maar niet wijzigen</span> aan.</li>
+<li>Koppel je app, zoals hieronder beschreven.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integraties, AI-apps (MCP): AI-apps Dolisty laten gebruiken, Alleen lezen, en Claude Desktop, Cursor, VS Code en Windsurf, elk met Instellingen kopiëren en de locatie van het instellingenbestand"><figcaption>Bij elke app staat of Dolisty hem op deze computer heeft gevonden, en waar het instellingenbestand staat.</figcaption></figure>
+
+<h2>Een app koppelen</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI en LM Studio</h3>
+<p>Klik bij elke app die Dolisty op de computer vindt op <span class="path">Aan deze app toevoegen</span>: Dolisty schrijft zichzelf in het MCP-instellingenbestand van die app en laat al het andere erin staan (een bestand met commentaar laat het aan jou over om te bewerken). Herstart de app. <span class="path">Bijwerken</span> herstelt de vermelding nadat Dolisty is verplaatst, en <span class="path">Verwijderen</span> haalt haar weer weg.</p>
+<p>Staat bij een app <em>Niet gevonden op deze computer</em>, klik dan op <span class="path">Instellingen kopiëren</span> en plak het blok zelf in het instellingenbestand. De pagina noemt het bestand voor elke app:</p>
+<table>
+<thead><tr><th>App</th><th>Instellingenbestand</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Opdrachtenpalet → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code en Codex</h3>
+<p>Kopieer de opdracht die op de pagina staat en voer haar één keer uit in een terminal. Ze ziet er zo uit, met het pad naar jouw Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Op Windows is het pad meestal <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; op een Mac <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Elke andere MCP-client</h3>
+<p>De pagina toont een algemene opdracht: de client moet <code>dolisty mcp</code> starten en ermee praten via standaardinvoer en -uitvoer.</p>
+
+<h2>Wat de app kan</h2>
+<table>
+<thead><tr><th>Tool</th><th>Doet</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Toont een weergave (today, upcoming, inbox…) of een willekeurige <a href="/docs/organize/filters">filterzoekopdracht</a></td></tr>
+<tr><td><code>get_task</code></td><td>Leest één taak met haar notities en subtaken</td></tr>
+<tr><td><code>list_projects</code></td><td>Toont projecten en secties</td></tr>
+<tr><td><code>add_task</code></td><td>Voegt een taak toe in de syntaxis van snel toevoegen, met subtaken</td></tr>
+<tr><td><code>add_task_list</code></td><td>Voegt een lijst met streepjes of inspringing toe</td></tr>
+<tr><td><code>update_task</code></td><td>Wijzigt de titel, datums, prioriteit, het project, de labels, de toegewezen persoon en de notities van een taak</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Voltooit of verwijdert een taak</td></tr>
+<tr><td><code>add_project</code></td><td>Voegt een project toe</td></tr>
+</tbody>
+</table>
+<p>Met <span class="path">Alleen lezen</span> aan krijgt de app alleen de eerste drie. Vraag daarna dingen als "Wat staat er vandaag voor me in Dolisty?" of "Zet de actiepunten uit deze e-mail in mijn project Work in Dolisty."</p>
+
+<h2>Privacy</h2>
+<ul>
+<li>De app start <code>dolisty mcp</code> zelf en praat ermee via standaardinvoer en -uitvoer. Er wordt geen netwerkpoort geopend.</li>
+<li>Het werkt met hetzelfde gegevensbestand als het venster, dat de wijzigingen vanzelf oppikt.</li>
+<li>Haal je het vinkje bij <span class="path">AI-apps Dolisty laten gebruiken</span> weg, dan stopt de toegang van elke app in één keer: de server weigert te starten, en een server die al draait, weigert elke aanroep.</li>
+<li>Wat de app leest, wordt naar zijn AI-dienst gestuurd, zoals Claude (Anthropic), net als alles wat je hem laat zien. Laat dit uit als je taken op deze computer moeten blijven; de <a href="/docs/integrations/assistant">Ollama-assistent</a> houdt alles lokaal.</li>
+</ul>

@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi sync
+seo: Sync between computers and phones over Wi-Fi
+description: Sync Dolisty between computers and phones on the same Wi-Fi or LAN with a shared code: no server, no account, encrypted, found automatically.
+-->
+<p>Devices on the same network that know the same sync code keep the same tasks. They talk to each other directly, encrypted with a key made from the code; nothing goes through a server, ours or anyone's.</p>
+
+<h2>Turn it on</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac and Linux">
+<ol class="steps">
+<li>Open <span class="path">Settings → Sync between computers</span> and tick <span class="path">Sync with my other computers</span>.</li>
+<li>On the first device, click <span class="path">New code</span>, then <span class="path">Copy</span>. Type or paste the same code on each of the others.</li>
+<li>Optionally give each device a name under <span class="path">This computer's name</span>.</li>
+<li>The devices find each other within a few seconds and list each other under <span class="path">Other computers</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Open Settings (the gear) and find <span class="path">Sync</span>.</li>
+<li>Turn sync on and type the same code as on your computer.</li>
+<li>Android finds computers on the same Wi-Fi by itself.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<ol class="steps">
+<li>Open Settings and find <span class="path">Sync</span>.</li>
+<li>Turn sync on and type the same code as on your computer.</li>
+<li>Type the computer's address, shown on the computer under <span class="path">Settings → Sync between computers</span> (for example <code>192.168.1.20</code>). iOS does not let apps discover each other on the network.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Browsers cannot open network connections to other devices, so the web app cannot use Wi-Fi sync. Use <a href="/docs/sync/cloud-sync">cloud sync</a> instead.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>How it works</h2>
+<ul>
+<li>Devices announce themselves with a UDP broadcast on port <b>47322</b> and sync over TCP on port <b>47321</b>.</li>
+<li>Everything is encrypted with ChaCha20-Poly1305, with a key made from the code by PBKDF2. A device with another code cannot read anything.</li>
+<li>Each task, project and filter is merged on its own: the newest edit wins, and deletions travel too.</li>
+<li>Sync runs while the app is open; a device that was off catches up when it comes back.</li>
+</ul>
+
+<h2>When devices do not find each other</h2>
+<ul>
+<li>Some office, hotel and guest networks block broadcasts or keep devices apart. Type the other device's address under <span class="path">Other computers</span>, as in <code>192.168.1.20</code>.</li>
+<li>Allow Dolisty through the firewall when Windows or macOS asks, on private networks.</li>
+<li>Check that every device has exactly the same code.</li>
+<li>For devices on different networks, use <a href="/docs/sync/cloud-sync">cloud sync</a>.</li>
+</ul>

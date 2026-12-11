@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sv" data-docs="/sv/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molnsynk via din egen Dropbox eller WebDAV · Dolistys dokumentation</title>
+<meta name="description" content="Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagring (Nextcloud, en NAS), end-to-end-krypterat med din lösenfras. Inget konto.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/sv/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Molnsynk via din egen Dropbox eller WebDAV · Dolistys dokumentation">
+<meta property="og:description" content="Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagring (Nextcloud, en NAS), end-to-end-krypterat med din lösenfras. Inget konto.">
+<meta property="og:url" content="https://dolisty.app/sv/docs/sync/cloud-sync">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolistys dokumentation: guider för alla funktioner på Windows, Mac, Linux, Android, iPhone och webben.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Molnsynk via din egen Dropbox eller WebDAV · Dolistys dokumentation">
+<meta name="twitter:description" content="Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagring (Nextcloud, en NAS), end-to-end-krypterat med din lösenfras. Inget konto.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sv/docs/sync/cloud-sync#page","url":"https://dolisty.app/sv/docs/sync/cloud-sync","name":"Molnsynk med Dropbox eller WebDAV","headline":"Molnsynk med Dropbox eller WebDAV","description":"Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagring (Nextcloud, en NAS), end-to-end-krypterat med din lösenfras. Inget konto.","inLanguage":"sv","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://dolisty.app/sv/docs"},{"@type":"ListItem","position":3,"name":"Synk och delning","item":"https://dolisty.app/sv/docs/sync"},{"@type":"ListItem","position":4,"name":"Molnsynk","item":"https://dolisty.app/sv/docs/sync/cloud-sync"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Hoppa till innehållet</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/sv/docs">Dokumentation</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Sök i dokumentationen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sök i dokumentationen</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funktioner</a>
+      <a href="/app/" class="opt">Webbapp</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Språk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Svenska</span></summary><div class="lang__menu"><p class="lang__title">Språk</p><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv" aria-current="true">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Ladda ner</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Dokumentationens meny"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Dokumentationens avsnitt">
+    <div class="tabs__in">
+      <a href="/sv/docs/getting-started">Kom igång</a>
+      <a href="/sv/docs/tasks">Uppgifter</a>
+      <a href="/sv/docs/organize">Organisera</a>
+      <a href="/sv/docs/views">Vyer</a>
+      <a href="/sv/docs/focus">Fokus och spelläge</a>
+      <a href="/sv/docs/sync" aria-current="true">Synk och delning</a>
+      <a href="/sv/docs/integrations">Integrationer</a>
+      <a href="/sv/docs/data">Dina data</a>
+      <a href="/sv/docs/customize">Anpassa</a>
+      <a href="/sv/docs/help">Få hjälp</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentation">
+    <nav>
+<a class="side__home" href="/sv/docs">Dokumentationens startsida</a>
+<p class="side__title">Synk och delning</p>
+<ul class="side__list"><li><a href="/sv/docs/sync">Översikt</a></li><li><a href="/sv/docs/sync/wifi-sync">Wi-Fi-synk</a></li><li><a href="/sv/docs/sync/cloud-sync" aria-current="page">Molnsynk</a></li><li><a href="/sv/docs/sync/shared-projects">Delade projekt</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Brödsmulor"><ol><li><a href="/">Dolisty</a></li><li><a href="/sv/docs">Dokumentation</a></li><li><a href="/sv/docs/sync">Synk och delning</a></li><li><span aria-current="page">Molnsynk</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Molnsynk med Dropbox eller WebDAV</h1>
+        <p class="lede">Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagring (Nextcloud, en NAS), end-to-end-krypterat med din lösenfras. Inget konto.</p>
+      </header>
+      <div class="prose">
+<p>För enheter som inte är i samma nätverk, och för <a href="/sv/docs/getting-started/web-app">webbappen</a>, synkar Dolisty via lagring som du redan har: din Dropbox, eller valfri WebDAV-server som Nextcloud, ownCloud eller en NAS. Det finns fortfarande ingen Dolisty-server och inget konto.</p>
+<p>Dina data krypteras på enheten med din lösenfras innan de lämnar den (PBKDF2-SHA256 med 600 000 rundor, sedan ChaCha20-Poly1305), så lagringstjänsten sparar bara byte som den inte kan läsa.</p>
+
+<h2 id="set-it-up"><a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a>Ställ in det</h2>
+<p>Gör så här på varje enhet: datorapparna, webbappen och appen för iPhone och iPad. Android-appen har ännu inte molnsynk; installera webbappen på Android i stället.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Plattform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux web">Dator och webb</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="ios">iPhone och iPad</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux web"><p class="os-tabs__label">Dator och webb</p>
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Inställningar, Molnsynk: lagring Dropbox eller WebDAV, en lösenfras, Logga in med Dropbox och Använd en egen Dropbox-app" style="width:min(100%,820px)" width="966" height="262" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="ios"><p class="os-tabs__label">iPhone och iPad</p>
+<p>Öppna Inställningar och sedan <span class="path">Molnsynk</span>. Stegen är desamma som nedan.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android"><p class="os-tabs__label">Android</p>
+<p>Finns inte än. Använd <a href="/sv/docs/sync/wifi-sync">Wi-Fi-synk</a>, eller <a href="https://dolisty.app/app/">webbappen</a> installerad på telefonen, som har molnsynk.</p>
+</div>
+</div>
+<ol class="steps">
+<li>Öppna <span class="path">Inställningar → Molnsynk</span> och välj <span class="path">Dropbox (mappen Appar)</span> eller <span class="path">WebDAV (Nextcloud med flera)</span>.</li>
+<li>Skriv en lösenfras på minst 8 tecken, samma på alla enheter. Ingen kan återställa den: utan den går kopian i molnet inte att läsa (uppgifterna på dina enheter finns kvar).</li>
+<li><b>Dropbox:</b> klicka på <span class="path">Logga in med Dropbox</span> och ge Dolisty tillåtelse. Webbappen kommer direkt tillbaka; datorappen visar <span class="path">Kod från Dropbox</span>, där du klistrar in koden som Dropbox visar, och sedan klickar du på <span class="path">Slutför inloggningen</span>. Dolisty kan bara se sin egen mapp (<em>Appar/Dolisty</em>), aldrig resten av din Dropbox.<br><b>WebDAV:</b> skriv <span class="path">Mappens adress</span> (för Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), ditt användarnamn och ett applösenord, och klicka på <span class="path">Anslut</span>. För webbappen måste servern tillåta anrop från <code>https://dolisty.app</code> (CORS).</li>
+<li>Inställningarna visar <em>Molnsynk är på</em> och tiden för den senaste synken. <span class="path">Synka nu</span> synkar direkt.</li>
+</ol>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Så fungerar det</h2>
+<ul>
+<li>Dolisty har en enda fil, <code>dolisty.sync</code>, i den mappen.</li>
+<li>Varje enhet läser filen var 30:e sekund och några sekunder efter att du har ändrat något, sammanfogar den med sina egna uppgifter (den senaste ändringen av varje post vinner) och skriver tillbaka den bara om ingen annan har skrivit under tiden.</li>
+<li>En enhet med fel lösenfras vägrar ta emot filen och skriver aldrig över den.</li>
+<li>Inställningar och bifogade filer synkas inte. Inloggningen sparas i den enhetens inställningar.</li>
+<li><span class="path">Stäng av och logga ut</span> slutar synka och glömmer inloggningen; dina uppgifter finns kvar på enheten.</li>
+</ul>
+
+<h2 id="use-your-own-dropbox-app"><a class="anchor" href="#use-your-own-dropbox-app" aria-hidden="true" tabindex="-1">#</a>Använd en egen Dropbox-app</h2>
+<p>Dropbox låter bara ett begränsat antal personer koppla en ny app tills Dropbox har godkänt den. Om inloggningen misslyckas av den anledningen kan du skapa en egen Dropbox-app på några minuter; bara du kommer att använda den. Öppna <span class="path">Använd en egen Dropbox-app</span> under inloggningsknappen:</p>
+<ol class="steps">
+<li>Klicka på <span class="path">Öppna Dropbox App Console</span> och sedan på <span class="path">Create app → Scoped access → App folder</span>. Ge den valfritt namn utan ordet ”Dropbox”, till exempel <em>Dolisty sync Anna</em>.</li>
+<li>Bocka för <code>files.content.read</code> och <code>files.content.write</code> på fliken <span class="path">Permissions</span> och klicka sedan på <span class="path">Submit</span>.</li>
+<li>Låt <span class="path">Allow public clients (PKCE)</span> vara påslaget på fliken <span class="path">Settings</span>. Dator- och mobilapparna behöver ingen omdirigeringsadress. För webbappen lägger du till <code>https://dolisty.app/app/</code> under <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Kopiera <span class="path">App key</span> (aldrig App secret) till <span class="path">Appnyckel</span> i Dolisty, på alla enheter. Enheter som använder olika Dropbox-appar ser inte varandra, eftersom varje app har sin egen mapp.</li>
+</ol>
+<p>Appen kan stanna i utvecklingsläge: den är bara kopplad till ditt eget konto.</p>
+
+<h2 id="why-dropbox-and-webdav"><a class="anchor" href="#why-dropbox-and-webdav" aria-hidden="true" tabindex="-1">#</a>Varför Dropbox och WebDAV</h2>
+<p>Dropbox är den enda stora tjänsten vars inloggning fungerar helt i en webbläsare utan någon server emellan och som förblir inloggad. Google Drives inloggning i webbläsaren kräver en hemlighet som hålls av en server eller en ny inloggning varje timme, OneDrive loggar ut webbläsarappar var 24:e timme, MEGA skulle behöva ditt lösenord och iCloud kräver Apples betalda utvecklarprogram. WebDAV täcker alla som har sin egen lagring.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Uppdaterad 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/sv/sync/cloud-sync.html">Redigera den här sidan på GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Är något fel eller saknas? Berätta för oss</a>
+      </div>
+      <nav class="pager" aria-label="Föregående och nästa sida">
+        <a class="pager__prev" href="/sv/docs/sync/wifi-sync" rel="prev"><span>Föregående</span><b>Wi-Fi-synk</b></a>
+        <a class="pager__next" href="/sv/docs/sync/shared-projects" rel="next"><span>Nästa</span><b>Delade projekt</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="På den här sidan">
+    <p class="toc__title">På den här sidan</p>
+    <nav><ul><li class="l2"><a href="#set-it-up">Ställ in det</a></li><li class="l2"><a href="#how-it-works">Så fungerar det</a></li><li class="l2"><a href="#use-your-own-dropbox-app">Använd en egen Dropbox-app</a></li><li class="l2"><a href="#why-dropbox-and-webdav">Varför Dropbox och WebDAV</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Inga träffar för ”{q}”. Prova ett annat ord, eller &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;fråga på GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Sök i dokumentationen">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Sök i dokumentationen, t.ex. upprepa, synk, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Sök i dokumentationen"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Skriv för att söka på alla sidor, eller hoppa till ett avsnitt:</p>
+        <div class="search__quick"><a href="/sv/docs/getting-started">Kom igång</a><a href="/sv/docs/tasks">Uppgifter</a><a href="/sv/docs/organize">Organisera</a><a href="/sv/docs/views">Vyer</a><a href="/sv/docs/focus">Fokus och spelläge</a><a href="/sv/docs/sync">Synk och delning</a><a href="/sv/docs/integrations">Integrationer</a><a href="/sv/docs/data">Dina data</a><a href="/sv/docs/customize">Anpassa</a><a href="/sv/docs/help">Få hjälp</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis och med öppen källkod under MIT-licensen.</span>
+    <nav aria-label="Footer">
+      <a href="/sv/docs">Dokumentation</a>
+      <a href="/sv/docs/help">Få hjälp</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Skicka feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versioner</a>
+      <a href="/feature-gaps">Saknade funktioner</a>
+      <a href="/trust">Integritet och förtroende</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Språk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Svenska</span></summary><div class="lang__menu"><p class="lang__title">Språk</p><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv" aria-current="true">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!--
+title: 캘린더 피드(.ics)
+nav: 캘린더 피드
+seo: 캘린더 피드: 실시간 .ics 내보내기와 구독
+description: 캘린더 보기를 실시간 양방향 .ics 파일로 유지하고, 작업의 .ics 사본을 두고, Google·Outlook·iCloud 일정을 표시하세요.
+-->
+<p>Dolisty는 모든 캘린더 앱이 읽는 형식인 iCalendar(<code>.ics</code>)를 지원합니다. 캘린더 피드는 양방향입니다. 내 작업을 다른 캘린더로 내보내고, 다른 캘린더의 일정을 Dolisty의 캘린더 보기로 가져옵니다.</p>
+
+<h2>캘린더 보기의 실시간 .ics 파일</h2>
+<div class="callout new"><p><b>0.5.7의 새 기능.</b> 어떤 캘린더 보기(예정, 프로젝트, 태그, 저장된 필터)든 양방향으로 동기화되는 실시간 <code>.ics</code> 파일로 유지할 수 있습니다. 데스크톱 전용입니다.</p></div>
+<ol class="steps">
+<li>원하는 목록을 열고 <a href="/docs/views/calendar">캘린더 보기</a>(<kbd>V</kbd> <kbd>C</kbd>)로 전환하세요.</li>
+<li>캘린더 막대 오른쪽 끝의 <span class="path">동기화…</span>를 클릭하고 <span class="path">실시간 .ics 파일로 유지…</span>를 선택하세요.</li>
+<li>파일을 저장할 곳을 고르세요. Dolisty가 그 보기의 작업을 곧바로 파일에 쓰고, 변경할 때마다 다시 씁니다. 시간이 있는 작업은 <a href="/docs/tasks/dates-and-repeats#durations">소요 시간</a>만큼의 일정이, 날짜만 있는 작업은 종일 일정이 되며, 여러 날에 걸친 작업은 그 길이를 유지합니다.</li>
+<li>Thunderbird, Evolution, Outlook, Apple 캘린더에서 파일을 캘린더로 열거나, 동기화 폴더에 두세요.</li>
+</ol>
+<p>양방향으로 동작합니다. 디스크의 파일이 바뀌면 Dolisty가 다시 읽으므로(약 2초 안에, 그리고 최소 1분에 한 번), Thunderbird나 Evolution처럼 파일에 쓰는 앱에서 일정을 옮기거나 이름을 바꾸거나 편집하면 Dolisty의 작업도 바뀝니다. 파일을 구독하는 앱에는 15분마다 새로 고치라고 요청합니다. <span class="path">설정 → 캘린더 동기화</span>에 <span class="path">지금 동기화</span>, <span class="path">중지</span>, <span class="path">파일 보기</span>와 함께 표시됩니다.</p>
+<p>Google 캘린더의 <em>URL로 추가</em> 구독은 읽기 전용이고 공개 주소가 필요하므로, Google에는 대신 <a href="/docs/integrations/google-calendar">Google 캘린더 동기화</a>를 쓰세요.</p>
+
+<h2>날짜가 있는 모든 작업의 .ics 사본 유지하기</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="데스크톱">
+<p><span class="path">설정 → 캘린더 → .ics 사본 유지</span>에서 <span class="path">파일 선택…</span>을 클릭하세요. Dolisty가 날짜가 있는 모든 작업을 그 파일에 쓰고, 변경할 때마다 다시 씁니다. Outlook, Thunderbird, Apple 캘린더에서 이 파일을 구독하거나 동기화 폴더에 두세요. <span class="path">중지</span>로 끕니다. 한 번만 사본을 쓰려면 <span class="path">날짜가 있는 작업을 .ics로 내보내기…</span>를 쓰세요.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>웹 앱은 파일을 계속 최신 상태로 유지할 수 없지만, <span class="path">설정 → 캘린더 → 날짜가 있는 작업을 .ics로 내보내기…</span>로 어떤 캘린더에든 가져올 수 있는 사본을 내려받을 수 있습니다.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 및 iPhone">
+<p>휴대폰 앱은 <code>.ics</code> 파일을 쓰지 않습니다. 피드는 컴퓨터에서 유지하거나 웹 앱의 내보내기를 쓰세요.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>명령줄에서는 <code>dolisty export-ics ~/tasks.ics</code>가 같은 파일을 쓰므로, 예약된 스크립트에 바로 쓸 수 있습니다.</p>
+
+<h2>Dolisty에 다른 캘린더 표시하기</h2>
+<p>다른 캘린더의 일정을 Dolisty의 캘린더 보기에 작업과 나란히 회색으로 표시할 수 있습니다. 일정은 10분마다 다시 읽으며, Dolisty가 바꾸는 일은 없습니다.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="설정의 캘린더: 일정 표시 출처, .ics 파일 추가, 날짜가 있는 작업을 .ics로 내보내기" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>주소로</b>(데스크톱): 캘린더의 비공개 iCal 주소(<code>https://…</code> 또는 <code>webcal://…</code>)를 <span class="path">설정 → 캘린더 → 일정 표시 출처</span>에 붙여 넣고 <span class="path">구독</span>을 클릭하세요. Google 캘린더에서는 캘린더의 <span class="path">설정 및 공유</span>를 열고 <em>iCal 형식의 비공개 주소</em>를 복사하세요. Outlook에서는 캘린더를 게시하고(<span class="path">설정 → 일정 → 공유 일정 → 일정 게시</span>) ICS 링크를 복사하세요. iCloud에서는 캘린더를 공개 캘린더로 공유하고 링크를 복사하세요.</li>
+<li><b>파일에서:</b> <span class="path">.ics 파일 추가…</span>를 클릭하고 <code>.ics</code>로 내보낸 캘린더를 고르세요.</li>
+</ul>
+<p><span class="path">다시 읽기</span>는 지금 새로 고치고, <span class="path">제거</span>는 캘린더 구독을 멈춥니다. 캘린더의 일정을 작업으로 가져오려면 대신 <code>.ics</code> 파일을 <a href="/docs/data/import">가져오기</a> 하세요.</p>

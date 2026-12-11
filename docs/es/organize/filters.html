@@ -1,0 +1,51 @@
+<!--
+title: Filtros y el lenguaje de consulta
+nav: Filtros guardados
+seo: Filtros guardados y el lenguaje de consulta de filtros
+description: Guarda cualquier búsqueda como lista en la barra lateral con el lenguaje de consulta de Dolisty: fechas, prioridades, proyectos, etiquetas, unidos con and, or y not.
+-->
+<p>Un filtro es una búsqueda guardada que aparece en la barra lateral como una lista propia: <em>trabajo urgente</em>, <em>esperando a otros</em>, <em>victorias rápidas</em>. Sus tareas vienen de todos los proyectos y se actualizan cuando cambian las tareas.</p>
+
+<h2>Crear un filtro</h2>
+<ol class="steps">
+<li>Haz clic en <span class="path">+ Filtro</span> en la barra lateral.</li>
+<li>Ponle un nombre y escribe una consulta. El diálogo cuenta las tareas que coinciden mientras escribes.</li>
+<li>O parte de uno ya hecho: <span class="path">Urgente</span>, <span class="path">Esta semana</span>, <span class="path">Fechas límite próximas</span>, <span class="path">Victorias rápidas</span>, <span class="path">Sin fecha</span>, <span class="path">En espera</span> o <span class="path">Asignadas a mí</span>.</li>
+<li>Haz clic en <span class="path">Guardar filtro</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="El diálogo Filtro nuevo con un nombre, la consulta (today | overdue) &amp; p1, el número de tareas que coinciden, la ayuda de sintaxis y los filtros ya hechos" style="width:min(100%,560px)"></figure>
+<p>Haz clic con el botón derecho en un filtro de la barra lateral para <span class="path">Editar filtro</span> o <span class="path">Borrar filtro</span>. Los filtros también funcionan en la <a href="/docs/integrations/command-line">línea de comandos</a> (<code>dolisty list "@work &amp; p1"</code>) y en <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>El lenguaje de consulta</h2>
+<p>Une condiciones con <code>&amp;</code> (y), <code>|</code> (o) y <code>!</code> (no), y agrúpalas con paréntesis.</p>
+<table>
+<thead><tr><th>Condición</th><th>Encuentra</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Por fecha de vencimiento</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Con vencimiento en ese intervalo</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Con vencimiento en una fecha, antes o después de ella</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Por fecha límite</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Por prioridad</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>En un proyecto o una sección</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Por etiqueta</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Por persona asignada, en <a href="/docs/sync/shared-projects">proyectos compartidos</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Tareas que se repiten, aparcadas o subtareas</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Tareas con notas, archivos o comentarios</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Con o sin hora, con duración</td></tr>
+<tr><td><code>completed</code></td><td>Tareas completadas (si no, solo las abiertas)</td></tr>
+<tr><td><code>search: words</code>, o cualquier otra palabra</td><td>Tareas cuyo título o notas contienen esas palabras</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplos</h2>
+<table>
+<thead><tr><th>Consulta</th><th>Muestra</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Lo urgente e importante, ahora</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Tareas con la etiqueta work fuera del proyecto Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Fechas límite que se acercan</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Tareas con duración aún por programar</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Lo que estás esperando</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Tareas que nadie ha revisado</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,41 @@
+<!--
+title: Salvare din alte aplicații
+seo: Salvați în Dolisty pagini web, e-mailuri și text
+description: Transformați o pagină web, o selecție, un e-mail sau un mesaj partajat într-o sarcină Dolisty: marcajul Salvează în Dolisty, fișiere .eml, Servicii pe Mac, partajare.
+-->
+<p>Orice salvați ajunge în <a href="/docs/organize/smart-views#inbox">Inbox</a> ca sarcină: titlul, linkul, iar textul selectat sau mesajul, în note.</p>
+
+<h2>Din browser: marcajul Salvează în Dolisty</h2>
+<ol class="steps">
+<li>Deschideți <span class="path">Setări → Salvare din alte aplicații</span> și faceți clic pe <span class="path">Copiază marcajul „Salvează în Dolisty”</span>.</li>
+<li>În browser, creați un marcaj nou (afișați bara de marcaje cu <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), numiți-l <em>Salvează în Dolisty</em> și lipiți textul copiat ca adresă.</li>
+<li>Pe orice pagină, faceți clic pe marcaj. Titlul paginii, adresa ei și orice text selectat devin o sarcină.</li>
+</ol>
+<p>Marcajul funcționează în orice browser și trimite către aplicația pentru Windows, Linux sau Mac (care pornește dacă este închisă) sau către aplicația web. În spate, deschide un link <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, pe care îl pot deschide și scripturile și alte aplicații; aplicația web citește aceleași câmpuri din <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Setări, Date și Salvare din alte aplicații, cu butonul pentru copierea marcajului Salvează în Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>E-mailuri</h2>
+<p>Salvați un e-mail ca fișier <code>.eml</code> și plasați-l pe fereastra Dolisty: subiectul devine titlul, iar expeditorul, data și mesajul ajung în note. Trageți mesajele direct din Thunderbird sau Apple Mail ori folosiți <span class="path">Descărcați mesajul</span> în Gmail și <span class="path">Salvare ca</span> în Outlook pe web.</p>
+
+<h2>Pe platforme</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Meniul Servicii:</b> selectați text în orice aplicație, apoi alegeți <span class="path">meniul aplicației → Servicii → Salvează în Dolisty</span> sau faceți clic dreapta pe el și alegeți <span class="path">Servicii → Salvează în Dolisty</span>.</li>
+<li><b>E-mailuri:</b> deschideți un fișier <code>.eml</code> cu Dolisty din Finder sau plasați-l pe pictograma Dolisty din Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows și Linux">
+<p>Programul de instalare înregistrează tipul de link <code>dolisty:</code>, așa că marcajul și scripturile pot deschide Dolisty. Plasați fișierele <code>.eml</code> pe fereastră.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>În orice aplicație, atingeți <span class="path">Distribuiți</span> și alegeți <span class="path">Dolisty</span>: o pagină web, un e-mail sau un mesaj devine o sarcină.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone și iPad">
+<p>Folosiți marcajul în Safari: adăugați-l ca marcaj, apoi deschideți-l din marcaje când sunteți pe o pagină. Deschide aplicația web sau aplicația nativă, dacă tipul de link este înregistrat.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplicația web instalată pe Android apare în meniul de partajare. Marcajul deschide aplicația web când nu este instalată nicio aplicație pentru computer.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Captura vocală pe telefoane și comanda rapidă globală pentru adăugare rapidă pe computere sunt alte căi rapide de intrare; vedeți <a href="/docs/tasks/quick-add#where-to-type">Adăugare rapidă</a>.</p>

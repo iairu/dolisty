@@ -1,0 +1,57 @@
+<!--
+title: Hibaelhárítás és GYIK
+nav: Hibaelhárítás
+seo: Dolisty hibaelhárítás és gyakori kérdések
+description: Válaszok a Dolisty gyakori kérdéseire: telepítési figyelmeztetések, elmaradó emlékeztetők, nem kapcsolódó szinkron, dolisty a PowerShellben, elveszett feladatok.
+-->
+<p>A leggyakoribb kérdések megoldásokkal. Ha az Öné nincs köztük, <a href="/docs/help">nyisson hibajegyet a GitHubon</a>.</p>
+
+<h2>Telepítés</h2>
+<details class="faq"><summary>A Windows azt írja: „A Windows megvédte a számítógépet”. Biztonságos a Dolisty?</summary>
+<p>A telepítő még nincs fizetős kódaláíró tanúsítvánnyal aláírva, ezért a SmartScreen nem ismeri fel. A GitHub Actions készíti a nyilvános forráskódból. Kattintson a <b>További információ</b>, majd a <b>Futtatás mindenképp</b> lehetőségre.</p></details>
+<details class="faq"><summary>A macOS szerint a Dolisty nem nyitható meg, mert a fejlesztő nem ellenőrizhető.</summary>
+<p>A Mac-alkalmazás még nincs hitelesítve (notarizálva). Kattintson jobb gombbal a Dolistyra az Alkalmazások mappában, válassza a <b>Megnyitás</b> parancsot, majd ismét a <b>Megnyitás</b> gombot. macOS 15 vagy újabb rendszeren lépjen a Rendszerbeállítások, Adatvédelem és biztonság részre, és kattintson a Dolisty melletti <b>Megnyitás mindenképp</b> gombra.</p></details>
+<details class="faq"><summary>Az Android nem telepíti a frissítést a régebbi Dolistyra.</summary>
+<p>A tesztverziók eldobható kulccsal vannak aláírva, így egy újabb verzió nem feltétlenül tudja frissíteni a régebbit. Exportáljon JSON biztonsági mentést a Beállításokban, távolítsa el a Dolistyt, telepítse az új APK-t, és importálja a mentést.</p></details>
+<details class="faq"><summary>Az oldaltöltéssel (sideloading) telepített iPhone-alkalmazásom nem nyílik meg.</summary>
+<p>Az ingyenes Apple ID-val aláírt alkalmazások 7 nap után lejárnak. Csatlakoztassa a telefont, és írja alá újra az alkalmazást a Sideloadlyval (vagy hagyja, hogy a Sideloadly Wi-Fin keresztül frissítse). A feladatai megmaradnak.</p></details>
+
+<h2>Parancssor</h2>
+<details class="faq"><summary>A PowerShell szerint „A(z) dolisty kifejezés nem ismerhető fel”.</summary>
+<p>Nyisson új PowerShell-ablakot: a telepítés közben nyitva lévő ablakok nem látják az új PATH-t. Ha így sem működik, nyissa meg a Dolistyban a Beállítások → Terminálparancs részt, kattintson A dolisty parancs hozzáadása (vagy a Javítás) gombra, és nyisson új ablakot. A Dolisty 0.5.6 és a korábbi verziók nem adták hozzá magukat a PATH-hoz; frissítsen a 0.5.7-es verzióra.</p></details>
+<details class="faq"><summary>Hogyan használhatom a parancssort Macen?</summary>
+<p>Nyissa meg a Beállítások → Terminálparancs részt, és kattintson A dolisty parancs hozzáadása gombra. Ez az alkalmazásban lévő programot a <code>/usr/local/bin/dolisty</code> helyre linkeli, és kérheti a rendszergazdai jelszavát. Ezután nyisson új Terminál-ablakot.</p></details>
+
+<h2>Emlékeztetők</h2>
+<details class="faq"><summary>Nem érkeznek emlékeztetők Windowson vagy Macen.</summary>
+<p>Ellenőrizze, hogy a rendszerbeállításokban engedélyezve vannak-e a Dolisty értesítései, és hogy a Ne zavarjanak vagy a Fókusz ki van-e kapcsolva. A Dolistyban a Beállítások, Beállítások, Próbaemlékeztető megjelenítése azonnal megjelenít egyet. Ahhoz, hogy egy feladat emlékeztessen, időpont kell hozzá, vagy dátum és a Beállításokban megadott alapértelmezett emlékeztetési időpont.</p></details>
+<details class="faq"><summary>Androidon késve vagy egyáltalán nem érkeznek emlékeztetők.</summary>
+<p>Kapcsolja be a Pontos emlékeztetők engedélyezése lehetőséget a Dolisty Beállításaiban, és a telefon beállításaiban állítsa a Dolisty akkumulátorhasználatát Korlátlan értékre. Egyes telefonok az akkumulátor kímélése érdekében leállítják az alkalmazások ébresztéseit.</p></details>
+<details class="faq"><summary>A webalkalmazás nem emlékeztet, amikor be van zárva.</summary>
+<p>A böngészők nem engedik, hogy egy bezárt oldal emlékeztessen. Hagyja nyitva a webalkalmazást (telepítve a háttérben is futhat), vagy használja az asztali vagy a telefonos alkalmazást.</p></details>
+
+<h2>Szinkronizálás</h2>
+<details class="faq"><summary>A számítógépeim nem találják egymást Wi-Fi-szinkronizáláskor.</summary>
+<p>Ellenőrizze, hogy mindkettő pontosan ugyanazt a szinkronkódot használja-e, és ugyanazon a hálózaton van-e, és engedélyezze a Dolistyt a tűzfalon a magánhálózatokon. Az irodai és a vendéghálózatok gyakran letiltják a felderítést: írja be a másik számítógép címét a Más számítógépek részen. Különböző hálózatok között használja a felhőszinkronizálást.</p></details>
+<details class="faq"><summary>Nem sikerül bejelentkezni a Dropboxba.</summary>
+<p>A Dropbox korlátozza, hány ember kapcsolhat össze egy új alkalmazást. Hozzon létre néhány perc alatt saját Dropbox-alkalmazást, és illessze be az alkalmazáskulcsát a Saját Dropbox-alkalmazás használata részen; lásd a felhőszinkronizálásról szóló oldalt.</p></details>
+<details class="faq"><summary>A felhőszinkronizálás szerint a fájl nem olvasható.</summary>
+<p>Ezen az eszközön más jelmondat van megadva, mint amellyel a fájlt írták. Írja be ugyanazt a jelmondatot, mint a többi eszközén. A Dolisty soha nem ír felül olyan fájlt, amelyet nem tud olvasni.</p></details>
+<details class="faq"><summary>Van felhőszinkronizálás Androidon?</summary>
+<p>Még nincs. Használja a Wi-Fi-szinkronizálást a számítógépével, vagy telepítse a telefonra a webalkalmazást, amelyben van felhőszinkronizálás.</p></details>
+
+<h2>Adatok</h2>
+<details class="faq"><summary>Eltűntek a feladataim a webalkalmazásból.</summary>
+<p>A webalkalmazás a böngésző tárhelyén tárolja a feladatokat. A webhelyadatok törlése után, privát ablakban vagy másik böngészőben üresen indul, a Safari pedig törli a hét napja meg nem nyitott webhelyek tárhelyét, kivéve, ha a webalkalmazás a Főképernyőn vagy a Dockban van. Állítson vissza egy biztonsági mentést, vagy kapcsolja be a felhőszinkronizálást, hogy egy másik eszköz is őrizzen másolatot.</p></details>
+<details class="faq"><summary>Hol vannak az adataim, és hogyan készíthetek róluk biztonsági mentést?</summary>
+<p>Egyetlen fájlban, a data.json fájlban: Windowson a %APPDATA%\Dolisty, Macen a ~/Library/Application Support/Dolisty, Linuxon a ~/.local/share/Dolisty mappában. Másolja le, vagy kapcsolja be az Automatikus exportálás lehetőséget a Beállításokban.</p></details>
+<details class="faq"><summary>Hogyan költözhetek át új számítógépre?</summary>
+<p>Exportáljon JSON biztonsági mentést a régin, és importálja az újon, vagy állítsa be mindkettőn a Wi-Fi- vagy a felhőszinkronizálást, és hagyja, hogy szinkronizáljanak.</p></details>
+
+<h2>Minden más</h2>
+<details class="faq"><summary>Tényleg ingyenes a Dolisty?</summary>
+<p>Igen. Nyílt forráskódú, MIT-licenc alatt, fizetős csomag, reklámok, fiók és telemetria nélkül.</p></details>
+<details class="faq"><summary>Megtalálható a Dolisty az App Store-ban vagy a Google Playen?</summary>
+<p>Még nem. Az androidos APK és az iPhone-os IPA a letöltési oldalon érhető el, a webalkalmazás pedig bármely telefonon működik.</p></details>
+<details class="faq"><summary>Az asszisztens szerint az Ollama nem fut.</summary>
+<p>Telepítse az Ollamát az ollama.com oldalról, indítsa el, töltsön le egy modellt, majd kattintson az Újra gombra. A webalkalmazáshoz indítsa az Ollamát az OLLAMA_ORIGINS=https://dolisty.app beállítással, hogy az oldal kommunikálhasson vele.</p></details>

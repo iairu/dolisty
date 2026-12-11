@@ -1,0 +1,32 @@
+<!--
+title: Notes, files and comments
+seo: Task notes in Markdown, attachments and comments
+description: Write Markdown notes on any task, attach files with picture and text previews, and keep a searchable comment thread, with authors shown in shared projects.
+-->
+<h2>Notes</h2>
+<p>Every task has notes, written in Markdown. Open the task, click <span class="path">Edit</span> next to <span class="path">Notes</span>, write, and click <span class="path">Done</span> to see them formatted. The task list shows <em>Notes</em> next to a task that has them.</p>
+<table>
+<thead><tr><th>Type</th><th>Shows as</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Headings</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>bold</b>, <em>italic</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> or <code>1. item</code></td><td>Lists</td></tr>
+<tr><td><code>[text](https://example.com)</code> or a bare address</td><td>A link that opens in your browser</td></tr>
+</tbody>
+</table>
+<p>Notes are searched by the sidebar's search and by the <code>has notes</code> <a href="/docs/organize/filters">filter</a>. Emails saved to Dolisty keep the sender, date and message in the notes; see <a href="/docs/integrations/save-from-other-apps">Save from other apps</a>.</p>
+
+<h2>Files</h2>
+<p>On the desktop and in the web app, click <span class="path">Attach a file…</span> under <span class="path">Files</span>. Pictures and text files preview inside the task and open larger on a click; other files open in their own app with <span class="path">Open</span>. <span class="path">Remove</span> takes a file off the task.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>The file is copied into Dolisty's data folder, next to <code>data.json</code>, so it stays with the task even if you delete the original. See <a href="/docs/data/privacy#where-your-data-is">where that folder is</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>The file is kept in the browser's storage, up to a few megabytes in all. <span class="path">Download</span> saves it again.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Attached files are not synced by <a href="/docs/sync/cloud-sync">cloud sync</a>, which carries only tasks, projects and filters. Keep large or shared files in a shared folder and paste a link into the notes instead.</p></div>
+
+<h2>Comments</h2>
+<p>Under <span class="path">Comments</span>, write in <span class="path">Write a comment</span> and click <span class="path">Comment</span> (or press <kbd>Enter</kbd>). Each comment is dated, and can be deleted. The search field above them finds words in a long thread, and the <code>has comments</code> filter finds tasks with any. In a <a href="/docs/sync/shared-projects">shared project</a> each comment shows who wrote it, from the name set in <span class="path">Settings → Shared projects → Your name</span>.</p>

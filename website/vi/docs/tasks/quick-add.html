@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi" data-docs="/vi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cú pháp thêm nhanh: ngày, mức ưu tiên, lặp lại · Tài liệu Dolisty</title>
+<meta name="description" content="Gõ một việc trên một dòng: Dolisty đọc ra ngày, giờ, mức ưu tiên p1 đến p4, #dự án, @nhãn, +người, lặp lại, {hạn chót} và thời lượng.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/vi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/tasks/quick-add">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/tasks/quick-add">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/tasks/quick-add">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/tasks/quick-add">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/tasks/quick-add">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/tasks/quick-add">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/tasks/quick-add">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/tasks/quick-add">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Cú pháp thêm nhanh: ngày, mức ưu tiên, lặp lại · Tài liệu Dolisty">
+<meta property="og:description" content="Gõ một việc trên một dòng: Dolisty đọc ra ngày, giờ, mức ưu tiên p1 đến p4, #dự án, @nhãn, +người, lặp lại, {hạn chót} và thời lượng.">
+<meta property="og:url" content="https://dolisty.app/vi/docs/tasks/quick-add">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tài liệu Dolisty: hướng dẫn mọi tính năng trên Windows, Mac, Linux, Android, iPhone và web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cú pháp thêm nhanh: ngày, mức ưu tiên, lặp lại · Tài liệu Dolisty">
+<meta name="twitter:description" content="Gõ một việc trên một dòng: Dolisty đọc ra ngày, giờ, mức ưu tiên p1 đến p4, #dự án, @nhãn, +người, lặp lại, {hạn chót} và thời lượng.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/vi/docs/tasks/quick-add#page","url":"https://dolisty.app/vi/docs/tasks/quick-add","name":"Thêm nhanh","headline":"Thêm nhanh","description":"Gõ một việc trên một dòng: Dolisty đọc ra ngày, giờ, mức ưu tiên p1 đến p4, #dự án, @nhãn, +người, lặp lại, {hạn chót} và thời lượng.","inLanguage":"vi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/tasks/quick-add#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Tài liệu","item":"https://dolisty.app/vi/docs"},{"@type":"ListItem","position":3,"name":"Việc","item":"https://dolisty.app/vi/docs/tasks"},{"@type":"ListItem","position":4,"name":"Thêm nhanh","item":"https://dolisty.app/vi/docs/tasks/quick-add"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Chuyển đến nội dung</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/vi/docs">Tài liệu</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Tìm trong tài liệu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tìm trong tài liệu</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Tính năng</a>
+      <a href="/app/" class="opt">Ứng dụng web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><div class="lang__menu"><p class="lang__title">Ngôn ngữ</p><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Tải về</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu tài liệu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Các phần của tài liệu">
+    <div class="tabs__in">
+      <a href="/vi/docs/getting-started">Bắt đầu</a>
+      <a href="/vi/docs/tasks" aria-current="true">Việc</a>
+      <a href="/vi/docs/organize">Sắp xếp</a>
+      <a href="/vi/docs/views">Chế độ xem</a>
+      <a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a>
+      <a href="/vi/docs/sync">Đồng bộ và chia sẻ</a>
+      <a href="/vi/docs/integrations">Tích hợp</a>
+      <a href="/vi/docs/data">Dữ liệu của bạn</a>
+      <a href="/vi/docs/customize">Tuỳ chỉnh</a>
+      <a href="/vi/docs/help">Nhận trợ giúp</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Tài liệu">
+    <nav>
+<a class="side__home" href="/vi/docs">Trang chủ tài liệu</a>
+<p class="side__title">Việc</p>
+<ul class="side__list"><li><a href="/vi/docs/tasks">Tổng quan</a></li><li><a href="/vi/docs/tasks/quick-add" aria-current="page">Thêm nhanh</a></li><li><a href="/vi/docs/tasks/task-window">Cửa sổ việc</a></li><li><a href="/vi/docs/tasks/subtasks-and-mind-map">Việc con và sơ đồ tư duy</a></li><li><a href="/vi/docs/tasks/dates-and-repeats">Ngày và lặp lại</a></li><li><a href="/vi/docs/tasks/reminders">Lời nhắc</a></li><li><a href="/vi/docs/tasks/notes-files-comments">Ghi chú, tệp và bình luận</a></li><li><a href="/vi/docs/tasks/bulk-undo-history">Sửa hàng loạt, hoàn tác và lịch sử</a></li><li><a href="/vi/docs/tasks/templates">Mẫu</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Đường dẫn"><ol><li><a href="/">Dolisty</a></li><li><a href="/vi/docs">Tài liệu</a></li><li><a href="/vi/docs/tasks">Việc</a></li><li><span aria-current="page">Thêm nhanh</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Thêm nhanh</h1>
+        <p class="lede">Gõ một việc trên một dòng: Dolisty đọc ra ngày, giờ, mức ưu tiên p1 đến p4, #dự án, @nhãn, +người, lặp lại, {hạn chót} và thời lượng.</p>
+      </header>
+      <div class="prose">
+<p>Thêm nhanh biến một dòng văn bản thành một việc hoàn chỉnh. Hãy gõ như cách bạn nói, nhấn <kbd>Enter</kbd>, và Dolisty sẽ tách các chi tiết ra khỏi tiêu đề.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>sẽ thành một việc có tên <em>Draft the landing page copy</em>, đến hạn thứ Sáu lúc 10:00, dài hai giờ, ưu tiên 2, trong dự án Website, gắn nhãn <em>writing</em>, với hạn chót là ngày 15 tháng 12.</p>
+
+<h2 id="where-to-type"><a class="anchor" href="#where-to-type" aria-hidden="true" tabindex="-1">#</a>Gõ ở đâu</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Nền tảng"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux web">Windows, Linux và web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android và iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux web"><p class="os-tabs__label">Windows, Linux và web</p>
+<ul>
+<li><b>Ô thêm việc</b> ở đầu mỗi danh sách (<kbd>N</kbd> để nhảy tới đó). Việc được thêm bên trong một dự án, mục hoặc nhãn sẽ thuộc về nơi đó.</li>
+<li><b>Thêm nhanh</b> ngay trên trang hiện tại: nhấn <kbd>Q</kbd>.</li>
+<li><b>Từ bất kỳ ứng dụng nào</b> (Windows và Linux): nhấn <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> khi Dolisty đang chạy, kể cả khi chỉ ở khay hệ thống. Đổi hoặc tắt phím tắt này trong <span class="path">Cài đặt → Thêm nhanh từ mọi nơi</span>. Trên Linux, tính năng này hoạt động trong phiên X11; với Wayland, hãy gán lệnh <code>dolisty --quick-add</code> cho một phím trong phần cài đặt bàn phím của môi trường desktop.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<ul>
+<li><b>Ô thêm việc</b> ở đầu mỗi danh sách (<kbd>N</kbd> hoặc <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Thêm nhanh</b> ngay trên trang hiện tại: nhấn <kbd>Q</kbd>.</li>
+<li><b>Từ bất kỳ ứng dụng nào:</b> nhấn <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> khi Dolisty đang chạy (ứng dụng có thể ở lại thanh menu khi đã đóng cửa sổ). Đổi phím tắt trong <span class="path">Cài đặt → Thêm nhanh từ mọi nơi</span>.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android và iPhone</p>
+<p>Gõ vào ô ở đầu bất kỳ danh sách nào. Bên dưới ô, bản xem trước trực tiếp cho biết Dolisty đã đọc được gì (ngày, dự án, mức ưu tiên, v.v.) trước khi bạn thêm việc. Chạm vào micrô để nói thay vì gõ; xem <a href="/vi/docs/getting-started/phone-apps">Ứng dụng điện thoại</a>.</p>
+</div>
+</div>
+
+<h2 id="what-dolisty-reads"><a class="anchor" href="#what-dolisty-reads" aria-hidden="true" tabindex="-1">#</a>Dolisty đọc được gì</h2>
+<table>
+<thead><tr><th>Bạn gõ</th><th>Ý nghĩa</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Ngày đến hạn</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Ngày thứ đó sắp tới</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Một ngày tính từ hôm nay</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Một ngày cụ thể</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Giờ</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Mức ưu tiên, p1 là cao nhất; p4 nghĩa là không có</td></tr>
+<tr><td><code>#Work</code></td><td>Dự án (được tạo nếu chưa có)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Dự án có dấu cách; dự án đã có thì không cần dấu ngoặc kép</td></tr>
+<tr><td><code>@errands</code></td><td>Nhãn (có thể nhiều nhãn)</td></tr>
+<tr><td><code>+Anna</code></td><td>Giao cho Anna, trong một <a href="/vi/docs/sync/shared-projects">dự án chia sẻ</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/vi/docs/tasks/dates-and-repeats#repeats">Lặp lại</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/vi/docs/tasks/dates-and-repeats#deadlines">Hạn chót</a>, tách riêng với ngày đến hạn</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/vi/docs/tasks/dates-and-repeats#durations">Thời lượng</a></td></tr>
+<tr><td><code>!</code> ở đầu dòng</td><td>Một ghi chú không có ô đánh dấu</td></tr>
+</tbody>
+</table>
+<p>Những từ Dolisty không hiểu sẽ giữ lại trong tiêu đề. Các từ khoá thêm nhanh là tiếng Anh ở mọi ngôn ngữ giao diện, nên <code>tomorrow</code> vẫn dùng được khi giao diện là tiếng Việt.</p>
+
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Ví dụ</h2>
+<table>
+<thead><tr><th>Gõ</th><th>Kết quả</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Ngày mai, ưu tiên 1, dự án Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Lặp lại mỗi thứ Sáu lúc 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Bắt đầu từ hôm nay, sau đó cứ ba ngày một lần kể từ khi bạn đánh dấu xong</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Không có ngày đến hạn, hạn chót là 30 tháng 4, dài ba giờ</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Một ghi chú trong Home, không có ô đánh dấu</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Giao cho Mira, đến hạn thứ Sáu</td></tr>
+</tbody>
+</table>
+
+<h2 id="notes-without-a-checkbox"><a class="anchor" href="#notes-without-a-checkbox" aria-hidden="true" tabindex="-1">#</a>Ghi chú không có ô đánh dấu</h2>
+<p>Một việc có tiêu đề bắt đầu bằng <code>!</code> được hiển thị như một ghi chú: không có vòng tròn, không có karma, không có gì để hoàn thành. Hãy dùng nó cho thông tin cần nằm trong danh sách, như mã cửa hay một đường liên kết.</p>
+
+<h2 id="paste-many-tasks-at-once"><a class="anchor" href="#paste-many-tasks-at-once" aria-hidden="true" tabindex="-1">#</a>Dán nhiều việc cùng lúc</h2>
+<p>Dán nhiều dòng vào ô thêm việc và mỗi dòng sẽ thành một việc. Danh sách có gạch đầu dòng (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) hoặc thụt lề sẽ giữ nguyên cấu trúc: các dòng thụt lề thành việc con, và dòng kết thúc bằng <code>:</code> thành một dự án hoặc một mục. Mỗi dòng đều dùng được cú pháp thêm nhanh. <kbd>Ctrl</kbd> <kbd>Z</kbd> hoàn tác toàn bộ lần dán. Xem <a href="/vi/docs/data/import#paste-a-list">Dán một danh sách</a>.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Cập nhật 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/vi/tasks/quick-add.html">Sửa trang này trên GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Có gì sai hoặc thiếu? Hãy cho chúng tôi biết</a>
+      </div>
+      <nav class="pager" aria-label="Trang trước và trang sau">
+        <a class="pager__prev" href="/vi/docs/tasks" rel="prev"><span>Trang trước</span><b>Việc</b></a>
+        <a class="pager__next" href="/vi/docs/tasks/task-window" rel="next"><span>Trang sau</span><b>Cửa sổ việc</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Trên trang này">
+    <p class="toc__title">Trên trang này</p>
+    <nav><ul><li class="l2"><a href="#where-to-type">Gõ ở đâu</a></li><li class="l2"><a href="#what-dolisty-reads">Dolisty đọc được gì</a></li><li class="l2"><a href="#examples">Ví dụ</a></li><li class="l2"><a href="#notes-without-a-checkbox">Ghi chú không có ô đánh dấu</a></li><li class="l2"><a href="#paste-many-tasks-at-once">Dán nhiều việc cùng lúc</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Không tìm thấy kết quả cho “{q}”. Hãy thử từ khác, hoặc &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;hỏi trên GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Tìm trong tài liệu">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Tìm trong tài liệu, ví dụ: lặp lại, đồng bộ, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Tìm trong tài liệu"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gõ để tìm trên mọi trang, hoặc chuyển đến một phần:</p>
+        <div class="search__quick"><a href="/vi/docs/getting-started">Bắt đầu</a><a href="/vi/docs/tasks">Việc</a><a href="/vi/docs/organize">Sắp xếp</a><a href="/vi/docs/views">Chế độ xem</a><a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a><a href="/vi/docs/sync">Đồng bộ và chia sẻ</a><a href="/vi/docs/integrations">Tích hợp</a><a href="/vi/docs/data">Dữ liệu của bạn</a><a href="/vi/docs/customize">Tuỳ chỉnh</a><a href="/vi/docs/help">Nhận trợ giúp</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Miễn phí và mã nguồn mở theo giấy phép MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/vi/docs">Tài liệu</a>
+      <a href="/vi/docs/help">Nhận trợ giúp</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Gửi phản hồi</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Bản phát hành</a>
+      <a href="/feature-gaps">Tính năng còn thiếu</a>
+      <a href="/trust">Quyền riêng tư và độ tin cậy</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><div class="lang__menu"><p class="lang__title">Ngôn ngữ</p><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

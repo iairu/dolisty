@@ -1,0 +1,33 @@
+<!--
+title: Pindah dari aplikasi lain
+seo: Pindah ke Dolisty dari Todoist, TickTick, atau To Do
+description: Bawa tugas Anda ke Dolisty dari Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, kalender, atau daftar teks biasa, lengkap dengan subtugas dan pengulangan.
+-->
+<p>Dolisty bisa mengimpor dari sebagian besar aplikasi daftar tugas, jadi Anda bisa pindah tanpa mengetik ulang. Semuanya lewat <span class="path">Pengaturan → Data → Impor…</span> (atau <code>dolisty import &lt;file&gt;</code> di <a href="/docs/integrations/command-line">baris perintah</a>), yang mengenali jenis file dengan sendirinya. Tugas yang diimpor ditambahkan ke tugas yang sudah ada; tidak ada yang diganti.</p>
+
+<table>
+<thead><tr><th>Dari</th><th>Cara mengekspor di sana</th><th>Yang ikut terbawa</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Setiap proyek: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Tugas, subtugas, bagian, prioritas, label, tanggal, dan pengulangan</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Daftar, folder, label, subtugas, prioritas, tanggal, dan pengulangan</td></tr>
+<tr><td>Microsoft To Do dan Outlook</td><td><span class="path">Import and Export → Export to a file → CSV</span> di Outlook untuk folder Tasks</td><td>Judul, tanggal jatuh tempo, catatan, kategori, dan daftar</td></tr>
+<tr><td>Any.do</td><td>Ekspor CSV dari pengaturan Any.do</td><td>Judul, tanggal jatuh tempo, dan catatan</td></tr>
+<tr><td>Things 3, Apple Reminders, Google Tasks, aplikasi catatan</td><td>Pilih tugas-tugasnya lalu salin</td><td>Tempelkan ke kolom tambah: satu tugas per baris, baris yang menjorok menjadi subtugas</td></tr>
+<tr><td>Kalender apa pun</td><td>File <code>.ics</code></td><td>To-do dan acara sebagai tugas bertanggal</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Pengaturan → Data → Ekspor JSON</span></td><td>Semuanya</td></tr>
+<tr><td>Spreadsheet</td><td>Simpan sebagai CSV dengan kolom bernama <em>title</em>, <em>task</em>, <em>name</em>, atau <em>subject</em></td><td>Judul, ditambah tanggal jatuh tempo, waktu, prioritas, label, catatan, dan status selesai jika kolom-kolom itu ada</td></tr>
+</tbody>
+</table>
+
+<p>Lihat <a href="/docs/data/import">Impor</a> untuk detail setiap format.</p>
+
+<h2>Hal-hal yang berbeda</h2>
+<ul>
+<li><b>Tanpa akun.</b> Tugas Anda ada dalam sebuah file di perangkat Anda. Untuk memakai beberapa perangkat, siapkan <a href="/docs/sync">sinkronisasi</a>.</li>
+<li><b>Label adalah tag.</b> Ketik sebagai <code>@tag</code>. Beberapa label bisa memfilter bersamaan dari bilah samping.</li>
+<li><b>Prioritas berjalan dari p1 (tertinggi) hingga p4 (tanpa prioritas),</b> seperti Todoist. Prioritas tinggi, sedang, dan rendah di TickTick menjadi p1, p2, dan p3.</li>
+<li><b>Tenggat terpisah dari tanggal jatuh tempo.</b> Ketik tenggat di dalam kurung kurawal: <code>{friday}</code>.</li>
+<li><b>Tambah cepat mirip dengan Todoist.</b> Lihat <a href="/docs/tasks/quick-add">Tambah cepat</a> untuk perbedaannya.</li>
+</ul>
+
+<p>Halaman perbandingan untuk <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a>, dan <a href="https://dolisty.app/vs/any-do">Any.do</a> menunjukkan apa yang dimiliki dan tidak dimiliki Dolisty dibandingkan masing-masing aplikasi.</p>

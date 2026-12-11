@@ -1,0 +1,32 @@
+<!--
+title: Notas, arquivos e comentários
+seo: Notas em Markdown, anexos e comentários nas tarefas
+description: Escreva notas em Markdown em qualquer tarefa, anexe arquivos com prévia de imagens e textos e mantenha comentários pesquisáveis, com autores.
+-->
+<h2>Notas</h2>
+<p>Toda tarefa tem notas, escritas em Markdown. Abra a tarefa, clique em <span class="path">Editar</span> ao lado de <span class="path">Notas</span>, escreva e clique em <span class="path">Feito</span> para vê-las formatadas. A lista de tarefas mostra <em>Notas</em> ao lado de uma tarefa que as tem.</p>
+<table>
+<thead><tr><th>Digite</th><th>Aparece como</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Títulos</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>negrito</b>, <em>itálico</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> ou <code>1. item</code></td><td>Listas</td></tr>
+<tr><td><code>[text](https://example.com)</code> ou um endereço solto</td><td>Um link que abre no navegador</td></tr>
+</tbody>
+</table>
+<p>A busca da barra lateral e o <a href="/docs/organize/filters">filtro</a> <code>has notes</code> também procuram nas notas. Os e-mails salvos no Dolisty guardam o remetente, a data e a mensagem nas notas; veja <a href="/docs/integrations/save-from-other-apps">Salvar de outros apps</a>.</p>
+
+<h2>Arquivos</h2>
+<p>No computador e no app web, clique em <span class="path">Anexar um arquivo…</span> em <span class="path">Arquivos</span>. Imagens e arquivos de texto têm prévia dentro da tarefa e abrem maiores com um clique; outros arquivos abrem no seu próprio app com <span class="path">Abrir</span>. <span class="path">Remover</span> tira um arquivo da tarefa.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computador">
+<p>O arquivo é copiado para a pasta de dados do Dolisty, ao lado do <code>data.json</code>, então ele fica com a tarefa mesmo que você exclua o original. Veja <a href="/docs/data/privacy#where-your-data-is">onde fica essa pasta</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>O arquivo é guardado no armazenamento do navegador, até alguns megabytes no total. <span class="path">Baixar</span> salva o arquivo de novo.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Os arquivos anexados não são sincronizados pela <a href="/docs/sync/cloud-sync">sincronização na nuvem</a>, que leva apenas tarefas, projetos e filtros. Mantenha arquivos grandes ou compartilhados em uma pasta compartilhada e cole um link nas notas.</p></div>
+
+<h2>Comentários</h2>
+<p>Em <span class="path">Comentários</span>, escreva em <span class="path">Escreva um comentário</span> e clique em <span class="path">Comentar</span> (ou pressione <kbd>Enter</kbd>). Cada comentário tem data e pode ser excluído. O campo de busca acima deles encontra palavras em uma conversa longa, e o filtro <code>has comments</code> encontra tarefas que têm algum. Em um <a href="/docs/sync/shared-projects">projeto compartilhado</a>, cada comentário mostra quem o escreveu, pelo nome definido em <span class="path">Configurações → Projetos compartilhados → Seu nome</span>.</p>

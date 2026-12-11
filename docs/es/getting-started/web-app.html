@@ -1,0 +1,33 @@
+<!--
+title: La app web
+seo: App web de Dolisty: instalarla y usarla sin conexión
+description: Usa Dolisty en cualquier navegador en dolisty.app/app: qué guarda y dónde, cómo instalarla como app y qué solo pueden hacer las apps de escritorio y móvil.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> es la app de escritorio compilada a WebAssembly. Tiene las mismas vistas, la entrada rápida, la ventana de tarea, los mapas mentales, los temas, el modo juego y los idiomas, en cualquier navegador moderno, en un ordenador o en un móvil.</p>
+
+<h2>Dónde se guardan tus tareas</h2>
+<p>Solo en ese navegador, en su almacenamiento local, con el mismo formato JSON que el <code>data.json</code> del escritorio. No hay servidor ni cuenta: no se envía nada a dolisty.app. Eso también significa que:</p>
+<ul>
+<li>Si borras los datos del sitio dolisty.app en el navegador, se borran tus tareas. Guarda una <a href="/docs/data/export-and-backups">copia de seguridad</a> o activa la <a href="/docs/sync/cloud-sync">sincronización en la nube</a>.</li>
+<li>Otro navegador, o una ventana privada, empieza vacío.</li>
+<li>Safari borra el almacenamiento de los sitios que no has abierto en siete días, salvo que la app web esté añadida a la pantalla de inicio o al Dock. Añádela.</li>
+</ul>
+
+<h2>Instálala</h2>
+<p>Una vez instalada, la app web se abre en su propia ventana, funciona sin conexión y conserva su almacenamiento. En Chrome o Edge, haz clic en el icono de instalar de la barra de direcciones. En Safari en iPhone o iPad, toca <span class="path">Compartir → Añadir a pantalla de inicio</span>; en un Mac, <span class="path">Archivo → Añadir al Dock</span>. En Android, <span class="path">⋮ → Instalar aplicación</span>.</p>
+
+<h2>Qué funciona en el navegador</h2>
+<ul>
+<li><b>Los recordatorios</b> aparecen dentro de la app con un sonido, y como notificaciones del sistema mientras la pestaña está en segundo plano, una vez que las permitas. En iPhone, añade antes la app a la pantalla de inicio; los navegadores no pueden avisarte cuando la página está cerrada.</li>
+<li><b>Los recordatorios de lugar</b> saltan mientras la app está abierta en un móvil.</li>
+<li><b>Dictado de tareas:</b> el botón del micrófono del campo para añadir usa el reconocimiento de voz del navegador, si lo tiene (Chrome, Edge, Safari).</li>
+<li><b>Compartir con Dolisty:</b> la app web instalada en Android aparece en el menú de compartir, y el <a href="/docs/integrations/save-from-other-apps">marcador «Guardar en Dolisty»</a> puede abrirla.</li>
+<li><b>La sincronización en la nube</b> a través de tu almacenamiento <a href="/docs/sync/cloud-sync">Dropbox o WebDAV</a> la mantiene al día con tus otros dispositivos.</li>
+<li><b>El asistente</b> funciona con Ollama en el mismo ordenador; inicia Ollama con <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Consulta <a href="/docs/integrations/assistant">Asistente</a>.</li>
+</ul>
+
+<h2>Qué solo pueden hacer las apps</h2>
+<p>Los navegadores no dejan que una página haga estas cosas, así que la app web no las tiene: la <a href="/docs/sync/wifi-sync">sincronización por Wi-Fi</a> (usa en su lugar la sincronización en la nube), el atajo global de entrada rápida, el icono en la bandeja del sistema, la <a href="/docs/integrations/command-line">línea de comandos</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> y la escritura de archivos en una carpeta (la exportación automática y el archivo <code>.ics</code>).</p>
+
+<h2>Pruébala con datos de ejemplo</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> abre las tareas de demostración que se usan en esta documentación sin tocar las tuyas: nada de lo que hagas ahí se guarda.</p>

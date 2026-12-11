@@ -1,0 +1,41 @@
+<!--
+title: Simpan dari aplikasi lain
+seo: Simpan halaman web, email, dan teks ke Dolisty
+description: Ubah halaman web, teks pilihan, email, atau pesan yang dibagikan menjadi tugas Dolisty: bookmark Simpan ke Dolisty, file .eml, Layanan Mac, dan lembar berbagi.
+-->
+<p>Apa pun yang Anda simpan masuk ke <a href="/docs/organize/smart-views#inbox">Kotak Masuk</a> sebagai tugas: judul, tautan, dan teks pilihan atau pesan apa pun di catatannya.</p>
+
+<h2>Dari peramban: bookmark Simpan ke Dolisty</h2>
+<ol class="steps">
+<li>Buka <span class="path">Pengaturan → Simpan dari aplikasi lain</span> lalu klik <span class="path">Salin bookmark “Simpan ke Dolisty”</span>.</li>
+<li>Di peramban Anda, buat bookmark baru (tampilkan bilah bookmark dengan <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), beri nama <em>Simpan ke Dolisty</em>, lalu tempelkan teks yang disalin sebagai alamatnya.</li>
+<li>Di halaman mana pun, klik bookmark itu. Judul halaman, alamatnya, dan teks apa pun yang Anda pilih menjadi sebuah tugas.</li>
+</ol>
+<p>Bookmark ini berfungsi di semua peramban dan menuju ke aplikasi Windows, Linux, atau Mac (yang akan dijalankan jika sedang tertutup) atau ke aplikasi web. Di balik layar, bookmark membuka tautan <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, yang juga bisa dibuka oleh skrip dan aplikasi lain; aplikasi web membaca kolom-kolom yang sama dari <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Pengaturan, Data dan Simpan dari aplikasi lain, dengan tombol untuk menyalin bookmark Simpan ke Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>Email</h2>
+<p>Simpan email sebagai file <code>.eml</code> lalu jatuhkan ke jendela Dolisty: subjeknya menjadi judul, sedangkan pengirim, tanggal, dan isi pesannya masuk ke catatan. Seret pesan langsung dari Thunderbird atau Apple Mail, atau gunakan <span class="path">Download message</span> di Gmail dan <span class="path">Save as</span> di Outlook versi web.</p>
+
+<h2>Per platform</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menu Layanan:</b> pilih teks di aplikasi mana pun, lalu pilih <span class="path">Menu aplikasi → Layanan → Simpan ke Dolisty</span>, atau klik kanan teks itu lalu pilih <span class="path">Layanan → Simpan ke Dolisty</span>.</li>
+<li><b>Email:</b> buka file <code>.eml</code> dengan Dolisty dari Finder, atau jatuhkan ke ikon Dolisty di Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows dan Linux">
+<p>Penginstal mendaftarkan jenis tautan <code>dolisty:</code>, sehingga bookmark dan skrip bisa membuka Dolisty. Jatuhkan file <code>.eml</code> ke jendela.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Di aplikasi mana pun, ketuk <span class="path">Bagikan</span> lalu pilih <span class="path">Dolisty</span>: halaman web, email, atau pesan menjadi sebuah tugas.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone dan iPad">
+<p>Gunakan bookmark di Safari: tambahkan sebagai bookmark, lalu buka dari daftar bookmark saat sedang berada di sebuah halaman. Bookmark membuka aplikasi web, atau aplikasi native jika jenis tautannya sudah terdaftar.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplikasi web yang terpasang di Android muncul di lembar berbagi. Bookmark membuka aplikasi web jika tidak ada aplikasi desktop yang terpasang.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Input suara di ponsel dan pintasan tambah cepat global di komputer adalah cara cepat lainnya; lihat <a href="/docs/tasks/quick-add#where-to-type">Tambah cepat</a>.</p>

@@ -1,0 +1,33 @@
+<!--
+title: Overstappen van een andere app
+seo: Overstappen naar Dolisty vanuit Todoist, TickTick of To Do
+description: Neem je taken mee naar Dolisty uit Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, een agenda of een gewone lijst, met subtaken en herhalingen.
+-->
+<p>Dolisty importeert uit de meeste to-do-apps, dus je kunt overstappen zonder alles opnieuw te typen. Alles loopt via <span class="path">Instellingen → Gegevens → Importeren…</span> (of <code>dolisty import &lt;file&gt;</code> op de <a href="/docs/integrations/command-line">opdrachtregel</a>), dat het bestand vanzelf herkent. Geïmporteerde taken worden toegevoegd aan wat je al hebt; er wordt niets vervangen.</p>
+
+<table>
+<thead><tr><th>Van</th><th>Daar exporteren</th><th>Wat er meekomt</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Per project: <span class="path">⋯ → Exporteren als sjabloon → Exporteren als bestand</span> (CSV)</td><td>Taken, subtaken, secties, prioriteiten, labels, datums en herhalingen</td></tr>
+<tr><td>TickTick</td><td><span class="path">Instellingen → Account → Back-up en import → Back-up genereren</span> (CSV)</td><td>Lijsten, mappen, labels, subtaken, prioriteiten, datums en herhalingen</td></tr>
+<tr><td>Microsoft To Do en Outlook</td><td>In Outlook <span class="path">Importeren en exporteren → Exporteren naar een bestand → CSV</span> van de map Taken</td><td>Titels, vervaldatums, notities, categorieën en lijsten</td></tr>
+<tr><td>Any.do</td><td>De CSV-export uit de instellingen van Any.do</td><td>Titels, vervaldatums en notities</td></tr>
+<tr><td>Things 3, Apple Herinneringen, Google Tasks, notitie-apps</td><td>Selecteer de taken en kopieer ze</td><td>Plak ze in het invoerveld: één taak per regel, ingesprongen regels als subtaken</td></tr>
+<tr><td>Elke agenda</td><td>Een <code>.ics</code>-bestand</td><td>To-do's en afspraken als taken met een datum</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Instellingen → Gegevens → JSON exporteren</span></td><td>Alles</td></tr>
+<tr><td>Een spreadsheet</td><td>Opslaan als CSV met een kolom die <em>title</em>, <em>task</em>, <em>name</em> of <em>subject</em> heet</td><td>Titels, plus de vervaldatum, tijd, prioriteit, labels, notities en voltooid-status als die kolommen bestaan</td></tr>
+</tbody>
+</table>
+
+<p>Zie <a href="/docs/data/import">Importeren</a> voor de details van elk formaat.</p>
+
+<h2>Wat anders werkt</h2>
+<ul>
+<li><b>Geen account.</b> Je taken staan in een bestand op je apparaat. Wil je meerdere apparaten gebruiken, stel dan <a href="/docs/sync">synchronisatie</a> in.</li>
+<li><b>Labels heten ook labels.</b> Typ ze als <code>@tag</code>. Meerdere labels filter je samen vanuit de zijbalk.</li>
+<li><b>Prioriteiten lopen van p1 (hoogste) tot p4 (geen),</b> net als in Todoist. Hoog, middel en laag uit TickTick worden p1, p2 en p3.</li>
+<li><b>Deadlines staan los van vervaldatums.</b> Typ een deadline tussen accolades: <code>{friday}</code>.</li>
+<li><b>Snel toevoegen lijkt op dat van Todoist.</b> Zie <a href="/docs/tasks/quick-add">Snel toevoegen</a> voor de verschillen.</li>
+</ul>
+
+<p>Vergelijkingspagina's voor <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> en <a href="https://dolisty.app/vs/any-do">Any.do</a> laten zien wat Dolisty wel en niet heeft vergeleken met elk van die apps.</p>

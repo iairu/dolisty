@@ -1,0 +1,61 @@
+<!--
+title: AI apps and Claude (MCP)
+nav: AI apps (MCP)
+seo: Dolisty with Claude, Cursor and other AI apps
+description: Let Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio and Codex read and manage your Dolisty tasks over MCP.
+-->
+<p>Dolisty has a built-in <a href="https://modelcontextprotocol.io">MCP</a> server, so Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex and any other MCP client can list, add, change and complete your tasks when you ask them to. It is off until you turn it on, and it runs on Windows, Mac and Linux.</p>
+
+<h2>Turn it on</h2>
+<ol class="steps">
+<li>Open <span class="path">Integrations</span> in the sidebar and click the <span class="path">AI apps (MCP)</span> card. In 0.5.7 this moved here from <span class="path">Settings → Claude (MCP)</span>.</li>
+<li>Tick <span class="path">Let AI apps use Dolisty</span>.</li>
+<li>Optionally tick <span class="path">Read only: AI apps can look at tasks but not change them</span>.</li>
+<li>Connect your app, as below.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrations, AI apps (MCP): Let AI apps use Dolisty, Read only, and Claude Desktop, Cursor, VS Code and Windsurf, each with Copy settings and where its settings file is"><figcaption>Each app shows whether Dolisty found it on this computer, and where its settings file is.</figcaption></figure>
+
+<h2>Connect an app</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio</h3>
+<p>For each app Dolisty finds on the computer, click <span class="path">Add to this app</span>: Dolisty writes itself into that app's MCP settings file and keeps everything else in it (a file with comments is left for you to edit). Restart the app. <span class="path">Update</span> fixes the entry after Dolisty moved, and <span class="path">Remove</span> takes it out again.</p>
+<p>If an app is <em>Not found on this computer</em>, click <span class="path">Copy settings</span> and paste the block into its settings file yourself. The page names the file for each app:</p>
+<table>
+<thead><tr><th>App</th><th>Settings file</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code and Codex</h3>
+<p>Copy the command shown on the page and run it once in a terminal. It looks like this, with the path to your Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>On Windows the path is usually <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; on a Mac, <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Any other MCP client</h3>
+<p>The page shows a generic command: the client should start <code>dolisty mcp</code> and talk to it over standard input and output.</p>
+
+<h2>What the app can do</h2>
+<table>
+<thead><tr><th>Tool</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Lists a view (today, upcoming, inbox…) or any <a href="/docs/organize/filters">filter query</a></td></tr>
+<tr><td><code>get_task</code></td><td>Reads one task with its notes and subtasks</td></tr>
+<tr><td><code>list_projects</code></td><td>Lists projects and sections</td></tr>
+<tr><td><code>add_task</code></td><td>Adds a task in quick-add syntax, with subtasks</td></tr>
+<tr><td><code>add_task_list</code></td><td>Adds a dashed or indented list</td></tr>
+<tr><td><code>update_task</code></td><td>Changes a task's title, dates, priority, project, tags, assignee, notes</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Completes or deletes a task</td></tr>
+<tr><td><code>add_project</code></td><td>Adds a project</td></tr>
+</tbody>
+</table>
+<p>With <span class="path">Read only</span> on, the app gets only the first three. Then ask things like "What's on my plate today in Dolisty?" or "Add the action items from this email to my Work project in Dolisty."</p>
+
+<h2>Privacy</h2>
+<ul>
+<li>The app starts <code>dolisty mcp</code> itself and talks to it over standard input and output. No network port is opened.</li>
+<li>It works on the same data file as the window, which picks up the changes by itself.</li>
+<li>Unticking <span class="path">Let AI apps use Dolisty</span> stops every app's access at once: the server refuses to start, and one already running refuses every call.</li>
+<li>What the app reads is sent to its AI service, such as Claude (Anthropic), like anything else you show it. Leave it off if your tasks must stay on this computer; the <a href="/docs/integrations/assistant">Ollama assistant</a> keeps everything local.</li>
+</ul>

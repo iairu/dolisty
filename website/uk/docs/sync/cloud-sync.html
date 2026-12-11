@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk" data-docs="/uk/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Синхронізація через власний Dropbox або WebDAV · Документація Dolisty</title>
+<meta name="description" content="Синхронізуйте Dolisty будь-де через власне сховище Dropbox або WebDAV (Nextcloud, NAS) з наскрізним шифруванням вашою парольною фразою. Без облікового запису.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/uk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Синхронізація через власний Dropbox або WebDAV · Документація Dolisty">
+<meta property="og:description" content="Синхронізуйте Dolisty будь-де через власне сховище Dropbox або WebDAV (Nextcloud, NAS) з наскрізним шифруванням вашою парольною фразою. Без облікового запису.">
+<meta property="og:url" content="https://dolisty.app/uk/docs/sync/cloud-sync">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Документація Dolisty: посібники з кожної функції для Windows, Mac, Linux, Android, iPhone і вебу.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Синхронізація через власний Dropbox або WebDAV · Документація Dolisty">
+<meta name="twitter:description" content="Синхронізуйте Dolisty будь-де через власне сховище Dropbox або WebDAV (Nextcloud, NAS) з наскрізним шифруванням вашою парольною фразою. Без облікового запису.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/uk/docs/sync/cloud-sync#page","url":"https://dolisty.app/uk/docs/sync/cloud-sync","name":"Синхронізація через хмару з Dropbox або WebDAV","headline":"Синхронізація через хмару з Dropbox або WebDAV","description":"Синхронізуйте Dolisty будь-де через власне сховище Dropbox або WebDAV (Nextcloud, NAS) з наскрізним шифруванням вашою парольною фразою. Без облікового запису.","inLanguage":"uk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Документація","item":"https://dolisty.app/uk/docs"},{"@type":"ListItem","position":3,"name":"Синхронізація та спільний доступ","item":"https://dolisty.app/uk/docs/sync"},{"@type":"ListItem","position":4,"name":"Синхронізація через хмару","item":"https://dolisty.app/uk/docs/sync/cloud-sync"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Перейти до вмісту</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/uk/docs">Документація</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Пошук у документації"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Пошук у документації</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Можливості</a>
+      <a href="/app/" class="opt">Вебзастосунок</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><div class="lang__menu"><p class="lang__title">Мова</p><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Завантажити</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Меню документації"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Розділи документації">
+    <div class="tabs__in">
+      <a href="/uk/docs/getting-started">Початок роботи</a>
+      <a href="/uk/docs/tasks">Завдання</a>
+      <a href="/uk/docs/organize">Упорядкування</a>
+      <a href="/uk/docs/views">Вигляди</a>
+      <a href="/uk/docs/focus">Фокус та ігровий режим</a>
+      <a href="/uk/docs/sync" aria-current="true">Синхронізація та спільний доступ</a>
+      <a href="/uk/docs/integrations">Інтеграції</a>
+      <a href="/uk/docs/data">Ваші дані</a>
+      <a href="/uk/docs/customize">Персоналізація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Документація">
+    <nav>
+<a class="side__home" href="/uk/docs">Головна сторінка документації</a>
+<p class="side__title">Синхронізація та спільний доступ</p>
+<ul class="side__list"><li><a href="/uk/docs/sync">Огляд</a></li><li><a href="/uk/docs/sync/wifi-sync">Синхронізація через Wi-Fi</a></li><li><a href="/uk/docs/sync/cloud-sync" aria-current="page">Синхронізація через хмару</a></li><li><a href="/uk/docs/sync/shared-projects">Спільні проєкти</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><ol><li><a href="/">Dolisty</a></li><li><a href="/uk/docs">Документація</a></li><li><a href="/uk/docs/sync">Синхронізація та спільний доступ</a></li><li><span aria-current="page">Синхронізація через хмару</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Синхронізація через хмару з Dropbox або WebDAV</h1>
+        <p class="lede">Синхронізуйте Dolisty будь-де через власне сховище Dropbox або WebDAV (Nextcloud, NAS) з наскрізним шифруванням вашою парольною фразою. Без облікового запису.</p>
+      </header>
+      <div class="prose">
+<p>Для пристроїв, що не в одній мережі, і для <a href="/uk/docs/getting-started/web-app">вебзастосунку</a> Dolisty синхронізується через сховище, яке у вас уже є: ваш Dropbox або будь-який сервер WebDAV, як-от Nextcloud, ownCloud чи NAS. Сервера Dolisty й облікового запису все одно немає.</p>
+<p>Ваші дані шифруються на пристрої вашою парольною фразою до відправлення (PBKDF2-SHA256 із 600 000 ітерацій, а потім ChaCha20-Poly1305), тож постачальник сховища зберігає лише байти, які не може прочитати.</p>
+
+<h2 id="set-it-up"><a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a>Налаштування</h2>
+<p>Зробіть це на кожному пристрої: у застосунках для комп’ютера, у вебзастосунку й у застосунку для iPhone та iPad. У застосунку для Android синхронізації через хмару поки немає; натомість установіть на Android вебзастосунок.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Платформа"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux web">Комп’ютер і веб</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="ios">iPhone та iPad</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux web"><p class="os-tabs__label">Комп’ютер і веб</p>
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Налаштування, розділ «Синхронізація через хмару»: сховище Dropbox або WebDAV, парольна фраза, «Увійти через Dropbox» і «Використати власний застосунок Dropbox»" style="width:min(100%,820px)" width="966" height="262" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="ios"><p class="os-tabs__label">iPhone та iPad</p>
+<p>Відкрийте налаштування, а потім <span class="path">Синхронізація через хмару</span>. Кроки ті самі, що нижче.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android"><p class="os-tabs__label">Android</p>
+<p>Поки недоступно. Використовуйте <a href="/uk/docs/sync/wifi-sync">синхронізацію через Wi-Fi</a> або встановлений на телефоні <a href="https://dolisty.app/app/">вебзастосунок</a>, у якому є синхронізація через хмару.</p>
+</div>
+</div>
+<ol class="steps">
+<li>Відкрийте <span class="path">Налаштування → Синхронізація через хмару</span> і виберіть <span class="path">Dropbox (папка «Програми»)</span> або <span class="path">WebDAV (Nextcloud та інші)</span>.</li>
+<li>Введіть парольну фразу щонайменше з 8 символів, однакову на всіх пристроях. Ніхто не зможе її відновити: без неї копію в хмарі неможливо прочитати (завдання на ваших пристроях залишаються).</li>
+<li><b>Dropbox:</b> натисніть <span class="path">Увійти через Dropbox</span> і дозвольте доступ Dolisty. Вебзастосунок одразу повертається; застосунок для комп’ютера показує поле <span class="path">Код із Dropbox</span>, куди треба вставити код, який показує Dropbox, а потім натиснути <span class="path">Завершити вхід</span>. Dolisty бачить лише власну папку (<em>Apps/Dolisty</em>), а решту вашого Dropbox — ніколи.<br><b>WebDAV:</b> введіть <span class="path">Адреса папки</span> (для Nextcloud — <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), ім’я користувача й пароль застосунку та натисніть <span class="path">Під'єднати</span>. Для вебзастосунку сервер має дозволяти запити з <code>https://dolisty.app</code> (CORS).</li>
+<li>Налаштування покажуть <em>Синхронізацію через хмару ввімкнено</em> і час останньої синхронізації. <span class="path">Синхронізувати зараз</span> синхронізує негайно.</li>
+</ol>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Як це працює</h2>
+<ul>
+<li>Dolisty зберігає в цій папці один файл, <code>dolisty.sync</code>.</li>
+<li>Кожен пристрій читає його кожні 30 секунд і через кілька секунд після будь-якої вашої зміни, об’єднує зі своїми завданнями (для кожного запису перемагає найновіша зміна) і записує назад лише тоді, коли ніхто інший тим часом не записував.</li>
+<li>Пристрій із неправильною парольною фразою відхиляє файл і ніколи його не перезаписує.</li>
+<li>Налаштування й прикріплені файли не синхронізуються. Дані входу зберігаються в налаштуваннях цього пристрою.</li>
+<li><span class="path">Вимкнути й вийти</span> припиняє синхронізацію й забуває дані входу; ваші завдання лишаються на пристрої.</li>
+</ul>
+
+<h2 id="use-your-own-dropbox-app"><a class="anchor" href="#use-your-own-dropbox-app" aria-hidden="true" tabindex="-1">#</a>Власний застосунок Dropbox</h2>
+<p>Dropbox дозволяє новому застосунку під’єднати лише обмежену кількість людей, доки не схвалить його. Якщо вхід не вдається саме через це, за кілька хвилин створіть власний застосунок Dropbox; користуватиметеся ним лише ви. Відкрийте <span class="path">Використати власний застосунок Dropbox</span> під кнопкою входу:</p>
+<ol class="steps">
+<li>Натисніть <span class="path">Відкрити Dropbox App Console</span>, потім <span class="path">Create app → Scoped access → App folder</span>. Назвіть застосунок як завгодно, але без слова «Dropbox», наприклад <em>Dolisty sync Anna</em>.</li>
+<li>На вкладці <span class="path">Permissions</span> позначте <code>files.content.read</code> і <code>files.content.write</code>, а потім натисніть <span class="path">Submit</span>.</li>
+<li>На вкладці <span class="path">Settings</span> залиште ввімкненим <span class="path">Allow public clients (PKCE)</span>. Застосункам для комп’ютера й телефона адреса переспрямування не потрібна. Для вебзастосунку додайте <code>https://dolisty.app/app/</code> у <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Скопіюйте <span class="path">App key</span> (ніколи не App secret) у поле <span class="path">App key</span> у Dolisty на кожному пристрої. Пристрої з різними застосунками Dropbox не бачать одне одного, бо кожен застосунок має власну папку.</li>
+</ol>
+<p>Застосунок може лишатися в статусі розробки: він під’єднаний лише до вашого власного облікового запису.</p>
+
+<h2 id="why-dropbox-and-webdav"><a class="anchor" href="#why-dropbox-and-webdav" aria-hidden="true" tabindex="-1">#</a>Чому Dropbox і WebDAV</h2>
+<p>Dropbox — єдиний великий провайдер, чий вхід повністю працює в браузері без проміжного сервера й не вилогінює. Вхід у Google Drive з браузера потребує секрету, що зберігається на сервері, або нового входу щогодини, OneDrive вилогінює браузерні застосунки кожні 24 години, MEGA потребувала б вашого пароля, а iCloud — платної програми розробників Apple. WebDAV охоплює всіх, хто розміщує власне сховище.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Оновлено 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/uk/sync/cloud-sync.html">Редагувати цю сторінку на GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Щось неправильно чи бракує? Повідомте нам</a>
+      </div>
+      <nav class="pager" aria-label="Попередня й наступна сторінки">
+        <a class="pager__prev" href="/uk/docs/sync/wifi-sync" rel="prev"><span>Назад</span><b>Синхронізація через Wi-Fi</b></a>
+        <a class="pager__next" href="/uk/docs/sync/shared-projects" rel="next"><span>Далі</span><b>Спільні проєкти</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p class="toc__title">На цій сторінці</p>
+    <nav><ul><li class="l2"><a href="#set-it-up">Налаштування</a></li><li class="l2"><a href="#how-it-works">Як це працює</a></li><li class="l2"><a href="#use-your-own-dropbox-app">Власний застосунок Dropbox</a></li><li class="l2"><a href="#why-dropbox-and-webdav">Чому Dropbox і WebDAV</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="За запитом «{q}» нічого не знайдено. Спробуйте інше слово або &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;запитайте на GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Пошук у документації">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Шукайте в документації, напр. повтор, синхронізація, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Пошук у документації"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Почніть вводити, щоб шукати на всіх сторінках, або перейдіть до розділу:</p>
+        <div class="search__quick"><a href="/uk/docs/getting-started">Початок роботи</a><a href="/uk/docs/tasks">Завдання</a><a href="/uk/docs/organize">Упорядкування</a><a href="/uk/docs/views">Вигляди</a><a href="/uk/docs/focus">Фокус та ігровий режим</a><a href="/uk/docs/sync">Синхронізація та спільний доступ</a><a href="/uk/docs/integrations">Інтеграції</a><a href="/uk/docs/data">Ваші дані</a><a href="/uk/docs/customize">Персоналізація</a><a href="/uk/docs/help">Отримати допомогу</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Безкоштовний і відкритий код за ліцензією MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/uk/docs">Документація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Надіслати відгук</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Випуски</a>
+      <a href="/feature-gaps">Чого бракує</a>
+      <a href="/trust">Приватність і довіра</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><div class="lang__menu"><p class="lang__title">Мова</p><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

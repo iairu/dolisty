@@ -1,0 +1,44 @@
+<!--
+title: Aplikácie pre telefón
+seo: Dolisty pre Android a iPhone
+description: Natívne aplikácie Dolisty pre Android a iPhone: zoznamy, rýchle pridanie hlasom, pripomienky pri zatvorenej aplikácii, pripomienky podľa miesta, miniaplikácia a synchronizácia.
+-->
+<p>Aplikácia pre Android (Kotlin a Jetpack Compose) a aplikácia pre iPhone a iPad (SwiftUI) sú natívne aplikácie postavené na rovnakom kóde v Ruste ako aplikácia pre počítač. Rýchle pridanie, pravidlá opakovania, pripomienky, preklady a synchronizácia používajú všade ten istý kód, takže úloha vyzerá a správa sa rovnako na každom zariadení. Ako ich dostať do telefónu, sa dočítate v časti <a href="/docs/getting-started/install">Inštalácia</a>.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Dnes v Androide s úlohami po termíne a úlohami na dnes"><img src="/assets/docs/android-task.webp" alt="Úloha v Androide s poznámkami, dátumom, termínom, trvaním a opakovaním"><img src="/assets/docs/android-board.webp" alt="Projekt ako nástenka v Androide"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Dnes na iPhone"><img src="/assets/docs/ios-task.webp" alt="Úloha na iPhone s poznámkami a dátumom"><img src="/assets/docs/ios-mindmap.webp" alt="Myšlienková mapa úlohy na iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Čo obsahujú</h2>
+<ul>
+<li><b>Všetky zoznamy:</b> Doručené, Dnes, Nadchádzajúce, Niekedy, Denník, projekty, uložené filtre a štítky, s podúlohami, vyhľadávaním a zobrazeniami zoznam, nástenka, kalendár, matica a časová os.</li>
+<li><b>Rýchle pridanie</b> so živým náhľadom toho, čo rozpoznalo, a obrazovka úlohy pre dátum a čas, opakovanie, termín, trvanie, prioritu, projekt, štítky, pripomienky, miesto, podúlohy a myšlienkovú mapu.</li>
+<li><b>Potiahnutím</b> úlohy do strany ju splníte alebo odstránite.</li>
+<li><b>Hlasové zadávanie</b>, rozpoznávané priamo v telefóne: ťuknite na mikrofón a povedzte po anglicky „call Anna tomorrow at 9 a.m. priority one“; z „priority one“ sa stane <code>p1</code> a z „9 a.m.“ <code>9am</code>.</li>
+<li><b>Pripomienky pri zatvorenej aplikácii:</b> pripomienky na najbližšie dva týždne sa odovzdajú systému a upozornenie má tlačidlo <span class="path">Hotovo</span>.</li>
+<li><b>Pripomienky podľa miesta</b>, keď na nejaké miesto prídete alebo z neho odídete. Pozrite si <a href="/docs/tasks/reminders#location-reminders">Pripomienky podľa miesta</a>.</li>
+<li><b>Sústredenie, návyky, karma a štatistiky</b>, rovnako ako na počítači.</li>
+<li><b>Témy</b> a všetkých 23 jazykov.</li>
+</ul>
+
+<h2>Len v Androide</h2>
+<ul>
+<li><b>Miniaplikácia na ploche:</b> dlho podržte prst na ploche a vyberte <span class="path">Miniaplikácie → Dolisty</span>. Zobrazuje dnešné úlohy; ťuknutím na krúžok úlohu splníte, ťuknutím na <span class="path">+</span> pridáte novú.</li>
+<li><b>Zdieľanie do Dolisty:</b> zdieľajte webovú stránku, e-mail alebo správu z ľubovoľnej aplikácie do Dolisty a skončí v zozname Doručené.</li>
+<li><b>Synchronizácia cez Wi-Fi nájde počítače sama.</b> Android zatiaľ nemá <a href="/docs/sync/cloud-sync">synchronizáciu cez cloud</a>; použite synchronizáciu cez Wi-Fi alebo nainštalovanú webovú aplikáciu so synchronizáciou cez cloud.</li>
+</ul>
+
+<h2>Len na iPhone a iPade</h2>
+<ul>
+<li><b>Synchronizácia cez cloud</b> pomocou Dropboxu alebo WebDAV.</li>
+<li><b>Liquid Glass</b> v iOS 26 a novšom.</li>
+<li>Pri <a href="/docs/sync/wifi-sync">synchronizácii cez Wi-Fi</a> zadajte adresu počítača, ktorú ukazuje aplikácia pre počítač v <span class="path">Nastavenia → Synchronizácia medzi počítačmi</span>; iOS nedovoľuje aplikáciám, aby sa v sieti našli samy.</li>
+</ul>
+
+<h2>Zálohovanie a presun</h2>
+<p>Nastavenia v telefóne vedia exportovať a importovať zálohu vo formáte JSON, v rovnakom formáte ako na počítači. Použite ju na presun z jedného telefónu do druhého alebo na to, aby ste telefón začali s úlohami z počítača bez nastavovania synchronizácie.</p>

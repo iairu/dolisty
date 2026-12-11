@@ -1,0 +1,35 @@
+<!--
+title: Ngày, lặp lại, hạn chót và thời lượng
+nav: Ngày và lặp lại
+seo: Ngày đến hạn, lặp lại, hạn chót và thời lượng
+description: Đặt ngày và giờ cho việc, cho việc lặp lại mỗi vài giờ, ngày, tuần hoặc tháng, đặt hạn chót tách riêng với ngày làm, và cho biết việc mất bao lâu.
+-->
+<p>Dolisty lưu bốn loại thời gian cho một việc, và loại nào cũng không bắt buộc: <b>ngày</b> (và giờ) bạn định làm, <b>lặp lại</b>, <b>hạn chót</b> mà việc phải xong trước đó, và <b>thời lượng</b>.</p>
+
+<h2>Ngày và giờ</h2>
+<p>Gõ chúng trong <a href="/docs/tasks/quick-add">thêm nhanh</a> (<code>friday 3pm</code>) hoặc trong các trường <span class="path">Ngày</span> và <span class="path">Giờ</span> của cửa sổ việc. Việc có ngày sẽ hiện trong <a href="/docs/organize/smart-views">Hôm nay hoặc Sắp tới</a> vào ngày đó và trên <a href="/docs/views/calendar">lịch</a>; việc có giờ còn được nhắc vào giờ đó nếu lời nhắc đang bật. Ngày đã qua sẽ chuyển sang màu đỏ và đưa việc vào <em>Trễ hạn</em> ở đầu Hôm nay.</p>
+<p>Để đổi ngày nhanh, nhấp chuột phải vào một việc và dùng <span class="path">Ngày</span> (hôm nay, ngày mai, tuần sau, không có ngày, hoặc tự gõ), kéo việc sang ngày khác trong lịch hoặc Sắp tới, hoặc dùng <a href="/docs/views/plan-my-day">Lên kế hoạch cho ngày</a>.</p>
+<p>Giờ được hiển thị dạng 9:00 AM trong tiếng Anh và dạng 09:00 ở mọi ngôn ngữ khác. Tuần bắt đầu vào thứ Hai hoặc Chủ nhật tuỳ bạn chọn trong <span class="path">Cài đặt → Tuỳ chọn</span>.</p>
+
+<h2>Lặp lại</h2>
+<p>Một việc lặp lại có một quy tắc. Khi bạn đánh dấu xong, việc không biến mất: nó chuyển sang ngày tiếp theo, còn lần hoàn thành được ghi lại, được tính karma và được đưa vào thống kê.</p>
+<table>
+<thead><tr><th>Quy tắc</th><th>Gõ</th></tr></thead>
+<tbody>
+<tr><td>Mỗi vài giờ</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Mỗi ngày, hoặc mỗi vài ngày</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Ngày thường (thứ Hai đến thứ Sáu)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Một số ngày chọn trong tuần</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Mỗi vài tuần</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Mỗi vài tháng hoặc vài năm</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Vào một giờ cố định</td><td>thêm giờ: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Trường <span class="path">Lặp lại</span> trong cửa sổ việc nhận cùng các từ này và hiển thị quy tắc bằng lời trên việc (<em>Mỗi T6 lúc 16:00</em>). <span class="path">Ngừng lặp lại</span> biến nó thành một việc bình thường. Trên điện thoại, hãy chọn Hằng ngày, Ngày thường, Hằng tuần, Hằng tháng hoặc Hằng năm, hoặc tự gõ quy tắc.</p>
+<div class="callout"><p>Ngày tiếp theo là ngày kế tiếp theo quy tắc, tính từ thời điểm bạn đánh dấu xong. Việc đặt cho mỗi thứ Sáu sẽ quay lại vào thứ Sáu tuần sau, bất kể bạn làm vào ngày nào; <code>every 3 days</code> quay lại ba ngày sau khi bạn đánh dấu xong. Hạn chót giữ nguyên khoảng cách so với ngày mới. Bản đã hoàn thành vẫn nằm trong <a href="/docs/organize/smart-views#logbook">Sổ ghi</a>.</p></div>
+
+<h2>Hạn chót</h2>
+<p>Hạn chót là lúc một việc phải xong, tách riêng với lúc bạn định làm. Gõ nó trong dấu ngoặc nhọn khi thêm nhanh, <code>{friday}</code> hoặc <code>{dec 15}</code>, hoặc trong trường <span class="path">Hạn chót</span> của cửa sổ việc. Một việc có thể có cả hai: <em>định làm vào thứ Hai, hạn chót thứ Sáu</em>. Hạn chót hiển thị cạnh việc kèm biểu tượng lá cờ, chuyển màu đỏ khi đã qua, và có thể dùng trong <a href="/docs/organize/filters">bộ lọc</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Thời lượng</h2>
+<p>Thời lượng cho biết một việc mất bao lâu: <code>for 45 min</code> hoặc <code>for 1h30m</code> khi thêm nhanh, hoặc <code>45m</code>, <code>1h 30m</code> hay <code>3d</code> trong cửa sổ việc. Việc có giờ và thời lượng sẽ chiếm đúng độ dài của nó trong chế độ xem tuần của lịch, và trải dài qua các ngày của nó trên <a href="/docs/views/timeline">dòng thời gian</a>. Kéo mép dưới của một khối trong chế độ xem tuần để thay đổi thời lượng.</p>

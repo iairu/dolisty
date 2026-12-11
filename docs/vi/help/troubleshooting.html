@@ -1,0 +1,57 @@
+<!--
+title: Khắc phục sự cố và câu hỏi thường gặp
+nav: Khắc phục sự cố
+seo: Khắc phục sự cố Dolisty và câu hỏi thường gặp
+description: Giải đáp thắc mắc thường gặp về Dolisty: cảnh báo khi cài, không có lời nhắc, đồng bộ không kết nối, dolisty trong PowerShell, mất việc trên ứng dụng web.
+-->
+<p>Những câu hỏi thường gặp nhất, kèm cách khắc phục. Nếu không thấy câu hỏi của bạn, hãy <a href="/docs/help">mở một issue trên GitHub</a>.</p>
+
+<h2>Cài đặt</h2>
+<details class="faq"><summary>Windows báo "Windows đã bảo vệ PC của bạn". Dolisty có an toàn không?</summary>
+<p>Bộ cài chưa được ký bằng chứng chỉ ký mã trả phí, nên SmartScreen không nhận ra nó. Nó được GitHub Actions dựng từ mã nguồn công khai. Nhấn <b>Thông tin thêm</b>, rồi <b>Vẫn chạy</b>.</p></details>
+<details class="faq"><summary>macOS báo không thể mở Dolisty vì không xác minh được nhà phát triển.</summary>
+<p>Ứng dụng Mac chưa được công chứng (notarize). Nhấp chuột phải vào Dolisty trong thư mục Ứng dụng và chọn <b>Mở</b>, rồi <b>Mở</b> lần nữa. Trên macOS 15 trở lên, vào Cài đặt hệ thống, Quyền riêng tư & Bảo mật, và nhấn <b>Vẫn mở</b> bên cạnh Dolisty.</p></details>
+<details class="faq"><summary>Android không chịu cài bản cập nhật đè lên Dolisty cũ của tôi.</summary>
+<p>Các bản thử nghiệm được ký bằng khoá dùng tạm, nên bản mới hơn có thể không cập nhật được bản cũ. Hãy xuất bản sao lưu JSON từ Cài đặt, gỡ Dolisty, cài APK mới và nhập lại bản sao lưu.</p></details>
+<details class="faq"><summary>Ứng dụng iPhone tôi cài ngoài (sideload) không mở được nữa.</summary>
+<p>Ứng dụng ký bằng Apple ID miễn phí hết hạn sau 7 ngày. Kết nối điện thoại và ký lại ứng dụng bằng Sideloadly (hoặc để Sideloadly làm mới qua Wi-Fi). Các việc của bạn vẫn được giữ.</p></details>
+
+<h2>Dòng lệnh</h2>
+<details class="faq"><summary>PowerShell báo "The term 'dolisty' is not recognized".</summary>
+<p>Mở một cửa sổ PowerShell mới: các cửa sổ đang mở trong lúc cài không thấy PATH mới. Nếu vẫn lỗi, mở Cài đặt → Lệnh terminal trong Dolisty, nhấn Thêm lệnh dolisty (hoặc Sửa chữa), rồi mở một cửa sổ mới. Dolisty 0.5.6 trở về trước không tự thêm vào PATH; hãy cập nhật lên 0.5.7.</p></details>
+<details class="faq"><summary>Dùng dòng lệnh trên Mac như thế nào?</summary>
+<p>Mở Cài đặt → Lệnh terminal và nhấn Thêm lệnh dolisty. Nó liên kết chương trình bên trong ứng dụng tới <code>/usr/local/bin/dolisty</code> và có thể hỏi mật khẩu quản trị viên. Sau đó mở một cửa sổ Terminal mới.</p></details>
+
+<h2>Lời nhắc</h2>
+<details class="faq"><summary>Lời nhắc không hiện trên Windows hoặc Mac.</summary>
+<p>Kiểm tra xem thông báo của Dolisty có được cho phép trong cài đặt hệ thống không, và chế độ Không làm phiền hoặc Tập trung đã tắt chưa. Trong Dolisty, Cài đặt, Tuỳ chọn, Hiện lời nhắc thử sẽ hiện một lời nhắc ngay. Một việc cần có giờ, hoặc có ngày cùng giờ nhắc mặc định đặt trong Cài đặt, thì mới nhắc bạn.</p></details>
+<details class="faq"><summary>Lời nhắc đến muộn trên Android, hoặc không đến.</summary>
+<p>Cho phép lời nhắc chính xác trong Cài đặt của Dolisty, và đặt mức dùng pin của Dolisty thành Không hạn chế trong cài đặt điện thoại. Một số điện thoại dừng báo thức của ứng dụng để tiết kiệm pin.</p></details>
+<details class="faq"><summary>Ứng dụng web không nhắc tôi khi đã đóng.</summary>
+<p>Trình duyệt không cho một trang đã đóng nhắc bạn. Hãy để ứng dụng web mở (khi đã cài, nó có thể chạy nền), hoặc dùng ứng dụng máy tính hay điện thoại.</p></details>
+
+<h2>Đồng bộ</h2>
+<details class="faq"><summary>Các máy tính của tôi không tìm thấy nhau khi đồng bộ qua Wi-Fi.</summary>
+<p>Kiểm tra xem cả hai có dùng đúng cùng một mã đồng bộ và ở cùng một mạng không, và cho phép Dolisty qua tường lửa trên mạng riêng. Mạng văn phòng và mạng khách thường chặn việc dò tìm: hãy nhập địa chỉ của máy kia vào Máy tính khác. Giữa các mạng khác nhau, hãy dùng đồng bộ qua đám mây.</p></details>
+<details class="faq"><summary>Đăng nhập Dropbox không thành công.</summary>
+<p>Dropbox giới hạn số người có thể liên kết với một ứng dụng mới. Hãy tạo ứng dụng Dropbox của riêng bạn trong vài phút và dán App key của nó vào Dùng ứng dụng Dropbox của riêng bạn; xem trang đồng bộ qua đám mây.</p></details>
+<details class="faq"><summary>Đồng bộ qua đám mây báo không đọc được tệp.</summary>
+<p>Thiết bị đó có cụm mật khẩu khác với cụm mật khẩu đã dùng để ghi tệp. Hãy nhập cùng cụm mật khẩu như trên các thiết bị khác. Dolisty không bao giờ ghi đè một tệp mà nó không đọc được.</p></details>
+<details class="faq"><summary>Android có đồng bộ qua đám mây không?</summary>
+<p>Chưa có. Hãy dùng đồng bộ qua Wi-Fi với máy tính, hoặc cài ứng dụng web trên điện thoại, vốn có đồng bộ qua đám mây.</p></details>
+
+<h2>Dữ liệu</h2>
+<details class="faq"><summary>Các việc của tôi biến mất khỏi ứng dụng web.</summary>
+<p>Ứng dụng web giữ việc trong bộ nhớ của trình duyệt. Xoá dữ liệu trang, dùng cửa sổ riêng tư hoặc trình duyệt khác sẽ bắt đầu trống, và Safari xoá bộ nhớ của những trang không được mở trong bảy ngày, trừ khi ứng dụng web nằm trên Màn hình chính hoặc trong Dock. Hãy khôi phục một bản sao lưu, hoặc bật đồng bộ qua đám mây để một thiết bị khác giữ bản sao.</p></details>
+<details class="faq"><summary>Dữ liệu của tôi ở đâu, và sao lưu thế nào?</summary>
+<p>Trong một tệp duy nhất, data.json: trong %APPDATA%\Dolisty trên Windows, ~/Library/Application Support/Dolisty trên Mac, ~/.local/share/Dolisty trên Linux. Hãy sao chép nó, hoặc bật Tự động xuất trong Cài đặt.</p></details>
+<details class="faq"><summary>Chuyển sang máy tính mới thế nào?</summary>
+<p>Xuất bản sao lưu JSON trên máy cũ và nhập vào máy mới, hoặc thiết lập đồng bộ qua Wi-Fi hay đám mây trên cả hai và để chúng tự đồng bộ.</p></details>
+
+<h2>Mọi thứ khác</h2>
+<details class="faq"><summary>Dolisty có thật sự miễn phí không?</summary>
+<p>Có. Đây là phần mềm mã nguồn mở theo giấy phép MIT, không có gói trả phí, không quảng cáo, không tài khoản và không thu thập dữ liệu sử dụng.</p></details>
+<details class="faq"><summary>Dolisty có trên App Store hoặc Google Play không?</summary>
+<p>Chưa có. APK cho Android và IPA cho iPhone có trên trang tải về, và ứng dụng web chạy trên mọi điện thoại.</p></details>
+<details class="faq"><summary>Trợ lý báo Ollama không chạy.</summary>
+<p>Cài Ollama từ ollama.com, khởi động nó và tải một mô hình, rồi nhấn Thử lại. Với ứng dụng web, hãy khởi động Ollama với OLLAMA_ORIGINS=https://dolisty.app để trang được phép giao tiếp với nó.</p></details>

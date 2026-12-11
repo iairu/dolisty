@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de" data-docs="/de/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schnelleingabe-Syntax: Datum, Priorität, Wiederholung · Dolisty-Doku</title>
+<meta name="description" content="Tippe eine Aufgabe in eine Zeile: Dolisty liest Datum, Uhrzeit, Priorität p1 bis p4, #Projekte, @Schlagwörter, +Personen, Wiederholungen, {Fristen} und Dauer.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/de/docs/tasks/quick-add">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/tasks/quick-add">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/tasks/quick-add">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/tasks/quick-add">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/tasks/quick-add">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/tasks/quick-add">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/tasks/quick-add">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/tasks/quick-add">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/tasks/quick-add">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Schnelleingabe-Syntax: Datum, Priorität, Wiederholung · Dolisty-Doku">
+<meta property="og:description" content="Tippe eine Aufgabe in eine Zeile: Dolisty liest Datum, Uhrzeit, Priorität p1 bis p4, #Projekte, @Schlagwörter, +Personen, Wiederholungen, {Fristen} und Dauer.">
+<meta property="og:url" content="https://dolisty.app/de/docs/tasks/quick-add">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty-Dokumentation: Anleitungen für jede Funktion unter Windows, Mac, Linux, Android, iPhone und im Web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Schnelleingabe-Syntax: Datum, Priorität, Wiederholung · Dolisty-Doku">
+<meta name="twitter:description" content="Tippe eine Aufgabe in eine Zeile: Dolisty liest Datum, Uhrzeit, Priorität p1 bis p4, #Projekte, @Schlagwörter, +Personen, Wiederholungen, {Fristen} und Dauer.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/de/docs/tasks/quick-add#page","url":"https://dolisty.app/de/docs/tasks/quick-add","name":"Schnelleingabe","headline":"Schnelleingabe","description":"Tippe eine Aufgabe in eine Zeile: Dolisty liest Datum, Uhrzeit, Priorität p1 bis p4, #Projekte, @Schlagwörter, +Personen, Wiederholungen, {Fristen} und Dauer.","inLanguage":"de","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/tasks/quick-add#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Doku","item":"https://dolisty.app/de/docs"},{"@type":"ListItem","position":3,"name":"Aufgaben","item":"https://dolisty.app/de/docs/tasks"},{"@type":"ListItem","position":4,"name":"Schnelleingabe","item":"https://dolisty.app/de/docs/tasks/quick-add"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/de/docs">Doku</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Dokumentation durchsuchen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Doku durchsuchen</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funktionen</a>
+      <a href="/app/" class="opt">Web-App</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Sprache"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Deutsch</span></summary><div class="lang__menu"><p class="lang__title">Sprache</p><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menü der Dokumentation"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Bereiche der Dokumentation">
+    <div class="tabs__in">
+      <a href="/de/docs/getting-started">Erste Schritte</a>
+      <a href="/de/docs/tasks" aria-current="true">Aufgaben</a>
+      <a href="/de/docs/organize">Organisieren</a>
+      <a href="/de/docs/views">Ansichten</a>
+      <a href="/de/docs/focus">Fokus und Spielmodus</a>
+      <a href="/de/docs/sync">Synchronisieren und Teilen</a>
+      <a href="/de/docs/integrations">Integrationen</a>
+      <a href="/de/docs/data">Deine Daten</a>
+      <a href="/de/docs/customize">Anpassen</a>
+      <a href="/de/docs/help">Hilfe bekommen</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Doku">
+    <nav>
+<a class="side__home" href="/de/docs">Startseite der Dokumentation</a>
+<p class="side__title">Aufgaben</p>
+<ul class="side__list"><li><a href="/de/docs/tasks">Überblick</a></li><li><a href="/de/docs/tasks/quick-add" aria-current="page">Schnelleingabe</a></li><li><a href="/de/docs/tasks/task-window">Das Aufgabenfenster</a></li><li><a href="/de/docs/tasks/subtasks-and-mind-map">Unteraufgaben und Mindmap</a></li><li><a href="/de/docs/tasks/dates-and-repeats">Termine und Wiederholungen</a></li><li><a href="/de/docs/tasks/reminders">Erinnerungen</a></li><li><a href="/de/docs/tasks/notes-files-comments">Notizen, Dateien und Kommentare</a></li><li><a href="/de/docs/tasks/bulk-undo-history">Mehrfachbearbeitung, Rückgängig und Verlauf</a></li><li><a href="/de/docs/tasks/templates">Vorlagen</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Dolisty</a></li><li><a href="/de/docs">Doku</a></li><li><a href="/de/docs/tasks">Aufgaben</a></li><li><span aria-current="page">Schnelleingabe</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Schnelleingabe</h1>
+        <p class="lede">Tippe eine Aufgabe in eine Zeile: Dolisty liest Datum, Uhrzeit, Priorität p1 bis p4, #Projekte, @Schlagwörter, +Personen, Wiederholungen, {Fristen} und Dauer.</p>
+      </header>
+      <div class="prose">
+<p>Die Schnelleingabe macht aus einer Textzeile eine vollständige Aufgabe. Tippe sie so, wie du sie sagen würdest, drücke <kbd>Enter</kbd>, und Dolisty zieht die Details aus dem Titel heraus.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>wird zu einer Aufgabe namens <em>Draft the landing page copy</em>, fällig am Freitag um 10:00 Uhr, zwei Stunden lang, Priorität 2, im Projekt Website, mit dem Schlagwort <em>writing</em> und einer Frist am 15. Dezember.</p>
+
+<h2 id="where-to-type"><a class="anchor" href="#where-to-type" aria-hidden="true" tabindex="-1">#</a>Wo du tippst</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Plattform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux web">Windows, Linux und Web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android und iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux web"><p class="os-tabs__label">Windows, Linux und Web</p>
+<ul>
+<li>Das <b>Eingabefeld</b> oben in jeder Liste (<kbd>N</kbd> springt dorthin). Eine Aufgabe, die du in einem Projekt, Abschnitt oder Schlagwort hinzufügst, landet dort.</li>
+<li><b>Schnelleingabe</b> über der aktuellen Seite: Drücke <kbd>Q</kbd>.</li>
+<li><b>Aus jeder App</b> (Windows und Linux): Drücke <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>, während Dolisty läuft, auch aus dem Infobereich. Ändern oder abschalten kannst du das Tastenkürzel unter <span class="path">Einstellungen → Schnelleingabe von überall</span>. Unter Linux funktioniert das in X11-Sitzungen; unter Wayland legst du den Befehl <code>dolisty --quick-add</code> in den Tastatureinstellungen deines Desktops auf eine Taste.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<ul>
+<li>Das <b>Eingabefeld</b> oben in jeder Liste (<kbd>N</kbd> oder <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Schnelleingabe</b> über der aktuellen Seite: Drücke <kbd>Q</kbd>.</li>
+<li><b>Aus jeder App:</b> Drücke <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd>, während Dolisty läuft (es kann mit geschlossenem Fenster in der Menüleiste bleiben). Das Tastenkürzel änderst du unter <span class="path">Einstellungen → Schnelleingabe von überall</span>.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android und iPhone</p>
+<p>Tippe in das Feld oben in einer beliebigen Liste. Unter dem Feld zeigt eine Live-Vorschau, was Dolisty erkannt hat (Datum, Projekt, Priorität und so weiter), bevor du die Aufgabe hinzufügst. Tippe auf das Mikrofon, um die Aufgabe stattdessen zu sprechen; siehe <a href="/de/docs/getting-started/phone-apps">Handy-Apps</a>.</p>
+</div>
+</div>
+
+<h2 id="what-dolisty-reads"><a class="anchor" href="#what-dolisty-reads" aria-hidden="true" tabindex="-1">#</a>Was Dolisty erkennt</h2>
+<table>
+<thead><tr><th>Du tippst</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Fälligkeitsdatum</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Der nächste solche Wochentag</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Ein Datum ab heute</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Ein Kalenderdatum</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Uhrzeit</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Priorität, p1 ist die höchste; p4 bedeutet keine</td></tr>
+<tr><td><code>#Work</code></td><td>Projekt (wird angelegt, wenn es noch nicht existiert)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Projekt mit Leerzeichen; ein vorhandenes geht auch ohne Anführungszeichen</td></tr>
+<tr><td><code>@errands</code></td><td>Schlagwort (mehrere möglich)</td></tr>
+<tr><td><code>+Anna</code></td><td>Anna zugewiesen, in einem <a href="/de/docs/sync/shared-projects">geteilten Projekt</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/de/docs/tasks/dates-and-repeats#repeats">Wiederholung</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/de/docs/tasks/dates-and-repeats#deadlines">Frist</a>, getrennt vom Fälligkeitsdatum</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/de/docs/tasks/dates-and-repeats#durations">Dauer</a></td></tr>
+<tr><td><code>!</code> am Anfang</td><td>Eine Notiz ohne Kontrollkästchen</td></tr>
+</tbody>
+</table>
+<p>Wörter, die Dolisty nicht versteht, bleiben im Titel. Die Wörter der Schnelleingabe sind in jeder Sprache der Oberfläche Englisch, also funktioniert <code>tomorrow</code> auch in der deutschen Oberfläche.</p>
+
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Beispiele</h2>
+<table>
+<thead><tr><th>Getippt</th><th>Ergebnis</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Morgen, Priorität 1, Projekt Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Wiederholt sich jeden Freitag um 16:00 Uhr</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Beginnt heute, danach alle drei Tage, nachdem du sie abgehakt hast</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Kein Fälligkeitsdatum, eine Frist am 30. April, drei Stunden lang</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Eine Notiz in Home, ohne Kontrollkästchen</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Mira zugewiesen, fällig am Freitag</td></tr>
+</tbody>
+</table>
+
+<h2 id="notes-without-a-checkbox"><a class="anchor" href="#notes-without-a-checkbox" aria-hidden="true" tabindex="-1">#</a>Notizen ohne Kontrollkästchen</h2>
+<p>Eine Aufgabe, deren Titel mit <code>!</code> beginnt, wird als Notiz angezeigt: kein Kreis, kein Karma, nichts zu erledigen. Nutze das für Informationen, die in eine Liste gehören, etwa einen Türcode oder einen Link.</p>
+
+<h2 id="paste-many-tasks-at-once"><a class="anchor" href="#paste-many-tasks-at-once" aria-hidden="true" tabindex="-1">#</a>Viele Aufgaben auf einmal einfügen</h2>
+<p>Füge mehrere Zeilen in das Eingabefeld ein, und jede Zeile wird zu einer Aufgabe. Listen mit Aufzählungszeichen (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) oder Einrückungen behalten ihre Struktur: Eingerückte Zeilen werden zu Unteraufgaben, und eine Zeile, die auf <code>:</code> endet, wird zu einem Projekt oder Abschnitt. Jede Zeile kann die Syntax der Schnelleingabe nutzen. <kbd>Ctrl</kbd> <kbd>Z</kbd> nimmt das gesamte Einfügen zurück. Siehe <a href="/de/docs/data/import#paste-a-list">Eine Liste einfügen</a>.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Aktualisiert am 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/de/tasks/quick-add.html">Diese Seite auf GitHub bearbeiten</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Fehlt etwas oder stimmt etwas nicht? Sag uns Bescheid</a>
+      </div>
+      <nav class="pager" aria-label="Vorherige und nächste Seite">
+        <a class="pager__prev" href="/de/docs/tasks" rel="prev"><span>Zurück</span><b>Aufgaben</b></a>
+        <a class="pager__next" href="/de/docs/tasks/task-window" rel="next"><span>Weiter</span><b>Das Aufgabenfenster</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Auf dieser Seite">
+    <p class="toc__title">Auf dieser Seite</p>
+    <nav><ul><li class="l2"><a href="#where-to-type">Wo du tippst</a></li><li class="l2"><a href="#what-dolisty-reads">Was Dolisty erkennt</a></li><li class="l2"><a href="#examples">Beispiele</a></li><li class="l2"><a href="#notes-without-a-checkbox">Notizen ohne Kontrollkästchen</a></li><li class="l2"><a href="#paste-many-tasks-at-once">Viele Aufgaben auf einmal einfügen</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nichts gefunden für „{q}“. Versuche ein anderes Wort oder &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;frag auf GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Dokumentation durchsuchen">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Doku durchsuchen, z. B. Wiederholen, Synchronisierung, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Dokumentation durchsuchen"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tippe, um alle Seiten zu durchsuchen, oder springe zu einem Bereich:</p>
+        <div class="search__quick"><a href="/de/docs/getting-started">Erste Schritte</a><a href="/de/docs/tasks">Aufgaben</a><a href="/de/docs/organize">Organisieren</a><a href="/de/docs/views">Ansichten</a><a href="/de/docs/focus">Fokus und Spielmodus</a><a href="/de/docs/sync">Synchronisieren und Teilen</a><a href="/de/docs/integrations">Integrationen</a><a href="/de/docs/data">Deine Daten</a><a href="/de/docs/customize">Anpassen</a><a href="/de/docs/help">Hilfe bekommen</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Kostenlos und quelloffen unter der MIT-Lizenz.</span>
+    <nav aria-label="Footer">
+      <a href="/de/docs">Doku</a>
+      <a href="/de/docs/help">Hilfe bekommen</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Feedback senden</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versionen</a>
+      <a href="/feature-gaps">Fehlende Funktionen</a>
+      <a href="/trust">Datenschutz und Vertrauen</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Sprache"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Deutsch</span></summary><div class="lang__menu"><p class="lang__title">Sprache</p><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

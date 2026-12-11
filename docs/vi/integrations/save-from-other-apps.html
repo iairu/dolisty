@@ -1,0 +1,41 @@
+<!--
+title: Lưu từ ứng dụng khác
+seo: Lưu trang web, email và văn bản vào Dolisty
+description: Biến một trang web, đoạn văn bản đã chọn, email hoặc tin nhắn được chia sẻ thành việc trong Dolisty: dấu trang Lưu vào Dolisty, tệp .eml, Dịch vụ trên Mac, bảng chia sẻ.
+-->
+<p>Bất cứ thứ gì bạn lưu đều vào <a href="/docs/organize/smart-views#inbox">Hộp thư đến</a> thành một việc: tiêu đề, liên kết, và đoạn văn bản đã chọn hoặc nội dung tin nhắn trong ghi chú.</p>
+
+<h2>Từ trình duyệt: dấu trang Lưu vào Dolisty</h2>
+<ol class="steps">
+<li>Mở <span class="path">Cài đặt → Lưu từ ứng dụng khác</span> và nhấp <span class="path">Sao chép dấu trang “Lưu vào Dolisty”</span>.</li>
+<li>Trong trình duyệt, tạo một dấu trang mới (hiện thanh dấu trang bằng <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), đặt tên là <em>Lưu vào Dolisty</em>, và dán đoạn văn bản đã sao chép làm địa chỉ.</li>
+<li>Trên bất kỳ trang nào, nhấp vào dấu trang. Tiêu đề trang, địa chỉ của nó và đoạn văn bản bạn đã chọn sẽ thành một việc.</li>
+</ol>
+<p>Dấu trang hoạt động trên mọi trình duyệt và gửi tới ứng dụng Windows, Linux hoặc Mac (ứng dụng sẽ khởi động nếu đang đóng) hoặc tới ứng dụng web. Về bản chất, nó mở một liên kết <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, mà các script và ứng dụng khác cũng mở được; ứng dụng web đọc cùng các trường đó từ <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Cài đặt, Dữ liệu và Lưu từ ứng dụng khác, với nút sao chép dấu trang Lưu vào Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>Email</h2>
+<p>Lưu một email thành tệp <code>.eml</code> và thả nó vào cửa sổ Dolisty: tiêu đề thư thành tiêu đề việc, còn người gửi, ngày và nội dung thư vào ghi chú. Kéo thư thẳng từ Thunderbird hoặc Apple Mail, hoặc dùng <span class="path">Tải thư xuống</span> trong Gmail và <span class="path">Lưu dưới dạng</span> trong Outlook trên web.</p>
+
+<h2>Theo từng nền tảng</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menu Dịch vụ:</b> chọn văn bản trong bất kỳ ứng dụng nào, rồi chọn <span class="path">Menu ứng dụng → Dịch vụ → Lưu vào Dolisty</span>, hoặc nhấp chuột phải vào văn bản và chọn <span class="path">Dịch vụ → Lưu vào Dolisty</span>.</li>
+<li><b>Email:</b> mở tệp <code>.eml</code> bằng Dolisty từ Finder, hoặc thả nó lên biểu tượng Dolisty trên Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows và Linux">
+<p>Bộ cài đặt đăng ký loại liên kết <code>dolisty:</code>, nên dấu trang và script có thể mở Dolisty. Thả tệp <code>.eml</code> vào cửa sổ.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Trong bất kỳ ứng dụng nào, chạm <span class="path">Chia sẻ</span> và chọn <span class="path">Dolisty</span>: một trang web, một email hoặc một tin nhắn sẽ thành một việc.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone và iPad">
+<p>Dùng dấu trang trong Safari: thêm nó thành dấu trang, rồi mở nó từ danh sách dấu trang khi đang ở một trang. Nó mở ứng dụng web, hoặc ứng dụng gốc nếu loại liên kết đã được đăng ký.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Ứng dụng web đã cài trên Android xuất hiện trong bảng chia sẻ. Dấu trang mở ứng dụng web khi không có ứng dụng máy tính nào được cài.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Nhập bằng giọng nói trên điện thoại và phím tắt thêm nhanh toàn hệ thống trên máy tính là những cách nhanh khác; xem <a href="/docs/tasks/quick-add#where-to-type">Thêm nhanh</a>.</p>

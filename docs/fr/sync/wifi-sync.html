@@ -1,0 +1,51 @@
+<!--
+title: Synchronisation Wi-Fi
+seo: Synchroniser ordinateurs et téléphones par Wi-Fi
+description: Synchronisez Dolisty entre ordinateurs et téléphones sur le même Wi-Fi ou réseau local avec un code partagé : sans serveur ni compte, chiffré, détection auto.
+-->
+<p>Les appareils d’un même réseau qui connaissent le même code de synchronisation gardent les mêmes tâches. Ils communiquent directement entre eux, de façon chiffrée avec une clé dérivée du code ; rien ne passe par un serveur, ni le nôtre ni celui de quiconque.</p>
+
+<h2>L’activer</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac et Linux">
+<ol class="steps">
+<li>Ouvrez <span class="path">Paramètres → Synchronisation entre ordinateurs</span> et cochez <span class="path">Synchroniser avec mes autres ordinateurs</span>.</li>
+<li>Sur le premier appareil, cliquez sur <span class="path">Nouveau code</span>, puis sur <span class="path">Copier</span>. Tapez ou collez le même code sur chacun des autres.</li>
+<li>Si vous le souhaitez, donnez un nom à chaque appareil sous <span class="path">Nom de cet ordinateur</span>.</li>
+<li>Les appareils se trouvent en quelques secondes et s’affichent mutuellement sous <span class="path">Autres ordinateurs</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Ouvrez les Paramètres (la roue dentée) et trouvez <span class="path">Synchronisation</span>.</li>
+<li>Activez la synchronisation et tapez le même code que sur votre ordinateur.</li>
+<li>Android trouve tout seul les ordinateurs sur le même Wi-Fi.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone et iPad">
+<ol class="steps">
+<li>Ouvrez les Paramètres et trouvez <span class="path">Synchronisation</span>.</li>
+<li>Activez la synchronisation et tapez le même code que sur votre ordinateur.</li>
+<li>Tapez l’adresse de l’ordinateur, affichée sur celui-ci sous <span class="path">Paramètres → Synchronisation entre ordinateurs</span> (par exemple <code>192.168.1.20</code>). iOS ne permet pas aux apps de se découvrir sur le réseau.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Les navigateurs ne peuvent pas ouvrir de connexions réseau vers d’autres appareils : l’app web ne peut donc pas utiliser la synchronisation Wi-Fi. Utilisez plutôt la <a href="/docs/sync/cloud-sync">synchronisation cloud</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Fonctionnement</h2>
+<ul>
+<li>Les appareils s’annoncent par une diffusion UDP sur le port <b>47322</b> et se synchronisent en TCP sur le port <b>47321</b>.</li>
+<li>Tout est chiffré avec ChaCha20-Poly1305, avec une clé dérivée du code par PBKDF2. Un appareil qui a un autre code ne peut rien lire.</li>
+<li>Chaque tâche, projet et filtre est fusionné séparément : la modification la plus récente l’emporte, et les suppressions sont aussi transmises.</li>
+<li>La synchronisation fonctionne tant que l’app est ouverte ; un appareil qui était éteint rattrape son retard à son retour.</li>
+</ul>
+
+<h2>Quand les appareils ne se trouvent pas</h2>
+<ul>
+<li>Certains réseaux de bureau, d’hôtel ou d’invités bloquent les diffusions ou isolent les appareils. Tapez l’adresse de l’autre appareil sous <span class="path">Autres ordinateurs</span>, par exemple <code>192.168.1.20</code>.</li>
+<li>Autorisez Dolisty à traverser le pare-feu quand Windows ou macOS le demande, sur les réseaux privés.</li>
+<li>Vérifiez que tous les appareils ont exactement le même code.</li>
+<li>Pour des appareils sur des réseaux différents, utilisez la <a href="/docs/sync/cloud-sync">synchronisation cloud</a>.</li>
+</ul>

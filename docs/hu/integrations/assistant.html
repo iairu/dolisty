@@ -1,0 +1,64 @@
+<!--
+title: Asszisztens (Ollama)
+nav: Asszisztens (Ollama)
+seo: Privát MI-asszisztens a feladataihoz Ollamával
+description: Csevegjen egy helyi MI-modellel az Ollamán keresztül: feladatokat javasol, jóváhagyás után átütemezi, szerkeszti őket, és részfeladatokat ad hozzá. Semmi sem hagyja el a hálózatát.
+-->
+<p>Nyomja meg az <kbd>A</kbd> billentyűt, vagy kattintson a jobb felső sarokban az <span class="path">Asszisztens</span> gombra egy csevegőpanel megnyitásához. Egy a saját <a href="https://ollama.com">Ollama</a>-szerverén, a számítógépén vagy a hálózatán futó modell válaszol, így semmi, amit ír, és egyetlen feladat sem, amelyet beolvas, nem hagyja el azt.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Az asszisztenspanel a Ma lista mellett: napi tervvel és három javasolt feladattal válaszolt, mindegyik mellett Hozzáadás gombbal"></figure>
+
+<h2>Az Ollama beállítása</h2>
+<ol class="steps">
+<li>Telepítse az Ollamát az <a href="https://ollama.com/download">ollama.com</a> oldalról, és indítsa el.</li>
+<li>Telepítsen egy modellt, például: <code>ollama pull llama3.2</code> (kicsi és gyors) vagy <code>ollama pull qwen3:8b</code> (jobb a tervezésben).</li>
+<li>Nyissa meg az asszisztenst a Dolistyban. Magától megtalálja az Ollamát, és a panel tetején felsorolja a modelljeit; válasszon egyet.</li>
+</ol>
+<p>A Dolisty ebben a sorrendben keresi az Ollamát:</p>
+<ul>
+<li>Ugyanazon a számítógépen (<code>127.0.0.1:11434</code>), vagy ahová az <code>OLLAMA_HOST</code> mutat.</li>
+<li>WSL 2-ben, Windowsról a WSL localhost-továbbításán keresztül elérve, vagy a WSL-gép saját címén (ehhez indítsa a <code>OLLAMA_HOST=0.0.0.0 ollama serve</code> paranccsal).</li>
+<li>Az Ollama for Windows, ha maga a Dolisty fut WSL-ben.</li>
+<li>Bármely más cím, amelyet a <span class="path">Beállítások → Asszisztens → Ollama címe</span> mezőbe írt, például egy számítógép a hálózatán.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>A webalkalmazásban az Ollamának engedélyeznie kell, hogy az oldal kommunikáljon vele. Lépjen ki az Ollamából, és indítsa el a <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> paranccsal (Windowson állítsa be az <code>OLLAMA_ORIGINS</code> változót a rendszer környezeti változói között, és indítsa újra az Ollamát). A Chrome és az Edge ezután engedi, hogy az oldal elérje az ugyanazon a számítógépen futó Ollamát; a Safari nem.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Asztali gép">
+<p>Mást nem kell beállítani: az asztali alkalmazás közvetlenül kommunikál az Ollamával.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android és iPhone">
+<p>Írja be az Ollama-szervere címét (egy számítógép a hálózatán, például <code>http://192.168.1.20:11434</code>) az alkalmazás asszisztensbeállításaiba. Azon a számítógépen az Ollamát az <code>OLLAMA_HOST=0.0.0.0</code> beállítással indítsa, hogy a telefon elérhesse.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Ha az Ollama nem található, a panel megmondja, miért, és hogyan javíthatja, egy <span class="path">Újra</span> gombbal.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Az asszisztenspanel, amely jelzi, hogy az Ollama nem fut, lépésekkel Windowsra, macOS-re, Linuxra, WSL-re és a böngészőre"></figure>
+
+<h2>Mire képes</h2>
+<p>A modell megkapja a mai dátumot és a nyitott feladatait, így válaszolni tud róluk, és tervezni tud velük. Feladatmódosításokat csak akkor javasolhat, ha ez be van kapcsolva (alapértelmezés szerint az): <span class="path">Beállítások → Asszisztens → Mondja el a modellnek a nyitott feladataimat, hogy tervezhessen velük</span>.</p>
+<ul>
+<li><b>Új feladatok javaslása.</b> Mindegyik a gyors hozzáadáson megy át, így a bennük lévő dátumokat, prioritásokat, projekteket és címkéket felismeri.</li>
+<li><b>Átütemezés</b> <span class="badge-new">Új a 0.5.7-ben</span>: egy feladatnak másik dátumot és időpontot ad, vagy elveszi a dátumát.</li>
+<li><b>Szerkesztés</b> <span class="badge-new">Új a 0.5.7-ben</span>: átnevez egy feladatot, lecseréli vagy törli a jegyzeteit, címkéket ad hozzá vagy távolít el, módosítja a prioritását, áthelyezi egy projektbe vagy a Beérkezők közé, befejezi vagy törli.</li>
+<li><b>Részfeladatok hozzáadása</b> <span class="badge-new">Új a 0.5.7-ben</span> bármely feladat alá, a gyors hozzáadás szintaxisával értelmezve, így a „Book flights fri p2” péntekre esedékes, 2-es prioritású részfeladat lesz.</li>
+<li><b>A lista rendezése</b> (asztali gépen és a weben).</li>
+</ul>
+
+<h2>A javaslatok alkalmazása</h2>
+<p>Az asszisztens a csevegésben válaszol, és minden általa javasolt módosítás egy sorként jelenik meg a válasz alatt, szavakkal leírva, például: <em>Esedékes 2026-12-12 09:00: Reply to Mira about the venue</em>. Minden sorban van egy <span class="path">Alkalmaz</span> gomb (új feladatoknál és részfeladatoknál <span class="path">Hozzáadás</span>), amelyen ezután az <span class="path">Alkalmazva</span> vagy a <span class="path">Hozzáadva</span> felirat áll. Két vagy több sor esetén az <span class="path">Összes alkalmazása</span> egyszerre alkalmazza őket.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Az asszisztens két feladat átütemezését, egy prioritás emelését, jegyzetek és egy címke hozzáadását, valamint két részfeladat hozzáadását javasolja, mindegyik Alkalmaz vagy Hozzáadás gombbal, és egy Összes alkalmazása gombbal"><figcaption>„Reschedule what is overdue”: minden javasolt módosítás az Alkalmaz gombra vár.</figcaption></figure>
+<p>Semmi sem változik, amíg meg nem nyom egy gombot, és minden módosítás egyetlen visszavonási lépés (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Ha megbízik benne, jelölje be a <span class="path">Beállítások → Asszisztens → Az asszisztens módosításainak alkalmazása kérdés nélkül</span> lehetőséget; a visszavonás ekkor is visszaveszi őket.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Ugyanazok a javaslatok az Összes alkalmazása után, mindegyik Alkalmazva vagy Hozzáadva jelöléssel, a listában módosult feladatokkal"></figure>
+
+<h2>Mit kérdezhet</h2>
+<ul>
+<li>„Plan my day.” (a panel tetején gombként is)</li>
+<li>„Reschedule what is overdue.” (a panel tetején gombként is)</li>
+<li>„Bontsd részfeladatokra a megnyitott feladatot.” (előbb nyisson meg egy feladatot)</li>
+<li>„Tegyél át mindent, ami az indulással kapcsolatos, péntekre, és legyen p1.”</li>
+<li>„Címkézz meg @home címkével mindent, amit otthonról meg tudok csinálni.”</li>
+<li>„Adj egy jegyzetet a fogorvosos feladathoz: vidd magaddal a biztosítási kártyát.”</li>
+<li>„Márciusig fel kell újítanom a fürdőszobát. Javasolj feladatokat.”</li>
+</ul>
+<p>Az <span class="path">Új beszélgetés</span> újrakezdi; a <span class="path">Bezárás</span> (vagy az <kbd>A</kbd>) elrejti a panelt. A <span class="path">Beállítások → Asszisztens → Asszisztens panel mutatása</span> nyitva tartja.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Beállítások, Asszisztens: a panel mutatása, Ollama címe, a nyitott feladatok elmondása a modellnek, módosítások alkalmazása kérdés nélkül és Ollama keresése" style="width:min(100%,820px)"></figure>

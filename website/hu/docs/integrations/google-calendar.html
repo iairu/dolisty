@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="hu" data-docs="/hu/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Dolisty ingyenes szinkronizálása a Google Naptárral · Dolisty dokumentáció</title>
+<meta name="description" content="Bármely Dolisty-naptárnézet kétirányú szinkronizálása a Google Naptárral, iClouddal, Fastmaillel vagy Nextclouddal, időzített és többnapos feladatokkal, fizetős API nélkül.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="A Dolisty ingyenes szinkronizálása a Google Naptárral · Dolisty dokumentáció">
+<meta property="og:description" content="Bármely Dolisty-naptárnézet kétirányú szinkronizálása a Google Naptárral, iClouddal, Fastmaillel vagy Nextclouddal, időzített és többnapos feladatokkal, fizetős API nélkül.">
+<meta property="og:url" content="https://dolisty.app/hu/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty dokumentáció: útmutatók minden funkcióhoz Windowson, Macen, Linuxon, Androidon, iPhone-on és a weben.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Dolisty ingyenes szinkronizálása a Google Naptárral · Dolisty dokumentáció">
+<meta name="twitter:description" content="Bármely Dolisty-naptárnézet kétirányú szinkronizálása a Google Naptárral, iClouddal, Fastmaillel vagy Nextclouddal, időzített és többnapos feladatokkal, fizetős API nélkül.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hu/docs/integrations/google-calendar#page","url":"https://dolisty.app/hu/docs/integrations/google-calendar","name":"Google Naptár- és CalDAV-szinkron","headline":"Google Naptár- és CalDAV-szinkron","description":"Bármely Dolisty-naptárnézet kétirányú szinkronizálása a Google Naptárral, iClouddal, Fastmaillel vagy Nextclouddal, időzített és többnapos feladatokkal, fizetős API nélkül.","inLanguage":"hu","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentáció","item":"https://dolisty.app/hu/docs"},{"@type":"ListItem","position":3,"name":"Integrációk","item":"https://dolisty.app/hu/docs/integrations"},{"@type":"ListItem","position":4,"name":"Google Naptár-szinkron","item":"https://dolisty.app/hu/docs/integrations/google-calendar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kerül valamibe a Google Naptár-szinkron?","acceptedAnswer":{"@type":"Answer","text":"Nem. A Dolisty a minden Google-fiókhoz tartozó CalDAV-hozzáférést használja alkalmazásjelszóval, nem a Google fizetős Calendar API-ját, és nincs köztes Dolisty-szerver."}},{"@type":"Question","name":"Miért kell a Dolistynak alkalmazásjelszó, és miért nem a Google-jelszavam?","acceptedAnswer":{"@type":"Answer","text":"A Google nem engedi, hogy az alkalmazások a normál jelszóval jelentkezzenek be a naptárakba. Az alkalmazásjelszó csak erre jó, bármikor visszavonható a myaccount.google.com/apppasswords oldalon, és a számítógépén tárolódik (valamint a titkosított felhőszinkronizálási fájlban, ha használ ilyet)."}},{"@type":"Question","name":"Szinkronizálhatok a telefonomon?","acceptedAnswer":{"@type":"Answer","text":"A naptárszinkron az asztali alkalmazásban fut. A szinkronizált események a telefonján a Google Naptárban ugyanúgy megjelennek, mint bármely más esemény, a feladatai pedig a Dolisty saját szinkronizálásán keresztül jutnak el a Dolisty telefonos alkalmazásába."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Ugrás a tartalomhoz</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hu/docs">Dokumentáció</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Keresés a dokumentációban"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keresés a dokumentációban</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkciók</a>
+      <a href="/app/" class="opt">Webalkalmazás</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><div class="lang__menu"><p class="lang__title">Nyelv</p><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Letöltés</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Dokumentáció menü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Dokumentáció szakaszai">
+    <div class="tabs__in">
+      <a href="/hu/docs/getting-started">Első lépések</a>
+      <a href="/hu/docs/tasks">Feladatok</a>
+      <a href="/hu/docs/organize">Rendszerezés</a>
+      <a href="/hu/docs/views">Nézetek</a>
+      <a href="/hu/docs/focus">Fókusz és játékmód</a>
+      <a href="/hu/docs/sync">Szinkronizálás és megosztás</a>
+      <a href="/hu/docs/integrations" aria-current="true">Integrációk</a>
+      <a href="/hu/docs/data">Az Ön adatai</a>
+      <a href="/hu/docs/customize">Testreszabás</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentáció">
+    <nav>
+<a class="side__home" href="/hu/docs">A dokumentáció kezdőlapja</a>
+<p class="side__title">Integrációk</p>
+<ul class="side__list"><li><a href="/hu/docs/integrations">Áttekintés</a></li><li><a href="/hu/docs/integrations/integrations-page">Integrációk oldal <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/calendar-feeds">Naptárcsatornák</a></li><li><a href="/hu/docs/integrations/google-calendar" aria-current="page">Google Naptár-szinkron <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/assistant">Asszisztens (Ollama)</a></li><li><a href="/hu/docs/integrations/claude-mcp">MI-alkalmazások (MCP)</a></li><li><a href="/hu/docs/integrations/webhooks">Webhookok <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a></li><li><a href="/hu/docs/integrations/command-line">Parancssor</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Navigációs útvonal"><ol><li><a href="/">Dolisty</a></li><li><a href="/hu/docs">Dokumentáció</a></li><li><a href="/hu/docs/integrations">Integrációk</a></li><li><span aria-current="page">Google Naptár-szinkron</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Google Naptár- és CalDAV-szinkron</h1><span class="badge-new">Új a(z) 0.5.7 verzióban</span>
+        <p class="lede">Bármely Dolisty-naptárnézet kétirányú szinkronizálása a Google Naptárral, iClouddal, Fastmaillel vagy Nextclouddal, időzített és többnapos feladatokkal, fizetős API nélkül.</p>
+      </header>
+      <div class="prose">
+<p>A Dolisty 0.5.7 bármely naptárnézetet összhangban tud tartani egy Google-, iCloud-, Fastmail-, Nextcloud- vagy bármely más CalDAV-szerveren lévő naptárral. Nyissa meg a <span class="path">Közelgő</span> listát naptárnézetben, szinkronizálja, és ezek a feladatok megjelennek a Google Naptárban a telefonján, a weben és minden olyan alkalmazásban, amely azt olvassa. Az ott végzett módosítások visszakerülnek a Dolistyba. Úgy kommunikál a Google-lel, ahogy a naptáralkalmazások mindig is (CalDAV-on, alkalmazásjelszóval), nem a Google fizetős Calendar API-ján keresztül, és nincs szüksége Dolisty-szerverre.</p>
+
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows, Mac és Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios web">Telefonok és web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows, Mac és Linux</p>
+<p>A naptárszinkron az asztali alkalmazásban található. Amíg a Dolisty nyitva van, fut.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios web"><p class="os-tabs__label">Telefonok és web</p>
+<p>A naptárszinkron csak a Windows-, Mac- és Linux-alkalmazásban érhető el. Állítsa be egy számítógépen: a szinkronizált feladatok ezután a telefonján, a Google Naptárban is megjelennek. Ha <a href="/hu/docs/sync/cloud-sync">felhőszinkronizálást</a> használ, a naptárszinkron beállításai a titkosított fájlban a többi számítógépére is eljutnak.</p>
+</div>
+</div>
+
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Indítás egy naptárnézetből</h2>
+<ol class="steps">
+<li>Nyissa meg azt a listát, amelyet a naptárában szeretne látni, például a <span class="path">Közelgő</span> listát, egy projektet, egy címkét vagy egy mentett szűrőt, és váltson <a href="/hu/docs/views/calendar">naptárnézetre</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kattintson a naptársáv jobb szélén lévő <span class="path">Szinkronizálás…</span> gombra, és válassza a <span class="path">Szinkronizálás a Google Naptárral…</span> vagy a <span class="path">Szinkronizálás iCloud, Fastmail, Nextcloud vagy CalDAV naptárral…</span> lehetőséget.</li>
+<li>A Dolisty megnyitja a <span class="path">Beállítások → Naptárszinkron</span> részt, ahol a <span class="path">Naptárnézet</span> alatt már ki van választva az a nézet, a <span class="path">Szinkronizálás ezzel</span> alatt pedig a szolgáltatás.</li>
+</ol>
+<p>Ha egy nézet már szinkronizál, a gombján a <span class="path">Szinkronizálva · N</span> felirat áll. A <span class="path">Beállítások → Naptárszinkron</span> részen is kezdheti, és ott választhatja ki a nézetet: Minden feladat, Közelgő, Ma, Beérkezők, Valamikor, bármely projekt, bármely mentett szűrő vagy bármely címke.</p>
+
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>A Google Naptár csatlakoztatása</h2>
+<p>A Google <em>alkalmazásjelszóval</em> engedi be a naptáralkalmazásokat; ez egy külön, csak a Dolistyhoz tartozó jelszó, amelyet bármikor visszavonhat. Ingyenes, és nem kell hozzá Google Cloud-projekt.</p>
+<ol class="steps">
+<li>Kapcsolja be a kétlépcsős azonosítást a Google-fiókjában, ha még nincs bekapcsolva. Ezután kattintson a Dolistyban az <span class="path">Alkalmazásjelszó létrehozása</span> gombra, amely megnyitja a <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a> oldalt, és hozzon létre egyet Dolisty néven.</li>
+<li>Töltse ki a <span class="path">Gmail-cím</span> és az <span class="path">Alkalmazásjelszó</span> mezőt.</li>
+<li>Választható, a fő naptárán kívüli naptárakhoz: nyissa meg a <span class="path">Szinkronizálandó naptárak kiválasztása</span> oldalt (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), jelölje be a naptárakat, és kattintson a <span class="path">Mentés</span> gombra. Ezután illessze be az azonosítóikat a <span class="path">Más naptárak</span> mezőbe, soronként egyet. Egy naptár azonosítóját a Google Naptárban a <span class="path">Beállítások → a naptár → Naptár integrálása → Naptárazonosító</span> alatt találja. A fő naptára e lépés nélkül is megtalálható.</li>
+<li>Kattintson a <span class="path">Naptárak keresése</span> gombra.</li>
+<li>Válassza ki a kiválasztott nézethez tartozó Google-naptárat, és kattintson a <span class="path">Naptárszinkron indítása</span> gombra.</li>
+</ol>
+<p>Ha egyszerre több projektet szeretne szinkronizálni, mindegyiket a saját Google-naptárával, használja helyette a <span class="path">Projektek és Google-naptáraik</span> részt: jelölje be a projekteket, válasszon mindegyikhez naptárat, és kattintson <span class="path">A bejelölt projektek szinkronizálásának indítása</span> gombra. Az <span class="path">Új projekt ehhez:</span> Dolisty-projektet hoz létre egy olyan Google-naptárhoz, amelyhez még nincs.</p>
+<div class="callout warn"><p><b>Jó tudni.</b> A Google-naptárak csak eseményeket tárolnak, teendőket nem. Új Google-naptárat előbb a Google Naptárban kell létrehozni. A munkahelyi és iskolai fiókok gyakran letiltják az alkalmazásjelszavakat; kérdezze meg a rendszergazdáját, vagy használjon <a href="/hu/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">élő .ics fájlt</a>. Ha a Google valaha elutasítja a kapcsolatot, a Dolisty jelzi ezt, és helyette az élő fájlt javasolja.</p></div>
+
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud és más CalDAV-szerverek</h2>
+<p>Válassza ki a szolgáltatást a <span class="path">Szinkronizálás ezzel</span> alatt, jelentkezzen be a fióknevével és egy alkalmazásjelszóval (az iCloud és a Fastmail a fiókbeállításaiban készít ilyet; a Nextcloud a <span class="path">Beállítások → Biztonság</span> alatt), kattintson a <span class="path">Naptárak keresése</span> gombra, válasszon egyet, és kattintson a <span class="path">Naptárszinkron indítása</span> gombra. A <span class="path">Más CalDAV</span> a szerver címét is kéri.</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Mi szinkronizálódik</h2>
+<ul>
+<li>A szinkronizált nézet feladatai, és semmi más.</li>
+<li>Cím, jegyzetek, dátum és időpont, hossz, prioritás, címkék (kategóriákként) és ismétlések.</li>
+<li>Az időponttal rendelkező feladatokból a <a href="/hu/docs/tasks/dates-and-repeats#durations">hosszuknak</a> megfelelő események lesznek. A csak dátummal rendelkező feladatokból egész napos események. A több napos időtartamú, vagy a dátumánál későbbi határidejű feladatból ezeken a napokon átívelő esemény lesz.</li>
+<li>Bármelyik alkalmazásban végzett módosítások: egy esemény áthelyezése módosítja a feladat dátumát és időpontját, átnevezése átnevezi a feladatot. Ha mindkét oldalon változott, az újabb módosítás nyer.</li>
+</ul>
+<p>A Dolisty 60 másodpercenként keres változásokat, a módosításait pedig körülbelül 3 másodperccel azok után küldi el. Minden szinkronnál van <span class="path">Szinkronizálás most</span> és <span class="path">Leállítás</span>. A leállítás a naptárat úgy hagyja, ahogy van.</p>
+
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Események feladatként</h2>
+<p>A <span class="path">Beállítások → Naptárszinkron → Naptáresemények</span> dönti el, mi történjen a másik alkalmazásban létrehozott eseményekkel:</p>
+<ul>
+<li><b>Megjelenítés a feladatok mellett</b> (alapértelmezés): szürkén jelennek meg a Dolisty naptárnézeteiben, mint a <a href="/hu/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">követett naptárak</a>.</li>
+<li><b>Minden esemény feladat</b>: egy szinkronizált naptár minden eseményéből feladat lesz, és minden dátummal rendelkező feladat esemény (egész napos, ha nincs időpontja). Egy feladat kipipálása megtartja az eseményét.</li>
+</ul>
+
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Kérdések</h2>
+<details class="faq"><summary>Kerül valamibe a Google Naptár-szinkron?</summary>
+<p>Nem. A Dolisty a minden Google-fiókhoz tartozó CalDAV-hozzáférést használja alkalmazásjelszóval, nem a Google fizetős Calendar API-ját, és nincs köztes Dolisty-szerver.</p></details>
+<details class="faq"><summary>Miért kell a Dolistynak alkalmazásjelszó, és miért nem a Google-jelszavam?</summary>
+<p>A Google nem engedi, hogy az alkalmazások a normál jelszóval jelentkezzenek be a naptárakba. Az alkalmazásjelszó csak erre jó, bármikor visszavonható a myaccount.google.com/apppasswords oldalon, és a számítógépén tárolódik (valamint a titkosított felhőszinkronizálási fájlban, ha használ ilyet).</p></details>
+<details class="faq"><summary>Szinkronizálhatok a telefonomon?</summary>
+<p>A naptárszinkron az asztali alkalmazásban fut. A szinkronizált események a telefonján a Google Naptárban ugyanúgy megjelennek, mint bármely más esemény, a feladatai pedig a <a href="/hu/docs/sync">Dolisty saját szinkronizálásán</a> keresztül jutnak el a Dolisty telefonos alkalmazásába.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Frissítve: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hu/integrations/google-calendar.html">Az oldal szerkesztése a GitHubon</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Valami hibás vagy hiányzik? Szóljon nekünk</a>
+      </div>
+      <nav class="pager" aria-label="Előző és következő oldal">
+        <a class="pager__prev" href="/hu/docs/integrations/calendar-feeds" rel="prev"><span>Előző</span><b>Naptárcsatornák</b></a>
+        <a class="pager__next" href="/hu/docs/integrations/assistant" rel="next"><span>Következő</span><b>Asszisztens (Ollama)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Ezen az oldalon">
+    <p class="toc__title">Ezen az oldalon</p>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Indítás egy naptárnézetből</a></li><li class="l2"><a href="#connect-google-calendar">A Google Naptár csatlakoztatása</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud és más CalDAV-szerverek</a></li><li class="l2"><a href="#what-syncs">Mi szinkronizálódik</a></li><li class="l2"><a href="#events-as-tasks">Események feladatként</a></li><li class="l2"><a href="#questions">Kérdések</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nincs találat erre: „{q}”. Próbálkozzon másik szóval, vagy &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;kérdezzen a GitHubon&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Keresés a dokumentációban">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Keresés a dokumentációban, pl. ismétlés, szinkronizálás, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Keresés a dokumentációban"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gépeljen az összes oldalon való kereséshez, vagy ugorjon egy szakaszra:</p>
+        <div class="search__quick"><a href="/hu/docs/getting-started">Első lépések</a><a href="/hu/docs/tasks">Feladatok</a><a href="/hu/docs/organize">Rendszerezés</a><a href="/hu/docs/views">Nézetek</a><a href="/hu/docs/focus">Fókusz és játékmód</a><a href="/hu/docs/sync">Szinkronizálás és megosztás</a><a href="/hu/docs/integrations">Integrációk</a><a href="/hu/docs/data">Az Ön adatai</a><a href="/hu/docs/customize">Testreszabás</a><a href="/hu/docs/help">Segítségkérés</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Ingyenes és nyílt forráskódú, MIT-licenc alatt.</span>
+    <nav aria-label="Footer">
+      <a href="/hu/docs">Dokumentáció</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Visszajelzés küldése</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Kiadások</a>
+      <a href="/feature-gaps">Hiányzó funkciók</a>
+      <a href="/trust">Adatvédelem és bizalom</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><div class="lang__menu"><p class="lang__title">Nyelv</p><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

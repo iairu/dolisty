@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="nl" data-docs="/nl/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudsync via je eigen Dropbox of WebDAV · Dolisty-documentatie</title>
+<meta name="description" content="Synchroniseer Dolisty overal via je eigen Dropbox- of WebDAV-opslag (Nextcloud, een NAS), end-to-end versleuteld met je wachtzin. Zonder account.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/nl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Cloudsync via je eigen Dropbox of WebDAV · Dolisty-documentatie">
+<meta property="og:description" content="Synchroniseer Dolisty overal via je eigen Dropbox- of WebDAV-opslag (Nextcloud, een NAS), end-to-end versleuteld met je wachtzin. Zonder account.">
+<meta property="og:url" content="https://dolisty.app/nl/docs/sync/cloud-sync">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty-documentatie: handleidingen voor elke functie op Windows, Mac, Linux, Android, iPhone en het web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudsync via je eigen Dropbox of WebDAV · Dolisty-documentatie">
+<meta name="twitter:description" content="Synchroniseer Dolisty overal via je eigen Dropbox- of WebDAV-opslag (Nextcloud, een NAS), end-to-end versleuteld met je wachtzin. Zonder account.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/nl/docs/sync/cloud-sync#page","url":"https://dolisty.app/nl/docs/sync/cloud-sync","name":"Cloudsynchronisatie met Dropbox of WebDAV","headline":"Cloudsynchronisatie met Dropbox of WebDAV","description":"Synchroniseer Dolisty overal via je eigen Dropbox- of WebDAV-opslag (Nextcloud, een NAS), end-to-end versleuteld met je wachtzin. Zonder account.","inLanguage":"nl","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentatie","item":"https://dolisty.app/nl/docs"},{"@type":"ListItem","position":3,"name":"Synchroniseren en delen","item":"https://dolisty.app/nl/docs/sync"},{"@type":"ListItem","position":4,"name":"Cloudsynchronisatie","item":"https://dolisty.app/nl/docs/sync/cloud-sync"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Naar de inhoud</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/nl/docs">Documentatie</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Zoeken in de documentatie"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoeken in de documentatie</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Functies</a>
+      <a href="/app/" class="opt">Webapp</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><div class="lang__menu"><p class="lang__title">Taal</p><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Downloaden</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentatiemenu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Onderdelen van de documentatie">
+    <div class="tabs__in">
+      <a href="/nl/docs/getting-started">Aan de slag</a>
+      <a href="/nl/docs/tasks">Taken</a>
+      <a href="/nl/docs/organize">Ordenen</a>
+      <a href="/nl/docs/views">Weergaven</a>
+      <a href="/nl/docs/focus">Focus en spelmodus</a>
+      <a href="/nl/docs/sync" aria-current="true">Synchroniseren en delen</a>
+      <a href="/nl/docs/integrations">Integraties</a>
+      <a href="/nl/docs/data">Je gegevens</a>
+      <a href="/nl/docs/customize">Aanpassen</a>
+      <a href="/nl/docs/help">Hulp krijgen</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentatie">
+    <nav>
+<a class="side__home" href="/nl/docs">Startpagina van de documentatie</a>
+<p class="side__title">Synchroniseren en delen</p>
+<ul class="side__list"><li><a href="/nl/docs/sync">Overzicht</a></li><li><a href="/nl/docs/sync/wifi-sync">Synchroniseren via wifi</a></li><li><a href="/nl/docs/sync/cloud-sync" aria-current="page">Cloudsynchronisatie</a></li><li><a href="/nl/docs/sync/shared-projects">Gedeelde projecten</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Dolisty</a></li><li><a href="/nl/docs">Documentatie</a></li><li><a href="/nl/docs/sync">Synchroniseren en delen</a></li><li><span aria-current="page">Cloudsynchronisatie</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Cloudsynchronisatie met Dropbox of WebDAV</h1>
+        <p class="lede">Synchroniseer Dolisty overal via je eigen Dropbox- of WebDAV-opslag (Nextcloud, een NAS), end-to-end versleuteld met je wachtzin. Zonder account.</p>
+      </header>
+      <div class="prose">
+<p>Voor apparaten die niet op hetzelfde netwerk zitten, en voor de <a href="/nl/docs/getting-started/web-app">webapp</a>, synchroniseert Dolisty via opslag die je al hebt: je Dropbox, of een WebDAV-server zoals Nextcloud, ownCloud of een NAS. Ook dan is er geen Dolisty-server en geen account.</p>
+<p>Je gegevens worden op het apparaat versleuteld met je wachtzin voordat ze het apparaat verlaten (PBKDF2-SHA256 met 600.000 rondes, daarna ChaCha20-Poly1305), dus de opslagaanbieder bewaart alleen bytes die hij niet kan lezen.</p>
+
+<h2 id="set-it-up"><a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a>Instellen</h2>
+<p>Doe dit op elk apparaat: de desktopapps, de webapp en de app voor iPhone en iPad. De Android-app heeft nog geen cloudsynchronisatie; installeer op Android in plaats daarvan de webapp.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux web">Desktop en web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="ios">iPhone en iPad</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux web"><p class="os-tabs__label">Desktop en web</p>
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Instellingen, Cloudsynchronisatie: opslag Dropbox of WebDAV, een wachtzin, Aanmelden met Dropbox, en Je eigen Dropbox-app gebruiken" style="width:min(100%,820px)" width="966" height="262" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="ios"><p class="os-tabs__label">iPhone en iPad</p>
+<p>Open Instellingen en daarna <span class="path">Cloudsynchronisatie</span>. De stappen zijn dezelfde als hieronder.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android"><p class="os-tabs__label">Android</p>
+<p>Nog niet beschikbaar. Gebruik <a href="/nl/docs/sync/wifi-sync">synchroniseren via wifi</a>, of <a href="https://dolisty.app/app/">de webapp</a>, geïnstalleerd op de telefoon, die wel cloudsynchronisatie heeft.</p>
+</div>
+</div>
+<ol class="steps">
+<li>Open <span class="path">Instellingen → Cloudsynchronisatie</span> en kies <span class="path">Dropbox (map Apps)</span> of <span class="path">WebDAV (Nextcloud en andere)</span>.</li>
+<li>Typ een wachtzin van minstens 8 tekens, op elk apparaat dezelfde. Niemand kan hem herstellen: zonder wachtzin is de kopie in de cloud niet te lezen (de taken op je apparaten blijven wel staan).</li>
+<li><b>Dropbox:</b> klik op <span class="path">Aanmelden met Dropbox</span> en geef Dolisty toestemming. De webapp komt direct terug; de desktopapp toont <span class="path">Code van Dropbox</span>, waar je de code plakt die Dropbox laat zien, en dan klik je op <span class="path">Aanmelden voltooien</span>. Dolisty ziet alleen zijn eigen map (<em>Apps/Dolisty</em>), nooit de rest van je Dropbox.<br><b>WebDAV:</b> typ het <span class="path">Adres van de map</span> (voor Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), je gebruikersnaam en een app-wachtwoord, en klik op <span class="path">Verbinden</span>. Voor de webapp moet de server verzoeken van <code>https://dolisty.app</code> toestaan (CORS).</li>
+<li>De instellingen tonen <em>Cloudsynchronisatie staat aan</em> en het tijdstip van de laatste synchronisatie. <span class="path">Nu synchroniseren</span> synchroniseert meteen.</li>
+</ol>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Hoe het werkt</h2>
+<ul>
+<li>Dolisty bewaart één bestand, <code>dolisty.sync</code>, in die map.</li>
+<li>Elk apparaat leest het elke 30 seconden en een paar seconden nadat je iets wijzigt, voegt het samen met zijn eigen taken (de nieuwste wijziging van elk item wint), en schrijft het alleen terug als niemand anders er in de tussentijd naar heeft geschreven.</li>
+<li>Een apparaat met de verkeerde wachtzin weigert het bestand en overschrijft het nooit.</li>
+<li>Instellingen en bijgevoegde bestanden worden niet gesynchroniseerd. De aanmelding blijft in de instellingen van dat apparaat.</li>
+<li><span class="path">Uitzetten en afmelden</span> stopt de synchronisatie en vergeet de aanmelding; je taken blijven op het apparaat.</li>
+</ul>
+
+<h2 id="use-your-own-dropbox-app"><a class="anchor" href="#use-your-own-dropbox-app" aria-hidden="true" tabindex="-1">#</a>Je eigen Dropbox-app gebruiken</h2>
+<p>Dropbox laat een nieuwe app maar een beperkt aantal mensen koppelen totdat Dropbox de app heeft goedgekeurd. Mislukt het aanmelden om die reden, maak dan in een paar minuten je eigen Dropbox-app; alleen jij gebruikt hem. Open <span class="path">Je eigen Dropbox-app gebruiken</span> onder de aanmeldknop:</p>
+<ol class="steps">
+<li>Klik op <span class="path">Dropbox App Console openen</span> en daarna op <span class="path">Create app → Scoped access → App folder</span>. Geef de app een naam zonder het woord "Dropbox", zoals <em>Dolisty sync Anna</em>.</li>
+<li>Vink op het tabblad <span class="path">Permissions</span> <code>files.content.read</code> en <code>files.content.write</code> aan, en klik op <span class="path">Submit</span>.</li>
+<li>Laat op het tabblad <span class="path">Settings</span> <span class="path">Allow public clients (PKCE)</span> aan staan. De desktop- en telefoonapps hebben geen doorstuuradres nodig. Voeg voor de webapp <code>https://dolisty.app/app/</code> toe onder <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Kopieer de <span class="path">App key</span> (nooit het App secret) naar <span class="path">Appsleutel</span> in Dolisty, op elk apparaat. Apparaten met verschillende Dropbox-apps zien elkaar niet, omdat elke app een eigen map heeft.</li>
+</ol>
+<p>De app kan de ontwikkelstatus houden: hij is alleen aan je eigen account gekoppeld.</p>
+
+<h2 id="why-dropbox-and-webdav"><a class="anchor" href="#why-dropbox-and-webdav" aria-hidden="true" tabindex="-1">#</a>Waarom Dropbox en WebDAV</h2>
+<p>Dropbox is de enige grote aanbieder waarvan het aanmelden volledig in een browser werkt, zonder server ertussen, en die je aangemeld houdt. Aanmelden bij Google Drive vanuit de browser vraagt om een geheim op een server of om elk uur opnieuw aanmelden, OneDrive meldt browserapps elke 24 uur af, MEGA zou je wachtwoord nodig hebben, en iCloud vereist het betaalde ontwikkelaarsprogramma van Apple. WebDAV dekt iedereen die zijn eigen opslag host.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Bijgewerkt op 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/nl/sync/cloud-sync.html">Deze pagina bewerken op GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Klopt er iets niet of mis je iets? Laat het ons weten</a>
+      </div>
+      <nav class="pager" aria-label="Vorige en volgende pagina">
+        <a class="pager__prev" href="/nl/docs/sync/wifi-sync" rel="prev"><span>Vorige</span><b>Synchroniseren via wifi</b></a>
+        <a class="pager__next" href="/nl/docs/sync/shared-projects" rel="next"><span>Volgende</span><b>Gedeelde projecten</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Op deze pagina">
+    <p class="toc__title">Op deze pagina</p>
+    <nav><ul><li class="l2"><a href="#set-it-up">Instellen</a></li><li class="l2"><a href="#how-it-works">Hoe het werkt</a></li><li class="l2"><a href="#use-your-own-dropbox-app">Je eigen Dropbox-app gebruiken</a></li><li class="l2"><a href="#why-dropbox-and-webdav">Waarom Dropbox en WebDAV</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Niets gevonden voor “{q}”. Probeer een ander woord, of &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;stel je vraag op GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Zoeken in de documentatie">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Zoek in de documentatie, bijv. herhalen, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Zoeken in de documentatie"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Typ om alle pagina's te doorzoeken, of ga naar een onderdeel:</p>
+        <div class="search__quick"><a href="/nl/docs/getting-started">Aan de slag</a><a href="/nl/docs/tasks">Taken</a><a href="/nl/docs/organize">Ordenen</a><a href="/nl/docs/views">Weergaven</a><a href="/nl/docs/focus">Focus en spelmodus</a><a href="/nl/docs/sync">Synchroniseren en delen</a><a href="/nl/docs/integrations">Integraties</a><a href="/nl/docs/data">Je gegevens</a><a href="/nl/docs/customize">Aanpassen</a><a href="/nl/docs/help">Hulp krijgen</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis en open source onder de MIT-licentie.</span>
+    <nav aria-label="Footer">
+      <a href="/nl/docs">Documentatie</a>
+      <a href="/nl/docs/help">Hulp krijgen</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Feedback sturen</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Ontbrekende functies</a>
+      <a href="/trust">Privacy en vertrouwen</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><div class="lang__menu"><p class="lang__title">Taal</p><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!--
+title: Prehľad nastavení
+seo: Vysvetlenie všetkých nastavení Dolisty
+description: Každá sekcia nastavení Dolisty a čo robí: vzhľad, herný režim, pripomienky, sústredenie, synchronizácia, kalendáre, zdieľanie, asistent, Claude, údaje.
+-->
+<p>Všetky nastavenia Dolisty sú na jednej stránke, v sekciách. Tu nájdete, kde sú a čo každé z nich robí, s odkazom na stránku, ktorá ho vysvetľuje podrobne.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux a web">
+<p>Otvorte Nastavenia v dolnej časti bočného panela alebo stlačte <kbd>,</kbd>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>V lište ponúk vyberte <span class="path">Dolisty → Nastavenia…</span> alebo stlačte <kbd>⌘</kbd> <kbd>,</kbd>.</p>
+<figure><img src="/assets/docs/mac-settings.webp" alt="Nastavenia v aplikácii pre Mac"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Ťuknite na ozubené koliesko vpravo hore v ľubovoľnom zozname. Aplikácie pre telefóny majú sekcie, ktoré majú v telefóne zmysel: pripomienky, zoznamy, vzhľad, synchronizácia, zálohy a informácie o aplikácii.</p>
+<figure class="phone"><img src="/assets/docs/android-settings.webp" alt="Nastavenia v Androide s pripomienkami, zoznamami a vzhľadom s témami"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<p>Vráťte sa na zoznam zoznamov a ťuknite na ozubené koliesko vpravo hore.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<table>
+<thead><tr><th>Sekcia</th><th>Obsahuje</th><th>Viac</th></tr></thead>
+<tbody>
+<tr><td>Vzhľad</td><td>Jazyk, téma (obľúbená svetlá a tmavá), veľkosť textu, kompaktné rozloženie, nápovedy skratiek, animácie</td><td><a href="/docs/customize/themes-and-appearance">Témy</a>, <a href="/docs/customize/languages">Jazyky</a></td></tr>
+<tr><td>Herný režim</td><td>Zapnutie alebo vypnutie karmy, úrovní a úspechov; iskrenie</td><td><a href="/docs/focus/karma">Karma</a></td></tr>
+<tr><td>Predvoľby</td><td>Predvolené zobrazenie, zoradenie a zoskupenie; prvý deň týždňa; potvrdenie pred odstránením; ako dlho pripomienky zostávajú; zvuky pripomienok a splnenia; skúšobná pripomienka</td><td><a href="/docs/views/list">Zobrazenie zoznamu</a>, <a href="/docs/tasks/reminders">Pripomienky</a></td></tr>
+<tr><td>Automatický export</td><td>Záloha JSON do priečinka podľa časovača a pri zatvorení (počítač)</td><td><a href="/docs/data/export-and-backups">Export a zálohy</a></td></tr>
+<tr><td>Pripomienky a sústredenie</td><td>Upozornenia na pozadí (web), čas pripomienky pre úlohy iba s dátumom, dĺžka sústredenia a prestávok, ponuka Naplánovať deň každé ráno</td><td><a href="/docs/tasks/reminders">Pripomienky</a>, <a href="/docs/focus/focus-timer">Časovač sústredenia</a></td></tr>
+<tr><td>Synchronizácia medzi počítačmi</td><td>Synchronizácia cez Wi-Fi, synchronizačný kód, názov tohto zariadenia, adresy ostatných zariadení (počítač)</td><td><a href="/docs/sync/wifi-sync">Synchronizácia cez Wi-Fi</a></td></tr>
+<tr><td>Synchronizácia kalendára</td><td>Synchronizácia zobrazenia kalendára s Kalendárom Google, iCloud, Fastmail, Nextcloud, CalDAV alebo živým súborom .ics; udalosti ako úlohy (počítač, novinka vo verzii 0.5.7)</td><td><a href="/docs/integrations/google-calendar">Synchronizácia s Kalendárom Google</a>, <a href="/docs/integrations/calendar-feeds">Kalendárové kanály</a></td></tr>
+<tr><td>Kalendáre</td><td>Uchovávanie kópie .ics, export úloh s dátumom, zobrazenie udalostí zo súborov a adries</td><td><a href="/docs/integrations/calendar-feeds">Kalendárové kanály</a></td></tr>
+<tr><td>Rýchle pridanie odkiaľkoľvek</td><td>Globálna skratka, ponechanie Dolisty spusteného v oznamovacej oblasti alebo na lište ponúk</td><td><a href="/docs/tasks/quick-add">Rýchle pridanie</a></td></tr>
+<tr><td>Synchronizácia cez cloud</td><td>Dropbox alebo WebDAV, heslo, prihlásenie, vlastná aplikácia Dropbox</td><td><a href="/docs/sync/cloud-sync">Synchronizácia cez cloud</a></td></tr>
+<tr><td>Zdieľané projekty</td><td>Vaše meno, pripojenie k zdieľanému projektu</td><td><a href="/docs/sync/shared-projects">Zdieľané projekty</a></td></tr>
+<tr><td>Asistent</td><td>Zobrazenie panela, adresa Ollamy, zdieľanie otvorených úloh s modelom, uplatnenie zmien bez pýtania, Nájsť Ollamu</td><td><a href="/docs/integrations/assistant">Asistent</a></td></tr>
+<tr><td>Príkaz v termináli</td><td>Či terminál nájde <code>dolisty</code>, a tlačidlo Pridať príkaz dolisty (počítač, novinka vo verzii 0.5.7)</td><td><a href="/docs/integrations/command-line">Príkazový riadok</a></td></tr>
+<tr><td>Integrácie</td><td>Tlačidlo <span class="path">Otvoriť Integrácie</span>. AI aplikácie (MCP) a webhooky sa vo verzii 0.5.7 presunuli na stránku Integrácie</td><td><a href="/docs/integrations/integrations-page">Stránka Integrácie</a></td></tr>
+<tr><td>Údaje</td><td>Export do JSON, CSV a textu; import</td><td><a href="/docs/data/import">Import</a>, <a href="/docs/data/export-and-backups">Export</a></td></tr>
+<tr><td>Ukladanie z iných aplikácií</td><td>Záložka Uložiť do Dolisty, e-maily</td><td><a href="/docs/integrations/save-from-other-apps">Ukladanie z iných aplikácií</a></td></tr>
+<tr><td>Pomoc</td><td>Získať pomoc na GitHube, Odoslať spätnú väzbu</td><td><a href="/docs/help">Získať pomoc</a></td></tr>
+<tr><td>Klávesové skratky</td><td>Úplný zoznam</td><td><a href="/docs/customize/keyboard-shortcuts">Klávesové skratky</a></td></tr>
+<tr><td>Nebezpečná zóna</td><td>Vymazanie všetkých údajov</td><td><a href="/docs/data/privacy#delete-everything">Odstránenie všetkého</a></td></tr>
+</tbody>
+</table>
+<p>Verzia Dolisty je uvedená úplne dole v Nastaveniach. Nastavenia sa ukladajú v každom zariadení zvlášť a nesynchronizujú sa.</p>

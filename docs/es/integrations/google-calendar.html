@@ -1,0 +1,64 @@
+<!--
+title: Sincronización con Google Calendar y CalDAV
+nav: Sincronización con Google Calendar
+new: 0.5.7
+seo: Sincronizar Dolisty con Google Calendar gratis
+description: Sincronización bidireccional de cualquier vista de calendario de Dolisty con Google Calendar, iCloud, Fastmail o Nextcloud, con tareas de varios días, sin API de pago.
+-->
+<p>Dolisty 0.5.7 puede mantener cualquier vista de calendario al día con un calendario de Google, iCloud, Fastmail, Nextcloud o cualquier otro servidor CalDAV. Abre <span class="path">Próximas</span> en la vista de calendario, sincronízala, y esas tareas aparecerán en Google Calendar en tu móvil, en la web y en todas las apps que lo lean. Los cambios que hagas allí vuelven a Dolisty. Se comunica con Google como lo han hecho siempre las apps de calendario (CalDAV, con una contraseña de aplicación), no a través de la API de pago de Google Calendar, y no necesita servidor de Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac y Linux">
+<p>La sincronización del calendario está en la app de escritorio. Funciona mientras Dolisty está abierto.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Móviles y web">
+<p>La sincronización del calendario solo está en las apps de Windows, Mac y Linux. Configúrala en un ordenador: las tareas sincronizadas aparecerán también en Google Calendar en tu móvil. Si usas la <a href="/docs/sync/cloud-sync">sincronización en la nube</a>, los ajustes de sincronización del calendario viajan a tus otros ordenadores dentro del archivo cifrado.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Empieza desde una vista de calendario</h2>
+<ol class="steps">
+<li>Abre la lista que quieras tener en tu calendario, como <span class="path">Próximas</span>, un proyecto, una etiqueta o un filtro guardado, y cámbiala a la <a href="/docs/views/calendar">vista de calendario</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Haz clic en <span class="path">Sincronizar…</span>, en el extremo derecho de la barra del calendario, y elige <span class="path">Sincronizar con Google Calendar…</span> o <span class="path">Sincronizar con iCloud, Fastmail, Nextcloud o CalDAV…</span>.</li>
+<li>Dolisty abre <span class="path">Ajustes → Sincronización del calendario</span> con esa vista ya elegida en <span class="path">Vista de calendario</span> y el servicio en <span class="path">Sincronizar con</span>.</li>
+</ol>
+<p>Cuando una vista se sincroniza, su botón muestra <span class="path">Sincronizado · N</span>. También puedes empezar en <span class="path">Ajustes → Sincronización del calendario</span> y elegir allí la vista: Todas las tareas, Próximas, Hoy, Bandeja de entrada, Algún día, cualquier proyecto, cualquier filtro guardado o cualquier etiqueta.</p>
+
+<h2>Conectar Google Calendar</h2>
+<p>Google deja entrar a las apps de calendario con una <em>contraseña de aplicación</em>, una contraseña aparte solo para Dolisty que puedes revocar en cualquier momento. Es gratis y no necesita un proyecto de Google Cloud.</p>
+<ol class="steps">
+<li>Activa la verificación en dos pasos de tu cuenta de Google, si aún no lo está. Luego haz clic en <span class="path">Crear una contraseña de aplicación</span> en Dolisty, que abre <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, y crea una llamada Dolisty.</li>
+<li>Rellena <span class="path">Dirección de Gmail</span> y <span class="path">Contraseña de aplicación</span>.</li>
+<li>Opcional, para calendarios distintos del principal: abre <span class="path">Elegir calendarios para sincronizar</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), marca los calendarios y haz clic en <span class="path">Guardar</span>. Después pega sus ID en <span class="path">Otros calendarios</span>, uno por línea. El ID de un calendario está en Google Calendar en <span class="path">Configuración → el calendario → Integrar el calendario → ID de calendario</span>. Tu calendario principal se encuentra sin este paso.</li>
+<li>Haz clic en <span class="path">Buscar calendarios</span>.</li>
+<li>Elige el calendario de Google para la vista elegida y haz clic en <span class="path">Iniciar la sincronización del calendario</span>.</li>
+</ol>
+<p>Para sincronizar varios proyectos a la vez, cada uno con su propio calendario de Google, usa en su lugar <span class="path">Proyectos y sus calendarios de Google</span>: marca los proyectos, elige un calendario para cada uno y haz clic en <span class="path">Empezar a sincronizar los proyectos marcados</span>. <span class="path">Proyecto nuevo para:</span> crea un proyecto de Dolisty para un calendario de Google que aún no tiene ninguno.</p>
+<div class="callout warn"><p><b>Conviene saberlo.</b> Los calendarios de Google solo guardan eventos, no tareas pendientes. Los calendarios de Google nuevos hay que crearlos antes en Google Calendar. Las cuentas de trabajo y de centros educativos a menudo bloquean las contraseñas de aplicación; pregunta a tu administrador o usa un <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">archivo .ics en vivo</a>. Si Google rechaza alguna vez la conexión, Dolisty te lo dice y te sugiere el archivo en vivo.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud y otros servidores CalDAV</h2>
+<p>Elige el servicio en <span class="path">Sincronizar con</span>, inicia sesión con tu nombre de cuenta y una contraseña de aplicación (iCloud y Fastmail la crean en los ajustes de la cuenta; Nextcloud, en <span class="path">Configuración → Seguridad</span>), haz clic en <span class="path">Buscar calendarios</span>, elige uno y haz clic en <span class="path">Iniciar la sincronización del calendario</span>. <span class="path">Otro CalDAV</span> pide además la dirección del servidor.</p>
+
+<h2>Qué se sincroniza</h2>
+<ul>
+<li>Las tareas de la vista que sincronizaste, y nada más.</li>
+<li>Título, notas, fecha y hora, duración, prioridad, etiquetas (como categorías) y repeticiones.</li>
+<li>Las tareas con hora se convierten en eventos de su <a href="/docs/tasks/dates-and-repeats#durations">duración</a>. Las tareas que solo tienen fecha se convierten en eventos de todo el día. Una tarea con una duración de varios días, o con una fecha límite posterior a su fecha, se convierte en un evento que abarca esos días.</li>
+<li>Las ediciones en cualquiera de las dos apps: mover un evento cambia la fecha y la hora de la tarea, y renombrarlo renombra la tarea. Si han cambiado los dos lados, gana la edición más reciente.</li>
+</ul>
+<p>Dolisty busca cambios cada 60 segundos y envía tus ediciones unos 3 segundos después de hacerlas. Cada sincronización tiene <span class="path">Sincronizar ahora</span> y <span class="path">Detener</span>. Al detenerla, el calendario queda como está.</p>
+
+<h2>Eventos como tareas</h2>
+<p><span class="path">Ajustes → Sincronización del calendario → Eventos del calendario</span> decide qué pasa con los eventos creados en la otra app:</p>
+<ul>
+<li><b>Mostrarlos junto a las tareas</b> (la opción predeterminada): aparecen en gris en las vistas de calendario de Dolisty, como los <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendarios que sigues</a>.</li>
+<li><b>Cada evento es una tarea</b>: cada evento de un calendario sincronizado se convierte en una tarea, y cada tarea con fecha es un evento (de todo el día si no tiene hora). Al marcar una tarea como hecha, su evento se queda.</li>
+</ul>
+
+<h2>Preguntas</h2>
+<details class="faq"><summary>¿Cuesta algo la sincronización con Google Calendar?</summary>
+<p>No. Dolisty usa el acceso CalDAV que tiene toda cuenta de Google, con una contraseña de aplicación, no la API de pago de Google Calendar, y no hay ningún servidor de Dolisty de por medio.</p></details>
+<details class="faq"><summary>¿Por qué Dolisty necesita una contraseña de aplicación y no mi contraseña de Google?</summary>
+<p>Google no deja que las apps accedan a los calendarios con tu contraseña normal. Una contraseña de aplicación solo sirve para esto, se puede revocar en cualquier momento en myaccount.google.com/apppasswords y se guarda en tu ordenador (y en tu archivo cifrado de sincronización en la nube, si la usas).</p></details>
+<details class="faq"><summary>¿Puedo sincronizar desde el móvil?</summary>
+<p>La sincronización del calendario funciona en la app de escritorio. Los eventos sincronizados aparecen en Google Calendar en tu móvil como cualquier otro evento, y tus tareas llegan a la app de Dolisty del móvil a través de la <a href="/docs/sync">propia sincronización de Dolisty</a>.</p></details>

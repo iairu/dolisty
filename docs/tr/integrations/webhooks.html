@@ -1,0 +1,45 @@
+<!--
+title: Webhook'lar
+new: 0.5.7
+seo: Zapier, Make, n8n ve Slack için webhook'lar
+description: Dolisty görev değişikliklerini isteğe bağlı HMAC imzasıyla Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord veya kendi sunucunuza gönderin.
+-->
+<p>Webhook, bir görev eklendiğinde, tamamlandığında, yeniden açıldığında, değiştiğinde veya silindiğinde Dolisty'nin istek gönderdiği bir web adresidir. Zapier veya Make ile bir tabloya satır eklemek, bir n8n iş akışı çalıştırmak, Home Assistant ile bir lambayı yakıp söndürmek ya da bir Slack veya Discord kanalına mesaj göndermek için kullanın.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Masaüstü">
+<p>Webhook'lar Windows, Mac ve Linux uygulamalarında çalışır ve herhangi bir adrese istek gönderebilir.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhook'lar web uygulamasında da çalışır, ancak tarayıcı web sayfalarından gelen istekleri reddeden hizmetleri engelleyebilir. Slack bunu yapar; Slack için masaüstü uygulamasını kullanın.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android ve iPhone">
+<p>Telefon uygulamaları webhook göndermez. Bir telefonda yaptığınız değişiklikler bilgisayarınız tarafından da gönderilmez, çünkü her cihaz yalnızca kendi değişikliklerini gönderir.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Webhook ekleme</h2>
+<ol class="steps">
+<li>Kenar çubuğunda <span class="path">Entegrasyonlar</span> öğesini açın ve <span class="path">Webhook'lar</span> kartına tıklayın.</li>
+<li>Webhook'a bir ad verin ve hizmetten aldığınız adresi yapıştırın, örneğin Zapier'in <em>Catch Hook</em> URL'si veya bir Slack gelen webhook'u.</li>
+<li><span class="path">Şu olduğunda gönder</span> altında olayları işaretleyin: <em>bir görev eklendiğinde</em>, <em>bir görev tamamlandığında</em>, <em>bir görev yeniden açıldığında</em>, <em>bir görev değiştiğinde</em>, <em>bir görev silindiğinde</em>.</li>
+<li>İsterseniz tek bir <span class="path">Proje</span> ile sınırlayın.</li>
+<li><span class="path">Test gönder</span> öğesine tıklayın ve hizmetin onu aldığını kontrol edin. <span class="path">Kaldır</span> webhook'u siler; adının önündeki onay kutusu onu duraklatır.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Webhook kurulumu: tamamlanan görevleri bir Google Sheet'e gönderen bir Zapier webhook'u ve Launch projesi için bir Slack webhook'u; her birinde Şu olduğunda gönder, Proje, İstekleri imzala, Test gönder ve Kaldır"><figcaption>İki webhook: tamamlanan görevler Zapier'e, Launch projesindeki yeni ve tamamlanan görevler Slack'e.</figcaption></figure>
+
+<h2>Neler gönderilir</h2>
+<p>Dolisty hizmeti adresinden tanır ve onun beklediğini gönderir:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> veya kendi sunucunuz JSON alır: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Olay ayrıca <code>X-Dolisty-Event</code> başlığında da bulunur.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) <code>value1</code> (başlık), <code>value2</code> (olay) ve <code>value3</code> (görev tarihi veya proje) alır.</li>
+<li><b>Slack</b> ve <b>Discord</b> gelen webhook'ları <em>Completed: Send the invoice (Work)</em> gibi kısa bir mesaj alır.</li>
+</ul>
+<h3>İmzalı istekler</h3>
+<p>Bir <code>X-Dolisty-Signature: sha256=…</code> başlığı eklemek için <span class="path">İstekleri imzala</span> öğesine tıklayın: bu, GitHub'ın webhook'larını imzaladığı gibi, gövdenin uygulamanın size gösterdiği bir gizli anahtarla hesaplanan HMAC-SHA256 değeridir. Bir isteğin sizin Dolisty'nizden geldiğinden emin olmak için bunu sunucunuzda doğrulayın.</p>
+
+<h2>Bilmekte fayda var</h2>
+<ul>
+<li>Yalnızca bu cihazda yapılan değişiklikler gönderilir. Eşitlemeyle gelen bir değişiklik, yapıldığı cihaz tarafından zaten gönderilmiştir; böylece hiçbir şey iki kez gönderilmez.</li>
+<li>İstekler cihazınızdan doğrudan adrese gider, asla bir Dolisty sunucusundan geçmez. Tek bir kaydetmeden sonra en fazla 50 istek gönderilir; böylece büyük bir içe aktarma bir kanalı mesaja boğmaz.</li>
+<li>Webhook'lar cihazın kendi ayarlarıyla birlikte saklanır. Diğer cihazlarınıza eşitlenmez ve dışa aktarmalara dahil edilmez.</li>
+</ul>

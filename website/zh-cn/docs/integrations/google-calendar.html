@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-docs="/zh-cn/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty 免费同步 Google 日历 · Dolisty 文档</title>
+<meta name="description" content="将 Dolisty 日历视图与 Google 日历、iCloud、Fastmail 或 Nextcloud 双向同步，免费，无需付费 API。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-cn/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty 免费同步 Google 日历 · Dolisty 文档">
+<meta property="og:description" content="将 Dolisty 日历视图与 Google 日历、iCloud、Fastmail 或 Nextcloud 双向同步，免费，无需付费 API。">
+<meta property="og:url" content="https://dolisty.app/zh-cn/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 文档：Windows、Mac、Linux、Android、iPhone 和网页版所有功能的使用指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty 免费同步 Google 日历 · Dolisty 文档">
+<meta name="twitter:description" content="将 Dolisty 日历视图与 Google 日历、iCloud、Fastmail 或 Nextcloud 双向同步，免费，无需付费 API。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-cn/docs/integrations/google-calendar#page","url":"https://dolisty.app/zh-cn/docs/integrations/google-calendar","name":"Google 日历和 CalDAV 同步","headline":"Google 日历和 CalDAV 同步","description":"将 Dolisty 日历视图与 Google 日历、iCloud、Fastmail 或 Nextcloud 双向同步，免费，无需付费 API。","inLanguage":"zh-CN","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://dolisty.app/zh-cn/docs"},{"@type":"ListItem","position":3,"name":"集成","item":"https://dolisty.app/zh-cn/docs/integrations"},{"@type":"ListItem","position":4,"name":"Google 日历同步","item":"https://dolisty.app/zh-cn/docs/integrations/google-calendar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Google 日历同步要花钱吗？","acceptedAnswer":{"@type":"Answer","text":"不要钱。Dolisty 使用每个 Google 账号都有的 CalDAV 访问方式，配合应用专用密码，而不是 Google 付费的 Calendar API，中间也没有 Dolisty 服务器。"}},{"@type":"Question","name":"为什么 Dolisty 需要应用专用密码，而不是我的 Google 密码？","acceptedAnswer":{"@type":"Answer","text":"Google 不允许应用用你的普通密码登录日历。应用专用密码只能用于此用途，可以随时在 myaccount.google.com/apppasswords 撤销，并保存在你的电脑上（如果你使用云同步，也会保存在加密的云同步文件中）。"}},{"@type":"Question","name":"我可以在手机上同步吗？","acceptedAnswer":{"@type":"Answer","text":"日历同步在桌面应用中运行。同步的日程会像其他日程一样显示在你手机上的 Google 日历中，而你的任务会通过 Dolisty 自己的同步到达 Dolisty 手机应用。"}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-cn/docs">文档</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜索文档"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">网页应用</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><div class="lang__menu"><p class="lang__title">语言</p><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">下载</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="文档菜单"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="文档分区">
+    <div class="tabs__in">
+      <a href="/zh-cn/docs/getting-started">入门</a>
+      <a href="/zh-cn/docs/tasks">任务</a>
+      <a href="/zh-cn/docs/organize">整理</a>
+      <a href="/zh-cn/docs/views">视图</a>
+      <a href="/zh-cn/docs/focus">专注与游戏模式</a>
+      <a href="/zh-cn/docs/sync">同步与共享</a>
+      <a href="/zh-cn/docs/integrations" aria-current="true">集成</a>
+      <a href="/zh-cn/docs/data">你的数据</a>
+      <a href="/zh-cn/docs/customize">自定义</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="文档">
+    <nav>
+<a class="side__home" href="/zh-cn/docs">文档首页</a>
+<p class="side__title">集成</p>
+<ul class="side__list"><li><a href="/zh-cn/docs/integrations">概览</a></li><li><a href="/zh-cn/docs/integrations/integrations-page">集成页面 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/calendar-feeds">日历订阅源</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" aria-current="page">Google 日历同步 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/assistant">助手（Ollama）</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp">AI 应用（MCP）</a></li><li><a href="/zh-cn/docs/integrations/webhooks">Webhook <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/save-from-other-apps">从其他应用保存</a></li><li><a href="/zh-cn/docs/integrations/command-line">命令行</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="导航路径"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-cn/docs">文档</a></li><li><a href="/zh-cn/docs/integrations">集成</a></li><li><span aria-current="page">Google 日历同步</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Google 日历和 CalDAV 同步</h1><span class="badge-new">0.5.7 新增</span>
+        <p class="lede">将 Dolisty 日历视图与 Google 日历、iCloud、Fastmail 或 Nextcloud 双向同步，免费，无需付费 API。</p>
+      </header>
+      <div class="prose">
+<p>Dolisty 0.5.7 可以让任意日历视图与 Google、iCloud、Fastmail、Nextcloud 或任何其他 CalDAV 服务器上的日历保持同步。在日历视图中打开 <span class="path">即将到来</span> 并同步它，这些任务就会显示在你手机上、网页上以及所有读取 Google 日历的应用中。你在那里做的更改会回到 Dolisty。它像日历应用一贯的做法那样与 Google 通信（CalDAV，使用应用专用密码），而不是通过 Google 付费的 Calendar API，也不需要 Dolisty 服务器。</p>
+
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="平台"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows、Mac 和 Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios web">手机和网页版</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows、Mac 和 Linux</p>
+<p>日历同步位于桌面应用中。它在 Dolisty 打开期间运行。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios web"><p class="os-tabs__label">手机和网页版</p>
+<p>日历同步只在 Windows、Mac 和 Linux 应用中提供。请在电脑上设置：之后同步的任务也会显示在你手机上的 Google 日历中。如果你使用<a href="/zh-cn/docs/sync/cloud-sync">云同步</a>，日历同步设置会通过加密文件同步到你的其他电脑。</p>
+</div>
+</div>
+
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>从日历视图开始</h2>
+<ol class="steps">
+<li>打开你想放进日历的列表，例如 <span class="path">即将到来</span>、某个项目、某个标签或已保存的筛选器，并把它切换到<a href="/zh-cn/docs/views/calendar">日历视图</a>（<kbd>V</kbd> <kbd>C</kbd>）。</li>
+<li>点击日历栏右端的 <span class="path">同步…</span>，选择 <span class="path">与 Google 日历同步…</span> 或 <span class="path">与 iCloud、Fastmail、Nextcloud 或 CalDAV 同步…</span>。</li>
+<li>Dolisty 会打开 <span class="path">设置 → 日历同步</span>，其中 <span class="path">日历视图</span> 已选好该视图，<span class="path">同步到</span> 已选好该服务。</li>
+</ol>
+<p>视图开始同步后，它的按钮会显示 <span class="path">已同步 · N</span>。你也可以从 <span class="path">设置 → 日历同步</span> 开始，在那里选择视图：所有任务、即将到来、今天、收件箱、将来、任意项目、任意已保存的筛选器或任意标签。</p>
+
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>连接 Google 日历</h2>
+<p>Google 允许日历应用使用<em>应用专用密码</em>登录，这是专门给 Dolisty 用的独立密码，你可以随时撤销。它是免费的，也不需要 Google Cloud 项目。</p>
+<ol class="steps">
+<li>如果尚未开启，请为你的 Google 账号开启两步验证。然后在 Dolisty 中点击 <span class="path">创建应用专用密码</span>，它会打开 <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>，在那里创建一个名为 Dolisty 的密码。</li>
+<li>填写 <span class="path">Gmail 地址</span> 和 <span class="path">应用密码</span>。</li>
+<li>可选，用于主日历以外的日历：打开 <span class="path">选择要同步的日历</span>（<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>），勾选日历并点击 <span class="path">保存</span>。然后把它们的 ID 粘贴到 <span class="path">其他日历</span> 中，每行一个。日历的 ID 可以在 Google 日历的 <span class="path">设置 → 该日历 → 集成日历 → 日历 ID</span> 中找到。主日历无需此步骤即可找到。</li>
+<li>点击 <span class="path">查找日历</span>。</li>
+<li>为所选视图选择一个 Google 日历，然后点击 <span class="path">开始日历同步</span>。</li>
+</ol>
+<p>如果要一次同步多个项目，每个项目对应各自的 Google 日历，请改用 <span class="path">项目及其 Google 日历</span>：勾选项目，为每个项目选择一个日历，然后点击 <span class="path">开始同步勾选的项目</span>。<span class="path">为其新建项目：</span> 会为还没有对应项目的 Google 日历创建一个 Dolisty 项目。</p>
+<div class="callout warn"><p><b>须知。</b>Google 日历只保存日程，不保存待办事项。新的 Google 日历必须先在 Google 日历中创建。工作和学校账号通常会禁止应用专用密码；请询问你的管理员，或者使用<a href="/zh-cn/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">实时 .ics 文件</a>。如果 Google 拒绝连接，Dolisty 会告诉你，并建议改用实时文件。</p></div>
+
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud、Fastmail、Nextcloud 和其他 CalDAV 服务器</h2>
+<p>在 <span class="path">同步到</span> 中选择服务，用你的账号名和一个应用专用密码登录（iCloud 和 Fastmail 在其账号设置中创建；Nextcloud 在 <span class="path">设置 → 安全</span> 中创建），点击 <span class="path">查找日历</span>，选择一个日历，然后点击 <span class="path">开始日历同步</span>。<span class="path">其他 CalDAV</span> 还会要求填写服务器地址。</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>同步哪些内容</h2>
+<ul>
+<li>你所同步的视图中的任务，仅此而已。</li>
+<li>标题、备注、日期和时间、时长、优先级、标签（作为类别）和重复规则。</li>
+<li>带时间的任务会变成相应<a href="/zh-cn/docs/tasks/dates-and-repeats#durations">时长</a>的日程。只有日期的任务会变成全天日程。时长为好几天，或截止日期晚于其日期的任务，会变成横跨这些天的日程。</li>
+<li>任一应用中的编辑：移动日程会更改任务的日期和时间，重命名日程会重命名任务。如果两边都做了更改，以较新的修改为准。</li>
+</ul>
+<p>Dolisty 每 60 秒检查一次变化，并在你编辑后约 3 秒发送你的修改。每个同步都有 <span class="path">立即同步</span> 和 <span class="path">停止</span>。停止后日历会保持原样。</p>
+
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>把日程作为任务</h2>
+<p><span class="path">设置 → 日历同步 → 日历活动</span> 决定如何处理在其他应用中创建的日程：</p>
+<ul>
+<li><b>显示在任务旁边</b>（默认）：它们会以灰色显示在 Dolisty 的日历视图中，就像<a href="/zh-cn/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">你订阅的日历</a>一样。</li>
+<li><b>每个活动都是任务</b>：同步日历中的每个日程都会变成一个任务，每个带日期的任务都是一个日程（没有时间时为全天日程）。勾选完成任务后，它的日程会保留。</li>
+</ul>
+
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>常见问题</h2>
+<details class="faq"><summary>Google 日历同步要花钱吗？</summary>
+<p>不要钱。Dolisty 使用每个 Google 账号都有的 CalDAV 访问方式，配合应用专用密码，而不是 Google 付费的 Calendar API，中间也没有 Dolisty 服务器。</p></details>
+<details class="faq"><summary>为什么 Dolisty 需要应用专用密码，而不是我的 Google 密码？</summary>
+<p>Google 不允许应用用你的普通密码登录日历。应用专用密码只能用于此用途，可以随时在 myaccount.google.com/apppasswords 撤销，并保存在你的电脑上（如果你使用云同步，也会保存在加密的云同步文件中）。</p></details>
+<details class="faq"><summary>我可以在手机上同步吗？</summary>
+<p>日历同步在桌面应用中运行。同步的日程会像其他日程一样显示在你手机上的 Google 日历中，而你的任务会通过 <a href="/zh-cn/docs/sync">Dolisty 自己的同步</a>到达 Dolisty 手机应用。</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新于 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-CN/integrations/google-calendar.html">在 GitHub 上编辑此页</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有错误或遗漏？告诉我们</a>
+      </div>
+      <nav class="pager" aria-label="上一页和下一页">
+        <a class="pager__prev" href="/zh-cn/docs/integrations/calendar-feeds" rel="prev"><span>上一页</span><b>日历订阅源</b></a>
+        <a class="pager__next" href="/zh-cn/docs/integrations/assistant" rel="next"><span>下一页</span><b>助手（Ollama）</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    <p class="toc__title">本页内容</p>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">从日历视图开始</a></li><li class="l2"><a href="#connect-google-calendar">连接 Google 日历</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud、Fastmail、Nextcloud 和其他 CalDAV 服务器</a></li><li class="l2"><a href="#what-syncs">同步哪些内容</a></li><li class="l2"><a href="#events-as-tasks">把日程作为任务</a></li><li class="l2"><a href="#questions">常见问题</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="没有找到与“{q}”相关的内容。换个词试试，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;在 GitHub 上提问&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜索文档，例如 重复、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜索文档"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>输入关键词搜索所有页面，或跳转到某个部分：</p>
+        <div class="search__quick"><a href="/zh-cn/docs/getting-started">入门</a><a href="/zh-cn/docs/tasks">任务</a><a href="/zh-cn/docs/organize">整理</a><a href="/zh-cn/docs/views">视图</a><a href="/zh-cn/docs/focus">专注与游戏模式</a><a href="/zh-cn/docs/sync">同步与共享</a><a href="/zh-cn/docs/integrations">集成</a><a href="/zh-cn/docs/data">你的数据</a><a href="/zh-cn/docs/customize">自定义</a><a href="/zh-cn/docs/help">获取帮助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>基于 MIT 许可证免费开源。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-cn/docs">文档</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交反馈</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">版本发布</a>
+      <a href="/feature-gaps">功能差异</a>
+      <a href="/trust">隐私与信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><div class="lang__menu"><p class="lang__title">语言</p><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

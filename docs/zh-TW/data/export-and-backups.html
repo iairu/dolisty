@@ -1,0 +1,31 @@
+<!--
+title: 匯出與備份
+seo: 匯出任務並自動備份 Dolisty
+description: 把 Dolisty 匯出為 JSON 備份、可再匯入的 CSV、文字大綱或 .ics 行事曆，並開啟定時自動匯出到資料夾。
+-->
+<h2>匯出</h2>
+<p>開啟 <span class="path">設定 → 資料</span>：</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="設定中的資料：匯出 JSON 備份、匯出 CSV、匯出文字清單和匯入" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>按鈕</th><th>寫出的內容</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><span class="path">匯出 JSON 備份…</span></td><td>所有內容：任務、專案、區段、篩選器、習慣、範本、歷史記錄和設定</td><td>備份和搬到另一台裝置</td></tr>
+<tr><td><span class="path">匯出 CSV…</span></td><td>每個任務及其所有欄位，存成可再匯入的 CSV</td><td>試算表、其他 App</td></tr>
+<tr><td><span class="path">匯出文字清單…</span></td><td>未完成的任務，存成以連字號開頭、以 Tab 縮排的大綱</td><td>筆記 App、電子郵件、列印</td></tr>
+<tr><td><span class="path">將有日期的任務匯出為 .ics…</span>（在「行事曆」下）</td><td>有日期的任務，存成行事曆活動</td><td>行事曆 App；請參閱<a href="/docs/integrations/calendar-feeds">行事曆訂閱</a></td></tr>
+</tbody>
+</table>
+<p>手機 App 可以從它們的設定中匯出和匯入同樣的 JSON 備份。在網頁 App 中，匯出的檔案會由瀏覽器下載。</p>
+
+<h2>自動匯出</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>在 <span class="path">設定 → 自動匯出</span> 中，勾選<span class="path">定時寫入備份檔案</span>，設定間隔幾分鐘，然後點<span class="path">選擇資料夾…</span>。Dolisty 會依照這個間隔以及在關閉時，把 JSON 備份寫到那裡。把它指向一個會備份或同步的資料夾（OneDrive、iCloud 雲碟、Dropbox、NAS），就能擁有完全不用操心的備份。</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="手機和網頁">
+<p>自動匯出需要一個可以寫入的資料夾，所以只有桌面 App 才有。在手機和網頁 App 中，請不時匯出備份，或開啟<a href="/docs/sync">同步</a>，讓另一台裝置保有一份副本。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>還原備份</h2>
+<p>用 <span class="path">設定 → 資料 → 匯入…</span> 匯入 JSON 備份。其中的記錄會與你現有的資料合併，所以同一份備份匯入兩次也不會產生重複的內容。</p>

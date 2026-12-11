@@ -6,7 +6,6 @@ build_mac.log
 .DS_Store
 build_*.log
 build/
-Tauri/dist
 
 # Web build artifacts
 Web/dist

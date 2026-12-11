@@ -23,6 +23,14 @@ Key facts:
 - [Dolisty vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do)
 - [Dolisty vs Things 3](https://dolisty.app/vs/things-3)
 - [Dolisty vs Any.do](https://dolisty.app/vs/any-do)
+- [Documentation](https://dolisty.app/docs): how to install and use every feature, with steps for each platform
+  - [Install Dolisty](https://dolisty.app/docs/getting-started/install)
+  - [Quick add syntax](https://dolisty.app/docs/tasks/quick-add)
+  - [Keyboard shortcuts](https://dolisty.app/docs/customize/keyboard-shortcuts)
+  - [Sync between devices](https://dolisty.app/docs/sync)
+  - [Integrations](https://dolisty.app/docs/integrations): calendar feeds, Google Calendar, the Ollama assistant, Claude (MCP), command line
+  - [Import from other apps](https://dolisty.app/docs/data/import)
+  - [Get help](https://dolisty.app/docs/help): troubleshooting and GitHub Issues
 - [Feature gaps](https://dolisty.app/feature-gaps): Dolisty compared feature by feature with ten to-do and notes apps, what it leads on and what is missing
 - [Open letter: We don't want to be the best](https://dolisty.app/letters/not-the-best): why Dolisty asks every to-do app to make export one click
 - [Open letter: You're free to take our code](https://dolisty.app/letters/take-our-code): the MIT-licensed parts other apps can reuse

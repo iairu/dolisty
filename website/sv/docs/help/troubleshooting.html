@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sv" data-docs="/sv/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty: felsökning och vanliga frågor · Dolistys dokumentation</title>
+<meta name="description" content="Svar på vanliga frågor om Dolisty: varningar vid installation, uteblivna påminnelser, synk som inte ansluter, dolisty i PowerShell, försvunna uppgifter i webbappen.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/help/troubleshooting">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/help/troubleshooting">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/help/troubleshooting">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/help/troubleshooting">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/help/troubleshooting">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/help/troubleshooting">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty: felsökning och vanliga frågor · Dolistys dokumentation">
+<meta property="og:description" content="Svar på vanliga frågor om Dolisty: varningar vid installation, uteblivna påminnelser, synk som inte ansluter, dolisty i PowerShell, försvunna uppgifter i webbappen.">
+<meta property="og:url" content="https://dolisty.app/sv/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolistys dokumentation: guider för alla funktioner på Windows, Mac, Linux, Android, iPhone och webben.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty: felsökning och vanliga frågor · Dolistys dokumentation">
+<meta name="twitter:description" content="Svar på vanliga frågor om Dolisty: varningar vid installation, uteblivna påminnelser, synk som inte ansluter, dolisty i PowerShell, försvunna uppgifter i webbappen.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sv/docs/help/troubleshooting#page","url":"https://dolisty.app/sv/docs/help/troubleshooting","name":"Felsökning och vanliga frågor","headline":"Felsökning och vanliga frågor","description":"Svar på vanliga frågor om Dolisty: varningar vid installation, uteblivna påminnelser, synk som inte ansluter, dolisty i PowerShell, försvunna uppgifter i webbappen.","inLanguage":"sv","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/help/troubleshooting#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentation","item":"https://dolisty.app/sv/docs"},{"@type":"ListItem","position":3,"name":"Få hjälp","item":"https://dolisty.app/sv/docs/help"},{"@type":"ListItem","position":4,"name":"Felsökning","item":"https://dolisty.app/sv/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows säger ”Windows skyddade datorn”. Är Dolisty säkert?","acceptedAnswer":{"@type":"Answer","text":"Installationsfilen är ännu inte signerad med ett betalt kodsigneringscertifikat, så SmartScreen känner inte igen den. Den byggs från den öppna källkoden av GitHub Actions. Klicka på Mer information och sedan på Kör ändå."}},{"@type":"Question","name":"macOS säger att Dolisty inte kan öppnas eftersom utvecklaren inte kan verifieras.","acceptedAnswer":{"@type":"Answer","text":"Mac-appen är inte notariserad än. Högerklicka på Dolisty i Program och välj Öppna, och sedan Öppna igen. I macOS 15 och senare går du till Systeminställningar, Integritet och säkerhet, och klickar på Öppna ändå bredvid Dolisty."}},{"@type":"Question","name":"Android vill inte installera uppdateringen över mitt äldre Dolisty.","acceptedAnswer":{"@type":"Answer","text":"Testversioner signeras med en tillfällig nyckel, så en nyare version kanske inte kan uppdatera en äldre. Exportera en JSON-säkerhetskopia från Inställningar, avinstallera Dolisty, installera den nya APK-filen och importera säkerhetskopian."}},{"@type":"Question","name":"Min sidladdade iPhone-app slutade öppnas.","acceptedAnswer":{"@type":"Answer","text":"Appar som signerats med ett gratis Apple-ID slutar gälla efter 7 dagar. Anslut telefonen och signera appen igen med Sideloadly (eller låt Sideloadly förnya den via Wi-Fi). Dina uppgifter finns kvar."}},{"@type":"Question","name":"PowerShell säger ”The term 'dolisty' is not recognized”.","acceptedAnswer":{"@type":"Answer","text":"Öppna ett nytt PowerShell-fönster: fönster som var öppna under installationen ser inte den nya PATH. Om det fortfarande inte fungerar öppnar du Inställningar → Terminalkommando i Dolisty, klickar på Lägg till kommandot dolisty (eller Reparera) och öppnar ett nytt fönster. Dolisty 0.5.6 och äldre lade inte till sig själva i PATH; uppdatera till 0.5.7."}},{"@type":"Question","name":"Hur använder jag kommandoraden på en Mac?","acceptedAnswer":{"@type":"Answer","text":"Öppna Inställningar → Terminalkommando och klicka på Lägg till kommandot dolisty. Det länkar programmet inuti appen till /usr/local/bin/dolisty och kan fråga efter ditt administratörslösenord. Öppna sedan ett nytt Terminal-fönster."}},{"@type":"Question","name":"Påminnelser kommer inte på Windows eller Mac.","acceptedAnswer":{"@type":"Answer","text":"Kontrollera att aviseringar för Dolisty är tillåtna i systemets inställningar och att Stör ej eller Fokus är avstängt. I Dolisty visar Inställningar, Inställningar, Visa en testpåminnelse en påminnelse direkt. En uppgift behöver en tid, eller ett datum med en standardtid för påminnelser angiven i Inställningar, för att påminna dig."}},{"@type":"Question","name":"Påminnelser kommer för sent på Android, eller inte alls.","acceptedAnswer":{"@type":"Answer","text":"Tillåt exakta påminnelser i Dolistys Inställningar och ställ in Dolistys batterianvändning på Obegränsad i telefonens inställningar. Vissa telefoner stoppar apparnas larm för att spara batteri."}},{"@type":"Question","name":"Webbappen påminner mig inte när den är stängd.","acceptedAnswer":{"@type":"Answer","text":"Webbläsare låter inte en stängd sida påminna dig. Låt webbappen vara öppen (installerad kan den ligga kvar i bakgrunden), eller använd dator- eller mobilappen."}},{"@type":"Question","name":"Mina datorer hittar inte varandra med Wi-Fi-synk.","acceptedAnswer":{"@type":"Answer","text":"Kontrollera att båda använder exakt samma synkkod och är i samma nätverk, och släpp igenom Dolisty i brandväggen på privata nätverk. Kontors- och gästnätverk blockerar ofta upptäckt: skriv den andra datorns adress under Andra datorer. Mellan olika nätverk använder du molnsynk."}},{"@type":"Question","name":"Inloggningen i Dropbox misslyckas.","acceptedAnswer":{"@type":"Answer","text":"Dropbox begränsar hur många personer en ny app kan kopplas till. Skapa en egen Dropbox-app på några minuter och klistra in dess App key under Använd en egen Dropbox-app; se sidan om molnsynk."}},{"@type":"Question","name":"Molnsynken säger att filen inte kan läsas.","acceptedAnswer":{"@type":"Answer","text":"Enheten har en annan lösenfras än den som filen skrevs med. Skriv samma lösenfras som på dina andra enheter. Dolisty skriver aldrig över en fil som det inte kan läsa."}},{"@type":"Question","name":"Har Android molnsynk?","acceptedAnswer":{"@type":"Answer","text":"Inte än. Använd Wi-Fi-synk med datorn, eller installera webbappen på telefonen, som har molnsynk."}},{"@type":"Question","name":"Mina uppgifter har försvunnit från webbappen.","acceptedAnswer":{"@type":"Answer","text":"Webbappen sparar uppgifter i webbläsarens lagring. Om du rensar webbplatsdata, använder ett privat fönster eller en annan webbläsare börjar du tomt, och Safari raderar lagringen för webbplatser som inte öppnats på sju dagar om inte webbappen ligger på hemskärmen eller i Dock. Återställ en säkerhetskopia, eller slå på molnsynk så att en annan enhet har en kopia."}},{"@type":"Question","name":"Var finns mina data, och hur säkerhetskopierar jag dem?","acceptedAnswer":{"@type":"Answer","text":"I en enda fil, data.json: i %APPDATA%\\Dolisty på Windows, ~/Library/Application Support/Dolisty på en Mac och ~/.local/share/Dolisty på Linux. Kopiera den, eller slå på Automatisk export i Inställningar."}},{"@type":"Question","name":"Hur flyttar jag till en ny dator?","acceptedAnswer":{"@type":"Answer","text":"Exportera en JSON-säkerhetskopia på den gamla och importera den på den nya, eller ställ in Wi-Fi-synk eller molnsynk på båda och låt dem synka."}},{"@type":"Question","name":"Är Dolisty verkligen gratis?","acceptedAnswer":{"@type":"Answer","text":"Ja. Det har öppen källkod under MIT-licensen, utan betalplan, utan reklam, utan konto och utan telemetri."}},{"@type":"Question","name":"Finns Dolisty i App Store eller på Google Play?","acceptedAnswer":{"@type":"Answer","text":"Inte än. Android-APK:n och iPhone-IPA:n finns på nedladdningssidan, och webbappen fungerar på alla mobiler."}},{"@type":"Question","name":"Assistenten säger att Ollama inte körs.","acceptedAnswer":{"@type":"Answer","text":"Installera Ollama från ollama.com, starta det och hämta en modell, och klicka sedan på Försök igen. I webbappen startar du Ollama med OLLAMA_ORIGINS=https://dolisty.app så att sidan får prata med det."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Hoppa till innehållet</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/sv/docs">Dokumentation</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Sök i dokumentationen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sök i dokumentationen</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funktioner</a>
+      <a href="/app/" class="opt">Webbapp</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Språk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Svenska</span></summary><div class="lang__menu"><p class="lang__title">Språk</p><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv" aria-current="true">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Ladda ner</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Dokumentationens meny"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Dokumentationens avsnitt">
+    <div class="tabs__in">
+      <a href="/sv/docs/getting-started">Kom igång</a>
+      <a href="/sv/docs/tasks">Uppgifter</a>
+      <a href="/sv/docs/organize">Organisera</a>
+      <a href="/sv/docs/views">Vyer</a>
+      <a href="/sv/docs/focus">Fokus och spelläge</a>
+      <a href="/sv/docs/sync">Synk och delning</a>
+      <a href="/sv/docs/integrations">Integrationer</a>
+      <a href="/sv/docs/data">Dina data</a>
+      <a href="/sv/docs/customize">Anpassa</a>
+      <a href="/sv/docs/help" aria-current="true">Få hjälp</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentation">
+    <nav>
+<a class="side__home" href="/sv/docs">Dokumentationens startsida</a>
+<p class="side__title">Få hjälp</p>
+<ul class="side__list"><li><a href="/sv/docs/help">Översikt</a></li><li><a href="/sv/docs/help/troubleshooting" aria-current="page">Felsökning</a></li><li><a href="/sv/docs/help/whats-new">Nyheter</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Brödsmulor"><ol><li><a href="/">Dolisty</a></li><li><a href="/sv/docs">Dokumentation</a></li><li><a href="/sv/docs/help">Få hjälp</a></li><li><span aria-current="page">Felsökning</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Felsökning och vanliga frågor</h1>
+        <p class="lede">Svar på vanliga frågor om Dolisty: varningar vid installation, uteblivna påminnelser, synk som inte ansluter, dolisty i PowerShell, försvunna uppgifter i webbappen.</p>
+      </header>
+      <div class="prose">
+<p>De vanligaste frågorna, med lösningar. Om din fråga inte finns här kan du <a href="/sv/docs/help">skapa ett ärende på GitHub</a>.</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>Installation</h2>
+<details class="faq"><summary>Windows säger ”Windows skyddade datorn”. Är Dolisty säkert?</summary>
+<p>Installationsfilen är ännu inte signerad med ett betalt kodsigneringscertifikat, så SmartScreen känner inte igen den. Den byggs från den öppna källkoden av GitHub Actions. Klicka på <b>Mer information</b> och sedan på <b>Kör ändå</b>.</p></details>
+<details class="faq"><summary>macOS säger att Dolisty inte kan öppnas eftersom utvecklaren inte kan verifieras.</summary>
+<p>Mac-appen är inte notariserad än. Högerklicka på Dolisty i Program och välj <b>Öppna</b>, och sedan <b>Öppna</b> igen. I macOS 15 och senare går du till Systeminställningar, Integritet och säkerhet, och klickar på <b>Öppna ändå</b> bredvid Dolisty.</p></details>
+<details class="faq"><summary>Android vill inte installera uppdateringen över mitt äldre Dolisty.</summary>
+<p>Testversioner signeras med en tillfällig nyckel, så en nyare version kanske inte kan uppdatera en äldre. Exportera en JSON-säkerhetskopia från Inställningar, avinstallera Dolisty, installera den nya APK-filen och importera säkerhetskopian.</p></details>
+<details class="faq"><summary>Min sidladdade iPhone-app slutade öppnas.</summary>
+<p>Appar som signerats med ett gratis Apple-ID slutar gälla efter 7 dagar. Anslut telefonen och signera appen igen med Sideloadly (eller låt Sideloadly förnya den via Wi-Fi). Dina uppgifter finns kvar.</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Kommandorad</h2>
+<details class="faq"><summary>PowerShell säger ”The term 'dolisty' is not recognized”.</summary>
+<p>Öppna ett nytt PowerShell-fönster: fönster som var öppna under installationen ser inte den nya PATH. Om det fortfarande inte fungerar öppnar du Inställningar → Terminalkommando i Dolisty, klickar på Lägg till kommandot dolisty (eller Reparera) och öppnar ett nytt fönster. Dolisty 0.5.6 och äldre lade inte till sig själva i PATH; uppdatera till 0.5.7.</p></details>
+<details class="faq"><summary>Hur använder jag kommandoraden på en Mac?</summary>
+<p>Öppna Inställningar → Terminalkommando och klicka på Lägg till kommandot dolisty. Det länkar programmet inuti appen till <code>/usr/local/bin/dolisty</code> och kan fråga efter ditt administratörslösenord. Öppna sedan ett nytt Terminal-fönster.</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>Påminnelser</h2>
+<details class="faq"><summary>Påminnelser kommer inte på Windows eller Mac.</summary>
+<p>Kontrollera att aviseringar för Dolisty är tillåtna i systemets inställningar och att Stör ej eller Fokus är avstängt. I Dolisty visar Inställningar, Inställningar, Visa en testpåminnelse en påminnelse direkt. En uppgift behöver en tid, eller ett datum med en standardtid för påminnelser angiven i Inställningar, för att påminna dig.</p></details>
+<details class="faq"><summary>Påminnelser kommer för sent på Android, eller inte alls.</summary>
+<p>Tillåt exakta påminnelser i Dolistys Inställningar och ställ in Dolistys batterianvändning på Obegränsad i telefonens inställningar. Vissa telefoner stoppar apparnas larm för att spara batteri.</p></details>
+<details class="faq"><summary>Webbappen påminner mig inte när den är stängd.</summary>
+<p>Webbläsare låter inte en stängd sida påminna dig. Låt webbappen vara öppen (installerad kan den ligga kvar i bakgrunden), eller använd dator- eller mobilappen.</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>Synk</h2>
+<details class="faq"><summary>Mina datorer hittar inte varandra med Wi-Fi-synk.</summary>
+<p>Kontrollera att båda använder exakt samma synkkod och är i samma nätverk, och släpp igenom Dolisty i brandväggen på privata nätverk. Kontors- och gästnätverk blockerar ofta upptäckt: skriv den andra datorns adress under Andra datorer. Mellan olika nätverk använder du molnsynk.</p></details>
+<details class="faq"><summary>Inloggningen i Dropbox misslyckas.</summary>
+<p>Dropbox begränsar hur många personer en ny app kan kopplas till. Skapa en egen Dropbox-app på några minuter och klistra in dess App key under Använd en egen Dropbox-app; se sidan om molnsynk.</p></details>
+<details class="faq"><summary>Molnsynken säger att filen inte kan läsas.</summary>
+<p>Enheten har en annan lösenfras än den som filen skrevs med. Skriv samma lösenfras som på dina andra enheter. Dolisty skriver aldrig över en fil som det inte kan läsa.</p></details>
+<details class="faq"><summary>Har Android molnsynk?</summary>
+<p>Inte än. Använd Wi-Fi-synk med datorn, eller installera webbappen på telefonen, som har molnsynk.</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>Data</h2>
+<details class="faq"><summary>Mina uppgifter har försvunnit från webbappen.</summary>
+<p>Webbappen sparar uppgifter i webbläsarens lagring. Om du rensar webbplatsdata, använder ett privat fönster eller en annan webbläsare börjar du tomt, och Safari raderar lagringen för webbplatser som inte öppnats på sju dagar om inte webbappen ligger på hemskärmen eller i Dock. Återställ en säkerhetskopia, eller slå på molnsynk så att en annan enhet har en kopia.</p></details>
+<details class="faq"><summary>Var finns mina data, och hur säkerhetskopierar jag dem?</summary>
+<p>I en enda fil, data.json: i %APPDATA%\Dolisty på Windows, ~/Library/Application Support/Dolisty på en Mac och ~/.local/share/Dolisty på Linux. Kopiera den, eller slå på Automatisk export i Inställningar.</p></details>
+<details class="faq"><summary>Hur flyttar jag till en ny dator?</summary>
+<p>Exportera en JSON-säkerhetskopia på den gamla och importera den på den nya, eller ställ in Wi-Fi-synk eller molnsynk på båda och låt dem synka.</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>Allt annat</h2>
+<details class="faq"><summary>Är Dolisty verkligen gratis?</summary>
+<p>Ja. Det har öppen källkod under MIT-licensen, utan betalplan, utan reklam, utan konto och utan telemetri.</p></details>
+<details class="faq"><summary>Finns Dolisty i App Store eller på Google Play?</summary>
+<p>Inte än. Android-APK:n och iPhone-IPA:n finns på nedladdningssidan, och webbappen fungerar på alla mobiler.</p></details>
+<details class="faq"><summary>Assistenten säger att Ollama inte körs.</summary>
+<p>Installera Ollama från ollama.com, starta det och hämta en modell, och klicka sedan på Försök igen. I webbappen startar du Ollama med OLLAMA_ORIGINS=https://dolisty.app så att sidan får prata med det.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Uppdaterad 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/sv/help/troubleshooting.html">Redigera den här sidan på GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Är något fel eller saknas? Berätta för oss</a>
+      </div>
+      <nav class="pager" aria-label="Föregående och nästa sida">
+        <a class="pager__prev" href="/sv/docs/help" rel="prev"><span>Föregående</span><b>Få hjälp</b></a>
+        <a class="pager__next" href="/sv/docs/help/whats-new" rel="next"><span>Nästa</span><b>Nyheter</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="På den här sidan">
+    <p class="toc__title">På den här sidan</p>
+    <nav><ul><li class="l2"><a href="#installing">Installation</a></li><li class="l2"><a href="#command-line">Kommandorad</a></li><li class="l2"><a href="#reminders">Påminnelser</a></li><li class="l2"><a href="#sync">Synk</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#everything-else">Allt annat</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Inga träffar för ”{q}”. Prova ett annat ord, eller &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;fråga på GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Sök i dokumentationen">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Sök i dokumentationen, t.ex. upprepa, synk, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Sök i dokumentationen"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Skriv för att söka på alla sidor, eller hoppa till ett avsnitt:</p>
+        <div class="search__quick"><a href="/sv/docs/getting-started">Kom igång</a><a href="/sv/docs/tasks">Uppgifter</a><a href="/sv/docs/organize">Organisera</a><a href="/sv/docs/views">Vyer</a><a href="/sv/docs/focus">Fokus och spelläge</a><a href="/sv/docs/sync">Synk och delning</a><a href="/sv/docs/integrations">Integrationer</a><a href="/sv/docs/data">Dina data</a><a href="/sv/docs/customize">Anpassa</a><a href="/sv/docs/help">Få hjälp</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis och med öppen källkod under MIT-licensen.</span>
+    <nav aria-label="Footer">
+      <a href="/sv/docs">Dokumentation</a>
+      <a href="/sv/docs/help">Få hjälp</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Skicka feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versioner</a>
+      <a href="/feature-gaps">Saknade funktioner</a>
+      <a href="/trust">Integritet och förtroende</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Språk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Svenska</span></summary><div class="lang__menu"><p class="lang__title">Språk</p><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv" aria-current="true">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

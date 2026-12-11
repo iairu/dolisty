@@ -1,0 +1,33 @@
+<!--
+title: Web アプリ
+seo: Dolisty Web アプリ:インストールとオフライン利用
+description: dolisty.app/app でブラウザーから Dolisty を使う方法。データの保存場所、アプリとしてのインストール、デスクトップ版やスマホ版だけの機能。
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> は、デスクトップアプリを WebAssembly にコンパイルしたものです。同じビュー、クイック追加、タスクウィンドウ、マインドマップ、テーマ、ゲームモード、言語を、パソコンでもスマートフォンでも、最新のブラウザーで使えます。</p>
+
+<h2>タスクの保存場所</h2>
+<p>タスクはそのブラウザーのローカルストレージにだけ、デスクトップ版の <code>data.json</code> と同じ JSON 形式で保存されます。サーバーもアカウントもなく、dolisty.app には何も送信されません。そのため、次の点に注意してください。</p>
+<ul>
+<li>ブラウザーで dolisty.app のサイトデータを消去すると、タスクも消えます。<a href="/docs/data/export-and-backups">バックアップ</a>を取っておくか、<a href="/docs/sync/cloud-sync">クラウド同期</a>をオンにしてください。</li>
+<li>別のブラウザーやプライベートウィンドウでは、空の状態から始まります。</li>
+<li>Safari は、7日間開いていないサイトのストレージを削除します。ただし、Web アプリをホーム画面や Dock に追加している場合は削除されません。追加しておきましょう。</li>
+</ul>
+
+<h2>インストールする</h2>
+<p>インストールすると、Web アプリは専用のウィンドウで開き、オフラインで動作し、ストレージも保持されます。Chrome や Edge では、アドレスバーのインストールアイコンをクリックします。iPhone や iPad の Safari では<span class="path">共有 → ホーム画面に追加</span>をタップし、Mac では<span class="path">ファイル → Dockに追加</span>を選びます。Android では<span class="path">⋮ → アプリをインストール</span>を選びます。</p>
+
+<h2>ブラウザーでできること</h2>
+<ul>
+<li><b>リマインダー</b>はアプリ内に音付きで表示されます。許可すれば、タブがバックグラウンドにあるときもシステム通知として表示されます。iPhone では、先にアプリをホーム画面に追加してください。ページを閉じているときは、ブラウザーからリマインダーを届けることはできません。</li>
+<li><b>場所リマインダー</b>は、スマートフォンでアプリを開いている間に通知されます。</li>
+<li><b>音声入力:</b>追加欄のマイクボタンは、ブラウザーの音声認識機能を使います(Chrome、Edge、Safari など対応しているブラウザーのみ)。</li>
+<li><b>Dolisty への共有:</b>Android でインストールした Web アプリは共有シートに表示され、<a href="/docs/integrations/save-from-other-apps">「Dolistyに保存」ブックマーク</a>からも開けます。</li>
+<li><a href="/docs/sync/cloud-sync">Dropbox や WebDAV</a> のストレージを使った<b>クラウド同期</b>で、ほかのデバイスと内容をそろえられます。</li>
+<li><b>アシスタント</b>は、同じパソコン上の Ollama で動作します。Ollama は <code>OLLAMA_ORIGINS=https://dolisty.app</code> を付けて起動してください。<a href="/docs/integrations/assistant">アシスタント</a>を参照してください。</li>
+</ul>
+
+<h2>アプリ版だけでできること</h2>
+<p>次の機能はブラウザーがページに許可していないため、Web アプリにはありません:<a href="/docs/sync/wifi-sync">Wi-Fi 同期</a>(代わりにクラウド同期を使ってください)、グローバルなクイック追加ショートカット、トレイアイコン、<a href="/docs/integrations/command-line">コマンドライン</a>、<a href="/docs/integrations/claude-mcp">Claude(MCP)</a>、フォルダーへのファイル書き出し(自動エクスポートと <code>.ics</code> ファイル)。</p>
+
+<h2>サンプルデータで試す</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> を開くと、このドキュメントで使われているデモタスクが表示されます。自分のタスクには影響せず、そこで行った操作は何も保存されません。</p>

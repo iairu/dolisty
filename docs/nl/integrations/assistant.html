@@ -1,0 +1,64 @@
+<!--
+title: Assistent (Ollama)
+nav: Assistent (Ollama)
+seo: Een privé-AI-assistent voor je taken met Ollama
+description: Chat met een lokaal AI-model via Ollama: het stelt taken voor, verzet en bewerkt ze en voegt subtaken toe nadat jij goedkeurt. Niets verlaat je netwerk.
+-->
+<p>Druk op <kbd>A</kbd>, of klik rechtsboven op <span class="path">Assistent</span>, om een chatpaneel te openen. Antwoorden komen van een model dat draait op je eigen <a href="https://ollama.com">Ollama</a>-server, op je computer of in je netwerk, dus niets wat je schrijft en geen enkele taak die het leest, verlaat die server.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Het assistentpaneel naast Vandaag: het antwoordde met een dagplanning en drie voorgestelde taken, elk met een knop Toevoegen"></figure>
+
+<h2>Ollama instellen</h2>
+<ol class="steps">
+<li>Installeer Ollama vanaf <a href="https://ollama.com/download">ollama.com</a> en start het.</li>
+<li>Installeer een model, bijvoorbeeld <code>ollama pull llama3.2</code> (klein en snel) of <code>ollama pull qwen3:8b</code> (beter in plannen).</li>
+<li>Open de assistent in Dolisty. Hij vindt Ollama vanzelf en toont je modellen bovenaan het paneel; kies er een.</li>
+</ol>
+<p>Dolisty zoekt Ollama in deze volgorde:</p>
+<ul>
+<li>Op dezelfde computer (<code>127.0.0.1:11434</code>), of waar <code>OLLAMA_HOST</code> naar wijst.</li>
+<li>In WSL 2, vanuit Windows bereikt via de localhost-doorsturing van WSL, of op het eigen adres van de WSL-machine (start het daarvoor met <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama voor Windows, als Dolisty zelf in WSL draait.</li>
+<li>Elk ander adres dat je typt in <span class="path">Instellingen → Assistent → Ollama-adres</span>, zoals een computer in je netwerk.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>In de webapp moet Ollama de pagina toestaan ermee te praten. Sluit Ollama af en start het met <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (stel op Windows <code>OLLAMA_ORIGINS</code> in bij de omgevingsvariabelen van het systeem en herstart Ollama). Chrome en Edge laten de pagina dan Ollama op dezelfde computer bereiken; Safari doet dat niet.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Verder hoef je niets in te stellen: de desktopapp praat rechtstreeks met Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android en iPhone">
+<p>Typ het adres van je Ollama-server (een computer in je netwerk, zoals <code>http://192.168.1.20:11434</code>) in de assistentinstellingen van de app. Start Ollama op die computer met <code>OLLAMA_HOST=0.0.0.0</code>, zodat de telefoon het kan bereiken.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Wordt Ollama niet gevonden, dan legt het paneel uit waarom en hoe je dat oplost, met <span class="path">Opnieuw proberen</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Het assistentpaneel meldt dat Ollama niet draait, met stappen voor Windows, macOS, Linux, WSL en de browser"></figure>
+
+<h2>Wat hij kan</h2>
+<p>Het model krijgt de datum van vandaag en je open taken te horen, zodat het er vragen over kan beantwoorden en ermee kan plannen. Het kan alleen wijzigingen aan taken voorstellen als deze instelling aan staat (standaard is dat zo): <span class="path">Instellingen → Assistent → Vertel het model over mijn open taken, zodat het ermee kan plannen</span>.</p>
+<ul>
+<li><b>Nieuwe taken voorstellen.</b> Elke taak gaat door snel toevoegen, dus datums, prioriteiten, projecten en labels erin worden gelezen.</li>
+<li><b>Verzetten</b> <span class="badge-new">Nieuw in 0.5.7</span>: een taak een andere datum en tijd geven, of haar datum weghalen.</li>
+<li><b>Bewerken</b> <span class="badge-new">Nieuw in 0.5.7</span>: een taak hernoemen, haar notities vervangen of wissen, labels toevoegen of verwijderen, haar prioriteit wijzigen, haar naar een project of de Inbox verplaatsen, haar voltooien of verwijderen.</li>
+<li><b>Subtaken toevoegen</b> <span class="badge-new">Nieuw in 0.5.7</span> onder elke taak, gelezen met de syntaxis van snel toevoegen, zodat "Book flights fri p2" een subtaak wordt voor vrijdag met prioriteit 2.</li>
+<li><b>De lijst sorteren</b> (desktop en web).</li>
+</ul>
+
+<h2>Voorstellen toepassen</h2>
+<p>De assistent antwoordt in de chat, en elke wijziging die hij voorstelt, verschijnt als regel onder het antwoord, in woorden beschreven, zoals <em>Deadline 2026-12-12 09:00: Reply to Mira about the venue</em>. Elke regel heeft een knop <span class="path">Toepassen</span> (<span class="path">Toevoegen</span> voor nieuwe taken en subtaken), waarop daarna <span class="path">Toegepast</span> of <span class="path">Toegevoegd</span> staat. Bij twee of meer regels past <span class="path">Alles toepassen</span> ze in één keer toe.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="De assistent stelt voor om twee taken te verzetten, een prioriteit te verhogen, notities toe te voegen, een label toe te voegen en twee subtaken toe te voegen, elk met een knop Toepassen of Toevoegen, en Alles toepassen"><figcaption>"Achterstallige taken opnieuw plannen": elke voorgestelde wijziging wacht op Toepassen.</figcaption></figure>
+<p>Er verandert niets totdat je op een knop drukt, en elke wijziging is één stap om ongedaan te maken (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Vertrouw je hem, vink dan <span class="path">Instellingen → Assistent → Wijzigingen van de assistent zonder vragen toepassen</span> aan; ongedaan maken draait ze nog steeds terug.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Dezelfde voorstellen na Alles toepassen, elk nu gemarkeerd als Toegepast of Toegevoegd, met de gewijzigde taken in de lijst"></figure>
+
+<h2>Wat je kunt vragen</h2>
+<ul>
+<li>"Plan mijn dag." (ook een knop bovenaan het paneel)</li>
+<li>"Achterstallige taken opnieuw plannen." (ook een knop bovenaan het paneel)</li>
+<li>"Deel de geopende taak op in subtaken." (open eerst een taak)</li>
+<li>"Zet alles over de lancering op vrijdag en maak het p1."</li>
+<li>"Geef alles wat ik thuis kan doen het label @home."</li>
+<li>"Voeg een notitie toe aan de taak voor de tandarts: verzekeringspas meenemen."</li>
+<li>"Ik moet de badkamer voor maart verbouwen. Stel de taken voor."</li>
+</ul>
+<p><span class="path">Nieuw gesprek</span> begint opnieuw; <span class="path">Sluiten</span> (of <kbd>A</kbd>) verbergt het paneel. <span class="path">Instellingen → Assistent → Assistentpaneel tonen</span> houdt het open.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Instellingen, Assistent: het paneel tonen, Ollama-adres, het model over mijn open taken vertellen, wijzigingen zonder vragen toepassen, en Ollama zoeken" style="width:min(100%,820px)"></figure>

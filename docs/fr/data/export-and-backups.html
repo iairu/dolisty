@@ -1,0 +1,31 @@
+<!--
+title: Export et sauvegardes
+seo: Exporter ses tâches et sauvegarder Dolisty automatiquement
+description: Exportez Dolisty en sauvegarde JSON, en CSV réimportable, en plan texte ou en calendrier .ics, et activez l’export automatique vers un dossier.
+-->
+<h2>Exporter</h2>
+<p>Ouvrez <span class="path">Paramètres → Données</span> :</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Paramètres, Données : Exporter une sauvegarde JSON, Exporter en CSV, Exporter une liste de texte et Importer" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Bouton</th><th>Écrit</th><th>Utile pour</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Exporter une sauvegarde JSON…</span></td><td>Tout : tâches, projets, sections, filtres, habitudes, modèles, historique et réglages</td><td>Les sauvegardes et le passage à un autre appareil</td></tr>
+<tr><td><span class="path">Exporter en CSV…</span></td><td>Toutes les tâches avec tous leurs champs, dans un CSV réimportable</td><td>Les tableurs, d’autres apps</td></tr>
+<tr><td><span class="path">Exporter une liste de texte…</span></td><td>Les tâches ouvertes sous forme de plan à tirets, en retrait par tabulations</td><td>Les apps de notes, les e-mails, l’impression</td></tr>
+<tr><td><span class="path">Exporter les tâches datées en .ics…</span> (sous Calendriers)</td><td>Les tâches datées sous forme d’événements de calendrier</td><td>Les apps de calendrier ; voir <a href="/docs/integrations/calendar-feeds">Flux de calendrier</a></td></tr>
+</tbody>
+</table>
+<p>Les apps mobiles exportent et importent la même sauvegarde JSON depuis leurs Paramètres. Dans l’app web, les exports sont téléchargés par le navigateur.</p>
+
+<h2>Export automatique</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Ordinateur">
+<p>Dans <span class="path">Paramètres → Export automatique</span>, cochez <span class="path">Écrire un fichier de sauvegarde à intervalles</span>, indiquez l’intervalle en minutes, et cliquez sur <span class="path">Choisir un dossier…</span>. Dolisty y écrit une sauvegarde JSON à cet intervalle et à sa fermeture. Choisissez un dossier sauvegardé ou synchronisé (OneDrive, iCloud Drive, Dropbox, un NAS) pour des sauvegardes auxquelles vous n’aurez jamais à penser.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Téléphones et web">
+<p>L’export automatique a besoin d’un dossier où écrire : il n’existe donc que dans les apps pour ordinateur. Sur les téléphones et dans l’app web, exportez une sauvegarde de temps en temps, ou activez la <a href="/docs/sync">synchronisation</a> pour qu’un autre appareil en garde une copie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Restaurer une sauvegarde</h2>
+<p>Importez la sauvegarde JSON avec <span class="path">Paramètres → Données → Importer…</span>. Ses éléments sont fusionnés avec ce que vous avez déjà : importer deux fois la même sauvegarde ne crée donc aucun doublon.</p>

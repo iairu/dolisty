@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr" data-docs="/tr/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban pano görünümü · Dolisty Belgeleri</title>
+<meta name="description" content="Bir projeyi, bölümleri sütun olan bir kanban panosu olarak görün. Kartları sütunlar arasında sürükleyin, bir sütuna görev ekleyin; her liste, etiket veya filtre için kullanın.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/tr/docs/views/board">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/views/board">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/views/board">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/views/board">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/views/board">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/views/board">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/views/board">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/views/board">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/views/board">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/views/board">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/views/board">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/views/board">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/views/board">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/views/board">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/views/board">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/views/board">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/views/board">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/views/board">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/views/board">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/views/board">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/views/board">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/views/board">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/views/board">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/views/board">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/views/board">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Kanban pano görünümü · Dolisty Belgeleri">
+<meta property="og:description" content="Bir projeyi, bölümleri sütun olan bir kanban panosu olarak görün. Kartları sütunlar arasında sürükleyin, bir sütuna görev ekleyin; her liste, etiket veya filtre için kullanın.">
+<meta property="og:url" content="https://dolisty.app/tr/docs/views/board">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty belgeleri: Windows, Mac, Linux, Android, iPhone ve web'de her özellik için kılavuzlar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kanban pano görünümü · Dolisty Belgeleri">
+<meta name="twitter:description" content="Bir projeyi, bölümleri sütun olan bir kanban panosu olarak görün. Kartları sütunlar arasında sürükleyin, bir sütuna görev ekleyin; her liste, etiket veya filtre için kullanın.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/tr/docs/views/board#page","url":"https://dolisty.app/tr/docs/views/board","name":"Pano görünümü","headline":"Pano görünümü","description":"Bir projeyi, bölümleri sütun olan bir kanban panosu olarak görün. Kartları sütunlar arasında sürükleyin, bir sütuna görev ekleyin; her liste, etiket veya filtre için kullanın.","inLanguage":"tr","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/views/board#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Belgeler","item":"https://dolisty.app/tr/docs"},{"@type":"ListItem","position":3,"name":"Görünümler","item":"https://dolisty.app/tr/docs/views"},{"@type":"ListItem","position":4,"name":"Pano görünümü","item":"https://dolisty.app/tr/docs/views/board"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">İçeriğe geç</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/tr/docs">Belgeler</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Belgelerde ara"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Belgelerde ara</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Özellikler</a>
+      <a href="/app/" class="opt">Web uygulaması</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Dil"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Türkçe</span></summary><div class="lang__menu"><p class="lang__title">Dil</p><ul><li><a href="/docs/views/board" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/views/board" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/views/board" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/views/board" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/views/board" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/views/board" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/views/board" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/views/board" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/views/board" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/views/board" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/views/board" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/views/board" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/views/board" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/views/board" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/views/board" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/views/board" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ru/docs/views/board" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/views/board" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/views/board" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/views/board" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/views/board" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/views/board" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/views/board" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">İndir</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Belgeler menüsü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Belge bölümleri">
+    <div class="tabs__in">
+      <a href="/tr/docs/getting-started">Başlarken</a>
+      <a href="/tr/docs/tasks">Görevler</a>
+      <a href="/tr/docs/organize">Düzenleme</a>
+      <a href="/tr/docs/views" aria-current="true">Görünümler</a>
+      <a href="/tr/docs/focus">Odak ve oyun modu</a>
+      <a href="/tr/docs/sync">Eşitleme ve paylaşım</a>
+      <a href="/tr/docs/integrations">Entegrasyonlar</a>
+      <a href="/tr/docs/data">Verileriniz</a>
+      <a href="/tr/docs/customize">Özelleştirme</a>
+      <a href="/tr/docs/help">Yardım alın</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Belgeler">
+    <nav>
+<a class="side__home" href="/tr/docs">Belgeler ana sayfası</a>
+<p class="side__title">Görünümler</p>
+<ul class="side__list"><li><a href="/tr/docs/views">Genel bakış</a></li><li><a href="/tr/docs/views/list">Liste görünümü</a></li><li><a href="/tr/docs/views/board" aria-current="page">Pano görünümü</a></li><li><a href="/tr/docs/views/calendar">Takvim görünümü</a></li><li><a href="/tr/docs/views/matrix">Öncelik matrisi</a></li><li><a href="/tr/docs/views/timeline">Zaman çizelgesi</a></li><li><a href="/tr/docs/views/plan-my-day">Günümü planla</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="İçerik haritası"><ol><li><a href="/">Dolisty</a></li><li><a href="/tr/docs">Belgeler</a></li><li><a href="/tr/docs/views">Görünümler</a></li><li><span aria-current="page">Pano görünümü</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Pano görünümü</h1>
+        <p class="lede">Bir projeyi, bölümleri sütun olan bir kanban panosu olarak görün. Kartları sütunlar arasında sürükleyin, bir sütuna görev ekleyin; her liste, etiket veya filtre için kullanın.</p>
+      </header>
+      <div class="prose">
+<p>Pano, görevleri sütunlardaki kartlar olarak gösterir. Bir projede sütunlar projenin <a href="/tr/docs/organize/projects-and-sections#sections">bölümleridir</a>; bir bölümde olmayan görevler için de <em>Bölüm yok</em> sütunu vardır. <kbd>V</kbd> <kbd>B</kbd> tuşlarına basın veya <span class="path">Pano</span> öğesine tıklayın.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux mac web">Masaüstü ve web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios">Android ve iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux mac web"><p class="os-tabs__label">Masaüstü ve web</p>
+<figure><img src="/assets/docs/desktop-board.webp" alt="Bölüm yok, Build ve Design sütunlarıyla pano olarak bir proje" width="1240" height="800" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios"><p class="os-tabs__label">Android ve iPhone</p>
+<figure class="phone"><img src="/assets/docs/android-board.webp" alt="Android'de pano olarak bir proje" width="540" height="1200" loading="lazy" decoding="async"></figure>
+<p>Diğer sütunları görmek için yana kaydırın.</p>
+</div>
+</div>
+<ul>
+<li>Bir kartı başka bir sütuna (bölümü değişir) ya da sütun içinde yukarı ve aşağı sürükleyerek <b>taşıyın</b>.</li>
+<li>Bir sütunun altındaki <span class="path">+ Görev ekle</span> ile o sütuna <b>görev ekleyin</b>.</li>
+<li>Bir kartı üzerine tıklayarak <b>açın</b>. Kartlar tarihi, tekrarı, alt görev ilerlemesini ve etiketleri gösterir.</li>
+<li>Projenin başlığının yanındaki <span class="path">+ Bölüm</span> ile <b>sütun ekleyin</b>.</li>
+</ul>
+<p>Bugün, Yaklaşan, etiketler ve filtrelerde panonun sütunları <span class="path">Görünüm seçenekleri → Grupla</span> ayarını izler: tarihe, projeye, bölüme veya önceliğe göre. Bir kartı öncelik sütunları arasında sürüklemek önceliğini, tarih sütunları arasında sürüklemek tarihini değiştirir.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Güncellenme: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/tr/views/board.html">Bu sayfayı GitHub'da düzenleyin</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Yanlış veya eksik bir şey mi var? Bize bildirin</a>
+      </div>
+      <nav class="pager" aria-label="Önceki ve sonraki sayfa">
+        <a class="pager__prev" href="/tr/docs/views/list" rel="prev"><span>Önceki</span><b>Liste görünümü</b></a>
+        <a class="pager__next" href="/tr/docs/views/calendar" rel="next"><span>Sonraki</span><b>Takvim görünümü</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” için bir şey bulunamadı. Başka bir sözcük deneyin veya &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub'da sorun&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Belgelerde ara">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Belgelerde arayın, ör. tekrar, eşitleme, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Belgelerde ara"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tüm sayfalarda aramak için yazın veya bir bölüme gidin:</p>
+        <div class="search__quick"><a href="/tr/docs/getting-started">Başlarken</a><a href="/tr/docs/tasks">Görevler</a><a href="/tr/docs/organize">Düzenleme</a><a href="/tr/docs/views">Görünümler</a><a href="/tr/docs/focus">Odak ve oyun modu</a><a href="/tr/docs/sync">Eşitleme ve paylaşım</a><a href="/tr/docs/integrations">Entegrasyonlar</a><a href="/tr/docs/data">Verileriniz</a><a href="/tr/docs/customize">Özelleştirme</a><a href="/tr/docs/help">Yardım alın</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT lisansıyla ücretsiz ve açık kaynak.</span>
+    <nav aria-label="Footer">
+      <a href="/tr/docs">Belgeler</a>
+      <a href="/tr/docs/help">Yardım alın</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Geri bildirim gönderin</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Sürümler</a>
+      <a href="/feature-gaps">Eksik özellikler</a>
+      <a href="/trust">Gizlilik ve güven</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Dil"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Türkçe</span></summary><div class="lang__menu"><p class="lang__title">Dil</p><ul><li><a href="/docs/views/board" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/views/board" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/views/board" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/views/board" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/views/board" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/views/board" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/views/board" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/views/board" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/views/board" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/views/board" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/views/board" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/views/board" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/views/board" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/views/board" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/views/board" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/views/board" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ru/docs/views/board" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/views/board" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/views/board" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/views/board" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/views/board" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/views/board" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/views/board" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!--
+title: Notes, fichiers et commentaires
+seo: Notes de tâche en Markdown, pièces jointes et commentaires
+description: Écrivez des notes en Markdown sur une tâche, joignez des fichiers avec aperçu des images et du texte, et gardez un fil de commentaires consultable.
+-->
+<h2>Notes</h2>
+<p>Chaque tâche a des notes, écrites en Markdown. Ouvrez la tâche, cliquez sur <span class="path">Modifier</span> à côté de <span class="path">Notes</span>, écrivez, puis cliquez sur <span class="path">Fait</span> pour les voir mises en forme. La liste des tâches affiche <em>Notes</em> à côté d’une tâche qui en a.</p>
+<table>
+<thead><tr><th>Saisie</th><th>Affichage</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Titres</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>gras</b>, <em>italique</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> ou <code>1. item</code></td><td>Listes</td></tr>
+<tr><td><code>[text](https://example.com)</code> ou une adresse seule</td><td>Un lien qui s’ouvre dans votre navigateur</td></tr>
+</tbody>
+</table>
+<p>Les notes sont prises en compte par la recherche de la barre latérale et par la condition <code>has notes</code> des <a href="/docs/organize/filters">filtres</a>. Les e-mails enregistrés dans Dolisty gardent l’expéditeur, la date et le message dans les notes ; voir <a href="/docs/integrations/save-from-other-apps">Enregistrer depuis d’autres apps</a>.</p>
+
+<h2>Fichiers</h2>
+<p>Sur ordinateur et dans l’app web, cliquez sur <span class="path">Joindre un fichier…</span> sous <span class="path">Fichiers</span>. Les images et les fichiers texte s’affichent en aperçu dans la tâche et s’agrandissent d’un clic ; les autres fichiers s’ouvrent dans leur propre app avec <span class="path">Ouvrir</span>. <span class="path">Retirer</span> enlève un fichier de la tâche.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Ordinateur">
+<p>Le fichier est copié dans le dossier de données de Dolisty, à côté de <code>data.json</code> : il reste donc avec la tâche même si vous supprimez l’original. Voir <a href="/docs/data/privacy#where-your-data-is">où se trouve ce dossier</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Le fichier est conservé dans le stockage du navigateur, jusqu’à quelques mégaoctets au total. <span class="path">Télécharger</span> l’enregistre de nouveau sur votre appareil.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Les fichiers joints ne sont pas synchronisés par la <a href="/docs/sync/cloud-sync">synchronisation cloud</a>, qui ne transporte que les tâches, les projets et les filtres. Gardez les fichiers volumineux ou partagés dans un dossier partagé et collez plutôt un lien dans les notes.</p></div>
+
+<h2>Commentaires</h2>
+<p>Sous <span class="path">Commentaires</span>, écrivez dans <span class="path">Écrire un commentaire</span> et cliquez sur <span class="path">Commenter</span> (ou appuyez sur <kbd>Enter</kbd>). Chaque commentaire est daté et peut être supprimé. Le champ de recherche au-dessus retrouve des mots dans un long fil, et le filtre <code>has comments</code> trouve les tâches qui en ont. Dans un <a href="/docs/sync/shared-projects">projet partagé</a>, chaque commentaire indique qui l’a écrit, d’après le nom réglé dans <span class="path">Paramètres → Projets partagés → Votre nom</span>.</p>

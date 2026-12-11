@@ -1,0 +1,70 @@
+<!--
+title: Rýchle pridanie
+seo: Syntax rýchleho pridania: dátumy, priority, opakovania
+description: Napíšte úlohu do jedného riadku: Dolisty z neho vyčíta dátumy, časy, priority p1 až p4, #projekty, @štítky, +osoby, opakovania, {termíny} a trvanie.
+-->
+<p>Rýchle pridanie zmení jeden riadok textu na úplnú úlohu. Napíšte ju tak, ako by ste ju povedali, stlačte <kbd>Enter</kbd> a Dolisty vytiahne podrobnosti z názvu.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>sa zmení na úlohu s názvom <em>Draft the landing page copy</em>, splatnú v piatok o 10:00, dlhú dve hodiny, s prioritou 2, v projekte Website, so štítkom <em>writing</em> a s termínom 15. decembra.</p>
+
+<h2>Kde písať</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux a web">
+<ul>
+<li><b>Pole na pridávanie</b> v hornej časti každého zoznamu (<kbd>N</kbd> doň skočí). Úloha pridaná v projekte, sekcii alebo štítku sa zaradí tam.</li>
+<li><b>Rýchle pridanie</b> nad aktuálnou stránkou: stlačte <kbd>Q</kbd>.</li>
+<li><b>Z ľubovoľnej aplikácie</b> (Windows a Linux): stlačte <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>, kým Dolisty beží, aj keď je len v oznamovacej oblasti. Skratku zmeníte alebo vypnete v <span class="path">Nastavenia → Rýchle pridanie odkiaľkoľvek</span>. V Linuxe to funguje v reláciách X11; vo Waylande priraďte príkaz <code>dolisty --quick-add</code> ku klávesu v nastaveniach klávesnice vášho prostredia.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li><b>Pole na pridávanie</b> v hornej časti každého zoznamu (<kbd>N</kbd> alebo <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Rýchle pridanie</b> nad aktuálnou stránkou: stlačte <kbd>Q</kbd>.</li>
+<li><b>Z ľubovoľnej aplikácie:</b> stlačte <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd>, kým Dolisty beží (môže zostať v paneli ponúk so zatvoreným oknom). Skratku zmeníte v <span class="path">Nastavenia → Rýchle pridanie odkiaľkoľvek</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android a iPhone">
+<p>Píšte do poľa v hornej časti ľubovoľného zoznamu. Pod poľom živý náhľad ukazuje, čo Dolisty rozpoznal (dátum, projekt, prioritu a pod.), ešte predtým, ako úlohu pridáte. Ak chcete úlohu namiesto toho nadiktovať, ťuknite na mikrofón; pozrite si <a href="/docs/getting-started/phone-apps">Aplikácie pre telefón</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Čo Dolisty rozpozná</h2>
+<table>
+<thead><tr><th>Napíšete</th><th>Význam</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Dátum splnenia</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Najbližší taký deň</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Dátum počítaný od dnes</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Kalendárny dátum</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Čas</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Priorita, p1 je najvyššia; p4 znamená žiadna</td></tr>
+<tr><td><code>#Work</code></td><td>Projekt (vytvorí sa, ak neexistuje)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Projekt s medzerami; existujúci funguje aj bez úvodzoviek</td></tr>
+<tr><td><code>@errands</code></td><td>Štítok (môže ich byť viac)</td></tr>
+<tr><td><code>+Anna</code></td><td>Priradené Anne, v <a href="/docs/sync/shared-projects">zdieľanom projekte</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Opakovanie</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Termín</a>, oddelený od dátumu splnenia</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Trvanie</a></td></tr>
+<tr><td><code>!</code> na začiatku</td><td>Poznámka bez zaškrtávacieho políčka</td></tr>
+</tbody>
+</table>
+<p>Slová, ktorým Dolisty nerozumie, zostanú v názve. Slová rýchleho pridania sú v každom jazyku rozhrania anglické, takže <code>tomorrow</code> funguje aj v slovenskom rozhraní.</p>
+
+<h2>Príklady</h2>
+<table>
+<thead><tr><th>Napísané</th><th>Výsledok</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Zajtra, priorita 1, projekt Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Opakuje sa každý piatok o 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Začne dnes, potom každé tri dni po odškrtnutí</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Bez dátumu splnenia, s termínom 30. apríla, dlhá tri hodiny</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Poznámka v projekte Home, bez zaškrtávacieho políčka</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Priradené Mire, splatné v piatok</td></tr>
+</tbody>
+</table>
+
+<h2>Poznámky bez zaškrtávacieho políčka</h2>
+<p>Úloha, ktorej názov začína znakom <code>!</code>, sa zobrazí ako poznámka: bez krúžku, bez karmy, nie je čo splniť. Hodí sa na informácie, ktoré patria do zoznamu, napríklad kód od dverí alebo odkaz.</p>
+
+<h2>Vloženie viacerých úloh naraz</h2>
+<p>Vložte do poľa na pridávanie niekoľko riadkov a z každého riadku sa stane úloha. Zoznamy s pomlčkami (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) alebo s odsadením si zachovajú štruktúru: odsadené riadky sa stanú podúlohami a riadok končiaci na <code>:</code> sa stane projektom alebo sekciou. V každom riadku môžete použiť syntax rýchleho pridania. <kbd>Ctrl</kbd> <kbd>Z</kbd> vráti celé vloženie naraz. Pozrite si <a href="/docs/data/import#paste-a-list">Vloženie zoznamu</a>.</p>

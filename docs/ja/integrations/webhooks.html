@@ -1,0 +1,45 @@
+<!--
+title: Webhook
+new: 0.5.7
+seo: Zapier・Make・n8n・Slack 向けの Webhook
+description: Dolisty のタスクの変更を Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord、自分のサーバーに送信。HMAC 署名にも対応。
+-->
+<p>Webhook は、タスクが追加、完了、再開、変更、削除されたときに Dolisty が送信する Web アドレスです。Zapier や Make でスプレッドシートに行を追加したり、n8n のワークフローを実行したり、Home Assistant でライトを点滅させたり、Slack や Discord のチャンネルに投稿したりできます。</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="デスクトップ">
+<p>Webhook は Windows、Mac、Linux のアプリで動作し、どのアドレスにも送信できます。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhook は Web アプリでも動作しますが、Web ページからのリクエストを拒否するサービスには、ブラウザーが送信をブロックすることがあります。Slack がそうなので、Slack にはデスクトップアプリを使ってください。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android と iPhone">
+<p>スマートフォンアプリは Webhook を送信しません。各デバイスは自分で行った変更だけを送信するため、スマートフォンで行った変更はパソコンからも送信されません。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Webhook を追加する</h2>
+<ol class="steps">
+<li>サイドバーの<span class="path">連携</span>を開き、<span class="path">Webhook</span>カードをクリックします。</li>
+<li>Webhook に名前を付け、サービスのアドレス(Zapier の <em>Catch Hook</em> の URL や Slack の Incoming Webhook など)を貼り付けます。</li>
+<li><span class="path">送信するとき</span>でイベントにチェックを入れます:<em>タスクが追加されたとき</em>、<em>タスクが完了したとき</em>、<em>タスクが再び開かれたとき</em>、<em>タスクが変更されたとき</em>、<em>タスクが削除されたとき</em>。</li>
+<li>必要に応じて、1つの<span class="path">プロジェクト</span>に限定します。</li>
+<li><span class="path">テストを送信</span>をクリックし、サービスが受け取ったことを確認します。<span class="path">削除</span>で Webhook を削除します。名前の前のチェックボックスで一時停止できます。</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Webhook の設定:完了したタスクを Google スプレッドシートに送る Zapier の Webhook と、Launch プロジェクト用の Slack の Webhook。それぞれに送信するとき、プロジェクト、リクエストに署名、テストを送信、削除"><figcaption>2つの Webhook:完了したタスクを Zapier に、Launch プロジェクトで追加・完了したタスクを Slack に送ります。</figcaption></figure>
+
+<h2>送信される内容</h2>
+<p>Dolisty はアドレスからサービスを判別し、そのサービスが求める形式で送信します。</p>
+<ul>
+<li><b>Zapier、Make、n8n、Pipedream、Home Assistant</b>、または自分のサーバーには JSON を送ります:<code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>。イベントは <code>X-Dolisty-Event</code> ヘッダーにも入ります。</li>
+<li><b>IFTTT</b>(<code>maker.ifttt.com/trigger/…</code>)には、<code>value1</code>(タイトル)、<code>value2</code>(イベント)、<code>value3</code>(期限またはプロジェクト)を送ります。</li>
+<li><b>Slack</b> と <b>Discord</b> の Incoming Webhook には、<em>Completed: Send the invoice (Work)</em> のような短いメッセージを送ります。</li>
+</ul>
+<h3>署名付きリクエスト</h3>
+<p><span class="path">リクエストに署名</span>をクリックすると、<code>X-Dolisty-Signature: sha256=…</code> ヘッダーが追加されます。これは、アプリに表示される秘密鍵で本文から計算した HMAC-SHA256 で、GitHub が Webhook に署名するのと同じ方式です。サーバー側で確認すれば、リクエストが自分の Dolisty から来たことを確かめられます。</p>
+
+<h2>知っておきたいこと</h2>
+<ul>
+<li>送信されるのは、このデバイスで行った変更だけです。同期で届いた変更は、その変更を行ったデバイスがすでに送信しているので、二重に送信されることはありません。</li>
+<li>リクエストはデバイスからアドレスへ直接送られ、Dolisty のサーバーを経由することはありません。1回の保存で送信されるのは最大50件なので、大量のインポートでチャンネルがあふれることはありません。</li>
+<li>Webhook はそのデバイス自身の設定に保存されます。ほかのデバイスには同期されず、エクスポートにも含まれません。</li>
+</ul>

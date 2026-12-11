@@ -1,0 +1,45 @@
+<!--
+title: Webhooks
+new: 0.5.7
+seo: Webhooks voor Zapier, Make, n8n en Slack
+description: Stuur wijzigingen in Dolisty-taken naar Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord of je eigen server, met optionele HMAC-ondertekening.
+-->
+<p>Een webhook is een webadres waar Dolisty een bericht naartoe stuurt als een taak wordt toegevoegd, voltooid, heropend, gewijzigd of verwijderd. Gebruik het om met Zapier of Make een rij aan een spreadsheet toe te voegen, een n8n-workflow te starten, een lamp te laten knipperen met Home Assistant of een bericht in een Slack- of Discord-kanaal te plaatsen.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Webhooks werken in de apps voor Windows, Mac en Linux en kunnen naar elk adres versturen.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhooks werken ook in de webapp, maar de browser kan diensten blokkeren die verzoeken van webpagina's weigeren. Slack doet dat; gebruik voor Slack de desktopapp.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android en iPhone">
+<p>De telefoonapps versturen geen webhooks. Wijzigingen die je op een telefoon maakt, worden ook niet door je computer verstuurd, want elk apparaat verstuurt alleen zijn eigen wijzigingen.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Een webhook toevoegen</h2>
+<ol class="steps">
+<li>Open <span class="path">Integraties</span> in de zijbalk en klik op de kaart <span class="path">Webhooks</span>.</li>
+<li>Geef de webhook een naam en plak het adres van de dienst, zoals de <em>Catch Hook</em>-URL van Zapier of een inkomende webhook van Slack.</li>
+<li>Vink onder <span class="path">Versturen als</span> de gebeurtenissen aan: <em>een taak wordt toegevoegd</em>, <em>een taak wordt voltooid</em>, <em>een taak wordt heropend</em>, <em>een taak verandert</em>, <em>een taak wordt verwijderd</em>.</li>
+<li>Beperk hem eventueel tot één <span class="path">Project</span>.</li>
+<li>Klik op <span class="path">Test versturen</span> en controleer of de dienst hem heeft ontvangen. <span class="path">Verwijderen</span> verwijdert de webhook; met het vinkje voor de naam zet je hem op pauze.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Het instellen van webhooks: een Zapier-webhook die voltooide taken naar een Google-spreadsheet stuurt, en een Slack-webhook voor het project Launch, elk met Versturen als, Project, Verzoeken ondertekenen, Test versturen en Verwijderen"><figcaption>Twee webhooks: voltooide taken naar Zapier, en nieuwe en voltooide taken in het project Launch naar Slack.</figcaption></figure>
+
+<h2>Wat er wordt verstuurd</h2>
+<p>Dolisty herkent de dienst aan het adres en stuurt wat die verwacht:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> of je eigen server krijgen JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. De gebeurtenis staat ook in de header <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) krijgt <code>value1</code> (de titel), <code>value2</code> (de gebeurtenis) en <code>value3</code> (de datum of het project).</li>
+<li>Inkomende webhooks van <b>Slack</b> en <b>Discord</b> krijgen een kort bericht, zoals <em>Voltooid: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Ondertekende verzoeken</h3>
+<p>Klik op <span class="path">Verzoeken ondertekenen</span> om een header <code>X-Dolisty-Signature: sha256=…</code> toe te voegen: de HMAC-SHA256 van de inhoud met een geheim dat de app je toont, zoals GitHub zijn webhooks ondertekent. Controleer hem op je server om zeker te weten dat een verzoek van jouw Dolisty komt.</p>
+
+<h2>Goed om te weten</h2>
+<ul>
+<li>Alleen wijzigingen die op dit apparaat zijn gemaakt, worden verstuurd. Een wijziging die via synchronisatie binnenkomt, is al verstuurd door het apparaat waarop ze is gemaakt, dus niets wordt twee keer verstuurd.</li>
+<li>Verzoeken gaan rechtstreeks van je apparaat naar het adres, nooit via een server van Dolisty. Na één keer opslaan worden er maximaal 50 verstuurd, zodat een grote import een kanaal niet overspoelt.</li>
+<li>Webhooks worden bewaard bij de eigen instellingen van het apparaat. Ze worden niet naar je andere apparaten gesynchroniseerd en zitten niet in exports.</li>
+</ul>

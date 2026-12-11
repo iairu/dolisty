@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr" data-docs="/tr/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude, Cursor ve diğer yapay zekâ uygulamalarıyla Dolisty · Dolisty Belgeleri</title>
+<meta name="description" content="Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex'in Dolisty görevlerinizi MCP üzerinden okuyup yönetmesine izin verin.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/tr/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/claude-mcp">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Claude, Cursor ve diğer yapay zekâ uygulamalarıyla Dolisty · Dolisty Belgeleri">
+<meta property="og:description" content="Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex'in Dolisty görevlerinizi MCP üzerinden okuyup yönetmesine izin verin.">
+<meta property="og:url" content="https://dolisty.app/tr/docs/integrations/claude-mcp">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty belgeleri: Windows, Mac, Linux, Android, iPhone ve web'de her özellik için kılavuzlar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude, Cursor ve diğer yapay zekâ uygulamalarıyla Dolisty · Dolisty Belgeleri">
+<meta name="twitter:description" content="Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex'in Dolisty görevlerinizi MCP üzerinden okuyup yönetmesine izin verin.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/tr/docs/integrations/claude-mcp#page","url":"https://dolisty.app/tr/docs/integrations/claude-mcp","name":"Yapay zekâ uygulamaları ve Claude (MCP)","headline":"Yapay zekâ uygulamaları ve Claude (MCP)","description":"Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex'in Dolisty görevlerinizi MCP üzerinden okuyup yönetmesine izin verin.","inLanguage":"tr","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/claude-mcp#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Belgeler","item":"https://dolisty.app/tr/docs"},{"@type":"ListItem","position":3,"name":"Entegrasyonlar","item":"https://dolisty.app/tr/docs/integrations"},{"@type":"ListItem","position":4,"name":"Yapay zekâ uygulamaları (MCP)","item":"https://dolisty.app/tr/docs/integrations/claude-mcp"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">İçeriğe geç</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/tr/docs">Belgeler</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Belgelerde ara"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Belgelerde ara</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Özellikler</a>
+      <a href="/app/" class="opt">Web uygulaması</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Dil"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Türkçe</span></summary><div class="lang__menu"><p class="lang__title">Dil</p><ul><li><a href="/docs/integrations/claude-mcp" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/claude-mcp" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/claude-mcp" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/claude-mcp" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/claude-mcp" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/claude-mcp" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/claude-mcp" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/claude-mcp" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/claude-mcp" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/claude-mcp" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/claude-mcp" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/claude-mcp" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/claude-mcp" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/claude-mcp" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/claude-mcp" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/claude-mcp" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ru/docs/integrations/claude-mcp" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/claude-mcp" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/claude-mcp" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/claude-mcp" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/claude-mcp" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">İndir</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Belgeler menüsü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Belge bölümleri">
+    <div class="tabs__in">
+      <a href="/tr/docs/getting-started">Başlarken</a>
+      <a href="/tr/docs/tasks">Görevler</a>
+      <a href="/tr/docs/organize">Düzenleme</a>
+      <a href="/tr/docs/views">Görünümler</a>
+      <a href="/tr/docs/focus">Odak ve oyun modu</a>
+      <a href="/tr/docs/sync">Eşitleme ve paylaşım</a>
+      <a href="/tr/docs/integrations" aria-current="true">Entegrasyonlar</a>
+      <a href="/tr/docs/data">Verileriniz</a>
+      <a href="/tr/docs/customize">Özelleştirme</a>
+      <a href="/tr/docs/help">Yardım alın</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Belgeler">
+    <nav>
+<a class="side__home" href="/tr/docs">Belgeler ana sayfası</a>
+<p class="side__title">Entegrasyonlar</p>
+<ul class="side__list"><li><a href="/tr/docs/integrations">Genel bakış</a></li><li><a href="/tr/docs/integrations/integrations-page">Entegrasyonlar sayfası <span class="dot-new" title="yeni">yeni</span></a></li><li><a href="/tr/docs/integrations/calendar-feeds">Takvim akışları</a></li><li><a href="/tr/docs/integrations/google-calendar">Google Calendar eşitlemesi <span class="dot-new" title="yeni">yeni</span></a></li><li><a href="/tr/docs/integrations/assistant">Asistan (Ollama)</a></li><li><a href="/tr/docs/integrations/claude-mcp" aria-current="page">Yapay zekâ uygulamaları (MCP)</a></li><li><a href="/tr/docs/integrations/webhooks">Webhook'lar <span class="dot-new" title="yeni">yeni</span></a></li><li><a href="/tr/docs/integrations/save-from-other-apps">Diğer uygulamalardan kaydetme</a></li><li><a href="/tr/docs/integrations/command-line">Komut satırı</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="İçerik haritası"><ol><li><a href="/">Dolisty</a></li><li><a href="/tr/docs">Belgeler</a></li><li><a href="/tr/docs/integrations">Entegrasyonlar</a></li><li><span aria-current="page">Yapay zekâ uygulamaları (MCP)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Yapay zekâ uygulamaları ve Claude (MCP)</h1>
+        <p class="lede">Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex'in Dolisty görevlerinizi MCP üzerinden okuyup yönetmesine izin verin.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty'nin yerleşik bir <a href="https://modelcontextprotocol.io">MCP</a> sunucusu vardır; böylece Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex ve diğer tüm MCP istemcileri, siz istediğinizde görevlerinizi listeleyebilir, ekleyebilir, değiştirebilir ve tamamlayabilir. Siz açana kadar kapalıdır ve Windows, Mac ve Linux'ta çalışır.</p>
+
+<h2 id="turn-it-on"><a class="anchor" href="#turn-it-on" aria-hidden="true" tabindex="-1">#</a>Açma</h2>
+<ol class="steps">
+<li>Kenar çubuğunda <span class="path">Entegrasyonlar</span> öğesini açın ve <span class="path">Yapay zekâ uygulamaları (MCP)</span> kartına tıklayın. 0.5.7 sürümünde bu, <span class="path">Ayarlar → Claude (MCP)</span> bölümünden buraya taşındı.</li>
+<li><span class="path">Yapay zekâ uygulamaları Dolisty'yi kullanabilsin</span> seçeneğini işaretleyin.</li>
+<li>İsterseniz <span class="path">Salt okunur: yapay zekâ uygulamaları görevleri görebilir ama değiştiremez</span> seçeneğini de işaretleyin.</li>
+<li>Uygulamanızı aşağıdaki gibi bağlayın.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Entegrasyonlar, Yapay zekâ uygulamaları (MCP): Yapay zekâ uygulamaları Dolisty'yi kullanabilsin, Salt okunur ve her biri Ayarları kopyala düğmesi ve ayar dosyasının yeriyle Claude Desktop, Cursor, VS Code ve Windsurf" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Her uygulama, Dolisty'nin onu bu bilgisayarda bulup bulmadığını ve ayar dosyasının nerede olduğunu gösterir.</figcaption></figure>
+
+<h2 id="connect-an-app"><a class="anchor" href="#connect-an-app" aria-hidden="true" tabindex="-1">#</a>Bir uygulamayı bağlama</h2>
+<h3 id="claude-desktop-cursor-vs-code-windsurf-gemini-cli-and-lm-stu"><a class="anchor" href="#claude-desktop-cursor-vs-code-windsurf-gemini-cli-and-lm-stu" aria-hidden="true" tabindex="-1">#</a>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI ve LM Studio</h3>
+<p>Dolisty'nin bilgisayarda bulduğu her uygulama için <span class="path">Bu uygulamaya ekle</span> öğesine tıklayın: Dolisty kendini o uygulamanın MCP ayar dosyasına yazar ve içindeki diğer her şeyi korur (yorum içeren bir dosya, düzenlemeniz için size bırakılır). Uygulamayı yeniden başlatın. <span class="path">Güncelle</span>, Dolisty taşındıktan sonra girişi düzeltir; <span class="path">Kaldır</span> ise onu yeniden çıkarır.</p>
+<p>Bir uygulama için <em>Bu bilgisayarda bulunamadı</em> yazıyorsa <span class="path">Ayarları kopyala</span> öğesine tıklayın ve bloğu kendiniz ayar dosyasına yapıştırın. Sayfa her uygulama için dosyanın adını verir:</p>
+<table>
+<thead><tr><th>Uygulama</th><th>Ayar dosyası</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Komut Paleti → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3 id="claude-code-and-codex"><a class="anchor" href="#claude-code-and-codex" aria-hidden="true" tabindex="-1">#</a>Claude Code ve Codex</h3>
+<p>Sayfada gösterilen komutu kopyalayın ve bir terminalde bir kez çalıştırın. Dolisty'nizin yoluyla birlikte şuna benzer:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Windows'ta yol genellikle <code>"C:\Program Files\Dolisty\dolisty.exe"</code>, Mac'te ise <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code> olur.</p>
+<h3 id="any-other-mcp-client"><a class="anchor" href="#any-other-mcp-client" aria-hidden="true" tabindex="-1">#</a>Diğer MCP istemcileri</h3>
+<p>Sayfa genel bir komut gösterir: istemci <code>dolisty mcp</code> komutunu başlatmalı ve onunla standart girdi ve çıktı üzerinden konuşmalıdır.</p>
+
+<h2 id="what-the-app-can-do"><a class="anchor" href="#what-the-app-can-do" aria-hidden="true" tabindex="-1">#</a>Uygulama neler yapabilir</h2>
+<table>
+<thead><tr><th>Araç</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Bir görünümü (today, upcoming, inbox…) veya herhangi bir <a href="/tr/docs/organize/filters">filtre sorgusunu</a> listeler</td></tr>
+<tr><td><code>get_task</code></td><td>Bir görevi notları ve alt görevleriyle okur</td></tr>
+<tr><td><code>list_projects</code></td><td>Projeleri ve bölümleri listeler</td></tr>
+<tr><td><code>add_task</code></td><td>Hızlı ekleme sözdizimiyle, alt görevleriyle bir görev ekler</td></tr>
+<tr><td><code>add_task_list</code></td><td>Tireli veya girintili bir liste ekler</td></tr>
+<tr><td><code>update_task</code></td><td>Bir görevin başlığını, tarihlerini, önceliğini, projesini, etiketlerini, atanan kişisini, notlarını değiştirir</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Bir görevi tamamlar veya siler</td></tr>
+<tr><td><code>add_project</code></td><td>Bir proje ekler</td></tr>
+</tbody>
+</table>
+<p><span class="path">Salt okunur</span> açıkken uygulama yalnızca ilk üçünü alır. Ardından "What's on my plate today in Dolisty?" ya da "Add the action items from this email to my Work project in Dolisty." gibi şeyler sorun.</p>
+
+<h2 id="privacy"><a class="anchor" href="#privacy" aria-hidden="true" tabindex="-1">#</a>Gizlilik</h2>
+<ul>
+<li>Uygulama <code>dolisty mcp</code> komutunu kendisi başlatır ve onunla standart girdi ve çıktı üzerinden konuşur. Hiçbir ağ bağlantı noktası açılmaz.</li>
+<li>Pencereyle aynı veri dosyası üzerinde çalışır; pencere değişiklikleri kendiliğinden alır.</li>
+<li><span class="path">Yapay zekâ uygulamaları Dolisty'yi kullanabilsin</span> seçeneğinin işaretini kaldırmak, tüm uygulamaların erişimini bir anda durdurur: sunucu başlamayı reddeder, zaten çalışan bir sunucu da her çağrıyı reddeder.</li>
+<li>Uygulamanın okuduğu şeyler, ona gösterdiğiniz diğer her şey gibi Claude (Anthropic) gibi yapay zekâ hizmetine gönderilir. Görevlerinizin bu bilgisayarda kalması gerekiyorsa bunu kapalı bırakın; <a href="/tr/docs/integrations/assistant">Ollama asistanı</a> her şeyi yerel tutar.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Güncellenme: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/tr/integrations/claude-mcp.html">Bu sayfayı GitHub'da düzenleyin</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Yanlış veya eksik bir şey mi var? Bize bildirin</a>
+      </div>
+      <nav class="pager" aria-label="Önceki ve sonraki sayfa">
+        <a class="pager__prev" href="/tr/docs/integrations/assistant" rel="prev"><span>Önceki</span><b>Asistan (Ollama)</b></a>
+        <a class="pager__next" href="/tr/docs/integrations/webhooks" rel="next"><span>Sonraki</span><b>Webhook'lar</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p class="toc__title">Bu sayfada</p>
+    <nav><ul><li class="l2"><a href="#turn-it-on">Açma</a></li><li class="l2"><a href="#connect-an-app">Bir uygulamayı bağlama</a></li><li class="l3"><a href="#claude-desktop-cursor-vs-code-windsurf-gemini-cli-and-lm-stu">Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI ve LM Studio</a></li><li class="l3"><a href="#claude-code-and-codex">Claude Code ve Codex</a></li><li class="l3"><a href="#any-other-mcp-client">Diğer MCP istemcileri</a></li><li class="l2"><a href="#what-the-app-can-do">Uygulama neler yapabilir</a></li><li class="l2"><a href="#privacy">Gizlilik</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” için bir şey bulunamadı. Başka bir sözcük deneyin veya &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub'da sorun&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Belgelerde ara">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Belgelerde arayın, ör. tekrar, eşitleme, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Belgelerde ara"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tüm sayfalarda aramak için yazın veya bir bölüme gidin:</p>
+        <div class="search__quick"><a href="/tr/docs/getting-started">Başlarken</a><a href="/tr/docs/tasks">Görevler</a><a href="/tr/docs/organize">Düzenleme</a><a href="/tr/docs/views">Görünümler</a><a href="/tr/docs/focus">Odak ve oyun modu</a><a href="/tr/docs/sync">Eşitleme ve paylaşım</a><a href="/tr/docs/integrations">Entegrasyonlar</a><a href="/tr/docs/data">Verileriniz</a><a href="/tr/docs/customize">Özelleştirme</a><a href="/tr/docs/help">Yardım alın</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT lisansıyla ücretsiz ve açık kaynak.</span>
+    <nav aria-label="Footer">
+      <a href="/tr/docs">Belgeler</a>
+      <a href="/tr/docs/help">Yardım alın</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Geri bildirim gönderin</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Sürümler</a>
+      <a href="/feature-gaps">Eksik özellikler</a>
+      <a href="/trust">Gizlilik ve güven</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Dil"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Türkçe</span></summary><div class="lang__menu"><p class="lang__title">Dil</p><ul><li><a href="/docs/integrations/claude-mcp" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/claude-mcp" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/claude-mcp" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/claude-mcp" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/claude-mcp" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/claude-mcp" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/claude-mcp" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/claude-mcp" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/claude-mcp" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/claude-mcp" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/claude-mcp" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/claude-mcp" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/claude-mcp" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/claude-mcp" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/claude-mcp" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/claude-mcp" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ru/docs/integrations/claude-mcp" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/claude-mcp" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/claude-mcp" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/claude-mcp" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/claude-mcp" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

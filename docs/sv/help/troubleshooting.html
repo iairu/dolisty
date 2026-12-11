@@ -1,0 +1,57 @@
+<!--
+title: Felsökning och vanliga frågor
+nav: Felsökning
+seo: Dolisty: felsökning och vanliga frågor
+description: Svar på vanliga frågor om Dolisty: varningar vid installation, uteblivna påminnelser, synk som inte ansluter, dolisty i PowerShell, försvunna uppgifter i webbappen.
+-->
+<p>De vanligaste frågorna, med lösningar. Om din fråga inte finns här kan du <a href="/docs/help">skapa ett ärende på GitHub</a>.</p>
+
+<h2>Installation</h2>
+<details class="faq"><summary>Windows säger ”Windows skyddade datorn”. Är Dolisty säkert?</summary>
+<p>Installationsfilen är ännu inte signerad med ett betalt kodsigneringscertifikat, så SmartScreen känner inte igen den. Den byggs från den öppna källkoden av GitHub Actions. Klicka på <b>Mer information</b> och sedan på <b>Kör ändå</b>.</p></details>
+<details class="faq"><summary>macOS säger att Dolisty inte kan öppnas eftersom utvecklaren inte kan verifieras.</summary>
+<p>Mac-appen är inte notariserad än. Högerklicka på Dolisty i Program och välj <b>Öppna</b>, och sedan <b>Öppna</b> igen. I macOS 15 och senare går du till Systeminställningar, Integritet och säkerhet, och klickar på <b>Öppna ändå</b> bredvid Dolisty.</p></details>
+<details class="faq"><summary>Android vill inte installera uppdateringen över mitt äldre Dolisty.</summary>
+<p>Testversioner signeras med en tillfällig nyckel, så en nyare version kanske inte kan uppdatera en äldre. Exportera en JSON-säkerhetskopia från Inställningar, avinstallera Dolisty, installera den nya APK-filen och importera säkerhetskopian.</p></details>
+<details class="faq"><summary>Min sidladdade iPhone-app slutade öppnas.</summary>
+<p>Appar som signerats med ett gratis Apple-ID slutar gälla efter 7 dagar. Anslut telefonen och signera appen igen med Sideloadly (eller låt Sideloadly förnya den via Wi-Fi). Dina uppgifter finns kvar.</p></details>
+
+<h2>Kommandorad</h2>
+<details class="faq"><summary>PowerShell säger ”The term 'dolisty' is not recognized”.</summary>
+<p>Öppna ett nytt PowerShell-fönster: fönster som var öppna under installationen ser inte den nya PATH. Om det fortfarande inte fungerar öppnar du Inställningar → Terminalkommando i Dolisty, klickar på Lägg till kommandot dolisty (eller Reparera) och öppnar ett nytt fönster. Dolisty 0.5.6 och äldre lade inte till sig själva i PATH; uppdatera till 0.5.7.</p></details>
+<details class="faq"><summary>Hur använder jag kommandoraden på en Mac?</summary>
+<p>Öppna Inställningar → Terminalkommando och klicka på Lägg till kommandot dolisty. Det länkar programmet inuti appen till <code>/usr/local/bin/dolisty</code> och kan fråga efter ditt administratörslösenord. Öppna sedan ett nytt Terminal-fönster.</p></details>
+
+<h2>Påminnelser</h2>
+<details class="faq"><summary>Påminnelser kommer inte på Windows eller Mac.</summary>
+<p>Kontrollera att aviseringar för Dolisty är tillåtna i systemets inställningar och att Stör ej eller Fokus är avstängt. I Dolisty visar Inställningar, Inställningar, Visa en testpåminnelse en påminnelse direkt. En uppgift behöver en tid, eller ett datum med en standardtid för påminnelser angiven i Inställningar, för att påminna dig.</p></details>
+<details class="faq"><summary>Påminnelser kommer för sent på Android, eller inte alls.</summary>
+<p>Tillåt exakta påminnelser i Dolistys Inställningar och ställ in Dolistys batterianvändning på Obegränsad i telefonens inställningar. Vissa telefoner stoppar apparnas larm för att spara batteri.</p></details>
+<details class="faq"><summary>Webbappen påminner mig inte när den är stängd.</summary>
+<p>Webbläsare låter inte en stängd sida påminna dig. Låt webbappen vara öppen (installerad kan den ligga kvar i bakgrunden), eller använd dator- eller mobilappen.</p></details>
+
+<h2>Synk</h2>
+<details class="faq"><summary>Mina datorer hittar inte varandra med Wi-Fi-synk.</summary>
+<p>Kontrollera att båda använder exakt samma synkkod och är i samma nätverk, och släpp igenom Dolisty i brandväggen på privata nätverk. Kontors- och gästnätverk blockerar ofta upptäckt: skriv den andra datorns adress under Andra datorer. Mellan olika nätverk använder du molnsynk.</p></details>
+<details class="faq"><summary>Inloggningen i Dropbox misslyckas.</summary>
+<p>Dropbox begränsar hur många personer en ny app kan kopplas till. Skapa en egen Dropbox-app på några minuter och klistra in dess App key under Använd en egen Dropbox-app; se sidan om molnsynk.</p></details>
+<details class="faq"><summary>Molnsynken säger att filen inte kan läsas.</summary>
+<p>Enheten har en annan lösenfras än den som filen skrevs med. Skriv samma lösenfras som på dina andra enheter. Dolisty skriver aldrig över en fil som det inte kan läsa.</p></details>
+<details class="faq"><summary>Har Android molnsynk?</summary>
+<p>Inte än. Använd Wi-Fi-synk med datorn, eller installera webbappen på telefonen, som har molnsynk.</p></details>
+
+<h2>Data</h2>
+<details class="faq"><summary>Mina uppgifter har försvunnit från webbappen.</summary>
+<p>Webbappen sparar uppgifter i webbläsarens lagring. Om du rensar webbplatsdata, använder ett privat fönster eller en annan webbläsare börjar du tomt, och Safari raderar lagringen för webbplatser som inte öppnats på sju dagar om inte webbappen ligger på hemskärmen eller i Dock. Återställ en säkerhetskopia, eller slå på molnsynk så att en annan enhet har en kopia.</p></details>
+<details class="faq"><summary>Var finns mina data, och hur säkerhetskopierar jag dem?</summary>
+<p>I en enda fil, data.json: i %APPDATA%\Dolisty på Windows, ~/Library/Application Support/Dolisty på en Mac och ~/.local/share/Dolisty på Linux. Kopiera den, eller slå på Automatisk export i Inställningar.</p></details>
+<details class="faq"><summary>Hur flyttar jag till en ny dator?</summary>
+<p>Exportera en JSON-säkerhetskopia på den gamla och importera den på den nya, eller ställ in Wi-Fi-synk eller molnsynk på båda och låt dem synka.</p></details>
+
+<h2>Allt annat</h2>
+<details class="faq"><summary>Är Dolisty verkligen gratis?</summary>
+<p>Ja. Det har öppen källkod under MIT-licensen, utan betalplan, utan reklam, utan konto och utan telemetri.</p></details>
+<details class="faq"><summary>Finns Dolisty i App Store eller på Google Play?</summary>
+<p>Inte än. Android-APK:n och iPhone-IPA:n finns på nedladdningssidan, och webbappen fungerar på alla mobiler.</p></details>
+<details class="faq"><summary>Assistenten säger att Ollama inte körs.</summary>
+<p>Installera Ollama från ollama.com, starta det och hämta en modell, och klicka sedan på Försök igen. I webbappen startar du Ollama med OLLAMA_ORIGINS=https://dolisty.app så att sidan får prata med det.</p></details>

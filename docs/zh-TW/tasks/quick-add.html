@@ -1,0 +1,70 @@
+<!--
+title: 快速新增
+seo: 快速新增語法：日期、優先順序、重複
+description: 用一行輸入任務：Dolisty 會讀出日期、時間、優先順序 p1 到 p4、#專案、@標籤、+人員、重複、{截止日期}和時長。
+-->
+<p>快速新增會把一行文字變成一個完整的任務。用你平常說話的方式輸入，按 <kbd>Enter</kbd>，Dolisty 就會把細節從標題中取出來。</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>會變成一個名為<em>Draft the landing page copy</em>的任務，到期時間是星期五 10:00，時長兩小時，優先順序 2，位於 Website 專案，標籤為<em>writing</em>，截止日期是 12 月 15 日。</p>
+
+<h2>在哪裡輸入</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows、Linux 和網頁">
+<ul>
+<li>每個清單頂端的<b>新增欄位</b>（按 <kbd>N</kbd> 可跳到這裡）。在專案、區段或標籤中新增的任務，就會放在那裡。</li>
+<li>在目前頁面上開啟<b>快速新增</b>：按 <kbd>Q</kbd>。</li>
+<li><b>從任何 App</b>（Windows 和 Linux）：在 Dolisty 執行時按 <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>，即使它只在系統匣中也可以。在 <span class="path">設定 → 隨處快速新增</span> 中可以變更或關閉這個快速鍵。在 Linux 上，這在 X11 工作階段中有效；在 Wayland 下，請在桌面環境的鍵盤設定中把指令 <code>dolisty --quick-add</code> 綁定到某個按鍵。</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>每個清單頂端的<b>新增欄位</b>（<kbd>N</kbd> 或 <kbd>⌘</kbd> <kbd>N</kbd>）。</li>
+<li>在目前頁面上開啟<b>快速新增</b>：按 <kbd>Q</kbd>。</li>
+<li><b>從任何 App：</b>在 Dolisty 執行時按 <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd>（關閉視窗後它可以留在選單列中）。在 <span class="path">設定 → 隨處快速新增</span> 中可以變更這個快速鍵。</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>在任何清單頂端的欄位中輸入。欄位下方會即時預覽 Dolisty 讀到的內容（日期、專案、優先順序等），讓你在新增任務前確認。也可以點一下麥克風，用說的輸入任務；請參閱<a href="/docs/getting-started/phone-apps">手機 App</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Dolisty 能讀懂什麼</h2>
+<table>
+<thead><tr><th>你輸入</th><th>意思</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>、<code>tod</code>、<code>tonight</code>、<code>tomorrow</code>、<code>tmrw</code></td><td>到期日</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>、<code>mon</code>、<code>fri</code></td><td>下一個該星期幾</td></tr>
+<tr><td><code>next week</code>、<code>in 3 days</code>、<code>in 2 weeks</code></td><td>從今天起算的日期</td></tr>
+<tr><td><code>dec 24</code>、<code>24 dec</code>、<code>12.12.</code>、<code>2026-12-24</code></td><td>日曆上的日期</td></tr>
+<tr><td><code>9am</code>、<code>2:30pm</code>、<code>17:45</code></td><td>時間</td></tr>
+<tr><td><code>p1</code>、<code>p2</code>、<code>p3</code>、<code>p4</code></td><td>優先順序，p1 最高；p4 表示無</td></tr>
+<tr><td><code>#Work</code></td><td>專案（不存在時會自動建立）</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>含空格的專案名稱；已存在的專案不加引號也可以</td></tr>
+<tr><td><code>@errands</code></td><td>標籤（可以有多個）</td></tr>
+<tr><td><code>+Anna</code></td><td>在<a href="/docs/sync/shared-projects">共用專案</a>中指派給 Anna</td></tr>
+<tr><td><code>every day</code>、<code>daily</code>、<code>every 3 days</code>、<code>every friday</code>、<code>every monday and thursday</code>、<code>every weekday at 10:30am</code>、<code>every 2 weeks</code>、<code>monthly</code>、<code>yearly</code>、<code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">重複</a></td></tr>
+<tr><td><code>{friday}</code>、<code>{dec 15}</code>、<code>{in 2 weeks}</code></td><td>與到期日分開的<a href="/docs/tasks/dates-and-repeats#deadlines">截止日期</a></td></tr>
+<tr><td><code>for 45 min</code>、<code>for 1h30m</code>、<code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">時長</a></td></tr>
+<tr><td>開頭的 <code>!</code></td><td>沒有核取方塊的備註</td></tr>
+</tbody>
+</table>
+<p>Dolisty 不懂的字詞會留在標題中。快速新增的字詞在每種介面語言中都是英文，所以在中文介面中也要輸入 <code>tomorrow</code>。</p>
+
+<h2>範例</h2>
+<table>
+<thead><tr><th>輸入</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>明天，優先順序 1，Personal 專案</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>每週五 16:00 重複</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>從今天開始，之後每次勾選完成後隔三天再出現</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>沒有到期日，截止日期為 4 月 30 日，時長三小時</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Home 中一則沒有核取方塊的備註</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>指派給 Mira，星期五到期</td></tr>
+</tbody>
+</table>
+
+<h2>沒有核取方塊的備註</h2>
+<p>標題以 <code>!</code> 開頭的任務會顯示為備註：沒有圓圈、沒有業力，也沒有需要完成的東西。用它來放屬於某個清單的資訊，例如門禁密碼或連結。</p>
+
+<h2>一次貼上多個任務</h2>
+<p>把多行文字貼到新增欄位，每一行都會變成一個任務。以符號開頭（<code>-</code>、<code>*</code>、<code>1.</code>、<code>[ ]</code>）或有縮排的清單會保留其結構：縮排的行會變成子任務，以 <code>:</code> 結尾的行會變成專案或區段。每一行都可以使用快速新增語法。<kbd>Ctrl</kbd> <kbd>Z</kbd> 可以把整次貼上一起復原。請參閱<a href="/docs/data/import#paste-a-list">貼上清單</a>。</p>

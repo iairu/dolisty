@@ -1,0 +1,51 @@
+<!--
+title: Filtre și limbajul de interogare
+nav: Filtre salvate
+seo: Filtre salvate și limbajul de interogare pentru filtre
+description: Salvați orice căutare ca listă în bara laterală cu limbajul de interogare Dolisty: date, termene, priorități, proiecte, etichete, persoane, cu and, or, not.
+-->
+<p>Un filtru este o căutare salvată care apare în bara laterală ca o listă separată: <em>lucru urgent</em>, <em>în așteptarea altora</em>, <em>victorii rapide</em>. Sarcinile lui provin din toate proiectele și se actualizează pe măsură ce sarcinile se schimbă.</p>
+
+<h2>Creați un filtru</h2>
+<ol class="steps">
+<li>Faceți clic pe <span class="path">+ Filtru</span> în bara laterală.</li>
+<li>Dați-i un nume și tastați o interogare. Fereastra numără sarcinile potrivite pe măsură ce tastați.</li>
+<li>Sau porniți de la unul gata făcut: <span class="path">Urgent</span>, <span class="path">Săptămâna aceasta</span>, <span class="path">Termene apropiate</span>, <span class="path">Victorii rapide</span>, <span class="path">Fără dată</span>, <span class="path">În așteptare</span> sau <span class="path">Atribuite mie</span>.</li>
+<li>Faceți clic pe <span class="path">Salvați filtrul</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Fereastra Filtru nou cu un nume, interogarea (today | overdue) &amp; p1, numărul de sarcini potrivite, ajutorul pentru sintaxă și filtre gata făcute" style="width:min(100%,560px)"></figure>
+<p>Faceți clic dreapta pe un filtru în bara laterală pentru <span class="path">Editați filtrul</span> sau <span class="path">Ștergeți filtrul</span>. Filtrele funcționează și în <a href="/docs/integrations/command-line">linia de comandă</a> (<code>dolisty list "@work &amp; p1"</code>) și în <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Limbajul de interogare</h2>
+<p>Legați condițiile cu <code>&amp;</code> (și), <code>|</code> (sau) și <code>!</code> (nu) și grupați-le cu paranteze.</p>
+<table>
+<thead><tr><th>Condiție</th><th>Găsește</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>După data scadentă</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Scadente în acel interval</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Scadente la, înainte de sau după o dată</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>După termenul limită</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>După prioritate</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>Într-un proiect sau într-o secțiune</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>După etichetă</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>După persoana atribuită, în <a href="/docs/sync/shared-projects">proiecte partajate</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Sarcini care se repetă, puse deoparte sau subsarcini</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Sarcini cu note, fișiere sau comentarii</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Cu sau fără oră, cu durată</td></tr>
+<tr><td><code>completed</code></td><td>Sarcini finalizate (altfel, doar cele deschise)</td></tr>
+<tr><td><code>search: words</code> sau orice alte cuvinte</td><td>Sarcini al căror titlu sau ale căror note le conțin</td></tr>
+</tbody>
+</table>
+
+<h2>Exemple</h2>
+<table>
+<thead><tr><th>Interogare</th><th>Afișează</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Urgent și important, acum</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Sarcinile cu eticheta work din afara proiectului Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Termenele limită care se apropie</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Sarcini cu durată, încă de programat</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Ce așteptați de la alții</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Sarcini la care nu s-a uitat nimeni</td></tr>
+</tbody>
+</table>

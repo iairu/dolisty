@@ -1,0 +1,32 @@
+<!--
+title: Poznámky, soubory a komentáře
+seo: Poznámky k úkolům v Markdownu, přílohy a komentáře
+description: Pište k úkolům poznámky v Markdownu, přikládejte soubory s náhledy obrázků a textu a veďte prohledávatelné vlákno komentářů s autory ve sdílených projektech.
+-->
+<h2>Poznámky</h2>
+<p>Každý úkol má poznámky psané v Markdownu. Otevřete úkol, klikněte na <span class="path">Upravit</span> vedle <span class="path">Poznámky</span>, pište a kliknutím na <span class="path">Hotovo</span> je zobrazíte naformátované. Seznam úkolů ukazuje <em>Poznámky</em> u úkolu, který je má.</p>
+<table>
+<thead><tr><th>Napište</th><th>Zobrazí se jako</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Nadpisy</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>tučně</b>, <em>kurzívou</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> nebo <code>1. item</code></td><td>Seznamy</td></tr>
+<tr><td><code>[text](https://example.com)</code> nebo holá adresa</td><td>Odkaz, který se otevře v prohlížeči</td></tr>
+</tbody>
+</table>
+<p>Poznámky prohledává hledání v postranním panelu i <a href="/docs/organize/filters">filtr</a> <code>has notes</code>. E-maily uložené do Dolisty si v poznámkách ponechají odesílatele, datum a zprávu; viz <a href="/docs/integrations/save-from-other-apps">Ukládání z jiných aplikací</a>.</p>
+
+<h2>Soubory</h2>
+<p>V počítači a ve webové aplikaci klikněte na <span class="path">Přiložit soubor…</span> pod <span class="path">Soubory</span>. Obrázky a textové soubory mají náhled přímo v úkolu a kliknutím se otevřou ve větší velikosti; ostatní soubory se tlačítkem <span class="path">Otevřít</span> otevřou ve vlastní aplikaci. <span class="path">Odebrat</span> soubor z úkolu odstraní.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Počítač">
+<p>Soubor se zkopíruje do datové složky Dolisty vedle souboru <code>data.json</code>, takže u úkolu zůstane, i když originál smažete. Viz <a href="/docs/data/privacy#where-your-data-is">kde ta složka je</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Soubor se uloží v úložišti prohlížeče, celkem nejvýš několik megabajtů. <span class="path">Stáhnout</span> ho znovu uloží.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Přiložené soubory <a href="/docs/sync/cloud-sync">synchronizace přes cloud</a> nepřenáší, ta přenáší jen úkoly, projekty a filtry. Velké nebo sdílené soubory mějte raději ve sdílené složce a do poznámek vložte odkaz.</p></div>
+
+<h2>Komentáře</h2>
+<p>Pod <span class="path">Komentáře</span> pište do pole <span class="path">Napište komentář</span> a klikněte na <span class="path">Komentář</span> (nebo stiskněte <kbd>Enter</kbd>). Každý komentář má datum a lze ho smazat. Pole pro hledání nad nimi najde slova v dlouhém vlákně a filtr <code>has comments</code> najde úkoly s jakýmkoli komentářem. Ve <a href="/docs/sync/shared-projects">sdíleném projektu</a> je u každého komentáře vidět, kdo ho napsal, podle jména nastaveného v <span class="path">Nastavení → Sdílené projekty → Vaše jméno</span>.</p>

@@ -1,0 +1,50 @@
+<!--
+title: Sinkronisasi cloud dengan Dropbox atau WebDAV
+nav: Sinkronisasi cloud
+seo: Sinkronisasi cloud lewat Dropbox atau WebDAV Anda sendiri
+description: Sinkronkan Dolisty di mana saja lewat penyimpanan Dropbox atau WebDAV Anda sendiri (Nextcloud, NAS), dienkripsi end-to-end dengan frasa sandi Anda. Tanpa akun.
+-->
+<p>Untuk perangkat yang tidak berada di jaringan yang sama, dan untuk <a href="/docs/getting-started/web-app">aplikasi web</a>, Dolisty menyinkronkan lewat penyimpanan yang sudah Anda miliki: Dropbox Anda, atau server WebDAV apa pun seperti Nextcloud, ownCloud, atau NAS. Tetap tidak ada server Dolisty dan tidak ada akun.</p>
+<p>Data Anda dienkripsi di perangkat dengan frasa sandi Anda sebelum dikirim (PBKDF2-SHA256 dengan 600.000 putaran, lalu ChaCha20-Poly1305), sehingga penyedia penyimpanan hanya menyimpan byte yang tidak bisa dibacanya.</p>
+
+<h2>Menyiapkannya</h2>
+<p>Lakukan ini di setiap perangkat: aplikasi desktop, aplikasi web, serta aplikasi iPhone dan iPad. Aplikasi Android belum memiliki sinkronisasi cloud; pasang aplikasi web di Android sebagai gantinya.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Desktop dan web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Pengaturan, Sinkronisasi cloud: Penyimpanan Dropbox atau WebDAV, frasa sandi, Masuk dengan Dropbox, dan Gunakan aplikasi Dropbox Anda sendiri" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone dan iPad">
+<p>Buka Pengaturan, lalu <span class="path">Sinkronisasi cloud</span>. Langkah-langkahnya sama seperti di bawah.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Belum tersedia. Gunakan <a href="/docs/sync/wifi-sync">sinkronisasi Wi-Fi</a>, atau <a href="https://dolisty.app/app/">aplikasi web</a> yang dipasang di ponsel, yang memiliki sinkronisasi cloud.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Buka <span class="path">Pengaturan → Sinkronisasi cloud</span> lalu pilih <span class="path">Dropbox (folder Aplikasi)</span> atau <span class="path">WebDAV (Nextcloud dan lainnya)</span>.</li>
+<li>Ketik frasa sandi minimal 8 karakter, sama di setiap perangkat. Tidak ada yang bisa memulihkannya: tanpanya, salinan di cloud tidak bisa dibaca (tugas di perangkat Anda tetap ada).</li>
+<li><b>Dropbox:</b> klik <span class="path">Masuk dengan Dropbox</span> lalu izinkan Dolisty. Aplikasi web langsung kembali; aplikasi desktop menampilkan <span class="path">Kode dari Dropbox</span>, tempat Anda menempelkan kode yang ditampilkan Dropbox, lalu klik <span class="path">Selesaikan masuk</span>. Dolisty hanya bisa melihat foldernya sendiri (<em>Apps/Dolisty</em>), tidak pernah bagian lain dari Dropbox Anda.<br><b>WebDAV:</b> ketik <span class="path">Alamat folder</span> (untuk Nextcloud, <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), nama pengguna, dan kata sandi aplikasi Anda, lalu klik <span class="path">Hubungkan</span>. Untuk aplikasi web, server harus mengizinkan permintaan dari <code>https://dolisty.app</code> (CORS).</li>
+<li>Pengaturan menampilkan <em>Sinkronisasi cloud aktif</em> dan waktu sinkronisasi terakhir. <span class="path">Sinkronkan sekarang</span> langsung menyinkronkan.</li>
+</ol>
+
+<h2>Cara kerjanya</h2>
+<ul>
+<li>Dolisty menyimpan satu file, <code>dolisty.sync</code>, di folder itu.</li>
+<li>Setiap perangkat membacanya setiap 30 detik dan beberapa detik setelah Anda mengubah sesuatu, menggabungkannya dengan tugasnya sendiri (suntingan terbaru dari setiap catatan yang menang), dan menuliskannya kembali hanya jika tidak ada perangkat lain yang menulis di antaranya.</li>
+<li>Perangkat dengan frasa sandi yang salah menolak file itu dan tidak pernah menimpanya.</li>
+<li>Pengaturan dan file lampiran tidak disinkronkan. Info masuk tetap tersimpan di pengaturan perangkat itu.</li>
+<li><span class="path">Matikan dan keluar</span> menghentikan sinkronisasi dan melupakan info masuk; tugas Anda tetap di perangkat.</li>
+</ul>
+
+<h2>Gunakan aplikasi Dropbox Anda sendiri</h2>
+<p>Dropbox hanya mengizinkan aplikasi baru ditautkan oleh sejumlah orang terbatas sampai aplikasi itu disetujui. Jika masuk gagal karena alasan itu, buat aplikasi Dropbox sendiri dalam beberapa menit; hanya Anda yang akan memakainya. Buka <span class="path">Gunakan aplikasi Dropbox Anda sendiri</span> di bawah tombol masuk:</p>
+<ol class="steps">
+<li>Klik <span class="path">Buka Dropbox App Console</span>, lalu <span class="path">Create app → Scoped access → App folder</span>. Beri nama apa saja tanpa kata "Dropbox", misalnya <em>Dolisty sync Anna</em>.</li>
+<li>Di tab <span class="path">Permissions</span>, centang <code>files.content.read</code> dan <code>files.content.write</code>, lalu <span class="path">Submit</span>.</li>
+<li>Di tab <span class="path">Settings</span>, biarkan <span class="path">Allow public clients (PKCE)</span> aktif. Aplikasi desktop dan ponsel tidak memerlukan alamat pengalihan. Untuk aplikasi web, tambahkan <code>https://dolisty.app/app/</code> di bawah <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Salin <span class="path">App key</span> (jangan pernah App secret) ke kolom <span class="path">Kunci aplikasi</span> di Dolisty, di setiap perangkat. Perangkat yang memakai aplikasi Dropbox berbeda tidak saling melihat, karena setiap aplikasi memiliki foldernya sendiri.</li>
+</ol>
+<p>Aplikasi itu boleh tetap berstatus pengembangan: aplikasi hanya ditautkan ke akun Anda sendiri.</p>
+
+<h2>Mengapa Dropbox dan WebDAV</h2>
+<p>Dropbox adalah satu-satunya penyedia besar yang proses masuknya bisa berjalan sepenuhnya di peramban tanpa server perantara dan tetap dalam keadaan masuk. Proses masuk Google Drive di peramban memerlukan rahasia yang disimpan di server atau masuk ulang setiap jam, OneDrive mengeluarkan aplikasi peramban setiap 24 jam, MEGA akan memerlukan kata sandi Anda, dan iCloud memerlukan program pengembang Apple yang berbayar. WebDAV mencakup semua orang yang meng-hosting penyimpanannya sendiri.</p>

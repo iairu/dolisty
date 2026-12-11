@@ -1,0 +1,45 @@
+<!--
+title: Webhook
+new: 0.5.7
+seo: 串接 Zapier、Make、n8n 和 Slack 的 Webhook
+description: 把 Dolisty 任務變更傳送到 Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 或你的伺服器。
+-->
+<p>Webhook 是一個網址，當任務被新增、完成、重新開啟、變更或刪除時，Dolisty 就會傳送資料到這個網址。你可以用它透過 Zapier 或 Make 在試算表中新增一列、執行 n8n 工作流程、透過 Home Assistant 讓燈閃一下，或發文到 Slack 或 Discord 頻道。</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>Webhook 可以在 Windows、Mac 和 Linux App 中使用，並能傳送到任何網址。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhook 在網頁 App 中也能使用，但瀏覽器可能會封鎖拒絕接受網頁請求的服務。Slack 就是如此；要用 Slack 請使用桌面 App。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>手機 App 不會傳送 Webhook。你在手機上做的變更也不會由電腦代為傳送，因為每台裝置只會傳送自己的變更。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>新增 Webhook</h2>
+<ol class="steps">
+<li>開啟側邊欄中的<span class="path">整合</span>，並點一下 <span class="path">Webhook</span> 卡片。</li>
+<li>為 Webhook 命名，並貼上服務提供的網址，例如 Zapier 的 <em>Catch Hook</em> 網址或 Slack 的 incoming webhook。</li>
+<li>在<span class="path">在以下情況傳送</span>下勾選事件：<em>新增了任務</em>、<em>完成了任務</em>、<em>重新開啟了任務</em>、<em>任務有變更</em>、<em>刪除了任務</em>。</li>
+<li>你也可以把它限制在某一個<span class="path">專案</span>。</li>
+<li>點一下<span class="path">傳送測試</span>，並確認服務有收到。<span class="path">移除</span>會刪除 Webhook；名稱前面的核取方塊則可以暫停它。</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Webhook 設定：一個把已完成任務傳送到 Google 試算表的 Zapier Webhook，以及一個用於 Launch 專案的 Slack Webhook，每個都有在以下情況傳送、專案、簽署請求、傳送測試和移除"><figcaption>兩個 Webhook：已完成的任務傳送到 Zapier，Launch 專案中新增和完成的任務傳送到 Slack。</figcaption></figure>
+
+<h2>會傳送什麼</h2>
+<p>Dolisty 會從網址辨識服務，並傳送該服務所預期的內容：</p>
+<ul>
+<li><b>Zapier、Make、n8n、Pipedream、Home Assistant</b> 或你自己的伺服器會收到 JSON：<code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>。事件也會放在 <code>X-Dolisty-Event</code> 標頭中。</li>
+<li><b>IFTTT</b>（<code>maker.ifttt.com/trigger/…</code>）會收到 <code>value1</code>（標題）、<code>value2</code>（事件）和 <code>value3</code>（到期日或專案）。</li>
+<li><b>Slack</b> 和 <b>Discord</b> 的 incoming webhook 會收到一則簡短訊息，例如<em>Completed: Send the invoice (Work)</em>。</li>
+</ul>
+<h3>簽署的請求</h3>
+<p>點一下<span class="path">簽署請求</span>，即可加入 <code>X-Dolisty-Signature: sha256=…</code> 標頭：這是以 App 顯示給你的密鑰對請求內容計算的 HMAC-SHA256，與 GitHub 簽署其 Webhook 的方式相同。在你的伺服器上驗證它，就能確定請求來自你的 Dolisty。</p>
+
+<h2>注意事項</h2>
+<ul>
+<li>只會傳送在這台裝置上做的變更。透過同步收到的變更，已經由做出變更的那台裝置傳送過了，所以不會重複傳送。</li>
+<li>請求會直接從你的裝置傳送到網址，絕不會經過 Dolisty 伺服器。每次儲存後最多傳送 50 個請求，所以大量匯入不會灌爆頻道。</li>
+<li>Webhook 會與裝置本身的設定一起保存。它們不會同步到你的其他裝置，也不會包含在匯出中。</li>
+</ul>

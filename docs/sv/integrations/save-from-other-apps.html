@@ -1,0 +1,41 @@
+<!--
+title: Spara från andra appar
+seo: Spara webbsidor, mejl och text i Dolisty
+description: Gör en webbsida, en markering, ett mejl eller ett delat meddelande till en uppgift i Dolisty: bokmärket Spara i Dolisty, .eml-filer, Mac-tjänster, delningsmenyn.
+-->
+<p>Allt du sparar hamnar i <a href="/docs/organize/smart-views#inbox">Inkorgen</a> som en uppgift: titeln, länken och eventuell markerad text eller meddelande i anteckningarna.</p>
+
+<h2>Från webbläsaren: bokmärket Spara i Dolisty</h2>
+<ol class="steps">
+<li>Öppna <span class="path">Inställningar → Spara från andra appar</span> och klicka på <span class="path">Kopiera bokmärket ”Spara i Dolisty”</span>.</li>
+<li>Skapa ett nytt bokmärke i webbläsaren (visa bokmärkesfältet med <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), döp det till <em>Spara i Dolisty</em> och klistra in den kopierade texten som adress.</li>
+<li>Klicka på bokmärket på valfri sida. Sidans titel, dess adress och eventuell text som du har markerat blir en uppgift.</li>
+</ol>
+<p>Bokmärket fungerar i alla webbläsare och går till appen för Windows, Linux eller Mac (som startar om den är stängd) eller till webbappen. Bakom kulisserna öppnar det en <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>-länk, som skript och andra appar också kan öppna; webbappen läser samma fält från <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Inställningar, Data och Spara från andra appar, med knappen för att kopiera bokmärket Spara i Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>Mejl</h2>
+<p>Spara ett mejl som en <code>.eml</code>-fil och släpp det på Dolistys fönster: ämnet blir titeln, och avsändare, datum och meddelande hamnar i anteckningarna. Dra meddelanden direkt ut ur Thunderbird eller Apple Mail, eller använd <span class="path">Ladda ned meddelande</span> i Gmail och <span class="path">Spara som</span> i Outlook på webben.</p>
+
+<h2>Per plattform</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Tjänster-menyn:</b> markera text i valfri app och välj sedan <span class="path">Appmenyn → Tjänster → Spara i Dolisty</span>, eller högerklicka på den och välj <span class="path">Tjänster → Spara i Dolisty</span>.</li>
+<li><b>Mejl:</b> öppna en <code>.eml</code>-fil med Dolisty från Finder, eller släpp den på Dolistys symbol i Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows och Linux">
+<p>Installationsprogrammet registrerar länktypen <code>dolisty:</code>, så att bokmärket och skript kan öppna Dolisty. Släpp <code>.eml</code>-filer på fönstret.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Tryck på <span class="path">Dela</span> i valfri app och välj <span class="path">Dolisty</span>: en webbsida, ett mejl eller ett meddelande blir en uppgift.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<p>Använd bokmärket i Safari: lägg till det som bokmärke och öppna det sedan från bokmärkena när du är på en sida. Det öppnar webbappen, eller den inbyggda appen om länktypen är registrerad.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Den installerade webbappen på Android visas i delningsmenyn. Bokmärket öppnar webbappen när ingen datorapp är installerad.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Röstinmatning på mobilen och det globala kortkommandot för snabbtillägg på datorn är andra snabba vägar in; se <a href="/docs/tasks/quick-add#where-to-type">Snabbtillägg</a>.</p>

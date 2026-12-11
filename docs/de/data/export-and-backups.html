@@ -1,0 +1,31 @@
+<!--
+title: Export und Sicherungen
+seo: Aufgaben exportieren und Dolisty automatisch sichern
+description: Exportiere Dolisty als JSON-Sicherung, als wieder importierbare CSV, als Textgliederung oder .ics-Kalender und schalte den automatischen Export ein.
+-->
+<h2>Exportieren</h2>
+<p>Öffne <span class="path">Einstellungen → Daten</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Einstellungen, Daten: JSON-Sicherung exportieren, CSV exportieren, Textliste exportieren und Importieren" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Schaltfläche</th><th>Schreibt</th><th>Wofür</th></tr></thead>
+<tbody>
+<tr><td><span class="path">JSON-Sicherung exportieren…</span></td><td>Alles: Aufgaben, Projekte, Abschnitte, Filter, Gewohnheiten, Vorlagen, Verlauf und Einstellungen</td><td>Sicherungen und Umzug auf ein anderes Gerät</td></tr>
+<tr><td><span class="path">CSV exportieren…</span></td><td>Alle Aufgaben mit allen Feldern, in einer CSV-Datei, die sich wieder importieren lässt</td><td>Tabellenkalkulationen, andere Apps</td></tr>
+<tr><td><span class="path">Textliste exportieren…</span></td><td>Offene Aufgaben als Gliederung mit Aufzählungszeichen und Tab-Einrückungen</td><td>Notiz-Apps, E-Mail, Drucken</td></tr>
+<tr><td><span class="path">Aufgaben mit Datum als .ics exportieren…</span> (unter „Kalender“)</td><td>Aufgaben mit Datum als Kalendertermine</td><td>Kalender-Apps; siehe <a href="/docs/integrations/calendar-feeds">Kalender-Feeds</a></td></tr>
+</tbody>
+</table>
+<p>Die Handy-Apps exportieren und importieren dieselbe JSON-Sicherung in ihren Einstellungen. In der Web-App werden Exporte vom Browser heruntergeladen.</p>
+
+<h2>Automatischer Export</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Hake unter <span class="path">Einstellungen → Automatischer Export</span> <span class="path">Sicherungsdatei nach Zeitplan schreiben</span> an, lege den Abstand in Minuten fest und klicke auf <span class="path">Ordner wählen…</span>. Dolisty schreibt dort nach diesem Zeitplan und beim Beenden eine JSON-Sicherung. Wähle einen Ordner, der gesichert oder synchronisiert wird (OneDrive, iCloud Drive, Dropbox, ein NAS), dann hast du Sicherungen, um die du dich nie kümmern musst.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Handys und Web">
+<p>Der automatische Export braucht einen Ordner, in den er schreiben kann, und ist daher nur in den Desktop-Apps verfügbar. Exportiere auf Handys und in der Web-App ab und zu eine Sicherung oder schalte die <a href="/docs/sync">Synchronisierung</a> ein, damit ein anderes Gerät eine Kopie hat.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Eine Sicherung wiederherstellen</h2>
+<p>Importiere die JSON-Sicherung mit <span class="path">Einstellungen → Daten → Importieren…</span>. Ihre Einträge werden mit deinen vorhandenen zusammengeführt; importierst du dieselbe Sicherung zweimal, wird also nichts verdoppelt.</p>

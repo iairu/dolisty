@@ -1,0 +1,41 @@
+<!--
+title: Flux de calendrier (.ics)
+nav: Flux de calendrier
+seo: Flux de calendrier : export .ics en direct et abonnements
+description: Gardez une vue calendrier dans un fichier .ics en direct et bidirectionnel, une copie .ics des tâches datées, et affichez vos agendas Google, Outlook et iCloud.
+-->
+<p>Dolisty parle iCalendar (<code>.ics</code>), le format que lisent toutes les apps de calendrier. Les flux de calendrier vont dans les deux sens : vos tâches vers d’autres calendriers, et les événements d’autres calendriers vers les vues calendrier de Dolisty.</p>
+
+<h2>Fichier .ics en direct d’une vue calendrier</h2>
+<div class="callout new"><p><b>Nouveau dans la 0.5.7.</b> N’importe quelle vue calendrier (À venir, un projet, une étiquette ou un filtre enregistré) peut être gardée dans un fichier <code>.ics</code> en direct, synchronisé dans les deux sens. Ordinateur uniquement.</p></div>
+<ol class="steps">
+<li>Ouvrez la liste voulue et passez-la en <a href="/docs/views/calendar">vue calendrier</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Cliquez sur <span class="path">Synchroniser…</span> à l’extrémité droite de la barre du calendrier et choisissez <span class="path">Garder dans un fichier .ics en direct…</span>.</li>
+<li>Choisissez où enregistrer le fichier. Dolisty y écrit aussitôt les tâches de cette vue et le réécrit après chaque changement. Les tâches avec une heure deviennent des événements de leur <a href="/docs/tasks/dates-and-repeats#durations">durée</a>, les tâches qui n’ont qu’une date deviennent des événements sur la journée entière, et les tâches qui s’étendent sur plusieurs jours gardent leur durée.</li>
+<li>Ouvrez le fichier comme calendrier dans Thunderbird, Evolution, Outlook ou Calendrier d’Apple, ou gardez-le dans un dossier synchronisé.</li>
+</ol>
+<p>Il fonctionne dans les deux sens : Dolisty relit le fichier dès qu’il change sur le disque (en 2 secondes environ, et au moins une fois par minute) : déplacer, renommer ou modifier un événement dans une app qui écrit dans le fichier, comme Thunderbird ou Evolution, modifie donc la tâche dans Dolisty. Les apps abonnées au fichier sont invitées à l’actualiser toutes les 15 minutes. <span class="path">Paramètres → Synchronisation du calendrier</span> le liste avec <span class="path">Synchroniser maintenant</span>, <span class="path">Arrêter</span> et <span class="path">Afficher le fichier</span>.</p>
+<p>L’abonnement <em>À partir de l’URL</em> de Google Agenda est en lecture seule et exige une adresse publique : pour Google, utilisez plutôt la <a href="/docs/integrations/google-calendar">synchronisation avec Google Agenda</a>.</p>
+
+<h2>Garder une copie .ics de chaque tâche datée</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Ordinateur">
+<p>Dans <span class="path">Paramètres → Calendriers → Garder une copie .ics</span>, cliquez sur <span class="path">Choisir un fichier…</span>. Dolisty écrit chaque tâche datée dans ce fichier et le réécrit après chaque changement. Abonnez-vous au fichier depuis Outlook, Thunderbird ou Calendrier d’Apple, ou gardez-le dans un dossier synchronisé. <span class="path">Arrêter</span> le désactive. <span class="path">Exporter les tâches datées en .ics…</span> écrit plutôt une copie ponctuelle.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>L’app web ne peut pas tenir un fichier à jour, mais <span class="path">Paramètres → Calendriers → Exporter les tâches datées en .ics…</span> télécharge une copie que vous pouvez importer dans n’importe quel calendrier.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android et iPhone">
+<p>Les apps mobiles n’écrivent pas de fichiers <code>.ics</code>. Gardez le flux sur un ordinateur, ou utilisez l’export de l’app web.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>En ligne de commande, <code>dolisty export-ics ~/tasks.ics</code> écrit le même fichier, prêt pour un script planifié.</p>
+
+<h2>Afficher d’autres calendriers dans Dolisty</h2>
+<p>Les événements de vos autres calendriers peuvent s’afficher en gris dans les vues calendrier de Dolisty, à côté de vos tâches. Ils sont relus toutes les 10 minutes et ne sont jamais modifiés par Dolisty.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Paramètres, Calendriers : Afficher les événements de, avec Ajouter un fichier .ics et Exporter les tâches datées en .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Par adresse</b> (ordinateur) : collez l’adresse iCal secrète d’un calendrier (<code>https://…</code> ou <code>webcal://…</code>) sous <span class="path">Paramètres → Calendriers → Afficher les événements de</span> et cliquez sur <span class="path">Suivre</span>. Dans Google Agenda, ouvrez <span class="path">Paramètres et partage</span> de l’agenda et copiez l’<em>Adresse secrète au format iCal</em>. Dans Outlook, publiez le calendrier (<span class="path">Paramètres → Calendrier → Calendriers partagés → Publier un calendrier</span>) et copiez son lien ICS. Dans iCloud, partagez le calendrier en tant que calendrier public et copiez son lien.</li>
+<li><b>Depuis un fichier :</b> cliquez sur <span class="path">Ajouter un fichier .ics…</span> et choisissez un calendrier exporté en <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Relire</span> actualise tout de suite ; <span class="path">Retirer</span> arrête de suivre un calendrier. Pour faire entrer les événements d’un calendrier sous forme de tâches, <a href="/docs/data/import">importez</a> plutôt le fichier <code>.ics</code>.</p>

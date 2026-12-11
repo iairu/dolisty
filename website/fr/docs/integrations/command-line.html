@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr" data-docs="/fr/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Référence de la ligne de commande (CLI) de Dolisty · Documentation Dolisty</title>
+<meta name="description" content="Utilisez Dolisty depuis PowerShell, le Terminal ou un script : ajoutez, listez avec des filtres, terminez, importez et exportez en CSV, texte et .ics.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/command-line">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/command-line">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/command-line">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/command-line">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/command-line">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/command-line">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/command-line">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/command-line">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/command-line">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/command-line">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/command-line">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/command-line">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/command-line">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/command-line">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Référence de la ligne de commande (CLI) de Dolisty · Documentation Dolisty">
+<meta property="og:description" content="Utilisez Dolisty depuis PowerShell, le Terminal ou un script : ajoutez, listez avec des filtres, terminez, importez et exportez en CSV, texte et .ics.">
+<meta property="og:url" content="https://dolisty.app/fr/docs/integrations/command-line">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentation de Dolisty : des guides pour chaque fonctionnalité sur Windows, Mac, Linux, Android, iPhone et le web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Référence de la ligne de commande (CLI) de Dolisty · Documentation Dolisty">
+<meta name="twitter:description" content="Utilisez Dolisty depuis PowerShell, le Terminal ou un script : ajoutez, listez avec des filtres, terminez, importez et exportez en CSV, texte et .ics.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/fr/docs/integrations/command-line#page","url":"https://dolisty.app/fr/docs/integrations/command-line","name":"Ligne de commande","headline":"Ligne de commande","description":"Utilisez Dolisty depuis PowerShell, le Terminal ou un script : ajoutez, listez avec des filtres, terminez, importez et exportez en CSV, texte et .ics.","inLanguage":"fr","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/command-line#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/fr/docs"},{"@type":"ListItem","position":3,"name":"Intégrations","item":"https://dolisty.app/fr/docs/integrations"},{"@type":"ListItem","position":4,"name":"Ligne de commande","item":"https://dolisty.app/fr/docs/integrations/command-line"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Aller au contenu</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/fr/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Rechercher dans la documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher dans la documentation</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Fonctionnalités</a>
+      <a href="/app/" class="opt">App web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Langue"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Français</span></summary><div class="lang__menu"><p class="lang__title">Langue</p><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Télécharger</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu de la documentation"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sections de la documentation">
+    <div class="tabs__in">
+      <a href="/fr/docs/getting-started">Premiers pas</a>
+      <a href="/fr/docs/tasks">Tâches</a>
+      <a href="/fr/docs/organize">Organiser</a>
+      <a href="/fr/docs/views">Vues</a>
+      <a href="/fr/docs/focus">Concentration et mode jeu</a>
+      <a href="/fr/docs/sync">Synchronisation et partage</a>
+      <a href="/fr/docs/integrations" aria-current="true">Intégrations</a>
+      <a href="/fr/docs/data">Vos données</a>
+      <a href="/fr/docs/customize">Personnaliser</a>
+      <a href="/fr/docs/help">Obtenir de l’aide</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Docs">
+    <nav>
+<a class="side__home" href="/fr/docs">Accueil de la documentation</a>
+<p class="side__title">Intégrations</p>
+<ul class="side__list"><li><a href="/fr/docs/integrations">Vue d’ensemble</a></li><li><a href="/fr/docs/integrations/integrations-page">Page Intégrations <span class="dot-new" title="nouveau">nouveau</span></a></li><li><a href="/fr/docs/integrations/calendar-feeds">Flux de calendrier</a></li><li><a href="/fr/docs/integrations/google-calendar">Synchronisation Google Agenda <span class="dot-new" title="nouveau">nouveau</span></a></li><li><a href="/fr/docs/integrations/assistant">Assistant (Ollama)</a></li><li><a href="/fr/docs/integrations/claude-mcp">Apps d’IA (MCP)</a></li><li><a href="/fr/docs/integrations/webhooks">Webhooks <span class="dot-new" title="nouveau">nouveau</span></a></li><li><a href="/fr/docs/integrations/save-from-other-apps">Enregistrer depuis d’autres apps</a></li><li><a href="/fr/docs/integrations/command-line" aria-current="page">Ligne de commande</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Dolisty</a></li><li><a href="/fr/docs">Docs</a></li><li><a href="/fr/docs/integrations">Intégrations</a></li><li><span aria-current="page">Ligne de commande</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Ligne de commande</h1>
+        <p class="lede">Utilisez Dolisty depuis PowerShell, le Terminal ou un script : ajoutez, listez avec des filtres, terminez, importez et exportez en CSV, texte et .ics.</p>
+      </header>
+      <div class="prose">
+<p>Le même programme <code>dolisty</code> qui ouvre la fenêtre fonctionne aussi dans un terminal ou un script, sur le même fichier de données. Une fenêtre ouverte prend en compte les changements toute seule.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commandes</h2>
+<table>
+<thead><tr><th>Commande</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Ajoute une tâche. La <a href="/fr/docs/tasks/quick-add">syntaxe de l’ajout rapide</a> fonctionne : dates, heures, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Liste les tâches ouvertes : <code>today</code> (par défaut), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, ou une <a href="/fr/docs/organize/filters">requête de filtre</a> comme <code>"p1 | (today &amp; @work)"</code>. Chaque ligne commence par l’identifiant court de la tâche.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Termine une tâche, désignée par les premiers caractères de son identifiant.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Importe un CSV Todoist, TickTick ou To Do/Outlook, un <code>.ics</code>, une liste <code>.txt</code> ou <code>.md</code>, ou une sauvegarde ou un CSV Dolisty. Voir <a href="/fr/docs/data/import">Importer</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Écrit les tâches datées dans un fichier iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Écrit toutes les tâches dans un CSV qui peut être réimporté.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Écrit les tâches ouvertes sous forme de liste à tirets, en retrait par tabulations.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Ajoute une liste à puces ou en retrait depuis un fichier, ou depuis l’entrée standard.</td></tr>
+<tr><td><code>mcp</code></td><td>Lance le <a href="/fr/docs/integrations/claude-mcp">serveur MCP</a> pour Claude et les autres apps d’IA (seulement s’il est activé dans Intégrations).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>L’aide et la version.</td></tr>
+</tbody>
+</table>
+
+<h2 id="run-it-on-your-platform"><a class="anchor" href="#run-it-on-your-platform" aria-hidden="true" tabindex="-1">#</a>L’utiliser sur votre plateforme</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Plateforme"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows">Windows</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="linux">Linux</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="android ios web">Téléphones et web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows"><p class="os-tabs__label">Windows</p>
+<div class="callout new"><p><b>Nouveau dans la 0.5.7.</b> L’installateur ajoute <code>C:\Program Files\Dolisty\</code> au <code>PATH</code> du système (et l’en retire à la désinstallation) : <code>dolisty</code> fonctionne donc dans PowerShell, Windows Terminal et l’Invite de commandes. Il attend la fin de la commande, affiche sa sortie dans la même fenêtre et renvoie le code de sortie à votre script.</p></div>
+<p>Ouvrez une <em>nouvelle</em> fenêtre de terminal après l’installation, car les fenêtres déjà ouvertes ne voient pas le changement, et tapez <code>dolisty help</code>.</p>
+<p>Si PowerShell indique toujours <em>Le terme « dolisty » n’est pas reconnu</em>, utilisez le bouton décrit plus bas, ou appelez le programme par son chemin complet :</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>Le programme se trouve dans l’app. Cliquez sur <span class="path">Ajouter la commande dolisty</span> dans les Paramètres (voir plus bas), qui le relie à <code>/usr/local/bin/dolisty</code>. macOS peut demander votre mot de passe administrateur. Ouvrez ensuite une nouvelle fenêtre de Terminal et tapez <code>dolisty help</code>.</p>
+<p>Pour faire la même chose à la main :</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="linux"><p class="os-tabs__label">Linux</p>
+<p>Le <code>.deb</code> installe <code>/usr/bin/dolisty</code> : il n’y a donc rien à faire. Avec l’AppImage, cliquez sur <span class="path">Ajouter la commande dolisty</span> dans les Paramètres (voir plus bas). Le bouton relie <code>~/.local/bin/dolisty</code> à l’AppImage. Si rien ne place encore <code>~/.local/bin</code> dans votre <code>PATH</code>, il ajoute une ligne à <code>~/.profile</code>, et vous devez vous déconnecter puis vous reconnecter une fois.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="android ios web"><p class="os-tabs__label">Téléphones et web</p>
+<p>La ligne de commande n’existe que sous Windows, Mac et Linux. Pour ajouter des tâches depuis des scripts ailleurs, ouvrez un lien <code>dolisty:add?title=…</code> ou <code>https://dolisty.app/app/?add&amp;title=…</code> ; voir <a href="/fr/docs/integrations/save-from-other-apps">Enregistrer depuis d’autres apps</a>.</p>
+</div>
+</div>
+
+<h2 id="set-it-up-from-settings"><a class="anchor" href="#set-it-up-from-settings" aria-hidden="true" tabindex="-1">#</a>La configurer depuis les Paramètres</h2>
+<p>Sous Windows, Mac et Linux, <span class="path">Paramètres → Commande de terminal</span> indique si un terminal trouve Dolisty :</p>
+<ul>
+<li><b>Prêt : un nouveau terminal lance cette copie de Dolisty.</b> Rien à faire. Le bouton affiche <span class="path">Réparer</span>, au cas où quelque chose changerait plus tard.</li>
+<li><b>Un terminal lance une autre copie de Dolisty</b>, suivi de son chemin. Une installation plus ancienne passe en premier dans votre <code>PATH</code>. Cliquez sur le bouton pour faire pointer la commande vers cette copie.</li>
+<li><b>Non configuré : un terminal ne trouve pas encore dolisty.</b> Cliquez sur <span class="path">Ajouter la commande dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="La section Commande de terminal des Paramètres, qui indique « Non configuré : un terminal ne trouve pas encore dolisty. » avec le bouton Ajouter la commande dolisty" width="840" height="120" loading="lazy" decoding="async"><figcaption>Paramètres → Commande de terminal, avant la configuration de la commande.</figcaption></figure>
+<p>Sous Windows, le bouton ajoute le dossier de Dolisty au <code>PATH</code> de votre propre utilisateur, sans droits d’administrateur, et affiche <em>C’est fait. Ouvrez une nouvelle fenêtre de terminal et tapez dolisty help.</em></p>
+
+<h2 id="scripting"><a class="anchor" href="#scripting" aria-hidden="true" tabindex="-1">#</a>Scripts</h2>
+<ul>
+<li>Définissez <code>DOLISTY_HOME</code> pour utiliser un autre dossier de données que celui par défaut.</li>
+<li>Envoyez une liste par un tube : <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Exportez un calendrier toutes les heures avec le Planificateur de tâches, launchd ou cron : <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> ouvre la fenêtre d’ajout rapide, pour un raccourci clavier de votre choix (pratique sous Wayland).</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Mis à jour le 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/fr/integrations/command-line.html">Modifier cette page sur GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Une erreur ou un oubli ? Dites-le-nous</a>
+      </div>
+      <nav class="pager" aria-label="Page précédente et suivante">
+        <a class="pager__prev" href="/fr/docs/integrations/save-from-other-apps" rel="prev"><span>Précédent</span><b>Enregistrer depuis d’autres apps</b></a>
+        <a class="pager__next" href="/fr/docs/data" rel="next"><span>Suivant</span><b>Vos données</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p class="toc__title">Sur cette page</p>
+    <nav><ul><li class="l2"><a href="#commands">Commandes</a></li><li class="l2"><a href="#run-it-on-your-platform">L’utiliser sur votre plateforme</a></li><li class="l2"><a href="#set-it-up-from-settings">La configurer depuis les Paramètres</a></li><li class="l2"><a href="#scripting">Scripts</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Aucun résultat pour « {q} ». Essayez un autre mot, ou &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;posez la question sur GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Rechercher, par exemple répéter, synchronisation, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Rechercher dans la documentation"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tapez pour chercher dans toutes les pages, ou allez directement à une section :</p>
+        <div class="search__quick"><a href="/fr/docs/getting-started">Premiers pas</a><a href="/fr/docs/tasks">Tâches</a><a href="/fr/docs/organize">Organiser</a><a href="/fr/docs/views">Vues</a><a href="/fr/docs/focus">Concentration et mode jeu</a><a href="/fr/docs/sync">Synchronisation et partage</a><a href="/fr/docs/integrations">Intégrations</a><a href="/fr/docs/data">Vos données</a><a href="/fr/docs/customize">Personnaliser</a><a href="/fr/docs/help">Obtenir de l’aide</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Libre et gratuit, sous licence MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/fr/docs">Docs</a>
+      <a href="/fr/docs/help">Obtenir de l’aide</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Envoyer un commentaire</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versions</a>
+      <a href="/feature-gaps">Fonctionnalités manquantes</a>
+      <a href="/trust">Confidentialité et confiance</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Langue"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Français</span></summary><div class="lang__menu"><p class="lang__title">Langue</p><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

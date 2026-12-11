@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="sk" data-docs="/sk/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooky pre Zapier, Make, n8n a Slack · Dokumentácia Dolisty</title>
+<meta name="description" content="Posielajte zmeny úloh z Dolisty do Zapieru, Make, n8n, IFTTT, Home Assistant, Slacku, Discordu alebo na vlastný server, voliteľne s podpisom HMAC.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/sk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/webhooks">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/webhooks">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/webhooks">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/webhooks">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/webhooks">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/webhooks">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/webhooks">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/webhooks">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Webhooky pre Zapier, Make, n8n a Slack · Dokumentácia Dolisty">
+<meta property="og:description" content="Posielajte zmeny úloh z Dolisty do Zapieru, Make, n8n, IFTTT, Home Assistant, Slacku, Discordu alebo na vlastný server, voliteľne s podpisom HMAC.">
+<meta property="og:url" content="https://dolisty.app/sk/docs/integrations/webhooks">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentácia Dolisty: návody ku každej funkcii pre Windows, Mac, Linux, Android, iPhone a web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Webhooky pre Zapier, Make, n8n a Slack · Dokumentácia Dolisty">
+<meta name="twitter:description" content="Posielajte zmeny úloh z Dolisty do Zapieru, Make, n8n, IFTTT, Home Assistant, Slacku, Discordu alebo na vlastný server, voliteľne s podpisom HMAC.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/sk/docs/integrations/webhooks#page","url":"https://dolisty.app/sk/docs/integrations/webhooks","name":"Webhooky","headline":"Webhooky","description":"Posielajte zmeny úloh z Dolisty do Zapieru, Make, n8n, IFTTT, Home Assistant, Slacku, Discordu alebo na vlastný server, voliteľne s podpisom HMAC.","inLanguage":"sk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/webhooks#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentácia","item":"https://dolisty.app/sk/docs"},{"@type":"ListItem","position":3,"name":"Integrácie","item":"https://dolisty.app/sk/docs/integrations"},{"@type":"ListItem","position":4,"name":"Webhooky","item":"https://dolisty.app/sk/docs/integrations/webhooks"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Preskočiť na obsah</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/sk/docs">Dokumentácia</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Hľadať v dokumentácii"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Hľadať v dokumentácii</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkcie</a>
+      <a href="/app/" class="opt">Webová aplikácia</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Jazyk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Slovenčina</span></summary><div class="lang__menu"><p class="lang__title">Jazyk</p><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Stiahnuť</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentácie"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sekcie dokumentácie">
+    <div class="tabs__in">
+      <a href="/sk/docs/getting-started">Začíname</a>
+      <a href="/sk/docs/tasks">Úlohy</a>
+      <a href="/sk/docs/organize">Organizácia</a>
+      <a href="/sk/docs/views">Zobrazenia</a>
+      <a href="/sk/docs/focus">Sústredenie a herný režim</a>
+      <a href="/sk/docs/sync">Synchronizácia a zdieľanie</a>
+      <a href="/sk/docs/integrations" aria-current="true">Integrácie</a>
+      <a href="/sk/docs/data">Vaše dáta</a>
+      <a href="/sk/docs/customize">Prispôsobenie</a>
+      <a href="/sk/docs/help">Získať pomoc</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentácia">
+    <nav>
+<a class="side__home" href="/sk/docs">Úvod dokumentácie</a>
+<p class="side__title">Integrácie</p>
+<ul class="side__list"><li><a href="/sk/docs/integrations">Prehľad</a></li><li><a href="/sk/docs/integrations/integrations-page">Stránka Integrácie <span class="dot-new" title="nové">nové</span></a></li><li><a href="/sk/docs/integrations/calendar-feeds">Kalendárové kanály</a></li><li><a href="/sk/docs/integrations/google-calendar">Synchronizácia s Kalendárom Google <span class="dot-new" title="nové">nové</span></a></li><li><a href="/sk/docs/integrations/assistant">Asistent (Ollama)</a></li><li><a href="/sk/docs/integrations/claude-mcp">AI aplikácie (MCP)</a></li><li><a href="/sk/docs/integrations/webhooks" aria-current="page">Webhooky <span class="dot-new" title="nové">nové</span></a></li><li><a href="/sk/docs/integrations/save-from-other-apps">Ukladanie z iných aplikácií</a></li><li><a href="/sk/docs/integrations/command-line">Príkazový riadok</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Navigačná cesta"><ol><li><a href="/">Dolisty</a></li><li><a href="/sk/docs">Dokumentácia</a></li><li><a href="/sk/docs/integrations">Integrácie</a></li><li><span aria-current="page">Webhooky</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Webhooky</h1><span class="badge-new">Novinka vo verzii 0.5.7</span>
+        <p class="lede">Posielajte zmeny úloh z Dolisty do Zapieru, Make, n8n, IFTTT, Home Assistant, Slacku, Discordu alebo na vlastný server, voliteľne s podpisom HMAC.</p>
+      </header>
+      <div class="prose">
+<p>Webhook je webová adresa, na ktorú Dolisty pošle správu, keď sa úloha pridá, splní, znova otvorí, zmení alebo odstráni. Použite ho na pridanie riadku do tabuľky cez Zapier alebo Make, spustenie workflow v n8n, bliknutie svetlom cez Home Assistant alebo poslanie správy do kanála v Slacku či Discorde.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platforma"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Počítač</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">Webová aplikácia</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android a iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Počítač</p>
+<p>Webhooky fungujú v aplikáciách pre Windows, Mac a Linux a môžu posielať na ľubovoľnú adresu.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">Webová aplikácia</p>
+<p>Webhooky fungujú aj vo webovej aplikácii, ale prehliadač môže blokovať služby, ktoré odmietajú požiadavky z webových stránok. Slack to robí; pre Slack použite aplikáciu pre počítač.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android a iPhone</p>
+<p>Aplikácie pre telefón webhooky neposielajú. Zmeny, ktoré urobíte v telefóne, nepošle ani váš počítač, pretože každé zariadenie posiela len vlastné zmeny.</p>
+</div>
+</div>
+
+<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>Pridanie webhooku</h2>
+<ol class="steps">
+<li>Otvorte <span class="path">Integrácie</span> v bočnom paneli a kliknite na kartu <span class="path">Webhooky</span>.</li>
+<li>Pomenujte webhook a vložte adresu zo služby, napríklad URL <em>Catch Hook</em> zo Zapieru alebo prichádzajúci webhook zo Slacku.</li>
+<li>V časti <span class="path">Poslať, keď</span> zaškrtnite udalosti: <em>úloha sa pridá</em>, <em>úloha sa dokončí</em>, <em>úloha sa znova otvorí</em>, <em>úloha sa zmení</em>, <em>úloha sa vymaže</em>.</li>
+<li>Ak chcete, obmedzte ho na jeden <span class="path">Projekt</span>.</li>
+<li>Kliknite na <span class="path">Poslať test</span> a skontrolujte, či ho služba dostala. <span class="path">Odstrániť</span> webhook vymaže; zaškrtávacie políčko pred jeho názvom ho pozastaví.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Nastavenie webhookov: webhook Zapier, ktorý posiela splnené úlohy do tabuľky Google, a webhook Slack pre projekt Launch, každý s Poslať, keď, Projekt, Podpisovať požiadavky, Poslať test a Odstrániť" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Dva webhooky: splnené úlohy do Zapieru a nové a splnené úlohy v projekte Launch do Slacku.</figcaption></figure>
+
+<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>Čo sa posiela</h2>
+<p>Dolisty rozpozná službu podľa adresy a pošle to, čo služba očakáva:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> alebo váš vlastný server dostanú JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Udalosť je aj v hlavičke <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) dostane <code>value1</code> (názov), <code>value2</code> (udalosť) a <code>value3</code> (dátum splnenia alebo projekt).</li>
+<li>Prichádzajúce webhooky <b>Slack</b> a <b>Discord</b> dostanú krátku správu, napríklad <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>Podpísané požiadavky</h3>
+<p>Kliknutím na <span class="path">Podpisovať požiadavky</span> pridáte hlavičku <code>X-Dolisty-Signature: sha256=…</code>: HMAC-SHA256 tela požiadavky s tajným kľúčom, ktorý vám aplikácia ukáže, rovnako ako GitHub podpisuje svoje webhooky. Overte ho na svojom serveri, aby ste mali istotu, že požiadavka prišla z vášho Dolisty.</p>
+
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>Dobré vedieť</h2>
+<ul>
+<li>Posielajú sa len zmeny urobené na tomto zariadení. Zmenu, ktorá príde synchronizáciou, už poslalo zariadenie, na ktorom vznikla, takže nič sa neposiela dvakrát.</li>
+<li>Požiadavky idú priamo z vášho zariadenia na adresu, nikdy nie cez server Dolisty. Po jednom uložení sa ich pošle najviac 50, takže veľký import nezaplaví kanál.</li>
+<li>Webhooky sa uchovávajú vo vlastných nastaveniach zariadenia. Nesynchronizujú sa do vašich ďalších zariadení a nie sú súčasťou exportov.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Aktualizované 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/sk/integrations/webhooks.html">Upraviť túto stránku na GitHube</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Niečo je zle alebo chýba? Dajte nám vedieť</a>
+      </div>
+      <nav class="pager" aria-label="Predchádzajúca a nasledujúca stránka">
+        <a class="pager__prev" href="/sk/docs/integrations/claude-mcp" rel="prev"><span>Predchádzajúca</span><b>AI aplikácie (MCP)</b></a>
+        <a class="pager__next" href="/sk/docs/integrations/save-from-other-apps" rel="next"><span>Nasledujúca</span><b>Ukladanie z iných aplikácií</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Na tejto stránke">
+    <p class="toc__title">Na tejto stránke</p>
+    <nav><ul><li class="l2"><a href="#add-a-webhook">Pridanie webhooku</a></li><li class="l2"><a href="#what-gets-sent">Čo sa posiela</a></li><li class="l3"><a href="#signed-requests">Podpísané požiadavky</a></li><li class="l2"><a href="#good-to-know">Dobré vedieť</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Pre „{q}“ sa nič nenašlo. Skúste iné slovo alebo sa &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;opýtajte na GitHube&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Hľadať v dokumentácii">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Hľadať v dokumentácii, napr. opakovanie, synchronizácia, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Hľadať v dokumentácii"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Píšte a hľadajte na všetkých stránkach, alebo prejdite do sekcie:</p>
+        <div class="search__quick"><a href="/sk/docs/getting-started">Začíname</a><a href="/sk/docs/tasks">Úlohy</a><a href="/sk/docs/organize">Organizácia</a><a href="/sk/docs/views">Zobrazenia</a><a href="/sk/docs/focus">Sústredenie a herný režim</a><a href="/sk/docs/sync">Synchronizácia a zdieľanie</a><a href="/sk/docs/integrations">Integrácie</a><a href="/sk/docs/data">Vaše dáta</a><a href="/sk/docs/customize">Prispôsobenie</a><a href="/sk/docs/help">Získať pomoc</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Zadarmo a s otvoreným zdrojovým kódom pod licenciou MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/sk/docs">Dokumentácia</a>
+      <a href="/sk/docs/help">Získať pomoc</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Odoslať spätnú väzbu</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Vydania</a>
+      <a href="/feature-gaps">Chýbajúce funkcie</a>
+      <a href="/trust">Súkromie a dôvera</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Jazyk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Slovenčina</span></summary><div class="lang__menu"><p class="lang__title">Jazyk</p><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

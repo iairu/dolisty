@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi-synk
+seo: Synka mellan datorer och mobiler via wifi
+description: Synka Dolisty mellan datorer och mobiler i samma wifi eller lokala nätverk med en gemensam kod: ingen server, inget konto, krypterat, hittas automatiskt.
+-->
+<p>Enheter i samma nätverk som känner till samma synkkod har samma uppgifter. De pratar direkt med varandra, krypterat med en nyckel som skapas från koden; ingenting går via en server, varken vår eller någon annans.</p>
+
+<h2>Slå på det</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac och Linux">
+<ol class="steps">
+<li>Öppna <span class="path">Inställningar → Synka mellan datorer</span> och bocka för <span class="path">Synka med mina andra datorer</span>.</li>
+<li>Klicka på <span class="path">Ny kod</span> på den första enheten och sedan på <span class="path">Kopiera</span>. Skriv eller klistra in samma kod på var och en av de andra.</li>
+<li>Ge gärna varje enhet ett namn under <span class="path">Den här datorns namn</span>.</li>
+<li>Enheterna hittar varandra inom några sekunder och listar varandra under <span class="path">Andra datorer</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Öppna Inställningar (kugghjulet) och leta upp <span class="path">Synk</span>.</li>
+<li>Slå på synk och skriv samma kod som på datorn.</li>
+<li>Android hittar datorer i samma wifi av sig själv.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<ol class="steps">
+<li>Öppna Inställningar och leta upp <span class="path">Synk</span>.</li>
+<li>Slå på synk och skriv samma kod som på datorn.</li>
+<li>Skriv datorns adress, som visas på datorn under <span class="path">Inställningar → Synka mellan datorer</span> (till exempel <code>192.168.1.20</code>). iOS låter inte appar upptäcka varandra på nätverket.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webbläsare kan inte öppna nätverksanslutningar till andra enheter, så webbappen kan inte använda Wi-Fi-synk. Använd <a href="/docs/sync/cloud-sync">molnsynk</a> i stället.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Så fungerar det</h2>
+<ul>
+<li>Enheterna annonserar sig med en UDP-broadcast på port <b>47322</b> och synkar över TCP på port <b>47321</b>.</li>
+<li>Allt krypteras med ChaCha20-Poly1305, med en nyckel som skapas från koden med PBKDF2. En enhet med en annan kod kan inte läsa någonting.</li>
+<li>Varje uppgift, projekt och filter sammanfogas för sig: den senaste ändringen vinner, och raderingar följer också med.</li>
+<li>Synken körs medan appen är öppen; en enhet som varit avstängd kommer ikapp när den är tillbaka.</li>
+</ul>
+
+<h2>När enheterna inte hittar varandra</h2>
+<ul>
+<li>Vissa kontors-, hotell- och gästnätverk blockerar broadcast eller håller isär enheterna. Skriv den andra enhetens adress under <span class="path">Andra datorer</span>, till exempel <code>192.168.1.20</code>.</li>
+<li>Släpp igenom Dolisty i brandväggen när Windows eller macOS frågar, på privata nätverk.</li>
+<li>Kontrollera att alla enheter har exakt samma kod.</li>
+<li>För enheter i olika nätverk använder du <a href="/docs/sync/cloud-sync">molnsynk</a>.</li>
+</ul>

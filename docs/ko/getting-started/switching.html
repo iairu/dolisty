@@ -1,0 +1,33 @@
+<!--
+title: 다른 앱에서 옮겨 오기
+seo: Todoist, TickTick, To Do에서 Dolisty로 옮기기
+description: Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, 캘린더의 작업을 하위 작업·반복까지 옮겨 오세요.
+-->
+<p>Dolisty는 대부분의 할 일 앱에서 가져오기를 지원하므로 다시 입력하지 않고 옮겨 올 수 있습니다. 모든 가져오기는 <span class="path">설정 → 데이터 → 가져오기…</span>(또는 <a href="/docs/integrations/command-line">명령줄</a>의 <code>dolisty import &lt;file&gt;</code>)에서 하며, 파일 종류는 자동으로 알아봅니다. 가져온 작업은 기존 작업에 더해지며, 아무것도 덮어쓰지 않습니다.</p>
+
+<table>
+<thead><tr><th>가져올 앱</th><th>그 앱에서 내보내는 방법</th><th>가져오는 내용</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>각 프로젝트에서: <span class="path">⋯ → 템플릿으로 내보내기 → 파일로 내보내기</span>(CSV)</td><td>작업, 하위 작업, 섹션, 우선순위, 라벨, 날짜, 반복</td></tr>
+<tr><td>TickTick</td><td><span class="path">설정 → 계정 → 백업 및 가져오기 → 백업 생성</span>(CSV)</td><td>목록, 폴더, 태그, 하위 작업, 우선순위, 날짜, 반복</td></tr>
+<tr><td>Microsoft To Do 및 Outlook</td><td>Outlook의 <span class="path">가져오기/내보내기 → 파일로 내보내기 → CSV</span>로 작업 폴더를 내보냅니다</td><td>제목, 마감일, 메모, 범주, 목록</td></tr>
+<tr><td>Any.do</td><td>Any.do 설정의 CSV 내보내기</td><td>제목, 마감일, 메모</td></tr>
+<tr><td>Things 3, Apple 미리 알림, Google Tasks, 메모 앱</td><td>작업을 선택해 복사합니다</td><td>입력란에 붙여 넣으세요. 한 줄에 작업 하나, 들여쓴 줄은 하위 작업이 됩니다</td></tr>
+<tr><td>모든 캘린더</td><td><code>.ics</code> 파일</td><td>할 일과 일정이 날짜가 있는 작업으로</td></tr>
+<tr><td>2DoListy</td><td><span class="path">설정 → 데이터 → JSON 내보내기</span></td><td>전부</td></tr>
+<tr><td>스프레드시트</td><td><em>title</em>, <em>task</em>, <em>name</em> 또는 <em>subject</em>라는 이름의 열이 있는 CSV로 저장합니다</td><td>제목, 그리고 해당 열이 있으면 마감일, 시간, 우선순위, 태그, 메모, 완료 상태</td></tr>
+</tbody>
+</table>
+
+<p>형식별 자세한 내용은 <a href="/docs/data/import">가져오기</a>를 참고하세요.</p>
+
+<h2>다르게 동작하는 점</h2>
+<ul>
+<li><b>계정이 없습니다.</b> 작업은 내 기기의 파일에 있습니다. 여러 기기에서 쓰려면 <a href="/docs/sync">동기화</a>를 설정하세요.</li>
+<li><b>라벨은 태그입니다.</b> <code>@tag</code>처럼 입력합니다. 사이드바에서 여러 태그를 함께 골라 필터링할 수 있습니다.</li>
+<li><b>우선순위는 p1(가장 높음)부터 p4(없음)까지입니다.</b> Todoist와 같습니다. TickTick의 높음, 보통, 낮음은 p1, p2, p3이 됩니다.</li>
+<li><b>기한은 마감일과 별개입니다.</b> 기한은 중괄호 안에 입력합니다: <code>{friday}</code>.</li>
+<li><b>빠른 추가는 Todoist와 비슷합니다.</b> 차이점은 <a href="/docs/tasks/quick-add">빠른 추가</a>를 참고하세요.</li>
+</ul>
+
+<p><a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a>, <a href="https://dolisty.app/vs/any-do">Any.do</a> 비교 페이지에서 각 앱과 비교해 Dolisty에 있는 것과 없는 것을 볼 수 있습니다.</p>

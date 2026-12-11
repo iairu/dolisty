@@ -1,0 +1,48 @@
+<!--
+title: Ayarlar başvurusu
+seo: Dolisty'nin tüm ayarları açıklamalarıyla
+description: Dolisty ayarlarının her bölümü ve ne işe yaradığı: görünüm, oyun modu, hatırlatıcılar, odak, eşitleme, takvimler, paylaşım, asistan, Claude, veriler.
+-->
+<p>Dolisty'nin tüm ayarları, bölümler hâlinde tek bir sayfadadır. Burada nerede olduklarını ve her birinin ne yaptığını, tam açıklamanın bulunduğu sayfanın bağlantısıyla birlikte bulabilirsiniz.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux ve web">
+<p>Ayarlar'ı kenar çubuğunun altından açın ya da <kbd>,</kbd> tuşuna basın.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Menü çubuğunda <span class="path">Dolisty → Ayarlar…</span> öğesini seçin veya <kbd>⌘</kbd> <kbd>,</kbd> tuşlarına basın.</p>
+<figure><img src="/assets/docs/mac-settings.webp" alt="Mac uygulamasında Ayarlar"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Herhangi bir listenin sağ üstündeki dişli simgesine dokunun. Telefon uygulamalarında telefonda anlamlı olan bölümler bulunur: hatırlatıcılar, listeler, görünüm, eşitleme, yedekler ve hakkında.</p>
+<figure class="phone"><img src="/assets/docs/android-settings.webp" alt="Android'de hatırlatıcılar, listeler ve temalarıyla görünüm bölümlerini gösteren Ayarlar"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone ve iPad">
+<p>Listeler listesine geri dönün ve sağ üstteki dişli simgesine dokunun.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<table>
+<thead><tr><th>Bölüm</th><th>İçerdikleri</th><th>Daha fazlası</th></tr></thead>
+<tbody>
+<tr><td>Görünüm</td><td>Dil, tema (açık ve koyu favoriler), metin boyutu, sıkışık düzen, kısayol ipuçları, animasyonlar</td><td><a href="/docs/customize/themes-and-appearance">Temalar</a>, <a href="/docs/customize/languages">Diller</a></td></tr>
+<tr><td>Oyun modu</td><td>Karma, seviyeler ve başarıları açma veya kapatma; ışıltı</td><td><a href="/docs/focus/karma">Karma</a></td></tr>
+<tr><td>Tercihler</td><td>Varsayılan görünüm, sıralama ve gruplama; haftanın ilk günü; silmeden önce sorma; hatırlatıcıların ne kadar kalacağı; hatırlatıcı ve tamamlama sesleri; deneme hatırlatıcısı</td><td><a href="/docs/views/list">Liste görünümü</a>, <a href="/docs/tasks/reminders">Hatırlatıcılar</a></td></tr>
+<tr><td>Otomatik dışa aktarma</td><td>Belirli aralıklarla ve kapanırken bir klasöre JSON yedeği (masaüstü)</td><td><a href="/docs/data/export-and-backups">Dışa aktarma ve yedekler</a></td></tr>
+<tr><td>Hatırlatıcılar ve odak</td><td>Arka planda bildirimler (web), yalnızca tarihi olan görevler için hatırlatma saati, odak ve mola süreleri, her sabah Günümü planla önerisi</td><td><a href="/docs/tasks/reminders">Hatırlatıcılar</a>, <a href="/docs/focus/focus-timer">Odak zamanlayıcısı</a></td></tr>
+<tr><td>Bilgisayarlar arasında eşitleme</td><td>Wi-Fi eşitleme, eşitleme kodu, bu cihazın adı, diğer cihazların adresleri (masaüstü)</td><td><a href="/docs/sync/wifi-sync">Wi-Fi eşitleme</a></td></tr>
+<tr><td>Takvim eşitleme</td><td>Bir takvim görünümünü Google Calendar, iCloud, Fastmail, Nextcloud, CalDAV veya canlı bir .ics dosyasıyla eşitleme; görev olarak etkinlikler (masaüstü, 0.5.7 sürümünde yeni)</td><td><a href="/docs/integrations/google-calendar">Google Calendar eşitlemesi</a>, <a href="/docs/integrations/calendar-feeds">Takvim akışları</a></td></tr>
+<tr><td>Takvimler</td><td>Bir .ics kopyası tutma, tarihli görevleri dışa aktarma, dosyalardan ve adreslerden etkinlik gösterme</td><td><a href="/docs/integrations/calendar-feeds">Takvim akışları</a></td></tr>
+<tr><td>Her yerden hızlı ekleme</td><td>Genel kısayol, Dolisty'yi sistem tepsisinde veya menü çubuğunda çalışır tutma</td><td><a href="/docs/tasks/quick-add">Hızlı ekleme</a></td></tr>
+<tr><td>Bulut eşitleme</td><td>Dropbox veya WebDAV, parola ifadesi, oturum açma, kendi Dropbox uygulamanız</td><td><a href="/docs/sync/cloud-sync">Bulut eşitleme</a></td></tr>
+<tr><td>Paylaşılan projeler</td><td>Adınız, paylaşılan bir projeye katılma</td><td><a href="/docs/sync/shared-projects">Paylaşılan projeler</a></td></tr>
+<tr><td>Asistan</td><td>Paneli gösterme, Ollama adresi, açık görevleri modelle paylaşma, değişiklikleri sormadan uygulama, Ollama'yı bul</td><td><a href="/docs/integrations/assistant">Asistan</a></td></tr>
+<tr><td>Terminal komutu</td><td>Bir terminalin <code>dolisty</code> komutunu bulup bulmadığı ve dolisty komutunu ekle düğmesi (masaüstü, 0.5.7 sürümünde yeni)</td><td><a href="/docs/integrations/command-line">Komut satırı</a></td></tr>
+<tr><td>Entegrasyonlar</td><td><span class="path">Entegrasyonlar'ı aç</span> düğmesi. Yapay zekâ uygulamaları (MCP) ve webhook'lar 0.5.7 sürümünde Entegrasyonlar sayfasına taşındı</td><td><a href="/docs/integrations/integrations-page">Entegrasyonlar sayfası</a></td></tr>
+<tr><td>Veriler</td><td>JSON, CSV ve metin dışa aktarma; içe aktarma</td><td><a href="/docs/data/import">İçe aktarma</a>, <a href="/docs/data/export-and-backups">Dışa aktarma</a></td></tr>
+<tr><td>Diğer uygulamalardan kaydet</td><td>Dolisty’ye kaydet yer imi, e-postalar</td><td><a href="/docs/integrations/save-from-other-apps">Diğer uygulamalardan kaydetme</a></td></tr>
+<tr><td>Yardım</td><td>GitHub'da yardım al, Geri bildirim gönder</td><td><a href="/docs/help">Yardım alın</a></td></tr>
+<tr><td>Klavye kısayolları</td><td>Tam liste</td><td><a href="/docs/customize/keyboard-shortcuts">Klavye kısayolları</a></td></tr>
+<tr><td>Tehlikeli bölge</td><td>Tüm verileri sil</td><td><a href="/docs/data/privacy#delete-everything">Her şeyi silme</a></td></tr>
+</tbody>
+</table>
+<p>Dolisty'nin sürümü Ayarlar'ın en altında gösterilir. Ayarlar her cihazda ayrı tutulur ve eşitlenmez.</p>

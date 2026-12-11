@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="cs" data-docs="/cs/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sdílení projektu a přiřazování úkolů · Dokumentace Dolisty</title>
+<meta name="description" content="Sdílejte projekt Dolisty s dalšími lidmi přes šifrovaný soubor ve složce WebDAV, ke které máte všichni přístup. Přiřazujte úkoly pomocí +Jméno a vizte, kdo komentoval.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/cs/docs/sync/shared-projects">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/shared-projects">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/shared-projects">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/shared-projects">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/shared-projects">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/shared-projects">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/shared-projects">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/shared-projects">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/shared-projects">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/shared-projects">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/shared-projects">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/shared-projects">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/shared-projects">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/shared-projects">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/shared-projects">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/shared-projects">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/shared-projects">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/shared-projects">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/sync/shared-projects">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/sync/shared-projects">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/shared-projects">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Sdílení projektu a přiřazování úkolů · Dokumentace Dolisty">
+<meta property="og:description" content="Sdílejte projekt Dolisty s dalšími lidmi přes šifrovaný soubor ve složce WebDAV, ke které máte všichni přístup. Přiřazujte úkoly pomocí +Jméno a vizte, kdo komentoval.">
+<meta property="og:url" content="https://dolisty.app/cs/docs/sync/shared-projects">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentace Dolisty: návody ke každé funkci pro Windows, Mac, Linux, Android, iPhone a web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sdílení projektu a přiřazování úkolů · Dokumentace Dolisty">
+<meta name="twitter:description" content="Sdílejte projekt Dolisty s dalšími lidmi přes šifrovaný soubor ve složce WebDAV, ke které máte všichni přístup. Přiřazujte úkoly pomocí +Jméno a vizte, kdo komentoval.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/cs/docs/sync/shared-projects#page","url":"https://dolisty.app/cs/docs/sync/shared-projects","name":"Sdílené projekty","headline":"Sdílené projekty","description":"Sdílejte projekt Dolisty s dalšími lidmi přes šifrovaný soubor ve složce WebDAV, ke které máte všichni přístup. Přiřazujte úkoly pomocí +Jméno a vizte, kdo komentoval.","inLanguage":"cs","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/shared-projects#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentace","item":"https://dolisty.app/cs/docs"},{"@type":"ListItem","position":3,"name":"Synchronizace a sdílení","item":"https://dolisty.app/cs/docs/sync"},{"@type":"ListItem","position":4,"name":"Sdílené projekty","item":"https://dolisty.app/cs/docs/sync/shared-projects"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Přeskočit na obsah</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/cs/docs">Dokumentace</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Hledat v dokumentaci"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Hledat v dokumentaci</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkce</a>
+      <a href="/app/" class="opt">Webová aplikace</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Jazyk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Čeština</span></summary><div class="lang__menu"><p class="lang__title">Jazyk</p><ul><li><a href="/docs/sync/shared-projects" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/shared-projects" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/de/docs/sync/shared-projects" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/shared-projects" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/shared-projects" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/shared-projects" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/shared-projects" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/shared-projects" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/shared-projects" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/shared-projects" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/shared-projects" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/shared-projects" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/shared-projects" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/shared-projects" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/shared-projects" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/shared-projects" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/shared-projects" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/shared-projects" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/shared-projects" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/shared-projects" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/shared-projects" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/shared-projects" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/shared-projects" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Stáhnout</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Nabídka dokumentace"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sekce dokumentace">
+    <div class="tabs__in">
+      <a href="/cs/docs/getting-started">Začínáme</a>
+      <a href="/cs/docs/tasks">Úkoly</a>
+      <a href="/cs/docs/organize">Organizace</a>
+      <a href="/cs/docs/views">Zobrazení</a>
+      <a href="/cs/docs/focus">Soustředění a herní režim</a>
+      <a href="/cs/docs/sync" aria-current="true">Synchronizace a sdílení</a>
+      <a href="/cs/docs/integrations">Integrace</a>
+      <a href="/cs/docs/data">Vaše data</a>
+      <a href="/cs/docs/customize">Přizpůsobení</a>
+      <a href="/cs/docs/help">Nápověda</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentace">
+    <nav>
+<a class="side__home" href="/cs/docs">Úvod dokumentace</a>
+<p class="side__title">Synchronizace a sdílení</p>
+<ul class="side__list"><li><a href="/cs/docs/sync">Přehled</a></li><li><a href="/cs/docs/sync/wifi-sync">Synchronizace přes Wi-Fi</a></li><li><a href="/cs/docs/sync/cloud-sync">Synchronizace přes cloud</a></li><li><a href="/cs/docs/sync/shared-projects" aria-current="page">Sdílené projekty</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Drobečková navigace"><ol><li><a href="/">Dolisty</a></li><li><a href="/cs/docs">Dokumentace</a></li><li><a href="/cs/docs/sync">Synchronizace a sdílení</a></li><li><span aria-current="page">Sdílené projekty</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Sdílené projekty</h1>
+        <p class="lede">Sdílejte projekt Dolisty s dalšími lidmi přes šifrovaný soubor ve složce WebDAV, ke které máte všichni přístup. Přiřazujte úkoly pomocí +Jméno a vizte, kdo komentoval.</p>
+      </header>
+      <div class="prose">
+<p>Projekt lze sdílet s dalšími lidmi, z nichž každý používá vlastní Dolisty na libovolné platformě. Stále tu není žádný server Dolisty ani účet: projekt žije v jednom šifrovaném souboru ve složce WebDAV, ke které mají přístup všichni členové, například ve sdílené složce Nextcloudu nebo na NAS. Vaše ostatní projekty sdílené nejsou.</p>
+
+<h2 id="share-a-project"><a class="anchor" href="#share-a-project" aria-hidden="true" tabindex="-1">#</a>Sdílení projektu</h2>
+<ol class="steps">
+<li>Nastavte <span class="path">Nastavení → Sdílené projekty → Vaše jméno</span>, aby ostatní viděli, kdo napsal komentář a komu je úkol určen.</li>
+<li>Klikněte pravým tlačítkem na projekt v postranním panelu a zvolte <span class="path">Sdílet projekt…</span>.</li>
+<li>Zadejte <span class="path">Adresa souboru</span> (například <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; adresa složky v ní použije <code>dolisty.share</code>), <span class="path">Uživatelské jméno</span> a <span class="path">Heslo aplikace</span> a heslo o délce alespoň 8 znaků. Klikněte na <span class="path">Sdílet</span>.</li>
+<li>Pošlete ostatním adresu a heslo, například pomocí <span class="path">Kopírovat adresu</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Nastavení, Sdílené projekty: Vaše jméno a Připojit se ke sdílenému projektu" style="width:min(100%,820px)" width="966" height="124" loading="lazy" decoding="async"></figure>
+
+<h2 id="join-a-shared-project"><a class="anchor" href="#join-a-shared-project" aria-hidden="true" tabindex="-1">#</a>Připojení ke sdílenému projektu</h2>
+<p>V <span class="path">Nastavení → Sdílené projekty</span> klikněte na <span class="path">Připojit se ke sdílenému projektu…</span>, vložte adresu a heslo, které jste dostali, přihlaste se ke stejnému serveru WebDAV a klikněte na <span class="path">Připojit se</span>. Projekt se objeví, jakmile se načte.</p>
+
+<h2 id="assign-tasks"><a class="anchor" href="#assign-tasks" aria-hidden="true" tabindex="-1">#</a>Přiřazování úkolů</h2>
+<ul>
+<li>Napište <code>+Anna</code> v rychlém přidání nebo vyberte osobu v poli <span class="path">Přiřazeno</span> v okně úkolu.</li>
+<li>Filtrujte pomocí <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> nebo <code>unassigned</code>. Připravený filtr <span class="path">Přiřazeno mně</span> je v <span class="path">+ Filtr</span> na jedno kliknutí.</li>
+<li><a href="/cs/docs/integrations/command-line">Příkazový řádek</a> i <a href="/cs/docs/integrations/claude-mcp">Claude</a> řešitele také zobrazují a nastavují.</li>
+</ul>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Jak to funguje</h2>
+<ul>
+<li>Do souboru jdou jen úkoly, sekce a komentáře daného projektu, šifrované stejně jako u <a href="/cs/docs/sync/cloud-sync">synchronizace přes cloud</a>.</li>
+<li>Každá změna se slučuje úkol po úkolu (vyhrává nejnovější úprava). Smazání zůstávají uvnitř projektu a úkol přesunutý mimo projekt zmizí z kopií ostatních.</li>
+<li>Sdílení běží, dokud je aplikace otevřená, a v telefonech, dokud je na obrazovce.</li>
+<li><span class="path">Přestat sdílet</span> v nastavení sdílení projektu opustí sdílený soubor; úkoly ve vašem zařízení zůstanou.</li>
+<li>Složky aplikací v Dropboxu nelze sdílet, takže sdílení vyžaduje WebDAV.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Aktualizováno 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/cs/sync/shared-projects.html">Upravit tuto stránku na GitHubu</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Něco je špatně nebo chybí? Dejte nám vědět</a>
+      </div>
+      <nav class="pager" aria-label="Předchozí a další stránka">
+        <a class="pager__prev" href="/cs/docs/sync/cloud-sync" rel="prev"><span>Předchozí</span><b>Synchronizace přes cloud</b></a>
+        <a class="pager__next" href="/cs/docs/integrations" rel="next"><span>Další</span><b>Integrace</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Na této stránce">
+    <p class="toc__title">Na této stránce</p>
+    <nav><ul><li class="l2"><a href="#share-a-project">Sdílení projektu</a></li><li class="l2"><a href="#join-a-shared-project">Připojení ke sdílenému projektu</a></li><li class="l2"><a href="#assign-tasks">Přiřazování úkolů</a></li><li class="l2"><a href="#how-it-works">Jak to funguje</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Pro „{q}“ se nic nenašlo. Zkuste jiné slovo, nebo se &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;zeptejte na GitHubu&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Hledat v dokumentaci">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Hledat v dokumentaci, např. opakování, synchronizace, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Hledat v dokumentaci"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Pište a hledejte na všech stránkách, nebo přejděte do sekce:</p>
+        <div class="search__quick"><a href="/cs/docs/getting-started">Začínáme</a><a href="/cs/docs/tasks">Úkoly</a><a href="/cs/docs/organize">Organizace</a><a href="/cs/docs/views">Zobrazení</a><a href="/cs/docs/focus">Soustředění a herní režim</a><a href="/cs/docs/sync">Synchronizace a sdílení</a><a href="/cs/docs/integrations">Integrace</a><a href="/cs/docs/data">Vaše data</a><a href="/cs/docs/customize">Přizpůsobení</a><a href="/cs/docs/help">Nápověda</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Zdarma a s otevřeným zdrojovým kódem pod licencí MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/cs/docs">Dokumentace</a>
+      <a href="/cs/docs/help">Získat pomoc</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Odeslat zpětnou vazbu</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Vydání</a>
+      <a href="/feature-gaps">Chybějící funkce</a>
+      <a href="/trust">Soukromí a důvěra</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Jazyk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Čeština</span></summary><div class="lang__menu"><p class="lang__title">Jazyk</p><ul><li><a href="/docs/sync/shared-projects" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/shared-projects" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/de/docs/sync/shared-projects" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/shared-projects" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/shared-projects" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/shared-projects" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/shared-projects" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/shared-projects" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/shared-projects" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/shared-projects" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/shared-projects" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/shared-projects" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/shared-projects" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/shared-projects" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/shared-projects" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/shared-projects" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/shared-projects" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/shared-projects" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/shared-projects" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/shared-projects" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/shared-projects" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/shared-projects" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/shared-projects" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

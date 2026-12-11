@@ -1,0 +1,44 @@
+<!--
+title: Aplikacje na telefon
+seo: Dolisty na Androida i iPhone'a
+description: Natywne aplikacje Dolisty na Androida i iPhone'a: listy, szybkie dodawanie głosem, przypomnienia przy zamkniętej aplikacji, przypomnienia o miejscu, widżet i synchronizacja.
+-->
+<p>Aplikacja na Androida (Kotlin i Jetpack Compose) oraz aplikacja na iPhone'a i iPada (SwiftUI) to natywne aplikacje zbudowane na tym samym kodzie w Ruście co aplikacja na komputer. Szybkie dodawanie, reguły powtarzania, przypomnienia, tłumaczenia i synchronizacja to wszędzie ten sam kod, więc zadanie wygląda i działa tak samo na każdym urządzeniu. Jak zainstalować je na telefonie, opisuje strona <a href="/docs/getting-started/install">Instalacja</a>.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Dzisiaj na Androidzie z zaległymi i dzisiejszymi zadaniami"><img src="/assets/docs/android-task.webp" alt="Zadanie na Androidzie z notatkami, datą, terminem ostatecznym, czasem trwania i powtarzaniem"><img src="/assets/docs/android-board.webp" alt="Projekt jako tablica na Androidzie"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone i iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Dzisiaj na iPhonie"><img src="/assets/docs/ios-task.webp" alt="Zadanie na iPhonie z notatkami i datą"><img src="/assets/docs/ios-mindmap.webp" alt="Mapa myśli zadania na iPhonie"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Co potrafią</h2>
+<ul>
+<li><b>Wszystkie listy:</b> Skrzynka, Dzisiaj, Nadchodzące, Kiedyś, Dziennik, projekty, zapisane filtry i etykiety, z podzadaniami, wyszukiwaniem oraz widokami listy, tablicy, kalendarza, macierzy i osi czasu.</li>
+<li><b>Szybkie dodawanie</b> z podglądem na żywo tego, co zostało odczytane, oraz ekran zadania z datą i godziną, powtarzaniem, terminem ostatecznym, czasem trwania, priorytetem, projektem, etykietami, przypomnieniami, miejscem, podzadaniami i mapą myśli.</li>
+<li><b>Przesunięcie palcem</b> po zadaniu, aby je ukończyć lub usunąć.</li>
+<li><b>Dyktowanie głosowe</b>, rozpoznawane na samym telefonie: stuknij mikrofon i powiedz „call Anna tomorrow at 9 a.m. priority one”; „priority one” zmieni się w <code>p1</code>, a „9 a.m.” w <code>9am</code>.</li>
+<li><b>Przypomnienia przy zamkniętej aplikacji:</b> przypomnienia na najbliższe dwa tygodnie są przekazywane systemowi, a powiadomienie ma przycisk <span class="path">Gotowe</span>.</li>
+<li><b>Przypomnienia o miejscu</b>, gdy dotrzesz w jakieś miejsce lub je opuścisz. Zobacz <a href="/docs/tasks/reminders#location-reminders">Przypomnienia o miejscu</a>.</li>
+<li><b>Skupienie, nawyki, karma i statystyki</b>, tak samo jak na komputerze.</li>
+<li><b>Motywy</b> i wszystkie 23 języki.</li>
+</ul>
+
+<h2>Tylko na Androidzie</h2>
+<ul>
+<li><b>Widżet na ekranie głównym:</b> przytrzymaj ekran główny i wybierz <span class="path">Widżety → Dolisty</span>. Widżet pokazuje dzisiejsze zadania; stuknij kółko, aby ukończyć zadanie, albo <span class="path">+</span>, aby dodać nowe.</li>
+<li><b>Udostępnianie do Dolisty:</b> udostępnij do Dolisty stronę internetową, e-mail lub wiadomość z dowolnej aplikacji, a trafi do Skrzynki.</li>
+<li><b>Synchronizacja przez Wi-Fi sama znajduje komputery.</b> Android nie ma jeszcze <a href="/docs/sync/cloud-sync">synchronizacji w chmurze</a>; użyj synchronizacji przez Wi-Fi albo zainstalowanej aplikacji webowej z synchronizacją w chmurze.</li>
+</ul>
+
+<h2>Tylko na iPhonie i iPadzie</h2>
+<ul>
+<li><b>Synchronizacja w chmurze</b> przez Dropbox lub WebDAV.</li>
+<li><b>Liquid Glass</b> w iOS 26 i nowszych.</li>
+<li>Do <a href="/docs/sync/wifi-sync">synchronizacji przez Wi-Fi</a> wpisz adres komputera widoczny na komputerze w <span class="path">Ustawienia → Synchronizacja między komputerami</span>; iOS nie pozwala aplikacjom samodzielnie znajdować się nawzajem w sieci.</li>
+</ul>
+
+<h2>Kopia zapasowa i przenoszenie</h2>
+<p>Ustawienia na telefonie pozwalają wyeksportować i zaimportować kopię zapasową JSON w tym samym formacie co na komputerze. Użyj jej, aby przejść z jednego telefonu na inny albo zacząć na telefonie z zadaniami z komputera bez konfigurowania synchronizacji.</p>

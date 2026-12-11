@@ -1,0 +1,41 @@
+<!--
+title: 子任务和思维导图
+seo: 多级子任务和任务思维导图
+description: 把任何任务拆分成任意层级的子任务并跟踪进度，还能把每个任务看作一张思维导图，并添加自己的节点和连线。
+-->
+<h2>子任务</h2>
+<p>任何任务都可以有子任务，子任务还可以有自己的子任务，层级没有限制。父任务会显示其子任务的完成数量，例如 <em>1/3</em>，前面的箭头可以把子任务折叠起来。</p>
+<figure><img src="/assets/docs/desktop-today.webp" alt="“今天”列表中展开的任务 Finish the brand book，3 个子任务中已完成 1 个"></figure>
+<h3>添加子任务</h3>
+<ul>
+<li>在<a href="/docs/tasks/task-window">任务窗口</a>中，在 <span class="path">+ 添加子任务,按 Enter</span> 中输入。支持快速添加语法，所以子任务可以有自己的日期、优先级和标签。</li>
+<li>把一个任务拖到另一个任务上，它就会成为子任务。要让它重新成为独立任务，请右键点击它并选择 <span class="path">设为顶级任务</span>。</li>
+<li>把带缩进的列表粘贴到添加输入框中：缩进的行会成为子任务。</li>
+</ul>
+<h3>子任务的行为</h3>
+<ul>
+<li>完成父任务不会完成它的子任务；父任务会显示完成了几个，任务窗口会显示进度条。</li>
+<li>移动或删除父任务时，其子任务也会一起移动或删除。</li>
+<li>有自己日期的子任务会单独出现在“今天”和“即将到来”中，旁边显示父任务的名称。</li>
+<li>完成每个子任务都会获得业力。</li>
+</ul>
+
+<h2>思维导图</h2>
+<p>每个任务都有一张思维导图：打开任务并切换到 <span class="path">思维导图</span> 标签页。中心节点就是任务本身，与任务标题保持一致。每个子任务都是与它相连的一个节点，并保持同步：重命名节点，子任务也会随之重命名；添加子任务，就会出现一个节点。在它们周围，你可以添加自己的自由节点，并连接任意两个节点，用来勾勒不属于任务的想法。</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="桌面版和网页版">
+<figure><img src="/assets/docs/mac-mindmap.webp" alt="桌面版中一个任务的思维导图，子任务作为节点围绕在中心节点周围"></figure>
+<ul>
+<li><b>移动</b>：拖动节点即可移动；拖动空白处可以平移。</li>
+<li><b>添加</b>：用 <span class="path">+ 节点</span> 添加节点，或双击空白处。</li>
+<li><b>连接</b>节点：选中一个节点，点击 <span class="path">连接到…</span>，再点击另一个节点。<span class="path">取消连接</span> 会移除所选节点的连线。</li>
+<li><b>编辑</b>：在顶部的字段中编辑所选节点的标题和详情；<span class="path">删除节点</span> 会删除一个自由节点。</li>
+<li><b>缩放</b>：用 <span class="path">+</span> 和 <span class="path">−</span>，或按住 <kbd>Ctrl</kbd> 滚动鼠标滚轮。<span class="path">重置视图</span> 会把所有内容移回中间。</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<figure class="phone"><img src="/assets/docs/android-mindmap.webp" alt="Android 上的思维导图"><img src="/assets/docs/ios-mindmap.webp" alt="iPhone 上的思维导图"></figure>
+<p>用手指拖动节点，双指捏合进行缩放。顶部的按钮可以添加节点、缩放，以及让导图适应屏幕。在底部输入的新子任务会显示为一个节点。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>导图的布局与任务一起保存，所以它会像其他内容一样同步到你的其他设备。</p>

@@ -1,0 +1,33 @@
+<!--
+title: Ứng dụng web
+seo: Ứng dụng web Dolisty: cài đặt, dùng ngoại tuyến
+description: Dùng Dolisty trong mọi trình duyệt tại dolisty.app/app: dữ liệu lưu gì và ở đâu, cách cài như một ứng dụng, và những gì chỉ ứng dụng máy tính và điện thoại làm được.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> là ứng dụng máy tính được biên dịch sang WebAssembly. Nó có cùng các chế độ xem, thêm nhanh, cửa sổ việc, sơ đồ tư duy, giao diện, chế độ trò chơi và ngôn ngữ, trong mọi trình duyệt hiện đại, trên máy tính lẫn điện thoại.</p>
+
+<h2>Các việc của bạn được lưu ở đâu</h2>
+<p>Chỉ trong trình duyệt đó, ở bộ nhớ cục bộ của nó, cùng định dạng JSON với tệp <code>data.json</code> của ứng dụng máy tính. Không có máy chủ và không có tài khoản: không có gì được gửi tới dolisty.app. Điều đó cũng có nghĩa là:</p>
+<ul>
+<li>Xoá dữ liệu trang web của dolisty.app trong trình duyệt sẽ xoá các việc của bạn. Hãy giữ một <a href="/docs/data/export-and-backups">bản sao lưu</a>, hoặc bật <a href="/docs/sync/cloud-sync">đồng bộ qua đám mây</a>.</li>
+<li>Trình duyệt khác, hoặc cửa sổ riêng tư, sẽ bắt đầu trống.</li>
+<li>Safari xoá bộ nhớ của những trang bạn không mở trong bảy ngày, trừ khi ứng dụng web đã được thêm vào Màn hình chính hoặc Dock. Hãy thêm nó vào.</li>
+</ul>
+
+<h2>Cài đặt ứng dụng</h2>
+<p>Khi đã cài, ứng dụng web mở trong cửa sổ riêng, chạy ngoại tuyến và giữ bộ nhớ của nó. Trong Chrome hoặc Edge, nhấp biểu tượng cài đặt trên thanh địa chỉ. Trong Safari trên iPhone hoặc iPad, chạm <span class="path">Chia sẻ → Thêm vào Màn hình chính</span>; trên Mac, <span class="path">Tệp → Thêm vào Dock</span>. Trên Android, <span class="path">⋮ → Cài đặt ứng dụng</span>.</p>
+
+<h2>Những gì chạy được trong trình duyệt</h2>
+<ul>
+<li><b>Lời nhắc</b> hiện trong ứng dụng kèm âm thanh, và dưới dạng thông báo hệ thống khi thẻ đang chạy nền, sau khi bạn cho phép. Trên iPhone, hãy thêm ứng dụng vào Màn hình chính trước; trình duyệt không thể nhắc bạn khi trang đã đóng.</li>
+<li><b>Lời nhắc theo địa điểm</b> hoạt động khi ứng dụng đang mở trên điện thoại.</li>
+<li><b>Nhập bằng giọng nói:</b> nút micrô ở ô thêm việc dùng tính năng nhận dạng giọng nói của trình duyệt, nếu trình duyệt có (Chrome, Edge, Safari).</li>
+<li><b>Chia sẻ sang Dolisty:</b> ứng dụng web đã cài trên Android xuất hiện trong bảng chia sẻ, và <a href="/docs/integrations/save-from-other-apps">dấu trang Lưu vào Dolisty</a> có thể mở nó.</li>
+<li><b>Đồng bộ qua đám mây</b> bằng bộ nhớ <a href="/docs/sync/cloud-sync">Dropbox hoặc WebDAV</a> của bạn giúp ứng dụng luôn khớp với các thiết bị khác.</li>
+<li><b>Trợ lý</b> chạy với Ollama trên cùng máy tính; hãy khởi động Ollama với <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Xem <a href="/docs/integrations/assistant">Trợ lý</a>.</li>
+</ul>
+
+<h2>Những gì chỉ ứng dụng làm được</h2>
+<p>Trình duyệt không cho một trang web làm những việc sau, nên ứng dụng web không có chúng: <a href="/docs/sync/wifi-sync">đồng bộ qua Wi-Fi</a> (hãy dùng đồng bộ qua đám mây thay thế), phím tắt thêm nhanh toàn hệ thống, biểu tượng ở khay hệ thống, <a href="/docs/integrations/command-line">dòng lệnh</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a>, và ghi tệp vào một thư mục (tự động xuất và tệp <code>.ics</code>).</p>
+
+<h2>Dùng thử với dữ liệu mẫu</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> mở các việc mẫu dùng trong tài liệu này mà không động đến dữ liệu của bạn: không có gì bạn làm ở đó được lưu lại.</p>

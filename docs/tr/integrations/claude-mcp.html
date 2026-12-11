@@ -1,0 +1,61 @@
+<!--
+title: Yapay zekâ uygulamaları ve Claude (MCP)
+nav: Yapay zekâ uygulamaları (MCP)
+seo: Claude, Cursor ve diğer yapay zekâ uygulamalarıyla Dolisty
+description: Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio ve Codex'in Dolisty görevlerinizi MCP üzerinden okuyup yönetmesine izin verin.
+-->
+<p>Dolisty'nin yerleşik bir <a href="https://modelcontextprotocol.io">MCP</a> sunucusu vardır; böylece Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex ve diğer tüm MCP istemcileri, siz istediğinizde görevlerinizi listeleyebilir, ekleyebilir, değiştirebilir ve tamamlayabilir. Siz açana kadar kapalıdır ve Windows, Mac ve Linux'ta çalışır.</p>
+
+<h2>Açma</h2>
+<ol class="steps">
+<li>Kenar çubuğunda <span class="path">Entegrasyonlar</span> öğesini açın ve <span class="path">Yapay zekâ uygulamaları (MCP)</span> kartına tıklayın. 0.5.7 sürümünde bu, <span class="path">Ayarlar → Claude (MCP)</span> bölümünden buraya taşındı.</li>
+<li><span class="path">Yapay zekâ uygulamaları Dolisty'yi kullanabilsin</span> seçeneğini işaretleyin.</li>
+<li>İsterseniz <span class="path">Salt okunur: yapay zekâ uygulamaları görevleri görebilir ama değiştiremez</span> seçeneğini de işaretleyin.</li>
+<li>Uygulamanızı aşağıdaki gibi bağlayın.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Entegrasyonlar, Yapay zekâ uygulamaları (MCP): Yapay zekâ uygulamaları Dolisty'yi kullanabilsin, Salt okunur ve her biri Ayarları kopyala düğmesi ve ayar dosyasının yeriyle Claude Desktop, Cursor, VS Code ve Windsurf"><figcaption>Her uygulama, Dolisty'nin onu bu bilgisayarda bulup bulmadığını ve ayar dosyasının nerede olduğunu gösterir.</figcaption></figure>
+
+<h2>Bir uygulamayı bağlama</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI ve LM Studio</h3>
+<p>Dolisty'nin bilgisayarda bulduğu her uygulama için <span class="path">Bu uygulamaya ekle</span> öğesine tıklayın: Dolisty kendini o uygulamanın MCP ayar dosyasına yazar ve içindeki diğer her şeyi korur (yorum içeren bir dosya, düzenlemeniz için size bırakılır). Uygulamayı yeniden başlatın. <span class="path">Güncelle</span>, Dolisty taşındıktan sonra girişi düzeltir; <span class="path">Kaldır</span> ise onu yeniden çıkarır.</p>
+<p>Bir uygulama için <em>Bu bilgisayarda bulunamadı</em> yazıyorsa <span class="path">Ayarları kopyala</span> öğesine tıklayın ve bloğu kendiniz ayar dosyasına yapıştırın. Sayfa her uygulama için dosyanın adını verir:</p>
+<table>
+<thead><tr><th>Uygulama</th><th>Ayar dosyası</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Komut Paleti → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code ve Codex</h3>
+<p>Sayfada gösterilen komutu kopyalayın ve bir terminalde bir kez çalıştırın. Dolisty'nizin yoluyla birlikte şuna benzer:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Windows'ta yol genellikle <code>"C:\Program Files\Dolisty\dolisty.exe"</code>, Mac'te ise <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code> olur.</p>
+<h3>Diğer MCP istemcileri</h3>
+<p>Sayfa genel bir komut gösterir: istemci <code>dolisty mcp</code> komutunu başlatmalı ve onunla standart girdi ve çıktı üzerinden konuşmalıdır.</p>
+
+<h2>Uygulama neler yapabilir</h2>
+<table>
+<thead><tr><th>Araç</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Bir görünümü (today, upcoming, inbox…) veya herhangi bir <a href="/docs/organize/filters">filtre sorgusunu</a> listeler</td></tr>
+<tr><td><code>get_task</code></td><td>Bir görevi notları ve alt görevleriyle okur</td></tr>
+<tr><td><code>list_projects</code></td><td>Projeleri ve bölümleri listeler</td></tr>
+<tr><td><code>add_task</code></td><td>Hızlı ekleme sözdizimiyle, alt görevleriyle bir görev ekler</td></tr>
+<tr><td><code>add_task_list</code></td><td>Tireli veya girintili bir liste ekler</td></tr>
+<tr><td><code>update_task</code></td><td>Bir görevin başlığını, tarihlerini, önceliğini, projesini, etiketlerini, atanan kişisini, notlarını değiştirir</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Bir görevi tamamlar veya siler</td></tr>
+<tr><td><code>add_project</code></td><td>Bir proje ekler</td></tr>
+</tbody>
+</table>
+<p><span class="path">Salt okunur</span> açıkken uygulama yalnızca ilk üçünü alır. Ardından "What's on my plate today in Dolisty?" ya da "Add the action items from this email to my Work project in Dolisty." gibi şeyler sorun.</p>
+
+<h2>Gizlilik</h2>
+<ul>
+<li>Uygulama <code>dolisty mcp</code> komutunu kendisi başlatır ve onunla standart girdi ve çıktı üzerinden konuşur. Hiçbir ağ bağlantı noktası açılmaz.</li>
+<li>Pencereyle aynı veri dosyası üzerinde çalışır; pencere değişiklikleri kendiliğinden alır.</li>
+<li><span class="path">Yapay zekâ uygulamaları Dolisty'yi kullanabilsin</span> seçeneğinin işaretini kaldırmak, tüm uygulamaların erişimini bir anda durdurur: sunucu başlamayı reddeder, zaten çalışan bir sunucu da her çağrıyı reddeder.</li>
+<li>Uygulamanın okuduğu şeyler, ona gösterdiğiniz diğer her şey gibi Claude (Anthropic) gibi yapay zekâ hizmetine gönderilir. Görevlerinizin bu bilgisayarda kalması gerekiyorsa bunu kapalı bırakın; <a href="/docs/integrations/assistant">Ollama asistanı</a> her şeyi yerel tutar.</li>
+</ul>

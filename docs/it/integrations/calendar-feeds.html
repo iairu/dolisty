@@ -1,0 +1,41 @@
+<!--
+title: Feed del calendario (.ics)
+nav: Feed del calendario
+seo: Feed del calendario: esportazione .ics e iscrizioni
+description: Tieni qualsiasi vista calendario di Dolisty in un file .ics bidirezionale sempre aggiornato, salva una copia .ics delle attività con data e mostra eventi di Google, Outlook e iCloud.
+-->
+<p>Dolisty parla iCalendar (<code>.ics</code>), il formato che ogni app di calendario sa leggere. I feed del calendario funzionano in entrambe le direzioni: le tue attività verso altri calendari, e gli eventi di altri calendari nelle viste calendario di Dolisty.</p>
+
+<h2>File .ics sempre aggiornato di una vista calendario</h2>
+<div class="callout new"><p><b>Novità della 0.5.7.</b> Qualsiasi vista calendario (In arrivo, un progetto, un'etichetta o un filtro salvato) può essere mantenuta in un file <code>.ics</code> sempre aggiornato che si sincronizza in entrambe le direzioni. Solo desktop.</p></div>
+<ol class="steps">
+<li>Apri l'elenco che ti interessa e passalo alla <a href="/docs/views/calendar">vista calendario</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Fai clic su <span class="path">Sincronizza…</span> all'estremità destra della barra del calendario e scegli <span class="path">Mantieni in un file .ics dal vivo…</span>.</li>
+<li>Scegli dove salvare il file. Dolisty vi scrive subito le attività di quella vista e lo riscrive dopo ogni modifica. Le attività con orario diventano eventi della loro <a href="/docs/tasks/dates-and-repeats#durations">durata</a>, quelle con la sola data diventano eventi di tutto il giorno, e quelle che coprono più giorni mantengono la loro durata.</li>
+<li>Apri il file come calendario in Thunderbird, Evolution, Outlook o Calendario di Apple, oppure tienilo in una cartella sincronizzata.</li>
+</ol>
+<p>È bidirezionale: Dolisty rilegge il file ogni volta che cambia sul disco (entro circa 2 secondi, e almeno una volta al minuto), quindi spostare, rinominare o modificare un evento in un'app che scrive il file, come Thunderbird o Evolution, modifica l'attività in Dolisty. Alle app iscritte al file viene chiesto di aggiornarlo ogni 15 minuti. <span class="path">Impostazioni → Sincronizzazione calendario</span> lo elenca con <span class="path">Sincronizza ora</span>, <span class="path">Ferma</span> e <span class="path">Mostra il file</span>.</p>
+<p>L'iscrizione <em>Da URL</em> di Google Calendar è di sola lettura e richiede un indirizzo pubblico, quindi per Google usa invece la <a href="/docs/integrations/google-calendar">sincronizzazione con Google Calendar</a>.</p>
+
+<h2>Tenere una copia .ics di ogni attività con data</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>In <span class="path">Impostazioni → Calendari → Tieni una copia .ics</span>, fai clic su <span class="path">Scegli file…</span>. Dolisty scrive in quel file ogni attività con una data e lo riscrive dopo ogni modifica. Iscriviti al file da Outlook, Thunderbird o Calendario di Apple, oppure tienilo in una cartella sincronizzata. <span class="path">Ferma</span> lo disattiva. <span class="path">Esporta attività con data come .ics…</span> scrive invece una copia una tantum.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>L'app web non può mantenere aggiornato un file, ma <span class="path">Impostazioni → Calendari → Esporta attività con data come .ics…</span> scarica una copia che puoi importare in qualsiasi calendario.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android e iPhone">
+<p>Le app per telefono non scrivono file <code>.ics</code>. Tieni il feed su un computer, oppure usa l'esportazione dell'app web.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Dalla riga di comando, <code>dolisty export-ics ~/tasks.ics</code> scrive lo stesso file, pronto per uno script pianificato.</p>
+
+<h2>Mostrare altri calendari in Dolisty</h2>
+<p>Gli eventi degli altri tuoi calendari possono comparire nelle viste calendario di Dolisty, in grigio, accanto alle attività. Vengono riletti ogni 10 minuti e Dolisty non li modifica mai.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Impostazioni, Calendari: Mostra eventi da, con Aggiungi file .ics ed Esporta attività con data come .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Tramite indirizzo</b> (desktop): incolla l'indirizzo iCal segreto di un calendario (<code>https://…</code> o <code>webcal://…</code>) in <span class="path">Impostazioni → Calendari → Mostra eventi da</span> e fai clic su <span class="path">Segui</span>. In Google Calendar, apri <span class="path">Impostazioni e condivisione</span> del calendario e copia <em>Indirizzo segreto in formato iCal</em>. In Outlook, pubblica il calendario (<span class="path">Impostazioni → Calendario → Calendari condivisi → Pubblica un calendario</span>) e copia il suo link ICS. In iCloud, condividi il calendario come calendario pubblico e copiane il link.</li>
+<li><b>Da un file:</b> fai clic su <span class="path">Aggiungi file .ics…</span> e scegli un calendario esportato come <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Rileggi</span> aggiorna subito; <span class="path">Rimuovi</span> smette di seguire un calendario. Per portare invece gli eventi di un calendario come attività, <a href="/docs/data/import">importa</a> il file <code>.ics</code>.</p>

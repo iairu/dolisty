@@ -1,0 +1,64 @@
+<!--
+title: Sincronizare cu Google Calendar și CalDAV
+nav: Sincronizare cu Google Calendar
+new: 0.5.7
+seo: Sincronizare gratuită Dolisty cu Google Calendar
+description: Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.
+-->
+<p>Dolisty 0.5.7 poate ține orice vizualizare de calendar la zi cu un calendar din Google, iCloud, Fastmail, Nextcloud sau orice alt server CalDAV. Deschideți <span class="path">Următoare</span> în vizualizarea calendar, sincronizați-o, iar acele sarcini apar în Google Calendar pe telefon, pe web și în orice aplicație care îl citește. Modificările pe care le faceți acolo revin în Dolisty. Comunică cu Google așa cum au făcut-o mereu aplicațiile de calendar (CalDAV, cu o parolă de aplicație), nu prin API-ul plătit Google Calendar, și nu are nevoie de niciun server Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac și Linux">
+<p>Sincronizarea calendarului se află în aplicația pentru computer. Rulează cât timp Dolisty este deschis.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefoane și web">
+<p>Sincronizarea calendarului există doar în aplicațiile pentru Windows, Mac și Linux. Configurați-o pe un computer: sarcinile sincronizate apar apoi și în Google Calendar pe telefon. Dacă folosiți <a href="/docs/sync/cloud-sync">sincronizarea prin cloud</a>, setările de sincronizare a calendarului ajung pe celelalte computere în fișierul criptat.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Porniți de la o vizualizare de calendar</h2>
+<ol class="steps">
+<li>Deschideți lista pe care o vreți în calendar, de exemplu <span class="path">Următoare</span>, un proiect, o etichetă sau un filtru salvat, și comutați-o la <a href="/docs/views/calendar">vizualizarea calendar</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Faceți clic pe <span class="path">Sincronizează…</span> în capătul drept al barei calendarului și alegeți <span class="path">Sincronizează cu Google Calendar…</span> sau <span class="path">Sincronizează cu iCloud, Fastmail, Nextcloud sau CalDAV…</span>.</li>
+<li>Dolisty deschide <span class="path">Setări → Sincronizare calendar</span>, cu acea vizualizare deja aleasă la <span class="path">Vizualizare calendar</span> și serviciul la <span class="path">Sincronizează cu</span>.</li>
+</ol>
+<p>După ce o vizualizare se sincronizează, butonul ei afișează <span class="path">Sincronizat · N</span>. Puteți porni și din <span class="path">Setări → Sincronizare calendar</span> și alege vizualizarea acolo: Toate sarcinile, Următoare, Azi, Inbox, Cândva, orice proiect, orice filtru salvat sau orice etichetă.</p>
+
+<h2>Conectați Google Calendar</h2>
+<p>Google permite accesul aplicațiilor de calendar cu o <em>parolă de aplicație</em>, o parolă separată doar pentru Dolisty, pe care o puteți revoca oricând. Este gratuită și nu necesită un proiect Google Cloud.</p>
+<ol class="steps">
+<li>Activați verificarea în doi pași pentru contul Google, dacă nu este deja activă. Apoi faceți clic pe <span class="path">Creează o parolă pentru aplicație</span> în Dolisty, care deschide <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, și creați una numită Dolisty.</li>
+<li>Completați <span class="path">Adresă Gmail</span> și <span class="path">Parolă de aplicație</span>.</li>
+<li>Opțional, pentru alte calendare decât cel principal: deschideți <span class="path">Alege calendarele de sincronizat</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), bifați calendarele și faceți clic pe <span class="path">Salvați</span>. Apoi lipiți ID-urile lor în <span class="path">Alte calendare</span>, câte unul pe rând. ID-ul unui calendar îl găsiți în Google Calendar la <span class="path">Setări → calendarul → Integrează calendarul → ID-ul calendarului</span>. Calendarul principal este găsit fără acest pas.</li>
+<li>Faceți clic pe <span class="path">Caută calendare</span>.</li>
+<li>Alegeți calendarul Google pentru vizualizarea selectată și faceți clic pe <span class="path">Pornește sincronizarea calendarului</span>.</li>
+</ol>
+<p>Pentru a sincroniza mai multe proiecte deodată, fiecare cu propriul calendar Google, folosiți în schimb <span class="path">Proiectele și calendarele lor Google</span>: bifați proiectele, alegeți un calendar pentru fiecare și faceți clic pe <span class="path">Începe sincronizarea proiectelor bifate</span>. <span class="path">Proiect nou pentru:</span> creează un proiect Dolisty pentru un calendar Google care nu are încă unul.</p>
+<div class="callout warn"><p><b>Bine de știut.</b> Calendarele Google conțin doar evenimente, nu și sarcini. Calendarele Google noi trebuie create mai întâi în Google Calendar. Conturile de serviciu și de școală blochează adesea parolele de aplicație; întrebați administratorul sau folosiți un <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">fișier .ics în timp real</a>. Dacă Google refuză vreodată conexiunea, Dolisty vă spune și vă sugerează în schimb fișierul în timp real.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud și alte servere CalDAV</h2>
+<p>Alegeți serviciul la <span class="path">Sincronizează cu</span>, conectați-vă cu numele contului și o parolă de aplicație (iCloud și Fastmail o creează în setările contului; Nextcloud la <span class="path">Setări → Securitate</span>), faceți clic pe <span class="path">Caută calendare</span>, alegeți unul și faceți clic pe <span class="path">Pornește sincronizarea calendarului</span>. <span class="path">Alt CalDAV</span> cere și adresa serverului.</p>
+
+<h2>Ce se sincronizează</h2>
+<ul>
+<li>Sarcinile vizualizării sincronizate și nimic altceva.</li>
+<li>Titlul, notele, data și ora, durata, prioritatea, etichetele (ca categorii) și repetările.</li>
+<li>Sarcinile cu oră devin evenimente de <a href="/docs/tasks/dates-and-repeats#durations">lungimea</a> lor. Sarcinile doar cu dată devin evenimente de o zi întreagă. O sarcină cu o durată de mai multe zile sau cu un termen limită după dată devine un eveniment care se întinde pe acele zile.</li>
+<li>Modificările din oricare aplicație: mutarea unui eveniment schimbă data și ora sarcinii, redenumirea lui redenumește sarcina. Când s-a modificat în ambele părți, câștigă modificarea mai nouă.</li>
+</ul>
+<p>Dolisty caută modificări la fiecare 60 de secunde și trimite modificările dumneavoastră la circa 3 secunde după ce le faceți. Fiecare sincronizare are <span class="path">Sincronizați acum</span> și <span class="path">Oprire</span>. Oprirea lasă calendarul așa cum este.</p>
+
+<h2>Evenimente ca sarcini</h2>
+<p><span class="path">Setări → Sincronizare calendar → Evenimente din calendar</span> decide ce se întâmplă cu evenimentele create în cealaltă aplicație:</p>
+<ul>
+<li><b>Arată-le lângă sarcini</b> (implicit): apar estompate în vizualizările de calendar ale Dolisty, ca <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendarele pe care le urmăriți</a>.</li>
+<li><b>Fiecare eveniment este o sarcină</b>: fiecare eveniment dintr-un calendar sincronizat devine o sarcină, iar fiecare sarcină cu dată este un eveniment (de o zi întreagă dacă nu are oră). Bifarea unei sarcini îi păstrează evenimentul.</li>
+</ul>
+
+<h2>Întrebări</h2>
+<details class="faq"><summary>Costă ceva sincronizarea cu Google Calendar?</summary>
+<p>Nu. Dolisty folosește accesul CalDAV pe care îl are orice cont Google, cu o parolă de aplicație, nu API-ul plătit Google Calendar, și nu există niciun server Dolisty la mijloc.</p></details>
+<details class="faq"><summary>De ce are Dolisty nevoie de o parolă de aplicație și nu de parola mea Google?</summary>
+<p>Google nu permite aplicațiilor să se conecteze la calendare cu parola obișnuită. O parolă de aplicație funcționează doar pentru acest lucru, poate fi revocată oricând la myaccount.google.com/apppasswords și este păstrată pe computer (și în fișierul criptat al sincronizării prin cloud, dacă o folosiți).</p></details>
+<details class="faq"><summary>Pot sincroniza pe telefon?</summary>
+<p>Sincronizarea calendarului rulează în aplicația pentru computer. Evenimentele sincronizate apar în Google Calendar pe telefon ca orice alte evenimente, iar sarcinile ajung în aplicația Dolisty de pe telefon prin <a href="/docs/sync">sincronizarea proprie Dolisty</a>.</p></details>

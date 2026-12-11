@@ -1,0 +1,41 @@
+<!--
+title: Agendafeeds (.ics)
+nav: Agendafeeds
+seo: Agendafeeds: live .ics-export en abonnementen
+description: Houd elke agendaweergave van Dolisty bij in een live .ics-bestand in twee richtingen, bewaar een .ics-kopie van taken met datum, en toon afspraken uit Google, Outlook en iCloud.
+-->
+<p>Dolisty spreekt iCalendar (<code>.ics</code>), het formaat dat elke agenda-app leest. Agendafeeds werken in twee richtingen: je taken naar andere agenda's, en afspraken uit andere agenda's naar de agendaweergaven van Dolisty.</p>
+
+<h2>Live .ics-bestand van een agendaweergave</h2>
+<div class="callout new"><p><b>Nieuw in 0.5.7.</b> Elke agendaweergave (Binnenkort, een project, een label of een opgeslagen filter) kan worden bijgehouden in een live <code>.ics</code>-bestand dat in twee richtingen synchroniseert. Alleen desktop.</p></div>
+<ol class="steps">
+<li>Open de lijst die je wilt en schakel over naar de <a href="/docs/views/calendar">agendaweergave</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klik op <span class="path">Synchroniseren…</span> rechts in de agendabalk en kies <span class="path">Bijhouden in een live .ics-bestand…</span>.</li>
+<li>Kies waar je het bestand wilt opslaan. Dolisty schrijft de taken van die weergave er meteen naartoe en schrijft het na elke wijziging opnieuw. Taken met een tijd worden afspraken met hun <a href="/docs/tasks/dates-and-repeats#durations">duur</a>, taken met alleen een datum worden afspraken voor de hele dag, en taken die meerdere dagen beslaan, houden hun lengte.</li>
+<li>Open het bestand als agenda in Thunderbird, Evolution, Outlook of Apple Agenda, of bewaar het in een gesynchroniseerde map.</li>
+</ol>
+<p>Het werkt in twee richtingen: Dolisty leest het bestand opnieuw zodra het op schijf verandert (binnen ongeveer 2 seconden, en minstens één keer per minuut), dus als je een afspraak verplaatst, hernoemt of bewerkt in een app die het bestand schrijft, zoals Thunderbird of Evolution, verandert de taak in Dolisty. Apps die op het bestand zijn geabonneerd, wordt gevraagd het elke 15 minuten te vernieuwen. <span class="path">Instellingen → Agendasynchronisatie</span> toont het met <span class="path">Nu synchroniseren</span>, <span class="path">Stoppen</span> en <span class="path">Bestand tonen</span>.</p>
+<p>Het abonnement <em>Via URL</em> van Google Agenda is alleen-lezen en heeft een openbaar adres nodig, dus gebruik voor Google in plaats daarvan <a href="/docs/integrations/google-calendar">synchroniseren met Google Agenda</a>.</p>
+
+<h2>Een .ics-kopie van elke taak met datum bijhouden</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Klik in <span class="path">Instellingen → Agenda's → Een .ics-kopie bijhouden</span> op <span class="path">Bestand kiezen…</span>. Dolisty schrijft elke taak met een datum naar dat bestand en schrijft het na elke wijziging opnieuw. Abonneer je op het bestand vanuit Outlook, Thunderbird of Apple Agenda, of bewaar het in een gesynchroniseerde map. <span class="path">Stoppen</span> zet het uit. <span class="path">Taken met datum exporteren als .ics…</span> schrijft in plaats daarvan een eenmalige kopie.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>De webapp kan geen bestand actueel houden, maar <span class="path">Instellingen → Agenda's → Taken met datum exporteren als .ics…</span> downloadt een kopie die je in elke agenda kunt importeren.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android en iPhone">
+<p>De telefoonapps schrijven geen <code>.ics</code>-bestanden. Houd de feed bij op een computer, of gebruik de export van de webapp.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Op de opdrachtregel schrijft <code>dolisty export-ics ~/tasks.ics</code> hetzelfde bestand, klaar voor een ingepland script.</p>
+
+<h2>Andere agenda's tonen in Dolisty</h2>
+<p>Afspraken uit je andere agenda's kunnen grijs naast je taken verschijnen in de agendaweergaven van Dolisty. Ze worden elke 10 minuten opnieuw ingelezen en worden nooit door Dolisty gewijzigd.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Instellingen, Agenda's: Afspraken tonen uit, met .ics-bestand toevoegen en Taken met datum exporteren als .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Via adres</b> (desktop): plak het geheime iCal-adres van een agenda (<code>https://…</code> of <code>webcal://…</code>) onder <span class="path">Instellingen → Agenda's → Afspraken tonen uit</span> en klik op <span class="path">Volgen</span>. Open in Google Agenda de <span class="path">Instellingen en delen</span> van de agenda en kopieer het <em>Geheim adres in iCal-indeling</em>. Publiceer in Outlook de agenda (<span class="path">Instellingen → Agenda → Gedeelde agenda's → Een agenda publiceren</span>) en kopieer de ICS-link. Deel in iCloud de agenda als openbare agenda en kopieer de link.</li>
+<li><b>Uit een bestand:</b> klik op <span class="path">.ics-bestand toevoegen…</span> en kies een agenda die als <code>.ics</code> is geëxporteerd.</li>
+</ul>
+<p><span class="path">Opnieuw lezen</span> vernieuwt meteen; <span class="path">Verwijderen</span> stopt met het volgen van een agenda. Wil je de afspraken van een agenda in plaats daarvan als taken binnenhalen, <a href="/docs/data/import">importeer</a> dan het <code>.ics</code>-bestand.</p>

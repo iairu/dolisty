@@ -1,0 +1,33 @@
+<!--
+title: 网页应用
+seo: Dolisty 网页版 安装 离线使用
+description: 在任何浏览器中通过 dolisty.app/app 使用 Dolisty：数据存在哪里、如何安装成应用，以及哪些功能只有桌面和手机应用才有。
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> 是编译成 WebAssembly 的桌面应用。它拥有相同的视图、快速添加、任务窗口、思维导图、主题、游戏模式和语言，可在电脑或手机上的任何现代浏览器中使用。</p>
+
+<h2>任务保存在哪里</h2>
+<p>只保存在该浏览器的本地存储中，格式与桌面版的 <code>data.json</code> 相同。没有服务器，也没有账号：不会向 dolisty.app 发送任何内容。这也意味着：</p>
+<ul>
+<li>清除浏览器中 dolisty.app 的网站数据会删除你的任务。请保留一份<a href="/docs/data/export-and-backups">备份</a>，或者打开<a href="/docs/sync/cloud-sync">云同步</a>。</li>
+<li>换一个浏览器或打开无痕窗口，都会从空白开始。</li>
+<li>Safari 会删除你七天未打开的网站的存储，除非网页应用已被添加到主屏幕或程序坞。请添加它。</li>
+</ul>
+
+<h2>安装</h2>
+<p>安装后，网页应用会在自己的窗口中打开，可以离线使用，并保留它的存储。在 Chrome 或 Edge 中，点击地址栏中的安装图标。在 iPhone 或 iPad 的 Safari 中，点按 <span class="path">共享 → 添加到主屏幕</span>；在 Mac 上选择 <span class="path">文件 → 添加到程序坞</span>。在 Android 上选择 <span class="path">⋮ → 安装应用</span>。</p>
+
+<h2>浏览器中可用的功能</h2>
+<ul>
+<li><b>提醒</b>会在应用内显示并播放声音；允许通知后，标签页在后台时也会以系统通知的形式显示。在 iPhone 上，请先把应用添加到主屏幕；页面关闭后，浏览器无法提醒你。</li>
+<li><b>地点提醒</b>会在手机上打开应用时触发。</li>
+<li><b>语音输入：</b>添加输入框上的麦克风按钮使用浏览器的语音识别功能（前提是浏览器支持，例如 Chrome、Edge、Safari）。</li>
+<li><b>分享到 Dolisty：</b>在 Android 上安装的网页应用会出现在分享菜单中，<a href="/docs/integrations/save-from-other-apps">“保存到 Dolisty”书签</a>也可以打开它。</li>
+<li><b>云同步</b>通过你的 <a href="/docs/sync/cloud-sync">Dropbox 或 WebDAV</a> 存储，让它与你的其他设备保持一致。</li>
+<li><b>助手</b>可以配合同一台电脑上的 Ollama 使用；请用 <code>OLLAMA_ORIGINS=https://dolisty.app</code> 启动 Ollama。请参阅<a href="/docs/integrations/assistant">助手</a>。</li>
+</ul>
+
+<h2>只有应用才能做的事</h2>
+<p>浏览器不允许网页做这些事，所以网页应用没有这些功能：<a href="/docs/sync/wifi-sync">Wi-Fi 同步</a>（请改用云同步）、全局快速添加快捷键、托盘图标、<a href="/docs/integrations/command-line">命令行</a>、<a href="/docs/integrations/claude-mcp">Claude（MCP）</a>，以及向文件夹写入文件（自动导出和 <code>.ics</code> 文件）。</p>
+
+<h2>用示例数据试一试</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> 会打开本文档中使用的演示任务，不会影响你自己的任务：你在那里做的任何操作都不会被保存。</p>

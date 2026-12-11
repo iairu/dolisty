@@ -1,0 +1,53 @@
+<!--
+title: Okno úkolu
+seo: Okno úkolu: všechny podrobnosti úkolu
+description: Otevřete úkol a nastavte mu prioritu, data, opakování, termín, délku, připomenutí, projekt, štítky a řešitele a přidejte poznámky, podúkoly, soubory a komentáře.
+-->
+<p>Kliknutím na název úkolu (nebo stisknutím <kbd>Enter</kbd> na vybraném úkolu) otevřete jeho okno. Vše o úkolu je na jedné stránce: vlevo vlastnosti, vpravo poznámky, podúkoly, soubory a komentáře. Klávesa <kbd>Esc</kbd> nebo <span class="path">Zavřít</span> okno zavře; každá změna se ukládá průběžně a dá se vrátit zpět.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux a web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Okno úkolu ve Windows s vlastnostmi vlevo a poznámkami, podúkoly, soubory a komentáři vpravo"></figure>
+<p>V úzkém okně se vlastnosti přesunou na vlastní kartu <span class="path">Vlastnosti</span> vedle karet <span class="path">Podrobnosti</span> a <span class="path">Myšlenková mapa</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="Okno úkolu v macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Úkol v Androidu s poznámkami, datem, termínem, délkou a opakováním"></figure>
+<p>Úkol otevřete klepnutím. Tlačítka nahoře spustí období soustředění, uloží úkol jako šablonu, duplikují ho a smažou ho.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Úkol na iPhonu"></figure>
+<p>Úkol otevřete klepnutím. Nahoře přepínáte mezi <span class="path">Podrobnosti</span> a <span class="path">Myšlenková mapa</span>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Vlastnosti</h2>
+<table>
+<thead><tr><th>Pole</th><th>Co dělá</th></tr></thead>
+<tbody>
+<tr><td>Priorita</td><td>P1 (červená), P2 (oranžová), P3 (modrá) nebo Žádné. Barvu ukazuje kroužek úkolu a vždy je u něj i popisek.</td></tr>
+<tr><td>Datum a Čas</td><td>Kdy to plánujete udělat. Napište <code>friday</code>, <code>12.12.</code> nebo <code>in 3 days</code> a čas jako <code>9am</code> nebo <code>14:30</code>.</td></tr>
+<tr><td>Opakovat</td><td>Napište pravidlo, například <code>every 2 weeks</code> nebo <code>weekdays</code>; <span class="path">Ukončit opakování</span> ho odebere. Viz <a href="/docs/tasks/dates-and-repeats#repeats">Opakování</a>.</td></tr>
+<tr><td>Termín</td><td>Do kdy to musí být hotové, nezávisle na datu, kdy to plánujete udělat.</td></tr>
+<tr><td>Délka</td><td><code>45m</code>, <code>1h 30m</code> nebo <code>3d</code>. Určuje velikost úkolu v týdenním zobrazení kalendáře a na časové ose.</td></tr>
+<tr><td>Připomenutí</td><td><span class="path">V čas splnění</span> a libovolný počet dřívějších: napište <code>10m</code>, <code>1h</code> nebo <code>1d</code>. Viz <a href="/docs/tasks/reminders">Připomenutí</a>.</td></tr>
+<tr><td>Poloha</td><td><span class="path">Připomenout na místě</span>, při příchodu nebo odchodu. Viz <a href="/docs/tasks/reminders#location-reminders">Připomínky podle místa</a>.</td></tr>
+<tr><td>Někdy</td><td>Odloží úkol do seznamu <a href="/docs/organize/smart-views#someday">Někdy</a>, mimo Doručené.</td></tr>
+<tr><td>Projekt a Sekce</td><td>Kam úkol patří. Doručené znamená bez projektu.</td></tr>
+<tr><td>Štítky</td><td>Napište štítek a stiskněte <kbd>Enter</kbd>; kliknutím na × u štítku ho odeberete.</td></tr>
+<tr><td>Přiřazeno</td><td>Ve <a href="/docs/sync/shared-projects">sdíleném projektu</a> komu je úkol určen.</td></tr>
+</tbody>
+</table>
+
+<h2>Poznámky, podúkoly, soubory a komentáře</h2>
+<ul>
+<li><b>Poznámky</b> jsou v Markdownu: nadpisy, seznamy, tučné písmo, odkazy a kód. Klikněte na <span class="path">Upravit</span> pro psaní a na <span class="path">Hotovo</span> pro zobrazení naformátovaného textu. Viz <a href="/docs/tasks/notes-files-comments">Poznámky, soubory a komentáře</a>.</li>
+<li><b>Podúkoly</b> se zobrazují s ukazatelem průběhu. Pište do pole <span class="path">+ Přidat podúkol, stiskněte Enter</span> (syntaxe rychlého přidání funguje) a kliknutím na podúkol otevřete jeho vlastní okno. Viz <a href="/docs/tasks/subtasks-and-mind-map">Podúkoly a myšlenková mapa</a>.</li>
+<li><b>Soubory</b>: <span class="path">Přiložit soubor…</span> zkopíruje soubor do datové složky Dolisty (ve webové aplikaci do úložiště prohlížeče). Obrázky a textové soubory mají náhled přímo v úkolu.</li>
+<li><b>Komentáře</b> jsou datované vlákno pod úkolem s polem pro hledání. Ve sdíleném projektu je u každého komentáře vidět, kdo ho napsal.</li>
+</ul>
+
+<h2>Duplikování a mazání</h2>
+<p><span class="path">Duplikovat</span> vytvoří kopii i s podúkoly. <span class="path">Smazat</span> odstraní úkol i jeho podúkoly; Dolisty se nejdřív zeptá, pokud jste to nevypnuli v <span class="path">Nastavení → Předvolby → Mazání</span>. Obojí lze vrátit pomocí <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>Ve spodní části okna je vidět, kdy byl úkol vytvořen.</p>

@@ -1,0 +1,33 @@
+<!--
+title: O app web
+seo: App web do Dolisty: instale e use offline
+description: Use o Dolisty em qualquer navegador em dolisty.app/app: o que ele guarda e onde, como instalá-lo como app e o que só os apps para computador e celular fazem.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> é o app para computador compilado para WebAssembly. Ele tem as mesmas visualizações, adição rápida, janela da tarefa, mapas mentais, temas, modo jogo e idiomas, em qualquer navegador moderno, no computador ou no celular.</p>
+
+<h2>Onde suas tarefas ficam guardadas</h2>
+<p>Só naquele navegador, no armazenamento local dele, no mesmo formato JSON do <code>data.json</code> do app para computador. Não há servidor nem conta: nada é enviado para dolisty.app. Isso também significa que:</p>
+<ul>
+<li>Limpar os dados do site dolisty.app no navegador exclui suas tarefas. Mantenha um <a href="/docs/data/export-and-backups">backup</a> ou ative a <a href="/docs/sync/cloud-sync">sincronização na nuvem</a>.</li>
+<li>Outro navegador, ou uma janela anônima, começa vazio.</li>
+<li>O Safari apaga o armazenamento de sites que você não abre há sete dias, a menos que o app web tenha sido adicionado à Tela de Início ou ao Dock. Adicione-o.</li>
+</ul>
+
+<h2>Instale-o</h2>
+<p>Instalado, o app web abre em uma janela própria, funciona offline e mantém seu armazenamento. No Chrome ou Edge, clique no ícone de instalação na barra de endereços. No Safari do iPhone ou iPad, toque em <span class="path">Compartilhar → Adicionar à Tela de Início</span>; no Mac, <span class="path">Arquivo → Adicionar ao Dock</span>. No Android, <span class="path">⋮ → Instalar app</span>.</p>
+
+<h2>O que funciona no navegador</h2>
+<ul>
+<li><b>Os lembretes</b> aparecem dentro do app com um som, e como notificações do sistema enquanto a aba está em segundo plano, depois que você as permitir. No iPhone, adicione o app à Tela de Início primeiro; os navegadores não conseguem lembrar você quando a página está fechada.</li>
+<li><b>Os lembretes de local</b> disparam enquanto o app está aberto em um celular.</li>
+<li><b>Captura por voz:</b> o botão de microfone no campo de adição usa o reconhecimento de fala do navegador, quando ele existe (Chrome, Edge, Safari).</li>
+<li><b>Compartilhar com o Dolisty:</b> no Android, o app web instalado aparece na planilha de compartilhamento, e o <a href="/docs/integrations/save-from-other-apps">favorito Salvar no Dolisty</a> pode abri-lo.</li>
+<li><b>A sincronização na nuvem</b> pelo seu armazenamento <a href="/docs/sync/cloud-sync">Dropbox ou WebDAV</a> o mantém em dia com seus outros dispositivos.</li>
+<li><b>O assistente</b> funciona com o Ollama no mesmo computador; inicie o Ollama com <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Veja <a href="/docs/integrations/assistant">Assistente</a>.</li>
+</ul>
+
+<h2>O que só os apps fazem</h2>
+<p>Os navegadores não permitem que uma página faça estas coisas, então o app web não as tem: <a href="/docs/sync/wifi-sync">sincronização por Wi-Fi</a> (use a sincronização na nuvem no lugar), o atalho global de adição rápida, o ícone na bandeja do sistema, a <a href="/docs/integrations/command-line">linha de comando</a>, o <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> e a gravação de arquivos em uma pasta (exportação automática e o arquivo <code>.ics</code>).</p>
+
+<h2>Experimente com dados de exemplo</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> abre as tarefas de demonstração usadas nesta documentação sem mexer nas suas: nada do que você fizer lá é salvo.</p>

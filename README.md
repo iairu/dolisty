@@ -75,7 +75,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Repository layout](#repository-layout)
 * [Brand](#brand)
 * [Security](#security)
-* [Legacy web and Tauri app](#legacy-web-and-tauri-app)
+* [Legacy web app](#legacy-web-app)
 * [Star history](#star-history)
 * [License](#license)
 
@@ -191,7 +191,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **99%** | `████████████████████` | 56 | 1 |
+| **Dolisty** | **96%** | `███████████████████░` | 52 | 5 |
 | TickTick | 91% | `██████████████████░░` | 50 | 4 |
 | Todoist | 88% | `██████████████████░░` | 49 | 2 |
 | Notion | 75% | `███████████████░░░░░` | 36 | 13 |
@@ -207,17 +207,17 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do | OneNote | Google Tasks | Apple Reminders | Notion | Evernote |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Capture | 5 | **5** 🏆 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
+| Capture | 5 | **4.5** | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
 | Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 | 8.5 | 2.5 | 7.5 | 11 🏆 | 7.5 |
 | Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
-| Views | 10 | **10** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
+| Views | 10 | **9** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
-| Platforms and data | 11 | **11** 🏆 | 10.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
-| Interface | 7 | **6.5** | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
+| Platforms and data | 11 | **10** | 10.5 🏆 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
+| Interface | 7 | **7** 🏆 | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** Help docs and support (partly).
+**Dolisty missing or partial:** Capture from email, browser or chat apps (partly) · External calendar sync (partly) · Calendar feed other apps subscribe to (partly) · Mobile apps (partly) · Sharing and assignees (partly).
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -227,7 +227,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | **Capture** | | | | | | | | | | | |
 | Quick add with natural language | ● | ● | ● | ◐ | ● | ● | ○ | ○ | ◐ | ◐ | ○ |
 | Global quick-add hotkey from any app | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ◐ | ○ | ◐ |
-| Capture from email, browser or chat apps | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Capture from email, browser or chat apps | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Voice or AI capture | ● | ● | ● | ○ | ◐ | ● | ● | ● | ● | ● | ● |
 | Task and project templates | ● | ● | ● | ○ | ◐ | ● | ● | ○ | ● | ● | ● |
 | **Organize** | | | | | | | | | | | |
@@ -255,8 +255,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Today, upcoming and inbox views | ● | ● | ● | ● | ● | ● | ○ | ◐ | ● | ◐ | ● |
 | Kanban board | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ● | ○ |
 | Calendar, month and week | ● | ● | ● | ○ | ◐ | ● | ○ | ● | ● | ● | ◐ |
-| External calendar sync | ● | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
-| Calendar feed other apps subscribe to | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| External calendar sync | ◐ | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| Calendar feed other apps subscribe to | ◐ | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Eisenhower matrix | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
 | Timeline or Gantt | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Daily planning ritual | ● | ◐ | ◐ | ● | ● | ● | ○ | ○ | ○ | ○ | ○ |
@@ -270,13 +270,13 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | AI assistant | ● | ● | ● | ○ | ○ | ● | ● | ● | ◐ | ● | ● |
 | **Platforms and data** | | | | | | | | | | | |
 | Sync across devices | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
-| Mobile apps | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● |
+| Mobile apps | ◐ | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● |
 | Desktop on Windows, macOS and Linux | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ◐ | ◐ | ◐ |
 | Web app | ● | ● | ● | ● | ○ | ● | ● | ● | ● | ● | ● |
 | Works without an account, data stays local | ● | ◐ | ◐ | ◐ | ● | ◐ | ○ | ○ | ◐ | ○ | ○ |
 | Export and backups | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ○ | ● | ● |
 | Import from other apps | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ● |
-| Sharing and assignees | ● | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
+| Sharing and assignees | ◐ | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
 | API, automation or integrations | ● | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ● | ● |
 | Command line | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Widgets, tray or menu bar | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● |
@@ -286,7 +286,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Drag and drop | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ● | ● | ◐ |
 | Themes | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| Help docs and support | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Help docs and support | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Languages other than English | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 
 **Notes**
@@ -339,7 +339,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
-* **Help docs and support:** Dolisty answers questions on GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. It has a README and an FAQ, but no help center yet. Every other app has a searchable help center and a support contact.
+* **Help docs and support:** Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.
 * **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
 
 </details>
@@ -734,9 +734,10 @@ Next:
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |
-| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages for Windows, Mac and Linux, Windows install test, Mac click check, release), `mobile.yml` (Android), `apple.yml` (iPhone and iPad), `web-app.yml` (WebAssembly), plus the legacy `release.yml` and `web_deploy.yml` |
+| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages for Windows, Mac and Linux, Windows install test, Mac click check, release), `mobile.yml` (Android), `apple.yml` (iPhone and iPad), `web-app.yml` (WebAssembly), plus the legacy `web_deploy.yml` |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
-| `Web/`, `Tauri/`, `Scripts/` | The legacy Svelte web app and its Tauri shell; `Scripts/` also holds the web app and translation helpers |
+| `Web/` | The legacy Svelte web app |
+| [`Scripts/`](Scripts/) | Version, release, website, web app and translation helpers |
 
 ## Brand
 
@@ -754,9 +755,9 @@ Colours and type: **Tick Red `#E8321F`**, Bricolage Grotesque for headings, Inst
 
 Please report vulnerabilities privately through [GitHub's private vulnerability reporting](https://github.com/iairu/dolisty/security/advisories/new), not in a public issue. See [`SECURITY.md`](SECURITY.md) for response times and supported versions.
 
-## Legacy web and Tauri app
+## Legacy web app
 
-The original 2DoListy app, written in Svelte (`Web/`) with a Tauri shell (`Tauri/`), still builds with `release.yml` on `v*` tags, but it is no longer developed. The native app covers all of its features. See [`TAURI_MIGRATION.md`](TAURI_MIGRATION.md) and [`Scripts/README.md`](Scripts/README.md) for how it was built.
+The original 2DoListy app was written in Svelte (`Web/`) and shipped on the desktop in a Tauri shell. It is no longer developed and the Tauri shell has been removed; the native app covers all of its features. `Web/` can still be run with `Scripts/launch_web.sh`.
 
 ## Star history
 

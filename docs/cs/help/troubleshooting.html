@@ -1,0 +1,57 @@
+<!--
+title: Řešení potíží a časté otázky
+nav: Řešení potíží
+seo: Řešení potíží s Dolisty a časté otázky
+description: Odpovědi na časté otázky k Dolisty: varování instalátoru, chybějící připomenutí, synchronizace, která se nepřipojí, dolisty v PowerShellu, ztracené úkoly ve webu.
+-->
+<p>Nejčastější otázky i s řešením. Pokud tu ta vaše není, <a href="/docs/help">založte issue na GitHubu</a>.</p>
+
+<h2>Instalace</h2>
+<details class="faq"><summary>Windows hlásí „Systém Windows ochránil váš počítač“. Je Dolisty bezpečné?</summary>
+<p>Instalační program zatím není podepsán placeným certifikátem pro podepisování kódu, takže ho SmartScreen nezná. Je sestaven z veřejného zdrojového kódu pomocí GitHub Actions. Klikněte na <b>Další informace</b> a pak na <b>Přesto spustit</b>.</p></details>
+<details class="faq"><summary>macOS hlásí, že Dolisty nelze otevřít, protože vývojáře nelze ověřit.</summary>
+<p>Aplikace pro Mac zatím není notarizovaná. Klikněte na Dolisty ve složce Aplikace pravým tlačítkem a zvolte <b>Otevřít</b> a pak znovu <b>Otevřít</b>. V macOS 15 a novějším přejděte do Nastavení systému, Soukromí a zabezpečení, a klikněte na <b>Přesto otevřít</b> vedle Dolisty.</p></details>
+<details class="faq"><summary>Android nechce nainstalovat aktualizaci přes starší Dolisty.</summary>
+<p>Testovací sestavení jsou podepsána dočasným klíčem, takže novější sestavení nemusí aktualizovat to starší. Exportujte zálohu JSON z Nastavení, Dolisty odinstalujte, nainstalujte nový APK a zálohu importujte.</p></details>
+<details class="faq"><summary>Moje sideloadovaná aplikace na iPhonu se přestala otevírat.</summary>
+<p>Aplikace podepsané bezplatným Apple ID po 7 dnech vyprší. Připojte telefon a podepište aplikaci znovu v Sideloadly (nebo nechte Sideloadly, ať ji obnoví přes Wi-Fi). Vaše úkoly zůstanou zachovány.</p></details>
+
+<h2>Příkazový řádek</h2>
+<details class="faq"><summary>PowerShell hlásí „The term 'dolisty' is not recognized“.</summary>
+<p>Otevřete nové okno PowerShellu: okna otevřená během instalace novou proměnnou PATH nevidí. Pokud to stále nejde, otevřete v Dolisty Nastavení → Příkaz v terminálu, klikněte na Přidat příkaz dolisty (nebo Opravit) a otevřete nové okno. Dolisty 0.5.6 a starší se do PATH nepřidávaly; aktualizujte na 0.5.7.</p></details>
+<details class="faq"><summary>Jak používat příkazový řádek na Macu?</summary>
+<p>Otevřete Nastavení → Příkaz v terminálu a klikněte na Přidat příkaz dolisty. Propojí program uvnitř aplikace s <code>/usr/local/bin/dolisty</code> a může se zeptat na heslo správce. Pak otevřete nové okno Terminálu.</p></details>
+
+<h2>Připomenutí</h2>
+<details class="faq"><summary>Ve Windows nebo na Macu nechodí připomenutí.</summary>
+<p>Zkontrolujte, že má Dolisty v nastavení systému povolená oznámení a že je vypnutý režim Nerušit nebo Soustředění. V Dolisty zobrazí Nastavení, Předvolby, Ukázat zkušební připomenutí jedno připomenutí hned. Aby vám úkol něco připomněl, potřebuje čas, nebo datum s výchozím časem připomenutí nastaveným v Nastavení.</p></details>
+<details class="faq"><summary>V Androidu chodí připomenutí pozdě nebo vůbec.</summary>
+<p>V Nastavení Dolisty povolte přesné připomínky a v nastavení telefonu nastavte využití baterie pro Dolisty na Neomezeno. Některé telefony kvůli úspoře baterie zastavují budíky aplikací.</p></details>
+<details class="faq"><summary>Webová aplikace mi nic nepřipomene, když je zavřená.</summary>
+<p>Prohlížeče zavřené stránce připomínat nedovolí. Nechte webovou aplikaci otevřenou (nainstalovaná může zůstat na pozadí), nebo použijte aplikaci pro počítač či telefon.</p></details>
+
+<h2>Synchronizace</h2>
+<details class="faq"><summary>Moje počítače se při synchronizaci přes Wi-Fi nenajdou.</summary>
+<p>Zkontrolujte, že oba používají přesně stejný synchronizační kód a jsou ve stejné síti, a povolte Dolisty průchod bránou firewall v soukromých sítích. Kancelářské a hostovské sítě často vyhledávání blokují: zadejte adresu druhého počítače pod Ostatní počítače. Mezi různými sítěmi použijte synchronizaci přes cloud.</p></details>
+<details class="faq"><summary>Přihlášení k Dropboxu selhává.</summary>
+<p>Dropbox omezuje, kolik lidí může nová aplikace propojit. Vytvořte si za pár minut vlastní aplikaci Dropbox a vložte její App key pod Použít vlastní aplikaci Dropbox; viz stránka o synchronizaci přes cloud.</p></details>
+<details class="faq"><summary>Synchronizace přes cloud hlásí, že soubor nelze přečíst.</summary>
+<p>Toto zařízení má jiné heslo než to, kterým byl soubor zapsán. Zadejte stejné heslo jako na ostatních zařízeních. Dolisty nikdy nepřepíše soubor, který nedokáže přečíst.</p></details>
+<details class="faq"><summary>Má Android synchronizaci přes cloud?</summary>
+<p>Zatím ne. Použijte synchronizaci přes Wi-Fi s počítačem, nebo si do telefonu nainstalujte webovou aplikaci, která synchronizaci přes cloud má.</p></details>
+
+<h2>Data</h2>
+<details class="faq"><summary>Z webové aplikace mi zmizely úkoly.</summary>
+<p>Webová aplikace uchovává úkoly v úložišti prohlížeče. Po vymazání dat webu, v anonymním okně nebo v jiném prohlížeči začíná prázdná a Safari maže úložiště webů neotevřených sedm dní, pokud webová aplikace není na ploše nebo v Docku. Obnovte zálohu, nebo zapněte synchronizaci přes cloud, aby kopii mělo jiné zařízení.</p></details>
+<details class="faq"><summary>Kde jsou moje data a jak je zálohovat?</summary>
+<p>V jednom souboru, data.json: ve Windows v %APPDATA%\Dolisty, na Macu v ~/Library/Application Support/Dolisty, v Linuxu v ~/.local/share/Dolisty. Zkopírujte ho, nebo v Nastavení zapněte Automatický export.</p></details>
+<details class="faq"><summary>Jak přejít na nový počítač?</summary>
+<p>Na starém počítači exportujte zálohu JSON a na novém ji importujte, nebo na obou nastavte synchronizaci přes Wi-Fi či cloud a nechte je synchronizovat.</p></details>
+
+<h2>Všechno ostatní</h2>
+<details class="faq"><summary>Je Dolisty opravdu zdarma?</summary>
+<p>Ano. Je to open source pod licencí MIT, bez placeného tarifu, bez reklam, bez účtu a bez telemetrie.</p></details>
+<details class="faq"><summary>Je Dolisty v App Storu nebo na Google Play?</summary>
+<p>Zatím ne. APK pro Android a IPA pro iPhone jsou na stránce ke stažení a webová aplikace funguje na každém telefonu.</p></details>
+<details class="faq"><summary>Asistent hlásí, že Ollama neběží.</summary>
+<p>Nainstalujte Ollamu z ollama.com, spusťte ji a stáhněte model, pak klikněte na Zkusit znovu. Ve webové aplikaci spusťte Ollamu s OLLAMA_ORIGINS=https://dolisty.app, aby s ní stránka mohla komunikovat.</p></details>

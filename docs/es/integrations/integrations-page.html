@@ -1,0 +1,41 @@
+<!--
+title: La página Integraciones
+nav: Página Integraciones
+new: 0.5.7
+seo: La página Integraciones de Dolisty
+description: Una página en la barra lateral de Dolisty para cada conexión: apps de IA (MCP), webhooks, calendarios, sincronización, el asistente, la línea de comandos y la importación.
+-->
+<p>Dolisty 0.5.7 reúne en una sola página todo aquello con lo que se conecta. Haz clic en <span class="path">Integraciones</span>, con el icono del enchufe, en la barra lateral. En una ventana ancha está al pie de la barra lateral, justo encima de <span class="path">Ajustes</span>; en una ventana estrecha o en el panel lateral aparece después de las páginas de PLANIFICAR. Ajustes también tiene un botón <span class="path">Abrir Integraciones</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="La página Integraciones: nueve tarjetas para Apps de IA (MCP), Webhooks, Calendarios, Sincronización en la nube, Sincronizar por Wi-Fi, Asistente Ollama, Navegador y correo, Línea de comandos y enlaces, e Importar y exportar, cada una con una etiqueta Activado, Desactivado o Listo"><figcaption>La página Integraciones en la app de escritorio. Haz clic en una tarjeta para abrir su configuración debajo de las tarjetas.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac y Linux">
+<p>Las nueve tarjetas funcionan en el escritorio.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>La app web también tiene la página. Las tarjetas de las cosas que solo puede hacer la app de escritorio, como las apps de IA y Sincronizar por Wi-Fi, indican <em>Solo en la app de escritorio</em> o <em>No en la app web</em>. La tarjeta Línea de comandos muestra en su lugar la dirección <code>?add&amp;text=</code> de la app web.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android y iPhone">
+<p>Las apps del móvil no tienen la página Integraciones. La sincronización en la nube, la sincronización por Wi-Fi y el asistente están en los ajustes del móvil.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Las tarjetas</h2>
+<p>Cada tarjeta dice en una línea lo que hace y lleva una etiqueta que muestra su estado: <b>Activado</b>, <b>Desactivado</b>, <b>Listo</b> (funciona sin configurar nada), <b>Solo en la app de escritorio</b> o <b>No en la app web</b>.</p>
+<table>
+<thead><tr><th>Tarjeta</th><th>Qué hace</th><th>Más información</th></tr></thead>
+<tbody>
+<tr><td>Apps de IA (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio y Codex leen y gestionan tus tareas. Solo en el escritorio.</td><td><a href="/docs/integrations/claude-mcp">Apps de IA y Claude (MCP)</a></td></tr>
+<tr><td>Webhooks</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack y Discord se enteran de los cambios.</td><td><a href="/docs/integrations/webhooks">Webhooks</a></td></tr>
+<tr><td>Calendarios</td><td>Una línea de estado, <span class="path">Abrir ajustes de calendarios</span> y la exportación <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Feeds de calendario</a>, <a href="/docs/integrations/google-calendar">Sincronización con Google Calendar</a></td></tr>
+<tr><td>Sincronización en la nube</td><td>Dropbox o WebDAV, con sus ajustes ahí mismo.</td><td><a href="/docs/sync/cloud-sync">Sincronización en la nube</a></td></tr>
+<tr><td>Sincronizar por Wi-Fi</td><td>Abre los ajustes de la sincronización por Wi-Fi. Solo en el escritorio.</td><td><a href="/docs/sync/wifi-sync">Sincronización por Wi-Fi</a></td></tr>
+<tr><td>Asistente Ollama</td><td>Los ajustes del asistente, ahí mismo.</td><td><a href="/docs/integrations/assistant">Asistente</a></td></tr>
+<tr><td>Navegador y correo</td><td>El marcador «Guardar en Dolisty» y soltar archivos <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Guardar desde otras apps</a></td></tr>
+<tr><td>Línea de comandos y enlaces</td><td>Ejemplos de <code>dolisty</code> y enlaces <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Línea de comandos</a></td></tr>
+<tr><td>Importar y exportar</td><td><span class="path">Importar…</span> y la exportación CSV y JSON.</td><td><a href="/docs/data/import">Importar</a>, <a href="/docs/data/export-and-backups">Exportar</a></td></tr>
+</tbody>
+</table>
+<p>Todo lo que hay en la página funciona desde tu propio dispositivo. Nada pasa por un servidor de Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="La página Integraciones con un tema oscuro"><figcaption>La misma página con un tema oscuro.</figcaption></figure>
+<div class="callout"><p><b>¿Echas en falta una integración?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Propónla en GitHub</a>. Dolisty solo añade integraciones que funcionan sin cuenta ni servidor de Dolisty.</p></div>

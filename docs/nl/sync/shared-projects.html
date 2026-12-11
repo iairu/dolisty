@@ -1,0 +1,34 @@
+<!--
+title: Gedeelde projecten
+seo: Een project delen en taken toewijzen
+description: Deel een Dolisty-project met anderen via een versleuteld bestand in een WebDAV-map die jullie allemaal kunnen bereiken. Wijs taken toe met +Naam en zie wie reageerde.
+-->
+<p>Een project kan worden gedeeld met andere mensen, die elk hun eigen Dolisty gebruiken, op welk platform dan ook. Ook dan is er geen Dolisty-server en geen account: het project staat in één versleuteld bestand in een WebDAV-map die elk lid kan bereiken, zoals een gedeelde Nextcloud-map of een NAS. Je andere projecten worden niet gedeeld.</p>
+
+<h2>Een project delen</h2>
+<ol class="steps">
+<li>Stel <span class="path">Instellingen → Gedeelde projecten → Je naam</span> in, zodat de anderen zien wie een opmerking heeft geschreven en voor wie een taak is.</li>
+<li>Klik met rechts op het project in de zijbalk en kies <span class="path">Project delen…</span>.</li>
+<li>Typ het <span class="path">Bestandsadres</span> (bijvoorbeeld <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; bij een mapadres komt er <code>dolisty.share</code> in), je <span class="path">Gebruikersnaam</span> en <span class="path">App-wachtwoord</span>, en een wachtzin van minstens 8 tekens. Klik op <span class="path">Delen</span>.</li>
+<li>Stuur de anderen het adres en de wachtzin, bijvoorbeeld met <span class="path">Adres kopiëren</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Instellingen, Gedeelde projecten: Je naam en Deelnemen aan een gedeeld project" style="width:min(100%,820px)"></figure>
+
+<h2>Deelnemen aan een gedeeld project</h2>
+<p>Klik in <span class="path">Instellingen → Gedeelde projecten</span> op <span class="path">Deelnemen aan een gedeeld project…</span>, plak het adres en de wachtzin die je hebt gekregen, meld je aan bij dezelfde WebDAV-server en klik op <span class="path">Deelnemen</span>. Het project verschijnt zodra het is ingelezen.</p>
+
+<h2>Taken toewijzen</h2>
+<ul>
+<li>Typ <code>+Anna</code> bij snel toevoegen, of kies een persoon bij <span class="path">Toegewezen aan</span> in het taakvenster.</li>
+<li>Filter met <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> of <code>unassigned</code>. Het kant-en-klare filter <span class="path">Aan mij toegewezen</span> staat met één klik klaar in <span class="path">+ Filter</span>.</li>
+<li>De <a href="/docs/integrations/command-line">opdrachtregel</a> en <a href="/docs/integrations/claude-mcp">Claude</a> tonen en wijzigen de toegewezen persoon ook.</li>
+</ul>
+
+<h2>Hoe het werkt</h2>
+<ul>
+<li>Alleen de taken, secties en opmerkingen van dat project gaan in het bestand, versleuteld zoals bij <a href="/docs/sync/cloud-sync">cloudsynchronisatie</a>.</li>
+<li>Elke wijziging wordt per taak samengevoegd (de nieuwste wijziging wint). Verwijderingen blijven binnen het project, en een taak die uit het project wordt verplaatst, verdwijnt uit de kopieën van de anderen.</li>
+<li>Delen werkt zolang de app open is, en op de telefoons zolang de app in beeld is.</li>
+<li><span class="path">Stoppen met delen</span> in de deelinstellingen van het project koppelt je los van het gedeelde bestand; de taken blijven op je apparaat.</li>
+<li>Dropbox-appmappen kunnen niet worden gedeeld, dus voor delen is WebDAV nodig.</li>
+</ul>

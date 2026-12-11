@@ -1,0 +1,31 @@
+<!--
+title: Exporteren en back-ups
+seo: Taken exporteren en automatisch back-ups maken van Dolisty
+description: Exporteer Dolisty als JSON-back-up, als CSV die weer te importeren is, als tekstoverzicht of als .ics-agenda, en zet automatisch exporteren naar een map aan.
+-->
+<h2>Exporteren</h2>
+<p>Open <span class="path">Instellingen → Gegevens</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Instellingen, Gegevens: JSON-back-up exporteren, CSV exporteren, Tekstlijst exporteren en Importeren" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Knop</th><th>Schrijft</th><th>Gebruik het voor</th></tr></thead>
+<tbody>
+<tr><td><span class="path">JSON-back-up exporteren…</span></td><td>Alles: taken, projecten, secties, filters, gewoonten, sjablonen, geschiedenis en instellingen</td><td>Back-ups en verhuizen naar een ander apparaat</td></tr>
+<tr><td><span class="path">CSV exporteren…</span></td><td>Elke taak met al haar velden, in een CSV die je weer kunt importeren</td><td>Spreadsheets, andere apps</td></tr>
+<tr><td><span class="path">Tekstlijst exporteren…</span></td><td>Open taken als een overzicht met streepjes, ingesprongen met tabs</td><td>Notitie-apps, e-mail, afdrukken</td></tr>
+<tr><td><span class="path">Taken met datum exporteren als .ics…</span> (onder Agenda's)</td><td>Taken met een datum als agenda-afspraken</td><td>Agenda-apps; zie <a href="/docs/integrations/calendar-feeds">Agendafeeds</a></td></tr>
+</tbody>
+</table>
+<p>De telefoonapps exporteren en importeren dezelfde JSON-back-up vanuit hun instellingen. In de webapp worden exports door de browser gedownload.</p>
+
+<h2>Automatisch exporteren</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Vink in <span class="path">Instellingen → Automatisch exporteren</span> <span class="path">Op een timer een back-upbestand schrijven</span> aan, stel in om de hoeveel minuten, en klik op <span class="path">Map kiezen…</span>. Dolisty schrijft daar volgens die timer een JSON-back-up, en ook wanneer de app sluit. Kies een map waarvan een back-up wordt gemaakt of die wordt gesynchroniseerd (OneDrive, iCloud Drive, Dropbox, een NAS), dan heb je back-ups waar je nooit meer aan hoeft te denken.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefoons en web">
+<p>Automatisch exporteren heeft een map nodig om naar te schrijven, dus het zit alleen in de desktopapps. Exporteer op telefoons en in de webapp af en toe een back-up, of zet <a href="/docs/sync">synchronisatie</a> aan, zodat een ander apparaat een kopie heeft.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Een back-up terugzetten</h2>
+<p>Importeer de JSON-back-up met <span class="path">Instellingen → Gegevens → Importeren…</span>. De items worden samengevoegd met wat je al hebt, dus als je dezelfde back-up twee keer importeert, wordt er niets dubbel.</p>

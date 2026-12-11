@@ -1,0 +1,34 @@
+<!--
+title: Projetos compartilhados
+seo: Compartilhar um projeto e atribuir tarefas
+description: Compartilhe um projeto do Dolisty por um arquivo criptografado em uma pasta WebDAV que todos acessam. Atribua tarefas com +Nome e veja quem comentou.
+-->
+<p>Um projeto pode ser compartilhado com outras pessoas, cada uma usando o próprio Dolisty em qualquer plataforma. Continua não havendo servidor do Dolisty nem conta: o projeto fica em um único arquivo criptografado em uma pasta WebDAV que todos os membros acessam, como uma pasta compartilhada do Nextcloud ou um NAS. Seus outros projetos não são compartilhados.</p>
+
+<h2>Compartilhar um projeto</h2>
+<ol class="steps">
+<li>Defina <span class="path">Configurações → Projetos compartilhados → Seu nome</span>, para que os outros vejam quem escreveu um comentário e para quem é uma tarefa.</li>
+<li>Clique com o botão direito no projeto na barra lateral e escolha <span class="path">Compartilhar projeto…</span>.</li>
+<li>Digite o <span class="path">Endereço do arquivo</span> (por exemplo <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; um endereço de pasta usa <code>dolisty.share</code> dentro dela), seu <span class="path">Nome de usuário</span> e a <span class="path">Senha de app</span>, e uma frase secreta de pelo menos 8 caracteres. Clique em <span class="path">Compartilhar</span>.</li>
+<li>Envie o endereço e a frase secreta para os outros, por exemplo com <span class="path">Copiar endereço</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Configurações, Projetos compartilhados: Seu nome e Entrar em um projeto compartilhado" style="width:min(100%,820px)"></figure>
+
+<h2>Entrar em um projeto compartilhado</h2>
+<p>Em <span class="path">Configurações → Projetos compartilhados</span>, clique em <span class="path">Entrar em um projeto compartilhado…</span>, cole o endereço e a frase secreta que você recebeu, entre no mesmo servidor WebDAV e clique em <span class="path">Entrar</span>. O projeto aparece assim que for lido.</p>
+
+<h2>Atribuir tarefas</h2>
+<ul>
+<li>Digite <code>+Anna</code> na adição rápida, ou escolha uma pessoa em <span class="path">Atribuída a</span>, na janela da tarefa.</li>
+<li>Filtre com <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> ou <code>unassigned</code>. O filtro pronto <span class="path">Atribuídas a mim</span> está a um clique em <span class="path">+ Filtro</span>.</li>
+<li>A <a href="/docs/integrations/command-line">linha de comando</a> e o <a href="/docs/integrations/claude-mcp">Claude</a> também mostram e definem o responsável.</li>
+</ul>
+
+<h2>Como funciona</h2>
+<ul>
+<li>Só as tarefas, seções e comentários desse projeto vão para o arquivo, criptografados como na <a href="/docs/sync/cloud-sync">sincronização na nuvem</a>.</li>
+<li>Cada mudança é mesclada tarefa por tarefa (a edição mais recente vence). As exclusões ficam dentro do projeto, e uma tarefa movida para fora dele sai das cópias dos outros.</li>
+<li>O compartilhamento funciona enquanto o app está aberto e, nos celulares, enquanto ele está na tela.</li>
+<li><span class="path">Parar de compartilhar</span>, nas configurações de compartilhamento do projeto, sai do arquivo compartilhado; as tarefas continuam no seu dispositivo.</li>
+<li>As pastas de app do Dropbox não podem ser compartilhadas, então o compartilhamento precisa de WebDAV.</li>
+</ul>

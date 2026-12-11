@@ -1,0 +1,31 @@
+<!--
+title: 导出和备份
+seo: 导出任务并自动备份 Dolisty
+description: 把 Dolisty 导出为 JSON 备份、可重新导入的 CSV、文本大纲或 .ics 日历，并开启定时自动导出到文件夹。
+-->
+<h2>导出</h2>
+<p>打开 <span class="path">设置 → 数据</span>：</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="设置中的数据：导出 JSON 备份、导出 CSV、导出文本列表和导入" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>按钮</th><th>写入的内容</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><span class="path">导出 JSON 备份…</span></td><td>全部内容：任务、项目、分区、筛选器、习惯、模板、历史记录和设置</td><td>备份和迁移到另一台设备</td></tr>
+<tr><td><span class="path">导出 CSV…</span></td><td>所有任务及其全部字段，存为可以重新导入的 CSV</td><td>电子表格、其他应用</td></tr>
+<tr><td><span class="path">导出文本列表…</span></td><td>未完成的任务，存为带短横线、以制表符缩进的大纲</td><td>笔记应用、电子邮件、打印</td></tr>
+<tr><td><span class="path">将有日期的任务导出为 .ics…</span>（在“日历”下）</td><td>把带日期的任务导出为日历日程</td><td>日历应用；请参阅<a href="/docs/integrations/calendar-feeds">日历订阅源</a></td></tr>
+</tbody>
+</table>
+<p>手机应用可以在各自的设置中导出和导入同样的 JSON 备份。在网页应用中，导出的文件由浏览器下载。</p>
+
+<h2>自动导出</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>在 <span class="path">设置 → 自动导出</span> 中勾选 <span class="path">定时写入备份文件</span>，设置间隔的分钟数，然后点击 <span class="path">选择文件夹…</span>。Dolisty 会按这个间隔以及在关闭时把 JSON 备份写入该文件夹。把它指向一个会被备份或同步的文件夹（OneDrive、iCloud 云盘、Dropbox、NAS），就能拥有无需操心的备份。</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="手机和网页版">
+<p>自动导出需要一个可以写入的文件夹，所以只在桌面应用中提供。在手机和网页应用中，请时不时导出一份备份，或者开启<a href="/docs/sync">同步</a>，让另一台设备保存一份副本。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>恢复备份</h2>
+<p>用 <span class="path">设置 → 数据 → 导入…</span> 导入 JSON 备份。其中的记录会与你已有的内容合并，所以同一个备份导入两次也不会出现重复。</p>

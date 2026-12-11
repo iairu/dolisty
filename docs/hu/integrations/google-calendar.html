@@ -1,0 +1,64 @@
+<!--
+title: Google Naptár- és CalDAV-szinkron
+nav: Google Naptár-szinkron
+new: 0.5.7
+seo: A Dolisty ingyenes szinkronizálása a Google Naptárral
+description: Bármely Dolisty-naptárnézet kétirányú szinkronizálása a Google Naptárral, iClouddal, Fastmaillel vagy Nextclouddal, időzített és többnapos feladatokkal, fizetős API nélkül.
+-->
+<p>A Dolisty 0.5.7 bármely naptárnézetet összhangban tud tartani egy Google-, iCloud-, Fastmail-, Nextcloud- vagy bármely más CalDAV-szerveren lévő naptárral. Nyissa meg a <span class="path">Közelgő</span> listát naptárnézetben, szinkronizálja, és ezek a feladatok megjelennek a Google Naptárban a telefonján, a weben és minden olyan alkalmazásban, amely azt olvassa. Az ott végzett módosítások visszakerülnek a Dolistyba. Úgy kommunikál a Google-lel, ahogy a naptáralkalmazások mindig is (CalDAV-on, alkalmazásjelszóval), nem a Google fizetős Calendar API-ján keresztül, és nincs szüksége Dolisty-szerverre.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac és Linux">
+<p>A naptárszinkron az asztali alkalmazásban található. Amíg a Dolisty nyitva van, fut.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefonok és web">
+<p>A naptárszinkron csak a Windows-, Mac- és Linux-alkalmazásban érhető el. Állítsa be egy számítógépen: a szinkronizált feladatok ezután a telefonján, a Google Naptárban is megjelennek. Ha <a href="/docs/sync/cloud-sync">felhőszinkronizálást</a> használ, a naptárszinkron beállításai a titkosított fájlban a többi számítógépére is eljutnak.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Indítás egy naptárnézetből</h2>
+<ol class="steps">
+<li>Nyissa meg azt a listát, amelyet a naptárában szeretne látni, például a <span class="path">Közelgő</span> listát, egy projektet, egy címkét vagy egy mentett szűrőt, és váltson <a href="/docs/views/calendar">naptárnézetre</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kattintson a naptársáv jobb szélén lévő <span class="path">Szinkronizálás…</span> gombra, és válassza a <span class="path">Szinkronizálás a Google Naptárral…</span> vagy a <span class="path">Szinkronizálás iCloud, Fastmail, Nextcloud vagy CalDAV naptárral…</span> lehetőséget.</li>
+<li>A Dolisty megnyitja a <span class="path">Beállítások → Naptárszinkron</span> részt, ahol a <span class="path">Naptárnézet</span> alatt már ki van választva az a nézet, a <span class="path">Szinkronizálás ezzel</span> alatt pedig a szolgáltatás.</li>
+</ol>
+<p>Ha egy nézet már szinkronizál, a gombján a <span class="path">Szinkronizálva · N</span> felirat áll. A <span class="path">Beállítások → Naptárszinkron</span> részen is kezdheti, és ott választhatja ki a nézetet: Minden feladat, Közelgő, Ma, Beérkezők, Valamikor, bármely projekt, bármely mentett szűrő vagy bármely címke.</p>
+
+<h2>A Google Naptár csatlakoztatása</h2>
+<p>A Google <em>alkalmazásjelszóval</em> engedi be a naptáralkalmazásokat; ez egy külön, csak a Dolistyhoz tartozó jelszó, amelyet bármikor visszavonhat. Ingyenes, és nem kell hozzá Google Cloud-projekt.</p>
+<ol class="steps">
+<li>Kapcsolja be a kétlépcsős azonosítást a Google-fiókjában, ha még nincs bekapcsolva. Ezután kattintson a Dolistyban az <span class="path">Alkalmazásjelszó létrehozása</span> gombra, amely megnyitja a <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a> oldalt, és hozzon létre egyet Dolisty néven.</li>
+<li>Töltse ki a <span class="path">Gmail-cím</span> és az <span class="path">Alkalmazásjelszó</span> mezőt.</li>
+<li>Választható, a fő naptárán kívüli naptárakhoz: nyissa meg a <span class="path">Szinkronizálandó naptárak kiválasztása</span> oldalt (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), jelölje be a naptárakat, és kattintson a <span class="path">Mentés</span> gombra. Ezután illessze be az azonosítóikat a <span class="path">Más naptárak</span> mezőbe, soronként egyet. Egy naptár azonosítóját a Google Naptárban a <span class="path">Beállítások → a naptár → Naptár integrálása → Naptárazonosító</span> alatt találja. A fő naptára e lépés nélkül is megtalálható.</li>
+<li>Kattintson a <span class="path">Naptárak keresése</span> gombra.</li>
+<li>Válassza ki a kiválasztott nézethez tartozó Google-naptárat, és kattintson a <span class="path">Naptárszinkron indítása</span> gombra.</li>
+</ol>
+<p>Ha egyszerre több projektet szeretne szinkronizálni, mindegyiket a saját Google-naptárával, használja helyette a <span class="path">Projektek és Google-naptáraik</span> részt: jelölje be a projekteket, válasszon mindegyikhez naptárat, és kattintson <span class="path">A bejelölt projektek szinkronizálásának indítása</span> gombra. Az <span class="path">Új projekt ehhez:</span> Dolisty-projektet hoz létre egy olyan Google-naptárhoz, amelyhez még nincs.</p>
+<div class="callout warn"><p><b>Jó tudni.</b> A Google-naptárak csak eseményeket tárolnak, teendőket nem. Új Google-naptárat előbb a Google Naptárban kell létrehozni. A munkahelyi és iskolai fiókok gyakran letiltják az alkalmazásjelszavakat; kérdezze meg a rendszergazdáját, vagy használjon <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">élő .ics fájlt</a>. Ha a Google valaha elutasítja a kapcsolatot, a Dolisty jelzi ezt, és helyette az élő fájlt javasolja.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud és más CalDAV-szerverek</h2>
+<p>Válassza ki a szolgáltatást a <span class="path">Szinkronizálás ezzel</span> alatt, jelentkezzen be a fióknevével és egy alkalmazásjelszóval (az iCloud és a Fastmail a fiókbeállításaiban készít ilyet; a Nextcloud a <span class="path">Beállítások → Biztonság</span> alatt), kattintson a <span class="path">Naptárak keresése</span> gombra, válasszon egyet, és kattintson a <span class="path">Naptárszinkron indítása</span> gombra. A <span class="path">Más CalDAV</span> a szerver címét is kéri.</p>
+
+<h2>Mi szinkronizálódik</h2>
+<ul>
+<li>A szinkronizált nézet feladatai, és semmi más.</li>
+<li>Cím, jegyzetek, dátum és időpont, hossz, prioritás, címkék (kategóriákként) és ismétlések.</li>
+<li>Az időponttal rendelkező feladatokból a <a href="/docs/tasks/dates-and-repeats#durations">hosszuknak</a> megfelelő események lesznek. A csak dátummal rendelkező feladatokból egész napos események. A több napos időtartamú, vagy a dátumánál későbbi határidejű feladatból ezeken a napokon átívelő esemény lesz.</li>
+<li>Bármelyik alkalmazásban végzett módosítások: egy esemény áthelyezése módosítja a feladat dátumát és időpontját, átnevezése átnevezi a feladatot. Ha mindkét oldalon változott, az újabb módosítás nyer.</li>
+</ul>
+<p>A Dolisty 60 másodpercenként keres változásokat, a módosításait pedig körülbelül 3 másodperccel azok után küldi el. Minden szinkronnál van <span class="path">Szinkronizálás most</span> és <span class="path">Leállítás</span>. A leállítás a naptárat úgy hagyja, ahogy van.</p>
+
+<h2>Események feladatként</h2>
+<p>A <span class="path">Beállítások → Naptárszinkron → Naptáresemények</span> dönti el, mi történjen a másik alkalmazásban létrehozott eseményekkel:</p>
+<ul>
+<li><b>Megjelenítés a feladatok mellett</b> (alapértelmezés): szürkén jelennek meg a Dolisty naptárnézeteiben, mint a <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">követett naptárak</a>.</li>
+<li><b>Minden esemény feladat</b>: egy szinkronizált naptár minden eseményéből feladat lesz, és minden dátummal rendelkező feladat esemény (egész napos, ha nincs időpontja). Egy feladat kipipálása megtartja az eseményét.</li>
+</ul>
+
+<h2>Kérdések</h2>
+<details class="faq"><summary>Kerül valamibe a Google Naptár-szinkron?</summary>
+<p>Nem. A Dolisty a minden Google-fiókhoz tartozó CalDAV-hozzáférést használja alkalmazásjelszóval, nem a Google fizetős Calendar API-ját, és nincs köztes Dolisty-szerver.</p></details>
+<details class="faq"><summary>Miért kell a Dolistynak alkalmazásjelszó, és miért nem a Google-jelszavam?</summary>
+<p>A Google nem engedi, hogy az alkalmazások a normál jelszóval jelentkezzenek be a naptárakba. Az alkalmazásjelszó csak erre jó, bármikor visszavonható a myaccount.google.com/apppasswords oldalon, és a számítógépén tárolódik (valamint a titkosított felhőszinkronizálási fájlban, ha használ ilyet).</p></details>
+<details class="faq"><summary>Szinkronizálhatok a telefonomon?</summary>
+<p>A naptárszinkron az asztali alkalmazásban fut. A szinkronizált események a telefonján a Google Naptárban ugyanúgy megjelennek, mint bármely más esemény, a feladatai pedig a <a href="/docs/sync">Dolisty saját szinkronizálásán</a> keresztül jutnak el a Dolisty telefonos alkalmazásába.</p></details>

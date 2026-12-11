@@ -1,0 +1,64 @@
+<!--
+title: 도우미(Ollama)
+nav: 도우미(Ollama)
+seo: Ollama로 쓰는 작업용 개인 AI 도우미
+description: Ollama의 로컬 AI 모델과 대화하세요. 작업을 제안하고, 승인하면 일정 변경·편집·하위 작업 추가까지 합니다. 데이터는 네트워크 밖으로 나가지 않습니다.
+-->
+<p><kbd>A</kbd>를 누르거나 오른쪽 위의 <span class="path">도우미</span>를 클릭하면 채팅 창이 열립니다. 답변은 내 컴퓨터나 내 네트워크에 있는 <a href="https://ollama.com">Ollama</a> 서버의 모델이 하므로, 내가 쓴 내용이나 모델이 읽은 작업은 그 밖으로 나가지 않습니다.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="오늘 옆의 도우미 창: 하루 계획과 함께 추가 버튼이 붙은 작업 세 개를 제안한 답변"></figure>
+
+<h2>Ollama 설정하기</h2>
+<ol class="steps">
+<li><a href="https://ollama.com/download">ollama.com</a>에서 Ollama를 설치하고 실행하세요.</li>
+<li>모델을 설치하세요. 예: <code>ollama pull llama3.2</code>(작고 빠름) 또는 <code>ollama pull qwen3:8b</code>(계획을 더 잘 세움).</li>
+<li>Dolisty에서 도우미를 여세요. Ollama를 스스로 찾아 창 위쪽에 모델 목록을 표시하므로 하나를 고르세요.</li>
+</ol>
+<p>Dolisty는 다음 순서로 Ollama를 찾습니다.</p>
+<ul>
+<li>같은 컴퓨터(<code>127.0.0.1:11434</code>), 또는 <code>OLLAMA_HOST</code>가 가리키는 곳.</li>
+<li>WSL 2 안: Windows에서 WSL의 localhost 전달로 접근하거나, WSL 머신 자체의 주소로 접근합니다(이 경우 <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>로 시작하세요).</li>
+<li>Dolisty 자체가 WSL 안에서 실행될 때는 Windows용 Ollama.</li>
+<li><span class="path">설정 → 도우미 → Ollama 주소</span>에 입력한 다른 주소(예: 네트워크의 다른 컴퓨터).</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>웹 앱에서는 Ollama가 페이지와의 통신을 허용해야 합니다. Ollama를 종료하고 <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code>로 시작하세요(Windows에서는 시스템 환경 변수에 <code>OLLAMA_ORIGINS</code>를 설정하고 Ollama를 다시 시작하세요). 그러면 Chrome과 Edge에서는 페이지가 같은 컴퓨터의 Ollama에 접근할 수 있습니다. Safari에서는 안 됩니다.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="데스크톱">
+<p>따로 설정할 것이 없습니다. 데스크톱 앱은 Ollama와 직접 통신합니다.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 및 iPhone">
+<p>앱의 도우미 설정에 Ollama 서버의 주소(예: 네트워크의 컴퓨터인 <code>http://192.168.1.20:11434</code>)를 입력하세요. 휴대폰이 접근할 수 있도록 그 컴퓨터에서 Ollama를 <code>OLLAMA_HOST=0.0.0.0</code>으로 시작하세요.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Ollama를 찾지 못하면 창에 이유와 해결 방법이 <span class="path">다시 시도</span> 버튼과 함께 표시됩니다.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Ollama가 실행 중이 아니라고 알리며 Windows, macOS, Linux, WSL, 브라우저별 해결 단계를 보여 주는 도우미 창"></figure>
+
+<h2>할 수 있는 일</h2>
+<p>모델은 오늘 날짜와 열린 작업을 전달받으므로, 작업에 관해 답하고 작업을 바탕으로 계획할 수 있습니다. 작업 변경을 제안하는 것은 다음 설정이 켜져 있을 때만 가능합니다(기본값은 켜짐): <span class="path">설정 → 도우미 → 열린 작업을 모델에 알려 계획에 활용하게 하기</span>.</p>
+<ul>
+<li><b>새 작업 제안.</b> 각 제안은 빠른 추가를 거치므로 그 안의 날짜, 우선순위, 프로젝트, 태그가 인식됩니다.</li>
+<li><b>일정 변경</b> <span class="badge-new">0.5.7의 새 기능</span>: 작업에 다른 날짜와 시간을 주거나 날짜를 없앱니다.</li>
+<li><b>편집</b> <span class="badge-new">0.5.7의 새 기능</span>: 작업 이름 바꾸기, 메모 교체 또는 지우기, 태그 추가 또는 제거, 우선순위 변경, 프로젝트나 받은 편지함으로 이동, 완료 또는 삭제.</li>
+<li><b>하위 작업 추가</b> <span class="badge-new">0.5.7의 새 기능</span>: 어떤 작업 아래에든 추가하며 빠른 추가 문법으로 읽으므로, "Book flights fri p2"는 금요일 예정, 우선순위 2인 하위 작업이 됩니다.</li>
+<li><b>목록 정렬</b>(데스크톱 및 웹).</li>
+</ul>
+
+<h2>제안 적용하기</h2>
+<p>도우미는 채팅으로 답하며, 제안하는 변경은 답변 아래에 한 행씩 말로 설명됩니다. 예: <em>예정 2026-12-12 09:00: Reply to Mira about the venue</em>. 행마다 <span class="path">적용</span> 버튼(새 작업과 하위 작업은 <span class="path">추가</span>)이 있으며, 누르면 <span class="path">적용됨</span> 또는 <span class="path">추가됨</span>으로 바뀝니다. 행이 두 개 이상이면 <span class="path">모두 적용</span>으로 한꺼번에 적용합니다.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="두 작업의 일정 변경, 우선순위 올리기, 메모 추가, 태그 추가, 하위 작업 두 개 추가를 제안하는 도우미: 각각 적용 또는 추가 버튼과 모두 적용 버튼"><figcaption>"기한이 지난 작업 일정 다시 잡기": 제안된 변경마다 적용을 기다립니다.</figcaption></figure>
+<p>버튼을 누르기 전에는 아무것도 바뀌지 않으며, 각 변경은 한 번의 실행 취소 단계입니다(<kbd>Ctrl</kbd> <kbd>Z</kbd>). 도우미를 믿는다면 <span class="path">설정 → 도우미 → 묻지 않고 어시스턴트의 변경 사항 적용</span>에 체크하세요. 이 경우에도 실행 취소로 되돌릴 수 있습니다.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="모두 적용 후의 같은 제안: 각각 적용됨 또는 추가됨으로 표시되고 목록의 작업이 바뀌었습니다"></figure>
+
+<h2>물어볼 만한 것</h2>
+<ul>
+<li>"하루를 계획해 줘." (창 위쪽의 하루 계획하기 버튼으로도 가능)</li>
+<li>"기한이 지난 작업 일정을 다시 잡아 줘." (창 위쪽의 버튼으로도 가능)</li>
+<li>"열린 작업을 하위 작업으로 나눠 줘." (먼저 작업을 여세요)</li>
+<li>"출시 관련 작업을 모두 금요일로 옮기고 p1로 바꿔 줘."</li>
+<li>"집에서 할 수 있는 작업에 모두 @home 태그를 달아 줘."</li>
+<li>"치과 작업에 메모 추가: 보험증 챙기기."</li>
+<li>"3월까지 욕실을 리모델링해야 해. 필요한 작업을 제안해 줘."</li>
+</ul>
+<p><span class="path">새 대화</span>는 처음부터 다시 시작하고, <span class="path">닫기</span>(또는 <kbd>A</kbd>)는 창을 숨깁니다. <span class="path">설정 → 도우미 → 도우미 창 표시</span>를 켜면 창이 계속 열려 있습니다.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="설정의 도우미: 창 표시, Ollama 주소, 열린 작업을 모델에 알리기, 묻지 않고 변경 사항 적용, Ollama 찾기" style="width:min(100%,820px)"></figure>

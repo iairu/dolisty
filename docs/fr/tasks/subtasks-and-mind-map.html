@@ -1,0 +1,41 @@
+<!--
+title: Sous-tâches et carte mentale
+seo: Sous-tâches imbriquées et carte mentale pour chaque tâche
+description: Découpez une tâche en sous-tâches aussi profondes que vous voulez, suivez la progression et voyez chaque tâche comme une carte mentale à enrichir.
+-->
+<h2>Sous-tâches</h2>
+<p>Toute tâche peut avoir des sous-tâches, qui peuvent elles-mêmes en avoir, sans limite de profondeur. Une tâche parente indique combien de ses sous-tâches sont faites, par exemple <em>1/3</em>, et la flèche devant elle permet de les replier.</p>
+<figure><img src="/assets/docs/desktop-today.webp" alt="Finish the brand book, une tâche dont 1 sous-tâche sur 3 est faite, dépliée dans la liste Aujourd’hui"></figure>
+<h3>Ajouter des sous-tâches</h3>
+<ul>
+<li>Dans la <a href="/docs/tasks/task-window">fenêtre de tâche</a>, tapez dans <span class="path">+ Ajouter une sous-tâche, appuyez sur Entrée</span>. La syntaxe de l’ajout rapide fonctionne : une sous-tâche peut donc avoir sa propre date, sa priorité et ses étiquettes.</li>
+<li>Faites glisser une tâche sur une autre pour en faire une sous-tâche. Pour en refaire une tâche indépendante, faites un clic droit dessus et choisissez <span class="path">En faire une tâche principale</span>.</li>
+<li>Collez une liste en retrait dans le champ d’ajout : les lignes en retrait deviennent des sous-tâches.</li>
+</ul>
+<h3>Comportement des sous-tâches</h3>
+<ul>
+<li>Terminer une tâche parente ne termine pas ses sous-tâches ; la tâche parente indique combien sont faites, et la fenêtre de tâche affiche une barre de progression.</li>
+<li>Déplacer ou supprimer une tâche parente déplace ou supprime ses sous-tâches.</li>
+<li>Les sous-tâches qui ont leur propre date apparaissent seules dans Aujourd’hui et À venir, avec le nom de la tâche parente à côté.</li>
+<li>Chaque sous-tâche rapporte du karma quand vous la terminez.</li>
+</ul>
+
+<h2>Carte mentale</h2>
+<p>Chaque tâche a une carte mentale : ouvrez la tâche et passez à l’onglet <span class="path">Carte mentale</span>. Le nœud principal est la tâche elle-même et suit son titre. Chaque sous-tâche est un nœud qui lui est relié et reste synchronisé : renommez un nœud et la sous-tâche est renommée, ajoutez une sous-tâche et un nœud apparaît. Autour, vous pouvez ajouter vos propres nœuds libres et relier deux nœuds quelconques, pour esquisser des idées qui ne sont pas des tâches.</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="Ordinateur et web">
+<figure><img src="/assets/docs/mac-mindmap.webp" alt="La carte mentale d’une tâche sur ordinateur, avec les sous-tâches en nœuds autour du nœud principal"></figure>
+<ul>
+<li><b>Déplacez</b> un nœud en le faisant glisser ; faites glisser un espace vide pour faire défiler la carte.</li>
+<li><b>Ajoutez</b> un nœud avec <span class="path">+ Nœud</span>, ou double-cliquez sur un espace vide.</li>
+<li><b>Reliez</b> des nœuds : sélectionnez un nœud, cliquez sur <span class="path">Relier à…</span>, puis cliquez sur l’autre nœud. <span class="path">Délier</span> supprime les liens du nœud sélectionné.</li>
+<li><b>Modifiez</b> le titre et les détails du nœud sélectionné dans les champs en haut ; <span class="path">Supprimer le nœud</span> supprime un nœud libre.</li>
+<li><b>Zoomez</b> avec <span class="path">+</span> et <span class="path">−</span>, ou avec <kbd>Ctrl</kbd> et la molette. <span class="path">Réinitialiser la vue</span> recentre tout.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android et iPhone">
+<figure class="phone"><img src="/assets/docs/android-mindmap.webp" alt="La carte mentale sur Android"><img src="/assets/docs/ios-mindmap.webp" alt="La carte mentale sur iPhone"></figure>
+<p>Faites glisser les nœuds du doigt et pincez pour zoomer. Les boutons en haut ajoutent un nœud, zooment et ajustent la carte à l’écran. Une nouvelle sous-tâche tapée en bas apparaît comme un nœud.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>La disposition de la carte est enregistrée avec la tâche : elle se synchronise donc avec vos autres appareils comme tout le reste.</p>

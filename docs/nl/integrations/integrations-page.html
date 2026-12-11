@@ -1,0 +1,41 @@
+<!--
+title: De pagina Integraties
+nav: Pagina Integraties
+new: 0.5.7
+seo: De pagina Integraties in Dolisty
+description: Eén pagina in de zijbalk van Dolisty voor elke koppeling: AI-apps (MCP), webhooks, agenda's, synchronisatie, de assistent, de opdrachtregel en importeren.
+-->
+<p>Dolisty 0.5.7 bundelt alles waarmee het koppelt op één pagina. Klik in de zijbalk op <span class="path">Integraties</span>, met het stekkerpictogram. In een breed venster staat het onderaan de zijbalk, net boven <span class="path">Instellingen</span>; in een smal venster of in de zijbalklade komt het na de pagina's onder PLAN. In Instellingen staat ook een knop <span class="path">Integraties openen</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="De pagina Integraties: negen kaarten voor AI-apps (MCP), Webhooks, Agenda's, Cloudsynchronisatie, Synchroniseren via wifi, Ollama-assistent, Browser en e-mail, Opdrachtregel en links, en Importeren en exporteren, elk met een chip Aan, Uit of Klaar"><figcaption>De pagina Integraties in de desktopapp. Klik op een kaart om de instellingen ervan onder de kaarten te openen.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac en Linux">
+<p>Alle negen kaarten werken op de desktop.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>De webapp heeft de pagina ook. Kaarten voor dingen die alleen de desktopapp kan, zoals AI-apps en Synchroniseren via wifi, tonen <em>Alleen desktopapp</em> of <em>Niet in de webapp</em>. De kaart Opdrachtregel toont in plaats daarvan het adres <code>?add&amp;text=</code> van de webapp.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android en iPhone">
+<p>De telefoonapps hebben de pagina Integraties niet. Cloudsynchronisatie, synchroniseren via wifi en de assistent staan in de instellingen van de telefoon.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>De kaarten</h2>
+<p>Elke kaart zegt in één regel wat ze doet en heeft een chip die de status toont: <b>Aan</b>, <b>Uit</b>, <b>Klaar</b> (werkt zonder instellen), <b>Alleen desktopapp</b> of <b>Niet in de webapp</b>.</p>
+<table>
+<thead><tr><th>Kaart</th><th>Wat ze doet</th><th>Meer lezen</th></tr></thead>
+<tbody>
+<tr><td>AI-apps (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio en Codex lezen en beheren je taken. Alleen desktop.</td><td><a href="/docs/integrations/claude-mcp">AI-apps en Claude (MCP)</a></td></tr>
+<tr><td>Webhooks</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack en Discord horen van wijzigingen.</td><td><a href="/docs/integrations/webhooks">Webhooks</a></td></tr>
+<tr><td>Agenda's</td><td>Een statusregel, <span class="path">Agenda-instellingen openen</span> en <code>.ics</code>-export.</td><td><a href="/docs/integrations/calendar-feeds">Agendafeeds</a>, <a href="/docs/integrations/google-calendar">Synchroniseren met Google Agenda</a></td></tr>
+<tr><td>Cloudsynchronisatie</td><td>Dropbox of WebDAV, met de instellingen ter plekke.</td><td><a href="/docs/sync/cloud-sync">Cloudsynchronisatie</a></td></tr>
+<tr><td>Synchroniseren via wifi</td><td>Opent de instellingen voor synchroniseren via wifi. Alleen desktop.</td><td><a href="/docs/sync/wifi-sync">Synchroniseren via wifi</a></td></tr>
+<tr><td>Ollama-assistent</td><td>De instellingen van de assistent, ter plekke.</td><td><a href="/docs/integrations/assistant">Assistent</a></td></tr>
+<tr><td>Browser en e-mail</td><td>De bladwijzer Opslaan in Dolisty en het neerzetten van <code>.eml</code>-bestanden.</td><td><a href="/docs/integrations/save-from-other-apps">Opslaan vanuit andere apps</a></td></tr>
+<tr><td>Opdrachtregel en links</td><td>Voorbeelden van <code>dolisty</code> en links met <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Opdrachtregel</a></td></tr>
+<tr><td>Importeren en exporteren</td><td><span class="path">Importeren…</span>, CSV- en JSON-export.</td><td><a href="/docs/data/import">Importeren</a>, <a href="/docs/data/export-and-backups">Exporteren</a></td></tr>
+</tbody>
+</table>
+<p>Alles op deze pagina draait op je eigen apparaat. Er gaat niets via een Dolisty-server.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="De pagina Integraties in een donker thema"><figcaption>Dezelfde pagina in een donker thema.</figcaption></figure>
+<div class="callout"><p><b>Mis je een integratie?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Stel er een voor op GitHub</a>. Dolisty voegt alleen integraties toe die werken zonder Dolisty-account of -server.</p></div>

@@ -1,0 +1,39 @@
+<!--
+title: Importieren
+seo: Aufgaben aus Todoist, TickTick und mehr importieren
+description: Importiere Aufgaben aus Todoist, TickTick, jeder CSV-Datei, .ics-Kalendern, .txt- und .md-Listen und Sicherungen von Dolisty oder 2DoListy, oder füge eine Liste ein.
+-->
+<p>Öffne <span class="path">Einstellungen → Daten → Importieren…</span> und wähle eine Datei. Dolisty erkennt das Format von selbst und fügt die Aufgaben zu deinen vorhandenen hinzu; nichts wird ersetzt, und der gesamte Import ist ein einziger Rückgängig-Schritt. In einem Terminal tut <code>dolisty import &lt;file&gt;</code> dasselbe.</p>
+
+<h2>Formate</h2>
+<table>
+<thead><tr><th>Datei</th><th>Was übernommen wird</th></tr></thead>
+<tbody>
+<tr><td>Todoist-CSV (ein als Vorlage exportiertes Projekt)</td><td>Aufgaben, Unteraufgaben anhand der Einrückung, Abschnitte, Prioritäten, Labels, Termine, Wiederholungen, Beschreibungen</td></tr>
+<tr><td>TickTick-Backup-CSV</td><td>Listen und Ordner als Projekte, Schlagwörter, Unteraufgaben, Prioritäten, Termine, Wiederholungen, erledigte Aufgaben</td></tr>
+<tr><td>Jede CSV-Datei mit einer Titelspalte (Exporte aus Microsoft To Do und Outlook, Any.do, Google Tasks, Tabellen)</td><td>Titel sowie Fälligkeitsdatum und Uhrzeit, Priorität, Schlagwörter, Notizen und Erledigt-Status, wenn es diese Spalten gibt</td></tr>
+<tr><td><code>.ics</code>-Kalender</td><td>To-dos und Termine als Aufgaben mit Datum und Uhrzeit</td></tr>
+<tr><td><code>.txt</code>- und <code>.md</code>-Listen</td><td>Eine Aufgabe pro Zeile, mit Unteraufgaben, Projekten und Abschnitten, wie unten beschrieben</td></tr>
+<tr><td>Dolisty-JSON-Sicherung oder Dolisty-CSV</td><td>Alles</td></tr>
+<tr><td>2DoListy-JSON-Sicherung</td><td>Alles aus der alten App</td></tr>
+</tbody>
+</table>
+<p>Unter <a href="/docs/getting-started/switching">Von einer anderen App umsteigen</a> steht, wo du den Export in jeder App findest.</p>
+
+<h2>Eine Liste einfügen</h2>
+<p>Füge mehrere Zeilen in das Eingabefeld ein, und jede Zeile wird zu einer Aufgabe. Nach denselben Regeln werden <code>.txt</code>- und <code>.md</code>-Dateien und <code>dolisty add-list</code> gelesen:</p>
+<ul>
+<li>Ein Bindestrich, Stern, Plus, Aufzählungspunkt, eine Zahl oder ein Kontrollkästchen am Anfang (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) kennzeichnet eine Aufgabe; <code>[x]</code> ist eine erledigte.</li>
+<li>Zeilen, die unter einer Aufgabe mit Tabs oder Leerzeichen eingerückt sind, sind ihre Unteraufgaben.</li>
+<li>Eine Zeile, die auf <code>:</code> endet und keinen Bindestrich hat, ist eine Überschrift: am linken Rand ein Projekt, unter einem Projekt ein Abschnitt.</li>
+<li>Zeilen ohne Bindestrich unter einer Aufgabe sind ihre Notizen.</li>
+<li>Jede Aufgabenzeile kann die <a href="/docs/tasks/quick-add">Syntax der Schnelleingabe</a> nutzen.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>ergibt ein Projekt <em>Trip to Lisbon</em> mit einem Abschnitt <em>Before</em>, den Aufgaben darunter samt einer Unteraufgabe und eine Aufgabe ohne Abschnitt. <kbd>Ctrl</kbd> <kbd>Z</kbd> nimmt das gesamte Einfügen zurück.</p>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi" data-docs="/hi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty समस्या निवारण और अक्सर पूछे जाने वाले सवाल · Dolisty दस्तावेज़</title>
+<meta name="description" content="Dolisty के आम सवालों के जवाब: इंस्टॉलर की चेतावनियाँ, न आने वाले रिमाइंडर, न जुड़ने वाला सिंक, PowerShell में dolisty, वेब ऐप से खोए कार्य।">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/help/troubleshooting">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/help/troubleshooting">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/help/troubleshooting">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/help/troubleshooting">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/help/troubleshooting">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/help/troubleshooting">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty समस्या निवारण और अक्सर पूछे जाने वाले सवाल · Dolisty दस्तावेज़">
+<meta property="og:description" content="Dolisty के आम सवालों के जवाब: इंस्टॉलर की चेतावनियाँ, न आने वाले रिमाइंडर, न जुड़ने वाला सिंक, PowerShell में dolisty, वेब ऐप से खोए कार्य।">
+<meta property="og:url" content="https://dolisty.app/hi/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty दस्तावेज़: Windows, Mac, Linux, Android, iPhone और वेब पर हर सुविधा के लिए गाइड।">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty समस्या निवारण और अक्सर पूछे जाने वाले सवाल · Dolisty दस्तावेज़">
+<meta name="twitter:description" content="Dolisty के आम सवालों के जवाब: इंस्टॉलर की चेतावनियाँ, न आने वाले रिमाइंडर, न जुड़ने वाला सिंक, PowerShell में dolisty, वेब ऐप से खोए कार्य।">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hi/docs/help/troubleshooting#page","url":"https://dolisty.app/hi/docs/help/troubleshooting","name":"समस्या निवारण और अक्सर पूछे जाने वाले सवाल","headline":"समस्या निवारण और अक्सर पूछे जाने वाले सवाल","description":"Dolisty के आम सवालों के जवाब: इंस्टॉलर की चेतावनियाँ, न आने वाले रिमाइंडर, न जुड़ने वाला सिंक, PowerShell में dolisty, वेब ऐप से खोए कार्य।","inLanguage":"hi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/help/troubleshooting#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"दस्तावेज़","item":"https://dolisty.app/hi/docs"},{"@type":"ListItem","position":3,"name":"मदद पाएँ","item":"https://dolisty.app/hi/docs/help"},{"@type":"ListItem","position":4,"name":"समस्या निवारण","item":"https://dolisty.app/hi/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows कहता है \"Windows ने आपके PC को सुरक्षित रखा\"। क्या Dolisty सुरक्षित है?","acceptedAnswer":{"@type":"Answer","text":"इंस्टॉलर पर अभी किसी सशुल्क कोड-साइनिंग सर्टिफ़िकेट से हस्ताक्षर नहीं है, इसलिए SmartScreen उसे नहीं पहचानता। इसे GitHub Actions सार्वजनिक सोर्स कोड से बनाता है। अधिक जानकारी पर क्लिक करें, फिर फिर भी चलाएँ पर।"}},{"@type":"Question","name":"macOS कहता है कि Dolisty नहीं खुल सकता क्योंकि डेवलपर की पुष्टि नहीं हो सकती।","acceptedAnswer":{"@type":"Answer","text":"Mac ऐप अभी नोटराइज़ नहीं है। Applications में Dolisty पर राइट-क्लिक करें और खोलें चुनें, फिर दोबारा खोलें। macOS 15 और नए पर सिस्टम सेटिंग्स, गोपनीयता और सुरक्षा पर जाएँ, और Dolisty के पास फिर भी खोलें पर क्लिक करें।"}},{"@type":"Question","name":"Android मेरे पुराने Dolisty के ऊपर अपडेट इंस्टॉल नहीं करता।","acceptedAnswer":{"@type":"Answer","text":"टेस्ट बिल्ड पर एक अस्थायी कुंजी से हस्ताक्षर होते हैं, इसलिए नया बिल्ड शायद पुराने को अपडेट न कर पाए। सेटिंग्स से एक JSON बैकअप निर्यात करें, Dolisty अनइंस्टॉल करें, नया APK इंस्टॉल करें और बैकअप आयात करें।"}},{"@type":"Question","name":"मेरा साइडलोड किया हुआ iPhone ऐप खुलना बंद हो गया।","acceptedAnswer":{"@type":"Answer","text":"मुफ़्त Apple ID से हस्ताक्षरित ऐप 7 दिन बाद समाप्त हो जाते हैं। फ़ोन जोड़ें और Sideloadly से ऐप पर दोबारा हस्ताक्षर करें (या Sideloadly को Wi-Fi पर इसे रीफ़्रेश करने दें)। आपके कार्य बने रहते हैं।"}},{"@type":"Question","name":"PowerShell कहता है \"The term 'dolisty' is not recognized\"।","acceptedAnswer":{"@type":"Answer","text":"एक नई PowerShell विंडो खोलें: इंस्टॉल के दौरान खुली विंडो को नया PATH नहीं दिखता। अगर फिर भी काम न करे, तो Dolisty में सेटिंग्स → टर्मिनल कमांड खोलें, dolisty कमांड जोड़ें (या ठीक करें) पर क्लिक करें, और एक नई विंडो खोलें। Dolisty 0.5.6 और पुराने संस्करण खुद को PATH में नहीं जोड़ते थे; 0.5.7 पर अपडेट करें।"}},{"@type":"Question","name":"Mac पर कमांड लाइन कैसे इस्तेमाल करें?","acceptedAnswer":{"@type":"Answer","text":"सेटिंग्स → टर्मिनल कमांड खोलें और dolisty कमांड जोड़ें पर क्लिक करें। यह ऐप के अंदर के प्रोग्राम को /usr/local/bin/dolisty से जोड़ता है और आपका एडमिनिस्ट्रेटर पासवर्ड माँग सकता है। फिर एक नई Terminal विंडो खोलें।"}},{"@type":"Question","name":"Windows या Mac पर रिमाइंडर नहीं आते।","acceptedAnswer":{"@type":"Answer","text":"जाँचें कि सिस्टम की सेटिंग्स में Dolisty के लिए सूचनाओं की अनुमति है और परेशान न करें या फ़ोकस बंद है। Dolisty में सेटिंग्स, प्राथमिकताएँ, एक परीक्षण रिमाइंडर दिखाएँ अभी एक रिमाइंडर दिखाता है। याद दिलाने के लिए कार्य में समय होना चाहिए, या तारीख के साथ सेटिंग्स में सेट किया गया डिफ़ॉल्ट रिमाइंडर समय।"}},{"@type":"Question","name":"Android पर रिमाइंडर देर से आते हैं, या बिल्कुल नहीं आते।","acceptedAnswer":{"@type":"Answer","text":"Dolisty की सेटिंग्स में सटीक रिमाइंडर की अनुमति दें, और फ़ोन की सेटिंग्स में Dolisty के बैटरी उपयोग को अप्रतिबंधित पर सेट करें। कुछ फ़ोन बैटरी बचाने के लिए ऐप के अलार्म रोक देते हैं।"}},{"@type":"Question","name":"वेब ऐप बंद होने पर मुझे याद नहीं दिलाता।","acceptedAnswer":{"@type":"Answer","text":"ब्राउज़र किसी बंद पेज को याद दिलाने नहीं देते। वेब ऐप खुला रखें (इंस्टॉल होने पर यह बैकग्राउंड में रह सकता है), या डेस्कटॉप या फ़ोन ऐप इस्तेमाल करें।"}},{"@type":"Question","name":"Wi-Fi सिंक से मेरे कंप्यूटर एक-दूसरे को नहीं ढूँढ पाते।","acceptedAnswer":{"@type":"Answer","text":"जाँचें कि दोनों बिल्कुल एक ही सिंक कोड इस्तेमाल करते हैं और एक ही नेटवर्क पर हैं, और निजी नेटवर्क पर Dolisty को फ़ायरवॉल से गुज़रने की अनुमति दें। दफ़्तर और गेस्ट नेटवर्क अक्सर खोज रोक देते हैं: दूसरे कंप्यूटर में दूसरे कंप्यूटर का पता टाइप करें। अलग-अलग नेटवर्क पर क्लाउड सिंक इस्तेमाल करें।"}},{"@type":"Question","name":"Dropbox में साइन इन नहीं हो पाता।","acceptedAnswer":{"@type":"Answer","text":"Dropbox सीमित करता है कि कोई नया ऐप कितने लोगों से जुड़ सकता है। कुछ ही मिनटों में अपना Dropbox ऐप बनाएँ और उसकी App key को अपना खुद का Dropbox ऐप इस्तेमाल करें में पेस्ट करें; क्लाउड सिंक पेज देखें।"}},{"@type":"Question","name":"क्लाउड सिंक कहता है कि फ़ाइल पढ़ी नहीं जा सकती।","acceptedAnswer":{"@type":"Answer","text":"उस डिवाइस का पासफ़्रेज़ उस पासफ़्रेज़ से अलग है जिससे फ़ाइल लिखी गई थी। वही पासफ़्रेज़ टाइप करें जो आपके दूसरे डिवाइसों पर है। Dolisty ऐसी फ़ाइल को कभी ओवरराइट नहीं करता जिसे वह पढ़ नहीं सकता।"}},{"@type":"Question","name":"क्या Android में क्लाउड सिंक है?","acceptedAnswer":{"@type":"Answer","text":"अभी नहीं। अपने कंप्यूटर के साथ Wi-Fi सिंक इस्तेमाल करें, या फ़ोन पर वेब ऐप इंस्टॉल करें, जिसमें क्लाउड सिंक है।"}},{"@type":"Question","name":"वेब ऐप से मेरे कार्य गायब हो गए।","acceptedAnswer":{"@type":"Answer","text":"वेब ऐप कार्यों को ब्राउज़र के स्टोरेज में रखता है। साइट डेटा साफ़ करने पर, प्राइवेट विंडो में या किसी दूसरे ब्राउज़र में यह खाली शुरू होता है, और Safari सात दिन से न खोली गई साइटों का स्टोरेज मिटा देता है, जब तक वेब ऐप होम स्क्रीन या Dock में न हो। कोई बैकअप वापस लाएँ, या क्लाउड सिंक चालू करें ताकि किसी दूसरे डिवाइस पर एक कॉपी रहे।"}},{"@type":"Question","name":"मेरा डेटा कहाँ है, और उसका बैकअप कैसे लूँ?","acceptedAnswer":{"@type":"Answer","text":"एक फ़ाइल, data.json, में: Windows पर %APPDATA%\\Dolisty में, Mac पर ~/Library/Application Support/Dolisty में, Linux पर ~/.local/share/Dolisty में। इसे कॉपी करें, या सेटिंग्स में स्वचालित निर्यात चालू करें।"}},{"@type":"Question","name":"नए कंप्यूटर पर कैसे जाऊँ?","acceptedAnswer":{"@type":"Answer","text":"पुराने कंप्यूटर पर JSON बैकअप निर्यात करें और नए पर उसे आयात करें, या दोनों पर Wi-Fi या क्लाउड सिंक सेट करें और उन्हें सिंक होने दें।"}},{"@type":"Question","name":"क्या Dolisty सच में मुफ़्त है?","acceptedAnswer":{"@type":"Answer","text":"हाँ। यह MIT लाइसेंस के तहत ओपन सोर्स है: न कोई सशुल्क प्लान, न विज्ञापन, न खाता, न टेलीमेट्री।"}},{"@type":"Question","name":"क्या Dolisty App Store या Google Play पर है?","acceptedAnswer":{"@type":"Answer","text":"अभी नहीं। Android APK और iPhone IPA डाउनलोड पेज पर हैं, और वेब ऐप किसी भी फ़ोन पर चलता है।"}},{"@type":"Question","name":"सहायक कहता है कि Ollama नहीं चल रहा।","acceptedAnswer":{"@type":"Answer","text":"ollama.com से Ollama इंस्टॉल करें, उसे शुरू करें और एक मॉडल डाउनलोड करें, फिर फिर से कोशिश करें पर क्लिक करें। वेब ऐप में, Ollama को OLLAMA_ORIGINS=https://dolisty.app के साथ शुरू करें ताकि पेज उससे बात कर सके।"}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">सामग्री पर जाएँ</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hi/docs">दस्तावेज़</a>
+    <button type="button" class="search-btn" data-search-open aria-label="दस्तावेज़ों में खोजें"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>दस्तावेज़ों में खोजें</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">सुविधाएँ</a>
+      <a href="/app/" class="opt">वेब ऐप</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><div class="lang__menu"><p class="lang__title">भाषा</p><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">डाउनलोड</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="दस्तावेज़ मेनू"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="दस्तावेज़ों के भाग">
+    <div class="tabs__in">
+      <a href="/hi/docs/getting-started">शुरुआत करें</a>
+      <a href="/hi/docs/tasks">कार्य</a>
+      <a href="/hi/docs/organize">व्यवस्थित करें</a>
+      <a href="/hi/docs/views">दृश्य</a>
+      <a href="/hi/docs/focus">फ़ोकस और गेम मोड</a>
+      <a href="/hi/docs/sync">सिंक और साझा करना</a>
+      <a href="/hi/docs/integrations">इंटीग्रेशन</a>
+      <a href="/hi/docs/data">आपका डेटा</a>
+      <a href="/hi/docs/customize">अपने अनुसार बनाएँ</a>
+      <a href="/hi/docs/help" aria-current="true">मदद पाएँ</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="दस्तावेज़">
+    <nav>
+<a class="side__home" href="/hi/docs">दस्तावेज़ों का मुखपृष्ठ</a>
+<p class="side__title">मदद पाएँ</p>
+<ul class="side__list"><li><a href="/hi/docs/help">अवलोकन</a></li><li><a href="/hi/docs/help/troubleshooting" aria-current="page">समस्या निवारण</a></li><li><a href="/hi/docs/help/whats-new">क्या नया है</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="ब्रेडक्रंब"><ol><li><a href="/">Dolisty</a></li><li><a href="/hi/docs">दस्तावेज़</a></li><li><a href="/hi/docs/help">मदद पाएँ</a></li><li><span aria-current="page">समस्या निवारण</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>समस्या निवारण और अक्सर पूछे जाने वाले सवाल</h1>
+        <p class="lede">Dolisty के आम सवालों के जवाब: इंस्टॉलर की चेतावनियाँ, न आने वाले रिमाइंडर, न जुड़ने वाला सिंक, PowerShell में dolisty, वेब ऐप से खोए कार्य।</p>
+      </header>
+      <div class="prose">
+<p>सबसे आम सवाल, उनके समाधान के साथ। अगर आपका सवाल यहाँ नहीं है, तो <a href="/hi/docs/help">GitHub पर एक issue खोलें</a>।</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>इंस्टॉल करना</h2>
+<details class="faq"><summary>Windows कहता है "Windows ने आपके PC को सुरक्षित रखा"। क्या Dolisty सुरक्षित है?</summary>
+<p>इंस्टॉलर पर अभी किसी सशुल्क कोड-साइनिंग सर्टिफ़िकेट से हस्ताक्षर नहीं है, इसलिए SmartScreen उसे नहीं पहचानता। इसे GitHub Actions सार्वजनिक सोर्स कोड से बनाता है। <b>अधिक जानकारी</b> पर क्लिक करें, फिर <b>फिर भी चलाएँ</b> पर।</p></details>
+<details class="faq"><summary>macOS कहता है कि Dolisty नहीं खुल सकता क्योंकि डेवलपर की पुष्टि नहीं हो सकती।</summary>
+<p>Mac ऐप अभी नोटराइज़ नहीं है। Applications में Dolisty पर राइट-क्लिक करें और <b>खोलें</b> चुनें, फिर दोबारा <b>खोलें</b>। macOS 15 और नए पर सिस्टम सेटिंग्स, गोपनीयता और सुरक्षा पर जाएँ, और Dolisty के पास <b>फिर भी खोलें</b> पर क्लिक करें।</p></details>
+<details class="faq"><summary>Android मेरे पुराने Dolisty के ऊपर अपडेट इंस्टॉल नहीं करता।</summary>
+<p>टेस्ट बिल्ड पर एक अस्थायी कुंजी से हस्ताक्षर होते हैं, इसलिए नया बिल्ड शायद पुराने को अपडेट न कर पाए। सेटिंग्स से एक JSON बैकअप निर्यात करें, Dolisty अनइंस्टॉल करें, नया APK इंस्टॉल करें और बैकअप आयात करें।</p></details>
+<details class="faq"><summary>मेरा साइडलोड किया हुआ iPhone ऐप खुलना बंद हो गया।</summary>
+<p>मुफ़्त Apple ID से हस्ताक्षरित ऐप 7 दिन बाद समाप्त हो जाते हैं। फ़ोन जोड़ें और Sideloadly से ऐप पर दोबारा हस्ताक्षर करें (या Sideloadly को Wi-Fi पर इसे रीफ़्रेश करने दें)। आपके कार्य बने रहते हैं।</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>कमांड लाइन</h2>
+<details class="faq"><summary>PowerShell कहता है "The term 'dolisty' is not recognized"।</summary>
+<p>एक नई PowerShell विंडो खोलें: इंस्टॉल के दौरान खुली विंडो को नया PATH नहीं दिखता। अगर फिर भी काम न करे, तो Dolisty में सेटिंग्स → टर्मिनल कमांड खोलें, dolisty कमांड जोड़ें (या ठीक करें) पर क्लिक करें, और एक नई विंडो खोलें। Dolisty 0.5.6 और पुराने संस्करण खुद को PATH में नहीं जोड़ते थे; 0.5.7 पर अपडेट करें।</p></details>
+<details class="faq"><summary>Mac पर कमांड लाइन कैसे इस्तेमाल करें?</summary>
+<p>सेटिंग्स → टर्मिनल कमांड खोलें और dolisty कमांड जोड़ें पर क्लिक करें। यह ऐप के अंदर के प्रोग्राम को <code>/usr/local/bin/dolisty</code> से जोड़ता है और आपका एडमिनिस्ट्रेटर पासवर्ड माँग सकता है। फिर एक नई Terminal विंडो खोलें।</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>रिमाइंडर</h2>
+<details class="faq"><summary>Windows या Mac पर रिमाइंडर नहीं आते।</summary>
+<p>जाँचें कि सिस्टम की सेटिंग्स में Dolisty के लिए सूचनाओं की अनुमति है और परेशान न करें या फ़ोकस बंद है। Dolisty में सेटिंग्स, प्राथमिकताएँ, एक परीक्षण रिमाइंडर दिखाएँ अभी एक रिमाइंडर दिखाता है। याद दिलाने के लिए कार्य में समय होना चाहिए, या तारीख के साथ सेटिंग्स में सेट किया गया डिफ़ॉल्ट रिमाइंडर समय।</p></details>
+<details class="faq"><summary>Android पर रिमाइंडर देर से आते हैं, या बिल्कुल नहीं आते।</summary>
+<p>Dolisty की सेटिंग्स में सटीक रिमाइंडर की अनुमति दें, और फ़ोन की सेटिंग्स में Dolisty के बैटरी उपयोग को अप्रतिबंधित पर सेट करें। कुछ फ़ोन बैटरी बचाने के लिए ऐप के अलार्म रोक देते हैं।</p></details>
+<details class="faq"><summary>वेब ऐप बंद होने पर मुझे याद नहीं दिलाता।</summary>
+<p>ब्राउज़र किसी बंद पेज को याद दिलाने नहीं देते। वेब ऐप खुला रखें (इंस्टॉल होने पर यह बैकग्राउंड में रह सकता है), या डेस्कटॉप या फ़ोन ऐप इस्तेमाल करें।</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>सिंक</h2>
+<details class="faq"><summary>Wi-Fi सिंक से मेरे कंप्यूटर एक-दूसरे को नहीं ढूँढ पाते।</summary>
+<p>जाँचें कि दोनों बिल्कुल एक ही सिंक कोड इस्तेमाल करते हैं और एक ही नेटवर्क पर हैं, और निजी नेटवर्क पर Dolisty को फ़ायरवॉल से गुज़रने की अनुमति दें। दफ़्तर और गेस्ट नेटवर्क अक्सर खोज रोक देते हैं: दूसरे कंप्यूटर में दूसरे कंप्यूटर का पता टाइप करें। अलग-अलग नेटवर्क पर क्लाउड सिंक इस्तेमाल करें।</p></details>
+<details class="faq"><summary>Dropbox में साइन इन नहीं हो पाता।</summary>
+<p>Dropbox सीमित करता है कि कोई नया ऐप कितने लोगों से जुड़ सकता है। कुछ ही मिनटों में अपना Dropbox ऐप बनाएँ और उसकी App key को अपना खुद का Dropbox ऐप इस्तेमाल करें में पेस्ट करें; क्लाउड सिंक पेज देखें।</p></details>
+<details class="faq"><summary>क्लाउड सिंक कहता है कि फ़ाइल पढ़ी नहीं जा सकती।</summary>
+<p>उस डिवाइस का पासफ़्रेज़ उस पासफ़्रेज़ से अलग है जिससे फ़ाइल लिखी गई थी। वही पासफ़्रेज़ टाइप करें जो आपके दूसरे डिवाइसों पर है। Dolisty ऐसी फ़ाइल को कभी ओवरराइट नहीं करता जिसे वह पढ़ नहीं सकता।</p></details>
+<details class="faq"><summary>क्या Android में क्लाउड सिंक है?</summary>
+<p>अभी नहीं। अपने कंप्यूटर के साथ Wi-Fi सिंक इस्तेमाल करें, या फ़ोन पर वेब ऐप इंस्टॉल करें, जिसमें क्लाउड सिंक है।</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>डेटा</h2>
+<details class="faq"><summary>वेब ऐप से मेरे कार्य गायब हो गए।</summary>
+<p>वेब ऐप कार्यों को ब्राउज़र के स्टोरेज में रखता है। साइट डेटा साफ़ करने पर, प्राइवेट विंडो में या किसी दूसरे ब्राउज़र में यह खाली शुरू होता है, और Safari सात दिन से न खोली गई साइटों का स्टोरेज मिटा देता है, जब तक वेब ऐप होम स्क्रीन या Dock में न हो। कोई बैकअप वापस लाएँ, या क्लाउड सिंक चालू करें ताकि किसी दूसरे डिवाइस पर एक कॉपी रहे।</p></details>
+<details class="faq"><summary>मेरा डेटा कहाँ है, और उसका बैकअप कैसे लूँ?</summary>
+<p>एक फ़ाइल, data.json, में: Windows पर %APPDATA%\Dolisty में, Mac पर ~/Library/Application Support/Dolisty में, Linux पर ~/.local/share/Dolisty में। इसे कॉपी करें, या सेटिंग्स में स्वचालित निर्यात चालू करें।</p></details>
+<details class="faq"><summary>नए कंप्यूटर पर कैसे जाऊँ?</summary>
+<p>पुराने कंप्यूटर पर JSON बैकअप निर्यात करें और नए पर उसे आयात करें, या दोनों पर Wi-Fi या क्लाउड सिंक सेट करें और उन्हें सिंक होने दें।</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>बाकी सब कुछ</h2>
+<details class="faq"><summary>क्या Dolisty सच में मुफ़्त है?</summary>
+<p>हाँ। यह MIT लाइसेंस के तहत ओपन सोर्स है: न कोई सशुल्क प्लान, न विज्ञापन, न खाता, न टेलीमेट्री।</p></details>
+<details class="faq"><summary>क्या Dolisty App Store या Google Play पर है?</summary>
+<p>अभी नहीं। Android APK और iPhone IPA डाउनलोड पेज पर हैं, और वेब ऐप किसी भी फ़ोन पर चलता है।</p></details>
+<details class="faq"><summary>सहायक कहता है कि Ollama नहीं चल रहा।</summary>
+<p>ollama.com से Ollama इंस्टॉल करें, उसे शुरू करें और एक मॉडल डाउनलोड करें, फिर फिर से कोशिश करें पर क्लिक करें। वेब ऐप में, Ollama को OLLAMA_ORIGINS=https://dolisty.app के साथ शुरू करें ताकि पेज उससे बात कर सके।</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>2026-12-11 को अपडेट किया गया</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hi/help/troubleshooting.html">इस पेज को GitHub पर संपादित करें</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">कुछ गलत है या छूट गया है? हमें बताएँ</a>
+      </div>
+      <nav class="pager" aria-label="पिछला और अगला पेज">
+        <a class="pager__prev" href="/hi/docs/help" rel="prev"><span>पिछला</span><b>मदद पाएँ</b></a>
+        <a class="pager__next" href="/hi/docs/help/whats-new" rel="next"><span>अगला</span><b>क्या नया है</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="इस पेज पर">
+    <p class="toc__title">इस पेज पर</p>
+    <nav><ul><li class="l2"><a href="#installing">इंस्टॉल करना</a></li><li class="l2"><a href="#command-line">कमांड लाइन</a></li><li class="l2"><a href="#reminders">रिमाइंडर</a></li><li class="l2"><a href="#sync">सिंक</a></li><li class="l2"><a href="#data">डेटा</a></li><li class="l2"><a href="#everything-else">बाकी सब कुछ</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” के लिए कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ, या &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub पर पूछें&lt;/a&gt;।">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="दस्तावेज़ों में खोजें">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="दस्तावेज़ों में खोजें, जैसे repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="दस्तावेज़ों में खोजें"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>हर पेज में खोजने के लिए टाइप करें, या किसी भाग पर जाएँ:</p>
+        <div class="search__quick"><a href="/hi/docs/getting-started">शुरुआत करें</a><a href="/hi/docs/tasks">कार्य</a><a href="/hi/docs/organize">व्यवस्थित करें</a><a href="/hi/docs/views">दृश्य</a><a href="/hi/docs/focus">फ़ोकस और गेम मोड</a><a href="/hi/docs/sync">सिंक और साझा करना</a><a href="/hi/docs/integrations">इंटीग्रेशन</a><a href="/hi/docs/data">आपका डेटा</a><a href="/hi/docs/customize">अपने अनुसार बनाएँ</a><a href="/hi/docs/help">मदद पाएँ</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स।</span>
+    <nav aria-label="Footer">
+      <a href="/hi/docs">दस्तावेज़</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">प्रतिक्रिया भेजें</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">रिलीज़</a>
+      <a href="/feature-gaps">कमी वाली सुविधाएँ</a>
+      <a href="/trust">गोपनीयता और भरोसा</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><div class="lang__menu"><p class="lang__title">भाषा</p><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

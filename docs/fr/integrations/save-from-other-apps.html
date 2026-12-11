@@ -1,0 +1,41 @@
+<!--
+title: Enregistrer depuis d’autres apps
+seo: Enregistrer pages web, e-mails et texte dans Dolisty
+description: Transformez une page web, une sélection, un e-mail ou un message partagé en tâche : favori Enregistrer dans Dolisty, fichiers .eml, Services du Mac, partage.
+-->
+<p>Tout ce que vous enregistrez arrive dans la <a href="/docs/organize/smart-views#inbox">Boîte de réception</a> sous forme de tâche : le titre, le lien, et le texte sélectionné ou le message dans les notes.</p>
+
+<h2>Depuis le navigateur : le favori Enregistrer dans Dolisty</h2>
+<ol class="steps">
+<li>Ouvrez <span class="path">Paramètres → Enregistrer depuis d’autres apps</span> et cliquez sur <span class="path">Copier le favori « Enregistrer dans Dolisty »</span>.</li>
+<li>Dans votre navigateur, créez un nouveau favori (affichez la barre des favoris avec <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), nommez-le <em>Enregistrer dans Dolisty</em> et collez le texte copié comme adresse.</li>
+<li>Sur n’importe quelle page, cliquez sur le favori. Le titre de la page, son adresse et le texte que vous avez sélectionné deviennent une tâche.</li>
+</ol>
+<p>Le favori fonctionne dans tous les navigateurs et envoie vers l’app Windows, Linux ou Mac (qui se lance si elle est fermée) ou vers l’app web. En coulisses, il ouvre un lien <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, que les scripts et d’autres apps peuvent aussi ouvrir ; l’app web lit les mêmes champs depuis <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Paramètres, Données et Enregistrer depuis d’autres apps, avec le bouton pour copier le favori Enregistrer dans Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>E-mails</h2>
+<p>Enregistrez un e-mail en fichier <code>.eml</code> et déposez-le sur la fenêtre de Dolisty : l’objet devient le titre, et l’expéditeur, la date et le message vont dans les notes. Faites glisser les messages directement depuis Thunderbird ou Apple Mail, ou utilisez <span class="path">Télécharger le message</span> dans Gmail et <span class="path">Enregistrer sous</span> dans Outlook sur le web.</p>
+
+<h2>Selon la plateforme</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menu Services :</b> sélectionnez du texte dans n’importe quelle app, puis choisissez <span class="path">menu de l’app → Services → Save to Dolisty</span>, ou faites un clic droit dessus et choisissez <span class="path">Services → Save to Dolisty</span>.</li>
+<li><b>E-mails :</b> ouvrez un fichier <code>.eml</code> avec Dolisty depuis le Finder, ou déposez-le sur l’icône de Dolisty dans le Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows et Linux">
+<p>L’installateur enregistre le type de lien <code>dolisty:</code>, pour que le favori et les scripts puissent ouvrir Dolisty. Déposez les fichiers <code>.eml</code> sur la fenêtre.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Dans n’importe quelle app, touchez <span class="path">Partager</span> et choisissez <span class="path">Dolisty</span> : une page web, un e-mail ou un message devient une tâche.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone et iPad">
+<p>Utilisez le favori dans Safari : ajoutez-le comme signet, puis ouvrez-le depuis les signets quand vous êtes sur une page. Il ouvre l’app web, ou l’app native si le type de lien est enregistré.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Sur Android, l’app web installée apparaît dans le menu de partage. Le favori ouvre l’app web quand aucune app pour ordinateur n’est installée.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>La saisie vocale sur les téléphones et le raccourci global d’ajout rapide sur les ordinateurs sont d’autres façons rapides d’ajouter des tâches ; voir <a href="/docs/tasks/quick-add#where-to-type">Ajout rapide</a>.</p>

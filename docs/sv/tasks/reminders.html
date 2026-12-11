@@ -1,0 +1,52 @@
+<!--
+title: Påminnelser
+seo: Påminnelser, snooza och platspåminnelser
+description: Få en påminnelse när en uppgift förfaller, tidigare, eller när du kommer till eller lämnar en plats. Så fungerar påminnelser på dator, mobil och webb.
+-->
+<p>En uppgift med tid påminner dig vid den tiden. Du kan lägga till tidigare påminnelser, en standardtid för uppgifter som bara har datum och, på mobilen, en påminnelse för en plats.</p>
+
+<h2>Lägg till påminnelser</h2>
+<p>Öppna uppgiften och använd <span class="path">Påminnelser</span>. <span class="path">Vid förfallotiden</span> är påslagen för alla uppgifter med tid. Skriv <code>10m</code>, <code>1h</code> eller <code>1d</code> i <span class="path">Lägg till: 10m, 1h, 1d före</span> och tryck på <kbd>Enter</kbd> för att lägga till en tidigare påminnelse; lägg till så många du vill. Krysset × bredvid en påminnelse tar bort den.</p>
+<p>Uppgifter som bara har datum påminner vid tiden som anges i <span class="path">Inställningar → Påminnelser och fokus → Uppgifter med bara datum</span> (9.00 som standard). Lämna fältet tomt om du inte vill ha påminnelser för uppgifter utan tid.</p>
+
+<h2>Så når påminnelserna dig</h2>
+<div class="os">
+<div data-os="windows">
+<p>Påminnelser är Windows-meddelanden. Dolisty lämnar över de kommande påminnelserna till Windows i förväg, så de kommer även när Dolisty är stängt eller ligger i systemfältet. Varje meddelande har knappar för att slutföra eller snooza uppgiften; klickar du på meddelandet öppnas uppgiften. Tillåt meddelanden för Dolisty i <span class="path">Inställningar → System → Meddelanden</span> om de inte visas, och kontrollera att Fokushjälp (Stör ej) är avstängt.</p>
+<p>Använd <span class="path">Inställningar → Inställningar → Påminnelser → Visa en testpåminnelse</span> i Dolisty för att se en direkt.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Påminnelser visas i Notiscenter. Dolisty lämnar över de kommande två veckornas påminnelser till macOS i förväg, så de kommer även när Dolisty är stängt. Varje notis har <span class="path">Klar</span>, <span class="path">Snooza 10 min</span> och <span class="path">Snooza 1 timme</span>; klickar du på den öppnas uppgiften. Tillåt notiser första gången macOS frågar, eller senare i <span class="path">Systeminställningar → Notiser → Dolisty</span>. Om macOS inte kan visa dem (till exempel när Dolisty körs från en annan plats än Program) visar Dolisty påminnelserna i ett eget fönster i stället.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Ett litet fönster i appens tema visas i skärmens hörn med uppgiftens titel, projekt, tid och prioritet. Därifrån kan du slutföra uppgiften, öppna den eller snooza den i 10, 30 eller 60 minuter. Fönstret stängs efter 8 sekunder (det väntar medan muspekaren är över det) eller ligger kvar tills du stänger det, som du väljer i <span class="path">Inställningar → Inställningar</span> (<em>Stäng efter 8 sekunder</em> eller ligg kvar tills det stängs). Ett ljud spelas om du inte stänger av det. Påminnelser kräver att Dolisty körs; låt fönstret vara öppet eller minimerat.</p>
+<p>Använd <span class="path">Inställningar → Inställningar → Påminnelser → Visa en testpåminnelse</span> för att se en direkt.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Påminnelser är systemaviseringar, även när appen är stängd: Dolisty lämnar över de kommande två veckornas påminnelser till Android. Varje avisering har en <span class="path">Klar</span>-knapp. Slå på <span class="path">Inställningar → Påminnelser → Aviseringar</span> och tryck på <span class="path">Tillåt exakta påminnelser</span> så att de kommer på minuten; utan det kan Android leverera dem några minuter för sent.</p>
+<p>Batterisparfunktioner på vissa telefoner (Xiaomi, Huawei, Samsung med flera) stoppar apparnas larm. Om påminnelserna inte kommer ställer du in Dolistys batterianvändning på <em>Obegränsad</em>.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<p>Påminnelser är systemnotiser, även när appen är stängd: Dolisty schemalägger de kommande påminnelserna hos iOS, var och en med åtgärden <span class="path">Klar</span>. Tillåt notiser första gången Dolisty frågar, eller i <span class="path">Inställningar → Notiser → Dolisty</span>. iOS sparar högst 64 schemalagda notiser per app, så öppna Dolisty då och då om du har många påminnelser flera veckor framåt.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Medan webbappen är öppen visas påminnelser i den med ett ljud. Tillåt aviseringar när du blir tillfrågad (eller klicka på <span class="path">Inställningar → Påminnelser och fokus → I bakgrunden</span>) så kommer de också som systemaviseringar när fliken ligger i bakgrunden. Webbläsare har inget sätt att påminna dig när sidan är stängd. På iPhone och iPad kräver aviseringar att webbappen ligger på hemskärmen.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Platspåminnelser</h2>
+<p>En uppgift kan påminna dig när du <b>kommer till</b> eller <b>lämnar</b> en plats: öppna den, välj <span class="path">Plats → Påminn mig på en plats</span>, ge platsen ett namn (Hemma, Kontoret, en adress), tryck på <span class="path">Använd min plats</span> medan du är där eller skriv in latitud och longitud, ange radien i meter och välj <span class="path">Vid ankomst</span> eller <span class="path">Vid avfärd</span>.</p>
+<div class="os">
+<div data-os="android">
+<p>Android ber om platsåtkomst när du ställer in den första, och om <em>Tillåt alltid</em> så att den kan påminna dig när appen är stängd. Google Play-tjänster behövs inte.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<p>iOS ber om platsåtkomst <em>När appen används</em>; det räcker, eftersom iOS bevakar platsen åt Dolisty.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webbappen, öppen på en mobil, följer var telefonen befinner sig medan sidan är öppen och påminner dig när du kommer fram eller går därifrån.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Dator">
+<p>En dator kan inte veta var den befinner sig, så på datorn skriver du in platsens koordinater (eller ställer in platsen på mobilen). Datorn sparar och visar platsen; mobilen sköter påminnandet när uppgiften har <a href="/docs/sync">synkats</a> dit.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->

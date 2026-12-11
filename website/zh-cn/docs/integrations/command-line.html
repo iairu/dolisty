@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-docs="/zh-cn/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty 命令行（CLI）参考 · Dolisty 文档</title>
+<meta name="description" content="在 PowerShell、终端或脚本中使用 Dolisty：用快速添加语法添加任务、按筛选器列出、完成、导入，以及导出 CSV、文本和 .ics。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-cn/docs/integrations/command-line">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/command-line">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/command-line">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/command-line">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/command-line">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/command-line">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/command-line">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/command-line">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/command-line">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/command-line">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/command-line">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/command-line">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/command-line">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/command-line">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/command-line">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty 命令行（CLI）参考 · Dolisty 文档">
+<meta property="og:description" content="在 PowerShell、终端或脚本中使用 Dolisty：用快速添加语法添加任务、按筛选器列出、完成、导入，以及导出 CSV、文本和 .ics。">
+<meta property="og:url" content="https://dolisty.app/zh-cn/docs/integrations/command-line">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 文档：Windows、Mac、Linux、Android、iPhone 和网页版所有功能的使用指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty 命令行（CLI）参考 · Dolisty 文档">
+<meta name="twitter:description" content="在 PowerShell、终端或脚本中使用 Dolisty：用快速添加语法添加任务、按筛选器列出、完成、导入，以及导出 CSV、文本和 .ics。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-cn/docs/integrations/command-line#page","url":"https://dolisty.app/zh-cn/docs/integrations/command-line","name":"命令行","headline":"命令行","description":"在 PowerShell、终端或脚本中使用 Dolisty：用快速添加语法添加任务、按筛选器列出、完成、导入，以及导出 CSV、文本和 .ics。","inLanguage":"zh-CN","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/command-line#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://dolisty.app/zh-cn/docs"},{"@type":"ListItem","position":3,"name":"集成","item":"https://dolisty.app/zh-cn/docs/integrations"},{"@type":"ListItem","position":4,"name":"命令行","item":"https://dolisty.app/zh-cn/docs/integrations/command-line"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-cn/docs">文档</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜索文档"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">网页应用</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><div class="lang__menu"><p class="lang__title">语言</p><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">下载</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="文档菜单"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="文档分区">
+    <div class="tabs__in">
+      <a href="/zh-cn/docs/getting-started">入门</a>
+      <a href="/zh-cn/docs/tasks">任务</a>
+      <a href="/zh-cn/docs/organize">整理</a>
+      <a href="/zh-cn/docs/views">视图</a>
+      <a href="/zh-cn/docs/focus">专注与游戏模式</a>
+      <a href="/zh-cn/docs/sync">同步与共享</a>
+      <a href="/zh-cn/docs/integrations" aria-current="true">集成</a>
+      <a href="/zh-cn/docs/data">你的数据</a>
+      <a href="/zh-cn/docs/customize">自定义</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="文档">
+    <nav>
+<a class="side__home" href="/zh-cn/docs">文档首页</a>
+<p class="side__title">集成</p>
+<ul class="side__list"><li><a href="/zh-cn/docs/integrations">概览</a></li><li><a href="/zh-cn/docs/integrations/integrations-page">集成页面 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/calendar-feeds">日历订阅源</a></li><li><a href="/zh-cn/docs/integrations/google-calendar">Google 日历同步 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/assistant">助手（Ollama）</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp">AI 应用（MCP）</a></li><li><a href="/zh-cn/docs/integrations/webhooks">Webhook <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/save-from-other-apps">从其他应用保存</a></li><li><a href="/zh-cn/docs/integrations/command-line" aria-current="page">命令行</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="导航路径"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-cn/docs">文档</a></li><li><a href="/zh-cn/docs/integrations">集成</a></li><li><span aria-current="page">命令行</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>命令行</h1>
+        <p class="lede">在 PowerShell、终端或脚本中使用 Dolisty：用快速添加语法添加任务、按筛选器列出、完成、导入，以及导出 CSV、文本和 .ics。</p>
+      </header>
+      <div class="prose">
+<p>打开窗口的同一个 <code>dolisty</code> 程序也可以在终端或脚本中使用，操作的是同一个数据文件。已打开的窗口会自动获取这些更改。</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>命令</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>添加一个任务。支持<a href="/zh-cn/docs/tasks/quick-add">快速添加语法</a>：日期、时间、<code>#project</code>、<code>@tag</code>、<code>+name</code>、<code>p1</code>–<code>p4</code>、<code>{deadline}</code>、<code>for 30m</code>。</td></tr>
+<tr><td><code>list [what]</code></td><td>列出未完成的任务：<code>today</code>（默认）、<code>inbox</code>、<code>upcoming</code>、<code>someday</code>、<code>all</code>，或者 <code>"p1 | (today &amp; @work)"</code> 这样的<a href="/zh-cn/docs/organize/filters">筛选查询</a>。每行以任务的短 ID 开头。</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>根据 ID 的前几个字符完成一个任务。</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>导入 Todoist、TickTick 或 To Do/Outlook 的 CSV、<code>.ics</code>、<code>.txt</code> 或 <code>.md</code> 列表，或者 Dolisty 备份或 CSV。请参阅<a href="/zh-cn/docs/data/import">导入</a>。</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>把带日期的任务写入 iCalendar 文件。</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>把所有任务写入一个可以重新导入的 CSV。</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>把未完成的任务写成带短横线、以制表符缩进的列表。</td></tr>
+<tr><td><code>add-list [file]</code></td><td>从文件或标准输入添加带符号或缩进的列表。</td></tr>
+<tr><td><code>mcp</code></td><td>为 Claude 和其他 AI 应用运行 <a href="/zh-cn/docs/integrations/claude-mcp">MCP 服务器</a>（仅在集成中开启后可用）。</td></tr>
+<tr><td><code>help</code>、<code>--version</code></td><td>帮助和版本号。</td></tr>
+</tbody>
+</table>
+
+<h2 id="run-it-on-your-platform"><a class="anchor" href="#run-it-on-your-platform" aria-hidden="true" tabindex="-1">#</a>在你的平台上运行</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="平台"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows">Windows</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="linux">Linux</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="android ios web">手机和网页版</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows"><p class="os-tabs__label">Windows</p>
+<div class="callout new"><p><b>0.5.7 新增。</b>安装程序会把 <code>C:\Program Files\Dolisty\</code> 添加到系统 <code>PATH</code>（卸载时会再移除），所以 <code>dolisty</code> 可以在 PowerShell、Windows 终端和命令提示符中使用。它会等待命令执行完毕，在同一窗口中打印输出，并把退出代码返回给你的脚本。</p></div>
+<p>安装后请打开一个<em>新的</em>终端窗口（之前已打开的窗口看不到这项更改），然后输入 <code>dolisty help</code>。</p>
+<p>如果 PowerShell 仍然提示 <em>The term 'dolisty' is not recognized</em>（无法将“dolisty”项识别为 cmdlet），请使用下文介绍的按钮，或者用完整路径调用程序：</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>程序位于应用内部。在设置中点击 <span class="path">添加 dolisty 命令</span>（见下文），它会把程序链接到 <code>/usr/local/bin/dolisty</code>。macOS 可能会要求输入管理员密码。然后打开一个新的终端窗口，输入 <code>dolisty help</code>。</p>
+<p>手动完成同样的操作：</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="linux"><p class="os-tabs__label">Linux</p>
+<p><code>.deb</code> 会安装 <code>/usr/bin/dolisty</code>，所以无需任何操作。如果使用 AppImage，请在设置中点击 <span class="path">添加 dolisty 命令</span>（见下文）。它会把 <code>~/.local/bin/dolisty</code> 链接到 AppImage。如果还没有任何东西把 <code>~/.local/bin</code> 加入你的 <code>PATH</code>，它会在 <code>~/.profile</code> 中添加一行，你需要注销并重新登录一次。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="android ios web"><p class="os-tabs__label">手机和网页版</p>
+<p>命令行只在 Windows、Mac 和 Linux 上提供。要在其他地方通过脚本添加任务，请打开 <code>dolisty:add?title=…</code> 链接或 <code>https://dolisty.app/app/?add&amp;title=…</code>；请参阅<a href="/zh-cn/docs/integrations/save-from-other-apps">从其他应用保存</a>。</p>
+</div>
+</div>
+
+<h2 id="set-it-up-from-settings"><a class="anchor" href="#set-it-up-from-settings" aria-hidden="true" tabindex="-1">#</a>从设置中配置</h2>
+<p>在 Windows、Mac 和 Linux 上，<span class="path">设置 → 终端命令</span> 会显示终端是否能找到 Dolisty：</p>
+<ul>
+<li><b>就绪:新终端会运行此 Dolisty 副本。</b>无需任何操作。按钮会显示为 <span class="path">修复</span>，以防之后有什么改变了它。</li>
+<li><b>终端运行的是另一个 Dolisty 副本</b>，后面跟着它的路径。说明你的 <code>PATH</code> 中有一个较旧的安装排在前面。点击按钮，让命令指向当前这个副本。</li>
+<li><b>未设置:终端还找不到 dolisty。</b>点击 <span class="path">添加 dolisty 命令</span>。</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="设置中的终端命令部分，显示“未设置:终端还找不到 dolisty。”以及添加 dolisty 命令按钮" width="840" height="120" loading="lazy" decoding="async"><figcaption>设置 → 终端命令，命令尚未设置时的样子。</figcaption></figure>
+<p>在 Windows 上，该按钮会把 Dolisty 的文件夹添加到你自己的用户 <code>PATH</code> 中，不需要管理员权限，完成后会显示 <em>完成。打开新的终端窗口并输入 dolisty help。</em></p>
+
+<h2 id="scripting"><a class="anchor" href="#scripting" aria-hidden="true" tabindex="-1">#</a>脚本</h2>
+<ul>
+<li>设置 <code>DOLISTY_HOME</code> 即可使用默认位置以外的数据文件夹。</li>
+<li>通过管道传入列表：<code>cat todo.md | dolisty add-list</code>。</li>
+<li>用任务计划程序、launchd 或 cron 每小时导出一次日历：<code>dolisty export-ics ~/Dropbox/tasks.ics</code>。</li>
+<li><code>dolisty --quick-add</code> 会打开快速添加窗口，可以绑定到你自己的键盘快捷键（在 Wayland 下很有用）。</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新于 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-CN/integrations/command-line.html">在 GitHub 上编辑此页</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有错误或遗漏？告诉我们</a>
+      </div>
+      <nav class="pager" aria-label="上一页和下一页">
+        <a class="pager__prev" href="/zh-cn/docs/integrations/save-from-other-apps" rel="prev"><span>上一页</span><b>从其他应用保存</b></a>
+        <a class="pager__next" href="/zh-cn/docs/data" rel="next"><span>下一页</span><b>你的数据</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    <p class="toc__title">本页内容</p>
+    <nav><ul><li class="l2"><a href="#commands">命令</a></li><li class="l2"><a href="#run-it-on-your-platform">在你的平台上运行</a></li><li class="l2"><a href="#set-it-up-from-settings">从设置中配置</a></li><li class="l2"><a href="#scripting">脚本</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="没有找到与“{q}”相关的内容。换个词试试，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;在 GitHub 上提问&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜索文档，例如 重复、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜索文档"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>输入关键词搜索所有页面，或跳转到某个部分：</p>
+        <div class="search__quick"><a href="/zh-cn/docs/getting-started">入门</a><a href="/zh-cn/docs/tasks">任务</a><a href="/zh-cn/docs/organize">整理</a><a href="/zh-cn/docs/views">视图</a><a href="/zh-cn/docs/focus">专注与游戏模式</a><a href="/zh-cn/docs/sync">同步与共享</a><a href="/zh-cn/docs/integrations">集成</a><a href="/zh-cn/docs/data">你的数据</a><a href="/zh-cn/docs/customize">自定义</a><a href="/zh-cn/docs/help">获取帮助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>基于 MIT 许可证免费开源。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-cn/docs">文档</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交反馈</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">版本发布</a>
+      <a href="/feature-gaps">功能差异</a>
+      <a href="/trust">隐私与信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><div class="lang__menu"><p class="lang__title">语言</p><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>

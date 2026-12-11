@@ -1,0 +1,61 @@
+<!--
+title: Aplicații AI și Claude (MCP)
+nav: Aplicații AI (MCP)
+seo: Dolisty cu Claude, Cursor și alte aplicații AI
+description: Permiteți lui Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio și Codex să vă citească și să vă gestioneze sarcinile Dolisty prin MCP.
+-->
+<p>Dolisty are un server <a href="https://modelcontextprotocol.io">MCP</a> integrat, așa că Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex și orice alt client MCP vă pot lista, adăuga, modifica și finaliza sarcinile atunci când le cereți. Este dezactivat până când îl activați și rulează pe Windows, Mac și Linux.</p>
+
+<h2>Activați-l</h2>
+<ol class="steps">
+<li>Deschideți <span class="path">Integrări</span> în bara laterală și faceți clic pe cardul <span class="path">Aplicații AI (MCP)</span>. În 0.5.7 acesta s-a mutat aici din <span class="path">Setări → Claude (MCP)</span>.</li>
+<li>Bifați <span class="path">Permiteți aplicațiilor AI să folosească Dolisty</span>.</li>
+<li>Opțional, bifați <span class="path">Doar citire: aplicațiile AI văd sarcinile, dar nu le pot schimba</span>.</li>
+<li>Conectați aplicația, ca mai jos.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrări, Aplicații AI (MCP): Permiteți aplicațiilor AI să folosească Dolisty, Doar citire și Claude Desktop, Cursor, VS Code și Windsurf, fiecare cu Copiați setările și locul fișierului de setări"><figcaption>Fiecare aplicație arată dacă Dolisty a găsit-o pe acest computer și unde se află fișierul ei de setări.</figcaption></figure>
+
+<h2>Conectați o aplicație</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI și LM Studio</h3>
+<p>Pentru fiecare aplicație pe care Dolisty o găsește pe computer, faceți clic pe <span class="path">Adăugați în această aplicație</span>: Dolisty se scrie în fișierul de setări MCP al acelei aplicații și păstrează tot restul conținutului (un fișier cu comentarii vă este lăsat să-l editați singur). Reporniți aplicația. <span class="path">Actualizați</span> corectează intrarea după ce Dolisty a fost mutat, iar <span class="path">Eliminați</span> o scoate din nou.</p>
+<p>Dacă o aplicație apare ca <em>Negăsit pe acest computer</em>, faceți clic pe <span class="path">Copiați setările</span> și lipiți singur blocul în fișierul ei de setări. Pagina numește fișierul pentru fiecare aplicație:</p>
+<table>
+<thead><tr><th>Aplicație</th><th>Fișier de setări</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code și Codex</h3>
+<p>Copiați comanda afișată pe pagină și rulați-o o dată într-un terminal. Arată așa, cu calea către Dolisty-ul dumneavoastră:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Pe Windows, calea este de obicei <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; pe Mac, <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Orice alt client MCP</h3>
+<p>Pagina afișează o comandă generică: clientul trebuie să pornească <code>dolisty mcp</code> și să comunice cu el prin intrarea și ieșirea standard.</p>
+
+<h2>Ce poate face aplicația</h2>
+<table>
+<thead><tr><th>Instrument</th><th>Ce face</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Listează o vizualizare (azi, următoare, inbox…) sau orice <a href="/docs/organize/filters">interogare de filtru</a></td></tr>
+<tr><td><code>get_task</code></td><td>Citește o sarcină, cu notele și subsarcinile ei</td></tr>
+<tr><td><code>list_projects</code></td><td>Listează proiectele și secțiunile</td></tr>
+<tr><td><code>add_task</code></td><td>Adaugă o sarcină în sintaxa adăugării rapide, cu subsarcini</td></tr>
+<tr><td><code>add_task_list</code></td><td>Adaugă o listă cu liniuțe sau indentată</td></tr>
+<tr><td><code>update_task</code></td><td>Modifică titlul, datele, prioritatea, proiectul, etichetele, persoana atribuită sau notele unei sarcini</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Finalizează sau șterge o sarcină</td></tr>
+<tr><td><code>add_project</code></td><td>Adaugă un proiect</td></tr>
+</tbody>
+</table>
+<p>Cu <span class="path">Doar citire</span> activat, aplicația primește doar primele trei. Apoi întrebați lucruri precum „Ce am de făcut azi în Dolisty?” sau „Adaugă punctele de acțiune din acest e-mail în proiectul meu Work din Dolisty.”</p>
+
+<h2>Confidențialitate</h2>
+<ul>
+<li>Aplicația pornește singură <code>dolisty mcp</code> și comunică cu el prin intrarea și ieșirea standard. Nu se deschide niciun port de rețea.</li>
+<li>Lucrează cu același fișier de date ca fereastra, care preia singură modificările.</li>
+<li>Debifarea opțiunii <span class="path">Permiteți aplicațiilor AI să folosească Dolisty</span> oprește deodată accesul tuturor aplicațiilor: serverul refuză să pornească, iar unul care rulează deja refuză orice apel.</li>
+<li>Ce citește aplicația este trimis serviciului ei AI, de exemplu Claude (Anthropic), ca orice altceva îi arătați. Lăsați funcția dezactivată dacă sarcinile trebuie să rămână pe acest computer; <a href="/docs/integrations/assistant">asistentul Ollama</a> păstrează totul local.</li>
+</ul>

@@ -1,0 +1,50 @@
+<!--
+title: Molnsynk med Dropbox eller WebDAV
+nav: Molnsynk
+seo: Molnsynk via din egen Dropbox eller WebDAV
+description: Synka Dolisty var som helst via din egen Dropbox- eller WebDAV-lagring (Nextcloud, en NAS), end-to-end-krypterat med din lösenfras. Inget konto.
+-->
+<p>För enheter som inte är i samma nätverk, och för <a href="/docs/getting-started/web-app">webbappen</a>, synkar Dolisty via lagring som du redan har: din Dropbox, eller valfri WebDAV-server som Nextcloud, ownCloud eller en NAS. Det finns fortfarande ingen Dolisty-server och inget konto.</p>
+<p>Dina data krypteras på enheten med din lösenfras innan de lämnar den (PBKDF2-SHA256 med 600 000 rundor, sedan ChaCha20-Poly1305), så lagringstjänsten sparar bara byte som den inte kan läsa.</p>
+
+<h2>Ställ in det</h2>
+<p>Gör så här på varje enhet: datorapparna, webbappen och appen för iPhone och iPad. Android-appen har ännu inte molnsynk; installera webbappen på Android i stället.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Dator och webb">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Inställningar, Molnsynk: lagring Dropbox eller WebDAV, en lösenfras, Logga in med Dropbox och Använd en egen Dropbox-app" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<p>Öppna Inställningar och sedan <span class="path">Molnsynk</span>. Stegen är desamma som nedan.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Finns inte än. Använd <a href="/docs/sync/wifi-sync">Wi-Fi-synk</a>, eller <a href="https://dolisty.app/app/">webbappen</a> installerad på telefonen, som har molnsynk.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Öppna <span class="path">Inställningar → Molnsynk</span> och välj <span class="path">Dropbox (mappen Appar)</span> eller <span class="path">WebDAV (Nextcloud med flera)</span>.</li>
+<li>Skriv en lösenfras på minst 8 tecken, samma på alla enheter. Ingen kan återställa den: utan den går kopian i molnet inte att läsa (uppgifterna på dina enheter finns kvar).</li>
+<li><b>Dropbox:</b> klicka på <span class="path">Logga in med Dropbox</span> och ge Dolisty tillåtelse. Webbappen kommer direkt tillbaka; datorappen visar <span class="path">Kod från Dropbox</span>, där du klistrar in koden som Dropbox visar, och sedan klickar du på <span class="path">Slutför inloggningen</span>. Dolisty kan bara se sin egen mapp (<em>Appar/Dolisty</em>), aldrig resten av din Dropbox.<br><b>WebDAV:</b> skriv <span class="path">Mappens adress</span> (för Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), ditt användarnamn och ett applösenord, och klicka på <span class="path">Anslut</span>. För webbappen måste servern tillåta anrop från <code>https://dolisty.app</code> (CORS).</li>
+<li>Inställningarna visar <em>Molnsynk är på</em> och tiden för den senaste synken. <span class="path">Synka nu</span> synkar direkt.</li>
+</ol>
+
+<h2>Så fungerar det</h2>
+<ul>
+<li>Dolisty har en enda fil, <code>dolisty.sync</code>, i den mappen.</li>
+<li>Varje enhet läser filen var 30:e sekund och några sekunder efter att du har ändrat något, sammanfogar den med sina egna uppgifter (den senaste ändringen av varje post vinner) och skriver tillbaka den bara om ingen annan har skrivit under tiden.</li>
+<li>En enhet med fel lösenfras vägrar ta emot filen och skriver aldrig över den.</li>
+<li>Inställningar och bifogade filer synkas inte. Inloggningen sparas i den enhetens inställningar.</li>
+<li><span class="path">Stäng av och logga ut</span> slutar synka och glömmer inloggningen; dina uppgifter finns kvar på enheten.</li>
+</ul>
+
+<h2>Använd en egen Dropbox-app</h2>
+<p>Dropbox låter bara ett begränsat antal personer koppla en ny app tills Dropbox har godkänt den. Om inloggningen misslyckas av den anledningen kan du skapa en egen Dropbox-app på några minuter; bara du kommer att använda den. Öppna <span class="path">Använd en egen Dropbox-app</span> under inloggningsknappen:</p>
+<ol class="steps">
+<li>Klicka på <span class="path">Öppna Dropbox App Console</span> och sedan på <span class="path">Create app → Scoped access → App folder</span>. Ge den valfritt namn utan ordet ”Dropbox”, till exempel <em>Dolisty sync Anna</em>.</li>
+<li>Bocka för <code>files.content.read</code> och <code>files.content.write</code> på fliken <span class="path">Permissions</span> och klicka sedan på <span class="path">Submit</span>.</li>
+<li>Låt <span class="path">Allow public clients (PKCE)</span> vara påslaget på fliken <span class="path">Settings</span>. Dator- och mobilapparna behöver ingen omdirigeringsadress. För webbappen lägger du till <code>https://dolisty.app/app/</code> under <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Kopiera <span class="path">App key</span> (aldrig App secret) till <span class="path">Appnyckel</span> i Dolisty, på alla enheter. Enheter som använder olika Dropbox-appar ser inte varandra, eftersom varje app har sin egen mapp.</li>
+</ol>
+<p>Appen kan stanna i utvecklingsläge: den är bara kopplad till ditt eget konto.</p>
+
+<h2>Varför Dropbox och WebDAV</h2>
+<p>Dropbox är den enda stora tjänsten vars inloggning fungerar helt i en webbläsare utan någon server emellan och som förblir inloggad. Google Drives inloggning i webbläsaren kräver en hemlighet som hålls av en server eller en ny inloggning varje timme, OneDrive loggar ut webbläsarappar var 24:e timme, MEGA skulle behöva ditt lösenord och iCloud kräver Apples betalda utvecklarprogram. WebDAV täcker alla som har sin egen lagring.</p>

@@ -1,0 +1,41 @@
+<!--
+title: Kanały kalendarza (.ics)
+nav: Kanały kalendarza
+seo: Kanały kalendarza: żywy eksport .ics i subskrypcje
+description: Utrzymuj dowolny widok kalendarza Dolisty w żywym, dwukierunkowym pliku .ics, trzymaj kopię .ics zadań z datą i pokazuj wydarzenia z Google, Outlooka i iCloud.
+-->
+<p>Dolisty obsługuje iCalendar (<code>.ics</code>), format, który czyta każda aplikacja kalendarza. Kanały kalendarza działają w obie strony: Twoje zadania trafiają do innych kalendarzy, a wydarzenia z innych kalendarzy do widoków kalendarza w Dolisty.</p>
+
+<h2>Żywy plik .ics z widoku kalendarza</h2>
+<div class="callout new"><p><b>Nowość w 0.5.7.</b> Dowolny widok kalendarza (Nadchodzące, projekt, etykieta lub zapisany filtr) można utrzymywać w żywym pliku <code>.ics</code>, synchronizowanym w obie strony. Tylko na komputerze.</p></div>
+<ol class="steps">
+<li>Otwórz wybraną listę i przełącz ją na <a href="/docs/views/calendar">widok kalendarza</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kliknij <span class="path">Synchronizuj…</span> na prawym końcu paska kalendarza i wybierz <span class="path">Utrzymuj w żywym pliku .ics…</span>.</li>
+<li>Wybierz, gdzie zapisać plik. Dolisty od razu zapisze w nim zadania z tego widoku i będzie go nadpisywać po każdej zmianie. Zadania z godziną stają się wydarzeniami o ich <a href="/docs/tasks/dates-and-repeats#durations">długości</a>, zadania tylko z datą wydarzeniami całodniowymi, a zadania rozciągające się na kilka dni zachowują swoją długość.</li>
+<li>Otwórz plik jako kalendarz w Thunderbirdzie, Evolution, Outlooku lub Kalendarzu Apple albo trzymaj go w synchronizowanym folderze.</li>
+</ol>
+<p>Działa to w obie strony: Dolisty odczytuje plik ponownie za każdym razem, gdy zmieni się on na dysku (w ciągu około 2 sekund i co najmniej raz na minutę), więc przeniesienie, zmiana nazwy lub edycja wydarzenia w aplikacji, która zapisuje plik, takiej jak Thunderbird czy Evolution, zmienia zadanie w Dolisty. Aplikacje subskrybujące plik są proszone o odświeżanie go co 15 minut. <span class="path">Ustawienia → Synchronizacja kalendarza</span> pokazuje go z przyciskami <span class="path">Synchronizuj teraz</span>, <span class="path">Stop</span> i <span class="path">Pokaż plik</span>.</p>
+<p>Subskrypcja <em>Z adresu URL</em> w Kalendarzu Google jest tylko do odczytu i wymaga publicznego adresu, więc dla Google użyj zamiast tego <a href="/docs/integrations/google-calendar">synchronizacji z Kalendarzem Google</a>.</p>
+
+<h2>Kopia .ics wszystkich zadań z datą</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Komputer">
+<p>W <span class="path">Ustawienia → Kalendarze → Trzymaj kopię .ics</span> kliknij <span class="path">Wybierz plik…</span>. Dolisty zapisze w tym pliku każde zadanie z datą i będzie go nadpisywać po każdej zmianie. Zasubskrybuj plik w Outlooku, Thunderbirdzie lub Kalendarzu Apple albo trzymaj go w synchronizowanym folderze. <span class="path">Stop</span> to wyłącza. <span class="path">Eksportuj zadania z datą jako .ics…</span> zapisuje natomiast jednorazową kopię.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplikacja webowa nie może na bieżąco aktualizować pliku, ale <span class="path">Ustawienia → Kalendarze → Eksportuj zadania z datą jako .ics…</span> pobiera kopię, którą możesz zaimportować do dowolnego kalendarza.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android i iPhone">
+<p>Aplikacje na telefon nie zapisują plików <code>.ics</code>. Utrzymuj kanał na komputerze albo użyj eksportu w aplikacji webowej.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>W wierszu poleceń <code>dolisty export-ics ~/tasks.ics</code> zapisuje ten sam plik, gotowy do użycia w zaplanowanym skrypcie.</p>
+
+<h2>Inne kalendarze w Dolisty</h2>
+<p>Wydarzenia z innych kalendarzy mogą pojawiać się w widokach kalendarza Dolisty, wyszarzone, obok Twoich zadań. Są odczytywane ponownie co 10 minut i Dolisty nigdy ich nie zmienia.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Ustawienia, Kalendarze: Pokaż wydarzenia z, z przyciskami Dodaj plik .ics i Eksportuj zadania z datą jako .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Przez adres</b> (komputer): wklej tajny adres iCal kalendarza (<code>https://…</code> lub <code>webcal://…</code>) w <span class="path">Ustawienia → Kalendarze → Pokaż wydarzenia z</span> i kliknij <span class="path">Obserwuj</span>. W Kalendarzu Google otwórz <span class="path">Ustawienia i udostępnianie</span> kalendarza i skopiuj <em>Adres prywatny w formacie iCal</em>. W Outlooku opublikuj kalendarz (<span class="path">Ustawienia → Kalendarz → Kalendarze udostępnione → Publikowanie kalendarza</span>) i skopiuj jego link ICS. W iCloud udostępnij kalendarz jako publiczny i skopiuj jego link.</li>
+<li><b>Z pliku:</b> kliknij <span class="path">Dodaj plik .ics…</span> i wybierz kalendarz wyeksportowany jako <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Odczytaj ponownie</span> odświeża od razu; <span class="path">Usuń</span> przestaje obserwować kalendarz. Aby zamiast tego wczytać wydarzenia kalendarza jako zadania, <a href="/docs/data/import">zaimportuj</a> plik <code>.ics</code>.</p>

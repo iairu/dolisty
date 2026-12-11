@@ -1,0 +1,41 @@
+<!--
+title: 从其他应用保存
+seo: 把网页、邮件和文字保存到 Dolisty
+description: 把网页、选中的文字、电子邮件或分享的消息变成 Dolisty 任务：“保存到 Dolisty”书签、.eml 文件、Mac 服务菜单和分享菜单。
+-->
+<p>你保存的任何内容都会作为任务落在<a href="/docs/organize/smart-views#inbox">收件箱</a>中：标题、链接，以及备注中的任何选中文字或消息。</p>
+
+<h2>从浏览器保存：“保存到 Dolisty”书签</h2>
+<ol class="steps">
+<li>打开 <span class="path">设置 → 从其他应用保存</span>，点击 <span class="path">复制“保存到 Dolisty”书签</span>。</li>
+<li>在浏览器中新建一个书签（按 <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> 显示书签栏），命名为<em>保存到 Dolisty</em>，并把复制的文字粘贴为它的网址。</li>
+<li>在任何页面上点击该书签。页面的标题、网址以及你选中的任何文字都会变成一个任务。</li>
+</ol>
+<p>该书签在所有浏览器中都能使用，它会把内容送到 Windows、Linux 或 Mac 应用（如果应用已关闭，会自动启动），或者送到网页应用。它的原理是打开一个 <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> 链接，脚本和其他应用也可以打开这种链接；网页应用则从 <code>https://dolisty.app/app/?add&amp;title=…</code> 读取同样的字段。</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="设置中的数据和从其他应用保存，带有复制“保存到 Dolisty”书签的按钮" style="width:min(100%,820px)"></figure>
+
+<h2>电子邮件</h2>
+<p>把电子邮件保存为 <code>.eml</code> 文件，然后拖放到 Dolisty 的窗口上：邮件主题会变成标题，发件人、日期和邮件内容会放进备注。可以直接从 Thunderbird 或 Apple 邮件中拖出邮件，或者在 Gmail 中使用 <span class="path">下载邮件</span>，在 Outlook 网页版中使用 <span class="path">另存为</span>。</p>
+
+<h2>各平台</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>服务菜单：</b>在任何应用中选中文字，然后选择 <span class="path">应用菜单 → 服务 → 保存到 Dolisty</span>，或者右键点按并选择 <span class="path">服务 → 保存到 Dolisty</span>。</li>
+<li><b>电子邮件：</b>在“访达”中用 Dolisty 打开 <code>.eml</code> 文件，或者把它拖放到程序坞中的 Dolisty 图标上。</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows 和 Linux">
+<p>安装程序会注册 <code>dolisty:</code> 链接类型，所以书签和脚本可以打开 Dolisty。把 <code>.eml</code> 文件拖放到窗口上即可。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>在任何应用中点按 <span class="path">分享</span>，然后选择 <span class="path">Dolisty</span>：网页、电子邮件或消息都会变成一个任务。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<p>在 Safari 中使用书签：先把它添加为书签，然后在浏览某个页面时从书签中打开它。它会打开网页应用；如果已注册链接类型，则会打开原生应用。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>在 Android 上安装的网页应用会出现在分享菜单中。如果没有安装桌面应用，书签会打开网页应用。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>手机上的语音输入和电脑上的全局快速添加快捷键也是快速录入任务的方式；请参阅<a href="/docs/tasks/quick-add#where-to-type">快速添加</a>。</p>

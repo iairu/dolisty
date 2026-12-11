@@ -1,0 +1,53 @@
+<!--
+title: Görev penceresi
+seo: Görev penceresi: bir görevin tüm ayrıntıları
+description: Bir görevi açarak önceliğini, tarihlerini, tekrarını, son tarihini, süresini, hatırlatıcılarını, projesini, etiketlerini ve atanan kişiyi belirleyin; not, alt görev, dosya ve yorum ekleyin.
+-->
+<p>Penceresini açmak için bir görevin başlığına tıklayın (veya seçili bir görevde <kbd>Enter</kbd> tuşuna basın). Görevle ilgili her şey tek bir sayfadadır: solda özellikler, sağda notlar, alt görevler, dosyalar ve yorumlar. <kbd>Esc</kbd> veya <span class="path">Kapat</span> pencereyi kapatır; her değişiklik siz yaptıkça kaydedilir ve geri alınabilir.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux ve web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Windows'ta solda özellikler, sağda notlar, alt görevler, dosyalar ve yorumlar bulunan görev penceresi"></figure>
+<p>Dar bir pencerede özellikler, <span class="path">Ayrıntılar</span> ve <span class="path">Zihin haritası</span> sekmelerinin yanındaki kendi <span class="path">Özellikler</span> sekmesine taşınır.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="macOS'ta görev penceresi"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Android'de notları, tarihi, son tarihi, süresi ve tekrarıyla bir görev"></figure>
+<p>Açmak için bir göreve dokunun. Üstteki düğmeler bir odak dönemi başlatır, görevi şablon olarak kaydeder, çoğaltır ve siler.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone ve iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="iPhone'da bir görev"></figure>
+<p>Açmak için bir göreve dokunun. Üstte <span class="path">Ayrıntılar</span> ile <span class="path">Zihin haritası</span> arasında geçiş yapın.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Özellikler</h2>
+<table>
+<thead><tr><th>Alan</th><th>Ne işe yarar</th></tr></thead>
+<tbody>
+<tr><td>Öncelik</td><td>P1 (kırmızı), P2 (turuncu), P3 (mavi) veya Hiçbiri. Görevin halkası rengi gösterir, etiket de her zaman oradadır.</td></tr>
+<tr><td>Tarih ve Saat</td><td>Görevi ne zaman yapmayı planladığınız. <code>friday</code>, <code>12.12.</code> veya <code>in 3 days</code> ve <code>9am</code> ya da <code>14:30</code> gibi bir saat yazın.</td></tr>
+<tr><td>Tekrarla</td><td><code>every 2 weeks</code> veya <code>weekdays</code> gibi bir kural yazın; <span class="path">Tekrarı durdur</span> kuralı kaldırır. Bkz. <a href="/docs/tasks/dates-and-repeats#repeats">Tekrarlar</a>.</td></tr>
+<tr><td>Son tarih</td><td>Yapmayı planladığınız tarihten ayrı olarak, görevin en geç ne zaman bitmesi gerektiği.</td></tr>
+<tr><td>Süre</td><td><code>45m</code>, <code>1h 30m</code> veya <code>3d</code>. Takvimin hafta görünümünde ve zaman çizelgesinde görevin boyutunu belirler.</td></tr>
+<tr><td>Hatırlatıcılar</td><td><span class="path">Zamanı geldiğinde</span> ve istediğiniz kadar daha erken hatırlatıcı: <code>10m</code>, <code>1h</code> veya <code>1d</code> yazın. Bkz. <a href="/docs/tasks/reminders">Hatırlatıcılar</a>.</td></tr>
+<tr><td>Konum</td><td>Varınca veya ayrılınca <span class="path">Bir yerde hatırlat</span>. Bkz. <a href="/docs/tasks/reminders#location-reminders">Konum hatırlatıcıları</a>.</td></tr>
+<tr><td>Bir Gün</td><td>Görevi Gelen Kutusu'ndan çıkarıp <a href="/docs/organize/smart-views#someday">Bir Gün</a> listesine koyar.</td></tr>
+<tr><td>Proje ve Bölüm</td><td>Görevin bulunduğu yer. Gelen Kutusu, proje yok demektir.</td></tr>
+<tr><td>Etiketler</td><td>Bir etiket yazın ve <kbd>Enter</kbd> tuşuna basın; kaldırmak için etiketteki × işaretine tıklayın.</td></tr>
+<tr><td>Atanan</td><td>Bir <a href="/docs/sync/shared-projects">paylaşılan projede</a> görevin kime ait olduğu.</td></tr>
+</tbody>
+</table>
+
+<h2>Notlar, alt görevler, dosyalar ve yorumlar</h2>
+<ul>
+<li><b>Notlar</b> Markdown'dır: başlıklar, listeler, kalın yazı, bağlantılar ve kod. Yazmak için <span class="path">Düzenle</span>, biçimlendirilmiş hâlini görmek için <span class="path">Tamam</span> düğmesine tıklayın. Bkz. <a href="/docs/tasks/notes-files-comments">Notlar, dosyalar ve yorumlar</a>.</li>
+<li><b>Alt görevler</b> bir ilerleme çubuğuyla gösterilir. <span class="path">+ Alt görev ekleyin, Enter'a basın</span> alanına yazın (hızlı ekleme sözdizimi çalışır) ve kendi penceresini açmak için bir alt göreve tıklayın. Bkz. <a href="/docs/tasks/subtasks-and-mind-map">Alt görevler ve zihin haritası</a>.</li>
+<li><b>Dosyalar</b>: <span class="path">Dosya ekle…</span>, dosyayı Dolisty'nin veri klasörüne (web uygulamasında tarayıcının depolamasına) kopyalar. Resimler ve metin dosyaları görevin içinde önizlenir.</li>
+<li><b>Yorumlar</b>, görevin altında arama alanı olan, tarihli bir konuşma dizisidir. Paylaşılan bir projede her yorum, kimin yazdığını gösterir.</li>
+</ul>
+
+<h2>Çoğaltma ve silme</h2>
+<p><span class="path">Çoğalt</span>, görevin alt görevleriyle birlikte bir kopyasını oluşturur. <span class="path">Sil</span>, görevi ve alt görevlerini kaldırır; bunu <span class="path">Ayarlar → Tercihler → Silme</span> bölümünde kapatmadıysanız Dolisty önce sorar. İkisi de <kbd>Ctrl</kbd> <kbd>Z</kbd> ile geri alınabilir.</p>
+<p>Pencerenin altında görevin ne zaman oluşturulduğu gösterilir.</p>

@@ -1,0 +1,39 @@
+<!--
+title: 匯入
+seo: 從 Todoist、TickTick 等 App 匯入任務
+description: 從 Todoist、TickTick、CSV、.ics 行事曆、.txt 和 .md 清單或備份匯入任務到 Dolisty，或直接貼上清單。
+-->
+<p>開啟 <span class="path">設定 → 資料 → 匯入…</span> 並選擇一個檔案。Dolisty 會自動辨識格式，並把任務加入你現有的任務中；不會取代任何東西，整次匯入也只算一個復原步驟。在終端機中，<code>dolisty import &lt;file&gt;</code> 也能做到同樣的事。</p>
+
+<h2>格式</h2>
+<table>
+<thead><tr><th>檔案</th><th>會帶過來的內容</th></tr></thead>
+<tbody>
+<tr><td>Todoist CSV（匯出為範本的專案）</td><td>任務、依縮排判斷的子任務、區段、優先順序、標籤、日期、重複規則、描述</td></tr>
+<tr><td>TickTick 備份 CSV</td><td>清單和資料夾（成為專案）、標籤、子任務、優先順序、日期、重複規則、已完成的任務</td></tr>
+<tr><td>任何具有標題欄的 CSV（Microsoft To Do 和 Outlook 的匯出、Any.do、Google Tasks、試算表）</td><td>標題，以及存在對應欄位時的到期日和時間、優先順序、標籤、備註和完成狀態</td></tr>
+<tr><td><code>.ics</code> 行事曆</td><td>待辦事項和活動會成為附有日期和時間的任務</td></tr>
+<tr><td><code>.txt</code> 和 <code>.md</code> 清單</td><td>每行一個任務，含子任務、專案和區段，規則如下</td></tr>
+<tr><td>Dolisty JSON 備份或 Dolisty CSV</td><td>全部</td></tr>
+<tr><td>2DoListy JSON 備份</td><td>舊 App 中的所有內容</td></tr>
+</tbody>
+</table>
+<p>每個 App 的匯出功能在哪裡，請參閱<a href="/docs/getting-started/switching">從其他 App 轉移</a>。</p>
+
+<h2>貼上清單</h2>
+<p>把多行文字貼到新增欄位，每一行都會變成一個任務。讀取 <code>.txt</code> 和 <code>.md</code> 檔案以及 <code>dolisty add-list</code> 時，也採用同樣的規則：</p>
+<ul>
+<li>前面有連字號、星號、加號、項目符號、編號或核取方塊（<code>-</code>、<code>*</code>、<code>+</code>、<code>•</code>、<code>1.</code>、<code>[ ]</code>、<code>[x]</code>）的行代表一個任務；<code>[x]</code> 表示已完成的任務。</li>
+<li>在某個任務下以 Tab 或空格縮排的行，就是它的子任務。</li>
+<li>以 <code>:</code> 結尾且沒有連字號的行是標題：位於最左邊時是專案，位於專案下時是區段。</li>
+<li>任務下沒有連字號的行是它的備註。</li>
+<li>每個任務行都可以使用<a href="/docs/tasks/quick-add">快速新增語法</a>。</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>會建立一個 <em>Trip to Lisbon</em> 專案，其中有一個 <em>Before</em> 區段，區段下有任務（其中一個附有子任務），另外還有一個不屬於任何區段的任務。<kbd>Ctrl</kbd> <kbd>Z</kbd> 可以把整次貼上一起復原。</p>

@@ -1,0 +1,31 @@
+<!--
+title: エクスポートとバックアップ
+seo: タスクのエクスポートと Dolisty の自動バックアップ
+description: Dolisty を JSON バックアップ、読み戻せる CSV、テキストのアウトライン、.ics カレンダーとしてエクスポート。フォルダーへの定期的な自動エクスポートも。
+-->
+<h2>エクスポート</h2>
+<p><span class="path">設定 → データ</span>を開きます。</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="設定のデータ:JSON バックアップをエクスポート、CSV をエクスポート、テキストリストをエクスポート、インポート" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>ボタン</th><th>書き出す内容</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><span class="path">JSON バックアップをエクスポート…</span></td><td>すべて:タスク、プロジェクト、セクション、フィルター、習慣、テンプレート、履歴、設定</td><td>バックアップ、別のデバイスへの移行</td></tr>
+<tr><td><span class="path">CSV をエクスポート…</span></td><td>すべてのタスクとそのすべての項目。インポートで読み戻せる CSV</td><td>スプレッドシート、ほかのアプリ</td></tr>
+<tr><td><span class="path">テキストリストをエクスポート…</span></td><td>未完了のタスクを、記号付きでタブインデントのアウトラインとして</td><td>メモアプリ、メール、印刷</td></tr>
+<tr><td><span class="path">日付付きタスクを .ics でエクスポート…</span>(カレンダーの下)</td><td>日付のあるタスクをカレンダーの予定として</td><td>カレンダーアプリ。<a href="/docs/integrations/calendar-feeds">カレンダーフィード</a>を参照</td></tr>
+</tbody>
+</table>
+<p>スマートフォンアプリでは、設定から同じ JSON バックアップをエクスポート・インポートできます。Web アプリでは、エクスポートしたファイルはブラウザーでダウンロードされます。</p>
+
+<h2>自動エクスポート</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="デスクトップ">
+<p><span class="path">設定 → 自動エクスポート</span>で<span class="path">定期的にバックアップファイルを書き出す</span>にチェックを入れ、間隔を分単位で設定して、<span class="path">フォルダーを選択…</span>をクリックします。Dolisty は、その間隔ごとと終了時に、そのフォルダーへ JSON バックアップを書き出します。バックアップや同期の対象になっているフォルダー(OneDrive、iCloud Drive、Dropbox、NAS など)を指定すれば、意識しなくてもバックアップが取れます。</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="スマートフォンと Web">
+<p>自動エクスポートには書き出し先のフォルダーが必要なため、デスクトップアプリにしかありません。スマートフォンと Web アプリでは、ときどきバックアップをエクスポートするか、<a href="/docs/sync">同期</a>をオンにして別のデバイスにコピーを持たせてください。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>バックアップから復元する</h2>
+<p><span class="path">設定 → データ → インポート…</span>で JSON バックアップをインポートします。レコードは既存のデータと統合されるので、同じバックアップを2回インポートしても重複しません。</p>

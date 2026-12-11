@@ -1,0 +1,41 @@
+<!--
+title: Zapisywanie z innych aplikacji
+seo: Zapisuj strony, e-maile i tekst w Dolisty
+description: Zamień stronę internetową, zaznaczony tekst, e-mail lub udostępnioną wiadomość w zadanie Dolisty: zakładka Zapisz w Dolisty, pliki .eml, Usługi na Macu, arkusz udostępniania.
+-->
+<p>Wszystko, co zapiszesz, trafia jako zadanie do <a href="/docs/organize/smart-views#inbox">Skrzynki</a>: tytuł, link, a w notatkach zaznaczony tekst lub treść wiadomości.</p>
+
+<h2>Z przeglądarki: zakładka Zapisz w Dolisty</h2>
+<ol class="steps">
+<li>Otwórz <span class="path">Ustawienia → Zapisywanie z innych aplikacji</span> i kliknij <span class="path">Kopiuj zakładkę „Zapisz w Dolisty”</span>.</li>
+<li>W przeglądarce utwórz nową zakładkę (pasek zakładek pokażesz skrótem <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), nazwij ją <em>Zapisz w Dolisty</em> i wklej skopiowany tekst jako jej adres.</li>
+<li>Na dowolnej stronie kliknij zakładkę. Tytuł strony, jej adres i zaznaczony tekst staną się zadaniem.</li>
+</ol>
+<p>Zakładka działa w każdej przeglądarce i przekazuje dane do aplikacji na Windows, Linux lub Mac (która uruchomi się, jeśli jest zamknięta) albo do aplikacji webowej. Pod spodem otwiera link <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, który mogą otwierać również skrypty i inne aplikacje; aplikacja webowa odczytuje te same pola z <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Ustawienia, Dane i Zapisywanie z innych aplikacji, z przyciskiem kopiującym zakładkę Zapisz w Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>E-maile</h2>
+<p>Zapisz e-mail jako plik <code>.eml</code> i upuść go na okno Dolisty: temat stanie się tytułem, a nadawca, data i treść wiadomości trafią do notatek. Przeciągaj wiadomości prosto z Thunderbirda lub Apple Mail albo użyj <span class="path">Pobierz wiadomość</span> w Gmailu i <span class="path">Zapisz jako</span> w Outlooku w przeglądarce.</p>
+
+<h2>Na poszczególnych platformach</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menu Usługi:</b> zaznacz tekst w dowolnej aplikacji i wybierz <span class="path">Menu aplikacji → Usługi → Zapisz w Dolisty</span> albo kliknij go prawym przyciskiem i wybierz <span class="path">Usługi → Zapisz w Dolisty</span>.</li>
+<li><b>E-maile:</b> otwórz plik <code>.eml</code> w Dolisty z Findera albo upuść go na ikonę Dolisty w Docku.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows i Linux">
+<p>Instalator rejestruje typ linków <code>dolisty:</code>, więc zakładka i skrypty mogą otwierać Dolisty. Upuszczaj pliki <code>.eml</code> na okno.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>W dowolnej aplikacji stuknij <span class="path">Udostępnij</span> i wybierz <span class="path">Dolisty</span>: strona internetowa, e-mail lub wiadomość stanie się zadaniem.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone i iPad">
+<p>Użyj zakładki w Safari: dodaj ją jako zakładkę, a potem otwieraj z zakładek, gdy jesteś na stronie. Otwiera aplikację webową albo natywną aplikację, jeśli typ linków jest zarejestrowany.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Zainstalowana aplikacja webowa na Androidzie pojawia się w arkuszu udostępniania. Zakładka otwiera aplikację webową, gdy nie jest zainstalowana aplikacja na komputer.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Inne szybkie sposoby to dyktowanie głosowe na telefonach i globalny skrót szybkiego dodawania na komputerach; zobacz <a href="/docs/tasks/quick-add#where-to-type">Szybkie dodawanie</a>.</p>

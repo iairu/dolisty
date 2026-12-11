@@ -1,0 +1,48 @@
+<!--
+title: 設定リファレンス
+seo: Dolisty のすべての設定を解説
+description: Dolisty の設定の各セクションとその内容:外観、ゲームモード、リマインダー、集中、同期、カレンダー、共有、アシスタント、Claude、データ。
+-->
+<p>Dolisty の設定はすべて1つのページにあり、セクションに分かれています。ここでは、各設定がどこにあり、何をするのかを、詳しく説明しているページへのリンクとともに紹介します。</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows、Linux、Web">
+<p>サイドバーの下部にある「設定」を開くか、<kbd>,</kbd> を押します。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>メニューバーで <span class="path">Dolisty → 設定…</span>を選ぶか、<kbd>⌘</kbd> <kbd>,</kbd> を押します。</p>
+<figure><img src="/assets/docs/mac-settings.webp" alt="Mac アプリの設定"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>どのリストでも、右上の歯車をタップします。スマートフォンアプリには、スマートフォンで意味のあるセクションがあります:リマインダー、リスト、外観、同期、バックアップ、情報。</p>
+<figure class="phone"><img src="/assets/docs/android-settings.webp" alt="Android の設定。リマインダー、リスト、テーマ付きの外観"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone と iPad">
+<p>リスト一覧に戻り、右上の歯車をタップします。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<table>
+<thead><tr><th>セクション</th><th>内容</th><th>詳細</th></tr></thead>
+<tbody>
+<tr><td>外観</td><td>言語、テーマ(ライトとダークのお気に入り)、文字サイズ、コンパクトなレイアウト、ショートカットのヒント、アニメーション</td><td><a href="/docs/customize/themes-and-appearance">テーマ</a>、<a href="/docs/customize/languages">言語</a></td></tr>
+<tr><td>ゲームモード</td><td>カルマ、レベル、実績のオン・オフ、きらめきのエフェクト</td><td><a href="/docs/focus/karma">カルマ</a></td></tr>
+<tr><td>設定</td><td>既定のビュー、並べ替え、グループ化、週の始まり、削除前の確認、リマインダーの表示時間、リマインダーと完了の音、テスト用リマインダー</td><td><a href="/docs/views/list">リストビュー</a>、<a href="/docs/tasks/reminders">リマインダー</a></td></tr>
+<tr><td>自動エクスポート</td><td>定期的に、および終了時にフォルダーへ JSON バックアップを書き出す(デスクトップ)</td><td><a href="/docs/data/export-and-backups">エクスポートとバックアップ</a></td></tr>
+<tr><td>リマインダーと集中</td><td>バックグラウンドでの通知(Web)、日付だけのタスクのリマインダー時刻、集中と休憩の長さ、毎朝「1日の計画」を提案するかどうか</td><td><a href="/docs/tasks/reminders">リマインダー</a>、<a href="/docs/focus/focus-timer">集中タイマー</a></td></tr>
+<tr><td>コンピューター間の同期</td><td>Wi-Fi 同期、同期コード、このデバイスの名前、ほかのデバイスのアドレス(デスクトップ)</td><td><a href="/docs/sync/wifi-sync">Wi-Fi 同期</a></td></tr>
+<tr><td>カレンダー同期</td><td>カレンダービューを Google カレンダー、iCloud、Fastmail、Nextcloud、CalDAV、ライブ .ics ファイルと同期、予定をタスクとして扱う(デスクトップ、0.5.7 の新機能)</td><td><a href="/docs/integrations/google-calendar">Google カレンダーとの同期</a>、<a href="/docs/integrations/calendar-feeds">カレンダーフィード</a></td></tr>
+<tr><td>カレンダー</td><td>.ics のコピーを保持、日付付きタスクのエクスポート、ファイルやアドレスからの予定の表示</td><td><a href="/docs/integrations/calendar-feeds">カレンダーフィード</a></td></tr>
+<tr><td>どこからでもクイック追加</td><td>グローバルショートカット、トレイやメニューバーでの Dolisty の常駐</td><td><a href="/docs/tasks/quick-add">クイック追加</a></td></tr>
+<tr><td>クラウド同期</td><td>Dropbox または WebDAV、パスフレーズ、サインイン、自分の Dropbox アプリ</td><td><a href="/docs/sync/cloud-sync">クラウド同期</a></td></tr>
+<tr><td>共有プロジェクト</td><td>あなたの名前、共有プロジェクトへの参加</td><td><a href="/docs/sync/shared-projects">共有プロジェクト</a></td></tr>
+<tr><td>アシスタント</td><td>パネルの表示、Ollama のアドレス、未完了のタスクをモデルに伝えるかどうか、確認せずに変更を適用するかどうか、Ollama を探す</td><td><a href="/docs/integrations/assistant">アシスタント</a></td></tr>
+<tr><td>ターミナルコマンド</td><td>ターミナルが <code>dolisty</code> を見つけられるかどうかと、dolisty コマンドを追加ボタン(デスクトップ、0.5.7 の新機能)</td><td><a href="/docs/integrations/command-line">コマンドライン</a></td></tr>
+<tr><td>連携</td><td><span class="path">連携を開く</span>ボタン。AI アプリ (MCP) と Webhook は 0.5.7 で連携ページに移りました</td><td><a href="/docs/integrations/integrations-page">連携ページ</a></td></tr>
+<tr><td>データ</td><td>JSON、CSV、テキストのエクスポート、インポート</td><td><a href="/docs/data/import">インポート</a>、<a href="/docs/data/export-and-backups">エクスポート</a></td></tr>
+<tr><td>他のアプリから保存</td><td>「Dolistyに保存」ブックマーク、メール</td><td><a href="/docs/integrations/save-from-other-apps">ほかのアプリから保存</a></td></tr>
+<tr><td>ヘルプ</td><td>GitHub でヘルプを見る、フィードバックを送信…</td><td><a href="/docs/help">ヘルプ</a></td></tr>
+<tr><td>キーボードショートカット</td><td>すべての一覧</td><td><a href="/docs/customize/keyboard-shortcuts">キーボードショートカット</a></td></tr>
+<tr><td>危険な操作</td><td>すべてのデータを削除</td><td><a href="/docs/data/privacy#delete-everything">すべてを削除する</a></td></tr>
+</tbody>
+</table>
+<p>Dolisty のバージョンは、設定のいちばん下に表示されます。設定はデバイスごとに保存され、同期されません。</p>

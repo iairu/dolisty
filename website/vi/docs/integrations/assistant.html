@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi" data-docs="/vi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý AI riêng tư cho việc của bạn với Ollama · Tài liệu Dolisty</title>
+<meta name="description" content="Trò chuyện với mô hình AI cục bộ qua Ollama: nó gợi ý việc, dời lịch, sửa việc và thêm việc con sau khi bạn đồng ý. Không có gì rời khỏi mạng của bạn.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/vi/docs/integrations/assistant">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/assistant">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/assistant">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/assistant">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/assistant">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/assistant">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/assistant">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/assistant">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/assistant">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/assistant">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/assistant">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/assistant">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/assistant">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/assistant">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/assistant">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/assistant">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/assistant">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/assistant">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/assistant">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Trợ lý AI riêng tư cho việc của bạn với Ollama · Tài liệu Dolisty">
+<meta property="og:description" content="Trò chuyện với mô hình AI cục bộ qua Ollama: nó gợi ý việc, dời lịch, sửa việc và thêm việc con sau khi bạn đồng ý. Không có gì rời khỏi mạng của bạn.">
+<meta property="og:url" content="https://dolisty.app/vi/docs/integrations/assistant">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tài liệu Dolisty: hướng dẫn mọi tính năng trên Windows, Mac, Linux, Android, iPhone và web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trợ lý AI riêng tư cho việc của bạn với Ollama · Tài liệu Dolisty">
+<meta name="twitter:description" content="Trò chuyện với mô hình AI cục bộ qua Ollama: nó gợi ý việc, dời lịch, sửa việc và thêm việc con sau khi bạn đồng ý. Không có gì rời khỏi mạng của bạn.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css?v=f5b598e7b6">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/vi/docs/integrations/assistant#page","url":"https://dolisty.app/vi/docs/integrations/assistant","name":"Trợ lý (Ollama)","headline":"Trợ lý (Ollama)","description":"Trò chuyện với mô hình AI cục bộ qua Ollama: nó gợi ý việc, dời lịch, sửa việc và thêm việc con sau khi bạn đồng ý. Không có gì rời khỏi mạng của bạn.","inLanguage":"vi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/assistant#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Tài liệu","item":"https://dolisty.app/vi/docs"},{"@type":"ListItem","position":3,"name":"Tích hợp","item":"https://dolisty.app/vi/docs/integrations"},{"@type":"ListItem","position":4,"name":"Trợ lý (Ollama)","item":"https://dolisty.app/vi/docs/integrations/assistant"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Chuyển đến nội dung</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/vi/docs">Tài liệu</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Tìm trong tài liệu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tìm trong tài liệu</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Tính năng</a>
+      <a href="/app/" class="opt">Ứng dụng web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><div class="lang__menu"><p class="lang__title">Ngôn ngữ</p><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+      <a class="btn" href="/#download">Tải về</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu tài liệu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Các phần của tài liệu">
+    <div class="tabs__in">
+      <a href="/vi/docs/getting-started">Bắt đầu</a>
+      <a href="/vi/docs/tasks">Việc</a>
+      <a href="/vi/docs/organize">Sắp xếp</a>
+      <a href="/vi/docs/views">Chế độ xem</a>
+      <a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a>
+      <a href="/vi/docs/sync">Đồng bộ và chia sẻ</a>
+      <a href="/vi/docs/integrations" aria-current="true">Tích hợp</a>
+      <a href="/vi/docs/data">Dữ liệu của bạn</a>
+      <a href="/vi/docs/customize">Tuỳ chỉnh</a>
+      <a href="/vi/docs/help">Nhận trợ giúp</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Tài liệu">
+    <nav>
+<a class="side__home" href="/vi/docs">Trang chủ tài liệu</a>
+<p class="side__title">Tích hợp</p>
+<ul class="side__list"><li><a href="/vi/docs/integrations">Tổng quan</a></li><li><a href="/vi/docs/integrations/integrations-page">Trang Tích hợp <span class="dot-new" title="mới">mới</span></a></li><li><a href="/vi/docs/integrations/calendar-feeds">Nguồn cấp lịch</a></li><li><a href="/vi/docs/integrations/google-calendar">Đồng bộ Google Calendar <span class="dot-new" title="mới">mới</span></a></li><li><a href="/vi/docs/integrations/assistant" aria-current="page">Trợ lý (Ollama)</a></li><li><a href="/vi/docs/integrations/claude-mcp">Ứng dụng AI (MCP)</a></li><li><a href="/vi/docs/integrations/webhooks">Webhook <span class="dot-new" title="mới">mới</span></a></li><li><a href="/vi/docs/integrations/save-from-other-apps">Lưu từ ứng dụng khác</a></li><li><a href="/vi/docs/integrations/command-line">Dòng lệnh</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Đường dẫn"><ol><li><a href="/">Dolisty</a></li><li><a href="/vi/docs">Tài liệu</a></li><li><a href="/vi/docs/integrations">Tích hợp</a></li><li><span aria-current="page">Trợ lý (Ollama)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Trợ lý (Ollama)</h1>
+        <p class="lede">Trò chuyện với mô hình AI cục bộ qua Ollama: nó gợi ý việc, dời lịch, sửa việc và thêm việc con sau khi bạn đồng ý. Không có gì rời khỏi mạng của bạn.</p>
+      </header>
+      <div class="prose">
+<p>Nhấn <kbd>A</kbd>, hoặc nhấp <span class="path">Trợ lý</span> ở góc trên bên phải, để mở khung trò chuyện. Câu trả lời đến từ một mô hình chạy trên máy chủ <a href="https://ollama.com">Ollama</a> của chính bạn, trên máy tính hoặc trong mạng của bạn, nên không có gì bạn viết hay bất kỳ việc nào nó đọc rời khỏi đó.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Khung trợ lý bên cạnh Hôm nay: nó trả lời bằng một kế hoạch cho ngày và ba việc gợi ý, mỗi việc có nút Thêm" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="set-up-ollama"><a class="anchor" href="#set-up-ollama" aria-hidden="true" tabindex="-1">#</a>Thiết lập Ollama</h2>
+<ol class="steps">
+<li>Cài Ollama từ <a href="https://ollama.com/download">ollama.com</a> và khởi động nó.</li>
+<li>Cài một mô hình, ví dụ <code>ollama pull llama3.2</code> (nhỏ và nhanh) hoặc <code>ollama pull qwen3:8b</code> (lên kế hoạch tốt hơn).</li>
+<li>Mở trợ lý trong Dolisty. Nó tự tìm thấy Ollama và liệt kê các mô hình của bạn ở đầu khung; hãy chọn một mô hình.</li>
+</ol>
+<p>Dolisty tìm Ollama theo thứ tự sau:</p>
+<ul>
+<li>Trên cùng máy tính (<code>127.0.0.1:11434</code>), hoặc bất cứ đâu mà <code>OLLAMA_HOST</code> trỏ tới.</li>
+<li>Bên trong WSL 2, truy cập từ Windows qua cơ chế chuyển tiếp localhost của WSL, hoặc tại địa chỉ riêng của máy WSL (khi đó hãy khởi động bằng <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama cho Windows, khi chính Dolisty chạy bên trong WSL.</li>
+<li>Bất kỳ địa chỉ nào khác nhập trong <span class="path">Cài đặt → Trợ lý → Địa chỉ Ollama</span>, chẳng hạn một máy tính trong mạng của bạn.</li>
+</ul>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Nền tảng"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="web">Ứng dụng web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows mac linux">Máy tính</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android và iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="web"><p class="os-tabs__label">Ứng dụng web</p>
+<p>Trong ứng dụng web, Ollama phải cho phép trang web kết nối tới nó. Thoát Ollama và khởi động lại bằng <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (trên Windows, đặt <code>OLLAMA_ORIGINS</code> trong biến môi trường của hệ thống rồi khởi động lại Ollama). Khi đó Chrome và Edge cho phép trang kết nối tới Ollama trên cùng máy tính; Safari thì không.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="windows mac linux"><p class="os-tabs__label">Máy tính</p>
+<p>Không cần thiết lập gì thêm: ứng dụng máy tính kết nối trực tiếp tới Ollama.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android và iPhone</p>
+<p>Nhập địa chỉ máy chủ Ollama của bạn (một máy tính trong mạng, ví dụ <code>http://192.168.1.20:11434</code>) vào phần cài đặt trợ lý của ứng dụng. Khởi động Ollama trên máy tính đó với <code>OLLAMA_HOST=0.0.0.0</code> để điện thoại kết nối được.</p>
+</div>
+</div>
+<p>Nếu không tìm thấy Ollama, khung trợ lý sẽ cho biết lý do và cách khắc phục, kèm nút <span class="path">Thử lại</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Khung trợ lý báo Ollama chưa chạy, kèm các bước cho Windows, macOS, Linux, WSL và trình duyệt" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="what-it-can-do"><a class="anchor" href="#what-it-can-do" aria-hidden="true" tabindex="-1">#</a>Trợ lý làm được gì</h2>
+<p>Mô hình được cho biết ngày hôm nay và các việc đang mở của bạn, nên nó có thể trả lời về chúng và lên kế hoạch cùng chúng. Nó chỉ đề xuất thay đổi việc khi tuỳ chọn này đang bật (mặc định là bật): <span class="path">Cài đặt → Trợ lý → Cho mô hình biết các việc đang mở của tôi để nó lên kế hoạch cùng</span>.</p>
+<ul>
+<li><b>Gợi ý việc mới.</b> Mỗi việc đều đi qua thêm nhanh, nên ngày, mức ưu tiên, dự án và nhãn trong đó đều được đọc.</li>
+<li><b>Dời lịch</b> <span class="badge-new">Mới trong 0.5.7</span>: đặt ngày giờ khác cho một việc, hoặc bỏ ngày của nó.</li>
+<li><b>Sửa</b> <span class="badge-new">Mới trong 0.5.7</span>: đổi tên việc, thay hoặc xoá ghi chú, thêm hoặc gỡ nhãn, đổi mức ưu tiên, chuyển sang một dự án hoặc Hộp thư đến, hoàn thành hoặc xoá việc.</li>
+<li><b>Thêm việc con</b> <span class="badge-new">Mới trong 0.5.7</span> dưới bất kỳ việc nào, đọc bằng cú pháp thêm nhanh, nên "Book flights fri p2" thành một việc con đến hạn thứ Sáu với ưu tiên 2.</li>
+<li><b>Sắp xếp danh sách</b> (máy tính và web).</li>
+</ul>
+
+<h2 id="apply-what-it-proposes"><a class="anchor" href="#apply-what-it-proposes" aria-hidden="true" tabindex="-1">#</a>Áp dụng những gì trợ lý đề xuất</h2>
+<p>Trợ lý trả lời trong khung trò chuyện, và mỗi thay đổi nó đề xuất hiện thành một hàng bên dưới câu trả lời, mô tả bằng lời, ví dụ <em>Hạn 2026-12-12 09:00: Reply to Mira about the venue</em>. Mỗi hàng có nút <span class="path">Áp dụng</span> (<span class="path">Thêm</span> cho việc mới và việc con), sau đó chuyển thành <span class="path">Đã áp dụng</span> hoặc <span class="path">Đã thêm</span>. Khi có từ hai hàng trở lên, <span class="path">Áp dụng tất cả</span> sẽ áp dụng cùng lúc.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Trợ lý đề xuất dời lịch hai việc, nâng một mức ưu tiên, thêm ghi chú, thêm một nhãn và thêm hai việc con, mỗi mục có nút Áp dụng hoặc Thêm, cùng nút Áp dụng tất cả" width="1440" height="900" loading="lazy" decoding="async"><figcaption>"Reschedule what is overdue": mỗi thay đổi đề xuất chờ bạn nhấn Áp dụng.</figcaption></figure>
+<p>Không có gì thay đổi cho đến khi bạn nhấn nút, và mỗi thay đổi là một bước hoàn tác (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Nếu bạn tin tưởng nó, hãy đánh dấu <span class="path">Cài đặt → Trợ lý → Áp dụng thay đổi của trợ lý mà không hỏi</span>; hoàn tác vẫn khôi phục được.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Cùng các đề xuất đó sau khi Áp dụng tất cả, mỗi mục giờ được đánh dấu Đã áp dụng hoặc Đã thêm, và các việc đã thay đổi trong danh sách" width="1440" height="900" loading="lazy" decoding="async"></figure>
+
+<h2 id="things-to-ask"><a class="anchor" href="#things-to-ask" aria-hidden="true" tabindex="-1">#</a>Những điều có thể hỏi</h2>
+<ul>
+<li>"Plan my day." (cũng có nút ở đầu khung)</li>
+<li>"Reschedule what is overdue." (cũng có nút ở đầu khung)</li>
+<li>"Break the open task into subtasks." (hãy mở một việc trước)</li>
+<li>"Move everything about the launch to Friday and make it p1."</li>
+<li>"Tag everything I can do from home with @home."</li>
+<li>"Add a note to the dentist task: bring the insurance card."</li>
+<li>"I need to renovate the bathroom by March. Suggest the tasks."</li>
+</ul>
+<p><span class="path">Cuộc trò chuyện mới</span> để bắt đầu lại; <span class="path">Đóng</span> (hoặc <kbd>A</kbd>) để ẩn khung. <span class="path">Cài đặt → Trợ lý → Hiện khung trợ lý</span> giữ khung luôn mở.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Cài đặt, Trợ lý: hiện khung, địa chỉ Ollama, cho mô hình biết các việc đang mở của tôi, áp dụng thay đổi mà không hỏi, và Tìm Ollama" style="width:min(100%,820px)" width="966" height="230" loading="lazy" decoding="async"></figure>
+
+      </div>
+      <div class="doc-meta">
+        <span>Cập nhật 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/vi/integrations/assistant.html">Sửa trang này trên GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Có gì sai hoặc thiếu? Hãy cho chúng tôi biết</a>
+      </div>
+      <nav class="pager" aria-label="Trang trước và trang sau">
+        <a class="pager__prev" href="/vi/docs/integrations/google-calendar" rel="prev"><span>Trang trước</span><b>Đồng bộ Google Calendar</b></a>
+        <a class="pager__next" href="/vi/docs/integrations/claude-mcp" rel="next"><span>Trang sau</span><b>Ứng dụng AI (MCP)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Trên trang này">
+    <p class="toc__title">Trên trang này</p>
+    <nav><ul><li class="l2"><a href="#set-up-ollama">Thiết lập Ollama</a></li><li class="l2"><a href="#what-it-can-do">Trợ lý làm được gì</a></li><li class="l2"><a href="#apply-what-it-proposes">Áp dụng những gì trợ lý đề xuất</a></li><li class="l2"><a href="#things-to-ask">Những điều có thể hỏi</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Không tìm thấy kết quả cho “{q}”. Hãy thử từ khác, hoặc &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;hỏi trên GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Tìm trong tài liệu">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Tìm trong tài liệu, ví dụ: lặp lại, đồng bộ, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Tìm trong tài liệu"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gõ để tìm trên mọi trang, hoặc chuyển đến một phần:</p>
+        <div class="search__quick"><a href="/vi/docs/getting-started">Bắt đầu</a><a href="/vi/docs/tasks">Việc</a><a href="/vi/docs/organize">Sắp xếp</a><a href="/vi/docs/views">Chế độ xem</a><a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a><a href="/vi/docs/sync">Đồng bộ và chia sẻ</a><a href="/vi/docs/integrations">Tích hợp</a><a href="/vi/docs/data">Dữ liệu của bạn</a><a href="/vi/docs/customize">Tuỳ chỉnh</a><a href="/vi/docs/help">Nhận trợ giúp</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Miễn phí và mã nguồn mở theo giấy phép MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/vi/docs">Tài liệu</a>
+      <a href="/vi/docs/help">Nhận trợ giúp</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Gửi phản hồi</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Bản phát hành</a>
+      <a href="/feature-gaps">Tính năng còn thiếu</a>
+      <a href="/trust">Quyền riêng tư và độ tin cậy</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><div class="lang__menu"><p class="lang__title">Ngôn ngữ</p><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details>
+  </div>
+</footer>
+<script src="/assets/docs.js?v=eba3ab598f" defer></script>
+</body>
+</html>
