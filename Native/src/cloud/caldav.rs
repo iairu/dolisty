@@ -780,6 +780,11 @@ async fn round(
         ..snap
     };
 
+    // Every event a task: other apps' events are read again, to take in.
+    let adopting = snap.adopt && !foreign.is_empty();
+    if adopting {
+        foreign.clear();
+    }
     // Read what is new or changed (other apps' events only when they change).
     let wanted: Vec<String> = plan::to_fetch(&links, &listing)
         .into_iter()
@@ -788,7 +793,7 @@ async fn round(
     let files = read(acc, &config.calendar_url, &wanted).await?;
     let mut fetched: HashMap<String, (String, Remote)> = HashMap::new();
     let before = foreign.len();
-    let mut events_changed = first;
+    let mut events_changed = first || adopting;
     foreign.retain(|h, _| {
         let keep = listing.contains_key(h);
         events_changed |= !keep;
@@ -803,7 +808,7 @@ async fn round(
         };
         let Some(remote) = plan::parse(&text) else { continue };
         let ours = remote.uid.ends_with("@dolisty") && remote.kind == kind;
-        if remote.kind == Kind::Event && !ours {
+        if remote.kind == Kind::Event && !ours && !snap.adopt {
             let events = crate::core::ics::parse(&text, &config.calendar_name).events;
             foreign.insert(href.clone(), (etag.clone(), events));
             events_changed = true;

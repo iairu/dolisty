@@ -28,9 +28,118 @@ pub struct SyncDoc {
     pub focus_sessions: Vec<FocusSession>,
     pub templates: Vec<Template>,
     pub tombstones: Vec<Tombstone>,
+    /// Settings shared between your own devices through cloud sync; never
+    /// sent to the people a project is shared with.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub settings: Option<SharedSettings>,
+}
+
+/// Settings as they go to your other devices: everything but what belongs
+/// to one device (see [`DEVICE_ONLY`]).
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct SharedSettings {
+    pub updated_at: DateTime<Utc>,
+    pub settings: serde_json::Value,
+}
+
+/// Settings each device keeps for itself: how it reaches the cloud and the
+/// other computers, files and programs on it, its window.
+pub const DEVICE_ONLY: &[&str] = &[
+    "cloud",
+    "sync",
+    "icsExport",
+    "sidebarOpen",
+    "assistant",
+    "mcp",
+    "planDayLast",
+    "updatedAt",
+    "globalHotkey",
+    "closeToTray",
+];
+
+fn is_address(path: &str) -> bool {
+    let p = path.trim().to_ascii_lowercase();
+    ["https://", "http://", "webcal://", "webcals://"]
+        .iter()
+        .any(|s| p.starts_with(s))
+}
+
+impl SharedSettings {
+    /// What of these settings goes to the other devices, if they were ever
+    /// changed. Calendar syncs go without their links; live .ics files and
+    /// calendar files on this computer stay here.
+    pub fn of(s: &Settings) -> Option<SharedSettings> {
+        let updated_at = s.updated_at?;
+        let mut v = serde_json::to_value(s).ok()?;
+        let obj = v.as_object_mut()?;
+        for k in DEVICE_ONLY {
+            obj.remove(*k);
+        }
+        let syncs: Vec<CalDavSettings> = s
+            .calendar_syncs
+            .iter()
+            .filter(|c| c.service != "file")
+            .map(|c| CalDavSettings {
+                links: Vec::new(),
+                ..c.clone()
+            })
+            .collect();
+        obj.insert("calendarSyncs".into(), serde_json::to_value(syncs).ok()?);
+        let feeds: Vec<&String> = s.calendar_files.iter().filter(|f| is_address(f)).collect();
+        obj.insert("calendarFiles".into(), serde_json::to_value(feeds).ok()?);
+        Some(SharedSettings { updated_at, settings: v })
+    }
+
+    /// These settings, taken into a device's own: what belongs to the
+    /// device stays, and so does which task is which calendar item.
+    pub fn apply(&self, local: &Settings) -> Settings {
+        let Ok(mut v) = serde_json::to_value(local) else {
+            return local.clone();
+        };
+        if let (Some(obj), Some(theirs)) = (v.as_object_mut(), self.settings.as_object()) {
+            for (k, val) in theirs {
+                if !DEVICE_ONLY.contains(&k.as_str()) {
+                    obj.insert(k.clone(), val.clone());
+                }
+            }
+        }
+        let mut out: Settings = serde_json::from_value(v).unwrap_or_else(|_| local.clone());
+        let mut syncs: Vec<CalDavSettings> = out
+            .calendar_syncs
+            .into_iter()
+            .filter(|c| c.service != "file")
+            .map(|mut c| {
+                if let Some(mine) = local.calendar_syncs.iter().find(|m| m.id == c.id) {
+                    c.links = mine.links.clone();
+                }
+                c
+            })
+            .collect();
+        syncs.extend(local.calendar_syncs.iter().filter(|c| c.service == "file").cloned());
+        out.calendar_syncs = syncs;
+        let mut files: Vec<String> =
+            local.calendar_files.iter().filter(|f| !is_address(f)).cloned().collect();
+        for f in out.calendar_files {
+            if is_address(&f) && !files.contains(&f) {
+                files.push(f);
+            }
+        }
+        out.calendar_files = files;
+        out.updated_at = Some(self.updated_at);
+        out
+    }
 }
 
 impl SyncDoc {
+    /// Your own data with its settings, for your own cloud storage.
+    pub fn with_settings(d: &AppData) -> SyncDoc {
+        SyncDoc {
+            settings: SharedSettings::of(&d.settings),
+            ..SyncDoc::of(d)
+        }
+    }
+
     pub fn of(d: &AppData) -> SyncDoc {
         SyncDoc {
             tasks: d.tasks.clone(),
@@ -44,6 +153,7 @@ impl SyncDoc {
             focus_sessions: d.focus_sessions.clone(),
             templates: d.templates.clone(),
             tombstones: d.tombstones.clone(),
+            settings: None,
         }
     }
     pub fn from_data(d: AppData) -> SyncDoc {
@@ -59,6 +169,7 @@ impl SyncDoc {
             focus_sessions: d.focus_sessions,
             templates: d.templates,
             tombstones: d.tombstones,
+            settings: d.shared_settings,
         }
     }
 }
@@ -168,6 +279,12 @@ pub fn merge(local: &mut AppData, remote: SyncDoc) -> Merged {
         }
     }
     let mut out = Merged::default();
+    // Settings: the newer copy wins.
+    if let Some(theirs) = remote.settings {
+        if local.shared_settings.as_ref().is_none_or(|mine| theirs.updated_at > mine.updated_at) {
+            local.shared_settings = Some(theirs);
+        }
+    }
     out.add(merge_vec(&mut local.tasks, remote.tasks, &graves));
     out.add(merge_vec(&mut local.projects, remote.projects, &graves));
     out.add(merge_vec(
@@ -404,5 +521,76 @@ mod tests {
             0
         );
         assert!(!b.task(&id).unwrap().is_checked);
+    }
+
+    #[test]
+    fn settings_travel_between_your_devices() {
+        use chrono::TimeZone;
+        let at = |m| Utc.with_ymd_and_hms(2026, 12, 11, 12, m, 0).unwrap();
+        // The laptop syncs Google calendars with projects and uses Dropbox.
+        let mut laptop = Settings {
+            theme: "nord".into(),
+            calendar_events_as_tasks: true,
+            ..Settings::default()
+        };
+        laptop.cloud.provider = "dropbox".into();
+        laptop.cloud.dropbox_token = "laptop-token".into();
+        laptop.calendar_files = vec!["/home/me/work.ics".into(), "https://example.com/feed.ics".into()];
+        laptop.calendar_syncs = vec![
+            CalDavSettings {
+                id: "g1".into(),
+                enabled: true,
+                service: "google".into(),
+                user: "me@gmail.com".into(),
+                password: "app pass word here".into(),
+                calendar_url: "https://www.google.com/calendar/dav/me@gmail.com/events/".into(),
+                view: "project:work".into(),
+                links: vec![CalDavLink { task_id: "t".into(), ..CalDavLink::default() }],
+                ..CalDavSettings::default()
+            },
+            CalDavSettings {
+                id: "f1".into(),
+                service: "file".into(),
+                calendar_url: "/home/me/upcoming.ics".into(),
+                ..CalDavSettings::default()
+            },
+        ];
+        assert!(SharedSettings::of(&laptop).is_none(), "never changed: nothing to share");
+        laptop.updated_at = Some(at(5));
+        let shared = SharedSettings::of(&laptop).unwrap();
+        let text = serde_json::to_string(&shared).unwrap();
+        assert!(!text.contains("laptop-token"), "how a device reaches the cloud stays there");
+        assert!(!text.contains("/home/me"), "files on the laptop stay there");
+        assert!(text.contains("app pass word here"), "the sign-in goes, inside the encrypted file");
+
+        // The desktop has its own Dropbox sign-in, a live file and links.
+        let mut desk = Settings {
+            calendar_files: vec!["C:/cal.ics".into()],
+            ..Settings::default()
+        };
+        desk.cloud.dropbox_token = "desk-token".into();
+        desk.calendar_syncs = vec![CalDavSettings {
+            id: "f2".into(),
+            service: "file".into(),
+            calendar_url: "C:/up.ics".into(),
+            ..CalDavSettings::default()
+        }];
+        desk.updated_at = Some(at(1));
+        let after = shared.apply(&desk);
+        assert_eq!(after.theme, "nord");
+        assert!(after.calendar_events_as_tasks);
+        assert_eq!(after.cloud.dropbox_token, "desk-token");
+        assert_eq!(after.updated_at, Some(at(5)));
+        let ids: Vec<&str> = after.calendar_syncs.iter().map(|c| c.id.as_str()).collect();
+        assert_eq!(ids, vec!["g1", "f2"]);
+        assert!(after.calendar_syncs[0].links.is_empty(), "each device keeps its own links");
+        assert_eq!(after.calendar_files, vec!["C:/cal.ics", "https://example.com/feed.ics"]);
+
+        // Merging copies keeps the newer settings.
+        let mut merged = AppData::default();
+        merge(&mut merged, SyncDoc { settings: Some(shared.clone()), ..SyncDoc::default() });
+        let older = SharedSettings { updated_at: at(2), settings: serde_json::json!({"theme": "sakura"}) };
+        merge(&mut merged, SyncDoc { settings: Some(older), ..SyncDoc::default() });
+        assert_eq!(SyncDoc::from_data(merged).settings, Some(shared));
     }
 }

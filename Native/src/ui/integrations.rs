@@ -61,7 +61,7 @@ impl App {
             }
         }
         // The synced CalDAV calendar's own events.
-        events.extend(self.caldav_events.iter().cloned());
+        events.extend(self.caldav_events.values().flatten().cloned());
         self.data.calendar_events = events;
         if fetch {
             self.calendars_read = Some((Instant::now(), self.data.settings.calendar_files.clone()));

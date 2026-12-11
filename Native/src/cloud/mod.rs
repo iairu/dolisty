@@ -696,7 +696,7 @@ impl Sync {
         data: &AppData,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
-        Sync::start_doc(config, SyncDoc::of(data), wake)
+        Sync::start_doc(config, SyncDoc::with_settings(data), wake)
     }
 
     /// Start with a part of the data, as a shared project sends it.
@@ -729,7 +729,7 @@ impl Sync {
 
     /// Hand over the app's current data; sent after a short pause.
     pub fn publish(&mut self, data: &AppData) {
-        self.publish_doc(SyncDoc::of(data));
+        self.publish_doc(SyncDoc::with_settings(data));
     }
 
     /// Hand over a part of the data (a shared project's records).

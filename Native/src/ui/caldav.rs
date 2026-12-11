@@ -1,104 +1,316 @@
-//! Settings → Calendar sync: signing in to a CalDAV account, picking the
-//! calendar, and taking in what changed there (see `crate::cloud::caldav`
-//! and `crate::core::caldav`).
+//! Settings → Calendar sync: calendar views kept in step with a calendar,
+//! both ways. Each sync takes one view (Upcoming, Today, a project, a tag,
+//! a saved filter or every task) to a calendar on a CalDAV server (iCloud,
+//! Google Calendar, Fastmail, Nextcloud…) or to a live .ics file. See
+//! `crate::cloud::caldav`, `crate::core::caldav` and `crate::core::livecal`.
 //!
-//! Not in the web app: calendar servers do not let web pages talk to them.
+//! Not in the web app: calendar servers do not let web pages talk to them,
+//! and a web page cannot keep a file up to date.
 #![cfg_attr(target_arch = "wasm32", allow(dead_code))]
 
-use super::app::App;
+use super::app::{App, Page};
 use super::pages::heading;
 use super::theme;
-use crate::cloud::caldav::{self, Account, Calendar, Found};
-use crate::core::caldav::{self as plan, Kind};
+use crate::cloud::caldav::{self, Account, Calendar, Found, Status};
+use crate::core::caldav::{self as plan, Kind, Snapshot};
+#[cfg(not(target_arch = "wasm32"))]
+use crate::core::livecal;
 use crate::core::model::CalDavSettings;
+use crate::core::ops::View;
 use crate::i18n::{mark, t, tf, tn};
 use eframe::egui::{self, vec2, Id, Ui};
 use std::sync::mpsc::{channel, Receiver};
 use std::time::Duration;
+use web_time::Instant;
 
-/// Services with a known address, and what to sign in with.
-const SERVICES: &[(&str, &str, &str)] = &[
-    (
-        "iCloud",
-        "https://caldav.icloud.com",
-        mark("Your Apple Account email and an app-specific password, made at account.apple.com under Sign-In and Security."),
-    ),
-    (
-        "Fastmail",
-        "https://caldav.fastmail.com",
-        mark("Your Fastmail address and an app password with calendar access, made under Settings → Privacy & Security."),
-    ),
-    (
-        "Nextcloud",
-        "",
-        mark("Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security."),
-    ),
-    (
-        "Other",
-        "",
-        mark("The CalDAV address of your server (Radicale, Baïkal, Synology, mailbox.org, Zoho…) or of one calendar, and its user name and password."),
-    ),
+/// Where a view can be synced to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Service {
+    Google,
+    ICloud,
+    Fastmail,
+    Nextcloud,
+    Other,
+    /// A live .ics file.
+    File,
+}
+
+impl Service {
+    pub const ALL: [Service; 6] = [
+        Service::Google,
+        Service::ICloud,
+        Service::Fastmail,
+        Service::Nextcloud,
+        Service::Other,
+        Service::File,
+    ];
+    pub fn name(self) -> &'static str {
+        match self {
+            Service::Google => "Google Calendar",
+            Service::ICloud => "iCloud",
+            Service::Fastmail => "Fastmail",
+            Service::Nextcloud => "Nextcloud",
+            Service::Other => t("Other CalDAV"),
+            Service::File => t("Live .ics file"),
+        }
+    }
+    fn id(self) -> &'static str {
+        match self {
+            Service::Google => "google",
+            Service::ICloud => "icloud",
+            Service::Fastmail => "fastmail",
+            Service::Nextcloud => "nextcloud",
+            Service::Other => "",
+            Service::File => "file",
+        }
+    }
+    pub fn of(id: &str) -> Service {
+        Service::ALL
+            .into_iter()
+            .find(|s| s.id() == id && !id.is_empty())
+            .unwrap_or(Service::Other)
+    }
+    fn address(self) -> &'static str {
+        match self {
+            Service::ICloud => "https://caldav.icloud.com",
+            Service::Fastmail => "https://caldav.fastmail.com",
+            _ => "",
+        }
+    }
+    fn help(self) -> &'static str {
+        match self {
+            Service::Google => t("Your Gmail address and an app password: turn on 2-Step Verification, then make one at myaccount.google.com/apppasswords. Google's own sign-in page is not needed and nothing is paid. Dolisty uses Google's CalDAV address for calendar apps."),
+            Service::ICloud => t("Your Apple Account email and an app-specific password, made at account.apple.com under Sign-In and Security."),
+            Service::Fastmail => t("Your Fastmail address and an app password with calendar access, made under Settings → Privacy & Security."),
+            Service::Nextcloud => t("Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security."),
+            Service::Other => t("The CalDAV address of your server (Radicale, Baïkal, Synology, mailbox.org, Zoho…) or of one calendar, and its user name and password."),
+            Service::File => t("Dolisty writes the view to an .ics file and keeps it up to date. Open the file in Thunderbird or Evolution as a calendar that can be changed, and changes made there come back here. In a Dropbox, OneDrive or iCloud Drive folder, other devices can follow it too."),
+        }
+    }
+}
+
+// Texts used through `Service::help` and the Google steps.
+const _: [&str; 3] = [
+    mark("Your main calendar is found by itself. For others, tick them at calendar.google.com/calendar/u/0/syncselect and paste their IDs here (Google Calendar → Settings → the calendar → Integrate calendar → Calendar ID)."),
+    mark("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead."),
+    mark("Google Calendar keeps all-day, timed and multi-day events, not to-dos."),
 ];
+
+/// The CalDAV address of a Google calendar: Google's address for calendar
+/// apps, which takes an app password.
+pub fn google_address(calendar_id: &str) -> String {
+    let id: String = calendar_id
+        .trim()
+        .bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b"-_.@".contains(&b) {
+                (b as char).to_string()
+            } else {
+                format!("%{b:02X}")
+            }
+        })
+        .collect();
+    format!("https://www.google.com/calendar/dav/{id}/events/")
+}
+
+/// Google's calendars: the main one, the IDs pasted, and any Google lists
+/// for the account. Each is looked up at its own address.
+async fn google_find(user: String, password: String, ids: Vec<String>) -> Result<Found, String> {
+    let mut found = Found::default();
+    let mut first_error = None;
+    let account = |server: String| Account {
+        server,
+        user: user.clone(),
+        password: password.clone(),
+    };
+    let principal = google_address(&user).replace("/events/", "/user/");
+    if let Ok(f) = caldav::discover(account(principal)).await {
+        found.calendars.extend(f.calendars.into_iter().filter(|c| c.events));
+    }
+    let mut wanted = vec![user.clone()];
+    wanted.extend(ids);
+    for id in wanted {
+        let url = caldav::canonical(&google_address(&id));
+        if found.calendars.iter().any(|c| caldav::canonical(&c.url) == url) {
+            continue;
+        }
+        match caldav::discover(account(google_address(&id))).await {
+            Ok(f) => {
+                for mut cal in f.calendars {
+                    if cal.name.is_empty() || cal.name == "events" {
+                        cal.name = id.clone();
+                    }
+                    found.calendars.push(cal);
+                }
+            }
+            Err(e) => {
+                first_error.get_or_insert(e);
+            }
+        }
+    }
+    if found.calendars.is_empty() {
+        return Err(first_error.unwrap_or_else(|| t("No calendars found at this address.").into()));
+    }
+    for cal in found.calendars.iter_mut() {
+        cal.todos = false;
+    }
+    Ok(found)
+}
+
+/// The calendar ID in a Google CalDAV address.
+pub fn google_id_of(url: &str) -> Option<String> {
+    let rest = url.split("/calendar/dav/").nth(1)?;
+    let id = rest.split('/').next()?;
+    Some(caldav::canonical(id).replace("%23", "#"))
+}
 
 enum Answer {
     Found(Found),
     Made(Calendar),
 }
 
-/// What the calendar sync section is in the middle of.
+/// A live .ics file while it is on.
+#[derive(Default)]
+pub struct LiveFile {
+    /// What the last round started from, and when the file was last seen
+    /// changed: a round runs when either moves.
+    snap: Option<Snapshot>,
+    modified: Option<std::time::SystemTime>,
+    at: Option<Instant>,
+    pub status: Status,
+    poke: bool,
+}
+
+/// What the "add a calendar sync" form holds.
 pub struct CalDavUi {
-    pub service: usize,
+    pub service: Service,
     pub server: String,
     pub user: String,
     pub password: String,
+    /// Google: the calendar's ID; empty for the main calendar.
+    pub google_calendar: String,
+    /// A live file: where it goes.
+    pub file: String,
+    /// Google: which view (the Inbox or a project) syncs with which of the
+    /// calendars found, by its place in the list.
+    pub google_map: std::collections::BTreeMap<String, usize>,
     pub found: Option<Found>,
     pub chosen: usize,
     pub kind: Kind,
-    pub project_id: String,
+    /// The view to sync (`View::sync_id`), empty for every task.
+    pub view: String,
     pub only_dated: bool,
     waiting: Option<Receiver<Result<Answer, String>>>,
     pub error: Option<String>,
+    /// Scroll Settings to the calendar sync section once.
+    pub scroll_to: bool,
 }
 
 impl Default for CalDavUi {
     fn default() -> Self {
         CalDavUi {
-            service: 0,
-            server: SERVICES[0].1.into(),
+            service: Service::Google,
+            server: String::new(),
             user: String::new(),
             password: String::new(),
+            google_calendar: String::new(),
+            file: String::new(),
+            google_map: Default::default(),
             found: None,
             chosen: 0,
             kind: Kind::Event,
-            project_id: String::new(),
+            view: "upcoming".into(),
             only_dated: true,
             waiting: None,
             error: None,
+            scroll_to: false,
         }
     }
 }
 
+fn new_id() -> String {
+    let mut id = [0u8; 6];
+    let _ = getrandom::fill(&mut id);
+    id.iter().map(|b| format!("{b:02x}")).collect()
+}
+
 impl App {
-    /// The calendar sync settings as the sync needs them, or `None` when off.
-    pub(crate) fn wanted_caldav(&self) -> Option<caldav::Config> {
-        let c = &self.data.settings.caldav;
-        if !c.enabled || c.calendar_url.trim().is_empty() || crate::WEB {
-            return None;
+    /// The name of a view, as the sidebar shows it; "Every task" for none.
+    pub(crate) fn view_name(&self, id: &str) -> String {
+        match View::from_sync_id(id) {
+            None => t("Every task").into(),
+            Some(View::Inbox) => t("Inbox").into(),
+            Some(View::Today) => t("Today").into(),
+            Some(View::Upcoming) => t("Upcoming").into(),
+            Some(View::Someday) => t("Someday").into(),
+            Some(View::Project(p)) => self.data.project_name(Some(&p)),
+            Some(View::Tag(tag)) => format!("@{tag}"),
+            Some(View::Search(q)) => tf!("Search: {query}", query = q),
+            Some(View::Filter(f)) => self
+                .data
+                .filters
+                .iter()
+                .find(|x| x.id == f)
+                .map(|x| x.name.clone())
+                .unwrap_or_else(|| t("Filter").into()),
         }
-        Some(caldav::Config {
-            account: Account {
-                server: c.server.clone(),
-                user: c.user.clone(),
-                password: c.password.clone(),
-            },
-            calendar_url: c.calendar_url.clone(),
-            calendar_name: c.calendar_name.clone(),
-            kind: Kind::of(c),
-        })
     }
 
-    /// Once per frame: start or stop calendar sync, take in what it read,
-    /// and finish a search for calendars.
+    fn sync_snapshot(&self, s: &CalDavSettings) -> Snapshot {
+        plan::snapshot(&self.data, s, self.today())
+    }
+
+    /// The tasks as they are now, to every sync that is on.
+    pub(crate) fn caldav_publish(&self) {
+        for (id, sync) in &self.caldav {
+            if let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.id == *id) {
+                sync.publish(self.sync_snapshot(s));
+            }
+        }
+    }
+
+    /// The CalDAV syncs as they should run now.
+    pub(crate) fn wanted_caldav(&self) -> Vec<(String, caldav::Config)> {
+        if crate::WEB {
+            return Vec::new();
+        }
+        self.data
+            .settings
+            .calendar_syncs
+            .iter()
+            .filter(|c| c.enabled && !c.calendar_url.trim().is_empty() && c.service != "file")
+            .map(|c| {
+                (
+                    c.id.clone(),
+                    caldav::Config {
+                        account: Account {
+                            server: c.server.clone(),
+                            user: c.user.clone(),
+                            password: c.password.clone(),
+                        },
+                        calendar_url: c.calendar_url.clone(),
+                        calendar_name: c.calendar_name.clone(),
+                        kind: Kind::of(c),
+                    },
+                )
+            })
+            .collect()
+    }
+
+    /// How a sync is doing.
+    pub(crate) fn sync_status(&self, id: &str) -> Status {
+        if let Some(f) = self.live_files.get(id) {
+            return f.status.clone();
+        }
+        self.caldav
+            .iter()
+            .find(|(i, _)| i == id)
+            .map(|(_, s)| s.status())
+            .unwrap_or_default()
+    }
+
+    /// Once per frame: start or stop syncs, take in what they read, keep
+    /// live files up to date, and finish a search for calendars.
     pub(crate) fn caldav_tick(&mut self, ctx: &egui::Context) {
         if let Some(rx) = &self.caldav_ui.waiting {
             if let Ok(answer) = rx.try_recv() {
@@ -106,6 +318,9 @@ impl App {
                 match answer {
                     Ok(Answer::Found(found)) => {
                         self.caldav_ui.chosen = 0;
+                        if self.caldav_ui.service == Service::Google {
+                            self.caldav_ui.google_map = self.google_default_map(&found.calendars);
+                        }
                         self.caldav_ui.found = Some(found);
                         self.caldav_ui.error = None;
                         self.caldav_fit_kind();
@@ -124,56 +339,174 @@ impl App {
         if self.fixed_now.is_some() {
             return;
         }
+        // CalDAV servers, each on a thread of its own.
         let want = self.wanted_caldav();
-        if want.as_ref() != self.caldav.as_ref().map(|s| &s.config) {
-            self.caldav = None;
-            if let Some(config) = want {
-                let wake = ctx.clone();
-                self.caldav = Some(caldav::Sync::start(
-                    config,
-                    plan::snapshot(&self.data),
-                    move || wake.request_repaint(),
-                ));
-            } else if !self.caldav_events.is_empty() {
-                self.caldav_events.clear();
-                self.read_calendars(false);
+        let mut stopped = false;
+        self.caldav.retain(|(id, sync)| {
+            let keep = want.iter().any(|(i, c)| i == id && *c == sync.config);
+            stopped |= !keep;
+            keep
+        });
+        for (id, config) in want {
+            if self.caldav.iter().any(|(i, _)| *i == id) {
+                continue;
             }
+            let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.id == id) else {
+                continue;
+            };
+            let wake = ctx.clone();
+            let sync = caldav::Sync::start(config, self.sync_snapshot(s), move || wake.request_repaint());
+            self.caldav.push((id, sync));
         }
-        let outcome = self.caldav.as_ref().and_then(|s| s.take());
-        if let Some(outcome) = outcome {
-            self.caldav_take_in(outcome);
+        let outcomes: Vec<(String, caldav::Outcome)> = self
+            .caldav
+            .iter()
+            .filter_map(|(id, s)| s.take().map(|o| (id.clone(), o)))
+            .collect();
+        for (id, outcome) in outcomes {
+            self.caldav_take_in(&id, outcome.steps, outcome.links, &outcome.based_on, outcome.events);
         }
-        if self.caldav.is_some() {
+        #[cfg(not(target_arch = "wasm32"))]
+        self.live_files_tick();
+        // Events of syncs that stopped.
+        let on: Vec<String> = self
+            .data
+            .settings
+            .calendar_syncs
+            .iter()
+            .filter(|s| s.enabled)
+            .map(|s| s.id.clone())
+            .collect();
+        let before = self.caldav_events.len();
+        self.caldav_events.retain(|id, _| on.contains(id));
+        if stopped || before != self.caldav_events.len() {
+            self.read_calendars(false);
+        }
+        if !self.caldav.is_empty() || !self.live_files.is_empty() {
             ctx.request_repaint_after(Duration::from_secs(2));
         }
     }
 
     /// Bring a round's changes into the tasks.
-    fn caldav_take_in(&mut self, outcome: caldav::Outcome) {
-        let before_links = self.data.settings.caldav.links.clone();
-        if !outcome.steps.is_empty() {
+    fn caldav_take_in(
+        &mut self,
+        id: &str,
+        steps: Vec<plan::Step>,
+        links: Vec<crate::core::model::CalDavLink>,
+        based_on: &Snapshot,
+        events: Option<Vec<crate::core::model::CalendarEvent>>,
+    ) {
+        let Some(at) = self.data.settings.calendar_syncs.iter().position(|s| s.id == id) else {
+            return;
+        };
+        let before_links = self.data.settings.calendar_syncs[at].links.clone();
+        if !steps.is_empty() {
             self.checkpoint(t("Calendar sync"));
         }
         let now = self.now();
-        let changed = plan::take_in(
-            &mut self.data,
-            outcome.steps,
-            outcome.links,
-            &outcome.based_on,
-            now,
-        );
-        if let Some(sync) = &self.caldav {
-            sync.taken_in(plan::snapshot(&self.data));
+        let changed = plan::take_in(&mut self.data, id, steps, links, based_on, now);
+        if let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.id == id) {
+            let snap = self.sync_snapshot(s);
+            if let Some((_, sync)) = self.caldav.iter().find(|(i, _)| i == id) {
+                sync.taken_in(snap.clone());
+            }
+            if let Some(f) = self.live_files.get_mut(id) {
+                f.status.linked = snap.links.len();
+            }
         }
-        if let Some(events) = outcome.events {
-            self.caldav_events = events;
+        if let Some(events) = events {
+            self.caldav_events.insert(id.to_string(), events);
             self.read_calendars(false);
         }
-        if changed > 0 || self.data.settings.caldav.links != before_links {
+        let links_moved = self
+            .data
+            .settings
+            .calendar_syncs
+            .get(at)
+            .is_some_and(|s| s.links != before_links);
+        if changed > 0 || links_moved {
             if changed > 0 {
                 self.touch();
+                // Other syncs hear of the change too.
+                self.caldav_publish();
             }
             self.save_now();
+        }
+    }
+
+    /// Live .ics files: a round when the tasks or the file changed.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn live_files_tick(&mut self) {
+        let files: Vec<CalDavSettings> = self
+            .data
+            .settings
+            .calendar_syncs
+            .iter()
+            .filter(|s| s.enabled && s.service == "file" && !s.calendar_url.trim().is_empty())
+            .cloned()
+            .collect();
+        self.live_files.retain(|id, _| files.iter().any(|f| f.id == *id));
+        for s in files {
+            let snap = self.sync_snapshot(&s);
+            let path = std::path::PathBuf::from(s.calendar_url.trim());
+            let modified = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+            let state = self.live_files.entry(s.id.clone()).or_default();
+            let quiet = state.at.is_some_and(|a| a.elapsed() < Duration::from_millis(1500));
+            let due = state.poke
+                || state.snap.as_ref() != Some(&snap)
+                || state.modified != modified
+                || state.at.is_none_or(|a| a.elapsed() >= Duration::from_secs(60));
+            if !due || (quiet && !state.poke) {
+                continue;
+            }
+            state.poke = false;
+            state.at = Some(Instant::now());
+            let file = match std::fs::read(&path) {
+                Ok(bytes) => Some(String::from_utf8_lossy(&bytes).into_owned()),
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+                Err(e) => {
+                    state.status.error = Some(e.to_string());
+                    state.modified = modified;
+                    state.snap = Some(snap);
+                    continue;
+                }
+            };
+            let round = livecal::round(&snap, file.as_deref(), &s.calendar_name, chrono::Utc::now());
+            let mut error = None;
+            if let Some(text) = &round.text {
+                if let Err(e) = std::fs::write(&path, text) {
+                    error = Some(tf!(
+                        "Could not write the calendar file {path}: {error}",
+                        path = path.display(),
+                        error = e
+                    ));
+                }
+            }
+            let received = round.steps.len();
+            let state = self.live_files.get_mut(&s.id).expect("just added");
+            state.modified = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+            state.status.last_sync = Some(chrono::Local::now());
+            if round.sent + received > 0 {
+                state.status.sent = round.sent;
+                state.status.received = received;
+            }
+            state.status.error = error.clone();
+            if error.is_some() {
+                state.snap = Some(snap);
+                continue;
+            }
+            self.caldav_take_in(&s.id, round.steps, round.links, &snap, Some(round.events));
+            // Start the next round from the tasks as they are after taking in.
+            let after = self
+                .data
+                .settings
+                .calendar_syncs
+                .iter()
+                .find(|x| x.id == s.id)
+                .map(|x| self.sync_snapshot(x));
+            if let Some(state) = self.live_files.get_mut(&s.id) {
+                state.snap = after;
+            }
         }
     }
 
@@ -194,11 +527,215 @@ impl App {
         }
     }
 
+    /// The pairs to offer first: the main calendar with the Inbox, and each
+    /// calendar with the project of its name, if there is one. Calendars
+    /// already synced are left out.
+    fn google_default_map(&self, calendars: &[Calendar]) -> std::collections::BTreeMap<String, usize> {
+        let user = self.caldav_ui.user.trim().to_lowercase();
+        let mut map = std::collections::BTreeMap::new();
+        for (i, cal) in calendars.iter().enumerate() {
+            let synced = self
+                .data
+                .settings
+                .calendar_syncs
+                .iter()
+                .any(|s| caldav::canonical(&s.calendar_url) == caldav::canonical(&cal.url));
+            if synced {
+                continue;
+            }
+            if google_id_of(&cal.url).is_some_and(|id| id.to_lowercase() == user) {
+                map.entry(View::Inbox.sync_id()).or_insert(i);
+            } else if let Some(p) = self
+                .data
+                .projects
+                .iter()
+                .find(|p| p.name.trim().eq_ignore_ascii_case(cal.name.trim()))
+            {
+                map.entry(View::Project(p.id.clone()).sync_id()).or_insert(i);
+            }
+        }
+        map
+    }
+
+    /// Start a sync for each ticked project and its calendar.
+    fn google_start_map(&mut self, calendars: &[Calendar]) {
+        let account = self.caldav_account();
+        let mut started = 0;
+        let mut used: Vec<String> = Vec::new();
+        for (view, i) in self.caldav_ui.google_map.clone() {
+            let Some(cal) = calendars.get(i) else { continue };
+            let url = caldav::canonical(&cal.url);
+            let taken = used.contains(&url)
+                || self
+                    .data
+                    .settings
+                    .calendar_syncs
+                    .iter()
+                    .any(|s| caldav::canonical(&s.calendar_url) == url);
+            if taken {
+                // One calendar, one project: its events would come in twice.
+                continue;
+            }
+            used.push(url);
+            self.data.settings.calendar_syncs.push(CalDavSettings {
+                id: new_id(),
+                enabled: true,
+                service: "google".into(),
+                server: account.server.clone(),
+                user: account.user.clone(),
+                password: account.password.clone(),
+                calendar_url: cal.url.clone(),
+                calendar_name: cal.name.clone(),
+                kind: "event".into(),
+                view,
+                only_dated: true,
+                links: Vec::new(),
+            });
+            started += 1;
+        }
+        self.caldav_ui.password.clear();
+        self.caldav_ui.found = None;
+        self.caldav_ui.google_map.clear();
+        self.settings_changed();
+        self.toast(tn!(
+            "{n} project syncs with Google Calendar.",
+            "{n} projects sync with Google Calendar.",
+            started as i64
+        ));
+    }
+
+    /// Google: tick the projects to sync and pick each one's calendar.
+    fn google_map_ui(&mut self, ui: &mut Ui, calendars: &[Calendar]) -> bool {
+        let p = self.pal;
+        let muted = |text: &str| {
+            egui::RichText::new(text.to_string())
+                .font(theme::body(12.0))
+                .color(p.muted)
+        };
+        ui.add_space(6.0);
+        ui.label(egui::RichText::new(t("Projects and their Google calendars")).font(theme::semi(13.0)));
+        ui.label(muted(t("Tick the projects to sync and choose each one's calendar. Projects left unticked stay out of Google Calendar.")));
+        let mut rows: Vec<(String, String)> = vec![(View::Inbox.sync_id(), t("Inbox").to_string())];
+        let mut projects: Vec<(String, String)> = self
+            .data
+            .projects
+            .iter()
+            .map(|pr| (View::Project(pr.id.clone()).sync_id(), pr.name.clone()))
+            .collect();
+        projects.sort_by_key(|(_, n)| n.to_lowercase());
+        rows.extend(projects);
+        let synced: Vec<String> = self
+            .data
+            .settings
+            .calendar_syncs
+            .iter()
+            .filter(|s| s.service == "google")
+            .map(|s| s.view.clone())
+            .collect();
+        egui::Grid::new("settings-google-map")
+            .num_columns(2)
+            .spacing(vec2(24.0, 6.0))
+            .show(ui, |ui| {
+                for (view, name) in rows {
+                    if synced.contains(&view) {
+                        ui.add_enabled(false, egui::Checkbox::new(&mut true, &name));
+                        ui.label(muted(t("Synced already")));
+                        ui.end_row();
+                        continue;
+                    }
+                    let mut on = self.caldav_ui.google_map.contains_key(&view);
+                    if ui.checkbox(&mut on, &name).changed() {
+                        if on {
+                            let guess = calendars
+                                .iter()
+                                .position(|c| c.name.trim().eq_ignore_ascii_case(name.trim()))
+                                .unwrap_or(0);
+                            self.caldav_ui.google_map.insert(view.clone(), guess);
+                        } else {
+                            self.caldav_ui.google_map.remove(&view);
+                        }
+                    }
+                    if let Some(at) = self.caldav_ui.google_map.get_mut(&view) {
+                        egui::ComboBox::from_id_salt(("google-cal", &view))
+                            .selected_text(calendars.get(*at).map(|c| c.name.clone()).unwrap_or_default())
+                            .show_ui(ui, |ui| {
+                                for (i, c) in calendars.iter().enumerate() {
+                                    ui.selectable_value(at, i, &c.name);
+                                }
+                            });
+                    } else {
+                        ui.label("");
+                    }
+                    ui.end_row();
+                }
+            });
+        // Calendars no project has yet: make one for each.
+        let names: Vec<String> = calendars
+            .iter()
+            .filter(|c| {
+                google_id_of(&c.url).is_none_or(|id| id.to_lowercase() != self.caldav_ui.user.trim().to_lowercase())
+                    && !self.data.projects.iter().any(|p| p.name.trim().eq_ignore_ascii_case(c.name.trim()))
+            })
+            .map(|c| c.name.clone())
+            .collect();
+        let mut make = None;
+        if !names.is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(muted(t("New project for:")));
+                for n in &names {
+                    if ui.small_button(n).clicked() {
+                        make = Some(n.clone());
+                    }
+                }
+            });
+        }
+        if let Some(name) = make {
+            self.checkpoint(t("Calendar sync"));
+            let id = self.data.add_project(&name, "");
+            self.touch();
+            if let Some(i) = calendars.iter().position(|c| c.name == name) {
+                self.caldav_ui.google_map.insert(View::Project(id).sync_id(), i);
+            }
+        }
+        ui.label(muted(t("Google's address for calendar apps cannot make calendars: for a new one, make it in Google Calendar, tick it at calendar.google.com/calendar/u/0/syncselect and find calendars again.")));
+        ui.add_space(4.0);
+        ui.add_enabled(
+            !self.caldav_ui.google_map.is_empty(),
+            egui::Button::new(t("Start syncing the ticked projects")),
+        )
+        .clicked()
+    }
+
+    /// The password to sign in with: the one typed, or the one a running
+    /// sync with the same account already has.
+    fn caldav_password(&self, server: &str) -> String {
+        if !self.caldav_ui.password.is_empty() {
+            return self.caldav_ui.password.clone();
+        }
+        let user = self.caldav_ui.user.trim();
+        let service = self.caldav_ui.service.id();
+        self.data
+            .settings
+            .calendar_syncs
+            .iter()
+            .find(|s| {
+                s.user == user
+                    && !s.password.is_empty()
+                    && (s.server == server || (service == "google" && s.service == "google"))
+            })
+            .map(|s| s.password.clone())
+            .unwrap_or_default()
+    }
+
     fn caldav_account(&self) -> Account {
+        let server = match self.caldav_ui.service {
+            Service::Google => google_address(self.caldav_ui.user.trim()),
+            _ => self.caldav_ui.server.trim().to_string(),
+        };
         Account {
-            server: self.caldav_ui.server.trim().to_string(),
+            password: self.caldav_password(&server),
+            server,
             user: self.caldav_ui.user.trim().to_string(),
-            password: self.caldav_ui.password.clone(),
         }
     }
 
@@ -208,6 +745,20 @@ impl App {
         self.caldav_ui.error = None;
         self.caldav_ui.found = None;
         let account = self.caldav_account();
+        if self.caldav_ui.service == Service::Google {
+            let ids: Vec<String> = self
+                .caldav_ui
+                .google_calendar
+                .split(['\n', ',', ' '])
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_string)
+                .collect();
+            crate::cloud::spawn(async move {
+                let _ = tx.send(google_find(account.user, account.password, ids).await.map(Answer::Found));
+            });
+            return;
+        }
         crate::cloud::spawn(async move {
             let _ = tx.send(caldav::discover(account).await.map(Answer::Found));
         });
@@ -226,75 +777,206 @@ impl App {
     }
 
     fn caldav_start(&mut self, cal: Calendar) {
+        let account = self.caldav_account();
         let ui = &self.caldav_ui;
-        self.data.settings.caldav = CalDavSettings {
+        let kind = if ui.service == Service::Google { Kind::Event } else { ui.kind };
+        self.data.settings.calendar_syncs.push(CalDavSettings {
+            id: new_id(),
             enabled: true,
-            server: ui.server.trim().to_string(),
-            user: ui.user.trim().to_string(),
-            password: ui.password.clone(),
+            service: ui.service.id().into(),
+            server: account.server,
+            user: account.user,
+            password: account.password,
             calendar_url: cal.url,
             calendar_name: cal.name,
-            kind: match ui.kind {
+            kind: match kind {
                 Kind::Event => "event".into(),
                 Kind::Todo => "todo".into(),
             },
-            project_id: ui.project_id.clone(),
-            only_dated: ui.only_dated || ui.kind == Kind::Event,
+            view: ui.view.clone(),
+            only_dated: ui.only_dated || kind == Kind::Event,
             links: Vec::new(),
-        };
+        });
         self.caldav_ui.password.clear();
         self.caldav_ui.found = None;
         self.settings_changed();
         self.toast(t("Calendar sync is on."));
     }
 
-    fn caldav_stop(&mut self) {
-        let c = &mut self.data.settings.caldav;
-        c.enabled = false;
-        c.password.clear();
-        c.links.clear();
-        self.caldav = None;
-        self.caldav_ui.server = c.server.clone();
-        self.caldav_ui.user = c.user.clone();
-        self.caldav_events.clear();
+    /// Keep a view in a live .ics file at `path`.
+    pub fn live_file_start(&mut self, view: &str, path: String, kind: Kind) {
+        let name = format!("Dolisty · {}", self.view_name(view));
+        self.data.settings.calendar_syncs.push(CalDavSettings {
+            id: new_id(),
+            enabled: true,
+            service: "file".into(),
+            calendar_url: path.clone(),
+            calendar_name: name,
+            kind: match kind {
+                Kind::Event => "event".into(),
+                Kind::Todo => "todo".into(),
+            },
+            view: view.to_string(),
+            only_dated: kind == Kind::Event,
+            ..CalDavSettings::default()
+        });
+        self.caldav_ui.file.clear();
+        self.settings_changed();
+        self.toast(tf!("Keeping {path} up to date, both ways.", path = path));
+    }
+
+    fn caldav_stop(&mut self, id: &str) {
+        self.data.settings.calendar_syncs.retain(|s| s.id != id);
+        self.caldav.retain(|(i, _)| i != id);
+        self.live_files.remove(id);
+        self.caldav_events.remove(id);
         self.read_calendars(false);
         self.settings_changed();
     }
 
-    /// Which tasks go to the calendar: a project, and whether undated ones too.
-    fn caldav_scope(&mut self, ui: &mut Ui, project_id: &mut String, only_dated: &mut bool, kind: Kind) -> bool {
+    /// Open the form to sync the view on screen.
+    pub(crate) fn sync_this_view(&mut self, service: Service) {
+        self.caldav_ui.view = self.view.sync_id();
+        self.caldav_ui.found = None;
+        self.caldav_ui.error = None;
+        if self.caldav_ui.service != service {
+            self.caldav_ui.service = service;
+            self.caldav_ui.server = service.address().into();
+        }
+        if service == Service::Google {
+            // The Gmail address of a Google sync already on.
+            if let Some(s) = self.data.settings.calendar_syncs.iter().find(|s| s.service == "google") {
+                if self.caldav_ui.user.is_empty() {
+                    self.caldav_ui.user = s.user.clone();
+                }
+            }
+        }
+        self.caldav_ui.scroll_to = true;
+        self.page = Page::Settings;
+    }
+
+    /// Ask where the view's live file goes, and start it.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn live_file_for_view(&mut self) {
+        let view = self.view.sync_id();
+        let name: String = self
+            .view_name(&view)
+            .chars()
+            .map(|c| if c.is_alphanumeric() || c == '-' || c == ' ' { c } else { '-' })
+            .collect();
+        let Some(path) = rfd::FileDialog::new()
+            .set_file_name(format!("Dolisty {}.ics", name.trim()))
+            .add_filter(t("Calendar"), &["ics"])
+            .save_file()
+        else {
+            return;
+        };
+        self.live_file_start(&view, path.display().to_string(), Kind::Event);
+    }
+
+    /// The syncs of the view on screen, to show beside the calendar.
+    pub(crate) fn view_syncs(&self) -> Vec<&CalDavSettings> {
+        let id = self.view.sync_id();
+        self.data
+            .settings
+            .calendar_syncs
+            .iter()
+            .filter(|s| s.enabled && s.view == id)
+            .collect()
+    }
+
+    /// The Sync menu in the calendar's bar.
+    pub(crate) fn calendar_sync_menu(&mut self, ui: &mut Ui) {
+        if crate::WEB {
+            return;
+        }
+        let synced = self.view_syncs().len();
+        let label = if synced > 0 {
+            tf!("Synced · {n}", n = synced)
+        } else {
+            t("Sync…").to_string()
+        };
+        ui.menu_button(label, |ui| {
+            for s in self.view_syncs() {
+                let status = self.sync_status(&s.id);
+                let line = match Service::of(&s.service) {
+                    Service::File => tf!("Live file: {path}", path = s.calendar_url),
+                    service => tf!("{service}: {calendar}", service = service.name(), calendar = s.calendar_name),
+                };
+                ui.label(line);
+                if let Some(e) = status.error {
+                    ui.label(egui::RichText::new(e).color(self.pal.accent_text));
+                }
+            }
+            if synced > 0 {
+                ui.separator();
+            }
+            if ui.button(t("Sync with Google Calendar…")).clicked() {
+                self.sync_this_view(Service::Google);
+                ui.close();
+            }
+            if ui.button(t("Sync with iCloud, Fastmail, Nextcloud or CalDAV…")).clicked() {
+                self.sync_this_view(Service::ICloud);
+                ui.close();
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            if ui.button(t("Keep in a live .ics file…")).clicked() {
+                ui.close();
+                self.live_file_for_view();
+            }
+            if synced > 0 && ui.button(t("Calendar sync settings")).clicked() {
+                self.caldav_ui.scroll_to = true;
+                self.page = Page::Settings;
+                ui.close();
+            }
+        })
+        .response
+        .on_hover_text(t("Keep this view in step with Google Calendar, another calendar or an .ics file, both ways"));
+    }
+
+    /// Which view goes to the calendar.
+    fn caldav_view_combo(&mut self, ui: &mut Ui, view: &mut String) -> bool {
         let mut changed = false;
+        let mut choices: Vec<(String, String)> = [
+            String::new(),
+            "upcoming".into(),
+            "today".into(),
+            "inbox".into(),
+            "someday".into(),
+        ]
+        .into_iter()
+        .map(|id| (self.view_name(&id), id))
+        .collect();
         let mut projects: Vec<(String, String)> = self
             .data
             .projects
             .iter()
-            .map(|p| (p.id.clone(), p.name.clone()))
+            .map(|p| (p.name.clone(), View::Project(p.id.clone()).sync_id()))
             .collect();
-        projects.sort_by_key(|(_, n)| n.to_lowercase());
-        let shown = if project_id.is_empty() {
-            t("Every project").to_string()
-        } else {
-            self.data.project_name(Some(project_id))
-        };
-        ui.label(t("Tasks to sync"));
-        ui.vertical(|ui| {
-            egui::ComboBox::from_id_salt("caldav-project")
-                .selected_text(shown)
-                .show_ui(ui, |ui| {
-                    changed |= ui
-                        .selectable_value(project_id, String::new(), t("Every project"))
-                        .changed();
-                    for (id, name) in projects {
-                        changed |= ui.selectable_value(project_id, id, name).changed();
-                    }
-                });
-            if kind == Kind::Todo {
-                changed |= ui
-                    .checkbox(only_dated, t("Only tasks with a date"))
-                    .changed();
-            }
-        });
-        ui.end_row();
+        projects.sort_by_key(|(n, _)| n.to_lowercase());
+        choices.extend(projects);
+        choices.extend(
+            self.data
+                .filters
+                .iter()
+                .map(|f| (f.name.clone(), View::Filter(f.id.clone()).sync_id())),
+        );
+        choices.extend(
+            self.data
+                .tags()
+                .into_iter()
+                .map(|(tag, _)| (format!("@{tag}"), View::Tag(tag).sync_id())),
+        );
+        if !choices.iter().any(|(_, id)| id == view) {
+            choices.push((self.view_name(view), view.clone()));
+        }
+        egui::ComboBox::from_id_salt("caldav-view")
+            .selected_text(self.view_name(view))
+            .show_ui(ui, |ui| {
+                for (name, id) in choices {
+                    changed |= ui.selectable_value(view, id, name).changed();
+                }
+            });
         changed
     }
 
@@ -307,131 +989,287 @@ impl App {
                 .color(p.muted)
         };
         heading(ui, t("Calendar sync"));
-        ui.label(muted(t("Two-way sync with your calendar on iCloud, Fastmail, Nextcloud or any CalDAV server. Tasks show in the calendar, and moving, renaming, ticking off or deleting them there changes them here too. Dolisty talks to the server itself: there is no Dolisty server and no account.")));
+        if std::mem::take(&mut self.caldav_ui.scroll_to) {
+            ui.scroll_to_cursor(Some(egui::Align::TOP));
+        }
+        ui.label(muted(t("Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud, any CalDAV calendar or a live .ics file, both ways. All-day, timed and multi-day tasks show as such, and moving, renaming, ticking off or deleting them there changes them here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account.")));
+        if self.data.settings.cloud.enabled {
+            ui.label(muted(t("Cloud sync is on: these calendar syncs, their sign-ins (in the encrypted file) and your other settings go to your other devices too.")));
+        }
+        ui.add_space(4.0);
+        let mut adopt = self.data.settings.calendar_events_as_tasks;
+        egui::Grid::new("settings-caldav-mode")
+            .num_columns(2)
+            .spacing(vec2(24.0, 6.0))
+            .show(ui, |ui| {
+                ui.label(t("Calendar events"));
+                ui.vertical(|ui| {
+                    ui.radio_value(&mut adopt, false, t("Show them beside the tasks"));
+                    ui.radio_value(&mut adopt, true, t("Every event is a task"));
+                    ui.label(muted(t("Every event is a task: events in synced calendars become tasks, and every task with a date is an event, all day when it has no time. Ticking a task off keeps its event.")));
+                });
+                ui.end_row();
+            });
+        if adopt != self.data.settings.calendar_events_as_tasks {
+            self.data.settings.calendar_events_as_tasks = adopt;
+            self.settings_changed();
+            self.caldav_publish();
+        }
         ui.add_space(4.0);
 
-        let c = self.data.settings.caldav.clone();
-        if c.enabled {
-            let status = self.caldav.as_ref().map(|s| s.status()).unwrap_or_default();
-            ui.label(tf!(
-                "Syncing with {calendar} on {server}.",
-                calendar = c.calendar_name,
-                server = caldav::host(&c.calendar_url)
-            ));
-            let line = if status.busy {
-                t("Syncing…").to_string()
-            } else if let Some(at) = status.last_sync {
-                tf!("Last synced at {time}.", time = at.format("%H:%M:%S"))
-            } else {
-                t("Waiting to sync.").to_string()
-            };
-            let what = match Kind::of(&c) {
-                Kind::Event => tn!("{n} task in the calendar", "{n} tasks in the calendar", c.links.len() as i64),
-                Kind::Todo => tn!("{n} task in the to-do list", "{n} tasks in the to-do list", c.links.len() as i64),
-            };
-            ui.label(muted(&format!("{line} {what}.")));
-            if let Some(e) = &status.error {
-                ui.label(egui::RichText::new(e).color(p.accent_text));
-            }
-            let mut project_id = c.project_id.clone();
-            let mut only_dated = c.only_dated;
-            let kind = Kind::of(&c);
-            egui::Grid::new("settings-caldav-on")
-                .num_columns(2)
-                .spacing(vec2(24.0, 10.0))
-                .show(ui, |ui| {
-                    ui.label(t("Shown as"));
-                    ui.label(match kind {
-                        Kind::Event => t("Events in the calendar"),
-                        Kind::Todo => t("To-dos, with their tick"),
+        // The syncs that are on.
+        let syncs = self.data.settings.calendar_syncs.clone();
+        let mut stop = None;
+        for c in syncs.iter().filter(|c| c.enabled) {
+            let status = self.sync_status(&c.id);
+            egui::Frame::group(ui.style()).show(ui, |ui| {
+                ui.set_width(ui.available_width().min(560.0));
+                let service = Service::of(&c.service);
+                ui.label(match service {
+                    Service::File => tf!(
+                        "{view} → live file {path}",
+                        view = self.view_name(&c.view),
+                        path = c.calendar_url
+                    ),
+                    _ => tf!(
+                        "{view} ↔ {calendar} on {server}",
+                        view = self.view_name(&c.view),
+                        calendar = c.calendar_name,
+                        server = if service == Service::Google {
+                            "Google Calendar".to_string()
+                        } else {
+                            caldav::host(&c.calendar_url)
+                        }
+                    ),
+                });
+                let line = if status.busy {
+                    t("Syncing…").to_string()
+                } else if let Some(at) = status.last_sync {
+                    tf!("Last synced at {time}.", time = at.format("%H:%M:%S"))
+                } else {
+                    t("Waiting to sync.").to_string()
+                };
+                let what = match Kind::of(c) {
+                    Kind::Event => tn!("{n} task in the calendar", "{n} tasks in the calendar", c.links.len() as i64),
+                    Kind::Todo => tn!("{n} task in the to-do list", "{n} tasks in the to-do list", c.links.len() as i64),
+                };
+                ui.label(muted(&format!("{line} {what}.")));
+                let signin = status.error.as_deref() == Some(t("The server refused the user name or password."));
+                if let Some(e) = &status.error {
+                    let e = if signin && service == Service::Google {
+                        t("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead.")
+                    } else {
+                        e.as_str()
+                    };
+                    ui.label(egui::RichText::new(e).color(p.accent_text));
+                }
+                ui.horizontal(|ui| {
+                    if ui.button(t("Sync now")).clicked() {
+                        if let Some((_, s)) = self.caldav.iter().find(|(i, _)| *i == c.id) {
+                            s.poke();
+                        }
+                        if let Some(f) = self.live_files.get_mut(&c.id) {
+                            f.poke = true;
+                        }
+                    }
+                    #[cfg(not(target_arch = "wasm32"))]
+                    if service == Service::File && ui.button(t("Show the file")).clicked() {
+                        let path = std::path::PathBuf::from(&c.calendar_url);
+                        if let Some(dir) = path.parent() {
+                            let _ = open::that(dir);
+                        }
+                    }
+                    if ui.button(t("Stop")).on_hover_text(t("Stopping leaves the calendar as it is.")).clicked() {
+                        stop = Some(c.id.clone());
+                    }
+                });
+                if signin {
+                    let mut apply = false;
+                    ui.horizontal(|ui| {
+                        ui.label(t("App password"));
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.caldav_ui.password)
+                                .password(true)
+                                .desired_width(200.0)
+                                .id(Id::unique(("caldav-pass-fix", &c.id))),
+                        );
+                        apply = ui.button(t("Use this password")).clicked();
                     });
-                    ui.end_row();
-                    if self.caldav_scope(ui, &mut project_id, &mut only_dated, kind) {
-                        self.data.settings.caldav.project_id = project_id;
-                        self.data.settings.caldav.only_dated = only_dated;
+                    if apply && !self.caldav_ui.password.is_empty() {
+                        let pass = std::mem::take(&mut self.caldav_ui.password);
+                        for s in self.data.settings.calendar_syncs.iter_mut() {
+                            if s.server == c.server && s.user == c.user {
+                                s.password = pass.clone();
+                            }
+                        }
                         self.settings_changed();
                     }
-                });
-            let mut stop = false;
-            ui.horizontal(|ui| {
-                if ui.button(t("Sync now")).clicked() {
-                    if let Some(s) = &self.caldav {
-                        s.poke();
-                    }
                 }
-                stop = ui.button(t("Stop calendar sync")).clicked();
             });
-            ui.label(muted(t("Stopping leaves the calendar as it is.")));
-            if status.error.as_deref() == Some(t("The server refused the user name or password.")) {
-                let mut apply = false;
-                ui.horizontal(|ui| {
-                    ui.label(t("App password"));
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.caldav_ui.password)
-                            .password(true)
-                            .desired_width(240.0)
-                            .id(Id::unique("caldav-pass-fix")),
-                    );
-                    apply = ui.button(t("Use this password")).clicked();
-                });
-                if apply && !self.caldav_ui.password.is_empty() {
-                    self.data.settings.caldav.password = std::mem::take(&mut self.caldav_ui.password);
-                    self.settings_changed();
-                }
-            }
-            if stop {
-                self.caldav_stop();
-            }
-            return;
+        }
+        if let Some(id) = stop {
+            self.caldav_stop(&id);
+        }
+        if syncs.iter().any(|c| c.enabled) {
+            ui.add_space(6.0);
+            ui.label(egui::RichText::new(t("Sync another view")).font(theme::semi(13.0)));
         }
 
+        // A new sync.
         let waiting = self.caldav_ui.waiting.is_some();
         let mut find = false;
+        let mut view = self.caldav_ui.view.clone();
+        let mut choose_file = false;
         egui::Grid::new("settings-caldav")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
-                ui.label(t("Service"));
+                ui.label(t("Calendar view"));
+                self.caldav_view_combo(ui, &mut view);
+                ui.end_row();
+                ui.label(t("Sync with"));
                 ui.horizontal_wrapped(|ui| {
-                    for (i, (name, address, _)) in SERVICES.iter().enumerate() {
-                        let label = if *name == "Other" { t("Other") } else { name };
-                        if ui.radio(self.caldav_ui.service == i, label).clicked() && self.caldav_ui.service != i {
-                            self.caldav_ui.service = i;
-                            self.caldav_ui.server = address.to_string();
+                    for service in Service::ALL {
+                        if ui.radio(self.caldav_ui.service == service, service.name()).clicked()
+                            && self.caldav_ui.service != service
+                        {
+                            self.caldav_ui.service = service;
+                            self.caldav_ui.server = service.address().into();
                             self.caldav_ui.found = None;
+                            self.caldav_ui.error = None;
                         }
                     }
                 });
                 ui.end_row();
-                ui.label(t("Server address"));
-                ui.vertical(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.caldav_ui.server)
-                            .hint_text("https://cloud.example.com/remote.php/dav")
-                            .desired_width(360.0)
-                            .id(Id::unique("caldav-server")),
-                    );
-                    ui.label(muted(t(SERVICES[self.caldav_ui.service.min(SERVICES.len() - 1)].2)));
-                });
-                ui.end_row();
-                ui.label(t("User name"));
-                ui.add(
-                    egui::TextEdit::singleline(&mut self.caldav_ui.user)
-                        .desired_width(240.0)
-                        .id(Id::unique("caldav-user")),
-                );
-                ui.end_row();
-                ui.label(t("App password"));
-                let pass = ui.add(
-                    egui::TextEdit::singleline(&mut self.caldav_ui.password)
-                        .password(true)
-                        .desired_width(240.0)
-                        .id(Id::unique("caldav-pass")),
-                );
-                find |= pass.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                ui.end_row();
+                let service = self.caldav_ui.service;
+                match service {
+                    Service::File => {
+                        ui.label(t("File"));
+                        ui.vertical(|ui| {
+                            ui.horizontal(|ui| {
+                                ui.label(if self.caldav_ui.file.is_empty() {
+                                    t("None yet").to_string()
+                                } else {
+                                    self.caldav_ui.file.clone()
+                                });
+                                choose_file = ui.button(t("Choose file…")).clicked();
+                            });
+                            ui.label(muted(service.help()));
+                        });
+                        ui.end_row();
+                    }
+                    Service::Google => {
+                        ui.label(t("Gmail address"));
+                        ui.vertical(|ui| {
+                            ui.add(
+                                egui::TextEdit::singleline(&mut self.caldav_ui.user)
+                                    .hint_text("name@gmail.com")
+                                    .desired_width(260.0)
+                                    .id(Id::unique("caldav-user")),
+                            );
+                            ui.label(muted(service.help()));
+                        });
+                        ui.end_row();
+                        ui.label(t("App password"));
+                        let pass = ui.add(
+                            egui::TextEdit::singleline(&mut self.caldav_ui.password)
+                                .password(true)
+                                .desired_width(260.0)
+                                .id(Id::unique("caldav-pass")),
+                        );
+                        find |= pass.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                        ui.end_row();
+                        ui.label(t("Other calendars"));
+                        ui.vertical(|ui| {
+                            ui.add(
+                                egui::TextEdit::multiline(&mut self.caldav_ui.google_calendar)
+                                    .hint_text(t("Calendar IDs, one per line"))
+                                    .desired_rows(2)
+                                    .desired_width(360.0)
+                                    .id(Id::unique("caldav-google-calendar")),
+                            );
+                            ui.label(muted(t("Your main calendar is found by itself. For others, tick them at calendar.google.com/calendar/u/0/syncselect and paste their IDs here (Google Calendar → Settings → the calendar → Integrate calendar → Calendar ID).")));
+                            ui.horizontal(|ui| {
+                                ui.hyperlink_to(t("Make an app password"), "https://myaccount.google.com/apppasswords");
+                                ui.hyperlink_to(t("Choose calendars to sync"), "https://calendar.google.com/calendar/u/0/syncselect");
+                            });
+                        });
+                        ui.end_row();
+                    }
+                    _ => {
+                        ui.label(t("Server address"));
+                        ui.vertical(|ui| {
+                            ui.add(
+                                egui::TextEdit::singleline(&mut self.caldav_ui.server)
+                                    .hint_text("https://cloud.example.com/remote.php/dav")
+                                    .desired_width(360.0)
+                                    .id(Id::unique("caldav-server")),
+                            );
+                            ui.label(muted(service.help()));
+                        });
+                        ui.end_row();
+                        ui.label(t("User name"));
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.caldav_ui.user)
+                                .desired_width(240.0)
+                                .id(Id::unique("caldav-user")),
+                        );
+                        ui.end_row();
+                        ui.label(t("App password"));
+                        let pass = ui.add(
+                            egui::TextEdit::singleline(&mut self.caldav_ui.password)
+                                .password(true)
+                                .desired_width(240.0)
+                                .id(Id::unique("caldav-pass")),
+                        );
+                        find |= pass.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                        ui.end_row();
+                    }
+                }
             });
-        let ready = !self.caldav_ui.server.trim().is_empty() && !waiting;
+        self.caldav_ui.view = view;
+        let service = self.caldav_ui.service;
+
+        if service == Service::File {
+            #[cfg(not(target_arch = "wasm32"))]
+            if choose_file {
+                let name: String = self
+                    .view_name(&self.caldav_ui.view)
+                    .chars()
+                    .map(|c| if c.is_alphanumeric() || c == '-' || c == ' ' { c } else { '-' })
+                    .collect();
+                if let Some(path) = rfd::FileDialog::new()
+                    .set_file_name(format!("Dolisty {}.ics", name.trim()))
+                    .add_filter(t("Calendar"), &["ics"])
+                    .save_file()
+                {
+                    self.caldav_ui.file = path.display().to_string();
+                }
+            }
+            let _ = choose_file;
+            let mut kind = self.caldav_ui.kind;
+            ui.horizontal(|ui| {
+                ui.radio_value(&mut kind, Kind::Event, t("Events in the calendar"));
+                ui.radio_value(&mut kind, Kind::Todo, t("To-dos, with their tick"));
+            });
+            self.caldav_ui.kind = kind;
+            ui.add_space(4.0);
+            if ui
+                .add_enabled(!self.caldav_ui.file.is_empty(), egui::Button::new(t("Start calendar sync")))
+                .clicked()
+            {
+                let view = self.caldav_ui.view.clone();
+                let file = self.caldav_ui.file.clone();
+                self.live_file_start(&view, file, kind);
+            }
+            return;
+        }
+
+        let ready = !waiting
+            && match service {
+                Service::Google => self.caldav_ui.user.contains('@'),
+                _ => !self.caldav_ui.server.trim().is_empty(),
+            };
         ui.add_space(4.0);
         ui.horizontal(|ui| {
             find |= ui
@@ -445,6 +1283,11 @@ impl App {
             self.caldav_find();
         }
         if let Some(e) = &self.caldav_ui.error {
+            let e = if service == Service::Google && e == t("The server refused the user name or password.") {
+                t("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead.")
+            } else {
+                e.as_str()
+            };
             ui.label(egui::RichText::new(e).color(p.accent_text));
         }
 
@@ -456,7 +1299,6 @@ impl App {
         let mut start = None;
         let mut picked = false;
         let mut kind = self.caldav_ui.kind;
-        let mut project_id = self.caldav_ui.project_id.clone();
         let mut only_dated = self.caldav_ui.only_dated;
         egui::Grid::new("settings-caldav-pick")
             .num_columns(2)
@@ -481,7 +1323,7 @@ impl App {
                             picked = true;
                         }
                     }
-                    if let Some(home) = &found.home {
+                    if let Some(home) = found.home.as_ref().filter(|_| service != Service::Google) {
                         if ui
                             .add_enabled(!waiting, egui::Button::new(t("Make a new Dolisty calendar")))
                             .clicked()
@@ -494,6 +1336,12 @@ impl App {
                 let cal = found.calendars.get(self.caldav_ui.chosen);
                 ui.label(t("Show tasks as"));
                 ui.vertical(|ui| {
+                    if service == Service::Google {
+                        kind = Kind::Event;
+                        ui.label(t("Events in the calendar"));
+                        ui.label(muted(t("Google Calendar keeps all-day, timed and multi-day events, not to-dos.")));
+                        return;
+                    }
                     ui.add_enabled_ui(cal.is_some_and(|c| c.events), |ui| {
                         ui.radio_value(&mut kind, Kind::Event, t("Events in the calendar"));
                     });
@@ -502,12 +1350,13 @@ impl App {
                         ui.radio_value(&mut kind, Kind::Todo, t("To-dos, with their tick"));
                     });
                     ui.label(muted(t("For Nextcloud Tasks, Thunderbird, Tasks.org, Fantastical and others. To-dos made there come here too.")));
+                    if kind == Kind::Todo {
+                        ui.checkbox(&mut only_dated, t("Only tasks with a date"));
+                    }
                 });
                 ui.end_row();
-                self.caldav_scope(ui, &mut project_id, &mut only_dated, kind);
             });
         self.caldav_ui.kind = kind;
-        self.caldav_ui.project_id = project_id;
         self.caldav_ui.only_dated = only_dated;
         if picked {
             self.caldav_fit_kind();
@@ -525,12 +1374,40 @@ impl App {
                 start = Some(cal.clone());
             }
         }
+        let mut to_projects = false;
+        if service == Service::Google && !found.calendars.is_empty() {
+            to_projects = self.google_map_ui(ui, &found.calendars);
+        }
         ui.label(muted(t("Tasks already in the calendar are matched, not doubled. The sign-in stays on this computer.")));
+        if to_projects {
+            self.google_start_map(&found.calendars);
+            return;
+        }
         if let Some(home) = make {
             self.caldav_make(home);
         }
         if let Some(cal) = start {
             self.caldav_start(cal);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn google_addresses() {
+        assert_eq!(
+            google_address("me@gmail.com"),
+            "https://www.google.com/calendar/dav/me@gmail.com/events/"
+        );
+        assert_eq!(
+            google_address(" en.usa#holiday@group.v.calendar.google.com "),
+            "https://www.google.com/calendar/dav/en.usa%23holiday@group.v.calendar.google.com/events/"
+        );
+        assert_eq!(Service::of("google"), Service::Google);
+        assert_eq!(Service::of(""), Service::Other);
+        assert_eq!(Service::of("file"), Service::File);
     }
 }

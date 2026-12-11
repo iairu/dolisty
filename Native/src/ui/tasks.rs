@@ -1640,7 +1640,15 @@ impl App {
             // Leave room for the Month and Week switch on the right; a long
             // label is cut short rather than drawn under it.
             let switch_font = egui::TextStyle::Button.resolve(ui.style());
-            let switch: f32 = [t("Week"), t("Month"), t("Project"), t("Priority"), "|"]
+            let sync_label = if crate::WEB {
+                String::new()
+            } else {
+                match self.view_syncs().len() {
+                    0 => t("Sync…").to_string(),
+                    n => tf!("Synced · {n}", n = n),
+                }
+            };
+            let switch: f32 = [t("Week"), t("Month"), t("Project"), t("Priority"), "|", "|", sync_label.as_str()]
                 .iter()
                 .map(|text| {
                     ui.painter()
@@ -1669,6 +1677,8 @@ impl App {
                 ui.selectable_value(&mut self.week_view, false, t("Month"));
                 ui.separator();
                 self.colour_switch(ui);
+                ui.separator();
+                self.calendar_sync_menu(ui);
                 // From the current month, the week view opens on this week.
                 if self.week_view
                     && !was_week

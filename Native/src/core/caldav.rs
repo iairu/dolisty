@@ -23,6 +23,7 @@
 
 use super::ics::{self, Prop};
 use super::model::{AppData, CalDavLink, CalDavSettings, Task};
+use super::ops::View;
 use chrono::{DateTime, Duration, NaiveDate, NaiveTime, TimeZone, Timelike, Utc};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
@@ -62,6 +63,9 @@ pub struct Item {
     pub time: Option<NaiveTime>,
     /// An event's length in minutes (timed events only).
     pub minutes: Option<u32>,
+    /// An all-day event's length in days, when it is more than one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub days: Option<u32>,
     /// Dolisty's 1 (highest) to 4 (none).
     pub priority: u8,
     /// To-dos only: ticked off.
@@ -97,6 +101,14 @@ impl Item {
             time,
             minutes: (kind == Kind::Event && time.is_some())
                 .then(|| task.duration.unwrap_or(DEFAULT_MINUTES).max(1)),
+            days: if kind == Kind::Event && time.is_none() {
+                task.due_date
+                    .map(|from| (span_end(task, from) - from).num_days() + 1)
+                    .filter(|d| *d > 1)
+                    .map(|d| d.min(u32::MAX as i64) as u32)
+            } else {
+                None
+            },
             priority: task.priority.clamp(1, 4),
             done: kind == Kind::Todo && task.is_checked,
             tags: task.tags.clone(),
@@ -108,6 +120,33 @@ impl Item {
                 .and_then(|r| canonical_rule(&r)),
             parent: parent.filter(|_| kind == Kind::Todo),
         }
+    }
+}
+
+/// The last day an all-day task covers, from `from` (its date): its
+/// deadline, or as many days as its duration runs, as the timeline shows it.
+pub fn span_end(task: &Task, from: NaiveDate) -> NaiveDate {
+    let mut to = task.deadline.unwrap_or(from).max(from);
+    if let Some(minutes) = task.duration {
+        to = to.max(from + Duration::days(((minutes as i64) - 1).max(0) / 1440));
+    }
+    to
+}
+
+/// Make an all-day task cover `days` days from its date: through its
+/// deadline when it has a later one, else through its duration.
+fn set_days(task: &mut Task, days: u32) {
+    let Some(from) = task.due_date else { return };
+    let days = days.max(1) as i64;
+    if task.deadline.is_some_and(|d| d > from) {
+        task.deadline = Some(from + Duration::days(days - 1));
+        if task.duration.is_some_and(|m| m > 1440) {
+            task.duration = None;
+        }
+    } else if days > 1 {
+        task.duration = Some((days * 1440).min(u32::MAX as i64) as u32);
+    } else if task.duration.is_some_and(|m| m > 1440) {
+        task.duration = None;
     }
 }
 
@@ -143,11 +182,20 @@ pub fn task_id_for(uid: &str) -> String {
     }
 }
 
-/// The address a new item gets in the calendar.
-pub fn href_for(calendar_url: &str, task_id: &str) -> String {
-    let name: String = task_id
-        .chars()
-        .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' })
+/// The address a new item gets in the calendar: named after its UID, as
+/// Google Calendar wants it (other servers take any name).
+pub fn href_for(calendar_url: &str, uid: &str) -> String {
+    let name: String = uid
+        .bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || b"-_.".contains(&b) {
+                (b as char).to_string()
+            } else if b == b'@' {
+                "@".to_string()
+            } else {
+                format!("%{b:02X}")
+            }
+        })
         .collect();
     format!("{}/{name}.ics", calendar_url.trim_end_matches('/'))
 }
@@ -243,6 +291,17 @@ pub fn parse(text: &str) -> Option<Remote> {
                 .map(|m| m.min(u32::MAX as i64) as u32)
                 .unwrap_or(DEFAULT_MINUTES),
         );
+    }
+    if let (Kind::Event, Some(date), None) = (kind, item.date, item.time) {
+        let end = get("DTEND").and_then(ics::when).map(|(d, _)| d).or_else(|| {
+            get("DURATION")
+                .and_then(|p| ics::duration_of(&p.value))
+                .map(|d| date + Duration::days(d.num_days()))
+        });
+        item.days = end
+            .map(|e| (e - date).num_days())
+            .filter(|d| *d > 1)
+            .map(|d| d.min(u32::MAX as i64) as u32);
     }
     if let Some(p) = get("PRIORITY") {
         item.priority = match p.value.trim().parse::<u8>().unwrap_or(0) {
@@ -352,7 +411,11 @@ fn props_of(item: &Item, kind: Kind, now: DateTime<Utc>) -> Vec<String> {
                         + Duration::minutes(item.minutes.unwrap_or(DEFAULT_MINUTES) as i64);
                     out.push(format!("DTEND:{}", end.format("%Y%m%dT%H%M%S")));
                 }
-                None => out.push(date_prop("DTEND", date + Duration::days(1), None)),
+                None => out.push(date_prop(
+                    "DTEND",
+                    date + Duration::days(item.days.unwrap_or(1).max(1) as i64),
+                    None,
+                )),
             }
         }
         _ => {}
@@ -517,6 +580,15 @@ pub fn apply(remote: &Item, now: &Item, kind: Kind, task: &mut Task) -> Applied 
         task.duration = remote.minutes;
         out.changed = true;
     }
+    if kind == Kind::Event && remote.time.is_none() && (remote.days != now.days || remote.date != now.date) {
+        if let Some(from) = task.due_date {
+            let want = remote.days.unwrap_or(1);
+            if (span_end(task, from) - from).num_days() + 1 != want as i64 {
+                set_days(task, want);
+                out.changed = true;
+            }
+        }
+    }
     if remote.priority != now.priority {
         task.priority = remote.priority;
         out.changed = true;
@@ -571,6 +643,9 @@ pub struct Snapshot {
     pub links: Vec<CalDavLink>,
     /// Tasks deleted here.
     pub buried: HashSet<String>,
+    /// Every event is a task: other apps' events become tasks too, and
+    /// finished tasks stay in the calendar.
+    pub adopt: bool,
 }
 
 impl Kind {
@@ -579,27 +654,34 @@ impl Kind {
     }
 }
 
-/// Whether a task belongs in the calendar.
-pub fn wanted(task: &Task, settings: &CalDavSettings) -> bool {
+/// Whether a task belongs in the calendar. `in_view`: it shows in the
+/// synced view; `linked`: it is in the calendar already.
+pub fn wanted(task: &Task, settings: &CalDavSettings, in_view: bool, linked: bool) -> bool {
     let kind = Kind::of(settings);
+    // In Today and Upcoming tasks leave as the days pass: once in the
+    // calendar, they stay there, so yesterday's events don't vanish.
+    let by_date = View::from_sync_id(&settings.view).is_some_and(|v| v.by_date());
     !task.is_note()
         && !task.title.trim().is_empty()
         && !task.is_checked
-        && (settings.project_id.is_empty()
-            || task.project_id.as_deref() == Some(settings.project_id.as_str()))
+        && (in_view || (linked && by_date && task.due_date.is_some()))
         && (task.due_date.is_some() || (kind == Kind::Todo && !settings.only_dated))
 }
 
 /// What a round works with: every task that is wanted or already linked.
-pub fn snapshot(data: &AppData) -> Snapshot {
-    let s = &data.settings.caldav;
+pub fn snapshot(data: &AppData, s: &CalDavSettings, today: NaiveDate) -> Snapshot {
     let kind = Kind::of(s);
     let linked: HashMap<&str, &CalDavLink> =
         s.links.iter().map(|l| (l.task_id.as_str(), l)).collect();
+    let view = View::from_sync_id(&s.view);
+    let in_view: Box<dyn Fn(&Task) -> bool> = match &view {
+        Some(v) => Box::new(data.in_view(v, today)),
+        None => Box::new(|_| true),
+    };
     let wanted_ids: HashSet<&str> = data
         .tasks
         .iter()
-        .filter(|t| wanted(t, s))
+        .filter(|t| wanted(t, s, in_view(t), linked.contains_key(t.id.as_str())))
         .map(|t| t.id.as_str())
         .collect();
     let uid_of = |id: &str| -> Option<String> {
@@ -632,6 +714,7 @@ pub fn snapshot(data: &AppData) -> Snapshot {
         locals,
         links: s.links.clone(),
         buried: data.tombstones.iter().map(|t| t.id.clone()).collect(),
+        adopt: data.settings.calendar_events_as_tasks && kind == Kind::Event,
     }
 }
 
@@ -722,9 +805,29 @@ pub fn plan(
         snap.locals.iter().map(|l| (l.task_id.as_str(), l)).collect();
     let mut steps = Vec::new();
     let mut handled: HashSet<String> = HashSet::new();
-    let linked_hrefs: HashSet<&str> = snap.links.iter().map(|l| l.href.as_str()).collect();
+    // An item the server keeps at another address than it was sent to
+    // (Google names items after their UID): follow it there.
+    let known: HashSet<&str> = snap.links.iter().map(|l| l.href.as_str()).collect();
+    let moved: HashMap<&str, &String> = fetched
+        .iter()
+        .filter(|(h, _)| !known.contains(h.as_str()))
+        .map(|(h, (_, r))| (r.uid.as_str(), h))
+        .collect();
+    let links: Vec<CalDavLink> = snap
+        .links
+        .iter()
+        .map(|l| match moved.get(l.uid.as_str()) {
+            Some(to) if !listing.contains_key(&l.href) && !l.uid.is_empty() => CalDavLink {
+                href: (*to).clone(),
+                etag: String::new(),
+                ..l.clone()
+            },
+            _ => l.clone(),
+        })
+        .collect();
+    let linked_hrefs: HashSet<&str> = links.iter().map(|l| l.href.as_str()).collect();
 
-    for link in &snap.links {
+    for link in &links {
         handled.insert(link.task_id.clone());
         let local = locals.get(link.task_id.as_str()).copied();
         let remote_etag = listing.get(&link.href);
@@ -766,7 +869,7 @@ pub fn plan(
         };
         let changed_there = link.etag.is_empty() || link.etag != *etag;
         // Done events leave the calendar; done to-dos stay, ticked.
-        let leaving = !local.wanted && !(kind == Kind::Todo && local.done);
+        let leaving = !local.wanted && !((kind == Kind::Todo || snap.adopt) && local.done);
         if !changed_there {
             if leaving {
                 steps.push(Step::Delete {
@@ -871,7 +974,7 @@ pub fn plan(
         // Other apps' events only show in the calendar; their to-dos, and
         // Dolisty items from another device, become tasks. Finished to-dos
         // stay there: they would only fill the logbook.
-        if (ours || kind == Kind::Todo) && !remote.item.done {
+        if (ours || kind == Kind::Todo || snap.adopt) && !remote.item.done {
             handled.insert(task_id.clone());
             steps.push(Step::Create {
                 task_id,
@@ -888,7 +991,7 @@ pub fn plan(
         if !local.wanted || handled.contains(&local.task_id) {
             continue;
         }
-        let href = href_for(&snap.calendar_url, &local.task_id);
+        let href = href_for(&snap.calendar_url, &uid_for(&local.task_id));
         if taken.contains(href.as_str()) {
             // Someone else's item at that address: leave it to the next round.
             continue;
@@ -910,18 +1013,23 @@ pub fn plan(
 /// Returns how many tasks changed.
 pub fn take_in(
     data: &mut AppData,
+    sync_id: &str,
     steps: Vec<Step>,
     mut links: Vec<CalDavLink>,
     based_on: &Snapshot,
     now: chrono::NaiveDateTime,
 ) -> usize {
     let kind = Kind::or_default(based_on.kind);
+    let Some(settings) = data.settings.calendar_syncs.iter().find(|s| s.id == sync_id).cloned() else {
+        return 0;
+    };
+    let today = now.date();
     let then: HashMap<&str, &str> = based_on
         .locals
         .iter()
         .map(|l| (l.task_id.as_str(), l.fingerprint.as_str()))
         .collect();
-    let now_snap = snapshot(data);
+    let now_snap = snapshot(data, &settings, today);
     let fp_now: HashMap<&str, &str> = now_snap
         .locals
         .iter()
@@ -979,13 +1087,22 @@ pub fn take_in(
                 }
                 let mut task = Task::new(remote.item.title.trim());
                 task.id = task_id.clone();
-                let project = &data.settings.caldav.project_id;
-                if !project.is_empty() && data.project(project).is_some() {
-                    task.project_id = Some(project.clone());
+                // Made in the calendar: it goes to the synced view.
+                match View::from_sync_id(&settings.view) {
+                    Some(View::Project(project)) if data.project(&project).is_some() => {
+                        task.project_id = Some(project)
+                    }
+                    Some(View::Someday) => task.someday = true,
+                    _ => {}
                 }
                 task.kanban_order = Utc::now().timestamp_millis() as f64;
                 let blank = Item::of(&task, kind, None);
                 let applied = apply(&remote.item, &blank, kind, &mut task);
+                if let Some(View::Tag(tag)) = View::from_sync_id(&settings.view) {
+                    if !task.tags.contains(&tag) {
+                        task.tags.push(tag);
+                    }
+                }
                 data.log("created", Some(&task), "");
                 data.tasks.push(task);
                 changed += 1;
@@ -1026,14 +1143,18 @@ pub fn take_in(
         }
     }
     // Remember the pulled and new tasks as they are now.
-    data.settings.caldav.links = links;
-    let snap = snapshot(data);
+    let Some(at) = data.settings.calendar_syncs.iter().position(|s| s.id == sync_id) else {
+        return changed;
+    };
+    data.settings.calendar_syncs[at].links = links;
+    let settings = data.settings.calendar_syncs[at].clone();
+    let snap = snapshot(data, &settings, today);
     let fps: HashMap<String, String> = snap
         .locals
         .into_iter()
         .map(|l| (l.task_id, l.fingerprint))
         .collect();
-    for l in data.settings.caldav.links.iter_mut() {
+    for l in data.settings.calendar_syncs[at].links.iter_mut() {
         if l.hash.is_empty() {
             if let Some(fp) = fps.get(&l.task_id) {
                 l.hash = fp.clone();
@@ -1177,6 +1298,7 @@ mod tests {
             locals,
             links,
             buried: HashSet::new(),
+            adopt: false,
         }
     }
 
@@ -1197,7 +1319,7 @@ mod tests {
         CalDavLink {
             task_id: l.task_id.clone(),
             uid: uid_for(&l.task_id),
-            href: href_for("https://dav.example/cal", &l.task_id),
+            href: href_for("https://dav.example/cal", &uid_for(&l.task_id)),
             etag: etag.into(),
             hash: l.fingerprint.clone(),
         }
@@ -1275,7 +1397,7 @@ mod tests {
     #[test]
     fn items_from_another_device_and_deleted_tasks() {
         let l = local(&task("from elsewhere"));
-        let href = href_for("https://dav.example/cal", &l.task_id);
+        let href = href_for("https://dav.example/cal", &uid_for(&l.task_id));
         let remote = remote_of(&l, "from elsewhere", now());
         let listing: HashMap<String, String> = [(href.clone(), "1".to_string())].into();
         let fetched: HashMap<_, _> = [(href.clone(), ("1".to_string(), remote))].into();
@@ -1295,17 +1417,143 @@ mod tests {
     fn wanted_follows_the_settings() {
         let mut s = CalDavSettings::default();
         let mut t = task("a");
-        assert!(wanted(&t, &s));
+        assert!(wanted(&t, &s, true, false));
         t.due_date = None;
-        assert!(!wanted(&t, &s));
+        assert!(!wanted(&t, &s, true, false));
         s.kind = "todo".into();
         s.only_dated = false;
-        assert!(wanted(&t, &s));
-        s.project_id = "work".into();
-        assert!(!wanted(&t, &s));
-        t.project_id = Some("work".into());
-        assert!(wanted(&t, &s));
+        assert!(wanted(&t, &s, true, false));
+        assert!(!wanted(&t, &s, false, false), "out of the view");
         t.title = "!a note".into();
-        assert!(!wanted(&t, &s));
+        assert!(!wanted(&t, &s, true, false));
+        // Today and Upcoming keep what is in the calendar as days pass.
+        let mut t = task("b");
+        s.view = "upcoming".into();
+        assert!(!wanted(&t, &s, false, false));
+        assert!(wanted(&t, &s, false, true));
+        s.view = "project:work".into();
+        assert!(!wanted(&t, &s, false, true), "moved out of the project: it leaves");
+        t.is_checked = true;
+        assert!(!wanted(&t, &s, true, true));
+    }
+
+    #[test]
+    fn views_choose_the_tasks() {
+        let mut d = AppData::default();
+        let today = NaiveDate::from_ymd_opt(2026, 12, 11).unwrap();
+        let mut work = task("report");
+        work.project_id = Some("work".into());
+        let mut old = task("old");
+        old.due_date = NaiveDate::from_ymd_opt(2026, 12, 1);
+        let mut tagged = task("call");
+        tagged.tags = vec!["phone".into()];
+        d.tasks = vec![work, old, tagged];
+        let ids = |view: &str| {
+            let s = CalDavSettings { view: view.into(), ..CalDavSettings::default() };
+            let mut v: Vec<String> = snapshot(&d, &s, today)
+                .locals
+                .into_iter()
+                .filter(|l| l.wanted)
+                .map(|l| l.task_id)
+                .collect();
+            v.sort();
+            v
+        };
+        assert_eq!(ids(""), vec!["id-call", "id-old", "id-report"]);
+        assert_eq!(ids("upcoming"), vec!["id-call", "id-report"]);
+        assert_eq!(ids("today"), vec!["id-old"]);
+        assert_eq!(ids("project:work"), vec!["id-report"]);
+        assert_eq!(ids("tag:phone"), vec!["id-call"]);
+    }
+
+    #[test]
+    fn multi_day_events_both_ways() {
+        // Three days by duration.
+        let mut t = task("Trip");
+        t.duration = Some(3 * 1440);
+        let item = Item::of(&t, Kind::Event, None);
+        assert_eq!(item.days, Some(3));
+        let text = render("u", &item, Kind::Event, &[], None, now());
+        assert!(text.contains("DTSTART;VALUE=DATE:20261214"));
+        assert!(text.contains("DTEND;VALUE=DATE:20261217"));
+        assert_eq!(parse(&text).unwrap().item, item);
+        // Through a later deadline.
+        let mut d = task("Sprint");
+        d.deadline = NaiveDate::from_ymd_opt(2026, 12, 18);
+        let item = Item::of(&d, Kind::Event, None);
+        assert_eq!(item.days, Some(5));
+        // Stretched to seven days in the calendar: the deadline moves.
+        let mut remote = item.clone();
+        remote.days = Some(7);
+        let mut copy = d.clone();
+        assert!(apply(&remote, &item, Kind::Event, &mut copy).changed);
+        assert_eq!(copy.deadline, NaiveDate::from_ymd_opt(2026, 12, 20));
+        assert_eq!(Item::of(&copy, Kind::Event, None), remote);
+        // Shrunk to one day: the duration goes.
+        let mut remote = Item::of(&t, Kind::Event, None);
+        remote.days = None;
+        let mut copy = t.clone();
+        apply(&remote, &Item::of(&t, Kind::Event, None), Kind::Event, &mut copy);
+        assert_eq!(copy.duration, None);
+        // A timed event over two days keeps its length in minutes.
+        let mut night = task("Night shift");
+        night.due_time = Some("22:00".into());
+        night.duration = Some(10 * 60 + 24 * 60);
+        let item = Item::of(&night, Kind::Event, None);
+        let text = render("u", &item, Kind::Event, &[], None, now());
+        assert!(text.contains("DTEND:20261216T080000"), "{text}");
+        assert_eq!(parse(&text).unwrap().item, item);
+        // A one-day event's fingerprint has no days in it, so items synced
+        // before multi-day events are not sent again.
+        assert!(!serde_json::to_string(&Item::of(&task("x"), Kind::Event, None)).unwrap().contains("days"));
+    }
+
+    #[test]
+    fn items_the_server_renamed_are_followed() {
+        let t = task("Dentist");
+        let item = Item::of(&t, Kind::Event, None);
+        let fp = fingerprint(&item);
+        let uid = uid_for(&t.id);
+        let link = CalDavLink {
+            task_id: t.id.clone(),
+            uid: uid.clone(),
+            href: "https://dav.example/cal/sent-name.ics".into(),
+            etag: "\"1\"".into(),
+            hash: fp.clone(),
+        };
+        let snap = Snapshot {
+            calendar_url: "https://dav.example/cal".into(),
+            kind: Some(Kind::Event),
+            locals: vec![Local {
+                task_id: t.id.clone(),
+                wanted: true,
+                done: false,
+                item: item.clone(),
+                fingerprint: fp,
+                updated: now(),
+                reminders: vec![],
+            }],
+            links: vec![link],
+            buried: Default::default(),
+            adopt: false,
+        };
+        let moved = "https://dav.example/cal/stored-name.ics".to_string();
+        let text = render(&uid, &item, Kind::Event, &[], None, now());
+        let listing: HashMap<String, String> = [(moved.clone(), "\"2\"".to_string())].into();
+        let fetched: HashMap<String, (String, Remote)> =
+            [(moved.clone(), ("\"2\"".to_string(), parse(&text).unwrap()))].into();
+        let steps = plan(&snap, &listing, &fetched);
+        assert!(
+            matches!(&steps[..], [Step::Relink { href, .. }] if *href == moved),
+            "{steps:?}"
+        );
+    }
+
+    #[test]
+    fn new_items_are_named_after_their_uid() {
+        assert_eq!(
+            href_for("https://www.google.com/calendar/dav/me@gmail.com/events/", "a1 b@dolisty"),
+            "https://www.google.com/calendar/dav/me@gmail.com/events/a1%20b@dolisty.ics"
+        );
     }
 }

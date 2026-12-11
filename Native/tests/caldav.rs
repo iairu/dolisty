@@ -48,6 +48,10 @@ fn block<T>(f: impl std::future::Future<Output = T>) -> T {
     pollster::block_on(f)
 }
 
+fn snap(data: &AppData) -> plan::Snapshot {
+    plan::snapshot(data, &data.settings.calendar_syncs[0], chrono::Local::now().date_naive())
+}
+
 /// A device: its data, and its sync.
 struct Device {
     data: AppData,
@@ -56,7 +60,8 @@ struct Device {
 
 impl Device {
     fn new(mut data: AppData, acc: &Account, cal: &caldav::Calendar, kind: Kind) -> Device {
-        data.settings.caldav = CalDavSettings {
+        data.settings.calendar_syncs = vec![CalDavSettings {
+            id: "cal".into(),
             enabled: true,
             server: acc.server.clone(),
             user: acc.user.clone(),
@@ -66,14 +71,14 @@ impl Device {
             kind: if kind == Kind::Todo { "todo" } else { "event" }.into(),
             only_dated: kind == Kind::Event,
             ..CalDavSettings::default()
-        };
+        }];
         let config = Config {
             account: acc.clone(),
             calendar_url: cal.url.clone(),
             calendar_name: cal.name.clone(),
             kind,
         };
-        let sync = Sync::start(config, plan::snapshot(&data), || {});
+        let sync = Sync::start(config, snap(&data), || {});
         let mut d = Device { data, sync };
         d.take();
         d
@@ -85,8 +90,8 @@ impl Device {
         loop {
             if let Some(out) = self.sync.take() {
                 let now = chrono::Local::now().naive_local();
-                plan::take_in(&mut self.data, out.steps, out.links, &out.based_on, now);
-                self.sync.taken_in(plan::snapshot(&self.data));
+                plan::take_in(&mut self.data, "cal", out.steps, out.links, &out.based_on, now);
+                self.sync.taken_in(snap(&self.data));
                 assert_eq!(self.sync.status().error, None);
                 return out.events;
             }
@@ -97,7 +102,7 @@ impl Device {
 
     /// Hand over the data and run a round now.
     fn round(&mut self) -> Option<Vec<dolisty::core::model::CalendarEvent>> {
-        self.sync.publish(plan::snapshot(&self.data));
+        self.sync.publish(snap(&self.data));
         self.sync.poke();
         self.take()
     }
@@ -109,7 +114,7 @@ impl Device {
     fn href(&self, id: &str) -> String {
         self.data
             .settings
-            .caldav
+            .calendar_syncs[0]
             .links
             .iter()
             .find(|l| l.task_id == id)
@@ -155,7 +160,7 @@ fn events_both_ways_between_two_devices() {
     });
     let mut a = Device::new(a, &acc, &cal, Kind::Event);
     a.round();
-    assert_eq!(a.data.settings.caldav.links.len(), 2);
+    assert_eq!(a.data.settings.calendar_syncs[0].links.len(), 2);
     let dentist = a.task("Dentist").unwrap().id.clone();
     let href = a.href(&dentist);
     let text = curl(&acc, &[&href]);
@@ -211,7 +216,7 @@ fn events_both_ways_between_two_devices() {
     curl(&acc, &["-X", "DELETE", &rent_href]);
     a.round();
     assert!(a.data.task(&rent).is_none());
-    assert!(a.data.settings.caldav.links.is_empty());
+    assert!(a.data.settings.calendar_syncs[0].links.is_empty());
 
     // B follows: its copies go too.
     b.round();
@@ -237,7 +242,7 @@ fn todos_with_their_tick_and_subtasks() {
     a.tasks.push(child);
     let mut a = Device::new(a, &acc, &cal, Kind::Todo);
     a.round();
-    assert_eq!(a.data.settings.caldav.links.len(), 2, "undated tasks too");
+    assert_eq!(a.data.settings.calendar_syncs[0].links.len(), 2, "undated tasks too");
     let text = curl(&acc, &[&a.href("hotel")]);
     assert!(text.contains("BEGIN:VTODO") && text.contains("STATUS:NEEDS-ACTION"), "{text}");
     assert!(text.contains(&format!("RELATED-TO;RELTYPE=PARENT:{}@dolisty", parent.id)));
@@ -263,9 +268,9 @@ fn todos_with_their_tick_and_subtasks() {
     let text = curl(&acc, &[&a.href("hotel")]);
     assert!(text.contains("STATUS:COMPLETED"), "{text}");
     // Nothing more to send: a round changes nothing.
-    let links = a.data.settings.caldav.links.clone();
+    let links = a.data.settings.calendar_syncs[0].links.clone();
     a.round();
-    assert_eq!(a.data.settings.caldav.links, links);
+    assert_eq!(a.data.settings.calendar_syncs[0].links, links);
 
     curl(&acc, &["-X", "DELETE", &cal.url]);
 }
