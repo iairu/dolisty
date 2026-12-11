@@ -4457,6 +4457,149 @@ public func FfiConverterTypeTaskSection_lift(_ buf: RustBuffer) throws -> TaskSe
 
 
 /**
+ * A theme's colours, each `0xRRGGBB`.
+ */
+public struct ThemeColours: Equatable, Hashable {
+    public var id: String
+    /**
+     * The English name; translate it with `translate`.
+     */
+    public var name: String
+    public var dark: Bool
+    public var bg: UInt32
+    /**
+     * Cards, the drawer and grouped rows.
+     */
+    public var sidebar: UInt32
+    public var hover: UInt32
+    public var line: UInt32
+    public var text: UInt32
+    public var muted: UInt32
+    public var accent: UInt32
+    /**
+     * The accent at text sizes.
+     */
+    public var accentText: UInt32
+    /**
+     * Text on the accent.
+     */
+    public var onAccent: UInt32
+    public var karma: UInt32
+    public var p2: UInt32
+    public var p3: UInt32
+    /**
+     * `modern`, `retro98`, `xp`, `classic2012` or `pony`.
+     */
+    public var look: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, 
+        /**
+         * The English name; translate it with `translate`.
+         */name: String, dark: Bool, bg: UInt32, 
+        /**
+         * Cards, the drawer and grouped rows.
+         */sidebar: UInt32, hover: UInt32, line: UInt32, text: UInt32, muted: UInt32, accent: UInt32, 
+        /**
+         * The accent at text sizes.
+         */accentText: UInt32, 
+        /**
+         * Text on the accent.
+         */onAccent: UInt32, karma: UInt32, p2: UInt32, p3: UInt32, 
+        /**
+         * `modern`, `retro98`, `xp`, `classic2012` or `pony`.
+         */look: String) {
+        self.id = id
+        self.name = name
+        self.dark = dark
+        self.bg = bg
+        self.sidebar = sidebar
+        self.hover = hover
+        self.line = line
+        self.text = text
+        self.muted = muted
+        self.accent = accent
+        self.accentText = accentText
+        self.onAccent = onAccent
+        self.karma = karma
+        self.p2 = p2
+        self.p3 = p3
+        self.look = look
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeColours: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeColours: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeColours {
+        return
+            try ThemeColours(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                dark: FfiConverterBool.read(from: &buf), 
+                bg: FfiConverterUInt32.read(from: &buf), 
+                sidebar: FfiConverterUInt32.read(from: &buf), 
+                hover: FfiConverterUInt32.read(from: &buf), 
+                line: FfiConverterUInt32.read(from: &buf), 
+                text: FfiConverterUInt32.read(from: &buf), 
+                muted: FfiConverterUInt32.read(from: &buf), 
+                accent: FfiConverterUInt32.read(from: &buf), 
+                accentText: FfiConverterUInt32.read(from: &buf), 
+                onAccent: FfiConverterUInt32.read(from: &buf), 
+                karma: FfiConverterUInt32.read(from: &buf), 
+                p2: FfiConverterUInt32.read(from: &buf), 
+                p3: FfiConverterUInt32.read(from: &buf), 
+                look: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeColours, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterBool.write(value.dark, into: &buf)
+        FfiConverterUInt32.write(value.bg, into: &buf)
+        FfiConverterUInt32.write(value.sidebar, into: &buf)
+        FfiConverterUInt32.write(value.hover, into: &buf)
+        FfiConverterUInt32.write(value.line, into: &buf)
+        FfiConverterUInt32.write(value.text, into: &buf)
+        FfiConverterUInt32.write(value.muted, into: &buf)
+        FfiConverterUInt32.write(value.accent, into: &buf)
+        FfiConverterUInt32.write(value.accentText, into: &buf)
+        FfiConverterUInt32.write(value.onAccent, into: &buf)
+        FfiConverterUInt32.write(value.karma, into: &buf)
+        FfiConverterUInt32.write(value.p2, into: &buf)
+        FfiConverterUInt32.write(value.p3, into: &buf)
+        FfiConverterString.write(value.look, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeColours_lift(_ buf: RustBuffer) throws -> ThemeColours {
+    return try FfiConverterTypeThemeColours.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeColours_lower(_ value: ThemeColours) -> RustBuffer {
+    return FfiConverterTypeThemeColours.lower(value)
+}
+
+
+/**
  * A task as a bar on the timeline.
  */
 public struct TimelineBar: Equatable, Hashable {
@@ -5154,6 +5297,31 @@ fileprivate struct FfiConverterSequenceTypeTaskSection: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeThemeColours: FfiConverterRustBuffer {
+    typealias SwiftType = [ThemeColours]
+
+    public static func write(_ value: [ThemeColours], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeThemeColours.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ThemeColours] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ThemeColours]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeThemeColours.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
     typealias SwiftType = [TimelineBar]
 
@@ -5174,6 +5342,32 @@ fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
         }
         return seq
     }
+}
+/**
+ * The theme on screen for the settings: `id` is the theme setting
+ * (`system` follows the device between the `light` and `dark` themes
+ * picked last).
+ */
+public func themeFor(id: String, systemDark: Bool, light: String, dark: String) -> ThemeColours  {
+    return try!  FfiConverterTypeThemeColours_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_func_theme_for(
+        FfiConverterString.lower(id),
+        FfiConverterBool.lower(systemDark),
+        FfiConverterString.lower(light),
+        FfiConverterString.lower(dark),uniffiCallStatus
+    )
+})
+}
+/**
+ * Every theme, in the order of the settings.
+ */
+public func themeList() -> [ThemeColours]  {
+    return try!  FfiConverterSequenceTypeThemeColours.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_func_theme_list(uniffiCallStatus
+    )
+})
 }
 /**
  * Turn dictated text into quick-add text: "Call Anna tomorrow at 9 a.m.
@@ -5202,6 +5396,12 @@ private let initializationResult: InitializationResult = {
     let scaffolding_contract_version = ffi_dolisty_mobile_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_func_theme_for() != 34723) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_func_theme_list() != 62290) {
+        return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_func_normalise_spoken() != 63191) {
         return InitializationResult.apiChecksumMismatch

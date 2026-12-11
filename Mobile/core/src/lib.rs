@@ -30,6 +30,8 @@ mod plan;
 mod assistant;
 pub use assistant::*;
 pub use plan::*;
+mod theme;
+pub use theme::*;
 mod voice;
 pub use more::*;
 pub use voice::normalise_spoken;

@@ -15,4 +15,5 @@ pub mod stats;
 pub mod store;
 pub mod sync;
 pub mod templates;
+pub mod theme;
 pub mod voice;

@@ -793,6 +793,17 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_timeline_drag(uint64_t ptr, RustB
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_week_start(uint64_t ptr, RustBuffer day, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_THEME_FOR
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_THEME_FOR
+RustBuffer uniffi_dolisty_mobile_fn_func_theme_for(RustBuffer id, int8_t system_dark, RustBuffer light, RustBuffer dark, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_THEME_LIST
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_THEME_LIST
+RustBuffer uniffi_dolisty_mobile_fn_func_theme_list(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_NORMALISE_SPOKEN
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_FUNC_NORMALISE_SPOKEN
 RustBuffer uniffi_dolisty_mobile_fn_func_normalise_spoken(RustBuffer text, RustCallStatus *_Nonnull out_status
@@ -1056,6 +1067,18 @@ void ffi_dolisty_mobile_rust_future_free_void(uint64_t handle
 #ifndef UNIFFI_FFIDEF_FFI_DOLISTY_MOBILE_RUST_FUTURE_COMPLETE_VOID
 #define UNIFFI_FFIDEF_FFI_DOLISTY_MOBILE_RUST_FUTURE_COMPLETE_VOID
 void ffi_dolisty_mobile_rust_future_complete_void(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_THEME_FOR
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_THEME_FOR
+uint16_t uniffi_dolisty_mobile_checksum_func_theme_for(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_THEME_LIST
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_THEME_LIST
+uint16_t uniffi_dolisty_mobile_checksum_func_theme_list(void
+    
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_FUNC_NORMALISE_SPOKEN
