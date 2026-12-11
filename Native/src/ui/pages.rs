@@ -869,6 +869,21 @@ impl App {
 
             self.settings_capture(ui);
 
+            heading(ui, t("Help"));
+            ui.label(
+                egui::RichText::new(t("Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you."))
+                    .font(theme::body(12.0))
+                    .color(p.muted),
+            );
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(t("Get help on GitHub")).clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(crate::support::GET_HELP));
+                }
+                if ui.button(t("Submit feedback…")).clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(crate::support::feedback_url()));
+                }
+            });
+
             heading(ui, t("Keyboard shortcuts"));
             shortcut_table(ui, &p);
 

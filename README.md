@@ -36,7 +36,7 @@
   <a href="#roadmap">Roadmap</a> ·
   <a href="https://dolisty.app/trust">Privacy</a> ·
   <a href="https://dolisty.app/brand">Brand book</a> ·
-  <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
+  <a href="#support">Get help</a>
 </p>
 
 <p align="center">
@@ -55,6 +55,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Screenshots](#screenshots)
 * [How Dolisty compares](#how-dolisty-compares)
 * [Download](#download)
+* [Support](#support)
 * [Project status](#project-status)
 * [Features](#features)
 * [Quick add syntax](#quick-add-syntax)
@@ -319,7 +320,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Habit tracker:** Notion only through templates.
 * **Points, levels, streaks, achievements:** Dolisty game mode, Todoist Karma, TickTick achievement score.
 * **Productivity statistics:** Dolisty: completed per day, focus minutes, by project, on-time rate. Notion only through database charts.
-* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename and sort them after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
+* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, re-note, tag and sort them, and add subtasks, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
 * **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
 * **Mobile apps:** Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only.
 * **Desktop on Windows, macOS and Linux:** Dolisty has Windows, Linux and a native Mac app (macOS 11+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app.
@@ -353,6 +354,17 @@ Installers are published on the [Releases page](https://github.com/iairu/dolisty
 
 The newest release is **[Dolisty 0.5.3](https://github.com/iairu/dolisty/releases/latest)**. Builds from the latest `master` are also kept as artifacts of the [Dolisty](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml), [mobile](https://github.com/iairu/dolisty/actions/workflows/mobile.yml) and [Apple](https://github.com/iairu/dolisty/actions/workflows/apple.yml) workflows (you need to be signed in to GitHub to download them). The `v0.1.0` release is the old Svelte/Tauri app.
 
+## Support
+
+[GitHub Issues](https://github.com/iairu/dolisty/issues) is where you get help with Dolisty. **[Open a new issue](https://github.com/iairu/dolisty/issues/new/choose) and we will get back to you.** Pick the kind of issue that fits:
+
+* **[Report a problem](https://github.com/iairu/dolisty/issues/new?template=bug_report.yml)**: something doesn't work the way it should.
+* **[Suggest an idea](https://github.com/iairu/dolisty/issues/new?template=feature_request.yml)**: a feature or a change you'd like (check [Feature gaps](https://dolisty.app/feature-gaps) first).
+* **[Ask a question](https://github.com/iairu/dolisty/issues/new?template=question.yml)**: how something works or how to set it up.
+* **[Send feedback](https://github.com/iairu/dolisty/issues/new?template=feedback.yml)**: anything else you'd like to tell us.
+
+The apps link here too: **Help → Submit feedback…** in the Mac menu bar, and the **Help** section of Settings on Windows, Linux, the web app, Android and iPhone, which open a new issue with your version and platform filled in. The [documentation](https://dolisty.app/docs) covers setting up and using every feature. Please report security problems privately (see [Security](#security)), not in a public issue.
+
 ## Project status
 
 Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four workflows build and test it on every change; the badges at the top show their current state.
@@ -374,7 +386,7 @@ Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four
 | macOS | 🧪 The desktop app (macOS 11+, Apple silicon and Intel) built and click-tested in CI as a `.dmg`; not notarized yet. |
 | Sync | ✅ Covered by unit tests on desktop and phones; real-world testing on more networks is welcome. |
 
-Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
+Found a problem or have a question? [Open a new issue](https://github.com/iairu/dolisty/issues/new/choose) and we will get back to you (see [Support](#support)).
 
 ## Features
 
@@ -536,7 +548,19 @@ Press `A`, or click Assistant in the header, to open a chat pane on the right. I
 * Ollama for Windows, when Dolisty itself runs inside WSL;
 * any other address typed in Settings → Assistant.
 
-Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks (complete, delete, change priority or date, move to a project, rename, sort the list), each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant.
+Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks, each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant. The model writes one change per line, and the pane shows each in words:
+
+| Line the model writes | What Apply does |
+| --- | --- |
+| `/due t4 tomorrow 9am` | Reschedules (any date words, with a time if wanted; `none` takes the date off) |
+| `/rename t6 Call the plumber` | Changes the title |
+| `/notes t6 Bring the receipt` | Replaces the notes (`none` clears them) |
+| `/tag t3 @errand` · `/untag t3 @home` | Adds or takes off tags |
+| `/priority t2 p1` · `/move t5 #"Home Renovation"` | Changes the priority or the project |
+| `/subtask t8 Book flights fri p2` | Adds a subtask, read with quick add (button: Add) |
+| `/done t3` · `/delete t9` · `/sort priority` | Completes, deletes, or sorts the list (sorting on the desktop and web only) |
+
+Try "Reschedule what is overdue", "Break the open task into subtasks" or "Tag everything I can do from home with @home". The phones and the Apple apps have the same assistant and the same changes.
 
 ## Claude (MCP)
 
@@ -661,9 +685,9 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 
 Work happens on feature branches, which are squash-merged into `develop`; `develop` is merged into `master` once it has 10 or more commits since the last merge and its CI is green, and stays around afterwards.
 
-- **Pull requests and feature branches** run only the basic checks: unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, and the Swift 5.7 and generated-files check.
-- **Pushes to `develop` and `master`** also build the apps and keep them as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. No other branch gets app artifacts, so to try a build of a feature, merge it into `develop`.
-- **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as website changes and hotfixes, are built and tested but publish nothing. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
+- **Feature branches, feature pull requests into `develop` and pushes to `develop`** run no CI. They are checked locally before they are squash-merged: `cargo test` and `cargo clippy` in `Native/` and `Mobile/core/`, and any build the change touches.
+- **`develop` → `master` pull requests** (the release PR) and **pushes to `master`** run all of CI (`.github/workflows/builds.yml`): unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, the Swift 5.7 and generated-files check, and the app builds kept as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. To run the basic checks on GitHub for a feature branch anyway, start a workflow by hand (Actions → Run workflow).
+- **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as hotfixes, are built and tested but publish nothing; website-only changes run no CI. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
 
 ## Roadmap
 
