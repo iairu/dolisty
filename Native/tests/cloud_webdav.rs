@@ -39,6 +39,10 @@ fn wait_synced(s: &Sync) {
     }
 }
 
+fn by_title<'a>(d: &'a AppData, title: &str) -> Option<&'a Task> {
+    d.tasks.iter().find(|t| t.title == title)
+}
+
 fn titles(d: &AppData) -> Vec<String> {
     let mut t: Vec<String> = d.tasks.iter().map(|t| t.title.clone()).collect();
     t.sort();
@@ -54,13 +58,15 @@ fn two_devices_meet_in_the_same_folder() {
     let _ = std::process::Command::new("curl")
         .args(["-s", "-o", "/dev/null", "-X", "DELETE", &file])
         .status();
-    let config = |pass: &str| Config {
-        backend: Backend::WebDav {
-            folder: folder.clone(),
-            user: String::new(),
-            password: String::new(),
-        },
-        passphrase: pass.into(),
+    let config = |pass: &str| {
+        Config::own(
+            Backend::WebDav {
+                folder: folder.clone(),
+                user: String::new(),
+                password: String::new(),
+            },
+            pass.into(),
+        )
     };
     let mut a = device("from a");
     let mut b = device("from b");
@@ -99,4 +105,106 @@ fn two_devices_meet_in_the_same_folder() {
         std::thread::sleep(Duration::from_millis(100));
     }
     assert!(sc.received().is_empty());
+}
+
+/// Two people share one project through a file in the folder; the rest of
+/// their tasks stay their own.
+#[test]
+fn two_people_share_a_project() {
+    use dolisty::cloud::shares::Shares;
+    use dolisty::core::model::ShareSettings;
+    use dolisty::core::ops::AddContext;
+    use dolisty::core::parser;
+    use std::sync::Arc;
+
+    let Ok(folder) = std::env::var("DOLISTY_WEBDAV_TEST") else {
+        return;
+    };
+    let address = format!("{folder}/Party.dolisty");
+    let _ = std::process::Command::new("curl")
+        .args(["-s", "-o", "/dev/null", "-X", "DELETE", &address])
+        .status();
+    let now = chrono::Local::now().naive_local();
+    let add = |d: &mut AppData, text: &str| {
+        d.add_parsed(parser::parse(text, now), &AddContext::default())
+            .unwrap()
+    };
+    let mut ondrej = AppData::default();
+    dolisty::core::store::normalise(&mut ondrej);
+    ondrej.settings.your_name = "Ondrej".into();
+    add(&mut ondrej, "Book venue +Anna #Party");
+    add(&mut ondrej, "Private errand #Home");
+    let party = ondrej.project_by_name("Party").unwrap().id.clone();
+    let share = |project_id: &str| ShareSettings {
+        project_id: project_id.into(),
+        webdav_url: address.clone(),
+        passphrase: "party passphrase".into(),
+        ..Default::default()
+    };
+    ondrej.settings.shares.push(share(&party));
+    let mut anna = AppData::default();
+    dolisty::core::store::normalise(&mut anna);
+    anna.settings.your_name = "Anna".into();
+    add(&mut anna, "Anna's own task");
+    anna.settings.shares.push(share(""));
+
+    let wake: Arc<dyn Fn() + Send + std::marker::Sync> = Arc::new(|| {});
+    let mut so = Shares::default();
+    let mut sa = Shares::default();
+    let until = |what: &str, check: &mut dyn FnMut() -> bool| {
+        let start = Instant::now();
+        while !check() {
+            assert!(
+                start.elapsed() < Duration::from_secs(40),
+                "{what} took too long"
+            );
+            std::thread::sleep(Duration::from_millis(200));
+        }
+    };
+    so.tick(&mut ondrej, wake.clone(), &mut |_| {});
+    so.publish(&ondrej);
+    until("the first upload", &mut || {
+        so.tick(&mut ondrej, wake.clone(), &mut |_| {});
+        so.status(&ondrej.settings.shares[0])
+            .is_some_and(|s| !s.busy && s.last_sync.is_some())
+    });
+    until("joining", &mut || {
+        sa.tick(&mut anna, wake.clone(), &mut |_| {});
+        by_title(&anna, "Book venue").is_some()
+    });
+    assert_eq!(anna.settings.shares[0].project_id, party);
+    assert!(by_title(&anna, "Private errand").is_none());
+    assert_eq!(
+        by_title(&anna, "Book venue").unwrap().assignee.as_deref(),
+        Some("Anna")
+    );
+    // Anna adds a task and finishes the venue; Ondrej sees both.
+    std::thread::sleep(Duration::from_millis(20));
+    let ctx = AddContext {
+        project_id: Some(party.clone()),
+        ..AddContext::default()
+    };
+    anna.add_parsed(parser::parse("Order cake +Ondrej", now), &ctx);
+    let venue = by_title(&anna, "Book venue").unwrap().id.clone();
+    let t = anna.tasks.iter_mut().find(|t| t.id == venue).unwrap();
+    t.is_checked = true;
+    t.updated_at = chrono::Utc::now();
+    sa.tick(&mut anna, wake.clone(), &mut |_| {});
+    sa.publish(&anna);
+    until("Anna's changes", &mut || {
+        sa.tick(&mut anna, wake.clone(), &mut |_| {});
+        so.poke();
+        so.tick(&mut ondrej, wake.clone(), &mut |_| {});
+        by_title(&ondrej, "Order cake").is_some()
+            && by_title(&ondrej, "Book venue").unwrap().is_checked
+    });
+    assert!(by_title(&ondrej, "Anna's own task").is_none());
+    assert!(by_title(&ondrej, "Private errand").is_some());
+    let members = &ondrej
+        .projects
+        .iter()
+        .find(|p| p.id == party)
+        .unwrap()
+        .members;
+    assert!(members.contains(&"Anna".to_string()), "{members:?}");
 }

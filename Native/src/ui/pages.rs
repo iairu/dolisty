@@ -809,6 +809,7 @@ impl App {
 
             self.settings_more(ui);
             self.settings_cloud(ui);
+            self.settings_sharing(ui);
             self.settings_assistant(ui);
             #[cfg(not(target_arch = "wasm32"))]
             self.settings_claude(ui);

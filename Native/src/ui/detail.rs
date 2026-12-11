@@ -465,6 +465,51 @@ impl App {
                 edit.request_focus();
             }
         });
+        self.detail_assignee(ui, d, task, full);
+    }
+
+    /// Who the task is for: anyone already known, or a new name.
+    fn detail_assignee(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task, full: f32) {
+        let p = self.pal;
+        field_label(ui, &p, t("Assigned to"));
+        if let Some(name) = &task.assignee {
+            let me = self.data.settings.your_name.trim();
+            let text = if !me.is_empty() && name.eq_ignore_ascii_case(me) {
+                tf!("{name} (you)  ×", name = name)
+            } else {
+                format!("{name}  ×")
+            };
+            if widgets::chip(ui, &text, p.p3, p.p3.gamma_multiply(0.14))
+                .on_hover_text(t("Unassign"))
+                .clicked()
+            {
+                self.edit_task(&task.id, "assignee", |t| t.assignee = None);
+            }
+            return;
+        }
+        let people = self.data.people();
+        ui.horizontal_wrapped(|ui| {
+            for name in &people {
+                if ui.small_button(name).clicked() {
+                    let name = name.clone();
+                    self.edit_task(&task.id, "assignee", |t| t.assignee = Some(name));
+                }
+            }
+            let edit = ui.add(
+                egui::TextEdit::singleline(&mut d.assignee_input)
+                    .hint_text(t("Type a name, press Enter"))
+                    .desired_width(if people.is_empty() { full } else { 160.0 })
+                    .id(Id::unique("detail-assignee")),
+            );
+            if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
+                let typed = d.assignee_input.trim().trim_start_matches('+').trim();
+                if !typed.is_empty() {
+                    let name = self.data.member_name(typed);
+                    self.edit_task(&task.id, "assignee", |t| t.assignee = Some(name));
+                }
+                d.assignee_input.clear();
+            }
+        });
     }
 
     /// Deadline, duration, reminders and Someday.
@@ -932,6 +977,14 @@ impl App {
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     ui.horizontal(|ui| {
+                        if !comment.author.is_empty() && comment.author != "User" {
+                            ui.label(
+                                egui::RichText::new(&comment.author)
+                                    .font(theme::body(11.5))
+                                    .strong()
+                                    .color(p.text),
+                            );
+                        }
                         ui.label(
                             egui::RichText::new(
                                 comment
@@ -966,8 +1019,14 @@ impl App {
             if (widgets::primary_button(ui, &p, t("Comment")).clicked() || enter)
                 && !d.comment_input.trim().is_empty()
             {
+                let name = self.data.settings.your_name.trim();
                 let comment = Comment {
                     text: std::mem::take(&mut d.comment_input).trim().to_string(),
+                    author: if name.is_empty() {
+                        "User".into()
+                    } else {
+                        name.to_string()
+                    },
                     ..Comment::default()
                 };
                 self.edit_task(&task.id, "comments", |t| t.comments.push(comment));

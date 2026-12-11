@@ -1192,6 +1192,47 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func weekStart(day: String)  -> String
     
+    /**
+     * Everyone a task can be assigned to: you, the members of shared
+     * projects and anyone assigned before.
+     */
+    func people()  -> [String]
+    
+    /**
+     * Assign a task to someone, or to nobody with `None`. A typed name
+     * takes the spelling of someone already known ("anna" → "Anna").
+     */
+    func setAssignee(id: String, name: String?)  -> Bool
+    
+    func setYourName(name: String) 
+    
+    /**
+     * Share a project through a file at `address` (a WebDAV file or
+     * folder address), or join one with an empty `project_id`. Checks the
+     * server: call it off the main thread. Returns an error, or `None`.
+     */
+    func shareProject(projectId: String, address: String, user: String, password: String, passphrase: String)  -> String?
+    
+    /**
+     * Look at the shared files now.
+     */
+    func shareSyncNow() 
+    
+    /**
+     * The shared projects on this device.
+     */
+    func shares()  -> [ShareInfo]
+    
+    /**
+     * Stop sharing a project on this device. Its tasks stay.
+     */
+    func stopShare(projectId: String) 
+    
+    /**
+     * How the others in a shared project see you.
+     */
+    func yourName()  -> String
+    
 }
 /**
  * The open data, shared by every screen of the app.
@@ -2660,6 +2701,109 @@ open func weekStart(day: String) -> String  {
 })
 }
     
+    /**
+     * Everyone a task can be assigned to: you, the members of shared
+     * projects and anyone assigned before.
+     */
+open func people() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_people(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Assign a task to someone, or to nobody with `None`. A typed name
+     * takes the spelling of someone already known ("anna" → "Anna").
+     */
+open func setAssignee(id: String, name: String?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_assignee(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+open func setYourName(name: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_your_name(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Share a project through a file at `address` (a WebDAV file or
+     * folder address), or join one with an empty `project_id`. Checks the
+     * server: call it off the main thread. Returns an error, or `None`.
+     */
+open func shareProject(projectId: String, address: String, user: String, password: String, passphrase: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_share_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),
+        FfiConverterString.lower(address),
+        FfiConverterString.lower(user),
+        FfiConverterString.lower(password),
+        FfiConverterString.lower(passphrase),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Look at the shared files now.
+     */
+open func shareSyncNow()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_share_sync_now(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * The shared projects on this device.
+     */
+open func shares() -> [ShareInfo]  {
+    return try!  FfiConverterSequenceTypeShareInfo.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_shares(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Stop sharing a project on this device. Its tasks stay.
+     */
+open func stopShare(projectId: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_stop_share(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * How the others in a shared project see you.
+     */
+open func yourName() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_your_name(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 
     
 }
@@ -3761,6 +3905,99 @@ public func FfiConverterTypeReminderItem_lift(_ buf: RustBuffer) throws -> Remin
 }
 
 
+/**
+ * A shared project, as Settings and the project screen show it.
+ */
+public struct ShareInfo: Equatable, Hashable {
+    /**
+     * Empty until a joined project has been read.
+     */
+    public var projectId: String
+    public var projectName: String
+    public var address: String
+    public var user: String
+    public var members: [String]
+    public var busy: Bool
+    /**
+     * "Last synced at 10:42:05."
+     */
+    public var lastSync: String?
+    public var error: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Empty until a joined project has been read.
+         */projectId: String, projectName: String, address: String, user: String, members: [String], busy: Bool, 
+        /**
+         * "Last synced at 10:42:05."
+         */lastSync: String?, error: String?) {
+        self.projectId = projectId
+        self.projectName = projectName
+        self.address = address
+        self.user = user
+        self.members = members
+        self.busy = busy
+        self.lastSync = lastSync
+        self.error = error
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ShareInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeShareInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ShareInfo {
+        return
+            try ShareInfo(
+                projectId: FfiConverterString.read(from: &buf), 
+                projectName: FfiConverterString.read(from: &buf), 
+                address: FfiConverterString.read(from: &buf), 
+                user: FfiConverterString.read(from: &buf), 
+                members: FfiConverterSequenceString.read(from: &buf), 
+                busy: FfiConverterBool.read(from: &buf), 
+                lastSync: FfiConverterOptionString.read(from: &buf), 
+                error: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ShareInfo, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.projectId, into: &buf)
+        FfiConverterString.write(value.projectName, into: &buf)
+        FfiConverterString.write(value.address, into: &buf)
+        FfiConverterString.write(value.user, into: &buf)
+        FfiConverterSequenceString.write(value.members, into: &buf)
+        FfiConverterBool.write(value.busy, into: &buf)
+        FfiConverterOptionString.write(value.lastSync, into: &buf)
+        FfiConverterOptionString.write(value.error, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeShareInfo_lift(_ buf: RustBuffer) throws -> ShareInfo {
+    return try FfiConverterTypeShareInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeShareInfo_lower(_ value: ShareInfo) -> RustBuffer {
+    return FfiConverterTypeShareInfo.lower(value)
+}
+
+
 public struct StatsInfo: Equatable, Hashable {
     public var perDay: [DayCount]
     public var focusPerDay: [DayCount]
@@ -4067,6 +4304,10 @@ public struct TaskDetail: Equatable, Hashable {
     public var projectId: String?
     public var projectName: String
     public var tags: [String]
+    /**
+     * Who it is for in a shared project.
+     */
+    public var assignee: String?
     public var reminders: [ReminderItem]
     /**
      * "Every week", "Every Monday and Friday".
@@ -4089,7 +4330,10 @@ public struct TaskDetail: Equatable, Hashable {
          */dueDate: String?, 
         /**
          * `HH:MM`.
-         */dueTime: String?, dueLabel: String?, deadline: String?, durationLabel: String?, projectId: String?, projectName: String, tags: [String], reminders: [ReminderItem], 
+         */dueTime: String?, dueLabel: String?, deadline: String?, durationLabel: String?, projectId: String?, projectName: String, tags: [String], 
+        /**
+         * Who it is for in a shared project.
+         */assignee: String?, reminders: [ReminderItem], 
         /**
          * "Every week", "Every Monday and Friday".
          */`repeat`: String?, location: Place?, locationLabel: String?, someday: Bool, parentId: String?, subtasks: [TaskRow]) {
@@ -4106,6 +4350,7 @@ public struct TaskDetail: Equatable, Hashable {
         self.projectId = projectId
         self.projectName = projectName
         self.tags = tags
+        self.assignee = assignee
         self.reminders = reminders
         self.`repeat` = `repeat`
         self.location = location
@@ -4144,6 +4389,7 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
                 projectId: FfiConverterOptionString.read(from: &buf), 
                 projectName: FfiConverterString.read(from: &buf), 
                 tags: FfiConverterSequenceString.read(from: &buf), 
+                assignee: FfiConverterOptionString.read(from: &buf), 
                 reminders: FfiConverterSequenceTypeReminderItem.read(from: &buf), 
                 repeat: FfiConverterOptionString.read(from: &buf), 
                 location: FfiConverterOptionTypePlace.read(from: &buf), 
@@ -4168,6 +4414,7 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.projectId, into: &buf)
         FfiConverterString.write(value.projectName, into: &buf)
         FfiConverterSequenceString.write(value.tags, into: &buf)
+        FfiConverterOptionString.write(value.assignee, into: &buf)
         FfiConverterSequenceTypeReminderItem.write(value.reminders, into: &buf)
         FfiConverterOptionString.write(value.`repeat`, into: &buf)
         FfiConverterOptionTypePlace.write(value.location, into: &buf)
@@ -4222,6 +4469,10 @@ public struct TaskRow: Equatable, Hashable {
     public var projectColor: String
     public var tags: [String]
     /**
+     * Who it is for in a shared project.
+     */
+    public var assignee: String?
+    /**
      * 0 for a top-level task, 1 for its subtasks, and so on.
      */
     public var depth: UInt32
@@ -4262,6 +4513,9 @@ public struct TaskRow: Equatable, Hashable {
          * Empty in the project's own list and for Inbox tasks.
          */projectName: String, projectColor: String, tags: [String], 
         /**
+         * Who it is for in a shared project.
+         */assignee: String?, 
+        /**
          * 0 for a top-level task, 1 for its subtasks, and so on.
          */depth: UInt32, subtasksDone: UInt32, subtasksTotal: UInt32, collapsed: Bool, hasLocation: Bool, recurring: Bool, hasNotes: Bool, hasReminder: Bool, 
         /**
@@ -4281,6 +4535,7 @@ public struct TaskRow: Equatable, Hashable {
         self.projectName = projectName
         self.projectColor = projectColor
         self.tags = tags
+        self.assignee = assignee
         self.depth = depth
         self.subtasksDone = subtasksDone
         self.subtasksTotal = subtasksTotal
@@ -4325,6 +4580,7 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
                 projectName: FfiConverterString.read(from: &buf), 
                 projectColor: FfiConverterString.read(from: &buf), 
                 tags: FfiConverterSequenceString.read(from: &buf), 
+                assignee: FfiConverterOptionString.read(from: &buf), 
                 depth: FfiConverterUInt32.read(from: &buf), 
                 subtasksDone: FfiConverterUInt32.read(from: &buf), 
                 subtasksTotal: FfiConverterUInt32.read(from: &buf), 
@@ -4355,6 +4611,7 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
         FfiConverterString.write(value.projectName, into: &buf)
         FfiConverterString.write(value.projectColor, into: &buf)
         FfiConverterSequenceString.write(value.tags, into: &buf)
+        FfiConverterOptionString.write(value.assignee, into: &buf)
         FfiConverterUInt32.write(value.depth, into: &buf)
         FfiConverterUInt32.write(value.subtasksDone, into: &buf)
         FfiConverterUInt32.write(value.subtasksTotal, into: &buf)
@@ -5079,6 +5336,31 @@ fileprivate struct FfiConverterSequenceTypeReminderItem: FfiConverterRustBuffer 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeShareInfo: FfiConverterRustBuffer {
+    typealias SwiftType = [ShareInfo]
+
+    public static func write(_ value: [ShareInfo], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeShareInfo.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ShareInfo] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ShareInfo]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeShareInfo.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeSyncPeer: FfiConverterRustBuffer {
     typealias SwiftType = [SyncPeer]
 
@@ -5525,6 +5807,30 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_week_start() != 54682) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_people() != 61367) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_assignee() != 58877) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_your_name() != 21415) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_share_project() != 34198) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_share_sync_now() != 55698) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_shares() != 63006) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_stop_share() != 26641) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_your_name() != 3399) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_constructor_dolisty_open() != 19563) {

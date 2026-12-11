@@ -170,6 +170,46 @@ impl AppData {
             .map(|p| p.name.clone())
             .unwrap_or_else(|| t("Inbox").into())
     }
+    /// Every name tasks can be assigned to: you, the members of shared
+    /// projects and anyone already assigned, without repeats.
+    pub fn people(&self) -> Vec<String> {
+        let mut out: Vec<String> = Vec::new();
+        let names = std::iter::once(self.settings.your_name.trim().to_string())
+            .chain(self.projects.iter().flat_map(|p| p.members.iter().cloned()))
+            .chain(self.tasks.iter().filter_map(|t| t.assignee.clone()));
+        for name in names {
+            let name = name.trim().to_string();
+            if !name.is_empty() && !out.iter().any(|n| n.to_lowercase() == name.to_lowercase()) {
+                out.push(name);
+            }
+        }
+        out
+    }
+
+    /// How a typed name is written for an assignee: the spelling of someone
+    /// already known ("anna" or "Anna" for "Anna Novak"), else as typed with
+    /// a capital first letter.
+    pub fn member_name(&self, typed: &str) -> String {
+        let typed = typed.trim();
+        let key = typed.to_lowercase();
+        let people = self.people();
+        if let Some(found) = people.iter().find(|n| n.to_lowercase() == key) {
+            return found.clone();
+        }
+        if let Some(found) = people.iter().find(|n| {
+            n.split_whitespace()
+                .next()
+                .is_some_and(|first| first.to_lowercase() == key)
+        }) {
+            return found.clone();
+        }
+        let mut chars = typed.chars();
+        match chars.next() {
+            Some(c) => c.to_uppercase().chain(chars).collect(),
+            None => String::new(),
+        }
+    }
+
     pub fn project_by_name(&self, name: &str) -> Option<&Project> {
         let key = name.to_lowercase();
         self.projects
@@ -265,6 +305,7 @@ impl AppData {
         task.due_time = parsed.due_time;
         task.deadline = parsed.deadline;
         task.duration = parsed.duration;
+        task.assignee = parsed.assignee.map(|name| self.member_name(&name));
         task.is_recurring = parsed.rule.is_some();
         task.recurrence_rule = parsed.rule;
         task.parent_id = ctx.parent_id.clone();

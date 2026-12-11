@@ -11,7 +11,12 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::JsFuture;
 
-async fn fetch(url: &str, method: &str, body: Option<&str>, signal: Option<&web_sys::AbortSignal>) -> Result<web_sys::Response, String> {
+async fn fetch(
+    url: &str,
+    method: &str,
+    body: Option<&str>,
+    signal: Option<&web_sys::AbortSignal>,
+) -> Result<web_sys::Response, String> {
     let init = web_sys::RequestInit::new();
     init.set_method(method);
     if let Some(body) = body {
@@ -23,7 +28,12 @@ async fn fetch(url: &str, method: &str, body: Option<&str>, signal: Option<&web_
     let window = web_sys::window().ok_or("No window")?;
     let response = JsFuture::from(window.fetch_with_str_and_init(url, &init))
         .await
-        .map_err(|_| crate::i18n::t("No answer. Is Ollama running, and does it allow this page (OLLAMA_ORIGINS)?").to_string())?;
+        .map_err(|_| {
+            crate::i18n::t(
+                "No answer. Is Ollama running, and does it allow this page (OLLAMA_ORIGINS)?",
+            )
+            .to_string()
+        })?;
     response
         .dyn_into::<web_sys::Response>()
         .map_err(|_| "Not a response".to_string())
@@ -160,11 +170,15 @@ async fn chat(
     tx: &Sender<Event>,
     wake: &impl Fn(),
 ) -> Result<(), String> {
-    let body = serde_json::json!({ "model": model, "messages": messages, "stream": true }).to_string();
+    let body =
+        serde_json::json!({ "model": model, "messages": messages, "stream": true }).to_string();
     let response = fetch(&format!("{url}/api/chat"), "POST", Some(&body), signal).await?;
     if response.status() != 200 {
         let status = response.status();
-        return Err(api_error(status, &text(&response).await.unwrap_or_default()));
+        return Err(api_error(
+            status,
+            &text(&response).await.unwrap_or_default(),
+        ));
     }
     let stream = response.body().ok_or("No answer")?;
     let reader: web_sys::ReadableStreamDefaultReader = stream
@@ -177,9 +191,9 @@ async fn chat(
         if stop.get() {
             return Ok(());
         }
-        let chunk = JsFuture::from(reader.read())
-            .await
-            .map_err(|e| crate::i18n::tf!("The answer broke off: {error}", error = format!("{e:?}")))?;
+        let chunk = JsFuture::from(reader.read()).await.map_err(|e| {
+            crate::i18n::tf!("The answer broke off: {error}", error = format!("{e:?}"))
+        })?;
         let done = js_sys::Reflect::get(&chunk, &JsValue::from_str("done"))
             .ok()
             .and_then(|v| v.as_bool())

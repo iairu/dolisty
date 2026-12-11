@@ -434,6 +434,7 @@ private fun OptionsMenu(state: AppState, listId: String) {
                     open = false
                     state.saveTemplate("project", pid, state.data.project(pid)?.name ?: "")
                 })
+                DropdownMenuItem(text = { Text(T("Share project…")) }, onClick = { open = false; state.sharing = pid })
                 DropdownMenuItem(text = { Text(T("Delete project")) }, leadingIcon = { Icon(Icons.Filled.Delete, null) }, onClick = { open = false; state.deleteProject(pid) })
             }
             if (listId.startsWith("filter:")) {
@@ -849,7 +850,7 @@ fun TaskCheck(state: AppState, row: TaskRow, switched: Boolean = true) {
 /** What a task has, in one small line. */
 @Composable
 fun TaskMeta(row: TaskRow) {
-    val has = row.dueLabel != null || row.projectName.isNotEmpty() || row.tags.isNotEmpty() || row.recurring ||
+    val has = row.dueLabel != null || row.projectName.isNotEmpty() || row.tags.isNotEmpty() || row.assignee != null || row.recurring ||
         row.hasLocation || row.hasNotes || row.subtasksTotal > 0u || row.deadlineLabel != null
     if (!has) return
     val small = MaterialTheme.typography.labelMedium
@@ -868,6 +869,7 @@ fun TaskMeta(row: TaskRow) {
         if (row.subtasksTotal > 0u) Text("${row.subtasksDone}/${row.subtasksTotal}", style = small, color = muted)
         if (row.hasLocation) Icon(Icons.Outlined.LocationOn, stringResource(R.string.location), Modifier.size(14.dp), tint = muted)
         if (row.hasNotes) Icon(Icons.AutoMirrored.Outlined.Notes, null, Modifier.size(14.dp), tint = muted)
+        row.assignee?.let { Text("+$it", style = small, color = MaterialTheme.colorScheme.secondary, maxLines = 1) }
         for (tag in row.tags.take(3)) Text("@$tag", style = small, color = MaterialTheme.colorScheme.tertiary, maxLines = 1)
         Spacer(Modifier.weight(1f))
         if (row.projectName.isNotEmpty()) {

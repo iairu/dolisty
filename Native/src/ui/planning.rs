@@ -303,7 +303,7 @@ impl App {
                         None => ui.label(""),
                     };
                     ui.label(
-                        egui::RichText::new(t("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, recurring, someday, subtask, has notes, duration, completed, or words to search for."))
+                        egui::RichText::new(t("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for."))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
@@ -658,7 +658,10 @@ impl App {
             })
             .collect();
         rows.sort_by(|a, b| {
-            a.project.cmp(&b.project).then(a.from.cmp(&b.from)).then(a.title.cmp(&b.title))
+            a.project
+                .cmp(&b.project)
+                .then(a.from.cmp(&b.from))
+                .then(a.title.cmp(&b.title))
         });
         let label_w = if self.narrow() { 120.0 } else { 220.0 };
         let avail = ui.available_width() - side * 2.0;

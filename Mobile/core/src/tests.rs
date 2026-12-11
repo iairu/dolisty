@@ -735,3 +735,21 @@ fn shared_pages_and_emails_land_in_the_inbox() {
     assert_eq!((t.title.as_str(), t.priority, t.notes.as_str()), ("Call Anna", 1, "about the trip"));
     assert!(app.capture(None, Some(" ".into()), None).is_none());
 }
+
+#[test]
+fn tasks_are_assigned_by_name() {
+    let (_d, app) = open();
+    app.set_your_name("Ondrej".into());
+    let id = app.add("Book venue +anna #Party".into(), "inbox".into(), None).unwrap();
+    assert_eq!(app.task(id.clone()).unwrap().assignee.as_deref(), Some("Anna"));
+    assert!(app.set_assignee(id.clone(), Some("ondrej".into())));
+    assert_eq!(app.task(id.clone()).unwrap().assignee.as_deref(), Some("Ondrej"));
+    assert_eq!(app.people(), vec!["Ondrej".to_string()]);
+    assert!(app.set_assignee(id.clone(), None));
+    assert_eq!(app.task(id).unwrap().assignee, None);
+    // A share needs a passphrase long enough before it looks at the server.
+    assert!(app
+        .share_project(String::new(), "https://x/y.dolisty".into(), String::new(), String::new(), "short".into())
+        .is_some());
+    assert!(app.shares().is_empty());
+}
