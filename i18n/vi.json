@@ -882,5 +882,29 @@
   "Zoom": "Thu/Phóng",
   "{app} website": "Trang web {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Hiển thị trong Trung tâm thông báo, kể cả khi Dolisty đã đóng",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS hiển thị chúng ở góc màn hình và giữ trong Trung tâm thông báo, với nút để hoàn thành hoặc hoãn công việc. Tắt: Dolisty hiển thị cửa sổ riêng khi đang chạy."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS hiển thị chúng ở góc màn hình và giữ trong Trung tâm thông báo, với nút để hoàn thành hoặc hoãn công việc. Tắt: Dolisty hiển thị cửa sổ riêng khi đang chạy.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Đã sao chép. Hãy thêm dấu trang trong trình duyệt và dán nội dung này làm địa chỉ.",
+  "Copy the “Save to Dolisty” bookmark": "Sao chép dấu trang “Lưu vào Dolisty”",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty không đọc được {name}. Hãy thả email (.eml), bản sao lưu, bản xuất hoặc danh sách văn bản.",
+  "Dolisty: Today": "Dolisty: Hôm nay",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Thả các email đã lưu dưới dạng tệp .eml vào cửa sổ này để thêm chúng thành công việc: kéo chúng ra từ Thunderbird hoặc Apple Mail, hoặc dùng Tải thư xuống trong Gmail hay Outlook trên web.",
+  "Drop emails to add them as tasks, or exports to import them": "Thả email để thêm thành công việc, hoặc thả bản xuất để nhập",
+  "Follow": "Theo dõi",
+  "Followed by its address": "Theo dõi qua địa chỉ",
+  "https://… or webcal://… address": "Địa chỉ https://… hoặc webcal://…",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Tạo dấu trang mới trong trình duyệt, đặt tên là Lưu vào Dolisty và dán văn bản đã sao chép làm địa chỉ. Bấm vào đó sẽ lưu trang đang đọc thành một công việc.",
+  "no answer": "không có phản hồi",
+  "Nothing left for today.": "Hôm nay không còn gì.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Hoặc theo dõi lịch qua địa chỉ của nó, luôn cập nhật: trong Google Lịch, phần cài đặt của lịch có địa chỉ bí mật ở định dạng iCal; trong Outlook, hãy xuất bản lịch và sao chép liên kết ICS.",
+  "Save from other apps": "Lưu từ ứng dụng khác",
+  "Save to Dolisty": "Lưu vào Dolisty",
+  "Saved to the Inbox.": "Đã lưu vào Hộp thư đến.",
+  "Saved {n} emails to the Inbox.": [
+    "Đã lưu {n} email vào Hộp thư đến."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Lưu trang đang đọc, kèm liên kết và văn bản đã chọn, thành công việc trong Hộp thư đến.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Tập lệnh và ứng dụng khác có thể mở liên kết dolisty:add?text=…; văn bản được đọc như khi thêm nhanh.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Công việc hôm nay. Chạm vòng tròn để hoàn thành, + để thêm.",
+  "{name} is not an email Dolisty can read.": "{name} không phải email Dolisty đọc được.",
+  "Email from {name}": "Email từ {name}"
 }

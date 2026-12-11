@@ -404,6 +404,15 @@ pub fn start() {
             .find_map(|kv| kv.strip_prefix("page="))
             .map(str::to_string);
         let mut sign_in = take_sign_in(&query);
+        // A page sent with the bookmarklet, or shared to the installed app.
+        let mut capture = crate::core::capture::Capture::from_link(&query).filter(|_| !demo);
+        if capture.is_some() {
+            if let Some(w) = window() {
+                if let Ok(history) = w.history() {
+                    let _ = history.replace_state_with_url(&JsValue::NULL, "", Some(&page_address()));
+                }
+            }
+        }
         let result = eframe::WebRunner::new()
             .start(
                 canvas,
@@ -414,6 +423,9 @@ pub fn start() {
                     let mut app = app(demo);
                     if let Some(page) = &page {
                         crate::ui::open_page(&mut app, page);
+                    }
+                    if let Some(c) = capture.take() {
+                        app.capture(c);
                     }
                     if let Some((code, state)) = sign_in.take() {
                         app.finish_cloud_redirect(code, state, page_address());

@@ -54,6 +54,56 @@ const grab = (re, what) => grabFrom(index, re, what);
   if (!re.test(index)) throw new Error("could not find CMP");
   index = index.replace(re, () => "var CMP = " + cmp + ";");
 }
+
+// ---- README.md: the feature gaps comparison, from the same data ----
+{
+  const gaps = readFileSync(join(ROOT, "feature-gaps.html"), "utf8");
+  const GA = grabFrom(gaps, /const APPS=(\[[^\]]*\]);/, "APPS in feature-gaps.html");
+  const GD = grabFrom(gaps, /const D=(\[[\s\S]*?\n\]);/, "D in feature-gaps.html");
+  const rs = [];
+  GD.forEach(([c, fs]) => fs.forEach(([n, st, note]) => rs.push({ c, n, st, note })));
+  const n = rs.length;
+  const pts = (i, list = rs) => list.reduce((a, r) => a + (r.st[i] === "y" ? 1 : r.st[i] === "p" ? 0.5 : 0), 0);
+  const num = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1).replace(/\.5$/, ".5"));
+  const md = (t) => String(t).replace(/<[^>]+>/g, "").replace(/&#8217;/g, "’").replace(/&amp;/g, "&").replace(/\|/g, "\\|");
+  const ord = GA.map((_, i) => i).sort((a, b) => pts(b) - pts(a));
+  const bar = (i) => { const f = Math.round((pts(i) / n) * 20); return "`" + "█".repeat(f) + "░".repeat(20 - f) + "`"; };
+  const name = (i) => (i === 0 ? `**${GA[i]}**` : GA[i]);
+  const sym = { y: "●", p: "◐", n: "○" };
+  let out = `From the [feature gaps page on dolisty.app](https://dolisty.app/feature-gaps): Dolisty against ${GA.length - 1} to-do and notes apps across **${n} features** in ${GD.length} categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free. The [home page](https://dolisty.app/#compare) has the same rows for five of them, with a page for each ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)).\n\n`;
+  out += "This section is generated from `website/feature-gaps.html` by `node Scripts/website_seo.mjs`; edit the data there.\n\n";
+  out += "| App | Score | | Has it | Partly |\n| --- | ---: | --- | ---: | ---: |\n";
+  for (const i of ord) {
+    const p = Math.round((pts(i) / n) * 100) + "%";
+    out += `| ${name(i)} | ${i === 0 ? "**" + p + "**" : p} | ${bar(i)} | ${rs.filter((r) => r.st[i] === "y").length} | ${rs.filter((r) => r.st[i] === "p").length} |\n`;
+  }
+  out += `\n**By category** (points out of the number of features; 🏆 marks the best score):\n\n`;
+  out += `| Category | Features | ${GA.map((_, i) => name(i)).join(" | ")} |\n| --- | ---: |${" ---: |".repeat(GA.length)}\n`;
+  for (const [c] of GD) {
+    const list = rs.filter((r) => r.c === c);
+    const sc = GA.map((_, i) => pts(i, list));
+    const best = Math.max(...sc);
+    out += `| ${c} | ${list.length} | ${sc.map((x, i) => (i === 0 ? `**${num(x)}**` : num(x)) + (x === best ? " 🏆" : "")).join(" | ")} |\n`;
+  }
+  const lead = rs.filter((r) => r.st[0] === "y" && [...r.st.slice(1)].filter((x) => x === "y").length <= 1);
+  const miss = rs.filter((r) => r.st[0] !== "y");
+  out += `\n**Dolisty has, at most one other app does:** ${lead.map((r) => r.n).join(" · ")}.\n\n`;
+  out += `**Dolisty missing or partial:** ${miss.length ? miss.map((r) => r.n + (r.st[0] === "p" ? " (partly)" : "")).join(" · ") : "nothing"}.\n\n`;
+  out += `<details>\n<summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>\n\n`;
+  out += `| Feature | ${GA.join(" | ")} |\n| --- |${" :---: |".repeat(GA.length)}\n`;
+  let lastc = "";
+  for (const r of rs) {
+    if (r.c !== lastc) { out += `| **${r.c}** |${" |".repeat(GA.length)}\n`; lastc = r.c; }
+    out += `| ${md(r.n)} | ${[...r.st].map((k) => sym[k]).join(" | ")} |\n`;
+  }
+  out += `\n**Notes**\n\n` + rs.filter((r) => r.note).map((r) => `* **${md(r.n)}:** ${md(r.note)}`).join("\n") + "\n\n</details>\n";
+  const readmePath = join(ROOT, "..", "README.md");
+  const readme = readFileSync(readmePath, "utf8");
+  if (readme.includes("<!--GAPS-->")) {
+    const a = "<!--GAPS-->", b = "<!--/GAPS-->";
+    writeFileSync(readmePath, readme.slice(0, readme.indexOf(a) + a.length) + "\n" + out + readme.slice(readme.indexOf(b)));
+  }
+}
 const APPS = grab(/var APPS = (\[[^\]]*\]);/, "APPS");
 const CMP = grab(/var CMP = (\[[\s\S]*?\n  \]);/, "CMP");
 const rows = [];

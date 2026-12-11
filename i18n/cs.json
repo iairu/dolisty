@@ -990,5 +990,31 @@
   "Zoom": "Zvětšit",
   "{app} website": "Web {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Zobrazovat je v Oznamovacím centru, i když je Dolisty zavřené",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS je zobrazí v rohu a ponechá v Oznamovacím centru, s tlačítky pro dokončení nebo odložení úkolu. Vypnuto: Dolisty ukazuje vlastní okno, dokud běží."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS je zobrazí v rohu a ponechá v Oznamovacím centru, s tlačítky pro dokončení nebo odložení úkolu. Vypnuto: Dolisty ukazuje vlastní okno, dokud běží.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Zkopírováno. Přidejte v prohlížeči záložku a vložte toto jako její adresu.",
+  "Copy the “Save to Dolisty” bookmark": "Zkopírovat záložku „Uložit do Dolisty“",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty neumí přečíst {name}. Přetáhněte e-mail (.eml), zálohu, export nebo textový seznam.",
+  "Dolisty: Today": "Dolisty: Dnes",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Přetáhněte na toto okno e-maily uložené jako soubory .eml a přidejte je jako úkoly: vytáhněte je z Thunderbirdu nebo Apple Mail, nebo použijte Stáhnout zprávu v Gmailu či Outlooku na webu.",
+  "Drop emails to add them as tasks, or exports to import them": "Přetáhněte e-maily a přidejte je jako úkoly, nebo exporty a importujte je",
+  "Follow": "Sledovat",
+  "Followed by its address": "Sledováno podle adresy",
+  "https://… or webcal://… address": "Adresa https://… nebo webcal://…",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Vytvořte v prohlížeči novou záložku, pojmenujte ji Uložit do Dolisty a jako adresu vložte zkopírovaný text. Kliknutím na ni uložíte čtenou stránku jako úkol.",
+  "no answer": "bez odpovědi",
+  "Nothing left for today.": "Na dnešek už nic nezbývá.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Nebo sledujte kalendář podle jeho adresy, stále aktuální: v Kalendáři Google najdete v jeho nastavení tajnou adresu ve formátu iCal; v Outlooku kalendář publikujte a zkopírujte jeho odkaz ICS.",
+  "Save from other apps": "Ukládání z jiných aplikací",
+  "Save to Dolisty": "Uložit do Dolisty",
+  "Saved to the Inbox.": "Uloženo do Doručených.",
+  "Saved {n} emails to the Inbox.": [
+    "Uložen {n} e-mail do Doručených.",
+    "Uloženy {n} e-maily do Doručených.",
+    "Uloženo {n} e-mailů do Doručených."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Uloží čtenou stránku s odkazem a vybraným textem jako úkol do Doručených.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Skripty a jiné aplikace mohou otevírat odkazy dolisty:add?text=…; text se čte jako rychlé přidání.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Dnešní úkoly. Klepnutím na kroužek úkol splníte, + přidá nový.",
+  "{name} is not an email Dolisty can read.": "{name} není e-mail, který Dolisty umí přečíst.",
+  "Email from {name}": "E-mail od {name}"
 }

@@ -882,5 +882,29 @@
   "Zoom": "拡大/縮小",
   "{app} website": "{app}のWebサイト",
   "Show them in Notification Centre, also when Dolisty is closed": "Dolistyを閉じていても通知センターに表示する",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOSが画面の隅に表示し、通知センターに残します。タスクを完了または再通知するボタン付きです。オフ：Dolistyの起動中は独自のウインドウで表示します。"
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOSが画面の隅に表示し、通知センターに残します。タスクを完了または再通知するボタン付きです。オフ：Dolistyの起動中は独自のウインドウで表示します。",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "コピーしました。ブラウザでブックマークを追加し、これをURLとして貼り付けてください。",
+  "Copy the “Save to Dolisty” bookmark": "「Dolistyに保存」ブックマークをコピー",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "{name} を読み込めません。メール（.eml）、バックアップ、エクスポート、テキストリストをドロップしてください。",
+  "Dolisty: Today": "Dolisty: 今日",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": ".eml ファイルとして保存したメールをこのウィンドウにドロップするとタスクとして追加されます。Thunderbird や Apple Mail からドラッグするか、Web 版の Gmail や Outlook の「メッセージをダウンロード」を使ってください。",
+  "Drop emails to add them as tasks, or exports to import them": "メールをドロップしてタスクとして追加、エクスポートをドロップして読み込み",
+  "Follow": "購読",
+  "Followed by its address": "URLで購読中",
+  "https://… or webcal://… address": "https://… または webcal://… のURL",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "ブラウザで新しいブックマークを作り、名前を「Dolistyに保存」にして、コピーしたテキストをURLとして貼り付けてください。クリックすると、読んでいるページがタスクとして保存されます。",
+  "no answer": "応答なし",
+  "Nothing left for today.": "今日の残りはありません。",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "または、URLでカレンダーを購読して常に最新に保てます。Google カレンダーでは設定に iCal 形式の非公開URLがあります。Outlook ではカレンダーを公開して ICS リンクをコピーします。",
+  "Save from other apps": "他のアプリから保存",
+  "Save to Dolisty": "Dolistyに保存",
+  "Saved to the Inbox.": "受信箱に保存しました。",
+  "Saved {n} emails to the Inbox.": [
+    "{n} 件のメールを受信箱に保存しました。"
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "読んでいるページを、リンクと選択したテキストと一緒にタスクとして受信箱に保存します。",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "スクリプトや他のアプリから dolisty:add?text=… リンクを開けます。テキストはクイック追加と同じように読み取られます。",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "今日のタスク。丸をタップで完了、+ で追加。",
+  "{name} is not an email Dolisty can read.": "{name} は Dolisty が読めるメールではありません。",
+  "Email from {name}": "{name} からのメール"
 }

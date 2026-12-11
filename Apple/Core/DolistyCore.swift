@@ -715,6 +715,14 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func alarms(hours: UInt32, limit: UInt32)  -> [Alarm]
     
+    /**
+     * Text, a web page or an email shared from another app, added to the
+     * Inbox (see `dolisty::core::capture`). A subject or page title is the
+     * title as it is; without one the text's first line is read like quick
+     * add. The rest of the text and the link go to the notes.
+     */
+    func capture(title: String?, text: String?, url: String?)  -> String?
+    
     func cloudInfo()  -> CloudInfo
     
     /**
@@ -1321,6 +1329,24 @@ open func alarms(hours: UInt32, limit: UInt32) -> [Alarm]  {
             self.uniffiCloneHandle(),
         FfiConverterUInt32.lower(hours),
         FfiConverterUInt32.lower(limit),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Text, a web page or an email shared from another app, added to the
+     * Inbox (see `dolisty::core::capture`). A subject or page title is the
+     * title as it is; without one the text's first line is read like quick
+     * add. The rest of the text and the link go to the notes.
+     */
+open func capture(title: String?, text: String?, url: String?) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_capture(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionString.lower(title),
+        FfiConverterOptionString.lower(text),
+        FfiConverterOptionString.lower(url),uniffiCallStatus
     )
 })
 }
@@ -5193,6 +5219,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_alarms() != 61720) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_capture() != 61035) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_cloud_info() != 23520) {

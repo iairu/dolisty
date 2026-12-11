@@ -27,7 +27,7 @@ Deploy: a Vercel project with **Root Directory** set to `website` and **Framewor
 
 ## SEO
 
-The comparison data lives in `feature-gaps.html` (its `APPS` and `D` arrays); the script copies the rows for the home page's six apps into `CMP` in `index.html`, so both pages show the same percentages. Do not edit `CMP` by hand. The FAQ on the home page is the source of truth for the FAQ. After changing either, run
+The comparison data lives in `feature-gaps.html` (its `APPS` and `D` arrays); the script copies the rows for the home page's six apps into `CMP` in `index.html`, so both pages show the same percentages, and writes the whole comparison into the repository's `README.md` (between `<!--GAPS-->` markers). Do not edit `CMP` by hand. The FAQ on the home page is the source of truth for the FAQ. After changing either, run
 
 ```
 node Scripts/website_seo.mjs

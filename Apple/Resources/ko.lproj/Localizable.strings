@@ -105,6 +105,7 @@
 "repeat_yearly" = "매년";
 "repeats" = "반복";
 "save" = "저장";
+"saved_to_inbox" = "받은 편지함에 저장했습니다.";
 "search" = "검색";
 "search_hint" = "작업 검색";
 "settings" = "설정";
@@ -140,3 +141,8 @@
 "waiting_sync" = "동기화 대기 중.";
 "when_arriving" = "도착할 때";
 "when_leaving" = "떠날 때";
+"widget_add" = "작업 추가";
+"widget_complete" = "완료";
+"widget_description" = "오늘의 작업. 동그라미를 눌러 완료, +로 추가.";
+"widget_empty" = "오늘 남은 일이 없습니다.";
+"widget_name" = "Dolisty: 오늘";

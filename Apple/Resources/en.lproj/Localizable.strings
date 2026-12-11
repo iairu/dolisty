@@ -105,6 +105,7 @@
 "repeat_yearly" = "Yearly";
 "repeats" = "Repeats";
 "save" = "Save";
+"saved_to_inbox" = "Saved to the Inbox.";
 "search" = "Search";
 "search_hint" = "Search tasks";
 "settings" = "Settings";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Waiting to sync.";
 "when_arriving" = "Arriving";
 "when_leaving" = "Leaving";
+"widget_add" = "Add a task";
+"widget_complete" = "Complete";
+"widget_description" = "Today's tasks. Tap the circle to complete one, + to add one.";
+"widget_empty" = "Nothing left for today.";
+"widget_name" = "Dolisty: Today";

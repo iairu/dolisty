@@ -990,5 +990,31 @@
   "Zoom": "Масштаб",
   "{app} website": "Сайт {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Показувати в Центрі сповіщень, навіть коли Dolisty закрито",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS показує їх у куті й зберігає в Центрі сповіщень, з кнопками, щоб виконати або відкласти завдання. Вимкнено: Dolisty показує власне вікно, поки працює."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS показує їх у куті й зберігає в Центрі сповіщень, з кнопками, щоб виконати або відкласти завдання. Вимкнено: Dolisty показує власне вікно, поки працює.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Скопійовано. Додайте закладку в браузері та вставте це як її адресу.",
+  "Copy the “Save to Dolisty” bookmark": "Скопіювати закладку «Зберегти в Dolisty»",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty не може прочитати {name}. Перетягніть лист (.eml), резервну копію, експорт або текстовий список.",
+  "Dolisty: Today": "Dolisty: Сьогодні",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Перетягніть у це вікно листи, збережені як файли .eml, щоб додати їх як завдання: витягніть їх із Thunderbird або Apple Mail чи скористайтеся «Завантажити повідомлення» в Gmail або вебверсії Outlook.",
+  "Drop emails to add them as tasks, or exports to import them": "Перетягніть листи, щоб додати їх як завдання, або експорти, щоб імпортувати їх",
+  "Follow": "Підписатися",
+  "Followed by its address": "Підписка за адресою",
+  "https://… or webcal://… address": "Адреса https://… або webcal://…",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Створіть у браузері нову закладку, назвіть її «Зберегти в Dolisty» та вставте скопійований текст як адресу. Натискання на неї зберігає відкриту сторінку як завдання.",
+  "no answer": "немає відповіді",
+  "Nothing left for today.": "На сьогодні нічого не лишилося.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Або підпишіться на календар за його адресою, він завжди буде актуальним: у Google Календарі в його налаштуваннях є секретна адреса у форматі iCal; в Outlook опублікуйте календар і скопіюйте посилання ICS.",
+  "Save from other apps": "Збереження з інших застосунків",
+  "Save to Dolisty": "Зберегти в Dolisty",
+  "Saved to the Inbox.": "Збережено у «Вхідні».",
+  "Saved {n} emails to the Inbox.": [
+    "{n} лист збережено у «Вхідні».",
+    "{n} листи збережено у «Вхідні».",
+    "{n} листів збережено у «Вхідні»."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Зберігає відкриту сторінку з посиланням і виділеним текстом як завдання у «Вхідні».",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Скрипти та інші застосунки можуть відкривати посилання dolisty:add?text=…; текст читається як під час швидкого додавання.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Завдання на сьогодні. Торкніться кружечка, щоб виконати, + щоб додати.",
+  "{name} is not an email Dolisty can read.": "{name} — не лист, який Dolisty може прочитати.",
+  "Email from {name}": "Лист від {name}"
 }

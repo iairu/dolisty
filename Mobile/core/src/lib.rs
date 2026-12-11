@@ -945,6 +945,22 @@ impl Dolisty {
         Some(id)
     }
 
+    /// Text, a web page or an email shared from another app, added to the
+    /// Inbox (see `dolisty::core::capture`). A subject or page title is the
+    /// title as it is; without one the text's first line is read like quick
+    /// add. The rest of the text and the link go to the notes.
+    pub fn capture(&self, title: Option<String>, text: Option<String>, url: Option<String>) -> Option<String> {
+        let c = dolisty::core::capture::Capture::from_parts(title.as_deref(), text.as_deref(), url.as_deref())?;
+        let mut s = self.lock();
+        s.checkpoint(dolisty::i18n::t("Save to Dolisty"));
+        let Some(id) = c.add(&mut s.data, &AddContext::default(), ops::now()) else {
+            s.history.discard();
+            return None;
+        };
+        s.commit();
+        Some(id)
+    }
+
     // -- One task -----------------------------------------------------------
 
     pub fn task(&self, id: String) -> Option<TaskDetail> {

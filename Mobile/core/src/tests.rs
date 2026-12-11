@@ -713,3 +713,25 @@ fn two_devices_sync_through_dropbox() {
     }
     assert!(ok, "a never got the task back: {:?}", a.cloud_info());
 }
+
+#[test]
+fn shared_pages_and_emails_land_in_the_inbox() {
+    let (_d, app) = open();
+    // A page from a browser: the title as it is, the link in the notes.
+    let id = app
+        .capture(
+            Some("Plans for today #rust".into()),
+            None,
+            Some("https://example.com/post".into()),
+        )
+        .unwrap();
+    let t = app.task(id).unwrap();
+    assert_eq!(t.title, "Plans for today #rust");
+    assert_eq!(t.notes, "https://example.com/post");
+    assert!(t.due_date.is_none());
+    // Chat text: read like quick add.
+    let id = app.capture(None, Some("Call Anna p1\nabout the trip".into()), None).unwrap();
+    let t = app.task(id).unwrap();
+    assert_eq!((t.title.as_str(), t.priority, t.notes.as_str()), ("Call Anna", 1, "about the trip"));
+    assert!(app.capture(None, Some(" ".into()), None).is_none());
+}

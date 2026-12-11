@@ -882,5 +882,29 @@
   "Zoom": "Perbesar",
   "{app} website": "Situs web {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Tampilkan di Pusat Pemberitahuan, juga saat Dolisty ditutup",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS menampilkannya di sudut dan menyimpannya di Pusat Pemberitahuan, dengan tombol untuk menyelesaikan atau menunda tugas. Mati: Dolisty menampilkan jendelanya sendiri selama berjalan."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS menampilkannya di sudut dan menyimpannya di Pusat Pemberitahuan, dengan tombol untuk menyelesaikan atau menunda tugas. Mati: Dolisty menampilkan jendelanya sendiri selama berjalan.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Disalin. Tambahkan bookmark di browser dan tempel ini sebagai alamatnya.",
+  "Copy the “Save to Dolisty” bookmark": "Salin bookmark “Simpan ke Dolisty”",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty tidak dapat membaca {name}. Letakkan email (.eml), cadangan, ekspor, atau daftar teks.",
+  "Dolisty: Today": "Dolisty: Hari ini",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Letakkan email yang disimpan sebagai file .eml di jendela ini untuk menambahkannya sebagai tugas: seret dari Thunderbird atau Apple Mail, atau gunakan Unduh pesan di Gmail atau Outlook versi web.",
+  "Drop emails to add them as tasks, or exports to import them": "Letakkan email untuk menambahkannya sebagai tugas, atau ekspor untuk mengimpornya",
+  "Follow": "Ikuti",
+  "Followed by its address": "Diikuti lewat alamatnya",
+  "https://… or webcal://… address": "Alamat https://… atau webcal://…",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Buat bookmark baru di browser, beri nama Simpan ke Dolisty, lalu tempel teks yang disalin sebagai alamatnya. Mengekliknya menyimpan halaman yang sedang dibaca sebagai tugas.",
+  "no answer": "tidak ada jawaban",
+  "Nothing left for today.": "Tidak ada lagi untuk hari ini.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Atau ikuti kalender lewat alamatnya, selalu terbaru: di Google Kalender, pengaturannya menampilkan alamat rahasia dalam format iCal; di Outlook, publikasikan kalender lalu salin tautan ICS-nya.",
+  "Save from other apps": "Simpan dari aplikasi lain",
+  "Save to Dolisty": "Simpan ke Dolisty",
+  "Saved to the Inbox.": "Disimpan ke Kotak Masuk.",
+  "Saved {n} emails to the Inbox.": [
+    "{n} email disimpan ke Kotak Masuk."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Menyimpan halaman yang sedang dibaca, beserta tautan dan teks yang dipilih, sebagai tugas di Kotak Masuk.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Skrip dan aplikasi lain dapat membuka tautan dolisty:add?text=…; teksnya dibaca seperti tambah cepat.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Tugas hari ini. Ketuk lingkaran untuk menyelesaikan, + untuk menambah.",
+  "{name} is not an email Dolisty can read.": "{name} bukan email yang bisa dibaca Dolisty.",
+  "Email from {name}": "Email dari {name}"
 }

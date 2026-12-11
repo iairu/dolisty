@@ -29,12 +29,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -67,6 +70,11 @@ fun QuickAdd(
     val voiceFailed = stringResource(R.string.voice_failed)
     val micDenied = stringResource(R.string.mic_denied)
     DisposableEffect(Unit) { onDispose { voice.stop() } }
+    // "Add a task" on the home-screen widget: straight to typing.
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(state.quickFocus) {
+        if (state.quickFocus > 0 && parentId == null) runCatching { focus.requestFocus() }
+    }
 
     fun startVoice() {
         if (!voice.available()) return state.toast(noVoice)
@@ -121,7 +129,7 @@ fun QuickAdd(
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).focusRequester(focus),
                 )
                 IconButton(onClick = {
                     if (listening) {

@@ -105,6 +105,7 @@
 "repeat_yearly" = "वार्षिक";
 "repeats" = "दोहराव";
 "save" = "सहेजें";
+"saved_to_inbox" = "इनबॉक्स में सहेजा गया।";
 "search" = "खोजें";
 "search_hint" = "कार्य खोजें";
 "settings" = "सेटिंग्स";
@@ -140,3 +141,8 @@
 "waiting_sync" = "सिंक का इंतज़ार।";
 "when_arriving" = "पहुँचने पर";
 "when_leaving" = "निकलने पर";
+"widget_add" = "कार्य जोड़ें";
+"widget_complete" = "पूरा करें";
+"widget_description" = "आज के कार्य। पूरा करने के लिए गोले पर टैप करें, जोड़ने के लिए +।";
+"widget_empty" = "आज के लिए कुछ नहीं बचा।";
+"widget_name" = "Dolisty: आज";

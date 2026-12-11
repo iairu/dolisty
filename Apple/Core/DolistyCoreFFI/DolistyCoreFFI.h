@@ -283,6 +283,11 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_add_reminder_minutes(uint64_t ptr
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_alarms(uint64_t ptr, uint32_t hours, uint32_t limit, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CAPTURE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CAPTURE
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_capture(uint64_t ptr, RustBuffer title, RustBuffer text, RustBuffer url, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CLOUD_INFO
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_CLOUD_INFO
 RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_cloud_info(uint64_t ptr, RustCallStatus *_Nonnull out_status
@@ -1086,6 +1091,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_add_reminder_minutes(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ALARMS
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_ALARMS
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_alarms(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CAPTURE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_CAPTURE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_capture(void
     
 );
 #endif

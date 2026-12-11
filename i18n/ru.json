@@ -990,5 +990,31 @@
   "Zoom": "Изменить масштаб",
   "{app} website": "Сайт {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Показывать в Центре уведомлений, даже когда Dolisty закрыт",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS показывает их в углу и хранит в Центре уведомлений, с кнопками, чтобы выполнить или отложить задачу. Выключено: Dolisty показывает своё окно, пока запущен."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS показывает их в углу и хранит в Центре уведомлений, с кнопками, чтобы выполнить или отложить задачу. Выключено: Dolisty показывает своё окно, пока запущен.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Скопировано. Добавьте закладку в браузере и вставьте это как её адрес.",
+  "Copy the “Save to Dolisty” bookmark": "Скопировать закладку «Сохранить в Dolisty»",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty не может прочитать {name}. Перетащите письмо (.eml), резервную копию, экспорт или текстовый список.",
+  "Dolisty: Today": "Dolisty: Сегодня",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Перетащите в это окно письма, сохранённые как файлы .eml, чтобы добавить их как задачи: вытащите их из Thunderbird или Apple Mail либо используйте «Скачать письмо» в Gmail или веб-версии Outlook.",
+  "Drop emails to add them as tasks, or exports to import them": "Перетащите письма, чтобы добавить их как задачи, или экспорты, чтобы импортировать их",
+  "Follow": "Подписаться",
+  "Followed by its address": "Подписка по адресу",
+  "https://… or webcal://… address": "Адрес https://… или webcal://…",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Создайте в браузере новую закладку, назовите её «Сохранить в Dolisty» и вставьте скопированный текст как адрес. Нажатие на неё сохраняет открытую страницу как задачу.",
+  "no answer": "нет ответа",
+  "Nothing left for today.": "На сегодня ничего не осталось.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Или подпишитесь на календарь по его адресу, он будет всегда актуален: в Google Календаре в его настройках есть секретный адрес в формате iCal; в Outlook опубликуйте календарь и скопируйте ссылку ICS.",
+  "Save from other apps": "Сохранение из других приложений",
+  "Save to Dolisty": "Сохранить в Dolisty",
+  "Saved to the Inbox.": "Сохранено во «Входящие».",
+  "Saved {n} emails to the Inbox.": [
+    "{n} письмо сохранено во «Входящие».",
+    "{n} письма сохранены во «Входящие».",
+    "{n} писем сохранено во «Входящие»."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Сохраняет открытую страницу со ссылкой и выделенным текстом как задачу во «Входящие».",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Скрипты и другие приложения могут открывать ссылки dolisty:add?text=…; текст читается как при быстром добавлении.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Задачи на сегодня. Нажмите на кружок, чтобы выполнить, + чтобы добавить.",
+  "{name} is not an email Dolisty can read.": "{name} — не письмо, которое Dolisty может прочитать.",
+  "Email from {name}": "Письмо от {name}"
 }

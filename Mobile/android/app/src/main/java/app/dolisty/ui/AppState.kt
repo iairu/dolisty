@@ -46,6 +46,8 @@ class AppState(val app: DolistyApp) {
         private set
     var message by mutableStateOf<String?>(null)
     var quickText by mutableStateOf("")
+    /** Goes up to put the cursor in the add field (the widget's add button). */
+    var quickFocus by mutableIntStateOf(0)
     var search by mutableStateOf<String?>(null)
     var confirm by mutableStateOf<Confirm?>(null)
     var organize by mutableStateOf<Organize?>(null)

@@ -963,5 +963,30 @@
   "Zoom": "Zoomen",
   "{app} website": "{app}-Website",
   "Show them in Notification Centre, also when Dolisty is closed": "In der Mitteilungszentrale anzeigen, auch wenn Dolisty geschlossen ist",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS zeigt sie in der Ecke und behält sie in der Mitteilungszentrale, mit Tasten zum Erledigen oder Verschieben der Aufgabe. Aus: Dolisty zeigt sein eigenes Fenster, solange es läuft."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS zeigt sie in der Ecke und behält sie in der Mitteilungszentrale, mit Tasten zum Erledigen oder Verschieben der Aufgabe. Aus: Dolisty zeigt sein eigenes Fenster, solange es läuft.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Kopiert. Lege im Browser ein Lesezeichen an und füge dies als Adresse ein.",
+  "Copy the “Save to Dolisty” bookmark": "Lesezeichen „In Dolisty speichern“ kopieren",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty kann {name} nicht lesen. Lege eine E-Mail (.eml), eine Sicherung, einen Export oder eine Textliste ab.",
+  "Dolisty: Today": "Dolisty: Heute",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Lege als .eml gespeicherte E-Mails auf diesem Fenster ab, um sie als Aufgaben hinzuzufügen: Ziehe sie aus Thunderbird oder Apple Mail, oder nutze „Nachricht herunterladen“ in Gmail oder Outlook im Web.",
+  "Drop emails to add them as tasks, or exports to import them": "E-Mails ablegen, um sie als Aufgaben hinzuzufügen, oder Exporte, um sie zu importieren",
+  "Follow": "Abonnieren",
+  "Followed by its address": "Über seine Adresse abonniert",
+  "https://… or webcal://… address": "https://…- oder webcal://…-Adresse",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Lege im Browser ein neues Lesezeichen an, nenne es „In Dolisty speichern“ und füge den kopierten Text als Adresse ein. Ein Klick darauf speichert die gerade gelesene Seite als Aufgabe.",
+  "no answer": "keine Antwort",
+  "Nothing left for today.": "Für heute ist nichts mehr übrig.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Oder abonniere einen Kalender über seine Adresse, immer aktuell: In Google Kalender zeigen seine Einstellungen eine geheime Adresse im iCal-Format; in Outlook veröffentlichst du einen Kalender und kopierst seinen ICS-Link.",
+  "Save from other apps": "Aus anderen Apps speichern",
+  "Save to Dolisty": "In Dolisty speichern",
+  "Saved to the Inbox.": "Im Eingang gespeichert.",
+  "Saved {n} emails to the Inbox.": [
+    "{n} E-Mail im Eingang gespeichert.",
+    "{n} E-Mails im Eingang gespeichert."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Speichert die gerade gelesene Seite mit Link und markiertem Text als Aufgabe im Eingang.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Skripte und andere Apps können dolisty:add?text=…-Links öffnen; der Text wird wie beim Schnellen Hinzufügen gelesen.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Die heutigen Aufgaben. Tippe auf den Kreis, um eine zu erledigen, + fügt eine hinzu.",
+  "{name} is not an email Dolisty can read.": "{name} ist keine E-Mail, die Dolisty lesen kann.",
+  "Email from {name}": "E-Mail von {name}"
 }

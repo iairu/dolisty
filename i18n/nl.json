@@ -963,5 +963,30 @@
   "Zoom": "Zoom",
   "{app} website": "Website van {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Toon ze in het berichtencentrum, ook als Dolisty gesloten is",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS toont ze in de hoek en bewaart ze in het berichtencentrum, met knoppen om de taak af te ronden of uit te stellen. Uit: Dolisty toont zijn eigen venster zolang het draait."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS toont ze in de hoek en bewaart ze in het berichtencentrum, met knoppen om de taak af te ronden of uit te stellen. Uit: Dolisty toont zijn eigen venster zolang het draait.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Gekopieerd. Maak een bladwijzer in je browser en plak dit als adres.",
+  "Copy the “Save to Dolisty” bookmark": "Bladwijzer ‘Opslaan in Dolisty’ kopiëren",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty kan {name} niet lezen. Sleep een e-mail (.eml), een back-up, een export of een tekstlijst hierheen.",
+  "Dolisty: Today": "Dolisty: Vandaag",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Sleep e-mails die als .eml-bestand zijn opgeslagen naar dit venster om ze als taken toe te voegen: sleep ze uit Thunderbird of Apple Mail, of gebruik Bericht downloaden in Gmail of Outlook op het web.",
+  "Drop emails to add them as tasks, or exports to import them": "Sleep e-mails hierheen om ze als taken toe te voegen, of exports om ze te importeren",
+  "Follow": "Volgen",
+  "Followed by its address": "Gevolgd via het adres",
+  "https://… or webcal://… address": "https://…- of webcal://…-adres",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Maak een nieuwe bladwijzer in je browser, noem hem Opslaan in Dolisty en plak de gekopieerde tekst als adres. Klik erop om de pagina die je leest als taak op te slaan.",
+  "no answer": "geen antwoord",
+  "Nothing left for today.": "Niets meer voor vandaag.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Of volg een agenda via het adres, altijd actueel: in Google Agenda tonen de instellingen een geheim adres in iCal-indeling; in Outlook publiceer je een agenda en kopieer je de ICS-link.",
+  "Save from other apps": "Opslaan vanuit andere apps",
+  "Save to Dolisty": "Opslaan in Dolisty",
+  "Saved to the Inbox.": "Opgeslagen in Inbox.",
+  "Saved {n} emails to the Inbox.": [
+    "{n} e-mail opgeslagen in Inbox.",
+    "{n} e-mails opgeslagen in Inbox."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Slaat de pagina die je leest, met de link en de geselecteerde tekst, op als taak in Inbox.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Scripts en andere apps kunnen dolisty:add?text=…-links openen; de tekst wordt gelezen zoals bij snel toevoegen.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "De taken van vandaag. Tik op het rondje om er een af te ronden, + om er een toe te voegen.",
+  "{name} is not an email Dolisty can read.": "{name} is geen e-mail die Dolisty kan lezen.",
+  "Email from {name}": "E-mail van {name}"
 }

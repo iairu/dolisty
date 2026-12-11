@@ -882,5 +882,29 @@
   "Zoom": "확대/축소",
   "{app} website": "{app} 웹사이트",
   "Show them in Notification Centre, also when Dolisty is closed": "Dolisty가 닫혀 있어도 알림 센터에 표시",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS가 화면 모서리에 표시하고 알림 센터에 보관하며, 작업을 완료하거나 다시 알림으로 미루는 버튼이 있습니다. 끔: Dolisty가 실행 중일 때 자체 창을 표시합니다."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS가 화면 모서리에 표시하고 알림 센터에 보관하며, 작업을 완료하거나 다시 알림으로 미루는 버튼이 있습니다. 끔: Dolisty가 실행 중일 때 자체 창을 표시합니다.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "복사했습니다. 브라우저에 북마크를 추가하고 이것을 주소로 붙여넣으세요.",
+  "Copy the “Save to Dolisty” bookmark": "‘Dolisty에 저장’ 북마크 복사",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty가 {name}을(를) 읽을 수 없습니다. 이메일(.eml), 백업, 내보내기 파일 또는 텍스트 목록을 놓으세요.",
+  "Dolisty: Today": "Dolisty: 오늘",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": ".eml 파일로 저장한 이메일을 이 창에 놓으면 작업으로 추가됩니다. Thunderbird나 Apple Mail에서 끌어오거나, 웹용 Gmail이나 Outlook에서 메시지 다운로드를 사용하세요.",
+  "Drop emails to add them as tasks, or exports to import them": "이메일을 놓아 작업으로 추가하거나, 내보내기 파일을 놓아 가져오기",
+  "Follow": "구독",
+  "Followed by its address": "주소로 구독 중",
+  "https://… or webcal://… address": "https://… 또는 webcal://… 주소",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "브라우저에서 새 북마크를 만들어 이름을 Dolisty에 저장으로 하고, 복사한 텍스트를 주소로 붙여넣으세요. 누르면 보고 있는 페이지가 작업으로 저장됩니다.",
+  "no answer": "응답 없음",
+  "Nothing left for today.": "오늘 남은 일이 없습니다.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "또는 주소로 캘린더를 구독해 항상 최신 상태로 볼 수 있습니다. Google 캘린더는 설정에 iCal 형식의 비공개 주소가 있고, Outlook은 캘린더를 게시한 뒤 ICS 링크를 복사하면 됩니다.",
+  "Save from other apps": "다른 앱에서 저장",
+  "Save to Dolisty": "Dolisty에 저장",
+  "Saved to the Inbox.": "받은 편지함에 저장했습니다.",
+  "Saved {n} emails to the Inbox.": [
+    "이메일 {n}개를 받은 편지함에 저장했습니다."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "보고 있는 페이지를 링크와 선택한 텍스트와 함께 받은 편지함에 작업으로 저장합니다.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "스크립트와 다른 앱에서 dolisty:add?text=… 링크를 열 수 있습니다. 텍스트는 빠른 추가처럼 읽힙니다.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "오늘의 작업. 동그라미를 눌러 완료, +로 추가.",
+  "{name} is not an email Dolisty can read.": "{name}은(는) Dolisty가 읽을 수 있는 이메일이 아닙니다.",
+  "Email from {name}": "{name}의 이메일"
 }

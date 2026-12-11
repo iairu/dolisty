@@ -105,6 +105,7 @@
 "repeat_yearly" = "Évente";
 "repeats" = "Ismétlések";
 "save" = "Mentés";
+"saved_to_inbox" = "Mentve a Beérkezettek közé.";
 "search" = "Keresés";
 "search_hint" = "Feladatok keresése";
 "settings" = "Beállítások";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Szinkronizálásra vár.";
 "when_arriving" = "Érkezéskor";
 "when_leaving" = "Távozáskor";
+"widget_add" = "Feladat hozzáadása";
+"widget_complete" = "Befejezés";
+"widget_description" = "A mai feladatok. Koppints a körre a teljesítéshez, a + gombbal újat adhatsz hozzá.";
+"widget_empty" = "Mára nem maradt semmi.";
+"widget_name" = "Dolisty: Ma";

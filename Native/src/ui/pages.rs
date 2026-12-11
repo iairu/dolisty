@@ -864,6 +864,8 @@ impl App {
                 ),
             };
 
+            self.settings_capture(ui);
+
             heading(ui, t("Keyboard shortcuts"));
             shortcut_table(ui, &p);
 

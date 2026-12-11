@@ -105,6 +105,7 @@
 "repeat_yearly" = "Anual";
 "repeats" = "Repetări";
 "save" = "Salvați";
+"saved_to_inbox" = "Salvat în Inbox.";
 "search" = "Căutare";
 "search_hint" = "Căutați sarcini";
 "settings" = "Setări";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Se așteaptă sincronizarea.";
 "when_arriving" = "La sosire";
 "when_leaving" = "La plecare";
+"widget_add" = "Adăugați o sarcină";
+"widget_complete" = "Finalizați";
+"widget_description" = "Sarcinile de azi. Atinge cercul pentru a finaliza una, + pentru a adăuga.";
+"widget_empty" = "Nu mai e nimic pentru azi.";
+"widget_name" = "Dolisty: Azi";
