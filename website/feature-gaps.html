@@ -134,7 +134,7 @@ html{scroll-padding-top:76px}
 <div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" stroke-dasharray="170 44" transform="rotate(-62 56 70)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Dolisty feature research · updated 11 Dec 2026</div>
 <h1>Dolisty now ranks first of eleven to-do and notes apps, and it has no cloud of its own</h1>
 <p class="lede">Dolisty covers 96% of the 57 features, ahead of TickTick (91%) and Todoist (88%), and no row is missing outright. But a row marked as present is not always finished. Five features are partial, and 14 of the 57 are still a work in progress: they work, with rough edges that each row marked <span class="bld">In progress</span> spells out. The phone apps are not in the app stores, calendar sync is desktop only and untested against a real Google account, and the translations have not been reviewed by native speakers.</p>
-<p>Version 0.5.7, not released yet, adds two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that terminals find, an assistant that edits tasks, an Integrations page with MCP setup and webhooks, and documentation at dolisty.app/docs. The calendar sync brings back something Todoist dropped: Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;.</p>
+<p>Version 0.5.7 adds two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that terminals find, an assistant that edits tasks, an Integrations page with MCP setup and webhooks, and documentation at dolisty.app/docs. The calendar sync brings back something Todoist dropped: Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;.</p>
 <div class="kp">
 <div class="r"><b id="kDol"></b>Dolisty's coverage of the <span id="kN"></span> features</div>
 <div><b id="kMiss"></b>features Dolisty is missing</div>
@@ -153,7 +153,7 @@ html{scroll-padding-top:76px}
 
 <section class="band" id="matrix"><div class="wrap">
 <h2>Full feature matrix</h2>
-<p>Dolisty is read from master and the 0.5.7 work merged into develop on 11 December 2026, including the Mac, phone and browser apps. OneNote is scored only on what it offers for to-do lists: To Do tags, Outlook task flags and checklists. Its note-taking features are not counted. Notion and Evernote are scored on their built-in task features and their own calendar apps, not on templates made by other people. Other apps are their current paid tier as of December 2026; features behind a paywall still count as present.</p>
+<p>Dolisty is read from version 0.5.7 on 11 December 2026, including the Mac, phone and browser apps. OneNote is scored only on what it offers for to-do lists: To Do tags, Outlook task flags and checklists. Its note-taking features are not counted. Notion and Evernote are scored on their built-in task features and their own calendar apps, not on templates made by other people. Other apps are their current paid tier as of December 2026; features behind a paywall still count as present.</p>
 <div class="filters" id="flt" role="group" aria-label="Filter rows">
 <button id="fAll" aria-pressed="true" data-f="all">All features</button>
 <button id="fMiss" aria-pressed="false" data-f="miss">Dolisty missing or partial</button>
@@ -272,15 +272,15 @@ const D=[
 const B={
 "Capture from email, browser or chat apps":"Partial: there is no forwarding address for email and no browser extension. Capture works through a bookmark, the share sheet and dropped .eml files.",
 "Global quick-add hotkey from any app":"Not ironed out: the hotkey and the tray icon have not been hand-tested on a real Windows desktop, only in automated builds.",
-"External calendar sync":"Partial: two-way sync is on Windows, Linux and Mac only, not on the phones or in the web app. The Google route has not been tested with a real Google account, and Google may refuse app passwords. It is in 0.5.7, which is not released yet.",
-"Calendar feed other apps subscribe to":"Partial: the feed is a file on your computer, not a web address, so Google Calendar can only read it if you host the file yourself. Desktop only, and not released yet.",
-"AI assistant":"Not ironed out: you install and run Ollama yourself, and small models sometimes propose wrong edits, which is why each change waits for your approval. Editing notes, tags and subtasks is in 0.5.7, not released yet.",
+"External calendar sync":"Partial: two-way sync is on Windows, Linux and Mac only, not on the phones or in the web app. The Google route has not been tested with a real Google account, and Google may refuse app passwords. It is new in 0.5.7.",
+"Calendar feed other apps subscribe to":"Partial: the feed is a file on your computer, not a web address, so Google Calendar can only read it if you host the file yourself. Desktop only, and new in 0.5.7.",
+"AI assistant":"Not ironed out: you install and run Ollama yourself, and small models sometimes propose wrong edits, which is why each change waits for your approval. Editing notes, tags and subtasks is new in 0.5.7.",
 "Sync across devices":"Not ironed out: the Android app syncs over Wi-Fi only and has no Dropbox or WebDAV sync yet.",
 "Mobile apps":"Partial: neither app is in an app store. Android installs from an APK. The iPhone app must be sideloaded with your own Apple ID and refreshed every 7 days on a free one. Both are tested on an emulator or simulator in automated builds, not widely on real phones.",
 "Desktop on Windows, macOS and Linux":"Not ironed out: the Mac app is not notarized yet, so macOS warns when you first open it.",
 "Sharing and assignees":"Partial: sharing needs a WebDAV folder that every member can sign in to. There are no invitations, no accounts and no sharing through Dropbox.",
-"API, automation or integrations":"Not ironed out: the Integrations page is on desktop and web only, there is no HTTP API, and webhooks send only the changes made on that device. It is in 0.5.7, not released yet.",
-"Command line":"Not ironed out: the PATH setup is new in 0.5.7 and not released yet. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.",
+"API, automation or integrations":"Not ironed out: the Integrations page is on desktop and web only, there is no HTTP API, and webhooks send only the changes made on that device. It is new in 0.5.7.",
+"Command line":"Not ironed out: the PATH setup is new in 0.5.7. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.",
 "Widgets, tray or menu bar":"Not ironed out: there is no iPhone widget and no tray icon on Linux.",
 "Help docs and support":"Not ironed out: the docs are new, and the 22 translations were made by AI and not yet reviewed by native speakers. Support is GitHub Issues only, with no email or chat.",
 "Languages other than English":"Not ironed out: the translations were made by AI and not yet reviewed by native speakers, and there is no right-to-left support."};
