@@ -18,7 +18,7 @@ name: Builds and release
 #
 # After a release, the "website" job points dolisty.app's download links
 # at it and commits that to master. The website itself deploys through
-# Vercel; the older Tauri build keeps release.yml.
+# Vercel.
 
 on:
   push:

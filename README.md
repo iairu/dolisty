@@ -75,7 +75,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Repository layout](#repository-layout)
 * [Brand](#brand)
 * [Security](#security)
-* [Legacy web and Tauri app](#legacy-web-and-tauri-app)
+* [Legacy web app](#legacy-web-app)
 * [Star history](#star-history)
 * [License](#license)
 
@@ -734,9 +734,10 @@ Next:
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |
-| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages for Windows, Mac and Linux, Windows install test, Mac click check, release), `mobile.yml` (Android), `apple.yml` (iPhone and iPad), `web-app.yml` (WebAssembly), plus the legacy `release.yml` and `web_deploy.yml` |
+| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages for Windows, Mac and Linux, Windows install test, Mac click check, release), `mobile.yml` (Android), `apple.yml` (iPhone and iPad), `web-app.yml` (WebAssembly), plus the legacy `web_deploy.yml` |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
-| `Web/`, `Tauri/`, `Scripts/` | The legacy Svelte web app and its Tauri shell; `Scripts/` also holds the web app and translation helpers |
+| `Web/` | The legacy Svelte web app |
+| [`Scripts/`](Scripts/) | Version, release, website, web app and translation helpers |
 
 ## Brand
 
@@ -754,9 +755,9 @@ Colours and type: **Tick Red `#E8321F`**, Bricolage Grotesque for headings, Inst
 
 Please report vulnerabilities privately through [GitHub's private vulnerability reporting](https://github.com/iairu/dolisty/security/advisories/new), not in a public issue. See [`SECURITY.md`](SECURITY.md) for response times and supported versions.
 
-## Legacy web and Tauri app
+## Legacy web app
 
-The original 2DoListy app, written in Svelte (`Web/`) with a Tauri shell (`Tauri/`), still builds with `release.yml` on `v*` tags, but it is no longer developed. The native app covers all of its features. See [`TAURI_MIGRATION.md`](TAURI_MIGRATION.md) and [`Scripts/README.md`](Scripts/README.md) for how it was built.
+The original 2DoListy app was written in Svelte (`Web/`) and shipped on the desktop in a Tauri shell. It is no longer developed and the Tauri shell has been removed; the native app covers all of its features. `Web/` can still be run with `Scripts/launch_web.sh`.
 
 ## Star history
 
