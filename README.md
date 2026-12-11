@@ -206,7 +206,7 @@ From the [comparison on dolisty.app](https://dolisty.app/#compare), which also h
 
 **Dolisty has, most others don't:** Eisenhower matrix · Timeline · Mind map per task · Focus or Pomodoro timer · Habit tracker · Points, levels, streaks, achievements · Works without an account · Free, open source.
 
-**Dolisty missing or partial:** Capture from email, browser or chat · Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Mobile apps (partly) · Sharing and assignees · API, automation or command line (partly) · Tray, widgets or menu bar (partly).
+**Dolisty missing or partial:** Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Mobile apps (partly) · Sharing and assignees · API, automation or command line (partly).
 
 Other apps were checked against their help pages and changelogs on 8 December 2026. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.
 
@@ -218,7 +218,7 @@ Other apps were checked against their help pages and changelogs on 8 December 20
 | **Capture** | | | | | | |
 | Quick add with natural language | ● | ● | ● | ◐ | ● | ● |
 | Quick add from any app (global shortcut) <sup>0.3</sup> | ● | ● | ● | ○ | ● | ◐ |
-| Capture from email, browser or chat | ○ | ● | ● | ● | ● | ● |
+| Capture from email, browser or chat | ● | ● | ● | ● | ● | ● |
 | Voice or AI capture <sup>0.3</sup> | ◐ | ● | ● | ○ | ◐ | ● |
 | Task and project templates <sup>0.3</sup> | ● | ● | ● | ○ | ◐ | ● |
 | **Organize** | | | | | | |
@@ -268,7 +268,7 @@ Other apps were checked against their help pages and changelogs on 8 December 20
 | Import from other apps <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ◐ |
 | Sharing and assignees | ○ | ● | ● | ● | ○ | ● |
 | API, automation or command line <sup>0.3</sup> | ◐ | ● | ● | ◐ | ◐ | ● |
-| Tray, widgets or menu bar <sup>0.3</sup> | ◐ | ● | ● | ◐ | ● | ● |
+| Tray, widgets or menu bar <sup>0.3</sup> | ● | ● | ● | ◐ | ● | ● |
 | Free, open source | ● | ○ | ○ | ◐ | ○ | ○ |
 | **Interface** | | | | | | |
 | Undo and redo | ● | ● | ◐ | ● | ● | ◐ |
@@ -359,6 +359,8 @@ Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
 ### Desktop
 
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
+* **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too). Emails saved as `.eml` files can be dropped on the window. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
+* **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
 * **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
@@ -378,6 +380,7 @@ The last four bring their own title bars and controls.
 * **Paste a list:** paste several lines into the add field, and a dashed (`-`, `*`, `1.`, `[ ]`) or tab-indented list becomes tasks with subtasks. A line ending in `:` becomes a project or section, and each line can use quick-add syntax. <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes the whole paste back.
 * **Export** JSON, a CSV that imports back into Dolisty, or an outline (open tasks as a dashed, tab-indented list in the same format), at any time, with optional automatic export.
 * **Calendar feed:** write tasks with dates to an `.ics` file any calendar app can subscribe to.
+* **Follow calendars:** paste a Google, Outlook or iCloud calendar's secret iCal (`https://` or `webcal://`) address in Settings and its events show in the calendar views, read again every 10 minutes.
 
 ## Quick add syntax
 

@@ -105,6 +105,7 @@
 "repeat_yearly" = "Jährlich";
 "repeats" = "Wiederholung";
 "save" = "Speichern";
+"saved_to_inbox" = "Im Eingang gespeichert.";
 "search" = "Suchen";
 "search_hint" = "Aufgaben suchen";
 "settings" = "Einstellungen";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Wartet auf Synchronisierung.";
 "when_arriving" = "Ankunft";
 "when_leaving" = "Verlassen";
+"widget_add" = "Aufgabe hinzufügen";
+"widget_complete" = "Erledigen";
+"widget_description" = "Die heutigen Aufgaben. Tippe auf den Kreis, um eine zu erledigen, + fügt eine hinzu.";
+"widget_empty" = "Für heute ist nichts mehr übrig.";
+"widget_name" = "Dolisty: Heute";

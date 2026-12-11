@@ -105,6 +105,7 @@
 "repeat_yearly" = "Ročně";
 "repeats" = "Opakuje se";
 "save" = "Uložit";
+"saved_to_inbox" = "Uloženo do Doručených.";
 "search" = "Hledat";
 "search_hint" = "Hledat úkoly";
 "settings" = "Nastavení";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Čeká se na synchronizaci.";
 "when_arriving" = "Příchod";
 "when_leaving" = "Odchod";
+"widget_add" = "Přidat úkol";
+"widget_complete" = "Splnit";
+"widget_description" = "Dnešní úkoly. Klepnutím na kroužek úkol splníte, + přidá nový.";
+"widget_empty" = "Na dnešek už nic nezbývá.";
+"widget_name" = "Dolisty: Dnes";

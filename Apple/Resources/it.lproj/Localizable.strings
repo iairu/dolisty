@@ -105,6 +105,7 @@
 "repeat_yearly" = "Ogni anno";
 "repeats" = "Ripetizione";
 "save" = "Salva";
+"saved_to_inbox" = "Salvato in Posta in arrivo.";
 "search" = "Cerca";
 "search_hint" = "Cerca attività";
 "settings" = "Impostazioni";
@@ -140,3 +141,8 @@
 "waiting_sync" = "In attesa di sincronizzazione.";
 "when_arriving" = "All'arrivo";
 "when_leaving" = "All'uscita";
+"widget_add" = "Aggiungi un'attività";
+"widget_complete" = "Completa";
+"widget_description" = "Le attività di oggi. Tocca il cerchio per completarne una, + per aggiungerne.";
+"widget_empty" = "Per oggi non resta nulla.";
+"widget_name" = "Dolisty: Oggi";

@@ -16,7 +16,7 @@
 //! The same code runs in the desktop app, where it has a thread of its own,
 //! and in the web app, where it runs on the page's event loop.
 
-mod http;
+pub(crate) mod http;
 
 use crate::core::model::AppData;
 use crate::core::sync::{self, SyncDoc};

@@ -1,3 +1,4 @@
+pub mod capture;
 pub mod filter;
 pub mod habits;
 pub mod history;

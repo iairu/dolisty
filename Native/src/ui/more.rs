@@ -1173,7 +1173,12 @@ impl App {
                     let mut remove = None;
                     for (i, path) in s.calendar_files.iter().enumerate() {
                         ui.horizontal(|ui| {
-                            ui.label(path.trim_start_matches("browser:"));
+                            if super::integrations::is_address(path) {
+                                ui.label(super::integrations::feeds::short(path))
+                                    .on_hover_text(t("Followed by its address"));
+                            } else {
+                                ui.label(path.trim_start_matches("browser:"));
+                            }
                             if ui.small_button(t("Remove")).clicked() {
                                 remove = Some(i);
                             }
@@ -1210,6 +1215,35 @@ impl App {
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
+                    // A calendar followed by its address (Google's secret
+                    // iCal address, a published Outlook calendar). Not in
+                    // the browser: calendar servers do not let pages read them.
+                    if !crate::WEB {
+                    ui.horizontal(|ui| {
+                        let id = ui.scope_id().with("calendar-address");
+                        let mut address = ui.data_mut(|d| d.get_temp::<String>(id)).unwrap_or_default();
+                        ui.add(
+                            egui::TextEdit::singleline(&mut address)
+                                .hint_text(t("https://… or webcal://… address"))
+                                .desired_width(260.0),
+                        );
+                        let ok = super::integrations::is_address(&address);
+                        if ui.add_enabled(ok, egui::Button::new(t("Follow"))).clicked() {
+                            let address = address.trim().to_string();
+                            if !s.calendar_files.contains(&address) {
+                                s.calendar_files.push(address);
+                            }
+                            ui.data_mut(|d| d.remove::<String>(id));
+                        } else {
+                            ui.data_mut(|d| d.insert_temp(id, address));
+                        }
+                    });
+                    ui.label(
+                        egui::RichText::new(t("Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link."))
+                            .font(theme::body(12.0))
+                            .color(p.muted),
+                    );
+                    }
                 });
                 ui.end_row();
             });

@@ -57,7 +57,25 @@ class MainActivity : ComponentActivity() {
             if (intent.getBooleanExtra(Demo.EXTRA_OPEN, false)) id?.let { state.openTask(it) }
         }
         if (intent.action == Intent.ACTION_SEND) {
-            intent.getStringExtra(Intent.EXTRA_TEXT)?.let { state.quickText = it.trim() }
+            val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+            val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)
+            if (!subject.isNullOrBlank()) {
+                // A page from a browser or an email: its title as the task, the
+                // link and the message in the notes, saved right away.
+                val id = state.core.capture(subject, text, null)
+                if (id != null) {
+                    state.changed()
+                    state.openTask(id)
+                    state.toast(getString(R.string.saved_to_inbox))
+                }
+            } else {
+                text?.let { state.quickText = it.trim() }
+            }
+        }
+        // The widget's add button: Today, ready to type.
+        if (intent.getBooleanExtra(TodayWidget.EXTRA_QUICK_ADD, false)) {
+            state.show("today")
+            state.quickFocus++
         }
     }
 

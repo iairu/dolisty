@@ -105,6 +105,7 @@
 "repeat_yearly" = "Årligen";
 "repeats" = "Upprepningar";
 "save" = "Spara";
+"saved_to_inbox" = "Sparat i Inkorgen.";
 "search" = "Sök";
 "search_hint" = "Sök uppgifter";
 "settings" = "Inställningar";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Väntar på synk.";
 "when_arriving" = "Vid ankomst";
 "when_leaving" = "Vid avfärd";
+"widget_add" = "Lägg till en uppgift";
+"widget_complete" = "Slutför";
+"widget_description" = "Dagens uppgifter. Tryck på cirkeln för att slutföra en, + för att lägga till.";
+"widget_empty" = "Inget kvar för idag.";
+"widget_name" = "Dolisty: Idag";

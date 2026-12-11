@@ -81,10 +81,24 @@ fn main() -> eframe::Result<()> {
         }
         return Ok(());
     }
+    // A page or text sent with a `dolisty:add` link (the "Save to Dolisty"
+    // bookmarklet): to the window that is open, or to a new one.
+    let capture = args
+        .first()
+        .filter(|a| dolisty::core::capture::Capture::from_link(a).is_some())
+        .cloned();
+    if let Some(link) = &capture {
+        if dolisty::links::send(link) {
+            return Ok(());
+        }
+    }
     // A button or a click on a reminder notification (Windows starts
     // dolisty.exe with a `dolisty:` link): complete, snooze or open.
     #[cfg(windows)]
-    let open_task = match args.first().filter(|a| a.to_ascii_lowercase().starts_with("dolisty:")) {
+    let open_task = match args
+        .first()
+        .filter(|a| capture.is_none() && a.to_ascii_lowercase().starts_with("dolisty:"))
+    {
         Some(link) => match dolisty::toast::activate(link) {
             dolisty::toast::Next::Exit => return Ok(()),
             dolisty::toast::Next::Window(id) => Some(id),
@@ -113,11 +127,15 @@ fn main() -> eframe::Result<()> {
     // Windows machines without an OpenGL 2 driver (virtual machines, remote
     // desktop, old graphics drivers) cannot start the first renderer; the
     // second one draws through Direct3D, in software if it has to.
-    let result = run(eframe::Renderer::Glow, demo, screenshot.clone(), open_task.clone());
+    let start = Start {
+        open_task,
+        capture,
+    };
+    let result = run(eframe::Renderer::Glow, demo, screenshot.clone(), start.clone());
     #[cfg(windows)]
     let result = result.or_else(|first| {
         eprintln!("OpenGL start failed ({first}); trying Direct3D");
-        run(eframe::Renderer::Wgpu, demo, screenshot, open_task)
+        run(eframe::Renderer::Wgpu, demo, screenshot, start)
     });
     if let Err(error) = &result {
         // A release build on Windows has no console, so say it in a dialog.
@@ -131,8 +149,17 @@ fn main() -> eframe::Result<()> {
     result
 }
 
+/// What the window opens on.
+#[derive(Clone, Default)]
+struct Start {
+    /// A task, from a reminder notification.
+    open_task: Option<String>,
+    /// A `dolisty:add` link to add as a task.
+    capture: Option<String>,
+}
+
 /// What the window shows: the saved tasks, or the demo set.
-fn load(demo: bool, open_task: Option<String>) -> App {
+fn load(demo: bool, start: Start) -> App {
     let mut app = if demo {
         let now = ops::now();
         let mut app = App::new(demo::data(now), None);
@@ -154,8 +181,11 @@ fn load(demo: bool, open_task: Option<String>) -> App {
         dolisty::ui::open_page(&mut app, &page);
     }
     // Started from a reminder notification: that task.
-    if let Some(id) = open_task.filter(|id| !id.is_empty()) {
+    if let Some(id) = start.open_task.filter(|id| !id.is_empty()) {
         app.open_detail(&id);
+    }
+    if let Some(link) = start.capture.filter(|_| !demo) {
+        app.capture_link(&link);
     }
     app
 }
@@ -164,9 +194,9 @@ fn run(
     renderer: eframe::Renderer,
     demo: bool,
     screenshot: Option<std::path::PathBuf>,
-    open_task: Option<String>,
+    start: Start,
 ) -> eframe::Result<()> {
-    let app = load(demo, open_task);
+    let app = load(demo, start);
     // DOLISTY_SIZE=WIDTHxHEIGHT opens the window at that size (screenshots).
     let size = std::env::var(SIZE_ENV)
         .ok()

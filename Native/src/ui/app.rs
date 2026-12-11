@@ -454,7 +454,7 @@ impl App {
         self.changed_at = Instant::now();
     }
     /// Remember the data as it is, then change it.
-    fn change(&mut self, label: &str, f: impl FnOnce(&mut AppData)) {
+    pub(crate) fn change(&mut self, label: &str, f: impl FnOnce(&mut AppData)) {
         self.history.checkpoint(label, &self.data);
         f(&mut self.data);
         self.touch();

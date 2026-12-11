@@ -990,5 +990,31 @@
   "Zoom": "Zoom",
   "{app} website": "Site-ul {app}",
   "Show them in Notification Centre, also when Dolisty is closed": "Afișează-le în centrul de notificări, chiar și când Dolisty e închis",
-  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS le afișează în colț și le păstrează în centrul de notificări, cu butoane pentru a finaliza sau amâna sarcina. Dezactivat: Dolisty își afișează propria fereastră cât timp rulează."
+  "macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs.": "macOS le afișează în colț și le păstrează în centrul de notificări, cu butoane pentru a finaliza sau amâna sarcina. Dezactivat: Dolisty își afișează propria fereastră cât timp rulează.",
+  "Copied. Add a bookmark in your browser and paste this as its address.": "Copiat. Adaugă un marcaj în browser și lipește acest text ca adresă.",
+  "Copy the “Save to Dolisty” bookmark": "Copiază marcajul „Salvează în Dolisty”",
+  "Dolisty cannot read {name}. Drop an email (.eml), a backup, an export or a text list.": "Dolisty nu poate citi {name}. Trage aici un e-mail (.eml), o copie de rezervă, un export sau o listă text.",
+  "Dolisty: Today": "Dolisty: Azi",
+  "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Trage pe această fereastră e-mailuri salvate ca fișiere .eml pentru a le adăuga ca sarcini: trage-le din Thunderbird sau Apple Mail ori folosește Descarcă mesajul în Gmail sau Outlook pe web.",
+  "Drop emails to add them as tasks, or exports to import them": "Trage e-mailuri pentru a le adăuga ca sarcini sau exporturi pentru a le importa",
+  "Follow": "Urmărește",
+  "Followed by its address": "Urmărit după adresă",
+  "https://… or webcal://… address": "Adresă https://… sau webcal://…",
+  "Make a new bookmark in your browser, name it Save to Dolisty, and paste the copied text as its address. Clicking it saves the page you are reading as a task.": "Creează un marcaj nou în browser, numește-l Salvează în Dolisty și lipește textul copiat ca adresă. Un clic pe el salvează ca sarcină pagina pe care o citești.",
+  "no answer": "niciun răspuns",
+  "Nothing left for today.": "Nu mai e nimic pentru azi.",
+  "Or follow a calendar by its address, kept up to date: in Google Calendar, its settings show a secret address in iCal format; in Outlook, publish a calendar and copy its ICS link.": "Sau urmărește un calendar după adresa lui, mereu la zi: în Google Calendar, setările lui arată o adresă secretă în format iCal; în Outlook, publică un calendar și copiază linkul ICS.",
+  "Save from other apps": "Salvare din alte aplicații",
+  "Save to Dolisty": "Salvează în Dolisty",
+  "Saved to the Inbox.": "Salvat în Inbox.",
+  "Saved {n} emails to the Inbox.": [
+    "{n} e-mail salvat în Inbox.",
+    "{n} e-mailuri salvate în Inbox.",
+    "{n} de e-mailuri salvate în Inbox."
+  ],
+  "Saves the page you are reading, with its link and any text you selected, as a task in the Inbox.": "Salvează pagina pe care o citești, cu linkul și textul selectat, ca sarcină în Inbox.",
+  "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Scripturile și alte aplicații pot deschide linkuri dolisty:add?text=…; textul se citește ca la adăugarea rapidă.",
+  "Today's tasks. Tap the circle to complete one, + to add one.": "Sarcinile de azi. Atinge cercul pentru a finaliza una, + pentru a adăuga.",
+  "{name} is not an email Dolisty can read.": "{name} nu este un e-mail pe care Dolisty îl poate citi.",
+  "Email from {name}": "E-mail de la {name}"
 }

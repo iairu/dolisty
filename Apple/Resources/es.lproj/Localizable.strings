@@ -105,6 +105,7 @@
 "repeat_yearly" = "Anualmente";
 "repeats" = "Se repite";
 "save" = "Guardar";
+"saved_to_inbox" = "Guardado en la Bandeja de entrada.";
 "search" = "Buscar";
 "search_hint" = "Buscar tareas";
 "settings" = "Ajustes";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Esperando para sincronizar.";
 "when_arriving" = "Al llegar";
 "when_leaving" = "Al salir";
+"widget_add" = "Añadir una tarea";
+"widget_complete" = "Completar";
+"widget_description" = "Las tareas de hoy. Toca el círculo para completar una, + para añadir otra.";
+"widget_empty" = "No queda nada para hoy.";
+"widget_name" = "Dolisty: Hoy";
