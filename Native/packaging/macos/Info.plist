@@ -6,6 +6,30 @@
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>Dolisty</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<!-- Emails saved from Mail, Thunderbird, Gmail or Outlook: "Open
+		     With > Dolisty" in Finder, or dropped on the Dock icon, add
+		     them to the Inbox. Mail stays the default app for them. -->
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Email Message</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.apple.mail.email</string>
+				<string>com.apple.mail.emlx</string>
+			</array>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>eml</string>
+				<string>emlx</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>Dolisty</string>
 	<key>CFBundleIconFile</key>
@@ -48,6 +72,21 @@
 	<string>@VERSION@</string>
 	<key>CFBundleVersion</key>
 	<string>@VERSION@</string>
+	<!-- dolisty:add?title=…&url=…&text=… links (the "Save to Dolisty"
+	     bookmark, scripts) open in Dolisty: src/mac.rs takes them. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.dolisty.mac.link</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>dolisty</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
@@ -58,6 +97,30 @@
 	<string>Dolisty · MIT License</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Dolisty syncs your tasks with Dolisty on your own devices over your Wi-Fi.</string>
+	<!-- "Save to Dolisty" in the Services menu of other apps (and on
+	     their right-click menu): the selected text, or a link, becomes a
+	     task in the Inbox. src/mac.rs provides saveToDolisty:. -->
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Save to Dolisty</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>saveToDolisty</string>
+			<key>NSPortName</key>
+			<string>Dolisty</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.utf8-plain-text</string>
+				<string>public.url</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSSupportsAutomaticTermination</key>

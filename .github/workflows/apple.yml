@@ -236,6 +236,11 @@ jobs:
       - name: Check the disk image holds a Dolisty that starts
         working-directory: Native
         run: packaging/verify.sh aarch64-apple-darwin
+      # "Save to Dolisty" links (cold start and running), an .eml opened
+      # with Dolisty and the Services menu item, through Launch Services.
+      - name: Links, emails and Services reach the app
+        working-directory: Native
+        run: packaging/macos/verify-open.sh
       # A click on a task in the list, in Upcoming and on the board opens
       # Edit details, Escape closes them, the menu bar's commands switch
       # views (src/ui/flow.rs). Every step leaves a screenshot.

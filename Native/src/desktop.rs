@@ -116,6 +116,10 @@ fn main() -> eframe::Result<()> {
     // one that started Dolisty: be it before the window opens.
     #[cfg(target_os = "macos")]
     dolisty::macnote::install();
+    // On a Mac `dolisty:` links, emails opened with Dolisty and the
+    // Services menu come as Apple Events, also the one that started it.
+    #[cfg(target_os = "macos")]
+    dolisty::mac::install_opener();
     // Clear icons Windows cached for an older install at the same path.
     #[cfg(windows)]
     dolisty::win::refresh_shell_icons(

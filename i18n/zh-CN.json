@@ -906,5 +906,8 @@
   "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "脚本和其他应用可以打开 dolisty:add?text=… 链接；文本按快速添加的方式读取。",
   "Today's tasks. Tap the circle to complete one, + to add one.": "今天的任务。点圆圈完成，点 + 添加。",
   "{name} is not an email Dolisty can read.": "{name} 不是 Dolisty 能读取的邮件。",
-  "Email from {name}": "来自 {name} 的邮件"
+  "Email from {name}": "来自 {name} 的邮件",
+  "Dolisty cannot open {link}.": "Dolisty 无法打开 {link}。",
+  "Dolisty could not read {name}: {error}": "Dolisty 无法读取 {name}：{error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "在 Mac 上，你还可以用 Dolisty 打开 .eml 文件、把它拖到程序坞中的 Dolisty 上，或在任意 App 中选中文本，然后从该 App 的“服务”菜单中选择“Save to Dolisty”。"
 }

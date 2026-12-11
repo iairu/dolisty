@@ -288,7 +288,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 * **Quick add with natural language:** Dolisty parses dates, times, p1–p4, #project, @tag and repeats. Things parses dates only. Reminders and Notion (@today) read dates.
 * **Global quick-add hotkey from any app:** Dolisty: Ctrl+Alt+Space by default, and you can change it. Reminders adds from Control Center, the Action button or Siri. OneNote and Evernote have quick-note shortcuts.
-* **Capture from email, browser or chat apps:** Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux and web apps), sharing from other apps on Android and to the installed web app, and emails dropped on the window as .eml files. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
+* **Capture from email, browser or chat apps:** Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux, Mac and web apps), a Save to Dolisty item in the Mac Services menu, sharing from other apps on Android and to the installed web app, and emails as .eml files dropped on the window or opened with the Mac app. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
 * **Voice or AI capture:** Dolisty phones turn speech into tasks on the device, and the desktop assistant suggests tasks. Todoist has Ramble and Extract tasks, and TickTick has AI Voice Add. Things only works through Siri Shortcuts.
 * **Task and project templates:** Things duplicates projects or uses Shortcuts.
 * **Folders or groups of projects:** Dolisty project groups, Things areas, To Do list groups.
@@ -415,7 +415,7 @@ Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
 ### Desktop
 
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
-* **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too). Emails saved as `.eml` files can be dropped on the window. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
+* **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux, Mac or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too, and which start Dolisty when it is closed). Emails saved as `.eml` files can be dropped on the window. On a Mac, an `.eml` can also be opened with Dolisty from Finder or dropped on its Dock icon, and *Save to Dolisty* in any app's Services menu (or right-click menu) saves the selected text. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
 * **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
 * **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.

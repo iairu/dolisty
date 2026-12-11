@@ -988,5 +988,8 @@
   "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "स्क्रिप्ट और दूसरे ऐप्स dolisty:add?text=… लिंक खोल सकते हैं; टेक्स्ट को त्वरित जोड़ की तरह पढ़ा जाता है।",
   "Today's tasks. Tap the circle to complete one, + to add one.": "आज के कार्य। पूरा करने के लिए गोले पर टैप करें, जोड़ने के लिए +।",
   "{name} is not an email Dolisty can read.": "{name} ऐसा ईमेल नहीं है जिसे Dolisty पढ़ सके।",
-  "Email from {name}": "{name} का ईमेल"
+  "Email from {name}": "{name} का ईमेल",
+  "Dolisty cannot open {link}.": "Dolisty {link} नहीं खोल सकता।",
+  "Dolisty could not read {name}: {error}": "Dolisty {name} नहीं पढ़ सका: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac पर आप .eml फ़ाइल को Dolisty से भी खोल सकते हैं, उसे Dock में Dolisty पर छोड़ सकते हैं, या किसी भी ऐप में टेक्स्ट चुनकर उस ऐप के Services मेनू से \"Save to Dolisty\" चुन सकते हैं।"
 }

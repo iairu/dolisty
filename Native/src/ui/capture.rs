@@ -29,6 +29,46 @@ impl App {
         }
     }
 
+    /// What macOS handed over: `dolisty:` links, files opened with
+    /// Dolisty (emails from Finder or the Dock icon), and text from the
+    /// Services menu of other apps.
+    #[cfg(target_os = "macos")]
+    pub fn take_opened(&mut self, opened: Vec<crate::mac::Opened>) {
+        use crate::mac::Opened;
+        let mut files = Vec::new();
+        for item in opened {
+            match item {
+                Opened::Link(link) => {
+                    if !self.capture_link(&link) {
+                        self.toast(tf!("Dolisty cannot open {link}.", link = link));
+                    }
+                }
+                Opened::Text { text, url } => {
+                    if let Some(c) = Capture::from_parts(None, Some(&text), url.as_deref()) {
+                        self.capture(c);
+                    }
+                }
+                Opened::File(path) => {
+                    let name = path
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default();
+                    match std::fs::read(&path) {
+                        Ok(bytes) => files.push((name, bytes)),
+                        Err(e) => self.toast(tf!(
+                            "Dolisty could not read {name}: {error}",
+                            name = name,
+                            error = e
+                        )),
+                    }
+                }
+            }
+        }
+        if !files.is_empty() {
+            self.take_dropped(files);
+        }
+    }
+
     /// Files dropped on the window, by name: emails become tasks, exports
     /// and lists are imported.
     pub fn take_dropped(&mut self, files: Vec<(String, Vec<u8>)>) {
@@ -116,17 +156,20 @@ impl App {
                     .color(p.muted),
             );
         };
-        // The Mac app does not take `dolisty:` links yet (macOS hands them
-        // over as Apple Events, not on the command line).
-        if !cfg!(target_os = "macos") {
-            self.bookmark_button(ui);
-        }
+        self.bookmark_button(ui);
         muted(
             ui,
             t("Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.")
                 .to_string(),
         );
-        if !crate::WEB && !cfg!(target_os = "macos") {
+        if cfg!(target_os = "macos") {
+            muted(
+                ui,
+                t("On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.")
+                    .to_string(),
+            );
+        }
+        if !crate::WEB {
             muted(
                 ui,
                 t("Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.")

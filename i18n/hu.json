@@ -988,5 +988,8 @@
   "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Szkriptek és más alkalmazások is megnyithatnak dolisty:add?text=… hivatkozásokat; a szöveget gyors hozzáadásként értelmezi.",
   "Today's tasks. Tap the circle to complete one, + to add one.": "A mai feladatok. Koppints a körre a teljesítéshez, a + gombbal újat adhatsz hozzá.",
   "{name} is not an email Dolisty can read.": "{name} nem olyan e-mail, amelyet a Dolisty be tud olvasni.",
-  "Email from {name}": "E-mail tőle: {name}"
+  "Email from {name}": "E-mail tőle: {name}",
+  "Dolisty cannot open {link}.": "A Dolisty nem tudja megnyitni ezt: {link}.",
+  "Dolisty could not read {name}: {error}": "A Dolisty nem tudta beolvasni: {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Macen egy .eml fájlt a Dolistyvel is megnyithatsz, ráejtheted a Dockban lévő Dolistyre, vagy bármely appban kijelölhetsz szöveget, és az app Szolgáltatások menüjében választhatod a „Save to Dolisty” lehetőséget."
 }

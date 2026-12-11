@@ -906,5 +906,8 @@
   "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Tập lệnh và ứng dụng khác có thể mở liên kết dolisty:add?text=…; văn bản được đọc như khi thêm nhanh.",
   "Today's tasks. Tap the circle to complete one, + to add one.": "Công việc hôm nay. Chạm vòng tròn để hoàn thành, + để thêm.",
   "{name} is not an email Dolisty can read.": "{name} không phải email Dolisty đọc được.",
-  "Email from {name}": "Email từ {name}"
+  "Email from {name}": "Email từ {name}",
+  "Dolisty cannot open {link}.": "Dolisty không thể mở {link}.",
+  "Dolisty could not read {name}: {error}": "Dolisty không thể đọc {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Trên Mac, bạn cũng có thể mở tệp .eml bằng Dolisty, thả nó lên Dolisty trong Dock, hoặc chọn văn bản trong bất kỳ ứng dụng nào và chọn \"Save to Dolisty\" từ menu Dịch vụ của ứng dụng đó."
 }

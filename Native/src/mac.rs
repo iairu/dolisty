@@ -280,3 +280,247 @@ pub fn watch_dock(wake: impl Fn() + Send + 'static) {
         objc2::ffi::class_addMethod(class as *mut AnyClass, selector, imp, c"B@:@B".as_ptr());
     }
 }
+
+// ---------------------------------------------------------------------
+// Links, files and text that macOS hands to Dolisty.
+//
+// macOS does not start a second Dolisty with a `dolisty:` link on its
+// command line, as Windows and Linux do: it sends the running app (after
+// starting it, if need be) an Apple Event. The same goes for an email
+// opened with Dolisty from Finder or dropped on its Dock icon, and for the
+// "Save to Dolisty" item in the Services menu of other apps. All of them
+// wait here until the window takes them (`take_opened`).
+
+/// Something macOS handed over.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Opened {
+    /// A `dolisty:` link: the "Save to Dolisty" bookmark, a script.
+    Link(String),
+    /// A file opened with Dolisty: an email (.eml, .emlx) or an export.
+    File(std::path::PathBuf),
+    /// Text, and the link it came with, from another app's Services menu.
+    Text { text: String, url: Option<String> },
+}
+
+static OPENED: std::sync::Mutex<Vec<Opened>> = std::sync::Mutex::new(Vec::new());
+
+/// What macOS handed over since the last call.
+pub fn take_opened() -> Vec<Opened> {
+    OPENED
+        .lock()
+        .map(|mut v| std::mem::take(&mut *v))
+        .unwrap_or_default()
+}
+
+fn opened(item: Opened) {
+    if let Ok(mut v) = OPENED.lock() {
+        v.push(item);
+    }
+    if let Ok(w) = WAKE.lock() {
+        if let Some(wake) = w.as_ref() {
+            wake();
+        }
+    }
+}
+
+/// `'GURL'`: both the class and the id of the "open this address" event.
+const GET_URL: u32 = u32::from_be_bytes(*b"GURL");
+/// `'----'`: the event's direct object, here the address.
+const DIRECT_OBJECT: u32 = u32::from_be_bytes(*b"----");
+
+mod opener {
+    use super::{opened, Opened, DIRECT_OBJECT, GET_URL};
+    use objc2::rc::Retained;
+    use objc2::runtime::{AnyClass, AnyObject, NSObject, Sel};
+    use objc2::{define_class, msg_send, sel, AllocAnyThread, MainThreadMarker};
+    use objc2_app_kit::{NSApplication, NSPasteboard, NSPasteboardTypeString};
+    use objc2_foundation::{NSArray, NSString, NSURL};
+
+    define_class!(
+        // SAFETY: NSObject has no subclassing requirements, and the class
+        // does not implement Drop.
+        #[unsafe(super(NSObject))]
+        #[name = "DolistyOpener"]
+        pub struct Opener;
+
+        impl Opener {
+            /// AppKit is about to finish launching and has put its own
+            /// Apple Event handlers in place: add Dolisty's, before the
+            /// event that started it (a link, an email) is handed out.
+            #[unsafe(method(willFinishLaunching:))]
+            fn will_finish_launching(&self, _note: &AnyObject) {
+                self.take_over();
+            }
+
+            /// A `dolisty:` link (`'GURL'` Apple Event).
+            #[unsafe(method(handleGetURL:withReplyEvent:))]
+            fn handle_get_url(&self, event: &AnyObject, _reply: &AnyObject) {
+                // SAFETY: an NSAppleEventDescriptor's methods, with an
+                // AEKeyword (a four-character code).
+                let link: Option<Retained<NSString>> = unsafe {
+                    let param: Option<Retained<AnyObject>> =
+                        msg_send![event, paramDescriptorForKeyword: DIRECT_OBJECT];
+                    match param {
+                        Some(p) => msg_send![&*p, stringValue],
+                        None => None,
+                    }
+                };
+                if let Some(link) = link {
+                    super::receive_link(&link.to_string());
+                }
+            }
+
+            /// "Save to Dolisty" in the Services menu of another app (see
+            /// NSServices in Info.plist): the text selected there.
+            #[unsafe(method(saveToDolisty:userData:error:))]
+            fn save_to_dolisty(
+                &self,
+                pasteboard: &NSPasteboard,
+                _data: Option<&NSString>,
+                _error: *mut *mut NSString,
+            ) {
+                let read = |kind: &NSString| {
+                    pasteboard
+                        .stringForType(kind)
+                        .map(|s| s.to_string())
+                        .filter(|s| !s.trim().is_empty())
+                };
+                // SAFETY: a constant AppKit defines.
+                let text = read(unsafe { NSPasteboardTypeString });
+                let url = read(&NSString::from_str("public.url"));
+                match (text, url) {
+                    (Some(text), url) => opened(Opened::Text { text, url }),
+                    (None, Some(url)) => opened(Opened::Text {
+                        text: String::new(),
+                        url: Some(url),
+                    }),
+                    (None, None) => {}
+                }
+            }
+        }
+    );
+
+    impl Opener {
+        fn new() -> Retained<Opener> {
+            let this = Opener::alloc().set_ivars(());
+            // SAFETY: NSObject's init.
+            unsafe { msg_send![super(this), init] }
+        }
+
+        /// Handle `dolisty:` links, files opened with Dolisty and the
+        /// Services menu item. Again later does no harm.
+        fn take_over(&self) {
+            let Some(mtm) = MainThreadMarker::new() else {
+                return;
+            };
+            // SAFETY: NSAppleEventManager's documented method; the selector
+            // names a method of this class with the signature it asks for
+            // (the event and the reply, both NSAppleEventDescriptor).
+            unsafe {
+                let manager: Retained<AnyObject> =
+                    msg_send![objc2::class!(NSAppleEventManager), sharedAppleEventManager];
+                let _: () = msg_send![
+                    &*manager,
+                    setEventHandler: self,
+                    andSelector: sel!(handleGetURL:withReplyEvent:),
+                    forEventClass: GET_URL,
+                    andEventID: GET_URL
+                ];
+            }
+            let app = NSApplication::sharedApplication(mtm);
+            // SAFETY: this object has the method Info.plist's NSServices
+            // names (saveToDolisty:userData:error:).
+            unsafe { app.setServicesProvider(Some(self)) };
+            // Files opened with Dolisty (an email from Finder, or dropped
+            // on the Dock icon) reach the app's delegate, winit's, as
+            // `application:openURLs:`, which winit does not ask for.
+            if let Some(delegate) = app.delegate() {
+                let object: &AnyObject = delegate.as_ref();
+                let class: *const AnyClass = object.class();
+                // SAFETY: the function has the method's signature (void,
+                // with the receiver, the selector, the application and an
+                // NSArray of NSURL); the type string says the same. Adding
+                // a method that is already there does nothing.
+                unsafe {
+                    let imp: objc2::runtime::Imp = std::mem::transmute(
+                        open_urls
+                            as unsafe extern "C-unwind" fn(
+                                *mut AnyObject,
+                                Sel,
+                                *mut AnyObject,
+                                *mut NSArray<NSURL>,
+                            ),
+                    );
+                    objc2::ffi::class_addMethod(
+                        class as *mut AnyClass,
+                        sel!(application:openURLs:),
+                        imp,
+                        c"v@:@@".as_ptr(),
+                    );
+                }
+            }
+        }
+    }
+
+    /// `application:openURLs:`: files opened with Dolisty, and links if
+    /// AppKit hands them here rather than to `handleGetURL:`.
+    unsafe extern "C-unwind" fn open_urls(
+        _this: *mut AnyObject,
+        _cmd: Sel,
+        _app: *mut AnyObject,
+        urls: *mut NSArray<NSURL>,
+    ) {
+        // SAFETY: AppKit passes an NSArray of NSURL.
+        let Some(urls) = (unsafe { urls.as_ref() }) else {
+            return;
+        };
+        for url in urls.iter() {
+            if url.isFileURL() {
+                if let Some(path) = url.path() {
+                    opened(Opened::File(path.to_string().into()));
+                }
+            } else if let Some(link) = url.absoluteString() {
+                super::receive_link(&link.to_string());
+            }
+        }
+    }
+
+    /// Wait for AppKit's launch, then take over (see `will_finish_launching`).
+    pub fn install() {
+        let opener = Opener::new();
+        let center: Retained<AnyObject> =
+            unsafe { msg_send![objc2::class!(NSNotificationCenter), defaultCenter] };
+        let name = NSString::from_str("NSApplicationWillFinishLaunchingNotification");
+        // SAFETY: NSNotificationCenter's documented method; the selector
+        // names a method of this class that takes the notification.
+        unsafe {
+            let _: () = msg_send![
+                &*center,
+                addObserver: &*opener,
+                selector: sel!(willFinishLaunching:),
+                name: &*name,
+                object: std::ptr::null::<AnyObject>()
+            ];
+        }
+        // The notification centre, the Apple Event manager and the app
+        // keep their observer, handler and services provider without
+        // owning it: keep this one for good.
+        std::mem::forget(opener);
+    }
+}
+
+fn receive_link(link: &str) {
+    let link = link.trim();
+    if !link.is_empty() {
+        opened(Opened::Link(link.to_string()));
+    }
+}
+
+/// Take `dolisty:` links, files opened with Dolisty and the Services menu
+/// item. Call early in `main`, before the window opens, so the link or
+/// email that started Dolisty is not missed.
+pub fn install_opener() {
+    if objc2::MainThreadMarker::new().is_some() {
+        opener::install();
+    }
+}

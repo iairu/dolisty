@@ -988,5 +988,8 @@
   "Scripts and other apps can open dolisty:add?text=… links; the text is read like quick add.": "Betikler ve diğer uygulamalar dolisty:add?text=… bağlantılarını açabilir; metin hızlı ekleme gibi okunur.",
   "Today's tasks. Tap the circle to complete one, + to add one.": "Bugünün görevleri. Tamamlamak için daireye, eklemek için +’ya dokunun.",
   "{name} is not an email Dolisty can read.": "{name} Dolisty’nin okuyabildiği bir e-posta değil.",
-  "Email from {name}": "{name} kişisinden e-posta"
+  "Email from {name}": "{name} kişisinden e-posta",
+  "Dolisty cannot open {link}.": "Dolisty {link} bağlantısını açamıyor.",
+  "Dolisty could not read {name}: {error}": "Dolisty {name} dosyasını okuyamadı: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac’te bir .eml dosyasını Dolisty ile de açabilir, Dock’taki Dolisty’nin üzerine bırakabilir veya herhangi bir uygulamada metin seçip o uygulamanın Servisler menüsünden “Save to Dolisty”yi seçebilirsiniz."
 }

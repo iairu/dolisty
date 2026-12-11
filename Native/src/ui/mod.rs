@@ -123,6 +123,16 @@ impl Window {
                 self.show(ctx);
             }
         }
+        // On a Mac: `dolisty:` links, emails opened with Dolisty and text
+        // from the Services menu (see `crate::mac`).
+        #[cfg(target_os = "macos")]
+        {
+            let opened = crate::mac::take_opened();
+            if !opened.is_empty() && !demo {
+                self.app.take_opened(opened);
+                self.show(ctx);
+            }
+        }
         #[cfg(windows)]
         if !demo {
             let links = crate::links::take_requests();
