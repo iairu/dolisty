@@ -107,6 +107,9 @@ $text = & dolisty --version
 Assert ($LASTEXITCODE -eq 0 -and "$text" -match '^dolisty \d') "dolisty --version prints the version in the terminal (got '$text', exit code $LASTEXITCODE)"
 & dolisty done no-such-task *> $null
 Assert ($LASTEXITCODE -ne 0) "dolisty passes a failing command's exit code through (got $LASTEXITCODE)"
+# That failing command left $LASTEXITCODE non-zero; the CI step ends with
+# `exit $LASTEXITCODE`, so clear it or the job fails after every check passed.
+$global:LASTEXITCODE = 0
 
 # A task with a reminder tomorrow morning: the window hands it to Windows.
 $add = Start-Process $exe -ArgumentList 'add', '"Install check reminder tomorrow 9:00"' -Wait -PassThru -RedirectStandardOutput "$Out\cli-add.txt"
@@ -221,6 +224,7 @@ if ($PreviousMsi) {
 }
 
 Write-Host 'All installer checks passed.'
+exit 0
 # Every failed check throws, so reaching here means success. Exit 0
 # explicitly: GitHub's pwsh step ends with `exit $LASTEXITCODE`, which
 # would otherwise report the last native command's code (setres, behind
