@@ -936,5 +936,8 @@
   "{name} (you)  ×": "{name}(你)  ×",
   "Type the file's address.": "請輸入檔案位址。",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "用 &(且)、|(或)、!(非)和括號連接。條件(英文):today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 至 p4, #專案, /區段, @標籤, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed,或要搜尋的字詞。",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 至 p4 設定優先順序,#名稱 設定專案,@名稱 設定標籤,+名字 設定負責人。日期和重複規則從文字中讀取(英文)。"
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 至 p4 設定優先順序,#名稱 設定專案,@名稱 設定標籤,+名字 設定負責人。日期和重複規則從文字中讀取(英文)。",
+  "Dolisty cannot open {link}.": "Dolisty 無法開啟 {link}。",
+  "Dolisty could not read {name}: {error}": "Dolisty 無法讀取 {name}：{error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "在 Mac 上，你也可以用 Dolisty 開啟 .eml 檔案、把它拖到 Dock 中的 Dolisty 上，或在任何 App 中選取文字，再從該 App 的「服務」選單選擇「Save to Dolisty」。"
 }

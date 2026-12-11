@@ -1018,5 +1018,8 @@
   "{name} (you)  ×": "{name} (te)  ×",
   "Type the file's address.": "Írd be a fájl címét.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "Összekötés: & (és), | (vagy), ! (nem), zárójelek. Feltételek (angolul): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1–p4, #Projekt, /Szakasz, @címke, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, vagy keresendő szavak.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "A p1–p4 a prioritást, a #név a projektet, a @név a címkét adja meg, +név kinek szól. A dátumokat és ismétléseket a szövegből olvassa ki (angolul)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "A p1–p4 a prioritást, a #név a projektet, a @név a címkét adja meg, +név kinek szól. A dátumokat és ismétléseket a szövegből olvassa ki (angolul).",
+  "Dolisty cannot open {link}.": "A Dolisty nem tudja megnyitni ezt: {link}.",
+  "Dolisty could not read {name}: {error}": "A Dolisty nem tudta beolvasni: {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Macen egy .eml fájlt a Dolistyvel is megnyithatsz, ráejtheted a Dockban lévő Dolistyre, vagy bármely appban kijelölhetsz szöveget, és az app Szolgáltatások menüjében választhatod a „Save to Dolisty” lehetőséget."
 }

@@ -1046,5 +1046,8 @@
   "{name} (you)  ×": "{name} (vy)  ×",
   "Type the file's address.": "Napište adresu souboru.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "Spojujte pomocí & (a), | (nebo), ! (ne) a závorek. Podmínky (píší se anglicky): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 až p4, #Projekt, /Sekce, @štítek, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, nebo slova k hledání.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 až p4 nastaví prioritu, #název projekt, @název štítek, +jméno komu je určen. Data a opakování se čtou z textu (anglicky)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 až p4 nastaví prioritu, #název projekt, @název štítek, +jméno komu je určen. Data a opakování se čtou z textu (anglicky).",
+  "Dolisty cannot open {link}.": "Dolisty nedokáže otevřít {link}.",
+  "Dolisty could not read {name}: {error}": "Dolisty nemohl přečíst {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Na Macu můžete také otevřít soubor .eml v Dolisty, přetáhnout ho na Dolisty v Docku, nebo v libovolné aplikaci označit text a v její nabídce Služby zvolit „Save to Dolisty“."
 }

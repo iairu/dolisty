@@ -89,14 +89,15 @@ windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundat
 
 # The Mac app (src/mac): the menu bar and the menu bar icon (muda, through
 # tray-icon), reminders in Notification Centre, and the clipboard for the
-# Edit menu.
+# Edit menu; `dolisty:` links, emails opened with Dolisty and the Services
+# menu (src/mac.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
 tray-icon = { version = "0.28.0", default-features = false, optional = true }
 arboard = { version = "3.7", default-features = false, optional = true }
 objc2 = { version = "0.6", optional = true }
 block2 = { version = "0.6", optional = true }
-objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator"], optional = true }
-objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication"], optional = true }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSSet", "NSDate", "NSDictionary", "NSBundle", "NSError", "NSObject", "NSThread", "NSCalendar", "NSEnumerator", "NSURL"], optional = true }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSPasteboard"], optional = true }
 objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "bitflags", "UNNotification", "UNNotificationAction", "UNNotificationCategory", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"], optional = true }
 
 [dev-dependencies]

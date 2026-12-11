@@ -1018,5 +1018,8 @@
   "{name} (you)  ×": "{name} (du)  ×",
   "Type the file's address.": "Skriv filens adress.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "Koppla ihop med & (och), | (eller), ! (inte) och parenteser. Villkor (på engelska): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 till p4, #Projekt, /Avsnitt, @etikett, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, eller ord att söka efter.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 till p4 anger prioritet, #namn ett projekt, @namn en etikett, +namn vem den är till. Datum och upprepningar läses ur texten (på engelska)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 till p4 anger prioritet, #namn ett projekt, @namn en etikett, +namn vem den är till. Datum och upprepningar läses ur texten (på engelska).",
+  "Dolisty cannot open {link}.": "Dolisty kan inte öppna {link}.",
+  "Dolisty could not read {name}: {error}": "Dolisty kunde inte läsa {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "På en Mac kan du också öppna en .eml-fil med Dolisty, släppa den på Dolisty i Dock eller markera text i valfri app och välja ”Save to Dolisty” i appens Tjänster-meny."
 }

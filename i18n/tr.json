@@ -1018,5 +1018,8 @@
   "{name} (you)  ×": "{name} (siz)  ×",
   "Type the file's address.": "Dosyanın adresini yazın.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "& (ve), | (veya), ! (değil) ve parantezlerle birleştirin. Koşullar (İngilizce): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1-p4, #Proje, /Bölüm, @etiket, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed veya aranacak kelimeler.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1-p4 önceliği, #ad bir projeyi, @ad bir etiketi, +isim de kimin için olduğunu belirler. Tarihler ve tekrarlar metinden okunur (İngilizce)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1-p4 önceliği, #ad bir projeyi, @ad bir etiketi, +isim de kimin için olduğunu belirler. Tarihler ve tekrarlar metinden okunur (İngilizce).",
+  "Dolisty cannot open {link}.": "Dolisty {link} bağlantısını açamıyor.",
+  "Dolisty could not read {name}: {error}": "Dolisty {name} dosyasını okuyamadı: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac’te bir .eml dosyasını Dolisty ile de açabilir, Dock’taki Dolisty’nin üzerine bırakabilir veya herhangi bir uygulamada metin seçip o uygulamanın Servisler menüsünden “Save to Dolisty”yi seçebilirsiniz."
 }

@@ -1046,5 +1046,8 @@
   "{name} (you)  ×": "{name} (ви)  ×",
   "Type the file's address.": "Введіть адресу файлу.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "Поєднуйте за допомогою & (і), | (або), ! (не) і дужок. Умови (англійською): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1–p4, #Проєкт, /Розділ, @мітка, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed або слова для пошуку.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 задає пріоритет, #назва — проєкт, @назва — мітку, +ім’я — для кого воно. Дати й повтори читаються з тексту (англійською)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 задає пріоритет, #назва — проєкт, @назва — мітку, +ім’я — для кого воно. Дати й повтори читаються з тексту (англійською).",
+  "Dolisty cannot open {link}.": "Dolisty не може відкрити {link}.",
+  "Dolisty could not read {name}: {error}": "Dolisty не вдалося прочитати {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "На Mac також можна відкрити файл .eml у Dolisty, перетягнути його на Dolisty у Dock або виділити текст у будь-якій програмі й вибрати «Save to Dolisty» в меню «Послуги» цієї програми."
 }

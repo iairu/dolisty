@@ -1018,5 +1018,8 @@
   "{name} (you)  ×": "{name} (आप)  ×",
   "Type the file's address.": "फ़ाइल का पता लिखें।",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "& (और), | (या), ! (नहीं) और कोष्ठकों से जोड़ें। शर्तें (अंग्रेज़ी में): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 से p4, #प्रोजेक्ट, /सेक्शन, @टैग, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, या खोजने के शब्द।",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 से p4 प्राथमिकता तय करता है, #नाम प्रोजेक्ट, @नाम टैग, +नाम किसके लिए है। तारीखें और दोहराव टेक्स्ट से पढ़े जाते हैं (अंग्रेज़ी में)।"
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 से p4 प्राथमिकता तय करता है, #नाम प्रोजेक्ट, @नाम टैग, +नाम किसके लिए है। तारीखें और दोहराव टेक्स्ट से पढ़े जाते हैं (अंग्रेज़ी में)।",
+  "Dolisty cannot open {link}.": "Dolisty {link} नहीं खोल सकता।",
+  "Dolisty could not read {name}: {error}": "Dolisty {name} नहीं पढ़ सका: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac पर आप .eml फ़ाइल को Dolisty से भी खोल सकते हैं, उसे Dock में Dolisty पर छोड़ सकते हैं, या किसी भी ऐप में टेक्स्ट चुनकर उस ऐप के Services मेनू से \"Save to Dolisty\" चुन सकते हैं।"
 }

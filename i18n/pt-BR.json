@@ -1018,5 +1018,8 @@
   "{name} (you)  ×": "{name} (você)  ×",
   "Type the file's address.": "Digite o endereço do arquivo.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "Junte com & (e), | (ou), ! (não) e parênteses. Condições (em inglês): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 a p4, #Projeto, /Seção, @etiqueta, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, ou palavras para buscar.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 a p4 define a prioridade, #nome um projeto, @nome uma etiqueta, +nome para quem é. Datas e repetições são lidas do texto (em inglês)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 a p4 define a prioridade, #nome um projeto, @nome uma etiqueta, +nome para quem é. Datas e repetições são lidas do texto (em inglês).",
+  "Dolisty cannot open {link}.": "O Dolisty não consegue abrir {link}.",
+  "Dolisty could not read {name}: {error}": "O Dolisty não conseguiu ler {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "No Mac você também pode abrir um arquivo .eml com o Dolisty, soltá-lo no Dolisty no Dock, ou selecionar texto em qualquer app e escolher “Save to Dolisty” no menu Serviços desse app."
 }

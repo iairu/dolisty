@@ -1046,5 +1046,8 @@
   "{name} (you)  ×": "{name} (tu)  ×",
   "Type the file's address.": "Scrie adresa fișierului.",
   "Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for.": "Uniți cu & (și), | (sau), ! (nu) și paranteze. Condiții (în engleză): today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1–p4, #Proiect, /Secțiune, @etichetă, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed sau cuvinte de căutat.",
-  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 setează prioritatea, #nume un proiect, @nume o etichetă, +nume pentru cine este. Datele și repetările sunt citite din text (în engleză)."
+  "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 setează prioritatea, #nume un proiect, @nume o etichetă, +nume pentru cine este. Datele și repetările sunt citite din text (în engleză).",
+  "Dolisty cannot open {link}.": "Dolisty nu poate deschide {link}.",
+  "Dolisty could not read {name}: {error}": "Dolisty nu a putut citi {name}: {error}",
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Pe un Mac poți și să deschizi un fișier .eml cu Dolisty, să-l tragi pe Dolisty în Dock sau să selectezi text în orice aplicație și să alegi „Save to Dolisty” din meniul Servicii al acelei aplicații."
 }
