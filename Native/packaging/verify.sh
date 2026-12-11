@@ -40,6 +40,10 @@ case "$1" in
     pid=$!
     for _ in $(seq 1 120); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
     kill "$pid" 2>/dev/null || true
+    # Wait for it to quit, so the disk image can be detached: a Dolisty left
+    # running on it stays registered with Launch Services and can answer the
+    # dolisty: links of verify-open.sh instead of the app under test.
+    wait "$pid" 2>/dev/null || true
     test -s "$work/first-run.png"
     echo "Mac first run ok"
     ;;
