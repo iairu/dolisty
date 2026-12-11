@@ -131,7 +131,7 @@ html{scroll-padding-top:76px}
 <div>
 <div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" stroke-dasharray="170 44" transform="rotate(-62 56 70)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Dolisty feature research · updated 11 Dec 2026</div>
 <h1>Dolisty now ranks first of eleven to-do and notes apps, and it has no cloud of its own</h1>
-<p class="lede">Dolisty now runs everywhere: Windows, Linux and Mac, Android and iPhone, and the browser. Sync goes over Wi-Fi or through your own Dropbox or WebDAV folder, encrypted end to end. It has a local AI assistant, 22 languages, voice capture and location reminders, on top of the planning tools, focus timer, habits and importers added in 0.3. This update also compares it with OneNote, Google Tasks, Apple Reminders, Notion and Evernote. This update closes capture from the browser and email, adds a Today widget for Android home screens and follows Google or Outlook calendars by their address. The main gap left is sharing with other people.</p>
+<p class="lede">Dolisty now runs everywhere: Windows, Linux and Mac, Android and iPhone, and the browser. Sync goes over Wi-Fi or through your own Dropbox or WebDAV folder, encrypted end to end. It has a local AI assistant, 22 languages, voice capture and location reminders, on top of the planning tools, focus timer, habits and importers added in 0.3. This update also compares it with OneNote, Google Tasks, Apple Reminders, Notion and Evernote. This update closes capture from the browser and email, adds a Today widget for Android home screens and follows Google or Outlook calendars by their address, and Claude can now manage tasks through Dolisty&#8217;s MCP server. The main gap left is sharing with other people.</p>
 <div class="kp">
 <div class="r"><b id="kDol"></b>Dolisty's coverage of the <span id="kN"></span> features</div>
 <div><b id="kMiss"></b>features Dolisty is missing</div>
@@ -153,7 +153,7 @@ html{scroll-padding-top:76px}
 <ol class="gaps" id="gapList"></ol>
 <div class="tier">
 <h3>Closed in December</h3>
-<p class="small">Three more gaps from the matrix below. <b>Capture from the browser and email:</b> a Save to Dolisty bookmark sends the page you are reading, its link and any selected text to the Inbox of the Windows, Linux or web app; Android and the installed web app take pages, links and email shared from other apps; emails saved as .eml files can be dropped on the window. <b>Home-screen widget:</b> Android shows today&#8217;s tasks, completes them with a tap and opens quick add. <b>Calendars by address:</b> paste the secret iCal address of a Google, Outlook or iCloud calendar and its events stay up to date in the calendar views.</p>
+<p class="small">Three more gaps closed in the matrix below, and calendar sync narrowed. <b>Automation:</b> an MCP server lets Claude Desktop and Claude Code read and manage tasks, off until you turn it on, next to the command line and <code>dolisty:add</code> links. <b>Capture from the browser and email:</b> a Save to Dolisty bookmark sends the page you are reading, its link and any selected text to the Inbox of the Windows, Linux or web app; Android and the installed web app take pages, links and email shared from other apps; emails saved as .eml files can be dropped on the window. <b>Home-screen widget:</b> Android shows today&#8217;s tasks, completes them with a tap and opens quick add. <b>Calendars by address:</b> paste the secret iCal address of a Google, Outlook or iCloud calendar and its events stay up to date in the calendar views.</p>
 </div>
 <div class="tier">
 <h3>Still open</h3>
@@ -262,7 +262,7 @@ const D=[
 ["Export and backups","yyypppppnyy","Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export. To Do's export tool is promised before retirement."],
 ["Import from other apps","yyyppppnnyy","Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists."],
 ["Sharing and assignees","nyyynyypyyy",""],
-["API, automation or integrations","pyyppyyypyy","Dolisty has a command line (add, list, done, import, export). Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts."],
+["API, automation or integrations","yyyppyyypyy","Dolisty has a command line (add, list, done, import, export), dolisty:add links, and an MCP server so Claude can read and manage tasks once you turn it on. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts."],
 ["Widgets, tray or menu bar","yyypyyyyyyy","Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet."]]],
 ["Interface",[
 ["Undo and redo","yypyypypyyy","Dolisty logs every change and can undo it."],

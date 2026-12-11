@@ -45,6 +45,11 @@ fn main() -> eframe::Result<()> {
         println!("dolisty {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
+    // Claude's MCP server (Settings → Claude): JSON-RPC over the pipes
+    // Claude opened, so no console is borrowed.
+    if args.first().is_some_and(|a| a == "mcp") {
+        std::process::exit(dolisty::mcp::main());
+    }
     if dolisty::cli::wants(&args) {
         // A release build on Windows has no console of its own; borrow the
         // terminal it was started from so the output shows up there.

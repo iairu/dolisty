@@ -6,6 +6,8 @@ pub mod assistant;
 pub mod assistant_changes;
 mod capture;
 mod chrome;
+#[cfg(not(target_arch = "wasm32"))]
+mod claude;
 pub mod cloud;
 pub mod demo;
 mod detail;
