@@ -191,7 +191,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **100%** | `████████████████████` | 57 | 0 |
+| **Dolisty** | **96%** | `███████████████████░` | 52 | 5 |
 | TickTick | 91% | `██████████████████░░` | 50 | 4 |
 | Todoist | 88% | `██████████████████░░` | 49 | 2 |
 | Notion | 75% | `███████████████░░░░░` | 36 | 13 |
@@ -207,17 +207,17 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do | OneNote | Google Tasks | Apple Reminders | Notion | Evernote |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Capture | 5 | **5** 🏆 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
+| Capture | 5 | **4.5** | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
 | Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 | 8.5 | 2.5 | 7.5 | 11 🏆 | 7.5 |
 | Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
-| Views | 10 | **10** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
+| Views | 10 | **9** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
-| Platforms and data | 11 | **11** 🏆 | 10.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
+| Platforms and data | 11 | **10** | 10.5 🏆 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
 | Interface | 7 | **7** 🏆 | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** nothing.
+**Dolisty missing or partial:** Capture from email, browser or chat apps (partly) · External calendar sync (partly) · Calendar feed other apps subscribe to (partly) · Mobile apps (partly) · Sharing and assignees (partly).
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -227,7 +227,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | **Capture** | | | | | | | | | | | |
 | Quick add with natural language | ● | ● | ● | ◐ | ● | ● | ○ | ○ | ◐ | ◐ | ○ |
 | Global quick-add hotkey from any app | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ◐ | ○ | ◐ |
-| Capture from email, browser or chat apps | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Capture from email, browser or chat apps | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Voice or AI capture | ● | ● | ● | ○ | ◐ | ● | ● | ● | ● | ● | ● |
 | Task and project templates | ● | ● | ● | ○ | ◐ | ● | ● | ○ | ● | ● | ● |
 | **Organize** | | | | | | | | | | | |
@@ -255,8 +255,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Today, upcoming and inbox views | ● | ● | ● | ● | ● | ● | ○ | ◐ | ● | ◐ | ● |
 | Kanban board | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ● | ○ |
 | Calendar, month and week | ● | ● | ● | ○ | ◐ | ● | ○ | ● | ● | ● | ◐ |
-| External calendar sync | ● | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
-| Calendar feed other apps subscribe to | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| External calendar sync | ◐ | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| Calendar feed other apps subscribe to | ◐ | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Eisenhower matrix | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
 | Timeline or Gantt | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Daily planning ritual | ● | ◐ | ◐ | ● | ● | ● | ○ | ○ | ○ | ○ | ○ |
@@ -270,13 +270,13 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | AI assistant | ● | ● | ● | ○ | ○ | ● | ● | ● | ◐ | ● | ● |
 | **Platforms and data** | | | | | | | | | | | |
 | Sync across devices | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
-| Mobile apps | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● |
+| Mobile apps | ◐ | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● |
 | Desktop on Windows, macOS and Linux | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ◐ | ◐ | ◐ |
 | Web app | ● | ● | ● | ● | ○ | ● | ● | ● | ● | ● | ● |
 | Works without an account, data stays local | ● | ◐ | ◐ | ◐ | ● | ◐ | ○ | ○ | ◐ | ○ | ○ |
 | Export and backups | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ○ | ● | ● |
 | Import from other apps | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ● |
-| Sharing and assignees | ● | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
+| Sharing and assignees | ◐ | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
 | API, automation or integrations | ● | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ● | ● |
 | Command line | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Widgets, tray or menu bar | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● |
