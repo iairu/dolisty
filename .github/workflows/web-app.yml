@@ -3,10 +3,10 @@ name: Dolisty web app
 # The web app (Native/web, served at dolisty.vercel.app/app) is the desktop
 # app compiled to WebAssembly. This keeps it compiling as the app changes.
 on:
-  pull_request:
-    paths: ['Native/**', '.github/workflows/web-app.yml']
   workflow_dispatch:
-  # Pushes to develop and master run this from builds.yml.
+  # CI runs this only from builds.yml: on develop -> master pull requests
+  # (the release PR) and on pushes to master. Feature branches are checked
+  # locally before they are merged into develop.
   workflow_call:
 
 jobs:

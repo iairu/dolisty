@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://dolisty.app/docs
+    about: How to set up and use every Dolisty feature, on every platform.
+  - name: Report a security vulnerability
+    url: https://github.com/iairu/dolisty/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.

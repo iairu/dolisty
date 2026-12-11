@@ -4,8 +4,10 @@
 //!
 //! The model is told today's date and, unless Settings say otherwise, the
 //! open tasks. Tasks it suggests come back as lines starting with `+ `,
-//! written in quick-add syntax, and each gets an Add button: the model
-//! never changes the list by itself.
+//! written in quick-add syntax, and changes to tasks (rescheduling, edits,
+//! new subtasks …) as lines such as `/due t3 fri` (see
+//! `crate::core::assistant`). Each gets an Add or Apply button: the model
+//! never changes the list by itself unless Settings allow it.
 
 use super::app::{Action, App};
 use super::theme;
@@ -16,8 +18,6 @@ use eframe::egui::{self, vec2, Color32, CornerRadius, Id, Key, Ui};
 use std::collections::HashSet;
 use std::sync::mpsc::Receiver;
 
-/// How many open tasks the model is told about at most.
-const TASKS_SHARED: usize = 150;
 pub const MIN_WIDTH: f32 = 280.0;
 pub const MAX_WIDTH: f32 = 720.0;
 
@@ -140,111 +140,15 @@ impl App {
     /// What the model is told before the conversation.
     pub fn assistant_brief(&mut self) -> String {
         let now = self.now();
-        let mut s = format!(
-            "You are the assistant inside Dolisty, a to-do list app. Today is {}. \
-             Be brief, concrete and friendly. Answer in the language the user writes in.\n\n\
-             When you suggest tasks the user could add, put each one on its own line that \
-             starts with \"+ \", followed by the task in Dolisty's quick-add syntax: the title, \
-             then optional words such as today, tomorrow, fri, dec 24, at 5pm, every monday, \
-             p1 to p4 for priority (p1 is the highest), #Project and @tag. Write a project \
-             name that has spaces in double quotes after the #, as in #\"Home Renovation\", \
-             and use the user's existing project names when they fit. The user adds those \
-             lines with one click.\n",
-            now.format("%A, %-d %B %Y, %H:%M")
-        );
-        if !self.data.settings.assistant.share_tasks {
-            s.push_str(
-                "\nThe user has not shared their tasks with you, so you cannot change them; \
-                 suggest new tasks only.\n",
-            );
-            return s;
-        }
-        s.push('\n');
-        s.push_str(super::assistant_changes::BRIEF);
-        let projects: Vec<String> = self
-            .data
-            .projects
-            .iter()
-            .map(|p| {
-                if p.name.contains(char::is_whitespace) {
-                    format!("#\"{}\"", p.name)
-                } else {
-                    format!("#{}", p.name)
-                }
-            })
-            .collect();
-        if !projects.is_empty() {
-            s.push_str(&format!("\nThe user's projects: {}\n", projects.join(", ")));
-        }
-        let mut open: Vec<crate::core::model::Task> = self
-            .data
-            .tasks
-            .iter()
-            .filter(|t| !t.is_checked)
-            .cloned()
-            .collect();
-        open.sort_by_key(|t| (t.due_date.is_none(), t.due_date, t.priority));
-        if open.is_empty() {
-            s.push_str("\nThe user has no open tasks.\n");
-            return s;
-        }
-        s.push_str(&format!(
-            "\nThe user's open tasks ({} in all{}), as reference | title | project | due | priority | tags:\n",
-            open.len(),
-            if open.len() > TASKS_SHARED {
-                format!(", the first {TASKS_SHARED} by date")
-            } else {
-                String::new()
-            }
-        ));
-        for t in open.iter().take(TASKS_SHARED) {
-            let due = match (t.due_date, &t.due_time) {
-                (Some(d), Some(time)) => format!("{d} {time}"),
-                (Some(d), None) => d.to_string(),
-                _ => "no date".into(),
-            };
-            let tags = if t.tags.is_empty() {
-                "-".into()
-            } else {
-                t.tags
-                    .iter()
-                    .map(|g| format!("@{g}"))
-                    .collect::<Vec<_>>()
-                    .join(" ")
-            };
-            let reference = self.assistant_ref(&t.id);
-            s.push_str(&format!(
-                "- {} | {}{} | {} | {} | p{} | {}\n",
-                reference,
-                if t.parent_id.is_some() {
-                    "(subtask) "
-                } else {
-                    ""
-                },
-                t.display_title(),
-                self.data.project_name(t.project_id.as_deref()),
-                due,
-                t.priority.clamp(1, 4),
-                tags
-            ));
-        }
-        if let Some(task) = self
-            .detail
-            .as_ref()
-            .and_then(|d| self.data.task(&d.id))
-            .cloned()
-        {
-            let reference = self.assistant_ref(&task.id);
-            s.push_str(&format!(
-                "\nThe task open on screen: {reference} | {}",
-                task.display_title()
-            ));
-            if !task.notes.trim().is_empty() {
-                s.push_str(&format!(" — notes: {}", task.notes.trim()));
-            }
-            s.push('\n');
-        }
-        s
+        let open = self.detail.as_ref().map(|d| d.id.clone());
+        crate::core::assistant::brief(
+            &self.data,
+            &mut self.assistant.refs,
+            now,
+            self.data.settings.assistant.share_tasks,
+            open.as_deref(),
+            true,
+        )
     }
 
     /// Send what is typed to the model.
@@ -453,6 +357,7 @@ impl App {
                             t("Plan my day"),
                             t("What is overdue or due soon?"),
                             t("Break the open task into subtasks"),
+                            t("Reschedule what is overdue"),
                         ] {
                             if ui.button(prompt).clicked() {
                                 self.assistant.input = prompt.into();
@@ -516,7 +421,9 @@ impl App {
                         flush(ui, &mut block);
                         let done = self.assistant.applied.contains(&(i, n));
                         let described = self.assistant_describe(proposal);
-                        let adds = matches!(proposal, super::assistant_changes::Proposal::Add(_));
+                        let adds = proposal.adds();
+                        let subtask =
+                            matches!(proposal, super::assistant_changes::Proposal::Subtask(..));
                         ui.horizontal(|ui| {
                             let can = !done && !streaming && described.is_ok();
                             let label = match (done, adds) {
@@ -527,7 +434,9 @@ impl App {
                             };
                             if ui
                                 .add_enabled(can, egui::Button::new(label).small())
-                                .on_hover_text(if adds {
+                                .on_hover_text(if subtask {
+                                    t("Add this subtask; Undo takes it back")
+                                } else if adds {
                                     t("Add this task to the Inbox")
                                 } else {
                                     t("Make this change; Undo takes it back")
@@ -554,9 +463,7 @@ impl App {
                         })
                         .collect();
                     if open.len() >= 2 && !streaming {
-                        let all_adds = open.iter().all(|(_, pr)| {
-                            matches!(pr, super::assistant_changes::Proposal::Add(_))
-                        });
+                        let all_adds = open.iter().all(|(_, pr)| pr.adds());
                         let label = if all_adds {
                             t("Add all")
                         } else {

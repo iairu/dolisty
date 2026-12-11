@@ -1,0 +1,19 @@
+name: Ask a question
+description: Not sure how something works, or need help setting it up.
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything. The [documentation](https://dolisty.app/docs) may already answer it; if not, we will get back to you here.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dolisty version and platform
+      placeholder: 0.5.7 on Android

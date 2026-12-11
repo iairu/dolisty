@@ -1582,6 +1582,14 @@ impl App {
                 #[cfg(not(target_arch = "wasm32"))]
                 let _ = open::that("https://dolisty.app");
             }
+            C::GetHelp => {
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = open::that(crate::support::GET_HELP);
+            }
+            C::Feedback => {
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = open::that(crate::support::feedback_url());
+            }
             C::Quit | C::CloseWindow => {} // the window's
         }
         Vec::new()

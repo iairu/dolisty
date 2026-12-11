@@ -25,6 +25,8 @@ mod share;
 mod sidebar;
 mod syncing;
 mod tasks;
+#[cfg(not(target_arch = "wasm32"))]
+mod terminal;
 pub mod theme;
 pub mod widgets;
 
@@ -60,6 +62,8 @@ pub enum MenuCommand {
     Assistant,
     Shortcuts,
     Website,
+    GetHelp,
+    Feedback,
 }
 
 use eframe::egui::{self, Ui};

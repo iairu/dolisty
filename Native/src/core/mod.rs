@@ -1,3 +1,4 @@
+pub mod assistant;
 pub mod caldav;
 pub mod livecal;
 pub mod capture;
