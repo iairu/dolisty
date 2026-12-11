@@ -185,23 +185,23 @@ All screenshots are taken automatically by CI from the demo data on every build,
 ## How Dolisty compares
 
 <!--GAPS-->
-From the [feature gaps page on dolisty.app](https://dolisty.app/feature-gaps): Dolisty against 10 to-do and notes apps across **54 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free. The [home page](https://dolisty.app/#compare) has the same rows for five of them, with a page for each ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)).
+From the [feature gaps page on dolisty.app](https://dolisty.app/feature-gaps): Dolisty against 10 to-do and notes apps across **57 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free. The [home page](https://dolisty.app/#compare) has the same rows for five of them, with a page for each ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)).
 
 This section is generated from `website/feature-gaps.html` by `node Scripts/website_seo.mjs`; edit the data there.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **99%** | `████████████████████` | 53 | 1 |
-| TickTick | 93% | `███████████████████░` | 48 | 4 |
-| Todoist | 87% | `█████████████████░░░` | 46 | 2 |
-| Notion | 75% | `███████████████░░░░░` | 34 | 13 |
-| Any.do | 68% | `██████████████░░░░░░` | 29 | 15 |
-| Apple Reminders | 62% | `████████████░░░░░░░░` | 28 | 11 |
-| Evernote | 62% | `████████████░░░░░░░░` | 29 | 9 |
-| Things 3 | 56% | `███████████░░░░░░░░░` | 24 | 13 |
-| OneNote | 52% | `██████████░░░░░░░░░░` | 21 | 14 |
-| MS To Do | 46% | `█████████░░░░░░░░░░░` | 18 | 14 |
-| Google Tasks | 39% | `████████░░░░░░░░░░░░` | 16 | 10 |
+| **Dolisty** | **99%** | `████████████████████` | 56 | 1 |
+| TickTick | 91% | `██████████████████░░` | 50 | 4 |
+| Todoist | 88% | `██████████████████░░` | 49 | 2 |
+| Notion | 75% | `███████████████░░░░░` | 36 | 13 |
+| Any.do | 66% | `█████████████░░░░░░░` | 30 | 15 |
+| Apple Reminders | 61% | `████████████░░░░░░░░` | 29 | 11 |
+| Evernote | 61% | `████████████░░░░░░░░` | 30 | 9 |
+| Things 3 | 55% | `███████████░░░░░░░░░` | 25 | 13 |
+| OneNote | 51% | `██████████░░░░░░░░░░` | 22 | 14 |
+| MS To Do | 46% | `█████████░░░░░░░░░░░` | 19 | 14 |
+| Google Tasks | 39% | `████████░░░░░░░░░░░░` | 17 | 10 |
 
 **By category** (points out of the number of features; 🏆 marks the best score):
 
@@ -210,14 +210,14 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Capture | 5 | **5** 🏆 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
 | Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 | 8.5 | 2.5 | 7.5 | 11 🏆 | 7.5 |
 | Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
-| Views | 9 | **8.5** 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
+| Views | 10 | **10** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
-| Platforms and data | 10 | **10** 🏆 | 9.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 8.5 | 8.5 |
-| Interface | 6 | **6** 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 | 5 | 3.5 | 5.5 | 5.5 | 5 |
+| Platforms and data | 11 | **11** 🏆 | 10.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
+| Interface | 7 | **6.5** | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** External calendar sync (partly).
+**Dolisty missing or partial:** Help docs and support (partly).
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -255,7 +255,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Today, upcoming and inbox views | ● | ● | ● | ● | ● | ● | ○ | ◐ | ● | ◐ | ● |
 | Kanban board | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ● | ○ |
 | Calendar, month and week | ● | ● | ● | ○ | ◐ | ● | ○ | ● | ● | ● | ◐ |
-| External calendar sync | ◐ | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| External calendar sync | ● | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| Calendar feed other apps subscribe to | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Eisenhower matrix | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
 | Timeline or Gantt | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Daily planning ritual | ● | ◐ | ◐ | ● | ● | ● | ○ | ○ | ○ | ○ | ○ |
@@ -277,6 +278,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Import from other apps | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ● |
 | Sharing and assignees | ● | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
 | API, automation or integrations | ● | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ● | ● |
+| Command line | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Widgets, tray or menu bar | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● |
 | **Interface** | | | | | | | | | | | |
 | Undo and redo | ● | ● | ◐ | ● | ● | ◐ | ● | ◐ | ● | ● | ● |
@@ -284,6 +286,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Drag and drop | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ● | ● | ◐ |
 | Themes | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Help docs and support | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Languages other than English | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 
 **Notes**
@@ -310,7 +313,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Today, upcoming and inbox views:** To Do: My Day and Planned.
 * **Kanban board:** Reminders shows lists as columns.
 * **Calendar, month and week:** Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
-* **External calendar sync:** Dolisty on Windows, Mac and Linux syncs both ways with any CalDAV calendar (iCloud, Fastmail, Nextcloud and others): tasks show as events or to-dos, and moving, renaming, ticking off or deleting them there changes them in Dolisty. Google Calendar and Outlook get an .ics feed one way, and Dolisty follows their calendars by iCal address. No two-way Google or Outlook sign-in, and none on the phones yet.
+* **External calendar sync:** New in 0.5.7: any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux and Mac (not yet on the phones or in the web app). Each project can have its own Google calendar, and an option turns every event into a task. Google works through its CalDAV address with an app password, which Google does not document, so some accounts may refuse it. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks.
+* **Calendar feed other apps subscribe to:** Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars.
 * **Eisenhower matrix:** TickTick can save several matrix views. Notion can build one from a database.
 * **Timeline or Gantt:** Dolisty: a five-week timeline; drag a bar to move its dates.
 * **Daily planning ritual:** To Do My Day suggestions, Things This Evening, Any.do Plan my Day.
@@ -320,7 +324,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Habit tracker:** Notion only through templates.
 * **Points, levels, streaks, achievements:** Dolisty game mode, Todoist Karma, TickTick achievement score.
 * **Productivity statistics:** Dolisty: completed per day, focus minutes, by project, on-time rate. Notion only through database charts.
-* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, re-note, tag and sort them, and add subtasks, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
+* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, sort, tag and add subtasks to them and edit their notes, on every platform, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
 * **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
 * **Mobile apps:** Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only.
 * **Desktop on Windows, macOS and Linux:** Dolisty has Windows, Linux and a native Mac app (macOS 11+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app.
@@ -330,10 +334,12 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
 * **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
 * **API, automation or integrations:** Dolisty has a command line (add, list, done, import, export), dolisty:add links, and an MCP server so Claude can read and manage tasks once you turn it on. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
+* **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
 * **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
+* **Help docs and support:** Dolisty answers questions on GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. It has a README and an FAQ, but no help center yet. Every other app has a searchable help center and a support contact.
 * **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
 
 </details>
