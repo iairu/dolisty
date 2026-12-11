@@ -11,6 +11,7 @@ mod claude;
 pub mod cloud;
 pub mod demo;
 mod detail;
+mod flow;
 mod integrations;
 mod more;
 mod notify;
@@ -19,9 +20,9 @@ mod places;
 mod planning;
 mod preview;
 pub mod reminder;
+mod share;
 mod sidebar;
 mod syncing;
-mod flow;
 mod tasks;
 pub mod theme;
 pub mod widgets;
@@ -168,8 +169,7 @@ impl Window {
                     self.show(ctx);
                 }
                 crate::hotkey::Event::Show => self.show(ctx),
-                crate::hotkey::Event::Quit
-                | crate::hotkey::Event::Menu(MenuCommand::Quit) => {
+                crate::hotkey::Event::Quit | crate::hotkey::Event::Menu(MenuCommand::Quit) => {
                     self.quitting = true;
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 }

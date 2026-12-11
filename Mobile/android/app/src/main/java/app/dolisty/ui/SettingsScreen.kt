@@ -194,6 +194,9 @@ fun SettingsScreen(state: AppState) {
             Heading(stringResource(R.string.cloud_sync))
             CloudSection(state)
 
+            Heading(T("Shared projects"))
+            SharesSection(state)
+
             Heading(T("Calendars"))
             CalendarsSection(state)
 

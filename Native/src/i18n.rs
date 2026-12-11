@@ -311,9 +311,7 @@ pub fn keys(text: &'static str) -> &'static str {
     let Ok(mut cache) = MAC.get_or_init(Default::default).lock() else {
         return text;
     };
-    cache
-        .entry(text)
-        .or_insert_with(|| leak(mac_keys(text)))
+    cache.entry(text).or_insert_with(|| leak(mac_keys(text)))
 }
 
 /// "Ctrl+Y" (redo) becomes "⇧⌘Z", any other "Ctrl+" becomes "⌘".

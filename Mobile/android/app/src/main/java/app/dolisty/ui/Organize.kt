@@ -104,6 +104,7 @@ fun Dialogs(state: AppState) {
         )
     }
     state.organize?.let { OrganizeDialog(state, it) }
+    state.sharing?.let { ShareDialog(state, it) }
     if (state.planning) PlanDayDialog(state)
 }
 
@@ -241,7 +242,7 @@ private fun OrganizeDialog(state: AppState, what: Organize) {
                         color = if (problem != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        T("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, recurring, someday, subtask, has notes, duration, completed, or words to search for."),
+                        T("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for."),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp),

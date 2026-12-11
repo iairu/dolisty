@@ -6,6 +6,7 @@ import SwiftUI
 struct ListsView: View {
     @EnvironmentObject private var model: AppModel
     @State private var organize: Organize?
+    @State private var sharing: ShareTarget?
 
     var body: some View {
         let _ = model.rev
@@ -47,6 +48,7 @@ struct ListsView: View {
             #endif
         }
         .organizeSheet($organize)
+        .shareSheet($sharing)
     }
 
     private var addMenu: some View {
@@ -190,6 +192,7 @@ struct ListsView: View {
                 model.changed()
             }
         } label: { Label(T("Save as template"), systemImage: "square.on.square") }
+        Button { sharing = ShareTarget(id: p.id) } label: { Label(T("Share project…"), systemImage: "person.2") }
         Divider()
         Button(role: .destructive) { model.deleteProject(p.id) } label: { Label(T("Delete project"), systemImage: "trash") }
     }

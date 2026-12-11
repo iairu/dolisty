@@ -120,7 +120,6 @@ impl Store {
 
 #[cfg(not(target_arch = "wasm32"))]
 impl Store {
-
     /// Read the saved data. A missing file is a first start. A file that
     /// cannot be read is set aside as `data.broken-<time>.json`, never
     /// overwritten, and the message says so.
@@ -294,7 +293,7 @@ fn csv_cell(s: &str) -> String {
 }
 
 /// The CSV header Dolisty writes and reads back (see `import::dolisty_csv`).
-pub const CSV_HEADER: &str = "ID,ParentID,Title,Notes,IsChecked,CompletedAt,Priority,DueDate,DueTime,Deadline,Duration,Repeat,Project,Section,Tags";
+pub const CSV_HEADER: &str = "ID,ParentID,Title,Notes,IsChecked,CompletedAt,Priority,DueDate,DueTime,Deadline,Duration,Repeat,Project,Section,Tags,Assignee";
 
 /// Every task as a CSV row, parents before their subtasks.
 pub fn export_csv(data: &AppData) -> String {
@@ -363,6 +362,7 @@ pub fn export_csv(data: &AppData) -> String {
             project.to_string(),
             section.to_string(),
             t.tags.join(", "),
+            t.assignee.clone().unwrap_or_default(),
         ];
         let row: Vec<String> = cells.iter().map(|c| csv_cell(c)).collect();
         out += &row.join(",");
@@ -560,7 +560,7 @@ mod tests {
             .nth(1)
             .unwrap()
             .contains("\"Say \"\"hi\"\", then leave\""));
-        assert!(csv.lines().nth(1).unwrap().ends_with("\"a, b\""));
+        assert!(csv.lines().nth(1).unwrap().ends_with("\"a, b\",\"\""));
     }
 
     #[test]

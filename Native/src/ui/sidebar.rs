@@ -701,6 +701,15 @@ impl App {
                                 self.act(Action::SaveTemplate(None, Some(id.clone())));
                                 ui.close();
                             }
+                            let share_label = if self.is_shared(&id) {
+                                t("Sharing…")
+                            } else {
+                                t("Share project…")
+                            };
+                            if ui.button(share_label).clicked() {
+                                self.open_share(&id);
+                                ui.close();
+                            }
                             ui.separator();
                             if ui.button(t("Delete project")).clicked() {
                                 self.act(Action::AskDeleteProject(id.clone()));
@@ -747,10 +756,18 @@ fn colour_grid(ui: &mut Ui, p: &Pal, current: Color32) -> Option<&'static str> {
                     egui::WidgetInfo::labeled(egui::accesskit::Role::Button, true, &label)
                 });
                 let painter = ui.painter();
-                let radius = if response.hovered() { size / 2.0 } else { size / 2.0 - 2.0 };
+                let radius = if response.hovered() {
+                    size / 2.0
+                } else {
+                    size / 2.0 - 2.0
+                };
                 painter.circle_filled(rect.center(), radius, colour);
                 if colour == current {
-                    painter.circle_stroke(rect.center(), size / 2.0 - 7.0, Stroke::new(2.0, Color32::WHITE));
+                    painter.circle_stroke(
+                        rect.center(),
+                        size / 2.0 - 7.0,
+                        Stroke::new(2.0, Color32::WHITE),
+                    );
                 }
                 if response.clicked() {
                     picked = Some(*hex);

@@ -99,7 +99,8 @@ impl App {
             let label = crate::core::store::attachment_label(stored).to_string();
             match store.read_attachment(stored) {
                 Some(bytes) => {
-                    if let Err(e) = crate::web::download(&label, &bytes, "application/octet-stream") {
+                    if let Err(e) = crate::web::download(&label, &bytes, "application/octet-stream")
+                    {
                         self.toast(e);
                     }
                 }
@@ -204,7 +205,11 @@ impl App {
                             keep = false;
                         }
                         if ui
-                            .button(if crate::WEB { t("Download") } else { t("Open in its app") })
+                            .button(if crate::WEB {
+                                t("Download")
+                            } else {
+                                t("Open in its app")
+                            })
                             .clicked()
                         {
                             self.open_attachment(&stored);
@@ -260,7 +265,10 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let text = dir.path().join("a.txt");
         std::fs::write(&text, "line one\nline two\n").unwrap();
-        assert_eq!(load_text(&std::fs::read(&text).unwrap()).as_deref(), Some("line one\nline two\n"));
+        assert_eq!(
+            load_text(&std::fs::read(&text).unwrap()).as_deref(),
+            Some("line one\nline two\n")
+        );
         let binary = dir.path().join("b.txt");
         std::fs::write(&binary, [0u8, 159, 146, 150, 1, 2, 3, 255, 254, 0]).unwrap();
         assert_eq!(load_text(&std::fs::read(&binary).unwrap()), None);

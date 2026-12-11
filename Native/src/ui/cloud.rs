@@ -50,10 +50,7 @@ impl App {
             },
             _ => return None,
         };
-        Some(cloud::Config {
-            backend,
-            passphrase: c.passphrase.clone(),
-        })
+        Some(cloud::Config::own(backend, c.passphrase.clone()))
     }
 
     /// Once per frame: start or stop cloud sync, merge what it read, and
