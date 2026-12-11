@@ -400,7 +400,10 @@ const pages = [
   ["/feature-gaps", "0.6", "monthly"], ["/letters/not-the-best", "0.5", "yearly"], ["/letters/take-our-code", "0.5", "yearly"],
   ["/brand", "0.4", "yearly"], ["/trust", "0.4", "yearly"],
   // The docs, built by Scripts/website_docs.mjs (run it first).
-  ...(existsSync(join(ROOT, "docs", "search-index.json")) ? JSON.parse(readFileSync(join(ROOT, "docs", "search-index.json"), "utf8")).map((d) => [d.u, d.u === "/docs" ? "0.8" : d.u.split("/").length === 3 ? "0.6" : "0.5", "monthly"]) : []),
+  // English at /docs, other languages at /<lang>/docs, each with its own search index.
+  ...["", "cs/", "de/", "es/", "fr/", "id/", "it/", "hu/", "nl/", "pl/", "pt-br/", "ro/", "sk/", "sv/", "vi/", "tr/", "ru/", "uk/", "hi/", "ja/", "ko/", "zh-cn/", "zh-tw/"]
+    .filter((l) => existsSync(join(ROOT, l + "docs", "search-index.json")))
+    .flatMap((l) => JSON.parse(readFileSync(join(ROOT, l + "docs", "search-index.json"), "utf8")).map((d) => [d.u, /^(\/[a-z-]+)?\/docs$/.test(d.u) ? (l ? "0.6" : "0.8") : d.u.split("/").length === (l ? 4 : 3) ? (l ? "0.5" : "0.6") : (l ? "0.4" : "0.5"), "monthly"])),
 ].filter(([p]) => p === "/" || p === "/app/" || existsSync(join(ROOT, p.replace(/^\//, "") + (p.endsWith("/") ? "index.html" : ".html"))));
 const img = (p) => p === "/" ? shots.map((s) => `\n    <image:image><image:loc>${s}</image:loc></image:image>`).join("") : "";
 const fileOf = (p) => p === "/" ? "index.html" : p === "/app/" ? "app/index.html" : p.replace(/^\//, "") + ".html";

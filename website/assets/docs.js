@@ -85,7 +85,7 @@
   var emptyHtml = out.innerHTML, index = null, hits = [], sel = 0, lastFocus = null;
   function load() {
     if (index) return Promise.resolve(index);
-    return fetch("/docs/search-index.json").then(function (r) { return r.json(); }).then(function (d) {
+    return fetch((document.documentElement.getAttribute("data-docs") || "/docs") + "/search-index.json").then(function (r) { return r.json(); }).then(function (d) {
       index = d.map(function (p) { p.lt = p.t.toLowerCase(); p.lx = p.x.toLowerCase(); p.lh = p.h.map(function (h) { return h[0].toLowerCase(); }); p.ld = p.d.toLowerCase(); return p; });
       return index;
     });
@@ -141,7 +141,7 @@
     });
     res.sort(function (a, b) { return b.score - a.score; });
     hits = res.slice(0, 12); sel = 0;
-    if (!hits.length) { out.innerHTML = '<div class="search__empty"><p>Nothing found for “' + escHtml(q) + '”. Try another word, or <a href="https://github.com/iairu/dolisty/issues/new/choose">ask on GitHub</a>.</p></div>'; return; }
+    if (!hits.length) { out.innerHTML = '<div class="search__empty"><p>' + (dlg.getAttribute("data-none") || "Nothing found for “{q}”.").replace("{q}", escHtml(q)) + '</p></div>'; return; }
     out.innerHTML = hits.map(function (h, i) {
       return '<a class="hit" role="option" id="hit' + i + '" aria-selected="' + (i === 0) + '" href="' + h.p.u + h.a + '"><small>' + escHtml(h.p.s) + '</small><b>' + hl(h.p.t, terms) + '</b><span>' + hl(snippet(h.p, terms), terms) + "</span></a>";
     }).join("");
