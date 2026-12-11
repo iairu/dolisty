@@ -19,7 +19,7 @@ The promotional site for Dolisty at https://dolisty.app. Plain HTML, CSS and a l
 * `.well-known/security.txt`: where to report vulnerabilities.
 * `vercel.json`: caching and security headers (HSTS, Content-Security-Policy on every page, Permissions-Policy), and a permanent redirect from `dolisty.vercel.app` to `dolisty.app`. Add any new external host the pages call to `connect-src`, and give a new page its own CSP entry.
 
-The download buttons ask the GitHub API for the newest release whose tag starts with `dolisty-v` and link straight to its `.msi`, `.zip`, `.AppImage` and `.deb`. Until such a release exists they point to the releases page.
+The download buttons ask the GitHub API for the newest release whose tag starts with `dolisty-v` (a trailing commit hash such as `-613fbc9` is left out of the version shown) and link straight to its `.msi`, `.zip`, `.AppImage`, `.deb`, `.apk`, `.dmg` and `.ipa`, so a new release needs no edit here. A platform missing from that release keeps the link written in the HTML, which is also what visitors see without JavaScript; point those links at the newest release now and then and run `node Scripts/website_seo.mjs`, which reads the version for the JSON-LD from them.
 
 Preview locally with any static server, for example `python3 -m http.server -d website`.
 
