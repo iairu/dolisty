@@ -221,3 +221,8 @@ if ($PreviousMsi) {
 }
 
 Write-Host 'All installer checks passed.'
+# Every failed check throws, so reaching here means success. Exit 0
+# explicitly: GitHub's pwsh step ends with `exit $LASTEXITCODE`, which
+# would otherwise report the last native command's code (setres, behind
+# Set-DisplayResolution, exits 1 even when it applied the resolution).
+exit 0
