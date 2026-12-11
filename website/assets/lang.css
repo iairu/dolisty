@@ -1,5 +1,5 @@
 /* The language menu in the header of the home page, the feature gaps page and the open letters.
-   Same look as the one in the docs (assets/docs.css). Written by Scripts/website_i18n.mjs. */
+   Same look as the one in the docs (assets/docs.css). The language menu markup is written by Scripts/website_i18n.mjs. */
 .lang { --lg-ink: var(--ink, #1C1718); --lg-muted: var(--muted, var(--mut, #6B6163)); --lg-line: var(--line, var(--rule, #E6E0E0)); --lg-paper: var(--paper, var(--bg, #FFFFFF)); --lg-fog: var(--fog, var(--soft, #F6F3F3)); --lg-red: var(--red, #E8321F); --lg-red-text: var(--red-text, var(--redt, #B8230F));
   position: relative; font-size: 14.5px; flex: none; }
 .lang summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; color: var(--lg-ink); padding: 6px 10px 6px 9px; border: 1px solid var(--lg-line); border-radius: 10px; background: var(--lg-paper); white-space: nowrap; line-height: 1.2; transition: background .15s, border-color .15s; }
@@ -19,3 +19,13 @@
 /* Only the globe on narrower screens, where the header gets crowded. */
 @media (max-width: 1180px) { .lang summary span { display: none; } .lang summary { padding: 7px 9px; } }
 @media (max-width: 560px) { .lang__menu ul { grid-template-columns: 1fr 1fr; } .lang__menu ul a { padding: 6px 8px; } .lang__menu { position: fixed; top: 64px; right: 12px; left: 12px; max-width: none; } }
+/* Translated home pages: the hero headline wraps freely, since the English line breaks don't fit
+   longer translations. Korean wraps between words, Chinese and Japanese by strict rules. */
+html:not([lang="en"]) .hero h1 .nw { white-space: normal; }
+/* Chinese, Japanese and Korean would break inside words, so they keep the unbreakable phrases and get a smaller headline instead. */
+@media (min-width: 901px) {
+  html:is(:lang(ja), :lang(ko), :lang(zh-CN), :lang(zh-TW)) .hero h1 .nw { white-space: nowrap; }
+  html:is(:lang(ja), :lang(ko), :lang(zh-CN), :lang(zh-TW)) .hero-top h1 { font-size: clamp(38px, 4vw, 54px); letter-spacing: -.02em; line-height: 1.12; }
+}
+:lang(ko) { word-break: keep-all; }
+:lang(ja), :lang(zh-CN), :lang(zh-TW) { line-break: strict; }

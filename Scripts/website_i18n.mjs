@@ -43,7 +43,8 @@ export const LANGS = [
 // passes to T() besides literal T("...") calls.
 const grabFrom = (src, re) => { const m = src.match(re); return m ? Function('"use strict";return (' + m[1] + ")")() : null; };
 export const PAGES = [
-  { file: "index.html", path: "/", js: (src) => (grabFrom(src, /var CMP = (\[[\s\S]*?\n  \]);/) || []).flatMap(([c, fs]) => [c, ...fs.flatMap(([n, , note]) => [n, note])]) },
+  // "Version 1" stands for T("Version " + v), which writes the latest release's number.
+  { file: "index.html", path: "/", js: (src) => [...(grabFrom(src, /var CMP = (\[[\s\S]*?\n  \]);/) || []).flatMap(([c, fs]) => [c, ...fs.flatMap(([n, , note]) => [n, note])]), "Version 1"] },
   { file: "feature-gaps.html", path: "/feature-gaps", js: (src) => [
     ...(grabFrom(src, /const D=(\[[\s\S]*?\n\]);/) || []).flatMap(([c, fs]) => [c, ...fs.flatMap(([n, , note]) => [n, note])]),
     ...Object.values(grabFrom(src, /const B=(\{[\s\S]*?\});\n/) || {}),
