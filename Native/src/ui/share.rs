@@ -309,10 +309,11 @@ impl App {
                 if shared && widgets::quiet_button(ui, &p, t("Stop sharing")).clicked() {
                     stop = true;
                 }
-                if !shared && !self.share_ui.address.trim().is_empty() {
-                    if widgets::quiet_button(ui, &p, t("Copy address")).clicked() {
-                        ui.ctx().copy_text(self.share_ui.address.trim().to_string());
-                    }
+                if !shared
+                    && !self.share_ui.address.trim().is_empty()
+                    && widgets::quiet_button(ui, &p, t("Copy address")).clicked()
+                {
+                    ui.ctx().copy_text(self.share_ui.address.trim().to_string());
                 }
                 if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
                     close = true;

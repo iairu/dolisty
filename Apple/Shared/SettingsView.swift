@@ -6,7 +6,7 @@ import UserNotifications
 /// the sidebar, so every setting has its place and the page scrolls when
 /// the window is small. On a phone they follow one another in one list.
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case appearance, preferences, reminders, cloud, computers, calendars, assistant, quickAdd, data
+    case appearance, preferences, reminders, cloud, sharing, computers, calendars, assistant, quickAdd, data
 
     var id: String { rawValue }
 
@@ -24,6 +24,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .preferences: return T("Preferences")
         case .reminders: return L("reminders")
         case .cloud: return L("cloud_sync")
+        case .sharing: return T("Shared projects")
         case .computers: return L("computers")
         case .calendars: return T("Calendars")
         case .assistant: return T("Assistant")
@@ -38,6 +39,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .preferences: return "slider.horizontal.3"
         case .reminders: return "bell"
         case .cloud: return "icloud"
+        case .sharing: return "person.2"
         case .computers: return "desktopcomputer"
         case .calendars: return "calendar"
         case .assistant: return "sparkles"
@@ -144,6 +146,7 @@ struct SettingsView: View {
         case .preferences: preferences
         case .reminders: reminders
         case .cloud: CloudSyncSection(tick: tick)
+        case .sharing: SharesSection(tick: tick)
         case .computers: computers
         case .calendars: CalendarsSection()
         case .assistant: AssistantSection()

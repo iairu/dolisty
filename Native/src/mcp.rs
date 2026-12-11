@@ -294,7 +294,7 @@ fn tools(read_only: bool) -> Vec<Value> {
             "description": "List tasks. Without arguments: today's and overdue open tasks. \
                 Give a view, or a filter query in Dolisty's query language: conditions such as \
                 today, tomorrow, overdue, 'no date', 'next 7 days', 'date before: friday', \
-                deadline, p1..p4, #Project, /Section, @tag, recurring, someday, subtask, \
+                deadline, p1..p4, #Project, /Section, @tag, 'assigned to me', +Name, unassigned, recurring, someday, subtask, \
                 completed, 'search: words', joined with & (and), | (or), ! (not) and brackets, \
                 e.g. '(today | overdue) & @work'.",
             "inputSchema": {

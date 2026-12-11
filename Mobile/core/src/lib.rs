@@ -13,6 +13,7 @@ use chrono::{Duration, Local, NaiveDate, NaiveDateTime, TimeZone};
 use dolisty::core::model::{AppData, LocationReminder, Task};
 use dolisty::core::ops::{self, AddContext, GroupBy, SortBy, View};
 use dolisty::core::store::Store;
+use dolisty::cloud::shares::Shares;
 use dolisty::cloud::{self, Backend, Pkce};
 use dolisty::core::model::CloudSettings;
 use dolisty::core::sync::{self, Tracker};
@@ -26,6 +27,8 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 mod more;
+mod share;
+pub use share::*;
 mod plan;
 mod assistant;
 pub use assistant::*;
@@ -73,6 +76,8 @@ pub struct TaskRow {
     pub project_name: String,
     pub project_color: String,
     pub tags: Vec<String>,
+    /// Who it is for in a shared project.
+    pub assignee: Option<String>,
     /// 0 for a top-level task, 1 for its subtasks, and so on.
     pub depth: u32,
     pub subtasks_done: u32,
@@ -167,6 +172,8 @@ pub struct TaskDetail {
     pub project_id: Option<String>,
     pub project_name: String,
     pub tags: Vec<String>,
+    /// Who it is for in a shared project.
+    pub assignee: Option<String>,
     pub reminders: Vec<ReminderItem>,
     /// "Every week", "Every Monday and Friday".
     pub repeat: Option<String>,
@@ -290,6 +297,8 @@ struct State {
     tracker: Tracker,
     sync: Option<net::Sync>,
     cloud: Option<cloud::Sync>,
+    /// Shared projects, while the app is on screen.
+    shares: Shares,
     /// A Dropbox sign-in waiting for the code Dropbox shows.
     pkce: Option<Pkce>,
     /// Undo and redo (this session only, like the desktop).
@@ -314,6 +323,7 @@ impl State {
         if let Some(cloud) = &mut self.cloud {
             cloud.publish(&self.data);
         }
+        self.shares.publish(&self.data);
         if let Err(e) = self.store.save(&self.data) {
             self.note = Some(tf!("Could not save: {error}", error = e));
         }
@@ -386,6 +396,20 @@ impl State {
                 changed = true;
             }
         }
+        // Shared projects run only while the app is on screen, like sync.
+        if !self.active {
+            self.shares = Shares::default();
+        } else if !self.data.settings.shares.is_empty() || !self.shares.is_empty() {
+            let tracker = &mut self.tracker;
+            let took = self.shares.tick(&mut self.data, Arc::new(|| {}), &mut |d| {
+                tracker.stamp(d);
+            });
+            if took.data {
+                self.tracker.stamp(&mut self.data);
+                self.tracker.reset(&self.data);
+            }
+            changed |= took.data || took.settings;
+        }
         if changed {
             if let Some(sync) = &mut self.sync {
                 sync.publish(&self.data);
@@ -393,6 +417,7 @@ impl State {
             if let Some(cloud) = &mut self.cloud {
                 cloud.publish(&self.data);
             }
+            self.shares.publish(&self.data);
             if let Err(e) = self.store.save(&self.data) {
                 self.note = Some(tf!("Could not save: {error}", error = e));
             }
@@ -421,6 +446,7 @@ impl State {
             },
             project_color: project.map(|p| p.color.clone()).unwrap_or_default(),
             tags: t.tags.clone(),
+            assignee: t.assignee.clone(),
             depth,
             subtasks_done: done as u32,
             subtasks_total: total as u32,
@@ -666,6 +692,7 @@ impl State {
             project_id: t.project_id.clone(),
             project_name: d.project_name(t.project_id.as_deref()),
             tags: t.tags.clone(),
+            assignee: t.assignee.clone(),
             reminders,
             repeat: t
                 .recurrence_rule
@@ -786,6 +813,7 @@ impl Dolisty {
             tracker,
             sync: None,
             cloud: None,
+            shares: Shares::default(),
             pkce: None,
             history: History::default(),
             assistant_refs: Vec::new(),
