@@ -34,8 +34,8 @@ const LANGS = ["en", "cs", "de", "es", "fr", "hi", "hu", "id", "it", "ja", "ko",
 
 const indexPath = join(ROOT, "index.html");
 let index = readFileSync(indexPath, "utf8");
-// The version people can download: the newest release the download buttons link to, else Cargo.toml's.
-const VERSION = (index.match(/releases\/download\/dolisty-v([0-9][0-9.]*)[^/"]*\//) || [, CARGO_VERSION])[1];
+// The version people can download: the hero's "Version" (Scripts/website_release_links.mjs keeps it current), else the release the buttons link to, else Cargo.toml's.
+const VERSION = (index.match(/id="hero-ver">Version ([0-9][0-9.]*)</) || index.match(/releases\/download\/dolisty-v([0-9][0-9.]*)[^/"]*\//) || [, CARGO_VERSION])[1];
 
 // ---- comparison data ----
 // The feature gaps page (website/feature-gaps.html, data in its APPS and D arrays) is the one source.
