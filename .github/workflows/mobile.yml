@@ -4,12 +4,12 @@ name: Dolisty mobile
 # the Android app (built, then run on an emulator). The iPhone, iPad and Mac
 # apps are in Apple/, built by apple.yml.
 #
-# Every push to master publishes a release, with this APK, through
-# builds.yml once all of CI has passed.
+# A merged develop -> master release PR publishes a release, with this APK,
+# through builds.yml once all of CI has passed.
 #
 # Pull requests and feature branches get only the basic checks. Pushes to
 # develop and master run this workflow through builds.yml, which also builds
-# the apps and, on master, publishes a release once everything has passed.
+# the apps and, after a release PR merge into master, publishes a release.
 
 on:
   pull_request:
