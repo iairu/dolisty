@@ -24,6 +24,43 @@ pub enum View {
     Filter(String),
 }
 
+impl View {
+    /// The view as Settings keep it (calendar sync, live .ics files).
+    pub fn sync_id(&self) -> String {
+        match self {
+            View::Inbox => "inbox".into(),
+            View::Today => "today".into(),
+            View::Upcoming => "upcoming".into(),
+            View::Someday => "someday".into(),
+            View::Project(id) => format!("project:{id}"),
+            View::Tag(tag) => format!("tag:{tag}"),
+            View::Search(q) => format!("search:{q}"),
+            View::Filter(id) => format!("filter:{id}"),
+        }
+    }
+
+    /// The view a `sync_id` names; `None` for every task (an empty id).
+    pub fn from_sync_id(id: &str) -> Option<View> {
+        let (kind, rest) = id.split_once(':').unwrap_or((id, ""));
+        Some(match kind {
+            "inbox" => View::Inbox,
+            "today" => View::Today,
+            "upcoming" => View::Upcoming,
+            "someday" => View::Someday,
+            "project" => View::Project(rest.into()),
+            "tag" => View::Tag(rest.into()),
+            "search" => View::Search(rest.into()),
+            "filter" => View::Filter(rest.into()),
+            _ => return None,
+        })
+    }
+
+    /// Views whose tasks come and go as the days pass.
+    pub fn by_date(&self) -> bool {
+        matches!(self, View::Today | View::Upcoming)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GroupBy {
     None,
@@ -648,6 +685,12 @@ impl AppData {
                 q.matches(self, t, today.and_hms_opt(12, 0, 0).unwrap_or_default())
             }),
         }
+    }
+
+    /// Tells whether a task shows in a view (finished ones included).
+    pub fn in_view<'a>(&'a self, view: &'a View, today: NaiveDate) -> impl Fn(&Task) -> bool + 'a {
+        let query = self.query_for(view, today);
+        move |t| self.matches(t, view, today, query.as_ref())
     }
 
     fn query_for(&self, view: &View, today: NaiveDate) -> Option<super::filter::Query> {

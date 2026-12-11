@@ -4,6 +4,7 @@
 pub mod app;
 pub mod assistant;
 pub mod assistant_changes;
+pub mod caldav;
 mod capture;
 mod chrome;
 #[cfg(not(target_arch = "wasm32"))]

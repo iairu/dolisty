@@ -310,7 +310,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Today, upcoming and inbox views:** To Do: My Day and Planned.
 * **Kanban board:** Reminders shows lists as columns.
 * **Calendar, month and week:** Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
-* **External calendar sync:** Dolisty writes an .ics file that calendars can subscribe to, and follows Google, Outlook or iCloud calendars by their iCal address, read again every 10 minutes. It has no two-way account sync.
+* **External calendar sync:** Dolisty on Windows, Mac and Linux syncs both ways with any CalDAV calendar (iCloud, Fastmail, Nextcloud and others): tasks show as events or to-dos, and moving, renaming, ticking off or deleting them there changes them in Dolisty. Google Calendar and Outlook get an .ics feed one way, and Dolisty follows their calendars by iCal address. No two-way Google or Outlook sign-in, and none on the phones yet.
 * **Eisenhower matrix:** TickTick can save several matrix views. Notion can build one from a database.
 * **Timeline or Gantt:** Dolisty: a five-week timeline; drag a bar to move its dates.
 * **Daily planning ritual:** To Do My Day suggestions, Things This Evening, Any.do Plan my Day.
@@ -452,6 +452,7 @@ The last four bring their own title bars and controls.
 * **Export** JSON, a CSV that imports back into Dolisty, or an outline (open tasks as a dashed, tab-indented list in the same format), at any time, with optional automatic export.
 * **Calendar feed:** write tasks with dates to an `.ics` file any calendar app can subscribe to.
 * **Follow calendars:** paste a Google, Outlook or iCloud calendar's secret iCal (`https://` or `webcal://`) address in Settings and its events show in the calendar views, read again every 10 minutes.
+* **Two-way calendar sync (CalDAV):** in Settings → Calendar sync, sign in to iCloud, Fastmail, Nextcloud or any CalDAV server with an app password and pick a calendar (or let Dolisty make one). Tasks show there as events, or as to-dos with their tick for Nextcloud Tasks, Thunderbird or Tasks.org; moving, renaming, ticking off or deleting them in the calendar changes them in Dolisty, and to-dos made there become tasks. Only Dolisty's own fields are rewritten, so alarms, places and notes added in the calendar app stay. A project and "only dated tasks" choose what goes. Other events in that calendar show in the week view. Desktop app (Windows, Mac, Linux); no Dolisty server.
 
 ## Quick add syntax
 
