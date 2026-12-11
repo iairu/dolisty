@@ -1049,5 +1049,8 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 setează prioritatea, #nume un proiect, @nume o etichetă, +nume pentru cine este. Datele și repetările sunt citite din text (în engleză).",
   "Dolisty cannot open {link}.": "Dolisty nu poate deschide {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty nu a putut citi {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Pe un Mac poți și să deschizi un fișier .eml cu Dolisty, să-l tragi pe Dolisty în Dock sau să selectezi text în orice aplicație și să alegi „Save to Dolisty” din meniul Servicii al acelei aplicații."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Pe un Mac poți și să deschizi un fișier .eml cu Dolisty, să-l tragi pe Dolisty în Dock sau să selectezi text în orice aplicație și să alegi „Save to Dolisty” din meniul Servicii al acelei aplicații.",
+  "Get help on GitHub": "Obține ajutor pe GitHub",
+  "Submit feedback…": "Trimite feedback…",
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "Întrebările, problemele și ideile merg în GitHub Issues. Deschide un issue nou și îți vom răspunde."
 }

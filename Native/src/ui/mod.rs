@@ -59,6 +59,8 @@ pub enum MenuCommand {
     Assistant,
     Shortcuts,
     Website,
+    GetHelp,
+    Feedback,
 }
 
 use eframe::egui::{self, Ui};

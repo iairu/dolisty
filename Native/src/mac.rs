@@ -203,7 +203,20 @@ impl MenuBar {
             C::Website,
             None,
         );
-        let help = Submenu::with_items(t("Help"), true, &[&shortcuts, &website]).ok()?;
+        let get_help = item(t("Get help on GitHub"), C::GetHelp, None);
+        let feedback = item(t("Submit feedback…"), C::Feedback, None);
+        let help = Submenu::with_items(
+            t("Help"),
+            true,
+            &[
+                &shortcuts,
+                &website,
+                &PredefinedMenuItem::separator(),
+                &get_help,
+                &feedback,
+            ],
+        )
+        .ok()?;
 
         let menu = Menu::new();
         menu.append_items(&[&app_menu, &file, &edit, &view, &window, &help])

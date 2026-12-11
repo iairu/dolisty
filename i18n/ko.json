@@ -939,5 +939,8 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1~p4는 우선순위, #이름은 프로젝트, @이름은 태그, +이름은 담당자를 지정합니다. 날짜와 반복은 텍스트에서 읽습니다(영어).",
   "Dolisty cannot open {link}.": "Dolisty에서 {link}을(를) 열 수 없습니다.",
   "Dolisty could not read {name}: {error}": "Dolisty에서 {name}을(를) 읽을 수 없습니다: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac에서는 .eml 파일을 Dolisty로 열거나, Dock의 Dolisty에 끌어다 놓거나, 아무 앱에서나 텍스트를 선택한 뒤 그 앱의 서비스 메뉴에서 \"Save to Dolisty\"를 선택할 수도 있습니다."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac에서는 .eml 파일을 Dolisty로 열거나, Dock의 Dolisty에 끌어다 놓거나, 아무 앱에서나 텍스트를 선택한 뒤 그 앱의 서비스 메뉴에서 \"Save to Dolisty\"를 선택할 수도 있습니다.",
+  "Get help on GitHub": "GitHub에서 도움 받기",
+  "Submit feedback…": "피드백 보내기…",
+  "Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you.": "질문, 문제, 아이디어는 GitHub Issues에 남겨 주세요. 새 이슈를 열면 답변해 드립니다."
 }
