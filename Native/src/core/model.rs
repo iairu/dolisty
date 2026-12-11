@@ -619,6 +619,9 @@ pub struct CloudSettings {
     pub passphrase: String,
     /// Dropbox's long-lived refresh token. Empty: not signed in.
     pub dropbox_token: String,
+    /// The App key of the person's own Dropbox app, for when Dolisty's app
+    /// cannot take more people. Empty: Dolisty's app. Kept after signing out.
+    pub dropbox_app_key: String,
     /// The WebDAV folder (`https://cloud.example.com/remote.php/dav/files/me/Dolisty`).
     pub webdav_url: String,
     pub webdav_user: String,

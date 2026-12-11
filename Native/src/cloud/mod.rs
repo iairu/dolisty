@@ -37,6 +37,24 @@ pub const DROPBOX_APP_KEY: &str = match option_env!("DOLISTY_DROPBOX_KEY") {
     None => "69asb7mu4bengxg",
 };
 
+/// The App key to sign in with: the person's own Dropbox app when they
+/// entered one in Settings, otherwise [`DROPBOX_APP_KEY`]. Each app has a
+/// folder of its own (`Apps/<app name>`), so every device must use the same.
+pub fn dropbox_key(custom: &str) -> &str {
+    match custom.trim() {
+        "" => DROPBOX_APP_KEY,
+        key => key,
+    }
+}
+
+/// Whether `key` looks like a Dropbox App key (letters and digits, 15 of
+/// them today). Empty is fine: it means Dolisty's own app.
+pub fn dropbox_key_ok(key: &str) -> bool {
+    let key = key.trim();
+    key.is_empty()
+        || ((8..=64).contains(&key.len()) && key.chars().all(|c| c.is_ascii_alphanumeric()))
+}
+
 /// The file every device reads and writes.
 pub const FILE_NAME: &str = "dolisty.sync";
 const MAGIC: &[u8; 8] = b"DLCLOUD1";
@@ -50,8 +68,13 @@ const SETTLE: Duration = Duration::from_secs(3);
 /// Where the file is kept.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Backend {
-    /// A Dropbox app folder (`Apps/<app name>/dolisty.sync`).
-    Dropbox { refresh_token: String },
+    /// A Dropbox app folder (`Apps/<app name>/dolisty.sync`). `app_key` is
+    /// the person's own Dropbox app, or empty for Dolisty's
+    /// (see [`dropbox_key`]); the refresh token only works with that key.
+    Dropbox {
+        refresh_token: String,
+        app_key: String,
+    },
     /// A folder on a WebDAV server.
     WebDav {
         folder: String,
@@ -265,13 +288,20 @@ fn json_field(body: &[u8], field: &str) -> Option<String> {
 pub struct Pkce {
     pub verifier: String,
     pub state: String,
+    /// The person's own Dropbox App key, or empty for Dolisty's.
+    pub app_key: String,
 }
 
 impl Pkce {
     pub fn new() -> Pkce {
+        Pkce::with_key("")
+    }
+    /// A sign-in to the person's own Dropbox app (empty: Dolisty's).
+    pub fn with_key(app_key: &str) -> Pkce {
         Pkce {
             verifier: base64url(&random::<32>()),
             state: base64url(&random::<12>()),
+            app_key: app_key.trim().to_string(),
         }
     }
     fn challenge(&self) -> String {
@@ -282,7 +312,7 @@ impl Pkce {
     pub fn dropbox_url(&self, redirect: Option<&str>) -> String {
         let mut url = format!(
             "https://www.dropbox.com/oauth2/authorize?client_id={}&response_type=code&token_access_type=offline&code_challenge={}&code_challenge_method=S256",
-            encode(DROPBOX_APP_KEY),
+            encode(dropbox_key(&self.app_key)),
             self.challenge(),
         );
         if let Some(redirect) = redirect {
@@ -312,7 +342,7 @@ pub async fn dropbox_sign_in(
         ("code", code.trim()),
         ("grant_type", "authorization_code"),
         ("code_verifier", pkce.verifier.as_str()),
-        ("client_id", DROPBOX_APP_KEY),
+        ("client_id", dropbox_key(&pkce.app_key)),
     ];
     if let Some(r) = &redirect {
         pairs.push(("redirect_uri", r));
@@ -330,8 +360,8 @@ pub async fn dropbox_sign_in(
 }
 
 /// Let go of a refresh token, so it stops working (best effort).
-pub async fn dropbox_sign_out(refresh_token: String) {
-    if let Ok(access) = dropbox_access(&refresh_token).await {
+pub async fn dropbox_sign_out(refresh_token: String, app_key: String) {
+    if let Ok(access) = dropbox_access(&refresh_token, &app_key).await {
         let mut req = Request::new(
             "POST",
             &api("https://api.dropboxapi.com/2/auth/token/revoke"),
@@ -366,13 +396,13 @@ fn dropbox_error(r: &Response) -> String {
     format!("Dropbox {}: {}", r.status, detail.trim())
 }
 
-async fn dropbox_access(refresh_token: &str) -> Result<String, Failure> {
+async fn dropbox_access(refresh_token: &str, app_key: &str) -> Result<String, Failure> {
     let response = http::send(Request::form(
         &api("https://api.dropboxapi.com/oauth2/token"),
         form(&[
             ("grant_type", "refresh_token"),
             ("refresh_token", refresh_token),
-            ("client_id", DROPBOX_APP_KEY),
+            ("client_id", dropbox_key(app_key)),
         ]),
     ))
     .await
@@ -435,12 +465,16 @@ impl Store {
     }
 
     async fn dropbox(&mut self, mut req: Request) -> Result<Response, Failure> {
-        let Backend::Dropbox { refresh_token } = &self.backend else {
+        let Backend::Dropbox {
+            refresh_token,
+            app_key,
+        } = &self.backend
+        else {
             unreachable!()
         };
         for attempt in 0..2 {
             if self.access.is_none() {
-                self.access = Some(dropbox_access(refresh_token).await?);
+                self.access = Some(dropbox_access(refresh_token, app_key).await?);
             }
             let mut r = req.clone();
             r.header(
@@ -1011,9 +1045,28 @@ mod tests {
         let p = Pkce {
             verifier: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk".into(),
             state: "s".into(),
+            app_key: String::new(),
         };
         assert_eq!(p.challenge(), "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");
         assert_eq!(Pkce::new().verifier.len(), 43);
+    }
+
+    #[test]
+    fn own_dropbox_app_key() {
+        assert_eq!(dropbox_key(""), DROPBOX_APP_KEY);
+        assert_eq!(dropbox_key("  "), DROPBOX_APP_KEY);
+        assert_eq!(dropbox_key(" abc123def456ghi "), "abc123def456ghi");
+        assert!(Pkce::new()
+            .dropbox_url(None)
+            .contains(&format!("client_id={DROPBOX_APP_KEY}&")));
+        assert!(Pkce::with_key("abc123def456ghi")
+            .dropbox_url(None)
+            .contains("client_id=abc123def456ghi&"));
+        assert!(dropbox_key_ok(""));
+        assert!(dropbox_key_ok("abc123def456ghi"));
+        assert!(!dropbox_key_ok("abc 123"));
+        assert!(!dropbox_key_ok("short"));
+        assert!(!dropbox_key_ok("https://www.dropbox.com"));
     }
 
     #[test]

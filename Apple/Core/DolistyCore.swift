@@ -782,6 +782,12 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func newSyncCode()  -> String
     
+    /**
+     * The steps for making a Dropbox app of one's own, for the phone and
+     * Mac apps (they need no redirect address: Dropbox shows a code).
+     */
+    func ownDropboxAppSteps()  -> [String]
+    
     func preferences()  -> Preferences
     
     /**
@@ -811,6 +817,14 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func setCloudPassphrase(passphrase: String)  -> String?
     
     func setDeadline(id: String, date: String?)  -> Bool
+    
+    /**
+     * Sign in to Dropbox through the person's own Dropbox app from now on
+     * (empty: Dolisty's), for when Dolisty's app cannot link more people.
+     * Only before signing in: a sign-in belongs to the app it was made
+     * with. Returns an error to show, or `None`.
+     */
+    func setDropboxAppKey(key: String)  -> String?
     
     /**
      * `date` is `YYYY-MM-DD`, `time` is `HH:MM`; `None` clears them. A
@@ -1592,6 +1606,19 @@ open func newSyncCode() -> String  {
 })
 }
     
+    /**
+     * The steps for making a Dropbox app of one's own, for the phone and
+     * Mac apps (they need no redirect address: Dropbox shows a code).
+     */
+open func ownDropboxAppSteps() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_own_dropbox_app_steps(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func preferences() -> Preferences  {
     return try!  FfiConverterTypePreferences_lift(try! rustCall() {
         uniffiCallStatus in
@@ -1680,6 +1707,22 @@ open func setDeadline(id: String, date: String?) -> Bool  {
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),
         FfiConverterOptionString.lower(date),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Sign in to Dropbox through the person's own Dropbox app from now on
+     * (empty: Dolisty's), for when Dolisty's app cannot link more people.
+     * Only before signing in: a sign-in belongs to the app it was made
+     * with. Returns an error to show, or `None`.
+     */
+open func setDropboxAppKey(key: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_dropbox_app_key(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(key),uniffiCallStatus
     )
 })
 }
@@ -3301,6 +3344,11 @@ public struct CloudInfo: Equatable, Hashable {
      * The sign-in stopped working: sign in again.
      */
     public var signedOut: Bool
+    /**
+     * The App key of the person's own Dropbox app, or empty for
+     * Dolisty's (see [`Dolisty::set_dropbox_app_key`]).
+     */
+    public var dropboxAppKey: String
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -3322,7 +3370,11 @@ public struct CloudInfo: Equatable, Hashable {
          */wrongPassphrase: Bool, 
         /**
          * The sign-in stopped working: sign in again.
-         */signedOut: Bool) {
+         */signedOut: Bool, 
+        /**
+         * The App key of the person's own Dropbox app, or empty for
+         * Dolisty's (see [`Dolisty::set_dropbox_app_key`]).
+         */dropboxAppKey: String) {
         self.enabled = enabled
         self.provider = provider
         self.webdavUrl = webdavUrl
@@ -3333,6 +3385,7 @@ public struct CloudInfo: Equatable, Hashable {
         self.error = error
         self.wrongPassphrase = wrongPassphrase
         self.signedOut = signedOut
+        self.dropboxAppKey = dropboxAppKey
     }
 
     
@@ -3360,7 +3413,8 @@ public struct FfiConverterTypeCloudInfo: FfiConverterRustBuffer {
                 lastSync: FfiConverterOptionString.read(from: &buf), 
                 error: FfiConverterOptionString.read(from: &buf), 
                 wrongPassphrase: FfiConverterBool.read(from: &buf), 
-                signedOut: FfiConverterBool.read(from: &buf)
+                signedOut: FfiConverterBool.read(from: &buf), 
+                dropboxAppKey: FfiConverterString.read(from: &buf)
         )
     }
 
@@ -3375,6 +3429,7 @@ public struct FfiConverterTypeCloudInfo: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.error, into: &buf)
         FfiConverterBool.write(value.wrongPassphrase, into: &buf)
         FfiConverterBool.write(value.signedOut, into: &buf)
+        FfiConverterString.write(value.dropboxAppKey, into: &buf)
     }
 }
 
@@ -6043,6 +6098,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_new_sync_code() != 17300) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_own_dropbox_app_steps() != 27385) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_preferences() != 17562) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -6065,6 +6123,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_deadline() != 21411) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_dropbox_app_key() != 60722) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_due() != 47890) {
