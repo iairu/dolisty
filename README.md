@@ -63,6 +63,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Phone apps (Android and iPhone)](#phone-apps-android-and-iphone)
 * [Web app](#web-app)
 * [Assistant (Ollama)](#assistant-ollama)
+* [Claude (MCP)](#claude-mcp)
 * [Languages](#languages)
 * [Sync](#sync)
 * [Cloud sync (Dropbox, WebDAV)](#cloud-sync-dropbox-webdav)
@@ -474,6 +475,16 @@ Press `A`, or click Assistant in the header, to open a chat pane on the right. I
 * any other address typed in Settings → Assistant.
 
 Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks (complete, delete, change priority or date, move to a project, rename, sort the list), each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant.
+
+## Claude (MCP)
+
+Dolisty has a built-in [MCP](https://modelcontextprotocol.io) server, so Claude Desktop, Claude Code and other MCP clients can read and manage your tasks. It is off until you turn on **Settings → Claude (MCP) → Let Claude use Dolisty**, on Windows, Mac and Linux. There the **Add to Claude Desktop** button writes Dolisty into Claude Desktop's settings (restart Claude Desktop afterwards), **Copy settings** gives the same block to paste by hand, and the Claude Code line is ready to copy:
+
+```sh
+claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+```
+
+Claude starts `dolisty mcp` itself and talks to it over standard input and output; no network port is opened. It works on the same data file as the window, which picks up the changes by itself. The tools are `list_tasks` (a view or any filter query), `get_task`, `list_projects`, `add_task` (quick-add syntax, subtasks), `add_task_list`, `update_task`, `complete_task`, `delete_task` and `add_project`. With **Read only** on, Claude gets only the first three. Turning the setting off stops Claude's access at once: the server refuses to start, and one already running refuses every call. What Claude reads is sent to Claude, so leave it off if your tasks must stay on this computer.
 
 ## Languages
 
