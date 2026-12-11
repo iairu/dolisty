@@ -24,6 +24,8 @@ mod share;
 mod sidebar;
 mod syncing;
 mod tasks;
+#[cfg(not(target_arch = "wasm32"))]
+mod terminal;
 pub mod theme;
 pub mod widgets;
 

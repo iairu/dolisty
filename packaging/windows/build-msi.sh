@@ -23,11 +23,16 @@ if [ "${1:-}" != "--skip-build" ]; then
   # Static CRT/libgcc so the exe needs no MinGW DLLs beside it.
   RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static" \
     cargo build ${CARGO_BUILD_FLAGS:-} --manifest-path "$crate/Cargo.toml" --release --target "$target"
+  # The console front installed as dolisty.com (packaging/windows/console).
+  RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static" \
+    cargo build ${CARGO_BUILD_FLAGS:-} --manifest-path "$here/console/Cargo.toml" --release --target "$target"
 fi
 
 exe="$crate/target/$target/release/dolisty.exe"
 icon="$crate/packaging/icons/icon.ico"
+console="$here/console/target/$target/release/dolisty-console.exe"
 [ -f "$exe" ] || { echo "missing $exe" >&2; exit 1; }
+[ -f "$console" ] || { echo "missing $console" >&2; exit 1; }
 [ -f "$icon" ] || { echo "missing $icon" >&2; exit 1; }
 
 # The MSI's File table must carry dolisty.exe's own version (see the
@@ -38,6 +43,8 @@ case "$file_version" in
   "${version%%[-+]*}.0") ;;
   *) echo "dolisty.exe has version $file_version, expected ${version%%[-+]*}.0" >&2; exit 1 ;;
 esac
+[ "$(python3 "$here/exe-version.py" "$console")" = "$file_version" ] || {
+  echo "the console front has version $(python3 "$here/exe-version.py" "$console"), expected $file_version" >&2; exit 1; }
 
 mkdir -p "$out"
 msi="$out/Dolisty-$version-x64.msi"
@@ -57,13 +64,32 @@ cp -r "$extsrc" "$work/ext"
 cp "$here/bitmaps/dlgbmp.bmp" "$here/bitmaps/bannrbmp.bmp" "$work/ext/ui/bitmaps/"
 
 (cd "$work" && wixl --arch x64 --extdir "$work/ext" --ext ui \
-  -D Version="$version" -D FileVersion="$file_version" -D ExePath="$exe" -D IconPath="$icon" \
+  -D Version="$version" -D FileVersion="$file_version" -D ExePath="$exe" -D ConsolePath="$console" -D IconPath="$icon" \
   -o "$msi" "$here/dolisty.wxs")
+
+# The install folder on the system PATH (the DolistyPath component in
+# dolisty.wxs). wixl has no <Environment>, so add the row it would make:
+# "=-*PATH" sets the system variable on install and removes the entry on
+# uninstall; "[~];" appends to what is there.
+printf 'Environment\tName\tValue\tComponent_\ns72\tl255\tL255\ts72\nEnvironment\tEnvironment\nDolistyPathEntry\t=-*PATH\t[~];[INSTALLDIR]\tDolistyPath\n' \
+  > "$work/Environment.idt"
+(cd "$work" && msibuild "$msi" -i Environment.idt)
+sequence="$(msiinfo export "$msi" InstallExecuteSequence)"
+for action in "RemoveEnvironmentStrings 3300" "WriteEnvironmentStrings 5200"; do
+  set -- $action
+  printf '%s\n' "$sequence" | grep -q "^$1	" ||
+    msibuild "$msi" -q "INSERT INTO \`InstallExecuteSequence\` (\`Action\`, \`Sequence\`) VALUES ('$1', $2)"
+done
 
 if command -v msiinfo >/dev/null; then
   msi_file_version="$(msiinfo export "$msi" File | awk -F'\t' '$1 == "DolistyExeFile" { print $5 }')"
   [ "$msi_file_version" = "$file_version" ] || {
     echo "the MSI lists dolisty.exe as version '$msi_file_version', expected $file_version" >&2; exit 1; }
+  msi_console_version="$(msiinfo export "$msi" File | awk -F'\t' '$1 == "DolistyConsoleFile" { print $5 }')"
+  [ "$msi_console_version" = "$file_version" ] || {
+    echo "the MSI lists dolisty.com as version '$msi_console_version', expected $file_version" >&2; exit 1; }
+  msiinfo export "$msi" Environment | grep -q 'PATH.*\[INSTALLDIR\]' || {
+    echo "the MSI does not put the install folder on the PATH" >&2; exit 1; }
 fi
 
 (cd "$out" && sha256sum "$(basename "$msi")" > SHA256SUMS.txt \

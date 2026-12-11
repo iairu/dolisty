@@ -9,6 +9,7 @@
     Version      product version, taken from Native/Cargo.toml
     FileVersion  the four-part version inside dolisty.exe (Version + ".0")
     ExePath      path to the built dolisty.exe
+    ConsolePath  path to the built console front (installed as dolisty.com)
     IconPath     path to the application .ico
 
   The setup wizard (license agreement, Install, progress, Finish) is the
@@ -65,6 +66,31 @@
                   DefaultVersion="$(var.FileVersion)"
                   KeyPath="yes" />
           </Component>
+          <!-- `dolisty` in PowerShell or cmd: Windows tries .com before .exe
+               (PATHEXT), so this console front runs the command and waits
+               for it, passing its output and exit code through (see
+               packaging/windows/console). It carries the same version as
+               dolisty.exe, for the same reason as above. -->
+          <Component Id="DolistyConsole" Guid="5F2C8A61-0D3E-4B7A-A1C9-8E4F6B2D7C30" Win64="yes">
+            <File Id="DolistyConsoleFile"
+                  Name="dolisty.com"
+                  Source="$(var.ConsolePath)"
+                  DefaultVersion="$(var.FileVersion)"
+                  KeyPath="yes" />
+          </Component>
+          <!-- The install folder on the system PATH, so every terminal finds
+               `dolisty` (and Claude finds `dolisty mcp`); removed again on
+               uninstall. wixl does not know the Environment element, so
+               build-msi.sh adds this component's Environment row (and the
+               actions that apply it) to the built MSI. -->
+          <Component Id="DolistyPath" Guid="9A4D3B72-6E1F-4C85-B0D2-3F7E9C1A5B48" Win64="yes">
+            <RegistryValue Root="HKLM"
+                           Key="Software\Dolisty"
+                           Name="OnPath"
+                           Type="integer"
+                           Value="1"
+                           KeyPath="yes" />
+          </Component>
         </Directory>
       </Directory>
       <!-- A plain (not advertised) shortcut to the exe: Start, search and the
@@ -89,6 +115,8 @@
 
     <Feature Id="Main" Title="Dolisty" Level="1">
       <ComponentRef Id="DolistyExe" />
+      <ComponentRef Id="DolistyConsole" />
+      <ComponentRef Id="DolistyPath" />
       <ComponentRef Id="DolistyShortcut" />
     </Feature>
   </Product>
