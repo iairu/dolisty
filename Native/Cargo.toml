@@ -62,7 +62,7 @@ global-hotkey = { version = "0.11.0", optional = true }
 sys-locale = "0.3"
 ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"], optional = true }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
-pollster = { version = "0.4", optional = true }
+pollster = { version = "1.0", optional = true }
 
 # The web app (Web/app, served at dolisty.vercel.app/app): the same interface
 # compiled to WebAssembly, with the data kept in the browser's storage.
