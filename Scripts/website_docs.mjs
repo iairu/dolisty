@@ -335,10 +335,16 @@ ${MARK}
 `;
 
   const badge = (p) => p.new ? `<span class="badge-new">${esc(fill(T.newIn, { v: p.new }))}</span>` : "";
-  const sidebar = (page) => [
-    `<a class="side__home${page.isHome ? " on" : ""}" href="${L.base}"${page.isHome ? ' aria-current="page"' : ""}>${esc(T.docsHome)}</a>`,
-    ...secs.map((s) => `<details class="side__sec"${page.section === s ? " open" : ""}><summary>${esc(s.title)}</summary><ul>${s.items.map((p) => `<li><a href="${p.path}"${p === page ? ' aria-current="page"' : ""}>${esc(p.isIndex ? T.overview : p.nav || p.title)}${p.new ? ` <span class="dot-new" title="${esc(T.newDot)}">${esc(T.newDot)}</span>` : ""}</a></li>`).join("")}</ul></details>`),
-  ].join("\n");
+  // The sidebar lists only the pages of the section chosen in the tabs above it (on the docs
+  // home, the first section), since the tabs already list the sections.
+  const sidebar = (page) => {
+    const s = page.section || secs[0];
+    return [
+      `<a class="side__home${page.isHome ? " on" : ""}" href="${L.base}"${page.isHome ? ' aria-current="page"' : ""}>${esc(T.docsHome)}</a>`,
+      `<p class="side__title">${esc(s.title)}</p>`,
+      `<ul class="side__list">${s.items.map((p) => `<li><a href="${p.path}"${p === page ? ' aria-current="page"' : ""}>${esc(p.isIndex ? T.overview : p.nav || p.title)}${p.new ? ` <span class="dot-new" title="${esc(T.newDot)}">${esc(T.newDot)}</span>` : ""}</a></li>`).join("")}</ul>`,
+    ].join("\n");
+  };
 
   function render(page) {
     const { html, toc, faq } = transform(page);
