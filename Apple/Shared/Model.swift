@@ -369,3 +369,24 @@ struct ListLook: Equatable {
         }
     }
 }
+
+/// GitHub Issues is where people get help: "Get help" opens the issue
+/// chooser (bug, idea, question), "Submit feedback" a new feedback issue
+/// with the version field filled in, like "0.5.7 on iPhone".
+enum Support {
+    static let getHelp = URL(string: "https://github.com/iairu/dolisty/issues/new/choose")!
+
+    static func feedback(version: String) -> URL {
+        #if os(macOS)
+        let platform = "Mac"
+        #else
+        let platform = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+        #endif
+        var c = URLComponents(string: "https://github.com/iairu/dolisty/issues/new")!
+        c.queryItems = [
+            URLQueryItem(name: "template", value: "feedback.yml"),
+            URLQueryItem(name: "version", value: "\(version) on \(platform)"),
+        ]
+        return c.url ?? getHelp
+    }
+}

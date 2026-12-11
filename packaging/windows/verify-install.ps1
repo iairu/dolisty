@@ -93,6 +93,21 @@ Assert ($arp.DisplayVersion -match '^\d+\.\d+\.\d+') "Installed apps version ($(
 $v = Start-Process $exe -ArgumentList '--version' -Wait -PassThru
 Assert ($v.ExitCode -eq 0) "dolisty.exe --version exit code is 0 (got $($v.ExitCode))"
 
+# `dolisty` in a terminal: the install folder is on the system PATH, and
+# the console front (dolisty.com) waits for the command and passes its
+# output and exit code through.
+$com = Join-Path $env:ProgramFiles 'Dolisty\dolisty.com'
+$machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+Assert (($machinePath -split ';' | ForEach-Object { $_.TrimEnd('\') }) -contains (Split-Path $exe)) "the system PATH holds $(Split-Path $exe)"
+Assert (Test-Path $com) "installed $com"
+$env:Path = "$machinePath;$([Environment]::GetEnvironmentVariable('Path', 'User'))"
+$found = (Get-Command dolisty -ErrorAction SilentlyContinue).Source
+Assert ($found -eq $com) "a terminal runs dolisty.com for dolisty (got '$found')"
+$text = & dolisty --version
+Assert ($LASTEXITCODE -eq 0 -and "$text" -match '^dolisty \d') "dolisty --version prints the version in the terminal (got '$text', exit code $LASTEXITCODE)"
+& dolisty done no-such-task *> $null
+Assert ($LASTEXITCODE -ne 0) "dolisty passes a failing command's exit code through (got $LASTEXITCODE)"
+
 # A task with a reminder tomorrow morning: the window hands it to Windows.
 $add = Start-Process $exe -ArgumentList 'add', '"Install check reminder tomorrow 9:00"' -Wait -PassThru -RedirectStandardOutput "$Out\cli-add.txt"
 Assert ($add.ExitCode -eq 0) "dolisty add exit code is 0 (got $($add.ExitCode))"
@@ -172,6 +187,8 @@ $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$Msi`"", '/qn', '/l*v', "`
 Assert ($p.ExitCode -eq 0) "msiexec uninstall exit code is 0 (got $($p.ExitCode))"
 Assert (-not (Test-Path $exe)) 'uninstall removed dolisty.exe'
 Assert (-not (Test-Path $lnk)) 'uninstall removed the Start menu shortcut'
+$machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+Assert (-not (($machinePath -split ';' | ForEach-Object { $_.TrimEnd('\') }) -contains (Split-Path $exe))) 'uninstall took the install folder off the system PATH'
 
 # 6. Upgrade over an older Dolisty: the new exe must be installed in one go,
 #    not only after a Repair (0.5.2 and earlier removed the old exe and left

@@ -297,8 +297,44 @@ fn proposed_changes_apply_to_the_referenced_tasks() {
     assert_eq!(t4.due_time.as_deref(), Some("09:00"));
     assert_eq!(app.sort, dolisty::core::ops::SortBy::Priority);
     assert!(matches!(found[0].1, Proposal::Change(..)));
+    // Edits, tags and subtasks, each one undo step.
+    let more = "/notes t3 Bring the receipt\\nAsk about the boiler\n/tag t3 @errand @home\n/untag t3 @home\n/rename t3 Deep clean\n/subtask t3 Scrub the oven tomorrow p2\n";
+    let found = proposals(more, noon);
+    assert_eq!(found.len(), 5);
+    assert!(found[4].1.adds());
+    assert!(app
+        .assistant_describe(&found[4].1)
+        .unwrap()
+        .contains("Scrub the oven"));
+    for (_, p) in &found {
+        assert!(app.assistant_apply(p));
+    }
+    for a in std::mem::take(&mut app.actions) {
+        app.apply(a);
+    }
+    let t3 = app.data.task(&t3.id).unwrap().clone();
+    assert_eq!(t3.notes, "Bring the receipt\nAsk about the boiler");
+    assert_eq!(t3.tags, vec!["errand".to_string()]);
+    assert_eq!(t3.title, "Deep clean");
+    let sub = app
+        .data
+        .tasks
+        .iter()
+        .find(|t| t.parent_id.as_deref() == Some(t3.id.as_str()) && t.title == "Scrub the oven")
+        .expect("the subtask is added under t3");
+    assert_eq!(sub.priority, 2);
+    assert_eq!(sub.due_date.unwrap().to_string(), "2026-12-08");
+    let sub = sub.id.clone();
+    // Each change is its own undo step: the subtask, then the new title.
+    app.history.undo(&mut app.data);
+    assert!(app.data.task(&sub).is_none());
+    app.history.undo(&mut app.data);
+    assert_ne!(app.data.task(&t3.id).unwrap().title, "Deep clean");
+    app.history.redo(&mut app.data);
+    app.history.redo(&mut app.data);
     // References stay the same for the rest of the conversation.
     let again = app.assistant_brief();
+    assert!(again.contains("(subtask of t3) Scrub the oven"), "{again}");
     assert!(!again.contains("- t1 | "), "t1 is completed now");
     assert_eq!(app.assistant_task("t3"), Some(t3.id.clone()));
 }

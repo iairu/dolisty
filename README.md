@@ -36,7 +36,7 @@
   <a href="#roadmap">Roadmap</a> ·
   <a href="https://dolisty.app/trust">Privacy</a> ·
   <a href="https://dolisty.app/brand">Brand book</a> ·
-  <a href="https://github.com/iairu/dolisty/issues">Report a problem</a>
+  <a href="#support">Get help</a>
 </p>
 
 <p align="center">
@@ -55,6 +55,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Screenshots](#screenshots)
 * [How Dolisty compares](#how-dolisty-compares)
 * [Download](#download)
+* [Support](#support)
 * [Project status](#project-status)
 * [Features](#features)
 * [Quick add syntax](#quick-add-syntax)
@@ -63,7 +64,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Phone apps (Android and iPhone)](#phone-apps-android-and-iphone)
 * [Web app](#web-app)
 * [Assistant (Ollama)](#assistant-ollama)
-* [Claude (MCP)](#claude-mcp)
+* [Integrations: AI apps (MCP) and webhooks](#integrations-ai-apps-mcp-and-webhooks)
 * [Languages](#languages)
 * [Sync](#sync)
 * [Cloud sync (Dropbox, WebDAV)](#cloud-sync-dropbox-webdav)
@@ -184,23 +185,23 @@ All screenshots are taken automatically by CI from the demo data on every build,
 ## How Dolisty compares
 
 <!--GAPS-->
-From the [feature gaps page on dolisty.app](https://dolisty.app/feature-gaps): Dolisty against 10 to-do and notes apps across **54 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free. The [home page](https://dolisty.app/#compare) has the same rows for five of them, with a page for each ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)).
+From the [feature gaps page on dolisty.app](https://dolisty.app/feature-gaps): Dolisty against 10 to-do and notes apps across **57 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free. The [home page](https://dolisty.app/#compare) has the same rows for five of them, with a page for each ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)).
 
 This section is generated from `website/feature-gaps.html` by `node Scripts/website_seo.mjs`; edit the data there.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **99%** | `████████████████████` | 53 | 1 |
-| TickTick | 93% | `███████████████████░` | 48 | 4 |
-| Todoist | 87% | `█████████████████░░░` | 46 | 2 |
-| Notion | 75% | `███████████████░░░░░` | 34 | 13 |
-| Any.do | 68% | `██████████████░░░░░░` | 29 | 15 |
-| Apple Reminders | 62% | `████████████░░░░░░░░` | 28 | 11 |
-| Evernote | 62% | `████████████░░░░░░░░` | 29 | 9 |
-| Things 3 | 56% | `███████████░░░░░░░░░` | 24 | 13 |
-| OneNote | 52% | `██████████░░░░░░░░░░` | 21 | 14 |
-| MS To Do | 46% | `█████████░░░░░░░░░░░` | 18 | 14 |
-| Google Tasks | 39% | `████████░░░░░░░░░░░░` | 16 | 10 |
+| **Dolisty** | **99%** | `████████████████████` | 56 | 1 |
+| TickTick | 91% | `██████████████████░░` | 50 | 4 |
+| Todoist | 88% | `██████████████████░░` | 49 | 2 |
+| Notion | 75% | `███████████████░░░░░` | 36 | 13 |
+| Any.do | 66% | `█████████████░░░░░░░` | 30 | 15 |
+| Apple Reminders | 61% | `████████████░░░░░░░░` | 29 | 11 |
+| Evernote | 61% | `████████████░░░░░░░░` | 30 | 9 |
+| Things 3 | 55% | `███████████░░░░░░░░░` | 25 | 13 |
+| OneNote | 51% | `██████████░░░░░░░░░░` | 22 | 14 |
+| MS To Do | 46% | `█████████░░░░░░░░░░░` | 19 | 14 |
+| Google Tasks | 39% | `████████░░░░░░░░░░░░` | 17 | 10 |
 
 **By category** (points out of the number of features; 🏆 marks the best score):
 
@@ -209,14 +210,14 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Capture | 5 | **5** 🏆 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
 | Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 | 8.5 | 2.5 | 7.5 | 11 🏆 | 7.5 |
 | Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
-| Views | 9 | **8.5** 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
+| Views | 10 | **10** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
-| Platforms and data | 10 | **10** 🏆 | 9.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 8.5 | 8.5 |
-| Interface | 6 | **6** 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 | 5 | 3.5 | 5.5 | 5.5 | 5 |
+| Platforms and data | 11 | **11** 🏆 | 10.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
+| Interface | 7 | **6.5** | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** External calendar sync (partly).
+**Dolisty missing or partial:** Help docs and support (partly).
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -254,7 +255,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Today, upcoming and inbox views | ● | ● | ● | ● | ● | ● | ○ | ◐ | ● | ◐ | ● |
 | Kanban board | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ● | ○ |
 | Calendar, month and week | ● | ● | ● | ○ | ◐ | ● | ○ | ● | ● | ● | ◐ |
-| External calendar sync | ◐ | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| External calendar sync | ● | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| Calendar feed other apps subscribe to | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Eisenhower matrix | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
 | Timeline or Gantt | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Daily planning ritual | ● | ◐ | ◐ | ● | ● | ● | ○ | ○ | ○ | ○ | ○ |
@@ -276,6 +278,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Import from other apps | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ● |
 | Sharing and assignees | ● | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
 | API, automation or integrations | ● | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ● | ● |
+| Command line | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Widgets, tray or menu bar | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● |
 | **Interface** | | | | | | | | | | | |
 | Undo and redo | ● | ● | ◐ | ● | ● | ◐ | ● | ◐ | ● | ● | ● |
@@ -283,6 +286,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Drag and drop | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ● | ● | ◐ |
 | Themes | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Help docs and support | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Languages other than English | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 
 **Notes**
@@ -309,7 +313,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Today, upcoming and inbox views:** To Do: My Day and Planned.
 * **Kanban board:** Reminders shows lists as columns.
 * **Calendar, month and week:** Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
-* **External calendar sync:** Dolisty writes an .ics file that calendars can subscribe to, and follows Google, Outlook or iCloud calendars by their iCal address, read again every 10 minutes. It has no two-way account sync.
+* **External calendar sync:** New in 0.5.7: any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux and Mac (not yet on the phones or in the web app). Each project can have its own Google calendar, and an option turns every event into a task. Google works through its CalDAV address with an app password, which Google does not document, so some accounts may refuse it. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks.
+* **Calendar feed other apps subscribe to:** Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars.
 * **Eisenhower matrix:** TickTick can save several matrix views. Notion can build one from a database.
 * **Timeline or Gantt:** Dolisty: a five-week timeline; drag a bar to move its dates.
 * **Daily planning ritual:** To Do My Day suggestions, Things This Evening, Any.do Plan my Day.
@@ -319,7 +324,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Habit tracker:** Notion only through templates.
 * **Points, levels, streaks, achievements:** Dolisty game mode, Todoist Karma, TickTick achievement score.
 * **Productivity statistics:** Dolisty: completed per day, focus minutes, by project, on-time rate. Notion only through database charts.
-* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename and sort them after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
+* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, sort, tag and add subtasks to them and edit their notes, on every platform, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
 * **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
 * **Mobile apps:** Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only.
 * **Desktop on Windows, macOS and Linux:** Dolisty has Windows, Linux and a native Mac app (macOS 11+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app.
@@ -328,11 +333,13 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
 * **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
-* **API, automation or integrations:** Dolisty has a command line (add, list, done, import, export), dolisty:add links, and an MCP server so Claude can read and manage tasks once you turn it on. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
+* **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
+* **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
 * **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
+* **Help docs and support:** Dolisty answers questions on GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. It has a README and an FAQ, but no help center yet. Every other app has a searchable help center and a support contact.
 * **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
 
 </details>
@@ -352,6 +359,17 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 Installers are published on the [Releases page](https://github.com/iairu/dolisty/releases) for every `dolisty-v*` tag, and the [website](https://dolisty.app) links straight to the newest ones.
 
 The newest release is **[Dolisty 0.5.3](https://github.com/iairu/dolisty/releases/latest)**. Builds from the latest `master` are also kept as artifacts of the [Dolisty](https://github.com/iairu/dolisty/actions/workflows/dolisty.yml), [mobile](https://github.com/iairu/dolisty/actions/workflows/mobile.yml) and [Apple](https://github.com/iairu/dolisty/actions/workflows/apple.yml) workflows (you need to be signed in to GitHub to download them). The `v0.1.0` release is the old Svelte/Tauri app.
+
+## Support
+
+[GitHub Issues](https://github.com/iairu/dolisty/issues) is where you get help with Dolisty. **[Open a new issue](https://github.com/iairu/dolisty/issues/new/choose) and we will get back to you.** Pick the kind of issue that fits:
+
+* **[Report a problem](https://github.com/iairu/dolisty/issues/new?template=bug_report.yml)**: something doesn't work the way it should.
+* **[Suggest an idea](https://github.com/iairu/dolisty/issues/new?template=feature_request.yml)**: a feature or a change you'd like (check [Feature gaps](https://dolisty.app/feature-gaps) first).
+* **[Ask a question](https://github.com/iairu/dolisty/issues/new?template=question.yml)**: how something works or how to set it up.
+* **[Send feedback](https://github.com/iairu/dolisty/issues/new?template=feedback.yml)**: anything else you'd like to tell us.
+
+The apps link here too: **Help → Submit feedback…** in the Mac menu bar, and the **Help** section of Settings on Windows, Linux, the web app, Android and iPhone, which open a new issue with your version and platform filled in. The [documentation](https://dolisty.app/docs) covers setting up and using every feature. Please report security problems privately (see [Security](#security)), not in a public issue.
 
 ## Project status
 
@@ -374,7 +392,7 @@ Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four
 | macOS | 🧪 The desktop app (macOS 11+, Apple silicon and Intel) built and click-tested in CI as a `.dmg`; not notarized yet. |
 | Sync | ✅ Covered by unit tests on desktop and phones; real-world testing on more networks is welcome. |
 
-Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
+Found a problem or have a question? [Open a new issue](https://github.com/iairu/dolisty/issues/new/choose) and we will get back to you (see [Support](#support)).
 
 ## Features
 
@@ -440,6 +458,7 @@ The last four bring their own title bars and controls.
 * **Export** JSON, a CSV that imports back into Dolisty, or an outline (open tasks as a dashed, tab-indented list in the same format), at any time, with optional automatic export.
 * **Calendar feed:** write tasks with dates to an `.ics` file any calendar app can subscribe to.
 * **Follow calendars:** paste a Google, Outlook or iCloud calendar's secret iCal (`https://` or `webcal://`) address in Settings and its events show in the calendar views, read again every 10 minutes.
+* **Two-way calendar sync (CalDAV):** in Settings → Calendar sync, sign in to iCloud, Fastmail, Nextcloud or any CalDAV server with an app password and pick a calendar (or let Dolisty make one). Tasks show there as events, or as to-dos with their tick for Nextcloud Tasks, Thunderbird or Tasks.org; moving, renaming, ticking off or deleting them in the calendar changes them in Dolisty, and to-dos made there become tasks. Only Dolisty's own fields are rewritten, so alarms, places and notes added in the calendar app stay. A project and "only dated tasks" choose what goes. Other events in that calendar show in the week view. Desktop app (Windows, Mac, Linux); no Dolisty server.
 
 ## Quick add syntax
 
@@ -536,17 +555,45 @@ Press `A`, or click Assistant in the header, to open a chat pane on the right. I
 * Ollama for Windows, when Dolisty itself runs inside WSL;
 * any other address typed in Settings → Assistant.
 
-Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks (complete, delete, change priority or date, move to a project, rename, sort the list), each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant.
+Pick any installed model in the pane (`ollama pull llama3.2` installs one). The model is told today's date and your open tasks (switch this off in Settings). Tasks it suggests show up with an Add button and go through quick add, so dates, priorities, projects and tags are read from them. It can also propose changes to your existing tasks, each with an Apply button and an Apply all; every change is one Undo step. Nothing changes until you press Apply, unless you allow it in Settings → Assistant. The model writes one change per line, and the pane shows each in words:
 
-## Claude (MCP)
+| Line the model writes | What Apply does |
+| --- | --- |
+| `/due t4 tomorrow 9am` | Reschedules (any date words, with a time if wanted; `none` takes the date off) |
+| `/rename t6 Call the plumber` | Changes the title |
+| `/notes t6 Bring the receipt` | Replaces the notes (`none` clears them) |
+| `/tag t3 @errand` · `/untag t3 @home` | Adds or takes off tags |
+| `/priority t2 p1` · `/move t5 #"Home Renovation"` | Changes the priority or the project |
+| `/subtask t8 Book flights fri p2` | Adds a subtask, read with quick add (button: Add) |
+| `/done t3` · `/delete t9` · `/sort priority` | Completes, deletes, or sorts the list (sorting on the desktop and web only) |
 
-Dolisty has a built-in [MCP](https://modelcontextprotocol.io) server, so Claude Desktop, Claude Code and other MCP clients can read and manage your tasks. It is off until you turn on **Settings → Claude (MCP) → Let Claude use Dolisty**, on Windows, Mac and Linux. There the **Add to Claude Desktop** button writes Dolisty into Claude Desktop's settings (restart Claude Desktop afterwards), **Copy settings** gives the same block to paste by hand, and the Claude Code line is ready to copy:
+Try "Reschedule what is overdue", "Break the open task into subtasks" or "Tag everything I can do from home with @home". The phones and the Apple apps have the same assistant and the same changes.
+
+## Integrations: AI apps (MCP) and webhooks
+
+**Integrations** in the sidebar (above Settings) gathers everything Dolisty connects to, each as a card that says whether it is on: AI apps (MCP), webhooks, calendars, cloud sync, sync over Wi-Fi, the Ollama assistant, the browser bookmark and email, the command line and `dolisty:` links, and import and export. AI apps and webhooks are set up there; the others open their setup in place or in Settings.
+
+### AI apps (MCP)
+
+Dolisty has a built-in [MCP](https://modelcontextprotocol.io) server, so Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex and any other MCP client can read and manage your tasks. It is off until you turn on **Integrations → AI apps (MCP) → Let AI apps use Dolisty**, on Windows, Mac and Linux. For each app it finds on the computer, **Add to this app** writes Dolisty into that app's MCP settings file (keeping everything else in it; a file with comments is left for you), **Remove** takes it out again, and **Copy settings** gives the block to paste by hand. Claude Code and Codex get a line to run once:
 
 ```sh
 claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp
 ```
 
-Claude starts `dolisty mcp` itself and talks to it over standard input and output; no network port is opened. It works on the same data file as the window, which picks up the changes by itself. The tools are `list_tasks` (a view or any filter query), `get_task`, `list_projects`, `add_task` (quick-add syntax, subtasks), `add_task_list`, `update_task`, `complete_task`, `delete_task` and `add_project`. With **Read only** on, Claude gets only the first three. Turning the setting off stops Claude's access at once: the server refuses to start, and one already running refuses every call. What Claude reads is sent to Claude, so leave it off if your tasks must stay on this computer.
+The app starts `dolisty mcp` itself and talks to it over standard input and output; no network port is opened. It works on the same data file as the window, which picks up the changes by itself. The tools are `list_tasks` (a view or any filter query), `get_task`, `list_projects`, `add_task` (quick-add syntax, subtasks), `add_task_list`, `update_task`, `complete_task`, `delete_task` and `add_project`. With **Read only** on, the app gets only the first three. Turning the setting off stops every app's access at once: the server refuses to start, and one already running refuses every call. What the app reads is sent to its AI service, so leave it off if your tasks must stay on this computer.
+
+### Webhooks
+
+Each webhook is a web address that Dolisty posts to when a task is added, completed, reopened, changed or deleted, on the desktop and in the web app. Pick the events, optionally one project, and **Send a test**. Only changes made on that device are sent (a change that arrives by sync was sent by the device it was made on), straight from the device, at most 50 after one save.
+
+* **Zapier, Make, n8n, Pipedream, Home Assistant** or your own server get JSON: `{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}`, with the event also in the `X-Dolisty-Event` header.
+* **IFTTT** (`maker.ifttt.com/trigger/…`) gets `value1` (title), `value2` (event) and `value3` (due date or project).
+* **Slack** and **Discord** incoming webhooks get a short message, such as "Completed: Send the invoice (Work)".
+* **Sign requests** adds `X-Dolisty-Signature: sha256=<HMAC-SHA256 of the body>` with a secret shown in the app, as GitHub signs its webhooks.
+
+Webhooks are kept with the device's other settings: they are not synced or exported. In the web app the browser may block services that refuse requests from web pages (Slack does); the desktop app can post anywhere.
 
 ## Languages
 
@@ -661,9 +708,9 @@ Installers are made with [cargo-packager](https://github.com/crabnebula-dev/carg
 
 Work happens on feature branches, which are squash-merged into `develop`; `develop` is merged into `master` once it has 10 or more commits since the last merge and its CI is green, and stays around afterwards.
 
-- **Pull requests and feature branches** run only the basic checks: unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, and the Swift 5.7 and generated-files check.
-- **Pushes to `develop` and `master`** also build the apps and keep them as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. No other branch gets app artifacts, so to try a build of a feature, merge it into `develop`.
-- **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as website changes and hotfixes, are built and tested but publish nothing. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
+- **Feature branches, feature pull requests into `develop` and pushes to `develop`** run no CI. They are checked locally before they are squash-merged: `cargo test` and `cargo clippy` in `Native/` and `Mobile/core/`, and any build the change touches.
+- **`develop` → `master` pull requests** (the release PR) and **pushes to `master`** run all of CI (`.github/workflows/builds.yml`): unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, the Swift 5.7 and generated-files check, and the app builds kept as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. To run the basic checks on GitHub for a feature branch anyway, start a workflow by hand (Actions → Run workflow).
+- **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as hotfixes, are built and tested but publish nothing; website-only changes run no CI. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
 
 ## Roadmap
 

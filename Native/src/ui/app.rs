@@ -27,6 +27,8 @@ pub enum Page {
     Templates,
     Habits,
     Focus,
+    /// AI apps, webhooks, calendars, sync and the other connections.
+    Integrations,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -300,6 +302,15 @@ pub struct App {
     /// Sync through Dropbox or WebDAV, while it is switched on.
     pub(crate) cloud: Option<crate::cloud::Sync>,
     pub cloud_ui: super::cloud::CloudUi,
+    /// Calendar syncs with a CalDAV server that are on, by their id.
+    pub(crate) caldav: Vec<(String, crate::cloud::caldav::Sync)>,
+    /// Live .ics files that are on, by their id.
+    pub(crate) live_files: std::collections::HashMap<String, super::caldav::LiveFile>,
+    pub caldav_ui: super::caldav::CalDavUi,
+    /// Other apps' events in the synced calendars, shown like followed
+    /// calendars, by sync.
+    pub(crate) caldav_events:
+        std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
     pub(crate) share_ui: super::share::ShareUi,
     /// When the data file was last written by this window.
@@ -340,6 +351,10 @@ pub struct App {
     pub(crate) header_row_needs: f32,
     /// The assistant pane's conversation and its Ollama connection.
     pub assistant: super::assistant::Assistant,
+    /// The tasks as webhooks last saw them; `None` while none is on.
+    pub(crate) hook_seen: Option<crate::core::webhook::Snapshot>,
+    /// The integration open on the Integrations page.
+    pub integration: super::connect::Integration,
 }
 
 impl App {
@@ -392,6 +407,10 @@ impl App {
             sync: None,
             cloud: None,
             cloud_ui: Default::default(),
+            caldav: Vec::new(),
+            live_files: Default::default(),
+            caldav_ui: Default::default(),
+            caldav_events: Default::default(),
             shares: Default::default(),
             share_ui: Default::default(),
             file_written: None,
@@ -415,6 +434,8 @@ impl App {
             wide_header_needs: 0.0,
             header_row_needs: 0.0,
             assistant: Default::default(),
+            hook_seen: None,
+            integration: Default::default(),
             data,
         }
     }
@@ -466,6 +487,7 @@ impl App {
     }
     /// Settings changes are saved but are not undo steps.
     pub fn settings_changed(&mut self) {
+        self.data.settings.updated_at = Some(chrono::Utc::now());
         // Remember the last light and the last dark theme for the switch.
         let s = &mut self.data.settings;
         if s.theme != "system" {
@@ -496,6 +518,7 @@ impl App {
         if let Some(cloud) = &mut self.cloud {
             cloud.publish(&self.data);
         }
+        self.caldav_publish();
         self.shares.publish(&self.data);
         if let Some(store) = &self.store {
             let result = store.save(&self.data);
@@ -516,6 +539,7 @@ impl App {
         }
         self.dirty = false;
         self.write_ics_copy();
+        self.hooks_fire();
     }
 
     /// Where a task typed into quick add lands, given what is on screen.
@@ -548,6 +572,7 @@ impl App {
             (Page::Templates, _) => t("Templates").into(),
             (Page::Habits, _) => t("Habits").into(),
             (Page::Focus, _) => t("Focus").into(),
+            (Page::Integrations, _) => t("Integrations").into(),
             (_, View::Inbox) => t("Inbox").into(),
             (_, View::Today) => t("Today").into(),
             (_, View::Upcoming) => t("Upcoming").into(),
@@ -1044,6 +1069,12 @@ impl App {
                 // paired devices cannot send the deleted tasks straight back.
                 settings.sync.enabled = false;
                 settings.cloud.enabled = false;
+                // Calendar sync would delete the tasks' events too: stop it
+                // and forget which item was which.
+                for c in settings.calendar_syncs.iter_mut() {
+                    c.enabled = false;
+                    c.links.clear();
+                }
                 if let Some(store) = &self.store {
                     store.remove_all_attachments();
                 }
@@ -1312,8 +1343,10 @@ impl App {
         self.lang_tick(ctx);
         self.sync_tick(ctx);
         self.cloud_tick(ctx);
+        self.caldav_tick(ctx);
         self.share_tick(ctx);
         self.files_tick();
+        self.hooks_tick();
         self.focus_tick(ctx);
         self.plan_day_tick();
         #[cfg(target_arch = "wasm32")]
@@ -1561,6 +1594,14 @@ impl App {
                 #[cfg(not(target_arch = "wasm32"))]
                 let _ = open::that("https://dolisty.app");
             }
+            C::GetHelp => {
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = open::that(crate::support::GET_HELP);
+            }
+            C::Feedback => {
+                #[cfg(not(target_arch = "wasm32"))]
+                let _ = open::that(crate::support::feedback_url());
+            }
             C::Quit | C::CloseWindow => {} // the window's
         }
         Vec::new()
@@ -1703,6 +1744,7 @@ impl App {
             Page::Templates => self.templates_page(ui),
             Page::Habits => self.habits_page(ui),
             Page::Focus => self.focus_page(ui),
+            Page::Integrations => self.integrations_page(ui),
         }
     }
 

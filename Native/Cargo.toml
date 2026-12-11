@@ -1,6 +1,6 @@
 [package]
 name = "dolisty"
-version = "0.5.6"
+version = "0.5.7"
 edition = "2021"
 description = "Dolisty: a fast, native to-do list with nested tasks, boards, a calendar and karma"
 license = "MIT"
@@ -30,7 +30,7 @@ default = ["gui"]
 gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
-cloud = ["dep:ureq", "dep:rustls", "dep:pollster"]
+cloud = ["dep:ureq", "dep:rustls", "dep:pollster", "dep:roxmltree"]
 
 [dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "default_fonts"], optional = true }
@@ -48,6 +48,8 @@ hmac = "0.13"
 getrandom = "0.3"
 # Instant and SystemTime that also work in the browser.
 web-time = "1"
+# CalDAV answers (src/cloud/caldav.rs).
+roxmltree = { version = "0.21", optional = true }
 
 # The desktop app: window system, file dialogs, network sync, global shortcut.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
@@ -83,7 +85,7 @@ eframe = { version = "0.38", default-features = false, features = ["wgpu"], opti
 # The window icon in every size, and rounded corners (src/win.rs).
 raw-window-handle = { version = "0.6", optional = true }
 tray-icon = { version = "0.28.0", default-features = false, optional = true }
-windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Media_Audio", "Win32_System_Console", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Media_Audio", "Win32_System_Console", "Win32_System_Environment", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"], optional = true }
 # Reminders as Windows notifications, scheduled ahead (src/toast.rs).
 windows = { version = "0.62", features = ["Data_Xml_Dom", "Foundation", "Foundation_Collections", "UI_Notifications"], optional = true }
 

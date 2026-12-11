@@ -6,7 +6,7 @@
 //! It works on the same data file as the window and the command line, and
 //! an open window merges the changes in, as it does for `dolisty add`.
 //!
-//! It is off until it is turned on in Settings → Claude (MCP). While it is
+//! It is off until it is turned on in Integrations → AI apps (MCP). While it is
 //! off the server refuses to start, and turning it off while Claude is
 //! connected makes every further call fail. With "read only" on, the tools
 //! that change tasks are not offered and are refused.
@@ -27,8 +27,8 @@ const VERSIONS: [&str; 4] = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-
 pub const NAME: &str = "dolisty";
 
 pub const OFF: &str =
-    "Claude access is turned off in Dolisty. Turn it on in Dolisty → Settings → Claude (MCP).";
-const READ_ONLY: &str = "Dolisty lets Claude read tasks only. Turn off \"Read only\" in Dolisty → Settings → Claude (MCP) to allow changes.";
+    "AI access is turned off in Dolisty. Turn it on in Dolisty → Integrations → AI apps (MCP).";
+const READ_ONLY: &str = "Dolisty lets AI apps read tasks only. Turn off \"Read only\" in Dolisty → Integrations → AI apps (MCP) to allow changes.";
 
 /// The command Claude runs to start the server: this executable with `mcp`.
 /// An AppImage runs from a temporary mount, so its own path is used instead.
@@ -81,36 +81,185 @@ pub fn desktop_config_file() -> Option<std::path::PathBuf> {
 /// Add (or update) Dolisty in a Claude Desktop settings file, keeping
 /// everything else in it. Refuses to touch a file it cannot read as JSON.
 pub fn add_to_desktop_config(file: &std::path::Path, command: &str) -> Result<(), String> {
-    let mut config = match std::fs::read_to_string(file) {
-        Ok(text) if !text.trim().is_empty() => {
-            serde_json::from_str::<Value>(&text).map_err(|e| {
-                format!(
-                    "{} is not valid JSON ({e}); add Dolisty to it by hand.",
-                    file.display()
-                )
-            })?
+    add_to_config(Client::ClaudeDesktop, file, command)
+}
+
+/// Apps that start MCP servers from a JSON settings file Dolisty can add
+/// itself to. Claude Code and Codex are set up with a command instead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Client {
+    ClaudeDesktop,
+    Cursor,
+    VsCode,
+    Windsurf,
+    GeminiCli,
+    LmStudio,
+}
+
+impl Client {
+    pub const ALL: [Client; 6] = [
+        Client::ClaudeDesktop,
+        Client::Cursor,
+        Client::VsCode,
+        Client::Windsurf,
+        Client::GeminiCli,
+        Client::LmStudio,
+    ];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Client::ClaudeDesktop => "Claude Desktop",
+            Client::Cursor => "Cursor",
+            Client::VsCode => "VS Code (GitHub Copilot)",
+            Client::Windsurf => "Windsurf",
+            Client::GeminiCli => "Gemini CLI",
+            Client::LmStudio => "LM Studio",
         }
-        Ok(_) => json!({}),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({}),
-        Err(e) => return Err(format!("Could not read {}: {e}", file.display())),
-    };
+    }
+
+    /// The settings file's name, and where the app opens it (in the
+    /// app's own words, which are English).
+    pub fn file_and_menu(self) -> (&'static str, &'static str) {
+        match self {
+            Client::ClaudeDesktop => (
+                "claude_desktop_config.json",
+                "Claude Desktop → Settings → Developer → Edit Config",
+            ),
+            Client::Cursor => (
+                "~/.cursor/mcp.json",
+                "Cursor Settings → MCP → Add new global MCP server",
+            ),
+            Client::VsCode => ("mcp.json", "Command Palette → MCP: Open User Configuration"),
+            Client::Windsurf => (
+                "~/.codeium/windsurf/mcp_config.json",
+                "Windsurf Settings → Cascade → MCP servers",
+            ),
+            Client::GeminiCli => ("~/.gemini/settings.json", "gemini mcp list"),
+            Client::LmStudio => ("mcp.json", "LM Studio → Program → Install → Edit mcp.json"),
+        }
+    }
+
+    /// The key the servers are listed under.
+    fn key(self) -> &'static str {
+        match self {
+            Client::VsCode => "servers",
+            _ => "mcpServers",
+        }
+    }
+
+    fn entry(self, command: &str) -> Value {
+        match self {
+            Client::VsCode => json!({ "type": "stdio", "command": command, "args": ["mcp"] }),
+            _ => json!({ "command": command, "args": ["mcp"] }),
+        }
+    }
+
+    /// The block to paste into the app's settings file.
+    pub fn snippet(self, command: &str) -> String {
+        let config = json!({ self.key(): { NAME: self.entry(command) } });
+        serde_json::to_string_pretty(&config).unwrap_or_default()
+    }
+
+    /// The app's settings file, if the app is installed on this computer.
+    pub fn config_file(self) -> Option<std::path::PathBuf> {
+        let home = dirs::home_dir();
+        let under_home = |dir: &[&str], file: &str| {
+            let mut d = home.clone()?;
+            for part in dir {
+                d = d.join(part);
+            }
+            d.is_dir().then(|| d.join(file))
+        };
+        match self {
+            Client::ClaudeDesktop => desktop_config_file(),
+            Client::Cursor => under_home(&[".cursor"], "mcp.json"),
+            Client::Windsurf => under_home(&[".codeium", "windsurf"], "mcp_config.json"),
+            Client::GeminiCli => under_home(&[".gemini"], "settings.json"),
+            Client::LmStudio => under_home(&[".lmstudio"], "mcp.json"),
+            Client::VsCode => {
+                let dir = dirs::config_dir()?.join("Code").join("User");
+                dir.is_dir().then(|| dir.join("mcp.json"))
+            }
+        }
+    }
+}
+
+fn read_config(file: &std::path::Path) -> Result<Value, String> {
+    match std::fs::read_to_string(file) {
+        Ok(text) if !text.trim().is_empty() => serde_json::from_str::<Value>(&text).map_err(|e| {
+            format!(
+                "{} is not valid JSON ({e}); add Dolisty to it by hand.",
+                file.display()
+            )
+        }),
+        Ok(_) => Ok(json!({})),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(json!({})),
+        Err(e) => Err(format!("Could not read {}: {e}", file.display())),
+    }
+}
+
+fn write_config(file: &std::path::Path, config: &Value) -> Result<(), String> {
+    let text = serde_json::to_string_pretty(config).map_err(|e| e.to_string())?;
+    if let Some(dir) = file.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    }
+    std::fs::write(file, text + "\n")
+        .map_err(|e| format!("Could not write {}: {e}", file.display()))
+}
+
+/// Add (or update) Dolisty in an app's MCP settings file, keeping
+/// everything else in it. Refuses to touch a file it cannot read as JSON
+/// (VS Code's file may hold comments: then it is left for the person).
+pub fn add_to_config(client: Client, file: &std::path::Path, command: &str) -> Result<(), String> {
+    let mut config = read_config(file)?;
     let root = config.as_object_mut().ok_or_else(|| {
         format!(
             "{} is not a JSON object; add Dolisty to it by hand.",
             file.display()
         )
     })?;
-    let servers = root.entry("mcpServers").or_insert_with(|| json!({}));
-    let servers = servers
-        .as_object_mut()
-        .ok_or("mcpServers in Claude Desktop's settings is not an object.")?;
-    servers.insert(NAME.into(), json!({ "command": command, "args": ["mcp"] }));
-    let text = serde_json::to_string_pretty(&config).map_err(|e| e.to_string())?;
-    if let Some(dir) = file.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    let servers = root.entry(client.key()).or_insert_with(|| json!({}));
+    let servers = servers.as_object_mut().ok_or_else(|| {
+        format!(
+            "{} in {}'s settings is not an object.",
+            client.key(),
+            client.name()
+        )
+    })?;
+    servers.insert(NAME.into(), client.entry(command));
+    write_config(file, &config)
+}
+
+/// Take Dolisty out of an app's MCP settings file, keeping the rest.
+pub fn remove_from_config(client: Client, file: &std::path::Path) -> Result<(), String> {
+    let mut config = read_config(file)?;
+    let removed = config
+        .get_mut(client.key())
+        .and_then(Value::as_object_mut)
+        .and_then(|servers| servers.remove(NAME))
+        .is_some();
+    if removed {
+        write_config(file, &config)?;
     }
-    std::fs::write(file, text + "\n")
-        .map_err(|e| format!("Could not write {}: {e}", file.display()))
+    Ok(())
+}
+
+/// Whether the app's settings file already starts Dolisty.
+pub fn in_config(client: Client, file: &std::path::Path) -> bool {
+    read_config(file)
+        .ok()
+        .and_then(|c| c.get(client.key())?.get(NAME).cloned())
+        .is_some()
+}
+
+/// The line that adds the server to OpenAI's Codex CLI.
+pub fn codex_command(command: &str) -> String {
+    let quoted = if command.contains([' ', '\'', '"']) {
+        format!("\"{command}\"")
+    } else {
+        command.to_string()
+    };
+    format!("codex mcp add {NAME} -- {quoted} mcp")
 }
 
 /// Run the server until Claude closes standard input. Returns the exit code.
@@ -848,6 +997,45 @@ mod tests {
         let mut d = AppData::default();
         d.settings.mcp.enabled = true;
         d
+    }
+
+    #[test]
+    fn adds_itself_to_each_app_and_back_out() {
+        let dir = std::env::temp_dir().join(format!("dolisty-mcp-{}", uuid::Uuid::new_v4()));
+        for client in Client::ALL {
+            let file = dir.join(format!("{client:?}.json"));
+            std::fs::create_dir_all(&dir).unwrap();
+            std::fs::write(
+                &file,
+                r#"{"theme":"dark","KEY":{"other":{"command":"x"}}}"#.replace("KEY", client.key()),
+            )
+            .unwrap();
+            assert!(!in_config(client, &file));
+            add_to_config(client, &file, "/opt/dolisty").unwrap();
+            assert!(in_config(client, &file));
+            let v: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+            assert_eq!(v["theme"], "dark", "the rest is kept");
+            assert_eq!(v[client.key()]["other"]["command"], "x");
+            assert_eq!(v[client.key()][NAME]["args"][0], "mcp");
+            if client == Client::VsCode {
+                assert_eq!(v["servers"][NAME]["type"], "stdio");
+            }
+            assert!(client.snippet("/opt/dolisty").contains(client.key()));
+            remove_from_config(client, &file).unwrap();
+            assert!(!in_config(client, &file));
+            let v: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+            assert_eq!(v[client.key()]["other"]["command"], "x");
+        }
+        // A file with comments is not JSON: it is left alone.
+        let file = dir.join("comments.json");
+        std::fs::write(&file, "// mine\n{}").unwrap();
+        assert!(add_to_config(Client::VsCode, &file, "d").is_err());
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), "// mine\n{}");
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(
+            codex_command("/opt/My Apps/dolisty"),
+            "codex mcp add dolisty -- \"/opt/My Apps/dolisty\" mcp"
+        );
     }
 
     #[test]

@@ -1,81 +1,114 @@
-//! Settings → Claude (MCP): let Claude Desktop or Claude Code read and
-//! manage tasks through `dolisty mcp` (see `crate::mcp`). Desktop only:
-//! Claude starts the server as a program on this computer.
+//! Integrations → AI apps (MCP): let Claude Desktop, Claude Code, Cursor,
+//! VS Code, Windsurf, Gemini CLI, LM Studio, Codex and other MCP clients
+//! read and manage tasks through `dolisty mcp` (see `crate::mcp`). Desktop
+//! only: the AI app starts the server as a program on this computer.
 
-use super::pages::heading;
 use super::theme;
 use super::App;
-use crate::i18n::t;
-use crate::mcp;
+use crate::i18n::{t, tf};
+use crate::mcp::{self, Client};
 use eframe::egui::{self, Ui};
 
 impl App {
-    pub(crate) fn settings_claude(&mut self, ui: &mut Ui) {
+    pub(crate) fn integration_ai(&mut self, ui: &mut Ui) {
         let p = self.pal;
         let muted = |text: String| {
             egui::RichText::new(text)
                 .font(theme::body(12.0))
                 .color(p.muted)
         };
-        heading(ui, t("Claude (MCP)"));
-        ui.label(muted(t("Let Claude Desktop or Claude Code see and manage your tasks and projects. Claude starts Dolisty as a program on this computer (an MCP server) and talks to it directly; nothing goes through the internet on Dolisty's side, but what Claude reads is sent to Claude.").to_string()));
+        ui.label(muted(t("Let AI apps such as Claude, Cursor or VS Code see and manage your tasks and projects. The app starts Dolisty as a program on this computer (an MCP server) and talks to it directly; nothing goes through the internet on Dolisty's side, but what the app reads is sent to its AI service.").to_string()));
         let m = &mut self.data.settings.mcp;
-        ui.checkbox(&mut m.enabled, t("Let Claude use Dolisty"));
+        ui.checkbox(&mut m.enabled, t("Let AI apps use Dolisty"));
         if !m.enabled {
             return;
         }
         ui.checkbox(
             &mut m.read_only,
-            t("Read only: Claude can look at tasks but not change them"),
+            t("Read only: AI apps can look at tasks but not change them"),
         );
         let command = mcp::command();
 
-        ui.add_space(4.0);
-        ui.label(egui::RichText::new(t("Claude Desktop")).strong());
-        let config_file = mcp::desktop_config_file();
-        ui.horizontal_wrapped(|ui| {
-            if let Some(file) = &config_file {
-                if ui
-                    .button(t("Add to Claude Desktop"))
-                    .on_hover_text(file.display().to_string())
-                    .clicked()
-                {
-                    match mcp::add_to_desktop_config(file, &command) {
-                        Ok(()) => {
-                            self.toast(t("Added. Quit and reopen Claude Desktop to connect it."))
+        for client in Client::ALL {
+            ui.add_space(6.0);
+            let file = client.config_file();
+            let added = file.as_ref().is_some_and(|f| mcp::in_config(client, f));
+            ui.horizontal_wrapped(|ui| {
+                ui.label(egui::RichText::new(client.name()).strong());
+                let (status, colour) = match (&file, added) {
+                    (None, _) => (t("Not found on this computer"), p.muted),
+                    (Some(_), true) => (t("Added"), p.accent_text),
+                    (Some(_), false) => (t("Not added"), p.muted),
+                };
+                ui.label(
+                    egui::RichText::new(status)
+                        .font(theme::body(12.0))
+                        .color(colour),
+                );
+            });
+            ui.horizontal_wrapped(|ui| {
+                if let Some(file) = &file {
+                    let label = if added {
+                        t("Update")
+                    } else {
+                        t("Add to this app")
+                    };
+                    if ui
+                        .button(label)
+                        .on_hover_text(file.display().to_string())
+                        .clicked()
+                    {
+                        match mcp::add_to_config(client, file, &command) {
+                            Ok(()) if client == Client::ClaudeDesktop => self
+                                .toast(t("Added. Quit and reopen Claude Desktop to connect it.")),
+                            Ok(()) => self.toast(tf!(
+                                "Added. Restart {app} to connect it.",
+                                app = client.name()
+                            )),
+                            Err(e) => self.toast(e),
                         }
-                        Err(e) => self.toast(e),
+                    }
+                    if added && ui.button(t("Remove")).clicked() {
+                        match mcp::remove_from_config(client, file) {
+                            Ok(()) => self.toast(tf!("Removed from {app}.", app = client.name())),
+                            Err(e) => self.toast(e),
+                        }
                     }
                 }
-            }
-            if ui.button(t("Copy settings")).clicked() {
-                ui.ctx().copy_text(mcp::desktop_config(&command));
-                self.toast(t("Copied."));
-            }
-        });
-        ui.label(muted(if config_file.is_some() {
-            t("Or paste the copied settings into claude_desktop_config.json (Claude Desktop → Settings → Developer → Edit Config), then restart Claude Desktop.").to_string()
-        } else {
-            t("Claude Desktop was not found. Paste the copied settings into claude_desktop_config.json (Claude Desktop → Settings → Developer → Edit Config), then restart Claude Desktop.").to_string()
-        }));
+                if ui
+                    .button(t("Copy settings"))
+                    .on_hover_text(client.snippet(&command))
+                    .clicked()
+                {
+                    ui.ctx().copy_text(client.snippet(&command));
+                    self.toast(t("Copied."));
+                }
+            });
+            let (file, menu) = client.file_and_menu();
+            ui.label(muted(tf!(
+                "Its settings file is {file} ({menu}). Restart the app after a change.",
+                file = file,
+                menu = menu
+            )));
+        }
 
+        for (name, line) in [
+            (t("Claude Code"), mcp::claude_code_command(&command)),
+            ("Codex CLI", mcp::codex_command(&command)),
+        ] {
+            ui.add_space(6.0);
+            ui.label(egui::RichText::new(name).strong());
+            self.copy_line(ui, &line);
+        }
+        ui.label(muted(t("Run it once in a terminal.").to_string()));
+
+        ui.add_space(6.0);
+        ui.label(egui::RichText::new(t("Other AI apps")).strong());
+        ui.label(muted(t("Any app that runs local MCP servers over standard input and output can use Dolisty: give it this program with the argument mcp.").to_string()));
+        self.copy_line(ui, &format!("{command} mcp"));
         ui.add_space(4.0);
-        ui.label(egui::RichText::new(t("Claude Code")).strong());
-        let line = mcp::claude_code_command(&command);
-        ui.horizontal_wrapped(|ui| {
-            ui.label(
-                egui::RichText::new(&line)
-                    .font(theme::mono(11.5))
-                    .color(p.text),
-            );
-            if ui.button(t("Copy")).clicked() {
-                ui.ctx().copy_text(line.clone());
-                self.toast(t("Copied."));
-            }
-        });
         ui.label(muted(
-            t("Run it once in a terminal. Turning this setting off stops Claude's access at once.")
-                .to_string(),
+            t("Turning this setting off stops every app's access at once.").to_string(),
         ));
     }
 }
