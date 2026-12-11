@@ -50,6 +50,12 @@ struct DolistyMacApp: App {
             CommandGroup(replacing: .help) {
                 Button(T("Keyboard shortcuts")) { model.shortcutsOpen = true }
                     .keyboardShortcut("/", modifiers: .command)
+                Divider()
+                Button(T("Get help on GitHub")) { NSWorkspace.shared.open(Support.getHelp) }
+                Button(T("Submit feedback…")) {
+                    let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+                    NSWorkspace.shared.open(Support.feedback(version: version))
+                }
             }
             CommandMenu(L("lists")) {
                 ForEach(Array(["inbox", "today", "upcoming", "someday", "logbook"].enumerated()), id: \.offset) { i, id in

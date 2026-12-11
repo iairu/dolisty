@@ -1,0 +1,20 @@
+name: Send feedback
+description: Tell us what you like, what bothers you, or anything else about Dolisty.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing. We read every message and will get back to you here.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dolisty version and platform
+      description: Filled in when you come from Help → Submit feedback in the app.
+      placeholder: 0.5.7 on Windows

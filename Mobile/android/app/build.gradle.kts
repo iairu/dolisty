@@ -15,8 +15,8 @@ android {
         applicationId = "app.dolisty"
         minSdk = 26
         targetSdk = 36
-        versionCode = 506
-        versionName = "0.5.6"
+        versionCode = 507
+        versionName = "0.5.7"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
