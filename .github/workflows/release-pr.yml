@@ -8,7 +8,7 @@ name: Release PR
 # Fix it on develop with Scripts/version.sh bump (see that script).
 #
 # Pull requests into master from any other branch (website fixes, hotfixes)
-# never publish a release; this only says so.
+# never publish a release and run no CI: this job is skipped for them.
 
 on:
   pull_request:
@@ -21,16 +21,11 @@ permissions:
 jobs:
   version:
     name: Release version
+    if: github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Not a release
-        if: github.head_ref != 'develop' || github.event.pull_request.head.repo.full_name != github.repository
-        run: |
-          echo "Merging ${{ github.head_ref }} into master publishes no release: only develop -> master pull requests do." | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v4
-        if: github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository
       - name: The version is new and the same everywhere
-        if: github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

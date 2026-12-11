@@ -1,8 +1,10 @@
 name: Builds and release
 
-# Pushes to develop and master: every check and every app build (the
-# workflows below, called with all their jobs; pull requests only get the
-# basic checks).
+# CI runs only here, and only on develop -> master pull requests (the
+# release PR) and pushes to master: every check and every app build (the
+# workflows below, called with all their jobs). Feature branches, feature
+# PRs into develop and pushes to develop run no CI; they are checked
+# locally (tests, clippy, builds) before they are merged into develop.
 #
 # Releases: only a merged develop -> master pull request publishes one,
 # once all of the builds below have passed. It is named after the version
@@ -20,15 +22,19 @@ name: Builds and release
 
 on:
   push:
-    branches: [develop, master]
+    branches: [master]
     # A website-only change needs no app builds and should not publish a
     # release (dolisty.app deploys through Vercel on its own).
+    paths-ignore: ['website/**']
+  pull_request:
+    branches: [master]
     paths-ignore: ['website/**']
   workflow_dispatch:
 
 concurrency:
   group: builds-${{ github.ref }}
-  cancel-in-progress: false
+  # A new push to the release PR replaces its older run; master runs finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -36,21 +42,29 @@ permissions:
 jobs:
   desktop:
     name: Desktop
+    # On pull requests, only the develop -> master release PR.
+    if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/dolisty.yml
     # Its own tag-release job asks for this; the workflow keeps the rest read-only.
     permissions:
       contents: write
   apple:
     name: Apple
+    # On pull requests, only the develop -> master release PR.
+    if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/apple.yml
   mobile:
     name: Mobile
+    # On pull requests, only the develop -> master release PR.
+    if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/mobile.yml
     # Its own tag-release job asks for this; the workflow keeps the rest read-only.
     permissions:
       contents: write
   web:
     name: Web app
+    # On pull requests, only the develop -> master release PR.
+    if: github.event_name != 'pull_request' || (github.head_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository)
     uses: ./.github/workflows/web-app.yml
 
   release:
