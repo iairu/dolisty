@@ -17,6 +17,7 @@
 //! and in the web app, where it runs on the page's event loop.
 
 pub(crate) mod http;
+pub mod shares;
 
 use crate::core::model::AppData;
 use crate::core::sync::{self, SyncDoc};
@@ -64,6 +65,49 @@ pub enum Backend {
 pub struct Config {
     pub backend: Backend,
     pub passphrase: String,
+    /// The file's name in the folder: [`FILE_NAME`] for your own data, the
+    /// shared file's name for a shared project.
+    pub file: String,
+}
+
+impl Config {
+    /// Your own data's sync, in [`FILE_NAME`].
+    pub fn own(backend: Backend, passphrase: String) -> Config {
+        Config {
+            backend,
+            passphrase,
+            file: FILE_NAME.into(),
+        }
+    }
+
+    /// A shared project's file, from its full address
+    /// (`https://server/folder/Party.dolisty`).
+    pub fn shared(address: &str, user: String, password: String, passphrase: String) -> Config {
+        let (folder, file) = split_address(address);
+        Config {
+            backend: Backend::WebDav {
+                folder: folder.into(),
+                user,
+                password,
+            },
+            passphrase,
+            file: file.into(),
+        }
+    }
+}
+
+/// The shared file's name when an address names only a folder.
+pub const SHARE_FILE: &str = "dolisty.share";
+
+/// A shared file's address split into its folder and its name; an address
+/// without a file name (no dot in its last part) is a folder holding
+/// [`SHARE_FILE`].
+pub fn split_address(address: &str) -> (&str, &str) {
+    let address = address.trim().trim_end_matches('/');
+    match address.rsplit_once('/') {
+        Some((folder, file)) if file.contains('.') && !folder.ends_with('/') => (folder, file),
+        _ => (address, SHARE_FILE),
+    }
 }
 
 /// What the Settings page shows.
@@ -369,11 +413,16 @@ enum Put {
 struct Store {
     backend: Backend,
     access: Option<String>,
+    file: String,
 }
 
 impl Store {
-    fn webdav_url(folder: &str) -> String {
-        format!("{}/{FILE_NAME}", folder.trim().trim_end_matches('/'))
+    fn webdav_url(&self, folder: &str) -> String {
+        format!("{}/{}", folder.trim().trim_end_matches('/'), self.file)
+    }
+
+    fn dropbox_path(&self) -> String {
+        format!("/{}", self.file)
     }
 
     fn webdav_auth(req: &mut Request, user: &str, password: &str) {
@@ -421,7 +470,7 @@ impl Store {
                     &api("https://api.dropboxapi.com/2/files/get_metadata"),
                 );
                 req.header("Content-Type", "application/json");
-                req.body = format!("{{\"path\":\"/{FILE_NAME}\"}}").into_bytes();
+                req.body = format!("{{\"path\":\"{}\"}}", self.dropbox_path()).into_bytes();
                 let r = self.dropbox(req).await?;
                 match r.status {
                     200 => Ok(json_field(&r.body, "rev")),
@@ -434,7 +483,7 @@ impl Store {
                 user,
                 password,
             } => {
-                let mut req = Request::new("HEAD", &Self::webdav_url(&folder));
+                let mut req = Request::new("HEAD", &self.webdav_url(&folder));
                 Self::webdav_auth(&mut req, &user, &password);
                 let r = http::send(req).await?;
                 webdav_status(&r)?;
@@ -450,7 +499,10 @@ impl Store {
                     "POST",
                     &api("https://content.dropboxapi.com/2/files/download"),
                 );
-                req.header("Dropbox-API-Arg", &format!("{{\"path\":\"/{FILE_NAME}\"}}"));
+                req.header(
+                    "Dropbox-API-Arg",
+                    &format!("{{\"path\":\"{}\"}}", self.dropbox_path()),
+                );
                 let r = self.dropbox(req).await?;
                 match r.status {
                     200 => {
@@ -472,7 +524,7 @@ impl Store {
                 user,
                 password,
             } => {
-                let mut req = Request::new("GET", &Self::webdav_url(&folder));
+                let mut req = Request::new("GET", &self.webdav_url(&folder));
                 Self::webdav_auth(&mut req, &user, &password);
                 let r = http::send(req).await?;
                 webdav_status(&r)?;
@@ -502,7 +554,10 @@ impl Store {
                 );
                 req.header(
                     "Dropbox-API-Arg",
-                    &format!("{{\"path\":\"/{FILE_NAME}\",\"mode\":{mode},\"autorename\":false,\"mute\":true}}"),
+                    &format!(
+                        "{{\"path\":\"{}\",\"mode\":{mode},\"autorename\":false,\"mute\":true}}",
+                        self.dropbox_path()
+                    ),
                 );
                 req.header("Content-Type", "application/octet-stream");
                 req.body = bytes;
@@ -518,7 +573,7 @@ impl Store {
                 user,
                 password,
             } => {
-                let url = Self::webdav_url(&folder);
+                let url = self.webdav_url(&folder);
                 let mut req = Request::new("PUT", &url);
                 Self::webdav_auth(&mut req, &user, &password);
                 req.header("Content-Type", "application/octet-stream");
@@ -606,7 +661,15 @@ impl Sync {
         data: &AppData,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
-        let doc = SyncDoc::of(data);
+        Sync::start_doc(config, SyncDoc::of(data), wake)
+    }
+
+    /// Start with a part of the data, as a shared project sends it.
+    pub fn start_doc(
+        config: Config,
+        doc: SyncDoc,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
         let hash = doc_hash(&doc);
         let shared = Arc::new(Mutex::new(Shared {
             local: doc,
@@ -631,7 +694,11 @@ impl Sync {
 
     /// Hand over the app's current data; sent after a short pause.
     pub fn publish(&mut self, data: &AppData) {
-        let doc = SyncDoc::of(data);
+        self.publish_doc(SyncDoc::of(data));
+    }
+
+    /// Hand over a part of the data (a shared project's records).
+    pub fn publish_doc(&mut self, doc: SyncDoc) {
         let hash = doc_hash(&doc);
         if hash == self.last_published {
             return;
@@ -694,6 +761,7 @@ async fn run(
     let mut store = Store {
         backend: config.backend.clone(),
         access: None,
+        file: config.file.clone(),
     };
     let mut keys = Keys {
         passphrase: config.passphrase.clone(),
@@ -867,6 +935,16 @@ async fn round(
 
 /// Check a WebDAV folder and the sign-in, for the Connect button.
 pub async fn webdav_check(folder: String, user: String, password: String) -> Result<(), String> {
+    webdav_check_file(folder, FILE_NAME.into(), user, password).await
+}
+
+/// Check a WebDAV folder and the sign-in for a given file.
+pub async fn webdav_check_file(
+    folder: String,
+    file: String,
+    user: String,
+    password: String,
+) -> Result<(), String> {
     let mut store = Store {
         backend: Backend::WebDav {
             folder,
@@ -874,6 +952,7 @@ pub async fn webdav_check(folder: String, user: String, password: String) -> Res
             password,
         },
         access: None,
+        file,
     };
     match store.version().await {
         Ok(_) => Ok(()),
@@ -906,6 +985,24 @@ mod tests {
         let wrong = key_for("wrong horse", &salt);
         assert_eq!(open(&wrong, &bytes), Err(OpenError::WrongKey));
         assert_eq!(open(&key, b"hello"), Err(OpenError::NotDolisty));
+    }
+
+    #[test]
+    fn shared_addresses() {
+        assert_eq!(
+            split_address("https://dav.example.com/team/Party.dolisty"),
+            ("https://dav.example.com/team", "Party.dolisty")
+        );
+        assert_eq!(
+            split_address("https://dav.example.com/team/ "),
+            ("https://dav.example.com/team", SHARE_FILE)
+        );
+        assert_eq!(
+            split_address("https://dav.example.com"),
+            ("https://dav.example.com", SHARE_FILE)
+        );
+        let c = Config::shared("https://x/y/z.share", "u".into(), "p".into(), "pw".into());
+        assert_eq!(c.file, "z.share");
     }
 
     #[test]

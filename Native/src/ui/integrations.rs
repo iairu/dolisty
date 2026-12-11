@@ -31,13 +31,15 @@ impl App {
                     None => continue,
                 }
             } else {
-                read_calendar(&path).map_err(|e| e.to_string()).map(|bytes| {
-                    let name = std::path::Path::new(&path)
-                        .file_stem()
-                        .map(|n| n.to_string_lossy().into_owned())
-                        .unwrap_or_else(|| path.clone());
-                    (bytes, name)
-                })
+                read_calendar(&path)
+                    .map_err(|e| e.to_string())
+                    .map(|bytes| {
+                        let name = std::path::Path::new(&path)
+                            .file_stem()
+                            .map(|n| n.to_string_lossy().into_owned())
+                            .unwrap_or_else(|| path.clone());
+                        (bytes, name)
+                    })
             };
             match read {
                 Ok((bytes, name)) => {
@@ -49,7 +51,11 @@ impl App {
                     }));
                 }
                 Err(e) => {
-                    let shown = if is_address(&path) { feeds::short(&path) } else { path.clone() };
+                    let shown = if is_address(&path) {
+                        feeds::short(&path)
+                    } else {
+                        path.clone()
+                    };
                     errors.push(format!("{shown}: {e}"));
                 }
             }
@@ -222,9 +228,14 @@ pub mod feeds {
 
         #[test]
         fn addresses() {
-            assert!(super::super::is_address("webcal://p01-caldav.icloud.com/published/2/abc"));
+            assert!(super::super::is_address(
+                "webcal://p01-caldav.icloud.com/published/2/abc"
+            ));
             assert!(!super::super::is_address("/home/me/work.ics"));
-            assert_eq!(url("webcal://example.com/a.ics"), "https://example.com/a.ics");
+            assert_eq!(
+                url("webcal://example.com/a.ics"),
+                "https://example.com/a.ics"
+            );
             assert_eq!(
                 short("https://calendar.google.com/calendar/ical/me%40gmail.com/private-secret/basic.ics"),
                 "calendar.google.com/…/basic.ics"

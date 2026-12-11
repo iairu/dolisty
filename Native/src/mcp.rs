@@ -370,6 +370,7 @@ fn tools(read_only: bool) -> Vec<Value> {
                     "duration_minutes": { "type": "integer", "minimum": 0, "description": "0 clears it." },
                     "project": { "type": "string", "description": "Move to this project (made if missing); empty moves to the Inbox." },
                     "tags": { "type": "array", "items": { "type": "string" }, "description": "Replaces the tags." },
+                    "assignee": { "type": "string", "description": "Who the task is for, by name; empty unassigns it." },
                     "someday": { "type": "boolean" }
                 },
                 "required": ["id"]
@@ -596,6 +597,13 @@ pub fn call(data: &mut AppData, name: &str, args: &Value, now: NaiveDateTime) ->
                 data.edit(&id, "tags", |t| t.tags = tags);
                 changed.push("tags");
             }
+            if let Some(name) = args.get("assignee") {
+                let name = name.as_str().ok_or("assignee is a name.")?;
+                let name = name.trim().trim_start_matches('+').trim();
+                let name = (!name.is_empty()).then(|| data.member_name(name));
+                data.edit(&id, "assignee", |t| t.assignee = name);
+                changed.push("assignee");
+            }
             if let Some(s) = args.get("someday").and_then(Value::as_bool) {
                 data.edit(&id, "someday", |t| {
                     t.someday = s;
@@ -750,6 +758,9 @@ fn summary(data: &AppData, t: &Task) -> Value {
     }
     if !t.tags.is_empty() {
         m.insert("tags".into(), json!(t.tags));
+    }
+    if let Some(a) = &t.assignee {
+        m.insert("assignee".into(), json!(a));
     }
     if let Some(p) = &t.parent_id {
         m.insert("parent_id".into(), json!(p));

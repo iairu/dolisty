@@ -337,10 +337,7 @@ impl State {
             },
             _ => return None,
         };
-        Some(cloud::Config {
-            backend,
-            passphrase: c.passphrase.clone(),
-        })
+        Some(cloud::Config::own(backend, c.passphrase.clone()))
     }
 
     fn wanted_sync(&self) -> Option<net::Config> {

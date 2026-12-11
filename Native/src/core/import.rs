@@ -214,6 +214,13 @@ pub fn todoist(text: &str, project: &str, now: NaiveDateTime) -> Batch {
                     &parsed.title
                 });
                 t.notes = cell(row, &idx, &["description"]).to_string();
+                // "Anna Novak (12345678)": the name without Todoist's id.
+                let responsible = cell(row, &idx, &["responsible"]);
+                let name = match responsible.rsplit_once(" (") {
+                    Some((name, id)) if id.ends_with(')') => name,
+                    _ => responsible,
+                };
+                t.assignee = (!name.trim().is_empty()).then(|| name.trim().to_string());
                 // Todoist's file counts 4 as the most urgent.
                 t.priority = match cell(row, &idx, &["priority"]) {
                     "4" => 1,
@@ -514,6 +521,8 @@ pub fn dolisty_csv(text: &str) -> Batch {
             .map(|x| x.trim().trim_start_matches('@').to_string())
             .filter(|x| !x.is_empty())
             .collect();
+        let assignee = cell(row, &idx, &["assignee"]);
+        t.assignee = (!assignee.is_empty()).then(|| assignee.to_string());
         let parent = cell(row, &idx, &["parentid"]);
         items.push(Incoming {
             key: t.id.clone(),
@@ -693,7 +702,7 @@ mod tests {
             section,Planning,,,,,,,,,,,,\n\
             task,Book venue @calls,Ask for a quote,4,1,Me,,tomorrow,en,Europe/Bratislava,30,minute,2026-12-20,en\n\
             note,Called once already,,,,,,,,,,,,\n\
-            task,Compare three,,1,2,Me,,,en,,,,,\n\
+            task,Compare three,,1,2,Me,Anna Novak (4711),,en,,,,,\n\
             task,Weekly sync,,2,1,Me,,every monday at 10am,en,,,,,\n";
         let batch = read("Wedding.csv", text, now()).unwrap();
         assert_eq!(batch.format, "Todoist");
@@ -714,6 +723,9 @@ mod tests {
         assert_eq!(venue.duration, Some(30));
         assert_eq!(venue.deadline, NaiveDate::from_ymd_opt(2026, 12, 20));
         assert_eq!(venue.comments.len(), 1);
+        assert_eq!(venue.assignee, None);
+        let compare = d.tasks.iter().find(|t| t.title == "Compare three").unwrap();
+        assert_eq!(compare.assignee.as_deref(), Some("Anna Novak"));
         let child = d.tasks.iter().find(|t| t.title == "Compare three").unwrap();
         assert_eq!(child.parent_id.as_deref(), Some(venue.id.as_str()));
         let weekly = d.tasks.iter().find(|t| t.title == "Weekly sync").unwrap();
