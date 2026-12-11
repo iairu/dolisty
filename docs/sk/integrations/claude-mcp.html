@@ -1,0 +1,61 @@
+<!--
+title: AI aplikácie a Claude (MCP)
+nav: AI aplikácie (MCP)
+seo: Dolisty s Claude, Cursorom a ďalšími AI aplikáciami
+description: Dovoľte aplikáciám Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio a Codex čítať a spravovať vaše úlohy v Dolisty cez MCP.
+-->
+<p>Dolisty má vstavaný server <a href="https://modelcontextprotocol.io">MCP</a>, takže Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex a každý ďalší klient MCP môže na vašu žiadosť vypisovať, pridávať, meniť a dokončovať vaše úlohy. Kým ho nezapnete, je vypnutý, a beží vo Windows, na Macu a v Linuxe.</p>
+
+<h2>Zapnutie</h2>
+<ol class="steps">
+<li>Otvorte <span class="path">Integrácie</span> v bočnom paneli a kliknite na kartu <span class="path">AI aplikácie (MCP)</span>. Vo verzii 0.5.7 sa sem presunula z <span class="path">Nastavenia → Claude (MCP)</span>.</li>
+<li>Zaškrtnite <span class="path">Povoliť AI aplikáciám používať Dolisty</span>.</li>
+<li>Ak chcete, zaškrtnite aj <span class="path">Len na čítanie: AI aplikácie môžu úlohy vidieť, ale nie meniť</span>.</li>
+<li>Pripojte svoju aplikáciu podľa postupu nižšie.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrácie, AI aplikácie (MCP): Povoliť AI aplikáciám používať Dolisty, Len na čítanie a Claude Desktop, Cursor, VS Code a Windsurf, každá s tlačidlom Kopírovať nastavenia a umiestnením svojho súboru nastavení"><figcaption>Pri každej aplikácii je uvedené, či ju Dolisty v tomto počítači našiel a kde je jej súbor nastavení.</figcaption></figure>
+
+<h2>Pripojenie aplikácie</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI a LM Studio</h3>
+<p>Pri každej aplikácii, ktorú Dolisty v počítači nájde, kliknite na <span class="path">Pridať do tejto aplikácie</span>: Dolisty sa zapíše do súboru nastavení MCP danej aplikácie a všetko ostatné v ňom ponechá (súbor s komentármi nechá na úpravu vám). Aplikáciu reštartujte. <span class="path">Aktualizovať</span> opraví záznam, keď sa Dolisty presunul, a <span class="path">Odstrániť</span> ho opäť vyberie.</p>
+<p>Ak je pri aplikácii uvedené <em>Na tomto počítači sa nenašlo</em>, kliknite na <span class="path">Kopírovať nastavenia</span> a blok vložte do jej súboru nastavení sami. Stránka uvádza súbor pre každú aplikáciu:</p>
+<table>
+<thead><tr><th>Aplikácia</th><th>Súbor nastavení</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code a Codex</h3>
+<p>Skopírujte príkaz zobrazený na stránke a raz ho spustite v termináli. Vyzerá takto, s cestou k vášmu Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Vo Windows je cesta zvyčajne <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; na Macu <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Akýkoľvek iný klient MCP</h3>
+<p>Stránka ukazuje všeobecný príkaz: klient má spustiť <code>dolisty mcp</code> a komunikovať s ním cez štandardný vstup a výstup.</p>
+
+<h2>Čo aplikácia dokáže</h2>
+<table>
+<thead><tr><th>Nástroj</th><th>Čo robí</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Vypíše zobrazenie (dnes, nadchádzajúce, doručené…) alebo ľubovoľný <a href="/docs/organize/filters">dopyt filtra</a></td></tr>
+<tr><td><code>get_task</code></td><td>Prečíta jednu úlohu s poznámkami a podúlohami</td></tr>
+<tr><td><code>list_projects</code></td><td>Vypíše projekty a sekcie</td></tr>
+<tr><td><code>add_task</code></td><td>Pridá úlohu v syntaxi rýchleho pridania, aj s podúlohami</td></tr>
+<tr><td><code>add_task_list</code></td><td>Pridá zoznam s pomlčkami alebo odsadením</td></tr>
+<tr><td><code>update_task</code></td><td>Zmení názov, dátumy, prioritu, projekt, štítky, riešiteľa a poznámky úlohy</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Splní alebo odstráni úlohu</td></tr>
+<tr><td><code>add_project</code></td><td>Pridá projekt</td></tr>
+</tbody>
+</table>
+<p>So zapnutým <span class="path">Len na čítanie</span> dostane aplikácia len prvé tri. Potom sa pýtajte napríklad „Čo mám dnes v Dolisty na pláne?“ alebo „Pridaj úlohy z tohto e-mailu do môjho projektu Work v Dolisty.“</p>
+
+<h2>Súkromie</h2>
+<ul>
+<li>Aplikácia si <code>dolisty mcp</code> spustí sama a komunikuje s ním cez štandardný vstup a výstup. Neotvára sa žiadny sieťový port.</li>
+<li>Pracuje s tým istým dátovým súborom ako okno aplikácie, ktoré si zmeny načíta samo.</li>
+<li>Zrušením zaškrtnutia <span class="path">Povoliť AI aplikáciám používať Dolisty</span> naraz zastavíte prístup všetkých aplikácií: server sa odmietne spustiť a ten, ktorý už beží, odmietne každé volanie.</li>
+<li>Čo aplikácia prečíta, posiela svojej AI službe, napríklad Claude (Anthropic), rovnako ako čokoľvek iné, čo jej ukážete. Ak vaše úlohy musia zostať v tomto počítači, nechajte to vypnuté; <a href="/docs/integrations/assistant">asistent Ollama</a> necháva všetko lokálne.</li>
+</ul>

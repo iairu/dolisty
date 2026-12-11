@@ -1,0 +1,35 @@
+<!--
+title: Daty, powtarzanie, terminy ostateczne i czas trwania
+nav: Daty i powtarzanie
+seo: Terminy, powtarzanie zadań, terminy ostateczne i czas trwania
+description: Nadaj zadaniom datę i godzinę, powtarzaj je co kilka godzin, dni, tygodni lub miesięcy, ustaw termin ostateczny niezależnie od daty i określ czas trwania.
+-->
+<p>Dolisty przechowuje przy zadaniu cztery rodzaje czasu i każdy jest opcjonalny: <b>datę</b> (i godzinę), na którą planujesz zadanie, <b>powtarzanie</b>, <b>termin ostateczny</b>, do którego zadanie musi być zrobione, oraz <b>czas trwania</b>.</p>
+
+<h2>Data i godzina</h2>
+<p>Wpisz je w <a href="/docs/tasks/quick-add">szybkim dodawaniu</a> (<code>friday 3pm</code>) albo w polach <span class="path">Data</span> i <span class="path">Godzina</span> okna zadania. Zadanie z datą pojawia się tego dnia w <a href="/docs/organize/smart-views">Dzisiaj lub Nadchodzących</a> oraz w <a href="/docs/views/calendar">kalendarzu</a>; zadanie z godziną dostaje też o tej godzinie przypomnienie, jeśli przypomnienia są włączone. Data z przeszłości robi się czerwona i przenosi zadanie do <em>Zaległych</em> na górze Dzisiaj.</p>
+<p>Aby szybko zmieniać daty, kliknij zadanie prawym przyciskiem i użyj <span class="path">Data</span> (dziś, jutro, następny tydzień, bez daty lub wpisz datę), przeciągnij je na inny dzień w kalendarzu lub Nadchodzących albo użyj <a href="/docs/views/plan-my-day">Zaplanuj mój dzień</a>.</p>
+<p>Godziny są wyświetlane jako 9:00 AM po angielsku i jako 09:00 we wszystkich innych językach. Tydzień zaczyna się w poniedziałek lub niedzielę, zależnie od wyboru w <span class="path">Ustawienia → Preferencje</span>.</p>
+
+<h2>Powtarzanie</h2>
+<p>Zadanie powtarzane ma jedną regułę. Gdy je odhaczysz, nie znika: przechodzi na kolejną datę, a ukończenie jest zapisywane, daje karmę i liczy się w statystykach.</p>
+<table>
+<thead><tr><th>Reguła</th><th>Wpisz</th></tr></thead>
+<tbody>
+<tr><td>Co kilka godzin</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Codziennie lub co kilka dni</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Dni robocze (od poniedziałku do piątku)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Wybrane dni tygodnia</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Co kilka tygodni</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Co kilka miesięcy lub lat</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>O określonej godzinie</td><td>dodaj godzinę: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Pole <span class="path">Powtarzaj</span> w oknie zadania przyjmuje te same słowa i pokazuje regułę słownie przy zadaniu (<em>Co pt o 16:00</em>). <span class="path">Przestań powtarzać</span> zmienia je w zwykłe zadanie. Na telefonach wybierz Codziennie, Dni robocze, Co tydzień, Co miesiąc lub Co rok albo wpisz regułę.</p>
+<div class="callout"><p>Kolejna data to następna data według reguły po chwili, w której odhaczysz zadanie. Zadanie ustawione na każdy piątek wraca w następny piątek, niezależnie od tego, którego dnia je zrobisz; <code>every 3 days</code> wraca trzy dni po odhaczeniu. Termin ostateczny zachowuje ten sam odstęp od nowej daty. Ukończona kopia zostaje w <a href="/docs/organize/smart-views#logbook">Dzienniku</a>.</p></div>
+
+<h2>Terminy ostateczne</h2>
+<p>Termin ostateczny to chwila, do której coś musi być zrobione, niezależnie od tego, kiedy planujesz to zrobić. Wpisz go w nawiasach klamrowych w szybkim dodawaniu, <code>{friday}</code> lub <code>{dec 15}</code>, albo w polu <span class="path">Termin ostateczny</span> okna zadania. Zadanie może mieć jedno i drugie: <em>zaplanuj na poniedziałek, termin do piątku</em>. Termin ostateczny wyświetla się przy zadaniu z flagą, robi się czerwony, gdy minie, i można go używać w <a href="/docs/organize/filters">filtrach</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Czas trwania</h2>
+<p>Czas trwania mówi, ile zajmuje zadanie: <code>for 45 min</code> lub <code>for 1h30m</code> w szybkim dodawaniu albo <code>45m</code>, <code>1h 30m</code> lub <code>3d</code> w oknie zadania. Zadanie z godziną i czasem trwania zajmuje w widoku tygodnia kalendarza odpowiednią wysokość, a na <a href="/docs/views/timeline">osi czasu</a> rozciąga się na swoje dni. Przeciągnij dolną krawędź bloku w widoku tygodnia, aby to zmienić.</p>

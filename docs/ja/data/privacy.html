@@ -1,0 +1,34 @@
+<!--
+title: データの保存場所とプライバシー
+nav: データの場所とプライバシー
+seo: Dolisty のデータの保存場所とプライバシー
+description: Windows、macOS、Linux、スマートフォン、Web での Dolisty のデータファイルの場所、移動方法、すべてを削除する方法、Dolisty が決して送信しないもの。
+-->
+<h2>データの保存場所</h2>
+<table>
+<thead><tr><th>プラットフォーム</th><th>場所</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android、iPhone、iPad</td><td>アプリ専用のストレージ内</td></tr>
+<tr><td>Web アプリ</td><td>ブラウザーの dolisty.app 用ローカルストレージ</td></tr>
+</tbody>
+</table>
+<p>添付ファイルは同じフォルダーにコピーされます。同期フォルダーなど別の場所にすべてを置きたい場合は、環境変数 <code>DOLISTY_HOME</code> を設定します(同期フォルダー内のファイルを使うときは、一度に1台のパソコンだけで使ってください。複数台で使うなら <a href="/docs/sync">Dolisty の同期</a>を使ってください)。</p>
+
+<h2>Dolisty が何を誰に送るか</h2>
+<ul>
+<li><b>私たちには何も送りません。</b>アカウントも、アナリティクスも、クラッシュレポートも、Dolisty のサーバーもありません。</li>
+<li><b>Wi-Fi 同期</b>は、暗号化して自分のデバイスにだけ送ります。</li>
+<li><b>クラウド同期と共有プロジェクト</b>は、Dropbox や WebDAV のフォルダーに暗号化したファイルを保存します。ストレージ事業者はその内容を読めません。</li>
+<li><b>Ollama アシスタント</b>は、自分で選んだ Ollama サーバーとだけ通信します。</li>
+<li><b>購読しているカレンダー</b>は、それぞれのアドレスからダウンロードされます。<b>Google カレンダーとの同期</b>は、自分の Google アカウントと通信します。</li>
+<li><b>AI アプリ (MCP)</b>は、オンにしている場合、AI アプリが読み取りを求めたものを渡します。</li>
+<li><b>Webhook</b>は、追加している場合、変更されたタスクを入力したアドレスに送ります。</li>
+<li>Web アプリは、ほかの Web ページと同じように dolisty.app のホストから配信されます。タスクがブラウザーの外に出ることはありません。</li>
+</ul>
+<p><a href="https://dolisty.app/trust">プライバシーと信頼</a>のページには、データの完全な一覧、GDPR と CCPA に関する通知、SOC 2 に対する Dolisty の立場についての率直な説明があります。</p>
+
+<h2>すべてを削除する</h2>
+<p><span class="path">設定 → 危険な操作 → すべてのデータを削除…</span>は、そのデバイス上のタスクと添付ファイルを消去し、Wi-Fi 同期とクラウド同期をオフにします。元に戻せないので、あとで必要になるかもしれない場合は、先にバックアップをエクスポートしてください。クラウドフォルダーやほかのデバイス上のコピーは削除されません。</p>

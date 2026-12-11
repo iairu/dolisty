@@ -1,0 +1,41 @@
+<!--
+title: Halaman Integrasi
+nav: Halaman Integrasi
+new: 0.5.7
+seo: Halaman Integrasi di Dolisty
+description: Satu halaman di bilah samping Dolisty untuk setiap koneksi: aplikasi AI (MCP), webhook, kalender, sinkronisasi, asisten, baris perintah, dan impor.
+-->
+<p>Dolisty 0.5.7 mengumpulkan semua yang terhubung dengannya di satu halaman. Klik <span class="path">Integrasi</span>, dengan ikon steker, di bilah samping. Di jendela yang lebar, menu ini berada di bagian bawah bilah samping tepat di atas <span class="path">Pengaturan</span>; di jendela yang sempit atau laci bilah samping, menu ini muncul setelah halaman-halaman RENCANA. Pengaturan juga memiliki tombol <span class="path">Buka Integrasi</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Halaman Integrasi: sembilan kartu untuk Aplikasi AI (MCP), Webhook, Kalender, Sinkronisasi cloud, Sinkronkan lewat Wi-Fi, Asisten Ollama, Browser dan email, Baris perintah dan tautan, serta Impor dan ekspor, masing-masing dengan cip Nyala, Mati, atau Siap"><figcaption>Halaman Integrasi di aplikasi desktop. Klik sebuah kartu untuk membuka penyiapannya di bawah kartu-kartu.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac, dan Linux">
+<p>Kesembilan kartu berfungsi di desktop.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplikasi web juga memiliki halaman ini. Kartu untuk hal-hal yang hanya bisa dilakukan aplikasi desktop, seperti aplikasi AI dan Sinkronkan lewat Wi-Fi, bertuliskan <em>Hanya aplikasi desktop</em> atau <em>Tidak ada di aplikasi web</em>. Kartu Baris perintah menampilkan alamat <code>?add&amp;text=</code> milik aplikasi web sebagai gantinya.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android dan iPhone">
+<p>Aplikasi ponsel tidak memiliki halaman Integrasi. Sinkronisasi cloud, sinkronisasi Wi-Fi, dan asisten ada di Pengaturan ponsel.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Kartu-kartunya</h2>
+<p>Setiap kartu menjelaskan fungsinya dalam satu baris dan memiliki cip yang menunjukkan statusnya: <b>Nyala</b>, <b>Mati</b>, <b>Siap</b> (berfungsi tanpa penyiapan), <b>Hanya aplikasi desktop</b>, atau <b>Tidak ada di aplikasi web</b>.</p>
+<table>
+<thead><tr><th>Kartu</th><th>Fungsinya</th><th>Baca selengkapnya</th></tr></thead>
+<tbody>
+<tr><td>Aplikasi AI (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Anda. Hanya di desktop.</td><td><a href="/docs/integrations/claude-mcp">Aplikasi AI dan Claude (MCP)</a></td></tr>
+<tr><td>Webhook</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack, dan Discord tahu tentang perubahan.</td><td><a href="/docs/integrations/webhooks">Webhook</a></td></tr>
+<tr><td>Kalender</td><td>Baris status, <span class="path">Buka pengaturan kalender</span>, dan ekspor <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Feed kalender</a>, <a href="/docs/integrations/google-calendar">Sinkronisasi Google Calendar</a></td></tr>
+<tr><td>Sinkronisasi cloud</td><td>Dropbox atau WebDAV, dengan pengaturannya ditampilkan langsung di tempat.</td><td><a href="/docs/sync/cloud-sync">Sinkronisasi cloud</a></td></tr>
+<tr><td>Sinkronkan lewat Wi-Fi</td><td>Membuka pengaturan sinkronisasi Wi-Fi. Hanya di desktop.</td><td><a href="/docs/sync/wifi-sync">Sinkronisasi Wi-Fi</a></td></tr>
+<tr><td>Asisten Ollama</td><td>Pengaturan asisten, ditampilkan langsung di tempat.</td><td><a href="/docs/integrations/assistant">Asisten</a></td></tr>
+<tr><td>Browser dan email</td><td>Bookmark Simpan ke Dolisty dan menjatuhkan file <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a></td></tr>
+<tr><td>Baris perintah dan tautan</td><td>Contoh <code>dolisty</code> dan tautan <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Baris perintah</a></td></tr>
+<tr><td>Impor dan ekspor</td><td><span class="path">Impor…</span>, ekspor CSV dan JSON.</td><td><a href="/docs/data/import">Impor</a>, <a href="/docs/data/export-and-backups">Ekspor</a></td></tr>
+</tbody>
+</table>
+<p>Semua yang ada di halaman ini berjalan dari perangkat Anda sendiri. Tidak ada yang lewat server Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Halaman Integrasi dengan tema gelap"><figcaption>Halaman yang sama dengan tema gelap.</figcaption></figure>
+<div class="callout"><p><b>Integrasi yang Anda butuhkan belum ada?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Usulkan di GitHub</a>. Dolisty hanya menambahkan integrasi yang berfungsi tanpa akun atau server Dolisty.</p></div>

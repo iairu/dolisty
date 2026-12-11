@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi 同步
+seo: 通过 Wi-Fi 在电脑和手机之间同步
+description: 用一个共享的同步码，在同一 Wi-Fi 或局域网内的电脑和手机之间同步 Dolisty：无需服务器和账号，加密传输，自动发现。
+-->
+<p>同一网络中知道同一个同步码的设备会保持相同的任务。它们直接相互通信，并使用由同步码生成的密钥加密；不经过任何服务器，无论是我们的还是别人的。</p>
+
+<h2>开启同步</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac 和 Linux">
+<ol class="steps">
+<li>打开 <span class="path">设置 → 电脑间同步</span>，勾选 <span class="path">与我的其他电脑同步</span>。</li>
+<li>在第一台设备上点击 <span class="path">新同步码</span>，然后点击 <span class="path">复制</span>。在其他每台设备上输入或粘贴同一个同步码。</li>
+<li>还可以在 <span class="path">此电脑的名称</span> 中为每台设备起个名字。</li>
+<li>几秒钟内，设备就会相互发现，并在 <span class="path">其他电脑</span> 中列出彼此。</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>打开设置（齿轮图标），找到 <span class="path">同步</span>。</li>
+<li>打开同步，并输入与电脑上相同的同步码。</li>
+<li>Android 会自动发现同一 Wi-Fi 中的电脑。</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<ol class="steps">
+<li>打开设置，找到 <span class="path">同步</span>。</li>
+<li>打开同步，并输入与电脑上相同的同步码。</li>
+<li>输入电脑的地址，它显示在电脑的 <span class="path">设置 → 电脑间同步</span> 中（例如 <code>192.168.1.20</code>）。iOS 不允许应用在网络上相互发现。</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>浏览器无法与其他设备建立网络连接，所以网页应用无法使用 Wi-Fi 同步。请改用<a href="/docs/sync/cloud-sync">云同步</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>工作原理</h2>
+<ul>
+<li>设备通过端口 <b>47322</b> 上的 UDP 广播宣告自己，并通过端口 <b>47321</b> 上的 TCP 进行同步。</li>
+<li>所有内容都使用 ChaCha20-Poly1305 加密，密钥由同步码经 PBKDF2 生成。使用其他同步码的设备什么都读不到。</li>
+<li>每个任务、项目和筛选器都会单独合并：最新的修改生效，删除操作也会同步过去。</li>
+<li>同步在应用打开期间运行；关闭过的设备重新上线后会自动赶上进度。</li>
+</ul>
+
+<h2>设备无法相互发现时</h2>
+<ul>
+<li>某些办公室、酒店和访客网络会阻止广播或隔离设备。请在 <span class="path">其他电脑</span> 中输入另一台设备的地址，例如 <code>192.168.1.20</code>。</li>
+<li>当 Windows 或 macOS 询问时，请允许 Dolisty 在专用网络上通过防火墙。</li>
+<li>确认每台设备的同步码完全相同。</li>
+<li>对于不在同一网络中的设备，请使用<a href="/docs/sync/cloud-sync">云同步</a>。</li>
+</ul>

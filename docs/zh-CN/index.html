@@ -1,0 +1,62 @@
+<!--
+title: Dolisty 文档
+seo: Dolisty 使用教程：所有功能指南
+description: 如何安装和使用免费开源的待办事项应用 Dolisty：快速添加、子任务、视图、提醒、同步、集成和设置。
+-->
+<p>Dolisty 是一款免费、开源的待办事项应用和任务管理工具，支持 Windows、macOS、Linux、Android、iPhone 和 iPad 以及网页版。它把你的任务保存在你自己设备上的一个文件里，不需要账号，并在你的设备之间进行端到端加密同步。这些页面逐步讲解每一项功能，并说明不同平台之间的差异。</p>
+
+<figure>
+  <img src="/assets/docs/desktop-today.webp" alt="桌面版 Dolisty 的“今天”视图：逾期和到期的任务、嵌套的子任务，侧边栏中的标签和项目">
+  <figcaption>桌面应用中的“今天”视图。本文档中的所有截图都使用应用的演示数据。</figcaption>
+</figure>
+
+<h2>从这里开始</h2>
+<div class="cards big">
+  <a class="card" href="/docs/getting-started/install"><b>安装 Dolisty</b><span>下载 Windows、Mac、Linux、Android 或 iPhone 版，或直接在浏览器中打开。</span></a>
+  <a class="card" href="/docs/getting-started/first-steps"><b>最初的十分钟</b><span>添加任务、创建项目、切换视图，并勾掉完成的事项。</span></a>
+  <a class="card" href="/docs/tasks/quick-add"><b>快速添加语法</b><span>在一行里输入日期、时间、优先级、项目、标签和重复规则。</span></a>
+  <a class="card" href="/docs/getting-started/switching"><b>从其他应用迁移</b><span>把任务从 Todoist、TickTick、Microsoft To Do 等应用搬过来。</span></a>
+</div>
+
+<h2>找到你要的内容</h2>
+<p>文档分为几个部分，显示为页眉下方的标签页。每个部分都有一个概览页，以及每项功能各自的页面，列在左侧的侧边栏中。右侧的列表可以跳到当前页面的某一部分。按 <kbd>Ctrl</kbd> <kbd>K</kbd>（Mac 上按 <kbd>⌘</kbd> <kbd>K</kbd>）或 <kbd>/</kbd> 即可搜索所有页面。</p>
+<p>当某个设置或按钮在不同平台上的位置不同时，页面会显示一个像下面这样的平台选择器。只要选一次你的平台，每个页面都会记住它。</p>
+<div class="os">
+<div data-os="windows,linux" data-label="Windows 和 Linux">
+<p>设置位于侧边栏底部，也可以在任何地方按 <kbd>,</kbd>。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>在菜单栏中选择 <span class="path">Dolisty → 设置</span>，或按 <kbd>⌘</kbd> <kbd>,</kbd>。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>点按任意列表右上角的齿轮图标。</p>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>返回列表的列表，点按右上角的齿轮图标。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>设置位于侧边栏底部，也可以按 <kbd>,</kbd>。在窄屏上，先打开左上角的菜单。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>所有部分</h2>
+<div class="cards">
+  <a class="card" href="/docs/getting-started"><b>入门</b><span>安装、第一步、网页应用、手机应用、从其他应用迁移。</span></a>
+  <a class="card" href="/docs/tasks"><b>任务</b><span>快速添加、任务窗口、子任务和思维导图、日期、重复、提醒、备注和文件。</span></a>
+  <a class="card" href="/docs/organize"><b>整理</b><span>收件箱、今天和即将到来、项目、分区、分组、标签和已保存的筛选器。</span></a>
+  <a class="card" href="/docs/views"><b>视图</b><span>列表、看板、日历、艾森豪威尔矩阵、时间线和计划我的一天。</span></a>
+  <a class="card" href="/docs/focus"><b>专注与游戏模式</b><span>专注计时器、习惯、业力、等级、成就和统计。</span></a>
+  <a class="card" href="/docs/sync"><b>同步与共享</b><span>Wi-Fi 同步、Dropbox 和 WebDAV 云同步，以及共享项目。</span></a>
+  <a class="card" href="/docs/integrations"><b>集成</b><span>集成页面、Google 日历同步、日历订阅源、Ollama 助手、AI 应用（MCP）、Webhook 和命令行。</span></a>
+  <a class="card" href="/docs/data"><b>你的数据</b><span>导入、导出、备份、数据文件的位置和隐私。</span></a>
+  <a class="card" href="/docs/customize"><b>自定义</b><span>主题、语言、键盘快捷键和所有设置。</span></a>
+  <a class="card" href="/docs/help"><b>帮助</b><span>在 GitHub 上获取帮助、故障排除，以及每个版本的新功能。</span></a>
+</div>
+
+<h2>0.5.7 新增内容</h2>
+<div class="callout new">
+<p>Dolisty 0.5.7 在侧边栏中新增了<a href="/docs/integrations/integrations-page">集成页面</a>，支持双向的 <a href="/docs/integrations/google-calendar">Google 日历和 CalDAV 同步</a>，可为任意日历视图生成<a href="/docs/integrations/calendar-feeds">实时 .ics 文件</a>，<a href="/docs/integrations/assistant">助手</a>现在还能重新安排和编辑任务并添加子任务，<a href="/docs/integrations/command-line">命令行可直接在 PowerShell 中使用</a>，还可以<a href="/docs/help">通过 GitHub Issues 获取帮助和提交反馈</a>。请参阅<a href="/docs/help/whats-new">新功能</a>。</p>
+</div>
+
+<h2>需要帮忙？</h2>
+<p>如果有什么不清楚、缺失或出错了，请<a href="https://github.com/iairu/dolisty/issues/new/choose">在 GitHub 上提交 issue</a>，我们会回复你。要写哪些信息，请参阅<a href="/docs/help">获取帮助</a>。</p>

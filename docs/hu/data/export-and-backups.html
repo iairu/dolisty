@@ -1,0 +1,31 @@
+<!--
+title: Exportálás és biztonsági mentések
+seo: Feladatok exportálása és a Dolisty automatikus mentése
+description: Exportálja a Dolistyt JSON-mentésként, visszaimportálható CSV-ként, szöveges vázlatként vagy .ics naptárként, és kapcsolja be az időzített automatikus exportálást egy mappába.
+-->
+<h2>Exportálás</h2>
+<p>Nyissa meg a <span class="path">Beállítások → Adatok</span> részt:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Beállítások, Adatok: JSON biztonsági mentés exportálása, CSV exportálása, Szöveges lista exportálása és Importálás" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Gomb</th><th>Mit ír ki</th><th>Mire való</th></tr></thead>
+<tbody>
+<tr><td><span class="path">JSON biztonsági mentés exportálása…</span></td><td>Mindent: feladatokat, projekteket, szakaszokat, szűrőket, szokásokat, sablonokat, előzményeket és beállításokat</td><td>Biztonsági mentésekhez és másik eszközre költözéshez</td></tr>
+<tr><td><span class="path">CSV exportálása…</span></td><td>Minden feladatot az összes mezőjével, visszaimportálható CSV-ben</td><td>Táblázatokhoz, más alkalmazásokhoz</td></tr>
+<tr><td><span class="path">Szöveges lista exportálása…</span></td><td>A nyitott feladatokat kötőjeles, tabulátorral behúzott vázlatként</td><td>Jegyzetalkalmazásokhoz, e-mailhez, nyomtatáshoz</td></tr>
+<tr><td><span class="path">Dátumos feladatok exportálása .ics-ként…</span> (a Naptárak alatt)</td><td>A dátummal rendelkező feladatokat naptáreseményekként</td><td>Naptáralkalmazásokhoz; lásd: <a href="/docs/integrations/calendar-feeds">Naptárcsatornák</a></td></tr>
+</tbody>
+</table>
+<p>A telefonos alkalmazások a Beállításaikból ugyanazt a JSON biztonsági mentést exportálják és importálják. A webalkalmazásban az exportokat a böngésző tölti le.</p>
+
+<h2>Automatikus exportálás</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Asztali gép">
+<p>A <span class="path">Beállítások → Automatikus exportálás</span> részen jelölje be a <span class="path">Biztonsági mentés írása időzítve</span> lehetőséget, adja meg, hány percenként, és kattintson a <span class="path">Mappa kiválasztása…</span> gombra. A Dolisty ennek megfelelően, valamint bezáráskor JSON biztonsági mentést ír oda. Állítsa egy olyan mappára, amelyről biztonsági mentés készül, vagy amely szinkronizálódik (OneDrive, iCloud Drive, Dropbox, NAS), és olyan mentései lesznek, amelyekre soha nem kell gondolnia.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefonok és web">
+<p>Az automatikus exportáláshoz egy mappa kell, ahová írhat, ezért csak az asztali alkalmazásokban érhető el. Telefonokon és a webalkalmazásban időnként exportáljon biztonsági mentést, vagy kapcsolja be a <a href="/docs/sync">szinkronizálást</a>, hogy egy másik eszközön is legyen másolat.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Biztonsági mentés visszaállítása</h2>
+<p>Importálja a JSON biztonsági mentést a <span class="path">Beállítások → Adatok → Importálás…</span> menüponttal. A rekordjai egyesülnek a meglévőkkel, így ugyanazt a mentést kétszer importálva semmi sem duplázódik meg.</p>

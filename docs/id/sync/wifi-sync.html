@@ -1,0 +1,51 @@
+<!--
+title: Sinkronisasi Wi-Fi
+seo: Sinkronisasi antara komputer dan ponsel lewat Wi-Fi
+description: Sinkronkan Dolisty antara komputer dan ponsel di Wi-Fi atau LAN yang sama dengan kode bersama: tanpa server, tanpa akun, terenkripsi, ditemukan secara otomatis.
+-->
+<p>Perangkat di jaringan yang sama yang mengetahui kode sinkronisasi yang sama akan memiliki tugas yang sama. Perangkat-perangkat itu berkomunikasi langsung satu sama lain, dienkripsi dengan kunci yang dibuat dari kode tersebut; tidak ada yang lewat server, baik milik kami maupun milik siapa pun.</p>
+
+<h2>Menyalakannya</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac, dan Linux">
+<ol class="steps">
+<li>Buka <span class="path">Pengaturan → Sinkronisasi antar komputer</span> lalu centang <span class="path">Sinkronkan dengan komputer saya yang lain</span>.</li>
+<li>Di perangkat pertama, klik <span class="path">Kode baru</span>, lalu <span class="path">Salin</span>. Ketik atau tempelkan kode yang sama di setiap perangkat lainnya.</li>
+<li>Jika mau, beri nama setiap perangkat di bawah <span class="path">Nama komputer ini</span>.</li>
+<li>Perangkat-perangkat itu saling menemukan dalam beberapa detik dan saling tercantum di bawah <span class="path">Komputer lain</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Buka Pengaturan (ikon roda gigi) dan cari <span class="path">Sinkronkan…</span>.</li>
+<li>Nyalakan sinkronisasi dan ketik kode yang sama seperti di komputer Anda.</li>
+<li>Android menemukan komputer di Wi-Fi yang sama dengan sendirinya.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone dan iPad">
+<ol class="steps">
+<li>Buka Pengaturan dan cari <span class="path">Sinkronkan…</span>.</li>
+<li>Nyalakan sinkronisasi dan ketik kode yang sama seperti di komputer Anda.</li>
+<li>Ketik alamat komputer, yang ditampilkan di komputer di bawah <span class="path">Pengaturan → Sinkronisasi antar komputer</span> (misalnya <code>192.168.1.20</code>). iOS tidak mengizinkan aplikasi saling menemukan di jaringan.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Peramban tidak bisa membuka koneksi jaringan ke perangkat lain, jadi aplikasi web tidak bisa memakai sinkronisasi Wi-Fi. Gunakan <a href="/docs/sync/cloud-sync">sinkronisasi cloud</a> sebagai gantinya.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Cara kerjanya</h2>
+<ul>
+<li>Perangkat mengumumkan dirinya dengan siaran UDP di port <b>47322</b> dan menyinkronkan lewat TCP di port <b>47321</b>.</li>
+<li>Semuanya dienkripsi dengan ChaCha20-Poly1305, dengan kunci yang dibuat dari kode oleh PBKDF2. Perangkat dengan kode lain tidak bisa membaca apa pun.</li>
+<li>Setiap tugas, proyek, dan filter digabungkan secara terpisah: suntingan terbaru yang menang, dan penghapusan juga ikut tersinkron.</li>
+<li>Sinkronisasi berjalan selama aplikasi terbuka; perangkat yang tadinya mati akan menyusul saat menyala kembali.</li>
+</ul>
+
+<h2>Jika perangkat tidak saling menemukan</h2>
+<ul>
+<li>Beberapa jaringan kantor, hotel, dan tamu memblokir siaran atau memisahkan perangkat. Ketik alamat perangkat lain di bawah <span class="path">Komputer lain</span>, misalnya <code>192.168.1.20</code>.</li>
+<li>Izinkan Dolisty melewati firewall saat Windows atau macOS memintanya, di jaringan pribadi.</li>
+<li>Pastikan setiap perangkat memiliki kode yang persis sama.</li>
+<li>Untuk perangkat di jaringan yang berbeda, gunakan <a href="/docs/sync/cloud-sync">sinkronisasi cloud</a>.</li>
+</ul>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ro" data-docs="/ro/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depanare Dolisty și întrebări frecvente · Documentația Dolisty</title>
+<meta name="description" content="Răspunsuri la întrebări frecvente despre Dolisty: avertismente la instalare, mementouri lipsă, sincronizare care nu se conectează, dolisty în PowerShell.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/help/troubleshooting">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/help/troubleshooting">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/help/troubleshooting">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/help/troubleshooting">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/help/troubleshooting">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/help/troubleshooting">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Depanare Dolisty și întrebări frecvente · Documentația Dolisty">
+<meta property="og:description" content="Răspunsuri la întrebări frecvente despre Dolisty: avertismente la instalare, mementouri lipsă, sincronizare care nu se conectează, dolisty în PowerShell.">
+<meta property="og:url" content="https://dolisty.app/ro/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentația Dolisty: ghiduri pentru fiecare funcție pe Windows, Mac, Linux, Android, iPhone și web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Depanare Dolisty și întrebări frecvente · Documentația Dolisty">
+<meta name="twitter:description" content="Răspunsuri la întrebări frecvente despre Dolisty: avertismente la instalare, mementouri lipsă, sincronizare care nu se conectează, dolisty în PowerShell.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ro/docs/help/troubleshooting#page","url":"https://dolisty.app/ro/docs/help/troubleshooting","name":"Depanare și întrebări frecvente","headline":"Depanare și întrebări frecvente","description":"Răspunsuri la întrebări frecvente despre Dolisty: avertismente la instalare, mementouri lipsă, sincronizare care nu se conectează, dolisty în PowerShell.","inLanguage":"ro","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/help/troubleshooting#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentație","item":"https://dolisty.app/ro/docs"},{"@type":"ListItem","position":3,"name":"Obțineți ajutor","item":"https://dolisty.app/ro/docs/help"},{"@type":"ListItem","position":4,"name":"Depanare","item":"https://dolisty.app/ro/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows afișează „Windows a protejat PC-ul”. Este Dolisty sigur?","acceptedAnswer":{"@type":"Answer","text":"Programul de instalare nu este încă semnat cu un certificat plătit de semnare a codului, așa că SmartScreen nu îl recunoaște. Este construit din codul sursă public de GitHub Actions. Faceți clic pe Mai multe informații, apoi pe Executare oricum."}},{"@type":"Question","name":"macOS spune că Dolisty nu poate fi deschis pentru că dezvoltatorul nu poate fi verificat.","acceptedAnswer":{"@type":"Answer","text":"Aplicația pentru Mac nu este încă notarizată. Faceți clic dreapta pe Dolisty în Aplicații și alegeți Deschide, apoi din nou Deschide. Pe macOS 15 și mai nou, mergeți la Configurări sistem, Confidențialitate și securitate, și faceți clic pe Deschide oricum lângă Dolisty."}},{"@type":"Question","name":"Android nu instalează actualizarea peste versiunea mai veche de Dolisty.","acceptedAnswer":{"@type":"Answer","text":"Versiunile de test sunt semnate cu o cheie temporară, așa că o versiune mai nouă s-ar putea să nu o actualizeze pe una mai veche. Exportați o copie de rezervă JSON din Setări, dezinstalați Dolisty, instalați noul APK și importați copia de rezervă."}},{"@type":"Question","name":"Aplicația instalată prin sideloading pe iPhone nu se mai deschide.","acceptedAnswer":{"@type":"Answer","text":"Aplicațiile semnate cu un ID Apple gratuit expiră după 7 zile. Conectați telefonul și semnați din nou aplicația cu Sideloadly (sau lăsați Sideloadly s-o reîmprospăteze prin Wi-Fi). Sarcinile se păstrează."}},{"@type":"Question","name":"PowerShell afișează „The term 'dolisty' is not recognized”.","acceptedAnswer":{"@type":"Answer","text":"Deschideți o fereastră PowerShell nouă: ferestrele deschise în timpul instalării nu văd noul PATH. Dacă tot nu merge, deschideți Setări → Comandă în terminal în Dolisty, faceți clic pe Adaugă comanda dolisty (sau Repară) și deschideți o fereastră nouă. Dolisty 0.5.6 și versiunile mai vechi nu se adăugau în PATH; actualizați la 0.5.7."}},{"@type":"Question","name":"Cum folosesc linia de comandă pe Mac?","acceptedAnswer":{"@type":"Answer","text":"Deschideți Setări → Comandă în terminal și faceți clic pe Adaugă comanda dolisty. Aceasta leagă programul din interiorul aplicației la /usr/local/bin/dolisty și vă poate cere parola de administrator. Apoi deschideți o fereastră Terminal nouă."}},{"@type":"Question","name":"Mementourile nu apar pe Windows sau pe Mac.","acceptedAnswer":{"@type":"Answer","text":"Verificați că notificările pentru Dolisty sunt permise în setările sistemului și că Nu deranjați sau Concentrare este dezactivat. În Dolisty, Setări, Preferințe, Afișați un memento de test afișează unul acum. Pentru a vă aminti ceva, o sarcină are nevoie de o oră sau de o dată plus o oră implicită pentru mementouri setată în Setări."}},{"@type":"Question","name":"Mementourile întârzie pe Android sau nu apar deloc.","acceptedAnswer":{"@type":"Answer","text":"Permiteți mementouri exacte în Setările Dolisty și setați utilizarea bateriei pentru Dolisty la Nerestricționat în setările telefonului. Unele telefoane opresc alarmele aplicațiilor pentru a economisi bateria."}},{"@type":"Question","name":"Aplicația web nu îmi amintește nimic când este închisă.","acceptedAnswer":{"@type":"Answer","text":"Browserele nu permit unei pagini închise să vă amintească ceva. Țineți aplicația web deschisă (instalată, poate rămâne în fundal) sau folosiți aplicația pentru computer ori pentru telefon."}},{"@type":"Question","name":"Computerele nu se găsesc între ele cu sincronizarea prin Wi-Fi.","acceptedAnswer":{"@type":"Answer","text":"Verificați că ambele folosesc exact același cod de sincronizare și sunt în aceeași rețea și permiteți accesul Dolisty prin firewall în rețelele private. Rețelele de birou și pentru oaspeți blochează adesea descoperirea: tastați adresa celuilalt computer la Alte calculatoare. Între rețele diferite, folosiți sincronizarea prin cloud."}},{"@type":"Question","name":"Conectarea la Dropbox eșuează.","acceptedAnswer":{"@type":"Answer","text":"Dropbox limitează câte persoane poate conecta o aplicație nouă. Creați-vă în câteva minute propria aplicație Dropbox și lipiți cheia ei (App key) la Folosiți propria aplicație Dropbox; vedeți pagina despre sincronizarea prin cloud."}},{"@type":"Question","name":"Sincronizarea prin cloud spune că fișierul nu poate fi citit.","acceptedAnswer":{"@type":"Answer","text":"Acel dispozitiv are altă frază de acces decât cea cu care a fost scris fișierul. Tastați aceeași frază de acces ca pe celelalte dispozitive. Dolisty nu suprascrie niciodată un fișier pe care nu îl poate citi."}},{"@type":"Question","name":"Are Android sincronizare prin cloud?","acceptedAnswer":{"@type":"Answer","text":"Încă nu. Folosiți sincronizarea prin Wi-Fi cu computerul sau instalați pe telefon aplicația web, care are sincronizare prin cloud."}},{"@type":"Question","name":"Sarcinile au dispărut din aplicația web.","acceptedAnswer":{"@type":"Answer","text":"Aplicația web păstrează sarcinile în stocarea browserului. După ștergerea datelor de site, într-o fereastră privată sau în alt browser, pornește goală, iar Safari șterge stocarea site-urilor nedeschise de șapte zile, cu excepția cazului în care aplicația web este pe ecranul principal sau în Dock. Restaurați o copie de rezervă sau activați sincronizarea prin cloud, ca un alt dispozitiv să păstreze o copie."}},{"@type":"Question","name":"Unde sunt datele mele și cum le fac o copie de rezervă?","acceptedAnswer":{"@type":"Answer","text":"Într-un singur fișier, data.json: în %APPDATA%\\Dolisty pe Windows, în ~/Library/Application Support/Dolisty pe Mac, în ~/.local/share/Dolisty pe Linux. Copiați-l sau activați Export automat în Setări."}},{"@type":"Question","name":"Cum trec pe un computer nou?","acceptedAnswer":{"@type":"Answer","text":"Exportați o copie de rezervă JSON pe cel vechi și importați-o pe cel nou sau configurați sincronizarea prin Wi-Fi sau prin cloud pe amândouă și lăsați-le să se sincronizeze."}},{"@type":"Question","name":"Este Dolisty chiar gratuit?","acceptedAnswer":{"@type":"Answer","text":"Da. Este open source, sub licența MIT, fără abonament plătit, fără reclame, fără cont și fără telemetrie."}},{"@type":"Question","name":"Este Dolisty în App Store sau în Google Play?","acceptedAnswer":{"@type":"Answer","text":"Încă nu. APK-ul pentru Android și IPA-ul pentru iPhone sunt pe pagina de descărcare, iar aplicația web funcționează pe orice telefon."}},{"@type":"Question","name":"Asistentul spune că Ollama nu rulează.","acceptedAnswer":{"@type":"Answer","text":"Instalați Ollama de pe ollama.com, porniți-l și descărcați un model, apoi faceți clic pe Încercați din nou. În aplicația web, porniți Ollama cu OLLAMA_ORIGINS=https://dolisty.app, ca pagina să poată comunica cu el."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Salt la conținut</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/ro/docs">Documentație</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Căutați în documentație"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Căutați în documentație</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funcții</a>
+      <a href="/app/" class="opt">Aplicația web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Limbă"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Română</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro" aria-current="true">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Descărcare</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Meniul documentației"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Secțiunile documentației">
+    <div class="tabs__in">
+      <a href="/ro/docs/getting-started">Primii pași</a>
+      <a href="/ro/docs/tasks">Sarcini</a>
+      <a href="/ro/docs/organize">Organizare</a>
+      <a href="/ro/docs/views">Vizualizări</a>
+      <a href="/ro/docs/focus">Concentrare și modul joc</a>
+      <a href="/ro/docs/sync">Sincronizare și partajare</a>
+      <a href="/ro/docs/integrations">Integrări</a>
+      <a href="/ro/docs/data">Datele dumneavoastră</a>
+      <a href="/ro/docs/customize">Personalizare</a>
+      <a href="/ro/docs/help" aria-current="true">Obțineți ajutor</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentație">
+    <nav>
+<a class="side__home" href="/ro/docs">Pagina principală a documentației</a>
+<details class="side__sec"><summary>Primii pași</summary><ul><li><a href="/ro/docs/getting-started">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/install">Instalați Dolisty</a></li><li><a href="/ro/docs/getting-started/first-steps">Primele zece minute</a></li><li><a href="/ro/docs/getting-started/web-app">Aplicația web</a></li><li><a href="/ro/docs/getting-started/phone-apps">Aplicațiile pentru telefon</a></li><li><a href="/ro/docs/getting-started/switching">Mutarea din altă aplicație</a></li></ul></details>
+<details class="side__sec"><summary>Sarcini</summary><ul><li><a href="/ro/docs/tasks">Prezentare generală</a></li><li><a href="/ro/docs/tasks/quick-add">Adăugare rapidă</a></li><li><a href="/ro/docs/tasks/task-window">Fereastra sarcinii</a></li><li><a href="/ro/docs/tasks/subtasks-and-mind-map">Subsarcini și hartă mentală</a></li><li><a href="/ro/docs/tasks/dates-and-repeats">Date și repetări</a></li><li><a href="/ro/docs/tasks/reminders">Mementouri</a></li><li><a href="/ro/docs/tasks/notes-files-comments">Note, fișiere și comentarii</a></li><li><a href="/ro/docs/tasks/bulk-undo-history">Editare în bloc, anulare și istoric</a></li><li><a href="/ro/docs/tasks/templates">Șabloane</a></li></ul></details>
+<details class="side__sec"><summary>Organizare</summary><ul><li><a href="/ro/docs/organize">Prezentare generală</a></li><li><a href="/ro/docs/organize/smart-views">Vizualizări inteligente</a></li><li><a href="/ro/docs/organize/projects-and-sections">Proiecte, secțiuni și grupuri</a></li><li><a href="/ro/docs/organize/tags">Etichete</a></li><li><a href="/ro/docs/organize/filters">Filtre salvate</a></li></ul></details>
+<details class="side__sec"><summary>Vizualizări</summary><ul><li><a href="/ro/docs/views">Prezentare generală</a></li><li><a href="/ro/docs/views/list">Vizualizarea listă</a></li><li><a href="/ro/docs/views/board">Vizualizarea panou</a></li><li><a href="/ro/docs/views/calendar">Vizualizarea calendar</a></li><li><a href="/ro/docs/views/matrix">Matricea priorităților</a></li><li><a href="/ro/docs/views/timeline">Cronologie</a></li><li><a href="/ro/docs/views/plan-my-day">Planifică-mi ziua</a></li></ul></details>
+<details class="side__sec"><summary>Concentrare și modul joc</summary><ul><li><a href="/ro/docs/focus">Prezentare generală</a></li><li><a href="/ro/docs/focus/focus-timer">Cronometru de concentrare</a></li><li><a href="/ro/docs/focus/habits">Obiceiuri</a></li><li><a href="/ro/docs/focus/karma">Karma și realizări</a></li><li><a href="/ro/docs/focus/statistics">Statistici</a></li></ul></details>
+<details class="side__sec"><summary>Sincronizare și partajare</summary><ul><li><a href="/ro/docs/sync">Prezentare generală</a></li><li><a href="/ro/docs/sync/wifi-sync">Sincronizare prin Wi-Fi</a></li><li><a href="/ro/docs/sync/cloud-sync">Sincronizare prin cloud</a></li><li><a href="/ro/docs/sync/shared-projects">Proiecte partajate</a></li></ul></details>
+<details class="side__sec"><summary>Integrări</summary><ul><li><a href="/ro/docs/integrations">Prezentare generală</a></li><li><a href="/ro/docs/integrations/integrations-page">Pagina Integrări <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/calendar-feeds">Fluxuri de calendar</a></li><li><a href="/ro/docs/integrations/google-calendar">Sincronizare cu Google Calendar <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/assistant">Asistent (Ollama)</a></li><li><a href="/ro/docs/integrations/claude-mcp">Aplicații AI (MCP)</a></li><li><a href="/ro/docs/integrations/webhooks">Webhookuri <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/save-from-other-apps">Salvare din alte aplicații</a></li><li><a href="/ro/docs/integrations/command-line">Linia de comandă</a></li></ul></details>
+<details class="side__sec"><summary>Datele dumneavoastră</summary><ul><li><a href="/ro/docs/data">Prezentare generală</a></li><li><a href="/ro/docs/data/import">Import</a></li><li><a href="/ro/docs/data/export-and-backups">Export și copii de rezervă</a></li><li><a href="/ro/docs/data/privacy">Locul datelor și confidențialitate</a></li></ul></details>
+<details class="side__sec"><summary>Personalizare</summary><ul><li><a href="/ro/docs/customize">Prezentare generală</a></li><li><a href="/ro/docs/customize/themes-and-appearance">Teme și aspect</a></li><li><a href="/ro/docs/customize/languages">Limbi</a></li><li><a href="/ro/docs/customize/keyboard-shortcuts">Comenzi rapide de la tastatură</a></li><li><a href="/ro/docs/customize/settings">Referința setărilor</a></li></ul></details>
+<details class="side__sec" open><summary>Obțineți ajutor</summary><ul><li><a href="/ro/docs/help">Prezentare generală</a></li><li><a href="/ro/docs/help/troubleshooting" aria-current="page">Depanare</a></li><li><a href="/ro/docs/help/whats-new">Noutăți</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Cale de navigare"><ol><li><a href="/">Dolisty</a></li><li><a href="/ro/docs">Documentație</a></li><li><a href="/ro/docs/help">Obțineți ajutor</a></li><li><span aria-current="page">Depanare</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Depanare și întrebări frecvente</h1>
+        <p class="lede">Răspunsuri la întrebări frecvente despre Dolisty: avertismente la instalare, mementouri lipsă, sincronizare care nu se conectează, dolisty în PowerShell.</p>
+      </header>
+      <div class="prose">
+<p>Cele mai frecvente întrebări, cu soluții. Dacă a dumneavoastră nu este aici, <a href="/ro/docs/help">deschideți un issue pe GitHub</a>.</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>Instalare</h2>
+<details class="faq"><summary>Windows afișează „Windows a protejat PC-ul”. Este Dolisty sigur?</summary>
+<p>Programul de instalare nu este încă semnat cu un certificat plătit de semnare a codului, așa că SmartScreen nu îl recunoaște. Este construit din codul sursă public de GitHub Actions. Faceți clic pe <b>Mai multe informații</b>, apoi pe <b>Executare oricum</b>.</p></details>
+<details class="faq"><summary>macOS spune că Dolisty nu poate fi deschis pentru că dezvoltatorul nu poate fi verificat.</summary>
+<p>Aplicația pentru Mac nu este încă notarizată. Faceți clic dreapta pe Dolisty în Aplicații și alegeți <b>Deschide</b>, apoi din nou <b>Deschide</b>. Pe macOS 15 și mai nou, mergeți la Configurări sistem, Confidențialitate și securitate, și faceți clic pe <b>Deschide oricum</b> lângă Dolisty.</p></details>
+<details class="faq"><summary>Android nu instalează actualizarea peste versiunea mai veche de Dolisty.</summary>
+<p>Versiunile de test sunt semnate cu o cheie temporară, așa că o versiune mai nouă s-ar putea să nu o actualizeze pe una mai veche. Exportați o copie de rezervă JSON din Setări, dezinstalați Dolisty, instalați noul APK și importați copia de rezervă.</p></details>
+<details class="faq"><summary>Aplicația instalată prin sideloading pe iPhone nu se mai deschide.</summary>
+<p>Aplicațiile semnate cu un ID Apple gratuit expiră după 7 zile. Conectați telefonul și semnați din nou aplicația cu Sideloadly (sau lăsați Sideloadly s-o reîmprospăteze prin Wi-Fi). Sarcinile se păstrează.</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Linia de comandă</h2>
+<details class="faq"><summary>PowerShell afișează „The term 'dolisty' is not recognized”.</summary>
+<p>Deschideți o fereastră PowerShell nouă: ferestrele deschise în timpul instalării nu văd noul PATH. Dacă tot nu merge, deschideți Setări → Comandă în terminal în Dolisty, faceți clic pe Adaugă comanda dolisty (sau Repară) și deschideți o fereastră nouă. Dolisty 0.5.6 și versiunile mai vechi nu se adăugau în PATH; actualizați la 0.5.7.</p></details>
+<details class="faq"><summary>Cum folosesc linia de comandă pe Mac?</summary>
+<p>Deschideți Setări → Comandă în terminal și faceți clic pe Adaugă comanda dolisty. Aceasta leagă programul din interiorul aplicației la <code>/usr/local/bin/dolisty</code> și vă poate cere parola de administrator. Apoi deschideți o fereastră Terminal nouă.</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>Mementouri</h2>
+<details class="faq"><summary>Mementourile nu apar pe Windows sau pe Mac.</summary>
+<p>Verificați că notificările pentru Dolisty sunt permise în setările sistemului și că Nu deranjați sau Concentrare este dezactivat. În Dolisty, Setări, Preferințe, Afișați un memento de test afișează unul acum. Pentru a vă aminti ceva, o sarcină are nevoie de o oră sau de o dată plus o oră implicită pentru mementouri setată în Setări.</p></details>
+<details class="faq"><summary>Mementourile întârzie pe Android sau nu apar deloc.</summary>
+<p>Permiteți mementouri exacte în Setările Dolisty și setați utilizarea bateriei pentru Dolisty la Nerestricționat în setările telefonului. Unele telefoane opresc alarmele aplicațiilor pentru a economisi bateria.</p></details>
+<details class="faq"><summary>Aplicația web nu îmi amintește nimic când este închisă.</summary>
+<p>Browserele nu permit unei pagini închise să vă amintească ceva. Țineți aplicația web deschisă (instalată, poate rămâne în fundal) sau folosiți aplicația pentru computer ori pentru telefon.</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>Sincronizare</h2>
+<details class="faq"><summary>Computerele nu se găsesc între ele cu sincronizarea prin Wi-Fi.</summary>
+<p>Verificați că ambele folosesc exact același cod de sincronizare și sunt în aceeași rețea și permiteți accesul Dolisty prin firewall în rețelele private. Rețelele de birou și pentru oaspeți blochează adesea descoperirea: tastați adresa celuilalt computer la Alte calculatoare. Între rețele diferite, folosiți sincronizarea prin cloud.</p></details>
+<details class="faq"><summary>Conectarea la Dropbox eșuează.</summary>
+<p>Dropbox limitează câte persoane poate conecta o aplicație nouă. Creați-vă în câteva minute propria aplicație Dropbox și lipiți cheia ei (App key) la Folosiți propria aplicație Dropbox; vedeți pagina despre sincronizarea prin cloud.</p></details>
+<details class="faq"><summary>Sincronizarea prin cloud spune că fișierul nu poate fi citit.</summary>
+<p>Acel dispozitiv are altă frază de acces decât cea cu care a fost scris fișierul. Tastați aceeași frază de acces ca pe celelalte dispozitive. Dolisty nu suprascrie niciodată un fișier pe care nu îl poate citi.</p></details>
+<details class="faq"><summary>Are Android sincronizare prin cloud?</summary>
+<p>Încă nu. Folosiți sincronizarea prin Wi-Fi cu computerul sau instalați pe telefon aplicația web, care are sincronizare prin cloud.</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>Date</h2>
+<details class="faq"><summary>Sarcinile au dispărut din aplicația web.</summary>
+<p>Aplicația web păstrează sarcinile în stocarea browserului. După ștergerea datelor de site, într-o fereastră privată sau în alt browser, pornește goală, iar Safari șterge stocarea site-urilor nedeschise de șapte zile, cu excepția cazului în care aplicația web este pe ecranul principal sau în Dock. Restaurați o copie de rezervă sau activați sincronizarea prin cloud, ca un alt dispozitiv să păstreze o copie.</p></details>
+<details class="faq"><summary>Unde sunt datele mele și cum le fac o copie de rezervă?</summary>
+<p>Într-un singur fișier, data.json: în %APPDATA%\Dolisty pe Windows, în ~/Library/Application Support/Dolisty pe Mac, în ~/.local/share/Dolisty pe Linux. Copiați-l sau activați Export automat în Setări.</p></details>
+<details class="faq"><summary>Cum trec pe un computer nou?</summary>
+<p>Exportați o copie de rezervă JSON pe cel vechi și importați-o pe cel nou sau configurați sincronizarea prin Wi-Fi sau prin cloud pe amândouă și lăsați-le să se sincronizeze.</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>Altele</h2>
+<details class="faq"><summary>Este Dolisty chiar gratuit?</summary>
+<p>Da. Este open source, sub licența MIT, fără abonament plătit, fără reclame, fără cont și fără telemetrie.</p></details>
+<details class="faq"><summary>Este Dolisty în App Store sau în Google Play?</summary>
+<p>Încă nu. APK-ul pentru Android și IPA-ul pentru iPhone sunt pe pagina de descărcare, iar aplicația web funcționează pe orice telefon.</p></details>
+<details class="faq"><summary>Asistentul spune că Ollama nu rulează.</summary>
+<p>Instalați Ollama de pe ollama.com, porniți-l și descărcați un model, apoi faceți clic pe Încercați din nou. În aplicația web, porniți Ollama cu OLLAMA_ORIGINS=https://dolisty.app, ca pagina să poată comunica cu el.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Actualizat 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/ro/help/troubleshooting.html">Editați această pagină pe GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ceva greșit sau lipsă? Spuneți-ne</a>
+      </div>
+      <nav class="pager" aria-label="Pagina anterioară și următoare">
+        <a class="pager__prev" href="/ro/docs/help" rel="prev"><span>Anterioară</span><b>Obțineți ajutor</b></a>
+        <a class="pager__next" href="/ro/docs/help/whats-new" rel="next"><span>Următoare</span><b>Noutăți</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Pe această pagină">
+    <p class="toc__title">Pe această pagină</p>
+    <nav><ul><li class="l2"><a href="#installing">Instalare</a></li><li class="l2"><a href="#command-line">Linia de comandă</a></li><li class="l2"><a href="#reminders">Mementouri</a></li><li class="l2"><a href="#sync">Sincronizare</a></li><li class="l2"><a href="#data">Date</a></li><li class="l2"><a href="#everything-else">Altele</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nu s-a găsit nimic pentru „{q}”. Încercați alt cuvânt sau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;întrebați pe GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Căutați în documentație">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Căutați în documentație, de ex. repetare, sincronizare, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Căutați în documentație"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tastați pentru a căuta în toate paginile sau mergeți la o secțiune:</p>
+        <div class="search__quick"><a href="/ro/docs/getting-started">Primii pași</a><a href="/ro/docs/tasks">Sarcini</a><a href="/ro/docs/organize">Organizare</a><a href="/ro/docs/views">Vizualizări</a><a href="/ro/docs/focus">Concentrare și modul joc</a><a href="/ro/docs/sync">Sincronizare și partajare</a><a href="/ro/docs/integrations">Integrări</a><a href="/ro/docs/data">Datele dumneavoastră</a><a href="/ro/docs/customize">Personalizare</a><a href="/ro/docs/help">Obțineți ajutor</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratuit și open source, sub licența MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/ro/docs">Documentație</a>
+      <a href="/ro/docs/help">Obțineți ajutor</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Trimiteți feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versiuni</a>
+      <a href="/feature-gaps">Funcții lipsă</a>
+      <a href="/trust">Confidențialitate și încredere</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Limbă"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Română</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro" aria-current="true">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!--
+title: 명령줄
+seo: Dolisty 명령줄(CLI) 참조
+description: PowerShell, 터미널, 스크립트에서 Dolisty를 쓰세요: 빠른 추가 문법으로 추가, 필터로 나열, 완료, 가져오기, CSV·텍스트·.ics 내보내기.
+-->
+<p>창을 여는 바로 그 <code>dolisty</code> 프로그램은 터미널이나 스크립트에서도 같은 데이터 파일로 동작합니다. 열려 있는 창은 변경 사항을 스스로 반영합니다.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>명령</h2>
+<table>
+<thead><tr><th>명령</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>작업을 추가합니다. <a href="/docs/tasks/quick-add">빠른 추가 문법</a>을 쓸 수 있습니다: 날짜, 시간, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>열린 작업을 나열합니다: <code>today</code>(기본값), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, 또는 <code>"p1 | (today &amp; @work)"</code> 같은 <a href="/docs/organize/filters">필터 쿼리</a>. 각 줄은 작업의 짧은 ID로 시작합니다.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>ID의 앞 몇 글자로 작업을 완료합니다.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Todoist, TickTick, To Do/Outlook CSV, <code>.ics</code>, <code>.txt</code>나 <code>.md</code> 목록, Dolisty 백업이나 CSV를 가져옵니다. <a href="/docs/data/import">가져오기</a>를 참고하세요.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>날짜가 있는 작업을 iCalendar 파일로 씁니다.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>모든 작업을 다시 가져올 수 있는 CSV로 씁니다.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>열린 작업을 기호를 붙이고 탭으로 들여쓴 목록으로 씁니다.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>파일이나 표준 입력에서 기호를 붙이거나 들여쓴 목록을 추가합니다.</td></tr>
+<tr><td><code>mcp</code></td><td>Claude와 다른 AI 앱을 위한 <a href="/docs/integrations/claude-mcp">MCP 서버</a>를 실행합니다(연동에서 켠 경우에만).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>도움말과 버전.</td></tr>
+</tbody>
+</table>
+
+<h2>플랫폼별 실행 방법</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>0.5.7의 새 기능.</b> 설치 프로그램이 <code>C:\Program Files\Dolisty\</code>를 시스템 <code>PATH</code>에 추가하므로(제거하면 다시 뺍니다), PowerShell, Windows 터미널, 명령 프롬프트에서 <code>dolisty</code>를 쓸 수 있습니다. 명령이 끝날 때까지 기다리고, 같은 창에 출력을 표시하며, 종료 코드를 스크립트에 돌려줍니다.</p></div>
+<p>설치 후에는 <em>새</em> 터미널 창을 여세요. 이미 열려 있던 창은 변경 사항을 모릅니다. 그런 다음 <code>dolisty help</code>를 입력하세요.</p>
+<p>그래도 PowerShell이 <em>'dolisty' 용어가 cmdlet, 함수, 스크립트 파일 또는 실행할 수 있는 프로그램 이름으로 인식되지 않습니다</em>라고 하면, 아래에 설명한 버튼을 쓰거나 전체 경로로 프로그램을 실행하세요.</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>프로그램은 앱 안에 있습니다. 설정에서 <span class="path">dolisty 명령 추가</span>를 클릭하면(아래 참고) <code>/usr/local/bin/dolisty</code>에 연결됩니다. macOS가 관리자 암호를 물을 수 있습니다. 그런 다음 새 터미널 창을 열고 <code>dolisty help</code>를 입력하세요.</p>
+<p>직접 하려면:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p><code>.deb</code>는 <code>/usr/bin/dolisty</code>를 설치하므로 할 일이 없습니다. AppImage를 쓴다면 설정에서 <span class="path">dolisty 명령 추가</span>를 클릭하세요(아래 참고). <code>~/.local/bin/dolisty</code>를 AppImage에 연결합니다. 아직 <code>~/.local/bin</code>이 <code>PATH</code>에 없으면 <code>~/.profile</code>에 한 줄을 추가하며, 이때는 한 번 로그아웃했다가 다시 로그인해야 합니다.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="휴대폰 및 웹">
+<p>명령줄은 Windows, Mac, Linux에만 있습니다. 다른 곳에서 스크립트로 작업을 추가하려면 <code>dolisty:add?title=…</code> 링크나 <code>https://dolisty.app/app/?add&amp;title=…</code>를 여세요. <a href="/docs/integrations/save-from-other-apps">다른 앱에서 저장</a>을 참고하세요.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>설정에서 준비하기</h2>
+<p>Windows, Mac, Linux에서는 <span class="path">설정 → 터미널 명령</span>에 터미널이 Dolisty를 찾을 수 있는지 표시됩니다.</p>
+<ul>
+<li><b>준비됨: 새 터미널이 이 Dolisty 사본을 실행합니다.</b> 할 일이 없습니다. 나중에 무언가 바뀔 때를 대비해 버튼은 <span class="path">복구</span>로 표시됩니다.</li>
+<li><b>터미널이 다른 Dolisty 사본을 실행합니다</b>와 함께 그 경로가 표시됩니다. 이전에 설치한 사본이 <code>PATH</code>에서 먼저 나온다는 뜻입니다. 버튼을 클릭해 명령이 이 사본을 가리키게 하세요.</li>
+<li><b>설정되지 않음: 터미널이 아직 dolisty를 찾지 못합니다.</b> <span class="path">dolisty 명령 추가</span>를 클릭하세요.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="설정의 터미널 명령 섹션: '설정되지 않음: 터미널이 아직 dolisty를 찾지 못합니다.'라는 문구와 dolisty 명령 추가 버튼"><figcaption>명령을 설정하기 전의 설정 → 터미널 명령.</figcaption></figure>
+<p>Windows에서는 이 버튼이 관리자 권한 없이 Dolisty 폴더를 내 사용자 <code>PATH</code>에 추가하고, <em>완료했습니다. 새 터미널 창을 열고 dolisty help를 입력하세요.</em>라고 표시합니다.</p>
+
+<h2>스크립트</h2>
+<ul>
+<li>기본값이 아닌 데이터 폴더를 쓰려면 <code>DOLISTY_HOME</code>을 설정하세요.</li>
+<li>목록을 파이프로 넘기세요: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>작업 스케줄러, launchd, cron으로 매시간 캘린더를 내보내세요: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code>는 빠른 추가 창을 엽니다. 직접 정한 키보드 단축키에 연결하세요(Wayland에서 유용).</li>
+</ul>

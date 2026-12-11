@@ -1,0 +1,44 @@
+<!--
+title: Telefon uygulamaları
+seo: Android ve iPhone için Dolisty
+description: Dolisty'nin yerel Android ve iPhone uygulamaları: listeler, sesle hızlı ekleme, uygulama kapalıyken hatırlatıcılar, konum hatırlatıcıları, Android widget'ı ve eşitleme.
+-->
+<p>Android uygulaması (Kotlin ve Jetpack Compose) ile iPhone ve iPad uygulaması (SwiftUI), masaüstü uygulamasının kendi Rust kodu üzerine kurulu yerel uygulamalardır. Hızlı ekleme, tekrar kuralları, hatırlatıcılar, çeviriler ve eşitleme her yerde aynı koddur; bu yüzden bir görev her cihazda aynı görünür ve aynı davranır. Telefonunuza kurmak için <a href="/docs/getting-started/install">Kurulum</a> sayfasına bakın.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Android'de geciken ve bugünkü görevlerle Bugün"><img src="/assets/docs/android-task.webp" alt="Android'de notları, tarihi, son tarihi, süresi ve tekrarıyla bir görev"><img src="/assets/docs/android-board.webp" alt="Android'de pano olarak bir proje"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone ve iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="iPhone'da Bugün"><img src="/assets/docs/ios-task.webp" alt="iPhone'da notları ve tarihiyle bir görev"><img src="/assets/docs/ios-mindmap.webp" alt="iPhone'da bir görevin zihin haritası"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Neler var</h2>
+<ul>
+<li><b>Tüm listeler:</b> Gelen Kutusu, Bugün, Yaklaşan, Bir Gün, Günlük, projeler, kayıtlı filtreler ve etiketler; alt görevler, arama ve liste, pano, takvim, matris ve zaman çizelgesi görünümleriyle.</li>
+<li>Neyi okuduğunun canlı önizlemesiyle <b>hızlı ekleme</b> ve tarih ile saat, tekrar, son tarih, süre, öncelik, proje, etiketler, hatırlatıcılar, yer, alt görevler ve zihin haritası için bir görev ekranı.</li>
+<li>Bir görevi tamamlamak veya silmek için <b>kaydırın</b>.</li>
+<li>Telefonun kendisinde tanınan <b>sesle ekleme</b>: mikrofona dokunun ve "call Anna tomorrow at 9 a.m. priority one" deyin; "priority one" <code>p1</code>, "9 a.m." ise <code>9am</code> olur.</li>
+<li><b>Uygulama kapalıyken hatırlatıcılar:</b> önümüzdeki iki haftanın hatırlatıcıları, bildirimde bir <span class="path">Tamam</span> düğmesiyle sisteme devredilir.</li>
+<li>Bir yere vardığınızda veya oradan ayrıldığınızda <b>konum hatırlatıcıları</b>. Bkz. <a href="/docs/tasks/reminders#location-reminders">Konum hatırlatıcıları</a>.</li>
+<li>Masaüstündekiyle aynı <b>odak, alışkanlıklar, karma ve istatistikler</b>.</li>
+<li><b>Temalar</b> ve 23 dilin tamamı.</li>
+</ul>
+
+<h2>Yalnızca Android'de</h2>
+<ul>
+<li><b>Ana ekran widget'ı:</b> ana ekrana uzun basın, <span class="path">Widget'lar → Dolisty</span> öğesini seçin. Bugünün görevlerini gösterir; birini tamamlamak için bir daireye, eklemek için <span class="path">+</span> simgesine dokunun.</li>
+<li><b>Dolisty'ye paylaşma:</b> herhangi bir uygulamadan bir web sayfasını, e-postayı veya mesajı Dolisty'ye paylaşın; Gelen Kutusu'na düşer.</li>
+<li><b>Wi-Fi eşitleme bilgisayarları kendiliğinden bulur.</b> Android'de henüz <a href="/docs/sync/cloud-sync">bulut eşitleme</a> yoktur; Wi-Fi eşitlemeyi ya da bulut eşitlemeli, kurulu web uygulamasını kullanın.</li>
+</ul>
+
+<h2>Yalnızca iPhone ve iPad'de</h2>
+<ul>
+<li>Dropbox veya WebDAV üzerinden <b>bulut eşitleme</b>.</li>
+<li>iOS 26 ve sonrasında <b>Liquid Glass</b>.</li>
+<li><a href="/docs/sync/wifi-sync">Wi-Fi eşitleme</a> için masaüstündeki <span class="path">Ayarlar → Bilgisayarlar arasında eşitleme</span> bölümünde gösterilen bilgisayar adresini yazın; iOS, uygulamaların ağda birbirini kendiliğinden bulmasına izin vermez.</li>
+</ul>
+
+<h2>Yedekleme ve taşıma</h2>
+<p>Telefondaki Ayarlar, masaüstüyle aynı biçimde bir JSON yedeğini dışa ve içe aktarabilir. Bunu bir telefondan diğerine geçmek veya eşitleme kurmadan bir telefonu masaüstünüzdeki görevlerle başlatmak için kullanın.</p>

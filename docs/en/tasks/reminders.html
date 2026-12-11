@@ -1,0 +1,52 @@
+<!--
+title: Reminders
+seo: Reminders, snooze and location reminders
+description: Get reminded when a task is due, earlier, or when you arrive at or leave a place. How reminders work on Windows, Mac, Linux, Android, iPhone and the web.
+-->
+<p>A task with a time reminds you at that time. You can add earlier reminders, a default time for tasks with only a date, and on phones a reminder for a place.</p>
+
+<h2>Add reminders</h2>
+<p>Open the task and use <span class="path">Reminders</span>. <span class="path">At the due time</span> is on for every task with a time. Type <code>10m</code>, <code>1h</code> or <code>1d</code> in <span class="path">Add: 10m, 1h, 1d before</span> and press <kbd>Enter</kbd> to add an earlier one; add as many as you want. The × next to a reminder removes it.</p>
+<p>Tasks that have only a date remind at the time set in <span class="path">Settings → Reminders and focus → Tasks with only a date</span> (9:00 by default). Leave that field empty for no reminder on undated times.</p>
+
+<h2>How reminders reach you</h2>
+<div class="os">
+<div data-os="windows">
+<p>Reminders are Windows notifications. Dolisty hands the coming ones to Windows ahead of time, so they come even when Dolisty is closed or in the tray. Each has buttons to complete the task or snooze it; clicking the notification opens the task. Allow notifications for Dolisty in <span class="path">Settings → System → Notifications</span> if they do not show, and check that Focus assist (Do not disturb) is off.</p>
+<p>Use <span class="path">Settings → Preferences → Reminders → Show a test reminder</span> in Dolisty to see one now.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Reminders appear in Notification Center. Dolisty hands the next two weeks of reminders to macOS ahead of time, so they come even when Dolisty is closed. Each has <span class="path">Done</span>, <span class="path">Snooze 10 min</span> and <span class="path">Snooze 1 hour</span>; clicking it opens the task. Allow notifications the first time macOS asks, or later in <span class="path">System Settings → Notifications → Dolisty</span>. If macOS cannot show them (for example when Dolisty runs from outside Applications), Dolisty shows reminders in its own window instead.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>A small themed window appears in the corner of the screen with the task's title, project, time and priority. From there you can complete the task, open it, or snooze it for 10, 30 or 60 minutes. It closes after 8 seconds (it waits while the pointer is over it) or stays until you close it, as you choose in <span class="path">Settings → Preferences</span> (<em>Close after 8 seconds</em> or stay until closed). A sound plays unless you turn it off. Reminders need Dolisty to be running; leave its window open or minimised.</p>
+<p>Use <span class="path">Settings → Preferences → Reminders → Show a test reminder</span> to see one now.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Reminders are system notifications, even with the app closed: Dolisty hands the next two weeks of reminders to Android. Each one has a <span class="path">Done</span> button. Turn on <span class="path">Settings → Reminders → Notifications</span>, and tap <span class="path">Allow exact reminders</span> so they come on the minute; without it Android may deliver them a few minutes late.</p>
+<p>Battery savers on some phones (Xiaomi, Huawei, Samsung and others) stop apps' alarms. If reminders do not come, set Dolisty's battery use to <em>Unrestricted</em>.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<p>Reminders are system notifications, even with the app closed: Dolisty schedules the next reminders with iOS, each with a <span class="path">Done</span> action. Allow notifications the first time Dolisty asks, or in <span class="path">Settings → Notifications → Dolisty</span>. iOS keeps at most 64 scheduled notifications per app, so open Dolisty now and then if you have many reminders weeks ahead.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>While the web app is open, reminders show inside it with a sound. Allow notifications when asked (or click <span class="path">Settings → Reminders and focus → In the background</span>) and they also come as system notifications while the tab is in the background. Browsers give no way to remind you with the page closed. On iPhone and iPad, notifications need the web app on the Home Screen.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Location reminders</h2>
+<p>A task can remind you when you <b>arrive at</b> or <b>leave</b> a place: open it, choose <span class="path">Location → Remind me at a place</span>, give the place a name (Home, Office, an address), tap <span class="path">Use my location</span> while you are there or type its latitude and longitude, set the radius in metres, and choose <span class="path">When arriving</span> or <span class="path">When leaving</span>.</p>
+<div class="os">
+<div data-os="android">
+<p>Android asks for location access when you set the first one, and for <em>Allow all the time</em> so it can remind you with the app closed. It does not need Google Play services.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<p>iOS asks for location access <em>While using the app</em>; that is enough, because iOS watches the place for Dolisty.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>The web app, open on a phone, follows where the phone is while the page is open and reminds you on arriving or leaving.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>A computer cannot tell where it is, so on the desktop you type the place's coordinates (or set the place on the phone). The desktop keeps and shows the place; your phone does the reminding once the task has <a href="/docs/sync">synced</a> to it.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->

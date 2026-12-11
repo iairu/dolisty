@@ -1,0 +1,35 @@
+<!--
+title: Date, ripetizioni, scadenze e durate
+nav: Date e ripetizioni
+seo: Date, ripetizioni, scadenze e durate delle attività
+description: Assegna alle attività data e ora, ripetile ogni tot ore, giorni, settimane o mesi, imposta una scadenza distinta dalla data e indica quanto tempo richiedono.
+-->
+<p>Dolisty registra quattro tipi di tempo per un'attività, tutti facoltativi: la <b>data</b> (e l'ora) in cui pensi di farla, una <b>ripetizione</b>, una <b>scadenza</b> entro cui deve essere fatta e una <b>durata</b>.</p>
+
+<h2>Data e ora</h2>
+<p>Scrivile nell'<a href="/docs/tasks/quick-add">aggiunta rapida</a> (<code>friday 3pm</code>) o nei campi <span class="path">Data</span> e <span class="path">Ora</span> della finestra dell'attività. Un'attività con una data compare in <a href="/docs/organize/smart-views">Oggi o In arrivo</a> in quel giorno e nel <a href="/docs/views/calendar">calendario</a>; una con un orario riceve anche un promemoria a quell'ora, se i promemoria sono attivi. Una data passata diventa rossa e sposta l'attività in <em>In ritardo</em>, in cima a Oggi.</p>
+<p>Per cambiare le date velocemente, fai clic con il tasto destro su un'attività e usa <span class="path">Data</span> (oggi, domani, settimana prossima, senza data, oppure scrivine una), trascinala su un altro giorno nel calendario o in In arrivo, oppure usa <a href="/docs/views/plan-my-day">Pianifica la giornata</a>.</p>
+<p>Gli orari sono mostrati come 9:00 AM in inglese e come 09:00 in tutte le altre lingue. La settimana inizia di lunedì o di domenica, come scegli in <span class="path">Impostazioni → Preferenze</span>.</p>
+
+<h2>Ripetizioni</h2>
+<p>Un'attività ricorrente ha una regola. Quando la spunti, non scompare: passa alla data successiva, e il completamento viene registrato, fa guadagnare karma e conta nelle statistiche.</p>
+<table>
+<thead><tr><th>Regola</th><th>Scrivi</th></tr></thead>
+<tbody>
+<tr><td>Ogni tot ore</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Ogni giorno, o ogni tot giorni</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Giorni feriali (da lunedì a venerdì)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Giorni della settimana a scelta</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Ogni tot settimane</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Ogni tot mesi o anni</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>A un orario fisso</td><td>aggiungi l'orario: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Il campo <span class="path">Ripeti</span> della finestra dell'attività accetta le stesse parole e mostra la regola a parole sull'attività (<em>Ogni ven alle 16:00</em>). <span class="path">Smetti di ripetere</span> la trasforma in un'attività normale. Sui telefoni, scegli Ogni giorno, Giorni feriali, Ogni settimana, Ogni mese o Ogni anno, oppure scrivi una regola.</p>
+<div class="callout"><p>La data successiva è la prossima data della regola dopo il momento in cui spunti l'attività. Un'attività impostata per ogni venerdì torna il venerdì successivo, in qualunque giorno tu l'abbia fatta; <code>every 3 days</code> torna tre giorni dopo che l'hai spuntata. Una scadenza mantiene la stessa distanza dalla nuova data. La copia completata resta nel <a href="/docs/organize/smart-views#logbook">Diario</a>.</p></div>
+
+<h2>Scadenze</h2>
+<p>Una scadenza indica entro quando una cosa deve essere fatta, indipendentemente da quando pensi di farla. Scrivila tra parentesi graffe nell'aggiunta rapida, <code>{friday}</code> o <code>{dec 15}</code>, oppure nel campo <span class="path">Scadenza</span> della finestra dell'attività. Un'attività può avere entrambe: <em>da fare lunedì, da consegnare entro venerdì</em>. La scadenza compare accanto all'attività con una bandierina, diventa rossa una volta superata e si può usare nei <a href="/docs/organize/filters">filtri</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Durate</h2>
+<p>Una durata indica quanto tempo richiede un'attività: <code>for 45 min</code> o <code>for 1h30m</code> nell'aggiunta rapida, oppure <code>45m</code>, <code>1h 30m</code> o <code>3d</code> nella finestra dell'attività. Un'attività con un orario e una durata occupa tutta la sua lunghezza nella vista settimanale del calendario e si estende sui suoi giorni nella <a href="/docs/views/timeline">sequenza temporale</a>. Trascina il bordo inferiore di un blocco nella vista settimanale per modificarla.</p>

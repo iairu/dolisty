@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-docs="/zh-cn/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 Todoist、滴答清单等导入任务 · Dolisty 文档</title>
+<meta name="description" content="从 Todoist、TickTick、CSV、.ics 日历、文本列表和备份导入任务到 Dolisty，或直接粘贴列表。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-cn/docs/data/import">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/data/import">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/data/import">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/data/import">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/data/import">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/data/import">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/data/import">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/data/import">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/data/import">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/data/import">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/data/import">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/data/import">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/data/import">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/data/import">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/data/import">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/data/import">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/data/import">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/data/import">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/data/import">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/data/import">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/data/import">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/data/import">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/data/import">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/data/import">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/data/import">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="从 Todoist、滴答清单等导入任务 · Dolisty 文档">
+<meta property="og:description" content="从 Todoist、TickTick、CSV、.ics 日历、文本列表和备份导入任务到 Dolisty，或直接粘贴列表。">
+<meta property="og:url" content="https://dolisty.app/zh-cn/docs/data/import">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 文档：Windows、Mac、Linux、Android、iPhone 和网页版所有功能的使用指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="从 Todoist、滴答清单等导入任务 · Dolisty 文档">
+<meta name="twitter:description" content="从 Todoist、TickTick、CSV、.ics 日历、文本列表和备份导入任务到 Dolisty，或直接粘贴列表。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-cn/docs/data/import#page","url":"https://dolisty.app/zh-cn/docs/data/import","name":"导入","headline":"导入","description":"从 Todoist、TickTick、CSV、.ics 日历、文本列表和备份导入任务到 Dolisty，或直接粘贴列表。","inLanguage":"zh-CN","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/data/import#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://dolisty.app/zh-cn/docs"},{"@type":"ListItem","position":3,"name":"你的数据","item":"https://dolisty.app/zh-cn/docs/data"},{"@type":"ListItem","position":4,"name":"导入","item":"https://dolisty.app/zh-cn/docs/data/import"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到正文</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-cn/docs">文档</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜索文档"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">网页应用</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><ul><li><a href="/docs/data/import" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/data/import" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/data/import" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/data/import" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/data/import" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/data/import" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/data/import" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/data/import" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/data/import" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/data/import" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/data/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/data/import" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/data/import" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/data/import" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/data/import" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/data/import" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/data/import" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/data/import" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/data/import" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/data/import" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/data/import" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/data/import" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/data/import" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">下载</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="文档菜单"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="文档分区">
+    <div class="tabs__in">
+      <a href="/zh-cn/docs/getting-started">入门</a>
+      <a href="/zh-cn/docs/tasks">任务</a>
+      <a href="/zh-cn/docs/organize">整理</a>
+      <a href="/zh-cn/docs/views">视图</a>
+      <a href="/zh-cn/docs/focus">专注与游戏模式</a>
+      <a href="/zh-cn/docs/sync">同步与共享</a>
+      <a href="/zh-cn/docs/integrations">集成</a>
+      <a href="/zh-cn/docs/data" aria-current="true">你的数据</a>
+      <a href="/zh-cn/docs/customize">自定义</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="文档">
+    <nav>
+<a class="side__home" href="/zh-cn/docs">文档首页</a>
+<details class="side__sec"><summary>入门</summary><ul><li><a href="/zh-cn/docs/getting-started">概览</a></li><li><a href="/zh-cn/docs/getting-started/install">安装 Dolisty</a></li><li><a href="/zh-cn/docs/getting-started/first-steps">最初的十分钟</a></li><li><a href="/zh-cn/docs/getting-started/web-app">网页应用</a></li><li><a href="/zh-cn/docs/getting-started/phone-apps">手机应用</a></li><li><a href="/zh-cn/docs/getting-started/switching">从其他应用迁移</a></li></ul></details>
+<details class="side__sec"><summary>任务</summary><ul><li><a href="/zh-cn/docs/tasks">概览</a></li><li><a href="/zh-cn/docs/tasks/quick-add">快速添加</a></li><li><a href="/zh-cn/docs/tasks/task-window">任务窗口</a></li><li><a href="/zh-cn/docs/tasks/subtasks-and-mind-map">子任务和思维导图</a></li><li><a href="/zh-cn/docs/tasks/dates-and-repeats">日期和重复</a></li><li><a href="/zh-cn/docs/tasks/reminders">提醒</a></li><li><a href="/zh-cn/docs/tasks/notes-files-comments">备注、文件和评论</a></li><li><a href="/zh-cn/docs/tasks/bulk-undo-history">批量编辑、撤销和历史</a></li><li><a href="/zh-cn/docs/tasks/templates">模板</a></li></ul></details>
+<details class="side__sec"><summary>整理</summary><ul><li><a href="/zh-cn/docs/organize">概览</a></li><li><a href="/zh-cn/docs/organize/smart-views">智能视图</a></li><li><a href="/zh-cn/docs/organize/projects-and-sections">项目、分区和分组</a></li><li><a href="/zh-cn/docs/organize/tags">标签</a></li><li><a href="/zh-cn/docs/organize/filters">已保存的筛选器</a></li></ul></details>
+<details class="side__sec"><summary>视图</summary><ul><li><a href="/zh-cn/docs/views">概览</a></li><li><a href="/zh-cn/docs/views/list">列表视图</a></li><li><a href="/zh-cn/docs/views/board">看板视图</a></li><li><a href="/zh-cn/docs/views/calendar">日历视图</a></li><li><a href="/zh-cn/docs/views/matrix">优先级矩阵</a></li><li><a href="/zh-cn/docs/views/timeline">时间线</a></li><li><a href="/zh-cn/docs/views/plan-my-day">计划我的一天</a></li></ul></details>
+<details class="side__sec"><summary>专注与游戏模式</summary><ul><li><a href="/zh-cn/docs/focus">概览</a></li><li><a href="/zh-cn/docs/focus/focus-timer">专注计时器</a></li><li><a href="/zh-cn/docs/focus/habits">习惯</a></li><li><a href="/zh-cn/docs/focus/karma">业力和成就</a></li><li><a href="/zh-cn/docs/focus/statistics">统计</a></li></ul></details>
+<details class="side__sec"><summary>同步与共享</summary><ul><li><a href="/zh-cn/docs/sync">概览</a></li><li><a href="/zh-cn/docs/sync/wifi-sync">Wi-Fi 同步</a></li><li><a href="/zh-cn/docs/sync/cloud-sync">云同步</a></li><li><a href="/zh-cn/docs/sync/shared-projects">共享项目</a></li></ul></details>
+<details class="side__sec"><summary>集成</summary><ul><li><a href="/zh-cn/docs/integrations">概览</a></li><li><a href="/zh-cn/docs/integrations/integrations-page">集成页面 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/calendar-feeds">日历订阅源</a></li><li><a href="/zh-cn/docs/integrations/google-calendar">Google 日历同步 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/assistant">助手（Ollama）</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp">AI 应用（MCP）</a></li><li><a href="/zh-cn/docs/integrations/webhooks">Webhook <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-cn/docs/integrations/save-from-other-apps">从其他应用保存</a></li><li><a href="/zh-cn/docs/integrations/command-line">命令行</a></li></ul></details>
+<details class="side__sec" open><summary>你的数据</summary><ul><li><a href="/zh-cn/docs/data">概览</a></li><li><a href="/zh-cn/docs/data/import" aria-current="page">导入</a></li><li><a href="/zh-cn/docs/data/export-and-backups">导出和备份</a></li><li><a href="/zh-cn/docs/data/privacy">数据位置与隐私</a></li></ul></details>
+<details class="side__sec"><summary>自定义</summary><ul><li><a href="/zh-cn/docs/customize">概览</a></li><li><a href="/zh-cn/docs/customize/themes-and-appearance">主题和外观</a></li><li><a href="/zh-cn/docs/customize/languages">语言</a></li><li><a href="/zh-cn/docs/customize/keyboard-shortcuts">键盘快捷键</a></li><li><a href="/zh-cn/docs/customize/settings">设置参考</a></li></ul></details>
+<details class="side__sec"><summary>获取帮助</summary><ul><li><a href="/zh-cn/docs/help">概览</a></li><li><a href="/zh-cn/docs/help/troubleshooting">故障排除</a></li><li><a href="/zh-cn/docs/help/whats-new">新功能</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="导航路径"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-cn/docs">文档</a></li><li><a href="/zh-cn/docs/data">你的数据</a></li><li><span aria-current="page">导入</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>导入</h1>
+        <p class="lede">从 Todoist、TickTick、CSV、.ics 日历、文本列表和备份导入任务到 Dolisty，或直接粘贴列表。</p>
+      </header>
+      <div class="prose">
+<p>打开 <span class="path">设置 → 数据 → 导入…</span> 并选择一个文件。Dolisty 会自动识别格式，并把任务添加到你已有的任务中；不会替换任何内容，整个导入算作一步撤销。在终端中，<code>dolisty import &lt;file&gt;</code> 的作用相同。</p>
+
+<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true" tabindex="-1">#</a>格式</h2>
+<table>
+<thead><tr><th>文件</th><th>导入的内容</th></tr></thead>
+<tbody>
+<tr><td>Todoist CSV（作为模板导出的项目）</td><td>任务、按缩进识别的子任务、分区、优先级、标签、日期、重复规则、描述</td></tr>
+<tr><td>TickTick 备份 CSV</td><td>清单和文件夹（作为项目）、标签、子任务、优先级、日期、重复规则、已完成的任务</td></tr>
+<tr><td>任何带标题列的 CSV（Microsoft To Do 和 Outlook 导出、Any.do、Google Tasks、电子表格）</td><td>标题；如果存在相应的列，还包括到期日期和时间、优先级、标签、备注和完成状态</td></tr>
+<tr><td><code>.ics</code> 日历</td><td>待办事项和日程，作为带日期和时间的任务</td></tr>
+<tr><td><code>.txt</code> 和 <code>.md</code> 列表</td><td>每行一个任务，可带子任务、项目和分区，规则见下文</td></tr>
+<tr><td>Dolisty JSON 备份或 Dolisty CSV</td><td>全部内容</td></tr>
+<tr><td>2DoListy JSON 备份</td><td>旧应用中的全部内容</td></tr>
+</tbody>
+</table>
+<p>每个应用的导出功能在哪里，请参阅<a href="/zh-cn/docs/getting-started/switching">从其他应用迁移</a>。</p>
+
+<h2 id="paste-a-list"><a class="anchor" href="#paste-a-list" aria-hidden="true" tabindex="-1">#</a>粘贴列表</h2>
+<p>把多行文字粘贴到添加输入框中，每一行都会变成一个任务。<code>.txt</code> 和 <code>.md</code> 文件以及 <code>dolisty add-list</code> 也使用同样的规则：</p>
+<ul>
+<li>行首的短横线、星号、加号、圆点、数字或复选框（<code>-</code>、<code>*</code>、<code>+</code>、<code>•</code>、<code>1.</code>、<code>[ ]</code>、<code>[x]</code>）表示一个任务；<code>[x]</code> 表示已完成的任务。</li>
+<li>在某个任务下方用制表符或空格缩进的行是它的子任务。</li>
+<li>以 <code>:</code> 结尾且没有短横线的行是标题：位于最左边时是项目，位于项目下方时是分区。</li>
+<li>任务下方没有短横线的行是它的备注。</li>
+<li>每个任务行都可以使用<a href="/zh-cn/docs/tasks/quick-add">快速添加语法</a>。</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>会创建一个项目 <em>Trip to Lisbon</em>，其中有一个分区 <em>Before</em>，分区下的任务带有一个子任务，另外还有一个不属于任何分区的任务。<kbd>Ctrl</kbd> <kbd>Z</kbd> 可以撤销整次粘贴。</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新于 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-CN/data/import.html">在 GitHub 上编辑此页</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有错误或遗漏？告诉我们</a>
+      </div>
+      <nav class="pager" aria-label="上一页和下一页">
+        <a class="pager__prev" href="/zh-cn/docs/data" rel="prev"><span>上一页</span><b>你的数据</b></a>
+        <a class="pager__next" href="/zh-cn/docs/data/export-and-backups" rel="next"><span>下一页</span><b>导出和备份</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本页内容">
+    <p class="toc__title">本页内容</p>
+    <nav><ul><li class="l2"><a href="#formats">格式</a></li><li class="l2"><a href="#paste-a-list">粘贴列表</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="没有找到与“{q}”相关的内容。换个词试试，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;在 GitHub 上提问&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜索文档，例如 重复、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜索文档"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>输入关键词搜索所有页面，或跳转到某个部分：</p>
+        <div class="search__quick"><a href="/zh-cn/docs/getting-started">入门</a><a href="/zh-cn/docs/tasks">任务</a><a href="/zh-cn/docs/organize">整理</a><a href="/zh-cn/docs/views">视图</a><a href="/zh-cn/docs/focus">专注与游戏模式</a><a href="/zh-cn/docs/sync">同步与共享</a><a href="/zh-cn/docs/integrations">集成</a><a href="/zh-cn/docs/data">你的数据</a><a href="/zh-cn/docs/customize">自定义</a><a href="/zh-cn/docs/help">获取帮助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>基于 MIT 许可证免费开源。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-cn/docs">文档</a>
+      <a href="/zh-cn/docs/help">获取帮助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交反馈</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">版本发布</a>
+      <a href="/feature-gaps">功能差异</a>
+      <a href="/trust">隐私与信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>简体中文</span></summary><ul><li><a href="/docs/data/import" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/data/import" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/data/import" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/data/import" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/data/import" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/data/import" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/data/import" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/data/import" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/data/import" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/data/import" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/data/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/data/import" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/data/import" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/data/import" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/data/import" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/data/import" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/data/import" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/data/import" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/data/import" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/data/import" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/data/import" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/data/import" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a></li><li><a href="/zh-tw/docs/data/import" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

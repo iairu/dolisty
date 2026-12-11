@@ -1,0 +1,33 @@
+<!--
+title: De webapp
+seo: Dolisty-webapp: installeren en offline gebruiken
+description: Gebruik Dolisty in elke browser op dolisty.app/app: wat hij opslaat en waar, hoe je hem als app installeert, en wat alleen de desktop- en telefoonapps kunnen.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> is de desktopapp, gecompileerd naar WebAssembly. Hij heeft dezelfde weergaven, snel toevoegen, het taakvenster, mindmaps, thema's, de spelmodus en de talen, in elke moderne browser, op een computer of een telefoon.</p>
+
+<h2>Waar je taken worden bewaard</h2>
+<p>Alleen in die browser, in de lokale opslag, in hetzelfde JSON-formaat als <code>data.json</code> van de desktop. Er is geen server en geen account: er wordt niets naar dolisty.app gestuurd. Dat betekent ook:</p>
+<ul>
+<li>Wis je de sitegegevens van dolisty.app in de browser, dan zijn je taken weg. Bewaar een <a href="/docs/data/export-and-backups">back-up</a>, of zet <a href="/docs/sync/cloud-sync">cloudsynchronisatie</a> aan.</li>
+<li>Een andere browser, of een privévenster, begint leeg.</li>
+<li>Safari verwijdert de opslag van sites die je zeven dagen niet hebt geopend, tenzij de webapp op het beginscherm of in het Dock staat. Zet hem daar dus neer.</li>
+</ul>
+
+<h2>Installeren</h2>
+<p>Geïnstalleerd opent de webapp in een eigen venster, werkt hij offline en behoudt hij zijn opslag. Klik in Chrome of Edge op het installatiepictogram in de adresbalk. Tik in Safari op iPhone of iPad op <span class="path">Deel → Zet op beginscherm</span>; op een Mac kies je <span class="path">Archief → Voeg toe aan Dock</span>. Op Android kies je <span class="path">⋮ → App installeren</span>.</p>
+
+<h2>Wat werkt in de browser</h2>
+<ul>
+<li><b>Herinneringen</b> verschijnen in de app met een geluid, en als systeemmeldingen terwijl het tabblad op de achtergrond staat, zodra je die toestaat. Zet de app op iPhone eerst op het beginscherm; browsers kunnen je niet herinneren als de pagina gesloten is.</li>
+<li><b>Locatieherinneringen</b> gaan af terwijl de app op een telefoon open is.</li>
+<li><b>Spraakinvoer:</b> de microfoonknop bij het invoerveld gebruikt de spraakherkenning van de browser, als de browser die heeft (Chrome, Edge, Safari).</li>
+<li><b>Delen met Dolisty:</b> de geïnstalleerde webapp verschijnt op Android in het deelmenu, en de <a href="/docs/integrations/save-from-other-apps">bladwijzer Opslaan in Dolisty</a> kan hem openen.</li>
+<li><b>Cloudsynchronisatie</b> via je eigen <a href="/docs/sync/cloud-sync">Dropbox- of WebDAV</a>-opslag houdt hem gelijk met je andere apparaten.</li>
+<li><b>De assistent</b> werkt met Ollama op dezelfde computer; start Ollama met <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Zie <a href="/docs/integrations/assistant">Assistent</a>.</li>
+</ul>
+
+<h2>Wat alleen de apps kunnen</h2>
+<p>Browsers staan een pagina het volgende niet toe, dus de webapp heeft het niet: <a href="/docs/sync/wifi-sync">synchroniseren via wifi</a> (gebruik in plaats daarvan cloudsynchronisatie), de algemene sneltoets voor snel toevoegen, het pictogram in het systeemvak, de <a href="/docs/integrations/command-line">opdrachtregel</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a>, en bestanden naar een map schrijven (automatisch exporteren en het <code>.ics</code>-bestand).</p>
+
+<h2>Proberen met voorbeeldgegevens</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> opent de demotaken uit deze documentatie zonder je eigen taken aan te raken: niets wat je daar doet wordt opgeslagen.</p>

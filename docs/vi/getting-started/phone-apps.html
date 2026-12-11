@@ -1,0 +1,44 @@
+<!--
+title: Ứng dụng điện thoại
+seo: Dolisty cho Android và iPhone
+description: Ứng dụng gốc Dolisty cho Android và iPhone: danh sách, thêm nhanh bằng giọng nói, lời nhắc khi đã đóng ứng dụng, lời nhắc theo địa điểm, tiện ích Android và đồng bộ.
+-->
+<p>Ứng dụng Android (Kotlin và Jetpack Compose) và ứng dụng iPhone, iPad (SwiftUI) là các ứng dụng gốc, xây dựng trên chính mã Rust của ứng dụng máy tính. Thêm nhanh, quy tắc lặp lại, lời nhắc, bản dịch và đồng bộ đều dùng chung một mã ở mọi nơi, nên một việc trông và hoạt động giống hệt nhau trên mọi thiết bị. Xem <a href="/docs/getting-started/install">Cài đặt</a> để đưa chúng lên điện thoại.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Hôm nay trên Android, với các việc trễ hạn và việc của hôm nay"><img src="/assets/docs/android-task.webp" alt="Một việc trên Android với ghi chú, ngày, hạn chót, thời lượng và lặp lại"><img src="/assets/docs/android-board.webp" alt="Một dự án ở dạng bảng trên Android"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone và iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Hôm nay trên iPhone"><img src="/assets/docs/ios-task.webp" alt="Một việc trên iPhone với ghi chú và ngày"><img src="/assets/docs/ios-mindmap.webp" alt="Sơ đồ tư duy của một việc trên iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Có những gì</h2>
+<ul>
+<li><b>Mọi danh sách:</b> Hộp thư đến, Hôm nay, Sắp tới, Lúc nào đó, Sổ ghi, dự án, bộ lọc đã lưu và nhãn, cùng việc con, tìm kiếm và các chế độ xem danh sách, bảng, lịch, ma trận và dòng thời gian.</li>
+<li><b>Thêm nhanh</b> với bản xem trước trực tiếp những gì đã đọc được, và màn hình việc để đặt ngày giờ, lặp lại, hạn chót, thời lượng, mức ưu tiên, dự án, nhãn, lời nhắc, địa điểm, việc con và sơ đồ tư duy.</li>
+<li><b>Vuốt</b> một việc để hoàn thành hoặc xoá nó.</li>
+<li><b>Nhập bằng giọng nói</b>, nhận dạng ngay trên điện thoại: chạm vào micrô và nói "call Anna tomorrow at 9 a.m. priority one"; "priority one" thành <code>p1</code> và "9 a.m." thành <code>9am</code>.</li>
+<li><b>Lời nhắc khi đã đóng ứng dụng:</b> lời nhắc của hai tuần tới được giao cho hệ thống, kèm nút <span class="path">Xong</span> trên thông báo.</li>
+<li><b>Lời nhắc theo địa điểm</b> khi bạn đến hoặc rời một nơi. Xem <a href="/docs/tasks/reminders#location-reminders">Lời nhắc theo địa điểm</a>.</li>
+<li><b>Tập trung, thói quen, karma và thống kê</b>, giống như trên máy tính.</li>
+<li><b>Giao diện</b> và đủ 23 ngôn ngữ.</li>
+</ul>
+
+<h2>Chỉ có trên Android</h2>
+<ul>
+<li><b>Tiện ích màn hình chính:</b> nhấn giữ màn hình chính, chọn <span class="path">Tiện ích → Dolisty</span>. Tiện ích hiển thị các việc hôm nay; chạm vào vòng tròn để hoàn thành một việc, hoặc <span class="path">+</span> để thêm việc.</li>
+<li><b>Chia sẻ sang Dolisty:</b> chia sẻ một trang web, một email hoặc một tin nhắn từ bất kỳ ứng dụng nào sang Dolisty và nó sẽ vào Hộp thư đến.</li>
+<li><b>Đồng bộ qua Wi-Fi tự tìm thấy máy tính.</b> Android chưa có <a href="/docs/sync/cloud-sync">đồng bộ qua đám mây</a>; hãy dùng đồng bộ qua Wi-Fi, hoặc ứng dụng web đã cài kèm đồng bộ qua đám mây.</li>
+</ul>
+
+<h2>Chỉ có trên iPhone và iPad</h2>
+<ul>
+<li><b>Đồng bộ qua đám mây</b> bằng Dropbox hoặc WebDAV.</li>
+<li><b>Liquid Glass</b> trên iOS 26 trở lên.</li>
+<li>Với <a href="/docs/sync/wifi-sync">đồng bộ qua Wi-Fi</a>, hãy nhập địa chỉ của máy tính hiển thị trong <span class="path">Cài đặt → Đồng bộ giữa các máy tính</span> trên máy tính; iOS không cho các ứng dụng tự tìm thấy nhau trên mạng.</li>
+</ul>
+
+<h2>Sao lưu và chuyển máy</h2>
+<p>Cài đặt trên điện thoại có thể xuất và nhập bản sao lưu JSON, cùng định dạng với ứng dụng máy tính. Hãy dùng nó để chuyển từ điện thoại này sang điện thoại khác, hoặc để bắt đầu trên điện thoại với các việc từ máy tính mà không cần thiết lập đồng bộ.</p>

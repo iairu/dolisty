@@ -1,0 +1,61 @@
+<!--
+title: AI アプリと Claude(MCP)
+nav: AI アプリ(MCP)
+seo: Claude・Cursor などの AI アプリで Dolisty を使う
+description: Claude Desktop、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、LM Studio、Codex から、MCP で Dolisty のタスクを読み取り・管理できます。
+-->
+<p>Dolisty には <a href="https://modelcontextprotocol.io">MCP</a> サーバーが組み込まれているので、Claude Desktop、Claude Code、Cursor、VS Code(GitHub Copilot)、Windsurf、Gemini CLI、LM Studio、Codex など、あらゆる MCP クライアントに頼んで、タスクの一覧表示、追加、変更、完了ができます。オンにするまではオフのままで、Windows、Mac、Linux で動作します。</p>
+
+<h2>オンにする</h2>
+<ol class="steps">
+<li>サイドバーの<span class="path">連携</span>を開き、<span class="path">AI アプリ (MCP)</span>カードをクリックします。0.5.7 で、<span class="path">設定 → Claude (MCP)</span>からここに移りました。</li>
+<li><span class="path">AI アプリに Dolisty の使用を許可</span>にチェックを入れます。</li>
+<li>必要に応じて、<span class="path">読み取り専用:AI アプリはタスクを見られますが変更できません</span>にチェックを入れます。</li>
+<li>以下の手順でアプリを接続します。</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="連携の AI アプリ (MCP):AI アプリに Dolisty の使用を許可、読み取り専用、Claude Desktop、Cursor、VS Code、Windsurf。それぞれに設定をコピーボタンと設定ファイルの場所"><figcaption>各アプリについて、Dolisty がこのパソコンで見つけたかどうかと、設定ファイルの場所が表示されます。</figcaption></figure>
+
+<h2>アプリを接続する</h2>
+<h3>Claude Desktop、Cursor、VS Code、Windsurf、Gemini CLI、LM Studio</h3>
+<p>Dolisty がパソコン上で見つけたアプリごとに、<span class="path">このアプリに追加</span>をクリックします。Dolisty はそのアプリの MCP 設定ファイルに自分を書き込み、ほかの内容はそのまま残します(コメントを含むファイルは、自分で編集するよう残しておきます)。アプリを再起動してください。<span class="path">更新</span>は Dolisty の場所が変わったあとに項目を修正し、<span class="path">削除</span>は項目を取り除きます。</p>
+<p>アプリが<em>このコンピューターに見つかりません</em>と表示される場合は、<span class="path">設定をコピー</span>をクリックし、そのブロックを自分でアプリの設定ファイルに貼り付けます。ページには、アプリごとのファイルが表示されます。</p>
+<table>
+<thead><tr><th>アプリ</th><th>設定ファイル</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code>(<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code>(<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code(GitHub Copilot)</td><td><code>mcp.json</code>(コマンドパレット → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code>(<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code と Codex</h3>
+<p>ページに表示されるコマンドをコピーし、ターミナルで一度実行します。Dolisty へのパスが入った、次のようなコマンドです。</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Windows では、パスは通常 <code>"C:\Program Files\Dolisty\dolisty.exe"</code>、Mac では <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code> です。</p>
+<h3>そのほかの MCP クライアント</h3>
+<p>ページには汎用のコマンドが表示されます。クライアントが <code>dolisty mcp</code> を起動し、標準入出力で通信するように設定してください。</p>
+
+<h2>アプリができること</h2>
+<table>
+<thead><tr><th>ツール</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>ビュー(today、upcoming、inbox など)や任意の<a href="/docs/organize/filters">フィルタークエリ</a>の一覧を表示</td></tr>
+<tr><td><code>get_task</code></td><td>1つのタスクをメモとサブタスクごと読み取る</td></tr>
+<tr><td><code>list_projects</code></td><td>プロジェクトとセクションの一覧を表示</td></tr>
+<tr><td><code>add_task</code></td><td>クイック追加の書式でタスクをサブタスクごと追加</td></tr>
+<tr><td><code>add_task_list</code></td><td>記号付きまたはインデント付きのリストを追加</td></tr>
+<tr><td><code>update_task</code></td><td>タスクのタイトル、日付、優先度、プロジェクト、タグ、担当、メモを変更</td></tr>
+<tr><td><code>complete_task</code>、<code>delete_task</code></td><td>タスクを完了または削除</td></tr>
+<tr><td><code>add_project</code></td><td>プロジェクトを追加</td></tr>
+</tbody>
+</table>
+<p><span class="path">読み取り専用</span>がオンのときは、最初の3つしか使えません。あとは「Dolisty で今日やることは?」や「このメールのアクション項目を Dolisty の Work プロジェクトに追加して」のように頼んでみてください。</p>
+
+<h2>プライバシー</h2>
+<ul>
+<li>アプリは <code>dolisty mcp</code> を自分で起動し、標準入出力で通信します。ネットワークのポートは開きません。</li>
+<li>ウィンドウと同じデータファイルを使い、ウィンドウ側は変更を自動で取り込みます。</li>
+<li><span class="path">AI アプリに Dolisty の使用を許可</span>のチェックを外すと、すべてのアプリのアクセスが一度に止まります。サーバーは起動を拒否し、すでに動いているサーバーもすべての呼び出しを拒否します。</li>
+<li>アプリが読み取った内容は、見せたほかのものと同じように、Claude(Anthropic)などの AI サービスに送られます。タスクをこのパソコンの外に出したくない場合はオフのままにしてください。<a href="/docs/integrations/assistant">Ollama アシスタント</a>なら、すべてがローカルに留まります。</li>
+</ul>

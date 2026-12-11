@@ -1,0 +1,48 @@
+<!--
+title: Beállítások áttekintése
+seo: A Dolisty összes beállítása, magyarázattal
+description: A Dolisty beállításainak minden szakasza és szerepe: megjelenés, játékmód, emlékeztetők, fókusz, szinkronizálás, naptárak, megosztás, asszisztens, Claude, adatok.
+-->
+<p>A Dolisty összes beállítása egyetlen oldalon van, szakaszokba rendezve. Itt látja, hol találhatók, és mire valók, egy-egy hivatkozással arra az oldalra, amely részletesen elmagyarázza őket.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux és web">
+<p>Nyissa meg a Beállításokat az oldalsáv alján, vagy nyomja meg a <kbd>,</kbd> billentyűt.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Válassza a menüsorban a <span class="path">Dolisty → Beállítások…</span> parancsot, vagy nyomja meg a <kbd>⌘</kbd> <kbd>,</kbd> billentyűket.</p>
+<figure><img src="/assets/docs/mac-settings.webp" alt="Beállítások a Mac-alkalmazásban"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Koppintson a fogaskerékre bármelyik lista jobb felső sarkában. A telefonos alkalmazásokban azok a szakaszok vannak meg, amelyeknek telefonon van értelme: emlékeztetők, listák, megjelenés, szinkronizálás, biztonsági mentések és névjegy.</p>
+<figure class="phone"><img src="/assets/docs/android-settings.webp" alt="Beállítások Androidon: emlékeztetők, listák és megjelenés témákkal"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<p>Lépjen vissza a listák listájára, és koppintson a jobb felső sarokban lévő fogaskerékre.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<table>
+<thead><tr><th>Szakasz</th><th>Tartalma</th><th>Bővebben</th></tr></thead>
+<tbody>
+<tr><td>Megjelenés</td><td>Nyelv, téma (kedvenc világos és sötét), szövegméret, kompakt elrendezés, billentyűtippek, animációk</td><td><a href="/docs/customize/themes-and-appearance">Témák</a>, <a href="/docs/customize/languages">Nyelvek</a></td></tr>
+<tr><td>Játékmód</td><td>Karma, szintek és eredmények be- vagy kikapcsolása; a csillogás</td><td><a href="/docs/focus/karma">Karma</a></td></tr>
+<tr><td>Beállítások</td><td>Alapértelmezett nézet, rendezés és csoportosítás; a hét első napja; megerősítés törlés előtt; meddig maradnak láthatók az emlékeztetők; emlékeztető- és befejezési hangok; próbaemlékeztető</td><td><a href="/docs/views/list">Listanézet</a>, <a href="/docs/tasks/reminders">Emlékeztetők</a></td></tr>
+<tr><td>Automatikus exportálás</td><td>JSON biztonsági mentés egy mappába időzítve és bezáráskor (asztali gép)</td><td><a href="/docs/data/export-and-backups">Exportálás és biztonsági mentések</a></td></tr>
+<tr><td>Emlékeztetők és fókusz</td><td>Értesítések a háttérben (web), az emlékeztetés időpontja a csak dátummal rendelkező feladatokhoz, a fókusz és a szünet hossza, a Napom tervezése felajánlása minden reggel</td><td><a href="/docs/tasks/reminders">Emlékeztetők</a>, <a href="/docs/focus/focus-timer">Fókuszidőzítő</a></td></tr>
+<tr><td>Szinkronizálás számítógépek között</td><td>Wi-Fi-szinkronizálás, a szinkronkód, az eszköz neve, a többi eszköz címe (asztali gép)</td><td><a href="/docs/sync/wifi-sync">Wi-Fi-szinkronizálás</a></td></tr>
+<tr><td>Naptárszinkron</td><td>Naptárnézet szinkronizálása a Google Naptárral, az iClouddal, a Fastmaillel, a Nextclouddal, CalDAV-val vagy élő .ics fájllal; események feladatként (asztali gép, új a 0.5.7-ben)</td><td><a href="/docs/integrations/google-calendar">Google Naptár-szinkron</a>, <a href="/docs/integrations/calendar-feeds">Naptárcsatornák</a></td></tr>
+<tr><td>Naptárak</td><td>.ics másolat megőrzése, dátummal rendelkező feladatok exportálása, események megjelenítése fájlokból és címekről</td><td><a href="/docs/integrations/calendar-feeds">Naptárcsatornák</a></td></tr>
+<tr><td>Gyors hozzáadás bárhonnan</td><td>A globális gyorsbillentyű, a Dolisty futva tartása a tálcán vagy a menüsorban</td><td><a href="/docs/tasks/quick-add">Gyors hozzáadás</a></td></tr>
+<tr><td>Felhőszinkronizálás</td><td>Dropbox vagy WebDAV, a jelmondat, bejelentkezés, saját Dropbox-alkalmazás</td><td><a href="/docs/sync/cloud-sync">Felhőszinkronizálás</a></td></tr>
+<tr><td>Megosztott projektek</td><td>Az Ön neve, csatlakozás egy megosztott projekthez</td><td><a href="/docs/sync/shared-projects">Megosztott projektek</a></td></tr>
+<tr><td>Asszisztens</td><td>A panel megjelenítése, az Ollama címe, a nyitott feladatok megosztása a modellel, változtatások alkalmazása kérdezés nélkül, Ollama keresése</td><td><a href="/docs/integrations/assistant">Asszisztens</a></td></tr>
+<tr><td>Terminálparancs</td><td>Megtalálja-e a terminál a <code>dolisty</code> parancsot, és A dolisty parancs hozzáadása gomb (asztali gép, új a 0.5.7-ben)</td><td><a href="/docs/integrations/command-line">Parancssor</a></td></tr>
+<tr><td>Integrációk</td><td>Az <span class="path">Integrációk megnyitása</span> gomb. Az MI-alkalmazások (MCP) és a webhookok a 0.5.7-ben átkerültek az Integrációk oldalra</td><td><a href="/docs/integrations/integrations-page">Integrációk oldal</a></td></tr>
+<tr><td>Adatok</td><td>Exportálás JSON, CSV és szöveges formátumba; importálás</td><td><a href="/docs/data/import">Importálás</a>, <a href="/docs/data/export-and-backups">Exportálás</a></td></tr>
+<tr><td>Mentés más alkalmazásokból</td><td>A Mentés a Dolistybe könyvjelző, e-mailek</td><td><a href="/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a></td></tr>
+<tr><td>Súgó</td><td>Segítség a GitHubon, Visszajelzés küldése</td><td><a href="/docs/help">Segítségkérés</a></td></tr>
+<tr><td>Billentyűparancsok</td><td>A teljes lista</td><td><a href="/docs/customize/keyboard-shortcuts">Billentyűparancsok</a></td></tr>
+<tr><td>Veszélyzóna</td><td>Összes adat törlése</td><td><a href="/docs/data/privacy#delete-everything">Minden törlése</a></td></tr>
+</tbody>
+</table>
+<p>A Dolisty verziószáma a Beállítások legalján látható. A beállításokat minden eszköz külön tárolja, és nem szinkronizálódnak.</p>

@@ -1,0 +1,51 @@
+<!--
+title: フィルターとクエリ言語
+nav: 保存したフィルター
+seo: 保存フィルターとフィルターのクエリ言語
+description: Dolisty のクエリ言語で、どんな検索もサイドバーのリストとして保存。日付、締め切り、優先度、プロジェクト、タグ、担当を and・or・not で組み合わせます。
+-->
+<p>フィルターは保存した検索で、サイドバーに独立したリストのように表示されます。たとえば<em>急ぎの仕事</em>、<em>ほかの人待ち</em>、<em>すぐ終わるもの</em>などです。タスクはすべてのプロジェクトから集められ、タスクが変わると自動で更新されます。</p>
+
+<h2>フィルターを作る</h2>
+<ol class="steps">
+<li>サイドバーの <span class="path">+ フィルター</span>をクリックします。</li>
+<li>名前を付けて、クエリを入力します。入力中に、ダイアログが一致するタスクの数を表示します。</li>
+<li>または、用意されたフィルターから始めます:<span class="path">緊急</span>、<span class="path">今週</span>、<span class="path">締め切り間近</span>、<span class="path">すぐ終わるもの</span>、<span class="path">日付なし</span>、<span class="path">待機中</span>、<span class="path">自分の担当</span>。</li>
+<li><span class="path">フィルターを保存</span>をクリックします。</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="新しいフィルターのダイアログ。名前、クエリ (today | overdue) &amp; p1、一致するタスクの数、書式のヘルプ、用意されたフィルター" style="width:min(100%,560px)"></figure>
+<p>サイドバーでフィルターを右クリックすると、<span class="path">フィルターを編集</span>や<span class="path">フィルターを削除</span>ができます。フィルターは<a href="/docs/integrations/command-line">コマンドライン</a>(<code>dolisty list "@work &amp; p1"</code>)や <a href="/docs/integrations/claude-mcp">Claude</a> でも使えます。</p>
+
+<h2>クエリ言語</h2>
+<p>条件は <code>&amp;</code>(かつ)、<code>|</code>(または)、<code>!</code>(否定)でつなぎ、括弧でまとめます。条件は英語で書きます。</p>
+<table>
+<thead><tr><th>条件</th><th>一致するもの</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>、<code>tomorrow</code>、<code>overdue</code>、<code>no date</code></td><td>期限で絞り込み</td></tr>
+<tr><td><code>next 7 days</code>、<code>this week</code></td><td>その期間に期限があるもの</td></tr>
+<tr><td><code>date: friday</code>、<code>date before: 20.12.</code>、<code>date after: today</code></td><td>指定した日付に、その前に、またはその後に期限があるもの</td></tr>
+<tr><td><code>deadline</code>、<code>no deadline</code>、<code>deadline before: friday</code></td><td>締め切りで絞り込み</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>、<code>no priority</code></td><td>優先度で絞り込み</td></tr>
+<tr><td><code>#Project</code>、<code>/Section</code></td><td>プロジェクトまたはセクション内のもの</td></tr>
+<tr><td><code>@tag</code>、<code>no tags</code></td><td>タグで絞り込み</td></tr>
+<tr><td><code>assigned to me</code>、<code>assigned: Anna</code>、<code>+Anna</code>、<code>assigned</code>、<code>unassigned</code></td><td><a href="/docs/sync/shared-projects">共有プロジェクト</a>での担当で絞り込み</td></tr>
+<tr><td><code>recurring</code>、<code>someday</code>、<code>subtask</code></td><td>繰り返しタスク、「いつか」に置いたタスク、サブタスク</td></tr>
+<tr><td><code>has notes</code>、<code>has files</code>、<code>has comments</code></td><td>メモ、ファイル、コメントのあるタスク</td></tr>
+<tr><td><code>has time</code>、<code>no time</code>、<code>duration</code></td><td>時刻のあるもの、ないもの、所要時間のあるもの</td></tr>
+<tr><td><code>completed</code></td><td>完了したタスク(指定しなければ未完了のタスクだけ)</td></tr>
+<tr><td><code>search: words</code>、またはそれ以外の単語</td><td>タイトルかメモにその単語を含むタスク</td></tr>
+</tbody>
+</table>
+
+<h2>例</h2>
+<table>
+<thead><tr><th>クエリ</th><th>表示されるもの</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>今すぐやるべき、急ぎで重要なもの</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Errands プロジェクト以外で work タグの付いたタスク</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>迫っている締め切り</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>所要時間はあるが、まだ予定に入れていないタスク</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>ほかの人の対応を待っているもの</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>まだ誰も手を付けていないタスク</td></tr>
+</tbody>
+</table>

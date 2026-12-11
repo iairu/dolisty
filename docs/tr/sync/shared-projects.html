@@ -1,0 +1,34 @@
+<!--
+title: Paylaşılan projeler
+seo: Bir projeyi paylaşma ve görev atama
+description: Bir Dolisty projesini, hepinizin erişebildiği bir WebDAV klasöründeki şifreli bir dosya üzerinden başkalarıyla paylaşın. +Ad ile görev atayın ve kimin yorum yaptığını görün.
+-->
+<p>Bir proje, her biri herhangi bir platformda kendi Dolisty'sini kullanan başka kişilerle paylaşılabilir. Yine de bir Dolisty sunucusu ve hesap yoktur: proje, paylaşılan bir Nextcloud klasörü veya NAS gibi her üyenin erişebildiği bir WebDAV klasöründeki tek bir şifreli dosyada yaşar. Diğer projeleriniz paylaşılmaz.</p>
+
+<h2>Bir projeyi paylaşma</h2>
+<ol class="steps">
+<li>Diğerlerinin bir yorumu kimin yazdığını ve bir görevin kime ait olduğunu görmesi için <span class="path">Ayarlar → Paylaşılan projeler → Adınız</span> alanını doldurun.</li>
+<li>Kenar çubuğunda projeye sağ tıklayın ve <span class="path">Projeyi paylaş…</span> öğesini seçin.</li>
+<li><span class="path">Dosya adresi</span> (örneğin <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; bir klasör adresi içinde <code>dolisty.share</code> kullanır), <span class="path">Kullanıcı adı</span> ve <span class="path">Uygulama parolası</span> alanlarını ve en az 8 karakterlik bir parola ifadesini yazın. <span class="path">Paylaş</span> öğesine tıklayın.</li>
+<li>Adresi ve parola ifadesini diğerlerine gönderin, örneğin <span class="path">Adresi kopyala</span> ile.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Ayarlar, Paylaşılan projeler: Adınız ve Paylaşılan bir projeye katıl" style="width:min(100%,820px)"></figure>
+
+<h2>Paylaşılan bir projeye katılma</h2>
+<p><span class="path">Ayarlar → Paylaşılan projeler</span> bölümünde <span class="path">Paylaşılan bir projeye katıl…</span> öğesine tıklayın, size gönderilen adresi ve parola ifadesini yapıştırın, aynı WebDAV sunucusunda oturum açın ve <span class="path">Katıl</span> öğesine tıklayın. Proje okunduktan sonra görünür.</p>
+
+<h2>Görev atama</h2>
+<ul>
+<li>Hızlı eklemede <code>+Anna</code> yazın ya da görev penceresinin <span class="path">Atanan</span> alanında bir kişi seçin.</li>
+<li><code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> veya <code>unassigned</code> ile filtreleyin. Hazır <span class="path">Bana atananlar</span> filtresi, <span class="path">+ Filtre</span> içinde tek tıkla eklenir.</li>
+<li><a href="/docs/integrations/command-line">Komut satırı</a> ve <a href="/docs/integrations/claude-mcp">Claude</a> da atanan kişiyi gösterir ve ayarlar.</li>
+</ul>
+
+<h2>Nasıl çalışır</h2>
+<ul>
+<li>Dosyaya yalnızca o projenin görevleri, bölümleri ve yorumları, <a href="/docs/sync/cloud-sync">bulut eşitlemedeki</a> gibi şifrelenmiş olarak girer.</li>
+<li>Her değişiklik görev görev birleştirilir (en yeni düzenleme kazanır). Silmeler projenin içinde kalır; projeden dışarı taşınan bir görev, diğerlerinin kopyalarından çıkar.</li>
+<li>Paylaşım uygulama açıkken, telefonlarda da uygulama ekrandayken çalışır.</li>
+<li>Projenin paylaşım ayarlarındaki <span class="path">Paylaşmayı durdur</span>, paylaşılan dosyadan ayrılır; görevler cihazınızda kalır.</li>
+<li>Dropbox uygulama klasörleri paylaşılamaz; bu yüzden paylaşım için WebDAV gerekir.</li>
+</ul>

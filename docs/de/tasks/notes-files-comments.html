@@ -1,0 +1,32 @@
+<!--
+title: Notizen, Dateien und Kommentare
+seo: Aufgabennotizen in Markdown, Anhänge und Kommentare
+description: Schreibe Markdown-Notizen zu jeder Aufgabe, hänge Dateien mit Bild- und Textvorschau an und führe einen durchsuchbaren Kommentarverlauf.
+-->
+<h2>Notizen</h2>
+<p>Jede Aufgabe hat Notizen, geschrieben in Markdown. Öffne die Aufgabe, klicke neben <span class="path">Notizen</span> auf <span class="path">Bearbeiten</span>, schreibe und klicke auf <span class="path">Erledigt</span>, um sie formatiert zu sehen. Die Aufgabenliste zeigt <em>Notizen</em> neben einer Aufgabe, die welche hat.</p>
+<table>
+<thead><tr><th>Eingabe</th><th>Darstellung</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Überschriften</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>fett</b>, <em>kursiv</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> oder <code>1. item</code></td><td>Listen</td></tr>
+<tr><td><code>[text](https://example.com)</code> oder eine bloße Adresse</td><td>Ein Link, der sich in deinem Browser öffnet</td></tr>
+</tbody>
+</table>
+<p>Notizen werden von der Suche in der Seitenleiste und vom <a href="/docs/organize/filters">Filter</a> <code>has notes</code> durchsucht. In Dolisty gespeicherte E-Mails behalten Absender, Datum und Nachricht in den Notizen; siehe <a href="/docs/integrations/save-from-other-apps">Aus anderen Apps speichern</a>.</p>
+
+<h2>Dateien</h2>
+<p>Klicke auf dem Desktop und in der Web-App unter <span class="path">Dateien</span> auf <span class="path">Datei anhängen…</span>. Bilder und Textdateien werden in der Aufgabe in der Vorschau angezeigt und öffnen sich per Klick größer; andere Dateien öffnest du mit <span class="path">Öffnen</span> in ihrer eigenen App. <span class="path">Entfernen</span> löst eine Datei von der Aufgabe.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Die Datei wird in den Datenordner von Dolisty kopiert, neben <code>data.json</code>. So bleibt sie bei der Aufgabe, auch wenn du das Original löschst. Siehe <a href="/docs/data/privacy#where-your-data-is">wo dieser Ordner liegt</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Die Datei wird im Speicher des Browsers abgelegt, insgesamt bis zu einigen Megabyte. <span class="path">Herunterladen</span> speichert sie wieder als Datei.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Angehängte Dateien werden von der <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a> nicht übertragen; sie überträgt nur Aufgaben, Projekte und Filter. Lege große oder gemeinsam genutzte Dateien in einen geteilten Ordner und füge stattdessen einen Link in die Notizen ein.</p></div>
+
+<h2>Kommentare</h2>
+<p>Schreibe unter <span class="path">Kommentare</span> in <span class="path">Kommentar schreiben</span> und klicke auf <span class="path">Kommentar</span> (oder drücke <kbd>Enter</kbd>). Jeder Kommentar trägt ein Datum und lässt sich löschen. Das Suchfeld darüber findet Wörter in einem langen Verlauf, und der Filter <code>has comments</code> findet Aufgaben mit Kommentaren. In einem <a href="/docs/sync/shared-projects">geteilten Projekt</a> zeigt jeder Kommentar, wer ihn geschrieben hat, mit dem Namen aus <span class="path">Einstellungen → Geteilte Projekte → Dein Name</span>.</p>

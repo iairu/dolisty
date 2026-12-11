@@ -1,0 +1,39 @@
+<!--
+title: Import
+seo: Importați sarcini din Todoist, TickTick și altele
+description: Importați sarcini în Dolisty din Todoist, TickTick, orice CSV, calendare .ics, liste .txt și .md și copii de rezervă Dolisty sau 2DoListy ori lipiți o listă.
+-->
+<p>Deschideți <span class="path">Setări → Date → Import…</span> și alegeți un fișier. Dolisty recunoaște singur formatul și adaugă sarcinile la cele pe care le aveți; nimic nu este înlocuit, iar tot importul este un singur pas de anulare. Dintr-un terminal, <code>dolisty import &lt;file&gt;</code> face același lucru.</p>
+
+<h2>Formate</h2>
+<table>
+<thead><tr><th>Fișier</th><th>Ce se preia</th></tr></thead>
+<tbody>
+<tr><td>CSV Todoist (un proiect exportat ca șablon)</td><td>Sarcini, subsarcini după indentare, secțiuni, priorități, etichete, date, repetări, descrieri</td></tr>
+<tr><td>CSV de copie de rezervă TickTick</td><td>Listele și dosarele devin proiecte, plus etichete, subsarcini, priorități, date, repetări, sarcini finalizate</td></tr>
+<tr><td>Orice CSV cu o coloană de titlu (exporturi din Microsoft To Do și Outlook, Any.do, Google Tasks, foi de calcul)</td><td>Titlul, plus data și ora scadentă, prioritatea, etichetele, notele și starea de finalizare, dacă există aceste coloane</td></tr>
+<tr><td>Calendar <code>.ics</code></td><td>Sarcinile și evenimentele devin sarcini cu date și ore</td></tr>
+<tr><td>Liste <code>.txt</code> și <code>.md</code></td><td>O sarcină pe rând, cu subsarcini, proiecte și secțiuni, ca mai jos</td></tr>
+<tr><td>Copie de rezervă JSON Dolisty sau CSV Dolisty</td><td>Tot</td></tr>
+<tr><td>Copie de rezervă JSON 2DoListy</td><td>Tot ce era în vechea aplicație</td></tr>
+</tbody>
+</table>
+<p>Vedeți <a href="/docs/getting-started/switching">Mutarea din altă aplicație</a> pentru a afla unde găsiți exportul în fiecare aplicație.</p>
+
+<h2>Lipirea unei liste</h2>
+<p>Lipiți mai multe rânduri în câmpul de adăugare și fiecare rând devine o sarcină. Aceleași reguli se aplică la citirea fișierelor <code>.txt</code> și <code>.md</code> și pentru <code>dolisty add-list</code>:</p>
+<ul>
+<li>O liniuță, o steluță, un plus, un buline, un număr sau o casetă de bifat în față (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) marchează o sarcină; <code>[x]</code> înseamnă una finalizată.</li>
+<li>Rândurile indentate cu taburi sau spații sub o sarcină sunt subsarcinile ei.</li>
+<li>Un rând care se termină cu <code>:</code> și nu are liniuță este un titlu: un proiect dacă este la marginea din stânga, o secțiune dacă este sub un proiect.</li>
+<li>Rândurile fără liniuță de sub o sarcină sunt notele ei.</li>
+<li>Fiecare rând de sarcină poate folosi <a href="/docs/tasks/quick-add">sintaxa adăugării rapide</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>creează un proiect <em>Trip to Lisbon</em> cu o secțiune <em>Before</em>, sarcinile din ea cu o subsarcină și o sarcină fără secțiune. <kbd>Ctrl</kbd> <kbd>Z</kbd> anulează toată lipirea.</p>

@@ -1,0 +1,32 @@
+<!--
+title: Anteckningar, filer och kommentarer
+seo: Uppgiftsanteckningar i Markdown, bilagor och kommentarer
+description: Skriv anteckningar i Markdown på valfri uppgift, bifoga filer med förhandsvisning av bilder och text, och för en sökbar kommentarstråd, med författare i delade projekt.
+-->
+<h2>Anteckningar</h2>
+<p>Varje uppgift har anteckningar, skrivna i Markdown. Öppna uppgiften, klicka på <span class="path">Redigera</span> bredvid <span class="path">Anteckningar</span>, skriv, och klicka på <span class="path">Klar</span> för att se dem formaterade. Uppgiftslistan visar <em>Anteckningar</em> bredvid en uppgift som har sådana.</p>
+<table>
+<thead><tr><th>Skriv</th><th>Visas som</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Rubriker</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>fet</b>, <em>kursiv</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> eller <code>1. item</code></td><td>Listor</td></tr>
+<tr><td><code>[text](https://example.com)</code> eller en adress som den är</td><td>En länk som öppnas i webbläsaren</td></tr>
+</tbody>
+</table>
+<p>Sidofältets sökning och <a href="/docs/organize/filters">filtret</a> <code>has notes</code> söker i anteckningarna. Mejl som sparats i Dolisty behåller avsändare, datum och meddelande i anteckningarna; se <a href="/docs/integrations/save-from-other-apps">Spara från andra appar</a>.</p>
+
+<h2>Filer</h2>
+<p>I datorappen och webbappen klickar du på <span class="path">Bifoga en fil…</span> under <span class="path">Filer</span>. Bilder och textfiler förhandsvisas i uppgiften och öppnas större när du klickar; andra filer öppnas i sin egen app med <span class="path">Öppna</span>. <span class="path">Ta bort</span> tar bort en fil från uppgiften.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Dator">
+<p>Filen kopieras till Dolistys datamapp, bredvid <code>data.json</code>, så den finns kvar med uppgiften även om du raderar originalet. Se <a href="/docs/data/privacy#where-your-data-is">var den mappen ligger</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Filen sparas i webbläsarens lagring, upp till några megabyte totalt. <span class="path">Ladda ner</span> sparar den igen.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Bifogade filer synkas inte med <a href="/docs/sync/cloud-sync">molnsynk</a>, som bara för över uppgifter, projekt och filter. Lägg stora eller delade filer i en delad mapp och klistra in en länk i anteckningarna i stället.</p></div>
+
+<h2>Kommentarer</h2>
+<p>Under <span class="path">Kommentarer</span> skriver du i <span class="path">Skriv en kommentar</span> och klickar på <span class="path">Kommentar</span> (eller trycker på <kbd>Enter</kbd>). Varje kommentar är daterad och kan raderas. Sökfältet ovanför kommentarerna hittar ord i en lång tråd, och filtret <code>has comments</code> hittar uppgifter som har några. I ett <a href="/docs/sync/shared-projects">delat projekt</a> visar varje kommentar vem som skrev den, med namnet som angetts i <span class="path">Inställningar → Delade projekt → Ditt namn</span>.</p>

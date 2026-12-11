@@ -1,0 +1,34 @@
+<!--
+title: Geteilte Projekte
+seo: Ein Projekt teilen und Aufgaben zuweisen
+description: Teile ein Dolisty-Projekt mit anderen über eine verschlüsselte Datei in einem gemeinsamen WebDAV-Ordner. Weise Aufgaben mit +Name zu und sieh, wer kommentiert hat.
+-->
+<p>Ein Projekt lässt sich mit anderen Menschen teilen, die jeweils ihr eigenes Dolisty auf einer beliebigen Plattform nutzen. Auch hier gibt es keinen Dolisty-Server und kein Konto: Das Projekt liegt in einer verschlüsselten Datei in einem WebDAV-Ordner, den alle Mitglieder erreichen, etwa einem geteilten Nextcloud-Ordner oder einem NAS. Deine anderen Projekte werden nicht geteilt.</p>
+
+<h2>Ein Projekt teilen</h2>
+<ol class="steps">
+<li>Lege <span class="path">Einstellungen → Geteilte Projekte → Dein Name</span> fest, damit die anderen sehen, wer einen Kommentar geschrieben hat und für wen eine Aufgabe ist.</li>
+<li>Klicke in der Seitenleiste mit der rechten Maustaste auf das Projekt und wähle <span class="path">Projekt teilen…</span>.</li>
+<li>Gib die <span class="path">Dateiadresse</span> ein (zum Beispiel <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; bei einer Ordneradresse wird darin <code>dolisty.share</code> verwendet), deinen <span class="path">Benutzername</span>n und dein <span class="path">App-Passwort</span> sowie eine Passphrase mit mindestens 8 Zeichen. Klicke auf <span class="path">Teilen</span>.</li>
+<li>Schick den anderen die Adresse und die Passphrase, zum Beispiel mit <span class="path">Adresse kopieren</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Einstellungen, Geteilte Projekte: Dein Name und Einem geteilten Projekt beitreten" style="width:min(100%,820px)"></figure>
+
+<h2>Einem geteilten Projekt beitreten</h2>
+<p>Klicke unter <span class="path">Einstellungen → Geteilte Projekte</span> auf <span class="path">Einem geteilten Projekt beitreten…</span>, füge die Adresse und die Passphrase ein, die du bekommen hast, melde dich beim selben WebDAV-Server an und klicke auf <span class="path">Beitreten</span>. Das Projekt erscheint, sobald es gelesen wurde.</p>
+
+<h2>Aufgaben zuweisen</h2>
+<ul>
+<li>Tippe <code>+Anna</code> in die Schnelleingabe oder wähle im Aufgabenfenster unter <span class="path">Zugewiesen an</span> eine Person.</li>
+<li>Filtere mit <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> oder <code>unassigned</code>. Der fertige Filter <span class="path">Mir zugewiesen</span> ist unter <span class="path">+ Filter</span> nur einen Klick entfernt.</li>
+<li>Auch die <a href="/docs/integrations/command-line">Befehlszeile</a> und <a href="/docs/integrations/claude-mcp">Claude</a> zeigen die zuständige Person an und legen sie fest.</li>
+</ul>
+
+<h2>So funktioniert es</h2>
+<ul>
+<li>Nur die Aufgaben, Abschnitte und Kommentare dieses Projekts kommen in die Datei, verschlüsselt wie bei der <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a>.</li>
+<li>Jede Änderung wird Aufgabe für Aufgabe zusammengeführt (die neueste Änderung gewinnt). Löschungen bleiben innerhalb des Projekts, und eine Aufgabe, die aus dem Projekt verschoben wird, verschwindet aus den Kopien der anderen.</li>
+<li>Das Teilen läuft, solange die App geöffnet ist, auf den Handys, solange sie auf dem Bildschirm ist.</li>
+<li><span class="path">Nicht mehr teilen</span> in den Freigabeeinstellungen des Projekts verlässt die geteilte Datei; die Aufgaben bleiben auf deinem Gerät.</li>
+<li>App-Ordner von Dropbox lassen sich nicht teilen, daher braucht das Teilen WebDAV.</li>
+</ul>

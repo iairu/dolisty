@@ -1,0 +1,39 @@
+<!--
+title: Import
+seo: Import tasks from Todoist, TickTick and more
+description: Import tasks into Dolisty from Todoist, TickTick, any CSV, .ics calendars, .txt and .md lists, and Dolisty or 2DoListy backups, or paste a list.
+-->
+<p>Open <span class="path">Settings → Data → Import…</span> and pick a file. Dolisty recognises the format by itself and adds the tasks to what you have; nothing is replaced, and the whole import is one undo step. From a terminal, <code>dolisty import &lt;file&gt;</code> does the same.</p>
+
+<h2>Formats</h2>
+<table>
+<thead><tr><th>File</th><th>What comes across</th></tr></thead>
+<tbody>
+<tr><td>Todoist CSV (a project exported as a template)</td><td>Tasks, subtasks by indent, sections, priorities, labels, dates, repeats, descriptions</td></tr>
+<tr><td>TickTick backup CSV</td><td>Lists and folders as projects, tags, subtasks, priorities, dates, repeats, completed tasks</td></tr>
+<tr><td>Any CSV with a title column (Microsoft To Do and Outlook exports, Any.do, Google Tasks, spreadsheets)</td><td>Title, plus due date and time, priority, tags, notes and completed state when those columns exist</td></tr>
+<tr><td><code>.ics</code> calendar</td><td>To-dos and events as tasks with dates and times</td></tr>
+<tr><td><code>.txt</code> and <code>.md</code> lists</td><td>One task per line, with subtasks, projects and sections, as below</td></tr>
+<tr><td>Dolisty JSON backup or Dolisty CSV</td><td>Everything</td></tr>
+<tr><td>2DoListy JSON backup</td><td>Everything from the old app</td></tr>
+</tbody>
+</table>
+<p>See <a href="/docs/getting-started/switching">Move from another app</a> for where to find the export in each app.</p>
+
+<h2>Paste a list</h2>
+<p>Paste several lines into the add field and each line becomes a task. The same rules read <code>.txt</code> and <code>.md</code> files and <code>dolisty add-list</code>:</p>
+<ul>
+<li>A dash, star, plus, bullet, number or checkbox in front (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) marks a task; <code>[x]</code> is a completed one.</li>
+<li>Lines indented with tabs or spaces under a task are its subtasks.</li>
+<li>A line ending in <code>:</code> with no dash is a heading: a project at the left edge, a section under a project.</li>
+<li>Lines without a dash under a task are its notes.</li>
+<li>Each task line may use <a href="/docs/tasks/quick-add">quick-add syntax</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>makes a project <em>Trip to Lisbon</em> with a section <em>Before</em>, the tasks under it with a subtask, and a task with no section. <kbd>Ctrl</kbd> <kbd>Z</kbd> takes the whole paste back.</p>

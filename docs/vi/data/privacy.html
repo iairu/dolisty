@@ -1,0 +1,34 @@
+<!--
+title: Nơi lưu dữ liệu và quyền riêng tư
+nav: Vị trí dữ liệu và quyền riêng tư
+seo: Dolisty lưu dữ liệu của bạn ở đâu, và quyền riêng tư
+description: Tệp dữ liệu của Dolisty nằm ở đâu trên Windows, macOS, Linux, điện thoại và web, cách di chuyển nó, cách xoá mọi thứ, và những gì Dolisty không bao giờ gửi đi.
+-->
+<h2>Dữ liệu của bạn nằm ở đâu</h2>
+<table>
+<thead><tr><th>Nền tảng</th><th>Vị trí</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>Trong bộ nhớ riêng của ứng dụng</td></tr>
+<tr><td>Ứng dụng web</td><td>Bộ nhớ cục bộ của trình duyệt dành cho dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Tệp đính kèm được sao chép vào cùng thư mục. Đặt biến môi trường <code>DOLISTY_HOME</code> để lưu mọi thứ ở chỗ khác, như một thư mục được đồng bộ (mỗi lúc chỉ dùng một máy tính với tệp trong thư mục đồng bộ; với nhiều máy, hãy dùng <a href="/docs/sync">cơ chế đồng bộ của Dolisty</a>).</p>
+
+<h2>Dolisty gửi gì, và gửi cho ai</h2>
+<ul>
+<li><b>Không gửi gì cho chúng tôi.</b> Không có tài khoản, không có phân tích, không có báo cáo sự cố và không có máy chủ Dolisty.</li>
+<li><b>Đồng bộ qua Wi-Fi</b> chỉ đi tới các thiết bị của chính bạn, có mã hoá.</li>
+<li><b>Đồng bộ qua đám mây và dự án chia sẻ</b> lưu một tệp mã hoá trong thư mục Dropbox hoặc WebDAV của bạn, mà nhà cung cấp không đọc được.</li>
+<li><b>Trợ lý Ollama</b> chỉ giao tiếp với máy chủ Ollama mà bạn đã chọn.</li>
+<li><b>Các lịch bạn theo dõi</b> được tải về từ địa chỉ của chúng; <b>đồng bộ Google Calendar</b> giao tiếp với tài khoản Google của bạn.</li>
+<li><b>Ứng dụng AI (MCP)</b>, khi bạn bật, sẽ cung cấp cho ứng dụng AI những gì nó yêu cầu đọc.</li>
+<li><b>Webhook</b>, khi bạn thêm, sẽ gửi việc đã thay đổi tới địa chỉ bạn đã nhập.</li>
+<li>Ứng dụng web được máy chủ của dolisty.app phục vụ như mọi trang web khác; các việc của bạn không bao giờ rời khỏi trình duyệt.</li>
+</ul>
+<p>Trang <a href="https://dolisty.app/trust">Quyền riêng tư và độ tin cậy</a> có danh mục đầy đủ về dữ liệu, thông báo theo GDPR và CCPA, và một lời giải thích thẳng thắn về vị trí của Dolisty đối với SOC 2.</p>
+
+<h2>Xoá mọi thứ</h2>
+<p><span class="path">Cài đặt → Vùng nguy hiểm → Xoá toàn bộ dữ liệu…</span> xoá các việc và tệp đính kèm trên thiết bị đó, đồng thời tắt đồng bộ qua Wi-Fi và qua đám mây. Thao tác này không thể hoàn tác, nên hãy xuất một bản sao lưu trước nếu bạn có thể cần lại chúng. Nó không xoá bản sao trong thư mục đám mây hay trên các thiết bị khác của bạn.</p>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi" data-docs="/hi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty को Google Calendar के साथ मुफ़्त सिंक करें · Dolisty दस्तावेज़</title>
+<meta name="description" content="किसी भी Dolisty कैलेंडर दृश्य का Google Calendar, iCloud, Fastmail या Nextcloud के साथ दोतरफ़ा सिंक, समय वाले और कई दिन के कार्यों सहित, बिना किसी पेड API के।">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty को Google Calendar के साथ मुफ़्त सिंक करें · Dolisty दस्तावेज़">
+<meta property="og:description" content="किसी भी Dolisty कैलेंडर दृश्य का Google Calendar, iCloud, Fastmail या Nextcloud के साथ दोतरफ़ा सिंक, समय वाले और कई दिन के कार्यों सहित, बिना किसी पेड API के।">
+<meta property="og:url" content="https://dolisty.app/hi/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty दस्तावेज़: Windows, Mac, Linux, Android, iPhone और वेब पर हर सुविधा के लिए गाइड।">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty को Google Calendar के साथ मुफ़्त सिंक करें · Dolisty दस्तावेज़">
+<meta name="twitter:description" content="किसी भी Dolisty कैलेंडर दृश्य का Google Calendar, iCloud, Fastmail या Nextcloud के साथ दोतरफ़ा सिंक, समय वाले और कई दिन के कार्यों सहित, बिना किसी पेड API के।">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hi/docs/integrations/google-calendar#page","url":"https://dolisty.app/hi/docs/integrations/google-calendar","name":"Google Calendar और CalDAV सिंक","headline":"Google Calendar और CalDAV सिंक","description":"किसी भी Dolisty कैलेंडर दृश्य का Google Calendar, iCloud, Fastmail या Nextcloud के साथ दोतरफ़ा सिंक, समय वाले और कई दिन के कार्यों सहित, बिना किसी पेड API के।","inLanguage":"hi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"दस्तावेज़","item":"https://dolisty.app/hi/docs"},{"@type":"ListItem","position":3,"name":"इंटीग्रेशन","item":"https://dolisty.app/hi/docs/integrations"},{"@type":"ListItem","position":4,"name":"Google Calendar सिंक","item":"https://dolisty.app/hi/docs/integrations/google-calendar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"क्या Google Calendar सिंक का कोई खर्च है?","acceptedAnswer":{"@type":"Answer","text":"नहीं। Dolisty वह CalDAV पहुँच इस्तेमाल करता है जो हर Google खाते में होती है, ऐप पासवर्ड के साथ, Google का पेड Calendar API नहीं, और बीच में कोई Dolisty सर्वर नहीं है।"}},{"@type":"Question","name":"Dolisty को मेरे Google पासवर्ड की जगह ऐप पासवर्ड क्यों चाहिए?","acceptedAnswer":{"@type":"Answer","text":"Google ऐप को आपके सामान्य पासवर्ड से कैलेंडर में साइन इन नहीं करने देता। ऐप पासवर्ड केवल इसी काम आता है, इसे myaccount.google.com/apppasswords पर कभी भी रद्द किया जा सकता है, और यह आपके कंप्यूटर पर रखा जाता है (और अगर आप क्लाउड सिंक इस्तेमाल करते हैं तो आपकी एन्क्रिप्टेड क्लाउड सिंक फ़ाइल में)।"}},{"@type":"Question","name":"क्या मैं अपने फ़ोन पर सिंक कर सकता हूँ?","acceptedAnswer":{"@type":"Answer","text":"कैलेंडर सिंक डेस्कटॉप ऐप में चलता है। सिंक हुए इवेंट आपके फ़ोन पर Google Calendar में किसी भी दूसरे इवेंट की तरह दिखते हैं, और आपके कार्य Dolisty के अपने सिंक से Dolisty फ़ोन ऐप तक पहुँचते हैं।"}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">सामग्री पर जाएँ</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hi/docs">दस्तावेज़</a>
+    <button type="button" class="search-btn" data-search-open aria-label="दस्तावेज़ों में खोजें"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>दस्तावेज़ों में खोजें</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">सुविधाएँ</a>
+      <a href="/app/" class="opt">वेब ऐप</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">डाउनलोड</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="दस्तावेज़ मेनू"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="दस्तावेज़ों के भाग">
+    <div class="tabs__in">
+      <a href="/hi/docs/getting-started">शुरुआत करें</a>
+      <a href="/hi/docs/tasks">कार्य</a>
+      <a href="/hi/docs/organize">व्यवस्थित करें</a>
+      <a href="/hi/docs/views">दृश्य</a>
+      <a href="/hi/docs/focus">फ़ोकस और गेम मोड</a>
+      <a href="/hi/docs/sync">सिंक और साझा करना</a>
+      <a href="/hi/docs/integrations" aria-current="true">इंटीग्रेशन</a>
+      <a href="/hi/docs/data">आपका डेटा</a>
+      <a href="/hi/docs/customize">अपने अनुसार बनाएँ</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="दस्तावेज़">
+    <nav>
+<a class="side__home" href="/hi/docs">दस्तावेज़ों का मुखपृष्ठ</a>
+<details class="side__sec"><summary>शुरुआत करें</summary><ul><li><a href="/hi/docs/getting-started">अवलोकन</a></li><li><a href="/hi/docs/getting-started/install">Dolisty इंस्टॉल करें</a></li><li><a href="/hi/docs/getting-started/first-steps">आपके पहले दस मिनट</a></li><li><a href="/hi/docs/getting-started/web-app">वेब ऐप</a></li><li><a href="/hi/docs/getting-started/phone-apps">फ़ोन ऐप</a></li><li><a href="/hi/docs/getting-started/switching">किसी दूसरे ऐप से आएँ</a></li></ul></details>
+<details class="side__sec"><summary>कार्य</summary><ul><li><a href="/hi/docs/tasks">अवलोकन</a></li><li><a href="/hi/docs/tasks/quick-add">त्वरित जोड़</a></li><li><a href="/hi/docs/tasks/task-window">कार्य विंडो</a></li><li><a href="/hi/docs/tasks/subtasks-and-mind-map">उप-कार्य और माइंड मैप</a></li><li><a href="/hi/docs/tasks/dates-and-repeats">तारीखें और दोहराव</a></li><li><a href="/hi/docs/tasks/reminders">रिमाइंडर</a></li><li><a href="/hi/docs/tasks/notes-files-comments">नोट्स, फ़ाइलें और टिप्पणियाँ</a></li><li><a href="/hi/docs/tasks/bulk-undo-history">एक साथ बदलाव, पूर्ववत और इतिहास</a></li><li><a href="/hi/docs/tasks/templates">टेम्पलेट</a></li></ul></details>
+<details class="side__sec"><summary>व्यवस्थित करें</summary><ul><li><a href="/hi/docs/organize">अवलोकन</a></li><li><a href="/hi/docs/organize/smart-views">स्मार्ट व्यू</a></li><li><a href="/hi/docs/organize/projects-and-sections">प्रोजेक्ट, सेक्शन और समूह</a></li><li><a href="/hi/docs/organize/tags">टैग</a></li><li><a href="/hi/docs/organize/filters">सहेजे गए फ़िल्टर</a></li></ul></details>
+<details class="side__sec"><summary>दृश्य</summary><ul><li><a href="/hi/docs/views">अवलोकन</a></li><li><a href="/hi/docs/views/list">सूची दृश्य</a></li><li><a href="/hi/docs/views/board">बोर्ड दृश्य</a></li><li><a href="/hi/docs/views/calendar">कैलेंडर दृश्य</a></li><li><a href="/hi/docs/views/matrix">प्राथमिकता मैट्रिक्स</a></li><li><a href="/hi/docs/views/timeline">टाइमलाइन</a></li><li><a href="/hi/docs/views/plan-my-day">मेरा दिन योजना बनाएँ</a></li></ul></details>
+<details class="side__sec"><summary>फ़ोकस और गेम मोड</summary><ul><li><a href="/hi/docs/focus">अवलोकन</a></li><li><a href="/hi/docs/focus/focus-timer">फ़ोकस टाइमर</a></li><li><a href="/hi/docs/focus/habits">आदतें</a></li><li><a href="/hi/docs/focus/karma">कर्म और उपलब्धियाँ</a></li><li><a href="/hi/docs/focus/statistics">आँकड़े</a></li></ul></details>
+<details class="side__sec"><summary>सिंक और साझा करना</summary><ul><li><a href="/hi/docs/sync">अवलोकन</a></li><li><a href="/hi/docs/sync/wifi-sync">Wi-Fi सिंक</a></li><li><a href="/hi/docs/sync/cloud-sync">क्लाउड सिंक</a></li><li><a href="/hi/docs/sync/shared-projects">साझा प्रोजेक्ट</a></li></ul></details>
+<details class="side__sec" open><summary>इंटीग्रेशन</summary><ul><li><a href="/hi/docs/integrations">अवलोकन</a></li><li><a href="/hi/docs/integrations/integrations-page">इंटीग्रेशन पेज <span class="dot-new" title="नया">नया</span></a></li><li><a href="/hi/docs/integrations/calendar-feeds">कैलेंडर फ़ीड</a></li><li><a href="/hi/docs/integrations/google-calendar" aria-current="page">Google Calendar सिंक <span class="dot-new" title="नया">नया</span></a></li><li><a href="/hi/docs/integrations/assistant">सहायक (Ollama)</a></li><li><a href="/hi/docs/integrations/claude-mcp">AI ऐप (MCP)</a></li><li><a href="/hi/docs/integrations/webhooks">वेबहुक <span class="dot-new" title="नया">नया</span></a></li><li><a href="/hi/docs/integrations/save-from-other-apps">दूसरे ऐप्स से सहेजें</a></li><li><a href="/hi/docs/integrations/command-line">कमांड लाइन</a></li></ul></details>
+<details class="side__sec"><summary>आपका डेटा</summary><ul><li><a href="/hi/docs/data">अवलोकन</a></li><li><a href="/hi/docs/data/import">आयात</a></li><li><a href="/hi/docs/data/export-and-backups">निर्यात और बैकअप</a></li><li><a href="/hi/docs/data/privacy">डेटा की जगह और गोपनीयता</a></li></ul></details>
+<details class="side__sec"><summary>अपने अनुसार बनाएँ</summary><ul><li><a href="/hi/docs/customize">अवलोकन</a></li><li><a href="/hi/docs/customize/themes-and-appearance">थीम और रूप-रंग</a></li><li><a href="/hi/docs/customize/languages">भाषाएँ</a></li><li><a href="/hi/docs/customize/keyboard-shortcuts">कीबोर्ड शॉर्टकट</a></li><li><a href="/hi/docs/customize/settings">सेटिंग्स संदर्भ</a></li></ul></details>
+<details class="side__sec"><summary>मदद पाएँ</summary><ul><li><a href="/hi/docs/help">अवलोकन</a></li><li><a href="/hi/docs/help/troubleshooting">समस्या निवारण</a></li><li><a href="/hi/docs/help/whats-new">क्या नया है</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="ब्रेडक्रंब"><ol><li><a href="/">Dolisty</a></li><li><a href="/hi/docs">दस्तावेज़</a></li><li><a href="/hi/docs/integrations">इंटीग्रेशन</a></li><li><span aria-current="page">Google Calendar सिंक</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Google Calendar और CalDAV सिंक</h1><span class="badge-new">0.5.7 में नया</span>
+        <p class="lede">किसी भी Dolisty कैलेंडर दृश्य का Google Calendar, iCloud, Fastmail या Nextcloud के साथ दोतरफ़ा सिंक, समय वाले और कई दिन के कार्यों सहित, बिना किसी पेड API के।</p>
+      </header>
+      <div class="prose">
+<p>Dolisty 0.5.7 किसी भी कैलेंडर दृश्य को Google, iCloud, Fastmail, Nextcloud या किसी भी दूसरे CalDAV सर्वर के कैलेंडर के साथ मिलाकर रख सकता है। कैलेंडर दृश्य में <span class="path">आगामी</span> खोलें, उसे सिंक करें, और वे कार्य आपके फ़ोन पर, वेब पर और उसे पढ़ने वाले हर ऐप में Google Calendar में दिखने लगते हैं। वहाँ किए गए बदलाव Dolisty में वापस आते हैं। यह Google से उसी तरह बात करता है जैसे कैलेंडर ऐप हमेशा से करते आए हैं (CalDAV, ऐप पासवर्ड के साथ), Google के पेड Calendar API से नहीं, और इसके लिए किसी Dolisty सर्वर की ज़रूरत नहीं है।</p>
+
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="प्लेटफ़ॉर्म"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows, Mac और Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios web">फ़ोन और वेब</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows, Mac और Linux</p>
+<p>कैलेंडर सिंक डेस्कटॉप ऐप में है। यह तब चलता है जब Dolisty खुला हो।</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios web"><p class="os-tabs__label">फ़ोन और वेब</p>
+<p>कैलेंडर सिंक केवल Windows, Mac और Linux ऐप में है। इसे किसी कंप्यूटर पर सेट करें: तब सिंक हुए कार्य आपके फ़ोन पर भी Google Calendar में दिखते हैं। अगर आप <a href="/hi/docs/sync/cloud-sync">क्लाउड सिंक</a> इस्तेमाल करते हैं, तो कैलेंडर सिंक की सेटिंग्स एन्क्रिप्टेड फ़ाइल के अंदर आपके दूसरे कंप्यूटरों तक पहुँच जाती हैं।</p>
+</div>
+</div>
+
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>किसी कैलेंडर दृश्य से शुरू करें</h2>
+<ol class="steps">
+<li>वह सूची खोलें जो आप अपने कैलेंडर में चाहते हैं, जैसे <span class="path">आगामी</span>, कोई प्रोजेक्ट, कोई टैग या कोई सहेजा गया फ़िल्टर, और उसे <a href="/hi/docs/views/calendar">कैलेंडर दृश्य</a> (<kbd>V</kbd> <kbd>C</kbd>) में बदलें।</li>
+<li>कैलेंडर की पट्टी के दाएँ सिरे पर <span class="path">सिंक करें…</span> पर क्लिक करें और <span class="path">Google Calendar के साथ सिंक करें…</span> या <span class="path">iCloud, Fastmail, Nextcloud या CalDAV के साथ सिंक करें…</span> चुनें।</li>
+<li>Dolisty <span class="path">सेटिंग्स → कैलेंडर सिंक</span> खोलता है, जिसमें <span class="path">कैलेंडर दृश्य</span> के नीचे वह दृश्य और <span class="path">इसके साथ सिंक करें</span> के नीचे वह सेवा पहले से चुनी होती है।</li>
+</ol>
+<p>किसी दृश्य के सिंक होने के बाद उसके बटन पर <span class="path">सिंक हुआ · N</span> लिखा होता है। आप <span class="path">सेटिंग्स → कैलेंडर सिंक</span> से भी शुरू कर सकते हैं और वहाँ दृश्य चुन सकते हैं: सभी कार्य, आगामी, आज, इनबॉक्स, कभी-न-कभी, कोई भी प्रोजेक्ट, कोई भी सहेजा गया फ़िल्टर या कोई भी टैग।</p>
+
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Google Calendar जोड़ें</h2>
+<p>Google कैलेंडर ऐप को <em>ऐप पासवर्ड</em> से अंदर आने देता है, जो केवल Dolisty के लिए एक अलग पासवर्ड है और जिसे आप कभी भी रद्द कर सकते हैं। यह मुफ़्त है और इसके लिए किसी Google Cloud प्रोजेक्ट की ज़रूरत नहीं है।</p>
+<ol class="steps">
+<li>अपने Google खाते के लिए 2-चरण सत्यापन चालू करें, अगर वह पहले से चालू नहीं है। फिर Dolisty में <span class="path">ऐप पासवर्ड बनाएँ</span> पर क्लिक करें, जो <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a> खोलता है, और Dolisty नाम से एक पासवर्ड बनाएँ।</li>
+<li><span class="path">Gmail पता</span> और <span class="path">ऐप पासवर्ड</span> भरें।</li>
+<li>वैकल्पिक, आपके मुख्य कैलेंडर के अलावा दूसरे कैलेंडर के लिए: <span class="path">सिंक करने के लिए कैलेंडर चुनें</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>) खोलें, कैलेंडर चुनें और <span class="path">सहेजें</span> पर क्लिक करें। फिर उनकी ID <span class="path">दूसरे कैलेंडर</span> में चिपकाएँ, हर पंक्ति में एक। किसी कैलेंडर की ID आपको Google Calendar में <span class="path">सेटिंग → वह कैलेंडर → कैलेंडर इंटीग्रेट करें → कैलेंडर आईडी</span> में मिलती है। आपका मुख्य कैलेंडर इस चरण के बिना मिल जाता है।</li>
+<li><span class="path">कैलेंडर खोजें</span> पर क्लिक करें।</li>
+<li>चुने गए दृश्य के लिए Google कैलेंडर चुनें और <span class="path">कैलेंडर सिंक शुरू करें</span> पर क्लिक करें।</li>
+</ol>
+<p>एक साथ कई प्रोजेक्ट सिंक करने के लिए, हर एक को अपने Google कैलेंडर के साथ, इसकी जगह <span class="path">प्रोजेक्ट और उनके Google कैलेंडर</span> इस्तेमाल करें: प्रोजेक्ट चुनें, हर एक के लिए कैलेंडर चुनें और <span class="path">चुने गए प्रोजेक्ट सिंक करना शुरू करें</span> पर क्लिक करें। <span class="path">इसके लिए नया प्रोजेक्ट:</span> उस Google कैलेंडर के लिए Dolisty प्रोजेक्ट बनाता है जिसका अभी कोई प्रोजेक्ट नहीं है।</p>
+<div class="callout warn"><p><b>जानने लायक बात।</b> Google कैलेंडर में केवल इवेंट होते हैं, to-do नहीं। नए Google कैलेंडर पहले Google Calendar में ही बनाने होते हैं। ऑफ़िस और स्कूल के खाते अक्सर ऐप पासवर्ड रोकते हैं; अपने एडमिनिस्ट्रेटर से पूछें, या <a href="/hi/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">लाइव .ics फ़ाइल</a> इस्तेमाल करें। अगर Google कभी कनेक्शन से मना करता है, तो Dolisty यह बताता है और इसकी जगह लाइव फ़ाइल सुझाता है।</p></div>
+
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud और दूसरे CalDAV सर्वर</h2>
+<p><span class="path">इसके साथ सिंक करें</span> के नीचे सेवा चुनें, अपने खाते के नाम और एक ऐप पासवर्ड से साइन इन करें (iCloud और Fastmail अपनी खाता सेटिंग्स में ऐप पासवर्ड बनाते हैं; Nextcloud <span class="path">Settings → Security</span> में), <span class="path">कैलेंडर खोजें</span> पर क्लिक करें, एक चुनें और <span class="path">कैलेंडर सिंक शुरू करें</span> पर क्लिक करें। <span class="path">दूसरा CalDAV</span> सर्वर का पता भी पूछता है।</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>क्या सिंक होता है</h2>
+<ul>
+<li>आपके सिंक किए गए दृश्य के कार्य, और कुछ नहीं।</li>
+<li>शीर्षक, नोट्स, तारीख और समय, अवधि, प्राथमिकता, टैग (श्रेणियों के रूप में) और दोहराव।</li>
+<li>समय वाले कार्य अपनी <a href="/hi/docs/tasks/dates-and-repeats#durations">अवधि</a> के इवेंट बन जाते हैं। केवल तारीख वाले कार्य पूरे दिन के इवेंट बन जाते हैं। कई दिन की अवधि वाला कार्य, या जिसकी अंतिम तिथि उसकी तारीख के बाद है, उन दिनों में फैला इवेंट बन जाता है।</li>
+<li>किसी भी ऐप में किए गए बदलाव: इवेंट खिसकाने से कार्य की तारीख और समय बदलते हैं, उसका नाम बदलने से कार्य का नाम बदलता है। जब दोनों तरफ़ बदलाव हुआ हो, तो नया बदलाव मान्य होता है।</li>
+</ul>
+<p>Dolisty हर 60 सेकंड में बदलाव देखता है और आपके बदलाव करने के लगभग 3 सेकंड बाद उन्हें भेजता है। हर सिंक के साथ <span class="path">अभी सिंक करें</span> और <span class="path">रोकें</span> होते हैं। रोकने पर कैलेंडर जैसा है वैसा ही रहता है।</p>
+
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>इवेंट कार्यों के रूप में</h2>
+<p><span class="path">सेटिंग्स → कैलेंडर सिंक → कैलेंडर इवेंट</span> तय करता है कि दूसरे ऐप में बनाए गए इवेंट का क्या होगा:</p>
+<ul>
+<li><b>उन्हें कार्यों के बगल में दिखाएँ</b> (डिफ़ॉल्ट): वे Dolisty के कैलेंडर दृश्यों में धूसर रंग में दिखते हैं, <a href="/hi/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">फ़ॉलो किए गए कैलेंडर</a> की तरह।</li>
+<li><b>हर इवेंट एक कार्य है</b>: सिंक किए गए कैलेंडर का हर इवेंट एक कार्य बन जाता है, और तारीख वाला हर कार्य एक इवेंट होता है (समय न होने पर पूरे दिन का)। कार्य पर टिक लगाने से उसका इवेंट बना रहता है।</li>
+</ul>
+
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>सवाल</h2>
+<details class="faq"><summary>क्या Google Calendar सिंक का कोई खर्च है?</summary>
+<p>नहीं। Dolisty वह CalDAV पहुँच इस्तेमाल करता है जो हर Google खाते में होती है, ऐप पासवर्ड के साथ, Google का पेड Calendar API नहीं, और बीच में कोई Dolisty सर्वर नहीं है।</p></details>
+<details class="faq"><summary>Dolisty को मेरे Google पासवर्ड की जगह ऐप पासवर्ड क्यों चाहिए?</summary>
+<p>Google ऐप को आपके सामान्य पासवर्ड से कैलेंडर में साइन इन नहीं करने देता। ऐप पासवर्ड केवल इसी काम आता है, इसे myaccount.google.com/apppasswords पर कभी भी रद्द किया जा सकता है, और यह आपके कंप्यूटर पर रखा जाता है (और अगर आप क्लाउड सिंक इस्तेमाल करते हैं तो आपकी एन्क्रिप्टेड क्लाउड सिंक फ़ाइल में)।</p></details>
+<details class="faq"><summary>क्या मैं अपने फ़ोन पर सिंक कर सकता हूँ?</summary>
+<p>कैलेंडर सिंक डेस्कटॉप ऐप में चलता है। सिंक हुए इवेंट आपके फ़ोन पर Google Calendar में किसी भी दूसरे इवेंट की तरह दिखते हैं, और आपके कार्य <a href="/hi/docs/sync">Dolisty के अपने सिंक</a> से Dolisty फ़ोन ऐप तक पहुँचते हैं।</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>2026-12-11 को अपडेट किया गया</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hi/integrations/google-calendar.html">इस पेज को GitHub पर संपादित करें</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">कुछ गलत है या छूट गया है? हमें बताएँ</a>
+      </div>
+      <nav class="pager" aria-label="पिछला और अगला पेज">
+        <a class="pager__prev" href="/hi/docs/integrations/calendar-feeds" rel="prev"><span>पिछला</span><b>कैलेंडर फ़ीड</b></a>
+        <a class="pager__next" href="/hi/docs/integrations/assistant" rel="next"><span>अगला</span><b>सहायक (Ollama)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="इस पेज पर">
+    <p class="toc__title">इस पेज पर</p>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">किसी कैलेंडर दृश्य से शुरू करें</a></li><li class="l2"><a href="#connect-google-calendar">Google Calendar जोड़ें</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud और दूसरे CalDAV सर्वर</a></li><li class="l2"><a href="#what-syncs">क्या सिंक होता है</a></li><li class="l2"><a href="#events-as-tasks">इवेंट कार्यों के रूप में</a></li><li class="l2"><a href="#questions">सवाल</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” के लिए कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ, या &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub पर पूछें&lt;/a&gt;।">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="दस्तावेज़ों में खोजें">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="दस्तावेज़ों में खोजें, जैसे repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="दस्तावेज़ों में खोजें"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>हर पेज में खोजने के लिए टाइप करें, या किसी भाग पर जाएँ:</p>
+        <div class="search__quick"><a href="/hi/docs/getting-started">शुरुआत करें</a><a href="/hi/docs/tasks">कार्य</a><a href="/hi/docs/organize">व्यवस्थित करें</a><a href="/hi/docs/views">दृश्य</a><a href="/hi/docs/focus">फ़ोकस और गेम मोड</a><a href="/hi/docs/sync">सिंक और साझा करना</a><a href="/hi/docs/integrations">इंटीग्रेशन</a><a href="/hi/docs/data">आपका डेटा</a><a href="/hi/docs/customize">अपने अनुसार बनाएँ</a><a href="/hi/docs/help">मदद पाएँ</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स।</span>
+    <nav aria-label="Footer">
+      <a href="/hi/docs">दस्तावेज़</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">प्रतिक्रिया भेजें</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">रिलीज़</a>
+      <a href="/feature-gaps">कमी वाली सुविधाएँ</a>
+      <a href="/trust">गोपनीयता और भरोसा</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

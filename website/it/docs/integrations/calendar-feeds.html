@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it" data-docs="/it/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed del calendario: esportazione .ics e iscrizioni · Documentazione Dolisty</title>
+<meta name="description" content="Tieni qualsiasi vista calendario di Dolisty in un file .ics bidirezionale sempre aggiornato, salva una copia .ics delle attività con data e mostra eventi di Google, Outlook e iCloud.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/it/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/calendar-feeds">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/calendar-feeds">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Feed del calendario: esportazione .ics e iscrizioni · Documentazione Dolisty">
+<meta property="og:description" content="Tieni qualsiasi vista calendario di Dolisty in un file .ics bidirezionale sempre aggiornato, salva una copia .ics delle attività con data e mostra eventi di Google, Outlook e iCloud.">
+<meta property="og:url" content="https://dolisty.app/it/docs/integrations/calendar-feeds">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentazione di Dolisty: guide per ogni funzione su Windows, Mac, Linux, Android, iPhone e web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Feed del calendario: esportazione .ics e iscrizioni · Documentazione Dolisty">
+<meta name="twitter:description" content="Tieni qualsiasi vista calendario di Dolisty in un file .ics bidirezionale sempre aggiornato, salva una copia .ics delle attività con data e mostra eventi di Google, Outlook e iCloud.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/it/docs/integrations/calendar-feeds#page","url":"https://dolisty.app/it/docs/integrations/calendar-feeds","name":"Feed del calendario (.ics)","headline":"Feed del calendario (.ics)","description":"Tieni qualsiasi vista calendario di Dolisty in un file .ics bidirezionale sempre aggiornato, salva una copia .ics delle attività con data e mostra eventi di Google, Outlook e iCloud.","inLanguage":"it","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/calendar-feeds#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentazione","item":"https://dolisty.app/it/docs"},{"@type":"ListItem","position":3,"name":"Integrazioni","item":"https://dolisty.app/it/docs/integrations"},{"@type":"ListItem","position":4,"name":"Feed del calendario","item":"https://dolisty.app/it/docs/integrations/calendar-feeds"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Vai al contenuto</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/it/docs">Documentazione</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Cerca nella documentazione"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cerca nella documentazione</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funzionalità</a>
+      <a href="/app/" class="opt">App web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Lingua"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Italiano</span></summary><ul><li><a href="/docs/integrations/calendar-feeds" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/calendar-feeds" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/calendar-feeds" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/calendar-feeds" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/calendar-feeds" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/calendar-feeds" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/calendar-feeds" hreflang="it" lang="it" aria-current="true">Italiano</a></li><li><a href="/hu/docs/integrations/calendar-feeds" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/calendar-feeds" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/calendar-feeds" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/calendar-feeds" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/calendar-feeds" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/calendar-feeds" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/calendar-feeds" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/calendar-feeds" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/calendar-feeds" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/calendar-feeds" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/calendar-feeds" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/calendar-feeds" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/calendar-feeds" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/calendar-feeds" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/calendar-feeds" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/calendar-feeds" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Scarica</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu della documentazione"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sezioni della documentazione">
+    <div class="tabs__in">
+      <a href="/it/docs/getting-started">Per iniziare</a>
+      <a href="/it/docs/tasks">Attività</a>
+      <a href="/it/docs/organize">Organizzazione</a>
+      <a href="/it/docs/views">Viste</a>
+      <a href="/it/docs/focus">Concentrazione e modalità gioco</a>
+      <a href="/it/docs/sync">Sincronizzazione e condivisione</a>
+      <a href="/it/docs/integrations" aria-current="true">Integrazioni</a>
+      <a href="/it/docs/data">I tuoi dati</a>
+      <a href="/it/docs/customize">Personalizzazione</a>
+      <a href="/it/docs/help">Assistenza</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentazione">
+    <nav>
+<a class="side__home" href="/it/docs">Home della documentazione</a>
+<details class="side__sec"><summary>Per iniziare</summary><ul><li><a href="/it/docs/getting-started">Panoramica</a></li><li><a href="/it/docs/getting-started/install">Installa Dolisty</a></li><li><a href="/it/docs/getting-started/first-steps">I tuoi primi dieci minuti</a></li><li><a href="/it/docs/getting-started/web-app">L'app web</a></li><li><a href="/it/docs/getting-started/phone-apps">App per telefono</a></li><li><a href="/it/docs/getting-started/switching">Passa da un'altra app</a></li></ul></details>
+<details class="side__sec"><summary>Attività</summary><ul><li><a href="/it/docs/tasks">Panoramica</a></li><li><a href="/it/docs/tasks/quick-add">Aggiunta rapida</a></li><li><a href="/it/docs/tasks/task-window">La finestra dell'attività</a></li><li><a href="/it/docs/tasks/subtasks-and-mind-map">Sottoattività e mappa mentale</a></li><li><a href="/it/docs/tasks/dates-and-repeats">Date e ripetizioni</a></li><li><a href="/it/docs/tasks/reminders">Promemoria</a></li><li><a href="/it/docs/tasks/notes-files-comments">Note, file e commenti</a></li><li><a href="/it/docs/tasks/bulk-undo-history">Modifica multipla, annulla e cronologia</a></li><li><a href="/it/docs/tasks/templates">Modelli</a></li></ul></details>
+<details class="side__sec"><summary>Organizzazione</summary><ul><li><a href="/it/docs/organize">Panoramica</a></li><li><a href="/it/docs/organize/smart-views">Viste smart</a></li><li><a href="/it/docs/organize/projects-and-sections">Progetti, sezioni e gruppi</a></li><li><a href="/it/docs/organize/tags">Etichette</a></li><li><a href="/it/docs/organize/filters">Filtri salvati</a></li></ul></details>
+<details class="side__sec"><summary>Viste</summary><ul><li><a href="/it/docs/views">Panoramica</a></li><li><a href="/it/docs/views/list">Vista elenco</a></li><li><a href="/it/docs/views/board">Vista bacheca</a></li><li><a href="/it/docs/views/calendar">Vista calendario</a></li><li><a href="/it/docs/views/matrix">Matrice delle priorità</a></li><li><a href="/it/docs/views/timeline">Sequenza temporale</a></li><li><a href="/it/docs/views/plan-my-day">Pianifica la giornata</a></li></ul></details>
+<details class="side__sec"><summary>Concentrazione e modalità gioco</summary><ul><li><a href="/it/docs/focus">Panoramica</a></li><li><a href="/it/docs/focus/focus-timer">Timer di concentrazione</a></li><li><a href="/it/docs/focus/habits">Abitudini</a></li><li><a href="/it/docs/focus/karma">Karma e obiettivi</a></li><li><a href="/it/docs/focus/statistics">Statistiche</a></li></ul></details>
+<details class="side__sec"><summary>Sincronizzazione e condivisione</summary><ul><li><a href="/it/docs/sync">Panoramica</a></li><li><a href="/it/docs/sync/wifi-sync">Sincronizzazione via Wi-Fi</a></li><li><a href="/it/docs/sync/cloud-sync">Sincronizzazione cloud</a></li><li><a href="/it/docs/sync/shared-projects">Progetti condivisi</a></li></ul></details>
+<details class="side__sec" open><summary>Integrazioni</summary><ul><li><a href="/it/docs/integrations">Panoramica</a></li><li><a href="/it/docs/integrations/integrations-page">Pagina Integrazioni <span class="dot-new" title="nuovo">nuovo</span></a></li><li><a href="/it/docs/integrations/calendar-feeds" aria-current="page">Feed del calendario</a></li><li><a href="/it/docs/integrations/google-calendar">Sincronizzazione Google Calendar <span class="dot-new" title="nuovo">nuovo</span></a></li><li><a href="/it/docs/integrations/assistant">Assistente (Ollama)</a></li><li><a href="/it/docs/integrations/claude-mcp">App di IA (MCP)</a></li><li><a href="/it/docs/integrations/webhooks">Webhook <span class="dot-new" title="nuovo">nuovo</span></a></li><li><a href="/it/docs/integrations/save-from-other-apps">Salvare da altre app</a></li><li><a href="/it/docs/integrations/command-line">Riga di comando</a></li></ul></details>
+<details class="side__sec"><summary>I tuoi dati</summary><ul><li><a href="/it/docs/data">Panoramica</a></li><li><a href="/it/docs/data/import">Importazione</a></li><li><a href="/it/docs/data/export-and-backups">Esportazione e backup</a></li><li><a href="/it/docs/data/privacy">Posizione dei dati e privacy</a></li></ul></details>
+<details class="side__sec"><summary>Personalizzazione</summary><ul><li><a href="/it/docs/customize">Panoramica</a></li><li><a href="/it/docs/customize/themes-and-appearance">Temi e aspetto</a></li><li><a href="/it/docs/customize/languages">Lingue</a></li><li><a href="/it/docs/customize/keyboard-shortcuts">Scorciatoie da tastiera</a></li><li><a href="/it/docs/customize/settings">Guida alle impostazioni</a></li></ul></details>
+<details class="side__sec"><summary>Assistenza</summary><ul><li><a href="/it/docs/help">Panoramica</a></li><li><a href="/it/docs/help/troubleshooting">Risoluzione dei problemi</a></li><li><a href="/it/docs/help/whats-new">Novità</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Percorso"><ol><li><a href="/">Dolisty</a></li><li><a href="/it/docs">Documentazione</a></li><li><a href="/it/docs/integrations">Integrazioni</a></li><li><span aria-current="page">Feed del calendario</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Feed del calendario (.ics)</h1>
+        <p class="lede">Tieni qualsiasi vista calendario di Dolisty in un file .ics bidirezionale sempre aggiornato, salva una copia .ics delle attività con data e mostra eventi di Google, Outlook e iCloud.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty parla iCalendar (<code>.ics</code>), il formato che ogni app di calendario sa leggere. I feed del calendario funzionano in entrambe le direzioni: le tue attività verso altri calendari, e gli eventi di altri calendari nelle viste calendario di Dolisty.</p>
+
+<h2 id="live-ics-file-of-a-calendar-view"><a class="anchor" href="#live-ics-file-of-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>File .ics sempre aggiornato di una vista calendario</h2>
+<div class="callout new"><p><b>Novità della 0.5.7.</b> Qualsiasi vista calendario (In arrivo, un progetto, un'etichetta o un filtro salvato) può essere mantenuta in un file <code>.ics</code> sempre aggiornato che si sincronizza in entrambe le direzioni. Solo desktop.</p></div>
+<ol class="steps">
+<li>Apri l'elenco che ti interessa e passalo alla <a href="/it/docs/views/calendar">vista calendario</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Fai clic su <span class="path">Sincronizza…</span> all'estremità destra della barra del calendario e scegli <span class="path">Mantieni in un file .ics dal vivo…</span>.</li>
+<li>Scegli dove salvare il file. Dolisty vi scrive subito le attività di quella vista e lo riscrive dopo ogni modifica. Le attività con orario diventano eventi della loro <a href="/it/docs/tasks/dates-and-repeats#durations">durata</a>, quelle con la sola data diventano eventi di tutto il giorno, e quelle che coprono più giorni mantengono la loro durata.</li>
+<li>Apri il file come calendario in Thunderbird, Evolution, Outlook o Calendario di Apple, oppure tienilo in una cartella sincronizzata.</li>
+</ol>
+<p>È bidirezionale: Dolisty rilegge il file ogni volta che cambia sul disco (entro circa 2 secondi, e almeno una volta al minuto), quindi spostare, rinominare o modificare un evento in un'app che scrive il file, come Thunderbird o Evolution, modifica l'attività in Dolisty. Alle app iscritte al file viene chiesto di aggiornarlo ogni 15 minuti. <span class="path">Impostazioni → Sincronizzazione calendario</span> lo elenca con <span class="path">Sincronizza ora</span>, <span class="path">Ferma</span> e <span class="path">Mostra il file</span>.</p>
+<p>L'iscrizione <em>Da URL</em> di Google Calendar è di sola lettura e richiede un indirizzo pubblico, quindi per Google usa invece la <a href="/it/docs/integrations/google-calendar">sincronizzazione con Google Calendar</a>.</p>
+
+<h2 id="keep-an-ics-copy-of-every-dated-task"><a class="anchor" href="#keep-an-ics-copy-of-every-dated-task" aria-hidden="true" tabindex="-1">#</a>Tenere una copia .ics di ogni attività con data</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Piattaforma"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Desktop</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">App web</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android e iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Desktop</p>
+<p>In <span class="path">Impostazioni → Calendari → Tieni una copia .ics</span>, fai clic su <span class="path">Scegli file…</span>. Dolisty scrive in quel file ogni attività con una data e lo riscrive dopo ogni modifica. Iscriviti al file da Outlook, Thunderbird o Calendario di Apple, oppure tienilo in una cartella sincronizzata. <span class="path">Ferma</span> lo disattiva. <span class="path">Esporta attività con data come .ics…</span> scrive invece una copia una tantum.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">App web</p>
+<p>L'app web non può mantenere aggiornato un file, ma <span class="path">Impostazioni → Calendari → Esporta attività con data come .ics…</span> scarica una copia che puoi importare in qualsiasi calendario.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android e iPhone</p>
+<p>Le app per telefono non scrivono file <code>.ics</code>. Tieni il feed su un computer, oppure usa l'esportazione dell'app web.</p>
+</div>
+</div>
+<p>Dalla riga di comando, <code>dolisty export-ics ~/tasks.ics</code> scrive lo stesso file, pronto per uno script pianificato.</p>
+
+<h2 id="show-other-calendars-in-dolisty"><a class="anchor" href="#show-other-calendars-in-dolisty" aria-hidden="true" tabindex="-1">#</a>Mostrare altri calendari in Dolisty</h2>
+<p>Gli eventi degli altri tuoi calendari possono comparire nelle viste calendario di Dolisty, in grigio, accanto alle attività. Vengono riletti ogni 10 minuti e Dolisty non li modifica mai.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Impostazioni, Calendari: Mostra eventi da, con Aggiungi file .ics ed Esporta attività con data come .ics" style="width:min(100%,820px)" width="966" height="142" loading="lazy" decoding="async"></figure>
+<ul>
+<li><b>Tramite indirizzo</b> (desktop): incolla l'indirizzo iCal segreto di un calendario (<code>https://…</code> o <code>webcal://…</code>) in <span class="path">Impostazioni → Calendari → Mostra eventi da</span> e fai clic su <span class="path">Segui</span>. In Google Calendar, apri <span class="path">Impostazioni e condivisione</span> del calendario e copia <em>Indirizzo segreto in formato iCal</em>. In Outlook, pubblica il calendario (<span class="path">Impostazioni → Calendario → Calendari condivisi → Pubblica un calendario</span>) e copia il suo link ICS. In iCloud, condividi il calendario come calendario pubblico e copiane il link.</li>
+<li><b>Da un file:</b> fai clic su <span class="path">Aggiungi file .ics…</span> e scegli un calendario esportato come <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Rileggi</span> aggiorna subito; <span class="path">Rimuovi</span> smette di seguire un calendario. Per portare invece gli eventi di un calendario come attività, <a href="/it/docs/data/import">importa</a> il file <code>.ics</code>.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Aggiornato il 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/it/integrations/calendar-feeds.html">Modifica questa pagina su GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Qualcosa di sbagliato o mancante? Faccelo sapere</a>
+      </div>
+      <nav class="pager" aria-label="Pagina precedente e successiva">
+        <a class="pager__prev" href="/it/docs/integrations/integrations-page" rel="prev"><span>Precedente</span><b>Pagina Integrazioni</b></a>
+        <a class="pager__next" href="/it/docs/integrations/google-calendar" rel="next"><span>Successiva</span><b>Sincronizzazione Google Calendar</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="In questa pagina">
+    <p class="toc__title">In questa pagina</p>
+    <nav><ul><li class="l2"><a href="#live-ics-file-of-a-calendar-view">File .ics sempre aggiornato di una vista calendario</a></li><li class="l2"><a href="#keep-an-ics-copy-of-every-dated-task">Tenere una copia .ics di ogni attività con data</a></li><li class="l2"><a href="#show-other-calendars-in-dolisty">Mostrare altri calendari in Dolisty</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nessun risultato per “{q}”. Prova con un'altra parola, oppure &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;chiedi su GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Cerca nella documentazione">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Cerca nella documentazione, es. ripeti, sincronizzazione, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Cerca nella documentazione"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Scrivi per cercare in tutte le pagine, oppure vai a una sezione:</p>
+        <div class="search__quick"><a href="/it/docs/getting-started">Per iniziare</a><a href="/it/docs/tasks">Attività</a><a href="/it/docs/organize">Organizzazione</a><a href="/it/docs/views">Viste</a><a href="/it/docs/focus">Concentrazione e modalità gioco</a><a href="/it/docs/sync">Sincronizzazione e condivisione</a><a href="/it/docs/integrations">Integrazioni</a><a href="/it/docs/data">I tuoi dati</a><a href="/it/docs/customize">Personalizzazione</a><a href="/it/docs/help">Assistenza</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Libero e open source con licenza MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/it/docs">Documentazione</a>
+      <a href="/it/docs/help">Assistenza</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Invia un feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versioni</a>
+      <a href="/feature-gaps">Funzioni mancanti</a>
+      <a href="/trust">Privacy e affidabilità</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Lingua"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Italiano</span></summary><ul><li><a href="/docs/integrations/calendar-feeds" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/calendar-feeds" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/calendar-feeds" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/calendar-feeds" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/calendar-feeds" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/calendar-feeds" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/calendar-feeds" hreflang="it" lang="it" aria-current="true">Italiano</a></li><li><a href="/hu/docs/integrations/calendar-feeds" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/calendar-feeds" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/calendar-feeds" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/calendar-feeds" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/calendar-feeds" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/calendar-feeds" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/calendar-feeds" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/calendar-feeds" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/calendar-feeds" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/calendar-feeds" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/calendar-feeds" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/calendar-feeds" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/calendar-feeds" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/calendar-feeds" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/calendar-feeds" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/calendar-feeds" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

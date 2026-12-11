@@ -1,0 +1,64 @@
+<!--
+title: 助理（Ollama）
+nav: 助理（Ollama）
+seo: 用 Ollama 打造私人 AI 待辦事項助理
+description: 透過 Ollama 與本機 AI 模型聊天：它會建議任務、重新排程和編輯任務，並在你同意後新增子任務。資料不會離開你的網路。
+-->
+<p>按 <kbd>A</kbd>，或點一下右上角的<span class="path">助理</span>，即可開啟聊天面板。回答來自在你自己的 <a href="https://ollama.com">Ollama</a> 伺服器上執行的模型（在你的電腦或你的網路上），所以你寫的任何內容和它讀取的任何任務都不會離開那裡。</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="「今天」旁邊的助理面板：它回覆了一份當天的計畫和三個建議的任務，每個都有新增按鈕"></figure>
+
+<h2>設定 Ollama</h2>
+<ol class="steps">
+<li>從 <a href="https://ollama.com/download">ollama.com</a> 安裝 Ollama 並啟動它。</li>
+<li>安裝一個模型，例如 <code>ollama pull llama3.2</code>（小而快）或 <code>ollama pull qwen3:8b</code>（較擅長規劃）。</li>
+<li>在 Dolisty 中開啟助理。它會自動找到 Ollama，並在面板頂端列出你的模型；選一個即可。</li>
+</ol>
+<p>Dolisty 會依照以下順序尋找 Ollama：</p>
+<ul>
+<li>在同一台電腦上（<code>127.0.0.1:11434</code>），或 <code>OLLAMA_HOST</code> 指向的位置。</li>
+<li>在 WSL 2 中，從 Windows 透過 WSL 的 localhost 轉送連線，或透過 WSL 虛擬機器本身的位址連線（為此請用 <code>OLLAMA_HOST=0.0.0.0 ollama serve</code> 啟動它）。</li>
+<li>當 Dolisty 本身在 WSL 中執行時，使用 Windows 版的 Ollama。</li>
+<li>在 <span class="path">設定 → 助理 → Ollama 位址</span> 中輸入的任何其他位址，例如你網路上的某台電腦。</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>在網頁 App 中，Ollama 必須允許該頁面與它通訊。請結束 Ollama，然後用 <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> 啟動它（在 Windows 上，請在系統的環境變數中設定 <code>OLLAMA_ORIGINS</code>，然後重新啟動 Ollama）。之後 Chrome 和 Edge 就會讓頁面連到同一台電腦上的 Ollama；Safari 則不行。</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>不需要其他設定：桌面 App 會直接與 Ollama 通訊。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>在 App 的助理設定中輸入你的 Ollama 伺服器位址（你網路上的某台電腦，例如 <code>http://192.168.1.20:11434</code>）。在那台電腦上用 <code>OLLAMA_HOST=0.0.0.0</code> 啟動 Ollama，讓手機能連到它。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>如果找不到 Ollama，面板會說明原因和解決方法，並提供<span class="path">重試</span>按鈕。</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="助理面板顯示 Ollama 未執行，並列出 Windows、macOS、Linux、WSL 和瀏覽器的步驟"></figure>
+
+<h2>它能做什麼</h2>
+<p>模型會得知今天的日期和你未完成的任務，所以它可以回答有關這些任務的問題，並據此規劃。只有在以下設定開啟時（預設為開啟），它才能提議變更任務：<span class="path">設定 → 助理 → 把我未完成的任務告訴模型,讓它據此規劃</span>。</p>
+<ul>
+<li><b>建議新任務。</b>每個建議都會經過快速新增處理，所以其中的日期、優先順序、專案和標籤都會被讀取。</li>
+<li><b>重新排程</b> <span class="badge-new">0.5.7 新功能</span>：為任務設定另一個日期和時間，或移除它的日期。</li>
+<li><b>編輯</b> <span class="badge-new">0.5.7 新功能</span>：重新命名任務、取代或清除它的備註、新增或移除標籤、變更優先順序、移到某個專案或收件匣、完成或刪除它。</li>
+<li><b>新增子任務</b> <span class="badge-new">0.5.7 新功能</span>：在任何任務下新增子任務，並以快速新增語法讀取，所以「Book flights fri p2」會變成星期五到期、優先順序 2 的子任務。</li>
+<li><b>排序清單</b>（桌面版和網頁版）。</li>
+</ul>
+
+<h2>套用它的提議</h2>
+<p>助理會在聊天中回答，它提議的每項變更都會以一列文字描述顯示在回答下方，例如<em>到期 2026-12-12 09:00：Reply to Mira about the venue</em>。每一列都有一個<span class="path">套用</span>按鈕（新任務和子任務則是<span class="path">新增</span>），按下後會顯示<span class="path">已套用</span>或<span class="path">已新增</span>。有兩列以上時，<span class="path">全部套用</span>會一次套用全部。</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="助理提議重新排程兩個任務、提高一個優先順序、新增備註、新增一個標籤和新增兩個子任務，每項都有套用或新增按鈕，還有全部套用"><figcaption>「重新安排逾期任務」：每項提議的變更都等著你按套用。</figcaption></figure>
+<p>在你按下按鈕之前，什麼都不會改變，而且每項變更都是一個復原步驟（<kbd>Ctrl</kbd> <kbd>Z</kbd>）。如果你信任它，可以勾選 <span class="path">設定 → 助理 → 不詢問即套用助理的變更</span>；復原仍然可以把變更收回。</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="按下全部套用後的同一批提議，每項都標示為已套用或已新增，清單中的任務也已變更"></figure>
+
+<h2>可以問什麼</h2>
+<ul>
+<li>「Plan my day.」（面板頂端也有按鈕）</li>
+<li>「Reschedule what is overdue.」（面板頂端也有按鈕）</li>
+<li>「Break the open task into subtasks.」（先開啟一個任務）</li>
+<li>「Move everything about the launch to Friday and make it p1.」</li>
+<li>「Tag everything I can do from home with @home.」</li>
+<li>「Add a note to the dentist task: bring the insurance card.」</li>
+<li>「I need to renovate the bathroom by March. Suggest the tasks.」</li>
+</ul>
+<p><span class="path">新對話</span>會重新開始；<span class="path">關閉</span>（或 <kbd>A</kbd>）會隱藏面板。<span class="path">設定 → 助理 → 顯示助理面板</span>會讓面板保持開啟。</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="設定中的助理：顯示面板、Ollama 位址、把我未完成的任務告訴模型、不詢問即套用變更，以及尋找 Ollama" style="width:min(100%,820px)"></figure>

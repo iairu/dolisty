@@ -1,0 +1,35 @@
+<!--
+title: Datas, repetições, prazos e durações
+nav: Datas e repetições
+seo: Datas de vencimento, repetições, prazos e durações
+description: Dê às tarefas data e horário, faça-as repetir a cada poucas horas, dias, semanas ou meses, defina um prazo separado da data e diga quanto tempo elas levam.
+-->
+<p>O Dolisty guarda quatro tipos de tempo em uma tarefa, e todos são opcionais: a <b>data</b> (e o horário) em que você planeja fazê-la, uma <b>repetição</b>, um <b>prazo</b> até quando ela precisa estar feita e uma <b>duração</b>.</p>
+
+<h2>Data e horário</h2>
+<p>Digite-os na <a href="/docs/tasks/quick-add">adição rápida</a> (<code>friday 3pm</code>) ou nos campos <span class="path">Data</span> e <span class="path">Horário</span> da janela da tarefa. Uma tarefa com data aparece em <a href="/docs/organize/smart-views">Hoje ou Próximas</a> naquele dia e no <a href="/docs/views/calendar">calendário</a>; uma com horário também recebe um lembrete nesse horário, se os lembretes estiverem ligados. Uma data no passado fica vermelha e leva a tarefa para <em>Atrasadas</em>, no topo de Hoje.</p>
+<p>Para mudar datas rapidamente, clique com o botão direito em uma tarefa e use <span class="path">Data</span> (hoje, amanhã, próxima semana, sem data, ou digite uma), arraste-a para outro dia no calendário ou em Próximas, ou use <a href="/docs/views/plan-my-day">Planejar meu dia</a>.</p>
+<p>Os horários aparecem como 9:00 AM em inglês e como 09:00 em todos os outros idiomas. A semana começa na segunda-feira ou no domingo, como você escolher em <span class="path">Configurações → Preferências</span>.</p>
+
+<h2>Repetições</h2>
+<p>Uma tarefa que se repete tem uma regra. Quando você a marca como feita, ela não some: vai para a próxima data, e a conclusão é registrada, rende karma e conta nas estatísticas.</p>
+<table>
+<thead><tr><th>Regra</th><th>Digite</th></tr></thead>
+<tbody>
+<tr><td>A cada poucas horas</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Todo dia, ou a cada poucos dias</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Dias úteis (segunda a sexta)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Dias da semana escolhidos</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>A cada poucas semanas</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>A cada poucos meses ou anos</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Em um horário fixo</td><td>acrescente o horário: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>O campo <span class="path">Repetir</span> da janela da tarefa aceita as mesmas palavras e mostra a regra por extenso na tarefa (<em>Toda sex às 16:00</em>). <span class="path">Parar de repetir</span> a transforma em uma tarefa comum. Nos celulares, escolha Diariamente, Dias úteis, Semanalmente, Mensalmente ou Anualmente, ou digite uma regra.</p>
+<div class="callout"><p>A próxima data é a próxima data da regra depois do momento em que você marca a tarefa como feita. Uma tarefa definida para toda sexta-feira volta na sexta seguinte, não importa o dia em que você a fez; <code>every 3 days</code> volta três dias depois de você a ter marcado. Um prazo mantém a mesma distância da nova data. A cópia concluída fica no <a href="/docs/organize/smart-views#logbook">Diário</a>.</p></div>
+
+<h2>Prazos</h2>
+<p>Um prazo é quando algo precisa estar feito, separado de quando você planeja fazê-lo. Digite-o entre chaves na adição rápida, <code>{friday}</code> ou <code>{dec 15}</code>, ou no campo <span class="path">Prazo</span> da janela da tarefa. Uma tarefa pode ter os dois: <em>planejar para segunda, entregar até sexta</em>. O prazo aparece ao lado da tarefa com uma bandeira, fica vermelho depois que passa e pode ser usado em <a href="/docs/organize/filters">filtros</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Durações</h2>
+<p>Uma duração diz quanto tempo uma tarefa leva: <code>for 45 min</code> ou <code>for 1h30m</code> na adição rápida, ou <code>45m</code>, <code>1h 30m</code> ou <code>3d</code> na janela da tarefa. Uma tarefa com horário e duração ocupa todo o seu tempo na visualização semanal do calendário e se estende pelos seus dias na <a href="/docs/views/timeline">linha do tempo</a>. Arraste a borda inferior de um bloco na visualização semanal para alterá-la.</p>

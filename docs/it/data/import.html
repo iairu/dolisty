@@ -1,0 +1,39 @@
+<!--
+title: Importazione
+seo: Importare attività da Todoist, TickTick e altre app
+description: Importa attività in Dolisty da Todoist, TickTick, qualsiasi CSV, calendari .ics, elenchi .txt e .md e backup di Dolisty o 2DoListy, oppure incolla un elenco.
+-->
+<p>Apri <span class="path">Impostazioni → Dati → Importa…</span> e scegli un file. Dolisty riconosce da solo il formato e aggiunge le attività a quelle che hai; nulla viene sostituito, e l'intera importazione è un solo passo di annullamento. Da un terminale, <code>dolisty import &lt;file&gt;</code> fa lo stesso.</p>
+
+<h2>Formati</h2>
+<table>
+<thead><tr><th>File</th><th>Cosa viene importato</th></tr></thead>
+<tbody>
+<tr><td>CSV di Todoist (un progetto esportato come modello)</td><td>Attività, sottoattività in base al rientro, sezioni, priorità, etichette, date, ripetizioni, descrizioni</td></tr>
+<tr><td>CSV di backup di TickTick</td><td>Elenchi e cartelle come progetti, tag, sottoattività, priorità, date, ripetizioni, attività completate</td></tr>
+<tr><td>Qualsiasi CSV con una colonna per il titolo (esportazioni di Microsoft To Do e Outlook, Any.do, Google Tasks, fogli di calcolo)</td><td>Titolo, più data e ora, priorità, etichette, note e stato di completamento quando quelle colonne esistono</td></tr>
+<tr><td>Calendario <code>.ics</code></td><td>Attività ed eventi come attività con date e orari</td></tr>
+<tr><td>Elenchi <code>.txt</code> e <code>.md</code></td><td>Un'attività per riga, con sottoattività, progetti e sezioni, come spiegato sotto</td></tr>
+<tr><td>Backup JSON di Dolisty o CSV di Dolisty</td><td>Tutto</td></tr>
+<tr><td>Backup JSON di 2DoListy</td><td>Tutto ciò che c'era nella vecchia app</td></tr>
+</tbody>
+</table>
+<p>Vedi <a href="/docs/getting-started/switching">Passa da un'altra app</a> per sapere dove trovare l'esportazione in ciascuna app.</p>
+
+<h2>Incollare un elenco</h2>
+<p>Incolla più righe nel campo di aggiunta e ogni riga diventa un'attività. Le stesse regole valgono per i file <code>.txt</code> e <code>.md</code> e per <code>dolisty add-list</code>:</p>
+<ul>
+<li>Un trattino, un asterisco, un più, un punto elenco, un numero o una casella davanti (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) indica un'attività; <code>[x]</code> indica un'attività completata.</li>
+<li>Le righe rientrate con tabulazioni o spazi sotto un'attività sono le sue sottoattività.</li>
+<li>Una riga che termina con <code>:</code> senza trattino è un'intestazione: un progetto se è al margine sinistro, una sezione se è sotto un progetto.</li>
+<li>Le righe senza trattino sotto un'attività sono le sue note.</li>
+<li>Ogni riga di attività può usare la <a href="/docs/tasks/quick-add">sintassi dell'aggiunta rapida</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>crea un progetto <em>Trip to Lisbon</em> con una sezione <em>Before</em>, le attività al suo interno con una sottoattività, e un'attività senza sezione. <kbd>Ctrl</kbd> <kbd>Z</kbd> annulla l'intero incolla.</p>

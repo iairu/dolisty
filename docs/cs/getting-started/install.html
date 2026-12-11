@@ -1,0 +1,82 @@
+<!--
+title: Instalace Dolisty
+seo: Instalace Dolisty na Windows, Mac, Linux a telefon
+description: Stáhněte a nainstalujte Dolisty na Windows, macOS, Linux, Android nebo iPhone, nebo otevřete webovou aplikaci. Krok za krokem, včetně řešení varování.
+-->
+<p>Všechny instalační soubory najdete v <a href="https://dolisty.app/#download">sekci ke stažení na domovské stránce</a>, která vždy odkazuje na nejnovější verzi, a na <a href="https://github.com/iairu/dolisty/releases">stránce vydání na GitHubu</a>. Vyberte svou platformu:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Stáhněte <code>Dolisty-&lt;version&gt;-x64.msi</code> (nebo soubor <code>.zip</code>, který ho obsahuje, pokud váš prohlížeč nebo firma blokuje stahování souborů <code>.msi</code>).</li>
+<li>Otevřete ho. Průvodce instalací zobrazí licenci, pak nainstaluje Dolisty pro všechny uživatele počítače a přidá ho do nabídky Start.</li>
+<li>Pokud Windows SmartScreen hlásí <em>Systém Windows ochránil váš počítač</em>, klikněte na <span class="path">Další informace → Přesto spustit</span>. Instalační program zatím není podepsán placeným certifikátem; je sestaven z veřejného zdrojového kódu pomocí GitHub Actions.</li>
+<li>Spusťte <span class="path">Dolisty</span> z nabídky Start.</li>
+</ol>
+<p>Instalační program také přidá příkaz <code>dolisty</code> do proměnné <code>PATH</code>, takže <a href="/docs/integrations/command-line">příkazový řádek</a> funguje v PowerShellu i v příkazovém řádku Windows. Po instalaci otevřete nové okno terminálu. Pokud <code>dolisty</code> stále nejde najít, použijte <span class="path">Nastavení → Příkaz v terminálu → Přidat příkaz dolisty</span>.</p>
+<p>Pro odinstalaci otevřete <span class="path">Nastavení → Aplikace → Nainstalované aplikace</span> (ve Windows 10 <span class="path">Aplikace a funkce</span>), najděte Dolisty a zvolte <span class="path">Odinstalovat</span>. Vaše úkoly zůstanou v <code>%APPDATA%\Dolisty</code>, dokud tuto složku nesmažete.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Stáhněte <code>Dolisty-&lt;version&gt;-macos.dmg</code>. Běží nativně na Macích s Apple silicon i s procesorem Intel.</li>
+<li>Otevřete obraz disku a přetáhněte <span class="path">Dolisty</span> do složky <span class="path">Aplikace</span>.</li>
+<li>Aplikace zatím není notarizovaná společností Apple, takže ji poprvé otevřete tak, že na Dolisty ve složce Aplikace kliknete pravým tlačítkem (nebo se stisknutou klávesou Control), zvolíte <span class="path">Otevřít</span> a pak znovu <span class="path">Otevřít</span>. Pokud v macOS 15 nebo novějším tlačítko Otevřít chybí, přejděte do <span class="path">Nastavení systému → Soukromí a zabezpečení</span>, sjeďte dolů a klikněte na <span class="path">Přesto otevřít</span> vedle Dolisty.</li>
+<li>Od té doby ji otevírejte jako kteroukoli jinou aplikaci.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty v macOS se zobrazením Dnes, řádkem nabídek Macu a barevnými tlačítky okna"><figcaption>Dolisty na Macu. Používá řádek nabídek Macu, zkratky s <kbd>⌘</kbd> a Oznamovací centrum pro připomenutí.</figcaption></figure>
+<p>Pro odinstalaci přetáhněte Dolisty ze složky Aplikace do Koše. Vaše úkoly zůstanou v <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Vyberte si AppImage, který běží na libovolné distribuci, nebo balíček <code>.deb</code> pro Debian, Ubuntu, Linux Mint a příbuzné distribuce.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Některé distribuce potřebují pro AppImage balíček <code>libfuse2</code> (v Ubuntu 22.04 a novějším <code>sudo apt install libfuse2</code>).</p>
+<h3>Balíček pro Debian</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>Balíček přidá Dolisty do nabídky aplikací a příkaz <code>dolisty</code> do proměnné <code>PATH</code>. Odeberete ho příkazem <code>sudo apt remove dolisty</code>. Vaše úkoly zůstanou v <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>V telefonu stáhněte <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Otevřete stažený soubor. Android požádá o povolení instalovat aplikace z prohlížeče nebo správce souborů; povolte to jen pro tuto aplikaci.</li>
+<li>Klepněte na <span class="path">Instalovat</span> a pak na <span class="path">Otevřít</span>.</li>
+<li>Když se Dolisty zeptá, povolte oznámení, aby vás připomenutí zastihla i při zavřené aplikaci.</li>
+</ol>
+<p>Dolisty zatím není na Google Play. Testovací sestavení jsou podepsána dočasným klíčem, takže pokud Android odmítne aktualizovat starší sestavení, nejdřív ho odinstalujte (předtím exportujte <a href="/docs/data/export-and-backups">zálohu</a>).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Seznam Dnes v Dolisty pro Android"><img src="/assets/docs/android-drawer.webp" alt="Boční nabídka aplikace pro Android s chytrými seznamy, projekty, filtry, štítky, soustředěním, návyky, karmou a statistikami"><figcaption>Aplikace pro Android: Dnes a boční nabídka.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty zatím není v App Storu, takže si soubor <code>.ipa</code> nainstalujete sami pomocí vlastního Apple ID. Mac nepotřebujete: <a href="https://sideloadly.io/">Sideloadly</a> funguje i ve Windows.</p>
+<ol class="steps">
+<li>Stáhněte do počítače <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> a nainstalujte Sideloadly.</li>
+<li>Připojte iPhone nebo iPad kabelem a klepněte na něm na <span class="path">Důvěřovat</span>.</li>
+<li>Přetáhněte soubor <code>.ipa</code> do Sideloadly, zadejte své Apple ID a klikněte na <span class="path">Start</span>. Sideloadly aplikaci podepíše vaším Apple ID a nainstaluje ji.</li>
+<li>V telefonu zapněte <span class="path">Nastavení → Soukromí a zabezpečení → Režim pro vývojáře</span> a na výzvu zařízení restartujte.</li>
+<li>Otevřete <span class="path">Nastavení → Obecné → VPN a správa zařízení</span>, klepněte na své Apple ID a označte ho jako důvěryhodné.</li>
+</ol>
+<p>S bezplatným Apple ID se sideloadované aplikace po 7 dnech přestanou otevírat, dokud je znovu nepodepíšete. Sideloadly umí aplikaci obnovovat automaticky přes Wi-Fi. Vaše úkoly se při obnovení zachovají.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Seznam Dnes v Dolisty na iPhonu"><img src="/assets/docs/ios-lists.webp" alt="Přehled seznamů na iPhonu: Doručené, Dnes, Nadcházející, Někdy, Deník, projekty, filtry a štítky"><figcaption>Aplikace pro iPhone: Dnes a přehled seznamů.</figcaption></figure>
+<div class="callout tip"><p>Nechcete sideloadovat? Otevřete <a href="/docs/getting-started/web-app">webovou aplikaci</a> v Safari a přidejte ji na plochu. Funguje offline a synchronizuje se přes Dropbox nebo WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Není co instalovat: otevřete <a href="https://dolisty.app/app/">dolisty.app/app</a> v jakémkoli moderním prohlížeči. Chcete-li ji mít v telefonu nebo počítači jako aplikaci, nainstalujte ji:</p>
+<ul>
+<li><b>Chrome a Edge:</b> klikněte na ikonu instalace vpravo v adresním řádku nebo zvolte <span class="path">⋮ → Nainstalovat Dolisty</span>.</li>
+<li><b>Safari na iPhonu a iPadu:</b> klepněte na <span class="path">Sdílet → Přidat na plochu</span>.</li>
+<li><b>Safari na Macu:</b> <span class="path">Soubor → Přidat do Docku</span>.</li>
+<li><b>Chrome v Androidu:</b> <span class="path">⋮ → Přidat na plochu</span> nebo <span class="path">Nainstalovat aplikaci</span>.</li>
+</ul>
+<p>Co webová aplikace umí a neumí, najdete v části <a href="/docs/getting-started/web-app">Webová aplikace</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ověřte, že funguje</h2>
+<p>Dolisty se otevře na prázdném seznamu Dnes. Napište do pole nahoře úkol, například <code>Try Dolisty tomorrow 9am p2</code>, a stiskněte <kbd>Enter</kbd>. Úkol se objeví v Nadcházejících s datem, časem a oranžovým kroužkem priority. Pak pokračujte částí <a href="/docs/getting-started/first-steps">Prvních deset minut</a>.</p>
+<p>Chcete se nejdřív porozhlédnout s ukázkovými úkoly? Otevřete <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: načte ukázková data použitá na všech snímcích obrazovky v této dokumentaci a nic neukládá.</p>
+
+<h2>Aktualizace</h2>
+<p>Dolisty se neaktualizuje sám. Když vyjde nová verze, stáhněte ji a nainstalujte přes tu starou: vaše úkoly i nastavení zůstanou, kde jsou. Chcete-li se o nových verzích dozvídat, sledujte <a href="https://github.com/iairu/dolisty/releases">stránku vydání</a> na GitHubu (<span class="path">Watch → Custom → Releases</span>). Webová aplikace se aktualizuje sama při příštím otevření.</p>
+
+<h2>Sestavení ze zdrojového kódu</h2>
+<p>Dolisty je open source pod licencí MIT. Soubor <a href="https://github.com/iairu/dolisty#build-from-source">README</a> vysvětluje, jak sestavit aplikaci pro počítač pomocí Rustu, webovou aplikaci pomocí Trunku, aplikaci pro Android pomocí Gradlu a aplikaci pro iPhone v Xcode.</p>

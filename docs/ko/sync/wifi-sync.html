@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi 동기화
+seo: Wi-Fi로 컴퓨터와 휴대폰 동기화
+description: 같은 Wi-Fi나 LAN의 컴퓨터와 휴대폰을 공유 코드로 동기화하세요. 서버도 계정도 없이 암호화되며 기기를 자동으로 찾습니다.
+-->
+<p>같은 네트워크에서 같은 동기화 코드를 아는 기기들은 같은 작업을 유지합니다. 코드로 만든 키로 암호화해서 서로 직접 통신하며, 저희 서버든 누구의 서버든 거치지 않습니다.</p>
+
+<h2>켜기</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac 및 Linux">
+<ol class="steps">
+<li><span class="path">설정 → 컴퓨터 간 동기화</span>를 열고 <span class="path">내 다른 컴퓨터와 동기화</span>에 체크하세요.</li>
+<li>첫 번째 기기에서 <span class="path">새 코드</span>를 클릭한 다음 <span class="path">복사</span>를 클릭하세요. 다른 기기마다 같은 코드를 입력하거나 붙여 넣으세요.</li>
+<li>원한다면 <span class="path">이 컴퓨터 이름</span>에서 기기마다 이름을 붙이세요.</li>
+<li>기기들은 몇 초 안에 서로를 찾아 <span class="path">다른 컴퓨터</span> 아래에 서로를 표시합니다.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>설정(톱니바퀴)을 열고 <span class="path">동기화</span>를 찾으세요.</li>
+<li>동기화를 켜고 컴퓨터와 같은 코드를 입력하세요.</li>
+<li>Android는 같은 Wi-Fi에 있는 컴퓨터를 스스로 찾습니다.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 및 iPad">
+<ol class="steps">
+<li>설정을 열고 <span class="path">동기화</span>를 찾으세요.</li>
+<li>동기화를 켜고 컴퓨터와 같은 코드를 입력하세요.</li>
+<li>컴퓨터의 <span class="path">설정 → 컴퓨터 간 동기화</span>에 표시된 컴퓨터 주소(예: <code>192.168.1.20</code>)를 입력하세요. iOS에서는 앱이 네트워크에서 서로를 찾을 수 없습니다.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>브라우저는 다른 기기로 네트워크 연결을 열 수 없으므로, 웹 앱에서는 Wi-Fi 동기화를 쓸 수 없습니다. 대신 <a href="/docs/sync/cloud-sync">클라우드 동기화</a>를 쓰세요.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>동작 방식</h2>
+<ul>
+<li>기기들은 포트 <b>47322</b>에서 UDP 브로드캐스트로 자신을 알리고, 포트 <b>47321</b>에서 TCP로 동기화합니다.</li>
+<li>모든 데이터는 코드에서 PBKDF2로 만든 키를 사용해 ChaCha20-Poly1305로 암호화됩니다. 다른 코드를 쓰는 기기는 아무것도 읽을 수 없습니다.</li>
+<li>작업, 프로젝트, 필터는 하나씩 따로 병합됩니다. 가장 최근의 편집이 우선하며, 삭제도 함께 전달됩니다.</li>
+<li>동기화는 앱이 열려 있는 동안 동작합니다. 꺼져 있던 기기는 다시 켜지면 밀린 변경을 따라잡습니다.</li>
+</ul>
+
+<h2>기기들이 서로를 찾지 못할 때</h2>
+<ul>
+<li>일부 사무실, 호텔, 게스트 네트워크는 브로드캐스트를 막거나 기기끼리 분리합니다. <span class="path">다른 컴퓨터</span>에 상대 기기의 주소를 <code>192.168.1.20</code>처럼 입력하세요.</li>
+<li>Windows나 macOS가 물으면 개인 네트워크에서 Dolisty가 방화벽을 통과하도록 허용하세요.</li>
+<li>모든 기기의 코드가 정확히 같은지 확인하세요.</li>
+<li>서로 다른 네트워크에 있는 기기는 <a href="/docs/sync/cloud-sync">클라우드 동기화</a>를 쓰세요.</li>
+</ul>

@@ -1,0 +1,70 @@
+<!--
+title: त्वरित जोड़
+seo: त्वरित जोड़ सिंटैक्स: तारीख, प्राथमिकता, दोहराव
+description: एक पंक्ति में कार्य लिखें: Dolisty उससे तारीख, समय, p1 से p4 प्राथमिकता, #प्रोजेक्ट, @टैग, +लोग, दोहराव, {अंतिम तिथि} और अवधि पढ़ लेता है।
+-->
+<p>त्वरित जोड़ टेक्स्ट की एक पंक्ति को पूरे कार्य में बदल देता है। इसे वैसे ही टाइप करें जैसे आप बोलते, <kbd>Enter</kbd> दबाएँ, और Dolisty शीर्षक से सारी जानकारी निकाल लेता है।</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>यह <em>Draft the landing page copy</em> नाम का कार्य बन जाता है, जो शुक्रवार 10:00 बजे नियत है, दो घंटे लंबा है, प्राथमिकता 2 है, Website प्रोजेक्ट में है, उस पर <em>writing</em> टैग है, और उसकी अंतिम तिथि 15 दिसंबर है।</p>
+
+<h2>कहाँ टाइप करें</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux और वेब">
+<ul>
+<li>हर सूची के ऊपर <b>जोड़ने का फ़ील्ड</b> (<kbd>N</kbd> से वहाँ पहुँचें)। किसी प्रोजेक्ट, सेक्शन या टैग के अंदर जोड़ा गया कार्य वहीं जाता है।</li>
+<li>मौजूदा पेज के ऊपर <b>त्वरित जोड़</b>: <kbd>Q</kbd> दबाएँ।</li>
+<li><b>किसी भी ऐप से</b> (Windows और Linux): Dolisty चलते समय <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> दबाएँ, भले वह ट्रे में हो। शॉर्टकट को <span class="path">सेटिंग्स → कहीं से भी त्वरित जोड़</span> में बदलें या बंद करें। Linux पर यह X11 सेशन में काम करता है; Wayland में अपने डेस्कटॉप की कीबोर्ड सेटिंग्स में <code>dolisty --quick-add</code> कमांड को किसी की से जोड़ें।</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>हर सूची के ऊपर <b>जोड़ने का फ़ील्ड</b> (<kbd>N</kbd> या <kbd>⌘</kbd> <kbd>N</kbd>)।</li>
+<li>मौजूदा पेज के ऊपर <b>त्वरित जोड़</b>: <kbd>Q</kbd> दबाएँ।</li>
+<li><b>किसी भी ऐप से:</b> Dolisty चलते समय <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> दबाएँ (विंडो बंद होने पर भी यह मेनू बार में रह सकता है)। शॉर्टकट को <span class="path">सेटिंग्स → कहीं से भी त्वरित जोड़</span> में बदलें।</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android और iPhone">
+<p>किसी भी सूची के ऊपर के फ़ील्ड में टाइप करें। फ़ील्ड के नीचे एक लाइव प्रीव्यू कार्य जोड़ने से पहले दिखाता है कि Dolisty ने क्या पढ़ा (तारीख, प्रोजेक्ट, प्राथमिकता आदि)। टाइप करने के बजाय कार्य बोलने के लिए माइक्रोफ़ोन पर टैप करें; <a href="/docs/getting-started/phone-apps">फ़ोन ऐप</a> देखें।</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Dolisty क्या पढ़ता है</h2>
+<table>
+<thead><tr><th>आप टाइप करते हैं</th><th>मतलब</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>नियत तारीख</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>अगला वैसा ही दिन</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>आज से गिनी गई तारीख</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>कैलेंडर की तारीख</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>समय</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>प्राथमिकता, p1 सबसे ऊँची; p4 का मतलब कोई नहीं</td></tr>
+<tr><td><code>#Work</code></td><td>प्रोजेक्ट (न हो तो बन जाता है)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>स्पेस वाला प्रोजेक्ट; पहले से मौजूद प्रोजेक्ट बिना उद्धरण चिह्नों के भी काम करता है</td></tr>
+<tr><td><code>@errands</code></td><td>टैग (कई हो सकते हैं)</td></tr>
+<tr><td><code>+Anna</code></td><td><a href="/docs/sync/shared-projects">साझा प्रोजेक्ट</a> में Anna को सौंपा गया</td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">दोहराव</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">अंतिम तिथि</a>, नियत तारीख से अलग</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">अवधि</a></td></tr>
+<tr><td>शुरुआत में <code>!</code></td><td>बिना चेकबॉक्स वाला नोट</td></tr>
+</tbody>
+</table>
+<p>जो शब्द Dolisty नहीं समझता, वे शीर्षक में रहते हैं। त्वरित जोड़ के शब्द हर इंटरफ़ेस भाषा में अंग्रेज़ी में ही होते हैं, इसलिए <code>tomorrow</code> हिन्दी इंटरफ़ेस में भी काम करता है।</p>
+
+<h2>उदाहरण</h2>
+<table>
+<thead><tr><th>टाइप किया</th><th>नतीजा</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>कल, प्राथमिकता 1, प्रोजेक्ट Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>हर शुक्रवार 16:00 बजे दोहराता है</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>आज से शुरू, फिर हर बार पूरा करने के तीन दिन बाद</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>कोई नियत तारीख नहीं, अंतिम तिथि 30 अप्रैल, तीन घंटे लंबा</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Home में एक नोट, बिना चेकबॉक्स के</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Mira को सौंपा गया, शुक्रवार को नियत</td></tr>
+</tbody>
+</table>
+
+<h2>बिना चेकबॉक्स वाले नोट</h2>
+<p>जिस कार्य का शीर्षक <code>!</code> से शुरू होता है, वह नोट के रूप में दिखता है: न गोला, न कर्म, कुछ भी पूरा करने को नहीं। इसका इस्तेमाल ऐसी जानकारी के लिए करें जो किसी सूची में होनी चाहिए, जैसे दरवाज़े का कोड या कोई लिंक।</p>
+
+<h2>एक साथ कई कार्य पेस्ट करें</h2>
+<p>जोड़ने के फ़ील्ड में कई पंक्तियाँ पेस्ट करें, और हर पंक्ति एक कार्य बन जाएगी। डैश वाली (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) या इंडेंट की गई सूचियाँ अपनी संरचना बनाए रखती हैं: इंडेंट की गई पंक्तियाँ उप-कार्य बनती हैं, और <code>:</code> पर खत्म होने वाली पंक्ति प्रोजेक्ट या सेक्शन बनती है। हर पंक्ति में त्वरित जोड़ सिंटैक्स इस्तेमाल किया जा सकता है। <kbd>Ctrl</kbd> <kbd>Z</kbd> पूरे पेस्ट को वापस ले लेता है। <a href="/docs/data/import#paste-a-list">सूची पेस्ट करें</a> देखें।</p>

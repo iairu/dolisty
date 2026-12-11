@@ -1,0 +1,51 @@
+<!--
+title: Filters and the query language
+nav: Saved filters
+seo: Saved filters and the filter query language
+description: Save any search as a sidebar list with Dolisty's query language: dates, deadlines, priorities, projects, tags, assignees, joined with and, or, not.
+-->
+<p>A filter is a saved search that shows in the sidebar like a list of its own: <em>urgent work</em>, <em>waiting for others</em>, <em>quick wins</em>. Its tasks come from every project and update as tasks change.</p>
+
+<h2>Make a filter</h2>
+<ol class="steps">
+<li>Click <span class="path">+ Filter</span> in the sidebar.</li>
+<li>Give it a name, and type a query. The dialog counts the matching tasks as you type.</li>
+<li>Or start from a ready-made one: <span class="path">Urgent</span>, <span class="path">This week</span>, <span class="path">Deadlines soon</span>, <span class="path">Quick wins</span>, <span class="path">Undated</span>, <span class="path">Waiting</span> or <span class="path">Assigned to me</span>.</li>
+<li>Click <span class="path">Save filter</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="The New filter dialog with a name, the query (today | overdue) &amp; p1, the number of matching tasks, the syntax help and ready-made filters" style="width:min(100%,560px)"></figure>
+<p>Right-click a filter in the sidebar to <span class="path">Edit filter</span> or <span class="path">Delete filter</span>. Filters also work on the <a href="/docs/integrations/command-line">command line</a> (<code>dolisty list "@work &amp; p1"</code>) and in <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>The query language</h2>
+<p>Join conditions with <code>&amp;</code> (and), <code>|</code> (or) and <code>!</code> (not), and group them with brackets.</p>
+<table>
+<thead><tr><th>Condition</th><th>Matches</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>By due date</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Due in that range</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Due on, before or after a date</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>By deadline</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>By priority</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>In a project or a section</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>By tag</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>By assignee, in <a href="/docs/sync/shared-projects">shared projects</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Repeating, parked, or subtasks</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Tasks with notes, files or comments</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>With or without a time, with a duration</td></tr>
+<tr><td><code>completed</code></td><td>Completed tasks (otherwise only open ones)</td></tr>
+<tr><td><code>search: words</code>, or any other words</td><td>Tasks whose title or notes hold them</td></tr>
+</tbody>
+</table>
+
+<h2>Examples</h2>
+<table>
+<thead><tr><th>Query</th><th>Shows</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Urgent and important, now</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Work-tagged tasks outside the Errands project</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Deadlines coming up</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Sized tasks still to schedule</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>What you are waiting on</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Tasks nobody has looked at</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,41 @@
+<!--
+title: Guardar desde otras apps
+seo: Guardar páginas web, correos y texto en Dolisty
+description: Convierte una página web, una selección, un correo o un mensaje compartido en una tarea de Dolisty: el marcador, archivos .eml, Servicios del Mac y compartir.
+-->
+<p>Todo lo que guardas llega a la <a href="/docs/organize/smart-views#inbox">Bandeja de entrada</a> como tarea: el título, el enlace y, en las notas, el texto seleccionado o el mensaje.</p>
+
+<h2>Desde el navegador: el marcador «Guardar en Dolisty»</h2>
+<ol class="steps">
+<li>Abre <span class="path">Ajustes → Guardar desde otras apps</span> y haz clic en <span class="path">Copiar el marcador «Guardar en Dolisty»</span>.</li>
+<li>En tu navegador, crea un marcador nuevo (muestra la barra de marcadores con <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), llámalo <em>Guardar en Dolisty</em> y pega el texto copiado como su dirección.</li>
+<li>En cualquier página, haz clic en el marcador. El título de la página, su dirección y el texto que hayas seleccionado se convierten en una tarea.</li>
+</ol>
+<p>El marcador funciona en todos los navegadores y va a la app de Windows, Linux o Mac (que se abre si está cerrada) o a la app web. Por dentro abre un enlace <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, que también pueden abrir scripts y otras apps; la app web lee los mismos campos de <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Ajustes, Datos y Guardar desde otras apps, con el botón para copiar el marcador Guardar en Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>Correos</h2>
+<p>Guarda un correo como archivo <code>.eml</code> y suéltalo en la ventana de Dolisty: el asunto se convierte en el título, y el remitente, la fecha y el mensaje van a las notas. Arrastra los mensajes directamente desde Thunderbird o Apple Mail, o usa <span class="path">Descargar mensaje</span> en Gmail y <span class="path">Guardar como</span> en Outlook en la web.</p>
+
+<h2>Por plataforma</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Menú Servicios:</b> selecciona texto en cualquier app y elige <span class="path">menú de la app → Servicios → Guardar en Dolisty</span>, o haz clic con el botón derecho y elige <span class="path">Servicios → Guardar en Dolisty</span>.</li>
+<li><b>Correos:</b> abre un archivo <code>.eml</code> con Dolisty desde el Finder, o suéltalo sobre el icono de Dolisty en el Dock.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows y Linux">
+<p>El instalador registra el tipo de enlace <code>dolisty:</code>, para que el marcador y los scripts puedan abrir Dolisty. Suelta los archivos <code>.eml</code> en la ventana.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>En cualquier app, toca <span class="path">Compartir</span> y elige <span class="path">Dolisty</span>: una página web, un correo o un mensaje se convierte en una tarea.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone y iPad">
+<p>Usa el marcador en Safari: añádelo como marcador y ábrelo desde los marcadores mientras estás en una página. Abre la app web, o la app nativa si el tipo de enlace está registrado.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>La app web instalada en Android aparece en el menú de compartir. El marcador abre la app web cuando no hay ninguna app de escritorio instalada.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>El dictado de tareas en los móviles y el atajo global de entrada rápida en los ordenadores son otras formas rápidas de añadir tareas; consulta <a href="/docs/tasks/quick-add#where-to-type">Entrada rápida</a>.</p>

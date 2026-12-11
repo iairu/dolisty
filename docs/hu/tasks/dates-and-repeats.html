@@ -1,0 +1,35 @@
+<!--
+title: Dátumok, ismétlések, határidők és időtartamok
+nav: Dátumok és ismétlések
+seo: Esedékességi dátumok, ismétlések, határidők és időtartamok
+description: Adjon a feladatoknak dátumot és időpontot, ismételje őket óránként, naponta, hetente vagy havonta, adjon meg külön határidőt, és azt, mennyi ideig tartanak.
+-->
+<p>A Dolisty négyféle időt tárol egy feladathoz, és mindegyik választható: a <b>dátumot</b> (és időpontot), amikorra tervezi, az <b>ismétlést</b>, a <b>határidőt</b>, ameddig el kell készülnie, és az <b>időtartamot</b>.</p>
+
+<h2>Dátum és időpont</h2>
+<p>Írja be őket a <a href="/docs/tasks/quick-add">gyors hozzáadásba</a> (<code>friday 3pm</code>), vagy a feladatablak <span class="path">Dátum</span> és <span class="path">Idő</span> mezőjébe. A dátummal rendelkező feladat azon a napon megjelenik a <a href="/docs/organize/smart-views">Ma vagy a Közelgő</a> listában és a <a href="/docs/views/calendar">naptárban</a>; az időponttal rendelkező feladat ekkor emlékeztetőt is kap, ha az emlékeztetők be vannak kapcsolva. A múltbeli dátum pirosra vált, és a feladatot a Ma lista tetején lévő <em>Késésben</em> részbe helyezi.</p>
+<p>A dátumok gyors módosításához kattintson jobb gombbal egy feladatra, és használja a <span class="path">Dátum</span> menüt (ma, holnap, következő hét, nincs dátum, vagy írjon be egyet), húzza át egy másik napra a naptárban vagy a Közelgő listában, vagy használja a <a href="/docs/views/plan-my-day">Napom tervezése</a> funkciót.</p>
+<p>Az időpontok angolul 9:00 AM, minden más nyelven 09:00 formában jelennek meg. A hét hétfőn vagy vasárnap kezdődik, ahogy a <span class="path">Beállítások → Beállítások</span> részen megadja.</p>
+
+<h2>Ismétlések</h2>
+<p>Egy ismétlődő feladatnak egy szabálya van. Amikor kipipálja, nem tűnik el: a következő dátumra kerül, a befejezés pedig naplózódik, karmát ér, és beleszámít a statisztikába.</p>
+<table>
+<thead><tr><th>Szabály</th><th>Beírandó</th></tr></thead>
+<tbody>
+<tr><td>Néhány óránként</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Minden nap vagy néhány naponta</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Munkanapokon (hétfőtől péntekig)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>A hét kiválasztott napjain</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Néhány hetente</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Néhány havonta vagy évente</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Adott időpontban</td><td>adja hozzá az időpontot: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>A feladatablak <span class="path">Ismétlés</span> mezője ugyanezeket a szavakat fogadja el, és a szabályt szavakkal mutatja a feladaton (<em>Minden pénteken 16:00-kor</em>). Az <span class="path">Ismétlés leállítása</span> közönséges feladattá alakítja. A telefonokon válassza a Naponta, Munkanapokon, Hetente, Havonta vagy Évente lehetőséget, vagy írjon be egy szabályt.</p>
+<div class="callout"><p>A következő dátum a szabály szerinti következő dátum a kipipálás pillanata után. A minden péntekre beállított feladat a következő pénteken tér vissza, akármelyik napon végezte el; az <code>every 3 days</code> három nappal a kipipálás után tér vissza. A határidő ugyanakkora távolságot tart az új dátumtól. A befejezett példány a <a href="/docs/organize/smart-views#logbook">Naplóban</a> marad.</p></div>
+
+<h2>Határidők</h2>
+<p>A határidő az, ameddig valaminek el kell készülnie, függetlenül attól, mikorra tervezi. Írja be kapcsos zárójelben a gyors hozzáadásba, <code>{friday}</code> vagy <code>{dec 15}</code>, vagy a feladatablak <span class="path">Határidő</span> mezőjébe. Egy feladatnak lehet mindkettő: <em>hétfőre tervezve, péntekig esedékes</em>. A határidő zászlóval jelenik meg a feladat mellett, pirosra vált, ha lejárt, és használható <a href="/docs/organize/filters">szűrőkben</a> is (<code>deadline before: friday</code>).</p>
+
+<h2>Időtartamok</h2>
+<p>Az időtartam azt mondja meg, mennyi ideig tart egy feladat: <code>for 45 min</code> vagy <code>for 1h30m</code> a gyors hozzáadásban, illetve <code>45m</code>, <code>1h 30m</code> vagy <code>3d</code> a feladatablakban. Az időponttal és időtartammal rendelkező feladat a naptár heti nézetében kitölti a hosszát, az <a href="/docs/views/timeline">idővonalon</a> pedig átível a napjain. A módosításhoz húzza el a blokk alsó szélét a heti nézetben.</p>

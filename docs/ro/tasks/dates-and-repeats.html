@@ -1,0 +1,35 @@
+<!--
+title: Date, repetări, termene limită și durate
+nav: Date și repetări
+seo: Date scadente, repetări, termene limită și durate
+description: Dați sarcinilor o dată și o oră, faceți-le să se repete la câteva ore, zile, săptămâni sau luni, setați un termen limită separat și spuneți cât durează.
+-->
+<p>Dolisty păstrează patru tipuri de timp pentru o sarcină, toate opționale: <b>data</b> (și ora) la care plănuiți s-o faceți, o <b>repetare</b>, un <b>termen limită</b> până la care trebuie terminată și o <b>durată</b>.</p>
+
+<h2>Dată și oră</h2>
+<p>Le tastați în <a href="/docs/tasks/quick-add">adăugarea rapidă</a> (<code>friday 3pm</code>) sau în câmpurile <span class="path">Dată</span> și <span class="path">Oră</span> ale ferestrei sarcinii. O sarcină cu dată apare în <a href="/docs/organize/smart-views">Azi sau Următoare</a> în ziua respectivă și în <a href="/docs/views/calendar">calendar</a>; una cu oră primește și un memento la acea oră, dacă mementourile sunt activate. O dată din trecut devine roșie și mută sarcina la <em>Întârziate</em>, în partea de sus a listei Azi.</p>
+<p>Pentru a schimba rapid datele, faceți clic dreapta pe o sarcină și folosiți <span class="path">Dată</span> (azi, mâine, săptămâna viitoare, fără dată sau tastați una), trageți-o în altă zi în calendar sau în Următoare ori folosiți <a href="/docs/views/plan-my-day">Planifică-mi ziua</a>.</p>
+<p>Orele sunt afișate ca 9:00 AM în engleză și ca 09:00 în toate celelalte limbi. Săptămâna începe luni sau duminică, după cum alegeți în <span class="path">Setări → Preferințe</span>.</p>
+
+<h2>Repetări</h2>
+<p>O sarcină care se repetă are o singură regulă. Când o bifați, nu dispare: trece la următoarea dată, iar finalizarea este înregistrată în jurnal, aduce karma și contează în statistici.</p>
+<table>
+<thead><tr><th>Regulă</th><th>Ce tastați</th></tr></thead>
+<tbody>
+<tr><td>La câteva ore</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>În fiecare zi sau la câteva zile</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Zilele lucrătoare (de luni până vineri)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Anumite zile ale săptămânii</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>La câteva săptămâni</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>La câteva luni sau ani</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>La o oră fixă</td><td>adăugați ora: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Câmpul <span class="path">Repetare</span> din fereastra sarcinii acceptă aceleași cuvinte și afișează regula în cuvinte pe sarcină (<em>La fiecare vineri la 16:00</em>). <span class="path">Opriți repetarea</span> o transformă într-o sarcină obișnuită. Pe telefoane, alegeți Zilnic, Zile lucrătoare, Săptămânal, Lunar sau Anual ori tastați o regulă.</p>
+<div class="callout"><p>Următoarea dată este următoarea dată din regulă după momentul în care bifați sarcina. O sarcină setată pentru fiecare vineri revine vinerea următoare, indiferent în ce zi ați făcut-o; <code>every 3 days</code> revine la trei zile după ce ați bifat-o. Un termen limită păstrează aceeași distanță față de noua dată. Copia finalizată rămâne în <a href="/docs/organize/smart-views#logbook">Jurnal</a>.</p></div>
+
+<h2>Termene limită</h2>
+<p>Un termen limită arată când trebuie terminat ceva, separat de momentul în care plănuiți să-l faceți. Tastați-l între acolade în adăugarea rapidă, <code>{friday}</code> sau <code>{dec 15}</code>, ori în câmpul <span class="path">Termen limită</span> din fereastra sarcinii. O sarcină le poate avea pe amândouă: <em>planificată pentru luni, de terminat până vineri</em>. Termenul limită apare lângă sarcină cu un steag, devine roșu după ce a trecut și poate fi folosit în <a href="/docs/organize/filters">filtre</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Durate</h2>
+<p>Durata spune cât timp ia o sarcină: <code>for 45 min</code> sau <code>for 1h30m</code> în adăugarea rapidă ori <code>45m</code>, <code>1h 30m</code> sau <code>3d</code> în fereastra sarcinii. O sarcină cu oră și durată își ocupă toată lungimea în vizualizarea pe săptămână a calendarului și se întinde pe zilele ei în <a href="/docs/views/timeline">cronologie</a>. Trageți marginea de jos a unui bloc în vizualizarea pe săptămână pentru a o schimba.</p>

@@ -1,0 +1,32 @@
+<!--
+title: Note, fișiere și comentarii
+seo: Note Markdown, atașamente și comentarii la sarcini
+description: Scrieți note Markdown la orice sarcină, atașați fișiere cu previzualizare pentru imagini și text și păstrați un fir de comentarii, cu autori în proiectele partajate.
+-->
+<h2>Note</h2>
+<p>Fiecare sarcină are note, scrise în Markdown. Deschideți sarcina, faceți clic pe <span class="path">Editați</span> lângă <span class="path">Note</span>, scrieți și faceți clic pe <span class="path">Gata</span> pentru a le vedea formatate. Lista de sarcini afișează <em>Note</em> lângă o sarcină care are note.</p>
+<table>
+<thead><tr><th>Ce tastați</th><th>Cum apare</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Titluri</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>aldin</b>, <em>cursiv</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> sau <code>1. item</code></td><td>Liste</td></tr>
+<tr><td><code>[text](https://example.com)</code> sau o adresă simplă</td><td>Un link care se deschide în browser</td></tr>
+</tbody>
+</table>
+<p>Notele sunt incluse în căutarea din bara laterală și în <a href="/docs/organize/filters">filtrul</a> <code>has notes</code>. E-mailurile salvate în Dolisty își păstrează expeditorul, data și mesajul în note; vedeți <a href="/docs/integrations/save-from-other-apps">Salvare din alte aplicații</a>.</p>
+
+<h2>Fișiere</h2>
+<p>Pe computer și în aplicația web, faceți clic pe <span class="path">Atașați un fișier…</span> sub <span class="path">Fișiere</span>. Imaginile și fișierele text se previzualizează în sarcină și se deschid mai mari la un clic; celelalte fișiere se deschid în aplicația lor cu <span class="path">Deschideți</span>. <span class="path">Eliminați</span> scoate un fișier din sarcină.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computer">
+<p>Fișierul este copiat în dosarul de date al Dolisty, lângă <code>data.json</code>, așa că rămâne la sarcină chiar dacă ștergeți originalul. Vedeți <a href="/docs/data/privacy#where-your-data-is">unde se află acel dosar</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Fișierul este păstrat în stocarea browserului, în total până la câțiva megaocteți. <span class="path">Descărcați</span> îl salvează din nou.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Fișierele atașate nu sunt sincronizate de <a href="/docs/sync/cloud-sync">sincronizarea prin cloud</a>, care transportă doar sarcini, proiecte și filtre. Păstrați fișierele mari sau partajate într-un dosar partajat și lipiți în schimb un link în note.</p></div>
+
+<h2>Comentarii</h2>
+<p>Sub <span class="path">Comentarii</span>, scrieți în <span class="path">Scrieți un comentariu</span> și faceți clic pe <span class="path">Comentariu</span> (sau apăsați <kbd>Enter</kbd>). Fiecare comentariu are o dată și poate fi șters. Câmpul de căutare de deasupra găsește cuvinte într-un fir lung, iar filtrul <code>has comments</code> găsește sarcinile care au comentarii. Într-un <a href="/docs/sync/shared-projects">proiect partajat</a>, fiecare comentariu arată cine l-a scris, după numele setat în <span class="path">Setări → Proiecte partajate → Numele tău</span>.</p>

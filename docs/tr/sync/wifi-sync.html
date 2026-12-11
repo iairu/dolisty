@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi eşitleme
+seo: Bilgisayarlar ve telefonlar arasında Wi-Fi eşitleme
+description: Dolisty'yi aynı Wi-Fi veya yerel ağdaki bilgisayarlar ve telefonlar arasında ortak bir kodla eşitleyin: sunucu yok, hesap yok, şifreli, otomatik bulunur.
+-->
+<p>Aynı ağda olan ve aynı eşitleme kodunu bilen cihazlar aynı görevleri tutar. Birbirleriyle doğrudan, koddan üretilen bir anahtarla şifrelenmiş olarak konuşurlar; hiçbir şey bizim ya da başkasının sunucusundan geçmez.</p>
+
+<h2>Açma</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac ve Linux">
+<ol class="steps">
+<li><span class="path">Ayarlar → Bilgisayarlar arasında eşitleme</span> bölümünü açın ve <span class="path">Diğer bilgisayarlarımla eşitle</span> seçeneğini işaretleyin.</li>
+<li>İlk cihazda <span class="path">Yeni kod</span>, ardından <span class="path">Kopyala</span> öğesine tıklayın. Aynı kodu diğer cihazların her birine yazın veya yapıştırın.</li>
+<li>İsterseniz <span class="path">Bu bilgisayarın adı</span> altında her cihaza bir ad verin.</li>
+<li>Cihazlar birkaç saniye içinde birbirini bulur ve <span class="path">Diğer bilgisayarlar</span> altında birbirini listeler.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Ayarlar'ı (dişli simgesi) açın ve <span class="path">Eşitleme</span> bölümünü bulun.</li>
+<li>Eşitlemeyi açın ve bilgisayarınızdakiyle aynı kodu yazın.</li>
+<li>Android, aynı Wi-Fi'daki bilgisayarları kendiliğinden bulur.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone ve iPad">
+<ol class="steps">
+<li>Ayarlar'ı açın ve <span class="path">Eşitleme</span> bölümünü bulun.</li>
+<li>Eşitlemeyi açın ve bilgisayarınızdakiyle aynı kodu yazın.</li>
+<li>Bilgisayarda <span class="path">Ayarlar → Bilgisayarlar arasında eşitleme</span> altında gösterilen bilgisayar adresini yazın (örneğin <code>192.168.1.20</code>). iOS, uygulamaların ağda birbirini keşfetmesine izin vermez.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Tarayıcılar diğer cihazlara ağ bağlantısı açamaz; bu yüzden web uygulaması Wi-Fi eşitlemeyi kullanamaz. Bunun yerine <a href="/docs/sync/cloud-sync">bulut eşitlemeyi</a> kullanın.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Nasıl çalışır</h2>
+<ul>
+<li>Cihazlar kendilerini <b>47322</b> numaralı bağlantı noktasında bir UDP yayınıyla duyurur ve <b>47321</b> numaralı bağlantı noktasında TCP üzerinden eşitlenir.</li>
+<li>Her şey, koddan PBKDF2 ile üretilen bir anahtarla ChaCha20-Poly1305 kullanılarak şifrelenir. Başka bir koda sahip cihaz hiçbir şey okuyamaz.</li>
+<li>Her görev, proje ve filtre ayrı ayrı birleştirilir: en yeni düzenleme kazanır, silmeler de aktarılır.</li>
+<li>Eşitleme uygulama açıkken çalışır; kapalı olan bir cihaz geri geldiğinde eksiklerini tamamlar.</li>
+</ul>
+
+<h2>Cihazlar birbirini bulamadığında</h2>
+<ul>
+<li>Bazı ofis, otel ve misafir ağları yayınları engeller veya cihazları birbirinden ayırır. Diğer cihazın adresini <span class="path">Diğer bilgisayarlar</span> altına <code>192.168.1.20</code> biçiminde yazın.</li>
+<li>Windows veya macOS sorduğunda, özel ağlarda Dolisty'ye güvenlik duvarından izin verin.</li>
+<li>Her cihazda tam olarak aynı kodun olduğunu kontrol edin.</li>
+<li>Farklı ağlardaki cihazlar için <a href="/docs/sync/cloud-sync">bulut eşitlemeyi</a> kullanın.</li>
+</ul>

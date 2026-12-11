@@ -1,0 +1,31 @@
+<!--
+title: Exportação e backups
+seo: Exportar tarefas e fazer backup automático do Dolisty
+description: Exporte o Dolisty como backup JSON, CSV reimportável, esboço em texto ou calendário .ics, e ative a exportação automática para uma pasta.
+-->
+<h2>Exportar</h2>
+<p>Abra <span class="path">Configurações → Dados</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Configurações, Dados: Exportar backup JSON, Exportar CSV, Exportar lista de texto e Importar" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Botão</th><th>Grava</th><th>Use para</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Exportar backup JSON…</span></td><td>Tudo: tarefas, projetos, seções, filtros, hábitos, modelos, histórico e configurações</td><td>Backups e mudança para outro dispositivo</td></tr>
+<tr><td><span class="path">Exportar CSV…</span></td><td>Todas as tarefas com todos os campos, em um CSV que pode ser importado de volta</td><td>Planilhas, outros apps</td></tr>
+<tr><td><span class="path">Exportar lista de texto…</span></td><td>As tarefas abertas como um esboço com traços e recuo por tabulação</td><td>Apps de notas, e-mail, impressão</td></tr>
+<tr><td><span class="path">Exportar tarefas com data como .ics…</span> (em Calendários)</td><td>As tarefas com data como eventos de calendário</td><td>Apps de agenda; veja <a href="/docs/integrations/calendar-feeds">Feeds de calendário</a></td></tr>
+</tbody>
+</table>
+<p>Os apps para celular exportam e importam o mesmo backup JSON pelas Configurações deles. No app web, as exportações são baixadas pelo navegador.</p>
+
+<h2>Exportação automática</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computador">
+<p>Em <span class="path">Configurações → Exportação automática</span>, marque <span class="path">Gravar um arquivo de backup periodicamente</span>, defina o intervalo em minutos e clique em <span class="path">Escolher pasta…</span>. O Dolisty grava ali um backup JSON nesse intervalo e quando é fechado. Aponte para uma pasta que tenha backup ou seja sincronizada (OneDrive, iCloud Drive, Dropbox, um NAS) e tenha backups sem precisar pensar neles.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Celulares e web">
+<p>A exportação automática precisa de uma pasta onde gravar, então só existe nos apps para computador. Nos celulares e no app web, exporte um backup de vez em quando, ou ative a <a href="/docs/sync">sincronização</a> para que outro dispositivo tenha uma cópia.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Restaurar um backup</h2>
+<p>Importe o backup JSON com <span class="path">Configurações → Dados → Importar…</span>. Os registros dele são mesclados com o que você já tem, então importar o mesmo backup duas vezes não duplica nada.</p>

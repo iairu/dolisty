@@ -1,0 +1,34 @@
+<!--
+title: Proyek bersama
+seo: Bagikan proyek dan tugaskan tugas
+description: Bagikan satu proyek Dolisty dengan orang lain lewat file terenkripsi di folder WebDAV yang bisa dijangkau semua. Tugaskan tugas dengan +Nama dan lihat siapa yang berkomentar.
+-->
+<p>Sebuah proyek bisa dibagikan dengan orang lain, yang masing-masing memakai Dolisty sendiri di platform apa pun. Tetap tidak ada server Dolisty dan tidak ada akun: proyek itu berada dalam satu file terenkripsi di folder WebDAV yang bisa dijangkau setiap anggota, seperti folder Nextcloud bersama atau NAS. Proyek Anda yang lain tidak dibagikan.</p>
+
+<h2>Bagikan proyek</h2>
+<ol class="steps">
+<li>Atur <span class="path">Pengaturan → Proyek bersama → Nama Anda</span>, agar orang lain bisa melihat siapa yang menulis komentar dan untuk siapa sebuah tugas.</li>
+<li>Klik kanan proyek di bilah samping lalu pilih <span class="path">Bagikan proyek…</span>.</li>
+<li>Ketik <span class="path">Alamat file</span> (misalnya <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; alamat folder akan memakai <code>dolisty.share</code> di dalamnya), <span class="path">Nama pengguna</span> dan <span class="path">Kata sandi aplikasi</span> Anda, serta frasa sandi minimal 8 karakter. Klik <span class="path">Bagikan</span>.</li>
+<li>Kirimkan alamat dan frasa sandi itu kepada yang lain, misalnya dengan <span class="path">Salin alamat</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Pengaturan, Proyek bersama: Nama Anda dan Gabung ke proyek bersama" style="width:min(100%,820px)"></figure>
+
+<h2>Gabung ke proyek bersama</h2>
+<p>Di <span class="path">Pengaturan → Proyek bersama</span>, klik <span class="path">Gabung ke proyek bersama…</span>, tempelkan alamat dan frasa sandi yang dikirimkan kepada Anda, masuk ke server WebDAV yang sama, lalu klik <span class="path">Gabung</span>. Proyek muncul setelah selesai dibaca.</p>
+
+<h2>Tugaskan tugas</h2>
+<ul>
+<li>Ketik <code>+Anna</code> di tambah cepat, atau pilih seseorang di <span class="path">Ditugaskan ke</span> pada jendela tugas.</li>
+<li>Filter dengan <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code>, atau <code>unassigned</code>. Filter siap pakai <span class="path">Ditugaskan ke saya</span> tersedia dengan sekali klik di <span class="path">+ Filter</span>.</li>
+<li><a href="/docs/integrations/command-line">Baris perintah</a> dan <a href="/docs/integrations/claude-mcp">Claude</a> juga menampilkan dan mengatur penerima tugas.</li>
+</ul>
+
+<h2>Cara kerjanya</h2>
+<ul>
+<li>Hanya tugas, bagian, dan komentar proyek itu yang masuk ke file, dienkripsi seperti <a href="/docs/sync/cloud-sync">sinkronisasi cloud</a>.</li>
+<li>Setiap perubahan digabungkan per tugas (suntingan terbaru yang menang). Penghapusan tetap di dalam proyek, dan tugas yang dipindahkan keluar dari proyek akan hilang dari salinan milik orang lain.</li>
+<li>Berbagi berjalan selama aplikasi terbuka, dan di ponsel selama aplikasi tampil di layar.</li>
+<li><span class="path">Berhenti berbagi</span> di pengaturan berbagi proyek akan keluar dari file bersama; tugas-tugasnya tetap di perangkat Anda.</li>
+<li>Folder aplikasi Dropbox tidak bisa dibagikan, jadi berbagi memerlukan WebDAV.</li>
+</ul>

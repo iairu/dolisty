@@ -1,0 +1,51 @@
+<!--
+title: Filtreler ve sorgu dili
+nav: Kayıtlı filtreler
+seo: Kayıtlı filtreler ve filtre sorgu dili
+description: Dolisty'nin sorgu diliyle herhangi bir aramayı kenar çubuğunda liste olarak kaydedin: tarihler, son tarihler, öncelikler, projeler, etiketler, atananlar; ve, veya, değil ile birleştirilir.
+-->
+<p>Filtre, kenar çubuğunda kendi başına bir liste gibi görünen kayıtlı bir aramadır: <em>acil işler</em>, <em>başkalarını bekleyenler</em>, <em>hızlı kazanımlar</em>. Görevleri her projeden gelir ve görevler değiştikçe güncellenir.</p>
+
+<h2>Filtre oluşturma</h2>
+<ol class="steps">
+<li>Kenar çubuğunda <span class="path">+ Filtre</span> öğesine tıklayın.</li>
+<li>Bir ad verin ve bir sorgu yazın. İletişim kutusu, siz yazarken eşleşen görevleri sayar.</li>
+<li>Ya da hazır bir filtreyle başlayın: <span class="path">Acil</span>, <span class="path">Bu hafta</span>, <span class="path">Yaklaşan son tarihler</span>, <span class="path">Hızlı kazanımlar</span>, <span class="path">Tarihsiz</span>, <span class="path">Bekliyor</span> veya <span class="path">Bana atananlar</span>.</li>
+<li><span class="path">Filtreyi kaydet</span> öğesine tıklayın.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Ad, (today | overdue) &amp; p1 sorgusu, eşleşen görev sayısı, sözdizimi yardımı ve hazır filtrelerle Yeni filtre iletişim kutusu" style="width:min(100%,560px)"></figure>
+<p><span class="path">Filtreyi düzenle</span> veya <span class="path">Filtreyi sil</span> için kenar çubuğunda bir filtreye sağ tıklayın. Filtreler <a href="/docs/integrations/command-line">komut satırında</a> (<code>dolisty list "@work &amp; p1"</code>) ve <a href="/docs/integrations/claude-mcp">Claude'da</a> da çalışır.</p>
+
+<h2>Sorgu dili</h2>
+<p>Koşulları <code>&amp;</code> (ve), <code>|</code> (veya) ve <code>!</code> (değil) ile birleştirin ve parantezlerle gruplayın.</p>
+<table>
+<thead><tr><th>Koşul</th><th>Eşleşenler</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Görev tarihine göre</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Zamanı o aralıkta olanlar</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Zamanı bir tarihte, öncesinde veya sonrasında olanlar</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Son tarihe göre</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Önceliğe göre</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>Bir projede veya bölümde</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Etikete göre</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td><a href="/docs/sync/shared-projects">Paylaşılan projelerde</a> atanan kişiye göre</td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Tekrarlanan, ertelenmiş veya alt görevler</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Notu, dosyası veya yorumu olan görevler</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Saatli veya saatsiz, süreli</td></tr>
+<tr><td><code>completed</code></td><td>Tamamlanan görevler (aksi hâlde yalnızca açık olanlar)</td></tr>
+<tr><td><code>search: words</code> veya başka herhangi bir sözcük</td><td>Başlığında veya notlarında bu sözcükler geçen görevler</td></tr>
+</tbody>
+</table>
+
+<h2>Örnekler</h2>
+<table>
+<thead><tr><th>Sorgu</th><th>Gösterir</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Şu an acil ve önemli olanlar</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Errands projesi dışındaki, work etiketli görevler</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Yaklaşan son tarihler</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Henüz planlanmamış, süresi belli görevler</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Beklediğiniz şeyler</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Kimsenin bakmadığı görevler</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,82 @@
+<!--
+title: Install Dolisty
+seo: Install Dolisty on Windows, Mac, Linux and phones
+description: Download and install Dolisty on Windows, macOS, Linux, Android or iPhone, or open the web app. Step by step, with fixes for the warnings you may see.
+-->
+<p>Every installer is on the <a href="https://dolisty.app/#download">download section of the home page</a>, which always links to the newest release, and on the <a href="https://github.com/iairu/dolisty/releases">GitHub releases page</a>. Pick your platform:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Download <code>Dolisty-&lt;version&gt;-x64.msi</code> (or the <code>.zip</code> that holds it, if your browser or company blocks <code>.msi</code> downloads).</li>
+<li>Open it. The setup wizard shows the license, then installs Dolisty for every user on the computer and adds it to the Start menu.</li>
+<li>If Windows SmartScreen says <em>Windows protected your PC</em>, click <span class="path">More info → Run anyway</span>. The installer is not signed with a paid certificate yet; it is built from the public source by GitHub Actions.</li>
+<li>Start <span class="path">Dolisty</span> from the Start menu.</li>
+</ol>
+<p>The installer also puts the <code>dolisty</code> command on your <code>PATH</code>, so the <a href="/docs/integrations/command-line">command line</a> works in PowerShell and Command Prompt. Open a new terminal window after installing. If <code>dolisty</code> is still not found, use <span class="path">Settings → Terminal command → Add the dolisty command</span>.</p>
+<p>To uninstall, open <span class="path">Settings → Apps → Installed apps</span> (on Windows 10, <span class="path">Apps &amp; features</span>), find Dolisty and choose <span class="path">Uninstall</span>. Your tasks stay in <code>%APPDATA%\Dolisty</code> until you delete that folder.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Download <code>Dolisty-&lt;version&gt;-macos.dmg</code>. It runs natively on Apple silicon and Intel Macs.</li>
+<li>Open the disk image and drag <span class="path">Dolisty</span> into <span class="path">Applications</span>.</li>
+<li>The app is not notarized by Apple yet, so the first time, right-click (or Control-click) Dolisty in Applications and choose <span class="path">Open</span>, then <span class="path">Open</span> again. On macOS 15 or newer, if there is no Open button, go to <span class="path">System Settings → Privacy &amp; Security</span>, scroll down and click <span class="path">Open Anyway</span> next to Dolisty.</li>
+<li>From then on, open it like any other app.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty on macOS with the Today view, the Mac menu bar and traffic-light window buttons"><figcaption>Dolisty on a Mac. It uses the Mac menu bar, <kbd>⌘</kbd> shortcuts and Notification Center for reminders.</figcaption></figure>
+<p>To uninstall, drag Dolisty from Applications to the Trash. Your tasks stay in <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Choose the AppImage, which runs on any distribution, or the <code>.deb</code> for Debian, Ubuntu, Linux Mint and their relatives.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Some distributions need <code>libfuse2</code> for AppImages (<code>sudo apt install libfuse2</code> on Ubuntu 22.04 and newer).</p>
+<h3>Debian package</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>The package adds Dolisty to your applications menu and the <code>dolisty</code> command to your <code>PATH</code>. Remove it with <code>sudo apt remove dolisty</code>. Your tasks stay in <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>On the phone, download <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Open the download. Android asks to allow installing apps from your browser or file manager; allow it for that app only.</li>
+<li>Tap <span class="path">Install</span>, then <span class="path">Open</span>.</li>
+<li>Allow notifications when Dolisty asks, so reminders can reach you with the app closed.</li>
+</ol>
+<p>Dolisty is not on Google Play yet. Test builds are signed with a throwaway key, so if Android refuses to update an older build, uninstall it first (export a <a href="/docs/data/export-and-backups">backup</a> before you do).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Dolisty's Today list on Android"><img src="/assets/docs/android-drawer.webp" alt="The Android app's side menu with smart lists, projects, filters, tags, focus, habits, karma and statistics"><figcaption>The Android app: Today, and the side menu.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty is not in the App Store yet, so you install the <code>.ipa</code> yourself with your own Apple ID. You do not need a Mac: <a href="https://sideloadly.io/">Sideloadly</a> works on Windows too.</p>
+<ol class="steps">
+<li>Download <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> on your computer and install Sideloadly.</li>
+<li>Connect the iPhone or iPad with a cable and tap <span class="path">Trust</span> on it.</li>
+<li>Drag the <code>.ipa</code> into Sideloadly, type your Apple ID and click <span class="path">Start</span>. Sideloadly signs the app with your Apple ID and installs it.</li>
+<li>On the phone, turn on <span class="path">Settings → Privacy &amp; Security → Developer Mode</span> and restart when asked.</li>
+<li>Open <span class="path">Settings → General → VPN &amp; Device Management</span>, tap your Apple ID and trust it.</li>
+</ol>
+<p>With a free Apple ID, apps you sideload stop opening after 7 days until you sign them again. Sideloadly can refresh the app automatically over Wi-Fi. Your tasks are kept when you refresh.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Dolisty's Today list on an iPhone"><img src="/assets/docs/ios-lists.webp" alt="The list of lists on iPhone: Inbox, Today, Upcoming, Someday, Logbook, projects, filters and tags"><figcaption>The iPhone app: Today, and the list of lists.</figcaption></figure>
+<div class="callout tip"><p>Do not want to sideload? Open <a href="/docs/getting-started/web-app">the web app</a> in Safari and add it to your Home Screen. It works offline and syncs through Dropbox or WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Nothing to install: open <a href="https://dolisty.app/app/">dolisty.app/app</a> in any modern browser. To keep it on your phone or computer like an app, install it:</p>
+<ul>
+<li><b>Chrome and Edge:</b> click the install icon at the right of the address bar, or <span class="path">⋮ → Install Dolisty</span>.</li>
+<li><b>Safari on iPhone and iPad:</b> tap <span class="path">Share → Add to Home Screen</span>.</li>
+<li><b>Safari on a Mac:</b> <span class="path">File → Add to Dock</span>.</li>
+<li><b>Chrome on Android:</b> <span class="path">⋮ → Add to Home screen</span> or <span class="path">Install app</span>.</li>
+</ul>
+<p>Read <a href="/docs/getting-started/web-app">The web app</a> for what it can and cannot do.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Check that it works</h2>
+<p>Dolisty opens on Today, empty. Type a task in the field at the top, for example <code>Try Dolisty tomorrow 9am p2</code>, and press <kbd>Enter</kbd>. It appears under Upcoming with a date, a time and an orange priority ring. Then follow <a href="/docs/getting-started/first-steps">Your first ten minutes</a>.</p>
+<p>Want to look around with sample tasks first? Open <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: it loads the demo data used in every screenshot here and saves nothing.</p>
+
+<h2>Updating</h2>
+<p>Dolisty does not update itself. When a new version is out, download it and install it over the old one: your tasks and settings stay where they are. Watch the <a href="https://github.com/iairu/dolisty/releases">releases page</a> on GitHub (<span class="path">Watch → Custom → Releases</span>) to hear about new versions. The web app updates by itself the next time you open it.</p>
+
+<h2>Build it yourself</h2>
+<p>Dolisty is open source under the MIT license. The <a href="https://github.com/iairu/dolisty#build-from-source">README</a> explains how to build the desktop app with Rust, the web app with Trunk, the Android app with Gradle and the iPhone app with Xcode.</p>

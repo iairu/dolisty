@@ -1,0 +1,35 @@
+<!--
+title: Fechas, repeticiones, fechas límite y duraciones
+nav: Fechas y repeticiones
+seo: Fechas de vencimiento, repeticiones, fechas límite y duraciones
+description: Pon fecha y hora a las tareas, haz que se repitan cada pocas horas, días, semanas o meses, fija una fecha límite aparte y di cuánto duran.
+-->
+<p>Dolisty guarda cuatro tipos de tiempo en una tarea, y todos son opcionales: la <b>fecha</b> (y la hora) en que piensas hacerla, una <b>repetición</b>, una <b>fecha límite</b> en la que tiene que estar hecha y una <b>duración</b>.</p>
+
+<h2>Fecha y hora</h2>
+<p>Escríbelas en la <a href="/docs/tasks/quick-add">entrada rápida</a> (<code>friday 3pm</code>) o en los campos <span class="path">Fecha</span> y <span class="path">Hora</span> de la ventana de tarea. Una tarea con fecha aparece en <a href="/docs/organize/smart-views">Hoy o Próximas</a> ese día y en el <a href="/docs/views/calendar">calendario</a>; si además tiene hora, recibe un recordatorio a esa hora si los recordatorios están activados. Una fecha pasada se pone en rojo y mueve la tarea a <em>Atrasadas</em>, arriba del todo en Hoy.</p>
+<p>Para cambiar fechas rápido, haz clic con el botón derecho en una tarea y usa <span class="path">Fecha</span> (hoy, mañana, la semana que viene, sin fecha, o escribe una), arrástrala a otro día en el calendario o en Próximas, o usa <a href="/docs/views/plan-my-day">Planificar mi día</a>.</p>
+<p>Las horas se muestran como 9:00 AM en inglés y como 09:00 en todos los demás idiomas. La semana empieza el lunes o el domingo, según elijas en <span class="path">Ajustes → Preferencias</span>.</p>
+
+<h2>Repeticiones</h2>
+<p>Una tarea que se repite tiene una regla. Cuando la marcas como hecha, no desaparece: pasa a la siguiente fecha, y la tarea completada queda registrada, da karma y cuenta en las estadísticas.</p>
+<table>
+<thead><tr><th>Regla</th><th>Escribe</th></tr></thead>
+<tbody>
+<tr><td>Cada pocas horas</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Todos los días, o cada pocos días</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Días laborables (de lunes a viernes)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Días concretos de la semana</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Cada pocas semanas</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Cada pocos meses o años</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>A una hora fija</td><td>añade la hora: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>El campo <span class="path">Repetir</span> de la ventana de tarea admite las mismas palabras y muestra la regla en texto en la tarea (<em>Cada vie a las 16:00</em>). <span class="path">Dejar de repetir</span> la convierte en una tarea normal. En los móviles, elige Diariamente, Días laborables, Semanalmente, Mensualmente o Anualmente, o escribe una regla.</p>
+<div class="callout"><p>La siguiente fecha es la próxima fecha de la regla después del momento en que marcas la tarea. Una tarea fijada para todos los viernes vuelve el viernes siguiente, sea cual sea el día en que la hiciste; <code>every 3 days</code> vuelve tres días después de marcarla. Una fecha límite mantiene la misma distancia respecto a la nueva fecha. La copia completada se queda en el <a href="/docs/organize/smart-views#logbook">Registro</a>.</p></div>
+
+<h2>Fechas límite</h2>
+<p>Una fecha límite es cuándo algo tiene que estar hecho, aparte de cuándo piensas hacerlo. Escríbela entre llaves en la entrada rápida, <code>{friday}</code> o <code>{dec 15}</code>, o en el campo <span class="path">Fecha límite</span> de la ventana de tarea. Una tarea puede tener ambas: <em>planificada para el lunes, con entrega el viernes</em>. La fecha límite aparece junto a la tarea con una bandera, se pone en rojo cuando ya ha pasado y se puede usar en los <a href="/docs/organize/filters">filtros</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Duraciones</h2>
+<p>Una duración indica cuánto tarda una tarea: <code>for 45 min</code> o <code>for 1h30m</code> en la entrada rápida, o <code>45m</code>, <code>1h 30m</code> o <code>3d</code> en la ventana de tarea. Una tarea con hora y duración ocupa su tiempo en la vista semanal del calendario y abarca sus días en la <a href="/docs/views/timeline">línea de tiempo</a>. Arrastra el borde inferior de un bloque en la vista semanal para cambiarla.</p>

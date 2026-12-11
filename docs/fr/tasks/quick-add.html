@@ -1,0 +1,70 @@
+<!--
+title: Ajout rapide
+seo: Syntaxe de l’ajout rapide : dates, priorités, répétitions
+description: Tapez une tâche en une ligne : Dolisty y lit dates, heures, priorités p1 à p4, #projets, @étiquettes, +personnes, répétitions, {échéances} et durées.
+-->
+<p>L’ajout rapide transforme une ligne de texte en tâche complète. Tapez-la comme vous la diriez, appuyez sur <kbd>Enter</kbd>, et Dolisty extrait les détails du titre.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>devient une tâche intitulée <em>Draft the landing page copy</em>, prévue vendredi à 10:00, d’une durée de deux heures, de priorité 2, dans le projet Website, avec l’étiquette <em>writing</em> et une échéance au 15 décembre.</p>
+
+<h2>Où taper</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux et web">
+<ul>
+<li>Le <b>champ d’ajout</b> en haut de chaque liste (<kbd>N</kbd> y amène directement). Une tâche ajoutée dans un projet, une section ou une étiquette y est rangée.</li>
+<li><b>L’ajout rapide</b> par-dessus la page en cours : appuyez sur <kbd>Q</kbd>.</li>
+<li><b>Depuis n’importe quelle app</b> (Windows et Linux) : appuyez sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> pendant que Dolisty tourne, même réduit dans la zone de notification. Modifiez ou désactivez le raccourci dans <span class="path">Paramètres → Ajout rapide depuis n’importe où</span>. Sous Linux, cela fonctionne dans les sessions X11 ; sous Wayland, associez la commande <code>dolisty --quick-add</code> à une touche dans les réglages clavier de votre bureau.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>Le <b>champ d’ajout</b> en haut de chaque liste (<kbd>N</kbd> ou <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>L’ajout rapide</b> par-dessus la page en cours : appuyez sur <kbd>Q</kbd>.</li>
+<li><b>Depuis n’importe quelle app :</b> appuyez sur <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> pendant que Dolisty tourne (il peut rester dans la barre des menus, fenêtre fermée). Modifiez le raccourci dans <span class="path">Paramètres → Ajout rapide depuis n’importe où</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android et iPhone">
+<p>Tapez dans le champ en haut de n’importe quelle liste. Sous le champ, un aperçu en direct montre ce que Dolisty a compris (la date, le projet, la priorité, etc.) avant que vous n’ajoutiez la tâche. Touchez le micro pour dicter la tâche à la place ; voir <a href="/docs/getting-started/phone-apps">Apps mobiles</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ce que Dolisty comprend</h2>
+<table>
+<thead><tr><th>Vous tapez</th><th>Signification</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Date prévue</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Le prochain jour de ce nom</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Une date à partir d’aujourd’hui</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Une date du calendrier</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Heure</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Priorité, p1 étant la plus haute ; p4 signifie aucune</td></tr>
+<tr><td><code>#Work</code></td><td>Projet (créé s’il n’existe pas)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Projet avec des espaces ; un projet existant fonctionne aussi sans guillemets</td></tr>
+<tr><td><code>@errands</code></td><td>Étiquette (plusieurs possibles)</td></tr>
+<tr><td><code>+Anna</code></td><td>Attribuée à Anna, dans un <a href="/docs/sync/shared-projects">projet partagé</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Répétition</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Échéance</a>, distincte de la date prévue</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Durée</a></td></tr>
+<tr><td><code>!</code> au début</td><td>Une note sans case à cocher</td></tr>
+</tbody>
+</table>
+<p>Les mots que Dolisty ne comprend pas restent dans le titre. Les mots de l’ajout rapide sont en anglais quelle que soit la langue de l’interface : <code>tomorrow</code> fonctionne donc aussi avec l’interface en français.</p>
+
+<h2>Exemples</h2>
+<table>
+<thead><tr><th>Saisie</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Demain, priorité 1, projet Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Se répète chaque vendredi à 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Commence aujourd’hui, puis tous les trois jours après que vous l’avez cochée</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Pas de date prévue, une échéance au 30 avril, d’une durée de trois heures</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Une note dans Home, sans case à cocher</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Attribuée à Mira, prévue vendredi</td></tr>
+</tbody>
+</table>
+
+<h2>Notes sans case à cocher</h2>
+<p>Une tâche dont le titre commence par <code>!</code> s’affiche comme une note : pas de cercle, pas de karma, rien à terminer. Utilisez-la pour une information qui a sa place dans une liste, comme un code de porte ou un lien.</p>
+
+<h2>Coller plusieurs tâches d’un coup</h2>
+<p>Collez plusieurs lignes dans le champ d’ajout et chaque ligne devient une tâche. Les listes à puces (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) ou en retrait gardent leur structure : les lignes en retrait deviennent des sous-tâches, et une ligne qui se termine par <code>:</code> devient un projet ou une section. Chaque ligne peut utiliser la syntaxe de l’ajout rapide. <kbd>Ctrl</kbd> <kbd>Z</kbd> annule tout le collage d’un coup. Voir <a href="/docs/data/import#paste-a-list">Coller une liste</a>.</p>

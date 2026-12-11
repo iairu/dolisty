@@ -1,0 +1,32 @@
+<!--
+title: Notas, archivos y comentarios
+seo: Notas de tareas en Markdown, adjuntos y comentarios
+description: Escribe notas en Markdown en cualquier tarea, adjunta archivos con vista previa de imágenes y texto, y mantén un hilo de comentarios con buscador.
+-->
+<h2>Notas</h2>
+<p>Cada tarea tiene notas, escritas en Markdown. Abre la tarea, haz clic en <span class="path">Editar</span> junto a <span class="path">Notas</span>, escribe y haz clic en <span class="path">Hecho</span> para verlas con formato. La lista de tareas muestra <em>Notas</em> junto a las tareas que las tienen.</p>
+<table>
+<thead><tr><th>Escribe</th><th>Se ve como</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Títulos</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>negrita</b>, <em>cursiva</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> o <code>1. item</code></td><td>Listas</td></tr>
+<tr><td><code>[text](https://example.com)</code> o una dirección sin más</td><td>Un enlace que se abre en tu navegador</td></tr>
+</tbody>
+</table>
+<p>Las notas se encuentran con la búsqueda de la barra lateral y con <code>has notes</code> en los <a href="/docs/organize/filters">filtros</a>. Los correos guardados en Dolisty conservan el remitente, la fecha y el mensaje en las notas; consulta <a href="/docs/integrations/save-from-other-apps">Guardar desde otras apps</a>.</p>
+
+<h2>Archivos</h2>
+<p>En el escritorio y en la app web, haz clic en <span class="path">Adjuntar archivo…</span> bajo <span class="path">Archivos</span>. Las imágenes y los archivos de texto se previsualizan dentro de la tarea y se abren en grande con un clic; los demás archivos se abren en su propia app con <span class="path">Abrir</span>. <span class="path">Quitar</span> retira un archivo de la tarea.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Escritorio">
+<p>El archivo se copia en la carpeta de datos de Dolisty, junto a <code>data.json</code>, así que se queda con la tarea aunque borres el original. Consulta <a href="/docs/data/privacy#where-your-data-is">dónde está esa carpeta</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>El archivo se guarda en el almacenamiento del navegador, hasta unos pocos megabytes en total. <span class="path">Descargar</span> lo vuelve a guardar.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>La <a href="/docs/sync/cloud-sync">sincronización en la nube</a> no sincroniza los archivos adjuntos: solo lleva tareas, proyectos y filtros. Guarda los archivos grandes o compartidos en una carpeta compartida y pega un enlace en las notas.</p></div>
+
+<h2>Comentarios</h2>
+<p>En <span class="path">Comentarios</span>, escribe en <span class="path">Escribe un comentario</span> y haz clic en <span class="path">Comentar</span> (o pulsa <kbd>Enter</kbd>). Cada comentario lleva fecha y se puede borrar. El campo de búsqueda que hay encima encuentra palabras en un hilo largo, y el filtro <code>has comments</code> encuentra las tareas que tienen alguno. En un <a href="/docs/sync/shared-projects">proyecto compartido</a>, cada comentario muestra quién lo escribió, con el nombre fijado en <span class="path">Ajustes → Proyectos compartidos → Tu nombre</span>.</p>

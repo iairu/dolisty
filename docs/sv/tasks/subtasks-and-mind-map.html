@@ -1,0 +1,41 @@
+<!--
+title: Deluppgifter och tankekarta
+seo: Nästlade deluppgifter och en tankekarta för varje uppgift
+description: Dela upp en uppgift i deluppgifter i så många nivåer du vill, följ förloppet och se varje uppgift som en tankekarta som du kan bygga ut med egna noder och länkar.
+-->
+<h2>Deluppgifter</h2>
+<p>Alla uppgifter kan ha deluppgifter, och de kan i sin tur ha egna, utan gräns för hur djupt det går. En överordnad uppgift visar hur många av dess deluppgifter som är klara, till exempel <em>1/3</em>, och pilen framför den fäller ihop dem.</p>
+<figure><img src="/assets/docs/desktop-today.webp" alt="Finish the brand book, en uppgift med 1 av 3 deluppgifter klara, utfälld i listan I dag"></figure>
+<h3>Lägg till deluppgifter</h3>
+<ul>
+<li>Skriv i <span class="path">+ Lägg till en deluppgift, tryck Enter</span> i <a href="/docs/tasks/task-window">uppgiftsfönstret</a>. Snabbtilläggssyntax fungerar, så en deluppgift kan ha eget datum, egen prioritet och egna etiketter.</li>
+<li>Dra en uppgift till en annan uppgift för att göra den till en deluppgift. Om du vill göra den till en egen uppgift igen högerklickar du på den och väljer <span class="path">Gör till uppgift på toppnivå</span>.</li>
+<li>Klistra in en indragen lista i inmatningsfältet: indragna rader blir deluppgifter.</li>
+</ul>
+<h3>Så beter sig deluppgifter</h3>
+<ul>
+<li>Att slutföra en överordnad uppgift slutför inte dess deluppgifter; den överordnade uppgiften visar hur många som är klara, och uppgiftsfönstret visar en förloppsindikator.</li>
+<li>Flyttar eller raderar du en överordnad uppgift flyttas eller raderas dess deluppgifter också.</li>
+<li>Deluppgifter med eget datum visas i I dag och Kommande på egen hand, med den överordnade uppgiftens namn bredvid.</li>
+<li>Varje deluppgift ger karma när du slutför den.</li>
+</ul>
+
+<h2>Tankekarta</h2>
+<p>Varje uppgift har en tankekarta: öppna uppgiften och byt till fliken <span class="path">Tankekarta</span>. Huvudnoden är själva uppgiften och följer dess titel. Varje deluppgift är en nod som är länkad till den och hålls synkad: byter du namn på en nod byter deluppgiften namn, och lägger du till en deluppgift dyker en nod upp. Runt dem kan du lägga till egna fria noder och länka ihop två valfria noder, för att skissa idéer som inte är uppgifter.</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="Dator och webb">
+<figure><img src="/assets/docs/mac-mindmap.webp" alt="Tankekartan för en uppgift på datorn, med deluppgifter som noder runt huvudnoden"></figure>
+<ul>
+<li><b>Flytta</b> en nod genom att dra den; dra i en tom yta för att panorera.</li>
+<li><b>Lägg till</b> en nod med <span class="path">+ Nod</span>, eller dubbelklicka på en tom yta.</li>
+<li><b>Länka</b> noder: markera en nod, klicka på <span class="path">Länka till…</span> och klicka sedan på den andra noden. <span class="path">Ta bort länk</span> tar bort den markerade nodens länkar.</li>
+<li><b>Redigera</b> den markerade nodens titel och detaljer i fälten högst upp; <span class="path">Radera nod</span> tar bort en fri nod.</li>
+<li><b>Zooma</b> med <span class="path">+</span> och <span class="path">−</span>, eller med <kbd>Ctrl</kbd> och scrollhjulet. <span class="path">Återställ vy</span> flyttar tillbaka allt till mitten.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android och iPhone">
+<figure class="phone"><img src="/assets/docs/android-mindmap.webp" alt="Tankekartan på Android"><img src="/assets/docs/ios-mindmap.webp" alt="Tankekartan på iPhone"></figure>
+<p>Dra noder med fingret och nyp för att zooma. Knapparna högst upp lägger till en nod, zoomar och anpassar kartan till skärmen. En ny deluppgift som du skriver längst ner visas som en nod.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Kartans layout sparas med uppgiften, så den synkas till dina andra enheter precis som allt annat.</p>

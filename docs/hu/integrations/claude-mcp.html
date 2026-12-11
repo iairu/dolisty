@@ -1,0 +1,61 @@
+<!--
+title: MI-alkalmazások és Claude (MCP)
+nav: MI-alkalmazások (MCP)
+seo: A Dolisty a Claude-dal, a Cursorral és más MI-alkalmazásokkal
+description: A Claude Desktop, a Claude Code, a Cursor, a VS Code, a Windsurf, a Gemini CLI, az LM Studio és a Codex MCP-n keresztül olvashatja és kezelheti a Dolisty-feladatait.
+-->
+<p>A Dolistyban beépített <a href="https://modelcontextprotocol.io">MCP</a>-szerver van, így a Claude Desktop, a Claude Code, a Cursor, a VS Code (GitHub Copilot), a Windsurf, a Gemini CLI, az LM Studio, a Codex és bármely más MCP-kliens kérésére listázhatja, felveheti, módosíthatja és befejezheti a feladatait. Amíg be nem kapcsolja, ki van kapcsolva, és Windowson, Macen és Linuxon fut.</p>
+
+<h2>Bekapcsolás</h2>
+<ol class="steps">
+<li>Nyissa meg az oldalsávon az <span class="path">Integrációk</span> oldalt, és kattintson az <span class="path">MI-alkalmazások (MCP)</span> kártyára. A 0.5.7-es verzióban ez a <span class="path">Beállítások → Claude (MCP)</span> helyről ide került.</li>
+<li>Jelölje be az <span class="path">MI-alkalmazások használhatják a Dolistyt</span> lehetőséget.</li>
+<li>Ha szeretné, jelölje be a <span class="path">Csak olvasás: az MI-alkalmazások látják a feladatokat, de nem módosíthatják</span> lehetőséget.</li>
+<li>Csatlakoztassa az alkalmazását az alábbiak szerint.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrációk, MI-alkalmazások (MCP): MI-alkalmazások használhatják a Dolistyt, Csak olvasás, valamint Claude Desktop, Cursor, VS Code és Windsurf, mindegyik Beállítások másolása gombbal és a beállításfájl helyével"><figcaption>Minden alkalmazásnál látszik, hogy a Dolisty megtalálta-e ezen a számítógépen, és hol van a beállításfájlja.</figcaption></figure>
+
+<h2>Alkalmazás csatlakoztatása</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI és LM Studio</h3>
+<p>Minden alkalmazásnál, amelyet a Dolisty megtalál a számítógépen, kattintson a <span class="path">Hozzáadás ehhez az alkalmazáshoz</span> gombra: a Dolisty beírja magát az alkalmazás MCP-beállításfájljába, és minden mást érintetlenül hagy benne (a megjegyzéseket tartalmazó fájlt Önre bízza, hogy szerkessze). Indítsa újra az alkalmazást. A <span class="path">Frissítés</span> kijavítja a bejegyzést, ha a Dolisty máshová került, az <span class="path">Eltávolítás</span> pedig ismét kiveszi.</p>
+<p>Ha egy alkalmazásnál a <em>Nem található ezen a számítógépen</em> felirat áll, kattintson a <span class="path">Beállítások másolása</span> gombra, és illessze be saját maga a blokkot a beállításfájljába. Az oldal minden alkalmazásnál megnevezi a fájlt:</p>
+<table>
+<thead><tr><th>Alkalmazás</th><th>Beállításfájl</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Parancskatalógus → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code és Codex</h3>
+<p>Másolja ki az oldalon látható parancsot, és futtassa le egyszer egy terminálban. Így néz ki, a Dolisty elérési útjával:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Windowson az elérési út általában <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; Macen <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Bármely más MCP-kliens</h3>
+<p>Az oldal egy általános parancsot mutat: a kliensnek a <code>dolisty mcp</code> parancsot kell elindítania, és a szabványos bemeneten és kimeneten kell kommunikálnia vele.</p>
+
+<h2>Mire képes az alkalmazás</h2>
+<table>
+<thead><tr><th>Eszköz</th><th>Mit csinál</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Kilistáz egy nézetet (today, upcoming, inbox…) vagy bármely <a href="/docs/organize/filters">szűrőlekérdezést</a></td></tr>
+<tr><td><code>get_task</code></td><td>Beolvas egy feladatot a jegyzeteivel és részfeladataival</td></tr>
+<tr><td><code>list_projects</code></td><td>Kilistázza a projekteket és a szakaszokat</td></tr>
+<tr><td><code>add_task</code></td><td>Feladatot vesz fel gyors hozzáadási szintaxisban, részfeladatokkal</td></tr>
+<tr><td><code>add_task_list</code></td><td>Kötőjeles vagy behúzott listát vesz fel</td></tr>
+<tr><td><code>update_task</code></td><td>Módosítja egy feladat címét, dátumait, prioritását, projektjét, címkéit, felelősét, jegyzeteit</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Befejez vagy töröl egy feladatot</td></tr>
+<tr><td><code>add_project</code></td><td>Projektet vesz fel</td></tr>
+</tbody>
+</table>
+<p>Ha a <span class="path">Csak olvasás</span> be van kapcsolva, az alkalmazás csak az első hármat kapja meg. Ezután kérdezhet például ilyeneket: „What's on my plate today in Dolisty?” vagy „Add the action items from this email to my Work project in Dolisty.”</p>
+
+<h2>Adatvédelem</h2>
+<ul>
+<li>Az alkalmazás maga indítja el a <code>dolisty mcp</code> parancsot, és a szabványos bemeneten és kimeneten kommunikál vele. Nem nyílik meg hálózati port.</li>
+<li>Ugyanazzal az adatfájllal dolgozik, mint az ablak, amely magától átveszi a módosításokat.</li>
+<li>Ha törli a pipát az <span class="path">MI-alkalmazások használhatják a Dolistyt</span> elől, azzal egyszerre minden alkalmazás hozzáférését leállítja: a szerver nem hajlandó elindulni, a már futó pedig minden hívást elutasít.</li>
+<li>Amit az alkalmazás beolvas, azt elküldi a saját MI-szolgáltatásának, például a Claude-nak (Anthropic), mint bármi mást, amit megmutat neki. Hagyja kikapcsolva, ha a feladatainak ezen a számítógépen kell maradniuk; az <a href="/docs/integrations/assistant">Ollama-asszisztens</a> mindent helyben tart.</li>
+</ul>

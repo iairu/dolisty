@@ -1,0 +1,34 @@
+<!--
+title: Dự án chia sẻ
+seo: Chia sẻ dự án và giao việc
+description: Chia sẻ một dự án Dolisty với người khác qua một tệp mã hoá trong thư mục WebDAV mà mọi người đều truy cập được. Giao việc bằng +Tên và xem ai đã bình luận.
+-->
+<p>Một dự án có thể được chia sẻ với người khác, mỗi người dùng Dolisty của riêng mình trên bất kỳ nền tảng nào. Vẫn không có máy chủ Dolisty và không cần tài khoản: dự án nằm trong một tệp mã hoá ở một thư mục WebDAV mà mọi thành viên đều truy cập được, như một thư mục Nextcloud dùng chung hoặc một NAS. Các dự án khác của bạn không bị chia sẻ.</p>
+
+<h2>Chia sẻ một dự án</h2>
+<ol class="steps">
+<li>Đặt <span class="path">Cài đặt → Dự án chia sẻ → Tên của bạn</span>, để người khác thấy ai đã viết bình luận và việc được giao cho ai.</li>
+<li>Nhấp chuột phải vào dự án ở thanh bên và chọn <span class="path">Chia sẻ dự án…</span>.</li>
+<li>Nhập <span class="path">Địa chỉ tệp</span> (ví dụ <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; nếu là địa chỉ thư mục thì dùng <code>dolisty.share</code> trong đó), <span class="path">Tên người dùng</span> và <span class="path">Mật khẩu ứng dụng</span> của bạn, cùng một cụm mật khẩu dài ít nhất 8 ký tự. Nhấp <span class="path">Chia sẻ</span>.</li>
+<li>Gửi cho người khác địa chỉ và cụm mật khẩu, ví dụ bằng <span class="path">Sao chép địa chỉ</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Cài đặt, Dự án chia sẻ: Tên của bạn và Tham gia dự án được chia sẻ" style="width:min(100%,820px)"></figure>
+
+<h2>Tham gia một dự án chia sẻ</h2>
+<p>Trong <span class="path">Cài đặt → Dự án chia sẻ</span>, nhấp <span class="path">Tham gia dự án được chia sẻ…</span>, dán địa chỉ và cụm mật khẩu bạn nhận được, đăng nhập vào cùng máy chủ WebDAV, rồi nhấp <span class="path">Tham gia</span>. Dự án sẽ xuất hiện sau khi được đọc xong.</p>
+
+<h2>Giao việc</h2>
+<ul>
+<li>Gõ <code>+Anna</code> khi thêm nhanh, hoặc chọn một người ở <span class="path">Giao cho</span> trong cửa sổ việc.</li>
+<li>Lọc bằng <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> hoặc <code>unassigned</code>. Bộ lọc có sẵn <span class="path">Giao cho tôi</span> chỉ cách một cú nhấp trong <span class="path">+ Bộ lọc</span>.</li>
+<li><a href="/docs/integrations/command-line">Dòng lệnh</a> và <a href="/docs/integrations/claude-mcp">Claude</a> cũng hiển thị và đặt được người được giao.</li>
+</ul>
+
+<h2>Cách hoạt động</h2>
+<ul>
+<li>Chỉ các việc, mục và bình luận của dự án đó được đưa vào tệp, mã hoá giống như <a href="/docs/sync/cloud-sync">đồng bộ qua đám mây</a>.</li>
+<li>Mỗi thay đổi được hợp nhất theo từng việc (bản sửa mới nhất được giữ). Thao tác xoá chỉ có hiệu lực trong dự án, và một việc bị chuyển ra khỏi dự án sẽ rời khỏi bản sao của những người khác.</li>
+<li>Chia sẻ hoạt động khi ứng dụng đang mở, và trên điện thoại là khi ứng dụng đang hiện trên màn hình.</li>
+<li><span class="path">Ngừng chia sẻ</span> trong phần cài đặt chia sẻ của dự án sẽ rời khỏi tệp chia sẻ; các việc vẫn ở trên thiết bị của bạn.</li>
+<li>Thư mục ứng dụng của Dropbox không chia sẻ được, nên chia sẻ cần WebDAV.</li>
+</ul>

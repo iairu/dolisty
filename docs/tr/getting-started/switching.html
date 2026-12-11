@@ -1,0 +1,33 @@
+<!--
+title: Başka bir uygulamadan geçiş
+seo: Todoist, TickTick veya To Do'dan Dolisty'ye geçiş
+description: Görevlerinizi alt görevleri ve tekrarlarıyla Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, bir takvim veya düz bir listeden Dolisty'ye getirin.
+-->
+<p>Dolisty çoğu yapılacaklar uygulamasından içe aktarabilir; böylece hiçbir şeyi yeniden yazmadan geçiş yapabilirsiniz. Her şey dosyayı kendiliğinden tanıyan <span class="path">Ayarlar → Veriler → İçe aktar…</span> üzerinden (veya <a href="/docs/integrations/command-line">komut satırında</a> <code>dolisty import &lt;file&gt;</code> ile) yapılır. İçe aktarılan görevler mevcut görevlerinize eklenir; hiçbir şeyin yerine geçmez.</p>
+
+<table>
+<thead><tr><th>Kaynak</th><th>Orada dışa aktarma</th><th>Neler aktarılır</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Her proje için: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Görevler, alt görevler, bölümler, öncelikler, etiketler, tarihler ve tekrarlar</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Listeler, klasörler, etiketler, alt görevler, öncelikler, tarihler ve tekrarlar</td></tr>
+<tr><td>Microsoft To Do ve Outlook</td><td>Outlook'ta Görevler klasörünün <span class="path">Import and Export → Export to a file → CSV</span> çıktısı</td><td>Başlıklar, tarihler, notlar, kategoriler ve listeler</td></tr>
+<tr><td>Any.do</td><td>Any.do ayarlarındaki CSV dışa aktarımı</td><td>Başlıklar, tarihler ve notlar</td></tr>
+<tr><td>Things 3, Apple Anımsatıcılar, Google Tasks, not uygulamaları</td><td>Görevleri seçip kopyalayın</td><td>Ekleme alanına yapıştırın: satır başına bir görev, girintili satırlar alt görev olarak</td></tr>
+<tr><td>Herhangi bir takvim</td><td>Bir <code>.ics</code> dosyası</td><td>Tarihli görevler olarak yapılacaklar ve etkinlikler</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Ayarlar → Veriler → JSON dışa aktar</span></td><td>Her şey</td></tr>
+<tr><td>Bir elektronik tablo</td><td><em>title</em>, <em>task</em>, <em>name</em> veya <em>subject</em> adlı bir sütunla CSV olarak kaydedin</td><td>Başlıklar; ayrıca bu sütunlar varsa tarih, saat, öncelik, etiketler, notlar ve tamamlanma durumu</td></tr>
+</tbody>
+</table>
+
+<p>Her biçimin ayrıntıları için <a href="/docs/data/import">İçe aktarma</a> sayfasına bakın.</p>
+
+<h2>Farklı çalışan şeyler</h2>
+<ul>
+<li><b>Hesap yok.</b> Görevleriniz cihazınızdaki bir dosyadadır. Birkaç cihaz kullanmak için <a href="/docs/sync">eşitleme</a> kurun.</li>
+<li><b>Etiketler (label) burada etiket (tag) olur.</b> Onları <code>@tag</code> biçiminde yazın. Birkaç etiket kenar çubuğundan birlikte filtrelenir.</li>
+<li><b>Öncelikler, Todoist'teki gibi p1'den (en yüksek) p4'e (yok) kadar gider.</b> TickTick'in yüksek, orta ve düşük öncelikleri p1, p2 ve p3 olur.</li>
+<li><b>Son tarihler, görev tarihlerinden ayrıdır.</b> Son tarihi süslü parantez içinde yazın: <code>{friday}</code>.</li>
+<li><b>Hızlı ekleme, Todoist'inkine yakındır.</b> Farklar için <a href="/docs/tasks/quick-add">Hızlı ekleme</a> sayfasına bakın.</li>
+</ul>
+
+<p><a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> ve <a href="https://dolisty.app/vs/any-do">Any.do</a> karşılaştırma sayfaları, Dolisty'de her birine göre nelerin olduğunu ve nelerin eksik olduğunu gösterir.</p>

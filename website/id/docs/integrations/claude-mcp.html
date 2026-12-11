@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id" data-docs="/id/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty dengan Claude, Cursor, dan aplikasi AI lainnya · Dokumentasi Dolisty</title>
+<meta name="description" content="Izinkan Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Dolisty Anda lewat MCP.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/id/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/claude-mcp">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/claude-mcp">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty dengan Claude, Cursor, dan aplikasi AI lainnya · Dokumentasi Dolisty">
+<meta property="og:description" content="Izinkan Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Dolisty Anda lewat MCP.">
+<meta property="og:url" content="https://dolisty.app/id/docs/integrations/claude-mcp">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentasi Dolisty: panduan untuk setiap fitur di Windows, Mac, Linux, Android, iPhone, dan web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty dengan Claude, Cursor, dan aplikasi AI lainnya · Dokumentasi Dolisty">
+<meta name="twitter:description" content="Izinkan Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Dolisty Anda lewat MCP.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/id/docs/integrations/claude-mcp#page","url":"https://dolisty.app/id/docs/integrations/claude-mcp","name":"Aplikasi AI dan Claude (MCP)","headline":"Aplikasi AI dan Claude (MCP)","description":"Izinkan Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Dolisty Anda lewat MCP.","inLanguage":"id","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/claude-mcp#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentasi","item":"https://dolisty.app/id/docs"},{"@type":"ListItem","position":3,"name":"Integrasi","item":"https://dolisty.app/id/docs/integrations"},{"@type":"ListItem","position":4,"name":"Aplikasi AI (MCP)","item":"https://dolisty.app/id/docs/integrations/claude-mcp"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Langsung ke konten</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/id/docs">Dokumentasi</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Cari di dokumentasi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cari di dokumentasi</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Fitur</a>
+      <a href="/app/" class="opt">Aplikasi web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/integrations/claude-mcp" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/claude-mcp" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/claude-mcp" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/claude-mcp" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/claude-mcp" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/claude-mcp" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/claude-mcp" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/claude-mcp" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/claude-mcp" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/claude-mcp" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/claude-mcp" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/claude-mcp" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/claude-mcp" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/claude-mcp" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/claude-mcp" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/claude-mcp" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/claude-mcp" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/claude-mcp" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/claude-mcp" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/claude-mcp" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/claude-mcp" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Unduh</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentasi"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Bagian dokumentasi">
+    <div class="tabs__in">
+      <a href="/id/docs/getting-started">Memulai</a>
+      <a href="/id/docs/tasks">Tugas</a>
+      <a href="/id/docs/organize">Mengatur</a>
+      <a href="/id/docs/views">Tampilan</a>
+      <a href="/id/docs/focus">Fokus dan mode permainan</a>
+      <a href="/id/docs/sync">Sinkronisasi dan berbagi</a>
+      <a href="/id/docs/integrations" aria-current="true">Integrasi</a>
+      <a href="/id/docs/data">Data Anda</a>
+      <a href="/id/docs/customize">Kustomisasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentasi">
+    <nav>
+<a class="side__home" href="/id/docs">Beranda dokumentasi</a>
+<details class="side__sec"><summary>Memulai</summary><ul><li><a href="/id/docs/getting-started">Ikhtisar</a></li><li><a href="/id/docs/getting-started/install">Pasang Dolisty</a></li><li><a href="/id/docs/getting-started/first-steps">Sepuluh menit pertama Anda</a></li><li><a href="/id/docs/getting-started/web-app">Aplikasi web</a></li><li><a href="/id/docs/getting-started/phone-apps">Aplikasi ponsel</a></li><li><a href="/id/docs/getting-started/switching">Pindah dari aplikasi lain</a></li></ul></details>
+<details class="side__sec"><summary>Tugas</summary><ul><li><a href="/id/docs/tasks">Ikhtisar</a></li><li><a href="/id/docs/tasks/quick-add">Tambah cepat</a></li><li><a href="/id/docs/tasks/task-window">Jendela tugas</a></li><li><a href="/id/docs/tasks/subtasks-and-mind-map">Subtugas dan peta pikiran</a></li><li><a href="/id/docs/tasks/dates-and-repeats">Tanggal dan pengulangan</a></li><li><a href="/id/docs/tasks/reminders">Pengingat</a></li><li><a href="/id/docs/tasks/notes-files-comments">Catatan, file, dan komentar</a></li><li><a href="/id/docs/tasks/bulk-undo-history">Edit massal, batalkan, dan riwayat</a></li><li><a href="/id/docs/tasks/templates">Templat</a></li></ul></details>
+<details class="side__sec"><summary>Mengatur</summary><ul><li><a href="/id/docs/organize">Ikhtisar</a></li><li><a href="/id/docs/organize/smart-views">Tampilan pintar</a></li><li><a href="/id/docs/organize/projects-and-sections">Proyek, bagian, dan grup</a></li><li><a href="/id/docs/organize/tags">Label</a></li><li><a href="/id/docs/organize/filters">Filter tersimpan</a></li></ul></details>
+<details class="side__sec"><summary>Tampilan</summary><ul><li><a href="/id/docs/views">Ikhtisar</a></li><li><a href="/id/docs/views/list">Tampilan daftar</a></li><li><a href="/id/docs/views/board">Tampilan papan</a></li><li><a href="/id/docs/views/calendar">Tampilan kalender</a></li><li><a href="/id/docs/views/matrix">Matriks prioritas</a></li><li><a href="/id/docs/views/timeline">Linimasa</a></li><li><a href="/id/docs/views/plan-my-day">Rencanakan hariku</a></li></ul></details>
+<details class="side__sec"><summary>Fokus dan mode permainan</summary><ul><li><a href="/id/docs/focus">Ikhtisar</a></li><li><a href="/id/docs/focus/focus-timer">Pengatur waktu fokus</a></li><li><a href="/id/docs/focus/habits">Kebiasaan</a></li><li><a href="/id/docs/focus/karma">Karma dan pencapaian</a></li><li><a href="/id/docs/focus/statistics">Statistik</a></li></ul></details>
+<details class="side__sec"><summary>Sinkronisasi dan berbagi</summary><ul><li><a href="/id/docs/sync">Ikhtisar</a></li><li><a href="/id/docs/sync/wifi-sync">Sinkronisasi Wi-Fi</a></li><li><a href="/id/docs/sync/cloud-sync">Sinkronisasi cloud</a></li><li><a href="/id/docs/sync/shared-projects">Proyek bersama</a></li></ul></details>
+<details class="side__sec" open><summary>Integrasi</summary><ul><li><a href="/id/docs/integrations">Ikhtisar</a></li><li><a href="/id/docs/integrations/integrations-page">Halaman Integrasi <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/calendar-feeds">Feed kalender</a></li><li><a href="/id/docs/integrations/google-calendar">Sinkronisasi Google Calendar <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/assistant">Asisten (Ollama)</a></li><li><a href="/id/docs/integrations/claude-mcp" aria-current="page">Aplikasi AI (MCP)</a></li><li><a href="/id/docs/integrations/webhooks">Webhook <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a></li><li><a href="/id/docs/integrations/command-line">Baris perintah</a></li></ul></details>
+<details class="side__sec"><summary>Data Anda</summary><ul><li><a href="/id/docs/data">Ikhtisar</a></li><li><a href="/id/docs/data/import">Impor</a></li><li><a href="/id/docs/data/export-and-backups">Ekspor dan cadangan</a></li><li><a href="/id/docs/data/privacy">Lokasi data dan privasi</a></li></ul></details>
+<details class="side__sec"><summary>Kustomisasi</summary><ul><li><a href="/id/docs/customize">Ikhtisar</a></li><li><a href="/id/docs/customize/themes-and-appearance">Tema dan tampilan</a></li><li><a href="/id/docs/customize/languages">Bahasa</a></li><li><a href="/id/docs/customize/keyboard-shortcuts">Pintasan keyboard</a></li><li><a href="/id/docs/customize/settings">Referensi pengaturan</a></li></ul></details>
+<details class="side__sec"><summary>Dapatkan bantuan</summary><ul><li><a href="/id/docs/help">Ikhtisar</a></li><li><a href="/id/docs/help/troubleshooting">Pemecahan masalah</a></li><li><a href="/id/docs/help/whats-new">Apa yang baru</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Jejak navigasi"><ol><li><a href="/">Dolisty</a></li><li><a href="/id/docs">Dokumentasi</a></li><li><a href="/id/docs/integrations">Integrasi</a></li><li><span aria-current="page">Aplikasi AI (MCP)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Aplikasi AI dan Claude (MCP)</h1>
+        <p class="lede">Izinkan Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Dolisty Anda lewat MCP.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty memiliki server <a href="https://modelcontextprotocol.io">MCP</a> bawaan, sehingga Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex, dan klien MCP lain bisa menampilkan, menambahkan, mengubah, dan menyelesaikan tugas Anda saat Anda memintanya. Fitur ini mati sampai Anda menyalakannya, dan berjalan di Windows, Mac, dan Linux.</p>
+
+<h2 id="turn-it-on"><a class="anchor" href="#turn-it-on" aria-hidden="true" tabindex="-1">#</a>Menyalakannya</h2>
+<ol class="steps">
+<li>Buka <span class="path">Integrasi</span> di bilah samping lalu klik kartu <span class="path">Aplikasi AI (MCP)</span>. Di 0.5.7, fitur ini dipindahkan ke sini dari <span class="path">Pengaturan → Claude (MCP)</span>.</li>
+<li>Centang <span class="path">Izinkan aplikasi AI memakai Dolisty</span>.</li>
+<li>Jika mau, centang <span class="path">Hanya baca: aplikasi AI bisa melihat tugas tetapi tidak mengubahnya</span>.</li>
+<li>Hubungkan aplikasi Anda, seperti di bawah.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrasi, Aplikasi AI (MCP): Izinkan aplikasi AI memakai Dolisty, Hanya baca, serta Claude Desktop, Cursor, VS Code, dan Windsurf, masing-masing dengan Salin pengaturan dan lokasi file pengaturannya" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Setiap aplikasi menunjukkan apakah Dolisty menemukannya di komputer ini, dan di mana file pengaturannya.</figcaption></figure>
+
+<h2 id="connect-an-app"><a class="anchor" href="#connect-an-app" aria-hidden="true" tabindex="-1">#</a>Hubungkan aplikasi</h2>
+<h3 id="claude-desktop-cursor-vs-code-windsurf-gemini-cli-and-lm-stu"><a class="anchor" href="#claude-desktop-cursor-vs-code-windsurf-gemini-cli-and-lm-stu" aria-hidden="true" tabindex="-1">#</a>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, dan LM Studio</h3>
+<p>Untuk setiap aplikasi yang ditemukan Dolisty di komputer, klik <span class="path">Tambahkan ke aplikasi ini</span>: Dolisty menuliskan dirinya ke file pengaturan MCP aplikasi itu dan mempertahankan semua isi lainnya (file yang berisi komentar dibiarkan untuk Anda edit sendiri). Mulai ulang aplikasinya. <span class="path">Perbarui</span> memperbaiki entri setelah Dolisty dipindahkan, dan <span class="path">Hapus</span> mengeluarkannya lagi.</p>
+<p>Jika sebuah aplikasi bertanda <em>Tidak ditemukan di komputer ini</em>, klik <span class="path">Salin pengaturan</span> dan tempelkan blok itu ke file pengaturannya sendiri. Halaman ini menyebutkan file untuk setiap aplikasi:</p>
+<table>
+<thead><tr><th>Aplikasi</th><th>File pengaturan</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3 id="claude-code-and-codex"><a class="anchor" href="#claude-code-and-codex" aria-hidden="true" tabindex="-1">#</a>Claude Code dan Codex</h3>
+<p>Salin perintah yang ditampilkan di halaman lalu jalankan sekali di terminal. Bentuknya seperti ini, dengan path ke Dolisty Anda:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Di Windows, path-nya biasanya <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; di Mac, <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3 id="any-other-mcp-client"><a class="anchor" href="#any-other-mcp-client" aria-hidden="true" tabindex="-1">#</a>Klien MCP lainnya</h3>
+<p>Halaman ini menampilkan perintah umum: klien harus menjalankan <code>dolisty mcp</code> dan berkomunikasi dengannya lewat input dan output standar.</p>
+
+<h2 id="what-the-app-can-do"><a class="anchor" href="#what-the-app-can-do" aria-hidden="true" tabindex="-1">#</a>Yang bisa dilakukan aplikasi</h2>
+<table>
+<thead><tr><th>Alat</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Menampilkan sebuah tampilan (today, upcoming, inbox…) atau <a href="/id/docs/organize/filters">kueri filter</a> apa pun</td></tr>
+<tr><td><code>get_task</code></td><td>Membaca satu tugas beserta catatan dan subtugasnya</td></tr>
+<tr><td><code>list_projects</code></td><td>Menampilkan proyek dan bagian</td></tr>
+<tr><td><code>add_task</code></td><td>Menambahkan tugas dalam sintaks tambah cepat, dengan subtugas</td></tr>
+<tr><td><code>add_task_list</code></td><td>Menambahkan daftar bertanda hubung atau menjorok</td></tr>
+<tr><td><code>update_task</code></td><td>Mengubah judul, tanggal, prioritas, proyek, label, penerima tugas, dan catatan sebuah tugas</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Menyelesaikan atau menghapus tugas</td></tr>
+<tr><td><code>add_project</code></td><td>Menambahkan proyek</td></tr>
+</tbody>
+</table>
+<p>Dengan <span class="path">Hanya baca</span> aktif, aplikasi hanya mendapat tiga alat pertama. Lalu ajukan pertanyaan seperti "Apa saja tugas saya hari ini di Dolisty?" atau "Tambahkan poin tindakan dari email ini ke proyek Work saya di Dolisty."</p>
+
+<h2 id="privacy"><a class="anchor" href="#privacy" aria-hidden="true" tabindex="-1">#</a>Privasi</h2>
+<ul>
+<li>Aplikasi menjalankan <code>dolisty mcp</code> sendiri dan berkomunikasi dengannya lewat input dan output standar. Tidak ada port jaringan yang dibuka.</li>
+<li>Aplikasi bekerja pada file data yang sama dengan jendela Dolisty, yang menangkap perubahannya dengan sendirinya.</li>
+<li>Menghapus centang <span class="path">Izinkan aplikasi AI memakai Dolisty</span> menghentikan akses semua aplikasi sekaligus: server menolak untuk dijalankan, dan server yang sudah berjalan menolak setiap panggilan.</li>
+<li>Apa yang dibaca aplikasi dikirim ke layanan AI-nya, seperti Claude (Anthropic), sama seperti hal lain yang Anda tunjukkan kepadanya. Biarkan mati jika tugas Anda harus tetap di komputer ini; <a href="/id/docs/integrations/assistant">asisten Ollama</a> menyimpan semuanya secara lokal.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Diperbarui 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/id/integrations/claude-mcp.html">Edit halaman ini di GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ada yang salah atau kurang? Beri tahu kami</a>
+      </div>
+      <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya">
+        <a class="pager__prev" href="/id/docs/integrations/assistant" rel="prev"><span>Sebelumnya</span><b>Asisten (Ollama)</b></a>
+        <a class="pager__next" href="/id/docs/integrations/webhooks" rel="next"><span>Berikutnya</span><b>Webhook</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Di halaman ini">
+    <p class="toc__title">Di halaman ini</p>
+    <nav><ul><li class="l2"><a href="#turn-it-on">Menyalakannya</a></li><li class="l2"><a href="#connect-an-app">Hubungkan aplikasi</a></li><li class="l3"><a href="#claude-desktop-cursor-vs-code-windsurf-gemini-cli-and-lm-stu">Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, dan LM Studio</a></li><li class="l3"><a href="#claude-code-and-codex">Claude Code dan Codex</a></li><li class="l3"><a href="#any-other-mcp-client">Klien MCP lainnya</a></li><li class="l2"><a href="#what-the-app-can-do">Yang bisa dilakukan aplikasi</a></li><li class="l2"><a href="#privacy">Privasi</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Tidak ada hasil untuk “{q}”. Coba kata lain, atau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;tanyakan di GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Cari di dokumentasi">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Cari di dokumentasi, mis. ulangi, sinkronisasi, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Cari di dokumentasi"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Ketik untuk mencari di semua halaman, atau langsung ke salah satu bagian:</p>
+        <div class="search__quick"><a href="/id/docs/getting-started">Memulai</a><a href="/id/docs/tasks">Tugas</a><a href="/id/docs/organize">Mengatur</a><a href="/id/docs/views">Tampilan</a><a href="/id/docs/focus">Fokus dan mode permainan</a><a href="/id/docs/sync">Sinkronisasi dan berbagi</a><a href="/id/docs/integrations">Integrasi</a><a href="/id/docs/data">Data Anda</a><a href="/id/docs/customize">Kustomisasi</a><a href="/id/docs/help">Dapatkan bantuan</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis dan sumber terbuka di bawah lisensi MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/id/docs">Dokumentasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Kirim masukan</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Rilis</a>
+      <a href="/feature-gaps">Fitur yang belum ada</a>
+      <a href="/trust">Privasi &amp; kepercayaan</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/integrations/claude-mcp" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/claude-mcp" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/claude-mcp" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/claude-mcp" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/claude-mcp" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/claude-mcp" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/claude-mcp" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/claude-mcp" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/claude-mcp" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/claude-mcp" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/claude-mcp" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/claude-mcp" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/claude-mcp" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/claude-mcp" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/claude-mcp" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/claude-mcp" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/claude-mcp" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/claude-mcp" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/claude-mcp" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/claude-mcp" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/claude-mcp" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/claude-mcp" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

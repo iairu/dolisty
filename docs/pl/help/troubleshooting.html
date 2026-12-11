@@ -1,0 +1,57 @@
+<!--
+title: Rozwiązywanie problemów i FAQ
+nav: Rozwiązywanie problemów
+seo: Dolisty: rozwiązywanie problemów i najczęstsze pytania
+description: Odpowiedzi na częste pytania o Dolisty: ostrzeżenia instalatora, brak przypomnień, synchronizacja bez połączenia, dolisty w PowerShell, utracone zadania.
+-->
+<p>Najczęstsze pytania wraz z rozwiązaniami. Jeśli nie ma tu Twojego, <a href="/docs/help">utwórz zgłoszenie na GitHubie</a>.</p>
+
+<h2>Instalacja</h2>
+<details class="faq"><summary>Windows wyświetla „System Windows ochronił ten komputer”. Czy Dolisty jest bezpieczne?</summary>
+<p>Instalator nie jest jeszcze podpisany płatnym certyfikatem do podpisywania kodu, więc SmartScreen go nie rozpoznaje. Jest budowany z publicznego kodu źródłowego przez GitHub Actions. Kliknij <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>.</p></details>
+<details class="faq"><summary>macOS informuje, że nie można otworzyć Dolisty, bo nie można zweryfikować dewelopera.</summary>
+<p>Aplikacja na Maca nie jest jeszcze notaryzowana. Kliknij Dolisty w Aplikacjach prawym przyciskiem, wybierz <b>Otwórz</b>, a potem jeszcze raz <b>Otwórz</b>. W macOS 15 i nowszym przejdź do Ustawień systemowych, Prywatność i ochrona, i kliknij <b>Otwórz mimo to</b> obok Dolisty.</p></details>
+<details class="faq"><summary>Android nie chce zainstalować aktualizacji na starszym Dolisty.</summary>
+<p>Wersje testowe są podpisane jednorazowym kluczem, więc nowsza wersja może nie zaktualizować starszej. Wyeksportuj kopię zapasową JSON w Ustawieniach, odinstaluj Dolisty, zainstaluj nowy plik APK i zaimportuj kopię zapasową.</p></details>
+<details class="faq"><summary>Moja aplikacja na iPhone’a zainstalowana przez sideloading przestała się otwierać.</summary>
+<p>Aplikacje podpisane darmowym Apple ID wygasają po 7 dniach. Podłącz telefon i podpisz aplikację ponownie w Sideloadly (albo pozwól Sideloadly odświeżyć ją przez Wi-Fi). Twoje zadania zostają.</p></details>
+
+<h2>Wiersz poleceń</h2>
+<details class="faq"><summary>PowerShell wyświetla „Termin 'dolisty' nie jest rozpoznawany”.</summary>
+<p>Otwórz nowe okno PowerShell: okna, które były otwarte podczas instalacji, nie widzą nowego PATH. Jeśli nadal nie działa, otwórz w Dolisty Ustawienia → Polecenie w terminalu, kliknij Dodaj polecenie dolisty (lub Napraw) i otwórz nowe okno. Dolisty 0.5.6 i starsze nie dodawały się do PATH; zaktualizuj do 0.5.7.</p></details>
+<details class="faq"><summary>Jak używać wiersza poleceń na Macu?</summary>
+<p>Otwórz Ustawienia → Polecenie w terminalu i kliknij Dodaj polecenie dolisty. Tworzy to łącze z programu w aplikacji do <code>/usr/local/bin/dolisty</code> i może poprosić o hasło administratora. Potem otwórz nowe okno Terminala.</p></details>
+
+<h2>Przypomnienia</h2>
+<details class="faq"><summary>Przypomnienia nie przychodzą na Windows lub Macu.</summary>
+<p>Sprawdź, czy powiadomienia dla Dolisty są dozwolone w ustawieniach systemu i czy tryb Nie przeszkadzać lub Skupienie jest wyłączony. W Dolisty Ustawienia, Preferencje, Pokaż testowe przypomnienie od razu je wyświetla. Aby zadanie mogło przypomnieć, potrzebuje godziny albo daty z domyślną godziną przypomnienia ustawioną w Ustawieniach.</p></details>
+<details class="faq"><summary>Przypomnienia na Androidzie przychodzą z opóźnieniem albo wcale.</summary>
+<p>Włącz Zezwól na dokładne przypomnienia w Ustawieniach Dolisty i ustaw zużycie baterii przez Dolisty na Bez ograniczeń w ustawieniach telefonu. Niektóre telefony zatrzymują alarmy aplikacji, żeby oszczędzać baterię.</p></details>
+<details class="faq"><summary>Aplikacja webowa nie przypomina mi, gdy jest zamknięta.</summary>
+<p>Przeglądarki nie pozwalają zamkniętej stronie wysyłać przypomnień. Zostaw aplikację webową otwartą (po zainstalowaniu może działać w tle) albo używaj aplikacji na komputer lub telefon.</p></details>
+
+<h2>Synchronizacja</h2>
+<details class="faq"><summary>Moje komputery nie widzą się nawzajem przy synchronizacji przez Wi-Fi.</summary>
+<p>Sprawdź, czy oba używają dokładnie tego samego kodu synchronizacji i są w tej samej sieci, i zezwól Dolisty na połączenia przez zaporę w sieciach prywatnych. Sieci biurowe i dla gości często blokują wykrywanie: wpisz adres drugiego komputera w polu Inne komputery. Między różnymi sieciami używaj synchronizacji w chmurze.</p></details>
+<details class="faq"><summary>Logowanie do Dropboxa się nie udaje.</summary>
+<p>Dropbox ogranicza liczbę osób, które mogą połączyć nową aplikację. Utwórz w kilka minut własną aplikację Dropbox i wklej jej klucz aplikacji w sekcji Użyj własnej aplikacji Dropbox; zobacz stronę o synchronizacji w chmurze.</p></details>
+<details class="faq"><summary>Synchronizacja w chmurze informuje, że nie można odczytać pliku.</summary>
+<p>To urządzenie ma inne hasło niż to, którym zapisano plik. Wpisz to samo hasło co na pozostałych urządzeniach. Dolisty nigdy nie nadpisuje pliku, którego nie może odczytać.</p></details>
+<details class="faq"><summary>Czy Android ma synchronizację w chmurze?</summary>
+<p>Jeszcze nie. Używaj synchronizacji przez Wi-Fi z komputerem albo zainstaluj na telefonie aplikację webową, która ma synchronizację w chmurze.</p></details>
+
+<h2>Dane</h2>
+<details class="faq"><summary>Moje zadania zniknęły z aplikacji webowej.</summary>
+<p>Aplikacja webowa przechowuje zadania w pamięci przeglądarki. Po wyczyszczeniu danych witryny, w oknie prywatnym lub w innej przeglądarce zaczyna od zera, a Safari usuwa dane witryn nieotwieranych przez siedem dni, chyba że aplikacja webowa jest na ekranie początkowym lub w Docku. Przywróć kopię zapasową albo włącz synchronizację w chmurze, żeby inne urządzenie trzymało kopię.</p></details>
+<details class="faq"><summary>Gdzie są moje dane i jak zrobić ich kopię zapasową?</summary>
+<p>W jednym pliku, data.json: w %APPDATA%\Dolisty na Windows, w ~/Library/Application Support/Dolisty na Macu, w ~/.local/share/Dolisty na Linuksie. Skopiuj go albo włącz Automatyczny eksport w Ustawieniach.</p></details>
+<details class="faq"><summary>Jak przenieść się na nowy komputer?</summary>
+<p>Wyeksportuj kopię zapasową JSON na starym i zaimportuj ją na nowym albo skonfiguruj na obu synchronizację przez Wi-Fi lub w chmurze i pozwól im się zsynchronizować.</p></details>
+
+<h2>Wszystko inne</h2>
+<details class="faq"><summary>Czy Dolisty jest naprawdę darmowe?</summary>
+<p>Tak. To otwarte oprogramowanie na licencji MIT, bez płatnego planu, bez reklam, bez konta i bez telemetrii.</p></details>
+<details class="faq"><summary>Czy Dolisty jest w App Store lub Google Play?</summary>
+<p>Jeszcze nie. Plik APK na Androida i plik IPA na iPhone’a są na stronie pobierania, a aplikacja webowa działa na każdym telefonie.</p></details>
+<details class="faq"><summary>Asystent informuje, że Ollama nie działa.</summary>
+<p>Zainstaluj Ollamę ze strony ollama.com, uruchom ją i pobierz model, a potem kliknij Spróbuj ponownie. W aplikacji webowej uruchom Ollamę z OLLAMA_ORIGINS=https://dolisty.app, żeby strona mogła się z nią komunikować.</p></details>

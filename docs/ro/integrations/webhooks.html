@@ -1,0 +1,45 @@
+<!--
+title: Webhookuri
+new: 0.5.7
+seo: Webhookuri pentru Zapier, Make, n8n și Slack
+description: Trimiteți modificările sarcinilor Dolisty către Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord sau propriul server, opțional cu semnătură HMAC.
+-->
+<p>Un webhook este o adresă web către care Dolisty trimite o cerere când o sarcină este adăugată, finalizată, redeschisă, modificată sau ștearsă. Folosiți-l pentru a adăuga un rând într-o foaie de calcul cu Zapier sau Make, a rula un flux n8n, a aprinde o lumină cu Home Assistant sau a posta pe un canal Slack sau Discord.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computer">
+<p>Webhookurile funcționează în aplicațiile pentru Windows, Mac și Linux și pot trimite către orice adresă.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhookurile funcționează și în aplicația web, dar browserul poate bloca serviciile care refuză cererile de la pagini web. Slack le refuză; pentru Slack folosiți aplicația pentru computer.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android și iPhone">
+<p>Aplicațiile pentru telefon nu trimit webhookuri. Nici modificările făcute pe telefon nu sunt trimise de computer, pentru că fiecare dispozitiv își trimite doar propriile modificări.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Adăugați un webhook</h2>
+<ol class="steps">
+<li>Deschideți <span class="path">Integrări</span> în bara laterală și faceți clic pe cardul <span class="path">Webhookuri</span>.</li>
+<li>Dați-i webhookului un nume și lipiți adresa primită de la serviciu, de exemplu URL-ul <em>Catch Hook</em> din Zapier sau un webhook de intrare Slack.</li>
+<li>La <span class="path">Trimite când</span>, bifați evenimentele: <em>o sarcină este adăugată</em>, <em>o sarcină este finalizată</em>, <em>o sarcină este redeschisă</em>, <em>o sarcină se schimbă</em>, <em>o sarcină este ștearsă</em>.</li>
+<li>Opțional, limitați-l la un singur <span class="path">Proiect</span>.</li>
+<li>Faceți clic pe <span class="path">Trimiteți un test</span> și verificați că serviciul l-a primit. <span class="path">Eliminați</span> șterge webhookul; caseta de bifat din fața numelui îl pune pe pauză.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Configurarea webhookurilor: un webhook Zapier care trimite sarcinile finalizate într-o foaie Google Sheets și un webhook Slack pentru proiectul Launch, fiecare cu Trimite când, Proiect, Semnați cererile, Trimiteți un test și Eliminați"><figcaption>Două webhookuri: sarcinile finalizate către Zapier, iar sarcinile noi și finalizate din proiectul Launch către Slack.</figcaption></figure>
+
+<h2>Ce se trimite</h2>
+<p>Dolisty recunoaște serviciul după adresă și trimite ce așteaptă acesta:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> sau propriul server primesc JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Evenimentul se află și în antetul <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) primește <code>value1</code> (titlul), <code>value2</code> (evenimentul) și <code>value3</code> (data scadentă sau proiectul).</li>
+<li>Webhookurile de intrare <b>Slack</b> și <b>Discord</b> primesc un mesaj scurt, de exemplu <em>Finalizată: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Cereri semnate</h3>
+<p>Faceți clic pe <span class="path">Semnați cererile</span> pentru a adăuga un antet <code>X-Dolisty-Signature: sha256=…</code>: HMAC-SHA256 al conținutului, calculat cu un secret pe care vi-l arată aplicația, așa cum își semnează GitHub webhookurile. Verificați-l pe server pentru a fi sigur că o cerere vine de la Dolisty-ul dumneavoastră.</p>
+
+<h2>Bine de știut</h2>
+<ul>
+<li>Se trimit doar modificările făcute pe acest dispozitiv. O modificare care sosește prin sincronizare a fost deja trimisă de dispozitivul pe care a fost făcută, așa că nimic nu se trimite de două ori.</li>
+<li>Cererile merg direct de pe dispozitiv la adresă, niciodată printr-un server Dolisty. După o salvare se trimit cel mult 50, așa că un import mare nu inundă un canal.</li>
+<li>Webhookurile sunt păstrate în setările proprii ale dispozitivului. Nu se sincronizează pe celelalte dispozitive și nu sunt incluse în exporturi.</li>
+</ul>

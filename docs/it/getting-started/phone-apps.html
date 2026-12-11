@@ -1,0 +1,44 @@
+<!--
+title: App per telefono
+seo: Dolisty per Android e iPhone
+description: Le app native di Dolisty per Android e iPhone: elenchi, aggiunta rapida a voce, promemoria con l'app chiusa, promemoria di luogo, il widget Android e la sincronizzazione.
+-->
+<p>L'app Android (Kotlin e Jetpack Compose) e l'app per iPhone e iPad (SwiftUI) sono app native costruite sullo stesso codice Rust dell'app desktop. Aggiunta rapida, regole di ripetizione, promemoria, traduzioni e sincronizzazione sono lo stesso codice ovunque, quindi un'attività ha lo stesso aspetto e lo stesso comportamento su ogni dispositivo. Vedi <a href="/docs/getting-started/install">Installa</a> per metterle sul tuo telefono.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Oggi su Android, con le attività in ritardo e quelle di oggi"><img src="/assets/docs/android-task.webp" alt="Un'attività su Android con note, data, scadenza, durata e ripetizione"><img src="/assets/docs/android-board.webp" alt="Un progetto come bacheca su Android"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Oggi su iPhone"><img src="/assets/docs/ios-task.webp" alt="Un'attività su iPhone con le sue note e la data"><img src="/assets/docs/ios-mindmap.webp" alt="La mappa mentale di un'attività su iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Cosa offrono</h2>
+<ul>
+<li><b>Tutti gli elenchi:</b> Posta in arrivo, Oggi, In arrivo, Un giorno, Diario, progetti, filtri salvati ed etichette, con sottoattività, ricerca e le viste elenco, bacheca, calendario, matrice e sequenza temporale.</li>
+<li><b>Aggiunta rapida</b> con un'anteprima in tempo reale di ciò che ha letto, e una schermata dell'attività per data e orario, ripetizione, scadenza, durata, priorità, progetto, etichette, promemoria, luogo, sottoattività e mappa mentale.</li>
+<li><b>Scorri</b> un'attività per completarla o eliminarla.</li>
+<li><b>Inserimento vocale</b>, riconosciuto direttamente sul telefono: tocca il microfono e di' "call Anna tomorrow at 9 a.m. priority one"; "priority one" diventa <code>p1</code> e "9 a.m." diventa <code>9am</code>.</li>
+<li><b>Promemoria con l'app chiusa:</b> i promemoria delle due settimane successive vengono affidati al sistema, con un pulsante <span class="path">Fatto</span> nella notifica.</li>
+<li><b>Promemoria di luogo</b> quando arrivi in un posto o te ne vai. Vedi <a href="/docs/tasks/reminders#location-reminders">Promemoria di luogo</a>.</li>
+<li><b>Concentrazione, abitudini, karma e statistiche</b>, come sul desktop.</li>
+<li><b>Temi</b> e tutte le 23 lingue.</li>
+</ul>
+
+<h2>Solo su Android</h2>
+<ul>
+<li><b>Widget per la schermata Home:</b> tieni premuto sulla schermata Home e scegli <span class="path">Widget → Dolisty</span>. Mostra le attività di oggi; tocca un cerchio per completarne una, o <span class="path">+</span> per aggiungerne una.</li>
+<li><b>Condividi con Dolisty:</b> condividi una pagina web, un'email o un messaggio da qualsiasi app con Dolisty e finisce nella Posta in arrivo.</li>
+<li><b>La sincronizzazione via Wi-Fi trova i computer da sola.</b> Android non ha ancora la <a href="/docs/sync/cloud-sync">sincronizzazione cloud</a>; usa la sincronizzazione via Wi-Fi, oppure l'app web installata con la sincronizzazione cloud.</li>
+</ul>
+
+<h2>Solo su iPhone e iPad</h2>
+<ul>
+<li><b>Sincronizzazione cloud</b> tramite Dropbox o WebDAV.</li>
+<li><b>Liquid Glass</b> su iOS 26 e successivi.</li>
+<li>Per la <a href="/docs/sync/wifi-sync">sincronizzazione via Wi-Fi</a>, scrivi l'indirizzo del computer mostrato in <span class="path">Impostazioni → Sincronizzazione tra computer</span> sul desktop; iOS non permette alle app di trovarsi da sole sulla rete.</li>
+</ul>
+
+<h2>Backup e trasferimento</h2>
+<p>Le Impostazioni sul telefono possono esportare e importare un backup JSON, nello stesso formato del desktop. Usalo per passare da un telefono a un altro, o per partire sul telefono con le attività del desktop senza configurare la sincronizzazione.</p>

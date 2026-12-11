@@ -1,0 +1,41 @@
+<!--
+title: Trang Tích hợp
+nav: Trang Tích hợp
+new: 0.5.7
+seo: Trang Tích hợp trong Dolisty
+description: Một trang trên thanh bên của Dolisty cho mọi kết nối: ứng dụng AI (MCP), webhook, lịch, đồng bộ, trợ lý, dòng lệnh và nhập dữ liệu.
+-->
+<p>Dolisty 0.5.7 gom mọi thứ nó kết nối vào một trang. Nhấp <span class="path">Tích hợp</span>, có biểu tượng phích cắm, ở thanh bên. Trong cửa sổ rộng, mục này nằm ở cuối thanh bên, ngay trên <span class="path">Cài đặt</span>; trong cửa sổ hẹp hoặc ngăn kéo thanh bên, nó nằm sau các trang KẾ HOẠCH. Cài đặt cũng có nút <span class="path">Mở Tích hợp</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Trang Tích hợp: chín thẻ cho Ứng dụng AI (MCP), Webhook, Lịch, Đồng bộ qua đám mây, Đồng bộ qua Wi-Fi, Trợ lý Ollama, Trình duyệt và email, Dòng lệnh và liên kết, và Nhập và xuất, mỗi thẻ có nhãn Bật, Tắt hoặc Sẵn sàng"><figcaption>Trang Tích hợp trong ứng dụng máy tính. Nhấp vào một thẻ để mở phần thiết lập của nó bên dưới các thẻ.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac và Linux">
+<p>Cả chín thẻ đều hoạt động trên máy tính.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Ứng dụng web cũng có trang này. Các thẻ cho những tính năng chỉ ứng dụng máy tính làm được, như ứng dụng AI và Đồng bộ qua Wi-Fi, ghi <em>Chỉ ứng dụng máy tính</em> hoặc <em>Không có trong ứng dụng web</em>. Thẻ Dòng lệnh thì hiển thị địa chỉ <code>?add&amp;text=</code> của ứng dụng web.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android và iPhone">
+<p>Ứng dụng điện thoại không có trang Tích hợp. Đồng bộ qua đám mây, đồng bộ qua Wi-Fi và trợ lý nằm trong Cài đặt của điện thoại.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Các thẻ</h2>
+<p>Mỗi thẻ mô tả trong một dòng tác dụng của nó và có một nhãn cho biết trạng thái: <b>Bật</b>, <b>Tắt</b>, <b>Sẵn sàng</b> (dùng được mà không cần thiết lập), <b>Chỉ ứng dụng máy tính</b> hoặc <b>Không có trong ứng dụng web</b>.</p>
+<table>
+<thead><tr><th>Thẻ</th><th>Tác dụng</th><th>Đọc thêm</th></tr></thead>
+<tbody>
+<tr><td>Ứng dụng AI (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio và Codex đọc và quản lý các việc của bạn. Chỉ trên máy tính.</td><td><a href="/docs/integrations/claude-mcp">Ứng dụng AI và Claude (MCP)</a></td></tr>
+<tr><td>Webhook</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack và Discord được báo khi có thay đổi.</td><td><a href="/docs/integrations/webhooks">Webhook</a></td></tr>
+<tr><td>Lịch</td><td>Một dòng trạng thái, <span class="path">Mở cài đặt lịch</span> và xuất <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Nguồn cấp lịch</a>, <a href="/docs/integrations/google-calendar">Đồng bộ Google Calendar</a></td></tr>
+<tr><td>Đồng bộ qua đám mây</td><td>Dropbox hoặc WebDAV, với phần cài đặt hiển thị ngay tại chỗ.</td><td><a href="/docs/sync/cloud-sync">Đồng bộ qua đám mây</a></td></tr>
+<tr><td>Đồng bộ qua Wi-Fi</td><td>Mở phần cài đặt đồng bộ qua Wi-Fi. Chỉ trên máy tính.</td><td><a href="/docs/sync/wifi-sync">Đồng bộ qua Wi-Fi</a></td></tr>
+<tr><td>Trợ lý Ollama</td><td>Phần cài đặt của trợ lý, hiển thị ngay tại chỗ.</td><td><a href="/docs/integrations/assistant">Trợ lý</a></td></tr>
+<tr><td>Trình duyệt và email</td><td>Dấu trang Lưu vào Dolisty và thả tệp <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Lưu từ ứng dụng khác</a></td></tr>
+<tr><td>Dòng lệnh và liên kết</td><td>Các ví dụ <code>dolisty</code> và liên kết <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Dòng lệnh</a></td></tr>
+<tr><td>Nhập và xuất</td><td><span class="path">Nhập…</span>, xuất CSV và JSON.</td><td><a href="/docs/data/import">Nhập</a>, <a href="/docs/data/export-and-backups">Xuất</a></td></tr>
+</tbody>
+</table>
+<p>Mọi thứ trên trang này đều chạy từ chính thiết bị của bạn. Không có gì đi qua máy chủ Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Trang Tích hợp với giao diện tối"><figcaption>Cùng trang đó với giao diện tối.</figcaption></figure>
+<div class="callout"><p><b>Thiếu một tích hợp?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Đề xuất trên GitHub</a>. Dolisty chỉ thêm những tích hợp hoạt động được mà không cần tài khoản hay máy chủ Dolisty.</p></div>

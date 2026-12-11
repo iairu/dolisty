@@ -1,0 +1,64 @@
+<!--
+title: Synchronisation avec Google Agenda et CalDAV
+nav: Synchronisation Google Agenda
+new: 0.5.7
+seo: Synchroniser Dolisty avec Google Agenda, gratuitement
+description: Synchronisation bidirectionnelle de toute vue calendrier de Dolisty avec Google Agenda, iCloud, Fastmail ou Nextcloud, sans API payante.
+-->
+<p>Dolisty 0.5.7 peut garder n’importe quelle vue calendrier à jour avec un agenda Google, iCloud, Fastmail, Nextcloud ou de tout autre serveur CalDAV. Ouvrez <span class="path">À venir</span> en vue calendrier, synchronisez-la, et ces tâches apparaissent dans Google Agenda sur votre téléphone, sur le web et dans toutes les apps qui le lisent. Les modifications que vous y faites reviennent dans Dolisty. Il communique avec Google comme le font depuis toujours les apps de calendrier (CalDAV, avec un mot de passe d’application), et non via l’API Calendar payante de Google, et n’a besoin d’aucun serveur Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac et Linux">
+<p>La synchronisation du calendrier se trouve dans l’app pour ordinateur. Elle fonctionne tant que Dolisty est ouvert.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Téléphones et web">
+<p>La synchronisation du calendrier n’existe que dans les apps Windows, Mac et Linux. Configurez-la sur un ordinateur : les tâches synchronisées s’affichent alors aussi dans Google Agenda sur votre téléphone. Si vous utilisez la <a href="/docs/sync/cloud-sync">synchronisation cloud</a>, les réglages de synchronisation du calendrier sont transmis à vos autres ordinateurs dans le fichier chiffré.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Partir d’une vue calendrier</h2>
+<ol class="steps">
+<li>Ouvrez la liste que vous voulez voir dans votre agenda, comme <span class="path">À venir</span>, un projet, une étiquette ou un filtre enregistré, et passez-la en <a href="/docs/views/calendar">vue calendrier</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Cliquez sur <span class="path">Synchroniser…</span> à l’extrémité droite de la barre du calendrier et choisissez <span class="path">Synchroniser avec Google Agenda…</span> ou <span class="path">Synchroniser avec iCloud, Fastmail, Nextcloud ou CalDAV…</span>.</li>
+<li>Dolisty ouvre <span class="path">Paramètres → Synchronisation du calendrier</span> avec cette vue déjà choisie sous <span class="path">Vue calendrier</span>, et le service sous <span class="path">Synchroniser avec</span>.</li>
+</ol>
+<p>Une fois la vue synchronisée, son bouton affiche <span class="path">Synchronisé · N</span>. Vous pouvez aussi commencer dans <span class="path">Paramètres → Synchronisation du calendrier</span> et y choisir la vue : Toutes les tâches, À venir, Aujourd’hui, Boîte de réception, Un jour, n’importe quel projet, filtre enregistré ou étiquette.</p>
+
+<h2>Connecter Google Agenda</h2>
+<p>Google donne accès aux apps de calendrier avec un <em>mot de passe d’application</em>, un mot de passe distinct réservé à Dolisty que vous pouvez révoquer à tout moment. C’est gratuit et ne demande aucun projet Google Cloud.</p>
+<ol class="steps">
+<li>Activez la validation en deux étapes sur votre compte Google, si ce n’est pas déjà fait. Cliquez ensuite sur <span class="path">Créer un mot de passe d’application</span> dans Dolisty, qui ouvre <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, et créez-en un nommé Dolisty.</li>
+<li>Remplissez <span class="path">Adresse Gmail</span> et <span class="path">Mot de passe d’application</span>.</li>
+<li>Facultatif, pour d’autres agendas que votre agenda principal : ouvrez <span class="path">Choisir les agendas à synchroniser</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), cochez les agendas et cliquez sur <span class="path">Enregistrer</span>. Collez ensuite leurs identifiants dans <span class="path">Autres agendas</span>, un par ligne. L’identifiant d’un agenda se trouve dans Google Agenda sous <span class="path">Paramètres → l’agenda → Intégrer l’agenda → ID de l’agenda</span>. Votre agenda principal est trouvé sans cette étape.</li>
+<li>Cliquez sur <span class="path">Chercher les calendriers</span>.</li>
+<li>Choisissez l’agenda Google pour la vue sélectionnée et cliquez sur <span class="path">Démarrer la synchronisation du calendrier</span>.</li>
+</ol>
+<p>Pour synchroniser plusieurs projets à la fois, chacun avec son propre agenda Google, utilisez plutôt <span class="path">Les projets et leurs agendas Google</span> : cochez les projets, choisissez un agenda pour chacun et cliquez sur <span class="path">Synchroniser les projets cochés</span>. <span class="path">Nouveau projet pour :</span> crée un projet Dolisty pour un agenda Google qui n’en a pas encore.</p>
+<div class="callout warn"><p><b>Bon à savoir.</b> Les agendas Google ne contiennent que des événements, pas de tâches. Les nouveaux agendas Google doivent d’abord être créés dans Google Agenda. Les comptes professionnels et scolaires bloquent souvent les mots de passe d’application ; demandez à votre administrateur, ou utilisez un <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">fichier .ics en direct</a>. Si Google refuse un jour la connexion, Dolisty vous le signale et propose plutôt le fichier en direct.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud et autres serveurs CalDAV</h2>
+<p>Choisissez le service sous <span class="path">Synchroniser avec</span>, connectez-vous avec le nom de votre compte et un mot de passe d’application (iCloud et Fastmail en créent un dans les réglages du compte ; Nextcloud sous <span class="path">Paramètres → Sécurité</span>), cliquez sur <span class="path">Chercher les calendriers</span>, choisissez-en un et cliquez sur <span class="path">Démarrer la synchronisation du calendrier</span>. <span class="path">Autre CalDAV</span> demande aussi l’adresse du serveur.</p>
+
+<h2>Ce qui est synchronisé</h2>
+<ul>
+<li>Les tâches de la vue que vous avez synchronisée, et rien d’autre.</li>
+<li>Le titre, les notes, la date et l’heure, la durée, la priorité, les étiquettes (sous forme de catégories) et les répétitions.</li>
+<li>Les tâches avec une heure deviennent des événements de leur <a href="/docs/tasks/dates-and-repeats#durations">durée</a>. Les tâches qui n’ont qu’une date deviennent des événements sur la journée entière. Une tâche d’une durée de plusieurs jours, ou dont l’échéance est postérieure à sa date, devient un événement qui couvre ces jours.</li>
+<li>Les modifications dans l’une ou l’autre app : déplacer un événement change la date et l’heure de la tâche, le renommer renomme la tâche. Quand les deux côtés ont changé, la modification la plus récente l’emporte.</li>
+</ul>
+<p>Dolisty cherche les changements toutes les 60 secondes et envoie vos modifications environ 3 secondes après que vous les avez faites. Chaque synchronisation a <span class="path">Synchroniser maintenant</span> et <span class="path">Arrêter</span>. Arrêter laisse l’agenda tel quel.</p>
+
+<h2>Événements en tâches</h2>
+<p><span class="path">Paramètres → Synchronisation du calendrier → Événements de l’agenda</span> décide du sort des événements créés dans l’autre app :</p>
+<ul>
+<li><b>Les afficher à côté des tâches</b> (par défaut) : ils s’affichent en gris dans les vues calendrier de Dolisty, comme les <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendriers que vous suivez</a>.</li>
+<li><b>Chaque événement est une tâche</b> : chaque événement d’un agenda synchronisé devient une tâche, et chaque tâche datée est un événement (sur la journée entière quand elle n’a pas d’heure). Cocher une tâche conserve son événement.</li>
+</ul>
+
+<h2>Questions</h2>
+<details class="faq"><summary>La synchronisation avec Google Agenda est-elle payante ?</summary>
+<p>Non. Dolisty utilise l’accès CalDAV dont dispose chaque compte Google, avec un mot de passe d’application, et non l’API Calendar payante de Google, et il n’y a aucun serveur Dolisty entre les deux.</p></details>
+<details class="faq"><summary>Pourquoi Dolisty a-t-il besoin d’un mot de passe d’application et pas de mon mot de passe Google ?</summary>
+<p>Google ne permet pas aux apps d’accéder aux agendas avec votre mot de passe habituel. Un mot de passe d’application ne sert qu’à cela, peut être révoqué à tout moment sur myaccount.google.com/apppasswords, et est conservé sur votre ordinateur (et dans votre fichier de synchronisation cloud chiffré, si vous en utilisez un).</p></details>
+<details class="faq"><summary>Puis-je synchroniser sur mon téléphone ?</summary>
+<p>La synchronisation du calendrier fonctionne dans l’app pour ordinateur. Les événements synchronisés s’affichent dans Google Agenda sur votre téléphone comme n’importe quels autres événements, et vos tâches arrivent dans l’app mobile Dolisty grâce à <a href="/docs/sync">la synchronisation propre à Dolisty</a>.</p></details>

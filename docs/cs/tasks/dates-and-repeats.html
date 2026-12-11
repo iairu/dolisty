@@ -1,0 +1,35 @@
+<!--
+title: Data, opakování, termíny a délky
+nav: Data a opakování
+seo: Data splnění, opakování, termíny a délka úkolů
+description: Dejte úkolům datum a čas, nechte je opakovat po hodinách, dnech, týdnech či měsících, nastavte termín zvlášť od data splnění a určete, jak dlouho trvají.
+-->
+<p>Dolisty u úkolu uchovává čtyři druhy času a každý je volitelný: <b>datum</b> (a čas), kdy to plánujete udělat, <b>opakování</b>, <b>termín</b>, do kdy to musí být hotové, a <b>délku</b>.</p>
+
+<h2>Datum a čas</h2>
+<p>Zadejte je v <a href="/docs/tasks/quick-add">rychlém přidání</a> (<code>friday 3pm</code>) nebo v polích <span class="path">Datum</span> a <span class="path">Čas</span> v okně úkolu. Úkol s datem se v ten den zobrazí v <a href="/docs/organize/smart-views">Dnes nebo Nadcházejících</a> a v <a href="/docs/views/calendar">kalendáři</a>; úkol s časem také v tu dobu dostane připomenutí, pokud jsou připomenutí zapnutá. Datum v minulosti zčervená a úkol se přesune do části <em>Po termínu</em> nahoře v Dnes.</p>
+<p>Chcete-li data měnit rychle, klikněte na úkol pravým tlačítkem a použijte <span class="path">Datum</span> (dnes, zítra, příští týden, bez data, nebo datum zadejte), přetáhněte ho na jiný den v kalendáři nebo v Nadcházejících, nebo použijte <a href="/docs/views/plan-my-day">Naplánovat den</a>.</p>
+<p>Časy se v angličtině zobrazují jako 9:00 AM a ve všech ostatních jazycích jako 09:00. Týden začíná pondělím nebo nedělí podle toho, co si zvolíte v <span class="path">Nastavení → Předvolby</span>.</p>
+
+<h2>Opakování</h2>
+<p>Opakující se úkol má jedno pravidlo. Když ho odškrtnete, nezmizí: posune se na další datum a splnění se zapíše do deníku, přinese karmu a započítá se do statistik.</p>
+<table>
+<thead><tr><th>Pravidlo</th><th>Napište</th></tr></thead>
+<tbody>
+<tr><td>Každých několik hodin</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Každý den nebo každých několik dní</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Pracovní dny (pondělí až pátek)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Vybrané dny v týdnu</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Každých několik týdnů</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Každých několik měsíců nebo let</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>V určený čas</td><td>přidejte čas: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Pole <span class="path">Opakovat</span> v okně úkolu přijímá stejná slova a pravidlo u úkolu ukazuje slovy (<em>Každý pá v 16:00</em>). <span class="path">Ukončit opakování</span> z něj udělá obyčejný úkol. V telefonech vyberte Denně, Pracovní dny, Týdně, Měsíčně nebo Ročně, nebo pravidlo napište.</p>
+<div class="callout"><p>Další datum je nejbližší datum podle pravidla po okamžiku, kdy úkol odškrtnete. Úkol nastavený na každý pátek se vrátí příští pátek, ať jste ho udělali kterýkoli den; <code>every 3 days</code> se vrátí tři dny po odškrtnutí. Termín si od nového data zachová stejný odstup. Splněná kopie zůstane v <a href="/docs/organize/smart-views#logbook">Deníku</a>.</p></div>
+
+<h2>Termíny</h2>
+<p>Termín určuje, do kdy musí být něco hotové, nezávisle na tom, kdy to plánujete udělat. Zapište ho v rychlém přidání do složených závorek, <code>{friday}</code> nebo <code>{dec 15}</code>, nebo do pole <span class="path">Termín</span> v okně úkolu. Úkol může mít obojí: <em>naplánovat na pondělí, hotovo do pátku</em>. Termín se u úkolu zobrazuje s vlaječkou, po uplynutí zčervená a dá se použít ve <a href="/docs/organize/filters">filtrech</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Délky</h2>
+<p>Délka říká, jak dlouho úkol trvá: <code>for 45 min</code> nebo <code>for 1h30m</code> v rychlém přidání, nebo <code>45m</code>, <code>1h 30m</code> či <code>3d</code> v okně úkolu. Úkol s časem a délkou vyplní v týdenním zobrazení kalendáře svou délku a na <a href="/docs/views/timeline">časové ose</a> se roztáhne přes své dny. V týdenním zobrazení ji změníte přetažením spodního okraje bloku.</p>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="cs" data-docs="/cs/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Příkazový řádek Dolisty (CLI): přehled příkazů · Dokumentace Dolisty</title>
+<meta name="description" content="Používejte Dolisty z PowerShellu, Terminálu nebo skriptu: přidávejte úkoly syntaxí rychlého přidání, vypisujte s filtry, plňte, importujte a exportujte CSV, text a .ics.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/command-line">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/command-line">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/command-line">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/command-line">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/command-line">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/command-line">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/command-line">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/command-line">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/command-line">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/command-line">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/command-line">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/command-line">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/command-line">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/command-line">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Příkazový řádek Dolisty (CLI): přehled příkazů · Dokumentace Dolisty">
+<meta property="og:description" content="Používejte Dolisty z PowerShellu, Terminálu nebo skriptu: přidávejte úkoly syntaxí rychlého přidání, vypisujte s filtry, plňte, importujte a exportujte CSV, text a .ics.">
+<meta property="og:url" content="https://dolisty.app/cs/docs/integrations/command-line">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentace Dolisty: návody ke každé funkci pro Windows, Mac, Linux, Android, iPhone a web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Příkazový řádek Dolisty (CLI): přehled příkazů · Dokumentace Dolisty">
+<meta name="twitter:description" content="Používejte Dolisty z PowerShellu, Terminálu nebo skriptu: přidávejte úkoly syntaxí rychlého přidání, vypisujte s filtry, plňte, importujte a exportujte CSV, text a .ics.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/cs/docs/integrations/command-line#page","url":"https://dolisty.app/cs/docs/integrations/command-line","name":"Příkazový řádek","headline":"Příkazový řádek","description":"Používejte Dolisty z PowerShellu, Terminálu nebo skriptu: přidávejte úkoly syntaxí rychlého přidání, vypisujte s filtry, plňte, importujte a exportujte CSV, text a .ics.","inLanguage":"cs","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/command-line#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentace","item":"https://dolisty.app/cs/docs"},{"@type":"ListItem","position":3,"name":"Integrace","item":"https://dolisty.app/cs/docs/integrations"},{"@type":"ListItem","position":4,"name":"Příkazový řádek","item":"https://dolisty.app/cs/docs/integrations/command-line"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Přeskočit na obsah</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/cs/docs">Dokumentace</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Hledat v dokumentaci"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Hledat v dokumentaci</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkce</a>
+      <a href="/app/" class="opt">Webová aplikace</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Jazyk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Čeština</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Stáhnout</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Nabídka dokumentace"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sekce dokumentace">
+    <div class="tabs__in">
+      <a href="/cs/docs/getting-started">Začínáme</a>
+      <a href="/cs/docs/tasks">Úkoly</a>
+      <a href="/cs/docs/organize">Organizace</a>
+      <a href="/cs/docs/views">Zobrazení</a>
+      <a href="/cs/docs/focus">Soustředění a herní režim</a>
+      <a href="/cs/docs/sync">Synchronizace a sdílení</a>
+      <a href="/cs/docs/integrations" aria-current="true">Integrace</a>
+      <a href="/cs/docs/data">Vaše data</a>
+      <a href="/cs/docs/customize">Přizpůsobení</a>
+      <a href="/cs/docs/help">Nápověda</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentace">
+    <nav>
+<a class="side__home" href="/cs/docs">Úvod dokumentace</a>
+<details class="side__sec"><summary>Začínáme</summary><ul><li><a href="/cs/docs/getting-started">Přehled</a></li><li><a href="/cs/docs/getting-started/install">Instalace Dolisty</a></li><li><a href="/cs/docs/getting-started/first-steps">Prvních deset minut</a></li><li><a href="/cs/docs/getting-started/web-app">Webová aplikace</a></li><li><a href="/cs/docs/getting-started/phone-apps">Aplikace pro telefony</a></li><li><a href="/cs/docs/getting-started/switching">Přechod z jiné aplikace</a></li></ul></details>
+<details class="side__sec"><summary>Úkoly</summary><ul><li><a href="/cs/docs/tasks">Přehled</a></li><li><a href="/cs/docs/tasks/quick-add">Rychlé přidání</a></li><li><a href="/cs/docs/tasks/task-window">Okno úkolu</a></li><li><a href="/cs/docs/tasks/subtasks-and-mind-map">Podúkoly a myšlenková mapa</a></li><li><a href="/cs/docs/tasks/dates-and-repeats">Data a opakování</a></li><li><a href="/cs/docs/tasks/reminders">Připomenutí</a></li><li><a href="/cs/docs/tasks/notes-files-comments">Poznámky, soubory a komentáře</a></li><li><a href="/cs/docs/tasks/bulk-undo-history">Hromadné úpravy, zpět a historie</a></li><li><a href="/cs/docs/tasks/templates">Šablony</a></li></ul></details>
+<details class="side__sec"><summary>Organizace</summary><ul><li><a href="/cs/docs/organize">Přehled</a></li><li><a href="/cs/docs/organize/smart-views">Chytrá zobrazení</a></li><li><a href="/cs/docs/organize/projects-and-sections">Projekty, sekce a skupiny</a></li><li><a href="/cs/docs/organize/tags">Štítky</a></li><li><a href="/cs/docs/organize/filters">Uložené filtry</a></li></ul></details>
+<details class="side__sec"><summary>Zobrazení</summary><ul><li><a href="/cs/docs/views">Přehled</a></li><li><a href="/cs/docs/views/list">Zobrazení seznamu</a></li><li><a href="/cs/docs/views/board">Zobrazení nástěnky</a></li><li><a href="/cs/docs/views/calendar">Zobrazení kalendáře</a></li><li><a href="/cs/docs/views/matrix">Matice priorit</a></li><li><a href="/cs/docs/views/timeline">Časová osa</a></li><li><a href="/cs/docs/views/plan-my-day">Naplánovat den</a></li></ul></details>
+<details class="side__sec"><summary>Soustředění a herní režim</summary><ul><li><a href="/cs/docs/focus">Přehled</a></li><li><a href="/cs/docs/focus/focus-timer">Časovač soustředění</a></li><li><a href="/cs/docs/focus/habits">Návyky</a></li><li><a href="/cs/docs/focus/karma">Karma a úspěchy</a></li><li><a href="/cs/docs/focus/statistics">Statistiky</a></li></ul></details>
+<details class="side__sec"><summary>Synchronizace a sdílení</summary><ul><li><a href="/cs/docs/sync">Přehled</a></li><li><a href="/cs/docs/sync/wifi-sync">Synchronizace přes Wi-Fi</a></li><li><a href="/cs/docs/sync/cloud-sync">Synchronizace přes cloud</a></li><li><a href="/cs/docs/sync/shared-projects">Sdílené projekty</a></li></ul></details>
+<details class="side__sec" open><summary>Integrace</summary><ul><li><a href="/cs/docs/integrations">Přehled</a></li><li><a href="/cs/docs/integrations/integrations-page">Stránka Integrace <span class="dot-new" title="nové">nové</span></a></li><li><a href="/cs/docs/integrations/calendar-feeds">Kalendářové kanály</a></li><li><a href="/cs/docs/integrations/google-calendar">Synchronizace s Kalendářem Google <span class="dot-new" title="nové">nové</span></a></li><li><a href="/cs/docs/integrations/assistant">Asistent (Ollama)</a></li><li><a href="/cs/docs/integrations/claude-mcp">AI aplikace (MCP)</a></li><li><a href="/cs/docs/integrations/webhooks">Webhooky <span class="dot-new" title="nové">nové</span></a></li><li><a href="/cs/docs/integrations/save-from-other-apps">Ukládání z jiných aplikací</a></li><li><a href="/cs/docs/integrations/command-line" aria-current="page">Příkazový řádek</a></li></ul></details>
+<details class="side__sec"><summary>Vaše data</summary><ul><li><a href="/cs/docs/data">Přehled</a></li><li><a href="/cs/docs/data/import">Import</a></li><li><a href="/cs/docs/data/export-and-backups">Export a zálohy</a></li><li><a href="/cs/docs/data/privacy">Umístění dat a soukromí</a></li></ul></details>
+<details class="side__sec"><summary>Přizpůsobení</summary><ul><li><a href="/cs/docs/customize">Přehled</a></li><li><a href="/cs/docs/customize/themes-and-appearance">Motivy a vzhled</a></li><li><a href="/cs/docs/customize/languages">Jazyky</a></li><li><a href="/cs/docs/customize/keyboard-shortcuts">Klávesové zkratky</a></li><li><a href="/cs/docs/customize/settings">Přehled nastavení</a></li></ul></details>
+<details class="side__sec"><summary>Nápověda</summary><ul><li><a href="/cs/docs/help">Přehled</a></li><li><a href="/cs/docs/help/troubleshooting">Řešení potíží</a></li><li><a href="/cs/docs/help/whats-new">Co je nového</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Drobečková navigace"><ol><li><a href="/">Dolisty</a></li><li><a href="/cs/docs">Dokumentace</a></li><li><a href="/cs/docs/integrations">Integrace</a></li><li><span aria-current="page">Příkazový řádek</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Příkazový řádek</h1>
+        <p class="lede">Používejte Dolisty z PowerShellu, Terminálu nebo skriptu: přidávejte úkoly syntaxí rychlého přidání, vypisujte s filtry, plňte, importujte a exportujte CSV, text a .ics.</p>
+      </header>
+      <div class="prose">
+<p>Stejný program <code>dolisty</code>, který otevírá okno, funguje i v terminálu nebo ve skriptu, nad stejným datovým souborem. Otevřené okno si změny načte samo.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Příkazy</h2>
+<table>
+<thead><tr><th>Příkaz</th><th>Co dělá</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Přidá úkol. <a href="/cs/docs/tasks/quick-add">Syntaxe rychlého přidání</a> funguje: data, časy, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Vypíše otevřené úkoly: <code>today</code> (výchozí), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code> nebo <a href="/cs/docs/organize/filters">dotaz filtru</a>, například <code>"p1 | (today &amp; @work)"</code>. Každý řádek začíná krátkým ID úkolu.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Splní úkol podle prvních znaků jeho ID.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Importuje CSV z Todoistu, TickTicku nebo To Do/Outlooku, soubor <code>.ics</code>, seznam <code>.txt</code> nebo <code>.md</code>, nebo zálohu či CSV z Dolisty. Viz <a href="/cs/docs/data/import">Import</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Zapíše úkoly s daty do souboru iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Zapíše všechny úkoly do CSV, které lze zpět importovat.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Zapíše otevřené úkoly jako seznam s pomlčkami a odsazením tabulátorem.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Přidá seznam s pomlčkami nebo odsazením ze souboru nebo ze standardního vstupu.</td></tr>
+<tr><td><code>mcp</code></td><td>Spustí <a href="/cs/docs/integrations/claude-mcp">server MCP</a> pro Claude a další AI aplikace (jen pokud je zapnutý v Integracích).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Nápověda a verze.</td></tr>
+</tbody>
+</table>
+
+<h2 id="run-it-on-your-platform"><a class="anchor" href="#run-it-on-your-platform" aria-hidden="true" tabindex="-1">#</a>Spuštění na vaší platformě</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platforma"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows">Windows</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="linux">Linux</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="android ios web">Telefony a web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows"><p class="os-tabs__label">Windows</p>
+<div class="callout new"><p><b>Novinka ve verzi 0.5.7.</b> Instalační program přidá <code>C:\Program Files\Dolisty\</code> do systémové proměnné <code>PATH</code> (a při odinstalaci ho zase odebere), takže <code>dolisty</code> funguje v PowerShellu, Windows Terminalu i příkazovém řádku. Počká, než příkaz doběhne, vypíše jeho výstup do stejného okna a předá návratový kód zpět vašemu skriptu.</p></div>
+<p>Po instalaci otevřete <em>nové</em> okno terminálu, protože okna, která už byla otevřená, změnu nevidí, a napište <code>dolisty help</code>.</p>
+<p>Pokud PowerShell stále hlásí <em>The term 'dolisty' is not recognized</em>, použijte tlačítko popsané níže, nebo program zavolejte celou cestou:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>Program je uvnitř aplikace. Klikněte v Nastavení na <span class="path">Přidat příkaz dolisty</span> (viz níže), čímž ho propojíte s <code>/usr/local/bin/dolisty</code>. macOS se může zeptat na heslo správce. Pak otevřete nové okno Terminálu a napište <code>dolisty help</code>.</p>
+<p>Ručně to uděláte takto:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="linux"><p class="os-tabs__label">Linux</p>
+<p>Balíček <code>.deb</code> instaluje <code>/usr/bin/dolisty</code>, takže není co dělat. S AppImage klikněte v Nastavení na <span class="path">Přidat příkaz dolisty</span> (viz níže). Propojí <code>~/.local/bin/dolisty</code> s AppImage. Pokud zatím nic nepřidává <code>~/.local/bin</code> do vaší proměnné <code>PATH</code>, přidá řádek do <code>~/.profile</code> a vy se musíte jednou odhlásit a znovu přihlásit.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="android ios web"><p class="os-tabs__label">Telefony a web</p>
+<p>Příkazový řádek je jen ve Windows, na Macu a v Linuxu. Chcete-li jinde přidávat úkoly ze skriptů, otevřete odkaz <code>dolisty:add?title=…</code> nebo <code>https://dolisty.app/app/?add&amp;title=…</code>; viz <a href="/cs/docs/integrations/save-from-other-apps">Ukládání z jiných aplikací</a>.</p>
+</div>
+</div>
+
+<h2 id="set-it-up-from-settings"><a class="anchor" href="#set-it-up-from-settings" aria-hidden="true" tabindex="-1">#</a>Nastavení z Nastavení aplikace</h2>
+<p>Ve Windows, na Macu a v Linuxu ukazuje <span class="path">Nastavení → Příkaz v terminálu</span>, zda terminál Dolisty najde:</p>
+<ul>
+<li><b>Připraveno: nový terminál spustí tuto kopii Dolisty.</b> Není co dělat. Tlačítko ukazuje <span class="path">Opravit</span> pro případ, že to později něco změní.</li>
+<li><b>Terminál spouští jinou kopii Dolisty</b> a za tím její cestu. Starší instalace je ve vaší proměnné <code>PATH</code> dříve. Kliknutím na tlačítko nasměrujete příkaz na tuto kopii.</li>
+<li><b>Nenastaveno: terminál zatím nenajde dolisty.</b> Klikněte na <span class="path">Přidat příkaz dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Sekce Příkaz v terminálu v Nastavení s textem „Nenastaveno: terminál zatím nenajde dolisty.“ a tlačítkem Přidat příkaz dolisty" width="840" height="120" loading="lazy" decoding="async"><figcaption>Nastavení → Příkaz v terminálu, před nastavením příkazu.</figcaption></figure>
+<p>Ve Windows tlačítko přidá složku Dolisty do vaší uživatelské proměnné <code>PATH</code>, bez potřeby práv správce, a ohlásí <em>Hotovo. Otevřete nové okno terminálu a napište dolisty help.</em></p>
+
+<h2 id="scripting"><a class="anchor" href="#scripting" aria-hidden="true" tabindex="-1">#</a>Skriptování</h2>
+<ul>
+<li>Nastavte <code>DOLISTY_HOME</code>, chcete-li použít jinou datovou složku než výchozí.</li>
+<li>Seznam předejte rourou: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Exportujte kalendář každou hodinu pomocí Plánovače úloh, launchd nebo cronu: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> otevře okno rychlého přidání, pro vlastní klávesovou zkratku (hodí se pod Waylandem).</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Aktualizováno 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/cs/integrations/command-line.html">Upravit tuto stránku na GitHubu</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Něco je špatně nebo chybí? Dejte nám vědět</a>
+      </div>
+      <nav class="pager" aria-label="Předchozí a další stránka">
+        <a class="pager__prev" href="/cs/docs/integrations/save-from-other-apps" rel="prev"><span>Předchozí</span><b>Ukládání z jiných aplikací</b></a>
+        <a class="pager__next" href="/cs/docs/data" rel="next"><span>Další</span><b>Vaše data</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Na této stránce">
+    <p class="toc__title">Na této stránce</p>
+    <nav><ul><li class="l2"><a href="#commands">Příkazy</a></li><li class="l2"><a href="#run-it-on-your-platform">Spuštění na vaší platformě</a></li><li class="l2"><a href="#set-it-up-from-settings">Nastavení z Nastavení aplikace</a></li><li class="l2"><a href="#scripting">Skriptování</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Pro „{q}“ se nic nenašlo. Zkuste jiné slovo, nebo se &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;zeptejte na GitHubu&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Hledat v dokumentaci">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Hledat v dokumentaci, např. opakování, synchronizace, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Hledat v dokumentaci"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Pište a hledejte na všech stránkách, nebo přejděte do sekce:</p>
+        <div class="search__quick"><a href="/cs/docs/getting-started">Začínáme</a><a href="/cs/docs/tasks">Úkoly</a><a href="/cs/docs/organize">Organizace</a><a href="/cs/docs/views">Zobrazení</a><a href="/cs/docs/focus">Soustředění a herní režim</a><a href="/cs/docs/sync">Synchronizace a sdílení</a><a href="/cs/docs/integrations">Integrace</a><a href="/cs/docs/data">Vaše data</a><a href="/cs/docs/customize">Přizpůsobení</a><a href="/cs/docs/help">Nápověda</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Zdarma a s otevřeným zdrojovým kódem pod licencí MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/cs/docs">Dokumentace</a>
+      <a href="/cs/docs/help">Získat pomoc</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Odeslat zpětnou vazbu</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Vydání</a>
+      <a href="/feature-gaps">Chybějící funkce</a>
+      <a href="/trust">Soukromí a důvěra</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Jazyk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Čeština</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

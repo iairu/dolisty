@@ -1,0 +1,50 @@
+<!--
+title: Sincronizare prin cloud cu Dropbox sau WebDAV
+nav: Sincronizare prin cloud
+seo: Sincronizare prin cloud cu propriul Dropbox sau WebDAV
+description: Sincronizați Dolisty oriunde prin propriul Dropbox sau WebDAV (Nextcloud, un NAS), criptat end-to-end cu fraza dumneavoastră de acces. Fără cont.
+-->
+<p>Pentru dispozitivele care nu sunt în aceeași rețea și pentru <a href="/docs/getting-started/web-app">aplicația web</a>, Dolisty se sincronizează printr-un spațiu de stocare pe care îl aveți deja: Dropbox sau orice server WebDAV, cum ar fi Nextcloud, ownCloud sau un NAS. Nici aici nu există server Dolisty și nici cont.</p>
+<p>Datele sunt criptate pe dispozitiv cu fraza dumneavoastră de acces înainte să plece (PBKDF2-SHA256 cu 600.000 de iterații, apoi ChaCha20-Poly1305), așa că furnizorul de stocare păstrează doar octeți pe care nu îi poate citi.</p>
+
+<h2>Configurați-o</h2>
+<p>Faceți asta pe fiecare dispozitiv: aplicațiile pentru computer, aplicația web și aplicația pentru iPhone și iPad. Aplicația Android nu are încă sincronizare prin cloud; instalați în schimb aplicația web pe Android.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Computer și web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Setări, Sincronizare prin cloud: stocare Dropbox sau WebDAV, o frază de acces, Conectați-vă cu Dropbox și Folosiți propria aplicație Dropbox" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone și iPad">
+<p>Deschideți Setări, apoi <span class="path">Sincronizare prin cloud</span>. Pașii sunt aceiași ca mai jos.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Nu este încă disponibilă. Folosiți <a href="/docs/sync/wifi-sync">sincronizarea prin Wi-Fi</a> sau <a href="https://dolisty.app/app/">aplicația web</a> instalată pe telefon, care are sincronizare prin cloud.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Deschideți <span class="path">Setări → Sincronizare prin cloud</span> și alegeți <span class="path">Dropbox (dosarul Aplicații)</span> sau <span class="path">WebDAV (Nextcloud și altele)</span>.</li>
+<li>Tastați o frază de acces de cel puțin 8 caractere, aceeași pe fiecare dispozitiv. Nimeni nu o poate recupera: fără ea, copia din cloud nu poate fi citită (sarcinile de pe dispozitive rămân).</li>
+<li><b>Dropbox:</b> faceți clic pe <span class="path">Conectați-vă cu Dropbox</span> și permiteți accesul pentru Dolisty. Aplicația web revine direct; aplicația pentru computer afișează <span class="path">Cod de la Dropbox</span>, unde lipiți codul afișat de Dropbox, apoi faceți clic pe <span class="path">Finalizați conectarea</span>. Dolisty poate vedea doar propriul dosar (<em>Apps/Dolisty</em>), niciodată restul conținutului Dropbox.<br><b>WebDAV:</b> tastați <span class="path">Adresa dosarului</span> (pentru Nextcloud, <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), numele de utilizator și o parolă de aplicație, apoi faceți clic pe <span class="path">Conectați</span>. Pentru aplicația web, serverul trebuie să permită cereri de la <code>https://dolisty.app</code> (CORS).</li>
+<li>Setările afișează <em>Sincronizarea prin cloud este pornită</em> și ora ultimei sincronizări. <span class="path">Sincronizați acum</span> sincronizează imediat.</li>
+</ol>
+
+<h2>Cum funcționează</h2>
+<ul>
+<li>Dolisty păstrează un singur fișier, <code>dolisty.sync</code>, în acel dosar.</li>
+<li>Fiecare dispozitiv îl citește la fiecare 30 de secunde și la câteva secunde după ce schimbați ceva, îl îmbină cu propriile sarcini (câștigă cea mai nouă modificare a fiecărei înregistrări) și îl scrie înapoi doar dacă nimeni altcineva nu a scris între timp.</li>
+<li>Un dispozitiv cu o frază de acces greșită refuză fișierul și nu îl suprascrie niciodată.</li>
+<li>Setările și fișierele atașate nu se sincronizează. Conectarea rămâne în setările acelui dispozitiv.</li>
+<li><span class="path">Opriți și deconectați-vă</span> oprește sincronizarea și uită conectarea; sarcinile rămân pe dispozitiv.</li>
+</ul>
+
+<h2>Folosiți propria aplicație Dropbox</h2>
+<p>Dropbox permite unei aplicații noi să conecteze doar un număr limitat de persoane până când o aprobă. Dacă conectarea eșuează din acest motiv, creați-vă în câteva minute propria aplicație Dropbox; doar dumneavoastră o veți folosi. Deschideți <span class="path">Folosiți propria aplicație Dropbox</span> sub butonul de conectare:</p>
+<ol class="steps">
+<li>Faceți clic pe <span class="path">Deschideți Dropbox App Console</span>, apoi pe <span class="path">Create app → Scoped access → App folder</span>. Dați-i orice nume care nu conține cuvântul „Dropbox”, de exemplu <em>Dolisty sync Anna</em>.</li>
+<li>În fila <span class="path">Permissions</span>, bifați <code>files.content.read</code> și <code>files.content.write</code>, apoi <span class="path">Submit</span>.</li>
+<li>În fila <span class="path">Settings</span>, lăsați activată opțiunea <span class="path">Allow public clients (PKCE)</span>. Aplicațiile pentru computer și telefon nu au nevoie de adresă de redirecționare. Pentru aplicația web, adăugați <code>https://dolisty.app/app/</code> la <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Copiați <span class="path">App key</span> (niciodată App secret) în câmpul <span class="path">Cheia aplicației</span> din Dolisty, pe fiecare dispozitiv. Dispozitivele conectate la aplicații Dropbox diferite nu se văd între ele, pentru că fiecare aplicație are propriul dosar.</li>
+</ol>
+<p>Aplicația poate rămâne în stadiul de dezvoltare: este legată doar de propriul cont.</p>
+
+<h2>De ce Dropbox și WebDAV</h2>
+<p>Dropbox este singurul furnizor mare a cărui conectare funcționează în întregime în browser, fără niciun server la mijloc, și rămâne conectată. Conectarea din browser la Google Drive are nevoie de un secret păstrat pe server sau de o nouă conectare în fiecare oră, OneDrive deconectează aplicațiile din browser la fiecare 24 de ore, MEGA ar avea nevoie de parola dumneavoastră, iar iCloud necesită programul plătit pentru dezvoltatori al Apple. WebDAV acoperă pe toți cei care își găzduiesc singuri spațiul de stocare.</p>

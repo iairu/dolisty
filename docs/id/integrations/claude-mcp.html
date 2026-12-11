@@ -1,0 +1,61 @@
+<!--
+title: Aplikasi AI dan Claude (MCP)
+nav: Aplikasi AI (MCP)
+seo: Dolisty dengan Claude, Cursor, dan aplikasi AI lainnya
+description: Izinkan Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, dan Codex membaca dan mengelola tugas Dolisty Anda lewat MCP.
+-->
+<p>Dolisty memiliki server <a href="https://modelcontextprotocol.io">MCP</a> bawaan, sehingga Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex, dan klien MCP lain bisa menampilkan, menambahkan, mengubah, dan menyelesaikan tugas Anda saat Anda memintanya. Fitur ini mati sampai Anda menyalakannya, dan berjalan di Windows, Mac, dan Linux.</p>
+
+<h2>Menyalakannya</h2>
+<ol class="steps">
+<li>Buka <span class="path">Integrasi</span> di bilah samping lalu klik kartu <span class="path">Aplikasi AI (MCP)</span>. Di 0.5.7, fitur ini dipindahkan ke sini dari <span class="path">Pengaturan → Claude (MCP)</span>.</li>
+<li>Centang <span class="path">Izinkan aplikasi AI memakai Dolisty</span>.</li>
+<li>Jika mau, centang <span class="path">Hanya baca: aplikasi AI bisa melihat tugas tetapi tidak mengubahnya</span>.</li>
+<li>Hubungkan aplikasi Anda, seperti di bawah.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrasi, Aplikasi AI (MCP): Izinkan aplikasi AI memakai Dolisty, Hanya baca, serta Claude Desktop, Cursor, VS Code, dan Windsurf, masing-masing dengan Salin pengaturan dan lokasi file pengaturannya"><figcaption>Setiap aplikasi menunjukkan apakah Dolisty menemukannya di komputer ini, dan di mana file pengaturannya.</figcaption></figure>
+
+<h2>Hubungkan aplikasi</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI, dan LM Studio</h3>
+<p>Untuk setiap aplikasi yang ditemukan Dolisty di komputer, klik <span class="path">Tambahkan ke aplikasi ini</span>: Dolisty menuliskan dirinya ke file pengaturan MCP aplikasi itu dan mempertahankan semua isi lainnya (file yang berisi komentar dibiarkan untuk Anda edit sendiri). Mulai ulang aplikasinya. <span class="path">Perbarui</span> memperbaiki entri setelah Dolisty dipindahkan, dan <span class="path">Hapus</span> mengeluarkannya lagi.</p>
+<p>Jika sebuah aplikasi bertanda <em>Tidak ditemukan di komputer ini</em>, klik <span class="path">Salin pengaturan</span> dan tempelkan blok itu ke file pengaturannya sendiri. Halaman ini menyebutkan file untuk setiap aplikasi:</p>
+<table>
+<thead><tr><th>Aplikasi</th><th>File pengaturan</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code dan Codex</h3>
+<p>Salin perintah yang ditampilkan di halaman lalu jalankan sekali di terminal. Bentuknya seperti ini, dengan path ke Dolisty Anda:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Di Windows, path-nya biasanya <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; di Mac, <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Klien MCP lainnya</h3>
+<p>Halaman ini menampilkan perintah umum: klien harus menjalankan <code>dolisty mcp</code> dan berkomunikasi dengannya lewat input dan output standar.</p>
+
+<h2>Yang bisa dilakukan aplikasi</h2>
+<table>
+<thead><tr><th>Alat</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Menampilkan sebuah tampilan (today, upcoming, inbox…) atau <a href="/docs/organize/filters">kueri filter</a> apa pun</td></tr>
+<tr><td><code>get_task</code></td><td>Membaca satu tugas beserta catatan dan subtugasnya</td></tr>
+<tr><td><code>list_projects</code></td><td>Menampilkan proyek dan bagian</td></tr>
+<tr><td><code>add_task</code></td><td>Menambahkan tugas dalam sintaks tambah cepat, dengan subtugas</td></tr>
+<tr><td><code>add_task_list</code></td><td>Menambahkan daftar bertanda hubung atau menjorok</td></tr>
+<tr><td><code>update_task</code></td><td>Mengubah judul, tanggal, prioritas, proyek, label, penerima tugas, dan catatan sebuah tugas</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Menyelesaikan atau menghapus tugas</td></tr>
+<tr><td><code>add_project</code></td><td>Menambahkan proyek</td></tr>
+</tbody>
+</table>
+<p>Dengan <span class="path">Hanya baca</span> aktif, aplikasi hanya mendapat tiga alat pertama. Lalu ajukan pertanyaan seperti "Apa saja tugas saya hari ini di Dolisty?" atau "Tambahkan poin tindakan dari email ini ke proyek Work saya di Dolisty."</p>
+
+<h2>Privasi</h2>
+<ul>
+<li>Aplikasi menjalankan <code>dolisty mcp</code> sendiri dan berkomunikasi dengannya lewat input dan output standar. Tidak ada port jaringan yang dibuka.</li>
+<li>Aplikasi bekerja pada file data yang sama dengan jendela Dolisty, yang menangkap perubahannya dengan sendirinya.</li>
+<li>Menghapus centang <span class="path">Izinkan aplikasi AI memakai Dolisty</span> menghentikan akses semua aplikasi sekaligus: server menolak untuk dijalankan, dan server yang sudah berjalan menolak setiap panggilan.</li>
+<li>Apa yang dibaca aplikasi dikirim ke layanan AI-nya, seperti Claude (Anthropic), sama seperti hal lain yang Anda tunjukkan kepadanya. Biarkan mati jika tugas Anda harus tetap di komputer ini; <a href="/docs/integrations/assistant">asisten Ollama</a> menyimpan semuanya secara lokal.</li>
+</ul>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pl" data-docs="/pl/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etykiety: oznaczanie zadań w różnych projektach · Dokumentacja Dolisty</title>
+<meta name="description" content="Oznaczaj zadania etykietą @tag, aby grupować je ponad projektami, filtruj według kilku etykiet naraz z paska bocznego i zmieniaj lub usuwaj etykiety wszędzie.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/pl/docs/organize/tags">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/organize/tags">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/organize/tags">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/organize/tags">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/organize/tags">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/organize/tags">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/organize/tags">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/organize/tags">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/organize/tags">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/organize/tags">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/organize/tags">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/organize/tags">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/organize/tags">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/organize/tags">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/organize/tags">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/organize/tags">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/organize/tags">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/organize/tags">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/organize/tags">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/organize/tags">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/organize/tags">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/organize/tags">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/organize/tags">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/organize/tags">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/organize/tags">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Etykiety: oznaczanie zadań w różnych projektach · Dokumentacja Dolisty">
+<meta property="og:description" content="Oznaczaj zadania etykietą @tag, aby grupować je ponad projektami, filtruj według kilku etykiet naraz z paska bocznego i zmieniaj lub usuwaj etykiety wszędzie.">
+<meta property="og:url" content="https://dolisty.app/pl/docs/organize/tags">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentacja Dolisty: poradniki do każdej funkcji na Windows, Mac, Linux, Android, iPhone i w przeglądarce.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Etykiety: oznaczanie zadań w różnych projektach · Dokumentacja Dolisty">
+<meta name="twitter:description" content="Oznaczaj zadania etykietą @tag, aby grupować je ponad projektami, filtruj według kilku etykiet naraz z paska bocznego i zmieniaj lub usuwaj etykiety wszędzie.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/pl/docs/organize/tags#page","url":"https://dolisty.app/pl/docs/organize/tags","name":"Etykiety","headline":"Etykiety","description":"Oznaczaj zadania etykietą @tag, aby grupować je ponad projektami, filtruj według kilku etykiet naraz z paska bocznego i zmieniaj lub usuwaj etykiety wszędzie.","inLanguage":"pl","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/organize/tags#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentacja","item":"https://dolisty.app/pl/docs"},{"@type":"ListItem","position":3,"name":"Porządkowanie","item":"https://dolisty.app/pl/docs/organize"},{"@type":"ListItem","position":4,"name":"Etykiety","item":"https://dolisty.app/pl/docs/organize/tags"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/pl/docs">Dokumentacja</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Przeszukaj dokumentację"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Szukaj w dokumentacji</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkcje</a>
+      <a href="/app/" class="opt">Aplikacja webowa</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Język"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Polski</span></summary><ul><li><a href="/docs/organize/tags" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/organize/tags" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/organize/tags" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/organize/tags" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/organize/tags" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/organize/tags" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/organize/tags" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/organize/tags" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/organize/tags" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/organize/tags" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/pt-br/docs/organize/tags" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/organize/tags" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/organize/tags" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/organize/tags" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/organize/tags" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/organize/tags" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/organize/tags" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/organize/tags" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/organize/tags" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/organize/tags" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/organize/tags" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/organize/tags" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/organize/tags" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Pobierz</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentacji"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sekcje dokumentacji">
+    <div class="tabs__in">
+      <a href="/pl/docs/getting-started">Pierwsze kroki</a>
+      <a href="/pl/docs/tasks">Zadania</a>
+      <a href="/pl/docs/organize" aria-current="true">Porządkowanie</a>
+      <a href="/pl/docs/views">Widoki</a>
+      <a href="/pl/docs/focus">Skupienie i tryb gry</a>
+      <a href="/pl/docs/sync">Synchronizacja i udostępnianie</a>
+      <a href="/pl/docs/integrations">Integracje</a>
+      <a href="/pl/docs/data">Twoje dane</a>
+      <a href="/pl/docs/customize">Dostosowywanie</a>
+      <a href="/pl/docs/help">Uzyskaj pomoc</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentacja">
+    <nav>
+<a class="side__home" href="/pl/docs">Strona główna dokumentacji</a>
+<details class="side__sec"><summary>Pierwsze kroki</summary><ul><li><a href="/pl/docs/getting-started">Przegląd</a></li><li><a href="/pl/docs/getting-started/install">Instalacja Dolisty</a></li><li><a href="/pl/docs/getting-started/first-steps">Pierwsze dziesięć minut</a></li><li><a href="/pl/docs/getting-started/web-app">Aplikacja webowa</a></li><li><a href="/pl/docs/getting-started/phone-apps">Aplikacje na telefon</a></li><li><a href="/pl/docs/getting-started/switching">Przejście z innej aplikacji</a></li></ul></details>
+<details class="side__sec"><summary>Zadania</summary><ul><li><a href="/pl/docs/tasks">Przegląd</a></li><li><a href="/pl/docs/tasks/quick-add">Szybkie dodawanie</a></li><li><a href="/pl/docs/tasks/task-window">Okno zadania</a></li><li><a href="/pl/docs/tasks/subtasks-and-mind-map">Podzadania i mapa myśli</a></li><li><a href="/pl/docs/tasks/dates-and-repeats">Daty i powtarzanie</a></li><li><a href="/pl/docs/tasks/reminders">Przypomnienia</a></li><li><a href="/pl/docs/tasks/notes-files-comments">Notatki, pliki i komentarze</a></li><li><a href="/pl/docs/tasks/bulk-undo-history">Edycja zbiorcza, cofanie i historia</a></li><li><a href="/pl/docs/tasks/templates">Szablony</a></li></ul></details>
+<details class="side__sec" open><summary>Porządkowanie</summary><ul><li><a href="/pl/docs/organize">Przegląd</a></li><li><a href="/pl/docs/organize/smart-views">Inteligentne widoki</a></li><li><a href="/pl/docs/organize/projects-and-sections">Projekty, sekcje i grupy</a></li><li><a href="/pl/docs/organize/tags" aria-current="page">Etykiety</a></li><li><a href="/pl/docs/organize/filters">Zapisane filtry</a></li></ul></details>
+<details class="side__sec"><summary>Widoki</summary><ul><li><a href="/pl/docs/views">Przegląd</a></li><li><a href="/pl/docs/views/list">Widok listy</a></li><li><a href="/pl/docs/views/board">Widok tablicy</a></li><li><a href="/pl/docs/views/calendar">Widok kalendarza</a></li><li><a href="/pl/docs/views/matrix">Macierz priorytetów</a></li><li><a href="/pl/docs/views/timeline">Oś czasu</a></li><li><a href="/pl/docs/views/plan-my-day">Zaplanuj mój dzień</a></li></ul></details>
+<details class="side__sec"><summary>Skupienie i tryb gry</summary><ul><li><a href="/pl/docs/focus">Przegląd</a></li><li><a href="/pl/docs/focus/focus-timer">Minutnik skupienia</a></li><li><a href="/pl/docs/focus/habits">Nawyki</a></li><li><a href="/pl/docs/focus/karma">Karma i osiągnięcia</a></li><li><a href="/pl/docs/focus/statistics">Statystyki</a></li></ul></details>
+<details class="side__sec"><summary>Synchronizacja i udostępnianie</summary><ul><li><a href="/pl/docs/sync">Przegląd</a></li><li><a href="/pl/docs/sync/wifi-sync">Synchronizacja przez Wi-Fi</a></li><li><a href="/pl/docs/sync/cloud-sync">Synchronizacja w chmurze</a></li><li><a href="/pl/docs/sync/shared-projects">Udostępnione projekty</a></li></ul></details>
+<details class="side__sec"><summary>Integracje</summary><ul><li><a href="/pl/docs/integrations">Przegląd</a></li><li><a href="/pl/docs/integrations/integrations-page">Strona Integracje <span class="dot-new" title="nowe">nowe</span></a></li><li><a href="/pl/docs/integrations/calendar-feeds">Kanały kalendarza</a></li><li><a href="/pl/docs/integrations/google-calendar">Synchronizacja z Kalendarzem Google <span class="dot-new" title="nowe">nowe</span></a></li><li><a href="/pl/docs/integrations/assistant">Asystent (Ollama)</a></li><li><a href="/pl/docs/integrations/claude-mcp">Aplikacje AI (MCP)</a></li><li><a href="/pl/docs/integrations/webhooks">Webhooki <span class="dot-new" title="nowe">nowe</span></a></li><li><a href="/pl/docs/integrations/save-from-other-apps">Zapisywanie z innych aplikacji</a></li><li><a href="/pl/docs/integrations/command-line">Wiersz poleceń</a></li></ul></details>
+<details class="side__sec"><summary>Twoje dane</summary><ul><li><a href="/pl/docs/data">Przegląd</a></li><li><a href="/pl/docs/data/import">Import</a></li><li><a href="/pl/docs/data/export-and-backups">Eksport i kopie zapasowe</a></li><li><a href="/pl/docs/data/privacy">Położenie danych i prywatność</a></li></ul></details>
+<details class="side__sec"><summary>Dostosowywanie</summary><ul><li><a href="/pl/docs/customize">Przegląd</a></li><li><a href="/pl/docs/customize/themes-and-appearance">Motywy i wygląd</a></li><li><a href="/pl/docs/customize/languages">Języki</a></li><li><a href="/pl/docs/customize/keyboard-shortcuts">Skróty klawiszowe</a></li><li><a href="/pl/docs/customize/settings">Spis ustawień</a></li></ul></details>
+<details class="side__sec"><summary>Uzyskaj pomoc</summary><ul><li><a href="/pl/docs/help">Przegląd</a></li><li><a href="/pl/docs/help/troubleshooting">Rozwiązywanie problemów</a></li><li><a href="/pl/docs/help/whats-new">Co nowego</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><ol><li><a href="/">Dolisty</a></li><li><a href="/pl/docs">Dokumentacja</a></li><li><a href="/pl/docs/organize">Porządkowanie</a></li><li><span aria-current="page">Etykiety</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Etykiety</h1>
+        <p class="lede">Oznaczaj zadania etykietą @tag, aby grupować je ponad projektami, filtruj według kilku etykiet naraz z paska bocznego i zmieniaj lub usuwaj etykiety wszędzie.</p>
+      </header>
+      <div class="prose">
+<p>Etykiety oznaczają zadania niezależnie od projektu: <code>@errands</code>, <code>@waiting</code>, <code>@15min</code>. Zadanie może mieć ich dowolnie wiele.</p>
+
+<h2 id="tag-a-task"><a class="anchor" href="#tag-a-task" aria-hidden="true" tabindex="-1">#</a>Oznaczanie zadania</h2>
+<ul>
+<li>Wpisz <code>@tag</code> w <a href="/pl/docs/tasks/quick-add">szybkim dodawaniu</a>. Etykieta nie może zawierać spacji; użyj myślnika.</li>
+<li>W oknie zadania wpisz etykietę w polu <span class="path">Etykiety</span> i naciśnij <kbd>Enter</kbd>; kliknij × na etykiecie, aby ją usunąć.</li>
+</ul>
+
+<h2 id="see-tagged-tasks"><a class="anchor" href="#see-tagged-tasks" aria-hidden="true" tabindex="-1">#</a>Przeglądanie oznaczonych zadań</h2>
+<p>Etykiety są wymienione na pasku bocznym wraz z liczbą otwartych zadań. Kliknij etykietę, aby zobaczyć jej zadania; kliknij kolejne, aby zobaczyć zadania, które mają je wszystkie. Strona <span class="path">Etykiety</span> (<kbd>G</kbd> <kbd>L</kbd>) wymienia wszystkie etykiety z przyciskami <span class="path">Zmień nazwę</span> (w każdym zadaniu) i <span class="path">Usuń</span> (ze wszystkich zadań). Na pasku bocznym kliknij etykietę prawym przyciskiem, aby mieć te same dwie opcje.</p>
+<figure><img src="/assets/docs/desktop-tags.webp" alt="Strona Etykiety z każdą etykietą, liczbą otwartych zadań oraz przyciskami Zmień nazwę i Usuń" width="1240" height="800" loading="lazy" decoding="async"></figure>
+<p>W <a href="/pl/docs/organize/filters">filtrach</a> <code>@tag</code> dopasowuje etykietę, a <code>no tags</code> znajduje zadania bez etykiet.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Zaktualizowano 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/pl/organize/tags.html">Edytuj tę stronę na GitHubie</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Coś się nie zgadza lub czegoś brakuje? Daj nam znać</a>
+      </div>
+      <nav class="pager" aria-label="Poprzednia i następna strona">
+        <a class="pager__prev" href="/pl/docs/organize/projects-and-sections" rel="prev"><span>Wstecz</span><b>Projekty, sekcje i grupy</b></a>
+        <a class="pager__next" href="/pl/docs/organize/filters" rel="next"><span>Dalej</span><b>Zapisane filtry</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p class="toc__title">Na tej stronie</p>
+    <nav><ul><li class="l2"><a href="#tag-a-task">Oznaczanie zadania</a></li><li class="l2"><a href="#see-tagged-tasks">Przeglądanie oznaczonych zadań</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nic nie znaleziono dla „{q}”. Spróbuj innego słowa albo &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;zapytaj na GitHubie&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Przeszukaj dokumentację">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Szukaj w dokumentacji, np. powtarzanie, synchronizacja, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Przeszukaj dokumentację"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Zacznij pisać, aby przeszukać wszystkie strony, albo przejdź do sekcji:</p>
+        <div class="search__quick"><a href="/pl/docs/getting-started">Pierwsze kroki</a><a href="/pl/docs/tasks">Zadania</a><a href="/pl/docs/organize">Porządkowanie</a><a href="/pl/docs/views">Widoki</a><a href="/pl/docs/focus">Skupienie i tryb gry</a><a href="/pl/docs/sync">Synchronizacja i udostępnianie</a><a href="/pl/docs/integrations">Integracje</a><a href="/pl/docs/data">Twoje dane</a><a href="/pl/docs/customize">Dostosowywanie</a><a href="/pl/docs/help">Uzyskaj pomoc</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Bezpłatne i otwarte oprogramowanie na licencji MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/pl/docs">Dokumentacja</a>
+      <a href="/pl/docs/help">Uzyskaj pomoc</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Wyślij opinię</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Wydania</a>
+      <a href="/feature-gaps">Brakujące funkcje</a>
+      <a href="/trust">Prywatność i zaufanie</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Język"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Polski</span></summary><ul><li><a href="/docs/organize/tags" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/organize/tags" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/organize/tags" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/organize/tags" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/organize/tags" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/organize/tags" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/organize/tags" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/organize/tags" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/organize/tags" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/organize/tags" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/pt-br/docs/organize/tags" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/organize/tags" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/organize/tags" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/organize/tags" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/organize/tags" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/organize/tags" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/organize/tags" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/organize/tags" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/organize/tags" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/organize/tags" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/organize/tags" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/organize/tags" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/organize/tags" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

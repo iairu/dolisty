@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id" data-docs="/id/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referensi baris perintah (CLI) Dolisty · Dokumentasi Dolisty</title>
+<meta name="description" content="Pakai Dolisty dari PowerShell, Terminal, atau skrip: tambahkan tugas dengan sintaks tambah cepat, tampilkan dengan filter, selesaikan, impor, serta ekspor CSV, teks, dan .ics.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/command-line">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/command-line">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/command-line">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/command-line">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/command-line">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/command-line">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/command-line">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/command-line">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/command-line">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/command-line">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/command-line">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/command-line">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/command-line">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/command-line">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/command-line">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Referensi baris perintah (CLI) Dolisty · Dokumentasi Dolisty">
+<meta property="og:description" content="Pakai Dolisty dari PowerShell, Terminal, atau skrip: tambahkan tugas dengan sintaks tambah cepat, tampilkan dengan filter, selesaikan, impor, serta ekspor CSV, teks, dan .ics.">
+<meta property="og:url" content="https://dolisty.app/id/docs/integrations/command-line">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentasi Dolisty: panduan untuk setiap fitur di Windows, Mac, Linux, Android, iPhone, dan web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Referensi baris perintah (CLI) Dolisty · Dokumentasi Dolisty">
+<meta name="twitter:description" content="Pakai Dolisty dari PowerShell, Terminal, atau skrip: tambahkan tugas dengan sintaks tambah cepat, tampilkan dengan filter, selesaikan, impor, serta ekspor CSV, teks, dan .ics.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/id/docs/integrations/command-line#page","url":"https://dolisty.app/id/docs/integrations/command-line","name":"Baris perintah","headline":"Baris perintah","description":"Pakai Dolisty dari PowerShell, Terminal, atau skrip: tambahkan tugas dengan sintaks tambah cepat, tampilkan dengan filter, selesaikan, impor, serta ekspor CSV, teks, dan .ics.","inLanguage":"id","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/command-line#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentasi","item":"https://dolisty.app/id/docs"},{"@type":"ListItem","position":3,"name":"Integrasi","item":"https://dolisty.app/id/docs/integrations"},{"@type":"ListItem","position":4,"name":"Baris perintah","item":"https://dolisty.app/id/docs/integrations/command-line"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Langsung ke konten</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/id/docs">Dokumentasi</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Cari di dokumentasi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cari di dokumentasi</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Fitur</a>
+      <a href="/app/" class="opt">Aplikasi web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Unduh</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentasi"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Bagian dokumentasi">
+    <div class="tabs__in">
+      <a href="/id/docs/getting-started">Memulai</a>
+      <a href="/id/docs/tasks">Tugas</a>
+      <a href="/id/docs/organize">Mengatur</a>
+      <a href="/id/docs/views">Tampilan</a>
+      <a href="/id/docs/focus">Fokus dan mode permainan</a>
+      <a href="/id/docs/sync">Sinkronisasi dan berbagi</a>
+      <a href="/id/docs/integrations" aria-current="true">Integrasi</a>
+      <a href="/id/docs/data">Data Anda</a>
+      <a href="/id/docs/customize">Kustomisasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentasi">
+    <nav>
+<a class="side__home" href="/id/docs">Beranda dokumentasi</a>
+<details class="side__sec"><summary>Memulai</summary><ul><li><a href="/id/docs/getting-started">Ikhtisar</a></li><li><a href="/id/docs/getting-started/install">Pasang Dolisty</a></li><li><a href="/id/docs/getting-started/first-steps">Sepuluh menit pertama Anda</a></li><li><a href="/id/docs/getting-started/web-app">Aplikasi web</a></li><li><a href="/id/docs/getting-started/phone-apps">Aplikasi ponsel</a></li><li><a href="/id/docs/getting-started/switching">Pindah dari aplikasi lain</a></li></ul></details>
+<details class="side__sec"><summary>Tugas</summary><ul><li><a href="/id/docs/tasks">Ikhtisar</a></li><li><a href="/id/docs/tasks/quick-add">Tambah cepat</a></li><li><a href="/id/docs/tasks/task-window">Jendela tugas</a></li><li><a href="/id/docs/tasks/subtasks-and-mind-map">Subtugas dan peta pikiran</a></li><li><a href="/id/docs/tasks/dates-and-repeats">Tanggal dan pengulangan</a></li><li><a href="/id/docs/tasks/reminders">Pengingat</a></li><li><a href="/id/docs/tasks/notes-files-comments">Catatan, file, dan komentar</a></li><li><a href="/id/docs/tasks/bulk-undo-history">Edit massal, batalkan, dan riwayat</a></li><li><a href="/id/docs/tasks/templates">Templat</a></li></ul></details>
+<details class="side__sec"><summary>Mengatur</summary><ul><li><a href="/id/docs/organize">Ikhtisar</a></li><li><a href="/id/docs/organize/smart-views">Tampilan pintar</a></li><li><a href="/id/docs/organize/projects-and-sections">Proyek, bagian, dan grup</a></li><li><a href="/id/docs/organize/tags">Label</a></li><li><a href="/id/docs/organize/filters">Filter tersimpan</a></li></ul></details>
+<details class="side__sec"><summary>Tampilan</summary><ul><li><a href="/id/docs/views">Ikhtisar</a></li><li><a href="/id/docs/views/list">Tampilan daftar</a></li><li><a href="/id/docs/views/board">Tampilan papan</a></li><li><a href="/id/docs/views/calendar">Tampilan kalender</a></li><li><a href="/id/docs/views/matrix">Matriks prioritas</a></li><li><a href="/id/docs/views/timeline">Linimasa</a></li><li><a href="/id/docs/views/plan-my-day">Rencanakan hariku</a></li></ul></details>
+<details class="side__sec"><summary>Fokus dan mode permainan</summary><ul><li><a href="/id/docs/focus">Ikhtisar</a></li><li><a href="/id/docs/focus/focus-timer">Pengatur waktu fokus</a></li><li><a href="/id/docs/focus/habits">Kebiasaan</a></li><li><a href="/id/docs/focus/karma">Karma dan pencapaian</a></li><li><a href="/id/docs/focus/statistics">Statistik</a></li></ul></details>
+<details class="side__sec"><summary>Sinkronisasi dan berbagi</summary><ul><li><a href="/id/docs/sync">Ikhtisar</a></li><li><a href="/id/docs/sync/wifi-sync">Sinkronisasi Wi-Fi</a></li><li><a href="/id/docs/sync/cloud-sync">Sinkronisasi cloud</a></li><li><a href="/id/docs/sync/shared-projects">Proyek bersama</a></li></ul></details>
+<details class="side__sec" open><summary>Integrasi</summary><ul><li><a href="/id/docs/integrations">Ikhtisar</a></li><li><a href="/id/docs/integrations/integrations-page">Halaman Integrasi <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/calendar-feeds">Feed kalender</a></li><li><a href="/id/docs/integrations/google-calendar">Sinkronisasi Google Calendar <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/assistant">Asisten (Ollama)</a></li><li><a href="/id/docs/integrations/claude-mcp">Aplikasi AI (MCP)</a></li><li><a href="/id/docs/integrations/webhooks">Webhook <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a></li><li><a href="/id/docs/integrations/command-line" aria-current="page">Baris perintah</a></li></ul></details>
+<details class="side__sec"><summary>Data Anda</summary><ul><li><a href="/id/docs/data">Ikhtisar</a></li><li><a href="/id/docs/data/import">Impor</a></li><li><a href="/id/docs/data/export-and-backups">Ekspor dan cadangan</a></li><li><a href="/id/docs/data/privacy">Lokasi data dan privasi</a></li></ul></details>
+<details class="side__sec"><summary>Kustomisasi</summary><ul><li><a href="/id/docs/customize">Ikhtisar</a></li><li><a href="/id/docs/customize/themes-and-appearance">Tema dan tampilan</a></li><li><a href="/id/docs/customize/languages">Bahasa</a></li><li><a href="/id/docs/customize/keyboard-shortcuts">Pintasan keyboard</a></li><li><a href="/id/docs/customize/settings">Referensi pengaturan</a></li></ul></details>
+<details class="side__sec"><summary>Dapatkan bantuan</summary><ul><li><a href="/id/docs/help">Ikhtisar</a></li><li><a href="/id/docs/help/troubleshooting">Pemecahan masalah</a></li><li><a href="/id/docs/help/whats-new">Apa yang baru</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Jejak navigasi"><ol><li><a href="/">Dolisty</a></li><li><a href="/id/docs">Dokumentasi</a></li><li><a href="/id/docs/integrations">Integrasi</a></li><li><span aria-current="page">Baris perintah</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Baris perintah</h1>
+        <p class="lede">Pakai Dolisty dari PowerShell, Terminal, atau skrip: tambahkan tugas dengan sintaks tambah cepat, tampilkan dengan filter, selesaikan, impor, serta ekspor CSV, teks, dan .ics.</p>
+      </header>
+      <div class="prose">
+<p>Program <code>dolisty</code> yang sama yang membuka jendela aplikasi juga berfungsi di terminal atau skrip, pada file data yang sama. Jendela yang sedang terbuka menangkap perubahannya dengan sendirinya.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Perintah</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Menambahkan tugas. <a href="/id/docs/tasks/quick-add">Sintaks tambah cepat</a> berfungsi: tanggal, waktu, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Menampilkan tugas terbuka: <code>today</code> (bawaan), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, atau <a href="/id/docs/organize/filters">kueri filter</a> seperti <code>"p1 | (today &amp; @work)"</code>. Setiap baris diawali ID singkat tugas.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Menyelesaikan tugas, berdasarkan karakter awal ID-nya.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Mengimpor CSV Todoist, TickTick, atau To Do/Outlook, file <code>.ics</code>, daftar <code>.txt</code> atau <code>.md</code>, atau cadangan atau CSV Dolisty. Lihat <a href="/id/docs/data/import">Impor</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Menulis tugas bertanggal ke file iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Menulis setiap tugas ke CSV yang bisa diimpor kembali.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Menulis tugas terbuka sebagai daftar bertanda hubung dengan inden tab.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Menambahkan daftar bertanda hubung atau menjorok dari file, atau dari input standar.</td></tr>
+<tr><td><code>mcp</code></td><td>Menjalankan <a href="/id/docs/integrations/claude-mcp">server MCP</a> untuk Claude dan aplikasi AI lainnya (hanya jika dinyalakan di Integrasi).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Bantuan dan versi.</td></tr>
+</tbody>
+</table>
+
+<h2 id="run-it-on-your-platform"><a class="anchor" href="#run-it-on-your-platform" aria-hidden="true" tabindex="-1">#</a>Menjalankannya di platform Anda</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows">Windows</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="linux">Linux</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="android ios web">Ponsel dan web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows"><p class="os-tabs__label">Windows</p>
+<div class="callout new"><p><b>Baru di 0.5.7.</b> Penginstal menambahkan <code>C:\Program Files\Dolisty\</code> ke <code>PATH</code> sistem (dan menghapusnya lagi saat Anda mencopot pemasangan), sehingga <code>dolisty</code> berfungsi di PowerShell, Windows Terminal, dan Command Prompt. Perintah ini menunggu hingga selesai, mencetak keluarannya di jendela yang sama, dan meneruskan kode keluarnya ke skrip Anda.</p></div>
+<p>Buka jendela terminal <em>baru</em> setelah pemasangan, karena jendela yang sudah terbuka tidak melihat perubahannya, lalu ketik <code>dolisty help</code>.</p>
+<p>Jika PowerShell masih menampilkan <em>The term 'dolisty' is not recognized</em>, gunakan tombol yang dijelaskan di bawah, atau panggil program dengan path lengkapnya:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>Program ini berada di dalam aplikasi. Klik <span class="path">Tambahkan perintah dolisty</span> di Pengaturan (lihat di bawah), yang menautkannya ke <code>/usr/local/bin/dolisty</code>. macOS mungkin meminta kata sandi administrator Anda. Lalu buka jendela Terminal baru dan ketik <code>dolisty help</code>.</p>
+<p>Untuk melakukan hal yang sama secara manual:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="linux"><p class="os-tabs__label">Linux</p>
+<p>Paket <code>.deb</code> memasang <code>/usr/bin/dolisty</code>, jadi tidak ada yang perlu dilakukan. Dengan AppImage, klik <span class="path">Tambahkan perintah dolisty</span> di Pengaturan (lihat di bawah). Tombol ini menautkan <code>~/.local/bin/dolisty</code> ke AppImage. Jika belum ada yang menambahkan <code>~/.local/bin</code> ke <code>PATH</code> Anda, tombol ini menambahkan satu baris ke <code>~/.profile</code>, dan Anda perlu keluar lalu masuk lagi satu kali.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="android ios web"><p class="os-tabs__label">Ponsel dan web</p>
+<p>Baris perintah hanya ada di Windows, Mac, dan Linux. Untuk menambahkan tugas dari skrip di tempat lain, buka tautan <code>dolisty:add?title=…</code> atau <code>https://dolisty.app/app/?add&amp;title=…</code>; lihat <a href="/id/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a>.</p>
+</div>
+</div>
+
+<h2 id="set-it-up-from-settings"><a class="anchor" href="#set-it-up-from-settings" aria-hidden="true" tabindex="-1">#</a>Menyiapkannya dari Pengaturan</h2>
+<p>Di Windows, Mac, dan Linux, <span class="path">Pengaturan → Perintah terminal</span> menunjukkan apakah terminal bisa menemukan Dolisty:</p>
+<ul>
+<li><b>Siap: terminal baru menjalankan salinan Dolisty ini.</b> Tidak ada yang perlu dilakukan. Tombolnya bertuliskan <span class="path">Perbaiki</span>, untuk berjaga-jaga jika nanti ada yang mengubahnya.</li>
+<li><b>Terminal menjalankan salinan Dolisty lain</b>, diikuti path-nya. Pemasangan lama berada lebih dulu di <code>PATH</code> Anda. Klik tombolnya untuk mengarahkan perintah ke salinan ini.</li>
+<li><b>Belum diatur: terminal belum menemukan dolisty.</b> Klik <span class="path">Tambahkan perintah dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Bagian Perintah terminal di Pengaturan, bertuliskan 'Belum diatur: terminal belum menemukan dolisty.' dengan tombol Tambahkan perintah dolisty" width="840" height="120" loading="lazy" decoding="async"><figcaption>Pengaturan → Perintah terminal, sebelum perintah disiapkan.</figcaption></figure>
+<p>Di Windows, tombol ini menambahkan folder Dolisty ke <code>PATH</code> pengguna Anda sendiri, tanpa memerlukan hak administrator, lalu menampilkan <em>Selesai. Buka jendela terminal baru lalu ketik dolisty help.</em></p>
+
+<h2 id="scripting"><a class="anchor" href="#scripting" aria-hidden="true" tabindex="-1">#</a>Skrip</h2>
+<ul>
+<li>Atur <code>DOLISTY_HOME</code> untuk memakai folder data selain yang bawaan.</li>
+<li>Salurkan daftar lewat pipe: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Ekspor kalender setiap jam dengan Task Scheduler, launchd, atau cron: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> membuka jendela tambah cepat, untuk pintasan keyboard buatan Anda sendiri (berguna di Wayland).</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Diperbarui 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/id/integrations/command-line.html">Edit halaman ini di GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ada yang salah atau kurang? Beri tahu kami</a>
+      </div>
+      <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya">
+        <a class="pager__prev" href="/id/docs/integrations/save-from-other-apps" rel="prev"><span>Sebelumnya</span><b>Simpan dari aplikasi lain</b></a>
+        <a class="pager__next" href="/id/docs/data" rel="next"><span>Berikutnya</span><b>Data Anda</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Di halaman ini">
+    <p class="toc__title">Di halaman ini</p>
+    <nav><ul><li class="l2"><a href="#commands">Perintah</a></li><li class="l2"><a href="#run-it-on-your-platform">Menjalankannya di platform Anda</a></li><li class="l2"><a href="#set-it-up-from-settings">Menyiapkannya dari Pengaturan</a></li><li class="l2"><a href="#scripting">Skrip</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Tidak ada hasil untuk “{q}”. Coba kata lain, atau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;tanyakan di GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Cari di dokumentasi">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Cari di dokumentasi, mis. ulangi, sinkronisasi, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Cari di dokumentasi"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Ketik untuk mencari di semua halaman, atau langsung ke salah satu bagian:</p>
+        <div class="search__quick"><a href="/id/docs/getting-started">Memulai</a><a href="/id/docs/tasks">Tugas</a><a href="/id/docs/organize">Mengatur</a><a href="/id/docs/views">Tampilan</a><a href="/id/docs/focus">Fokus dan mode permainan</a><a href="/id/docs/sync">Sinkronisasi dan berbagi</a><a href="/id/docs/integrations">Integrasi</a><a href="/id/docs/data">Data Anda</a><a href="/id/docs/customize">Kustomisasi</a><a href="/id/docs/help">Dapatkan bantuan</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis dan sumber terbuka di bawah lisensi MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/id/docs">Dokumentasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Kirim masukan</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Rilis</a>
+      <a href="/feature-gaps">Fitur yang belum ada</a>
+      <a href="/trust">Privasi &amp; kepercayaan</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/command-line" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/command-line" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

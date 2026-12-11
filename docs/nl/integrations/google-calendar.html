@@ -1,0 +1,64 @@
+<!--
+title: Synchroniseren met Google Agenda en CalDAV
+nav: Synchroniseren met Google Agenda
+new: 0.5.7
+seo: Dolisty gratis synchroniseren met Google Agenda
+description: Synchroniseer elke agendaweergave van Dolisty in twee richtingen met Google Agenda, iCloud, Fastmail of Nextcloud, inclusief taken met tijd en meerdaagse taken, zonder betaalde API.
+-->
+<p>Dolisty 0.5.7 kan elke agendaweergave gelijk houden met een agenda bij Google, iCloud, Fastmail, Nextcloud of een andere CalDAV-server. Open <span class="path">Binnenkort</span> in de agendaweergave, synchroniseer haar, en die taken verschijnen in Google Agenda op je telefoon, op het web en in elke app die Google Agenda leest. Wijzigingen die je daar maakt, komen terug in Dolisty. Dolisty praat met Google zoals agenda-apps dat altijd al deden (CalDAV, met een app-wachtwoord), niet via de betaalde Calendar API van Google, en heeft geen Dolisty-server nodig.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac en Linux">
+<p>Agendasynchronisatie zit in de desktopapp. Ze loopt zolang Dolisty open is.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefoons en web">
+<p>Agendasynchronisatie zit alleen in de apps voor Windows, Mac en Linux. Stel haar in op een computer: de gesynchroniseerde taken verschijnen dan ook in Google Agenda op je telefoon. Gebruik je <a href="/docs/sync/cloud-sync">cloudsynchronisatie</a>, dan gaan de instellingen van de agendasynchronisatie in het versleutelde bestand mee naar je andere computers.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Beginnen vanuit een agendaweergave</h2>
+<ol class="steps">
+<li>Open de lijst die je in je agenda wilt, zoals <span class="path">Binnenkort</span>, een project, een label of een opgeslagen filter, en schakel over naar de <a href="/docs/views/calendar">agendaweergave</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klik op <span class="path">Synchroniseren…</span> rechts in de agendabalk en kies <span class="path">Synchroniseren met Google Agenda…</span> of <span class="path">Synchroniseren met iCloud, Fastmail, Nextcloud of CalDAV…</span>.</li>
+<li>Dolisty opent <span class="path">Instellingen → Agendasynchronisatie</span>, met die weergave al gekozen onder <span class="path">Agendaweergave</span> en de dienst onder <span class="path">Synchroniseren met</span>.</li>
+</ol>
+<p>Zodra een weergave synchroniseert, staat op de knop <span class="path">Gesynchroniseerd · N</span>. Je kunt ook beginnen in <span class="path">Instellingen → Agendasynchronisatie</span> en daar de weergave kiezen: Alle taken, Binnenkort, Vandaag, Inbox, Ooit, elk project, elk opgeslagen filter of elk label.</p>
+
+<h2>Google Agenda koppelen</h2>
+<p>Google laat agenda-apps toe met een <em>app-wachtwoord</em>: een apart wachtwoord alleen voor Dolisty, dat je op elk moment kunt intrekken. Het is gratis en je hebt geen Google Cloud-project nodig.</p>
+<ol class="steps">
+<li>Zet Verificatie in 2 stappen aan voor je Google-account, als die nog niet aanstaat. Klik dan in Dolisty op <span class="path">App-wachtwoord maken</span>, wat <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a> opent, en maak er een met de naam Dolisty.</li>
+<li>Vul <span class="path">Gmail-adres</span> en <span class="path">App-wachtwoord</span> in.</li>
+<li>Optioneel, voor andere agenda's dan je hoofdagenda: open <span class="path">Agenda's kiezen om te synchroniseren</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), vink de agenda's aan en klik op <span class="path">Opslaan</span>. Plak daarna hun ID's in <span class="path">Andere agenda's</span>, één per regel. De ID van een agenda vind je in Google Agenda onder <span class="path">Instellingen → de agenda → Agenda integreren → Agenda-ID</span>. Je hoofdagenda wordt zonder deze stap gevonden.</li>
+<li>Klik op <span class="path">Agenda's zoeken</span>.</li>
+<li>Kies de Google-agenda voor de gekozen weergave en klik op <span class="path">Agendasynchronisatie starten</span>.</li>
+</ol>
+<p>Wil je meerdere projecten tegelijk synchroniseren, elk met een eigen Google-agenda, gebruik dan in plaats daarvan <span class="path">Projecten en hun Google-agenda's</span>: vink de projecten aan, kies voor elk een agenda en klik op <span class="path">Aangevinkte projecten synchroniseren</span>. <span class="path">Nieuw project voor:</span> maakt een Dolisty-project voor een Google-agenda die er nog geen heeft.</p>
+<div class="callout warn"><p><b>Goed om te weten.</b> Google-agenda's bevatten alleen afspraken, geen to-do's. Nieuwe Google-agenda's moet je eerst in Google Agenda maken. Werk- en schoolaccounts blokkeren vaak app-wachtwoorden; vraag het je beheerder, of gebruik een <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">live .ics-bestand</a>. Weigert Google ooit de verbinding, dan meldt Dolisty dat en stelt het in plaats daarvan het live bestand voor.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud en andere CalDAV-servers</h2>
+<p>Kies de dienst onder <span class="path">Synchroniseren met</span>, meld je aan met je accountnaam en een app-wachtwoord (iCloud en Fastmail maken er een in hun accountinstellingen; Nextcloud onder <span class="path">Instellingen → Beveiliging</span>), klik op <span class="path">Agenda's zoeken</span>, kies er een en klik op <span class="path">Agendasynchronisatie starten</span>. <span class="path">Andere CalDAV</span> vraagt ook om het serveradres.</p>
+
+<h2>Wat er wordt gesynchroniseerd</h2>
+<ul>
+<li>De taken van de weergave die je synchroniseert, en verder niets.</li>
+<li>Titel, notities, datum en tijd, duur, prioriteit, labels (als categorieën) en herhalingen.</li>
+<li>Taken met een tijd worden afspraken met hun <a href="/docs/tasks/dates-and-repeats#durations">duur</a>. Taken met alleen een datum worden afspraken voor de hele dag. Een taak met een duur van meerdere dagen, of met een deadline na haar datum, wordt een afspraak die die dagen beslaat.</li>
+<li>Wijzigingen in beide apps: verplaats je een afspraak, dan veranderen de datum en tijd van de taak; hernoem je haar, dan krijgt de taak de nieuwe naam. Is er aan beide kanten iets gewijzigd, dan wint de nieuwste wijziging.</li>
+</ul>
+<p>Dolisty kijkt elke 60 seconden of er wijzigingen zijn en verstuurt jouw wijzigingen ongeveer 3 seconden nadat je ze maakt. Elke synchronisatie heeft <span class="path">Nu synchroniseren</span> en <span class="path">Stoppen</span>. Stoppen laat de agenda zoals hij is.</p>
+
+<h2>Afspraken als taken</h2>
+<p><span class="path">Instellingen → Agendasynchronisatie → Agenda-afspraken</span> bepaalt wat er gebeurt met afspraken die in de andere app zijn gemaakt:</p>
+<ul>
+<li><b>Naast de taken tonen</b> (de standaard): ze verschijnen grijs in de agendaweergaven van Dolisty, net als <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">agenda's die je volgt</a>.</li>
+<li><b>Elke afspraak is een taak</b>: elke afspraak in een gesynchroniseerde agenda wordt een taak, en elke taak met een datum is een afspraak (voor de hele dag als ze geen tijd heeft). Vink je een taak af, dan blijft haar afspraak bestaan.</li>
+</ul>
+
+<h2>Vragen</h2>
+<details class="faq"><summary>Kost synchroniseren met Google Agenda iets?</summary>
+<p>Nee. Dolisty gebruikt de CalDAV-toegang die elk Google-account heeft, met een app-wachtwoord, niet de betaalde Calendar API van Google, en er zit geen Dolisty-server tussen.</p></details>
+<details class="faq"><summary>Waarom heeft Dolisty een app-wachtwoord nodig en niet mijn Google-wachtwoord?</summary>
+<p>Google laat apps niet met je normale wachtwoord aanmelden bij agenda's. Een app-wachtwoord werkt alleen hiervoor, kan op elk moment worden ingetrokken op myaccount.google.com/apppasswords, en wordt bewaard op je computer (en in je versleutelde cloudsyncbestand, als je dat gebruikt).</p></details>
+<details class="faq"><summary>Kan ik synchroniseren op mijn telefoon?</summary>
+<p>Agendasynchronisatie draait in de desktopapp. De gesynchroniseerde afspraken verschijnen in Google Agenda op je telefoon, net als alle andere afspraken, en je taken komen in de Dolisty-telefoonapp terecht via <a href="/docs/sync">de eigen synchronisatie van Dolisty</a>.</p></details>

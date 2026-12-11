@@ -1,0 +1,51 @@
+<!--
+title: Filtri e linguaggio di ricerca
+nav: Filtri salvati
+seo: Filtri salvati e linguaggio di ricerca dei filtri
+description: Salva qualsiasi ricerca come elenco nella barra laterale con il linguaggio di ricerca di Dolisty: date, scadenze, priorità, progetti, etichette, assegnatari.
+-->
+<p>Un filtro è una ricerca salvata che compare nella barra laterale come un elenco a sé: <em>lavoro urgente</em>, <em>in attesa di altri</em>, <em>vittorie rapide</em>. Le sue attività provengono da tutti i progetti e si aggiornano quando le attività cambiano.</p>
+
+<h2>Creare un filtro</h2>
+<ol class="steps">
+<li>Fai clic su <span class="path">+ Filtro</span> nella barra laterale.</li>
+<li>Dagli un nome e scrivi una query. La finestra conta le attività corrispondenti mentre scrivi.</li>
+<li>Oppure parti da uno già pronto: <span class="path">Urgente</span>, <span class="path">Questa settimana</span>, <span class="path">Scadenze vicine</span>, <span class="path">Vittorie rapide</span>, <span class="path">Senza data</span>, <span class="path">In attesa</span> o <span class="path">Assegnate a me</span>.</li>
+<li>Fai clic su <span class="path">Salva filtro</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="La finestra Nuovo filtro con un nome, la query (today | overdue) &amp; p1, il numero di attività corrispondenti, l'aiuto sulla sintassi e i filtri già pronti" style="width:min(100%,560px)"></figure>
+<p>Fai clic con il tasto destro su un filtro nella barra laterale per <span class="path">Modifica filtro</span> o <span class="path">Elimina filtro</span>. I filtri funzionano anche dalla <a href="/docs/integrations/command-line">riga di comando</a> (<code>dolisty list "@work &amp; p1"</code>) e in <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Il linguaggio di ricerca</h2>
+<p>Unisci le condizioni con <code>&amp;</code> (e), <code>|</code> (o) e <code>!</code> (non), e raggruppale con le parentesi.</p>
+<table>
+<thead><tr><th>Condizione</th><th>Trova</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Per data</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Con data in quell'intervallo</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Con data in un giorno, prima o dopo</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Per scadenza</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Per priorità</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>In un progetto o una sezione</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Per etichetta</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Per assegnatario, nei <a href="/docs/sync/shared-projects">progetti condivisi</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Ricorrenti, messe da parte o sottoattività</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Attività con note, file o commenti</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Con o senza orario, con una durata</td></tr>
+<tr><td><code>completed</code></td><td>Attività completate (altrimenti solo quelle aperte)</td></tr>
+<tr><td><code>search: words</code>, o qualsiasi altra parola</td><td>Attività che contengono quelle parole nel titolo o nelle note</td></tr>
+</tbody>
+</table>
+
+<h2>Esempi</h2>
+<table>
+<thead><tr><th>Query</th><th>Mostra</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Urgente e importante, adesso</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Attività con l'etichetta work fuori dal progetto Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Scadenze in arrivo</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Attività con una durata ancora da pianificare</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Ciò che stai aspettando</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Attività che nessuno ha ancora guardato</td></tr>
+</tbody>
+</table>

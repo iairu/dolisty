@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ro" data-docs="/ro/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sintaxa adăugării rapide: date, priorități, repetări · Documentația Dolisty</title>
+<meta name="description" content="Tastați o sarcină într-un rând: Dolisty extrage din el date, ore, priorități de la p1 la p4, #proiecte, @etichete, +persoane, repetări, {termene} și durate.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/ro/docs/tasks/quick-add">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/tasks/quick-add">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/tasks/quick-add">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/tasks/quick-add">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/tasks/quick-add">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/tasks/quick-add">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/tasks/quick-add">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/tasks/quick-add">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/tasks/quick-add">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/tasks/quick-add">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Sintaxa adăugării rapide: date, priorități, repetări · Documentația Dolisty">
+<meta property="og:description" content="Tastați o sarcină într-un rând: Dolisty extrage din el date, ore, priorități de la p1 la p4, #proiecte, @etichete, +persoane, repetări, {termene} și durate.">
+<meta property="og:url" content="https://dolisty.app/ro/docs/tasks/quick-add">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentația Dolisty: ghiduri pentru fiecare funcție pe Windows, Mac, Linux, Android, iPhone și web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sintaxa adăugării rapide: date, priorități, repetări · Documentația Dolisty">
+<meta name="twitter:description" content="Tastați o sarcină într-un rând: Dolisty extrage din el date, ore, priorități de la p1 la p4, #proiecte, @etichete, +persoane, repetări, {termene} și durate.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ro/docs/tasks/quick-add#page","url":"https://dolisty.app/ro/docs/tasks/quick-add","name":"Adăugare rapidă","headline":"Adăugare rapidă","description":"Tastați o sarcină într-un rând: Dolisty extrage din el date, ore, priorități de la p1 la p4, #proiecte, @etichete, +persoane, repetări, {termene} și durate.","inLanguage":"ro","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/tasks/quick-add#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentație","item":"https://dolisty.app/ro/docs"},{"@type":"ListItem","position":3,"name":"Sarcini","item":"https://dolisty.app/ro/docs/tasks"},{"@type":"ListItem","position":4,"name":"Adăugare rapidă","item":"https://dolisty.app/ro/docs/tasks/quick-add"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Salt la conținut</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/ro/docs">Documentație</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Căutați în documentație"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Căutați în documentație</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funcții</a>
+      <a href="/app/" class="opt">Aplicația web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Limbă"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Română</span></summary><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro" aria-current="true">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Descărcare</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Meniul documentației"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Secțiunile documentației">
+    <div class="tabs__in">
+      <a href="/ro/docs/getting-started">Primii pași</a>
+      <a href="/ro/docs/tasks" aria-current="true">Sarcini</a>
+      <a href="/ro/docs/organize">Organizare</a>
+      <a href="/ro/docs/views">Vizualizări</a>
+      <a href="/ro/docs/focus">Concentrare și modul joc</a>
+      <a href="/ro/docs/sync">Sincronizare și partajare</a>
+      <a href="/ro/docs/integrations">Integrări</a>
+      <a href="/ro/docs/data">Datele dumneavoastră</a>
+      <a href="/ro/docs/customize">Personalizare</a>
+      <a href="/ro/docs/help">Obțineți ajutor</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentație">
+    <nav>
+<a class="side__home" href="/ro/docs">Pagina principală a documentației</a>
+<details class="side__sec"><summary>Primii pași</summary><ul><li><a href="/ro/docs/getting-started">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/install">Instalați Dolisty</a></li><li><a href="/ro/docs/getting-started/first-steps">Primele zece minute</a></li><li><a href="/ro/docs/getting-started/web-app">Aplicația web</a></li><li><a href="/ro/docs/getting-started/phone-apps">Aplicațiile pentru telefon</a></li><li><a href="/ro/docs/getting-started/switching">Mutarea din altă aplicație</a></li></ul></details>
+<details class="side__sec" open><summary>Sarcini</summary><ul><li><a href="/ro/docs/tasks">Prezentare generală</a></li><li><a href="/ro/docs/tasks/quick-add" aria-current="page">Adăugare rapidă</a></li><li><a href="/ro/docs/tasks/task-window">Fereastra sarcinii</a></li><li><a href="/ro/docs/tasks/subtasks-and-mind-map">Subsarcini și hartă mentală</a></li><li><a href="/ro/docs/tasks/dates-and-repeats">Date și repetări</a></li><li><a href="/ro/docs/tasks/reminders">Mementouri</a></li><li><a href="/ro/docs/tasks/notes-files-comments">Note, fișiere și comentarii</a></li><li><a href="/ro/docs/tasks/bulk-undo-history">Editare în bloc, anulare și istoric</a></li><li><a href="/ro/docs/tasks/templates">Șabloane</a></li></ul></details>
+<details class="side__sec"><summary>Organizare</summary><ul><li><a href="/ro/docs/organize">Prezentare generală</a></li><li><a href="/ro/docs/organize/smart-views">Vizualizări inteligente</a></li><li><a href="/ro/docs/organize/projects-and-sections">Proiecte, secțiuni și grupuri</a></li><li><a href="/ro/docs/organize/tags">Etichete</a></li><li><a href="/ro/docs/organize/filters">Filtre salvate</a></li></ul></details>
+<details class="side__sec"><summary>Vizualizări</summary><ul><li><a href="/ro/docs/views">Prezentare generală</a></li><li><a href="/ro/docs/views/list">Vizualizarea listă</a></li><li><a href="/ro/docs/views/board">Vizualizarea panou</a></li><li><a href="/ro/docs/views/calendar">Vizualizarea calendar</a></li><li><a href="/ro/docs/views/matrix">Matricea priorităților</a></li><li><a href="/ro/docs/views/timeline">Cronologie</a></li><li><a href="/ro/docs/views/plan-my-day">Planifică-mi ziua</a></li></ul></details>
+<details class="side__sec"><summary>Concentrare și modul joc</summary><ul><li><a href="/ro/docs/focus">Prezentare generală</a></li><li><a href="/ro/docs/focus/focus-timer">Cronometru de concentrare</a></li><li><a href="/ro/docs/focus/habits">Obiceiuri</a></li><li><a href="/ro/docs/focus/karma">Karma și realizări</a></li><li><a href="/ro/docs/focus/statistics">Statistici</a></li></ul></details>
+<details class="side__sec"><summary>Sincronizare și partajare</summary><ul><li><a href="/ro/docs/sync">Prezentare generală</a></li><li><a href="/ro/docs/sync/wifi-sync">Sincronizare prin Wi-Fi</a></li><li><a href="/ro/docs/sync/cloud-sync">Sincronizare prin cloud</a></li><li><a href="/ro/docs/sync/shared-projects">Proiecte partajate</a></li></ul></details>
+<details class="side__sec"><summary>Integrări</summary><ul><li><a href="/ro/docs/integrations">Prezentare generală</a></li><li><a href="/ro/docs/integrations/integrations-page">Pagina Integrări <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/calendar-feeds">Fluxuri de calendar</a></li><li><a href="/ro/docs/integrations/google-calendar">Sincronizare cu Google Calendar <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/assistant">Asistent (Ollama)</a></li><li><a href="/ro/docs/integrations/claude-mcp">Aplicații AI (MCP)</a></li><li><a href="/ro/docs/integrations/webhooks">Webhookuri <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/save-from-other-apps">Salvare din alte aplicații</a></li><li><a href="/ro/docs/integrations/command-line">Linia de comandă</a></li></ul></details>
+<details class="side__sec"><summary>Datele dumneavoastră</summary><ul><li><a href="/ro/docs/data">Prezentare generală</a></li><li><a href="/ro/docs/data/import">Import</a></li><li><a href="/ro/docs/data/export-and-backups">Export și copii de rezervă</a></li><li><a href="/ro/docs/data/privacy">Locul datelor și confidențialitate</a></li></ul></details>
+<details class="side__sec"><summary>Personalizare</summary><ul><li><a href="/ro/docs/customize">Prezentare generală</a></li><li><a href="/ro/docs/customize/themes-and-appearance">Teme și aspect</a></li><li><a href="/ro/docs/customize/languages">Limbi</a></li><li><a href="/ro/docs/customize/keyboard-shortcuts">Comenzi rapide de la tastatură</a></li><li><a href="/ro/docs/customize/settings">Referința setărilor</a></li></ul></details>
+<details class="side__sec"><summary>Obțineți ajutor</summary><ul><li><a href="/ro/docs/help">Prezentare generală</a></li><li><a href="/ro/docs/help/troubleshooting">Depanare</a></li><li><a href="/ro/docs/help/whats-new">Noutăți</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Cale de navigare"><ol><li><a href="/">Dolisty</a></li><li><a href="/ro/docs">Documentație</a></li><li><a href="/ro/docs/tasks">Sarcini</a></li><li><span aria-current="page">Adăugare rapidă</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Adăugare rapidă</h1>
+        <p class="lede">Tastați o sarcină într-un rând: Dolisty extrage din el date, ore, priorități de la p1 la p4, #proiecte, @etichete, +persoane, repetări, {termene} și durate.</p>
+      </header>
+      <div class="prose">
+<p>Adăugarea rapidă transformă un rând de text într-o sarcină completă. Tastați-l așa cum l-ați spune, apăsați <kbd>Enter</kbd>, iar Dolisty scoate detaliile din titlu.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>devine o sarcină numită <em>Draft the landing page copy</em>, scadentă vineri la 10:00, cu o durată de două ore, prioritate 2, în proiectul Website, cu eticheta <em>writing</em> și termen limită pe 15 decembrie.</p>
+
+<h2 id="where-to-type"><a class="anchor" href="#where-to-type" aria-hidden="true" tabindex="-1">#</a>Unde tastați</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platformă"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux web">Windows, Linux și web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android și iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux web"><p class="os-tabs__label">Windows, Linux și web</p>
+<ul>
+<li><b>Câmpul de adăugare</b> din partea de sus a fiecărei liste (<kbd>N</kbd> vă duce la el). O sarcină adăugată într-un proiect, o secțiune sau o etichetă ajunge acolo.</li>
+<li><b>Adăugare rapidă</b> peste pagina curentă: apăsați <kbd>Q</kbd>.</li>
+<li><b>Din orice aplicație</b> (Windows și Linux): apăsați <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> cât timp Dolisty rulează, chiar și din zona de notificare. Schimbați sau dezactivați comanda rapidă în <span class="path">Setări → Adăugare rapidă de oriunde</span>. Pe Linux funcționează în sesiunile X11; sub Wayland, asociați comanda <code>dolisty --quick-add</code> unei taste în setările de tastatură ale mediului desktop.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<ul>
+<li><b>Câmpul de adăugare</b> din partea de sus a fiecărei liste (<kbd>N</kbd> sau <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Adăugare rapidă</b> peste pagina curentă: apăsați <kbd>Q</kbd>.</li>
+<li><b>Din orice aplicație:</b> apăsați <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> cât timp Dolisty rulează (poate rămâne în bara de meniu cu fereastra închisă). Schimbați comanda rapidă în <span class="path">Setări → Adăugare rapidă de oriunde</span>.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android și iPhone</p>
+<p>Tastați în câmpul din partea de sus a oricărei liste. Sub câmp, o previzualizare în timp real arată ce a înțeles Dolisty (data, proiectul, prioritatea și așa mai departe) înainte să adăugați sarcina. Atingeți microfonul pentru a dicta sarcina; vedeți <a href="/ro/docs/getting-started/phone-apps">Aplicațiile pentru telefon</a>.</p>
+</div>
+</div>
+
+<h2 id="what-dolisty-reads"><a class="anchor" href="#what-dolisty-reads" aria-hidden="true" tabindex="-1">#</a>Ce înțelege Dolisty</h2>
+<table>
+<thead><tr><th>Tastați</th><th>Înseamnă</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Data scadentă</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Următoarea zi cu acest nume</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>O dată socotită de azi</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>O dată calendaristică</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Ora</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioritatea, p1 cea mai mare; p4 înseamnă niciuna</td></tr>
+<tr><td><code>#Work</code></td><td>Proiectul (creat dacă nu există)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Proiect cu spații; unul existent funcționează și fără ghilimele</td></tr>
+<tr><td><code>@errands</code></td><td>Etichetă (sunt permise mai multe)</td></tr>
+<tr><td><code>+Anna</code></td><td>Atribuită Annei, într-un <a href="/ro/docs/sync/shared-projects">proiect partajat</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/ro/docs/tasks/dates-and-repeats#repeats">Repetare</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/ro/docs/tasks/dates-and-repeats#deadlines">Termen limită</a>, separat de data scadentă</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/ro/docs/tasks/dates-and-repeats#durations">Durată</a></td></tr>
+<tr><td><code>!</code> la început</td><td>O notă fără casetă de bifat</td></tr>
+</tbody>
+</table>
+<p>Cuvintele pe care Dolisty nu le înțelege rămân în titlu. Cuvintele pentru adăugarea rapidă sunt în engleză în toate limbile interfeței, așa că <code>tomorrow</code> funcționează și în interfața în română.</p>
+
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Exemple</h2>
+<table>
+<thead><tr><th>Ce tastați</th><th>Rezultat</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Mâine, prioritate 1, proiectul Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Se repetă în fiecare vineri la 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Începe azi, apoi la fiecare trei zile după ce o bifați</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Fără dată scadentă, termen limită pe 30 aprilie, durată de trei ore</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>O notă în Home, fără casetă de bifat</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Atribuită Mirei, scadentă vineri</td></tr>
+</tbody>
+</table>
+
+<h2 id="notes-without-a-checkbox"><a class="anchor" href="#notes-without-a-checkbox" aria-hidden="true" tabindex="-1">#</a>Note fără casetă de bifat</h2>
+<p>O sarcină al cărei titlu începe cu <code>!</code> este afișată ca notă: fără cerc, fără karma, nimic de finalizat. Folosiți-o pentru informații care își au locul într-o listă, cum ar fi un cod de acces sau un link.</p>
+
+<h2 id="paste-many-tasks-at-once"><a class="anchor" href="#paste-many-tasks-at-once" aria-hidden="true" tabindex="-1">#</a>Lipiți mai multe sarcini deodată</h2>
+<p>Lipiți mai multe rânduri în câmpul de adăugare și fiecare rând devine o sarcină. Listele cu liniuțe (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) sau indentate își păstrează structura: rândurile indentate devin subsarcini, iar un rând care se termină cu <code>:</code> devine un proiect sau o secțiune. Fiecare rând poate folosi sintaxa adăugării rapide. <kbd>Ctrl</kbd> <kbd>Z</kbd> anulează toată lipirea. Vedeți <a href="/ro/docs/data/import#paste-a-list">Lipirea unei liste</a>.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Actualizat 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/ro/tasks/quick-add.html">Editați această pagină pe GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ceva greșit sau lipsă? Spuneți-ne</a>
+      </div>
+      <nav class="pager" aria-label="Pagina anterioară și următoare">
+        <a class="pager__prev" href="/ro/docs/tasks" rel="prev"><span>Anterioară</span><b>Sarcini</b></a>
+        <a class="pager__next" href="/ro/docs/tasks/task-window" rel="next"><span>Următoare</span><b>Fereastra sarcinii</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Pe această pagină">
+    <p class="toc__title">Pe această pagină</p>
+    <nav><ul><li class="l2"><a href="#where-to-type">Unde tastați</a></li><li class="l2"><a href="#what-dolisty-reads">Ce înțelege Dolisty</a></li><li class="l2"><a href="#examples">Exemple</a></li><li class="l2"><a href="#notes-without-a-checkbox">Note fără casetă de bifat</a></li><li class="l2"><a href="#paste-many-tasks-at-once">Lipiți mai multe sarcini deodată</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nu s-a găsit nimic pentru „{q}”. Încercați alt cuvânt sau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;întrebați pe GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Căutați în documentație">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Căutați în documentație, de ex. repetare, sincronizare, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Căutați în documentație"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tastați pentru a căuta în toate paginile sau mergeți la o secțiune:</p>
+        <div class="search__quick"><a href="/ro/docs/getting-started">Primii pași</a><a href="/ro/docs/tasks">Sarcini</a><a href="/ro/docs/organize">Organizare</a><a href="/ro/docs/views">Vizualizări</a><a href="/ro/docs/focus">Concentrare și modul joc</a><a href="/ro/docs/sync">Sincronizare și partajare</a><a href="/ro/docs/integrations">Integrări</a><a href="/ro/docs/data">Datele dumneavoastră</a><a href="/ro/docs/customize">Personalizare</a><a href="/ro/docs/help">Obțineți ajutor</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratuit și open source, sub licența MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/ro/docs">Documentație</a>
+      <a href="/ro/docs/help">Obțineți ajutor</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Trimiteți feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versiuni</a>
+      <a href="/feature-gaps">Funcții lipsă</a>
+      <a href="/trust">Confidențialitate și încredere</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Limbă"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Română</span></summary><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro" aria-current="true">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/tasks/quick-add" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/tasks/quick-add" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

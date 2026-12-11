@@ -1,0 +1,34 @@
+<!--
+title: 資料位置與隱私
+nav: 資料位置與隱私
+seo: Dolisty 的資料存放位置與隱私
+description: Dolisty 的資料檔案在 Windows、macOS、Linux、手機和網頁上的位置，如何搬移、如何刪除所有資料，以及 Dolisty 絕不會傳送的東西。
+-->
+<h2>你的資料在哪裡</h2>
+<table>
+<thead><tr><th>平台</th><th>位置</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android、iPhone、iPad</td><td>在 App 自己的儲存空間中</td></tr>
+<tr><td>網頁 App</td><td>瀏覽器中 dolisty.app 的本機儲存空間</td></tr>
+</tbody>
+</table>
+<p>附加的檔案會被複製到同一個資料夾中。設定 <code>DOLISTY_HOME</code> 環境變數，就能把所有內容放到其他地方，例如會同步的資料夾（把檔案放在同步資料夾中時，一次只能在一台電腦上使用；若要在多台電腦上使用，請使用 <a href="/docs/sync">Dolisty 的同步</a>）。</p>
+
+<h2>Dolisty 會傳送什麼、傳送給誰</h2>
+<ul>
+<li><b>不會傳送任何東西給我們。</b>沒有帳號、沒有分析、沒有當機報告，也沒有 Dolisty 伺服器。</li>
+<li><b>Wi-Fi 同步</b>只會加密傳送到你自己的裝置。</li>
+<li><b>雲端同步和共用專案</b>會在你的 Dropbox 或 WebDAV 資料夾中存放一個加密檔案，供應商無法讀取。</li>
+<li><b>Ollama 助理</b>只會與你選擇的 Ollama 伺服器通訊。</li>
+<li><b>你訂閱的行事曆</b>會從它們的網址下載；<b>Google 日曆同步</b>會與你的 Google 帳戶通訊。</li>
+<li><b>AI App (MCP)</b> 在你開啟後，會把 AI App 要求讀取的內容提供給它。</li>
+<li><b>Webhook</b> 在你新增後，會把變更的任務傳送到你輸入的網址。</li>
+<li>網頁 App 和其他網頁一樣，由 dolisty.app 的主機提供；你的任務永遠不會離開瀏覽器。</li>
+</ul>
+<p><a href="https://dolisty.app/trust">隱私與信任</a>頁面列出了完整的資料清單、GDPR 和 CCPA 聲明，以及關於 Dolisty 在 SOC 2 方面現況的坦誠說明。</p>
+
+<h2>刪除所有資料</h2>
+<p><span class="path">設定 → 危險區域 → 刪除所有資料…</span>會清除該裝置上的任務和附加檔案，並關閉 Wi-Fi 同步和雲端同步。此動作無法復原，所以如果之後可能還需要這些資料，請先匯出備份。它不會刪除你雲端資料夾中或其他裝置上的副本。</p>

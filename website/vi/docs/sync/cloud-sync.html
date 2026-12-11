@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi" data-docs="/vi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đồng bộ qua Dropbox hoặc WebDAV của riêng bạn · Tài liệu Dolisty</title>
+<meta name="description" content="Đồng bộ Dolisty ở bất cứ đâu qua kho Dropbox hoặc WebDAV của riêng bạn (Nextcloud, NAS), mã hoá đầu cuối bằng cụm mật khẩu của bạn. Không cần tài khoản.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/vi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Đồng bộ qua Dropbox hoặc WebDAV của riêng bạn · Tài liệu Dolisty">
+<meta property="og:description" content="Đồng bộ Dolisty ở bất cứ đâu qua kho Dropbox hoặc WebDAV của riêng bạn (Nextcloud, NAS), mã hoá đầu cuối bằng cụm mật khẩu của bạn. Không cần tài khoản.">
+<meta property="og:url" content="https://dolisty.app/vi/docs/sync/cloud-sync">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tài liệu Dolisty: hướng dẫn mọi tính năng trên Windows, Mac, Linux, Android, iPhone và web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Đồng bộ qua Dropbox hoặc WebDAV của riêng bạn · Tài liệu Dolisty">
+<meta name="twitter:description" content="Đồng bộ Dolisty ở bất cứ đâu qua kho Dropbox hoặc WebDAV của riêng bạn (Nextcloud, NAS), mã hoá đầu cuối bằng cụm mật khẩu của bạn. Không cần tài khoản.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/vi/docs/sync/cloud-sync#page","url":"https://dolisty.app/vi/docs/sync/cloud-sync","name":"Đồng bộ qua đám mây với Dropbox hoặc WebDAV","headline":"Đồng bộ qua đám mây với Dropbox hoặc WebDAV","description":"Đồng bộ Dolisty ở bất cứ đâu qua kho Dropbox hoặc WebDAV của riêng bạn (Nextcloud, NAS), mã hoá đầu cuối bằng cụm mật khẩu của bạn. Không cần tài khoản.","inLanguage":"vi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Tài liệu","item":"https://dolisty.app/vi/docs"},{"@type":"ListItem","position":3,"name":"Đồng bộ và chia sẻ","item":"https://dolisty.app/vi/docs/sync"},{"@type":"ListItem","position":4,"name":"Đồng bộ qua đám mây","item":"https://dolisty.app/vi/docs/sync/cloud-sync"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Chuyển đến nội dung</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/vi/docs">Tài liệu</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Tìm trong tài liệu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tìm trong tài liệu</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Tính năng</a>
+      <a href="/app/" class="opt">Ứng dụng web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Tải về</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu tài liệu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Các phần của tài liệu">
+    <div class="tabs__in">
+      <a href="/vi/docs/getting-started">Bắt đầu</a>
+      <a href="/vi/docs/tasks">Việc</a>
+      <a href="/vi/docs/organize">Sắp xếp</a>
+      <a href="/vi/docs/views">Chế độ xem</a>
+      <a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a>
+      <a href="/vi/docs/sync" aria-current="true">Đồng bộ và chia sẻ</a>
+      <a href="/vi/docs/integrations">Tích hợp</a>
+      <a href="/vi/docs/data">Dữ liệu của bạn</a>
+      <a href="/vi/docs/customize">Tuỳ chỉnh</a>
+      <a href="/vi/docs/help">Nhận trợ giúp</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Tài liệu">
+    <nav>
+<a class="side__home" href="/vi/docs">Trang chủ tài liệu</a>
+<details class="side__sec"><summary>Bắt đầu</summary><ul><li><a href="/vi/docs/getting-started">Tổng quan</a></li><li><a href="/vi/docs/getting-started/install">Cài đặt Dolisty</a></li><li><a href="/vi/docs/getting-started/first-steps">Mười phút đầu tiên</a></li><li><a href="/vi/docs/getting-started/web-app">Ứng dụng web</a></li><li><a href="/vi/docs/getting-started/phone-apps">Ứng dụng điện thoại</a></li><li><a href="/vi/docs/getting-started/switching">Chuyển từ ứng dụng khác</a></li></ul></details>
+<details class="side__sec"><summary>Việc</summary><ul><li><a href="/vi/docs/tasks">Tổng quan</a></li><li><a href="/vi/docs/tasks/quick-add">Thêm nhanh</a></li><li><a href="/vi/docs/tasks/task-window">Cửa sổ việc</a></li><li><a href="/vi/docs/tasks/subtasks-and-mind-map">Việc con và sơ đồ tư duy</a></li><li><a href="/vi/docs/tasks/dates-and-repeats">Ngày và lặp lại</a></li><li><a href="/vi/docs/tasks/reminders">Lời nhắc</a></li><li><a href="/vi/docs/tasks/notes-files-comments">Ghi chú, tệp và bình luận</a></li><li><a href="/vi/docs/tasks/bulk-undo-history">Sửa hàng loạt, hoàn tác và lịch sử</a></li><li><a href="/vi/docs/tasks/templates">Mẫu</a></li></ul></details>
+<details class="side__sec"><summary>Sắp xếp</summary><ul><li><a href="/vi/docs/organize">Tổng quan</a></li><li><a href="/vi/docs/organize/smart-views">Chế độ xem thông minh</a></li><li><a href="/vi/docs/organize/projects-and-sections">Dự án, mục và nhóm</a></li><li><a href="/vi/docs/organize/tags">Nhãn</a></li><li><a href="/vi/docs/organize/filters">Bộ lọc đã lưu</a></li></ul></details>
+<details class="side__sec"><summary>Chế độ xem</summary><ul><li><a href="/vi/docs/views">Tổng quan</a></li><li><a href="/vi/docs/views/list">Chế độ xem danh sách</a></li><li><a href="/vi/docs/views/board">Chế độ xem bảng</a></li><li><a href="/vi/docs/views/calendar">Chế độ xem lịch</a></li><li><a href="/vi/docs/views/matrix">Ma trận ưu tiên</a></li><li><a href="/vi/docs/views/timeline">Dòng thời gian</a></li><li><a href="/vi/docs/views/plan-my-day">Lên kế hoạch cho ngày</a></li></ul></details>
+<details class="side__sec"><summary>Tập trung và chế độ trò chơi</summary><ul><li><a href="/vi/docs/focus">Tổng quan</a></li><li><a href="/vi/docs/focus/focus-timer">Hẹn giờ tập trung</a></li><li><a href="/vi/docs/focus/habits">Thói quen</a></li><li><a href="/vi/docs/focus/karma">Karma và thành tích</a></li><li><a href="/vi/docs/focus/statistics">Thống kê</a></li></ul></details>
+<details class="side__sec" open><summary>Đồng bộ và chia sẻ</summary><ul><li><a href="/vi/docs/sync">Tổng quan</a></li><li><a href="/vi/docs/sync/wifi-sync">Đồng bộ qua Wi-Fi</a></li><li><a href="/vi/docs/sync/cloud-sync" aria-current="page">Đồng bộ qua đám mây</a></li><li><a href="/vi/docs/sync/shared-projects">Dự án chia sẻ</a></li></ul></details>
+<details class="side__sec"><summary>Tích hợp</summary><ul><li><a href="/vi/docs/integrations">Tổng quan</a></li><li><a href="/vi/docs/integrations/integrations-page">Trang Tích hợp <span class="dot-new" title="mới">mới</span></a></li><li><a href="/vi/docs/integrations/calendar-feeds">Nguồn cấp lịch</a></li><li><a href="/vi/docs/integrations/google-calendar">Đồng bộ Google Calendar <span class="dot-new" title="mới">mới</span></a></li><li><a href="/vi/docs/integrations/assistant">Trợ lý (Ollama)</a></li><li><a href="/vi/docs/integrations/claude-mcp">Ứng dụng AI (MCP)</a></li><li><a href="/vi/docs/integrations/webhooks">Webhook <span class="dot-new" title="mới">mới</span></a></li><li><a href="/vi/docs/integrations/save-from-other-apps">Lưu từ ứng dụng khác</a></li><li><a href="/vi/docs/integrations/command-line">Dòng lệnh</a></li></ul></details>
+<details class="side__sec"><summary>Dữ liệu của bạn</summary><ul><li><a href="/vi/docs/data">Tổng quan</a></li><li><a href="/vi/docs/data/import">Nhập</a></li><li><a href="/vi/docs/data/export-and-backups">Xuất và sao lưu</a></li><li><a href="/vi/docs/data/privacy">Vị trí dữ liệu và quyền riêng tư</a></li></ul></details>
+<details class="side__sec"><summary>Tuỳ chỉnh</summary><ul><li><a href="/vi/docs/customize">Tổng quan</a></li><li><a href="/vi/docs/customize/themes-and-appearance">Giao diện và cách hiển thị</a></li><li><a href="/vi/docs/customize/languages">Ngôn ngữ</a></li><li><a href="/vi/docs/customize/keyboard-shortcuts">Phím tắt</a></li><li><a href="/vi/docs/customize/settings">Tham khảo cài đặt</a></li></ul></details>
+<details class="side__sec"><summary>Nhận trợ giúp</summary><ul><li><a href="/vi/docs/help">Tổng quan</a></li><li><a href="/vi/docs/help/troubleshooting">Khắc phục sự cố</a></li><li><a href="/vi/docs/help/whats-new">Có gì mới</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Đường dẫn"><ol><li><a href="/">Dolisty</a></li><li><a href="/vi/docs">Tài liệu</a></li><li><a href="/vi/docs/sync">Đồng bộ và chia sẻ</a></li><li><span aria-current="page">Đồng bộ qua đám mây</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Đồng bộ qua đám mây với Dropbox hoặc WebDAV</h1>
+        <p class="lede">Đồng bộ Dolisty ở bất cứ đâu qua kho Dropbox hoặc WebDAV của riêng bạn (Nextcloud, NAS), mã hoá đầu cuối bằng cụm mật khẩu của bạn. Không cần tài khoản.</p>
+      </header>
+      <div class="prose">
+<p>Với các thiết bị không cùng mạng, và với <a href="/vi/docs/getting-started/web-app">ứng dụng web</a>, Dolisty đồng bộ qua kho lưu trữ bạn đã có: Dropbox của bạn, hoặc bất kỳ máy chủ WebDAV nào như Nextcloud, ownCloud hay một NAS. Vẫn không có máy chủ Dolisty và không cần tài khoản.</p>
+<p>Dữ liệu của bạn được mã hoá ngay trên thiết bị bằng cụm mật khẩu của bạn trước khi rời đi (PBKDF2-SHA256 với 600.000 vòng, sau đó ChaCha20-Poly1305), nên nhà cung cấp lưu trữ chỉ giữ những byte mà họ không đọc được.</p>
+
+<h2 id="set-it-up"><a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a>Thiết lập</h2>
+<p>Làm việc này trên từng thiết bị: các ứng dụng máy tính, ứng dụng web, và ứng dụng iPhone, iPad. Ứng dụng Android chưa có đồng bộ qua đám mây; thay vào đó hãy cài ứng dụng web trên Android.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Nền tảng"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux web">Máy tính và web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="ios">iPhone và iPad</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux web"><p class="os-tabs__label">Máy tính và web</p>
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Cài đặt, Đồng bộ qua đám mây: Bộ nhớ Dropbox hoặc WebDAV, cụm mật khẩu, Đăng nhập bằng Dropbox, và Dùng ứng dụng Dropbox của riêng bạn" style="width:min(100%,820px)" width="966" height="262" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="ios"><p class="os-tabs__label">iPhone và iPad</p>
+<p>Mở Cài đặt, rồi <span class="path">Đồng bộ qua đám mây</span>. Các bước giống như bên dưới.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android"><p class="os-tabs__label">Android</p>
+<p>Chưa có. Hãy dùng <a href="/vi/docs/sync/wifi-sync">đồng bộ qua Wi-Fi</a>, hoặc <a href="https://dolisty.app/app/">ứng dụng web</a> cài trên điện thoại, vốn có đồng bộ qua đám mây.</p>
+</div>
+</div>
+<ol class="steps">
+<li>Mở <span class="path">Cài đặt → Đồng bộ qua đám mây</span> và chọn <span class="path">Dropbox (thư mục Ứng dụng)</span> hoặc <span class="path">WebDAV (Nextcloud và các loại khác)</span>.</li>
+<li>Nhập một cụm mật khẩu dài ít nhất 8 ký tự, giống nhau trên mọi thiết bị. Không ai khôi phục được nó: thiếu nó, bản sao trên đám mây sẽ không đọc được (các việc trên thiết bị của bạn vẫn còn).</li>
+<li><b>Dropbox:</b> nhấp <span class="path">Đăng nhập bằng Dropbox</span> và cho phép Dolisty. Ứng dụng web sẽ quay lại ngay; ứng dụng máy tính hiển thị <span class="path">Mã từ Dropbox</span>, nơi bạn dán mã mà Dropbox hiển thị, rồi nhấp <span class="path">Hoàn tất đăng nhập</span>. Dolisty chỉ thấy được thư mục riêng của nó (<em>Apps/Dolisty</em>), không bao giờ thấy phần còn lại trong Dropbox của bạn.<br><b>WebDAV:</b> nhập <span class="path">Địa chỉ thư mục</span> (với Nextcloud là <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), tên người dùng và mật khẩu ứng dụng, rồi nhấp <span class="path">Kết nối</span>. Với ứng dụng web, máy chủ phải cho phép yêu cầu từ <code>https://dolisty.app</code> (CORS).</li>
+<li>Phần cài đặt hiển thị <em>Đã bật đồng bộ qua đám mây.</em> cùng thời điểm đồng bộ gần nhất. <span class="path">Đồng bộ ngay</span> để đồng bộ tức thì.</li>
+</ol>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Cách hoạt động</h2>
+<ul>
+<li>Dolisty giữ một tệp duy nhất, <code>dolisty.sync</code>, trong thư mục đó.</li>
+<li>Mỗi thiết bị đọc tệp này 30 giây một lần và vài giây sau khi bạn thay đổi gì đó, hợp nhất nó với các việc của mình (bản sửa mới nhất của mỗi bản ghi được giữ), và chỉ ghi lại nếu trong lúc đó không ai khác ghi vào.</li>
+<li>Thiết bị dùng sai cụm mật khẩu sẽ từ chối tệp và không bao giờ ghi đè lên nó.</li>
+<li>Cài đặt và tệp đính kèm không được đồng bộ. Thông tin đăng nhập nằm trong phần cài đặt của từng thiết bị.</li>
+<li><span class="path">Tắt và đăng xuất</span> dừng đồng bộ và quên thông tin đăng nhập; các việc của bạn vẫn ở trên thiết bị.</li>
+</ul>
+
+<h2 id="use-your-own-dropbox-app"><a class="anchor" href="#use-your-own-dropbox-app" aria-hidden="true" tabindex="-1">#</a>Dùng ứng dụng Dropbox của riêng bạn</h2>
+<p>Dropbox chỉ cho một ứng dụng mới liên kết với một số ít người cho đến khi Dropbox duyệt ứng dụng đó. Nếu đăng nhập thất bại vì lý do này, hãy tự tạo một ứng dụng Dropbox trong vài phút; chỉ mình bạn dùng nó. Mở <span class="path">Dùng ứng dụng Dropbox của riêng bạn</span> bên dưới nút đăng nhập:</p>
+<ol class="steps">
+<li>Nhấp <span class="path">Mở Dropbox App Console</span>, rồi <span class="path">Create app → Scoped access → App folder</span>. Đặt tên bất kỳ không chứa chữ "Dropbox", ví dụ <em>Dolisty sync Anna</em>.</li>
+<li>Ở thẻ <span class="path">Permissions</span>, đánh dấu <code>files.content.read</code> và <code>files.content.write</code>, rồi <span class="path">Submit</span>.</li>
+<li>Ở thẻ <span class="path">Settings</span>, để nguyên <span class="path">Allow public clients (PKCE)</span> ở trạng thái bật. Ứng dụng máy tính và điện thoại không cần địa chỉ chuyển hướng. Với ứng dụng web, hãy thêm <code>https://dolisty.app/app/</code> vào <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Sao chép <span class="path">App key</span> (tuyệt đối không phải App secret) vào ô <span class="path">Khoá ứng dụng</span> trong Dolisty, trên mọi thiết bị. Các thiết bị dùng những ứng dụng Dropbox khác nhau sẽ không thấy nhau, vì mỗi ứng dụng có thư mục riêng.</li>
+</ol>
+<p>Ứng dụng có thể giữ ở trạng thái phát triển: nó chỉ liên kết với tài khoản của chính bạn.</p>
+
+<h2 id="why-dropbox-and-webdav"><a class="anchor" href="#why-dropbox-and-webdav" aria-hidden="true" tabindex="-1">#</a>Vì sao là Dropbox và WebDAV</h2>
+<p>Dropbox là nhà cung cấp lớn duy nhất có cơ chế đăng nhập chạy hoàn toàn trong trình duyệt, không cần máy chủ trung gian, và giữ trạng thái đăng nhập. Đăng nhập qua trình duyệt của Google Drive cần một bí mật lưu trên máy chủ hoặc phải đăng nhập lại mỗi giờ, OneDrive đăng xuất ứng dụng trình duyệt sau mỗi 24 giờ, MEGA sẽ cần mật khẩu của bạn, còn iCloud cần chương trình nhà phát triển trả phí của Apple. WebDAV phục vụ tất cả những ai tự lưu trữ dữ liệu của mình.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Cập nhật 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/vi/sync/cloud-sync.html">Sửa trang này trên GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Có gì sai hoặc thiếu? Hãy cho chúng tôi biết</a>
+      </div>
+      <nav class="pager" aria-label="Trang trước và trang sau">
+        <a class="pager__prev" href="/vi/docs/sync/wifi-sync" rel="prev"><span>Trang trước</span><b>Đồng bộ qua Wi-Fi</b></a>
+        <a class="pager__next" href="/vi/docs/sync/shared-projects" rel="next"><span>Trang sau</span><b>Dự án chia sẻ</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Trên trang này">
+    <p class="toc__title">Trên trang này</p>
+    <nav><ul><li class="l2"><a href="#set-it-up">Thiết lập</a></li><li class="l2"><a href="#how-it-works">Cách hoạt động</a></li><li class="l2"><a href="#use-your-own-dropbox-app">Dùng ứng dụng Dropbox của riêng bạn</a></li><li class="l2"><a href="#why-dropbox-and-webdav">Vì sao là Dropbox và WebDAV</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Không tìm thấy kết quả cho “{q}”. Hãy thử từ khác, hoặc &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;hỏi trên GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Tìm trong tài liệu">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Tìm trong tài liệu, ví dụ: lặp lại, đồng bộ, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Tìm trong tài liệu"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gõ để tìm trên mọi trang, hoặc chuyển đến một phần:</p>
+        <div class="search__quick"><a href="/vi/docs/getting-started">Bắt đầu</a><a href="/vi/docs/tasks">Việc</a><a href="/vi/docs/organize">Sắp xếp</a><a href="/vi/docs/views">Chế độ xem</a><a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a><a href="/vi/docs/sync">Đồng bộ và chia sẻ</a><a href="/vi/docs/integrations">Tích hợp</a><a href="/vi/docs/data">Dữ liệu của bạn</a><a href="/vi/docs/customize">Tuỳ chỉnh</a><a href="/vi/docs/help">Nhận trợ giúp</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Miễn phí và mã nguồn mở theo giấy phép MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/vi/docs">Tài liệu</a>
+      <a href="/vi/docs/help">Nhận trợ giúp</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Gửi phản hồi</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Bản phát hành</a>
+      <a href="/feature-gaps">Tính năng còn thiếu</a>
+      <a href="/trust">Quyền riêng tư và độ tin cậy</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/cloud-sync" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/cloud-sync" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!--
+title: Unteraufgaben und Mindmap
+seo: Verschachtelte Unteraufgaben und Mindmap für jede Aufgabe
+description: Teile jede Aufgabe in beliebig tief verschachtelte Unteraufgaben, verfolge den Fortschritt und sieh jede Aufgabe als Mindmap mit eigenen Knoten und Verbindungen.
+-->
+<h2>Unteraufgaben</h2>
+<p>Jede Aufgabe kann Unteraufgaben haben, und diese wiederum eigene, ohne Begrenzung der Tiefe. Eine übergeordnete Aufgabe zeigt, wie viele ihrer Unteraufgaben erledigt sind, etwa <em>1/3</em>, und der Pfeil davor klappt sie ein.</p>
+<figure><img src="/assets/docs/desktop-today.webp" alt="„Finish the brand book“, eine Aufgabe mit 1 von 3 erledigten Unteraufgaben, aufgeklappt in der Liste „Heute“"></figure>
+<h3>Unteraufgaben hinzufügen</h3>
+<ul>
+<li>Tippe im <a href="/docs/tasks/task-window">Aufgabenfenster</a> in <span class="path">+ Unteraufgabe hinzufügen, Enter drücken</span>. Die Syntax der Schnelleingabe funktioniert, sodass eine Unteraufgabe ihr eigenes Datum, ihre eigene Priorität und eigene Schlagwörter haben kann.</li>
+<li>Ziehe eine Aufgabe auf eine andere, um sie zur Unteraufgabe zu machen. Um wieder eine eigenständige Aufgabe daraus zu machen, klicke mit der rechten Maustaste darauf und wähle <span class="path">Zur Hauptaufgabe machen</span>.</li>
+<li>Füge eine eingerückte Liste in das Eingabefeld ein: Eingerückte Zeilen werden zu Unteraufgaben.</li>
+</ul>
+<h3>Wie sich Unteraufgaben verhalten</h3>
+<ul>
+<li>Wenn du eine übergeordnete Aufgabe erledigst, werden ihre Unteraufgaben nicht erledigt; die übergeordnete Aufgabe zeigt, wie viele erledigt sind, und das Aufgabenfenster zeigt einen Fortschrittsbalken.</li>
+<li>Wenn du eine übergeordnete Aufgabe verschiebst oder löschst, werden ihre Unteraufgaben mit verschoben oder gelöscht.</li>
+<li>Unteraufgaben mit eigenem Datum erscheinen eigenständig in „Heute“ und „Demnächst“, mit dem Namen der übergeordneten Aufgabe daneben.</li>
+<li>Jede Unteraufgabe bringt Karma, wenn du sie erledigst.</li>
+</ul>
+
+<h2>Mindmap</h2>
+<p>Jede Aufgabe hat eine Mindmap: Öffne die Aufgabe und wechsle zum Tab <span class="path">Mindmap</span>. Der Hauptknoten ist die Aufgabe selbst und folgt ihrem Titel. Jede Unteraufgabe ist ein damit verbundener Knoten und bleibt synchron: Benennst du einen Knoten um, wird die Unteraufgabe umbenannt; fügst du eine Unteraufgabe hinzu, erscheint ein Knoten. Drumherum kannst du eigene freie Knoten hinzufügen und zwei beliebige Knoten verbinden, um Ideen zu skizzieren, die keine Aufgaben sind.</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="Desktop und Web">
+<figure><img src="/assets/docs/mac-mindmap.webp" alt="Die Mindmap einer Aufgabe auf dem Desktop, mit Unteraufgaben als Knoten um den Hauptknoten"></figure>
+<ul>
+<li><b>Verschieben</b> eines Knotens durch Ziehen; ziehe auf einer leeren Fläche, um die Ansicht zu verschieben.</li>
+<li><b>Hinzufügen</b> eines Knotens mit <span class="path">+ Knoten</span> oder per Doppelklick auf eine leere Fläche.</li>
+<li><b>Verbinden</b> von Knoten: Wähle einen Knoten aus, klicke auf <span class="path">Verbinden mit…</span> und dann auf den anderen Knoten. <span class="path">Trennen</span> entfernt die Verbindungen des ausgewählten Knotens.</li>
+<li><b>Bearbeiten</b> von Titel und Details des ausgewählten Knotens in den Feldern oben; <span class="path">Knoten löschen</span> entfernt einen freien Knoten.</li>
+<li><b>Zoomen</b> mit <span class="path">+</span> und <span class="path">−</span> oder mit <kbd>Ctrl</kbd> und dem Mausrad. <span class="path">Ansicht zurücksetzen</span> holt alles wieder in die Mitte.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android und iPhone">
+<figure class="phone"><img src="/assets/docs/android-mindmap.webp" alt="Die Mindmap unter Android"><img src="/assets/docs/ios-mindmap.webp" alt="Die Mindmap auf dem iPhone"></figure>
+<p>Ziehe Knoten mit dem Finger und zoome mit zwei Fingern. Die Schaltflächen oben fügen einen Knoten hinzu, zoomen und passen die Karte an den Bildschirm an. Eine neue Unteraufgabe, die du unten eintippst, erscheint als Knoten.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Das Layout der Karte wird mit der Aufgabe gespeichert und synchronisiert sich daher wie alles andere mit deinen anderen Geräten.</p>

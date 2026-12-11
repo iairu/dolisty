@@ -1,0 +1,31 @@
+<!--
+title: Export a zálohy
+seo: Export úloh a automatické zálohovanie Dolisty
+description: Exportujte Dolisty ako zálohu JSON, CSV na opätovný import, textovú osnovu alebo kalendár .ics a zapnite automatický export do priečinka podľa časovača.
+-->
+<h2>Export</h2>
+<p>Otvorte <span class="path">Nastavenia → Údaje</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Nastavenia, Údaje: Exportovať zálohu JSON, Exportovať CSV, Exportovať textový zoznam a Importovať" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Tlačidlo</th><th>Čo zapíše</th><th>Na čo sa hodí</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Exportovať zálohu JSON…</span></td><td>Všetko: úlohy, projekty, sekcie, filtre, návyky, šablóny, históriu a nastavenia</td><td>Zálohy a presun do iného zariadenia</td></tr>
+<tr><td><span class="path">Exportovať CSV…</span></td><td>Všetky úlohy so všetkými poľami, v CSV, ktoré sa dá znova importovať</td><td>Tabuľky, iné aplikácie</td></tr>
+<tr><td><span class="path">Exportovať textový zoznam…</span></td><td>Otvorené úlohy ako osnova s pomlčkami odsadená tabulátormi</td><td>Aplikácie na poznámky, e-mail, tlač</td></tr>
+<tr><td><span class="path">Exportovať úlohy s dátumom ako .ics…</span> (v časti Kalendáre)</td><td>Úlohy s dátumom ako udalosti kalendára</td><td>Kalendárové aplikácie; pozrite si <a href="/docs/integrations/calendar-feeds">Kalendárové kanály</a></td></tr>
+</tbody>
+</table>
+<p>Aplikácie pre telefón exportujú a importujú tú istú zálohu JSON zo svojich Nastavení. Vo webovej aplikácii exporty stiahne prehliadač.</p>
+
+<h2>Automatický export</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Počítač">
+<p>V <span class="path">Nastavenia → Automatický export</span> zaškrtnite <span class="path">Zapisovať záložný súbor podľa časovača</span>, nastavte, po koľkých minútach, a kliknite na <span class="path">Vybrať priečinok…</span>. Dolisty tam bude zapisovať zálohu JSON podľa časovača a pri zatvorení. Nasmerujte ho do priečinka, ktorý sa zálohuje alebo synchronizuje (OneDrive, iCloud Drive, Dropbox, NAS), a budete mať zálohy, na ktoré nemusíte myslieť.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefóny a web">
+<p>Automatický export potrebuje priečinok, do ktorého môže zapisovať, preto je len v aplikáciách pre počítač. V telefónoch a vo webovej aplikácii z času na čas exportujte zálohu alebo zapnite <a href="/docs/sync">synchronizáciu</a>, aby kópiu malo aj iné zariadenie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Obnovenie zálohy</h2>
+<p>Importujte zálohu JSON cez <span class="path">Nastavenia → Údaje → Importovať…</span>. Jej záznamy sa zlúčia s tým, čo máte, takže dvojitý import tej istej zálohy nič nezdvojí.</p>

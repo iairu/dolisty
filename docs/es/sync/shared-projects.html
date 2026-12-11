@@ -1,0 +1,34 @@
+<!--
+title: Proyectos compartidos
+seo: Compartir un proyecto y asignar tareas
+description: Comparte un proyecto de Dolisty con otras personas mediante un archivo cifrado en una carpeta WebDAV común. Asigna tareas con +Nombre y mira quién ha comentado.
+-->
+<p>Un proyecto se puede compartir con otras personas, cada una con su propio Dolisty en cualquier plataforma. Sigue sin haber servidor de Dolisty ni cuenta: el proyecto vive en un archivo cifrado dentro de una carpeta WebDAV a la que todos los miembros tienen acceso, como una carpeta compartida de Nextcloud o un NAS. Tus demás proyectos no se comparten.</p>
+
+<h2>Compartir un proyecto</h2>
+<ol class="steps">
+<li>Rellena <span class="path">Ajustes → Proyectos compartidos → Tu nombre</span>, para que los demás vean quién escribió un comentario y para quién es una tarea.</li>
+<li>Haz clic con el botón derecho en el proyecto en la barra lateral y elige <span class="path">Compartir proyecto…</span>.</li>
+<li>Escribe la <span class="path">Dirección del archivo</span> (por ejemplo <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; si das la dirección de una carpeta, se usa <code>dolisty.share</code> dentro de ella), tu <span class="path">Nombre de usuario</span> y tu <span class="path">Contraseña de aplicación</span>, y una frase de contraseña de al menos 8 caracteres. Haz clic en <span class="path">Compartir</span>.</li>
+<li>Envía a los demás la dirección y la frase de contraseña, por ejemplo con <span class="path">Copiar dirección</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Ajustes, Proyectos compartidos: Tu nombre y Unirse a un proyecto compartido" style="width:min(100%,820px)"></figure>
+
+<h2>Unirse a un proyecto compartido</h2>
+<p>En <span class="path">Ajustes → Proyectos compartidos</span>, haz clic en <span class="path">Unirse a un proyecto compartido…</span>, pega la dirección y la frase de contraseña que te enviaron, inicia sesión en el mismo servidor WebDAV y haz clic en <span class="path">Unirse</span>. El proyecto aparece en cuanto se ha leído.</p>
+
+<h2>Asignar tareas</h2>
+<ul>
+<li>Escribe <code>+Anna</code> en la entrada rápida, o elige a una persona en <span class="path">Asignada a</span> en la ventana de tarea.</li>
+<li>Filtra con <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> o <code>unassigned</code>. El filtro ya hecho <span class="path">Asignadas a mí</span> está a un clic en <span class="path">+ Filtro</span>.</li>
+<li>La <a href="/docs/integrations/command-line">línea de comandos</a> y <a href="/docs/integrations/claude-mcp">Claude</a> también muestran y asignan personas.</li>
+</ul>
+
+<h2>Cómo funciona</h2>
+<ul>
+<li>Solo las tareas, secciones y comentarios de ese proyecto van al archivo, cifrados igual que en la <a href="/docs/sync/cloud-sync">sincronización en la nube</a>.</li>
+<li>Cada cambio se combina tarea a tarea (gana la edición más reciente). Los borrados se quedan dentro del proyecto, y una tarea que se saca de él desaparece de las copias de los demás.</li>
+<li>La compartición funciona mientras la app está abierta y, en los móviles, mientras está en pantalla.</li>
+<li><span class="path">Dejar de compartir</span>, en los ajustes de compartición del proyecto, abandona el archivo compartido; las tareas se quedan en tu dispositivo.</li>
+<li>Las carpetas de aplicación de Dropbox no se pueden compartir, así que compartir necesita WebDAV.</li>
+</ul>

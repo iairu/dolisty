@@ -1,0 +1,33 @@
+<!--
+title: Passa da un'altra app
+seo: Passare a Dolisty da Todoist, TickTick o To Do
+description: Porta le tue attività in Dolisty da Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, un calendario o un semplice elenco, con sottoattività e ripetizioni.
+-->
+<p>Dolisty importa dalla maggior parte delle app di cose da fare, così puoi cambiare senza riscrivere nulla. Tutto passa da <span class="path">Impostazioni → Dati → Importa…</span> (oppure <code>dolisty import &lt;file&gt;</code> dalla <a href="/docs/integrations/command-line">riga di comando</a>), che riconosce il file da solo. Le attività importate si aggiungono a quelle che hai; nulla viene sostituito.</p>
+
+<table>
+<thead><tr><th>Da</th><th>Come esportare</th><th>Cosa viene importato</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Ogni progetto: <span class="path">⋯ → Esporta come modello → Esporta come file</span> (CSV)</td><td>Attività, sottoattività, sezioni, priorità, etichette, date e ripetizioni</td></tr>
+<tr><td>TickTick</td><td><span class="path">Impostazioni → Account → Backup e importazione → Genera backup</span> (CSV)</td><td>Elenchi, cartelle, tag, sottoattività, priorità, date e ripetizioni</td></tr>
+<tr><td>Microsoft To Do e Outlook</td><td><span class="path">Importa/Esporta → Esporta in un file → CSV</span> di Outlook, per la cartella Attività</td><td>Titoli, date, note, categorie ed elenchi</td></tr>
+<tr><td>Any.do</td><td>L'esportazione CSV dalle impostazioni di Any.do</td><td>Titoli, date e note</td></tr>
+<tr><td>Things 3, Promemoria di Apple, Google Tasks, app di note</td><td>Seleziona le attività e copiale</td><td>Incollale nel campo di aggiunta: un'attività per riga, le righe rientrate come sottoattività</td></tr>
+<tr><td>Qualsiasi calendario</td><td>Un file <code>.ics</code></td><td>Attività ed eventi come attività con date</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Impostazioni → Dati → Esporta JSON</span></td><td>Tutto</td></tr>
+<tr><td>Un foglio di calcolo</td><td>Salva come CSV con una colonna chiamata <em>title</em>, <em>task</em>, <em>name</em> o <em>subject</em></td><td>Titoli, più data, orario, priorità, etichette, note e stato di completamento quando quelle colonne esistono</td></tr>
+</tbody>
+</table>
+
+<p>Vedi <a href="/docs/data/import">Importa</a> per i dettagli di ogni formato.</p>
+
+<h2>Cose che funzionano diversamente</h2>
+<ul>
+<li><b>Nessun account.</b> Le tue attività sono in un file sul tuo dispositivo. Per usare più dispositivi, configura la <a href="/docs/sync">sincronizzazione</a>.</li>
+<li><b>Le etichette di Todoist diventano etichette.</b> Scrivile come <code>@tag</code>. Più etichette filtrano insieme dalla barra laterale.</li>
+<li><b>Le priorità vanno da p1 (la più alta) a p4 (nessuna),</b> come in Todoist. Alta, media e bassa di TickTick diventano p1, p2 e p3.</li>
+<li><b>Le scadenze sono separate dalle date.</b> Scrivi una scadenza tra parentesi graffe: <code>{friday}</code>.</li>
+<li><b>L'aggiunta rapida è simile a quella di Todoist.</b> Vedi <a href="/docs/tasks/quick-add">Aggiunta rapida</a> per le differenze.</li>
+</ul>
+
+<p>Le pagine di confronto con <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> e <a href="https://dolisty.app/vs/any-do">Any.do</a> mostrano cosa Dolisty ha e cosa gli manca rispetto a ciascuna.</p>

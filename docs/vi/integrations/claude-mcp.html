@@ -1,0 +1,61 @@
+<!--
+title: Ứng dụng AI và Claude (MCP)
+nav: Ứng dụng AI (MCP)
+seo: Dolisty với Claude, Cursor và các ứng dụng AI khác
+description: Cho phép Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio và Codex đọc và quản lý các việc trong Dolisty qua MCP.
+-->
+<p>Dolisty có sẵn một máy chủ <a href="https://modelcontextprotocol.io">MCP</a>, nên Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex và mọi ứng dụng khách MCP khác có thể liệt kê, thêm, sửa và hoàn thành các việc của bạn khi bạn yêu cầu. Tính năng này tắt cho đến khi bạn bật nó, và chạy trên Windows, Mac và Linux.</p>
+
+<h2>Bật tính năng</h2>
+<ol class="steps">
+<li>Mở <span class="path">Tích hợp</span> ở thanh bên và nhấp vào thẻ <span class="path">Ứng dụng AI (MCP)</span>. Từ 0.5.7, mục này được chuyển tới đây từ <span class="path">Cài đặt → Claude (MCP)</span>.</li>
+<li>Đánh dấu <span class="path">Cho phép ứng dụng AI dùng Dolisty</span>.</li>
+<li>Nếu muốn, đánh dấu <span class="path">Chỉ đọc: ứng dụng AI xem được việc nhưng không sửa được</span>.</li>
+<li>Kết nối ứng dụng của bạn như hướng dẫn bên dưới.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Tích hợp, Ứng dụng AI (MCP): Cho phép ứng dụng AI dùng Dolisty, Chỉ đọc, và Claude Desktop, Cursor, VS Code, Windsurf, mỗi ứng dụng có Sao chép cài đặt và vị trí tệp cài đặt của nó"><figcaption>Mỗi ứng dụng cho biết Dolisty có tìm thấy nó trên máy tính này không, và tệp cài đặt của nó nằm ở đâu.</figcaption></figure>
+
+<h2>Kết nối một ứng dụng</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI và LM Studio</h3>
+<p>Với mỗi ứng dụng Dolisty tìm thấy trên máy tính, nhấp <span class="path">Thêm vào ứng dụng này</span>: Dolisty tự ghi mình vào tệp cài đặt MCP của ứng dụng đó và giữ nguyên mọi thứ khác trong tệp (tệp có chú thích sẽ được để lại cho bạn tự sửa). Khởi động lại ứng dụng. <span class="path">Cập nhật</span> sửa lại mục cấu hình sau khi Dolisty được chuyển sang chỗ khác, và <span class="path">Gỡ bỏ</span> xoá nó đi.</p>
+<p>Nếu một ứng dụng báo <em>Không tìm thấy trên máy này</em>, hãy nhấp <span class="path">Sao chép cài đặt</span> và tự dán khối đó vào tệp cài đặt của ứng dụng. Trang này cho biết tên tệp của từng ứng dụng:</p>
+<table>
+<thead><tr><th>Ứng dụng</th><th>Tệp cài đặt</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Command Palette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code và Codex</h3>
+<p>Sao chép lệnh hiển thị trên trang và chạy nó một lần trong terminal. Lệnh trông như sau, với đường dẫn tới Dolisty của bạn:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Trên Windows, đường dẫn thường là <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; trên Mac là <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Mọi ứng dụng khách MCP khác</h3>
+<p>Trang này hiển thị một lệnh chung: ứng dụng khách cần khởi chạy <code>dolisty mcp</code> và giao tiếp với nó qua đầu vào và đầu ra chuẩn.</p>
+
+<h2>Ứng dụng làm được gì</h2>
+<table>
+<thead><tr><th>Công cụ</th><th>Tác dụng</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Liệt kê một chế độ xem (today, upcoming, inbox…) hoặc bất kỳ <a href="/docs/organize/filters">truy vấn bộ lọc</a> nào</td></tr>
+<tr><td><code>get_task</code></td><td>Đọc một việc cùng ghi chú và việc con của nó</td></tr>
+<tr><td><code>list_projects</code></td><td>Liệt kê dự án và mục</td></tr>
+<tr><td><code>add_task</code></td><td>Thêm một việc theo cú pháp thêm nhanh, kèm việc con</td></tr>
+<tr><td><code>add_task_list</code></td><td>Thêm một danh sách có gạch đầu dòng hoặc thụt lề</td></tr>
+<tr><td><code>update_task</code></td><td>Thay đổi tiêu đề, ngày, mức ưu tiên, dự án, nhãn, người được giao, ghi chú của một việc</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Hoàn thành hoặc xoá một việc</td></tr>
+<tr><td><code>add_project</code></td><td>Thêm một dự án</td></tr>
+</tbody>
+</table>
+<p>Khi bật <span class="path">Chỉ đọc</span>, ứng dụng chỉ có ba công cụ đầu tiên. Sau đó hãy hỏi những câu như "What's on my plate today in Dolisty?" hoặc "Add the action items from this email to my Work project in Dolisty."</p>
+
+<h2>Quyền riêng tư</h2>
+<ul>
+<li>Ứng dụng tự khởi chạy <code>dolisty mcp</code> và giao tiếp với nó qua đầu vào và đầu ra chuẩn. Không có cổng mạng nào được mở.</li>
+<li>Nó làm việc trên cùng tệp dữ liệu với cửa sổ Dolisty, và cửa sổ tự cập nhật các thay đổi.</li>
+<li>Bỏ đánh dấu <span class="path">Cho phép ứng dụng AI dùng Dolisty</span> sẽ chặn quyền truy cập của mọi ứng dụng ngay lập tức: máy chủ từ chối khởi động, và máy chủ đang chạy từ chối mọi lệnh gọi.</li>
+<li>Những gì ứng dụng đọc được sẽ được gửi tới dịch vụ AI của nó, như Claude (Anthropic), giống mọi thứ khác bạn cho nó xem. Hãy để tắt nếu các việc của bạn phải ở lại trên máy tính này; <a href="/docs/integrations/assistant">trợ lý Ollama</a> giữ mọi thứ cục bộ.</li>
+</ul>

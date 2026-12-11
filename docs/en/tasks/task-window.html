@@ -1,0 +1,53 @@
+<!--
+title: The task window
+seo: The task window: every detail of a task
+description: Open a task to set its priority, dates, repeat, deadline, duration, reminders, project, tags and assignee, and add notes, subtasks, files and comments.
+-->
+<p>Click a task's title (or press <kbd>Enter</kbd> on a selected task) to open its window. Everything about the task is on one page: properties on the left, and notes, subtasks, files and comments on the right. <kbd>Esc</kbd> or <span class="path">Close</span> closes it; every change is saved as you make it and can be undone.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux and web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="The task window on Windows with properties on the left and notes, subtasks, files and comments on the right"></figure>
+<p>On a narrow window the properties move to their own <span class="path">Properties</span> tab next to <span class="path">Details</span> and <span class="path">Mind map</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="The task window on macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="A task on Android with notes, date, deadline, duration and repeat"></figure>
+<p>Tap a task to open it. The buttons at the top start a focus period, save it as a template, duplicate it and delete it.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="A task on iPhone"></figure>
+<p>Tap a task to open it. Switch between <span class="path">Details</span> and <span class="path">Mind map</span> at the top.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Properties</h2>
+<table>
+<thead><tr><th>Field</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Priority</td><td>P1 (red), P2 (orange), P3 (blue) or None. The ring of the task shows the colour, and the label is always there too.</td></tr>
+<tr><td>Date and Time</td><td>When you plan to do it. Type <code>friday</code>, <code>12.12.</code> or <code>in 3 days</code>, and a time such as <code>9am</code> or <code>14:30</code>.</td></tr>
+<tr><td>Repeat</td><td>Type a rule such as <code>every 2 weeks</code> or <code>weekdays</code>; <span class="path">Stop repeating</span> removes it. See <a href="/docs/tasks/dates-and-repeats#repeats">Repeats</a>.</td></tr>
+<tr><td>Deadline</td><td>When it must be done, apart from the date you plan to do it.</td></tr>
+<tr><td>Duration</td><td><code>45m</code>, <code>1h 30m</code> or <code>3d</code>. Sizes the task in the calendar's week view and the timeline.</td></tr>
+<tr><td>Reminders</td><td><span class="path">At the due time</span>, and any number of earlier ones: type <code>10m</code>, <code>1h</code> or <code>1d</code>. See <a href="/docs/tasks/reminders">Reminders</a>.</td></tr>
+<tr><td>Location</td><td><span class="path">Remind me at a place</span>, on arriving or leaving. See <a href="/docs/tasks/reminders#location-reminders">Location reminders</a>.</td></tr>
+<tr><td>Someday</td><td>Parks the task in the <a href="/docs/organize/smart-views#someday">Someday</a> list, out of the Inbox.</td></tr>
+<tr><td>Project and Section</td><td>Where the task lives. Inbox means no project.</td></tr>
+<tr><td>Tags</td><td>Type a tag and press <kbd>Enter</kbd>; click the × on a tag to remove it.</td></tr>
+<tr><td>Assigned to</td><td>In a <a href="/docs/sync/shared-projects">shared project</a>, who the task is for.</td></tr>
+</tbody>
+</table>
+
+<h2>Notes, subtasks, files and comments</h2>
+<ul>
+<li><b>Notes</b> are Markdown: headings, lists, bold, links and code. Click <span class="path">Edit</span> to write and <span class="path">Done</span> to see them formatted. See <a href="/docs/tasks/notes-files-comments">Notes, files and comments</a>.</li>
+<li><b>Subtasks</b> show with a progress bar. Type in <span class="path">+ Add a subtask, press Enter</span> (quick-add syntax works), and click a subtask to open its own window. See <a href="/docs/tasks/subtasks-and-mind-map">Subtasks and mind map</a>.</li>
+<li><b>Files</b>: <span class="path">Attach a file…</span> copies the file into Dolisty's data folder (in the web app, into the browser's storage). Pictures and text files preview inside the task.</li>
+<li><b>Comments</b> are a dated thread under the task, with a search field. In a shared project each comment shows who wrote it.</li>
+</ul>
+
+<h2>Duplicate and delete</h2>
+<p><span class="path">Duplicate</span> makes a copy with its subtasks. <span class="path">Delete</span> removes the task and its subtasks; Dolisty asks first unless you turned that off in <span class="path">Settings → Preferences → Deleting</span>. Both can be undone with <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>The bottom of the window shows when the task was created.</p>

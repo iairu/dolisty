@@ -1,0 +1,70 @@
+<!--
+title: Hızlı ekleme
+seo: Hızlı ekleme sözdizimi: tarihler, öncelikler, tekrarlar
+description: Bir görevi tek satırda yazın: Dolisty tarihleri, saatleri, p1–p4 öncelikleri, #projeleri, @etiketleri, +kişileri, tekrarları, {son tarihleri} ve süreleri okur.
+-->
+<p>Hızlı ekleme, tek bir metin satırını eksiksiz bir göreve dönüştürür. Söyleyeceğiniz gibi yazın, <kbd>Enter</kbd> tuşuna basın; Dolisty ayrıntıları başlıktan çıkarır.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>Bu satır; <em>Draft the landing page copy</em> adlı, cuma saat 10:00'da, iki saat süren, öncelik 2, Website projesinde, <em>writing</em> etiketli ve son tarihi 15 Aralık olan bir göreve dönüşür.</p>
+
+<h2>Nereye yazılır</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux ve web">
+<ul>
+<li>Her listenin üstündeki <b>ekleme alanı</b> (<kbd>N</kbd> oraya atlar). Bir proje, bölüm veya etiketin içinde eklenen görev oraya gider.</li>
+<li>Geçerli sayfanın üzerinde <b>Hızlı ekleme</b>: <kbd>Q</kbd> tuşuna basın.</li>
+<li><b>Herhangi bir uygulamadan</b> (Windows ve Linux): Dolisty çalışırken, sistem tepsisindeyken bile <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> tuşlarına basın. Kısayolu <span class="path">Ayarlar → Her yerden hızlı ekleme</span> bölümünde değiştirin veya kapatın. Linux'ta bu X11 oturumlarında çalışır; Wayland altında <code>dolisty --quick-add</code> komutunu masaüstünüzün klavye ayarlarında bir tuşa atayın.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>Her listenin üstündeki <b>ekleme alanı</b> (<kbd>N</kbd> veya <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li>Geçerli sayfanın üzerinde <b>Hızlı ekleme</b>: <kbd>Q</kbd> tuşuna basın.</li>
+<li><b>Herhangi bir uygulamadan:</b> Dolisty çalışırken <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> tuşlarına basın (penceresi kapalıyken menü çubuğunda kalabilir). Kısayolu <span class="path">Ayarlar → Her yerden hızlı ekleme</span> bölümünde değiştirin.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android ve iPhone">
+<p>Herhangi bir listenin üstündeki alana yazın. Alanın altında canlı bir önizleme, görevi eklemeden önce Dolisty'nin neyi okuduğunu (tarih, proje, öncelik vb.) gösterir. Görevi yazmak yerine söylemek için mikrofona dokunun; bkz. <a href="/docs/getting-started/phone-apps">Telefon uygulamaları</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Dolisty neleri okur</h2>
+<table>
+<thead><tr><th>Yazdığınız</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Görev tarihi</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>O günün bir sonraki örneği</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Bugünden itibaren bir tarih</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Bir takvim tarihi</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Saat</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Öncelik; p1 en yüksek, p4 öncelik yok demektir</td></tr>
+<tr><td><code>#Work</code></td><td>Proje (yoksa oluşturulur)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Boşluk içeren proje; var olan bir proje tırnaksız da çalışır</td></tr>
+<tr><td><code>@errands</code></td><td>Etiket (birden fazla olabilir)</td></tr>
+<tr><td><code>+Anna</code></td><td>Bir <a href="/docs/sync/shared-projects">paylaşılan projede</a> Anna'ya atanır</td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Tekrar</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td>Görev tarihinden ayrı bir <a href="/docs/tasks/dates-and-repeats#deadlines">son tarih</a></td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Süre</a></td></tr>
+<tr><td>Başta <code>!</code></td><td>Onay kutusu olmayan bir not</td></tr>
+</tbody>
+</table>
+<p>Dolisty'nin anlamadığı sözcükler başlıkta kalır. Hızlı ekleme sözcükleri her arayüz dilinde İngilizcedir; yani <code>tomorrow</code> Türkçe arayüzde de çalışır.</p>
+
+<h2>Örnekler</h2>
+<table>
+<thead><tr><th>Yazılan</th><th>Sonuç</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Yarın, öncelik 1, Personal projesi</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Her cuma 16:00'da tekrarlanır</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Bugün başlar, sonra her tamamlayışınızdan üç gün sonra</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Görev tarihi yok, son tarih 30 Nisan, üç saat sürer</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Home içinde, onay kutusu olmayan bir not</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Mira'ya atanır, zamanı cuma</td></tr>
+</tbody>
+</table>
+
+<h2>Onay kutusu olmayan notlar</h2>
+<p>Başlığı <code>!</code> ile başlayan bir görev not olarak gösterilir: halka yok, karma yok, tamamlanacak bir şey yok. Bir kapı kodu veya bir bağlantı gibi bir listeye ait olan bilgiler için kullanın.</p>
+
+<h2>Birçok görevi tek seferde yapıştırma</h2>
+<p>Ekleme alanına birkaç satır yapıştırın; her satır bir görev olur. Tireli (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) veya girintili listeler yapılarını korur: girintili satırlar alt görev olur, <code>:</code> ile biten bir satır da proje veya bölüm olur. Her satırda hızlı ekleme sözdizimi kullanılabilir. <kbd>Ctrl</kbd> <kbd>Z</kbd> yapıştırılanın tamamını geri alır. Bkz. <a href="/docs/data/import#paste-a-list">Liste yapıştırma</a>.</p>

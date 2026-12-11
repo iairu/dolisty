@@ -1,0 +1,64 @@
+<!--
+title: Sinkronisasi Google Calendar dan CalDAV
+nav: Sinkronisasi Google Calendar
+new: 0.5.7
+seo: Sinkronkan Dolisty dengan Google Calendar, gratis
+description: Sinkronisasi dua arah tampilan kalender Dolisty mana pun dengan Google Calendar, iCloud, Fastmail, atau Nextcloud, termasuk tugas berwaktu dan multi-hari, tanpa API berbayar.
+-->
+<p>Dolisty 0.5.7 bisa menjaga tampilan kalender mana pun tetap selaras dengan kalender di Google, iCloud, Fastmail, Nextcloud, atau server CalDAV lainnya. Buka <span class="path">Mendatang</span> dalam tampilan kalender, sinkronkan, dan tugas-tugas itu akan tampil di Google Calendar di ponsel Anda, di web, dan di setiap aplikasi yang membacanya. Perubahan yang Anda buat di sana kembali ke Dolisty. Dolisty berkomunikasi dengan Google seperti yang selama ini dilakukan aplikasi kalender (CalDAV, dengan kata sandi aplikasi), bukan lewat Calendar API Google yang berbayar, dan tidak memerlukan server Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac, dan Linux">
+<p>Sinkronisasi kalender ada di aplikasi desktop. Sinkronisasi berjalan selama Dolisty terbuka.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Ponsel dan web">
+<p>Sinkronisasi kalender hanya ada di aplikasi Windows, Mac, dan Linux. Siapkan di komputer: tugas yang tersinkron kemudian juga tampil di Google Calendar di ponsel Anda. Jika Anda memakai <a href="/docs/sync/cloud-sync">sinkronisasi cloud</a>, pengaturan sinkronisasi kalender ikut terbawa ke komputer Anda yang lain di dalam file terenkripsi.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Mulai dari tampilan kalender</h2>
+<ol class="steps">
+<li>Buka daftar yang Anda inginkan di kalender, seperti <span class="path">Mendatang</span>, sebuah proyek, label, atau filter tersimpan, lalu alihkan ke <a href="/docs/views/calendar">tampilan kalender</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klik <span class="path">Sinkronkan…</span> di ujung kanan bilah kalender lalu pilih <span class="path">Sinkronkan dengan Google Kalender…</span> atau <span class="path">Sinkronkan dengan iCloud, Fastmail, Nextcloud, atau CalDAV…</span>.</li>
+<li>Dolisty membuka <span class="path">Pengaturan → Sinkronisasi kalender</span> dengan tampilan itu sudah dipilih di <span class="path">Tampilan kalender</span>, dan layanannya di <span class="path">Sinkronkan dengan</span>.</li>
+</ol>
+<p>Setelah sebuah tampilan tersinkron, tombolnya bertuliskan <span class="path">Tersinkron · N</span>. Anda juga bisa memulai di <span class="path">Pengaturan → Sinkronisasi kalender</span> dan memilih tampilannya di sana: Semua tugas, Mendatang, Hari ini, Kotak Masuk, Suatu Saat, proyek apa pun, filter tersimpan apa pun, atau label apa pun.</p>
+
+<h2>Hubungkan Google Calendar</h2>
+<p>Google mengizinkan aplikasi kalender masuk dengan <em>kata sandi aplikasi</em>, kata sandi terpisah khusus untuk Dolisty yang bisa Anda cabut kapan saja. Gratis dan tidak memerlukan proyek Google Cloud.</p>
+<ol class="steps">
+<li>Nyalakan Verifikasi 2 Langkah untuk akun Google Anda, jika belum aktif. Lalu klik <span class="path">Buat sandi aplikasi</span> di Dolisty, yang membuka <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, dan buat satu kata sandi bernama Dolisty.</li>
+<li>Isi <span class="path">Alamat Gmail</span> dan <span class="path">Kata sandi aplikasi</span>.</li>
+<li>Opsional, untuk kalender selain kalender utama Anda: buka <span class="path">Pilih kalender untuk disinkronkan</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), centang kalender-kalendernya, lalu klik <span class="path">Save</span>. Kemudian tempelkan ID-nya ke <span class="path">Kalender lain</span>, satu per baris. ID kalender ada di Google Calendar di bawah <span class="path">Settings → kalender tersebut → Integrate calendar → Calendar ID</span>. Kalender utama Anda ditemukan tanpa langkah ini.</li>
+<li>Klik <span class="path">Cari kalender</span>.</li>
+<li>Pilih kalender Google untuk tampilan yang dipilih, lalu klik <span class="path">Mulai sinkronisasi kalender</span>.</li>
+</ol>
+<p>Untuk menyinkronkan beberapa proyek sekaligus, masing-masing dengan kalender Google-nya sendiri, gunakan <span class="path">Proyek dan kalender Google-nya</span>: centang proyek-proyeknya, pilih kalender untuk masing-masing, lalu klik <span class="path">Mulai sinkronkan proyek yang dicentang</span>. <span class="path">Proyek baru untuk:</span> membuat proyek Dolisty untuk kalender Google yang belum memilikinya.</p>
+<div class="callout warn"><p><b>Perlu diketahui.</b> Kalender Google hanya berisi acara, bukan to-do. Kalender Google baru harus dibuat di Google Calendar terlebih dahulu. Akun kantor dan sekolah sering memblokir kata sandi aplikasi; tanyakan kepada administrator Anda, atau gunakan <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">file .ics langsung</a>. Jika Google suatu saat menolak koneksi, Dolisty akan memberi tahu dan menyarankan file langsung sebagai gantinya.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud, dan server CalDAV lainnya</h2>
+<p>Pilih layanannya di <span class="path">Sinkronkan dengan</span>, masuk dengan nama akun dan kata sandi aplikasi Anda (iCloud dan Fastmail membuatnya di pengaturan akun; Nextcloud di <span class="path">Settings → Security</span>), klik <span class="path">Cari kalender</span>, pilih satu, lalu klik <span class="path">Mulai sinkronisasi kalender</span>. <span class="path">CalDAV lain</span> juga meminta alamat server.</p>
+
+<h2>Yang disinkronkan</h2>
+<ul>
+<li>Tugas-tugas dari tampilan yang Anda sinkronkan, dan tidak ada yang lain.</li>
+<li>Judul, catatan, tanggal dan waktu, durasi, prioritas, label (sebagai kategori), dan pengulangan.</li>
+<li>Tugas berwaktu menjadi acara sesuai <a href="/docs/tasks/dates-and-repeats#durations">durasinya</a>. Tugas yang hanya bertanggal menjadi acara sepanjang hari. Tugas dengan durasi beberapa hari, atau dengan tenggat setelah tanggalnya, menjadi acara yang membentang selama hari-hari itu.</li>
+<li>Suntingan di kedua aplikasi: memindahkan acara mengubah tanggal dan waktu tugas, mengganti nama acara mengganti nama tugas. Jika kedua sisi berubah, suntingan yang lebih baru yang menang.</li>
+</ul>
+<p>Dolisty memeriksa perubahan setiap 60 detik dan mengirim suntingan Anda sekitar 3 detik setelah Anda membuatnya. Setiap sinkronisasi memiliki <span class="path">Sinkronkan sekarang</span> dan <span class="path">Hentikan</span>. Menghentikan sinkronisasi membiarkan kalender apa adanya.</p>
+
+<h2>Acara sebagai tugas</h2>
+<p><span class="path">Pengaturan → Sinkronisasi kalender → Acara kalender</span> menentukan apa yang terjadi pada acara yang dibuat di aplikasi lain:</p>
+<ul>
+<li><b>Tampilkan di samping tugas</b> (bawaan): acara tampil berwarna abu-abu di tampilan kalender Dolisty, seperti <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">kalender yang Anda ikuti</a>.</li>
+<li><b>Setiap acara adalah tugas</b>: setiap acara di kalender yang tersinkron menjadi tugas, dan setiap tugas bertanggal menjadi acara (sepanjang hari jika tidak memiliki waktu). Mencentang tugas tetap mempertahankan acaranya.</li>
+</ul>
+
+<h2>Pertanyaan</h2>
+<details class="faq"><summary>Apakah sinkronisasi Google Calendar berbayar?</summary>
+<p>Tidak. Dolisty memakai akses CalDAV yang dimiliki setiap akun Google, dengan kata sandi aplikasi, bukan Calendar API Google yang berbayar, dan tidak ada server Dolisty di antaranya.</p></details>
+<details class="faq"><summary>Mengapa Dolisty memerlukan kata sandi aplikasi, bukan kata sandi Google saya?</summary>
+<p>Google tidak mengizinkan aplikasi masuk ke kalender dengan kata sandi biasa Anda. Kata sandi aplikasi hanya berfungsi untuk keperluan ini, bisa dicabut kapan saja di myaccount.google.com/apppasswords, dan disimpan di komputer Anda (serta di file sinkronisasi cloud terenkripsi Anda, jika Anda memakainya).</p></details>
+<details class="faq"><summary>Bisakah saya menyinkronkan di ponsel?</summary>
+<p>Sinkronisasi kalender berjalan di aplikasi desktop. Acara yang tersinkron tampil di Google Calendar di ponsel Anda seperti acara lainnya, dan tugas Anda sampai ke aplikasi ponsel Dolisty lewat <a href="/docs/sync">sinkronisasi Dolisty sendiri</a>.</p></details>

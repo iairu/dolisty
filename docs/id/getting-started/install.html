@@ -1,0 +1,82 @@
+<!--
+title: Pasang Dolisty
+seo: Cara memasang Dolisty di Windows, Mac, Linux, dan ponsel
+description: Unduh dan pasang Dolisty di Windows, macOS, Linux, Android, atau iPhone, atau buka aplikasi web. Langkah demi langkah, dengan solusi untuk peringatan yang mungkin muncul.
+-->
+<p>Semua penginstal tersedia di <a href="https://dolisty.app/#download">bagian unduhan di beranda</a>, yang selalu menautkan ke rilis terbaru, dan di <a href="https://github.com/iairu/dolisty/releases">halaman rilis GitHub</a>. Pilih platform Anda:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Unduh <code>Dolisty-&lt;version&gt;-x64.msi</code> (atau <code>.zip</code> yang berisi file itu, jika peramban atau kantor Anda memblokir unduhan <code>.msi</code>).</li>
+<li>Buka file tersebut. Wizard penyiapan menampilkan lisensi, lalu memasang Dolisty untuk semua pengguna di komputer itu dan menambahkannya ke menu Start.</li>
+<li>Jika Windows SmartScreen menampilkan <em>Windows protected your PC</em>, klik <span class="path">More info → Run anyway</span>. Penginstal ini belum ditandatangani dengan sertifikat berbayar; penginstal dibuat dari kode sumber publik oleh GitHub Actions.</li>
+<li>Jalankan <span class="path">Dolisty</span> dari menu Start.</li>
+</ol>
+<p>Penginstal juga menambahkan perintah <code>dolisty</code> ke <code>PATH</code> Anda, sehingga <a href="/docs/integrations/command-line">baris perintah</a> berfungsi di PowerShell dan Command Prompt. Buka jendela terminal baru setelah pemasangan. Jika <code>dolisty</code> masih tidak ditemukan, gunakan <span class="path">Pengaturan → Perintah terminal → Tambahkan perintah dolisty</span>.</p>
+<p>Untuk mencopot pemasangan, buka <span class="path">Settings → Apps → Installed apps</span> (di Windows 10, <span class="path">Apps &amp; features</span>), cari Dolisty, lalu pilih <span class="path">Uninstall</span>. Tugas Anda tetap tersimpan di <code>%APPDATA%\Dolisty</code> sampai Anda menghapus folder itu.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Unduh <code>Dolisty-&lt;version&gt;-macos.dmg</code>. Aplikasi ini berjalan secara native di Mac dengan Apple silicon maupun Intel.</li>
+<li>Buka image disk tersebut lalu seret <span class="path">Dolisty</span> ke <span class="path">Applications</span>.</li>
+<li>Aplikasi ini belum dinotarisasi oleh Apple, jadi saat pertama kali, klik kanan (atau Control-klik) Dolisty di Applications dan pilih <span class="path">Open</span>, lalu <span class="path">Open</span> sekali lagi. Di macOS 15 atau lebih baru, jika tidak ada tombol Open, buka <span class="path">System Settings → Privacy &amp; Security</span>, gulir ke bawah, lalu klik <span class="path">Open Anyway</span> di samping Dolisty.</li>
+<li>Setelah itu, buka seperti aplikasi lainnya.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty di macOS dengan tampilan Hari ini, bilah menu Mac, dan tombol jendela lampu lalu lintas"><figcaption>Dolisty di Mac. Aplikasi ini memakai bilah menu Mac, pintasan <kbd>⌘</kbd>, dan Notification Center untuk pengingat.</figcaption></figure>
+<p>Untuk mencopot pemasangan, seret Dolisty dari Applications ke Trash. Tugas Anda tetap tersimpan di <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Pilih AppImage, yang berjalan di distribusi apa pun, atau <code>.deb</code> untuk Debian, Ubuntu, Linux Mint, dan turunannya.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Beberapa distribusi memerlukan <code>libfuse2</code> untuk AppImage (<code>sudo apt install libfuse2</code> di Ubuntu 22.04 dan yang lebih baru).</p>
+<h3>Paket Debian</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>Paket ini menambahkan Dolisty ke menu aplikasi Anda dan perintah <code>dolisty</code> ke <code>PATH</code> Anda. Hapus dengan <code>sudo apt remove dolisty</code>. Tugas Anda tetap tersimpan di <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Di ponsel, unduh <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Buka file unduhan. Android meminta izin untuk memasang aplikasi dari peramban atau pengelola file Anda; izinkan hanya untuk aplikasi itu.</li>
+<li>Ketuk <span class="path">Install</span>, lalu <span class="path">Open</span>.</li>
+<li>Izinkan notifikasi saat Dolisty memintanya, agar pengingat tetap sampai kepada Anda meskipun aplikasi ditutup.</li>
+</ol>
+<p>Dolisty belum ada di Google Play. Build uji ditandatangani dengan kunci sekali pakai, jadi jika Android menolak memperbarui build lama, copot pemasangannya terlebih dahulu (ekspor <a href="/docs/data/export-and-backups">cadangan</a> sebelum melakukannya).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Daftar Hari ini di Dolisty untuk Android"><img src="/assets/docs/android-drawer.webp" alt="Menu samping aplikasi Android dengan daftar pintar, proyek, filter, label, fokus, kebiasaan, karma, dan statistik"><figcaption>Aplikasi Android: Hari ini, dan menu samping.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty belum ada di App Store, jadi Anda memasang <code>.ipa</code> sendiri dengan Apple ID Anda. Anda tidak memerlukan Mac: <a href="https://sideloadly.io/">Sideloadly</a> juga berjalan di Windows.</p>
+<ol class="steps">
+<li>Unduh <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> di komputer Anda dan pasang Sideloadly.</li>
+<li>Hubungkan iPhone atau iPad dengan kabel, lalu ketuk <span class="path">Trust</span> di perangkat itu.</li>
+<li>Seret <code>.ipa</code> ke Sideloadly, ketik Apple ID Anda, lalu klik <span class="path">Start</span>. Sideloadly menandatangani aplikasi dengan Apple ID Anda dan memasangnya.</li>
+<li>Di ponsel, nyalakan <span class="path">Settings → Privacy &amp; Security → Developer Mode</span> dan mulai ulang saat diminta.</li>
+<li>Buka <span class="path">Settings → General → VPN &amp; Device Management</span>, ketuk Apple ID Anda, lalu percayai.</li>
+</ol>
+<p>Dengan Apple ID gratis, aplikasi yang Anda sideload tidak bisa dibuka lagi setelah 7 hari sampai Anda menandatanganinya kembali. Sideloadly bisa memperbarui aplikasi secara otomatis lewat Wi-Fi. Tugas Anda tetap tersimpan saat diperbarui.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Daftar Hari ini di Dolisty pada iPhone"><img src="/assets/docs/ios-lists.webp" alt="Daftar semua daftar di iPhone: Kotak Masuk, Hari ini, Mendatang, Suatu Saat, Buku Log, proyek, filter, dan label"><figcaption>Aplikasi iPhone: Hari ini, dan daftar semua daftar.</figcaption></figure>
+<div class="callout tip"><p>Tidak mau sideload? Buka <a href="/docs/getting-started/web-app">aplikasi web</a> di Safari dan tambahkan ke Layar Utama. Aplikasi web berfungsi offline dan disinkronkan lewat Dropbox atau WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Tidak ada yang perlu dipasang: buka <a href="https://dolisty.app/app/">dolisty.app/app</a> di peramban modern apa pun. Agar tersedia di ponsel atau komputer Anda seperti aplikasi, pasang aplikasinya:</p>
+<ul>
+<li><b>Chrome dan Edge:</b> klik ikon pasang di sebelah kanan bilah alamat, atau <span class="path">⋮ → Install Dolisty</span>.</li>
+<li><b>Safari di iPhone dan iPad:</b> ketuk <span class="path">Share → Add to Home Screen</span>.</li>
+<li><b>Safari di Mac:</b> <span class="path">File → Add to Dock</span>.</li>
+<li><b>Chrome di Android:</b> <span class="path">⋮ → Add to Home screen</span> atau <span class="path">Install app</span>.</li>
+</ul>
+<p>Baca <a href="/docs/getting-started/web-app">Aplikasi web</a> untuk mengetahui apa yang bisa dan tidak bisa dilakukannya.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Pastikan berfungsi</h2>
+<p>Dolisty terbuka di Hari ini, masih kosong. Ketik tugas di kolom paling atas, misalnya <code>Try Dolisty tomorrow 9am p2</code>, lalu tekan <kbd>Enter</kbd>. Tugas itu muncul di Mendatang dengan tanggal, waktu, dan lingkaran prioritas berwarna oranye. Lalu ikuti <a href="/docs/getting-started/first-steps">Sepuluh menit pertama Anda</a>.</p>
+<p>Ingin melihat-lihat dengan tugas contoh dulu? Buka <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: halaman ini memuat data demo yang dipakai di setiap tangkapan layar di sini dan tidak menyimpan apa pun.</p>
+
+<h2>Memperbarui</h2>
+<p>Dolisty tidak memperbarui dirinya sendiri. Saat versi baru keluar, unduh dan pasang di atas versi lama: tugas dan pengaturan Anda tetap di tempatnya. Pantau <a href="https://github.com/iairu/dolisty/releases">halaman rilis</a> di GitHub (<span class="path">Watch → Custom → Releases</span>) untuk mendapat kabar tentang versi baru. Aplikasi web memperbarui dirinya sendiri saat Anda membukanya berikutnya.</p>
+
+<h2>Build sendiri</h2>
+<p>Dolisty adalah sumber terbuka di bawah lisensi MIT. <a href="https://github.com/iairu/dolisty#build-from-source">README</a> menjelaskan cara mem-build aplikasi desktop dengan Rust, aplikasi web dengan Trunk, aplikasi Android dengan Gradle, dan aplikasi iPhone dengan Xcode.</p>

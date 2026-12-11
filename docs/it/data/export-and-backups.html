@@ -1,0 +1,31 @@
+<!--
+title: Esportazione e backup
+seo: Esportare le attività e fare il backup automatico di Dolisty
+description: Esporta Dolisty come backup JSON, un CSV reimportabile, uno schema di testo o un calendario .ics, e attiva l'esportazione automatica e periodica in una cartella.
+-->
+<h2>Esportazione</h2>
+<p>Apri <span class="path">Impostazioni → Dati</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Impostazioni, Dati: Esporta backup JSON, Esporta CSV, Esporta elenco di testo e Importa" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Pulsante</th><th>Scrive</th><th>Utile per</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Esporta backup JSON…</span></td><td>Tutto: attività, progetti, sezioni, filtri, abitudini, modelli, cronologia e impostazioni</td><td>Backup e passaggio a un altro dispositivo</td></tr>
+<tr><td><span class="path">Esporta CSV…</span></td><td>Ogni attività con tutti i suoi campi, in un CSV reimportabile</td><td>Fogli di calcolo, altre app</td></tr>
+<tr><td><span class="path">Esporta elenco di testo…</span></td><td>Le attività aperte come schema puntato con rientri a tabulazione</td><td>App di note, email, stampa</td></tr>
+<tr><td><span class="path">Esporta attività con data come .ics…</span> (in Calendari)</td><td>Le attività con data come eventi del calendario</td><td>App di calendario; vedi <a href="/docs/integrations/calendar-feeds">Feed del calendario</a></td></tr>
+</tbody>
+</table>
+<p>Le app per telefono esportano e importano lo stesso backup JSON dalle loro Impostazioni. Nell'app web, le esportazioni vengono scaricate dal browser.</p>
+
+<h2>Esportazione automatica</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>In <span class="path">Impostazioni → Esportazione automatica</span>, spunta <span class="path">Scrivi un file di backup a intervalli</span>, imposta ogni quanti minuti e fai clic su <span class="path">Scegli cartella…</span>. Dolisty scrive lì un backup JSON a quell'intervallo e alla chiusura. Indica una cartella che viene salvata o sincronizzata (OneDrive, iCloud Drive, Dropbox, un NAS) per avere backup a cui non devi mai pensare.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefoni e web">
+<p>L'esportazione automatica ha bisogno di una cartella in cui scrivere, quindi c'è solo nelle app desktop. Sui telefoni e nell'app web, esporta un backup ogni tanto, oppure attiva la <a href="/docs/sync">sincronizzazione</a> così che un altro dispositivo ne conservi una copia.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ripristinare un backup</h2>
+<p>Importa il backup JSON con <span class="path">Impostazioni → Dati → Importa…</span>. I suoi elementi vengono uniti a quelli che hai, quindi importare due volte lo stesso backup non duplica nulla.</p>

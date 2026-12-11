@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk" data-docs="/uk/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приватний ШІ-асистент для завдань з Ollama · Документація Dolisty</title>
+<meta name="description" content="Чат із локальною ШІ-моделлю через Ollama: вона пропонує завдання, переносить і редагує їх та додає підзавдання після схвалення. Дані не покидають мережу.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/uk/docs/integrations/assistant">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/assistant">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/assistant">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/assistant">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/assistant">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/assistant">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/assistant">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/assistant">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/assistant">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/assistant">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/assistant">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/assistant">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/assistant">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/assistant">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/assistant">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/assistant">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/assistant">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/assistant">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/assistant">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Приватний ШІ-асистент для завдань з Ollama · Документація Dolisty">
+<meta property="og:description" content="Чат із локальною ШІ-моделлю через Ollama: вона пропонує завдання, переносить і редагує їх та додає підзавдання після схвалення. Дані не покидають мережу.">
+<meta property="og:url" content="https://dolisty.app/uk/docs/integrations/assistant">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Документація Dolisty: посібники з кожної функції для Windows, Mac, Linux, Android, iPhone і вебу.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Приватний ШІ-асистент для завдань з Ollama · Документація Dolisty">
+<meta name="twitter:description" content="Чат із локальною ШІ-моделлю через Ollama: вона пропонує завдання, переносить і редагує їх та додає підзавдання після схвалення. Дані не покидають мережу.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/uk/docs/integrations/assistant#page","url":"https://dolisty.app/uk/docs/integrations/assistant","name":"Асистент (Ollama)","headline":"Асистент (Ollama)","description":"Чат із локальною ШІ-моделлю через Ollama: вона пропонує завдання, переносить і редагує їх та додає підзавдання після схвалення. Дані не покидають мережу.","inLanguage":"uk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/assistant#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Документація","item":"https://dolisty.app/uk/docs"},{"@type":"ListItem","position":3,"name":"Інтеграції","item":"https://dolisty.app/uk/docs/integrations"},{"@type":"ListItem","position":4,"name":"Асистент (Ollama)","item":"https://dolisty.app/uk/docs/integrations/assistant"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Перейти до вмісту</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/uk/docs">Документація</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Пошук у документації"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Пошук у документації</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Можливості</a>
+      <a href="/app/" class="opt">Вебзастосунок</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Завантажити</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Меню документації"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Розділи документації">
+    <div class="tabs__in">
+      <a href="/uk/docs/getting-started">Початок роботи</a>
+      <a href="/uk/docs/tasks">Завдання</a>
+      <a href="/uk/docs/organize">Упорядкування</a>
+      <a href="/uk/docs/views">Вигляди</a>
+      <a href="/uk/docs/focus">Фокус та ігровий режим</a>
+      <a href="/uk/docs/sync">Синхронізація та спільний доступ</a>
+      <a href="/uk/docs/integrations" aria-current="true">Інтеграції</a>
+      <a href="/uk/docs/data">Ваші дані</a>
+      <a href="/uk/docs/customize">Персоналізація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Документація">
+    <nav>
+<a class="side__home" href="/uk/docs">Головна сторінка документації</a>
+<details class="side__sec"><summary>Початок роботи</summary><ul><li><a href="/uk/docs/getting-started">Огляд</a></li><li><a href="/uk/docs/getting-started/install">Установлення Dolisty</a></li><li><a href="/uk/docs/getting-started/first-steps">Перші десять хвилин</a></li><li><a href="/uk/docs/getting-started/web-app">Вебзастосунок</a></li><li><a href="/uk/docs/getting-started/phone-apps">Застосунки для телефона</a></li><li><a href="/uk/docs/getting-started/switching">Перехід з іншого застосунку</a></li></ul></details>
+<details class="side__sec"><summary>Завдання</summary><ul><li><a href="/uk/docs/tasks">Огляд</a></li><li><a href="/uk/docs/tasks/quick-add">Швидке додавання</a></li><li><a href="/uk/docs/tasks/task-window">Вікно завдання</a></li><li><a href="/uk/docs/tasks/subtasks-and-mind-map">Підзавдання й карта думок</a></li><li><a href="/uk/docs/tasks/dates-and-repeats">Дати й повтори</a></li><li><a href="/uk/docs/tasks/reminders">Нагадування</a></li><li><a href="/uk/docs/tasks/notes-files-comments">Нотатки, файли й коментарі</a></li><li><a href="/uk/docs/tasks/bulk-undo-history">Масові зміни, скасування й історія</a></li><li><a href="/uk/docs/tasks/templates">Шаблони</a></li></ul></details>
+<details class="side__sec"><summary>Упорядкування</summary><ul><li><a href="/uk/docs/organize">Огляд</a></li><li><a href="/uk/docs/organize/smart-views">Розумні вигляди</a></li><li><a href="/uk/docs/organize/projects-and-sections">Проєкти, розділи й групи</a></li><li><a href="/uk/docs/organize/tags">Мітки</a></li><li><a href="/uk/docs/organize/filters">Збережені фільтри</a></li></ul></details>
+<details class="side__sec"><summary>Вигляди</summary><ul><li><a href="/uk/docs/views">Огляд</a></li><li><a href="/uk/docs/views/list">Вигляд списку</a></li><li><a href="/uk/docs/views/board">Вигляд дошки</a></li><li><a href="/uk/docs/views/calendar">Вигляд календаря</a></li><li><a href="/uk/docs/views/matrix">Матриця пріоритетів</a></li><li><a href="/uk/docs/views/timeline">Шкала часу</a></li><li><a href="/uk/docs/views/plan-my-day">Спланувати день</a></li></ul></details>
+<details class="side__sec"><summary>Фокус та ігровий режим</summary><ul><li><a href="/uk/docs/focus">Огляд</a></li><li><a href="/uk/docs/focus/focus-timer">Таймер фокусу</a></li><li><a href="/uk/docs/focus/habits">Звички</a></li><li><a href="/uk/docs/focus/karma">Карма й досягнення</a></li><li><a href="/uk/docs/focus/statistics">Статистика</a></li></ul></details>
+<details class="side__sec"><summary>Синхронізація та спільний доступ</summary><ul><li><a href="/uk/docs/sync">Огляд</a></li><li><a href="/uk/docs/sync/wifi-sync">Синхронізація через Wi-Fi</a></li><li><a href="/uk/docs/sync/cloud-sync">Синхронізація через хмару</a></li><li><a href="/uk/docs/sync/shared-projects">Спільні проєкти</a></li></ul></details>
+<details class="side__sec" open><summary>Інтеграції</summary><ul><li><a href="/uk/docs/integrations">Огляд</a></li><li><a href="/uk/docs/integrations/integrations-page">Сторінка «Інтеграції» <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/calendar-feeds">Календарні канали</a></li><li><a href="/uk/docs/integrations/google-calendar">Синхронізація з Google Calendar <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/assistant" aria-current="page">Асистент (Ollama)</a></li><li><a href="/uk/docs/integrations/claude-mcp">ШІ-застосунки (MCP)</a></li><li><a href="/uk/docs/integrations/webhooks">Вебхуки <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/save-from-other-apps">Збереження з інших застосунків</a></li><li><a href="/uk/docs/integrations/command-line">Командний рядок</a></li></ul></details>
+<details class="side__sec"><summary>Ваші дані</summary><ul><li><a href="/uk/docs/data">Огляд</a></li><li><a href="/uk/docs/data/import">Імпорт</a></li><li><a href="/uk/docs/data/export-and-backups">Експорт і резервні копії</a></li><li><a href="/uk/docs/data/privacy">Розташування даних і приватність</a></li></ul></details>
+<details class="side__sec"><summary>Персоналізація</summary><ul><li><a href="/uk/docs/customize">Огляд</a></li><li><a href="/uk/docs/customize/themes-and-appearance">Теми й вигляд</a></li><li><a href="/uk/docs/customize/languages">Мови</a></li><li><a href="/uk/docs/customize/keyboard-shortcuts">Комбінації клавіш</a></li><li><a href="/uk/docs/customize/settings">Довідник налаштувань</a></li></ul></details>
+<details class="side__sec"><summary>Отримати допомогу</summary><ul><li><a href="/uk/docs/help">Огляд</a></li><li><a href="/uk/docs/help/troubleshooting">Усунення проблем</a></li><li><a href="/uk/docs/help/whats-new">Що нового</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><ol><li><a href="/">Dolisty</a></li><li><a href="/uk/docs">Документація</a></li><li><a href="/uk/docs/integrations">Інтеграції</a></li><li><span aria-current="page">Асистент (Ollama)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Асистент (Ollama)</h1>
+        <p class="lede">Чат із локальною ШІ-моделлю через Ollama: вона пропонує завдання, переносить і редагує їх та додає підзавдання після схвалення. Дані не покидають мережу.</p>
+      </header>
+      <div class="prose">
+<p>Натисніть <kbd>A</kbd> або <span class="path">Асистент</span> угорі праворуч, щоб відкрити панель чату. На ваші запитання відповідає модель, що працює на вашому власному сервері <a href="https://ollama.com">Ollama</a> — на вашому комп’ютері чи у вашій мережі, тож ніщо з написаного вами й жодне прочитане нею завдання звідти не виходить.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Панель асистента поряд із «Сьогодні»: він відповів планом на день і трьома запропонованими завданнями, кожне з кнопкою «Додати»" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="set-up-ollama"><a class="anchor" href="#set-up-ollama" aria-hidden="true" tabindex="-1">#</a>Налаштування Ollama</h2>
+<ol class="steps">
+<li>Установіть Ollama з <a href="https://ollama.com/download">ollama.com</a> і запустіть її.</li>
+<li>Установіть модель, наприклад <code>ollama pull llama3.2</code> (мала й швидка) або <code>ollama pull qwen3:8b</code> (краще планує).</li>
+<li>Відкрийте асистента в Dolisty. Він сам знаходить Ollama й показує ваші моделі вгорі панелі; виберіть одну.</li>
+</ol>
+<p>Dolisty шукає Ollama в такому порядку:</p>
+<ul>
+<li>На тому самому комп’ютері (<code>127.0.0.1:11434</code>) або там, куди вказує <code>OLLAMA_HOST</code>.</li>
+<li>У WSL 2 — з Windows через переадресацію localhost у WSL або за власною адресою машини WSL (для цього запускайте її командою <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama для Windows, коли сам Dolisty працює у WSL.</li>
+<li>Будь-яка інша адреса, введена в <span class="path">Налаштування → Асистент → Адреса Ollama</span>, наприклад комп’ютер у вашій мережі.</li>
+</ul>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Платформа"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="web">Вебзастосунок</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows mac linux">Комп’ютер</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android та iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="web"><p class="os-tabs__label">Вебзастосунок</p>
+<p>У вебзастосунку Ollama має дозволити сторінці з нею спілкуватися. Закрийте Ollama й запустіть її командою <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (у Windows задайте <code>OLLAMA_ORIGINS</code> у системних змінних середовища й перезапустіть Ollama). Тоді Chrome і Edge дозволять сторінці звертатися до Ollama на тому самому комп’ютері; Safari — ні.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="windows mac linux"><p class="os-tabs__label">Комп’ютер</p>
+<p>Більше нічого налаштовувати не треба: застосунок для комп’ютера спілкується з Ollama напряму.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android та iPhone</p>
+<p>Введіть адресу свого сервера Ollama (комп’ютера у вашій мережі, наприклад <code>http://192.168.1.20:11434</code>) у налаштуваннях асистента в застосунку. Запустіть Ollama на тому комп’ютері з <code>OLLAMA_HOST=0.0.0.0</code>, щоб телефон міг до неї дістатися.</p>
+</div>
+</div>
+<p>Якщо Ollama не знайдено, панель пояснює чому і як це виправити, і пропонує кнопку <span class="path">Спробувати знову</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Панель асистента з повідомленням, що Ollama не запущена, і кроками для Windows, macOS, Linux, WSL і браузера" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="what-it-can-do"><a class="anchor" href="#what-it-can-do" aria-hidden="true" tabindex="-1">#</a>Що він уміє</h2>
+<p>Модель знає сьогоднішню дату й ваші відкриті завдання, тож може відповідати про них і планувати з ними. Пропонувати зміни завдань вона може лише тоді, коли ввімкнено (а типово так і є) <span class="path">Налаштування → Асистент → Повідомити моделі мої відкриті завдання, щоб вона могла планувати з ними</span>.</p>
+<ul>
+<li><b>Пропонувати нові завдання.</b> Кожне проходить через швидке додавання, тож дати, пріоритети, проєкти й мітки в них розпізнаються.</li>
+<li><b>Переносити</b> <span class="badge-new">Нове у 0.5.7</span>: задати завданню іншу дату й час або прибрати дату.</li>
+<li><b>Редагувати</b> <span class="badge-new">Нове у 0.5.7</span>: перейменувати завдання, замінити чи очистити нотатки, додати чи прибрати мітки, змінити пріоритет, перемістити до проєкту чи у «Вхідні», виконати чи видалити.</li>
+<li><b>Додавати підзавдання</b> <span class="badge-new">Нове у 0.5.7</span> до будь-якого завдання з синтаксисом швидкого додавання, тож «Book flights fri p2» стає підзавданням на п’ятницю з пріоритетом 2.</li>
+<li><b>Сортувати список</b> (комп’ютер і веб).</li>
+</ul>
+
+<h2 id="apply-what-it-proposes"><a class="anchor" href="#apply-what-it-proposes" aria-hidden="true" tabindex="-1">#</a>Застосування пропозицій</h2>
+<p>Асистент відповідає в чаті, а кожна запропонована зміна показується рядком під відповіддю, описаним словами, наприклад <em>Due 2026-12-12 09:00: Reply to Mira about the venue</em>. Кожен рядок має кнопку <span class="path">Застосувати</span> (<span class="path">Додати</span> для нових завдань і підзавдань), яка потім змінюється на <span class="path">Застосовано</span> або <span class="path">Додано</span>. Якщо рядків два чи більше, <span class="path">Застосувати все</span> застосовує їх разом.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Асистент пропонує перенести два завдання, підвищити пріоритет, додати нотатки, додати мітку й додати два підзавдання, кожне з кнопкою «Застосувати» чи «Додати», а також «Застосувати все»" width="1440" height="900" loading="lazy" decoding="async"><figcaption>«Перенести прострочене»: кожна запропонована зміна чекає на «Застосувати».</figcaption></figure>
+<p>Нічого не змінюється, доки ви не натиснете кнопку, і кожна зміна — це один крок скасування (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Якщо ви довіряєте асистентові, позначте <span class="path">Налаштування → Асистент → Застосовувати зміни асистента без запиту</span>; скасування однаково їх повертає.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Ті самі пропозиції після «Застосувати все»: кожна позначена як «Застосовано» або «Додано», а завдання в списку змінено" width="1440" height="900" loading="lazy" decoding="async"></figure>
+
+<h2 id="things-to-ask"><a class="anchor" href="#things-to-ask" aria-hidden="true" tabindex="-1">#</a>Про що запитати</h2>
+<ul>
+<li>«Сплануй мій день». (також є кнопкою вгорі панелі)</li>
+<li>«Перенеси прострочене». (також є кнопкою вгорі панелі)</li>
+<li>«Розбий відкрите завдання на підзавдання». (спершу відкрийте завдання)</li>
+<li>«Перенеси все, що стосується запуску, на п’ятницю й зроби p1».</li>
+<li>«Познач міткою @home усе, що я можу зробити вдома».</li>
+<li>«Додай нотатку до завдання про стоматолога: взяти страховий поліс».</li>
+<li>«Мені треба відремонтувати ванну до березня. Запропонуй завдання».</li>
+</ul>
+<p><span class="path">Новий чат</span> починає спочатку; <span class="path">Закрити</span> (або <kbd>A</kbd>) ховає панель. <span class="path">Налаштування → Асистент → Показати панель асистента</span> тримає її відкритою.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Налаштування, розділ «Асистент»: показ панелі, адреса Ollama, передавання відкритих завдань моделі, застосування змін без запиту й «Знайти Ollama»" style="width:min(100%,820px)" width="966" height="230" loading="lazy" decoding="async"></figure>
+
+      </div>
+      <div class="doc-meta">
+        <span>Оновлено 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/uk/integrations/assistant.html">Редагувати цю сторінку на GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Щось неправильно чи бракує? Повідомте нам</a>
+      </div>
+      <nav class="pager" aria-label="Попередня й наступна сторінки">
+        <a class="pager__prev" href="/uk/docs/integrations/google-calendar" rel="prev"><span>Назад</span><b>Синхронізація з Google Calendar</b></a>
+        <a class="pager__next" href="/uk/docs/integrations/claude-mcp" rel="next"><span>Далі</span><b>ШІ-застосунки (MCP)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p class="toc__title">На цій сторінці</p>
+    <nav><ul><li class="l2"><a href="#set-up-ollama">Налаштування Ollama</a></li><li class="l2"><a href="#what-it-can-do">Що він уміє</a></li><li class="l2"><a href="#apply-what-it-proposes">Застосування пропозицій</a></li><li class="l2"><a href="#things-to-ask">Про що запитати</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="За запитом «{q}» нічого не знайдено. Спробуйте інше слово або &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;запитайте на GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Пошук у документації">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Шукайте в документації, напр. повтор, синхронізація, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Пошук у документації"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Почніть вводити, щоб шукати на всіх сторінках, або перейдіть до розділу:</p>
+        <div class="search__quick"><a href="/uk/docs/getting-started">Початок роботи</a><a href="/uk/docs/tasks">Завдання</a><a href="/uk/docs/organize">Упорядкування</a><a href="/uk/docs/views">Вигляди</a><a href="/uk/docs/focus">Фокус та ігровий режим</a><a href="/uk/docs/sync">Синхронізація та спільний доступ</a><a href="/uk/docs/integrations">Інтеграції</a><a href="/uk/docs/data">Ваші дані</a><a href="/uk/docs/customize">Персоналізація</a><a href="/uk/docs/help">Отримати допомогу</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Безкоштовний і відкритий код за ліцензією MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/uk/docs">Документація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Надіслати відгук</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Випуски</a>
+      <a href="/feature-gaps">Чого бракує</a>
+      <a href="/trust">Приватність і довіра</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!--
+title: Áttérés másik alkalmazásból
+seo: Áttérés a Dolistyra Todoistból, TickTickből vagy To Dóból
+description: Hozza át feladatait a Dolistyba Todoistból, TickTickből, Microsoft To Dóból, Outlookból, Any.dóból, Thingsből, naptárból vagy listából, részfeladatokkal és ismétlésekkel.
+-->
+<p>A Dolisty a legtöbb teendőlista-alkalmazásból tud importálni, így újragépelés nélkül válthat. Minden a <span class="path">Beállítások → Adatok → Importálás…</span> menüponton keresztül történik (vagy a <a href="/docs/integrations/command-line">parancssorban</a> a <code>dolisty import &lt;file&gt;</code> paranccsal), amely magától felismeri a fájlt. Az importált feladatok hozzáadódnak a meglévőkhöz; semmi sem íródik felül.</p>
+
+<table>
+<thead><tr><th>Honnan</th><th>Exportálás ott</th><th>Mi kerül át</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Minden projektnél: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Feladatok, részfeladatok, szakaszok, prioritások, címkék, dátumok és ismétlések</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Listák, mappák, címkék, részfeladatok, prioritások, dátumok és ismétlések</td></tr>
+<tr><td>Microsoft To Do és Outlook</td><td>Az Outlook <span class="path">Importálás és exportálás → Exportálás fájlba → CSV</span> funkciója a Feladatok mappára</td><td>Címek, esedékességi dátumok, jegyzetek, kategóriák és listák</td></tr>
+<tr><td>Any.do</td><td>Az Any.do beállításaiban található CSV-exportálás</td><td>Címek, esedékességi dátumok és jegyzetek</td></tr>
+<tr><td>Things 3, Apple Emlékeztetők, Google Tasks, jegyzetalkalmazások</td><td>Jelölje ki és másolja a feladatokat</td><td>Illessze be a hozzáadási mezőbe: soronként egy feladat, a behúzott sorok részfeladatok lesznek</td></tr>
+<tr><td>Bármely naptár</td><td>Egy <code>.ics</code> fájl</td><td>Teendők és események dátummal rendelkező feladatokként</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Beállítások → Adatok → JSON exportálása</span></td><td>Minden</td></tr>
+<tr><td>Táblázat</td><td>Mentse CSV-ként egy <em>title</em>, <em>task</em>, <em>name</em> vagy <em>subject</em> nevű oszloppal</td><td>Címek, továbbá az esedékességi dátum, időpont, prioritás, címkék, jegyzetek és a befejezettségi állapot, ha vannak ilyen oszlopok</td></tr>
+</tbody>
+</table>
+
+<p>Az egyes formátumok részleteit az <a href="/docs/data/import">Importálás</a> oldalon találja.</p>
+
+<h2>Ami másképp működik</h2>
+<ul>
+<li><b>Nincs fiók.</b> A feladatai egy fájlban vannak az eszközén. Több eszköz használatához állítsa be a <a href="/docs/sync">szinkronizálást</a>.</li>
+<li><b>A címkék (labels) itt címkék (tags).</b> Írja be őket <code>@tag</code> formában. Az oldalsávon több címke együtt is szűrhet.</li>
+<li><b>A prioritások p1-től (legmagasabb) p4-ig (nincs) terjednek,</b> mint a Todoistban. A TickTick magas, közepes és alacsony prioritásából p1, p2 és p3 lesz.</li>
+<li><b>A határidők külön vannak az esedékességi dátumoktól.</b> A határidőt kapcsos zárójelbe írja: <code>{friday}</code>.</li>
+<li><b>A gyors hozzáadás közel áll a Todoistéhoz.</b> A különbségeket a <a href="/docs/tasks/quick-add">Gyors hozzáadás</a> oldalon találja.</li>
+</ul>
+
+<p>Az összehasonlító oldalak a <a href="https://dolisty.app/vs/todoist">Todoisttal</a>, a <a href="https://dolisty.app/vs/ticktick">TickTickkel</a>, a <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Dóval</a>, a <a href="https://dolisty.app/vs/things-3">Things 3-mal</a> és az <a href="https://dolisty.app/vs/any-do">Any.dóval</a> megmutatják, mi van meg a Dolistyban, és mi hiányzik belőle az egyes alkalmazásokhoz képest.</p>

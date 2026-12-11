@@ -1,0 +1,64 @@
+<!--
+title: アシスタント(Ollama)
+nav: アシスタント(Ollama)
+seo: Ollama で動くタスク用のプライベート AI アシスタント
+description: Ollama 経由のローカル AI モデルとチャット。承認するとタスクの提案、日付変更、編集、サブタスクの追加を行います。ネットワークの外には何も出ません。
+-->
+<p><kbd>A</kbd> を押すか、右上の<span class="path">アシスタント</span>をクリックすると、チャットパネルが開きます。応答するのは、自分のパソコンやネットワーク上にある <a href="https://ollama.com">Ollama</a> サーバーで動くモデルなので、書いた内容や読み込まれたタスクがそこから外に出ることはありません。</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="今日の横に開いたアシスタントパネル。1日の計画と、追加ボタン付きの3つのタスクの提案で応答している"></figure>
+
+<h2>Ollama を設定する</h2>
+<ol class="steps">
+<li><a href="https://ollama.com/download">ollama.com</a> から Ollama をインストールして起動します。</li>
+<li>モデルをインストールします。たとえば <code>ollama pull llama3.2</code>(小さくて速い)や <code>ollama pull qwen3:8b</code>(計画が得意)です。</li>
+<li>Dolisty でアシスタントを開きます。Ollama は自動で見つかり、パネルの上部にモデルが一覧表示されるので、1つ選びます。</li>
+</ol>
+<p>Dolisty は次の順番で Ollama を探します。</p>
+<ul>
+<li>同じパソコン上(<code>127.0.0.1:11434</code>)、または <code>OLLAMA_HOST</code> が指す場所。</li>
+<li>WSL 2 の中。Windows からは WSL の localhost 転送を通じて、または WSL マシン自体のアドレスで接続します(その場合は <code>OLLAMA_HOST=0.0.0.0 ollama serve</code> で起動します)。</li>
+<li>Dolisty 自体が WSL の中で動いている場合は、Windows 版の Ollama。</li>
+<li><span class="path">設定 → アシスタント → Ollama のアドレス</span>に入力したそのほかのアドレス(ネットワーク上のパソコンなど)。</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>Web アプリでは、Ollama がページからの接続を許可している必要があります。Ollama を終了し、<code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> で起動し直してください(Windows では、システムの環境変数で <code>OLLAMA_ORIGINS</code> を設定して Ollama を再起動します)。これで Chrome と Edge では、ページから同じパソコン上の Ollama に接続できます。Safari では接続できません。</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="デスクトップ">
+<p>ほかに設定は不要です。デスクトップアプリは Ollama と直接通信します。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android と iPhone">
+<p>アプリのアシスタント設定に、Ollama サーバーのアドレス(ネットワーク上のパソコン。例:<code>http://192.168.1.20:11434</code>)を入力します。スマートフォンから接続できるよう、そのパソコンで Ollama を <code>OLLAMA_HOST=0.0.0.0</code> を付けて起動してください。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Ollama が見つからない場合は、パネルにその理由と直し方が<span class="path">再試行</span>ボタンと一緒に表示されます。</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Ollama が起動していないことを伝えるアシスタントパネル。Windows、macOS、Linux、WSL、ブラウザー向けの手順"></figure>
+
+<h2>できること</h2>
+<p>モデルには今日の日付と未完了のタスクが伝えられるので、それらについて答えたり、それらを使って計画したりできます。タスクへの変更を提案できるのは、<span class="path">設定 → アシスタント → 未完了のタスクをモデルに伝えて、それを使って計画できるようにする</span>がオンのとき(既定ではオン)だけです。</p>
+<ul>
+<li><b>新しいタスクを提案する。</b>提案はそれぞれクイック追加を通るので、含まれる日付、優先度、プロジェクト、タグが読み取られます。</li>
+<li><b>日付を変更する</b> <span class="badge-new">0.5.7 の新機能</span>:タスクに別の日付と時刻を付けたり、日付を外したりします。</li>
+<li><b>編集する</b> <span class="badge-new">0.5.7 の新機能</span>:タスクの名前の変更、メモの置き換えや消去、タグの追加や削除、優先度の変更、プロジェクトやインボックスへの移動、完了、削除を行います。</li>
+<li><b>サブタスクを追加する</b> <span class="badge-new">0.5.7 の新機能</span>:任意のタスクの下に追加します。クイック追加の書式で読み取られるので、「Book flights fri p2」は期限が金曜日で優先度2のサブタスクになります。</li>
+<li><b>リストを並べ替える</b>(デスクトップと Web)。</li>
+</ul>
+
+<h2>提案を適用する</h2>
+<p>アシスタントはチャットで答え、提案する変更はそれぞれ回答の下に1行ずつ、<em>Due 2026-12-12 09:00: Reply to Mira about the venue</em> のように言葉で表示されます。各行には<span class="path">適用</span>ボタン(新しいタスクとサブタスクには<span class="path">追加</span>)があり、押すと<span class="path">適用済み</span>または<span class="path">追加済み</span>に変わります。行が2つ以上あるときは、<span class="path">すべて適用</span>でまとめて適用できます。</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="2つのタスクの日付変更、優先度の引き上げ、メモの追加、タグの追加、2つのサブタスクの追加を提案するアシスタント。それぞれに適用または追加ボタンがあり、すべて適用ボタンもある"><figcaption>「期限切れのタスクを再スケジュール」:提案された変更は、それぞれ適用されるまで待機します。</figcaption></figure>
+<p>ボタンを押すまで何も変わりません。変更はそれぞれ1回の操作として元に戻せます(<kbd>Ctrl</kbd> <kbd>Z</kbd>)。アシスタントを信頼できるなら、<span class="path">設定 → アシスタント → アシスタントの変更を確認せずに適用する</span>にチェックを入れてください。その場合も元に戻すで取り消せます。</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="すべて適用を押した後の同じ提案。それぞれ適用済みまたは追加済みと表示され、リストのタスクが変更されている"></figure>
+
+<h2>頼めること</h2>
+<ul>
+<li>「今日の計画を立てて。」(パネル上部のボタンでも可)</li>
+<li>「期限切れのタスクを再スケジュールして。」(パネル上部のボタンでも可)</li>
+<li>「開いているタスクをサブタスクに分けて。」(先にタスクを開いておきます)</li>
+<li>「リリース関係のものを全部金曜日に移して p1 にして。」</li>
+<li>「家でできるものすべてに @home のタグを付けて。」</li>
+<li>「歯医者のタスクに『保険証を持っていく』とメモを追加して。」</li>
+<li>「3月までに浴室をリフォームしたい。タスクを提案して。」</li>
+</ul>
+<p><span class="path">新しいチャット</span>で最初からやり直し、<span class="path">閉じる</span>(または <kbd>A</kbd>)でパネルを隠します。<span class="path">設定 → アシスタント → アシスタントパネルを表示</span>で、パネルを開いたままにできます。</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="設定のアシスタント:パネルの表示、Ollama のアドレス、未完了のタスクをモデルに伝える、確認せずに変更を適用する、Ollama を探す" style="width:min(100%,820px)"></figure>

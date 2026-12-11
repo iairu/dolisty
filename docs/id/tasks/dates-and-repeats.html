@@ -1,0 +1,35 @@
+<!--
+title: Tanggal, pengulangan, tenggat, dan durasi
+nav: Tanggal dan pengulangan
+seo: Tanggal jatuh tempo, pengulangan, tenggat, dan durasi tugas
+description: Beri tugas tanggal dan waktu, ulangi setiap beberapa jam, hari, minggu, atau bulan, tetapkan tenggat terpisah dari tanggal pengerjaan, dan tentukan berapa lama tugas itu.
+-->
+<p>Dolisty menyimpan empat jenis waktu pada sebuah tugas, dan semuanya opsional: <b>tanggal</b> (dan waktu) Anda berencana mengerjakannya, <b>pengulangan</b>, <b>tenggat</b> kapan tugas itu harus selesai, dan <b>durasi</b>.</p>
+
+<h2>Tanggal dan waktu</h2>
+<p>Ketik di <a href="/docs/tasks/quick-add">tambah cepat</a> (<code>friday 3pm</code>) atau di kolom <span class="path">Tanggal</span> dan <span class="path">Waktu</span> pada jendela tugas. Tugas bertanggal muncul di <a href="/docs/organize/smart-views">Hari ini atau Mendatang</a> pada hari itu dan di <a href="/docs/views/calendar">kalender</a>; tugas yang juga punya waktu akan mendapat pengingat pada waktu itu jika pengingat dinyalakan. Tanggal yang sudah lewat berubah merah dan memindahkan tugas ke <em>Terlambat</em> di bagian atas Hari ini.</p>
+<p>Untuk mengubah tanggal dengan cepat, klik kanan tugas dan gunakan <span class="path">Tanggal</span> (hari ini, besok, minggu depan, tanpa tanggal, atau ketik sendiri), seret tugas ke hari lain di kalender atau Mendatang, atau gunakan <a href="/docs/views/plan-my-day">Rencanakan hariku</a>.</p>
+<p>Waktu ditampilkan sebagai 9:00 AM dalam bahasa Inggris dan sebagai 09:00 dalam semua bahasa lain. Minggu dimulai pada hari Senin atau Minggu sesuai pilihan Anda di <span class="path">Pengaturan → Preferensi</span>.</p>
+
+<h2>Pengulangan</h2>
+<p>Tugas berulang memiliki satu aturan. Saat Anda mencentangnya, tugas itu tidak hilang: tugas pindah ke tanggal berikutnya, dan penyelesaiannya dicatat, memberi karma, dan dihitung dalam statistik.</p>
+<table>
+<thead><tr><th>Aturan</th><th>Ketik</th></tr></thead>
+<tbody>
+<tr><td>Setiap beberapa jam</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Setiap hari, atau setiap beberapa hari</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Hari kerja (Senin sampai Jumat)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Hari-hari tertentu dalam seminggu</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Setiap beberapa minggu</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Setiap beberapa bulan atau tahun</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Pada waktu tertentu</td><td>tambahkan waktunya: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Kolom <span class="path">Ulangi</span> di jendela tugas menerima kata-kata yang sama dan menampilkan aturannya dalam kalimat pada tugas (<em>Setiap Jum pukul 16.00</em>). <span class="path">Berhenti mengulang</span> mengubahnya menjadi tugas biasa. Di ponsel, pilih Harian, Hari kerja, Mingguan, Bulanan, atau Tahunan, atau ketik aturannya.</p>
+<div class="callout"><p>Tanggal berikutnya adalah tanggal berikutnya menurut aturan setelah saat Anda mencentang tugas. Tugas yang diatur setiap Jumat akan kembali Jumat depan, hari apa pun Anda mengerjakannya; <code>every 3 days</code> kembali tiga hari setelah Anda mencentangnya. Tenggat tetap berjarak sama dari tanggal yang baru. Salinan yang sudah selesai tetap ada di <a href="/docs/organize/smart-views#logbook">Buku Log</a>.</p></div>
+
+<h2>Tenggat</h2>
+<p>Tenggat adalah kapan sesuatu harus selesai, terpisah dari kapan Anda berencana mengerjakannya. Ketik di dalam kurung kurawal di tambah cepat, <code>{friday}</code> atau <code>{dec 15}</code>, atau di kolom <span class="path">Tenggat</span> pada jendela tugas. Sebuah tugas bisa memiliki keduanya: <em>rencanakan untuk Senin, harus selesai Jumat</em>. Tenggat ditampilkan di samping tugas dengan sebuah bendera, berubah merah setelah lewat, dan bisa dipakai di <a href="/docs/organize/filters">filter</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Durasi</h2>
+<p>Durasi menyatakan berapa lama sebuah tugas: <code>for 45 min</code> atau <code>for 1h30m</code> di tambah cepat, atau <code>45m</code>, <code>1h 30m</code>, atau <code>3d</code> di jendela tugas. Tugas yang memiliki waktu dan durasi mengisi panjangnya di tampilan minggu pada kalender, dan membentang sepanjang hari-harinya di <a href="/docs/views/timeline">linimasa</a>. Seret tepi bawah sebuah blok di tampilan minggu untuk mengubahnya.</p>

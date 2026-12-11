@@ -1,0 +1,44 @@
+<!--
+title: 手機 App
+seo: Dolisty Android 和 iPhone 手機版
+description: Dolisty 的原生 Android 和 iPhone App：清單、支援語音的快速新增、App 關閉時的提醒、地點提醒、Android 小工具和同步。
+-->
+<p>Android App（Kotlin 和 Jetpack Compose）以及 iPhone 和 iPad App（SwiftUI）都是原生 App，建立在桌面 App 本身的 Rust 程式碼之上。快速新增、重複規則、提醒、翻譯和同步在每個平台上都是同一套程式碼，所以任務在每台裝置上看起來和運作起來都一樣。要把它們裝到手機上，請參閱<a href="/docs/getting-started/install">安裝</a>。</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Android 上的「今天」，顯示已逾期和今天的任務"><img src="/assets/docs/android-task.webp" alt="Android 上的一個任務，包含備註、日期、截止日期、時長和重複"><img src="/assets/docs/android-board.webp" alt="Android 上以看板顯示的專案"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="iPhone 上的「今天」"><img src="/assets/docs/ios-task.webp" alt="iPhone 上的一個任務，包含備註和日期"><img src="/assets/docs/ios-mindmap.webp" alt="iPhone 上某個任務的心智圖"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>它們有哪些功能</h2>
+<ul>
+<li><b>所有清單：</b>收件匣、今天、即將到來、將來、日誌、專案、已儲存的篩選器和標籤，支援子任務、搜尋，以及清單、看板、行事曆、矩陣和時間軸檢視。</li>
+<li><b>快速新增</b>會即時預覽它讀到的內容；任務畫面則可設定日期和時間、重複、截止日期、時長、優先順序、專案、標籤、提醒、地點、子任務和心智圖。</li>
+<li><b>滑動</b>任務即可完成或刪除它。</li>
+<li><b>語音輸入</b>，直接在手機上辨識：點一下麥克風，說「call Anna tomorrow at 9 a.m. priority one」；「priority one」會變成 <code>p1</code>，「9 a.m.」會變成 <code>9am</code>。</li>
+<li><b>App 關閉時的提醒：</b>未來兩週的提醒會交給系統處理，通知上還有<span class="path">完成</span>按鈕。</li>
+<li><b>地點提醒</b>會在你抵達或離開某個地點時提醒你。請參閱<a href="/docs/tasks/reminders#location-reminders">地點提醒</a>。</li>
+<li><b>專注、習慣、業力和統計</b>，和桌面版相同。</li>
+<li><b>主題</b>以及全部 23 種語言。</li>
+</ul>
+
+<h2>只有 Android 才有</h2>
+<ul>
+<li><b>主畫面小工具：</b>長按主畫面，選擇 <span class="path">小工具 → Dolisty</span>。它會顯示今天的任務；點一下圓圈即可完成任務，點 <span class="path">+</span> 則可新增任務。</li>
+<li><b>分享到 Dolisty：</b>從任何 App 把網頁、電子郵件或訊息分享到 Dolisty，它就會進入收件匣。</li>
+<li><b>Wi-Fi 同步會自動找到電腦。</b>Android 目前還沒有<a href="/docs/sync/cloud-sync">雲端同步</a>；請使用 Wi-Fi 同步，或使用已安裝並開啟雲端同步的網頁 App。</li>
+</ul>
+
+<h2>只有 iPhone 和 iPad 才有</h2>
+<ul>
+<li>透過 Dropbox 或 WebDAV 進行<b>雲端同步</b>。</li>
+<li>iOS 26 及更新版本上的 <b>Liquid Glass</b>。</li>
+<li>使用 <a href="/docs/sync/wifi-sync">Wi-Fi 同步</a>時，請輸入桌面版 <span class="path">設定 → 電腦間同步</span>中顯示的電腦位址；iOS 不允許 App 自行在網路上找到彼此。</li>
+</ul>
+
+<h2>備份與搬移</h2>
+<p>手機上的設定可以匯出和匯入 JSON 備份，格式和桌面版相同。你可以用它從一支手機搬到另一支，或不設定同步就讓手機帶著桌面版的任務開始使用。</p>

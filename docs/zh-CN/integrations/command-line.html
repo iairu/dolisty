@@ -1,0 +1,72 @@
+<!--
+title: 命令行
+seo: Dolisty 命令行（CLI）参考
+description: 在 PowerShell、终端或脚本中使用 Dolisty：用快速添加语法添加任务、按筛选器列出、完成、导入，以及导出 CSV、文本和 .ics。
+-->
+<p>打开窗口的同一个 <code>dolisty</code> 程序也可以在终端或脚本中使用，操作的是同一个数据文件。已打开的窗口会自动获取这些更改。</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>命令</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>添加一个任务。支持<a href="/docs/tasks/quick-add">快速添加语法</a>：日期、时间、<code>#project</code>、<code>@tag</code>、<code>+name</code>、<code>p1</code>–<code>p4</code>、<code>{deadline}</code>、<code>for 30m</code>。</td></tr>
+<tr><td><code>list [what]</code></td><td>列出未完成的任务：<code>today</code>（默认）、<code>inbox</code>、<code>upcoming</code>、<code>someday</code>、<code>all</code>，或者 <code>"p1 | (today &amp; @work)"</code> 这样的<a href="/docs/organize/filters">筛选查询</a>。每行以任务的短 ID 开头。</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>根据 ID 的前几个字符完成一个任务。</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>导入 Todoist、TickTick 或 To Do/Outlook 的 CSV、<code>.ics</code>、<code>.txt</code> 或 <code>.md</code> 列表，或者 Dolisty 备份或 CSV。请参阅<a href="/docs/data/import">导入</a>。</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>把带日期的任务写入 iCalendar 文件。</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>把所有任务写入一个可以重新导入的 CSV。</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>把未完成的任务写成带短横线、以制表符缩进的列表。</td></tr>
+<tr><td><code>add-list [file]</code></td><td>从文件或标准输入添加带符号或缩进的列表。</td></tr>
+<tr><td><code>mcp</code></td><td>为 Claude 和其他 AI 应用运行 <a href="/docs/integrations/claude-mcp">MCP 服务器</a>（仅在集成中开启后可用）。</td></tr>
+<tr><td><code>help</code>、<code>--version</code></td><td>帮助和版本号。</td></tr>
+</tbody>
+</table>
+
+<h2>在你的平台上运行</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>0.5.7 新增。</b>安装程序会把 <code>C:\Program Files\Dolisty\</code> 添加到系统 <code>PATH</code>（卸载时会再移除），所以 <code>dolisty</code> 可以在 PowerShell、Windows 终端和命令提示符中使用。它会等待命令执行完毕，在同一窗口中打印输出，并把退出代码返回给你的脚本。</p></div>
+<p>安装后请打开一个<em>新的</em>终端窗口（之前已打开的窗口看不到这项更改），然后输入 <code>dolisty help</code>。</p>
+<p>如果 PowerShell 仍然提示 <em>The term 'dolisty' is not recognized</em>（无法将“dolisty”项识别为 cmdlet），请使用下文介绍的按钮，或者用完整路径调用程序：</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>程序位于应用内部。在设置中点击 <span class="path">添加 dolisty 命令</span>（见下文），它会把程序链接到 <code>/usr/local/bin/dolisty</code>。macOS 可能会要求输入管理员密码。然后打开一个新的终端窗口，输入 <code>dolisty help</code>。</p>
+<p>手动完成同样的操作：</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p><code>.deb</code> 会安装 <code>/usr/bin/dolisty</code>，所以无需任何操作。如果使用 AppImage，请在设置中点击 <span class="path">添加 dolisty 命令</span>（见下文）。它会把 <code>~/.local/bin/dolisty</code> 链接到 AppImage。如果还没有任何东西把 <code>~/.local/bin</code> 加入你的 <code>PATH</code>，它会在 <code>~/.profile</code> 中添加一行，你需要注销并重新登录一次。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="手机和网页版">
+<p>命令行只在 Windows、Mac 和 Linux 上提供。要在其他地方通过脚本添加任务，请打开 <code>dolisty:add?title=…</code> 链接或 <code>https://dolisty.app/app/?add&amp;title=…</code>；请参阅<a href="/docs/integrations/save-from-other-apps">从其他应用保存</a>。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>从设置中配置</h2>
+<p>在 Windows、Mac 和 Linux 上，<span class="path">设置 → 终端命令</span> 会显示终端是否能找到 Dolisty：</p>
+<ul>
+<li><b>就绪:新终端会运行此 Dolisty 副本。</b>无需任何操作。按钮会显示为 <span class="path">修复</span>，以防之后有什么改变了它。</li>
+<li><b>终端运行的是另一个 Dolisty 副本</b>，后面跟着它的路径。说明你的 <code>PATH</code> 中有一个较旧的安装排在前面。点击按钮，让命令指向当前这个副本。</li>
+<li><b>未设置:终端还找不到 dolisty。</b>点击 <span class="path">添加 dolisty 命令</span>。</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="设置中的终端命令部分，显示“未设置:终端还找不到 dolisty。”以及添加 dolisty 命令按钮"><figcaption>设置 → 终端命令，命令尚未设置时的样子。</figcaption></figure>
+<p>在 Windows 上，该按钮会把 Dolisty 的文件夹添加到你自己的用户 <code>PATH</code> 中，不需要管理员权限，完成后会显示 <em>完成。打开新的终端窗口并输入 dolisty help。</em></p>
+
+<h2>脚本</h2>
+<ul>
+<li>设置 <code>DOLISTY_HOME</code> 即可使用默认位置以外的数据文件夹。</li>
+<li>通过管道传入列表：<code>cat todo.md | dolisty add-list</code>。</li>
+<li>用任务计划程序、launchd 或 cron 每小时导出一次日历：<code>dolisty export-ics ~/Dropbox/tasks.ics</code>。</li>
+<li><code>dolisty --quick-add</code> 会打开快速添加窗口，可以绑定到你自己的键盘快捷键（在 Wayland 下很有用）。</li>
+</ul>

@@ -1,0 +1,41 @@
+<!--
+title: 行事曆訂閱（.ics）
+nav: 行事曆訂閱
+seo: 行事曆訂閱：即時 .ics 匯出與訂閱
+description: 把 Dolisty 行事曆檢視保存為即時雙向 .ics 檔案，並在其中顯示 Google、Outlook 和 iCloud 行事曆的活動。
+-->
+<p>Dolisty 支援 iCalendar（<code>.ics</code>），這是所有行事曆 App 都能讀取的格式。行事曆訂閱是雙向的：你的任務會送到其他行事曆，其他行事曆的活動也會進到 Dolisty 的行事曆檢視中。</p>
+
+<h2>行事曆檢視的即時 .ics 檔案</h2>
+<div class="callout new"><p><b>0.5.7 新功能。</b>任何行事曆檢視（即將到來、某個專案、標籤或已儲存的篩選器）都可以保存在一個雙向同步的即時 <code>.ics</code> 檔案中。僅限桌面版。</p></div>
+<ol class="steps">
+<li>開啟你要的清單，並切換到<a href="/docs/views/calendar">行事曆檢視</a>（<kbd>V</kbd> <kbd>C</kbd>）。</li>
+<li>點一下行事曆列最右側的<span class="path">同步…</span>，並選擇<span class="path">保存在即時 .ics 檔案中…</span>。</li>
+<li>選擇檔案的儲存位置。Dolisty 會立即把該檢視的任務寫入檔案，並在每次變更後重新寫入。有時間的任務會變成具有其<a href="/docs/tasks/dates-and-repeats#durations">時長</a>的活動，只有日期的任務會變成全天活動，橫跨多天的任務則會保留其長度。</li>
+<li>在 Thunderbird、Evolution、Outlook 或 Apple 行事曆中把該檔案當作行事曆開啟，或把它放在會同步的資料夾中。</li>
+</ol>
+<p>它是雙向的：每當檔案在磁碟上變更時，Dolisty 都會重新讀取它（大約 2 秒內，且至少每分鐘一次），所以在會寫入該檔案的 App（例如 Thunderbird 或 Evolution）中移動、重新命名或編輯活動，Dolisty 中的任務也會跟著改變。訂閱該檔案的 App 會被要求每 15 分鐘重新整理一次。<span class="path">設定 → 行事曆同步</span>會列出它，並提供<span class="path">立即同步</span>、<span class="path">停止</span>和<span class="path">顯示檔案</span>。</p>
+<p>Google 日曆的<em>透過網址新增</em>訂閱是唯讀的，而且需要公開網址，所以 Google 請改用 <a href="/docs/integrations/google-calendar">Google 日曆同步</a>。</p>
+
+<h2>保留所有有日期任務的 .ics 副本</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="桌面版">
+<p>在 <span class="path">設定 → 行事曆 → 保留 .ics 副本</span> 中，點一下<span class="path">選擇檔案…</span>。Dolisty 會把每個有日期的任務寫入該檔案，並在每次變更後重新寫入。從 Outlook、Thunderbird 或 Apple 行事曆訂閱該檔案，或把它放在會同步的資料夾中。<span class="path">停止</span>會關閉這項功能。<span class="path">將有日期的任務匯出為 .ics…</span>則會改為寫出一份一次性的副本。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>網頁 App 無法持續更新檔案，但 <span class="path">設定 → 行事曆 → 將有日期的任務匯出為 .ics…</span> 可以下載一份副本，讓你匯入任何行事曆。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 和 iPhone">
+<p>手機 App 不會寫出 <code>.ics</code> 檔案。請在電腦上保留這份訂閱，或使用網頁 App 的匯出功能。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>在命令列中，<code>dolisty export-ics ~/tasks.ics</code> 會寫出相同的檔案，可以直接用在排程腳本中。</p>
+
+<h2>在 Dolisty 中顯示其他行事曆</h2>
+<p>你其他行事曆中的活動可以以灰色顯示在 Dolisty 的行事曆檢視中，就在你的任務旁邊。它們每 10 分鐘會重新讀取一次，而且 Dolisty 絕不會變更它們。</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="設定中的行事曆：顯示行程來源，以及新增 .ics 檔案和將有日期的任務匯出為 .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>透過網址</b>（桌面版）：在 <span class="path">設定 → 行事曆 → 顯示行程來源</span> 下貼上行事曆的私人 iCal 網址（<code>https://…</code> 或 <code>webcal://…</code>），然後點<span class="path">訂閱</span>。在 Google 日曆中，開啟該日曆的<span class="path">設定和共用</span>，並複製<em>iCal 格式的私人網址</em>。在 Outlook 中，發佈行事曆（<span class="path">設定 → 行事曆 → 共用行事曆 → 發佈行事曆</span>）並複製它的 ICS 連結。在 iCloud 中，把行事曆分享為公開行事曆並複製它的連結。</li>
+<li><b>從檔案：</b>點一下<span class="path">新增 .ics 檔案…</span>，並選擇一個匯出為 <code>.ics</code> 的行事曆。</li>
+</ul>
+<p><span class="path">重新讀取</span>會立即重新整理；<span class="path">移除</span>會停止訂閱某個行事曆。如果你想把某個行事曆的活動改為匯入成任務，請<a href="/docs/data/import">匯入</a>該 <code>.ics</code> 檔案。</p>

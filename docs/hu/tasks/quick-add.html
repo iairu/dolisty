@@ -1,0 +1,70 @@
+<!--
+title: Gyors hozzáadás
+seo: Gyors hozzáadás szintaxisa: dátumok, prioritások, ismétlések
+description: Írjon be egy feladatot egy sorba: a Dolisty kiolvassa belőle a dátumot, időpontot, p1–p4 prioritást, #projektet, @címkét, +személyt, ismétlést, {határidőt}, időtartamot.
+-->
+<p>A gyors hozzáadás egyetlen sor szövegből teljes feladatot készít. Írja be úgy, ahogy mondaná, nyomja meg az <kbd>Enter</kbd> billentyűt, és a Dolisty kiveszi a részleteket a címből.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>ebből egy <em>Draft the landing page copy</em> nevű feladat lesz, péntek 10:00-ra esedékes, két óra hosszú, 2-es prioritású, a Website projektben, <em>writing</em> címkével és december 15-i határidővel.</p>
+
+<h2>Hová írhat</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux és web">
+<ul>
+<li>Minden lista tetején a <b>hozzáadási mezőbe</b> (az <kbd>N</kbd> billentyű odaugrik). Egy projekten, szakaszon vagy címkén belül felvett feladat oda kerül.</li>
+<li>Az aktuális oldal fölötti <b>gyors hozzáadásba</b>: nyomja meg a <kbd>Q</kbd> billentyűt.</li>
+<li><b>Bármely alkalmazásból</b> (Windows és Linux): nyomja meg a <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> billentyűket, amíg a Dolisty fut, akár a tálcáról is. A billentyűparancsot a <span class="path">Beállítások → Gyors hozzáadás bárhonnan</span> részen módosíthatja vagy kapcsolhatja ki. Linuxon ez X11-munkameneteken működik; Wayland alatt rendelje a <code>dolisty --quick-add</code> parancsot egy billentyűhöz az asztali környezet billentyűzetbeállításaiban.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>Minden lista tetején a <b>hozzáadási mezőbe</b> (<kbd>N</kbd> vagy <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li>Az aktuális oldal fölötti <b>gyors hozzáadásba</b>: nyomja meg a <kbd>Q</kbd> billentyűt.</li>
+<li><b>Bármely alkalmazásból:</b> nyomja meg a <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> billentyűket, amíg a Dolisty fut (bezárt ablakkal a menüsorban is maradhat). A billentyűparancsot a <span class="path">Beállítások → Gyors hozzáadás bárhonnan</span> részen módosíthatja.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android és iPhone">
+<p>Gépeljen bármely lista tetején lévő mezőbe. A mező alatt élő előnézet mutatja, mit olvasott ki a Dolisty (a dátumot, a projektet, a prioritást stb.), mielőtt felvenné a feladatot. Gépelés helyett a mikrofonra koppintva ki is mondhatja a feladatot; lásd: <a href="/docs/getting-started/phone-apps">Telefonos alkalmazások</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Mit olvas ki a Dolisty</h2>
+<table>
+<thead><tr><th>Amit beír</th><th>Jelentése</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Esedékességi dátum</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>A következő ilyen nap</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>A mai naptól számított dátum</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Naptári dátum</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Időpont</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioritás, a p1 a legmagasabb; a p4 azt jelenti, hogy nincs</td></tr>
+<tr><td><code>#Work</code></td><td>Projekt (létrejön, ha még nem létezik)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Szóközt tartalmazó projekt; egy már létező idézőjelek nélkül is működik</td></tr>
+<tr><td><code>@errands</code></td><td>Címke (több is megadható)</td></tr>
+<tr><td><code>+Anna</code></td><td>Annához rendelve, egy <a href="/docs/sync/shared-projects">megosztott projektben</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Ismétlés</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Határidő</a>, az esedékességi dátumtól külön</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Időtartam</a></td></tr>
+<tr><td><code>!</code> az elején</td><td>Jelölőnégyzet nélküli jegyzet</td></tr>
+</tbody>
+</table>
+<p>A Dolisty által nem értett szavak a címben maradnak. A gyors hozzáadás szavai minden felületi nyelven angolok, így a <code>tomorrow</code> a magyar felületen is működik.</p>
+
+<h2>Példák</h2>
+<table>
+<thead><tr><th>Beírva</th><th>Eredmény</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Holnap, 1-es prioritás, Personal projekt</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Minden pénteken 16:00-kor ismétlődik</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Ma kezdődik, majd a kipipálás után háromnaponta</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Nincs esedékességi dátum, határidő április 30., három óra hosszú</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Jegyzet a Home projektben, jelölőnégyzet nélkül</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Mirához rendelve, péntekre esedékes</td></tr>
+</tbody>
+</table>
+
+<h2>Jelölőnégyzet nélküli jegyzetek</h2>
+<p>Az a feladat, amelynek címe <code>!</code> jellel kezdődik, jegyzetként jelenik meg: nincs karika, nincs karma, nincs mit befejezni. Olyan információkhoz használja, amelyek egy listába tartoznak, például egy ajtókódhoz vagy egy hivatkozáshoz.</p>
+
+<h2>Sok feladat beillesztése egyszerre</h2>
+<p>Ha több sort illeszt be a hozzáadási mezőbe, minden sorból feladat lesz. A kötőjeles (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) vagy behúzott listák megtartják a szerkezetüket: a behúzott sorokból részfeladatok lesznek, a <code>:</code> jelre végződő sorból pedig projekt vagy szakasz. Minden sorban használható a gyors hozzáadás szintaxisa. A <kbd>Ctrl</kbd> <kbd>Z</kbd> a teljes beillesztést visszavonja. Lásd: <a href="/docs/data/import#paste-a-list">Lista beillesztése</a>.</p>

@@ -1,0 +1,33 @@
+<!--
+title: Aplikacja webowa
+seo: Aplikacja webowa Dolisty: instalacja i praca offline
+description: Używaj Dolisty w dowolnej przeglądarce na dolisty.app/app: co i gdzie przechowuje, jak zainstalować ją jako aplikację i co potrafią tylko aplikacje.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> to aplikacja na komputer skompilowana do WebAssembly. Ma te same widoki, szybkie dodawanie, okno zadania, mapy myśli, motywy, tryb gry i języki, w każdej nowoczesnej przeglądarce, na komputerze i na telefonie.</p>
+
+<h2>Gdzie są przechowywane zadania</h2>
+<p>Tylko w tej przeglądarce, w jej pamięci lokalnej, w tym samym formacie JSON co plik <code>data.json</code> aplikacji na komputer. Nie ma serwera ani konta: nic nie jest wysyłane do dolisty.app. Oznacza to też, że:</p>
+<ul>
+<li>Wyczyszczenie danych witryny dolisty.app w przeglądarce usuwa Twoje zadania. Rób <a href="/docs/data/export-and-backups">kopie zapasowe</a> albo włącz <a href="/docs/sync/cloud-sync">synchronizację w chmurze</a>.</li>
+<li>Inna przeglądarka lub okno prywatne zaczyna od pustej listy.</li>
+<li>Safari usuwa dane witryn, których nie otwierano przez siedem dni, chyba że aplikacja webowa jest dodana do ekranu początkowego lub Docka. Dodaj ją.</li>
+</ul>
+
+<h2>Instalacja</h2>
+<p>Zainstalowana aplikacja webowa otwiera się we własnym oknie, działa offline i zachowuje swoje dane. W Chrome lub Edge kliknij ikonę instalacji na pasku adresu. W Safari na iPhonie lub iPadzie stuknij <span class="path">Udostępnij → Do ekranu początkowego</span>; na Macu wybierz <span class="path">Plik → Dodaj do Docka</span>. Na Androidzie: <span class="path">⋮ → Zainstaluj aplikację</span>.</p>
+
+<h2>Co działa w przeglądarce</h2>
+<ul>
+<li><b>Przypomnienia</b> pojawiają się w aplikacji z dźwiękiem, a po udzieleniu zgody także jako powiadomienia systemowe, gdy karta jest w tle. Na iPhonie najpierw dodaj aplikację do ekranu początkowego; przeglądarki nie mogą przypominać, gdy strona jest zamknięta.</li>
+<li><b>Przypomnienia o miejscu</b> działają, gdy aplikacja jest otwarta na telefonie.</li>
+<li><b>Dyktowanie głosowe:</b> przycisk mikrofonu przy polu dodawania korzysta z rozpoznawania mowy przeglądarki, jeśli przeglądarka je ma (Chrome, Edge, Safari).</li>
+<li><b>Udostępnianie do Dolisty:</b> zainstalowana aplikacja webowa na Androidzie pojawia się w arkuszu udostępniania, a <a href="/docs/integrations/save-from-other-apps">zakładka Zapisz w Dolisty</a> może ją otworzyć.</li>
+<li><b>Synchronizacja w chmurze</b> przez Twój <a href="/docs/sync/cloud-sync">Dropbox lub WebDAV</a> utrzymuje ją w zgodzie z innymi urządzeniami.</li>
+<li><b>Asystent</b> działa z Ollamą na tym samym komputerze; uruchom Ollamę z <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Zobacz <a href="/docs/integrations/assistant">Asystent</a>.</li>
+</ul>
+
+<h2>Co potrafią tylko aplikacje</h2>
+<p>Przeglądarki nie pozwalają stronom na poniższe rzeczy, więc aplikacja webowa ich nie ma: <a href="/docs/sync/wifi-sync">synchronizacji przez Wi-Fi</a> (użyj zamiast niej synchronizacji w chmurze), globalnego skrótu szybkiego dodawania, ikony w zasobniku, <a href="/docs/integrations/command-line">wiersza poleceń</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> ani zapisywania plików w folderze (automatycznego eksportu i pliku <code>.ics</code>).</p>
+
+<h2>Wypróbuj na przykładowych danych</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> otwiera przykładowe zadania używane w tej dokumentacji bez naruszania Twoich własnych: nic, co tam zrobisz, nie zostanie zapisane.</p>

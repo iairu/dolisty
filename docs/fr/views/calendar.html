@@ -1,0 +1,32 @@
+<!--
+title: Vue calendrier
+seo: Vue calendrier : mois et emploi du temps de la semaine
+description: Voyez les tâches dans un calendrier mensuel ou un emploi du temps horaire de la semaine, déplacez-les d’un glisser et affichez vos autres calendriers.
+-->
+<p>Appuyez sur <kbd>V</kbd> <kbd>C</kbd> ou cliquez sur <span class="path">Calendrier</span> pour voir la liste en cours dans un calendrier. <span class="path">Mois</span> et <span class="path">Semaine</span>, en haut à droite, basculent entre une grille mensuelle et un emploi du temps heure par heure ; <span class="path">‹</span>, <span class="path">Aujourd’hui</span> et <span class="path">›</span> font avancer ou reculer dans le temps.</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="Ordinateur et web">
+<figure><img src="/assets/docs/desktop-calendar.webp" alt="Le calendrier mensuel avec les tâches sur leurs jours, colorées par projet"></figure>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android et iPhone">
+<figure class="phone"><img src="/assets/docs/android-calendar.webp" alt="Le calendrier mensuel sur Android avec des points pour les tâches et les tâches du jour sélectionné en dessous"></figure>
+<p>Sur un téléphone, le mois affiche un point par tâche ; touchez un jour pour lister ses tâches sous le calendrier.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Mois</h2>
+<p>Chaque jour liste ses tâches, avec l’heure pour celles qui en ont une. Un jour qui en contient plus que la place disponible affiche <em>+4 de plus</em> ; cliquez dessus pour les voir toutes. Faites glisser une tâche vers un autre jour pour la déplacer.</p>
+
+<h2>Emploi du temps de la semaine</h2>
+<p>La vue semaine a une ligne pour les tâches sur la journée entière en haut, et une grille horaire en dessous. Les tâches avec une heure se placent à cette heure ; les tâches avec une <a href="/docs/tasks/dates-and-repeats#durations">durée</a> occupent toute leur longueur : la semaine sert donc aussi de planificateur par créneaux.</p>
+<ul>
+<li><b>Déposez une tâche sur une heure</b> pour lui donner cette date et cette heure.</li>
+<li><b>Double-cliquez sur un créneau vide</b> pour y ajouter une tâche.</li>
+<li><b>Faites glisser le bord inférieur</b> d’un bloc pour modifier sa durée.</li>
+</ul>
+
+<h2>Couleurs</h2>
+<p><span class="path">Projet</span> et <span class="path">Priorité</span>, à côté de la date, choisissent si les tâches prennent la couleur de leur projet ou celle de leur priorité.</p>
+
+<h2>Événements d’autres calendriers</h2>
+<p>Les événements de vos autres calendriers peuvent s’afficher ici, en gris, à côté de vos tâches : ajoutez l’adresse d’un calendrier Google, Outlook ou iCloud, ou un fichier <code>.ics</code>. Et sur ordinateur, le bouton <span class="path">Synchroniser…</span> à l’extrémité droite de la barre du calendrier synchronise la vue dans les deux sens avec Google Agenda, iCloud, Fastmail, Nextcloud ou un fichier <code>.ics</code> en direct. Voir <a href="/docs/integrations/calendar-feeds">Flux de calendrier</a> et <a href="/docs/integrations/google-calendar">Synchronisation avec Google Agenda</a>.</p>

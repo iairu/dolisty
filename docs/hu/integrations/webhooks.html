@@ -1,0 +1,45 @@
+<!--
+title: Webhookok
+new: 0.5.7
+seo: Webhookok Zapierhez, Make-hez, n8n-hez és Slackhez
+description: Küldje a Dolisty feladatváltozásait a Zapiernek, a Make-nek, az n8n-nek, az IFTTT-nek, a Home Assistantnak, a Slacknek, a Discordnak vagy saját szerverére, HMAC-aláírással.
+-->
+<p>A webhook egy webcím, amelyre a Dolisty üzenetet küld, amikor egy feladatot felvesznek, befejeznek, újranyitnak, módosítanak vagy törölnek. Használhatja arra, hogy a Zapierrel vagy a Make-kel sort adjon egy táblázathoz, n8n-munkafolyamatot futtasson, a Home Assistanttal felvillantson egy lámpát, vagy üzenetet küldjön egy Slack- vagy Discord-csatornára.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Asztali gép">
+<p>A webhookok a Windows-, Mac- és Linux-alkalmazásban működnek, és bármilyen címre küldhetnek.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>A webhookok a webalkalmazásban is működnek, de a böngésző letilthatja azokat a szolgáltatásokat, amelyek elutasítják a weboldalakról érkező kéréseket. A Slack ilyen; a Slackhez használja az asztali alkalmazást.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android és iPhone">
+<p>A telefonos alkalmazások nem küldenek webhookokat. A telefonon végzett módosításokat a számítógépe sem küldi el, mert minden eszköz csak a saját módosításait küldi.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Webhook hozzáadása</h2>
+<ol class="steps">
+<li>Nyissa meg az oldalsávon az <span class="path">Integrációk</span> oldalt, és kattintson a <span class="path">Webhookok</span> kártyára.</li>
+<li>Adjon nevet a webhooknak, és illessze be a szolgáltatástól kapott címet, például a Zapier <em>Catch Hook</em> URL-jét vagy egy Slack bejövő webhookot.</li>
+<li>A <span class="path">Küldés, ha</span> alatt jelölje be az eseményeket: <em>egy feladat bekerül</em>, <em>egy feladat elkészül</em>, <em>egy feladat újra megnyílik</em>, <em>egy feladat megváltozik</em>, <em>egy feladat törlődik</em>.</li>
+<li>Ha szeretné, korlátozza egyetlen <span class="path">Projekt</span>re.</li>
+<li>Kattintson a <span class="path">Teszt küldése</span> gombra, és ellenőrizze, hogy a szolgáltatás megkapta-e. Az <span class="path">Eltávolítás</span> törli a webhookot; a neve előtti jelölőnégyzettel szüneteltetheti.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="A webhookok beállítása: egy Zapier-webhook, amely a befejezett feladatokat egy Google-táblázatba küldi, és egy Slack-webhook a Launch projekthez, mindegyik Küldés, ha, Projekt, Kérések aláírása, Teszt küldése és Eltávolítás elemmel"><figcaption>Két webhook: a befejezett feladatok a Zapiernek, a Launch projekt új és befejezett feladatai pedig a Slacknek.</figcaption></figure>
+
+<h2>Mi kerül elküldésre</h2>
+<p>A Dolisty a címéből felismeri a szolgáltatást, és azt küldi, amit az vár:</p>
+<ul>
+<li>A <b>Zapier, a Make, az n8n, a Pipedream, a Home Assistant</b> vagy a saját szervere JSON-t kap: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Az esemény az <code>X-Dolisty-Event</code> fejlécben is szerepel.</li>
+<li>Az <b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) a <code>value1</code> (a cím), a <code>value2</code> (az esemény) és a <code>value3</code> (az esedékességi dátum vagy a projekt) értéket kapja.</li>
+<li>A <b>Slack</b> és a <b>Discord</b> bejövő webhookjai rövid üzenetet kapnak, például: <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Aláírt kérések</h3>
+<p>Kattintson a <span class="path">Kérések aláírása</span> lehetőségre, hogy a kérések <code>X-Dolisty-Signature: sha256=…</code> fejlécet kapjanak: ez a törzs HMAC-SHA256 értéke az alkalmazás által mutatott titokkal, ahogy a GitHub is aláírja a webhookjait. Ellenőrizze a szerverén, hogy biztos lehessen benne: a kérés az Ön Dolistyjától jött.</p>
+
+<h2>Jó tudni</h2>
+<ul>
+<li>Csak az ezen az eszközön végzett módosítások kerülnek elküldésre. A szinkronizálással érkező módosítást már elküldte az az eszköz, amelyen készült, így semmi sem megy el kétszer.</li>
+<li>A kérések közvetlenül az eszközéről mennek a címre, soha nem Dolisty-szerveren keresztül. Egy mentés után legfeljebb 50 kérés megy el, így egy nagy importálás nem árasztja el a csatornát.</li>
+<li>A webhookok az eszköz saját beállításaival együtt tárolódnak. Nem szinkronizálódnak a többi eszközére, és nem kerülnek bele az exportokba.</li>
+</ul>

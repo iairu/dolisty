@@ -1,0 +1,41 @@
+<!--
+title: カレンダーフィード(.ics)
+nav: カレンダーフィード
+seo: カレンダーフィード:ライブ .ics エクスポートと購読
+description: Dolisty の任意のカレンダービューを双方向のライブ .ics ファイルに保ち、日付付きタスクの .ics コピーを保持し、Google・Outlook・iCloud の予定を表示。
+-->
+<p>Dolisty は、すべてのカレンダーアプリが読み込める形式である iCalendar(<code>.ics</code>)に対応しています。カレンダーフィードは双方向です。タスクをほかのカレンダーに送り、ほかのカレンダーの予定を Dolisty のカレンダービューに取り込みます。</p>
+
+<h2>カレンダービューのライブ .ics ファイル</h2>
+<div class="callout new"><p><b>0.5.7 の新機能:</b>任意のカレンダービュー(近日中、プロジェクト、タグ、保存したフィルター)を、双方向に同期するライブ <code>.ics</code> ファイルに保てます。デスクトップのみ。</p></div>
+<ol class="steps">
+<li>目的のリストを開き、<a href="/docs/views/calendar">カレンダービュー</a>(<kbd>V</kbd> <kbd>C</kbd>)に切り替えます。</li>
+<li>カレンダーのバーの右端にある<span class="path">同期…</span>をクリックし、<span class="path">ライブ .ics ファイルに保つ…</span>を選びます。</li>
+<li>ファイルの保存場所を選びます。Dolisty はすぐにそのビューのタスクをファイルに書き込み、変更のたびに書き直します。時刻のあるタスクはその<a href="/docs/tasks/dates-and-repeats#durations">所要時間</a>の長さの予定に、日付だけのタスクは終日の予定になり、複数日にまたがるタスクはその長さが保たれます。</li>
+<li>Thunderbird、Evolution、Outlook、Apple のカレンダーでファイルをカレンダーとして開くか、同期フォルダーに置いておきます。</li>
+</ol>
+<p>これは双方向です。ディスク上のファイルが変わるたびに(約2秒以内、少なくとも1分に1回)Dolisty が読み直すので、Thunderbird や Evolution などファイルに書き込むアプリで予定を移動したり、名前を変えたり、編集したりすると、Dolisty のタスクも変わります。ファイルを購読するアプリには、15分ごとに更新するよう求めます。<span class="path">設定 → カレンダー同期</span>には、このファイルが<span class="path">今すぐ同期</span>、<span class="path">停止</span>、<span class="path">ファイルを表示</span>とともに表示されます。</p>
+<p>Google カレンダーの<em>URL で追加</em>による購読は読み取り専用で、公開アドレスが必要です。Google には代わりに <a href="/docs/integrations/google-calendar">Google カレンダーとの同期</a>を使ってください。</p>
+
+<h2>日付付きタスクすべての .ics コピーを保持する</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="デスクトップ">
+<p><span class="path">設定 → カレンダー → .ics のコピーを保持</span>で<span class="path">ファイルを選択…</span>をクリックします。Dolisty は日付のあるタスクをすべてそのファイルに書き込み、変更のたびに書き直します。Outlook、Thunderbird、Apple のカレンダーからこのファイルを購読するか、同期フォルダーに置いておきます。<span class="path">停止</span>でオフにします。1回限りのコピーを書き出すには、代わりに<span class="path">日付付きタスクを .ics でエクスポート…</span>を使います。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Web アプリではファイルを最新の状態に保てませんが、<span class="path">設定 → カレンダー → 日付付きタスクを .ics でエクスポート…</span>で、どのカレンダーにもインポートできるコピーをダウンロードできます。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android と iPhone">
+<p>スマートフォンアプリは <code>.ics</code> ファイルを書き出しません。フィードはパソコンで保持するか、Web アプリのエクスポートを使ってください。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>コマンドラインでは、<code>dolisty export-ics ~/tasks.ics</code> で同じファイルを書き出せます。定期実行するスクリプトにそのまま使えます。</p>
+
+<h2>ほかのカレンダーを Dolisty に表示する</h2>
+<p>ほかのカレンダーの予定を、Dolisty のカレンダービューでタスクの横にグレーで表示できます。予定は10分ごとに読み直され、Dolisty が変更することはありません。</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="設定のカレンダー:予定の表示元、.ics ファイルを追加、日付付きタスクを .ics でエクスポート" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>アドレスで追加</b>(デスクトップ):カレンダーの非公開の iCal アドレス(<code>https://…</code> または <code>webcal://…</code>)を<span class="path">設定 → カレンダー → 予定の表示元</span>に貼り付け、<span class="path">購読</span>をクリックします。Google カレンダーでは、カレンダーの<span class="path">設定と共有</span>を開き、<em>iCal 形式の非公開 URL</em>をコピーします。Outlook では、カレンダーを公開し(<span class="path">設定 → 予定表 → 共有予定表 → 予定表を公開する</span>)、その ICS リンクをコピーします。iCloud では、カレンダーを公開カレンダーとして共有し、そのリンクをコピーします。</li>
+<li><b>ファイルから:</b><span class="path">.ics ファイルを追加…</span>をクリックし、<code>.ics</code> としてエクスポートしたカレンダーを選びます。</li>
+</ul>
+<p><span class="path">再読み込み</span>ですぐに更新し、<span class="path">削除</span>でカレンダーの購読をやめます。カレンダーの予定をタスクとして取り込みたい場合は、<code>.ics</code> ファイルを<a href="/docs/data/import">インポート</a>してください。</p>

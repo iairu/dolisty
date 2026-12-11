@@ -1,0 +1,39 @@
+<!--
+title: Import
+seo: Importera uppgifter från Todoist, TickTick med flera
+description: Importera uppgifter till Dolisty från Todoist, TickTick, valfri CSV, .ics-kalendrar, listor i .txt och .md och säkerhetskopior från Dolisty eller 2DoListy, eller klistra in en lista.
+-->
+<p>Öppna <span class="path">Inställningar → Data → Importera…</span> och välj en fil. Dolisty känner igen formatet av sig själv och lägger till uppgifterna bland dem du har; ingenting ersätts, och hela importen är ett ångra-steg. Från en terminal gör <code>dolisty import &lt;file&gt;</code> samma sak.</p>
+
+<h2>Format</h2>
+<table>
+<thead><tr><th>Fil</th><th>Det här följer med</th></tr></thead>
+<tbody>
+<tr><td>Todoist-CSV (ett projekt som exporterats som mall)</td><td>Uppgifter, deluppgifter efter indrag, avsnitt, prioriteter, etiketter, datum, upprepningar och beskrivningar</td></tr>
+<tr><td>CSV-säkerhetskopia från TickTick</td><td>Listor och mappar som projekt, etiketter, deluppgifter, prioriteter, datum, upprepningar och slutförda uppgifter</td></tr>
+<tr><td>Valfri CSV med en titelkolumn (exporter från Microsoft To Do och Outlook, Any.do, Google Tasks, kalkylark)</td><td>Titel, plus förfallodatum och tid, prioritet, etiketter, anteckningar och slutfört-status när de kolumnerna finns</td></tr>
+<tr><td><code>.ics</code>-kalender</td><td>Att göra-poster och händelser som uppgifter med datum och tider</td></tr>
+<tr><td>Listor i <code>.txt</code> och <code>.md</code></td><td>En uppgift per rad, med deluppgifter, projekt och avsnitt, enligt nedan</td></tr>
+<tr><td>JSON-säkerhetskopia eller CSV från Dolisty</td><td>Allt</td></tr>
+<tr><td>JSON-säkerhetskopia från 2DoListy</td><td>Allt från den gamla appen</td></tr>
+</tbody>
+</table>
+<p>Se <a href="/docs/getting-started/switching">Flytta från en annan app</a> för var du hittar exporten i varje app.</p>
+
+<h2>Klistra in en lista</h2>
+<p>Klistra in flera rader i inmatningsfältet så blir varje rad en uppgift. Samma regler gäller för <code>.txt</code>- och <code>.md</code>-filer och för <code>dolisty add-list</code>:</p>
+<ul>
+<li>Ett bindestreck, en asterisk, ett plustecken, en punkt, en siffra eller en kryssruta först på raden (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) markerar en uppgift; <code>[x]</code> är en slutförd uppgift.</li>
+<li>Rader som är indragna med tabbar eller mellanslag under en uppgift är dess deluppgifter.</li>
+<li>En rad som slutar med <code>:</code> och saknar bindestreck är en rubrik: ett projekt vid vänsterkanten, ett avsnitt under ett projekt.</li>
+<li>Rader utan bindestreck under en uppgift är dess anteckningar.</li>
+<li>Varje uppgiftsrad kan använda <a href="/docs/tasks/quick-add">snabbtilläggssyntax</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>skapar projektet <em>Trip to Lisbon</em> med avsnittet <em>Before</em>, uppgifterna under det med en deluppgift, och en uppgift utan avsnitt. <kbd>Ctrl</kbd> <kbd>Z</kbd> ångrar hela inklistringen.</p>

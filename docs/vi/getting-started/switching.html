@@ -1,0 +1,33 @@
+<!--
+title: Chuyển từ ứng dụng khác
+seo: Chuyển sang Dolisty từ Todoist, TickTick hoặc To Do
+description: Mang các việc vào Dolisty từ Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, một lịch hoặc danh sách văn bản, kèm việc con và lặp lại.
+-->
+<p>Dolisty nhập được từ hầu hết các ứng dụng việc cần làm, nên bạn có thể chuyển sang mà không phải gõ lại. Mọi thứ đều đi qua <span class="path">Cài đặt → Dữ liệu → Nhập…</span> (hoặc <code>dolisty import &lt;file&gt;</code> trên <a href="/docs/integrations/command-line">dòng lệnh</a>), và Dolisty tự nhận ra loại tệp. Các việc được nhập sẽ thêm vào những gì bạn đang có; không có gì bị thay thế.</p>
+
+<table>
+<thead><tr><th>Từ</th><th>Xuất ở đó</th><th>Những gì được chuyển sang</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Với mỗi dự án: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Việc, việc con, mục, mức ưu tiên, nhãn, ngày và lặp lại</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Danh sách, thư mục, nhãn, việc con, mức ưu tiên, ngày và lặp lại</td></tr>
+<tr><td>Microsoft To Do và Outlook</td><td>Trong Outlook: <span class="path">Import and Export → Export to a file → CSV</span> của thư mục Tasks</td><td>Tiêu đề, ngày đến hạn, ghi chú, danh mục và danh sách</td></tr>
+<tr><td>Any.do</td><td>Bản xuất CSV trong phần cài đặt của Any.do</td><td>Tiêu đề, ngày đến hạn và ghi chú</td></tr>
+<tr><td>Things 3, Apple Reminders, Google Tasks, ứng dụng ghi chú</td><td>Chọn các việc và sao chép chúng</td><td>Dán vào ô thêm việc: mỗi dòng một việc, các dòng thụt lề thành việc con</td></tr>
+<tr><td>Bất kỳ lịch nào</td><td>Một tệp <code>.ics</code></td><td>Việc cần làm và sự kiện thành các việc có ngày</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Cài đặt → Dữ liệu → Xuất JSON</span></td><td>Tất cả</td></tr>
+<tr><td>Một bảng tính</td><td>Lưu dạng CSV với một cột tên <em>title</em>, <em>task</em>, <em>name</em> hoặc <em>subject</em></td><td>Tiêu đề, cùng ngày đến hạn, giờ, mức ưu tiên, nhãn, ghi chú và trạng thái hoàn thành nếu có các cột đó</td></tr>
+</tbody>
+</table>
+
+<p>Xem <a href="/docs/data/import">Nhập</a> để biết chi tiết về từng định dạng.</p>
+
+<h2>Những điểm khác biệt</h2>
+<ul>
+<li><b>Không cần tài khoản.</b> Các việc của bạn nằm trong một tệp trên thiết bị. Để dùng nhiều thiết bị, hãy thiết lập <a href="/docs/sync">đồng bộ</a>.</li>
+<li><b>Label chính là nhãn.</b> Gõ chúng dưới dạng <code>@tag</code>. Chọn nhiều nhãn ở thanh bên để lọc kết hợp.</li>
+<li><b>Mức ưu tiên đi từ p1 (cao nhất) đến p4 (không có),</b> giống Todoist. Mức cao, trung bình và thấp của TickTick thành p1, p2 và p3.</li>
+<li><b>Hạn chót tách riêng với ngày đến hạn.</b> Gõ hạn chót trong dấu ngoặc nhọn: <code>{friday}</code>.</li>
+<li><b>Thêm nhanh gần giống của Todoist.</b> Xem <a href="/docs/tasks/quick-add">Thêm nhanh</a> để biết các điểm khác nhau.</li>
+</ul>
+
+<p>Các trang so sánh với <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> và <a href="https://dolisty.app/vs/any-do">Any.do</a> cho thấy Dolisty có gì và thiếu gì so với từng ứng dụng.</p>

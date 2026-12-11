@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ro" data-docs="/ro/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sincronizare gratuită Dolisty cu Google Calendar · Documentația Dolisty</title>
+<meta name="description" content="Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Sincronizare gratuită Dolisty cu Google Calendar · Documentația Dolisty">
+<meta property="og:description" content="Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.">
+<meta property="og:url" content="https://dolisty.app/ro/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentația Dolisty: ghiduri pentru fiecare funcție pe Windows, Mac, Linux, Android, iPhone și web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sincronizare gratuită Dolisty cu Google Calendar · Documentația Dolisty">
+<meta name="twitter:description" content="Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ro/docs/integrations/google-calendar#page","url":"https://dolisty.app/ro/docs/integrations/google-calendar","name":"Sincronizare cu Google Calendar și CalDAV","headline":"Sincronizare cu Google Calendar și CalDAV","description":"Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.","inLanguage":"ro","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentație","item":"https://dolisty.app/ro/docs"},{"@type":"ListItem","position":3,"name":"Integrări","item":"https://dolisty.app/ro/docs/integrations"},{"@type":"ListItem","position":4,"name":"Sincronizare cu Google Calendar","item":"https://dolisty.app/ro/docs/integrations/google-calendar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Costă ceva sincronizarea cu Google Calendar?","acceptedAnswer":{"@type":"Answer","text":"Nu. Dolisty folosește accesul CalDAV pe care îl are orice cont Google, cu o parolă de aplicație, nu API-ul plătit Google Calendar, și nu există niciun server Dolisty la mijloc."}},{"@type":"Question","name":"De ce are Dolisty nevoie de o parolă de aplicație și nu de parola mea Google?","acceptedAnswer":{"@type":"Answer","text":"Google nu permite aplicațiilor să se conecteze la calendare cu parola obișnuită. O parolă de aplicație funcționează doar pentru acest lucru, poate fi revocată oricând la myaccount.google.com/apppasswords și este păstrată pe computer (și în fișierul criptat al sincronizării prin cloud, dacă o folosiți)."}},{"@type":"Question","name":"Pot sincroniza pe telefon?","acceptedAnswer":{"@type":"Answer","text":"Sincronizarea calendarului rulează în aplicația pentru computer. Evenimentele sincronizate apar în Google Calendar pe telefon ca orice alte evenimente, iar sarcinile ajung în aplicația Dolisty de pe telefon prin sincronizarea proprie Dolisty."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Salt la conținut</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/ro/docs">Documentație</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Căutați în documentație"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Căutați în documentație</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funcții</a>
+      <a href="/app/" class="opt">Aplicația web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Limbă"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Română</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro" aria-current="true">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Descărcare</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Meniul documentației"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Secțiunile documentației">
+    <div class="tabs__in">
+      <a href="/ro/docs/getting-started">Primii pași</a>
+      <a href="/ro/docs/tasks">Sarcini</a>
+      <a href="/ro/docs/organize">Organizare</a>
+      <a href="/ro/docs/views">Vizualizări</a>
+      <a href="/ro/docs/focus">Concentrare și modul joc</a>
+      <a href="/ro/docs/sync">Sincronizare și partajare</a>
+      <a href="/ro/docs/integrations" aria-current="true">Integrări</a>
+      <a href="/ro/docs/data">Datele dumneavoastră</a>
+      <a href="/ro/docs/customize">Personalizare</a>
+      <a href="/ro/docs/help">Obțineți ajutor</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentație">
+    <nav>
+<a class="side__home" href="/ro/docs">Pagina principală a documentației</a>
+<details class="side__sec"><summary>Primii pași</summary><ul><li><a href="/ro/docs/getting-started">Prezentare generală</a></li><li><a href="/ro/docs/getting-started/install">Instalați Dolisty</a></li><li><a href="/ro/docs/getting-started/first-steps">Primele zece minute</a></li><li><a href="/ro/docs/getting-started/web-app">Aplicația web</a></li><li><a href="/ro/docs/getting-started/phone-apps">Aplicațiile pentru telefon</a></li><li><a href="/ro/docs/getting-started/switching">Mutarea din altă aplicație</a></li></ul></details>
+<details class="side__sec"><summary>Sarcini</summary><ul><li><a href="/ro/docs/tasks">Prezentare generală</a></li><li><a href="/ro/docs/tasks/quick-add">Adăugare rapidă</a></li><li><a href="/ro/docs/tasks/task-window">Fereastra sarcinii</a></li><li><a href="/ro/docs/tasks/subtasks-and-mind-map">Subsarcini și hartă mentală</a></li><li><a href="/ro/docs/tasks/dates-and-repeats">Date și repetări</a></li><li><a href="/ro/docs/tasks/reminders">Mementouri</a></li><li><a href="/ro/docs/tasks/notes-files-comments">Note, fișiere și comentarii</a></li><li><a href="/ro/docs/tasks/bulk-undo-history">Editare în bloc, anulare și istoric</a></li><li><a href="/ro/docs/tasks/templates">Șabloane</a></li></ul></details>
+<details class="side__sec"><summary>Organizare</summary><ul><li><a href="/ro/docs/organize">Prezentare generală</a></li><li><a href="/ro/docs/organize/smart-views">Vizualizări inteligente</a></li><li><a href="/ro/docs/organize/projects-and-sections">Proiecte, secțiuni și grupuri</a></li><li><a href="/ro/docs/organize/tags">Etichete</a></li><li><a href="/ro/docs/organize/filters">Filtre salvate</a></li></ul></details>
+<details class="side__sec"><summary>Vizualizări</summary><ul><li><a href="/ro/docs/views">Prezentare generală</a></li><li><a href="/ro/docs/views/list">Vizualizarea listă</a></li><li><a href="/ro/docs/views/board">Vizualizarea panou</a></li><li><a href="/ro/docs/views/calendar">Vizualizarea calendar</a></li><li><a href="/ro/docs/views/matrix">Matricea priorităților</a></li><li><a href="/ro/docs/views/timeline">Cronologie</a></li><li><a href="/ro/docs/views/plan-my-day">Planifică-mi ziua</a></li></ul></details>
+<details class="side__sec"><summary>Concentrare și modul joc</summary><ul><li><a href="/ro/docs/focus">Prezentare generală</a></li><li><a href="/ro/docs/focus/focus-timer">Cronometru de concentrare</a></li><li><a href="/ro/docs/focus/habits">Obiceiuri</a></li><li><a href="/ro/docs/focus/karma">Karma și realizări</a></li><li><a href="/ro/docs/focus/statistics">Statistici</a></li></ul></details>
+<details class="side__sec"><summary>Sincronizare și partajare</summary><ul><li><a href="/ro/docs/sync">Prezentare generală</a></li><li><a href="/ro/docs/sync/wifi-sync">Sincronizare prin Wi-Fi</a></li><li><a href="/ro/docs/sync/cloud-sync">Sincronizare prin cloud</a></li><li><a href="/ro/docs/sync/shared-projects">Proiecte partajate</a></li></ul></details>
+<details class="side__sec" open><summary>Integrări</summary><ul><li><a href="/ro/docs/integrations">Prezentare generală</a></li><li><a href="/ro/docs/integrations/integrations-page">Pagina Integrări <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/calendar-feeds">Fluxuri de calendar</a></li><li><a href="/ro/docs/integrations/google-calendar" aria-current="page">Sincronizare cu Google Calendar <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/assistant">Asistent (Ollama)</a></li><li><a href="/ro/docs/integrations/claude-mcp">Aplicații AI (MCP)</a></li><li><a href="/ro/docs/integrations/webhooks">Webhookuri <span class="dot-new" title="nou">nou</span></a></li><li><a href="/ro/docs/integrations/save-from-other-apps">Salvare din alte aplicații</a></li><li><a href="/ro/docs/integrations/command-line">Linia de comandă</a></li></ul></details>
+<details class="side__sec"><summary>Datele dumneavoastră</summary><ul><li><a href="/ro/docs/data">Prezentare generală</a></li><li><a href="/ro/docs/data/import">Import</a></li><li><a href="/ro/docs/data/export-and-backups">Export și copii de rezervă</a></li><li><a href="/ro/docs/data/privacy">Locul datelor și confidențialitate</a></li></ul></details>
+<details class="side__sec"><summary>Personalizare</summary><ul><li><a href="/ro/docs/customize">Prezentare generală</a></li><li><a href="/ro/docs/customize/themes-and-appearance">Teme și aspect</a></li><li><a href="/ro/docs/customize/languages">Limbi</a></li><li><a href="/ro/docs/customize/keyboard-shortcuts">Comenzi rapide de la tastatură</a></li><li><a href="/ro/docs/customize/settings">Referința setărilor</a></li></ul></details>
+<details class="side__sec"><summary>Obțineți ajutor</summary><ul><li><a href="/ro/docs/help">Prezentare generală</a></li><li><a href="/ro/docs/help/troubleshooting">Depanare</a></li><li><a href="/ro/docs/help/whats-new">Noutăți</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Cale de navigare"><ol><li><a href="/">Dolisty</a></li><li><a href="/ro/docs">Documentație</a></li><li><a href="/ro/docs/integrations">Integrări</a></li><li><span aria-current="page">Sincronizare cu Google Calendar</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Sincronizare cu Google Calendar și CalDAV</h1><span class="badge-new">Nou în 0.5.7</span>
+        <p class="lede">Sincronizare în ambele sensuri a oricărei vizualizări de calendar Dolisty cu Google Calendar, iCloud, Fastmail sau Nextcloud, inclusiv sarcini pe mai multe zile, fără API plătit.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty 0.5.7 poate ține orice vizualizare de calendar la zi cu un calendar din Google, iCloud, Fastmail, Nextcloud sau orice alt server CalDAV. Deschideți <span class="path">Următoare</span> în vizualizarea calendar, sincronizați-o, iar acele sarcini apar în Google Calendar pe telefon, pe web și în orice aplicație care îl citește. Modificările pe care le faceți acolo revin în Dolisty. Comunică cu Google așa cum au făcut-o mereu aplicațiile de calendar (CalDAV, cu o parolă de aplicație), nu prin API-ul plătit Google Calendar, și nu are nevoie de niciun server Dolisty.</p>
+
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platformă"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows, Mac și Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios web">Telefoane și web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows, Mac și Linux</p>
+<p>Sincronizarea calendarului se află în aplicația pentru computer. Rulează cât timp Dolisty este deschis.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios web"><p class="os-tabs__label">Telefoane și web</p>
+<p>Sincronizarea calendarului există doar în aplicațiile pentru Windows, Mac și Linux. Configurați-o pe un computer: sarcinile sincronizate apar apoi și în Google Calendar pe telefon. Dacă folosiți <a href="/ro/docs/sync/cloud-sync">sincronizarea prin cloud</a>, setările de sincronizare a calendarului ajung pe celelalte computere în fișierul criptat.</p>
+</div>
+</div>
+
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Porniți de la o vizualizare de calendar</h2>
+<ol class="steps">
+<li>Deschideți lista pe care o vreți în calendar, de exemplu <span class="path">Următoare</span>, un proiect, o etichetă sau un filtru salvat, și comutați-o la <a href="/ro/docs/views/calendar">vizualizarea calendar</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Faceți clic pe <span class="path">Sincronizează…</span> în capătul drept al barei calendarului și alegeți <span class="path">Sincronizează cu Google Calendar…</span> sau <span class="path">Sincronizează cu iCloud, Fastmail, Nextcloud sau CalDAV…</span>.</li>
+<li>Dolisty deschide <span class="path">Setări → Sincronizare calendar</span>, cu acea vizualizare deja aleasă la <span class="path">Vizualizare calendar</span> și serviciul la <span class="path">Sincronizează cu</span>.</li>
+</ol>
+<p>După ce o vizualizare se sincronizează, butonul ei afișează <span class="path">Sincronizat · N</span>. Puteți porni și din <span class="path">Setări → Sincronizare calendar</span> și alege vizualizarea acolo: Toate sarcinile, Următoare, Azi, Inbox, Cândva, orice proiect, orice filtru salvat sau orice etichetă.</p>
+
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Conectați Google Calendar</h2>
+<p>Google permite accesul aplicațiilor de calendar cu o <em>parolă de aplicație</em>, o parolă separată doar pentru Dolisty, pe care o puteți revoca oricând. Este gratuită și nu necesită un proiect Google Cloud.</p>
+<ol class="steps">
+<li>Activați verificarea în doi pași pentru contul Google, dacă nu este deja activă. Apoi faceți clic pe <span class="path">Creează o parolă pentru aplicație</span> în Dolisty, care deschide <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, și creați una numită Dolisty.</li>
+<li>Completați <span class="path">Adresă Gmail</span> și <span class="path">Parolă de aplicație</span>.</li>
+<li>Opțional, pentru alte calendare decât cel principal: deschideți <span class="path">Alege calendarele de sincronizat</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), bifați calendarele și faceți clic pe <span class="path">Salvați</span>. Apoi lipiți ID-urile lor în <span class="path">Alte calendare</span>, câte unul pe rând. ID-ul unui calendar îl găsiți în Google Calendar la <span class="path">Setări → calendarul → Integrează calendarul → ID-ul calendarului</span>. Calendarul principal este găsit fără acest pas.</li>
+<li>Faceți clic pe <span class="path">Caută calendare</span>.</li>
+<li>Alegeți calendarul Google pentru vizualizarea selectată și faceți clic pe <span class="path">Pornește sincronizarea calendarului</span>.</li>
+</ol>
+<p>Pentru a sincroniza mai multe proiecte deodată, fiecare cu propriul calendar Google, folosiți în schimb <span class="path">Proiectele și calendarele lor Google</span>: bifați proiectele, alegeți un calendar pentru fiecare și faceți clic pe <span class="path">Începe sincronizarea proiectelor bifate</span>. <span class="path">Proiect nou pentru:</span> creează un proiect Dolisty pentru un calendar Google care nu are încă unul.</p>
+<div class="callout warn"><p><b>Bine de știut.</b> Calendarele Google conțin doar evenimente, nu și sarcini. Calendarele Google noi trebuie create mai întâi în Google Calendar. Conturile de serviciu și de școală blochează adesea parolele de aplicație; întrebați administratorul sau folosiți un <a href="/ro/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">fișier .ics în timp real</a>. Dacă Google refuză vreodată conexiunea, Dolisty vă spune și vă sugerează în schimb fișierul în timp real.</p></div>
+
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud și alte servere CalDAV</h2>
+<p>Alegeți serviciul la <span class="path">Sincronizează cu</span>, conectați-vă cu numele contului și o parolă de aplicație (iCloud și Fastmail o creează în setările contului; Nextcloud la <span class="path">Setări → Securitate</span>), faceți clic pe <span class="path">Caută calendare</span>, alegeți unul și faceți clic pe <span class="path">Pornește sincronizarea calendarului</span>. <span class="path">Alt CalDAV</span> cere și adresa serverului.</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Ce se sincronizează</h2>
+<ul>
+<li>Sarcinile vizualizării sincronizate și nimic altceva.</li>
+<li>Titlul, notele, data și ora, durata, prioritatea, etichetele (ca categorii) și repetările.</li>
+<li>Sarcinile cu oră devin evenimente de <a href="/ro/docs/tasks/dates-and-repeats#durations">lungimea</a> lor. Sarcinile doar cu dată devin evenimente de o zi întreagă. O sarcină cu o durată de mai multe zile sau cu un termen limită după dată devine un eveniment care se întinde pe acele zile.</li>
+<li>Modificările din oricare aplicație: mutarea unui eveniment schimbă data și ora sarcinii, redenumirea lui redenumește sarcina. Când s-a modificat în ambele părți, câștigă modificarea mai nouă.</li>
+</ul>
+<p>Dolisty caută modificări la fiecare 60 de secunde și trimite modificările dumneavoastră la circa 3 secunde după ce le faceți. Fiecare sincronizare are <span class="path">Sincronizați acum</span> și <span class="path">Oprire</span>. Oprirea lasă calendarul așa cum este.</p>
+
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Evenimente ca sarcini</h2>
+<p><span class="path">Setări → Sincronizare calendar → Evenimente din calendar</span> decide ce se întâmplă cu evenimentele create în cealaltă aplicație:</p>
+<ul>
+<li><b>Arată-le lângă sarcini</b> (implicit): apar estompate în vizualizările de calendar ale Dolisty, ca <a href="/ro/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendarele pe care le urmăriți</a>.</li>
+<li><b>Fiecare eveniment este o sarcină</b>: fiecare eveniment dintr-un calendar sincronizat devine o sarcină, iar fiecare sarcină cu dată este un eveniment (de o zi întreagă dacă nu are oră). Bifarea unei sarcini îi păstrează evenimentul.</li>
+</ul>
+
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Întrebări</h2>
+<details class="faq"><summary>Costă ceva sincronizarea cu Google Calendar?</summary>
+<p>Nu. Dolisty folosește accesul CalDAV pe care îl are orice cont Google, cu o parolă de aplicație, nu API-ul plătit Google Calendar, și nu există niciun server Dolisty la mijloc.</p></details>
+<details class="faq"><summary>De ce are Dolisty nevoie de o parolă de aplicație și nu de parola mea Google?</summary>
+<p>Google nu permite aplicațiilor să se conecteze la calendare cu parola obișnuită. O parolă de aplicație funcționează doar pentru acest lucru, poate fi revocată oricând la myaccount.google.com/apppasswords și este păstrată pe computer (și în fișierul criptat al sincronizării prin cloud, dacă o folosiți).</p></details>
+<details class="faq"><summary>Pot sincroniza pe telefon?</summary>
+<p>Sincronizarea calendarului rulează în aplicația pentru computer. Evenimentele sincronizate apar în Google Calendar pe telefon ca orice alte evenimente, iar sarcinile ajung în aplicația Dolisty de pe telefon prin <a href="/ro/docs/sync">sincronizarea proprie Dolisty</a>.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Actualizat 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/ro/integrations/google-calendar.html">Editați această pagină pe GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ceva greșit sau lipsă? Spuneți-ne</a>
+      </div>
+      <nav class="pager" aria-label="Pagina anterioară și următoare">
+        <a class="pager__prev" href="/ro/docs/integrations/calendar-feeds" rel="prev"><span>Anterioară</span><b>Fluxuri de calendar</b></a>
+        <a class="pager__next" href="/ro/docs/integrations/assistant" rel="next"><span>Următoare</span><b>Asistent (Ollama)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Pe această pagină">
+    <p class="toc__title">Pe această pagină</p>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Porniți de la o vizualizare de calendar</a></li><li class="l2"><a href="#connect-google-calendar">Conectați Google Calendar</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud și alte servere CalDAV</a></li><li class="l2"><a href="#what-syncs">Ce se sincronizează</a></li><li class="l2"><a href="#events-as-tasks">Evenimente ca sarcini</a></li><li class="l2"><a href="#questions">Întrebări</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nu s-a găsit nimic pentru „{q}”. Încercați alt cuvânt sau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;întrebați pe GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Căutați în documentație">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Căutați în documentație, de ex. repetare, sincronizare, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Căutați în documentație"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tastați pentru a căuta în toate paginile sau mergeți la o secțiune:</p>
+        <div class="search__quick"><a href="/ro/docs/getting-started">Primii pași</a><a href="/ro/docs/tasks">Sarcini</a><a href="/ro/docs/organize">Organizare</a><a href="/ro/docs/views">Vizualizări</a><a href="/ro/docs/focus">Concentrare și modul joc</a><a href="/ro/docs/sync">Sincronizare și partajare</a><a href="/ro/docs/integrations">Integrări</a><a href="/ro/docs/data">Datele dumneavoastră</a><a href="/ro/docs/customize">Personalizare</a><a href="/ro/docs/help">Obțineți ajutor</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratuit și open source, sub licența MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/ro/docs">Documentație</a>
+      <a href="/ro/docs/help">Obțineți ajutor</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Trimiteți feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versiuni</a>
+      <a href="/feature-gaps">Funcții lipsă</a>
+      <a href="/trust">Confidențialitate și încredere</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Limbă"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Română</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro" aria-current="true">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/google-calendar" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/google-calendar" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

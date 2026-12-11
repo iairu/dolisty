@@ -1,0 +1,51 @@
+<!--
+title: Фільтри й мова запитів
+nav: Збережені фільтри
+seo: Збережені фільтри й мова запитів фільтрів
+description: Збережіть будь-який пошук як список на бічній панелі мовою запитів Dolisty: дати, крайні терміни, пріоритети, проєкти, мітки, виконавці, «і», «або», «не».
+-->
+<p>Фільтр — це збережений пошук, що показується на бічній панелі як окремий список: <em>термінова робота</em>, <em>чекаю на інших</em>, <em>швидкі перемоги</em>. Його завдання беруться з усіх проєктів і оновлюються, коли завдання змінюються.</p>
+
+<h2>Створення фільтра</h2>
+<ol class="steps">
+<li>Натисніть <span class="path">+ Фільтр</span> на бічній панелі.</li>
+<li>Дайте йому назву й введіть запит. Діалог рахує відповідні завдання просто під час введення.</li>
+<li>Або почніть із готового: <span class="path">Терміново</span>, <span class="path">Цей тиждень</span>, <span class="path">Незабаром крайні терміни</span>, <span class="path">Швидкі перемоги</span>, <span class="path">Без дати</span>, <span class="path">Очікування</span> або <span class="path">Призначені мені</span>.</li>
+<li>Натисніть <span class="path">Зберегти фільтр</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Діалог нового фільтра з назвою, запитом (today | overdue) &amp; p1, кількістю відповідних завдань, довідкою із синтаксису й готовими фільтрами" style="width:min(100%,560px)"></figure>
+<p>Клацніть фільтр на бічній панелі правою кнопкою, щоб вибрати <span class="path">Змінити фільтр</span> або <span class="path">Видалити фільтр</span>. Фільтри також працюють у <a href="/docs/integrations/command-line">командному рядку</a> (<code>dolisty list "@work &amp; p1"</code>) і в <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Мова запитів</h2>
+<p>Поєднуйте умови за допомогою <code>&amp;</code> (і), <code>|</code> (або) і <code>!</code> (не) та групуйте їх дужками. Умови пишуться англійською на будь-якій мові інтерфейсу.</p>
+<table>
+<thead><tr><th>Умова</th><th>Що знаходить</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>За датою виконання</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Завдання з терміном у цьому проміжку</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Завдання з терміном у певну дату, до чи після неї</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>За крайнім терміном</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>За пріоритетом</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>У проєкті чи розділі</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>За міткою</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>За виконавцем у <a href="/docs/sync/shared-projects">спільних проєктах</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Повторювані, відкладені на «Колись» або підзавдання</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Завдання з нотатками, файлами чи коментарями</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>З часом чи без нього, з тривалістю</td></tr>
+<tr><td><code>completed</code></td><td>Виконані завдання (інакше лише відкриті)</td></tr>
+<tr><td><code>search: words</code> або будь-які інші слова</td><td>Завдання, у назві чи нотатках яких є ці слова</td></tr>
+</tbody>
+</table>
+
+<h2>Приклади</h2>
+<table>
+<thead><tr><th>Запит</th><th>Що показує</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Термінове й важливе, зараз</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Завдання з міткою work поза проєктом Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Крайні терміни, що наближаються</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Завдання з оціненою тривалістю, які ще треба запланувати</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>На що ви чекаєте</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Завдання, на які ще ніхто не дивився</td></tr>
+</tbody>
+</table>

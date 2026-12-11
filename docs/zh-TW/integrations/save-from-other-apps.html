@@ -1,0 +1,41 @@
+<!--
+title: 從其他 App 儲存
+seo: 把網頁、電子郵件和文字存到 Dolisty
+description: 把網頁、選取的文字、電子郵件或分享的訊息變成 Dolisty 任務：「儲存到 Dolisty」書籤、.eml 檔案、Mac 服務選單和分享選單。
+-->
+<p>你儲存的任何內容都會以任務的形式進入<a href="/docs/organize/smart-views#inbox">收件匣</a>：包含標題、連結，以及放在備註中的選取文字或訊息。</p>
+
+<h2>從瀏覽器：「儲存到 Dolisty」書籤</h2>
+<ol class="steps">
+<li>開啟 <span class="path">設定 → 從其他 App 儲存</span>，並點一下<span class="path">複製「儲存到 Dolisty」書籤</span>。</li>
+<li>在瀏覽器中建立一個新書籤（用 <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> 顯示書籤列），命名為<em>儲存到 Dolisty</em>，並把複製的文字貼上作為它的網址。</li>
+<li>在任何頁面上點一下這個書籤。頁面的標題、網址和你選取的任何文字就會變成一個任務。</li>
+</ol>
+<p>這個書籤在每種瀏覽器中都能使用，會傳送到 Windows、Linux 或 Mac App（如果 App 已關閉，會自動啟動），或傳送到網頁 App。它在背後會開啟一個 <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> 連結，腳本和其他 App 也可以開啟這種連結；網頁 App 則會從 <code>https://dolisty.app/app/?add&amp;title=…</code> 讀取相同的欄位。</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="設定中的資料和從其他 App 儲存，含有複製「儲存到 Dolisty」書籤的按鈕" style="width:min(100%,820px)"></figure>
+
+<h2>電子郵件</h2>
+<p>把電子郵件儲存為 <code>.eml</code> 檔案，然後拖放到 Dolisty 的視窗上：主旨會成為標題，寄件者、日期和郵件內容會放進備註。你可以直接從 Thunderbird 或 Apple 郵件把郵件拖出來，或在 Gmail 中使用<span class="path">下載郵件</span>、在網頁版 Outlook 中使用<span class="path">另存新檔</span>。</p>
+
+<h2>各平台</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>服務選單：</b>在任何 App 中選取文字，然後選擇 <span class="path">App 選單 → 服務 → 儲存到 Dolisty</span>，或在文字上按右鍵並選擇 <span class="path">服務 → 儲存到 Dolisty</span>。</li>
+<li><b>電子郵件：</b>從 Finder 用 Dolisty 開啟 <code>.eml</code> 檔案，或把它拖放到 Dock 中的 Dolisty 圖示上。</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows 和 Linux">
+<p>安裝程式會註冊 <code>dolisty:</code> 連結類型，讓書籤和腳本能開啟 Dolisty。把 <code>.eml</code> 檔案拖放到視窗上即可。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>在任何 App 中點一下<span class="path">分享</span>並選擇 <span class="path">Dolisty</span>：網頁、電子郵件或訊息就會變成任務。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 和 iPad">
+<p>在 Safari 中使用書籤：把它加入書籤，然後在瀏覽某個頁面時從書籤中開啟它。它會開啟網頁 App；如果已註冊連結類型，則會開啟原生 App。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Android 上已安裝的網頁 App 會出現在分享選單中。沒有安裝桌面 App 時，書籤會開啟網頁 App。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>手機上的語音輸入和電腦上的全域快速新增快速鍵，也是快速加入任務的方式；請參閱<a href="/docs/tasks/quick-add#where-to-type">快速新增</a>。</p>

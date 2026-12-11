@@ -1,0 +1,70 @@
+<!--
+title: Швидке додавання
+seo: Синтаксис швидкого додавання: дати, пріоритети, повтори
+description: Вводьте завдання одним рядком: Dolisty розпізнає в ньому дати, час, пріоритети p1–p4, #проєкти, @мітки, +людей, повтори, {крайні терміни} і тривалість.
+-->
+<p>Швидке додавання перетворює один рядок тексту на повноцінне завдання. Введіть його так, як сказали б уголос, натисніть <kbd>Enter</kbd> — і Dolisty вийме подробиці з назви.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>стає завданням <em>Draft the landing page copy</em> на п’ятницю о 10:00, тривалістю дві години, з пріоритетом 2, у проєкті Website, з міткою <em>writing</em> і крайнім терміном 15 грудня.</p>
+
+<h2>Де вводити</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux і веб">
+<ul>
+<li><b>Поле додавання</b> вгорі кожного списку (<kbd>N</kbd> переходить до нього). Завдання, додане всередині проєкту, розділу чи мітки, потрапляє туди.</li>
+<li><b>Швидке додавання</b> над поточною сторінкою: натисніть <kbd>Q</kbd>.</li>
+<li><b>З будь-якого застосунку</b> (Windows і Linux): натисніть <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>, поки Dolisty працює, навіть із системного трею. Змінити чи вимкнути комбінацію можна в <span class="path">Налаштування → Швидке додавання звідусіль</span>. У Linux це працює в сеансах X11; у Wayland призначте команду <code>dolisty --quick-add</code> клавіші в налаштуваннях клавіатури свого робочого середовища.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li><b>Поле додавання</b> вгорі кожного списку (<kbd>N</kbd> або <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Швидке додавання</b> над поточною сторінкою: натисніть <kbd>Q</kbd>.</li>
+<li><b>З будь-якого застосунку:</b> натисніть <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd>, поки Dolisty працює (він може лишатися в рядку меню із закритим вікном). Змінити комбінацію можна в <span class="path">Налаштування → Швидке додавання звідусіль</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android та iPhone">
+<p>Вводьте текст у поле вгорі будь-якого списку. Під полем живий попередній перегляд показує, що розпізнав Dolisty (дату, проєкт, пріоритет тощо), ще до того, як ви додасте завдання. Торкніться мікрофона, щоб натомість продиктувати завдання; див. <a href="/docs/getting-started/phone-apps">Застосунки для телефона</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Що розпізнає Dolisty</h2>
+<table>
+<thead><tr><th>Ви вводите</th><th>Значення</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Дата виконання</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Найближчий такий день</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Дата відносно сьогодні</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Календарна дата</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Час</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Пріоритет, p1 найвищий; p4 означає без пріоритету</td></tr>
+<tr><td><code>#Work</code></td><td>Проєкт (створюється, якщо його немає)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Проєкт із пробілами; наявний проєкт спрацює й без лапок</td></tr>
+<tr><td><code>@errands</code></td><td>Мітка (можна кілька)</td></tr>
+<tr><td><code>+Anna</code></td><td>Виконавець Anna у <a href="/docs/sync/shared-projects">спільному проєкті</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Повтор</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Крайній термін</a>, окремо від дати виконання</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Тривалість</a></td></tr>
+<tr><td><code>!</code> на початку</td><td>Нотатка без прапорця</td></tr>
+</tbody>
+</table>
+<p>Слова, яких Dolisty не розуміє, лишаються в назві. Слова швидкого додавання англійські в будь-якій мові інтерфейсу, тож <code>tomorrow</code> працює й в українському інтерфейсі.</p>
+
+<h2>Приклади</h2>
+<table>
+<thead><tr><th>Введено</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Завтра, пріоритет 1, проєкт Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Повторюється щоп’ятниці о 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Починається сьогодні, потім кожні три дні після позначення виконаним</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Без дати виконання, крайній термін 30 квітня, тривалість три години</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Нотатка в проєкті Home, без прапорця</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Виконавець Mira, на п’ятницю</td></tr>
+</tbody>
+</table>
+
+<h2>Нотатки без прапорця</h2>
+<p>Завдання, назва якого починається з <code>!</code>, показується як нотатка: без кільця, без карми, без потреби щось виконувати. Використовуйте це для інформації, що має бути в списку, як-от код від дверей чи посилання.</p>
+
+<h2>Вставлення багатьох завдань одразу</h2>
+<p>Вставте кілька рядків у поле додавання — і кожен рядок стане завданням. Списки з маркерами (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) чи відступами зберігають свою структуру: рядки з відступом стають підзавданнями, а рядок, що закінчується на <code>:</code>, — проєктом чи розділом. У кожному рядку можна використовувати синтаксис швидкого додавання. <kbd>Ctrl</kbd> <kbd>Z</kbd> скасовує все вставлення. Див. <a href="/docs/data/import#paste-a-list">Вставлення списку</a>.</p>

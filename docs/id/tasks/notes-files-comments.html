@@ -1,0 +1,32 @@
+<!--
+title: Catatan, file, dan komentar
+seo: Catatan tugas dalam Markdown, lampiran, dan komentar
+description: Tulis catatan Markdown di tugas mana pun, lampirkan file dengan pratinjau gambar dan teks, dan simpan utas komentar yang bisa dicari, dengan nama penulis di proyek bersama.
+-->
+<h2>Catatan</h2>
+<p>Setiap tugas memiliki catatan, yang ditulis dalam Markdown. Buka tugas, klik <span class="path">Edit</span> di samping <span class="path">Catatan</span>, tulis, lalu klik <span class="path">Selesai</span> untuk melihatnya dalam format jadi. Daftar tugas menampilkan <em>Catatan</em> di samping tugas yang memilikinya.</p>
+<table>
+<thead><tr><th>Ketik</th><th>Tampil sebagai</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Judul</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>tebal</b>, <em>miring</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> atau <code>1. item</code></td><td>Daftar</td></tr>
+<tr><td><code>[text](https://example.com)</code> atau alamat polos</td><td>Tautan yang terbuka di peramban Anda</td></tr>
+</tbody>
+</table>
+<p>Catatan ikut dicari oleh pencarian di bilah samping dan oleh <a href="/docs/organize/filters">filter</a> <code>has notes</code>. Email yang disimpan ke Dolisty mempertahankan pengirim, tanggal, dan isi pesan di catatan; lihat <a href="/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a>.</p>
+
+<h2>File</h2>
+<p>Di desktop dan aplikasi web, klik <span class="path">Lampirkan file…</span> di bawah <span class="path">File</span>. Gambar dan file teks ditampilkan pratinjaunya di dalam tugas dan terbuka lebih besar saat diklik; file lain terbuka di aplikasinya sendiri dengan <span class="path">Buka</span>. <span class="path">Hapus</span> melepas file dari tugas.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>File disalin ke folder data Dolisty, di sebelah <code>data.json</code>, sehingga tetap bersama tugas meskipun Anda menghapus file aslinya. Lihat <a href="/docs/data/privacy#where-your-data-is">lokasi folder itu</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>File disimpan di penyimpanan peramban, hingga beberapa megabita secara keseluruhan. <span class="path">Unduh</span> menyimpannya kembali.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>File lampiran tidak disinkronkan oleh <a href="/docs/sync/cloud-sync">sinkronisasi cloud</a>, yang hanya membawa tugas, proyek, dan filter. Simpan file besar atau file bersama di folder bersama, lalu tempelkan tautannya di catatan.</p></div>
+
+<h2>Komentar</h2>
+<p>Di bawah <span class="path">Komentar</span>, tulis di <span class="path">Tulis komentar</span> lalu klik <span class="path">Komentar</span> (atau tekan <kbd>Enter</kbd>). Setiap komentar diberi tanggal dan bisa dihapus. Kolom pencarian di atasnya menemukan kata dalam utas yang panjang, dan filter <code>has comments</code> menemukan tugas yang memiliki komentar. Di <a href="/docs/sync/shared-projects">proyek bersama</a>, setiap komentar menampilkan siapa penulisnya, dari nama yang diatur di <span class="path">Pengaturan → Proyek bersama → Nama Anda</span>.</p>

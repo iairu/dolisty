@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja" data-docs="/ja/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty ドキュメント:すべての機能のガイド</title>
+<meta name="description" content="無料でオープンソースの ToDo リストアプリ Dolisty のインストールと使い方。クイック追加、サブタスク、ビュー、リマインダー、同期、連携、設定。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/ja/docs">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty ドキュメント:すべての機能のガイド">
+<meta property="og:description" content="無料でオープンソースの ToDo リストアプリ Dolisty のインストールと使い方。クイック追加、サブタスク、ビュー、リマインダー、同期、連携、設定。">
+<meta property="og:url" content="https://dolisty.app/ja/docs">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty ドキュメント: Windows、Mac、Linux、Android、iPhone、Web でのすべての機能のガイド。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty ドキュメント:すべての機能のガイド">
+<meta name="twitter:description" content="無料でオープンソースの ToDo リストアプリ Dolisty のインストールと使い方。クイック追加、サブタスク、ビュー、リマインダー、同期、連携、設定。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://dolisty.app/ja/docs#page","url":"https://dolisty.app/ja/docs","name":"Dolisty ドキュメント","headline":"Dolisty ドキュメント","description":"無料でオープンソースの ToDo リストアプリ Dolisty のインストールと使い方。クイック追加、サブタスク、ビュー、リマインダー、同期、連携、設定。","inLanguage":"ja","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"translationOfWork":{"@id":"https://dolisty.app/docs#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"ドキュメント","item":"https://dolisty.app/ja/docs"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">本文へスキップ</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/ja/docs">ドキュメント</a>
+    <button type="button" class="search-btn" data-search-open aria-label="ドキュメントを検索"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>ドキュメントを検索</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">機能</a>
+      <a href="/app/" class="opt">Web アプリ</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="言語"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>日本語</span></summary><ul><li><a href="/docs" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/docs" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">ダウンロード</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="ドキュメントのメニュー"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="ドキュメントのセクション">
+    <div class="tabs__in">
+      <a href="/ja/docs/getting-started">はじめに</a>
+      <a href="/ja/docs/tasks">タスク</a>
+      <a href="/ja/docs/organize">整理</a>
+      <a href="/ja/docs/views">ビュー</a>
+      <a href="/ja/docs/focus">集中とゲームモード</a>
+      <a href="/ja/docs/sync">同期と共有</a>
+      <a href="/ja/docs/integrations">連携</a>
+      <a href="/ja/docs/data">データ</a>
+      <a href="/ja/docs/customize">カスタマイズ</a>
+      <a href="/ja/docs/help">ヘルプ</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="ドキュメント">
+    <nav>
+<a class="side__home on" href="/ja/docs" aria-current="page">ドキュメントのホーム</a>
+<details class="side__sec"><summary>はじめに</summary><ul><li><a href="/ja/docs/getting-started">概要</a></li><li><a href="/ja/docs/getting-started/install">Dolisty をインストールする</a></li><li><a href="/ja/docs/getting-started/first-steps">最初の10分</a></li><li><a href="/ja/docs/getting-started/web-app">Web アプリ</a></li><li><a href="/ja/docs/getting-started/phone-apps">スマートフォンアプリ</a></li><li><a href="/ja/docs/getting-started/switching">ほかのアプリから移行する</a></li></ul></details>
+<details class="side__sec"><summary>タスク</summary><ul><li><a href="/ja/docs/tasks">概要</a></li><li><a href="/ja/docs/tasks/quick-add">クイック追加</a></li><li><a href="/ja/docs/tasks/task-window">タスクウィンドウ</a></li><li><a href="/ja/docs/tasks/subtasks-and-mind-map">サブタスクとマインドマップ</a></li><li><a href="/ja/docs/tasks/dates-and-repeats">日付と繰り返し</a></li><li><a href="/ja/docs/tasks/reminders">リマインダー</a></li><li><a href="/ja/docs/tasks/notes-files-comments">メモ、ファイル、コメント</a></li><li><a href="/ja/docs/tasks/bulk-undo-history">一括編集、元に戻す、履歴</a></li><li><a href="/ja/docs/tasks/templates">テンプレート</a></li></ul></details>
+<details class="side__sec"><summary>整理</summary><ul><li><a href="/ja/docs/organize">概要</a></li><li><a href="/ja/docs/organize/smart-views">スマートビュー</a></li><li><a href="/ja/docs/organize/projects-and-sections">プロジェクト、セクション、グループ</a></li><li><a href="/ja/docs/organize/tags">タグ</a></li><li><a href="/ja/docs/organize/filters">保存したフィルター</a></li></ul></details>
+<details class="side__sec"><summary>ビュー</summary><ul><li><a href="/ja/docs/views">概要</a></li><li><a href="/ja/docs/views/list">リストビュー</a></li><li><a href="/ja/docs/views/board">ボードビュー</a></li><li><a href="/ja/docs/views/calendar">カレンダービュー</a></li><li><a href="/ja/docs/views/matrix">優先度マトリックス</a></li><li><a href="/ja/docs/views/timeline">タイムライン</a></li><li><a href="/ja/docs/views/plan-my-day">1日の計画</a></li></ul></details>
+<details class="side__sec"><summary>集中とゲームモード</summary><ul><li><a href="/ja/docs/focus">概要</a></li><li><a href="/ja/docs/focus/focus-timer">集中タイマー</a></li><li><a href="/ja/docs/focus/habits">習慣</a></li><li><a href="/ja/docs/focus/karma">カルマと実績</a></li><li><a href="/ja/docs/focus/statistics">統計</a></li></ul></details>
+<details class="side__sec"><summary>同期と共有</summary><ul><li><a href="/ja/docs/sync">概要</a></li><li><a href="/ja/docs/sync/wifi-sync">Wi-Fi 同期</a></li><li><a href="/ja/docs/sync/cloud-sync">クラウド同期</a></li><li><a href="/ja/docs/sync/shared-projects">共有プロジェクト</a></li></ul></details>
+<details class="side__sec"><summary>連携</summary><ul><li><a href="/ja/docs/integrations">概要</a></li><li><a href="/ja/docs/integrations/integrations-page">連携ページ <span class="dot-new" title="新着">新着</span></a></li><li><a href="/ja/docs/integrations/calendar-feeds">カレンダーフィード</a></li><li><a href="/ja/docs/integrations/google-calendar">Google カレンダーとの同期 <span class="dot-new" title="新着">新着</span></a></li><li><a href="/ja/docs/integrations/assistant">アシスタント(Ollama)</a></li><li><a href="/ja/docs/integrations/claude-mcp">AI アプリ(MCP)</a></li><li><a href="/ja/docs/integrations/webhooks">Webhook <span class="dot-new" title="新着">新着</span></a></li><li><a href="/ja/docs/integrations/save-from-other-apps">ほかのアプリから保存</a></li><li><a href="/ja/docs/integrations/command-line">コマンドライン</a></li></ul></details>
+<details class="side__sec"><summary>データ</summary><ul><li><a href="/ja/docs/data">概要</a></li><li><a href="/ja/docs/data/import">インポート</a></li><li><a href="/ja/docs/data/export-and-backups">エクスポートとバックアップ</a></li><li><a href="/ja/docs/data/privacy">データの場所とプライバシー</a></li></ul></details>
+<details class="side__sec"><summary>カスタマイズ</summary><ul><li><a href="/ja/docs/customize">概要</a></li><li><a href="/ja/docs/customize/themes-and-appearance">テーマと外観</a></li><li><a href="/ja/docs/customize/languages">言語</a></li><li><a href="/ja/docs/customize/keyboard-shortcuts">キーボードショートカット</a></li><li><a href="/ja/docs/customize/settings">設定リファレンス</a></li></ul></details>
+<details class="side__sec"><summary>ヘルプ</summary><ul><li><a href="/ja/docs/help">概要</a></li><li><a href="/ja/docs/help/troubleshooting">トラブルシューティング</a></li><li><a href="/ja/docs/help/whats-new">新機能</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">Dolisty</a></li><li><span aria-current="page">ドキュメント</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Dolisty ドキュメント</h1>
+        <p class="lede">無料でオープンソースの ToDo リストアプリ Dolisty のインストールと使い方。クイック追加、サブタスク、ビュー、リマインダー、同期、連携、設定。</p>
+      </header>
+      <div class="prose">
+<p>Dolisty は、Windows、macOS、Linux、Android、iPhone と iPad、そして Web で使える、無料でオープンソースの ToDo リストアプリ兼タスク管理アプリです。タスクは自分のデバイス上の1つのファイルに保存され、アカウントは不要で、デバイス間の同期はエンドツーエンドで暗号化されます。このドキュメントでは、すべての機能を手順を追って説明し、プラットフォームによって異なる点も紹介します。</p>
+
+<figure>
+  <img src="/assets/docs/desktop-today.webp" alt="デスクトップ版 Dolisty の今日ビュー:期限切れと今日が期限のタスク、入れ子のサブタスク、サイドバーのタグとプロジェクト" width="1240" height="800" loading="lazy" decoding="async">
+  <figcaption>デスクトップアプリの今日ビュー。このドキュメントのスクリーンショットはすべてアプリのデモデータを使っています。</figcaption>
+</figure>
+
+<h2 id="start-here"><a class="anchor" href="#start-here" aria-hidden="true" tabindex="-1">#</a>はじめに</h2>
+<div class="cards big">
+  <a class="card" href="/ja/docs/getting-started/install"><b>Dolisty をインストールする</b><span>Windows、Mac、Linux、Android、iPhone 用にダウンロードするか、ブラウザーで開きます。</span></a>
+  <a class="card" href="/ja/docs/getting-started/first-steps"><b>最初の10分</b><span>タスクを追加し、プロジェクトを作り、ビューを切り替えて、完了にチェックを入れましょう。</span></a>
+  <a class="card" href="/ja/docs/tasks/quick-add"><b>クイック追加の書き方</b><span>日付、時刻、優先度、プロジェクト、タグ、繰り返しを1行で入力できます。</span></a>
+  <a class="card" href="/ja/docs/getting-started/switching"><b>ほかのアプリから移行する</b><span>Todoist、TickTick、Microsoft To Do などからタスクを移せます。</span></a>
+</div>
+
+<h2 id="find-your-way-around"><a class="anchor" href="#find-your-way-around" aria-hidden="true" tabindex="-1">#</a>ドキュメントの使い方</h2>
+<p>ドキュメントはセクションに分かれていて、ヘッダーの下にタブとして表示されます。各セクションには概要と機能ごとのページがあり、左のサイドバーに一覧表示されます。右側の一覧を使うと、今いるページ内の各部分に移動できます。<kbd>Ctrl</kbd> <kbd>K</kbd>(Mac では <kbd>⌘</kbd> <kbd>K</kbd>)または <kbd>/</kbd> を押すと、すべてのページを検索できます。</p>
+<p>設定やボタンの場所がプラットフォームによって違う場合は、下のようなプラットフォームの切り替えが表示されます。一度プラットフォームを選べば、どのページでもその選択が記憶されます。</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="プラットフォーム"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux">Windows と Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="ios">iPhone と iPad</button><button type="button" role="tab" id="os1-t4" aria-controls="os1-p4" aria-selected="false" data-os="web">Web アプリ</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux"><p class="os-tabs__label">Windows と Linux</p>
+<p>設定はサイドバーのいちばん下にあります。どこでも <kbd>,</kbd> を押して開くこともできます。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>メニューバーで<span class="path">Dolisty → 設定…</span>を選ぶか、<kbd>⌘</kbd> <kbd>,</kbd> を押します。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android"><p class="os-tabs__label">Android</p>
+<p>どのリストでも、右上の歯車をタップします。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="ios"><p class="os-tabs__label">iPhone と iPad</p>
+<p>リストの一覧に戻り、右上の歯車をタップします。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p4" aria-labelledby="os1-t4" data-os="web"><p class="os-tabs__label">Web アプリ</p>
+<p>設定はサイドバーのいちばん下にあります。<kbd>,</kbd> を押して開くこともできます。画面が狭い場合は、先に左上のメニューを開いてください。</p>
+</div>
+</div>
+
+<h2 id="every-section"><a class="anchor" href="#every-section" aria-hidden="true" tabindex="-1">#</a>すべてのセクション</h2>
+<div class="cards">
+  <a class="card" href="/ja/docs/getting-started"><b>はじめに</b><span>インストール、最初の操作、Web アプリ、スマートフォンアプリ、ほかのアプリからの移行。</span></a>
+  <a class="card" href="/ja/docs/tasks"><b>タスク</b><span>クイック追加、タスクウィンドウ、サブタスクとマインドマップ、日付、繰り返し、リマインダー、メモとファイル。</span></a>
+  <a class="card" href="/ja/docs/organize"><b>整理</b><span>インボックス、今日、近日中、プロジェクト、セクション、グループ、タグ、保存したフィルター。</span></a>
+  <a class="card" href="/ja/docs/views"><b>ビュー</b><span>リスト、ボード、カレンダー、アイゼンハワー・マトリクス、タイムライン、1日の計画。</span></a>
+  <a class="card" href="/ja/docs/focus"><b>集中とゲームモード</b><span>集中タイマー、習慣、カルマ、レベル、実績、統計。</span></a>
+  <a class="card" href="/ja/docs/sync"><b>同期と共有</b><span>Wi-Fi 同期、Dropbox と WebDAV によるクラウド同期、共有プロジェクト。</span></a>
+  <a class="card" href="/ja/docs/integrations"><b>連携</b><span>連携ページ、Google カレンダーとの同期、カレンダーフィード、Ollama アシスタント、AI アプリ(MCP)、Webhook、コマンドライン。</span></a>
+  <a class="card" href="/ja/docs/data"><b>データ</b><span>インポート、エクスポート、バックアップ、データファイルの保存場所、プライバシー。</span></a>
+  <a class="card" href="/ja/docs/customize"><b>カスタマイズ</b><span>テーマ、言語、キーボードショートカット、すべての設定。</span></a>
+  <a class="card" href="/ja/docs/help"><b>ヘルプ</b><span>GitHub でのサポート、トラブルシューティング、各バージョンの新機能。</span></a>
+</div>
+
+<h2 id="new-in-0-5-7"><a class="anchor" href="#new-in-0-5-7" aria-hidden="true" tabindex="-1">#</a>0.5.7 の新機能</h2>
+<div class="callout new">
+<p>Dolisty 0.5.7 では、サイドバーの<a href="/ja/docs/integrations/integrations-page">連携ページ</a>、双方向の <a href="/ja/docs/integrations/google-calendar">Google カレンダーと CalDAV の同期</a>、任意のカレンダービューの<a href="/ja/docs/integrations/calendar-feeds">ライブ .ics ファイル</a>、タスクの日付変更や編集、サブタスクの追加もできるようになった<a href="/ja/docs/integrations/assistant">アシスタント</a>、設定なしで <a href="/ja/docs/integrations/command-line">PowerShell で使えるコマンドライン</a>、<a href="/ja/docs/help">GitHub Issues でのサポートとフィードバック</a>が加わりました。詳しくは<a href="/ja/docs/help/whats-new">新機能</a>をご覧ください。</p>
+</div>
+
+<h2 id="need-a-hand"><a class="anchor" href="#need-a-hand" aria-hidden="true" tabindex="-1">#</a>お困りですか?</h2>
+<p>わかりにくい点、足りない点、動かない点があれば、<a href="https://github.com/iairu/dolisty/issues/new/choose">GitHub で Issue を作成</a>してください。返信いたします。報告に含める内容は<a href="/ja/docs/help">ヘルプ</a>をご覧ください。</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>2026-12-11 に更新</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/ja/index.html">GitHub でこのページを編集</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">誤りや不足がありますか?お知らせください</a>
+      </div>
+      <nav class="pager" aria-label="前のページと次のページ">
+        <span></span>
+        <a class="pager__next" href="/ja/docs/getting-started" rel="next"><span>次へ</span><b>はじめに</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="このページの内容">
+    <p class="toc__title">このページの内容</p>
+    <nav><ul><li class="l2"><a href="#start-here">はじめに</a></li><li class="l2"><a href="#find-your-way-around">ドキュメントの使い方</a></li><li class="l2"><a href="#every-section">すべてのセクション</a></li><li class="l2"><a href="#new-in-0-5-7">0.5.7 の新機能</a></li><li class="l2"><a href="#need-a-hand">お困りですか?</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="「{q}」に一致する結果はありません。別の言葉を試すか、&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub で質問&lt;/a&gt;してください。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="ドキュメントを検索">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="ドキュメントを検索(例: 繰り返し、同期、Dropbox)" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="ドキュメントを検索"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>入力してすべてのページを検索するか、セクションに移動します:</p>
+        <div class="search__quick"><a href="/ja/docs/getting-started">はじめに</a><a href="/ja/docs/tasks">タスク</a><a href="/ja/docs/organize">整理</a><a href="/ja/docs/views">ビュー</a><a href="/ja/docs/focus">集中とゲームモード</a><a href="/ja/docs/sync">同期と共有</a><a href="/ja/docs/integrations">連携</a><a href="/ja/docs/data">データ</a><a href="/ja/docs/customize">カスタマイズ</a><a href="/ja/docs/help">ヘルプ</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT ライセンスのもとで無料かつオープンソースです。</span>
+    <nav aria-label="Footer">
+      <a href="/ja/docs">ドキュメント</a>
+      <a href="/ja/docs/help">ヘルプ</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">フィードバックを送信</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">リリース</a>
+      <a href="/feature-gaps">未対応の機能</a>
+      <a href="/trust">プライバシーと信頼</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="言語"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>日本語</span></summary><ul><li><a href="/docs" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/docs" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

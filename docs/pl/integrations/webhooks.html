@@ -1,0 +1,45 @@
+<!--
+title: Webhooki
+new: 0.5.7
+seo: Webhooki dla Zapier, Make, n8n i Slacka
+description: Wysyłaj zmiany zadań z Dolisty do Zapier, Make, n8n, IFTTT, Home Assistant, Slacka, Discorda lub własnego serwera, z opcjonalnym podpisem HMAC.
+-->
+<p>Webhook to adres internetowy, pod który Dolisty wysyła dane, gdy zadanie zostanie dodane, ukończone, ponownie otwarte, zmienione lub usunięte. Użyj go, aby dodać wiersz do arkusza przez Zapier lub Make, uruchomić przepływ w n8n, mrugnąć światłem przez Home Assistant albo opublikować wpis na kanale Slack lub Discord.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Komputer">
+<p>Webhooki działają w aplikacjach na Windows, Mac i Linux i mogą wysyłać dane pod dowolny adres.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhooki działają też w aplikacji webowej, ale przeglądarka może blokować usługi, które odrzucają żądania ze stron internetowych. Slack je odrzuca; do Slacka użyj aplikacji na komputer.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android i iPhone">
+<p>Aplikacje na telefon nie wysyłają webhooków. Zmian wprowadzonych na telefonie nie wysyła też komputer, bo każde urządzenie wysyła tylko własne zmiany.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Dodawanie webhooka</h2>
+<ol class="steps">
+<li>Otwórz <span class="path">Integracje</span> na pasku bocznym i kliknij kartę <span class="path">Webhooki</span>.</li>
+<li>Nadaj webhookowi nazwę i wklej adres z usługi, np. adres URL <em>Catch Hook</em> z Zapier lub przychodzący webhook Slacka.</li>
+<li>W sekcji <span class="path">Wysyłaj, gdy</span> zaznacz zdarzenia: <em>zadanie zostanie dodane</em>, <em>zadanie zostanie ukończone</em>, <em>zadanie zostanie ponownie otwarte</em>, <em>zadanie się zmieni</em>, <em>zadanie zostanie usunięte</em>.</li>
+<li>Opcjonalnie ogranicz go do jednego projektu w polu <span class="path">Projekt</span>.</li>
+<li>Kliknij <span class="path">Wyślij test</span> i sprawdź, czy usługa go otrzymała. <span class="path">Usuń</span> usuwa webhook; pole wyboru przed jego nazwą wstrzymuje go.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Konfiguracja webhooków: webhook Zapier wysyłający ukończone zadania do Arkusza Google i webhook Slacka dla projektu Launch, każdy z polami Wysyłaj, gdy, Projekt, Podpisuj żądania, Wyślij test i Usuń"><figcaption>Dwa webhooki: ukończone zadania do Zapier oraz nowe i ukończone zadania z projektu Launch do Slacka.</figcaption></figure>
+
+<h2>Co jest wysyłane</h2>
+<p>Dolisty rozpoznaje usługę po adresie i wysyła to, czego ona oczekuje:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> lub Twój własny serwer dostają JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Zdarzenie jest też w nagłówku <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) dostaje <code>value1</code> (tytuł), <code>value2</code> (zdarzenie) i <code>value3</code> (termin lub projekt).</li>
+<li>Przychodzące webhooki <b>Slack</b> i <b>Discord</b> dostają krótką wiadomość, np. <em>Ukończono: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Podpisane żądania</h3>
+<p>Kliknij <span class="path">Podpisuj żądania</span>, aby dodać nagłówek <code>X-Dolisty-Signature: sha256=…</code>: HMAC-SHA256 treści żądania z sekretem, który pokaże aplikacja, tak jak GitHub podpisuje swoje webhooki. Sprawdzaj go na swoim serwerze, aby mieć pewność, że żądanie pochodzi z Twojego Dolisty.</p>
+
+<h2>Warto wiedzieć</h2>
+<ul>
+<li>Wysyłane są tylko zmiany wprowadzone na tym urządzeniu. Zmianę, która dotarła przez synchronizację, wysłało już urządzenie, na którym ją wprowadzono, więc nic nie jest wysyłane dwa razy.</li>
+<li>Żądania idą prosto z Twojego urządzenia pod wskazany adres, nigdy przez serwer Dolisty. Po jednym zapisie wysyłanych jest najwyżej 50 żądań, więc duży import nie zaleje kanału.</li>
+<li>Webhooki są przechowywane w ustawieniach danego urządzenia. Nie są synchronizowane z innymi urządzeniami ani dołączane do eksportów.</li>
+</ul>

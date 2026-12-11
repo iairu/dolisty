@@ -1,0 +1,33 @@
+<!--
+title: किसी दूसरे ऐप से आएँ
+seo: Todoist, TickTick या To Do से Dolisty पर आएँ
+description: अपने कार्य Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, किसी कैलेंडर या सादी सूची से उप-कार्यों और दोहराव के साथ Dolisty में लाएँ।
+-->
+<p>Dolisty ज़्यादातर टू-डू ऐप से आयात करता है, इसलिए आप बिना दोबारा टाइप किए ऐप बदल सकते हैं। सब कुछ <span class="path">सेटिंग्स → डेटा → आयात करें…</span> से होता है (या <a href="/docs/integrations/command-line">कमांड लाइन</a> पर <code>dolisty import &lt;file&gt;</code> से), जो फ़ाइल को अपने आप पहचान लेता है। आयात किए गए कार्य आपके मौजूदा कार्यों में जुड़ जाते हैं; कुछ भी बदला नहीं जाता।</p>
+
+<table>
+<thead><tr><th>कहाँ से</th><th>वहाँ निर्यात कैसे करें</th><th>क्या-क्या आता है</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>हर प्रोजेक्ट: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>कार्य, उप-कार्य, सेक्शन, प्राथमिकताएँ, लेबल, तारीखें और दोहराव</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>सूचियाँ, फ़ोल्डर, टैग, उप-कार्य, प्राथमिकताएँ, तारीखें और दोहराव</td></tr>
+<tr><td>Microsoft To Do और Outlook</td><td>Outlook में Tasks फ़ोल्डर का <span class="path">Import and Export → Export to a file → CSV</span></td><td>शीर्षक, नियत तारीखें, नोट्स, श्रेणियाँ और सूचियाँ</td></tr>
+<tr><td>Any.do</td><td>Any.do की सेटिंग्स से CSV निर्यात</td><td>शीर्षक, नियत तारीखें और नोट्स</td></tr>
+<tr><td>Things 3, Apple Reminders, Google Tasks, नोट्स ऐप</td><td>कार्य चुनें और उन्हें कॉपी करें</td><td>जोड़ने के फ़ील्ड में पेस्ट करें: हर पंक्ति में एक कार्य, इंडेंट की गई पंक्तियाँ उप-कार्य के रूप में</td></tr>
+<tr><td>कोई भी कैलेंडर</td><td>एक <code>.ics</code> फ़ाइल</td><td>टू-डू और इवेंट, तारीख वाले कार्यों के रूप में</td></tr>
+<tr><td>2DoListy</td><td><span class="path">सेटिंग्स → डेटा → JSON निर्यात करें</span></td><td>सब कुछ</td></tr>
+<tr><td>स्प्रेडशीट</td><td><em>title</em>, <em>task</em>, <em>name</em> या <em>subject</em> नाम वाले कॉलम के साथ CSV के रूप में सहेजें</td><td>शीर्षक, और अगर ये कॉलम हों तो नियत तारीख, समय, प्राथमिकता, टैग, नोट्स और पूरा होने की स्थिति</td></tr>
+</tbody>
+</table>
+
+<p>हर फ़ॉर्मैट की पूरी जानकारी के लिए <a href="/docs/data/import">आयात</a> देखें।</p>
+
+<h2>जो चीज़ें अलग तरह से काम करती हैं</h2>
+<ul>
+<li><b>कोई खाता नहीं।</b> आपके कार्य आपके डिवाइस पर एक फ़ाइल में हैं। कई डिवाइस इस्तेमाल करने के लिए <a href="/docs/sync">सिंक</a> सेट करें।</li>
+<li><b>लेबल टैग हैं।</b> इन्हें <code>@tag</code> की तरह टाइप करें। साइडबार से कई टैग एक साथ फ़िल्टर करते हैं।</li>
+<li><b>प्राथमिकताएँ p1 (सबसे ऊँची) से p4 (कोई नहीं) तक होती हैं,</b> Todoist की तरह। TickTick की high, medium और low, p1, p2 और p3 बन जाती हैं।</li>
+<li><b>अंतिम तिथि नियत तारीख से अलग होती है।</b> अंतिम तिथि ब्रेसेस में टाइप करें: <code>{friday}</code>।</li>
+<li><b>त्वरित जोड़ Todoist के काफ़ी करीब है।</b> अंतर जानने के लिए <a href="/docs/tasks/quick-add">त्वरित जोड़</a> देखें।</li>
+</ul>
+
+<p><a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> और <a href="https://dolisty.app/vs/any-do">Any.do</a> के तुलना पेज दिखाते हैं कि हर एक के मुकाबले Dolisty में क्या है और क्या नहीं।</p>

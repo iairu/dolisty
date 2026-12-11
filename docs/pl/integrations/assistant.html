@@ -1,0 +1,64 @@
+<!--
+title: Asystent (Ollama)
+nav: Asystent (Ollama)
+seo: Prywatny asystent AI do zadań z Ollamą
+description: Rozmawiaj z lokalnym modelem AI przez Ollamę: proponuje zadania, przekłada i edytuje je oraz dodaje podzadania po Twojej akceptacji. Nic nie opuszcza Twojej sieci.
+-->
+<p>Naciśnij <kbd>A</kbd> lub kliknij <span class="path">Asystent</span> w prawym górnym rogu, aby otworzyć panel czatu. Odpowiada w nim model działający na Twoim własnym serwerze <a href="https://ollama.com">Ollama</a>, na Twoim komputerze lub w Twojej sieci, więc nic, co napiszesz, ani żadne zadanie, które model przeczyta, nie wychodzi poza nią.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Panel asystenta obok Dzisiaj: odpowiedź z planem dnia i trzema proponowanymi zadaniami, każde z przyciskiem Dodaj"></figure>
+
+<h2>Konfiguracja Ollamy</h2>
+<ol class="steps">
+<li>Zainstaluj Ollamę ze strony <a href="https://ollama.com/download">ollama.com</a> i ją uruchom.</li>
+<li>Zainstaluj model, na przykład <code>ollama pull llama3.2</code> (mały i szybki) lub <code>ollama pull qwen3:8b</code> (lepszy w planowaniu).</li>
+<li>Otwórz asystenta w Dolisty. Sam znajdzie Ollamę i wyświetli Twoje modele u góry panelu; wybierz jeden.</li>
+</ol>
+<p>Dolisty szuka Ollamy w tej kolejności:</p>
+<ul>
+<li>Na tym samym komputerze (<code>127.0.0.1:11434</code>) lub tam, gdzie wskazuje <code>OLLAMA_HOST</code>.</li>
+<li>W WSL 2, osiągalnym z Windows przez przekierowanie localhost w WSL, lub pod własnym adresem maszyny WSL (w tym celu uruchom ją poleceniem <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama dla Windows, gdy samo Dolisty działa w WSL.</li>
+<li>Dowolny inny adres wpisany w <span class="path">Ustawienia → Asystent → Adres Ollamy</span>, np. komputer w Twojej sieci.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>W aplikacji webowej Ollama musi pozwolić stronie na połączenie. Zamknij Ollamę i uruchom ją poleceniem <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (w Windows ustaw <code>OLLAMA_ORIGINS</code> w zmiennych środowiskowych systemu i uruchom Ollamę ponownie). Wtedy Chrome i Edge pozwalają stronie połączyć się z Ollamą na tym samym komputerze; Safari nie.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Komputer">
+<p>Nie trzeba nic więcej konfigurować: aplikacja na komputer łączy się z Ollamą bezpośrednio.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android i iPhone">
+<p>Wpisz adres swojego serwera Ollama (komputera w Twojej sieci, np. <code>http://192.168.1.20:11434</code>) w ustawieniach asystenta w aplikacji. Uruchom Ollamę na tym komputerze z <code>OLLAMA_HOST=0.0.0.0</code>, aby telefon mógł się z nią połączyć.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Jeśli Ollama nie zostanie znaleziona, panel wyjaśni dlaczego i jak to naprawić, z przyciskiem <span class="path">Spróbuj ponownie</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Panel asystenta z informacją, że Ollama nie działa, i krokami dla Windows, macOS, Linux, WSL i przeglądarki"></figure>
+
+<h2>Co potrafi</h2>
+<p>Model zna dzisiejszą datę i Twoje otwarte zadania, więc może o nich odpowiadać i z nimi planować. Zmiany w zadaniach może proponować tylko wtedy, gdy włączona jest opcja (domyślnie jest): <span class="path">Ustawienia → Asystent → Przekaż modelowi moje otwarte zadania, aby mógł z nimi planować</span>.</p>
+<ul>
+<li><b>Proponuje nowe zadania.</b> Każde przechodzi przez szybkie dodawanie, więc zawarte w nim daty, priorytety, projekty i etykiety są odczytywane.</li>
+<li><b>Przekłada</b> <span class="badge-new">Nowość w 0.5.7</span>: nadaje zadaniu inną datę i godzinę lub usuwa datę.</li>
+<li><b>Edytuje</b> <span class="badge-new">Nowość w 0.5.7</span>: zmienia nazwę zadania, zastępuje lub czyści notatki, dodaje lub usuwa etykiety, zmienia priorytet, przenosi zadanie do projektu lub Skrzynki, kończy je lub usuwa.</li>
+<li><b>Dodaje podzadania</b> <span class="badge-new">Nowość w 0.5.7</span> pod dowolnym zadaniem, odczytywane składnią szybkiego dodawania, więc „Book flights fri p2” staje się podzadaniem z terminem w piątek i priorytetem 2.</li>
+<li><b>Sortuje listę</b> (komputer i przeglądarka).</li>
+</ul>
+
+<h2>Stosowanie propozycji</h2>
+<p>Asystent odpowiada w czacie, a każda proponowana zmiana pojawia się jako wiersz pod odpowiedzią, opisana słowami, np. <em>Termin 2026-12-12 09:00: Reply to Mira about the venue</em>. Każdy wiersz ma przycisk <span class="path">Zastosuj</span> (<span class="path">Dodaj</span> dla nowych zadań i podzadań), który potem zmienia się w <span class="path">Zastosowano</span> lub <span class="path">Dodano</span>. Przy dwóch lub więcej wierszach <span class="path">Zastosuj wszystko</span> stosuje je razem.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Asystent proponuje przełożenie dwóch zadań, podniesienie priorytetu, dodanie notatek, dodanie etykiety i dodanie dwóch podzadań, każde z przyciskiem Zastosuj lub Dodaj, oraz Zastosuj wszystko"><figcaption>„Przełóż zaległe zadania”: każda proponowana zmiana czeka na Zastosuj.</figcaption></figure>
+<p>Nic się nie zmienia, dopóki nie naciśniesz przycisku, a każda zmiana to jeden krok cofania (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Jeśli ufasz asystentowi, zaznacz <span class="path">Ustawienia → Asystent → Stosuj zmiany asystenta bez pytania</span>; cofanie nadal je wycofa.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Te same propozycje po Zastosuj wszystko, każda oznaczona jako Zastosowano lub Dodano, ze zmienionymi zadaniami na liście"></figure>
+
+<h2>O co zapytać</h2>
+<ul>
+<li>„Zaplanuj mój dzień.” (także przycisk u góry panelu)</li>
+<li>„Przełóż zaległe zadania.” (także przycisk u góry panelu)</li>
+<li>„Podziel otwarte zadanie na podzadania.” (najpierw otwórz zadanie)</li>
+<li>„Przenieś wszystko, co dotyczy premiery, na piątek i ustaw p1.”</li>
+<li>„Oznacz etykietą @home wszystko, co mogę zrobić z domu.”</li>
+<li>„Dodaj notatkę do zadania z dentystą: zabrać kartę ubezpieczenia.”</li>
+<li>„Muszę wyremontować łazienkę do marca. Zaproponuj zadania.”</li>
+</ul>
+<p><span class="path">Nowa rozmowa</span> zaczyna od nowa; <span class="path">Zamknij</span> (lub <kbd>A</kbd>) ukrywa panel. <span class="path">Ustawienia → Asystent → Pokaż panel asystenta</span> utrzymuje go otwartym.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Ustawienia, Asystent: pokazywanie panelu, adres Ollamy, przekazywanie modelowi otwartych zadań, stosowanie zmian bez pytania i Znajdź Ollamę" style="width:min(100%,820px)"></figure>

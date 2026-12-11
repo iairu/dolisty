@@ -1,0 +1,45 @@
+<!--
+title: Webhook
+new: 0.5.7
+seo: Webhook cho Zapier, Make, n8n và Slack
+description: Gửi thay đổi của việc trong Dolisty tới Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord hoặc máy chủ của riêng bạn, có thể ký bằng HMAC.
+-->
+<p>Webhook là một địa chỉ web mà Dolisty gửi yêu cầu tới khi một việc được thêm, hoàn thành, mở lại, thay đổi hoặc bị xoá. Hãy dùng nó để thêm một hàng vào bảng tính bằng Zapier hoặc Make, chạy một quy trình n8n, nháy đèn bằng Home Assistant, hoặc đăng lên một kênh Slack hay Discord.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Máy tính">
+<p>Webhook hoạt động trong ứng dụng Windows, Mac và Linux và có thể gửi tới mọi địa chỉ.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhook cũng hoạt động trong ứng dụng web, nhưng trình duyệt có thể chặn các dịch vụ từ chối yêu cầu từ trang web. Slack là một ví dụ; hãy dùng ứng dụng máy tính cho Slack.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android và iPhone">
+<p>Ứng dụng điện thoại không gửi webhook. Thay đổi bạn thực hiện trên điện thoại cũng không được máy tính gửi đi, vì mỗi thiết bị chỉ gửi thay đổi của chính nó.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Thêm webhook</h2>
+<ol class="steps">
+<li>Mở <span class="path">Tích hợp</span> ở thanh bên và nhấp vào thẻ <span class="path">Webhook</span>.</li>
+<li>Đặt tên cho webhook và dán địa chỉ từ dịch vụ, như URL <em>Catch Hook</em> của Zapier hoặc một incoming webhook của Slack.</li>
+<li>Trong <span class="path">Gửi khi</span>, đánh dấu các sự kiện: <em>một việc được thêm</em>, <em>một việc được hoàn thành</em>, <em>một việc được mở lại</em>, <em>một việc thay đổi</em>, <em>một việc bị xóa</em>.</li>
+<li>Nếu muốn, giới hạn cho một <span class="path">Dự án</span>.</li>
+<li>Nhấp <span class="path">Gửi thử</span> và kiểm tra dịch vụ đã nhận được chưa. <span class="path">Gỡ bỏ</span> để xoá webhook; ô đánh dấu trước tên dùng để tạm dừng nó.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Phần thiết lập Webhook: một webhook Zapier gửi các việc đã hoàn thành tới Google Sheet, và một webhook Slack cho dự án Launch, mỗi webhook có Gửi khi, Dự án, Ký yêu cầu, Gửi thử và Gỡ bỏ"><figcaption>Hai webhook: việc đã hoàn thành gửi tới Zapier, và việc mới cùng việc đã hoàn thành trong dự án Launch gửi tới Slack.</figcaption></figure>
+
+<h2>Những gì được gửi</h2>
+<p>Dolisty nhận ra dịch vụ từ địa chỉ của nó và gửi đúng thứ dịch vụ đó cần:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> hoặc máy chủ của riêng bạn nhận JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Sự kiện cũng có trong header <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) nhận <code>value1</code> (tiêu đề), <code>value2</code> (sự kiện) và <code>value3</code> (ngày đến hạn hoặc dự án).</li>
+<li>Incoming webhook của <b>Slack</b> và <b>Discord</b> nhận một tin nhắn ngắn, như <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Yêu cầu có chữ ký</h3>
+<p>Nhấp <span class="path">Ký yêu cầu</span> để thêm header <code>X-Dolisty-Signature: sha256=…</code>: giá trị HMAC-SHA256 của nội dung với một khoá bí mật mà ứng dụng hiển thị cho bạn, giống cách GitHub ký webhook của mình. Kiểm tra nó trên máy chủ để chắc chắn yêu cầu đến từ Dolisty của bạn.</p>
+
+<h2>Cần biết</h2>
+<ul>
+<li>Chỉ những thay đổi thực hiện trên thiết bị này mới được gửi. Một thay đổi đến qua đồng bộ đã được gửi bởi thiết bị nơi nó được thực hiện, nên không có gì bị gửi hai lần.</li>
+<li>Yêu cầu đi thẳng từ thiết bị của bạn tới địa chỉ, không bao giờ qua máy chủ Dolisty. Mỗi lần lưu chỉ gửi tối đa 50 yêu cầu, nên một lần nhập lớn sẽ không làm tràn ngập một kênh.</li>
+<li>Webhook được lưu cùng cài đặt riêng của thiết bị. Chúng không được đồng bộ sang các thiết bị khác và không có trong các bản xuất.</li>
+</ul>

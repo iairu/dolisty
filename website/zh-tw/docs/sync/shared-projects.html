@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-docs="/zh-tw/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共用專案與指派任務 · Dolisty 說明文件</title>
+<meta name="description" content="透過大家都能存取的 WebDAV 資料夾中的加密檔案，與他人共用一個 Dolisty 專案。用 +Name 指派任務，並看到是誰留言。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-tw/docs/sync/shared-projects">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/shared-projects">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/shared-projects">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/shared-projects">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/shared-projects">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/shared-projects">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/shared-projects">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/shared-projects">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/shared-projects">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/shared-projects">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/shared-projects">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/shared-projects">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/shared-projects">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/shared-projects">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/shared-projects">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/shared-projects">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/shared-projects">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/shared-projects">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/shared-projects">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/sync/shared-projects">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/sync/shared-projects">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/shared-projects">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="共用專案與指派任務 · Dolisty 說明文件">
+<meta property="og:description" content="透過大家都能存取的 WebDAV 資料夾中的加密檔案，與他人共用一個 Dolisty 專案。用 +Name 指派任務，並看到是誰留言。">
+<meta property="og:url" content="https://dolisty.app/zh-tw/docs/sync/shared-projects">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 說明文件：適用於 Windows、Mac、Linux、Android、iPhone 和網頁的所有功能指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="共用專案與指派任務 · Dolisty 說明文件">
+<meta name="twitter:description" content="透過大家都能存取的 WebDAV 資料夾中的加密檔案，與他人共用一個 Dolisty 專案。用 +Name 指派任務，並看到是誰留言。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-tw/docs/sync/shared-projects#page","url":"https://dolisty.app/zh-tw/docs/sync/shared-projects","name":"共用專案","headline":"共用專案","description":"透過大家都能存取的 WebDAV 資料夾中的加密檔案，與他人共用一個 Dolisty 專案。用 +Name 指派任務，並看到是誰留言。","inLanguage":"zh-TW","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/shared-projects#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"說明文件","item":"https://dolisty.app/zh-tw/docs"},{"@type":"ListItem","position":3,"name":"同步與共用","item":"https://dolisty.app/zh-tw/docs/sync"},{"@type":"ListItem","position":4,"name":"共用專案","item":"https://dolisty.app/zh-tw/docs/sync/shared-projects"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到主要內容</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-tw/docs">說明文件</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜尋說明文件"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜尋說明文件</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">網頁 App</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>繁體中文</span></summary><ul><li><a href="/docs/sync/shared-projects" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/shared-projects" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/shared-projects" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/shared-projects" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/shared-projects" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/shared-projects" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/shared-projects" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/shared-projects" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/shared-projects" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/shared-projects" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/shared-projects" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/shared-projects" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/shared-projects" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/shared-projects" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/shared-projects" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/shared-projects" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/shared-projects" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/shared-projects" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/shared-projects" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/shared-projects" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/shared-projects" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/shared-projects" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/shared-projects" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">下載</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="說明文件選單"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="說明文件章節">
+    <div class="tabs__in">
+      <a href="/zh-tw/docs/getting-started">開始使用</a>
+      <a href="/zh-tw/docs/tasks">任務</a>
+      <a href="/zh-tw/docs/organize">整理</a>
+      <a href="/zh-tw/docs/views">檢視</a>
+      <a href="/zh-tw/docs/focus">專注與遊戲模式</a>
+      <a href="/zh-tw/docs/sync" aria-current="true">同步與共用</a>
+      <a href="/zh-tw/docs/integrations">整合</a>
+      <a href="/zh-tw/docs/data">你的資料</a>
+      <a href="/zh-tw/docs/customize">自訂</a>
+      <a href="/zh-tw/docs/help">取得協助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="說明文件">
+    <nav>
+<a class="side__home" href="/zh-tw/docs">說明文件首頁</a>
+<details class="side__sec"><summary>開始使用</summary><ul><li><a href="/zh-tw/docs/getting-started">概覽</a></li><li><a href="/zh-tw/docs/getting-started/install">安裝 Dolisty</a></li><li><a href="/zh-tw/docs/getting-started/first-steps">最初的十分鐘</a></li><li><a href="/zh-tw/docs/getting-started/web-app">網頁 App</a></li><li><a href="/zh-tw/docs/getting-started/phone-apps">手機 App</a></li><li><a href="/zh-tw/docs/getting-started/switching">從其他 App 轉移</a></li></ul></details>
+<details class="side__sec"><summary>任務</summary><ul><li><a href="/zh-tw/docs/tasks">概覽</a></li><li><a href="/zh-tw/docs/tasks/quick-add">快速新增</a></li><li><a href="/zh-tw/docs/tasks/task-window">任務視窗</a></li><li><a href="/zh-tw/docs/tasks/subtasks-and-mind-map">子任務與心智圖</a></li><li><a href="/zh-tw/docs/tasks/dates-and-repeats">日期與重複</a></li><li><a href="/zh-tw/docs/tasks/reminders">提醒</a></li><li><a href="/zh-tw/docs/tasks/notes-files-comments">備註、檔案和留言</a></li><li><a href="/zh-tw/docs/tasks/bulk-undo-history">批次編輯、復原與歷史記錄</a></li><li><a href="/zh-tw/docs/tasks/templates">範本</a></li></ul></details>
+<details class="side__sec"><summary>整理</summary><ul><li><a href="/zh-tw/docs/organize">概覽</a></li><li><a href="/zh-tw/docs/organize/smart-views">智慧檢視</a></li><li><a href="/zh-tw/docs/organize/projects-and-sections">專案、區段和群組</a></li><li><a href="/zh-tw/docs/organize/tags">標籤</a></li><li><a href="/zh-tw/docs/organize/filters">已儲存的篩選器</a></li></ul></details>
+<details class="side__sec"><summary>檢視</summary><ul><li><a href="/zh-tw/docs/views">概覽</a></li><li><a href="/zh-tw/docs/views/list">清單檢視</a></li><li><a href="/zh-tw/docs/views/board">看板檢視</a></li><li><a href="/zh-tw/docs/views/calendar">行事曆檢視</a></li><li><a href="/zh-tw/docs/views/matrix">優先順序矩陣</a></li><li><a href="/zh-tw/docs/views/timeline">時間軸</a></li><li><a href="/zh-tw/docs/views/plan-my-day">規劃我的一天</a></li></ul></details>
+<details class="side__sec"><summary>專注與遊戲模式</summary><ul><li><a href="/zh-tw/docs/focus">概覽</a></li><li><a href="/zh-tw/docs/focus/focus-timer">專注計時器</a></li><li><a href="/zh-tw/docs/focus/habits">習慣</a></li><li><a href="/zh-tw/docs/focus/karma">業力與成就</a></li><li><a href="/zh-tw/docs/focus/statistics">統計</a></li></ul></details>
+<details class="side__sec" open><summary>同步與共用</summary><ul><li><a href="/zh-tw/docs/sync">概覽</a></li><li><a href="/zh-tw/docs/sync/wifi-sync">Wi-Fi 同步</a></li><li><a href="/zh-tw/docs/sync/cloud-sync">雲端同步</a></li><li><a href="/zh-tw/docs/sync/shared-projects" aria-current="page">共用專案</a></li></ul></details>
+<details class="side__sec"><summary>整合</summary><ul><li><a href="/zh-tw/docs/integrations">概覽</a></li><li><a href="/zh-tw/docs/integrations/integrations-page">整合頁面 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/calendar-feeds">行事曆訂閱</a></li><li><a href="/zh-tw/docs/integrations/google-calendar">Google 日曆同步 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/assistant">助理（Ollama）</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp">AI App (MCP)</a></li><li><a href="/zh-tw/docs/integrations/webhooks">Webhook <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/save-from-other-apps">從其他 App 儲存</a></li><li><a href="/zh-tw/docs/integrations/command-line">命令列</a></li></ul></details>
+<details class="side__sec"><summary>你的資料</summary><ul><li><a href="/zh-tw/docs/data">概覽</a></li><li><a href="/zh-tw/docs/data/import">匯入</a></li><li><a href="/zh-tw/docs/data/export-and-backups">匯出與備份</a></li><li><a href="/zh-tw/docs/data/privacy">資料位置與隱私</a></li></ul></details>
+<details class="side__sec"><summary>自訂</summary><ul><li><a href="/zh-tw/docs/customize">概覽</a></li><li><a href="/zh-tw/docs/customize/themes-and-appearance">主題與外觀</a></li><li><a href="/zh-tw/docs/customize/languages">語言</a></li><li><a href="/zh-tw/docs/customize/keyboard-shortcuts">鍵盤快速鍵</a></li><li><a href="/zh-tw/docs/customize/settings">設定參考</a></li></ul></details>
+<details class="side__sec"><summary>取得協助</summary><ul><li><a href="/zh-tw/docs/help">概覽</a></li><li><a href="/zh-tw/docs/help/troubleshooting">疑難排解</a></li><li><a href="/zh-tw/docs/help/whats-new">新功能</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="導覽路徑"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-tw/docs">說明文件</a></li><li><a href="/zh-tw/docs/sync">同步與共用</a></li><li><span aria-current="page">共用專案</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>共用專案</h1>
+        <p class="lede">透過大家都能存取的 WebDAV 資料夾中的加密檔案，與他人共用一個 Dolisty 專案。用 +Name 指派任務，並看到是誰留言。</p>
+      </header>
+      <div class="prose">
+<p>專案可以和其他人共用，每個人在任何平台上使用自己的 Dolisty。依然沒有 Dolisty 伺服器，也不需要帳號：專案存放在一個加密檔案中，位於每個成員都能存取的 WebDAV 資料夾，例如共用的 Nextcloud 資料夾或 NAS。你的其他專案不會被共用。</p>
+
+<h2 id="share-a-project"><a class="anchor" href="#share-a-project" aria-hidden="true" tabindex="-1">#</a>共用專案</h2>
+<ol class="steps">
+<li>設定 <span class="path">設定 → 共用專案 → 你的名字</span>，讓其他人知道留言是誰寫的、任務是給誰的。</li>
+<li>在側邊欄中的專案上按右鍵，並選擇<span class="path">共用專案…</span>。</li>
+<li>輸入<span class="path">檔案位址</span>（例如 <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>；資料夾位址則會在其中使用 <code>dolisty.share</code>）、你的<span class="path">使用者名稱</span>和<span class="path">應用程式密碼</span>，以及至少 8 個字元的密語。點一下<span class="path">共用</span>。</li>
+<li>把位址和密語傳給其他人，例如使用<span class="path">複製位址</span>。</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="設定中的共用專案：你的名字和加入共用專案" style="width:min(100%,820px)" width="966" height="124" loading="lazy" decoding="async"></figure>
+
+<h2 id="join-a-shared-project"><a class="anchor" href="#join-a-shared-project" aria-hidden="true" tabindex="-1">#</a>加入共用專案</h2>
+<p>在 <span class="path">設定 → 共用專案</span> 中，點一下<span class="path">加入共用專案…</span>，貼上別人傳給你的位址和密語，登入同一個 WebDAV 伺服器，然後點<span class="path">加入</span>。讀取完成後，專案就會出現。</p>
+
+<h2 id="assign-tasks"><a class="anchor" href="#assign-tasks" aria-hidden="true" tabindex="-1">#</a>指派任務</h2>
+<ul>
+<li>在快速新增中輸入 <code>+Anna</code>，或在任務視窗的<span class="path">負責人</span>中選擇一個人。</li>
+<li>用 <code>assigned to me</code>、<code>+Anna</code>、<code>assigned</code> 或 <code>unassigned</code> 篩選。現成的<span class="path">指派給我</span>篩選器在 <span class="path">+ 篩選器</span> 中點一下即可建立。</li>
+<li><a href="/zh-tw/docs/integrations/command-line">命令列</a>和 <a href="/zh-tw/docs/integrations/claude-mcp">Claude</a> 也能顯示和設定負責人。</li>
+</ul>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>運作方式</h2>
+<ul>
+<li>只有該專案的任務、區段和留言會放進檔案，並像<a href="/zh-tw/docs/sync/cloud-sync">雲端同步</a>一樣加密。</li>
+<li>每項變更都會逐個任務合併（最新的編輯會勝出）。刪除只會在專案內部生效，被移出專案的任務也會從其他人的副本中消失。</li>
+<li>共用會在 App 開啟時進行，在手機上則是在 App 顯示於螢幕上時進行。</li>
+<li>專案共用設定中的<span class="path">停止共用</span>會離開共用檔案；任務會留在你的裝置上。</li>
+<li>Dropbox 的應用程式資料夾無法共用，所以共用需要 WebDAV。</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新於 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-TW/sync/shared-projects.html">在 GitHub 上編輯此頁</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有錯誤或缺漏嗎？告訴我們</a>
+      </div>
+      <nav class="pager" aria-label="上一頁和下一頁">
+        <a class="pager__prev" href="/zh-tw/docs/sync/cloud-sync" rel="prev"><span>上一頁</span><b>雲端同步</b></a>
+        <a class="pager__next" href="/zh-tw/docs/integrations" rel="next"><span>下一頁</span><b>整合</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本頁內容">
+    <p class="toc__title">本頁內容</p>
+    <nav><ul><li class="l2"><a href="#share-a-project">共用專案</a></li><li class="l2"><a href="#join-a-shared-project">加入共用專案</a></li><li class="l2"><a href="#assign-tasks">指派任務</a></li><li class="l2"><a href="#how-it-works">運作方式</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="找不到「{q}」的相關結果。試試其他字詞，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;到 GitHub 上提問&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜尋說明文件">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜尋說明文件，例如 重複、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜尋說明文件"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>輸入文字即可搜尋所有頁面，或跳到某個章節：</p>
+        <div class="search__quick"><a href="/zh-tw/docs/getting-started">開始使用</a><a href="/zh-tw/docs/tasks">任務</a><a href="/zh-tw/docs/organize">整理</a><a href="/zh-tw/docs/views">檢視</a><a href="/zh-tw/docs/focus">專注與遊戲模式</a><a href="/zh-tw/docs/sync">同步與共用</a><a href="/zh-tw/docs/integrations">整合</a><a href="/zh-tw/docs/data">你的資料</a><a href="/zh-tw/docs/customize">自訂</a><a href="/zh-tw/docs/help">取得協助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>以 MIT 授權免費開放原始碼。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-tw/docs">說明文件</a>
+      <a href="/zh-tw/docs/help">取得協助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交意見回饋</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">發行版本</a>
+      <a href="/feature-gaps">功能缺口</a>
+      <a href="/trust">隱私與信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>繁體中文</span></summary><ul><li><a href="/docs/sync/shared-projects" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/shared-projects" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/shared-projects" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/shared-projects" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/shared-projects" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/shared-projects" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/shared-projects" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/shared-projects" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/shared-projects" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/shared-projects" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/shared-projects" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/shared-projects" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/shared-projects" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/shared-projects" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/shared-projects" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/shared-projects" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/shared-projects" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/shared-projects" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/shared-projects" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/shared-projects" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/shared-projects" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/sync/shared-projects" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/sync/shared-projects" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

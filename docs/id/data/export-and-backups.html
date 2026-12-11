@@ -1,0 +1,31 @@
+<!--
+title: Ekspor dan cadangan
+seo: Ekspor tugas dan cadangkan Dolisty secara otomatis
+description: Ekspor Dolisty sebagai cadangan JSON, CSV yang bisa diimpor kembali, kerangka teks, atau kalender .ics, dan nyalakan ekspor otomatis ke sebuah folder secara terjadwal.
+-->
+<h2>Ekspor</h2>
+<p>Buka <span class="path">Pengaturan → Data</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Pengaturan, Data: Ekspor cadangan JSON, Ekspor CSV, Ekspor daftar teks, dan Impor" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Tombol</th><th>Menulis</th><th>Gunakan untuk</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Ekspor cadangan JSON…</span></td><td>Semuanya: tugas, proyek, bagian, filter, kebiasaan, templat, riwayat, dan pengaturan</td><td>Cadangan dan pindah ke perangkat lain</td></tr>
+<tr><td><span class="path">Ekspor CSV…</span></td><td>Setiap tugas dengan semua kolomnya, dalam CSV yang bisa diimpor kembali</td><td>Spreadsheet, aplikasi lain</td></tr>
+<tr><td><span class="path">Ekspor daftar teks…</span></td><td>Tugas terbuka sebagai kerangka bertanda hubung dengan inden tab</td><td>Aplikasi catatan, email, pencetakan</td></tr>
+<tr><td><span class="path">Ekspor tugas bertanggal sebagai .ics…</span> (di bawah Kalender)</td><td>Tugas bertanggal sebagai acara kalender</td><td>Aplikasi kalender; lihat <a href="/docs/integrations/calendar-feeds">Feed kalender</a></td></tr>
+</tbody>
+</table>
+<p>Aplikasi ponsel mengekspor dan mengimpor cadangan JSON yang sama dari Pengaturannya. Di aplikasi web, hasil ekspor diunduh oleh peramban.</p>
+
+<h2>Ekspor otomatis</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Di <span class="path">Pengaturan → Ekspor otomatis</span>, centang <span class="path">Tulis file cadangan secara berkala</span>, atur selang waktunya dalam menit, lalu klik <span class="path">Pilih folder…</span>. Dolisty menulis cadangan JSON di sana sesuai jadwal itu dan saat aplikasi ditutup. Arahkan ke folder yang dicadangkan atau disinkronkan (OneDrive, iCloud Drive, Dropbox, NAS) agar Anda punya cadangan tanpa perlu memikirkannya.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Ponsel dan web">
+<p>Ekspor otomatis memerlukan folder untuk ditulisi, jadi fitur ini hanya ada di aplikasi desktop. Di ponsel dan aplikasi web, ekspor cadangan sesekali, atau nyalakan <a href="/docs/sync">sinkronisasi</a> agar perangkat lain menyimpan salinannya.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Pulihkan cadangan</h2>
+<p>Impor cadangan JSON dengan <span class="path">Pengaturan → Data → Impor…</span>. Catatan-catatannya digabungkan dengan yang sudah Anda miliki, jadi mengimpor cadangan yang sama dua kali tidak akan menggandakan apa pun.</p>

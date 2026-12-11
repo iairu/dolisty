@@ -1,0 +1,57 @@
+<!--
+title: Pemecahan masalah dan FAQ
+nav: Pemecahan masalah
+seo: Pemecahan masalah dan FAQ Dolisty
+description: Jawaban untuk pertanyaan umum tentang Dolisty: peringatan penginstal, pengingat yang tidak muncul, sinkronisasi yang tidak terhubung, dolisty di PowerShell, tugas web yang hilang.
+-->
+<p>Pertanyaan yang paling umum, beserta solusinya. Jika pertanyaan Anda tidak ada di sini, <a href="/docs/help">buka issue di GitHub</a>.</p>
+
+<h2>Pemasangan</h2>
+<details class="faq"><summary>Windows menampilkan "Windows protected your PC". Apakah Dolisty aman?</summary>
+<p>Penginstal ini belum ditandatangani dengan sertifikat penandatanganan kode berbayar, jadi SmartScreen tidak mengenalinya. Penginstal dibuat dari kode sumber publik oleh GitHub Actions. Klik <b>More info</b>, lalu <b>Run anyway</b>.</p></details>
+<details class="faq"><summary>macOS mengatakan Dolisty tidak bisa dibuka karena pengembangnya tidak bisa diverifikasi.</summary>
+<p>Aplikasi Mac belum dinotarisasi. Klik kanan Dolisty di Applications dan pilih <b>Open</b>, lalu <b>Open</b> sekali lagi. Di macOS 15 dan yang lebih baru, buka System Settings, Privacy &amp; Security, lalu klik <b>Open Anyway</b> di samping Dolisty.</p></details>
+<details class="faq"><summary>Android tidak mau memasang pembaruan di atas Dolisty versi lama saya.</summary>
+<p>Build uji ditandatangani dengan kunci sekali pakai, jadi build yang lebih baru mungkin tidak bisa memperbarui build yang lebih lama. Ekspor cadangan JSON dari Pengaturan, copot pemasangan Dolisty, pasang APK yang baru, lalu impor cadangannya.</p></details>
+<details class="faq"><summary>Aplikasi iPhone yang saya sideload tidak bisa dibuka lagi.</summary>
+<p>Aplikasi yang ditandatangani dengan Apple ID gratis kedaluwarsa setelah 7 hari. Hubungkan ponsel dan tandatangani aplikasinya lagi dengan Sideloadly (atau biarkan Sideloadly memperbaruinya lewat Wi-Fi). Tugas Anda tetap tersimpan.</p></details>
+
+<h2>Baris perintah</h2>
+<details class="faq"><summary>PowerShell menampilkan "The term 'dolisty' is not recognized".</summary>
+<p>Buka jendela PowerShell baru: jendela yang sudah terbuka saat pemasangan tidak melihat PATH yang baru. Jika masih gagal, buka Pengaturan → Perintah terminal di Dolisty, klik Tambahkan perintah dolisty (atau Perbaiki), lalu buka jendela baru. Dolisty 0.5.6 dan yang lebih lama tidak menambahkan dirinya ke PATH; perbarui ke 0.5.7.</p></details>
+<details class="faq"><summary>Bagaimana cara memakai baris perintah di Mac?</summary>
+<p>Buka Pengaturan → Perintah terminal lalu klik Tambahkan perintah dolisty. Tombol ini menautkan program di dalam aplikasi ke <code>/usr/local/bin/dolisty</code> dan mungkin meminta kata sandi administrator Anda. Lalu buka jendela Terminal baru.</p></details>
+
+<h2>Pengingat</h2>
+<details class="faq"><summary>Pengingat tidak muncul di Windows atau Mac.</summary>
+<p>Pastikan notifikasi untuk Dolisty diizinkan di pengaturan sistem dan Do not disturb atau Focus dalam keadaan mati. Di Dolisty, Pengaturan, Preferensi, Tampilkan pengingat uji menampilkan contohnya sekarang. Sebuah tugas memerlukan waktu, atau tanggal dengan waktu pengingat bawaan yang diatur di Pengaturan, agar bisa mengingatkan Anda.</p></details>
+<details class="faq"><summary>Pengingat datang terlambat di Android, atau tidak datang sama sekali.</summary>
+<p>Izinkan pengingat tepat waktu di Pengaturan Dolisty, dan atur penggunaan baterai Dolisty ke Unrestricted (Tidak dibatasi) di pengaturan ponsel. Beberapa ponsel menghentikan alarm aplikasi untuk menghemat baterai.</p></details>
+<details class="faq"><summary>Aplikasi web tidak mengingatkan saya saat ditutup.</summary>
+<p>Peramban tidak mengizinkan halaman yang sudah ditutup untuk mengingatkan Anda. Biarkan aplikasi web tetap terbuka (setelah dipasang, aplikasi bisa tetap berjalan di latar belakang), atau gunakan aplikasi desktop atau ponsel.</p></details>
+
+<h2>Sinkronisasi</h2>
+<details class="faq"><summary>Komputer saya tidak saling menemukan dengan sinkronisasi Wi-Fi.</summary>
+<p>Pastikan keduanya memakai kode sinkronisasi yang persis sama dan berada di jaringan yang sama, serta izinkan Dolisty melewati firewall di jaringan pribadi. Jaringan kantor dan tamu sering memblokir penemuan perangkat: ketik alamat komputer lain di bawah Komputer lain. Untuk jaringan yang berbeda, gunakan sinkronisasi cloud.</p></details>
+<details class="faq"><summary>Masuk ke Dropbox gagal.</summary>
+<p>Dropbox membatasi jumlah orang yang bisa ditautkan oleh aplikasi baru. Buat aplikasi Dropbox Anda sendiri dalam beberapa menit dan tempelkan App key-nya di bawah Gunakan aplikasi Dropbox Anda sendiri; lihat halaman sinkronisasi cloud.</p></details>
+<details class="faq"><summary>Sinkronisasi cloud mengatakan file tidak bisa dibaca.</summary>
+<p>Perangkat itu memakai frasa sandi yang berbeda dari frasa sandi yang dipakai untuk menulis file. Ketik frasa sandi yang sama seperti di perangkat Anda yang lain. Dolisty tidak pernah menimpa file yang tidak bisa dibacanya.</p></details>
+<details class="faq"><summary>Apakah Android memiliki sinkronisasi cloud?</summary>
+<p>Belum. Gunakan sinkronisasi Wi-Fi dengan komputer Anda, atau pasang aplikasi web di ponsel, yang memiliki sinkronisasi cloud.</p></details>
+
+<h2>Data</h2>
+<details class="faq"><summary>Tugas saya hilang dari aplikasi web.</summary>
+<p>Aplikasi web menyimpan tugas di penyimpanan peramban. Menghapus data situs, jendela pribadi, atau peramban lain dimulai dalam keadaan kosong, dan Safari menghapus penyimpanan situs yang tidak dibuka selama tujuh hari kecuali aplikasi web ada di Layar Utama atau Dock. Pulihkan cadangan, atau nyalakan sinkronisasi cloud agar perangkat lain menyimpan salinannya.</p></details>
+<details class="faq"><summary>Di mana data saya, dan bagaimana cara mencadangkannya?</summary>
+<p>Dalam satu file, data.json: di %APPDATA%\Dolisty di Windows, ~/Library/Application Support/Dolisty di Mac, ~/.local/share/Dolisty di Linux. Salin file itu, atau nyalakan Ekspor otomatis di Pengaturan.</p></details>
+<details class="faq"><summary>Bagaimana cara pindah ke komputer baru?</summary>
+<p>Ekspor cadangan JSON di komputer lama dan impor di komputer baru, atau siapkan sinkronisasi Wi-Fi atau cloud di keduanya dan biarkan keduanya tersinkron.</p></details>
+
+<h2>Lainnya</h2>
+<details class="faq"><summary>Apakah Dolisty benar-benar gratis?</summary>
+<p>Ya. Dolisty adalah sumber terbuka di bawah lisensi MIT, tanpa paket berbayar, tanpa iklan, tanpa akun, dan tanpa telemetri.</p></details>
+<details class="faq"><summary>Apakah Dolisty ada di App Store atau Google Play?</summary>
+<p>Belum. APK Android dan IPA iPhone ada di halaman unduhan, dan aplikasi web berfungsi di ponsel apa pun.</p></details>
+<details class="faq"><summary>Asisten mengatakan Ollama tidak berjalan.</summary>
+<p>Pasang Ollama dari ollama.com, jalankan, dan unduh sebuah model, lalu klik Coba lagi. Di aplikasi web, jalankan Ollama dengan OLLAMA_ORIGINS=https://dolisty.app agar halaman bisa berkomunikasi dengannya.</p></details>

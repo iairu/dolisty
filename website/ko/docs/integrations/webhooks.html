@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko" data-docs="/ko/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapier, Make, n8n, Slack용 웹훅 · Dolisty 문서</title>
+<meta name="description" content="Dolisty 작업 변경을 Zapier, Make, n8n, IFTTT, Slack, Discord, 내 서버로 보내세요. HMAC 서명도 됩니다.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/ko/docs/integrations/webhooks">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/webhooks">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/webhooks">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/webhooks">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/webhooks">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/webhooks">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/webhooks">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/webhooks">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/webhooks">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Zapier, Make, n8n, Slack용 웹훅 · Dolisty 문서">
+<meta property="og:description" content="Dolisty 작업 변경을 Zapier, Make, n8n, IFTTT, Slack, Discord, 내 서버로 보내세요. HMAC 서명도 됩니다.">
+<meta property="og:url" content="https://dolisty.app/ko/docs/integrations/webhooks">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 문서: Windows, Mac, Linux, Android, iPhone, 웹에서 모든 기능을 안내하는 가이드.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zapier, Make, n8n, Slack용 웹훅 · Dolisty 문서">
+<meta name="twitter:description" content="Dolisty 작업 변경을 Zapier, Make, n8n, IFTTT, Slack, Discord, 내 서버로 보내세요. HMAC 서명도 됩니다.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ko/docs/integrations/webhooks#page","url":"https://dolisty.app/ko/docs/integrations/webhooks","name":"웹훅","headline":"웹훅","description":"Dolisty 작업 변경을 Zapier, Make, n8n, IFTTT, Slack, Discord, 내 서버로 보내세요. HMAC 서명도 됩니다.","inLanguage":"ko","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/webhooks#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"문서","item":"https://dolisty.app/ko/docs"},{"@type":"ListItem","position":3,"name":"연동","item":"https://dolisty.app/ko/docs/integrations"},{"@type":"ListItem","position":4,"name":"웹훅","item":"https://dolisty.app/ko/docs/integrations/webhooks"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/ko/docs">문서</a>
+    <button type="button" class="search-btn" data-search-open aria-label="문서 검색"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>문서 검색</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">기능</a>
+      <a href="/app/" class="opt">웹 앱</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="언어"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>한국어</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">다운로드</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="문서 메뉴"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="문서 섹션">
+    <div class="tabs__in">
+      <a href="/ko/docs/getting-started">시작하기</a>
+      <a href="/ko/docs/tasks">작업</a>
+      <a href="/ko/docs/organize">정리</a>
+      <a href="/ko/docs/views">보기</a>
+      <a href="/ko/docs/focus">집중과 게임 모드</a>
+      <a href="/ko/docs/sync">동기화와 공유</a>
+      <a href="/ko/docs/integrations" aria-current="true">연동</a>
+      <a href="/ko/docs/data">내 데이터</a>
+      <a href="/ko/docs/customize">사용자 지정</a>
+      <a href="/ko/docs/help">도움 받기</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="문서">
+    <nav>
+<a class="side__home" href="/ko/docs">문서 홈</a>
+<details class="side__sec"><summary>시작하기</summary><ul><li><a href="/ko/docs/getting-started">개요</a></li><li><a href="/ko/docs/getting-started/install">Dolisty 설치</a></li><li><a href="/ko/docs/getting-started/first-steps">처음 10분</a></li><li><a href="/ko/docs/getting-started/web-app">웹 앱</a></li><li><a href="/ko/docs/getting-started/phone-apps">휴대폰 앱</a></li><li><a href="/ko/docs/getting-started/switching">다른 앱에서 옮겨 오기</a></li></ul></details>
+<details class="side__sec"><summary>작업</summary><ul><li><a href="/ko/docs/tasks">개요</a></li><li><a href="/ko/docs/tasks/quick-add">빠른 추가</a></li><li><a href="/ko/docs/tasks/task-window">작업 창</a></li><li><a href="/ko/docs/tasks/subtasks-and-mind-map">하위 작업과 마인드맵</a></li><li><a href="/ko/docs/tasks/dates-and-repeats">날짜와 반복</a></li><li><a href="/ko/docs/tasks/reminders">알림</a></li><li><a href="/ko/docs/tasks/notes-files-comments">메모, 파일, 댓글</a></li><li><a href="/ko/docs/tasks/bulk-undo-history">일괄 편집, 실행 취소, 기록</a></li><li><a href="/ko/docs/tasks/templates">템플릿</a></li></ul></details>
+<details class="side__sec"><summary>정리</summary><ul><li><a href="/ko/docs/organize">개요</a></li><li><a href="/ko/docs/organize/smart-views">스마트 보기</a></li><li><a href="/ko/docs/organize/projects-and-sections">프로젝트, 섹션, 그룹</a></li><li><a href="/ko/docs/organize/tags">태그</a></li><li><a href="/ko/docs/organize/filters">저장된 필터</a></li></ul></details>
+<details class="side__sec"><summary>보기</summary><ul><li><a href="/ko/docs/views">개요</a></li><li><a href="/ko/docs/views/list">목록 보기</a></li><li><a href="/ko/docs/views/board">보드 보기</a></li><li><a href="/ko/docs/views/calendar">캘린더 보기</a></li><li><a href="/ko/docs/views/matrix">우선순위 매트릭스</a></li><li><a href="/ko/docs/views/timeline">타임라인</a></li><li><a href="/ko/docs/views/plan-my-day">하루 계획하기</a></li></ul></details>
+<details class="side__sec"><summary>집중과 게임 모드</summary><ul><li><a href="/ko/docs/focus">개요</a></li><li><a href="/ko/docs/focus/focus-timer">집중 타이머</a></li><li><a href="/ko/docs/focus/habits">습관</a></li><li><a href="/ko/docs/focus/karma">카르마와 업적</a></li><li><a href="/ko/docs/focus/statistics">통계</a></li></ul></details>
+<details class="side__sec"><summary>동기화와 공유</summary><ul><li><a href="/ko/docs/sync">개요</a></li><li><a href="/ko/docs/sync/wifi-sync">Wi-Fi 동기화</a></li><li><a href="/ko/docs/sync/cloud-sync">클라우드 동기화</a></li><li><a href="/ko/docs/sync/shared-projects">공유 프로젝트</a></li></ul></details>
+<details class="side__sec" open><summary>연동</summary><ul><li><a href="/ko/docs/integrations">개요</a></li><li><a href="/ko/docs/integrations/integrations-page">연동 페이지 <span class="dot-new" title="새 기능">새 기능</span></a></li><li><a href="/ko/docs/integrations/calendar-feeds">캘린더 피드</a></li><li><a href="/ko/docs/integrations/google-calendar">Google 캘린더 동기화 <span class="dot-new" title="새 기능">새 기능</span></a></li><li><a href="/ko/docs/integrations/assistant">도우미(Ollama)</a></li><li><a href="/ko/docs/integrations/claude-mcp">AI 앱(MCP)</a></li><li><a href="/ko/docs/integrations/webhooks" aria-current="page">웹훅 <span class="dot-new" title="새 기능">새 기능</span></a></li><li><a href="/ko/docs/integrations/save-from-other-apps">다른 앱에서 저장</a></li><li><a href="/ko/docs/integrations/command-line">명령줄</a></li></ul></details>
+<details class="side__sec"><summary>내 데이터</summary><ul><li><a href="/ko/docs/data">개요</a></li><li><a href="/ko/docs/data/import">가져오기</a></li><li><a href="/ko/docs/data/export-and-backups">내보내기와 백업</a></li><li><a href="/ko/docs/data/privacy">데이터 위치와 개인정보</a></li></ul></details>
+<details class="side__sec"><summary>사용자 지정</summary><ul><li><a href="/ko/docs/customize">개요</a></li><li><a href="/ko/docs/customize/themes-and-appearance">테마와 모양</a></li><li><a href="/ko/docs/customize/languages">언어</a></li><li><a href="/ko/docs/customize/keyboard-shortcuts">키보드 단축키</a></li><li><a href="/ko/docs/customize/settings">설정 참조</a></li></ul></details>
+<details class="side__sec"><summary>도움 받기</summary><ul><li><a href="/ko/docs/help">개요</a></li><li><a href="/ko/docs/help/troubleshooting">문제 해결</a></li><li><a href="/ko/docs/help/whats-new">새로운 기능</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="탐색 경로"><ol><li><a href="/">Dolisty</a></li><li><a href="/ko/docs">문서</a></li><li><a href="/ko/docs/integrations">연동</a></li><li><span aria-current="page">웹훅</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>웹훅</h1><span class="badge-new">0.5.7의 새로운 기능</span>
+        <p class="lede">Dolisty 작업 변경을 Zapier, Make, n8n, IFTTT, Slack, Discord, 내 서버로 보내세요. HMAC 서명도 됩니다.</p>
+      </header>
+      <div class="prose">
+<p>웹훅은 작업이 추가, 완료, 다시 열림, 변경, 삭제될 때 Dolisty가 요청을 보내는 웹 주소입니다. Zapier나 Make로 시트에 행을 추가하거나, n8n 워크플로를 실행하거나, Home Assistant로 조명을 깜빡이거나, Slack이나 Discord 채널에 글을 올릴 때 쓰세요.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="플랫폼"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">데스크톱</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">웹 앱</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android 및 iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">데스크톱</p>
+<p>웹훅은 Windows, Mac, Linux 앱에서 동작하며 어떤 주소로든 보낼 수 있습니다.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">웹 앱</p>
+<p>웹훅은 웹 앱에서도 동작하지만, 웹 페이지의 요청을 거부하는 서비스는 브라우저가 막을 수 있습니다. Slack이 그렇습니다. Slack에는 데스크톱 앱을 쓰세요.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android 및 iPhone</p>
+<p>휴대폰 앱은 웹훅을 보내지 않습니다. 기기마다 자기 변경 사항만 보내므로, 휴대폰에서 바꾼 내용은 컴퓨터도 보내지 않습니다.</p>
+</div>
+</div>
+
+<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>웹훅 추가하기</h2>
+<ol class="steps">
+<li>사이드바에서 <span class="path">연동</span>을 열고 <span class="path">웹훅</span> 카드를 클릭하세요.</li>
+<li>웹훅 이름을 정하고 서비스의 주소를 붙여 넣으세요. 예: Zapier의 <em>Catch Hook</em> URL이나 Slack 수신 웹훅.</li>
+<li><span class="path">보낼 때</span>에서 이벤트에 체크하세요: <em>할 일이 추가될 때</em>, <em>할 일이 완료될 때</em>, <em>할 일이 다시 열릴 때</em>, <em>할 일이 바뀔 때</em>, <em>할 일이 삭제될 때</em>.</li>
+<li>원한다면 <span class="path">프로젝트</span> 하나로 제한하세요.</li>
+<li><span class="path">테스트 보내기</span>를 클릭하고 서비스가 받았는지 확인하세요. <span class="path">제거</span>는 웹훅을 삭제하고, 이름 앞의 체크 상자는 웹훅을 일시 중지합니다.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="웹훅 설정: 완료한 작업을 Google 시트로 보내는 Zapier 웹훅과 Launch 프로젝트용 Slack 웹훅, 각각 보낼 때, 프로젝트, 요청에 서명, 테스트 보내기, 제거가 있습니다" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>웹훅 두 개: 완료한 작업은 Zapier로, Launch 프로젝트의 새 작업과 완료한 작업은 Slack으로.</figcaption></figure>
+
+<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>보내는 내용</h2>
+<p>Dolisty는 주소를 보고 서비스를 알아내어 그 서비스가 기대하는 형식으로 보냅니다.</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b>나 내 서버는 JSON을 받습니다: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. 이벤트는 <code>X-Dolisty-Event</code> 헤더에도 들어 있습니다.</li>
+<li><b>IFTTT</b>(<code>maker.ifttt.com/trigger/…</code>)는 <code>value1</code>(제목), <code>value2</code>(이벤트), <code>value3</code>(예정일 또는 프로젝트)을 받습니다.</li>
+<li><b>Slack</b>과 <b>Discord</b> 수신 웹훅은 <em>Completed: Send the invoice (Work)</em> 같은 짧은 메시지를 받습니다.</li>
+</ul>
+<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>서명된 요청</h3>
+<p><span class="path">요청에 서명</span>을 클릭하면 <code>X-Dolisty-Signature: sha256=…</code> 헤더가 추가됩니다. 앱이 보여 주는 비밀 값으로 본문의 HMAC-SHA256을 계산한 것으로, GitHub가 웹훅에 서명하는 방식과 같습니다. 서버에서 이를 확인하면 요청이 내 Dolisty에서 왔는지 확신할 수 있습니다.</p>
+
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>알아 둘 점</h2>
+<ul>
+<li>이 기기에서 한 변경만 보냅니다. 동기화로 들어온 변경은 그 변경을 한 기기가 이미 보냈으므로, 같은 내용이 두 번 가지 않습니다.</li>
+<li>요청은 내 기기에서 주소로 곧바로 가며, Dolisty 서버를 거치지 않습니다. 한 번 저장할 때 최대 50개까지만 보내므로, 대량 가져오기가 채널을 도배하지 않습니다.</li>
+<li>웹훅은 기기 자체의 설정과 함께 보관됩니다. 다른 기기로 동기화되지 않으며 내보내기에도 포함되지 않습니다.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>2026-12-11 업데이트</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/ko/integrations/webhooks.html">GitHub에서 이 페이지 편집</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">틀리거나 빠진 내용이 있나요? 알려 주세요</a>
+      </div>
+      <nav class="pager" aria-label="이전 페이지와 다음 페이지">
+        <a class="pager__prev" href="/ko/docs/integrations/claude-mcp" rel="prev"><span>이전</span><b>AI 앱(MCP)</b></a>
+        <a class="pager__next" href="/ko/docs/integrations/save-from-other-apps" rel="next"><span>다음</span><b>다른 앱에서 저장</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <p class="toc__title">이 페이지의 내용</p>
+    <nav><ul><li class="l2"><a href="#add-a-webhook">웹훅 추가하기</a></li><li class="l2"><a href="#what-gets-sent">보내는 내용</a></li><li class="l3"><a href="#signed-requests">서명된 요청</a></li><li class="l2"><a href="#good-to-know">알아 둘 점</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}”에 대한 결과가 없습니다. 다른 단어로 검색하거나 &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub에 물어보세요&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="문서 검색">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="문서 검색(예: 반복, 동기화, Dropbox)" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="문서 검색"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>입력하면 모든 페이지를 검색하고, 섹션으로 바로 이동할 수도 있습니다:</p>
+        <div class="search__quick"><a href="/ko/docs/getting-started">시작하기</a><a href="/ko/docs/tasks">작업</a><a href="/ko/docs/organize">정리</a><a href="/ko/docs/views">보기</a><a href="/ko/docs/focus">집중과 게임 모드</a><a href="/ko/docs/sync">동기화와 공유</a><a href="/ko/docs/integrations">연동</a><a href="/ko/docs/data">내 데이터</a><a href="/ko/docs/customize">사용자 지정</a><a href="/ko/docs/help">도움 받기</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT 라이선스에 따른 무료 오픈 소스입니다.</span>
+    <nav aria-label="Footer">
+      <a href="/ko/docs">문서</a>
+      <a href="/ko/docs/help">도움 받기</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">피드백 보내기</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">릴리스</a>
+      <a href="/feature-gaps">아직 없는 기능</a>
+      <a href="/trust">개인정보 보호 및 신뢰</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="언어"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>한국어</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

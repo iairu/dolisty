@@ -1,0 +1,34 @@
+<!--
+title: 共有プロジェクト
+seo: プロジェクトの共有とタスクの割り当て
+description: 全員がアクセスできる WebDAV フォルダーの暗号化ファイルで、Dolisty のプロジェクトをほかの人と共有。+Name でタスクを割り当て、誰のコメントかも表示。
+-->
+<p>プロジェクトはほかの人と共有でき、各自がどのプラットフォームでも自分の Dolisty を使えます。この場合も Dolisty のサーバーやアカウントはありません。プロジェクトは、共有の Nextcloud フォルダーや NAS など、メンバー全員がアクセスできる WebDAV フォルダー内の1つの暗号化ファイルに保存されます。ほかのプロジェクトは共有されません。</p>
+
+<h2>プロジェクトを共有する</h2>
+<ol class="steps">
+<li><span class="path">設定 → 共有プロジェクト → あなたの名前</span>を設定します。ほかのメンバーに、誰がコメントを書いたか、誰がタスクの担当かがわかるようになります。</li>
+<li>サイドバーでプロジェクトを右クリックし、<span class="path">プロジェクトを共有…</span>を選びます。</li>
+<li><span class="path">ファイルのアドレス</span>(例:<code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>。フォルダーのアドレスを指定した場合は、その中の <code>dolisty.share</code> が使われます)、<span class="path">ユーザー名</span>、<span class="path">アプリ パスワード</span>、8文字以上のパスフレーズを入力し、<span class="path">共有</span>をクリックします。</li>
+<li>アドレスとパスフレーズをほかのメンバーに送ります。たとえば<span class="path">アドレスをコピー</span>を使います。</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="設定の共有プロジェクト:あなたの名前と共有プロジェクトに参加" style="width:min(100%,820px)"></figure>
+
+<h2>共有プロジェクトに参加する</h2>
+<p><span class="path">設定 → 共有プロジェクト</span>で<span class="path">共有プロジェクトに参加…</span>をクリックし、送られてきたアドレスとパスフレーズを貼り付け、同じ WebDAV サーバーにサインインして、<span class="path">参加</span>をクリックします。読み込みが終わると、プロジェクトが表示されます。</p>
+
+<h2>タスクを割り当てる</h2>
+<ul>
+<li>クイック追加で <code>+Anna</code> と入力するか、タスクウィンドウの<span class="path">担当</span>で人を選びます。</li>
+<li><code>assigned to me</code>、<code>+Anna</code>、<code>assigned</code>、<code>unassigned</code> で絞り込めます。用意されている<span class="path">自分の担当</span>フィルターは、<span class="path">+ フィルター</span>からワンクリックで作れます。</li>
+<li><a href="/docs/integrations/command-line">コマンドライン</a>と <a href="/docs/integrations/claude-mcp">Claude</a> でも、担当の表示と設定ができます。</li>
+</ul>
+
+<h2>仕組み</h2>
+<ul>
+<li>ファイルに入るのは、そのプロジェクトのタスク、セクション、コメントだけです。<a href="/docs/sync/cloud-sync">クラウド同期</a>と同じように暗号化されます。</li>
+<li>変更はタスクごとに統合されます(いちばん新しい編集が優先されます)。削除はそのプロジェクト内でだけ反映され、プロジェクトから移動したタスクはほかのメンバーのコピーから消えます。</li>
+<li>共有はアプリを開いている間に動作し、スマートフォンではアプリが画面に表示されている間に動作します。</li>
+<li>プロジェクトの共有設定にある<span class="path">共有をやめる</span>で、共有ファイルから抜けます。タスクはデバイスに残ります。</li>
+<li>Dropbox のアプリフォルダーは共有できないため、共有には WebDAV が必要です。</li>
+</ul>

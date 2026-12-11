@@ -1,0 +1,50 @@
+<!--
+title: Đồng bộ qua đám mây với Dropbox hoặc WebDAV
+nav: Đồng bộ qua đám mây
+seo: Đồng bộ qua Dropbox hoặc WebDAV của riêng bạn
+description: Đồng bộ Dolisty ở bất cứ đâu qua kho Dropbox hoặc WebDAV của riêng bạn (Nextcloud, NAS), mã hoá đầu cuối bằng cụm mật khẩu của bạn. Không cần tài khoản.
+-->
+<p>Với các thiết bị không cùng mạng, và với <a href="/docs/getting-started/web-app">ứng dụng web</a>, Dolisty đồng bộ qua kho lưu trữ bạn đã có: Dropbox của bạn, hoặc bất kỳ máy chủ WebDAV nào như Nextcloud, ownCloud hay một NAS. Vẫn không có máy chủ Dolisty và không cần tài khoản.</p>
+<p>Dữ liệu của bạn được mã hoá ngay trên thiết bị bằng cụm mật khẩu của bạn trước khi rời đi (PBKDF2-SHA256 với 600.000 vòng, sau đó ChaCha20-Poly1305), nên nhà cung cấp lưu trữ chỉ giữ những byte mà họ không đọc được.</p>
+
+<h2>Thiết lập</h2>
+<p>Làm việc này trên từng thiết bị: các ứng dụng máy tính, ứng dụng web, và ứng dụng iPhone, iPad. Ứng dụng Android chưa có đồng bộ qua đám mây; thay vào đó hãy cài ứng dụng web trên Android.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Máy tính và web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Cài đặt, Đồng bộ qua đám mây: Bộ nhớ Dropbox hoặc WebDAV, cụm mật khẩu, Đăng nhập bằng Dropbox, và Dùng ứng dụng Dropbox của riêng bạn" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone và iPad">
+<p>Mở Cài đặt, rồi <span class="path">Đồng bộ qua đám mây</span>. Các bước giống như bên dưới.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Chưa có. Hãy dùng <a href="/docs/sync/wifi-sync">đồng bộ qua Wi-Fi</a>, hoặc <a href="https://dolisty.app/app/">ứng dụng web</a> cài trên điện thoại, vốn có đồng bộ qua đám mây.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Mở <span class="path">Cài đặt → Đồng bộ qua đám mây</span> và chọn <span class="path">Dropbox (thư mục Ứng dụng)</span> hoặc <span class="path">WebDAV (Nextcloud và các loại khác)</span>.</li>
+<li>Nhập một cụm mật khẩu dài ít nhất 8 ký tự, giống nhau trên mọi thiết bị. Không ai khôi phục được nó: thiếu nó, bản sao trên đám mây sẽ không đọc được (các việc trên thiết bị của bạn vẫn còn).</li>
+<li><b>Dropbox:</b> nhấp <span class="path">Đăng nhập bằng Dropbox</span> và cho phép Dolisty. Ứng dụng web sẽ quay lại ngay; ứng dụng máy tính hiển thị <span class="path">Mã từ Dropbox</span>, nơi bạn dán mã mà Dropbox hiển thị, rồi nhấp <span class="path">Hoàn tất đăng nhập</span>. Dolisty chỉ thấy được thư mục riêng của nó (<em>Apps/Dolisty</em>), không bao giờ thấy phần còn lại trong Dropbox của bạn.<br><b>WebDAV:</b> nhập <span class="path">Địa chỉ thư mục</span> (với Nextcloud là <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), tên người dùng và mật khẩu ứng dụng, rồi nhấp <span class="path">Kết nối</span>. Với ứng dụng web, máy chủ phải cho phép yêu cầu từ <code>https://dolisty.app</code> (CORS).</li>
+<li>Phần cài đặt hiển thị <em>Đã bật đồng bộ qua đám mây.</em> cùng thời điểm đồng bộ gần nhất. <span class="path">Đồng bộ ngay</span> để đồng bộ tức thì.</li>
+</ol>
+
+<h2>Cách hoạt động</h2>
+<ul>
+<li>Dolisty giữ một tệp duy nhất, <code>dolisty.sync</code>, trong thư mục đó.</li>
+<li>Mỗi thiết bị đọc tệp này 30 giây một lần và vài giây sau khi bạn thay đổi gì đó, hợp nhất nó với các việc của mình (bản sửa mới nhất của mỗi bản ghi được giữ), và chỉ ghi lại nếu trong lúc đó không ai khác ghi vào.</li>
+<li>Thiết bị dùng sai cụm mật khẩu sẽ từ chối tệp và không bao giờ ghi đè lên nó.</li>
+<li>Cài đặt và tệp đính kèm không được đồng bộ. Thông tin đăng nhập nằm trong phần cài đặt của từng thiết bị.</li>
+<li><span class="path">Tắt và đăng xuất</span> dừng đồng bộ và quên thông tin đăng nhập; các việc của bạn vẫn ở trên thiết bị.</li>
+</ul>
+
+<h2>Dùng ứng dụng Dropbox của riêng bạn</h2>
+<p>Dropbox chỉ cho một ứng dụng mới liên kết với một số ít người cho đến khi Dropbox duyệt ứng dụng đó. Nếu đăng nhập thất bại vì lý do này, hãy tự tạo một ứng dụng Dropbox trong vài phút; chỉ mình bạn dùng nó. Mở <span class="path">Dùng ứng dụng Dropbox của riêng bạn</span> bên dưới nút đăng nhập:</p>
+<ol class="steps">
+<li>Nhấp <span class="path">Mở Dropbox App Console</span>, rồi <span class="path">Create app → Scoped access → App folder</span>. Đặt tên bất kỳ không chứa chữ "Dropbox", ví dụ <em>Dolisty sync Anna</em>.</li>
+<li>Ở thẻ <span class="path">Permissions</span>, đánh dấu <code>files.content.read</code> và <code>files.content.write</code>, rồi <span class="path">Submit</span>.</li>
+<li>Ở thẻ <span class="path">Settings</span>, để nguyên <span class="path">Allow public clients (PKCE)</span> ở trạng thái bật. Ứng dụng máy tính và điện thoại không cần địa chỉ chuyển hướng. Với ứng dụng web, hãy thêm <code>https://dolisty.app/app/</code> vào <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Sao chép <span class="path">App key</span> (tuyệt đối không phải App secret) vào ô <span class="path">Khoá ứng dụng</span> trong Dolisty, trên mọi thiết bị. Các thiết bị dùng những ứng dụng Dropbox khác nhau sẽ không thấy nhau, vì mỗi ứng dụng có thư mục riêng.</li>
+</ol>
+<p>Ứng dụng có thể giữ ở trạng thái phát triển: nó chỉ liên kết với tài khoản của chính bạn.</p>
+
+<h2>Vì sao là Dropbox và WebDAV</h2>
+<p>Dropbox là nhà cung cấp lớn duy nhất có cơ chế đăng nhập chạy hoàn toàn trong trình duyệt, không cần máy chủ trung gian, và giữ trạng thái đăng nhập. Đăng nhập qua trình duyệt của Google Drive cần một bí mật lưu trên máy chủ hoặc phải đăng nhập lại mỗi giờ, OneDrive đăng xuất ứng dụng trình duyệt sau mỗi 24 giờ, MEGA sẽ cần mật khẩu của bạn, còn iCloud cần chương trình nhà phát triển trả phí của Apple. WebDAV phục vụ tất cả những ai tự lưu trữ dữ liệu của mình.</p>

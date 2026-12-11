@@ -1,0 +1,41 @@
+<!--
+title: Сторінка «Інтеграції»
+nav: Сторінка «Інтеграції»
+new: 0.5.7
+seo: Сторінка «Інтеграції» в Dolisty
+description: Одна сторінка на бічній панелі Dolisty для всіх з’єднань: ШІ-застосунки (MCP), вебхуки, календарі, синхронізація, асистент, командний рядок та імпорт.
+-->
+<p>Dolisty 0.5.7 збирає все, з чим він з’єднується, на одній сторінці. Натисніть <span class="path">Інтеграції</span> зі значком штепселя на бічній панелі. У широкому вікні цей пункт розташований унизу бічної панелі, просто над <span class="path">Налаштування</span>; у вузькому вікні чи у висувній бічній панелі — після сторінок розділу ПЛАН. У налаштуваннях також є кнопка <span class="path">Відкрити «Інтеграції»</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Сторінка «Інтеграції»: дев’ять карток — ШІ-застосунки (MCP), Вебхуки, Календарі, Синхронізація через хмару, Синхронізація через Wi-Fi, Асистент Ollama, Браузер і пошта, Командний рядок і посилання, Імпорт і експорт, — кожна з позначкою «Увімк.», «Вимк.» чи «Готово»"><figcaption>Сторінка «Інтеграції» в застосунку для комп’ютера. Клацніть картку, щоб відкрити її налаштування під картками.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac і Linux">
+<p>На комп’ютері працюють усі дев’ять карток.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>У вебзастосунку теж є ця сторінка. Картки для того, що вміє лише застосунок для комп’ютера, як-от ШІ-застосунки й синхронізація через Wi-Fi, мають позначку <em>Лише застосунок для комп’ютера</em> або <em>Немає у вебзастосунку</em>. Картка «Командний рядок і посилання» натомість показує адресу вебзастосунку <code>?add&amp;text=</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android та iPhone">
+<p>У застосунках для телефона сторінки «Інтеграції» немає. Синхронізація через хмару, синхронізація через Wi-Fi та асистент розташовані в налаштуваннях телефонного застосунку.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Картки</h2>
+<p>Кожна картка одним рядком пояснює, що вона робить, і має позначку стану: <b>Увімк.</b>, <b>Вимк.</b>, <b>Готово</b> (працює без налаштування), <b>Лише застосунок для комп’ютера</b> або <b>Немає у вебзастосунку</b>.</p>
+<table>
+<thead><tr><th>Картка</th><th>Що вона робить</th><th>Докладніше</th></tr></thead>
+<tbody>
+<tr><td>ШІ-застосунки (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio і Codex читають ваші завдання й керують ними. Лише на комп’ютері.</td><td><a href="/docs/integrations/claude-mcp">ШІ-застосунки та Claude (MCP)</a></td></tr>
+<tr><td>Вебхуки</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack і Discord дізнаються про зміни.</td><td><a href="/docs/integrations/webhooks">Вебхуки</a></td></tr>
+<tr><td>Календарі</td><td>Рядок стану, кнопка <span class="path">Відкрити налаштування календарів</span> та експорт <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Календарні канали</a>, <a href="/docs/integrations/google-calendar">Синхронізація з Google Calendar</a></td></tr>
+<tr><td>Синхронізація через хмару</td><td>Dropbox або WebDAV, з налаштуваннями просто на місці.</td><td><a href="/docs/sync/cloud-sync">Синхронізація через хмару</a></td></tr>
+<tr><td>Синхронізація через Wi-Fi</td><td>Відкриває налаштування синхронізації через Wi-Fi. Лише на комп’ютері.</td><td><a href="/docs/sync/wifi-sync">Синхронізація через Wi-Fi</a></td></tr>
+<tr><td>Асистент Ollama</td><td>Налаштування асистента просто на місці.</td><td><a href="/docs/integrations/assistant">Асистент</a></td></tr>
+<tr><td>Браузер і пошта</td><td>Закладка «Зберегти в Dolisty» і перетягування файлів <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Збереження з інших застосунків</a></td></tr>
+<tr><td>Командний рядок і посилання</td><td>Приклади <code>dolisty</code> і посилання <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Командний рядок</a></td></tr>
+<tr><td>Імпорт і експорт</td><td><span class="path">Імпорт…</span>, експорт CSV і JSON.</td><td><a href="/docs/data/import">Імпорт</a>, <a href="/docs/data/export-and-backups">Експорт</a></td></tr>
+</tbody>
+</table>
+<p>Усе на цій сторінці працює з вашого власного пристрою. Ніщо не проходить через сервер Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Сторінка «Інтеграції» з темною темою"><figcaption>Та сама сторінка з темною темою.</figcaption></figure>
+<div class="callout"><p><b>Бракує інтеграції?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Запропонуйте її на GitHub</a>. Dolisty додає лише ті інтеграції, що працюють без облікового запису чи сервера Dolisty.</p></div>

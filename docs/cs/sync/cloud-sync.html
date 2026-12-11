@@ -1,0 +1,50 @@
+<!--
+title: Synchronizace přes cloud s Dropboxem nebo WebDAV
+nav: Synchronizace přes cloud
+seo: Synchronizace přes vlastní Dropbox nebo WebDAV
+description: Synchronizujte Dolisty odkudkoli přes vlastní úložiště Dropbox nebo WebDAV (Nextcloud, NAS), koncově šifrované vaším heslem. Bez účtu.
+-->
+<p>Pro zařízení, která nejsou ve stejné síti, a pro <a href="/docs/getting-started/web-app">webovou aplikaci</a> synchronizuje Dolisty přes úložiště, které už máte: váš Dropbox nebo jakýkoli server WebDAV, například Nextcloud, ownCloud nebo NAS. Stále tu není žádný server Dolisty ani účet.</p>
+<p>Vaše data se před odesláním zašifrují v zařízení vaším heslem (PBKDF2-SHA256 s 600 000 iteracemi, pak ChaCha20-Poly1305), takže poskytovatel úložiště uchovává jen bajty, které nedokáže přečíst.</p>
+
+<h2>Nastavení</h2>
+<p>Proveďte to na každém zařízení: v aplikacích pro počítač, ve webové aplikaci a v aplikaci pro iPhone a iPad. Aplikace pro Android zatím synchronizaci přes cloud nemá; místo ní si v Androidu nainstalujte webovou aplikaci.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Počítač a web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Nastavení, Synchronizace přes cloud: úložiště Dropbox nebo WebDAV, heslo, Přihlásit se přes Dropbox a Použít vlastní aplikaci Dropbox" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<p>Otevřete Nastavení a pak <span class="path">Synchronizace přes cloud</span>. Postup je stejný jako níže.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Zatím není k dispozici. Použijte <a href="/docs/sync/wifi-sync">synchronizaci přes Wi-Fi</a> nebo <a href="https://dolisty.app/app/">webovou aplikaci</a> nainstalovanou v telefonu, která synchronizaci přes cloud má.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Otevřete <span class="path">Nastavení → Synchronizace přes cloud</span> a vyberte <span class="path">Dropbox (složka Apps)</span> nebo <span class="path">WebDAV (Nextcloud a další)</span>.</li>
+<li>Zadejte heslo o délce alespoň 8 znaků, na každém zařízení stejné. Nikdo ho nedokáže obnovit: bez něj nelze kopii v cloudu přečíst (úkoly ve vašich zařízeních zůstanou).</li>
+<li><b>Dropbox:</b> klikněte na <span class="path">Přihlásit se přes Dropbox</span> a povolte Dolisty přístup. Webová aplikace se vrátí rovnou; aplikace pro počítač zobrazí pole <span class="path">Kód z Dropboxu</span>, kam vložíte kód zobrazený Dropboxem, a pak kliknete na <span class="path">Dokončit přihlášení</span>. Dolisty vidí jen vlastní složku (<em>Apps/Dolisty</em>), nikdy zbytek vašeho Dropboxu.<br><b>WebDAV:</b> zadejte <span class="path">Adresa složky</span> (pro Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), své uživatelské jméno a heslo aplikace a klikněte na <span class="path">Připojit</span>. Pro webovou aplikaci musí server povolovat požadavky z <code>https://dolisty.app</code> (CORS).</li>
+<li>Nastavení ukáže <em>Synchronizace přes cloud je zapnutá</em> a čas poslední synchronizace. <span class="path">Synchronizovat nyní</span> synchronizuje okamžitě.</li>
+</ol>
+
+<h2>Jak to funguje</h2>
+<ul>
+<li>Dolisty v této složce uchovává jeden soubor, <code>dolisty.sync</code>.</li>
+<li>Každé zařízení ho čte každých 30 sekund a několik sekund po každé vaší změně, sloučí ho s vlastními úkoly (u každého záznamu vyhrává nejnovější úprava) a zapíše ho zpět, jen pokud mezitím nezapisoval nikdo jiný.</li>
+<li>Zařízení se špatným heslem soubor odmítne a nikdy ho nepřepíše.</li>
+<li>Nastavení a přiložené soubory se nesynchronizují. Přihlášení zůstává v nastavení daného zařízení.</li>
+<li><span class="path">Vypnout a odhlásit</span> zastaví synchronizaci a zapomene přihlášení; vaše úkoly v zařízení zůstanou.</li>
+</ul>
+
+<h2>Vlastní aplikace Dropbox</h2>
+<p>Dropbox dovoluje nové aplikaci propojit jen omezený počet lidí, dokud ji neschválí. Pokud přihlášení z tohoto důvodu selže, vytvořte si za pár minut vlastní aplikaci Dropbox; používat ji budete jen vy. Otevřete <span class="path">Použít vlastní aplikaci Dropbox</span> pod tlačítkem přihlášení:</p>
+<ol class="steps">
+<li>Klikněte na <span class="path">Otevřít Dropbox App Console</span> a pak na <span class="path">Create app → Scoped access → App folder</span>. Pojmenujte ji jakkoli bez slova „Dropbox“, například <em>Dolisty sync Anna</em>.</li>
+<li>Na kartě <span class="path">Permissions</span> zaškrtněte <code>files.content.read</code> a <code>files.content.write</code> a pak klikněte na <span class="path">Submit</span>.</li>
+<li>Na kartě <span class="path">Settings</span> nechte zapnuté <span class="path">Allow public clients (PKCE)</span>. Aplikace pro počítač a telefon nepotřebují žádnou adresu přesměrování. Pro webovou aplikaci přidejte <code>https://dolisty.app/app/</code> pod <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Zkopírujte <span class="path">App key</span> (nikdy ne App secret) do pole <span class="path">App key</span> v Dolisty, na každém zařízení. Zařízení s různými aplikacemi Dropbox se navzájem nevidí, protože každá aplikace má vlastní složku.</li>
+</ol>
+<p>Aplikace může zůstat ve stavu vývoje: je propojená jen s vaším vlastním účtem.</p>
+
+<h2>Proč Dropbox a WebDAV</h2>
+<p>Dropbox je jediný velký poskytovatel, jehož přihlášení funguje celé v prohlížeči bez serveru uprostřed a zůstává přihlášené. Přihlášení Google Drive v prohlížeči potřebuje tajný klíč uložený na serveru nebo nové přihlášení každou hodinu, OneDrive odhlašuje aplikace v prohlížeči každých 24 hodin, MEGA by potřebovala vaše heslo a iCloud vyžaduje placený vývojářský program Apple. WebDAV pokrývá každého, kdo si úložiště provozuje sám.</p>

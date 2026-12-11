@@ -1,0 +1,33 @@
+<!--
+title: Move from another app
+seo: Switch to Dolisty from Todoist, TickTick or To Do
+description: Bring your tasks into Dolisty from Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, a calendar or a plain list, with subtasks and repeats.
+-->
+<p>Dolisty imports from most to-do apps, so you can switch without retyping. Everything goes through <span class="path">Settings → Data → Import…</span> (or <code>dolisty import &lt;file&gt;</code> on the <a href="/docs/integrations/command-line">command line</a>), which recognises the file by itself. Imported tasks are added to what you have; nothing is replaced.</p>
+
+<table>
+<thead><tr><th>From</th><th>Export there</th><th>What comes across</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Each project: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Tasks, subtasks, sections, priorities, labels, dates and repeats</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Lists, folders, tags, subtasks, priorities, dates and repeats</td></tr>
+<tr><td>Microsoft To Do and Outlook</td><td>Outlook's <span class="path">Import and Export → Export to a file → CSV</span> of the Tasks folder</td><td>Titles, due dates, notes, categories and lists</td></tr>
+<tr><td>Any.do</td><td>The CSV export from Any.do's settings</td><td>Titles, due dates and notes</td></tr>
+<tr><td>Things 3, Apple Reminders, Google Tasks, notes apps</td><td>Select the tasks and copy them</td><td>Paste into the add field: one task per line, indented lines as subtasks</td></tr>
+<tr><td>Any calendar</td><td>An <code>.ics</code> file</td><td>To-dos and events as tasks with dates</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Settings → Data → Export JSON</span></td><td>Everything</td></tr>
+<tr><td>A spreadsheet</td><td>Save as CSV with a column named <em>title</em>, <em>task</em>, <em>name</em> or <em>subject</em></td><td>Titles, plus the due date, time, priority, tags, notes and completed state when those columns exist</td></tr>
+</tbody>
+</table>
+
+<p>See <a href="/docs/data/import">Import</a> for the details of every format.</p>
+
+<h2>Things that work differently</h2>
+<ul>
+<li><b>No account.</b> Your tasks are in a file on your device. To use several devices, set up <a href="/docs/sync">sync</a>.</li>
+<li><b>Labels are tags.</b> Type them as <code>@tag</code>. Several tags filter together from the sidebar.</li>
+<li><b>Priorities run from p1 (highest) to p4 (none),</b> like Todoist. TickTick's high, medium and low become p1, p2 and p3.</li>
+<li><b>Deadlines are separate from due dates.</b> Type a deadline in braces: <code>{friday}</code>.</li>
+<li><b>Quick add is close to Todoist's.</b> See <a href="/docs/tasks/quick-add">Quick add</a> for the differences.</li>
+</ul>
+
+<p>Comparison pages for <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> and <a href="https://dolisty.app/vs/any-do">Any.do</a> show what Dolisty has and lacks next to each.</p>

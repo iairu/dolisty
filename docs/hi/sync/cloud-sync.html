@@ -1,0 +1,50 @@
+<!--
+title: Dropbox या WebDAV से क्लाउड सिंक
+nav: क्लाउड सिंक
+seo: आपके अपने Dropbox या WebDAV से क्लाउड सिंक
+description: अपने Dropbox या WebDAV स्टोरेज (Nextcloud, NAS) से Dolisty को कहीं भी सिंक करें, आपके पासफ़्रेज़ से एंड-टू-एंड एन्क्रिप्टेड। कोई खाता नहीं।
+-->
+<p>जो डिवाइस एक ही नेटवर्क पर नहीं हैं, उनके लिए और <a href="/docs/getting-started/web-app">वेब ऐप</a> के लिए, Dolisty उस स्टोरेज से सिंक करता है जो आपके पास पहले से है: आपका Dropbox, या कोई भी WebDAV सर्वर जैसे Nextcloud, ownCloud या NAS। फिर भी न कोई Dolisty सर्वर है, न कोई खाता।</p>
+<p>आपका डेटा डिवाइस से बाहर जाने से पहले वहीं आपके पासफ़्रेज़ से एन्क्रिप्ट होता है (600,000 राउंड वाला PBKDF2-SHA256, फिर ChaCha20-Poly1305), इसलिए स्टोरेज प्रदाता के पास सिर्फ़ ऐसे बाइट रहते हैं जिन्हें वह पढ़ नहीं सकता।</p>
+
+<h2>इसे सेट करें</h2>
+<p>यह हर डिवाइस पर करें: डेस्कटॉप ऐप, वेब ऐप, और iPhone व iPad ऐप। Android ऐप में अभी क्लाउड सिंक नहीं है; Android पर इसकी जगह वेब ऐप इंस्टॉल करें।</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="डेस्कटॉप और वेब">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="सेटिंग्स, क्लाउड सिंक: स्टोरेज Dropbox या WebDAV, एक पासफ़्रेज़, Dropbox से साइन इन करें, और अपना खुद का Dropbox ऐप इस्तेमाल करें" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone और iPad">
+<p>सेटिंग्स खोलें, फिर <span class="path">क्लाउड सिंक</span>। चरण नीचे दिए गए जैसे ही हैं।</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>अभी उपलब्ध नहीं। <a href="/docs/sync/wifi-sync">Wi-Fi सिंक</a> इस्तेमाल करें, या फ़ोन पर इंस्टॉल किया हुआ <a href="https://dolisty.app/app/">वेब ऐप</a>, जिसमें क्लाउड सिंक है।</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li><span class="path">सेटिंग्स → क्लाउड सिंक</span> खोलें और <span class="path">Dropbox (Apps फ़ोल्डर)</span> या <span class="path">WebDAV (Nextcloud और अन्य)</span> चुनें।</li>
+<li>कम से कम 8 अक्षरों का एक पासफ़्रेज़ टाइप करें, हर डिवाइस पर एक ही। इसे कोई वापस नहीं ला सकता: इसके बिना क्लाउड वाली कॉपी पढ़ी नहीं जा सकती (आपके डिवाइसों पर कार्य बने रहते हैं)।</li>
+<li><b>Dropbox:</b> <span class="path">Dropbox से साइन इन करें</span> पर क्लिक करें और Dolisty को अनुमति दें। वेब ऐप सीधे लौट आता है; डेस्कटॉप ऐप <span class="path">Dropbox से मिला कोड</span> दिखाता है, जहाँ आप Dropbox का दिखाया कोड पेस्ट करते हैं, फिर <span class="path">साइन-इन पूरा करें</span> पर क्लिक करते हैं। Dolisty केवल अपना फ़ोल्डर (<em>Apps/Dolisty</em>) देख सकता है, आपके बाकी Dropbox को कभी नहीं।<br><b>WebDAV:</b> <span class="path">फ़ोल्डर का पता</span> टाइप करें (Nextcloud के लिए <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), अपना यूज़र नाम और एक ऐप पासवर्ड, और <span class="path">कनेक्ट करें</span> पर क्लिक करें। वेब ऐप के लिए, सर्वर को <code>https://dolisty.app</code> से आने वाले अनुरोधों की अनुमति देनी होगी (CORS)।</li>
+<li>सेटिंग्स में <em>क्लाउड सिंक चालू है</em> और पिछले सिंक का समय दिखता है। <span class="path">अभी सिंक करें</span> तुरंत सिंक करता है।</li>
+</ol>
+
+<h2>यह कैसे काम करता है</h2>
+<ul>
+<li>Dolisty उस फ़ोल्डर में एक फ़ाइल, <code>dolisty.sync</code>, रखता है।</li>
+<li>हर डिवाइस इसे हर 30 सेकंड में और आपके कुछ बदलने के कुछ सेकंड बाद पढ़ता है, इसे अपने कार्यों के साथ मिलाता है (हर रिकॉर्ड का सबसे नया बदलाव जीतता है), और इसे तभी वापस लिखता है जब इस बीच किसी और ने न लिखा हो।</li>
+<li>गलत पासफ़्रेज़ वाला डिवाइस फ़ाइल को अस्वीकार करता है और उसे कभी ओवरराइट नहीं करता।</li>
+<li>सेटिंग्स और संलग्न फ़ाइलें सिंक नहीं होतीं। साइन-इन उसी डिवाइस की सेटिंग्स में रहता है।</li>
+<li><span class="path">बंद करें और साइन आउट करें</span> सिंक बंद कर देता है और साइन-इन भूल जाता है; आपके कार्य डिवाइस पर रहते हैं।</li>
+</ul>
+
+<h2>अपना खुद का Dropbox ऐप इस्तेमाल करें</h2>
+<p>Dropbox किसी नए ऐप को, उसे मंज़ूरी देने तक, सीमित संख्या में ही लोगों से जुड़ने देता है। अगर इस वजह से साइन इन नहीं हो पाता, तो कुछ ही मिनटों में अपना खुद का Dropbox ऐप बनाएँ; उसे केवल आप इस्तेमाल करेंगे। साइन-इन बटन के नीचे <span class="path">अपना खुद का Dropbox ऐप इस्तेमाल करें</span> खोलें:</p>
+<ol class="steps">
+<li><span class="path">Dropbox App Console खोलें</span> पर क्लिक करें, फिर <span class="path">Create app → Scoped access → App folder</span>। इसे "Dropbox" शब्द के बिना कोई भी नाम दें, जैसे <em>Dolisty sync Anna</em>।</li>
+<li><span class="path">Permissions</span> टैब पर <code>files.content.read</code> और <code>files.content.write</code> पर निशान लगाएँ, फिर <span class="path">Submit</span>।</li>
+<li><span class="path">Settings</span> टैब पर <span class="path">Allow public clients (PKCE)</span> को चालू रहने दें। डेस्कटॉप और फ़ोन ऐप को किसी रीडायरेक्ट पते की ज़रूरत नहीं होती। वेब ऐप के लिए <span class="path">OAuth 2 Redirect URIs</span> में <code>https://dolisty.app/app/</code> जोड़ें।</li>
+<li><span class="path">App key</span> (App secret कभी नहीं) को हर डिवाइस पर Dolisty में <span class="path">App key</span> में कॉपी करें। अलग-अलग Dropbox ऐप पर चल रहे डिवाइस एक-दूसरे को नहीं देखते, क्योंकि हर ऐप का अपना फ़ोल्डर होता है।</li>
+</ol>
+<p>ऐप डेवलपमेंट स्थिति में रह सकता है: यह केवल आपके अपने खाते से जुड़ा है।</p>
+
+<h2>Dropbox और WebDAV ही क्यों</h2>
+<p>Dropbox ही एकमात्र बड़ा प्रदाता है जिसका साइन-इन पूरी तरह ब्राउज़र में, बीच में किसी सर्वर के बिना, काम करता है और साइन इन बना रहता है। Google Drive के ब्राउज़र साइन-इन को सर्वर पर रखी गुप्त कुंजी या हर घंटे नया साइन-इन चाहिए, OneDrive ब्राउज़र ऐप को हर 24 घंटे में साइन आउट कर देता है, MEGA को आपका पासवर्ड चाहिए होगा, और iCloud के लिए Apple का सशुल्क डेवलपर प्रोग्राम चाहिए। WebDAV उन सभी के लिए है जो अपना स्टोरेज खुद होस्ट करते हैं।</p>

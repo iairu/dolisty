@@ -1,0 +1,51 @@
+<!--
+title: WLAN-Synchronisierung
+seo: Zwischen Computern und Handys per WLAN synchronisieren
+description: Synchronisiere Dolisty zwischen Computern und Handys im selben WLAN oder LAN mit einem gemeinsamen Code: ohne Server, ohne Konto, verschlüsselt, automatisch gefunden.
+-->
+<p>Geräte im selben Netzwerk, die denselben Sync-Code kennen, halten dieselben Aufgaben. Sie sprechen direkt miteinander, verschlüsselt mit einem Schlüssel, der aus dem Code erzeugt wird; nichts läuft über einen Server, weder über unseren noch über einen anderen.</p>
+
+<h2>Einschalten</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac und Linux">
+<ol class="steps">
+<li>Öffne <span class="path">Einstellungen → Zwischen Computern synchronisieren</span> und hake <span class="path">Mit meinen anderen Computern synchronisieren</span> an.</li>
+<li>Klicke auf dem ersten Gerät auf <span class="path">Neuer Code</span> und dann auf <span class="path">Kopieren</span>. Tippe oder füge denselben Code auf jedem der anderen Geräte ein.</li>
+<li>Gib jedem Gerät bei Bedarf unter <span class="path">Name dieses Computers</span> einen Namen.</li>
+<li>Die Geräte finden sich innerhalb weniger Sekunden und führen einander unter <span class="path">Andere Computer</span> auf.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Öffne die Einstellungen (das Zahnrad) und suche <span class="path">Synchronisierung</span>.</li>
+<li>Schalte die Synchronisierung ein und gib denselben Code ein wie auf deinem Computer.</li>
+<li>Android findet Computer im selben WLAN von selbst.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone und iPad">
+<ol class="steps">
+<li>Öffne die Einstellungen und suche <span class="path">Synchronisierung</span>.</li>
+<li>Schalte die Synchronisierung ein und gib denselben Code ein wie auf deinem Computer.</li>
+<li>Gib die Adresse des Computers ein, die auf dem Computer unter <span class="path">Einstellungen → Zwischen Computern synchronisieren</span> steht (zum Beispiel <code>192.168.1.20</code>). iOS lässt Apps sich nicht gegenseitig im Netzwerk finden.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Browser können keine Netzwerkverbindungen zu anderen Geräten öffnen, daher kann die Web-App die WLAN-Synchronisierung nicht nutzen. Nutze stattdessen die <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>So funktioniert es</h2>
+<ul>
+<li>Geräte melden sich per UDP-Broadcast auf Port <b>47322</b> und synchronisieren per TCP auf Port <b>47321</b>.</li>
+<li>Alles wird mit ChaCha20-Poly1305 verschlüsselt, mit einem Schlüssel, der per PBKDF2 aus dem Code erzeugt wird. Ein Gerät mit einem anderen Code kann nichts lesen.</li>
+<li>Jede Aufgabe, jedes Projekt und jeder Filter wird einzeln zusammengeführt: Die neueste Änderung gewinnt, und auch Löschungen werden übertragen.</li>
+<li>Die Synchronisierung läuft, solange die App geöffnet ist; ein Gerät, das aus war, holt auf, sobald es wieder da ist.</li>
+</ul>
+
+<h2>Wenn sich Geräte nicht finden</h2>
+<ul>
+<li>Manche Büro-, Hotel- und Gastnetzwerke blockieren Broadcasts oder halten Geräte voneinander getrennt. Gib die Adresse des anderen Geräts unter <span class="path">Andere Computer</span> ein, etwa <code>192.168.1.20</code>.</li>
+<li>Lass Dolisty durch die Firewall, wenn Windows oder macOS fragt, und zwar für private Netzwerke.</li>
+<li>Prüfe, ob jedes Gerät genau denselben Code hat.</li>
+<li>Für Geräte in verschiedenen Netzwerken nutze die <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a>.</li>
+</ul>

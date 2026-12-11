@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-docs="/zh-tw/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>串接 Zapier、Make、n8n 和 Slack 的 Webhook · Dolisty 說明文件</title>
+<meta name="description" content="把 Dolisty 任務變更傳送到 Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 或你的伺服器。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/zh-tw/docs/integrations/webhooks">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/webhooks">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/webhooks">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/webhooks">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/webhooks">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/webhooks">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/webhooks">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/webhooks">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/webhooks">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/webhooks">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="串接 Zapier、Make、n8n 和 Slack 的 Webhook · Dolisty 說明文件">
+<meta property="og:description" content="把 Dolisty 任務變更傳送到 Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 或你的伺服器。">
+<meta property="og:url" content="https://dolisty.app/zh-tw/docs/integrations/webhooks">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty 說明文件：適用於 Windows、Mac、Linux、Android、iPhone 和網頁的所有功能指南。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="串接 Zapier、Make、n8n 和 Slack 的 Webhook · Dolisty 說明文件">
+<meta name="twitter:description" content="把 Dolisty 任務變更傳送到 Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 或你的伺服器。">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/zh-tw/docs/integrations/webhooks#page","url":"https://dolisty.app/zh-tw/docs/integrations/webhooks","name":"Webhook","headline":"Webhook","description":"把 Dolisty 任務變更傳送到 Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 或你的伺服器。","inLanguage":"zh-TW","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/webhooks#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"說明文件","item":"https://dolisty.app/zh-tw/docs"},{"@type":"ListItem","position":3,"name":"整合","item":"https://dolisty.app/zh-tw/docs/integrations"},{"@type":"ListItem","position":4,"name":"Webhook","item":"https://dolisty.app/zh-tw/docs/integrations/webhooks"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">跳到主要內容</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/zh-tw/docs">說明文件</a>
+    <button type="button" class="search-btn" data-search-open aria-label="搜尋說明文件"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>搜尋說明文件</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">功能</a>
+      <a href="/app/" class="opt">網頁 App</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>繁體中文</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">下載</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="說明文件選單"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="說明文件章節">
+    <div class="tabs__in">
+      <a href="/zh-tw/docs/getting-started">開始使用</a>
+      <a href="/zh-tw/docs/tasks">任務</a>
+      <a href="/zh-tw/docs/organize">整理</a>
+      <a href="/zh-tw/docs/views">檢視</a>
+      <a href="/zh-tw/docs/focus">專注與遊戲模式</a>
+      <a href="/zh-tw/docs/sync">同步與共用</a>
+      <a href="/zh-tw/docs/integrations" aria-current="true">整合</a>
+      <a href="/zh-tw/docs/data">你的資料</a>
+      <a href="/zh-tw/docs/customize">自訂</a>
+      <a href="/zh-tw/docs/help">取得協助</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="說明文件">
+    <nav>
+<a class="side__home" href="/zh-tw/docs">說明文件首頁</a>
+<details class="side__sec"><summary>開始使用</summary><ul><li><a href="/zh-tw/docs/getting-started">概覽</a></li><li><a href="/zh-tw/docs/getting-started/install">安裝 Dolisty</a></li><li><a href="/zh-tw/docs/getting-started/first-steps">最初的十分鐘</a></li><li><a href="/zh-tw/docs/getting-started/web-app">網頁 App</a></li><li><a href="/zh-tw/docs/getting-started/phone-apps">手機 App</a></li><li><a href="/zh-tw/docs/getting-started/switching">從其他 App 轉移</a></li></ul></details>
+<details class="side__sec"><summary>任務</summary><ul><li><a href="/zh-tw/docs/tasks">概覽</a></li><li><a href="/zh-tw/docs/tasks/quick-add">快速新增</a></li><li><a href="/zh-tw/docs/tasks/task-window">任務視窗</a></li><li><a href="/zh-tw/docs/tasks/subtasks-and-mind-map">子任務與心智圖</a></li><li><a href="/zh-tw/docs/tasks/dates-and-repeats">日期與重複</a></li><li><a href="/zh-tw/docs/tasks/reminders">提醒</a></li><li><a href="/zh-tw/docs/tasks/notes-files-comments">備註、檔案和留言</a></li><li><a href="/zh-tw/docs/tasks/bulk-undo-history">批次編輯、復原與歷史記錄</a></li><li><a href="/zh-tw/docs/tasks/templates">範本</a></li></ul></details>
+<details class="side__sec"><summary>整理</summary><ul><li><a href="/zh-tw/docs/organize">概覽</a></li><li><a href="/zh-tw/docs/organize/smart-views">智慧檢視</a></li><li><a href="/zh-tw/docs/organize/projects-and-sections">專案、區段和群組</a></li><li><a href="/zh-tw/docs/organize/tags">標籤</a></li><li><a href="/zh-tw/docs/organize/filters">已儲存的篩選器</a></li></ul></details>
+<details class="side__sec"><summary>檢視</summary><ul><li><a href="/zh-tw/docs/views">概覽</a></li><li><a href="/zh-tw/docs/views/list">清單檢視</a></li><li><a href="/zh-tw/docs/views/board">看板檢視</a></li><li><a href="/zh-tw/docs/views/calendar">行事曆檢視</a></li><li><a href="/zh-tw/docs/views/matrix">優先順序矩陣</a></li><li><a href="/zh-tw/docs/views/timeline">時間軸</a></li><li><a href="/zh-tw/docs/views/plan-my-day">規劃我的一天</a></li></ul></details>
+<details class="side__sec"><summary>專注與遊戲模式</summary><ul><li><a href="/zh-tw/docs/focus">概覽</a></li><li><a href="/zh-tw/docs/focus/focus-timer">專注計時器</a></li><li><a href="/zh-tw/docs/focus/habits">習慣</a></li><li><a href="/zh-tw/docs/focus/karma">業力與成就</a></li><li><a href="/zh-tw/docs/focus/statistics">統計</a></li></ul></details>
+<details class="side__sec"><summary>同步與共用</summary><ul><li><a href="/zh-tw/docs/sync">概覽</a></li><li><a href="/zh-tw/docs/sync/wifi-sync">Wi-Fi 同步</a></li><li><a href="/zh-tw/docs/sync/cloud-sync">雲端同步</a></li><li><a href="/zh-tw/docs/sync/shared-projects">共用專案</a></li></ul></details>
+<details class="side__sec" open><summary>整合</summary><ul><li><a href="/zh-tw/docs/integrations">概覽</a></li><li><a href="/zh-tw/docs/integrations/integrations-page">整合頁面 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/calendar-feeds">行事曆訂閱</a></li><li><a href="/zh-tw/docs/integrations/google-calendar">Google 日曆同步 <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/assistant">助理（Ollama）</a></li><li><a href="/zh-tw/docs/integrations/claude-mcp">AI App (MCP)</a></li><li><a href="/zh-tw/docs/integrations/webhooks" aria-current="page">Webhook <span class="dot-new" title="新">新</span></a></li><li><a href="/zh-tw/docs/integrations/save-from-other-apps">從其他 App 儲存</a></li><li><a href="/zh-tw/docs/integrations/command-line">命令列</a></li></ul></details>
+<details class="side__sec"><summary>你的資料</summary><ul><li><a href="/zh-tw/docs/data">概覽</a></li><li><a href="/zh-tw/docs/data/import">匯入</a></li><li><a href="/zh-tw/docs/data/export-and-backups">匯出與備份</a></li><li><a href="/zh-tw/docs/data/privacy">資料位置與隱私</a></li></ul></details>
+<details class="side__sec"><summary>自訂</summary><ul><li><a href="/zh-tw/docs/customize">概覽</a></li><li><a href="/zh-tw/docs/customize/themes-and-appearance">主題與外觀</a></li><li><a href="/zh-tw/docs/customize/languages">語言</a></li><li><a href="/zh-tw/docs/customize/keyboard-shortcuts">鍵盤快速鍵</a></li><li><a href="/zh-tw/docs/customize/settings">設定參考</a></li></ul></details>
+<details class="side__sec"><summary>取得協助</summary><ul><li><a href="/zh-tw/docs/help">概覽</a></li><li><a href="/zh-tw/docs/help/troubleshooting">疑難排解</a></li><li><a href="/zh-tw/docs/help/whats-new">新功能</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="導覽路徑"><ol><li><a href="/">Dolisty</a></li><li><a href="/zh-tw/docs">說明文件</a></li><li><a href="/zh-tw/docs/integrations">整合</a></li><li><span aria-current="page">Webhook</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Webhook</h1><span class="badge-new">0.5.7 新功能</span>
+        <p class="lede">把 Dolisty 任務變更傳送到 Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 或你的伺服器。</p>
+      </header>
+      <div class="prose">
+<p>Webhook 是一個網址，當任務被新增、完成、重新開啟、變更或刪除時，Dolisty 就會傳送資料到這個網址。你可以用它透過 Zapier 或 Make 在試算表中新增一列、執行 n8n 工作流程、透過 Home Assistant 讓燈閃一下，或發文到 Slack 或 Discord 頻道。</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="平台"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">桌面版</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">網頁 App</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android 和 iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">桌面版</p>
+<p>Webhook 可以在 Windows、Mac 和 Linux App 中使用，並能傳送到任何網址。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">網頁 App</p>
+<p>Webhook 在網頁 App 中也能使用，但瀏覽器可能會封鎖拒絕接受網頁請求的服務。Slack 就是如此；要用 Slack 請使用桌面 App。</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android 和 iPhone</p>
+<p>手機 App 不會傳送 Webhook。你在手機上做的變更也不會由電腦代為傳送，因為每台裝置只會傳送自己的變更。</p>
+</div>
+</div>
+
+<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>新增 Webhook</h2>
+<ol class="steps">
+<li>開啟側邊欄中的<span class="path">整合</span>，並點一下 <span class="path">Webhook</span> 卡片。</li>
+<li>為 Webhook 命名，並貼上服務提供的網址，例如 Zapier 的 <em>Catch Hook</em> 網址或 Slack 的 incoming webhook。</li>
+<li>在<span class="path">在以下情況傳送</span>下勾選事件：<em>新增了任務</em>、<em>完成了任務</em>、<em>重新開啟了任務</em>、<em>任務有變更</em>、<em>刪除了任務</em>。</li>
+<li>你也可以把它限制在某一個<span class="path">專案</span>。</li>
+<li>點一下<span class="path">傳送測試</span>，並確認服務有收到。<span class="path">移除</span>會刪除 Webhook；名稱前面的核取方塊則可以暫停它。</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Webhook 設定：一個把已完成任務傳送到 Google 試算表的 Zapier Webhook，以及一個用於 Launch 專案的 Slack Webhook，每個都有在以下情況傳送、專案、簽署請求、傳送測試和移除" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>兩個 Webhook：已完成的任務傳送到 Zapier，Launch 專案中新增和完成的任務傳送到 Slack。</figcaption></figure>
+
+<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>會傳送什麼</h2>
+<p>Dolisty 會從網址辨識服務，並傳送該服務所預期的內容：</p>
+<ul>
+<li><b>Zapier、Make、n8n、Pipedream、Home Assistant</b> 或你自己的伺服器會收到 JSON：<code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>。事件也會放在 <code>X-Dolisty-Event</code> 標頭中。</li>
+<li><b>IFTTT</b>（<code>maker.ifttt.com/trigger/…</code>）會收到 <code>value1</code>（標題）、<code>value2</code>（事件）和 <code>value3</code>（到期日或專案）。</li>
+<li><b>Slack</b> 和 <b>Discord</b> 的 incoming webhook 會收到一則簡短訊息，例如<em>Completed: Send the invoice (Work)</em>。</li>
+</ul>
+<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>簽署的請求</h3>
+<p>點一下<span class="path">簽署請求</span>，即可加入 <code>X-Dolisty-Signature: sha256=…</code> 標頭：這是以 App 顯示給你的密鑰對請求內容計算的 HMAC-SHA256，與 GitHub 簽署其 Webhook 的方式相同。在你的伺服器上驗證它，就能確定請求來自你的 Dolisty。</p>
+
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>注意事項</h2>
+<ul>
+<li>只會傳送在這台裝置上做的變更。透過同步收到的變更，已經由做出變更的那台裝置傳送過了，所以不會重複傳送。</li>
+<li>請求會直接從你的裝置傳送到網址，絕不會經過 Dolisty 伺服器。每次儲存後最多傳送 50 個請求，所以大量匯入不會灌爆頻道。</li>
+<li>Webhook 會與裝置本身的設定一起保存。它們不會同步到你的其他裝置，也不會包含在匯出中。</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>更新於 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/zh-TW/integrations/webhooks.html">在 GitHub 上編輯此頁</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">有錯誤或缺漏嗎？告訴我們</a>
+      </div>
+      <nav class="pager" aria-label="上一頁和下一頁">
+        <a class="pager__prev" href="/zh-tw/docs/integrations/claude-mcp" rel="prev"><span>上一頁</span><b>AI App (MCP)</b></a>
+        <a class="pager__next" href="/zh-tw/docs/integrations/save-from-other-apps" rel="next"><span>下一頁</span><b>從其他 App 儲存</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="本頁內容">
+    <p class="toc__title">本頁內容</p>
+    <nav><ul><li class="l2"><a href="#add-a-webhook">新增 Webhook</a></li><li class="l2"><a href="#what-gets-sent">會傳送什麼</a></li><li class="l3"><a href="#signed-requests">簽署的請求</a></li><li class="l2"><a href="#good-to-know">注意事項</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="找不到「{q}」的相關結果。試試其他字詞，或&lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;到 GitHub 上提問&lt;/a&gt;。">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="搜尋說明文件">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="搜尋說明文件，例如 重複、同步、Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="搜尋說明文件"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>輸入文字即可搜尋所有頁面，或跳到某個章節：</p>
+        <div class="search__quick"><a href="/zh-tw/docs/getting-started">開始使用</a><a href="/zh-tw/docs/tasks">任務</a><a href="/zh-tw/docs/organize">整理</a><a href="/zh-tw/docs/views">檢視</a><a href="/zh-tw/docs/focus">專注與遊戲模式</a><a href="/zh-tw/docs/sync">同步與共用</a><a href="/zh-tw/docs/integrations">整合</a><a href="/zh-tw/docs/data">你的資料</a><a href="/zh-tw/docs/customize">自訂</a><a href="/zh-tw/docs/help">取得協助</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>以 MIT 授權免費開放原始碼。</span>
+    <nav aria-label="Footer">
+      <a href="/zh-tw/docs">說明文件</a>
+      <a href="/zh-tw/docs/help">取得協助</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">提交意見回饋</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">發行版本</a>
+      <a href="/feature-gaps">功能缺口</a>
+      <a href="/trust">隱私與信任</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>繁體中文</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/webhooks" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/webhooks" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

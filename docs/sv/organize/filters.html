@@ -1,0 +1,51 @@
+<!--
+title: Filter och frågespråket
+nav: Sparade filter
+seo: Sparade filter och frågespråket för filter
+description: Spara valfri sökning som en lista i sidofältet med Dolistys frågespråk: datum, deadlines, prioriteter, projekt, etiketter och tilldelningar, med och, eller, inte.
+-->
+<p>Ett filter är en sparad sökning som visas i sidofältet som en egen lista: <em>brådskande jobb</em>, <em>väntar på andra</em>, <em>snabba vinster</em>. Uppgifterna hämtas från alla projekt och uppdateras när uppgifterna ändras.</p>
+
+<h2>Skapa ett filter</h2>
+<ol class="steps">
+<li>Klicka på <span class="path">+ Filter</span> i sidofältet.</li>
+<li>Ge filtret ett namn och skriv en fråga. Dialogrutan räknar de matchande uppgifterna medan du skriver.</li>
+<li>Eller utgå från ett färdigt: <span class="path">Brådskande</span>, <span class="path">Den här veckan</span>, <span class="path">Snara deadlines</span>, <span class="path">Snabba vinster</span>, <span class="path">Odaterade</span>, <span class="path">Väntar</span> eller <span class="path">Tilldelade mig</span>.</li>
+<li>Klicka på <span class="path">Spara filter</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Dialogrutan Nytt filter med ett namn, frågan (today | overdue) &amp; p1, antalet matchande uppgifter, syntaxhjälpen och färdiga filter" style="width:min(100%,560px)"></figure>
+<p>Högerklicka på ett filter i sidofältet för att välja <span class="path">Redigera filter</span> eller <span class="path">Radera filter</span>. Filter fungerar också på <a href="/docs/integrations/command-line">kommandoraden</a> (<code>dolisty list "@work &amp; p1"</code>) och i <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Frågespråket</h2>
+<p>Koppla ihop villkor med <code>&amp;</code> (och), <code>|</code> (eller) och <code>!</code> (inte), och gruppera dem med parenteser.</p>
+<table>
+<thead><tr><th>Villkor</th><th>Matchar</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Efter förfallodatum</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Förfaller inom det intervallet</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Förfaller på, före eller efter ett datum</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Efter deadline</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Efter prioritet</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>I ett projekt eller ett avsnitt</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Efter etikett</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Efter tilldelning, i <a href="/docs/sync/shared-projects">delade projekt</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Upprepade, parkerade eller deluppgifter</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Uppgifter med anteckningar, filer eller kommentarer</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Med eller utan tid, med längd</td></tr>
+<tr><td><code>completed</code></td><td>Slutförda uppgifter (annars bara öppna)</td></tr>
+<tr><td><code>search: words</code>, eller andra ord</td><td>Uppgifter vars titel eller anteckningar innehåller orden</td></tr>
+</tbody>
+</table>
+
+<h2>Exempel</h2>
+<table>
+<thead><tr><th>Fråga</th><th>Visar</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Brådskande och viktigt, nu</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Uppgifter med etiketten work utanför projektet Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Kommande deadlines</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Uppgifter med längd som ännu inte är schemalagda</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Det du väntar på</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Uppgifter som ingen har tittat på</td></tr>
+</tbody>
+</table>

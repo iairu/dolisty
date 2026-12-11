@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hu" data-docs="/hu/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privát MI-asszisztens a feladataihoz Ollamával · Dolisty dokumentáció</title>
+<meta name="description" content="Csevegjen egy helyi MI-modellel az Ollamán keresztül: feladatokat javasol, jóváhagyás után átütemezi, szerkeszti őket, és részfeladatokat ad hozzá. Semmi sem hagyja el a hálózatát.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hu/docs/integrations/assistant">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/assistant">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/assistant">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/assistant">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/assistant">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/assistant">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/assistant">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/assistant">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/assistant">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/assistant">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/assistant">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/assistant">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/assistant">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/assistant">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/assistant">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/assistant">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/assistant">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/assistant">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/integrations/assistant">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/integrations/assistant">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Privát MI-asszisztens a feladataihoz Ollamával · Dolisty dokumentáció">
+<meta property="og:description" content="Csevegjen egy helyi MI-modellel az Ollamán keresztül: feladatokat javasol, jóváhagyás után átütemezi, szerkeszti őket, és részfeladatokat ad hozzá. Semmi sem hagyja el a hálózatát.">
+<meta property="og:url" content="https://dolisty.app/hu/docs/integrations/assistant">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty dokumentáció: útmutatók minden funkcióhoz Windowson, Macen, Linuxon, Androidon, iPhone-on és a weben.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privát MI-asszisztens a feladataihoz Ollamával · Dolisty dokumentáció">
+<meta name="twitter:description" content="Csevegjen egy helyi MI-modellel az Ollamán keresztül: feladatokat javasol, jóváhagyás után átütemezi, szerkeszti őket, és részfeladatokat ad hozzá. Semmi sem hagyja el a hálózatát.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hu/docs/integrations/assistant#page","url":"https://dolisty.app/hu/docs/integrations/assistant","name":"Asszisztens (Ollama)","headline":"Asszisztens (Ollama)","description":"Csevegjen egy helyi MI-modellel az Ollamán keresztül: feladatokat javasol, jóváhagyás után átütemezi, szerkeszti őket, és részfeladatokat ad hozzá. Semmi sem hagyja el a hálózatát.","inLanguage":"hu","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/assistant#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentáció","item":"https://dolisty.app/hu/docs"},{"@type":"ListItem","position":3,"name":"Integrációk","item":"https://dolisty.app/hu/docs/integrations"},{"@type":"ListItem","position":4,"name":"Asszisztens (Ollama)","item":"https://dolisty.app/hu/docs/integrations/assistant"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Ugrás a tartalomhoz</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hu/docs">Dokumentáció</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Keresés a dokumentációban"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keresés a dokumentációban</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkciók</a>
+      <a href="/app/" class="opt">Webalkalmazás</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Letöltés</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Dokumentáció menü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Dokumentáció szakaszai">
+    <div class="tabs__in">
+      <a href="/hu/docs/getting-started">Első lépések</a>
+      <a href="/hu/docs/tasks">Feladatok</a>
+      <a href="/hu/docs/organize">Rendszerezés</a>
+      <a href="/hu/docs/views">Nézetek</a>
+      <a href="/hu/docs/focus">Fókusz és játékmód</a>
+      <a href="/hu/docs/sync">Szinkronizálás és megosztás</a>
+      <a href="/hu/docs/integrations" aria-current="true">Integrációk</a>
+      <a href="/hu/docs/data">Az Ön adatai</a>
+      <a href="/hu/docs/customize">Testreszabás</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentáció">
+    <nav>
+<a class="side__home" href="/hu/docs">A dokumentáció kezdőlapja</a>
+<details class="side__sec"><summary>Első lépések</summary><ul><li><a href="/hu/docs/getting-started">Áttekintés</a></li><li><a href="/hu/docs/getting-started/install">A Dolisty telepítése</a></li><li><a href="/hu/docs/getting-started/first-steps">Az első tíz perc</a></li><li><a href="/hu/docs/getting-started/web-app">A webalkalmazás</a></li><li><a href="/hu/docs/getting-started/phone-apps">Telefonos alkalmazások</a></li><li><a href="/hu/docs/getting-started/switching">Áttérés másik alkalmazásból</a></li></ul></details>
+<details class="side__sec"><summary>Feladatok</summary><ul><li><a href="/hu/docs/tasks">Áttekintés</a></li><li><a href="/hu/docs/tasks/quick-add">Gyors hozzáadás</a></li><li><a href="/hu/docs/tasks/task-window">A feladatablak</a></li><li><a href="/hu/docs/tasks/subtasks-and-mind-map">Részfeladatok és gondolattérkép</a></li><li><a href="/hu/docs/tasks/dates-and-repeats">Dátumok és ismétlések</a></li><li><a href="/hu/docs/tasks/reminders">Emlékeztetők</a></li><li><a href="/hu/docs/tasks/notes-files-comments">Jegyzetek, fájlok és megjegyzések</a></li><li><a href="/hu/docs/tasks/bulk-undo-history">Csoportos szerkesztés, visszavonás és előzmények</a></li><li><a href="/hu/docs/tasks/templates">Sablonok</a></li></ul></details>
+<details class="side__sec"><summary>Rendszerezés</summary><ul><li><a href="/hu/docs/organize">Áttekintés</a></li><li><a href="/hu/docs/organize/smart-views">Okos nézetek</a></li><li><a href="/hu/docs/organize/projects-and-sections">Projektek, szakaszok és csoportok</a></li><li><a href="/hu/docs/organize/tags">Címkék</a></li><li><a href="/hu/docs/organize/filters">Mentett szűrők</a></li></ul></details>
+<details class="side__sec"><summary>Nézetek</summary><ul><li><a href="/hu/docs/views">Áttekintés</a></li><li><a href="/hu/docs/views/list">Listanézet</a></li><li><a href="/hu/docs/views/board">Táblanézet</a></li><li><a href="/hu/docs/views/calendar">Naptárnézet</a></li><li><a href="/hu/docs/views/matrix">Prioritásmátrix</a></li><li><a href="/hu/docs/views/timeline">Idővonal</a></li><li><a href="/hu/docs/views/plan-my-day">Napom tervezése</a></li></ul></details>
+<details class="side__sec"><summary>Fókusz és játékmód</summary><ul><li><a href="/hu/docs/focus">Áttekintés</a></li><li><a href="/hu/docs/focus/focus-timer">Fókuszidőzítő</a></li><li><a href="/hu/docs/focus/habits">Szokások</a></li><li><a href="/hu/docs/focus/karma">Karma és eredmények</a></li><li><a href="/hu/docs/focus/statistics">Statisztika</a></li></ul></details>
+<details class="side__sec"><summary>Szinkronizálás és megosztás</summary><ul><li><a href="/hu/docs/sync">Áttekintés</a></li><li><a href="/hu/docs/sync/wifi-sync">Wi-Fi-szinkronizálás</a></li><li><a href="/hu/docs/sync/cloud-sync">Felhőszinkronizálás</a></li><li><a href="/hu/docs/sync/shared-projects">Megosztott projektek</a></li></ul></details>
+<details class="side__sec" open><summary>Integrációk</summary><ul><li><a href="/hu/docs/integrations">Áttekintés</a></li><li><a href="/hu/docs/integrations/integrations-page">Integrációk oldal <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/calendar-feeds">Naptárcsatornák</a></li><li><a href="/hu/docs/integrations/google-calendar">Google Naptár-szinkron <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/assistant" aria-current="page">Asszisztens (Ollama)</a></li><li><a href="/hu/docs/integrations/claude-mcp">MI-alkalmazások (MCP)</a></li><li><a href="/hu/docs/integrations/webhooks">Webhookok <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a></li><li><a href="/hu/docs/integrations/command-line">Parancssor</a></li></ul></details>
+<details class="side__sec"><summary>Az Ön adatai</summary><ul><li><a href="/hu/docs/data">Áttekintés</a></li><li><a href="/hu/docs/data/import">Importálás</a></li><li><a href="/hu/docs/data/export-and-backups">Exportálás és biztonsági mentések</a></li><li><a href="/hu/docs/data/privacy">Adatok helye és adatvédelem</a></li></ul></details>
+<details class="side__sec"><summary>Testreszabás</summary><ul><li><a href="/hu/docs/customize">Áttekintés</a></li><li><a href="/hu/docs/customize/themes-and-appearance">Témák és megjelenés</a></li><li><a href="/hu/docs/customize/languages">Nyelvek</a></li><li><a href="/hu/docs/customize/keyboard-shortcuts">Billentyűparancsok</a></li><li><a href="/hu/docs/customize/settings">Beállítások áttekintése</a></li></ul></details>
+<details class="side__sec"><summary>Segítségkérés</summary><ul><li><a href="/hu/docs/help">Áttekintés</a></li><li><a href="/hu/docs/help/troubleshooting">Hibaelhárítás</a></li><li><a href="/hu/docs/help/whats-new">Újdonságok</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Navigációs útvonal"><ol><li><a href="/">Dolisty</a></li><li><a href="/hu/docs">Dokumentáció</a></li><li><a href="/hu/docs/integrations">Integrációk</a></li><li><span aria-current="page">Asszisztens (Ollama)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Asszisztens (Ollama)</h1>
+        <p class="lede">Csevegjen egy helyi MI-modellel az Ollamán keresztül: feladatokat javasol, jóváhagyás után átütemezi, szerkeszti őket, és részfeladatokat ad hozzá. Semmi sem hagyja el a hálózatát.</p>
+      </header>
+      <div class="prose">
+<p>Nyomja meg az <kbd>A</kbd> billentyűt, vagy kattintson a jobb felső sarokban az <span class="path">Asszisztens</span> gombra egy csevegőpanel megnyitásához. Egy a saját <a href="https://ollama.com">Ollama</a>-szerverén, a számítógépén vagy a hálózatán futó modell válaszol, így semmi, amit ír, és egyetlen feladat sem, amelyet beolvas, nem hagyja el azt.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Az asszisztenspanel a Ma lista mellett: napi tervvel és három javasolt feladattal válaszolt, mindegyik mellett Hozzáadás gombbal" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="set-up-ollama"><a class="anchor" href="#set-up-ollama" aria-hidden="true" tabindex="-1">#</a>Az Ollama beállítása</h2>
+<ol class="steps">
+<li>Telepítse az Ollamát az <a href="https://ollama.com/download">ollama.com</a> oldalról, és indítsa el.</li>
+<li>Telepítsen egy modellt, például: <code>ollama pull llama3.2</code> (kicsi és gyors) vagy <code>ollama pull qwen3:8b</code> (jobb a tervezésben).</li>
+<li>Nyissa meg az asszisztenst a Dolistyban. Magától megtalálja az Ollamát, és a panel tetején felsorolja a modelljeit; válasszon egyet.</li>
+</ol>
+<p>A Dolisty ebben a sorrendben keresi az Ollamát:</p>
+<ul>
+<li>Ugyanazon a számítógépen (<code>127.0.0.1:11434</code>), vagy ahová az <code>OLLAMA_HOST</code> mutat.</li>
+<li>WSL 2-ben, Windowsról a WSL localhost-továbbításán keresztül elérve, vagy a WSL-gép saját címén (ehhez indítsa a <code>OLLAMA_HOST=0.0.0.0 ollama serve</code> paranccsal).</li>
+<li>Az Ollama for Windows, ha maga a Dolisty fut WSL-ben.</li>
+<li>Bármely más cím, amelyet a <span class="path">Beállítások → Asszisztens → Ollama címe</span> mezőbe írt, például egy számítógép a hálózatán.</li>
+</ul>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="web">Webalkalmazás</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows mac linux">Asztali gép</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android és iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="web"><p class="os-tabs__label">Webalkalmazás</p>
+<p>A webalkalmazásban az Ollamának engedélyeznie kell, hogy az oldal kommunikáljon vele. Lépjen ki az Ollamából, és indítsa el a <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> paranccsal (Windowson állítsa be az <code>OLLAMA_ORIGINS</code> változót a rendszer környezeti változói között, és indítsa újra az Ollamát). A Chrome és az Edge ezután engedi, hogy az oldal elérje az ugyanazon a számítógépen futó Ollamát; a Safari nem.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="windows mac linux"><p class="os-tabs__label">Asztali gép</p>
+<p>Mást nem kell beállítani: az asztali alkalmazás közvetlenül kommunikál az Ollamával.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android és iPhone</p>
+<p>Írja be az Ollama-szervere címét (egy számítógép a hálózatán, például <code>http://192.168.1.20:11434</code>) az alkalmazás asszisztensbeállításaiba. Azon a számítógépen az Ollamát az <code>OLLAMA_HOST=0.0.0.0</code> beállítással indítsa, hogy a telefon elérhesse.</p>
+</div>
+</div>
+<p>Ha az Ollama nem található, a panel megmondja, miért, és hogyan javíthatja, egy <span class="path">Újra</span> gombbal.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Az asszisztenspanel, amely jelzi, hogy az Ollama nem fut, lépésekkel Windowsra, macOS-re, Linuxra, WSL-re és a böngészőre" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="what-it-can-do"><a class="anchor" href="#what-it-can-do" aria-hidden="true" tabindex="-1">#</a>Mire képes</h2>
+<p>A modell megkapja a mai dátumot és a nyitott feladatait, így válaszolni tud róluk, és tervezni tud velük. Feladatmódosításokat csak akkor javasolhat, ha ez be van kapcsolva (alapértelmezés szerint az): <span class="path">Beállítások → Asszisztens → Mondja el a modellnek a nyitott feladataimat, hogy tervezhessen velük</span>.</p>
+<ul>
+<li><b>Új feladatok javaslása.</b> Mindegyik a gyors hozzáadáson megy át, így a bennük lévő dátumokat, prioritásokat, projekteket és címkéket felismeri.</li>
+<li><b>Átütemezés</b> <span class="badge-new">Új a 0.5.7-ben</span>: egy feladatnak másik dátumot és időpontot ad, vagy elveszi a dátumát.</li>
+<li><b>Szerkesztés</b> <span class="badge-new">Új a 0.5.7-ben</span>: átnevez egy feladatot, lecseréli vagy törli a jegyzeteit, címkéket ad hozzá vagy távolít el, módosítja a prioritását, áthelyezi egy projektbe vagy a Beérkezők közé, befejezi vagy törli.</li>
+<li><b>Részfeladatok hozzáadása</b> <span class="badge-new">Új a 0.5.7-ben</span> bármely feladat alá, a gyors hozzáadás szintaxisával értelmezve, így a „Book flights fri p2” péntekre esedékes, 2-es prioritású részfeladat lesz.</li>
+<li><b>A lista rendezése</b> (asztali gépen és a weben).</li>
+</ul>
+
+<h2 id="apply-what-it-proposes"><a class="anchor" href="#apply-what-it-proposes" aria-hidden="true" tabindex="-1">#</a>A javaslatok alkalmazása</h2>
+<p>Az asszisztens a csevegésben válaszol, és minden általa javasolt módosítás egy sorként jelenik meg a válasz alatt, szavakkal leírva, például: <em>Esedékes 2026-12-12 09:00: Reply to Mira about the venue</em>. Minden sorban van egy <span class="path">Alkalmaz</span> gomb (új feladatoknál és részfeladatoknál <span class="path">Hozzáadás</span>), amelyen ezután az <span class="path">Alkalmazva</span> vagy a <span class="path">Hozzáadva</span> felirat áll. Két vagy több sor esetén az <span class="path">Összes alkalmazása</span> egyszerre alkalmazza őket.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Az asszisztens két feladat átütemezését, egy prioritás emelését, jegyzetek és egy címke hozzáadását, valamint két részfeladat hozzáadását javasolja, mindegyik Alkalmaz vagy Hozzáadás gombbal, és egy Összes alkalmazása gombbal" width="1440" height="900" loading="lazy" decoding="async"><figcaption>„Reschedule what is overdue”: minden javasolt módosítás az Alkalmaz gombra vár.</figcaption></figure>
+<p>Semmi sem változik, amíg meg nem nyom egy gombot, és minden módosítás egyetlen visszavonási lépés (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Ha megbízik benne, jelölje be a <span class="path">Beállítások → Asszisztens → Az asszisztens módosításainak alkalmazása kérdés nélkül</span> lehetőséget; a visszavonás ekkor is visszaveszi őket.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Ugyanazok a javaslatok az Összes alkalmazása után, mindegyik Alkalmazva vagy Hozzáadva jelöléssel, a listában módosult feladatokkal" width="1440" height="900" loading="lazy" decoding="async"></figure>
+
+<h2 id="things-to-ask"><a class="anchor" href="#things-to-ask" aria-hidden="true" tabindex="-1">#</a>Mit kérdezhet</h2>
+<ul>
+<li>„Plan my day.” (a panel tetején gombként is)</li>
+<li>„Reschedule what is overdue.” (a panel tetején gombként is)</li>
+<li>„Bontsd részfeladatokra a megnyitott feladatot.” (előbb nyisson meg egy feladatot)</li>
+<li>„Tegyél át mindent, ami az indulással kapcsolatos, péntekre, és legyen p1.”</li>
+<li>„Címkézz meg @home címkével mindent, amit otthonról meg tudok csinálni.”</li>
+<li>„Adj egy jegyzetet a fogorvosos feladathoz: vidd magaddal a biztosítási kártyát.”</li>
+<li>„Márciusig fel kell újítanom a fürdőszobát. Javasolj feladatokat.”</li>
+</ul>
+<p>Az <span class="path">Új beszélgetés</span> újrakezdi; a <span class="path">Bezárás</span> (vagy az <kbd>A</kbd>) elrejti a panelt. A <span class="path">Beállítások → Asszisztens → Asszisztens panel mutatása</span> nyitva tartja.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Beállítások, Asszisztens: a panel mutatása, Ollama címe, a nyitott feladatok elmondása a modellnek, módosítások alkalmazása kérdés nélkül és Ollama keresése" style="width:min(100%,820px)" width="966" height="230" loading="lazy" decoding="async"></figure>
+
+      </div>
+      <div class="doc-meta">
+        <span>Frissítve: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hu/integrations/assistant.html">Az oldal szerkesztése a GitHubon</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Valami hibás vagy hiányzik? Szóljon nekünk</a>
+      </div>
+      <nav class="pager" aria-label="Előző és következő oldal">
+        <a class="pager__prev" href="/hu/docs/integrations/google-calendar" rel="prev"><span>Előző</span><b>Google Naptár-szinkron</b></a>
+        <a class="pager__next" href="/hu/docs/integrations/claude-mcp" rel="next"><span>Következő</span><b>MI-alkalmazások (MCP)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Ezen az oldalon">
+    <p class="toc__title">Ezen az oldalon</p>
+    <nav><ul><li class="l2"><a href="#set-up-ollama">Az Ollama beállítása</a></li><li class="l2"><a href="#what-it-can-do">Mire képes</a></li><li class="l2"><a href="#apply-what-it-proposes">A javaslatok alkalmazása</a></li><li class="l2"><a href="#things-to-ask">Mit kérdezhet</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nincs találat erre: „{q}”. Próbálkozzon másik szóval, vagy &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;kérdezzen a GitHubon&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Keresés a dokumentációban">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Keresés a dokumentációban, pl. ismétlés, szinkronizálás, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Keresés a dokumentációban"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gépeljen az összes oldalon való kereséshez, vagy ugorjon egy szakaszra:</p>
+        <div class="search__quick"><a href="/hu/docs/getting-started">Első lépések</a><a href="/hu/docs/tasks">Feladatok</a><a href="/hu/docs/organize">Rendszerezés</a><a href="/hu/docs/views">Nézetek</a><a href="/hu/docs/focus">Fókusz és játékmód</a><a href="/hu/docs/sync">Szinkronizálás és megosztás</a><a href="/hu/docs/integrations">Integrációk</a><a href="/hu/docs/data">Az Ön adatai</a><a href="/hu/docs/customize">Testreszabás</a><a href="/hu/docs/help">Segítségkérés</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Ingyenes és nyílt forráskódú, MIT-licenc alatt.</span>
+    <nav aria-label="Footer">
+      <a href="/hu/docs">Dokumentáció</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Visszajelzés küldése</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Kiadások</a>
+      <a href="/feature-gaps">Hiányzó funkciók</a>
+      <a href="/trust">Adatvédelem és bizalom</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/integrations/assistant" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/integrations/assistant" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

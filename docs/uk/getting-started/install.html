@@ -1,0 +1,82 @@
+<!--
+title: Установлення Dolisty
+seo: Як встановити Dolisty на Windows, Mac, Linux і телефон
+description: Завантажте й установіть Dolisty на Windows, macOS, Linux, Android чи iPhone або відкрийте вебзастосунок. Крок за кроком, з порадами щодо можливих попереджень.
+-->
+<p>Усі інсталятори є в <a href="https://dolisty.app/#download">розділі завантаження на головній сторінці</a>, який завжди веде до найновішого випуску, і на <a href="https://github.com/iairu/dolisty/releases">сторінці випусків на GitHub</a>. Виберіть свою платформу:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Завантажте <code>Dolisty-&lt;version&gt;-x64.msi</code> (або <code>.zip</code> з ним, якщо ваш браузер чи компанія блокує завантаження <code>.msi</code>).</li>
+<li>Відкрийте його. Майстер установлення покаже ліцензію, потім установить Dolisty для всіх користувачів комп’ютера й додасть його в меню «Пуск».</li>
+<li>Якщо Windows SmartScreen показує <em>Windows protected your PC</em> («Windows захистила ваш ПК»), натисніть <span class="path">More info → Run anyway</span> («Докладніше → Усе одно запустити»). Інсталятор поки не підписано платним сертифікатом; його зібрано з публічного вихідного коду за допомогою GitHub Actions.</li>
+<li>Запустіть <span class="path">Dolisty</span> з меню «Пуск».</li>
+</ol>
+<p>Інсталятор також додає команду <code>dolisty</code> до вашого <code>PATH</code>, тож <a href="/docs/integrations/command-line">командний рядок</a> працює в PowerShell і командному рядку Windows. Після встановлення відкрийте нове вікно термінала. Якщо <code>dolisty</code> усе одно не знаходиться, скористайтеся <span class="path">Налаштування → Команда термінала → Додати команду dolisty</span>.</p>
+<p>Щоб видалити застосунок, відкрийте <span class="path">Параметри → Програми → Інстальовані програми</span> (у Windows 10 — <span class="path">Програми й засоби</span>), знайдіть Dolisty і виберіть <span class="path">Видалити</span>. Ваші завдання залишаються в <code>%APPDATA%\Dolisty</code>, доки ви не видалите цю папку.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Завантажте <code>Dolisty-&lt;version&gt;-macos.dmg</code>. Він працює нативно на Mac з Apple silicon та Intel.</li>
+<li>Відкрийте образ диска й перетягніть <span class="path">Dolisty</span> у <span class="path">Програми</span>.</li>
+<li>Застосунок поки не нотаризовано Apple, тож першого разу клацніть Dolisty у «Програмах» правою кнопкою (або з Control) і виберіть <span class="path">Відкрити</span>, а потім ще раз <span class="path">Відкрити</span>. Якщо в macOS 15 чи новішій кнопки «Відкрити» немає, перейдіть до <span class="path">Системні параметри → Приватність і безпека</span>, прокрутіть донизу й натисніть <span class="path">Усе одно відкрити</span> поряд із Dolisty.</li>
+<li>Відтоді відкривайте його, як будь-який інший застосунок.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty на macOS із виглядом «Сьогодні», рядком меню Mac і кнопками вікна-«світлофором»"><figcaption>Dolisty на Mac. Він використовує рядок меню Mac, комбінації з <kbd>⌘</kbd> і Центр сповіщень для нагадувань.</figcaption></figure>
+<p>Щоб видалити застосунок, перетягніть Dolisty з «Програм» у Смітник. Ваші завдання залишаються в <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Виберіть AppImage, що працює в будь-якому дистрибутиві, або <code>.deb</code> для Debian, Ubuntu, Linux Mint і споріднених.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Деяким дистрибутивам для AppImage потрібен <code>libfuse2</code> (<code>sudo apt install libfuse2</code> в Ubuntu 22.04 і новіших).</p>
+<h3>Пакет Debian</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>Пакет додає Dolisty в меню застосунків, а команду <code>dolisty</code> — до вашого <code>PATH</code>. Видаліть його командою <code>sudo apt remove dolisty</code>. Ваші завдання залишаються в <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>На телефоні завантажте <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Відкрийте завантажений файл. Android попросить дозволити встановлення застосунків із браузера чи файлового менеджера; дозвольте це лише для цього застосунку.</li>
+<li>Торкніться <span class="path">Установити</span>, потім <span class="path">Відкрити</span>.</li>
+<li>Дозвольте сповіщення, коли Dolisty попросить, щоб нагадування надходили й тоді, коли застосунок закрито.</li>
+</ol>
+<p>Dolisty поки немає в Google Play. Тестові збірки підписано одноразовим ключем, тож якщо Android відмовляється оновити старішу збірку, спершу видаліть її (перед цим експортуйте <a href="/docs/data/export-and-backups">резервну копію</a>).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Список «Сьогодні» в Dolisty на Android"><img src="/assets/docs/android-drawer.webp" alt="Бічне меню застосунку для Android з розумними списками, проєктами, фільтрами, мітками, фокусом, звичками, кармою й статистикою"><figcaption>Застосунок для Android: «Сьогодні» й бічне меню.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty поки немає в App Store, тож ви встановлюєте <code>.ipa</code> самостійно зі своїм Apple ID. Mac не потрібен: <a href="https://sideloadly.io/">Sideloadly</a> працює й у Windows.</p>
+<ol class="steps">
+<li>Завантажте на комп’ютер <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> і встановіть Sideloadly.</li>
+<li>Під’єднайте iPhone чи iPad кабелем і торкніться на ньому <span class="path">Довіряти</span>.</li>
+<li>Перетягніть <code>.ipa</code> у Sideloadly, введіть свій Apple ID і натисніть <span class="path">Start</span>. Sideloadly підпише застосунок вашим Apple ID і встановить його.</li>
+<li>На телефоні ввімкніть <span class="path">Параметри → Приватність і безпека → Режим розробника</span> і перезапустіть пристрій, коли буде запропоновано.</li>
+<li>Відкрийте <span class="path">Параметри → Загальні → VPN і керування пристроєм</span>, торкніться свого Apple ID і довіртеся йому.</li>
+</ol>
+<p>З безкоштовним Apple ID встановлені в обхід App Store застосунки перестають відкриватися через 7 днів, доки ви не підпишете їх знову. Sideloadly вміє автоматично оновлювати застосунок через Wi-Fi. Під час оновлення ваші завдання зберігаються.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Список «Сьогодні» в Dolisty на iPhone"><img src="/assets/docs/ios-lists.webp" alt="Перелік списків на iPhone: Вхідні, Сьогодні, Майбутні, Колись, Журнал, проєкти, фільтри й мітки"><figcaption>Застосунок для iPhone: «Сьогодні» й перелік списків.</figcaption></figure>
+<div class="callout tip"><p>Не хочете встановлювати в обхід App Store? Відкрийте <a href="/docs/getting-started/web-app">вебзастосунок</a> у Safari й додайте його на початковий екран. Він працює офлайн і синхронізується через Dropbox або WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Нічого встановлювати не потрібно: відкрийте <a href="https://dolisty.app/app/">dolisty.app/app</a> у будь-якому сучасному браузері. Щоб тримати його на телефоні чи комп’ютері як застосунок, установіть його:</p>
+<ul>
+<li><b>Chrome і Edge:</b> натисніть значок установлення праворуч в адресному рядку або <span class="path">⋮ → Установити Dolisty</span>.</li>
+<li><b>Safari на iPhone та iPad:</b> торкніться <span class="path">Поділитися → На початковий екран</span>.</li>
+<li><b>Safari на Mac:</b> <span class="path">Файл → Додати в Dock</span>.</li>
+<li><b>Chrome на Android:</b> <span class="path">⋮ → Додати на головний екран</span> або <span class="path">Установити застосунок</span>.</li>
+</ul>
+<p>Що він уміє, а чого ні, читайте на сторінці <a href="/docs/getting-started/web-app">Вебзастосунок</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Перевірте, чи все працює</h2>
+<p>Dolisty відкривається на порожньому списку «Сьогодні». Введіть завдання в поле вгорі, наприклад <code>Try Dolisty tomorrow 9am p2</code>, і натисніть <kbd>Enter</kbd>. Воно з’явиться в «Майбутніх» з датою, часом і помаранчевим кільцем пріоритету. Потім перейдіть до сторінки <a href="/docs/getting-started/first-steps">Перші десять хвилин</a>.</p>
+<p>Хочете спершу роздивитися на прикладах завдань? Відкрийте <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: тут завантажуються демонстраційні дані, використані на всіх знімках екрана, і нічого не зберігається.</p>
+
+<h2>Оновлення</h2>
+<p>Dolisty не оновлюється сам. Коли виходить нова версія, завантажте її й установіть поверх старої: ваші завдання й налаштування лишаються на місці. Щоб дізнаватися про нові версії, стежте за <a href="https://github.com/iairu/dolisty/releases">сторінкою випусків</a> на GitHub (<span class="path">Watch → Custom → Releases</span>). Вебзастосунок оновлюється сам під час наступного відкриття.</p>
+
+<h2>Збірка власноруч</h2>
+<p>Dolisty має відкритий код за ліцензією MIT. У <a href="https://github.com/iairu/dolisty#build-from-source">README</a> пояснено, як зібрати застосунок для комп’ютера з Rust, вебзастосунок із Trunk, застосунок для Android із Gradle і застосунок для iPhone з Xcode.</p>

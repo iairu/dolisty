@@ -1,0 +1,51 @@
+<!--
+title: 篩選器與查詢語言
+nav: 已儲存的篩選器
+seo: 已儲存的篩選器與篩選查詢語法
+description: 用 Dolisty 的查詢語言把任何搜尋存成側邊欄清單：日期、截止日期、優先順序、專案、標籤、負責人，以 and、or、not 組合。
+-->
+<p>篩選器是一個已儲存的搜尋，會像獨立清單一樣顯示在側邊欄中：例如<em>緊急工作</em>、<em>等待他人</em>、<em>速勝任務</em>。它的任務來自所有專案，並會隨著任務的變更而更新。</p>
+
+<h2>建立篩選器</h2>
+<ol class="steps">
+<li>點一下側邊欄中的 <span class="path">+ 篩選器</span>。</li>
+<li>為它命名，並輸入查詢。對話框會在你輸入時計算符合的任務數量。</li>
+<li>或從現成的篩選器開始：<span class="path">緊急</span>、<span class="path">本週</span>、<span class="path">即將截止</span>、<span class="path">速勝任務</span>、<span class="path">無日期</span>、<span class="path">等待中</span>或<span class="path">指派給我</span>。</li>
+<li>點一下<span class="path">儲存篩選器</span>。</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="新增篩選器對話框，包含名稱、查詢 (today | overdue) &amp; p1、符合的任務數量、語法說明和現成的篩選器" style="width:min(100%,560px)"></figure>
+<p>在側邊欄中的篩選器上按右鍵，即可<span class="path">編輯篩選器</span>或<span class="path">刪除篩選器</span>。篩選器也可以在<a href="/docs/integrations/command-line">命令列</a>（<code>dolisty list "@work &amp; p1"</code>）和 <a href="/docs/integrations/claude-mcp">Claude</a> 中使用。</p>
+
+<h2>查詢語言</h2>
+<p>用 <code>&amp;</code>（且）、<code>|</code>（或）和 <code>!</code>（非）組合條件，並用括號將它們分組。</p>
+<table>
+<thead><tr><th>條件</th><th>符合</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>、<code>tomorrow</code>、<code>overdue</code>、<code>no date</code></td><td>依到期日</td></tr>
+<tr><td><code>next 7 days</code>、<code>this week</code></td><td>在該範圍內到期</td></tr>
+<tr><td><code>date: friday</code>、<code>date before: 20.12.</code>、<code>date after: today</code></td><td>在某日期當天、之前或之後到期</td></tr>
+<tr><td><code>deadline</code>、<code>no deadline</code>、<code>deadline before: friday</code></td><td>依截止日期</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>、<code>no priority</code></td><td>依優先順序</td></tr>
+<tr><td><code>#Project</code>、<code>/Section</code></td><td>位於某個專案或區段中</td></tr>
+<tr><td><code>@tag</code>、<code>no tags</code></td><td>依標籤</td></tr>
+<tr><td><code>assigned to me</code>、<code>assigned: Anna</code>、<code>+Anna</code>、<code>assigned</code>、<code>unassigned</code></td><td>在<a href="/docs/sync/shared-projects">共用專案</a>中依負責人</td></tr>
+<tr><td><code>recurring</code>、<code>someday</code>、<code>subtask</code></td><td>重複任務、暫放的任務或子任務</td></tr>
+<tr><td><code>has notes</code>、<code>has files</code>、<code>has comments</code></td><td>有備註、檔案或留言的任務</td></tr>
+<tr><td><code>has time</code>、<code>no time</code>、<code>duration</code></td><td>有或沒有時間、有時長</td></tr>
+<tr><td><code>completed</code></td><td>已完成的任務（否則只顯示未完成的任務）</td></tr>
+<tr><td><code>search: words</code>，或任何其他字詞</td><td>標題或備註中含有這些字詞的任務</td></tr>
+</tbody>
+</table>
+
+<h2>範例</h2>
+<table>
+<thead><tr><th>查詢</th><th>顯示</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>現在就要處理的緊急且重要任務</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Errands 專案以外、標記為 work 的任務</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>即將到來的截止日期</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>已估好時長但還沒排程的任務</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>你正在等待的事情</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>還沒有人看過的任務</td></tr>
+</tbody>
+</table>

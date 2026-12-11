@@ -1,0 +1,50 @@
+<!--
+title: Cloud sync with Dropbox or WebDAV
+nav: Cloud sync
+seo: Cloud sync through your own Dropbox or WebDAV
+description: Sync Dolisty anywhere through your own Dropbox or WebDAV storage (Nextcloud, a NAS), end-to-end encrypted with your passphrase. No account.
+-->
+<p>For devices that are not on the same network, and for the <a href="/docs/getting-started/web-app">web app</a>, Dolisty syncs through storage you already have: your Dropbox, or any WebDAV server such as Nextcloud, ownCloud or a NAS. There is still no Dolisty server and no account.</p>
+<p>Your data is encrypted on the device with your passphrase before it leaves (PBKDF2-SHA256 with 600,000 rounds, then ChaCha20-Poly1305), so the storage provider only keeps bytes it cannot read.</p>
+
+<h2>Set it up</h2>
+<p>Do this on each device: the desktop apps, the web app, and the iPhone and iPad app. The Android app does not have cloud sync yet; install the web app on Android instead.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Desktop and web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Settings, Cloud sync: Storage Dropbox or WebDAV, a passphrase, Sign in with Dropbox, and Use your own Dropbox app" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<p>Open Settings, then <span class="path">Cloud sync</span>. The steps are the same as below.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Not available yet. Use <a href="/docs/sync/wifi-sync">Wi-Fi sync</a>, or <a href="https://dolisty.app/app/">the web app</a> installed on the phone, which has cloud sync.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Open <span class="path">Settings → Cloud sync</span> and pick <span class="path">Dropbox (Apps folder)</span> or <span class="path">WebDAV (Nextcloud and others)</span>.</li>
+<li>Type a passphrase of at least 8 characters, the same on every device. Nobody can recover it: without it the copy in the cloud cannot be read (the tasks on your devices stay).</li>
+<li><b>Dropbox:</b> click <span class="path">Sign in with Dropbox</span> and allow Dolisty. The web app comes straight back; the desktop app shows <span class="path">Code from Dropbox</span>, where you paste the code Dropbox shows, then click <span class="path">Finish sign-in</span>. Dolisty can only see its own folder (<em>Apps/Dolisty</em>), never the rest of your Dropbox.<br><b>WebDAV:</b> type the <span class="path">Folder address</span> (for Nextcloud, <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), your user name and an app password, and click <span class="path">Connect</span>. For the web app, the server must allow requests from <code>https://dolisty.app</code> (CORS).</li>
+<li>The settings show <em>Cloud sync is on</em> and the time of the last sync. <span class="path">Sync now</span> syncs at once.</li>
+</ol>
+
+<h2>How it works</h2>
+<ul>
+<li>Dolisty keeps one file, <code>dolisty.sync</code>, in that folder.</li>
+<li>Each device reads it every 30 seconds and a few seconds after you change something, merges it with its own tasks (the newest edit of each record wins), and writes it back only if nobody else wrote in the meantime.</li>
+<li>A device with the wrong passphrase refuses the file and never overwrites it.</li>
+<li>Settings and attached files are not synced. The sign-in stays in that device's settings.</li>
+<li><span class="path">Turn off and sign out</span> stops syncing and forgets the sign-in; your tasks stay on the device.</li>
+</ul>
+
+<h2>Use your own Dropbox app</h2>
+<p>Dropbox lets a new app link only a limited number of people until it approves it. If signing in fails for that reason, make a Dropbox app of your own in a few minutes; only you will use it. Open <span class="path">Use your own Dropbox app</span> under the sign-in button:</p>
+<ol class="steps">
+<li>Click <span class="path">Open the Dropbox App Console</span>, then <span class="path">Create app → Scoped access → App folder</span>. Name it anything without the word "Dropbox", such as <em>Dolisty sync Anna</em>.</li>
+<li>On the <span class="path">Permissions</span> tab, tick <code>files.content.read</code> and <code>files.content.write</code>, then <span class="path">Submit</span>.</li>
+<li>On the <span class="path">Settings</span> tab, leave <span class="path">Allow public clients (PKCE)</span> on. The desktop and phone apps need no redirect address. For the web app, add <code>https://dolisty.app/app/</code> under <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Copy the <span class="path">App key</span> (never the App secret) into <span class="path">App key</span> in Dolisty, on every device. Devices on different Dropbox apps do not see each other, because each app has its own folder.</li>
+</ol>
+<p>The app can stay in development status: it is linked only to your own account.</p>
+
+<h2>Why Dropbox and WebDAV</h2>
+<p>Dropbox is the only big provider whose sign-in works entirely in a browser with no server in between and stays signed in. Google Drive's browser sign-in needs a server-held secret or a new sign-in every hour, OneDrive signs browser apps out every 24 hours, MEGA would need your password, and iCloud needs Apple's paid developer program. WebDAV covers everyone who hosts their own storage.</p>

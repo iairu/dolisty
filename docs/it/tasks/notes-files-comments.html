@@ -1,0 +1,32 @@
+<!--
+title: Note, file e commenti
+seo: Note in Markdown, allegati e commenti delle attività
+description: Scrivi note in Markdown su qualsiasi attività, allega file con anteprima di immagini e testi e tieni una discussione ricercabile, con gli autori nei progetti condivisi.
+-->
+<h2>Note</h2>
+<p>Ogni attività ha delle note, scritte in Markdown. Apri l'attività, fai clic su <span class="path">Modifica</span> accanto a <span class="path">Note</span>, scrivi e fai clic su <span class="path">Fatto</span> per vederle formattate. L'elenco delle attività mostra <em>Note</em> accanto a un'attività che ne ha.</p>
+<table>
+<thead><tr><th>Scrivi</th><th>Appare come</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Titoli</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>grassetto</b>, <em>corsivo</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> o <code>1. item</code></td><td>Elenchi</td></tr>
+<tr><td><code>[text](https://example.com)</code> o un indirizzo semplice</td><td>Un link che si apre nel browser</td></tr>
+</tbody>
+</table>
+<p>Le note vengono cercate dalla ricerca della barra laterale e dal <a href="/docs/organize/filters">filtro</a> <code>has notes</code>. Le email salvate in Dolisty conservano mittente, data e messaggio nelle note; vedi <a href="/docs/integrations/save-from-other-apps">Salvare da altre app</a>.</p>
+
+<h2>File</h2>
+<p>Sul desktop e nell'app web, fai clic su <span class="path">Allega un file…</span> sotto <span class="path">File</span>. Immagini e file di testo hanno un'anteprima nell'attività e si aprono più grandi con un clic; gli altri file si aprono nella loro app con <span class="path">Apri</span>. <span class="path">Rimuovi</span> toglie un file dall'attività.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Il file viene copiato nella cartella dei dati di Dolisty, accanto a <code>data.json</code>, quindi resta con l'attività anche se elimini l'originale. Vedi <a href="/docs/data/privacy#where-your-data-is">dove si trova quella cartella</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Il file viene conservato nella memoria del browser, fino a pochi megabyte in tutto. <span class="path">Scarica</span> lo salva di nuovo.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>I file allegati non vengono sincronizzati dalla <a href="/docs/sync/cloud-sync">sincronizzazione cloud</a>, che trasporta solo attività, progetti e filtri. Tieni i file grandi o condivisi in una cartella condivisa e incolla invece un link nelle note.</p></div>
+
+<h2>Commenti</h2>
+<p>Sotto <span class="path">Commenti</span>, scrivi in <span class="path">Scrivi un commento</span> e fai clic su <span class="path">Commenta</span> (o premi <kbd>Enter</kbd>). Ogni commento è datato e può essere eliminato. Il campo di ricerca sopra di essi trova parole in una discussione lunga, e il filtro <code>has comments</code> trova le attività che ne hanno. In un <a href="/docs/sync/shared-projects">progetto condiviso</a> ogni commento mostra chi l'ha scritto, in base al nome impostato in <span class="path">Impostazioni → Progetti condivisi → Il tuo nome</span>.</p>

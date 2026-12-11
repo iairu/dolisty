@@ -1,0 +1,70 @@
+<!--
+title: Adăugare rapidă
+seo: Sintaxa adăugării rapide: date, priorități, repetări
+description: Tastați o sarcină într-un rând: Dolisty extrage din el date, ore, priorități de la p1 la p4, #proiecte, @etichete, +persoane, repetări, {termene} și durate.
+-->
+<p>Adăugarea rapidă transformă un rând de text într-o sarcină completă. Tastați-l așa cum l-ați spune, apăsați <kbd>Enter</kbd>, iar Dolisty scoate detaliile din titlu.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>devine o sarcină numită <em>Draft the landing page copy</em>, scadentă vineri la 10:00, cu o durată de două ore, prioritate 2, în proiectul Website, cu eticheta <em>writing</em> și termen limită pe 15 decembrie.</p>
+
+<h2>Unde tastați</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux și web">
+<ul>
+<li><b>Câmpul de adăugare</b> din partea de sus a fiecărei liste (<kbd>N</kbd> vă duce la el). O sarcină adăugată într-un proiect, o secțiune sau o etichetă ajunge acolo.</li>
+<li><b>Adăugare rapidă</b> peste pagina curentă: apăsați <kbd>Q</kbd>.</li>
+<li><b>Din orice aplicație</b> (Windows și Linux): apăsați <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> cât timp Dolisty rulează, chiar și din zona de notificare. Schimbați sau dezactivați comanda rapidă în <span class="path">Setări → Adăugare rapidă de oriunde</span>. Pe Linux funcționează în sesiunile X11; sub Wayland, asociați comanda <code>dolisty --quick-add</code> unei taste în setările de tastatură ale mediului desktop.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li><b>Câmpul de adăugare</b> din partea de sus a fiecărei liste (<kbd>N</kbd> sau <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Adăugare rapidă</b> peste pagina curentă: apăsați <kbd>Q</kbd>.</li>
+<li><b>Din orice aplicație:</b> apăsați <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> cât timp Dolisty rulează (poate rămâne în bara de meniu cu fereastra închisă). Schimbați comanda rapidă în <span class="path">Setări → Adăugare rapidă de oriunde</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android și iPhone">
+<p>Tastați în câmpul din partea de sus a oricărei liste. Sub câmp, o previzualizare în timp real arată ce a înțeles Dolisty (data, proiectul, prioritatea și așa mai departe) înainte să adăugați sarcina. Atingeți microfonul pentru a dicta sarcina; vedeți <a href="/docs/getting-started/phone-apps">Aplicațiile pentru telefon</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ce înțelege Dolisty</h2>
+<table>
+<thead><tr><th>Tastați</th><th>Înseamnă</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Data scadentă</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Următoarea zi cu acest nume</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>O dată socotită de azi</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>O dată calendaristică</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Ora</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioritatea, p1 cea mai mare; p4 înseamnă niciuna</td></tr>
+<tr><td><code>#Work</code></td><td>Proiectul (creat dacă nu există)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Proiect cu spații; unul existent funcționează și fără ghilimele</td></tr>
+<tr><td><code>@errands</code></td><td>Etichetă (sunt permise mai multe)</td></tr>
+<tr><td><code>+Anna</code></td><td>Atribuită Annei, într-un <a href="/docs/sync/shared-projects">proiect partajat</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Repetare</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Termen limită</a>, separat de data scadentă</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Durată</a></td></tr>
+<tr><td><code>!</code> la început</td><td>O notă fără casetă de bifat</td></tr>
+</tbody>
+</table>
+<p>Cuvintele pe care Dolisty nu le înțelege rămân în titlu. Cuvintele pentru adăugarea rapidă sunt în engleză în toate limbile interfeței, așa că <code>tomorrow</code> funcționează și în interfața în română.</p>
+
+<h2>Exemple</h2>
+<table>
+<thead><tr><th>Ce tastați</th><th>Rezultat</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Mâine, prioritate 1, proiectul Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Se repetă în fiecare vineri la 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Începe azi, apoi la fiecare trei zile după ce o bifați</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Fără dată scadentă, termen limită pe 30 aprilie, durată de trei ore</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>O notă în Home, fără casetă de bifat</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Atribuită Mirei, scadentă vineri</td></tr>
+</tbody>
+</table>
+
+<h2>Note fără casetă de bifat</h2>
+<p>O sarcină al cărei titlu începe cu <code>!</code> este afișată ca notă: fără cerc, fără karma, nimic de finalizat. Folosiți-o pentru informații care își au locul într-o listă, cum ar fi un cod de acces sau un link.</p>
+
+<h2>Lipiți mai multe sarcini deodată</h2>
+<p>Lipiți mai multe rânduri în câmpul de adăugare și fiecare rând devine o sarcină. Listele cu liniuțe (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) sau indentate își păstrează structura: rândurile indentate devin subsarcini, iar un rând care se termină cu <code>:</code> devine un proiect sau o secțiune. Fiecare rând poate folosi sintaxa adăugării rapide. <kbd>Ctrl</kbd> <kbd>Z</kbd> anulează toată lipirea. Vedeți <a href="/docs/data/import#paste-a-list">Lipirea unei liste</a>.</p>

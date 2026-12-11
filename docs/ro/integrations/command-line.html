@@ -1,0 +1,72 @@
+<!--
+title: Linia de comandă
+seo: Referința liniei de comandă (CLI) Dolisty
+description: Folosiți Dolisty din PowerShell, Terminal sau un script: adăugați sarcini cu adăugare rapidă, listați cu filtre, finalizați, importați și exportați CSV, text și .ics.
+-->
+<p>Același program <code>dolisty</code> care deschide fereastra funcționează și într-un terminal sau într-un script, cu același fișier de date. O fereastră deschisă preia singură modificările.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Comenzi</h2>
+<table>
+<thead><tr><th>Comandă</th><th>Ce face</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Adaugă o sarcină. <a href="/docs/tasks/quick-add">Sintaxa adăugării rapide</a> funcționează: date, ore, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Listează sarcinile deschise: <code>today</code> (implicit), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code> sau o <a href="/docs/organize/filters">interogare de filtru</a>, de exemplu <code>"p1 | (today &amp; @work)"</code>. Fiecare rând începe cu id-ul scurt al sarcinii.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Finalizează o sarcină, după primele caractere ale id-ului.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Importă un CSV din Todoist, TickTick sau To Do/Outlook, un <code>.ics</code>, o listă <code>.txt</code> sau <code>.md</code> ori o copie de rezervă sau un CSV Dolisty. Vedeți <a href="/docs/data/import">Import</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Scrie sarcinile cu dată într-un fișier iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Scrie toate sarcinile într-un CSV care se poate importa înapoi.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Scrie sarcinile deschise ca listă cu liniuțe, indentată cu taburi.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Adaugă o listă cu liniuțe sau indentată dintr-un fișier sau de la intrarea standard.</td></tr>
+<tr><td><code>mcp</code></td><td>Rulează <a href="/docs/integrations/claude-mcp">serverul MCP</a> pentru Claude și alte aplicații AI (doar când este activat în Integrări).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Ajutorul și versiunea.</td></tr>
+</tbody>
+</table>
+
+<h2>Rulați-o pe platforma dumneavoastră</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>Nou în 0.5.7.</b> Programul de instalare adaugă <code>C:\Program Files\Dolisty\</code> în <code>PATH</code>-ul sistemului (și îl scoate la dezinstalare), așa că <code>dolisty</code> funcționează în PowerShell, Windows Terminal și Command Prompt. Așteaptă terminarea comenzii, afișează rezultatul în aceeași fereastră și transmite codul de ieșire înapoi scriptului.</p></div>
+<p>După instalare, deschideți o fereastră de terminal <em>nouă</em>, deoarece ferestrele deja deschise nu văd modificarea, și tastați <code>dolisty help</code>.</p>
+<p>Dacă PowerShell tot afișează <em>The term 'dolisty' is not recognized</em>, folosiți butonul descris mai jos sau apelați programul cu calea completă:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Programul se află în interiorul aplicației. Faceți clic pe <span class="path">Adaugă comanda dolisty</span> în Setări (mai jos), care îl leagă la <code>/usr/local/bin/dolisty</code>. macOS vă poate cere parola de administrator. Apoi deschideți o fereastră Terminal nouă și tastați <code>dolisty help</code>.</p>
+<p>Pentru a face același lucru manual:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Pachetul <code>.deb</code> instalează <code>/usr/bin/dolisty</code>, așa că nu aveți nimic de făcut. Cu AppImage, faceți clic pe <span class="path">Adaugă comanda dolisty</span> în Setări (mai jos). Aceasta leagă <code>~/.local/bin/dolisty</code> la AppImage. Dacă nimic nu adaugă încă <code>~/.local/bin</code> în <code>PATH</code>, adaugă un rând în <code>~/.profile</code>, iar dumneavoastră trebuie să vă deconectați și să vă reconectați o dată.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefoane și web">
+<p>Linia de comandă există doar pe Windows, Mac și Linux. Pentru a adăuga sarcini din scripturi în altă parte, deschideți un link <code>dolisty:add?title=…</code> sau <code>https://dolisty.app/app/?add&amp;title=…</code>; vedeți <a href="/docs/integrations/save-from-other-apps">Salvare din alte aplicații</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Configurați-o din Setări</h2>
+<p>Pe Windows, Mac și Linux, <span class="path">Setări → Comandă în terminal</span> arată dacă un terminal poate găsi Dolisty:</p>
+<ul>
+<li><b>Gata: un terminal nou rulează această copie Dolisty.</b> Nu aveți nimic de făcut. Butonul afișează <span class="path">Repară</span>, pentru cazul în care ceva schimbă situația mai târziu.</li>
+<li><b>Un terminal rulează altă copie Dolisty</b>, urmat de calea ei. O instalare mai veche apare prima în <code>PATH</code>. Faceți clic pe buton pentru a îndrepta comanda spre această copie.</li>
+<li><b>Neconfigurat: un terminal nu găsește încă dolisty.</b> Faceți clic pe <span class="path">Adaugă comanda dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Secțiunea Comandă în terminal din Setări, cu textul „Neconfigurat: un terminal nu găsește încă dolisty.” și butonul Adaugă comanda dolisty"><figcaption>Setări → Comandă în terminal, înainte de configurarea comenzii.</figcaption></figure>
+<p>Pe Windows, butonul adaugă dosarul Dolisty în <code>PATH</code>-ul propriului utilizator, fără drepturi de administrator, și afișează <em>Gata. Deschideți o fereastră nouă de terminal și tastați dolisty help.</em></p>
+
+<h2>Scripturi</h2>
+<ul>
+<li>Setați <code>DOLISTY_HOME</code> pentru a folosi alt dosar de date decât cel implicit.</li>
+<li>Trimiteți o listă prin pipe: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Exportați un calendar în fiecare oră cu Task Scheduler, launchd sau cron: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> deschide fereastra de adăugare rapidă, pentru o comandă rapidă de la tastatură proprie (util sub Wayland).</li>
+</ul>

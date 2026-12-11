@@ -1,0 +1,53 @@
+<!--
+title: A janela da tarefa
+seo: A janela da tarefa: todos os detalhes de uma tarefa
+description: Abra uma tarefa para definir prioridade, datas, repetição, prazo, duração, lembretes, projeto e etiquetas, e adicionar notas, subtarefas e arquivos.
+-->
+<p>Clique no título de uma tarefa (ou pressione <kbd>Enter</kbd> com uma tarefa selecionada) para abrir a janela dela. Tudo sobre a tarefa fica em uma página: propriedades à esquerda, e notas, subtarefas, arquivos e comentários à direita. <kbd>Esc</kbd> ou <span class="path">Fechar</span> fecha a janela; cada mudança é salva na hora e pode ser desfeita.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux e web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="A janela da tarefa no Windows com as propriedades à esquerda e notas, subtarefas, arquivos e comentários à direita"></figure>
+<p>Em uma janela estreita, as propriedades vão para uma aba própria, <span class="path">Propriedades</span>, ao lado de <span class="path">Detalhes</span> e <span class="path">Mapa mental</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="A janela da tarefa no macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Uma tarefa no Android com notas, data, prazo, duração e repetição"></figure>
+<p>Toque em uma tarefa para abri-la. Os botões no topo iniciam um período de foco, salvam a tarefa como modelo, duplicam e excluem a tarefa.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Uma tarefa no iPhone"></figure>
+<p>Toque em uma tarefa para abri-la. Alterne entre <span class="path">Detalhes</span> e <span class="path">Mapa mental</span> no topo.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Propriedades</h2>
+<table>
+<thead><tr><th>Campo</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td>Prioridade</td><td>P1 (vermelho), P2 (laranja), P3 (azul) ou Nenhuma. O anel da tarefa mostra a cor, e o rótulo também está sempre lá.</td></tr>
+<tr><td>Data e Horário</td><td>Quando você planeja fazer a tarefa. Digite <code>friday</code>, <code>12.12.</code> ou <code>in 3 days</code>, e um horário como <code>9am</code> ou <code>14:30</code>.</td></tr>
+<tr><td>Repetir</td><td>Digite uma regra como <code>every 2 weeks</code> ou <code>weekdays</code>; <span class="path">Parar de repetir</span> a remove. Veja <a href="/docs/tasks/dates-and-repeats#repeats">Repetições</a>.</td></tr>
+<tr><td>Prazo</td><td>Quando a tarefa precisa estar pronta, separado da data em que você planeja fazê-la.</td></tr>
+<tr><td>Duração</td><td><code>45m</code>, <code>1h 30m</code> ou <code>3d</code>. Define o tamanho da tarefa na visualização semanal do calendário e na linha do tempo.</td></tr>
+<tr><td>Lembretes</td><td><span class="path">No horário de vencimento</span>, e quantos lembretes antecipados você quiser: digite <code>10m</code>, <code>1h</code> ou <code>1d</code>. Veja <a href="/docs/tasks/reminders">Lembretes</a>.</td></tr>
+<tr><td>Localização</td><td><span class="path">Lembrar em um local</span>, ao chegar ou ao sair. Veja <a href="/docs/tasks/reminders#location-reminders">Lembretes de local</a>.</td></tr>
+<tr><td>Algum dia</td><td>Guarda a tarefa na lista <a href="/docs/organize/smart-views#someday">Algum dia</a>, fora da Caixa de entrada.</td></tr>
+<tr><td>Projeto e Seção</td><td>Onde a tarefa fica. Caixa de entrada significa sem projeto.</td></tr>
+<tr><td>Etiquetas</td><td>Digite uma etiqueta e pressione <kbd>Enter</kbd>; clique no × de uma etiqueta para removê-la.</td></tr>
+<tr><td>Atribuída a</td><td>Em um <a href="/docs/sync/shared-projects">projeto compartilhado</a>, a pessoa responsável pela tarefa.</td></tr>
+</tbody>
+</table>
+
+<h2>Notas, subtarefas, arquivos e comentários</h2>
+<ul>
+<li><b>As notas</b> são em Markdown: títulos, listas, negrito, links e código. Clique em <span class="path">Editar</span> para escrever e em <span class="path">Feito</span> para vê-las formatadas. Veja <a href="/docs/tasks/notes-files-comments">Notas, arquivos e comentários</a>.</li>
+<li><b>As subtarefas</b> aparecem com uma barra de progresso. Digite em <span class="path">+ Adicionar uma subtarefa, pressione Enter</span> (a sintaxe da adição rápida funciona) e clique em uma subtarefa para abrir a janela dela. Veja <a href="/docs/tasks/subtasks-and-mind-map">Subtarefas e mapa mental</a>.</li>
+<li><b>Arquivos</b>: <span class="path">Anexar um arquivo…</span> copia o arquivo para a pasta de dados do Dolisty (no app web, para o armazenamento do navegador). Imagens e arquivos de texto têm prévia dentro da tarefa.</li>
+<li><b>Os comentários</b> formam uma conversa com datas abaixo da tarefa, com um campo de busca. Em um projeto compartilhado, cada comentário mostra quem o escreveu.</li>
+</ul>
+
+<h2>Duplicar e excluir</h2>
+<p><span class="path">Duplicar</span> faz uma cópia com as subtarefas. <span class="path">Excluir</span> remove a tarefa e suas subtarefas; o Dolisty pergunta antes, a menos que você tenha desativado isso em <span class="path">Configurações → Preferências → Exclusão</span>. As duas ações podem ser desfeitas com <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>A parte de baixo da janela mostra quando a tarefa foi criada.</p>

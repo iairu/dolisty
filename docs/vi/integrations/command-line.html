@@ -1,0 +1,72 @@
+<!--
+title: Dòng lệnh
+seo: Tham khảo dòng lệnh (CLI) của Dolisty
+description: Dùng Dolisty từ PowerShell, Terminal hoặc script: thêm việc bằng cú pháp thêm nhanh, liệt kê theo bộ lọc, hoàn thành, nhập, và xuất CSV, văn bản và .ics.
+-->
+<p>Chính chương trình <code>dolisty</code> dùng để mở cửa sổ cũng chạy được trong terminal hoặc script, trên cùng tệp dữ liệu. Cửa sổ đang mở sẽ tự cập nhật các thay đổi.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Các lệnh</h2>
+<table>
+<thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Thêm một việc. <a href="/docs/tasks/quick-add">Cú pháp thêm nhanh</a> dùng được: ngày, giờ, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Liệt kê các việc đang mở: <code>today</code> (mặc định), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, hoặc một <a href="/docs/organize/filters">truy vấn bộ lọc</a> như <code>"p1 | (today &amp; @work)"</code>. Mỗi dòng bắt đầu bằng mã ngắn của việc.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Hoàn thành một việc, theo vài ký tự đầu của mã.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Nhập tệp CSV của Todoist, TickTick hoặc To Do/Outlook, tệp <code>.ics</code>, danh sách <code>.txt</code> hoặc <code>.md</code>, hoặc bản sao lưu hay tệp CSV của Dolisty. Xem <a href="/docs/data/import">Nhập</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Ghi các việc có ngày ra một tệp iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Ghi mọi việc ra một tệp CSV có thể nhập lại.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Ghi các việc đang mở thành danh sách gạch đầu dòng, thụt lề bằng tab.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Thêm một danh sách có gạch đầu dòng hoặc thụt lề từ tệp, hoặc từ đầu vào chuẩn.</td></tr>
+<tr><td><code>mcp</code></td><td>Chạy <a href="/docs/integrations/claude-mcp">máy chủ MCP</a> cho Claude và các ứng dụng AI khác (chỉ khi đã bật trong Tích hợp).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Trợ giúp và phiên bản.</td></tr>
+</tbody>
+</table>
+
+<h2>Chạy trên nền tảng của bạn</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>Mới trong 0.5.7.</b> Bộ cài đặt thêm <code>C:\Program Files\Dolisty\</code> vào <code>PATH</code> của hệ thống (và gỡ nó ra khi bạn gỡ cài đặt), nên <code>dolisty</code> chạy được trong PowerShell, Windows Terminal và Command Prompt. Nó chờ lệnh chạy xong, in kết quả ra cùng cửa sổ và trả mã thoát về cho script của bạn.</p></div>
+<p>Hãy mở một cửa sổ terminal <em>mới</em> sau khi cài đặt, vì các cửa sổ đã mở từ trước không thấy thay đổi này, rồi gõ <code>dolisty help</code>.</p>
+<p>Nếu PowerShell vẫn báo <em>The term 'dolisty' is not recognized</em>, hãy dùng nút mô tả bên dưới, hoặc gọi chương trình bằng đường dẫn đầy đủ:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Chương trình nằm bên trong ứng dụng. Nhấp <span class="path">Thêm lệnh dolisty</span> trong Cài đặt (xem bên dưới) để liên kết nó tới <code>/usr/local/bin/dolisty</code>. macOS có thể hỏi mật khẩu quản trị viên. Sau đó mở một cửa sổ Terminal mới và gõ <code>dolisty help</code>.</p>
+<p>Để làm thủ công:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Gói <code>.deb</code> cài sẵn <code>/usr/bin/dolisty</code>, nên bạn không cần làm gì. Với AppImage, nhấp <span class="path">Thêm lệnh dolisty</span> trong Cài đặt (xem bên dưới). Nút này liên kết <code>~/.local/bin/dolisty</code> tới AppImage. Nếu <code>~/.local/bin</code> chưa nằm trong <code>PATH</code>, nó thêm một dòng vào <code>~/.profile</code>, và bạn cần đăng xuất rồi đăng nhập lại một lần.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Điện thoại và web">
+<p>Dòng lệnh chỉ có trên Windows, Mac và Linux. Để thêm việc từ script ở nơi khác, hãy mở liên kết <code>dolisty:add?title=…</code> hoặc <code>https://dolisty.app/app/?add&amp;title=…</code>; xem <a href="/docs/integrations/save-from-other-apps">Lưu từ ứng dụng khác</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Thiết lập từ Cài đặt</h2>
+<p>Trên Windows, Mac và Linux, <span class="path">Cài đặt → Lệnh terminal</span> cho biết terminal có tìm thấy Dolisty hay không:</p>
+<ul>
+<li><b>Sẵn sàng: terminal mới sẽ chạy bản Dolisty này.</b> Không cần làm gì. Nút hiển thị <span class="path">Sửa chữa</span> phòng khi sau này có gì đó thay đổi.</li>
+<li><b>Một terminal đang chạy bản Dolisty khác</b>, kèm đường dẫn của nó. Một bản cài cũ hơn đứng trước trong <code>PATH</code> của bạn. Nhấp nút để trỏ lệnh tới bản này.</li>
+<li><b>Chưa thiết lập: terminal chưa tìm thấy dolisty.</b> Nhấp <span class="path">Thêm lệnh dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Phần Lệnh terminal trong Cài đặt, ghi 'Chưa thiết lập: terminal chưa tìm thấy dolisty.' cùng nút Thêm lệnh dolisty"><figcaption>Cài đặt → Lệnh terminal, trước khi lệnh được thiết lập.</figcaption></figure>
+<p>Trên Windows, nút này thêm thư mục của Dolisty vào <code>PATH</code> của riêng người dùng bạn, không cần quyền quản trị, rồi báo <em>Xong. Mở cửa sổ terminal mới và gõ dolisty help.</em></p>
+
+<h2>Viết script</h2>
+<ul>
+<li>Đặt <code>DOLISTY_HOME</code> để dùng một thư mục dữ liệu khác thư mục mặc định.</li>
+<li>Chuyển một danh sách vào qua pipe: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Xuất lịch mỗi giờ bằng Task Scheduler, launchd hoặc cron: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> mở cửa sổ thêm nhanh, để gán cho một phím tắt của riêng bạn (hữu ích trên Wayland).</li>
+</ul>

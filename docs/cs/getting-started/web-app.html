@@ -1,0 +1,33 @@
+<!--
+title: Webová aplikace
+seo: Webová aplikace Dolisty: instalace a práce offline
+description: Používejte Dolisty v libovolném prohlížeči na dolisty.app/app: co a kam ukládá, jak ji nainstalovat jako aplikaci a co umějí jen aplikace pro počítač a telefon.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> je aplikace pro počítač zkompilovaná do WebAssembly. Má stejná zobrazení, rychlé přidání, okno úkolu, myšlenkové mapy, motivy, herní režim a jazyky, v jakémkoli moderním prohlížeči, v počítači i v telefonu.</p>
+
+<h2>Kde jsou uložené vaše úkoly</h2>
+<p>Jen v daném prohlížeči, v jeho místním úložišti, ve stejném formátu JSON jako soubor <code>data.json</code> v počítači. Není tu žádný server ani účet: na dolisty.app se nic neposílá. To také znamená:</p>
+<ul>
+<li>Vymazáním dat webu dolisty.app v prohlížeči smažete své úkoly. Mějte <a href="/docs/data/export-and-backups">zálohu</a> nebo zapněte <a href="/docs/sync/cloud-sync">synchronizaci přes cloud</a>.</li>
+<li>Jiný prohlížeč nebo anonymní okno začíná prázdné.</li>
+<li>Safari maže úložiště webů, které jste neotevřeli sedm dní, pokud webová aplikace není přidaná na plochu nebo do Docku. Přidejte ji.</li>
+</ul>
+
+<h2>Instalace</h2>
+<p>Nainstalovaná webová aplikace se otevírá ve vlastním okně, funguje offline a zachovává si úložiště. V Chromu nebo Edgi klikněte na ikonu instalace v adresním řádku. V Safari na iPhonu nebo iPadu klepněte na <span class="path">Sdílet → Přidat na plochu</span>; na Macu zvolte <span class="path">Soubor → Přidat do Docku</span>. V Androidu <span class="path">⋮ → Nainstalovat aplikaci</span>.</p>
+
+<h2>Co funguje v prohlížeči</h2>
+<ul>
+<li><b>Připomenutí</b> se zobrazují v aplikaci se zvukem, a jakmile je povolíte, také jako systémová oznámení, když je karta na pozadí. Na iPhonu nejdřív přidejte aplikaci na plochu; prohlížeče vám nemohou nic připomenout, když je stránka zavřená.</li>
+<li><b>Připomínky podle místa</b> se spouštějí, dokud je aplikace v telefonu otevřená.</li>
+<li><b>Hlasové zadávání:</b> tlačítko mikrofonu u pole pro přidání používá rozpoznávání řeči prohlížeče, pokud ho prohlížeč má (Chrome, Edge, Safari).</li>
+<li><b>Sdílení do Dolisty:</b> nainstalovaná webová aplikace se v Androidu objeví v nabídce sdílení a <a href="/docs/integrations/save-from-other-apps">záložka Uložit do Dolisty</a> ji umí otevřít.</li>
+<li><b>Synchronizace přes cloud</b> pomocí vašeho úložiště <a href="/docs/sync/cloud-sync">Dropbox nebo WebDAV</a> ji udržuje v souladu s ostatními zařízeními.</li>
+<li><b>Asistent</b> funguje s Ollamou na stejném počítači; spusťte Ollamu s <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Viz <a href="/docs/integrations/assistant">Asistent</a>.</li>
+</ul>
+
+<h2>Co umějí jen aplikace</h2>
+<p>Prohlížeče stránkám tyto věci nedovolují, takže je webová aplikace nemá: <a href="/docs/sync/wifi-sync">synchronizaci přes Wi-Fi</a> (místo ní použijte synchronizaci přes cloud), globální zkratku rychlého přidání, ikonu v oznamovací oblasti, <a href="/docs/integrations/command-line">příkazový řádek</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> a zápis souborů do složky (automatický export a soubor <code>.ics</code>).</p>
+
+<h2>Vyzkoušejte s ukázkovými daty</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> otevře ukázkové úkoly použité v této dokumentaci, aniž by se dotkla vašich vlastních: nic, co tam uděláte, se neuloží.</p>

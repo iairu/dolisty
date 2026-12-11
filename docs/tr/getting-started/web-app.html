@@ -1,0 +1,33 @@
+<!--
+title: Web uygulaması
+seo: Dolisty web uygulaması: kurulum ve çevrimdışı kullanım
+description: Dolisty'yi herhangi bir tarayıcıda dolisty.app/app adresinde kullanın: neyi nerede sakladığı, uygulama olarak nasıl kurulacağı ve yalnızca masaüstü ve telefon uygulamalarının neler yapabildiği.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a>, WebAssembly'ye derlenmiş masaüstü uygulamasıdır. Bilgisayarda veya telefonda, herhangi bir güncel tarayıcıda aynı görünümlere, hızlı eklemeye, görev penceresine, zihin haritalarına, temalara, oyun moduna ve dillere sahiptir.</p>
+
+<h2>Görevleriniz nerede saklanır</h2>
+<p>Yalnızca o tarayıcıda, yerel depolamasında, masaüstündeki <code>data.json</code> ile aynı JSON biçiminde. Sunucu ve hesap yoktur: dolisty.app'e hiçbir şey gönderilmez. Bu şu anlama da gelir:</p>
+<ul>
+<li>Tarayıcının dolisty.app için site verilerini temizlemek görevlerinizi siler. Bir <a href="/docs/data/export-and-backups">yedek</a> tutun veya <a href="/docs/sync/cloud-sync">bulut eşitlemeyi</a> açın.</li>
+<li>Başka bir tarayıcı veya gizli pencere boş başlar.</li>
+<li>Safari, yedi gündür açmadığınız sitelerin depolamasını siler; web uygulaması Ana Ekrana veya Dock'a eklenmişse silmez. Ekleyin.</li>
+</ul>
+
+<h2>Kurun</h2>
+<p>Kurulduğunda web uygulaması kendi penceresinde açılır, çevrimdışı çalışır ve depolamasını korur. Chrome veya Edge'de adres çubuğundaki kurulum simgesine tıklayın. iPhone veya iPad'de Safari'de <span class="path">Paylaş → Ana Ekrana Ekle</span> öğesine dokunun; Mac'te <span class="path">Dosya → Dock'a Ekle</span>. Android'de <span class="path">⋮ → Uygulamayı yükle</span>.</p>
+
+<h2>Tarayıcıda neler çalışır</h2>
+<ul>
+<li><b>Hatırlatıcılar</b> uygulamanın içinde sesle gösterilir; izin verdiğinizde sekme arka plandayken sistem bildirimi olarak da gösterilir. iPhone'da önce uygulamayı Ana Ekrana ekleyin; tarayıcılar sayfa kapalıyken size hatırlatamaz.</li>
+<li><b>Konum hatırlatıcıları</b>, uygulama telefonda açıkken tetiklenir.</li>
+<li><b>Sesle ekleme:</b> ekleme alanındaki mikrofon düğmesi, tarayıcıda varsa (Chrome, Edge, Safari) tarayıcının konuşma tanımasını kullanır.</li>
+<li><b>Dolisty'ye paylaşma:</b> Android'de kurulu web uygulaması paylaşım menüsünde görünür; <a href="/docs/integrations/save-from-other-apps">Dolisty'ye kaydet yer imi</a> de onu açabilir.</li>
+<li><a href="/docs/sync/cloud-sync">Dropbox veya WebDAV</a> depolamanız üzerinden <b>bulut eşitleme</b>, onu diğer cihazlarınızla uyumlu tutar.</li>
+<li><b>Asistan</b>, aynı bilgisayardaki Ollama ile çalışır; Ollama'yı <code>OLLAMA_ORIGINS=https://dolisty.app</code> ile başlatın. Bkz. <a href="/docs/integrations/assistant">Asistan</a>.</li>
+</ul>
+
+<h2>Yalnızca uygulamaların yapabildikleri</h2>
+<p>Tarayıcılar bir sayfanın bunları yapmasına izin vermez, bu yüzden web uygulamasında şunlar yoktur: <a href="/docs/sync/wifi-sync">Wi-Fi eşitleme</a> (yerine bulut eşitlemeyi kullanın), genel hızlı ekleme kısayolu, sistem tepsisi simgesi, <a href="/docs/integrations/command-line">komut satırı</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> ve bir klasöre dosya yazma (otomatik dışa aktarma ve <code>.ics</code> dosyası).</p>
+
+<h2>Örnek verilerle deneyin</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>, bu belgelerde kullanılan demo görevlerini sizinkilere dokunmadan açar: orada yaptığınız hiçbir şey kaydedilmez.</p>

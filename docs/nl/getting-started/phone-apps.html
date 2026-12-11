@@ -1,0 +1,44 @@
+<!--
+title: Telefoonapps
+seo: Dolisty voor Android en iPhone
+description: De native apps van Dolisty voor Android en iPhone: lijsten, snel toevoegen met spraak, herinneringen bij een gesloten app, locatieherinneringen, widget en sync.
+-->
+<p>De Android-app (Kotlin en Jetpack Compose) en de app voor iPhone en iPad (SwiftUI) zijn native apps, gebouwd op de Rust-code van de desktopapp zelf. Snel toevoegen, herhaalregels, herinneringen, vertalingen en synchronisatie zijn overal dezelfde code, dus een taak ziet er op elk apparaat hetzelfde uit en gedraagt zich ook zo. Zie <a href="/docs/getting-started/install">Installeren</a> om ze op je telefoon te zetten.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Vandaag op Android, met te late taken en taken voor vandaag"><img src="/assets/docs/android-task.webp" alt="Een taak op Android met notities, datum, deadline, duur en herhaling"><img src="/assets/docs/android-board.webp" alt="Een project als bord op Android"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone en iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Vandaag op iPhone"><img src="/assets/docs/ios-task.webp" alt="Een taak op iPhone met notities en datum"><img src="/assets/docs/ios-mindmap.webp" alt="De mindmap van een taak op iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Wat ze kunnen</h2>
+<ul>
+<li><b>Alle lijsten:</b> Inbox, Vandaag, Binnenkort, Ooit, Logboek, projecten, opgeslagen filters en labels, met subtaken, zoeken, en de weergaven lijst, bord, agenda, matrix en tijdlijn.</li>
+<li><b>Snel toevoegen</b> met een live voorbeeld van wat de app heeft gelezen, en een taakscherm voor datum en tijd, herhaling, deadline, duur, prioriteit, project, labels, herinneringen, plaats, subtaken en de mindmap.</li>
+<li><b>Veeg</b> over een taak om haar te voltooien of te verwijderen.</li>
+<li><b>Spraakinvoer</b>, herkend op de telefoon zelf: tik op de microfoon en zeg "call Anna tomorrow at 9 a.m. priority one"; "priority one" wordt <code>p1</code> en "9 a.m." wordt <code>9am</code>.</li>
+<li><b>Herinneringen bij een gesloten app:</b> de herinneringen voor de komende twee weken worden aan het systeem doorgegeven, met een knop <span class="path">Klaar</span> in de melding.</li>
+<li><b>Locatieherinneringen</b> als je op een plek aankomt of er weggaat. Zie <a href="/docs/tasks/reminders#location-reminders">Locatieherinneringen</a>.</li>
+<li><b>Focus, gewoonten, karma en statistieken</b>, net als op de desktop.</li>
+<li><b>Thema's</b> en alle 23 talen.</li>
+</ul>
+
+<h2>Alleen op Android</h2>
+<ul>
+<li><b>Widget voor het startscherm:</b> houd het startscherm ingedrukt en kies <span class="path">Widgets → Dolisty</span>. De widget toont de taken van vandaag; tik op een rondje om een taak te voltooien, of op <span class="path">+</span> om er een toe te voegen.</li>
+<li><b>Delen met Dolisty:</b> deel een webpagina, e-mail of bericht vanuit elke app met Dolisty en het komt in de Inbox terecht.</li>
+<li><b>Synchroniseren via wifi vindt computers vanzelf.</b> Android heeft nog geen <a href="/docs/sync/cloud-sync">cloudsynchronisatie</a>; gebruik synchroniseren via wifi, of de geïnstalleerde webapp met cloudsynchronisatie.</li>
+</ul>
+
+<h2>Alleen op iPhone en iPad</h2>
+<ul>
+<li><b>Cloudsynchronisatie</b> via Dropbox of WebDAV.</li>
+<li><b>Liquid Glass</b> op iOS 26 en nieuwer.</li>
+<li>Voor <a href="/docs/sync/wifi-sync">synchroniseren via wifi</a> typ je het adres van de computer in dat op de desktop staat onder <span class="path">Instellingen → Synchroniseren tussen computers</span>; iOS laat apps elkaar niet vanzelf vinden op het netwerk.</li>
+</ul>
+
+<h2>Back-up maken en verhuizen</h2>
+<p>In de instellingen op de telefoon kun je een JSON-back-up exporteren en importeren, in hetzelfde formaat als op de desktop. Gebruik die om van de ene telefoon naar de andere te verhuizen, of om een telefoon te beginnen met de taken van je desktop zonder synchronisatie in te stellen.</p>

@@ -1,0 +1,64 @@
+<!--
+title: Assistant (Ollama)
+nav: Assistant (Ollama)
+seo: Un assistant IA privé pour vos tâches avec Ollama
+description: Discutez avec un modèle d’IA local via Ollama : il propose, replanifie et modifie des tâches et ajoute des sous-tâches avec votre accord. Tout reste chez vous.
+-->
+<p>Appuyez sur <kbd>A</kbd>, ou cliquez sur <span class="path">Assistant</span> en haut à droite, pour ouvrir un volet de discussion. Les réponses viennent d’un modèle qui tourne sur votre propre serveur <a href="https://ollama.com">Ollama</a>, sur votre ordinateur ou votre réseau : rien de ce que vous écrivez ni aucune tâche qu’il lit n’en sort.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Le volet de l’assistant à côté d’Aujourd’hui : il a répondu par un plan pour la journée et trois tâches suggérées, chacune avec un bouton Ajouter"></figure>
+
+<h2>Configurer Ollama</h2>
+<ol class="steps">
+<li>Installez Ollama depuis <a href="https://ollama.com/download">ollama.com</a> et lancez-le.</li>
+<li>Installez un modèle, par exemple <code>ollama pull llama3.2</code> (petit et rapide) ou <code>ollama pull qwen3:8b</code> (meilleur pour planifier).</li>
+<li>Ouvrez l’assistant dans Dolisty. Il trouve Ollama tout seul et liste vos modèles en haut du volet ; choisissez-en un.</li>
+</ol>
+<p>Dolisty cherche Ollama dans cet ordre :</p>
+<ul>
+<li>Sur le même ordinateur (<code>127.0.0.1:11434</code>), ou là où pointe <code>OLLAMA_HOST</code>.</li>
+<li>Dans WSL 2, atteint depuis Windows grâce au transfert localhost de WSL, ou à l’adresse propre de la machine WSL (lancez-le alors avec <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama pour Windows, quand Dolisty lui-même tourne dans WSL.</li>
+<li>Toute autre adresse saisie dans <span class="path">Paramètres → Assistant → Adresse d’Ollama</span>, comme un ordinateur de votre réseau.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>Dans l’app web, Ollama doit autoriser la page à communiquer avec lui. Quittez Ollama et relancez-le avec <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (sous Windows, définissez <code>OLLAMA_ORIGINS</code> dans les variables d’environnement du système et redémarrez Ollama). Chrome et Edge laissent alors la page joindre Ollama sur le même ordinateur ; Safari, non.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Ordinateur">
+<p>Rien d’autre à configurer : l’app pour ordinateur communique directement avec Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android et iPhone">
+<p>Saisissez l’adresse de votre serveur Ollama (un ordinateur de votre réseau, comme <code>http://192.168.1.20:11434</code>) dans les réglages de l’assistant de l’app. Lancez Ollama sur cet ordinateur avec <code>OLLAMA_HOST=0.0.0.0</code> pour que le téléphone puisse le joindre.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Si Ollama est introuvable, le volet explique pourquoi et comment y remédier, avec <span class="path">Réessayer</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Le volet de l’assistant indiquant qu’Ollama ne tourne pas, avec les étapes pour Windows, macOS, Linux, WSL et le navigateur"></figure>
+
+<h2>Ce qu’il sait faire</h2>
+<p>Le modèle reçoit la date du jour et vos tâches ouvertes : il peut donc répondre à leur sujet et planifier avec. Il ne peut proposer de modifications de tâches que si cette option est activée (elle l’est par défaut) : <span class="path">Paramètres → Assistant → Parler de mes tâches ouvertes au modèle, pour qu’il planifie avec</span>.</p>
+<ul>
+<li><b>Suggérer de nouvelles tâches.</b> Chacune passe par l’ajout rapide : les dates, priorités, projets et étiquettes qu’elles contiennent sont donc compris.</li>
+<li><b>Replanifier</b> <span class="badge-new">Nouveau dans la 0.5.7</span> : donner à une tâche une autre date et heure, ou lui retirer sa date.</li>
+<li><b>Modifier</b> <span class="badge-new">Nouveau dans la 0.5.7</span> : renommer une tâche, remplacer ou effacer ses notes, ajouter ou retirer des étiquettes, changer sa priorité, la déplacer vers un projet ou la Boîte de réception, la terminer ou la supprimer.</li>
+<li><b>Ajouter des sous-tâches</b> <span class="badge-new">Nouveau dans la 0.5.7</span> sous n’importe quelle tâche, lues avec la syntaxe de l’ajout rapide : « Book flights fri p2 » devient ainsi une sous-tâche prévue vendredi, de priorité 2.</li>
+<li><b>Trier la liste</b> (ordinateur et web).</li>
+</ul>
+
+<h2>Appliquer ses propositions</h2>
+<p>L’assistant répond dans la discussion, et chaque modification qu’il propose s’affiche sous forme de ligne sous la réponse, décrite en toutes lettres, par exemple <em>Échéance 2026-12-12 09:00 : Reply to Mira about the venue</em>. Chaque ligne a un bouton <span class="path">Appliquer</span> (<span class="path">Ajouter</span> pour les nouvelles tâches et sous-tâches), qui devient ensuite <span class="path">Appliqué</span> ou <span class="path">Ajoutée</span>. À partir de deux lignes, <span class="path">Tout appliquer</span> les applique d’un coup.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="L’assistant propose de replanifier deux tâches, d’augmenter une priorité, d’ajouter des notes, une étiquette et deux sous-tâches, chacune avec un bouton Appliquer ou Ajouter, et Tout appliquer"><figcaption>« Replanifier ce qui est en retard » : chaque modification proposée attend Appliquer.</figcaption></figure>
+<p>Rien ne change tant que vous n’appuyez pas sur un bouton, et chaque modification compte pour une étape d’annulation (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Si vous lui faites confiance, cochez <span class="path">Paramètres → Assistant → Appliquer les modifications de l’assistant sans demander</span> ; Annuler les défait toujours.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Les mêmes propositions après Tout appliquer, chacune marquée Appliqué ou Ajoutée, avec les tâches modifiées dans la liste"></figure>
+
+<h2>Que lui demander</h2>
+<ul>
+<li>« Planifier ma journée. » (aussi un bouton en haut du volet)</li>
+<li>« Replanifier ce qui est en retard. » (aussi un bouton en haut du volet)</li>
+<li>« Découper la tâche ouverte en sous-tâches. » (ouvrez d’abord une tâche)</li>
+<li>« Déplace tout ce qui concerne le lancement à vendredi et passe-le en p1. »</li>
+<li>« Ajoute l’étiquette @home à tout ce que je peux faire de chez moi. »</li>
+<li>« Ajoute une note à la tâche dentiste : apporter la carte de mutuelle. »</li>
+<li>« Je dois rénover la salle de bain d’ici mars. Propose-moi les tâches. »</li>
+</ul>
+<p><span class="path">Nouvelle discussion</span> repart de zéro ; <span class="path">Fermer</span> (ou <kbd>A</kbd>) masque le volet. <span class="path">Paramètres → Assistant → Afficher le volet de l’assistant</span> le garde ouvert.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Paramètres, Assistant : afficher le volet, adresse d’Ollama, parler de mes tâches ouvertes au modèle, appliquer les modifications sans demander, et Trouver Ollama" style="width:min(100%,820px)"></figure>

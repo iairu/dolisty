@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hu" data-docs="/hu/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty hibaelhárítás és gyakori kérdések · Dolisty dokumentáció</title>
+<meta name="description" content="Válaszok a Dolisty gyakori kérdéseire: telepítési figyelmeztetések, elmaradó emlékeztetők, nem kapcsolódó szinkron, dolisty a PowerShellben, elveszett feladatok.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hu/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/help/troubleshooting">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/help/troubleshooting">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/help/troubleshooting">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/help/troubleshooting">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/help/troubleshooting">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/help/troubleshooting">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn/docs/help/troubleshooting">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="Dolisty hibaelhárítás és gyakori kérdések · Dolisty dokumentáció">
+<meta property="og:description" content="Válaszok a Dolisty gyakori kérdéseire: telepítési figyelmeztetések, elmaradó emlékeztetők, nem kapcsolódó szinkron, dolisty a PowerShellben, elveszett feladatok.">
+<meta property="og:url" content="https://dolisty.app/hu/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty dokumentáció: útmutatók minden funkcióhoz Windowson, Macen, Linuxon, Androidon, iPhone-on és a weben.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty hibaelhárítás és gyakori kérdések · Dolisty dokumentáció">
+<meta name="twitter:description" content="Válaszok a Dolisty gyakori kérdéseire: telepítési figyelmeztetések, elmaradó emlékeztetők, nem kapcsolódó szinkron, dolisty a PowerShellben, elveszett feladatok.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hu/docs/help/troubleshooting#page","url":"https://dolisty.app/hu/docs/help/troubleshooting","name":"Hibaelhárítás és GYIK","headline":"Hibaelhárítás és GYIK","description":"Válaszok a Dolisty gyakori kérdéseire: telepítési figyelmeztetések, elmaradó emlékeztetők, nem kapcsolódó szinkron, dolisty a PowerShellben, elveszett feladatok.","inLanguage":"hu","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/help/troubleshooting#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentáció","item":"https://dolisty.app/hu/docs"},{"@type":"ListItem","position":3,"name":"Segítségkérés","item":"https://dolisty.app/hu/docs/help"},{"@type":"ListItem","position":4,"name":"Hibaelhárítás","item":"https://dolisty.app/hu/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A Windows azt írja: „A Windows megvédte a számítógépet”. Biztonságos a Dolisty?","acceptedAnswer":{"@type":"Answer","text":"A telepítő még nincs fizetős kódaláíró tanúsítvánnyal aláírva, ezért a SmartScreen nem ismeri fel. A GitHub Actions készíti a nyilvános forráskódból. Kattintson a További információ, majd a Futtatás mindenképp lehetőségre."}},{"@type":"Question","name":"A macOS szerint a Dolisty nem nyitható meg, mert a fejlesztő nem ellenőrizhető.","acceptedAnswer":{"@type":"Answer","text":"A Mac-alkalmazás még nincs hitelesítve (notarizálva). Kattintson jobb gombbal a Dolistyra az Alkalmazások mappában, válassza a Megnyitás parancsot, majd ismét a Megnyitás gombot. macOS 15 vagy újabb rendszeren lépjen a Rendszerbeállítások, Adatvédelem és biztonság részre, és kattintson a Dolisty melletti Megnyitás mindenképp gombra."}},{"@type":"Question","name":"Az Android nem telepíti a frissítést a régebbi Dolistyra.","acceptedAnswer":{"@type":"Answer","text":"A tesztverziók eldobható kulccsal vannak aláírva, így egy újabb verzió nem feltétlenül tudja frissíteni a régebbit. Exportáljon JSON biztonsági mentést a Beállításokban, távolítsa el a Dolistyt, telepítse az új APK-t, és importálja a mentést."}},{"@type":"Question","name":"Az oldaltöltéssel (sideloading) telepített iPhone-alkalmazásom nem nyílik meg.","acceptedAnswer":{"@type":"Answer","text":"Az ingyenes Apple ID-val aláírt alkalmazások 7 nap után lejárnak. Csatlakoztassa a telefont, és írja alá újra az alkalmazást a Sideloadlyval (vagy hagyja, hogy a Sideloadly Wi-Fin keresztül frissítse). A feladatai megmaradnak."}},{"@type":"Question","name":"A PowerShell szerint „A(z) dolisty kifejezés nem ismerhető fel”.","acceptedAnswer":{"@type":"Answer","text":"Nyisson új PowerShell-ablakot: a telepítés közben nyitva lévő ablakok nem látják az új PATH-t. Ha így sem működik, nyissa meg a Dolistyban a Beállítások → Terminálparancs részt, kattintson A dolisty parancs hozzáadása (vagy a Javítás) gombra, és nyisson új ablakot. A Dolisty 0.5.6 és a korábbi verziók nem adták hozzá magukat a PATH-hoz; frissítsen a 0.5.7-es verzióra."}},{"@type":"Question","name":"Hogyan használhatom a parancssort Macen?","acceptedAnswer":{"@type":"Answer","text":"Nyissa meg a Beállítások → Terminálparancs részt, és kattintson A dolisty parancs hozzáadása gombra. Ez az alkalmazásban lévő programot a /usr/local/bin/dolisty helyre linkeli, és kérheti a rendszergazdai jelszavát. Ezután nyisson új Terminál-ablakot."}},{"@type":"Question","name":"Nem érkeznek emlékeztetők Windowson vagy Macen.","acceptedAnswer":{"@type":"Answer","text":"Ellenőrizze, hogy a rendszerbeállításokban engedélyezve vannak-e a Dolisty értesítései, és hogy a Ne zavarjanak vagy a Fókusz ki van-e kapcsolva. A Dolistyban a Beállítások, Beállítások, Próbaemlékeztető megjelenítése azonnal megjelenít egyet. Ahhoz, hogy egy feladat emlékeztessen, időpont kell hozzá, vagy dátum és a Beállításokban megadott alapértelmezett emlékeztetési időpont."}},{"@type":"Question","name":"Androidon késve vagy egyáltalán nem érkeznek emlékeztetők.","acceptedAnswer":{"@type":"Answer","text":"Kapcsolja be a Pontos emlékeztetők engedélyezése lehetőséget a Dolisty Beállításaiban, és a telefon beállításaiban állítsa a Dolisty akkumulátorhasználatát Korlátlan értékre. Egyes telefonok az akkumulátor kímélése érdekében leállítják az alkalmazások ébresztéseit."}},{"@type":"Question","name":"A webalkalmazás nem emlékeztet, amikor be van zárva.","acceptedAnswer":{"@type":"Answer","text":"A böngészők nem engedik, hogy egy bezárt oldal emlékeztessen. Hagyja nyitva a webalkalmazást (telepítve a háttérben is futhat), vagy használja az asztali vagy a telefonos alkalmazást."}},{"@type":"Question","name":"A számítógépeim nem találják egymást Wi-Fi-szinkronizáláskor.","acceptedAnswer":{"@type":"Answer","text":"Ellenőrizze, hogy mindkettő pontosan ugyanazt a szinkronkódot használja-e, és ugyanazon a hálózaton van-e, és engedélyezze a Dolistyt a tűzfalon a magánhálózatokon. Az irodai és a vendéghálózatok gyakran letiltják a felderítést: írja be a másik számítógép címét a Más számítógépek részen. Különböző hálózatok között használja a felhőszinkronizálást."}},{"@type":"Question","name":"Nem sikerül bejelentkezni a Dropboxba.","acceptedAnswer":{"@type":"Answer","text":"A Dropbox korlátozza, hány ember kapcsolhat össze egy új alkalmazást. Hozzon létre néhány perc alatt saját Dropbox-alkalmazást, és illessze be az alkalmazáskulcsát a Saját Dropbox-alkalmazás használata részen; lásd a felhőszinkronizálásról szóló oldalt."}},{"@type":"Question","name":"A felhőszinkronizálás szerint a fájl nem olvasható.","acceptedAnswer":{"@type":"Answer","text":"Ezen az eszközön más jelmondat van megadva, mint amellyel a fájlt írták. Írja be ugyanazt a jelmondatot, mint a többi eszközén. A Dolisty soha nem ír felül olyan fájlt, amelyet nem tud olvasni."}},{"@type":"Question","name":"Van felhőszinkronizálás Androidon?","acceptedAnswer":{"@type":"Answer","text":"Még nincs. Használja a Wi-Fi-szinkronizálást a számítógépével, vagy telepítse a telefonra a webalkalmazást, amelyben van felhőszinkronizálás."}},{"@type":"Question","name":"Eltűntek a feladataim a webalkalmazásból.","acceptedAnswer":{"@type":"Answer","text":"A webalkalmazás a böngésző tárhelyén tárolja a feladatokat. A webhelyadatok törlése után, privát ablakban vagy másik böngészőben üresen indul, a Safari pedig törli a hét napja meg nem nyitott webhelyek tárhelyét, kivéve, ha a webalkalmazás a Főképernyőn vagy a Dockban van. Állítson vissza egy biztonsági mentést, vagy kapcsolja be a felhőszinkronizálást, hogy egy másik eszköz is őrizzen másolatot."}},{"@type":"Question","name":"Hol vannak az adataim, és hogyan készíthetek róluk biztonsági mentést?","acceptedAnswer":{"@type":"Answer","text":"Egyetlen fájlban, a data.json fájlban: Windowson a %APPDATA%\\Dolisty, Macen a ~/Library/Application Support/Dolisty, Linuxon a ~/.local/share/Dolisty mappában. Másolja le, vagy kapcsolja be az Automatikus exportálás lehetőséget a Beállításokban."}},{"@type":"Question","name":"Hogyan költözhetek át új számítógépre?","acceptedAnswer":{"@type":"Answer","text":"Exportáljon JSON biztonsági mentést a régin, és importálja az újon, vagy állítsa be mindkettőn a Wi-Fi- vagy a felhőszinkronizálást, és hagyja, hogy szinkronizáljanak."}},{"@type":"Question","name":"Tényleg ingyenes a Dolisty?","acceptedAnswer":{"@type":"Answer","text":"Igen. Nyílt forráskódú, MIT-licenc alatt, fizetős csomag, reklámok, fiók és telemetria nélkül."}},{"@type":"Question","name":"Megtalálható a Dolisty az App Store-ban vagy a Google Playen?","acceptedAnswer":{"@type":"Answer","text":"Még nem. Az androidos APK és az iPhone-os IPA a letöltési oldalon érhető el, a webalkalmazás pedig bármely telefonon működik."}},{"@type":"Question","name":"Az asszisztens szerint az Ollama nem fut.","acceptedAnswer":{"@type":"Answer","text":"Telepítse az Ollamát az ollama.com oldalról, indítsa el, töltsön le egy modellt, majd kattintson az Újra gombra. A webalkalmazáshoz indítsa az Ollamát az OLLAMA_ORIGINS=https://dolisty.app beállítással, hogy az oldal kommunikálhasson vele."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Ugrás a tartalomhoz</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hu/docs">Dokumentáció</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Keresés a dokumentációban"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keresés a dokumentációban</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkciók</a>
+      <a href="/app/" class="opt">Webalkalmazás</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+      <a class="btn" href="/#download">Letöltés</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Dokumentáció menü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Dokumentáció szakaszai">
+    <div class="tabs__in">
+      <a href="/hu/docs/getting-started">Első lépések</a>
+      <a href="/hu/docs/tasks">Feladatok</a>
+      <a href="/hu/docs/organize">Rendszerezés</a>
+      <a href="/hu/docs/views">Nézetek</a>
+      <a href="/hu/docs/focus">Fókusz és játékmód</a>
+      <a href="/hu/docs/sync">Szinkronizálás és megosztás</a>
+      <a href="/hu/docs/integrations">Integrációk</a>
+      <a href="/hu/docs/data">Az Ön adatai</a>
+      <a href="/hu/docs/customize">Testreszabás</a>
+      <a href="/hu/docs/help" aria-current="true">Segítségkérés</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentáció">
+    <nav>
+<a class="side__home" href="/hu/docs">A dokumentáció kezdőlapja</a>
+<details class="side__sec"><summary>Első lépések</summary><ul><li><a href="/hu/docs/getting-started">Áttekintés</a></li><li><a href="/hu/docs/getting-started/install">A Dolisty telepítése</a></li><li><a href="/hu/docs/getting-started/first-steps">Az első tíz perc</a></li><li><a href="/hu/docs/getting-started/web-app">A webalkalmazás</a></li><li><a href="/hu/docs/getting-started/phone-apps">Telefonos alkalmazások</a></li><li><a href="/hu/docs/getting-started/switching">Áttérés másik alkalmazásból</a></li></ul></details>
+<details class="side__sec"><summary>Feladatok</summary><ul><li><a href="/hu/docs/tasks">Áttekintés</a></li><li><a href="/hu/docs/tasks/quick-add">Gyors hozzáadás</a></li><li><a href="/hu/docs/tasks/task-window">A feladatablak</a></li><li><a href="/hu/docs/tasks/subtasks-and-mind-map">Részfeladatok és gondolattérkép</a></li><li><a href="/hu/docs/tasks/dates-and-repeats">Dátumok és ismétlések</a></li><li><a href="/hu/docs/tasks/reminders">Emlékeztetők</a></li><li><a href="/hu/docs/tasks/notes-files-comments">Jegyzetek, fájlok és megjegyzések</a></li><li><a href="/hu/docs/tasks/bulk-undo-history">Csoportos szerkesztés, visszavonás és előzmények</a></li><li><a href="/hu/docs/tasks/templates">Sablonok</a></li></ul></details>
+<details class="side__sec"><summary>Rendszerezés</summary><ul><li><a href="/hu/docs/organize">Áttekintés</a></li><li><a href="/hu/docs/organize/smart-views">Okos nézetek</a></li><li><a href="/hu/docs/organize/projects-and-sections">Projektek, szakaszok és csoportok</a></li><li><a href="/hu/docs/organize/tags">Címkék</a></li><li><a href="/hu/docs/organize/filters">Mentett szűrők</a></li></ul></details>
+<details class="side__sec"><summary>Nézetek</summary><ul><li><a href="/hu/docs/views">Áttekintés</a></li><li><a href="/hu/docs/views/list">Listanézet</a></li><li><a href="/hu/docs/views/board">Táblanézet</a></li><li><a href="/hu/docs/views/calendar">Naptárnézet</a></li><li><a href="/hu/docs/views/matrix">Prioritásmátrix</a></li><li><a href="/hu/docs/views/timeline">Idővonal</a></li><li><a href="/hu/docs/views/plan-my-day">Napom tervezése</a></li></ul></details>
+<details class="side__sec"><summary>Fókusz és játékmód</summary><ul><li><a href="/hu/docs/focus">Áttekintés</a></li><li><a href="/hu/docs/focus/focus-timer">Fókuszidőzítő</a></li><li><a href="/hu/docs/focus/habits">Szokások</a></li><li><a href="/hu/docs/focus/karma">Karma és eredmények</a></li><li><a href="/hu/docs/focus/statistics">Statisztika</a></li></ul></details>
+<details class="side__sec"><summary>Szinkronizálás és megosztás</summary><ul><li><a href="/hu/docs/sync">Áttekintés</a></li><li><a href="/hu/docs/sync/wifi-sync">Wi-Fi-szinkronizálás</a></li><li><a href="/hu/docs/sync/cloud-sync">Felhőszinkronizálás</a></li><li><a href="/hu/docs/sync/shared-projects">Megosztott projektek</a></li></ul></details>
+<details class="side__sec"><summary>Integrációk</summary><ul><li><a href="/hu/docs/integrations">Áttekintés</a></li><li><a href="/hu/docs/integrations/integrations-page">Integrációk oldal <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/calendar-feeds">Naptárcsatornák</a></li><li><a href="/hu/docs/integrations/google-calendar">Google Naptár-szinkron <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/assistant">Asszisztens (Ollama)</a></li><li><a href="/hu/docs/integrations/claude-mcp">MI-alkalmazások (MCP)</a></li><li><a href="/hu/docs/integrations/webhooks">Webhookok <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a></li><li><a href="/hu/docs/integrations/command-line">Parancssor</a></li></ul></details>
+<details class="side__sec"><summary>Az Ön adatai</summary><ul><li><a href="/hu/docs/data">Áttekintés</a></li><li><a href="/hu/docs/data/import">Importálás</a></li><li><a href="/hu/docs/data/export-and-backups">Exportálás és biztonsági mentések</a></li><li><a href="/hu/docs/data/privacy">Adatok helye és adatvédelem</a></li></ul></details>
+<details class="side__sec"><summary>Testreszabás</summary><ul><li><a href="/hu/docs/customize">Áttekintés</a></li><li><a href="/hu/docs/customize/themes-and-appearance">Témák és megjelenés</a></li><li><a href="/hu/docs/customize/languages">Nyelvek</a></li><li><a href="/hu/docs/customize/keyboard-shortcuts">Billentyűparancsok</a></li><li><a href="/hu/docs/customize/settings">Beállítások áttekintése</a></li></ul></details>
+<details class="side__sec" open><summary>Segítségkérés</summary><ul><li><a href="/hu/docs/help">Áttekintés</a></li><li><a href="/hu/docs/help/troubleshooting" aria-current="page">Hibaelhárítás</a></li><li><a href="/hu/docs/help/whats-new">Újdonságok</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Navigációs útvonal"><ol><li><a href="/">Dolisty</a></li><li><a href="/hu/docs">Dokumentáció</a></li><li><a href="/hu/docs/help">Segítségkérés</a></li><li><span aria-current="page">Hibaelhárítás</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Hibaelhárítás és GYIK</h1>
+        <p class="lede">Válaszok a Dolisty gyakori kérdéseire: telepítési figyelmeztetések, elmaradó emlékeztetők, nem kapcsolódó szinkron, dolisty a PowerShellben, elveszett feladatok.</p>
+      </header>
+      <div class="prose">
+<p>A leggyakoribb kérdések megoldásokkal. Ha az Öné nincs köztük, <a href="/hu/docs/help">nyisson hibajegyet a GitHubon</a>.</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>Telepítés</h2>
+<details class="faq"><summary>A Windows azt írja: „A Windows megvédte a számítógépet”. Biztonságos a Dolisty?</summary>
+<p>A telepítő még nincs fizetős kódaláíró tanúsítvánnyal aláírva, ezért a SmartScreen nem ismeri fel. A GitHub Actions készíti a nyilvános forráskódból. Kattintson a <b>További információ</b>, majd a <b>Futtatás mindenképp</b> lehetőségre.</p></details>
+<details class="faq"><summary>A macOS szerint a Dolisty nem nyitható meg, mert a fejlesztő nem ellenőrizhető.</summary>
+<p>A Mac-alkalmazás még nincs hitelesítve (notarizálva). Kattintson jobb gombbal a Dolistyra az Alkalmazások mappában, válassza a <b>Megnyitás</b> parancsot, majd ismét a <b>Megnyitás</b> gombot. macOS 15 vagy újabb rendszeren lépjen a Rendszerbeállítások, Adatvédelem és biztonság részre, és kattintson a Dolisty melletti <b>Megnyitás mindenképp</b> gombra.</p></details>
+<details class="faq"><summary>Az Android nem telepíti a frissítést a régebbi Dolistyra.</summary>
+<p>A tesztverziók eldobható kulccsal vannak aláírva, így egy újabb verzió nem feltétlenül tudja frissíteni a régebbit. Exportáljon JSON biztonsági mentést a Beállításokban, távolítsa el a Dolistyt, telepítse az új APK-t, és importálja a mentést.</p></details>
+<details class="faq"><summary>Az oldaltöltéssel (sideloading) telepített iPhone-alkalmazásom nem nyílik meg.</summary>
+<p>Az ingyenes Apple ID-val aláírt alkalmazások 7 nap után lejárnak. Csatlakoztassa a telefont, és írja alá újra az alkalmazást a Sideloadlyval (vagy hagyja, hogy a Sideloadly Wi-Fin keresztül frissítse). A feladatai megmaradnak.</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Parancssor</h2>
+<details class="faq"><summary>A PowerShell szerint „A(z) dolisty kifejezés nem ismerhető fel”.</summary>
+<p>Nyisson új PowerShell-ablakot: a telepítés közben nyitva lévő ablakok nem látják az új PATH-t. Ha így sem működik, nyissa meg a Dolistyban a Beállítások → Terminálparancs részt, kattintson A dolisty parancs hozzáadása (vagy a Javítás) gombra, és nyisson új ablakot. A Dolisty 0.5.6 és a korábbi verziók nem adták hozzá magukat a PATH-hoz; frissítsen a 0.5.7-es verzióra.</p></details>
+<details class="faq"><summary>Hogyan használhatom a parancssort Macen?</summary>
+<p>Nyissa meg a Beállítások → Terminálparancs részt, és kattintson A dolisty parancs hozzáadása gombra. Ez az alkalmazásban lévő programot a <code>/usr/local/bin/dolisty</code> helyre linkeli, és kérheti a rendszergazdai jelszavát. Ezután nyisson új Terminál-ablakot.</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>Emlékeztetők</h2>
+<details class="faq"><summary>Nem érkeznek emlékeztetők Windowson vagy Macen.</summary>
+<p>Ellenőrizze, hogy a rendszerbeállításokban engedélyezve vannak-e a Dolisty értesítései, és hogy a Ne zavarjanak vagy a Fókusz ki van-e kapcsolva. A Dolistyban a Beállítások, Beállítások, Próbaemlékeztető megjelenítése azonnal megjelenít egyet. Ahhoz, hogy egy feladat emlékeztessen, időpont kell hozzá, vagy dátum és a Beállításokban megadott alapértelmezett emlékeztetési időpont.</p></details>
+<details class="faq"><summary>Androidon késve vagy egyáltalán nem érkeznek emlékeztetők.</summary>
+<p>Kapcsolja be a Pontos emlékeztetők engedélyezése lehetőséget a Dolisty Beállításaiban, és a telefon beállításaiban állítsa a Dolisty akkumulátorhasználatát Korlátlan értékre. Egyes telefonok az akkumulátor kímélése érdekében leállítják az alkalmazások ébresztéseit.</p></details>
+<details class="faq"><summary>A webalkalmazás nem emlékeztet, amikor be van zárva.</summary>
+<p>A böngészők nem engedik, hogy egy bezárt oldal emlékeztessen. Hagyja nyitva a webalkalmazást (telepítve a háttérben is futhat), vagy használja az asztali vagy a telefonos alkalmazást.</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>Szinkronizálás</h2>
+<details class="faq"><summary>A számítógépeim nem találják egymást Wi-Fi-szinkronizáláskor.</summary>
+<p>Ellenőrizze, hogy mindkettő pontosan ugyanazt a szinkronkódot használja-e, és ugyanazon a hálózaton van-e, és engedélyezze a Dolistyt a tűzfalon a magánhálózatokon. Az irodai és a vendéghálózatok gyakran letiltják a felderítést: írja be a másik számítógép címét a Más számítógépek részen. Különböző hálózatok között használja a felhőszinkronizálást.</p></details>
+<details class="faq"><summary>Nem sikerül bejelentkezni a Dropboxba.</summary>
+<p>A Dropbox korlátozza, hány ember kapcsolhat össze egy új alkalmazást. Hozzon létre néhány perc alatt saját Dropbox-alkalmazást, és illessze be az alkalmazáskulcsát a Saját Dropbox-alkalmazás használata részen; lásd a felhőszinkronizálásról szóló oldalt.</p></details>
+<details class="faq"><summary>A felhőszinkronizálás szerint a fájl nem olvasható.</summary>
+<p>Ezen az eszközön más jelmondat van megadva, mint amellyel a fájlt írták. Írja be ugyanazt a jelmondatot, mint a többi eszközén. A Dolisty soha nem ír felül olyan fájlt, amelyet nem tud olvasni.</p></details>
+<details class="faq"><summary>Van felhőszinkronizálás Androidon?</summary>
+<p>Még nincs. Használja a Wi-Fi-szinkronizálást a számítógépével, vagy telepítse a telefonra a webalkalmazást, amelyben van felhőszinkronizálás.</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>Adatok</h2>
+<details class="faq"><summary>Eltűntek a feladataim a webalkalmazásból.</summary>
+<p>A webalkalmazás a böngésző tárhelyén tárolja a feladatokat. A webhelyadatok törlése után, privát ablakban vagy másik böngészőben üresen indul, a Safari pedig törli a hét napja meg nem nyitott webhelyek tárhelyét, kivéve, ha a webalkalmazás a Főképernyőn vagy a Dockban van. Állítson vissza egy biztonsági mentést, vagy kapcsolja be a felhőszinkronizálást, hogy egy másik eszköz is őrizzen másolatot.</p></details>
+<details class="faq"><summary>Hol vannak az adataim, és hogyan készíthetek róluk biztonsági mentést?</summary>
+<p>Egyetlen fájlban, a data.json fájlban: Windowson a %APPDATA%\Dolisty, Macen a ~/Library/Application Support/Dolisty, Linuxon a ~/.local/share/Dolisty mappában. Másolja le, vagy kapcsolja be az Automatikus exportálás lehetőséget a Beállításokban.</p></details>
+<details class="faq"><summary>Hogyan költözhetek át új számítógépre?</summary>
+<p>Exportáljon JSON biztonsági mentést a régin, és importálja az újon, vagy állítsa be mindkettőn a Wi-Fi- vagy a felhőszinkronizálást, és hagyja, hogy szinkronizáljanak.</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>Minden más</h2>
+<details class="faq"><summary>Tényleg ingyenes a Dolisty?</summary>
+<p>Igen. Nyílt forráskódú, MIT-licenc alatt, fizetős csomag, reklámok, fiók és telemetria nélkül.</p></details>
+<details class="faq"><summary>Megtalálható a Dolisty az App Store-ban vagy a Google Playen?</summary>
+<p>Még nem. Az androidos APK és az iPhone-os IPA a letöltési oldalon érhető el, a webalkalmazás pedig bármely telefonon működik.</p></details>
+<details class="faq"><summary>Az asszisztens szerint az Ollama nem fut.</summary>
+<p>Telepítse az Ollamát az ollama.com oldalról, indítsa el, töltsön le egy modellt, majd kattintson az Újra gombra. A webalkalmazáshoz indítsa az Ollamát az OLLAMA_ORIGINS=https://dolisty.app beállítással, hogy az oldal kommunikálhasson vele.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Frissítve: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hu/help/troubleshooting.html">Az oldal szerkesztése a GitHubon</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Valami hibás vagy hiányzik? Szóljon nekünk</a>
+      </div>
+      <nav class="pager" aria-label="Előző és következő oldal">
+        <a class="pager__prev" href="/hu/docs/help" rel="prev"><span>Előző</span><b>Segítségkérés</b></a>
+        <a class="pager__next" href="/hu/docs/help/whats-new" rel="next"><span>Következő</span><b>Újdonságok</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Ezen az oldalon">
+    <p class="toc__title">Ezen az oldalon</p>
+    <nav><ul><li class="l2"><a href="#installing">Telepítés</a></li><li class="l2"><a href="#command-line">Parancssor</a></li><li class="l2"><a href="#reminders">Emlékeztetők</a></li><li class="l2"><a href="#sync">Szinkronizálás</a></li><li class="l2"><a href="#data">Adatok</a></li><li class="l2"><a href="#everything-else">Minden más</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nincs találat erre: „{q}”. Próbálkozzon másik szóval, vagy &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;kérdezzen a GitHubon&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Keresés a dokumentációban">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Keresés a dokumentációban, pl. ismétlés, szinkronizálás, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Keresés a dokumentációban"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gépeljen az összes oldalon való kereséshez, vagy ugorjon egy szakaszra:</p>
+        <div class="search__quick"><a href="/hu/docs/getting-started">Első lépések</a><a href="/hu/docs/tasks">Feladatok</a><a href="/hu/docs/organize">Rendszerezés</a><a href="/hu/docs/views">Nézetek</a><a href="/hu/docs/focus">Fókusz és játékmód</a><a href="/hu/docs/sync">Szinkronizálás és megosztás</a><a href="/hu/docs/integrations">Integrációk</a><a href="/hu/docs/data">Az Ön adatai</a><a href="/hu/docs/customize">Testreszabás</a><a href="/hu/docs/help">Segítségkérés</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Ingyenes és nyílt forráskódú, MIT-licenc alatt.</span>
+    <nav aria-label="Footer">
+      <a href="/hu/docs">Dokumentáció</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Visszajelzés küldése</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Kiadások</a>
+      <a href="/feature-gaps">Hiányzó funkciók</a>
+      <a href="/trust">Adatvédelem és bizalom</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn/docs/help/troubleshooting" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw/docs/help/troubleshooting" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

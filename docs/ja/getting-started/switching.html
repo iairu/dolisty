@@ -1,0 +1,33 @@
+<!--
+title: ほかのアプリから移行する
+seo: Todoist・TickTick・To Do から Dolisty へ移行
+description: Todoist、TickTick、Microsoft To Do、Outlook、Any.do、Things、カレンダー、テキストのリストから、サブタスクや繰り返しごとタスクを移行。
+-->
+<p>Dolisty はほとんどの ToDo アプリからインポートできるので、打ち直さずに乗り換えられます。インポートはすべて<span class="path">設定 → データ → インポート…</span>から行います(<a href="/docs/integrations/command-line">コマンドライン</a>なら <code>dolisty import &lt;file&gt;</code>)。ファイルの形式は自動で判別されます。インポートしたタスクは既存のタスクに追加され、何も置き換えられません。</p>
+
+<table>
+<thead><tr><th>移行元</th><th>移行元でのエクスポート方法</th><th>引き継がれる内容</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>プロジェクトごとに:<span class="path">⋯ → テンプレートとしてエクスポート → ファイルとしてエクスポート</span>(CSV)</td><td>タスク、サブタスク、セクション、優先度、ラベル、日付、繰り返し</td></tr>
+<tr><td>TickTick</td><td><span class="path">設定 → アカウント → バックアップとインポート → バックアップを生成</span>(CSV)</td><td>リスト、フォルダー、タグ、サブタスク、優先度、日付、繰り返し</td></tr>
+<tr><td>Microsoft To Do と Outlook</td><td>Outlook の<span class="path">インポート/エクスポート → ファイルにエクスポート → CSV</span>でタスクフォルダーを書き出す</td><td>タイトル、期限、メモ、分類項目、リスト</td></tr>
+<tr><td>Any.do</td><td>Any.do の設定にある CSV エクスポート</td><td>タイトル、期限、メモ</td></tr>
+<tr><td>Things 3、Apple のリマインダー、Google ToDo リスト、メモアプリ</td><td>タスクを選択してコピー</td><td>追加欄に貼り付け:1行が1タスクになり、インデントされた行はサブタスクになります</td></tr>
+<tr><td>あらゆるカレンダー</td><td><code>.ics</code> ファイル</td><td>ToDo と予定が日付付きのタスクとして</td></tr>
+<tr><td>2DoListy</td><td><span class="path">設定 → データ → JSON をエクスポート</span></td><td>すべて</td></tr>
+<tr><td>スプレッドシート</td><td><em>title</em>、<em>task</em>、<em>name</em>、<em>subject</em> のいずれかの名前の列を含む CSV として保存</td><td>タイトル。期限、時刻、優先度、タグ、メモ、完了状態の列があればそれらも</td></tr>
+</tbody>
+</table>
+
+<p>各形式の詳細は<a href="/docs/data/import">インポート</a>を参照してください。</p>
+
+<h2>ほかのアプリと異なる点</h2>
+<ul>
+<li><b>アカウントは不要です。</b>タスクはデバイス上のファイルに保存されます。複数のデバイスで使うには<a href="/docs/sync">同期</a>を設定してください。</li>
+<li><b>ラベルはタグです。</b><code>@tag</code> の形で入力します。サイドバーで複数のタグを組み合わせて絞り込めます。</li>
+<li><b>優先度は p1(最高)から p4(なし)まで</b>で、Todoist と同じです。TickTick の高・中・低は p1、p2、p3 になります。</li>
+<li><b>締め切りは期限(日付)とは別です。</b>締め切りは波かっこで入力します:<code>{friday}</code>。</li>
+<li><b>クイック追加は Todoist とほぼ同じです。</b>違いは<a href="/docs/tasks/quick-add">クイック追加</a>を参照してください。</li>
+</ul>
+
+<p><a href="https://dolisty.app/vs/todoist">Todoist</a>、<a href="https://dolisty.app/vs/ticktick">TickTick</a>、<a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>、<a href="https://dolisty.app/vs/things-3">Things 3</a>、<a href="https://dolisty.app/vs/any-do">Any.do</a> の比較ページでは、それぞれと比べて Dolisty にある機能とない機能を紹介しています。</p>

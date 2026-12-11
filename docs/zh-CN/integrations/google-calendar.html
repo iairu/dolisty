@@ -1,0 +1,64 @@
+<!--
+title: Google 日历和 CalDAV 同步
+nav: Google 日历同步
+new: 0.5.7
+seo: Dolisty 免费同步 Google 日历
+description: 将 Dolisty 日历视图与 Google 日历、iCloud、Fastmail 或 Nextcloud 双向同步，免费，无需付费 API。
+-->
+<p>Dolisty 0.5.7 可以让任意日历视图与 Google、iCloud、Fastmail、Nextcloud 或任何其他 CalDAV 服务器上的日历保持同步。在日历视图中打开 <span class="path">即将到来</span> 并同步它，这些任务就会显示在你手机上、网页上以及所有读取 Google 日历的应用中。你在那里做的更改会回到 Dolisty。它像日历应用一贯的做法那样与 Google 通信（CalDAV，使用应用专用密码），而不是通过 Google 付费的 Calendar API，也不需要 Dolisty 服务器。</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac 和 Linux">
+<p>日历同步位于桌面应用中。它在 Dolisty 打开期间运行。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="手机和网页版">
+<p>日历同步只在 Windows、Mac 和 Linux 应用中提供。请在电脑上设置：之后同步的任务也会显示在你手机上的 Google 日历中。如果你使用<a href="/docs/sync/cloud-sync">云同步</a>，日历同步设置会通过加密文件同步到你的其他电脑。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>从日历视图开始</h2>
+<ol class="steps">
+<li>打开你想放进日历的列表，例如 <span class="path">即将到来</span>、某个项目、某个标签或已保存的筛选器，并把它切换到<a href="/docs/views/calendar">日历视图</a>（<kbd>V</kbd> <kbd>C</kbd>）。</li>
+<li>点击日历栏右端的 <span class="path">同步…</span>，选择 <span class="path">与 Google 日历同步…</span> 或 <span class="path">与 iCloud、Fastmail、Nextcloud 或 CalDAV 同步…</span>。</li>
+<li>Dolisty 会打开 <span class="path">设置 → 日历同步</span>，其中 <span class="path">日历视图</span> 已选好该视图，<span class="path">同步到</span> 已选好该服务。</li>
+</ol>
+<p>视图开始同步后，它的按钮会显示 <span class="path">已同步 · N</span>。你也可以从 <span class="path">设置 → 日历同步</span> 开始，在那里选择视图：所有任务、即将到来、今天、收件箱、将来、任意项目、任意已保存的筛选器或任意标签。</p>
+
+<h2>连接 Google 日历</h2>
+<p>Google 允许日历应用使用<em>应用专用密码</em>登录，这是专门给 Dolisty 用的独立密码，你可以随时撤销。它是免费的，也不需要 Google Cloud 项目。</p>
+<ol class="steps">
+<li>如果尚未开启，请为你的 Google 账号开启两步验证。然后在 Dolisty 中点击 <span class="path">创建应用专用密码</span>，它会打开 <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>，在那里创建一个名为 Dolisty 的密码。</li>
+<li>填写 <span class="path">Gmail 地址</span> 和 <span class="path">应用密码</span>。</li>
+<li>可选，用于主日历以外的日历：打开 <span class="path">选择要同步的日历</span>（<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>），勾选日历并点击 <span class="path">保存</span>。然后把它们的 ID 粘贴到 <span class="path">其他日历</span> 中，每行一个。日历的 ID 可以在 Google 日历的 <span class="path">设置 → 该日历 → 集成日历 → 日历 ID</span> 中找到。主日历无需此步骤即可找到。</li>
+<li>点击 <span class="path">查找日历</span>。</li>
+<li>为所选视图选择一个 Google 日历，然后点击 <span class="path">开始日历同步</span>。</li>
+</ol>
+<p>如果要一次同步多个项目，每个项目对应各自的 Google 日历，请改用 <span class="path">项目及其 Google 日历</span>：勾选项目，为每个项目选择一个日历，然后点击 <span class="path">开始同步勾选的项目</span>。<span class="path">为其新建项目：</span> 会为还没有对应项目的 Google 日历创建一个 Dolisty 项目。</p>
+<div class="callout warn"><p><b>须知。</b>Google 日历只保存日程，不保存待办事项。新的 Google 日历必须先在 Google 日历中创建。工作和学校账号通常会禁止应用专用密码；请询问你的管理员，或者使用<a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">实时 .ics 文件</a>。如果 Google 拒绝连接，Dolisty 会告诉你，并建议改用实时文件。</p></div>
+
+<h2>iCloud、Fastmail、Nextcloud 和其他 CalDAV 服务器</h2>
+<p>在 <span class="path">同步到</span> 中选择服务，用你的账号名和一个应用专用密码登录（iCloud 和 Fastmail 在其账号设置中创建；Nextcloud 在 <span class="path">设置 → 安全</span> 中创建），点击 <span class="path">查找日历</span>，选择一个日历，然后点击 <span class="path">开始日历同步</span>。<span class="path">其他 CalDAV</span> 还会要求填写服务器地址。</p>
+
+<h2>同步哪些内容</h2>
+<ul>
+<li>你所同步的视图中的任务，仅此而已。</li>
+<li>标题、备注、日期和时间、时长、优先级、标签（作为类别）和重复规则。</li>
+<li>带时间的任务会变成相应<a href="/docs/tasks/dates-and-repeats#durations">时长</a>的日程。只有日期的任务会变成全天日程。时长为好几天，或截止日期晚于其日期的任务，会变成横跨这些天的日程。</li>
+<li>任一应用中的编辑：移动日程会更改任务的日期和时间，重命名日程会重命名任务。如果两边都做了更改，以较新的修改为准。</li>
+</ul>
+<p>Dolisty 每 60 秒检查一次变化，并在你编辑后约 3 秒发送你的修改。每个同步都有 <span class="path">立即同步</span> 和 <span class="path">停止</span>。停止后日历会保持原样。</p>
+
+<h2>把日程作为任务</h2>
+<p><span class="path">设置 → 日历同步 → 日历活动</span> 决定如何处理在其他应用中创建的日程：</p>
+<ul>
+<li><b>显示在任务旁边</b>（默认）：它们会以灰色显示在 Dolisty 的日历视图中，就像<a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">你订阅的日历</a>一样。</li>
+<li><b>每个活动都是任务</b>：同步日历中的每个日程都会变成一个任务，每个带日期的任务都是一个日程（没有时间时为全天日程）。勾选完成任务后，它的日程会保留。</li>
+</ul>
+
+<h2>常见问题</h2>
+<details class="faq"><summary>Google 日历同步要花钱吗？</summary>
+<p>不要钱。Dolisty 使用每个 Google 账号都有的 CalDAV 访问方式，配合应用专用密码，而不是 Google 付费的 Calendar API，中间也没有 Dolisty 服务器。</p></details>
+<details class="faq"><summary>为什么 Dolisty 需要应用专用密码，而不是我的 Google 密码？</summary>
+<p>Google 不允许应用用你的普通密码登录日历。应用专用密码只能用于此用途，可以随时在 myaccount.google.com/apppasswords 撤销，并保存在你的电脑上（如果你使用云同步，也会保存在加密的云同步文件中）。</p></details>
+<details class="faq"><summary>我可以在手机上同步吗？</summary>
+<p>日历同步在桌面应用中运行。同步的日程会像其他日程一样显示在你手机上的 Google 日历中，而你的任务会通过 <a href="/docs/sync">Dolisty 自己的同步</a>到达 Dolisty 手机应用。</p></details>

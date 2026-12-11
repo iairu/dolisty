@@ -1,0 +1,39 @@
+<!--
+title: Import
+seo: Import úkolů z Todoistu, TickTicku a dalších
+description: Importujte úkoly do Dolisty z Todoistu, TickTicku, libovolného CSV, kalendářů .ics, seznamů .txt a .md a záloh Dolisty či 2DoListy, nebo vložte seznam.
+-->
+<p>Otevřete <span class="path">Nastavení → Data → Importovat…</span> a vyberte soubor. Dolisty formát rozpozná samo a úkoly přidá k těm, které máte; nic se nenahrazuje a celý import je jeden krok zpět. V terminálu udělá totéž <code>dolisty import &lt;file&gt;</code>.</p>
+
+<h2>Formáty</h2>
+<table>
+<thead><tr><th>Soubor</th><th>Co se přenese</th></tr></thead>
+<tbody>
+<tr><td>CSV z Todoistu (projekt exportovaný jako šablona)</td><td>Úkoly, podúkoly podle odsazení, sekce, priority, štítky, data, opakování, popisy</td></tr>
+<tr><td>Záložní CSV z TickTicku</td><td>Seznamy a složky jako projekty, štítky, podúkoly, priority, data, opakování, splněné úkoly</td></tr>
+<tr><td>Jakékoli CSV se sloupcem názvu (exporty z Microsoft To Do a Outlooku, Any.do, Google Tasks, tabulky)</td><td>Název a k tomu datum a čas splnění, priorita, štítky, poznámky a stav splnění, pokud tyto sloupce existují</td></tr>
+<tr><td>Kalendář <code>.ics</code></td><td>Úkoly a události jako úkoly s daty a časy</td></tr>
+<tr><td>Seznamy <code>.txt</code> a <code>.md</code></td><td>Jeden úkol na řádek, s podúkoly, projekty a sekcemi, jak je popsáno níže</td></tr>
+<tr><td>Záloha JSON nebo CSV z Dolisty</td><td>Vše</td></tr>
+<tr><td>Záloha JSON z 2DoListy</td><td>Vše ze staré aplikace</td></tr>
+</tbody>
+</table>
+<p>Kde v jednotlivých aplikacích najdete export, popisuje <a href="/docs/getting-started/switching">Přechod z jiné aplikace</a>.</p>
+
+<h2>Vložení seznamu</h2>
+<p>Vložte do pole pro přidání několik řádků a z každého řádku vznikne úkol. Podle stejných pravidel se čtou soubory <code>.txt</code> a <code>.md</code> i <code>dolisty add-list</code>:</p>
+<ul>
+<li>Pomlčka, hvězdička, plus, odrážka, číslo nebo zaškrtávací políčko na začátku (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) označuje úkol; <code>[x]</code> je splněný úkol.</li>
+<li>Řádky odsazené tabulátory nebo mezerami pod úkolem jsou jeho podúkoly.</li>
+<li>Řádek končící <code>:</code> bez pomlčky je nadpis: u levého okraje projekt, pod projektem sekce.</li>
+<li>Řádky bez pomlčky pod úkolem jsou jeho poznámky.</li>
+<li>Každý řádek úkolu může používat <a href="/docs/tasks/quick-add">syntaxi rychlého přidání</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>vytvoří projekt <em>Trip to Lisbon</em> se sekcí <em>Before</em>, úkoly pod ní s jedním podúkolem a úkol bez sekce. <kbd>Ctrl</kbd> <kbd>Z</kbd> vrátí celé vložení zpět.</p>

@@ -1,0 +1,51 @@
+<!--
+title: Filtres et langage de requête
+nav: Filtres enregistrés
+seo: Filtres enregistrés et langage de requête des filtres
+description: Enregistrez une recherche comme liste dans la barre latérale : dates, échéances, priorités, projets, étiquettes, personnes, combinés avec et, ou, non.
+-->
+<p>Un filtre est une recherche enregistrée qui s’affiche dans la barre latérale comme une liste à part entière : <em>travail urgent</em>, <em>en attente des autres</em>, <em>victoires rapides</em>. Ses tâches viennent de tous les projets et se mettent à jour quand les tâches changent.</p>
+
+<h2>Créer un filtre</h2>
+<ol class="steps">
+<li>Cliquez sur <span class="path">+ Filtre</span> dans la barre latérale.</li>
+<li>Donnez-lui un nom et tapez une requête. La boîte de dialogue compte les tâches correspondantes au fil de la saisie.</li>
+<li>Ou partez d’un filtre tout prêt : <span class="path">Urgent</span>, <span class="path">Cette semaine</span>, <span class="path">Échéances proches</span>, <span class="path">Victoires rapides</span>, <span class="path">Sans date</span>, <span class="path">En attente</span> ou <span class="path">Attribuées à moi</span>.</li>
+<li>Cliquez sur <span class="path">Enregistrer le filtre</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="La boîte de dialogue Nouveau filtre avec un nom, la requête (today | overdue) &amp; p1, le nombre de tâches correspondantes, l’aide sur la syntaxe et les filtres tout prêts" style="width:min(100%,560px)"></figure>
+<p>Faites un clic droit sur un filtre dans la barre latérale pour choisir <span class="path">Modifier le filtre</span> ou <span class="path">Supprimer le filtre</span>. Les filtres fonctionnent aussi en <a href="/docs/integrations/command-line">ligne de commande</a> (<code>dolisty list "@work &amp; p1"</code>) et dans <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Le langage de requête</h2>
+<p>Combinez les conditions avec <code>&amp;</code> (et), <code>|</code> (ou) et <code>!</code> (non), et regroupez-les avec des parenthèses.</p>
+<table>
+<thead><tr><th>Condition</th><th>Trouve</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Selon la date prévue</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Prévues dans cette période</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Prévues à une date, avant ou après</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Selon l’échéance</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Selon la priorité</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>Dans un projet ou une section</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Selon l’étiquette</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Selon la personne attribuée, dans les <a href="/docs/sync/shared-projects">projets partagés</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Tâches répétées, mises de côté ou sous-tâches</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Tâches avec notes, fichiers ou commentaires</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Avec ou sans heure, avec une durée</td></tr>
+<tr><td><code>completed</code></td><td>Tâches terminées (sinon, seulement les tâches ouvertes)</td></tr>
+<tr><td><code>search: words</code>, ou tout autre mot</td><td>Tâches dont le titre ou les notes contiennent ces mots</td></tr>
+</tbody>
+</table>
+
+<h2>Exemples</h2>
+<table>
+<thead><tr><th>Requête</th><th>Affiche</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Urgent et important, maintenant</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Les tâches étiquetées work hors du projet Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Les échéances qui approchent</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Les tâches dont la durée est connue, encore à planifier</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Ce que vous attendez</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Les tâches que personne n’a encore regardées</td></tr>
+</tbody>
+</table>

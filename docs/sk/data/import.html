@@ -1,0 +1,39 @@
+<!--
+title: Import
+seo: Import úloh z Todoistu, TickTicku a ďalších
+description: Importujte úlohy do Dolisty z Todoistu, TickTicku, ľubovoľného CSV, kalendárov .ics, zoznamov .txt a .md a záloh Dolisty či 2DoListy, alebo vložte zoznam.
+-->
+<p>Otvorte <span class="path">Nastavenia → Údaje → Importovať…</span> a vyberte súbor. Dolisty formát rozpozná sám a úlohy pridá k tým, ktoré máte; nič sa nenahradí a celý import je jeden krok späť. V termináli robí to isté <code>dolisty import &lt;file&gt;</code>.</p>
+
+<h2>Formáty</h2>
+<table>
+<thead><tr><th>Súbor</th><th>Čo sa prenesie</th></tr></thead>
+<tbody>
+<tr><td>CSV z Todoistu (projekt exportovaný ako šablóna)</td><td>Úlohy, podúlohy podľa odsadenia, sekcie, priority, menovky, dátumy, opakovania, popisy</td></tr>
+<tr><td>Záloha CSV z TickTicku</td><td>Zoznamy a priečinky ako projekty, štítky, podúlohy, priority, dátumy, opakovania, splnené úlohy</td></tr>
+<tr><td>Akékoľvek CSV so stĺpcom názvu (exporty z Microsoft To Do a Outlooku, Any.do, Google Tasks, tabuľky)</td><td>Názov a k tomu dátum a čas splnenia, priorita, štítky, poznámky a stav splnenia, ak tieto stĺpce existujú</td></tr>
+<tr><td>Kalendár <code>.ics</code></td><td>Úlohy a udalosti ako úlohy s dátumami a časmi</td></tr>
+<tr><td>Zoznamy <code>.txt</code> a <code>.md</code></td><td>Jedna úloha na riadok, s podúlohami, projektmi a sekciami, ako je uvedené nižšie</td></tr>
+<tr><td>Záloha JSON z Dolisty alebo CSV z Dolisty</td><td>Všetko</td></tr>
+<tr><td>Záloha JSON z 2DoListy</td><td>Všetko zo starej aplikácie</td></tr>
+</tbody>
+</table>
+<p>Kde nájdete export v jednotlivých aplikáciách, sa dozviete v časti <a href="/docs/getting-started/switching">Prechod z inej aplikácie</a>.</p>
+
+<h2>Vloženie zoznamu</h2>
+<p>Vložte do poľa na pridávanie niekoľko riadkov a z každého riadku sa stane úloha. Podľa rovnakých pravidiel sa čítajú aj súbory <code>.txt</code> a <code>.md</code> a príkaz <code>dolisty add-list</code>:</p>
+<ul>
+<li>Pomlčka, hviezdička, plus, odrážka, číslo alebo zaškrtávacie políčko na začiatku (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) označuje úlohu; <code>[x]</code> je splnená úloha.</li>
+<li>Riadky odsadené tabulátormi alebo medzerami pod úlohou sú jej podúlohy.</li>
+<li>Riadok končiaci na <code>:</code> bez pomlčky je nadpis: pri ľavom okraji projekt, pod projektom sekcia.</li>
+<li>Riadky bez pomlčky pod úlohou sú jej poznámky.</li>
+<li>Každý riadok s úlohou môže používať <a href="/docs/tasks/quick-add">syntax rýchleho pridania</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>vytvorí projekt <em>Trip to Lisbon</em> so sekciou <em>Before</em>, úlohy v nej s jednou podúlohou a úlohu bez sekcie. <kbd>Ctrl</kbd> <kbd>Z</kbd> vráti celé vloženie naraz.</p>

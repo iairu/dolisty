@@ -1,0 +1,41 @@
+<!--
+title: Kalenderflöden (.ics)
+nav: Kalenderflöden
+seo: Kalenderflöden: levande .ics-export och prenumerationer
+description: Håll valfri kalendervy i Dolisty i en levande .ics-fil åt båda hållen, spara en .ics-kopia av daterade uppgifter och visa händelser från Google, Outlook och iCloud.
+-->
+<p>Dolisty talar iCalendar (<code>.ics</code>), formatet som alla kalenderappar kan läsa. Kalenderflöden går åt båda hållen: dina uppgifter ut till andra kalendrar, och andra kalendrars händelser in i Dolistys kalendervyer.</p>
+
+<h2>Levande .ics-fil för en kalendervy</h2>
+<div class="callout new"><p><b>Nytt i 0.5.7.</b> Valfri kalendervy (Kommande, ett projekt, en etikett eller ett sparat filter) kan hållas i en levande <code>.ics</code>-fil som synkas åt båda hållen. Bara på datorn.</p></div>
+<ol class="steps">
+<li>Öppna listan du vill ha och byt till <a href="/docs/views/calendar">kalendervyn</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klicka på <span class="path">Synkronisera…</span> längst till höger i kalenderfältet och välj <span class="path">Håll i en levande .ics-fil…</span>.</li>
+<li>Välj var filen ska sparas. Dolisty skriver vyns uppgifter till den direkt och skriver om den efter varje ändring. Uppgifter med tid blir händelser med sin <a href="/docs/tasks/dates-and-repeats#durations">längd</a>, uppgifter med bara datum blir heldagshändelser, och uppgifter som sträcker sig över flera dagar behåller sin längd.</li>
+<li>Öppna filen som en kalender i Thunderbird, Evolution, Outlook eller Apple Kalender, eller lägg den i en synkad mapp.</li>
+</ol>
+<p>Det fungerar åt båda hållen: Dolisty läser filen igen när den ändras på disken (inom ungefär 2 sekunder, och minst en gång i minuten), så om du flyttar, byter namn på eller redigerar en händelse i en app som skriver till filen, som Thunderbird eller Evolution, ändras uppgiften i Dolisty. Appar som prenumererar på filen ombeds uppdatera den var 15:e minut. <span class="path">Inställningar → Kalendersynk</span> listar den med <span class="path">Synka nu</span>, <span class="path">Stoppa</span> och <span class="path">Visa filen</span>.</p>
+<p>Google Kalenders prenumeration <em>Från webbadress</em> är skrivskyddad och kräver en offentlig adress, så för Google använder du <a href="/docs/integrations/google-calendar">Synk med Google Kalender</a> i stället.</p>
+
+<h2>Spara en .ics-kopia av alla daterade uppgifter</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Dator">
+<p>Klicka på <span class="path">Välj fil…</span> i <span class="path">Inställningar → Kalendrar → Behåll en .ics-kopia</span>. Dolisty skriver alla uppgifter med datum till den filen och skriver om den efter varje ändring. Prenumerera på filen från Outlook, Thunderbird eller Apple Kalender, eller lägg den i en synkad mapp. <span class="path">Stoppa</span> stänger av det. <span class="path">Exportera daterade uppgifter som .ics…</span> skriver i stället en engångskopia.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webbappen kan inte hålla en fil uppdaterad, men <span class="path">Inställningar → Kalendrar → Exportera daterade uppgifter som .ics…</span> laddar ner en kopia som du kan importera till valfri kalender.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android och iPhone">
+<p>Mobilapparna skriver inte <code>.ics</code>-filer. Ha flödet på en dator, eller använd webbappens export.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>På kommandoraden skriver <code>dolisty export-ics ~/tasks.ics</code> samma fil, redo för ett schemalagt skript.</p>
+
+<h2>Visa andra kalendrar i Dolisty</h2>
+<p>Händelser från dina andra kalendrar kan visas i Dolistys kalendervyer, gråade, bredvid dina uppgifter. De läses in igen var 10:e minut och ändras aldrig av Dolisty.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Inställningar, Kalendrar: Visa händelser från, med Lägg till .ics-fil och Exportera daterade uppgifter som .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Via adress</b> (dator): klistra in en kalenders hemliga iCal-adress (<code>https://…</code> eller <code>webcal://…</code>) under <span class="path">Inställningar → Kalendrar → Visa händelser från</span> och klicka på <span class="path">Följ</span>. I Google Kalender öppnar du kalenderns <span class="path">Inställningar och delning</span> och kopierar <em>Hemlig adress i iCal-format</em>. I Outlook publicerar du kalendern (<span class="path">Inställningar → Kalender → Delade kalendrar → Publicera en kalender</span>) och kopierar dess ICS-länk. I iCloud delar du kalendern som en offentlig kalender och kopierar dess länk.</li>
+<li><b>Från en fil:</b> klicka på <span class="path">Lägg till .ics-fil…</span> och välj en kalender som exporterats som <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Läs igen</span> uppdaterar direkt; <span class="path">Ta bort</span> slutar följa en kalender. Om du i stället vill ta in en kalenders händelser som uppgifter <a href="/docs/data/import">importerar</a> du <code>.ics</code>-filen.</p>

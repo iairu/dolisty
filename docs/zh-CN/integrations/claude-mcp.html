@@ -1,0 +1,61 @@
+<!--
+title: AI 应用和 Claude（MCP）
+nav: AI 应用（MCP）
+seo: 在 Claude、Cursor 等 AI 应用中使用 Dolisty
+description: 让 Claude、Cursor、VS Code 等 AI 应用通过 MCP 读取并管理你的 Dolisty 任务。
+-->
+<p>Dolisty 内置了一个 <a href="https://modelcontextprotocol.io">MCP</a> 服务器，所以 Claude Desktop、Claude Code、Cursor、VS Code（GitHub Copilot）、Windsurf、Gemini CLI、LM Studio、Codex 以及任何其他 MCP 客户端都可以在你要求时列出、添加、更改和完成你的任务。它在你开启之前一直是关闭的，可在 Windows、Mac 和 Linux 上运行。</p>
+
+<h2>开启</h2>
+<ol class="steps">
+<li>打开侧边栏中的 <span class="path">集成</span>，点击 <span class="path">AI 应用 (MCP)</span> 卡片。在 0.5.7 中，它从 <span class="path">设置 → Claude (MCP)</span> 移到了这里。</li>
+<li>勾选 <span class="path">允许 AI 应用使用 Dolisty</span>。</li>
+<li>还可以勾选 <span class="path">只读：AI 应用可以查看任务，但不能更改</span>。</li>
+<li>按照下面的说明连接你的应用。</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="集成中的 AI 应用（MCP）：允许 AI 应用使用 Dolisty、只读，以及 Claude Desktop、Cursor、VS Code 和 Windsurf，每个都带有复制设置和设置文件的位置"><figcaption>每个应用都会显示 Dolisty 是否在这台电脑上找到了它，以及它的设置文件在哪里。</figcaption></figure>
+
+<h2>连接应用</h2>
+<h3>Claude Desktop、Cursor、VS Code、Windsurf、Gemini CLI 和 LM Studio</h3>
+<p>对于 Dolisty 在电脑上找到的每个应用，点击 <span class="path">添加到此应用</span>：Dolisty 会把自己写入该应用的 MCP 设置文件，并保留文件中的其他所有内容（带注释的文件会留给你自己编辑）。然后重启该应用。如果 Dolisty 被移动了位置，<span class="path">更新</span> 会修正这条配置，<span class="path">移除</span> 会把它删掉。</p>
+<p>如果某个应用显示<em>在此电脑上未找到</em>，请点击 <span class="path">复制设置</span>，然后自己把这段配置粘贴到它的设置文件中。页面会为每个应用注明对应的文件：</p>
+<table>
+<thead><tr><th>应用</th><th>设置文件</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code>（<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>）</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code>（<span class="path">Cursor Settings → MCP → Add new global MCP server</span>）</td></tr>
+<tr><td>VS Code（GitHub Copilot）</td><td><code>mcp.json</code>（命令面板 → <span class="path">MCP: Open User Configuration</span>）</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code>（<span class="path">Windsurf Settings → Cascade → MCP servers</span>）</td></tr>
+</tbody>
+</table>
+<h3>Claude Code 和 Codex</h3>
+<p>复制页面上显示的命令，在终端中运行一次即可。它看起来像这样，其中是你的 Dolisty 的路径：</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>在 Windows 上，路径通常是 <code>"C:\Program Files\Dolisty\dolisty.exe"</code>；在 Mac 上是 <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>。</p>
+<h3>其他任何 MCP 客户端</h3>
+<p>页面会显示一条通用命令：客户端应启动 <code>dolisty mcp</code>，并通过标准输入和输出与它通信。</p>
+
+<h2>应用能做什么</h2>
+<table>
+<thead><tr><th>工具</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>列出某个视图（today、upcoming、inbox…）或任何<a href="/docs/organize/filters">筛选查询</a>的结果</td></tr>
+<tr><td><code>get_task</code></td><td>读取一个任务及其备注和子任务</td></tr>
+<tr><td><code>list_projects</code></td><td>列出项目和分区</td></tr>
+<tr><td><code>add_task</code></td><td>用快速添加语法添加任务，可带子任务</td></tr>
+<tr><td><code>add_task_list</code></td><td>添加带符号或缩进的列表</td></tr>
+<tr><td><code>update_task</code></td><td>更改任务的标题、日期、优先级、项目、标签、负责人、备注</td></tr>
+<tr><td><code>complete_task</code>、<code>delete_task</code></td><td>完成或删除任务</td></tr>
+<tr><td><code>add_project</code></td><td>添加项目</td></tr>
+</tbody>
+</table>
+<p>开启 <span class="path">只读</span> 后，应用只能使用前三个工具。然后就可以问类似这样的问题：“What's on my plate today in Dolisty?”或“Add the action items from this email to my Work project in Dolisty.”</p>
+
+<h2>隐私</h2>
+<ul>
+<li>应用会自己启动 <code>dolisty mcp</code>，并通过标准输入和输出与它通信。不会打开任何网络端口。</li>
+<li>它使用与窗口相同的数据文件，窗口会自动获取这些更改。</li>
+<li>取消勾选 <span class="path">允许 AI 应用使用 Dolisty</span> 会立即停止所有应用的访问：服务器会拒绝启动，已经在运行的服务器会拒绝每一次调用。</li>
+<li>应用读取的内容会发送到它的 AI 服务，例如 Claude（Anthropic），就像你给它看的其他任何内容一样。如果你的任务必须留在这台电脑上，请保持关闭；<a href="/docs/integrations/assistant">Ollama 助手</a>会把一切都保留在本地。</li>
+</ul>

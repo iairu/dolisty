@@ -1,0 +1,32 @@
+<!--
+title: 메모, 파일, 댓글
+seo: Markdown 작업 메모, 첨부 파일, 댓글
+description: 작업에 Markdown 메모를 쓰고, 사진·텍스트 미리 보기가 되는 파일을 첨부하고, 검색 가능한 댓글을 남기세요.
+-->
+<h2>메모</h2>
+<p>모든 작업에는 Markdown으로 쓰는 메모가 있습니다. 작업을 열고 <span class="path">메모</span> 옆의 <span class="path">편집</span>을 클릭해 쓴 다음, <span class="path">완료</span>를 클릭하면 서식이 적용된 모습을 볼 수 있습니다. 작업 목록에서는 메모가 있는 작업 옆에 <em>메모</em>가 표시됩니다.</p>
+<table>
+<thead><tr><th>입력</th><th>표시</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>제목</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>굵게</b>, <em>기울임꼴</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> 또는 <code>1. item</code></td><td>목록</td></tr>
+<tr><td><code>[text](https://example.com)</code> 또는 주소만</td><td>브라우저에서 열리는 링크</td></tr>
+</tbody>
+</table>
+<p>메모는 사이드바의 검색과 <code>has notes</code> <a href="/docs/organize/filters">필터</a>로 검색됩니다. Dolisty에 저장한 이메일은 보낸 사람, 날짜, 본문이 메모에 남습니다. <a href="/docs/integrations/save-from-other-apps">다른 앱에서 저장</a>을 참고하세요.</p>
+
+<h2>파일</h2>
+<p>데스크톱과 웹 앱에서 <span class="path">파일</span> 아래의 <span class="path">파일 첨부…</span>를 클릭하세요. 사진과 텍스트 파일은 작업 안에서 미리 볼 수 있고 클릭하면 크게 열립니다. 다른 파일은 <span class="path">열기</span>로 해당 앱에서 엽니다. <span class="path">제거</span>는 작업에서 파일을 뺍니다.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="데스크톱">
+<p>파일은 <code>data.json</code> 옆의 Dolisty 데이터 폴더로 복사되므로, 원본을 지워도 작업에 남아 있습니다. <a href="/docs/data/privacy#where-your-data-is">그 폴더의 위치</a>를 참고하세요.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>파일은 브라우저 저장소에 보관되며, 전체 합쳐 몇 메가바이트까지 가능합니다. <span class="path">다운로드</span>로 다시 저장할 수 있습니다.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>첨부 파일은 <a href="/docs/sync/cloud-sync">클라우드 동기화</a>로 동기화되지 않습니다. 클라우드 동기화는 작업, 프로젝트, 필터만 전달합니다. 크거나 함께 쓰는 파일은 공유 폴더에 두고, 대신 메모에 링크를 붙여 넣으세요.</p></div>
+
+<h2>댓글</h2>
+<p><span class="path">댓글</span> 아래의 <span class="path">댓글 작성</span>에 입력하고 <span class="path">댓글</span>을 클릭하세요(또는 <kbd>Enter</kbd>). 댓글마다 날짜가 붙고, 삭제할 수 있습니다. 위쪽의 검색란으로 긴 스레드에서 단어를 찾을 수 있고, <code>has comments</code> 필터로 댓글이 있는 작업을 찾을 수 있습니다. <a href="/docs/sync/shared-projects">공유 프로젝트</a>에서는 댓글마다 작성자가 표시되며, 이 이름은 <span class="path">설정 → 공유 프로젝트 → 내 이름</span>에서 정합니다.</p>

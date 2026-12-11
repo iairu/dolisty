@@ -1,0 +1,61 @@
+<!--
+title: AI-appar och Claude (MCP)
+nav: AI-appar (MCP)
+seo: Dolisty med Claude, Cursor och andra AI-appar
+description: Låt Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio och Codex läsa och hantera dina uppgifter i Dolisty via MCP.
+-->
+<p>Dolisty har en inbyggd <a href="https://modelcontextprotocol.io">MCP</a>-server, så Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex och alla andra MCP-klienter kan lista, lägga till, ändra och slutföra dina uppgifter när du ber dem. Den är avstängd tills du slår på den, och den körs på Windows, Mac och Linux.</p>
+
+<h2>Slå på det</h2>
+<ol class="steps">
+<li>Öppna <span class="path">Integrationer</span> i sidofältet och klicka på kortet <span class="path">AI-appar (MCP)</span>. I 0.5.7 flyttades det hit från <span class="path">Inställningar → Claude (MCP)</span>.</li>
+<li>Bocka för <span class="path">Låt AI-appar använda Dolisty</span>.</li>
+<li>Bocka eventuellt för <span class="path">Skrivskyddat: AI-appar kan se uppgifter men inte ändra dem</span>.</li>
+<li>Anslut din app enligt nedan.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrationer, AI-appar (MCP): Låt AI-appar använda Dolisty, Skrivskyddat, samt Claude Desktop, Cursor, VS Code och Windsurf, var och en med Kopiera inställningar och var dess inställningsfil ligger"><figcaption>Varje app visar om Dolisty hittade den på den här datorn och var dess inställningsfil ligger.</figcaption></figure>
+
+<h2>Anslut en app</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI och LM Studio</h3>
+<p>För varje app som Dolisty hittar på datorn klickar du på <span class="path">Lägg till i den här appen</span>: Dolisty skriver in sig i appens MCP-inställningsfil och behåller allt annat i den (en fil med kommentarer lämnas åt dig att redigera). Starta om appen. <span class="path">Uppdatera</span> rättar posten efter att Dolisty har flyttats, och <span class="path">Ta bort</span> tar bort den igen.</p>
+<p>Om en app är <em>Hittades inte på den här datorn</em> klickar du på <span class="path">Kopiera inställningar</span> och klistrar själv in blocket i dess inställningsfil. Sidan anger filen för varje app:</p>
+<table>
+<thead><tr><th>App</th><th>Inställningsfil</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (kommandopaletten → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code och Codex</h3>
+<p>Kopiera kommandot som visas på sidan och kör det en gång i en terminal. Det ser ut så här, med sökvägen till ditt Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>I Windows är sökvägen oftast <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; på en Mac <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Andra MCP-klienter</h3>
+<p>Sidan visar ett generellt kommando: klienten ska starta <code>dolisty mcp</code> och kommunicera med det via standard in och standard ut.</p>
+
+<h2>Vad appen kan göra</h2>
+<table>
+<thead><tr><th>Verktyg</th><th>Gör</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Listar en vy (today, upcoming, inbox…) eller valfri <a href="/docs/organize/filters">filterfråga</a></td></tr>
+<tr><td><code>get_task</code></td><td>Läser en uppgift med dess anteckningar och deluppgifter</td></tr>
+<tr><td><code>list_projects</code></td><td>Listar projekt och avsnitt</td></tr>
+<tr><td><code>add_task</code></td><td>Lägger till en uppgift i snabbtilläggssyntax, med deluppgifter</td></tr>
+<tr><td><code>add_task_list</code></td><td>Lägger till en punktlista eller indragen lista</td></tr>
+<tr><td><code>update_task</code></td><td>Ändrar en uppgifts titel, datum, prioritet, projekt, etiketter, tilldelning och anteckningar</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Slutför eller raderar en uppgift</td></tr>
+<tr><td><code>add_project</code></td><td>Lägger till ett projekt</td></tr>
+</tbody>
+</table>
+<p>Med <span class="path">Skrivskyddat</span> påslaget får appen bara de tre första. Fråga sedan saker som ”Vad har jag på gång i dag i Dolisty?” eller ”Lägg till åtgärdspunkterna från det här mejlet i mitt Work-projekt i Dolisty.”</p>
+
+<h2>Integritet</h2>
+<ul>
+<li>Appen startar <code>dolisty mcp</code> själv och kommunicerar med det via standard in och standard ut. Ingen nätverksport öppnas.</li>
+<li>Den arbetar med samma datafil som fönstret, som plockar upp ändringarna av sig själv.</li>
+<li>Bockar du ur <span class="path">Låt AI-appar använda Dolisty</span> stoppas alla appars åtkomst på en gång: servern vägrar starta, och en som redan körs vägrar alla anrop.</li>
+<li>Det appen läser skickas till dess AI-tjänst, till exempel Claude (Anthropic), precis som allt annat du visar den. Låt funktionen vara avstängd om dina uppgifter måste stanna på den här datorn; <a href="/docs/integrations/assistant">Ollama-assistenten</a> håller allt lokalt.</li>
+</ul>

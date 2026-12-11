@@ -1,0 +1,41 @@
+<!--
+title: Naptárcsatornák (.ics)
+nav: Naptárcsatornák
+seo: Naptárcsatornák: élő .ics exportálás és feliratkozások
+description: Tartson bármely Dolisty-naptárnézetet élő, kétirányú .ics fájlban, őrizzen .ics másolatot a dátumos feladatokról, és mutassa a Google-, Outlook- és iCloud-naptárak eseményeit.
+-->
+<p>A Dolisty ismeri az iCalendar (<code>.ics</code>) formátumot, amelyet minden naptáralkalmazás olvas. A naptárcsatornák mindkét irányban működnek: a feladatai kijutnak más naptárakba, más naptárak eseményei pedig bekerülnek a Dolisty naptárnézeteibe.</p>
+
+<h2>Egy naptárnézet élő .ics fájlja</h2>
+<div class="callout new"><p><b>Új a 0.5.7-es verzióban.</b> Bármely naptárnézet (Közelgő, egy projekt, egy címke vagy egy mentett szűrő) tartható egy élő, kétirányúan szinkronizáló <code>.ics</code> fájlban. Csak asztali gépen.</p></div>
+<ol class="steps">
+<li>Nyissa meg a kívánt listát, és váltson <a href="/docs/views/calendar">naptárnézetre</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kattintson a naptársáv jobb szélén lévő <span class="path">Szinkronizálás…</span> gombra, és válassza az <span class="path">Élő .ics fájlban tartás…</span> lehetőséget.</li>
+<li>Válassza ki, hová mentse a fájlt. A Dolisty azonnal beleírja a nézet feladatait, és minden módosítás után újraírja. Az időponttal rendelkező feladatokból a <a href="/docs/tasks/dates-and-repeats#durations">hosszuknak</a> megfelelő események lesznek, a csak dátummal rendelkezőkből egész napos események, a több napon átívelő feladatok pedig megtartják a hosszukat.</li>
+<li>Nyissa meg a fájlt naptárként a Thunderbirdben, az Evolutionben, az Outlookban vagy az Apple Naptárban, vagy tartsa egy szinkronizált mappában.</li>
+</ol>
+<p>Kétirányú: a Dolisty újraolvassa a fájlt, valahányszor az a lemezen megváltozik (körülbelül 2 másodpercen belül, és legalább percenként egyszer), így ha egy olyan alkalmazásban, amely írja a fájlt, például a Thunderbirdben vagy az Evolutionben, áthelyez, átnevez vagy szerkeszt egy eseményt, a feladat is megváltozik a Dolistyban. A fájlra feliratkozó alkalmazásokat a Dolisty arra kéri, hogy 15 percenként frissítsék. A <span class="path">Beállítások → Naptárszinkron</span> felsorolja, a <span class="path">Szinkronizálás most</span>, a <span class="path">Leállítás</span> és a <span class="path">Fájl megjelenítése</span> gombbal.</p>
+<p>A Google Naptár <em>URL-ből</em> történő feliratkozása csak olvasható, és nyilvános címet igényel, ezért a Google-höz inkább a <a href="/docs/integrations/google-calendar">Google Naptár-szinkront</a> használja.</p>
+
+<h2>.ics másolat minden dátumos feladatról</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Asztali gép">
+<p>A <span class="path">Beállítások → Naptárak → .ics másolat megtartása</span> részen kattintson a <span class="path">Fájl kiválasztása…</span> gombra. A Dolisty minden dátummal rendelkező feladatot beleír abba a fájlba, és minden módosítás után újraírja. Iratkozzon fel a fájlra az Outlookból, a Thunderbirdből vagy az Apple Naptárból, vagy tartsa egy szinkronizált mappában. A <span class="path">Leállítás</span> kikapcsolja. A <span class="path">Dátumos feladatok exportálása .ics-ként…</span> ehelyett egyszeri másolatot ír.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>A webalkalmazás nem tud naprakészen tartani egy fájlt, de a <span class="path">Beállítások → Naptárak → Dátumos feladatok exportálása .ics-ként…</span> letölt egy másolatot, amelyet bármely naptárba importálhat.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android és iPhone">
+<p>A telefonos alkalmazások nem írnak <code>.ics</code> fájlokat. Tartsa a csatornát egy számítógépen, vagy használja a webalkalmazás exportálását.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>A parancssorban a <code>dolisty export-ics ~/tasks.ics</code> ugyanezt a fájlt írja, ütemezett szkripthez készen.</p>
+
+<h2>Más naptárak megjelenítése a Dolistyban</h2>
+<p>A többi naptára eseményei szürkén, a feladatai mellett megjelenhetnek a Dolisty naptárnézeteiben. A Dolisty 10 percenként újraolvassa őket, és soha nem módosítja őket.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Beállítások, Naptárak: Események mutatása innen, .ics fájl hozzáadása és Dátumos feladatok exportálása .ics-ként" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Cím alapján</b> (asztali gépen): illessze be egy naptár titkos iCal-címét (<code>https://…</code> vagy <code>webcal://…</code>) a <span class="path">Beállítások → Naptárak → Események mutatása innen</span> alá, és kattintson a <span class="path">Követés</span> gombra. A Google Naptárban nyissa meg a naptár <span class="path">Beállítások és megosztás</span> részét, és másolja ki a <em>Titkos cím iCal formátumban</em> értéket. Az Outlookban tegye közzé a naptárat (<span class="path">Beállítások → Naptár → Megosztott naptárak → Naptár közzététele</span>), és másolja ki az ICS-hivatkozását. Az iCloudban ossza meg a naptárat nyilvános naptárként, és másolja ki a hivatkozását.</li>
+<li><b>Fájlból:</b> kattintson az <span class="path">.ics fájl hozzáadása…</span> gombra, és válasszon ki egy <code>.ics</code> formátumba exportált naptárat.</li>
+</ul>
+<p>Az <span class="path">Újraolvasás</span> azonnal frissít; az <span class="path">Eltávolítás</span> leállítja egy naptár követését. Ha egy naptár eseményeit inkább feladatként szeretné behozni, <a href="/docs/data/import">importálja</a> az <code>.ics</code> fájlt.</p>

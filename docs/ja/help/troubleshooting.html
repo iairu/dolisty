@@ -1,0 +1,57 @@
+<!--
+title: トラブルシューティングとよくある質問
+nav: トラブルシューティング
+seo: Dolisty のトラブルシューティングとよくある質問
+description: Dolisty のよくある質問への回答:インストーラーの警告、届かないリマインダー、つながらない同期、PowerShell の dolisty、Web アプリで消えたタスク。
+-->
+<p>よくある質問と、その解決方法です。ここにない場合は、<a href="/docs/help">GitHub で Issue を作成</a>してください。</p>
+
+<h2>インストール</h2>
+<details class="faq"><summary>Windows に「WindowsによってPCが保護されました」と表示されます。Dolisty は安全ですか?</summary>
+<p>インストーラーはまだ有料のコード署名証明書で署名されていないため、SmartScreen が認識しません。インストーラーは GitHub Actions によって公開ソースコードからビルドされています。<b>詳細情報</b>をクリックし、続けて<b>実行</b>をクリックしてください。</p></details>
+<details class="faq"><summary>macOS で、開発元を検証できないため Dolisty を開けないと表示されます。</summary>
+<p>Mac アプリはまだ公証を受けていません。アプリケーションフォルダーで Dolisty を右クリックして<b>開く</b>を選び、もう一度<b>開く</b>を選んでください。macOS 15 以降では、システム設定の「プライバシーとセキュリティ」を開き、Dolisty の横にある<b>このまま開く</b>をクリックします。</p></details>
+<details class="faq"><summary>Android で、古い Dolisty の上に更新をインストールできません。</summary>
+<p>テストビルドは使い捨ての鍵で署名されているため、新しいビルドで古いビルドを更新できないことがあります。設定から JSON バックアップをエクスポートし、Dolisty をアンインストールしてから新しい APK をインストールし、バックアップをインポートしてください。</p></details>
+<details class="faq"><summary>サイドロードした iPhone アプリが開かなくなりました。</summary>
+<p>無料の Apple ID で署名したアプリは7日で期限が切れます。iPhone を接続し、Sideloadly でもう一度アプリに署名してください(Sideloadly に Wi-Fi 経由で更新させることもできます)。タスクは残ります。</p></details>
+
+<h2>コマンドライン</h2>
+<details class="faq"><summary>PowerShell に「The term 'dolisty' is not recognized」と表示されます。</summary>
+<p>新しい PowerShell ウィンドウを開いてください。インストール中に開いていたウィンドウには、新しい PATH が反映されません。それでも失敗する場合は、Dolisty で「設定 → ターミナルコマンド」を開き、「dolisty コマンドを追加」(または「修復」)をクリックして、新しいウィンドウを開きます。Dolisty 0.5.6 以前は自分を PATH に追加しませんでした。0.5.7 にアップデートしてください。</p></details>
+<details class="faq"><summary>Mac でコマンドラインを使うにはどうすればよいですか?</summary>
+<p>「設定 → ターミナルコマンド」を開き、「dolisty コマンドを追加」をクリックします。アプリ内のプログラムが <code>/usr/local/bin/dolisty</code> にリンクされます。管理者パスワードを求められることがあります。その後、新しいターミナルウィンドウを開いてください。</p></details>
+
+<h2>リマインダー</h2>
+<details class="faq"><summary>Windows や Mac でリマインダーが届きません。</summary>
+<p>システムの設定で Dolisty の通知が許可されていること、おやすみモードや集中モードがオフになっていることを確認してください。Dolisty の「設定 → 設定 → テスト用リマインダーを表示」で、すぐに通知を試せます。リマインダーが届くには、タスクに時刻があるか、日付があって設定で既定のリマインダー時刻が設定されている必要があります。</p></details>
+<details class="faq"><summary>Android でリマインダーが遅れて届く、または届きません。</summary>
+<p>Dolisty の設定で「正確なリマインダーを許可」し、スマートフォンの設定で Dolisty のバッテリー使用を「制限なし」にしてください。スマートフォンによっては、バッテリーを節約するためにアプリのアラームを止めてしまいます。</p></details>
+<details class="faq"><summary>Web アプリを閉じているとリマインダーが届きません。</summary>
+<p>ブラウザーでは、閉じたページからリマインダーを届けることはできません。Web アプリを開いたままにする(インストールすればバックグラウンドに置いておけます)か、デスクトップアプリやスマートフォンアプリを使ってください。</p></details>
+
+<h2>同期</h2>
+<details class="faq"><summary>Wi-Fi 同期でパソコン同士が見つかりません。</summary>
+<p>両方がまったく同じ同期コードを使い、同じネットワークにあることを確認し、プライベートネットワークで Dolisty がファイアウォールを通過できるよう許可してください。オフィスやゲスト用のネットワークでは、検出がブロックされていることがよくあります。その場合は「他のコンピューター」に相手のパソコンのアドレスを入力してください。別々のネットワークにあるなら、クラウド同期を使ってください。</p></details>
+<details class="faq"><summary>Dropbox へのサインインに失敗します。</summary>
+<p>Dropbox では、新しいアプリと連携できる人数が限られています。数分で自分専用の Dropbox アプリを作り、その App key を「自分の Dropbox アプリを使う」の下に貼り付けてください。クラウド同期のページを参照してください。</p></details>
+<details class="faq"><summary>クラウド同期でファイルを読み込めないと表示されます。</summary>
+<p>そのデバイスのパスフレーズが、ファイルを書き込んだときのものと違っています。ほかのデバイスと同じパスフレーズを入力してください。Dolisty は、読めないファイルを上書きすることはありません。</p></details>
+<details class="faq"><summary>Android にクラウド同期はありますか?</summary>
+<p>まだありません。パソコンとの Wi-Fi 同期を使うか、クラウド同期のある Web アプリをスマートフォンにインストールしてください。</p></details>
+
+<h2>データ</h2>
+<details class="faq"><summary>Web アプリからタスクが消えました。</summary>
+<p>Web アプリはタスクをブラウザーのストレージに保存しています。サイトデータを消去したり、プライベートウィンドウや別のブラウザーを使ったりすると、空の状態から始まります。また Safari は、Web アプリをホーム画面や Dock に追加していない限り、7日間開いていないサイトのストレージを削除します。バックアップから復元するか、クラウド同期をオンにして別のデバイスにコピーを持たせてください。</p></details>
+<details class="faq"><summary>データはどこにあり、どうやってバックアップすればよいですか?</summary>
+<p>data.json という1つのファイルにあります。Windows では %APPDATA%\Dolisty、Mac では ~/Library/Application Support/Dolisty、Linux では ~/.local/share/Dolisty です。このファイルをコピーするか、設定で自動エクスポートをオンにしてください。</p></details>
+<details class="faq"><summary>新しいパソコンに移行するにはどうすればよいですか?</summary>
+<p>古いパソコンで JSON バックアップをエクスポートして新しいパソコンでインポートするか、両方で Wi-Fi 同期またはクラウド同期を設定して同期させてください。</p></details>
+
+<h2>その他</h2>
+<details class="faq"><summary>Dolisty は本当に無料ですか?</summary>
+<p>はい。MIT ライセンスのオープンソースで、有料プランも、広告も、アカウントも、テレメトリーもありません。</p></details>
+<details class="faq"><summary>Dolisty は App Store や Google Play にありますか?</summary>
+<p>まだありません。Android の APK と iPhone の IPA はダウンロードページにあり、Web アプリはどのスマートフォンでも使えます。</p></details>
+<details class="faq"><summary>アシスタントに Ollama が起動していないと表示されます。</summary>
+<p>ollama.com から Ollama をインストールして起動し、モデルを取得してから、「再試行」をクリックしてください。Web アプリでは、ページから接続できるよう、Ollama を OLLAMA_ORIGINS=https://dolisty.app を付けて起動します。</p></details>

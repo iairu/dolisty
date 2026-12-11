@@ -1,0 +1,34 @@
+<!--
+title: Delade projekt
+seo: Dela ett projekt och tilldela uppgifter
+description: Dela ett Dolisty-projekt med andra via en krypterad fil i en WebDAV-mapp som alla når. Tilldela uppgifter med +Namn och se vem som kommenterade.
+-->
+<p>Ett projekt kan delas med andra personer, som var och en använder sitt eget Dolisty på valfri plattform. Det finns fortfarande ingen Dolisty-server och inget konto: projektet ligger i en krypterad fil i en WebDAV-mapp som alla medlemmar kan nå, till exempel en delad Nextcloud-mapp eller en NAS. Dina andra projekt delas inte.</p>
+
+<h2>Dela ett projekt</h2>
+<ol class="steps">
+<li>Fyll i <span class="path">Inställningar → Delade projekt → Ditt namn</span>, så att de andra ser vem som skrev en kommentar och vem en uppgift är till för.</li>
+<li>Högerklicka på projektet i sidofältet och välj <span class="path">Dela projekt…</span>.</li>
+<li>Skriv <span class="path">Filens adress</span> (till exempel <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; en mappadress använder <code>dolisty.share</code> i mappen), ditt <span class="path">Användarnamn</span> och <span class="path">Applösenord</span>, och en lösenfras på minst 8 tecken. Klicka på <span class="path">Dela</span>.</li>
+<li>Skicka adressen och lösenfrasen till de andra, till exempel med <span class="path">Kopiera adress</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Inställningar, Delade projekt: Ditt namn och Gå med i ett delat projekt" style="width:min(100%,820px)"></figure>
+
+<h2>Gå med i ett delat projekt</h2>
+<p>I <span class="path">Inställningar → Delade projekt</span> klickar du på <span class="path">Gå med i ett delat projekt…</span>, klistrar in adressen och lösenfrasen som du har fått, loggar in på samma WebDAV-server och klickar på <span class="path">Gå med</span>. Projektet visas när det har lästs in.</p>
+
+<h2>Tilldela uppgifter</h2>
+<ul>
+<li>Skriv <code>+Anna</code> i snabbtillägget, eller välj en person i uppgiftsfönstrets fält <span class="path">Tilldelad</span>.</li>
+<li>Filtrera med <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> eller <code>unassigned</code>. Det färdiga filtret <span class="path">Tilldelade mig</span> finns ett klick bort i <span class="path">+ Filter</span>.</li>
+<li><a href="/docs/integrations/command-line">Kommandoraden</a> och <a href="/docs/integrations/claude-mcp">Claude</a> visar och anger också vem en uppgift är tilldelad.</li>
+</ul>
+
+<h2>Så fungerar det</h2>
+<ul>
+<li>Bara det projektets uppgifter, avsnitt och kommentarer hamnar i filen, krypterade som vid <a href="/docs/sync/cloud-sync">molnsynk</a>.</li>
+<li>Varje ändring sammanfogas uppgift för uppgift (den senaste ändringen vinner). Raderingar stannar inom projektet, och en uppgift som flyttas ut ur det försvinner från de andras kopior.</li>
+<li>Delningen körs medan appen är öppen, och på mobilerna medan den visas på skärmen.</li>
+<li><span class="path">Sluta dela</span> i projektets delningsinställningar lämnar den delade filen; uppgifterna finns kvar på din enhet.</li>
+<li>Appmappar i Dropbox kan inte delas, så delning kräver WebDAV.</li>
+</ul>

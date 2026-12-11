@@ -1,0 +1,41 @@
+<!--
+title: Kalender-Feeds (.ics)
+nav: Kalender-Feeds
+seo: Kalender-Feeds: Live-.ics-Export und Abonnements
+description: Halte jede Kalenderansicht von Dolisty in einer Live-.ics-Datei in beide Richtungen aktuell und zeige Termine aus Google-, Outlook- und iCloud-Kalendern.
+-->
+<p>Dolisty spricht iCalendar (<code>.ics</code>), das Format, das jede Kalender-App liest. Kalender-Feeds funktionieren in beide Richtungen: deine Aufgaben hinaus in andere Kalender und die Termine anderer Kalender hinein in die Kalenderansichten von Dolisty.</p>
+
+<h2>Live-.ics-Datei einer Kalenderansicht</h2>
+<div class="callout new"><p><b>Neu in 0.5.7.</b> Jede Kalenderansicht („Demnächst“, ein Projekt, ein Schlagwort oder ein gespeicherter Filter) lässt sich in einer Live-<code>.ics</code>-Datei halten, die in beide Richtungen synchronisiert. Nur auf dem Desktop.</p></div>
+<ol class="steps">
+<li>Öffne die gewünschte Liste und wechsle zur <a href="/docs/views/calendar">Kalenderansicht</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klicke am rechten Ende der Kalenderleiste auf <span class="path">Synchronisieren…</span> und wähle <span class="path">In einer Live-.ics-Datei halten…</span>.</li>
+<li>Wähle, wo die Datei gespeichert werden soll. Dolisty schreibt die Aufgaben dieser Ansicht sofort hinein und schreibt sie nach jeder Änderung neu. Aufgaben mit Uhrzeit werden zu Terminen ihrer <a href="/docs/tasks/dates-and-repeats#durations">Dauer</a>, Aufgaben nur mit Datum zu ganztägigen Terminen, und Aufgaben, die sich über mehrere Tage erstrecken, behalten ihre Länge.</li>
+<li>Öffne die Datei als Kalender in Thunderbird, Evolution, Outlook oder Apple Kalender, oder lege sie in einen synchronisierten Ordner.</li>
+</ol>
+<p>Das funktioniert in beide Richtungen: Dolisty liest die Datei erneut, sobald sie sich auf der Festplatte ändert (innerhalb von etwa 2 Sekunden und mindestens einmal pro Minute). Verschiebst, benennst oder bearbeitest du also einen Termin in einer App, die die Datei schreibt, etwa Thunderbird oder Evolution, ändert sich die Aufgabe in Dolisty. Apps, die die Datei abonnieren, werden gebeten, sie alle 15 Minuten zu aktualisieren. <span class="path">Einstellungen → Kalendersynchronisierung</span> führt sie mit <span class="path">Jetzt synchronisieren</span>, <span class="path">Stopp</span> und <span class="path">Datei zeigen</span> auf.</p>
+<p>Das Abonnement <em>Per URL</em> in Google Kalender ist schreibgeschützt und braucht eine öffentliche Adresse. Für Google nutze daher die <a href="/docs/integrations/google-calendar">Google-Kalender-Synchronisierung</a>.</p>
+
+<h2>Eine .ics-Kopie aller Aufgaben mit Datum behalten</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Klicke unter <span class="path">Einstellungen → Kalender → Eine .ics-Kopie behalten</span> auf <span class="path">Datei wählen…</span>. Dolisty schreibt jede Aufgabe mit Datum in diese Datei und schreibt sie nach jeder Änderung neu. Abonniere die Datei in Outlook, Thunderbird oder Apple Kalender, oder lege sie in einen synchronisierten Ordner. <span class="path">Stopp</span> schaltet das ab. <span class="path">Aufgaben mit Datum als .ics exportieren…</span> schreibt stattdessen eine einmalige Kopie.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Die Web-App kann keine Datei aktuell halten, aber <span class="path">Einstellungen → Kalender → Aufgaben mit Datum als .ics exportieren…</span> lädt eine Kopie herunter, die du in jeden Kalender importieren kannst.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android und iPhone">
+<p>Die Handy-Apps schreiben keine <code>.ics</code>-Dateien. Lass den Feed auf einem Computer laufen oder nutze den Export der Web-App.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>In der Befehlszeile schreibt <code>dolisty export-ics ~/tasks.ics</code> dieselbe Datei, bereit für ein zeitgesteuertes Skript.</p>
+
+<h2>Andere Kalender in Dolisty anzeigen</h2>
+<p>Termine aus deinen anderen Kalendern können in den Kalenderansichten von Dolisty ausgegraut neben deinen Aufgaben erscheinen. Sie werden alle 10 Minuten neu gelesen und von Dolisty nie verändert.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Einstellungen, Kalender: Termine anzeigen aus, mit .ics-Datei hinzufügen und Aufgaben mit Datum als .ics exportieren" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Per Adresse</b> (Desktop): Füge die geheime iCal-Adresse eines Kalenders (<code>https://…</code> oder <code>webcal://…</code>) unter <span class="path">Einstellungen → Kalender → Termine anzeigen aus</span> ein und klicke auf <span class="path">Abonnieren</span>. Öffne in Google Kalender die <span class="path">Einstellungen und Freigabe</span> des Kalenders und kopiere die <em>Privatadresse im iCal-Format</em>. Veröffentliche in Outlook den Kalender (<span class="path">Einstellungen → Kalender → Freigegebene Kalender → Kalender veröffentlichen</span>) und kopiere seinen ICS-Link. Gib in iCloud den Kalender als öffentlichen Kalender frei und kopiere seinen Link.</li>
+<li><b>Aus einer Datei:</b> Klicke auf <span class="path">.ics-Datei hinzufügen…</span> und wähle einen als <code>.ics</code> exportierten Kalender.</li>
+</ul>
+<p><span class="path">Neu lesen</span> aktualisiert sofort; <span class="path">Entfernen</span> beendet das Abonnement eines Kalenders. Willst du die Termine eines Kalenders stattdessen als Aufgaben übernehmen, <a href="/docs/data/import">importiere</a> die <code>.ics</code>-Datei.</p>

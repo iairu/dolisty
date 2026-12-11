@@ -1,0 +1,31 @@
+<!--
+title: Export and backups
+seo: Export tasks and back up Dolisty automatically
+description: Export Dolisty as a JSON backup, a CSV that imports back, a text outline or an .ics calendar, and turn on automatic export to a folder on a schedule.
+-->
+<h2>Export</h2>
+<p>Open <span class="path">Settings → Data</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Settings, Data: Export JSON backup, Export CSV, Export text list and Import" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Button</th><th>Writes</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Export JSON backup…</span></td><td>Everything: tasks, projects, sections, filters, habits, templates, history and settings</td><td>Backups and moving to another device</td></tr>
+<tr><td><span class="path">Export CSV…</span></td><td>Every task with all its fields, in a CSV that imports back</td><td>Spreadsheets, other apps</td></tr>
+<tr><td><span class="path">Export text list…</span></td><td>Open tasks as a dashed, tab-indented outline</td><td>Notes apps, email, printing</td></tr>
+<tr><td><span class="path">Export dated tasks as .ics…</span> (under Calendars)</td><td>Tasks with dates as calendar events</td><td>Calendar apps; see <a href="/docs/integrations/calendar-feeds">Calendar feeds</a></td></tr>
+</tbody>
+</table>
+<p>The phone apps export and import the same JSON backup from their Settings. In the web app, exports are downloaded by the browser.</p>
+
+<h2>Automatic export</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>In <span class="path">Settings → Auto export</span>, tick <span class="path">Write a backup file on a timer</span>, set how many minutes apart, and click <span class="path">Choose folder…</span>. Dolisty writes a JSON backup there on that timer and when it closes. Point it at a folder that is backed up or synced (OneDrive, iCloud Drive, Dropbox, a NAS) for backups you never think about.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Phones and web">
+<p>Automatic export needs a folder to write to, so it is only in the desktop apps. On phones and in the web app, export a backup now and then, or turn on <a href="/docs/sync">sync</a> so another device holds a copy.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Restore a backup</h2>
+<p>Import the JSON backup with <span class="path">Settings → Data → Import…</span>. Its records are merged with what you have, so importing the same backup twice does not double anything.</p>

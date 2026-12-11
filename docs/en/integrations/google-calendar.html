@@ -1,0 +1,64 @@
+<!--
+title: Google Calendar and CalDAV sync
+nav: Google Calendar sync
+new: 0.5.7
+seo: Sync Dolisty with Google Calendar, free
+description: Two-way sync of any Dolisty calendar view with Google Calendar, iCloud, Fastmail or Nextcloud, timed and multi-day tasks included, with no paid API.
+-->
+<p>Dolisty 0.5.7 can keep any calendar view in step with a calendar in Google, iCloud, Fastmail, Nextcloud or any other CalDAV server. Open <span class="path">Upcoming</span> in the calendar view, sync it, and those tasks show in Google Calendar on your phone, on the web and in every app that reads it. Changes you make there come back to Dolisty. It talks to Google the way calendar apps always have (CalDAV, with an app password), not through Google's paid Calendar API, and needs no Dolisty server.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac and Linux">
+<p>Calendar sync is in the desktop app. It runs while Dolisty is open.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Phones and web">
+<p>Calendar sync is only in the Windows, Mac and Linux apps. Set it up on a computer: the synced tasks then show in Google Calendar on your phone too. If you use <a href="/docs/sync/cloud-sync">cloud sync</a>, the calendar sync settings travel to your other computers inside the encrypted file.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Start from a calendar view</h2>
+<ol class="steps">
+<li>Open the list you want in your calendar, such as <span class="path">Upcoming</span>, a project, a tag or a saved filter, and switch it to the <a href="/docs/views/calendar">calendar view</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Click <span class="path">Sync…</span> at the right end of the calendar's bar and pick <span class="path">Sync with Google Calendar…</span> or <span class="path">Sync with iCloud, Fastmail, Nextcloud or CalDAV…</span>.</li>
+<li>Dolisty opens <span class="path">Settings → Calendar sync</span> with that view already chosen under <span class="path">Calendar view</span>, and the service under <span class="path">Sync with</span>.</li>
+</ol>
+<p>Once a view syncs, its button reads <span class="path">Synced · N</span>. You can also start in <span class="path">Settings → Calendar sync</span> and pick the view there: Every task, Upcoming, Today, Inbox, Someday, any project, any saved filter or any tag.</p>
+
+<h2>Connect Google Calendar</h2>
+<p>Google lets calendar apps in with an <em>app password</em>, a separate password just for Dolisty that you can revoke at any time. It is free and needs no Google Cloud project.</p>
+<ol class="steps">
+<li>Turn on 2-Step Verification for your Google account, if it is not on already. Then click <span class="path">Make an app password</span> in Dolisty, which opens <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, and create one named Dolisty.</li>
+<li>Fill in <span class="path">Gmail address</span> and <span class="path">App password</span>.</li>
+<li>Optional, for calendars other than your main one: open <span class="path">Choose calendars to sync</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), tick the calendars and click <span class="path">Save</span>. Then paste their IDs into <span class="path">Other calendars</span>, one per line. You find a calendar's ID in Google Calendar under <span class="path">Settings → the calendar → Integrate calendar → Calendar ID</span>. Your main calendar is found without this step.</li>
+<li>Click <span class="path">Find calendars</span>.</li>
+<li>Pick the Google calendar for the chosen view and click <span class="path">Start calendar sync</span>.</li>
+</ol>
+<p>To sync several projects at once, each with its own Google calendar, use <span class="path">Projects and their Google calendars</span> instead: tick the projects, choose a calendar for each and click <span class="path">Start syncing the ticked projects</span>. <span class="path">New project for:</span> makes a Dolisty project for a Google calendar that has none yet.</p>
+<div class="callout warn"><p><b>Good to know.</b> Google calendars hold events only, no to-dos. New Google calendars have to be made in Google Calendar first. Work and school accounts often block app passwords; ask your administrator, or use a <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">live .ics file</a>. If Google ever refuses the connection, Dolisty says so and suggests the live file instead.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud and other CalDAV servers</h2>
+<p>Choose the service under <span class="path">Sync with</span>, sign in with your account name and an app password (iCloud and Fastmail make one in their account settings; Nextcloud under <span class="path">Settings → Security</span>), click <span class="path">Find calendars</span>, pick one and click <span class="path">Start calendar sync</span>. <span class="path">Other CalDAV</span> asks for the server address as well.</p>
+
+<h2>What syncs</h2>
+<ul>
+<li>The tasks of the view you synced, and nothing else.</li>
+<li>Title, notes, date and time, length, priority, tags (as categories) and repeats.</li>
+<li>Timed tasks become events of their <a href="/docs/tasks/dates-and-repeats#durations">length</a>. Tasks with only a date become all-day events. A task with a duration of several days, or a deadline after its date, becomes an event that spans those days.</li>
+<li>Edits in either app: moving an event changes the task's date and time, renaming it renames the task. When both sides changed, the newer edit wins.</li>
+</ul>
+<p>Dolisty looks for changes every 60 seconds and sends your edits about 3 seconds after you make them. Each sync has <span class="path">Sync now</span> and <span class="path">Stop</span>. Stopping leaves the calendar as it is.</p>
+
+<h2>Events as tasks</h2>
+<p><span class="path">Settings → Calendar sync → Calendar events</span> decides what happens to events that were made in the other app:</p>
+<ul>
+<li><b>Show them beside the tasks</b> (the default): they show greyed in Dolisty's calendar views, like <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">calendars you follow</a>.</li>
+<li><b>Every event is a task</b>: every event in a synced calendar becomes a task, and every task with a date is an event (all-day when it has no time). Ticking a task off keeps its event.</li>
+</ul>
+
+<h2>Questions</h2>
+<details class="faq"><summary>Does Google Calendar sync cost anything?</summary>
+<p>No. Dolisty uses the CalDAV access every Google account has, with an app password, not Google's paid Calendar API, and there is no Dolisty server in between.</p></details>
+<details class="faq"><summary>Why does Dolisty need an app password and not my Google password?</summary>
+<p>Google does not let apps sign in to calendars with your normal password. An app password only works for this, can be revoked at myaccount.google.com/apppasswords at any time, and is kept on your computer (and in your encrypted cloud sync file, if you use one).</p></details>
+<details class="faq"><summary>Can I sync on my phone?</summary>
+<p>Calendar sync runs in the desktop app. The synced events show in Google Calendar on your phone like any other events, and your tasks reach the Dolisty phone app through <a href="/docs/sync">Dolisty's own sync</a>.</p></details>

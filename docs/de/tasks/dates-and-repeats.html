@@ -1,0 +1,35 @@
+<!--
+title: Termine, Wiederholungen, Fristen und Dauer
+nav: Termine und Wiederholungen
+seo: Fälligkeit, Wiederholungen, Fristen und Dauer
+description: Gib Aufgaben Datum und Uhrzeit, lass sie stündlich, täglich, wöchentlich oder monatlich wiederholen, setze eine eigene Frist und lege fest, wie lange sie dauern.
+-->
+<p>Dolisty kennt vier Arten von Zeit an einer Aufgabe, und jede ist optional: das <b>Datum</b> (und die Uhrzeit), an dem du sie erledigen willst, eine <b>Wiederholung</b>, eine <b>Frist</b>, bis zu der sie erledigt sein muss, und eine <b>Dauer</b>.</p>
+
+<h2>Datum und Uhrzeit</h2>
+<p>Tippe sie in die <a href="/docs/tasks/quick-add">Schnelleingabe</a> (<code>friday 3pm</code>) oder in die Felder <span class="path">Datum</span> und <span class="path">Uhrzeit</span> des Aufgabenfensters. Eine Aufgabe mit Datum erscheint an diesem Tag in <a href="/docs/organize/smart-views">Heute oder Demnächst</a> und im <a href="/docs/views/calendar">Kalender</a>; eine mit Uhrzeit bekommt außerdem zu dieser Zeit eine Erinnerung, sofern Erinnerungen eingeschaltet sind. Ein Datum in der Vergangenheit wird rot und schiebt die Aufgabe nach <em>Überfällig</em> oben in „Heute“.</p>
+<p>Um Termine schnell zu ändern, klicke mit der rechten Maustaste auf eine Aufgabe und nutze <span class="path">Datum</span> (heute, morgen, nächste Woche, kein Datum oder selbst eintippen), ziehe sie im Kalender oder in „Demnächst“ auf einen anderen Tag oder nutze <a href="/docs/views/plan-my-day">Meinen Tag planen</a>.</p>
+<p>Uhrzeiten werden auf Englisch als 9:00 AM und in allen anderen Sprachen als 09:00 angezeigt. Ob die Woche am Montag oder Sonntag beginnt, wählst du unter <span class="path">Einstellungen → Einstellungen</span>.</p>
+
+<h2>Wiederholungen</h2>
+<p>Eine wiederkehrende Aufgabe hat eine Regel. Wenn du sie abhakst, verschwindet sie nicht: Sie springt auf den nächsten Termin, und das Erledigen wird protokolliert, bringt Karma und zählt in der Statistik.</p>
+<table>
+<thead><tr><th>Regel</th><th>Eingabe</th></tr></thead>
+<tbody>
+<tr><td>Alle paar Stunden</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Jeden Tag oder alle paar Tage</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Werktags (Montag bis Freitag)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Bestimmte Wochentage</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Alle paar Wochen</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Alle paar Monate oder Jahre</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Zu einer festen Uhrzeit</td><td>Uhrzeit anhängen: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Das Feld <span class="path">Wiederholen</span> im Aufgabenfenster nimmt dieselben Wörter an und zeigt die Regel in Worten an der Aufgabe (<em>Jeden Fr um 16:00</em>). <span class="path">Wiederholung beenden</span> macht daraus eine gewöhnliche Aufgabe. Auf den Handys wählst du Täglich, Werktags, Wöchentlich, Monatlich oder Jährlich oder tippst eine Regel ein.</p>
+<div class="callout"><p>Der nächste Termin ist der nächste Termin der Regel nach dem Moment, in dem du die Aufgabe abhakst. Eine Aufgabe für jeden Freitag kommt am nächsten Freitag wieder, egal an welchem Tag du sie erledigt hast; <code>every 3 days</code> kommt drei Tage nach dem Abhaken wieder. Eine Frist behält denselben Abstand zum neuen Datum. Die erledigte Kopie bleibt im <a href="/docs/organize/smart-views#logbook">Logbuch</a>.</p></div>
+
+<h2>Fristen</h2>
+<p>Eine Frist gibt an, bis wann etwas erledigt sein muss, unabhängig davon, wann du es einplanst. Tippe sie in der Schnelleingabe in geschweifte Klammern, <code>{friday}</code> oder <code>{dec 15}</code>, oder in das Feld <span class="path">Frist</span> des Aufgabenfensters. Eine Aufgabe kann beides haben: <em>für Montag eingeplant, fällig bis Freitag</em>. Die Frist erscheint mit einer Fahne neben der Aufgabe, wird rot, sobald sie verstrichen ist, und lässt sich in <a href="/docs/organize/filters">Filtern</a> verwenden (<code>deadline before: friday</code>).</p>
+
+<h2>Dauer</h2>
+<p>Die Dauer sagt, wie lange eine Aufgabe braucht: <code>for 45 min</code> oder <code>for 1h30m</code> in der Schnelleingabe, oder <code>45m</code>, <code>1h 30m</code> oder <code>3d</code> im Aufgabenfenster. Eine Aufgabe mit Uhrzeit und Dauer füllt in der Wochenansicht des Kalenders ihre Länge aus und erstreckt sich in der <a href="/docs/views/timeline">Zeitleiste</a> über ihre Tage. Ziehe in der Wochenansicht die Unterkante eines Blocks, um sie zu ändern.</p>

@@ -1,0 +1,51 @@
+<!--
+title: Filter dan bahasa kueri
+nav: Filter tersimpan
+seo: Filter tersimpan dan bahasa kueri filter
+description: Simpan pencarian apa pun sebagai daftar di bilah samping dengan bahasa kueri Dolisty: tanggal, tenggat, prioritas, proyek, label, penerima tugas, digabung dengan and, or, not.
+-->
+<p>Filter adalah pencarian tersimpan yang muncul di bilah samping seperti daftar tersendiri: <em>pekerjaan mendesak</em>, <em>menunggu orang lain</em>, <em>kemenangan cepat</em>. Tugas-tugasnya berasal dari semua proyek dan diperbarui saat tugas berubah.</p>
+
+<h2>Buat filter</h2>
+<ol class="steps">
+<li>Klik <span class="path">+ Filter</span> di bilah samping.</li>
+<li>Beri nama, lalu ketik kueri. Dialog menghitung tugas yang cocok selagi Anda mengetik.</li>
+<li>Atau mulai dari filter siap pakai: <span class="path">Mendesak</span>, <span class="path">Minggu ini</span>, <span class="path">Tenggat segera</span>, <span class="path">Kemenangan cepat</span>, <span class="path">Tanpa tanggal</span>, <span class="path">Menunggu</span>, atau <span class="path">Ditugaskan ke saya</span>.</li>
+<li>Klik <span class="path">Simpan filter</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Dialog Filter baru dengan nama, kueri (today | overdue) &amp; p1, jumlah tugas yang cocok, bantuan sintaks, dan filter siap pakai" style="width:min(100%,560px)"></figure>
+<p>Klik kanan filter di bilah samping untuk <span class="path">Edit filter</span> atau <span class="path">Hapus filter</span>. Filter juga berfungsi di <a href="/docs/integrations/command-line">baris perintah</a> (<code>dolisty list "@work &amp; p1"</code>) dan di <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Bahasa kueri</h2>
+<p>Gabungkan kondisi dengan <code>&amp;</code> (dan), <code>|</code> (atau), dan <code>!</code> (bukan), lalu kelompokkan dengan tanda kurung.</p>
+<table>
+<thead><tr><th>Kondisi</th><th>Cocok dengan</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Berdasarkan tanggal jatuh tempo</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Jatuh tempo dalam rentang itu</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Jatuh tempo pada, sebelum, atau sesudah suatu tanggal</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Berdasarkan tenggat</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Berdasarkan prioritas</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>Di dalam proyek atau bagian</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Berdasarkan label</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Berdasarkan penerima tugas, di <a href="/docs/sync/shared-projects">proyek bersama</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Berulang, diparkir, atau subtugas</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Tugas dengan catatan, file, atau komentar</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Dengan atau tanpa waktu, dengan durasi</td></tr>
+<tr><td><code>completed</code></td><td>Tugas yang sudah selesai (jika tidak, hanya yang terbuka)</td></tr>
+<tr><td><code>search: words</code>, atau kata lain apa pun</td><td>Tugas yang judul atau catatannya memuat kata-kata itu</td></tr>
+</tbody>
+</table>
+
+<h2>Contoh</h2>
+<table>
+<thead><tr><th>Kueri</th><th>Menampilkan</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Mendesak dan penting, sekarang</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Tugas berlabel work di luar proyek Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Tenggat yang akan datang</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Tugas berdurasi yang belum dijadwalkan</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Hal-hal yang sedang Anda tunggu</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Tugas yang belum pernah diperhatikan siapa pun</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,64 @@
+<!--
+title: Assistent (Ollama)
+nav: Assistent (Ollama)
+seo: En privat AI-assistent för dina uppgifter med Ollama
+description: Chatta med en lokal AI-modell via Ollama: den föreslår uppgifter, schemalägger om och redigerar dem och lägger till deluppgifter när du godkänt. Inget lämnar ditt nätverk.
+-->
+<p>Tryck på <kbd>A</kbd>, eller klicka på <span class="path">Assistent</span> uppe till höger, för att öppna en chattpanel. Svaren kommer från en modell som körs på din egen <a href="https://ollama.com">Ollama</a>-server, på din dator eller i ditt nätverk, så ingenting du skriver och ingen uppgift som den läser lämnar den.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Assistentpanelen bredvid I dag: den har svarat med en plan för dagen och tre föreslagna uppgifter, var och en med en Lägg till-knapp"></figure>
+
+<h2>Ställ in Ollama</h2>
+<ol class="steps">
+<li>Installera Ollama från <a href="https://ollama.com/download">ollama.com</a> och starta det.</li>
+<li>Installera en modell, till exempel <code>ollama pull llama3.2</code> (liten och snabb) eller <code>ollama pull qwen3:8b</code> (bättre på att planera).</li>
+<li>Öppna assistenten i Dolisty. Den hittar Ollama av sig själv och listar dina modeller högst upp i panelen; välj en.</li>
+</ol>
+<p>Dolisty letar efter Ollama i den här ordningen:</p>
+<ul>
+<li>På samma dator (<code>127.0.0.1:11434</code>), eller dit <code>OLLAMA_HOST</code> pekar.</li>
+<li>I WSL 2, nått från Windows via WSL:s localhost-vidarebefordran, eller på WSL-maskinens egen adress (starta det då med <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama för Windows, när Dolisty självt körs i WSL.</li>
+<li>Valfri annan adress som angetts i <span class="path">Inställningar → Assistent → Ollama-adress</span>, till exempel en dator i ditt nätverk.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>I webbappen måste Ollama tillåta att sidan pratar med det. Avsluta Ollama och starta det med <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (i Windows anger du <code>OLLAMA_ORIGINS</code> i systemets miljövariabler och startar om Ollama). Chrome och Edge låter då sidan nå Ollama på samma dator; Safari gör det inte.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Dator">
+<p>Inget mer att ställa in: datorappen pratar direkt med Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android och iPhone">
+<p>Skriv adressen till din Ollama-server (en dator i ditt nätverk, till exempel <code>http://192.168.1.20:11434</code>) i appens assistentinställningar. Starta Ollama på den datorn med <code>OLLAMA_HOST=0.0.0.0</code> så att telefonen kan nå det.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Om Ollama inte hittas säger panelen varför och hur du åtgärdar det, med knappen <span class="path">Försök igen</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Assistentpanelen som säger att Ollama inte körs, med steg för Windows, macOS, Linux, WSL och webbläsaren"></figure>
+
+<h2>Vad den kan göra</h2>
+<p>Modellen får veta dagens datum och dina öppna uppgifter, så att den kan svara på frågor om dem och planera med dem. Den kan bara föreslå ändringar i uppgifter när det här är påslaget (det är det som standard): <span class="path">Inställningar → Assistent → Berätta för modellen om mina öppna uppgifter, så att den kan planera med dem</span>.</p>
+<ul>
+<li><b>Föreslå nya uppgifter.</b> Varje förslag går genom snabbtillägget, så datum, prioriteter, projekt och etiketter i dem läses in.</li>
+<li><b>Schemalägga om</b> <span class="badge-new">Nytt i 0.5.7</span>: ge en uppgift ett annat datum och en annan tid, eller ta bort dess datum.</li>
+<li><b>Redigera</b> <span class="badge-new">Nytt i 0.5.7</span>: byta namn på en uppgift, ersätta eller rensa dess anteckningar, lägga till eller ta bort etiketter, ändra dess prioritet, flytta den till ett projekt eller Inkorgen, slutföra den eller radera den.</li>
+<li><b>Lägga till deluppgifter</b> <span class="badge-new">Nytt i 0.5.7</span> under valfri uppgift, tolkade med snabbtilläggssyntax, så att ”Book flights fri p2” blir en deluppgift som förfaller på fredag med prioritet 2.</li>
+<li><b>Sortera listan</b> (dator och webb).</li>
+</ul>
+
+<h2>Tillämpa det den föreslår</h2>
+<p>Assistenten svarar i chatten, och varje ändring den föreslår visas som en rad under svaret, beskriven i ord, till exempel <em>Förfaller 2026-12-12 09:00: Reply to Mira about the venue</em>. Varje rad har en <span class="path">Tillämpa</span>-knapp (<span class="path">Lägg till</span> för nya uppgifter och deluppgifter), som sedan visar <span class="path">Tillämpad</span> eller <span class="path">Tillagd</span>. Med två eller fler rader tillämpar <span class="path">Tillämpa alla</span> dem tillsammans.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Assistenten föreslår att schemalägga om två uppgifter, höja en prioritet, lägga till anteckningar, lägga till en etikett och lägga till två deluppgifter, var och en med en Tillämpa- eller Lägg till-knapp, samt Tillämpa alla"><figcaption>”Planera om det som är försenat”: varje föreslagen ändring väntar på Tillämpa.</figcaption></figure>
+<p>Ingenting ändras förrän du trycker på en knapp, och varje ändring är ett ångra-steg (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Om du litar på den kan du bocka för <span class="path">Inställningar → Assistent → Tillämpa assistentens ändringar utan att fråga</span>; ångra tar fortfarande tillbaka dem.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Samma förslag efter Tillämpa alla, var och en nu markerad som Tillämpad eller Tillagd, med uppgifterna ändrade i listan"></figure>
+
+<h2>Saker att fråga om</h2>
+<ul>
+<li>”Planera min dag.” (finns också som knapp högst upp i panelen)</li>
+<li>”Planera om det som är försenat.” (finns också som knapp högst upp i panelen)</li>
+<li>”Dela upp den öppna uppgiften i deluppgifter.” (öppna en uppgift först)</li>
+<li>”Flytta allt som rör lanseringen till fredag och gör det till p1.”</li>
+<li>”Etikettera allt jag kan göra hemifrån med @home.”</li>
+<li>”Lägg till en anteckning på tandläkaruppgiften: ta med försäkringskortet.”</li>
+<li>”Jag måste renovera badrummet till mars. Föreslå uppgifterna.”</li>
+</ul>
+<p><span class="path">Ny chatt</span> börjar om; <span class="path">Stäng</span> (eller <kbd>A</kbd>) döljer panelen. <span class="path">Inställningar → Assistent → Visa assistentpanelen</span> håller den öppen.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Inställningar, Assistent: visa panelen, Ollama-adress, berätta för modellen om mina öppna uppgifter, tillämpa ändringar utan att fråga och Hitta Ollama" style="width:min(100%,820px)"></figure>

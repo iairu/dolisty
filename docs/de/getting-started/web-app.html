@@ -1,0 +1,33 @@
+<!--
+title: Die Web-App
+seo: Dolisty Web-App: installieren und offline nutzen
+description: Nutze Dolisty in jedem Browser unter dolisty.app/app: was es wo speichert, wie du es als App installierst und was nur die Desktop- und Handy-Apps können.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> ist die Desktop-App, kompiliert zu WebAssembly. Sie hat dieselben Ansichten, dieselbe Schnelleingabe, dasselbe Aufgabenfenster, Mindmaps, Designs, den Spielmodus und die Sprachen, in jedem aktuellen Browser, auf dem Computer oder dem Handy.</p>
+
+<h2>Wo deine Aufgaben gespeichert werden</h2>
+<p>Nur in diesem Browser, in seinem lokalen Speicher, im selben JSON-Format wie die <code>data.json</code> des Desktops. Es gibt keinen Server und kein Konto: Nichts wird an dolisty.app gesendet. Das heißt auch:</p>
+<ul>
+<li>Wenn du die Websitedaten von dolisty.app im Browser löschst, sind deine Aufgaben weg. Leg eine <a href="/docs/data/export-and-backups">Sicherung</a> an oder schalte die <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a> ein.</li>
+<li>Ein anderer Browser oder ein privates Fenster beginnt leer.</li>
+<li>Safari löscht den Speicher von Websites, die du sieben Tage lang nicht geöffnet hast, es sei denn, die Web-App ist zum Home-Bildschirm oder zum Dock hinzugefügt. Füge sie hinzu.</li>
+</ul>
+
+<h2>Installieren</h2>
+<p>Installiert öffnet sich die Web-App in einem eigenen Fenster, funktioniert offline und behält ihren Speicher. Klicke in Chrome oder Edge auf das Installationssymbol in der Adressleiste. Tippe in Safari auf iPhone oder iPad auf <span class="path">Teilen → Zum Home-Bildschirm</span>; auf dem Mac auf <span class="path">Ablage → Zum Dock hinzufügen</span>. Unter Android auf <span class="path">⋮ → App installieren</span>.</p>
+
+<h2>Was im Browser funktioniert</h2>
+<ul>
+<li><b>Erinnerungen</b> erscheinen in der App mit einem Ton und, sobald du es erlaubst, als Systemmitteilungen, während der Tab im Hintergrund ist. Füge die App auf dem iPhone zuerst zum Home-Bildschirm hinzu; Browser können dich nicht erinnern, wenn die Seite geschlossen ist.</li>
+<li><b>Ortserinnerungen</b> lösen aus, solange die App auf einem Handy geöffnet ist.</li>
+<li><b>Spracheingabe:</b> Die Mikrofonschaltfläche am Eingabefeld nutzt die Spracherkennung des Browsers, sofern der Browser eine hat (Chrome, Edge, Safari).</li>
+<li><b>An Dolisty teilen:</b> Die installierte Web-App erscheint unter Android im Teilen-Menü, und das <a href="/docs/integrations/save-from-other-apps">Lesezeichen „In Dolisty speichern“</a> kann sie öffnen.</li>
+<li><b>Die Cloud-Synchronisierung</b> über deinen <a href="/docs/sync/cloud-sync">Dropbox- oder WebDAV-Speicher</a> hält sie mit deinen anderen Geräten auf dem gleichen Stand.</li>
+<li><b>Der Assistent</b> funktioniert mit Ollama auf demselben Computer; starte Ollama mit <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Siehe <a href="/docs/integrations/assistant">Assistent</a>.</li>
+</ul>
+
+<h2>Was nur die Apps können</h2>
+<p>Browser erlauben einer Seite Folgendes nicht, daher fehlt es der Web-App: <a href="/docs/sync/wifi-sync">WLAN-Synchronisierung</a> (nutze stattdessen die Cloud-Synchronisierung), das globale Tastenkürzel für die Schnelleingabe, das Symbol im Infobereich, die <a href="/docs/integrations/command-line">Befehlszeile</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> und das Schreiben von Dateien in einen Ordner (automatischer Export und die <code>.ics</code>-Datei).</p>
+
+<h2>Mit Beispieldaten ausprobieren</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> öffnet die Demo-Aufgaben aus dieser Doku, ohne deine eigenen anzutasten: Nichts, was du dort tust, wird gespeichert.</p>

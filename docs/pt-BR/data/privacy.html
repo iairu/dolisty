@@ -1,0 +1,34 @@
+<!--
+title: Onde ficam seus dados, e privacidade
+nav: Local dos dados e privacidade
+seo: Onde o Dolisty guarda seus dados, e privacidade
+description: Onde fica o arquivo de dados do Dolisty no Windows, macOS, Linux, celulares e na web, como movê-lo, como excluir tudo e o que o Dolisty nunca envia.
+-->
+<h2>Onde ficam seus dados</h2>
+<table>
+<thead><tr><th>Plataforma</th><th>Local</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>No armazenamento do próprio app</td></tr>
+<tr><td>App web</td><td>O armazenamento local do navegador para dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Os arquivos anexados são copiados para a mesma pasta. Defina a variável de ambiente <code>DOLISTY_HOME</code> para guardar tudo em outro lugar, como uma pasta sincronizada (use só um computador por vez com um arquivo em uma pasta sincronizada; para vários, use a <a href="/docs/sync">sincronização do Dolisty</a>).</p>
+
+<h2>O que o Dolisty envia, e para quem</h2>
+<ul>
+<li><b>Nada para nós.</b> Não há conta, análises, relatórios de falha nem servidor do Dolisty.</li>
+<li><b>A sincronização por Wi-Fi</b> vai só para os seus próprios dispositivos, criptografada.</li>
+<li><b>A sincronização na nuvem e os projetos compartilhados</b> guardam um arquivo criptografado na sua pasta do Dropbox ou WebDAV, que o provedor não consegue ler.</li>
+<li><b>O assistente Ollama</b> conversa só com o servidor Ollama que você escolheu.</li>
+<li><b>As agendas que você segue</b> são baixadas dos endereços delas; <b>a sincronização com o Google Agenda</b> conversa com a sua Conta do Google.</li>
+<li><b>Apps de IA (MCP)</b>, quando você ativa, entregam ao app de IA o que ele pede para ler.</li>
+<li><b>Os webhooks</b>, quando você adiciona um, enviam a tarefa alterada para o endereço que você informou.</li>
+<li>O app web é servido pela hospedagem do dolisty.app como qualquer página da web; suas tarefas nunca saem do navegador.</li>
+</ul>
+<p>A página <a href="https://dolisty.app/trust">Privacidade e confiança</a> tem o inventário completo de dados, o aviso sobre a GDPR e a CCPA e um relato honesto de onde o Dolisty está em relação ao SOC 2.</p>
+
+<h2>Excluir tudo</h2>
+<p><span class="path">Configurações → Zona de perigo → Excluir todos os dados…</span> apaga as tarefas e os arquivos anexados naquele dispositivo e desliga a sincronização por Wi-Fi e na nuvem. Não dá para desfazer, então exporte um backup antes se você talvez queira os dados de volta. Isso não exclui a cópia na sua pasta na nuvem nem nos seus outros dispositivos.</p>

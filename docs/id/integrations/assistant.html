@@ -1,0 +1,64 @@
+<!--
+title: Asisten (Ollama)
+nav: Asisten (Ollama)
+seo: Asisten AI pribadi untuk tugas Anda dengan Ollama
+description: Mengobrol dengan model AI lokal lewat Ollama: asisten menyarankan tugas, menjadwalkan ulang, mengedit, dan menambahkan subtugas setelah Anda setujui. Tidak ada yang keluar dari jaringan Anda.
+-->
+<p>Tekan <kbd>A</kbd>, atau klik <span class="path">Asisten</span> di kanan atas, untuk membuka panel obrolan. Jawabannya berasal dari model yang berjalan di server <a href="https://ollama.com">Ollama</a> milik Anda sendiri, di komputer atau jaringan Anda, sehingga apa pun yang Anda tulis atau tugas yang dibacanya tidak pernah keluar dari sana.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Panel asisten di samping Hari ini: asisten menjawab dengan rencana untuk hari itu dan tiga tugas yang disarankan, masing-masing dengan tombol Tambah"></figure>
+
+<h2>Menyiapkan Ollama</h2>
+<ol class="steps">
+<li>Pasang Ollama dari <a href="https://ollama.com/download">ollama.com</a> lalu jalankan.</li>
+<li>Pasang sebuah model, misalnya <code>ollama pull llama3.2</code> (kecil dan cepat) atau <code>ollama pull qwen3:8b</code> (lebih baik untuk perencanaan).</li>
+<li>Buka asisten di Dolisty. Asisten menemukan Ollama dengan sendirinya dan mencantumkan model Anda di bagian atas panel; pilih salah satu.</li>
+</ol>
+<p>Dolisty mencari Ollama dengan urutan berikut:</p>
+<ul>
+<li>Di komputer yang sama (<code>127.0.0.1:11434</code>), atau di mana pun <code>OLLAMA_HOST</code> menunjuk.</li>
+<li>Di dalam WSL 2, dijangkau dari Windows lewat penerusan localhost WSL, atau di alamat mesin WSL itu sendiri (untuk itu, jalankan dengan <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama untuk Windows, jika Dolisty sendiri berjalan di dalam WSL.</li>
+<li>Alamat lain apa pun yang diketik di <span class="path">Pengaturan → Asisten → Alamat Ollama</span>, misalnya komputer di jaringan Anda.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>Di aplikasi web, Ollama harus mengizinkan halaman untuk berkomunikasi dengannya. Tutup Ollama dan jalankan dengan <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (di Windows, atur <code>OLLAMA_ORIGINS</code> di variabel lingkungan sistem lalu mulai ulang Ollama). Setelah itu, Chrome dan Edge mengizinkan halaman menjangkau Ollama di komputer yang sama; Safari tidak.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Tidak ada lagi yang perlu disiapkan: aplikasi desktop berkomunikasi langsung dengan Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android dan iPhone">
+<p>Ketik alamat server Ollama Anda (komputer di jaringan Anda, misalnya <code>http://192.168.1.20:11434</code>) di pengaturan asisten pada aplikasi. Jalankan Ollama di komputer itu dengan <code>OLLAMA_HOST=0.0.0.0</code> agar ponsel bisa menjangkaunya.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Jika Ollama tidak ditemukan, panel menjelaskan penyebab dan cara memperbaikinya, dengan tombol <span class="path">Coba lagi</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Panel asisten yang menyatakan Ollama tidak berjalan, dengan langkah-langkah untuk Windows, macOS, Linux, WSL, dan peramban"></figure>
+
+<h2>Yang bisa dilakukannya</h2>
+<p>Model diberi tahu tanggal hari ini dan tugas-tugas terbuka Anda, sehingga bisa menjawab tentang tugas-tugas itu dan merencanakan dengannya. Asisten hanya bisa mengusulkan perubahan pada tugas selama opsi ini aktif (bawaannya aktif): <span class="path">Pengaturan → Asisten → Beri tahu model tentang tugas terbukaku, agar bisa merencanakan dengannya</span>.</p>
+<ul>
+<li><b>Menyarankan tugas baru.</b> Setiap tugas melewati tambah cepat, sehingga tanggal, prioritas, proyek, dan label di dalamnya ikut terbaca.</li>
+<li><b>Menjadwalkan ulang</b> <span class="badge-new">Baru di 0.5.7</span>: memberi tugas tanggal dan waktu lain, atau menghapus tanggalnya.</li>
+<li><b>Mengedit</b> <span class="badge-new">Baru di 0.5.7</span>: mengganti nama tugas, mengganti atau mengosongkan catatannya, menambah atau menghapus label, mengubah prioritasnya, memindahkannya ke sebuah proyek atau Kotak Masuk, menyelesaikannya, atau menghapusnya.</li>
+<li><b>Menambahkan subtugas</b> <span class="badge-new">Baru di 0.5.7</span> di bawah tugas mana pun, dibaca dengan sintaks tambah cepat, sehingga "Book flights fri p2" menjadi subtugas yang jatuh tempo hari Jumat dengan prioritas 2.</li>
+<li><b>Mengurutkan daftar</b> (desktop dan web).</li>
+</ul>
+
+<h2>Menerapkan usulannya</h2>
+<p>Asisten menjawab di obrolan, dan setiap perubahan yang diusulkannya tampil sebagai baris di bawah jawaban, dijelaskan dalam kalimat, misalnya <em>Jatuh tempo 2026-12-12 09:00: Reply to Mira about the venue</em>. Setiap baris memiliki tombol <span class="path">Terapkan</span> (<span class="path">Tambah</span> untuk tugas dan subtugas baru), yang kemudian berubah menjadi <span class="path">Diterapkan</span> atau <span class="path">Ditambahkan</span>. Jika ada dua baris atau lebih, <span class="path">Terapkan semua</span> menerapkan semuanya sekaligus.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Asisten mengusulkan untuk menjadwalkan ulang dua tugas, menaikkan prioritas, menambahkan catatan, menambahkan label, dan menambahkan dua subtugas, masing-masing dengan tombol Terapkan atau Tambah, serta Terapkan semua"><figcaption>"Jadwalkan ulang yang terlambat": setiap perubahan yang diusulkan menunggu Terapkan.</figcaption></figure>
+<p>Tidak ada yang berubah sampai Anda menekan tombol, dan setiap perubahan dihitung sebagai satu langkah pembatalan (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Jika Anda memercayainya, centang <span class="path">Pengaturan → Asisten → Terapkan perubahan asisten tanpa bertanya</span>; batalkan tetap bisa menarik kembali perubahannya.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Usulan yang sama setelah Terapkan semua, masing-masing kini bertanda Diterapkan atau Ditambahkan, dengan tugas yang sudah berubah di daftar"></figure>
+
+<h2>Hal-hal yang bisa ditanyakan</h2>
+<ul>
+<li>"Rencanakan hariku." (juga tersedia sebagai tombol di bagian atas panel)</li>
+<li>"Jadwalkan ulang yang terlambat." (juga tersedia sebagai tombol di bagian atas panel)</li>
+<li>"Pecah tugas yang terbuka menjadi subtugas." (buka sebuah tugas dulu)</li>
+<li>"Pindahkan semua yang berkaitan dengan peluncuran ke hari Jumat dan jadikan p1."</li>
+<li>"Beri label @home pada semua yang bisa saya kerjakan dari rumah."</li>
+<li>"Tambahkan catatan ke tugas dokter gigi: bawa kartu asuransi."</li>
+<li>"Saya perlu merenovasi kamar mandi sebelum Maret. Sarankan tugas-tugasnya."</li>
+</ul>
+<p><span class="path">Obrolan baru</span> memulai dari awal; <span class="path">Tutup</span> (atau <kbd>A</kbd>) menyembunyikan panel. <span class="path">Pengaturan → Asisten → Tampilkan panel asisten</span> membuatnya tetap terbuka.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Pengaturan, Asisten: tampilkan panel, alamat Ollama, beri tahu model tentang tugas terbuka, terapkan perubahan tanpa bertanya, dan Cari Ollama" style="width:min(100%,820px)"></figure>

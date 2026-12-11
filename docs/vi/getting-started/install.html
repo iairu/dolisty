@@ -1,0 +1,82 @@
+<!--
+title: Cài đặt Dolisty
+seo: Cài đặt Dolisty trên Windows, Mac, Linux và điện thoại
+description: Tải về và cài đặt Dolisty trên Windows, macOS, Linux, Android hoặc iPhone, hoặc mở ứng dụng web. Từng bước, kèm cách xử lý các cảnh báo có thể gặp.
+-->
+<p>Mọi bộ cài đặt đều có ở <a href="https://dolisty.app/#download">phần tải về trên trang chủ</a>, nơi luôn trỏ đến bản phát hành mới nhất, và trên <a href="https://github.com/iairu/dolisty/releases">trang phát hành trên GitHub</a>. Chọn nền tảng của bạn:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Tải về <code>Dolisty-&lt;version&gt;-x64.msi</code> (hoặc tệp <code>.zip</code> chứa nó, nếu trình duyệt hoặc công ty của bạn chặn tải tệp <code>.msi</code>).</li>
+<li>Mở tệp. Trình cài đặt hiển thị giấy phép, sau đó cài Dolisty cho mọi người dùng trên máy tính và thêm ứng dụng vào menu Start.</li>
+<li>Nếu Windows SmartScreen báo <em>Windows đã bảo vệ PC của bạn</em>, hãy nhấp <span class="path">Thông tin thêm → Vẫn chạy</span>. Bộ cài đặt chưa được ký bằng chứng chỉ trả phí; nó được GitHub Actions dựng từ mã nguồn công khai.</li>
+<li>Khởi động <span class="path">Dolisty</span> từ menu Start.</li>
+</ol>
+<p>Bộ cài đặt cũng thêm lệnh <code>dolisty</code> vào <code>PATH</code>, nên <a href="/docs/integrations/command-line">dòng lệnh</a> chạy được trong PowerShell và Command Prompt. Hãy mở một cửa sổ terminal mới sau khi cài đặt. Nếu vẫn không tìm thấy <code>dolisty</code>, hãy dùng <span class="path">Cài đặt → Lệnh terminal → Thêm lệnh dolisty</span>.</p>
+<p>Để gỡ cài đặt, mở <span class="path">Cài đặt → Ứng dụng → Ứng dụng đã cài đặt</span> (trên Windows 10 là <span class="path">Ứng dụng &amp; tính năng</span>), tìm Dolisty và chọn <span class="path">Gỡ cài đặt</span>. Các việc của bạn vẫn nằm trong <code>%APPDATA%\Dolisty</code> cho đến khi bạn xoá thư mục đó.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Tải về <code>Dolisty-&lt;version&gt;-macos.dmg</code>. Ứng dụng chạy gốc trên cả Mac dùng Apple silicon lẫn Intel.</li>
+<li>Mở ảnh đĩa và kéo <span class="path">Dolisty</span> vào <span class="path">Ứng dụng</span>.</li>
+<li>Ứng dụng chưa được Apple công chứng, nên lần đầu tiên, hãy nhấp chuột phải (hoặc Control-nhấp) vào Dolisty trong Ứng dụng và chọn <span class="path">Mở</span>, rồi chọn <span class="path">Mở</span> lần nữa. Trên macOS 15 trở lên, nếu không có nút Mở, hãy vào <span class="path">Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</span>, cuộn xuống và nhấp <span class="path">Vẫn mở</span> bên cạnh Dolisty.</li>
+<li>Từ đó trở đi, mở ứng dụng như mọi ứng dụng khác.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty trên macOS với chế độ xem Hôm nay, thanh menu của Mac và các nút cửa sổ đèn giao thông"><figcaption>Dolisty trên Mac. Ứng dụng dùng thanh menu của Mac, phím tắt <kbd>⌘</kbd> và Trung tâm thông báo cho lời nhắc.</figcaption></figure>
+<p>Để gỡ cài đặt, kéo Dolisty từ Ứng dụng vào Thùng rác. Các việc của bạn vẫn nằm trong <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Chọn AppImage, chạy được trên mọi bản phân phối, hoặc gói <code>.deb</code> cho Debian, Ubuntu, Linux Mint và các bản phân phối họ hàng.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Một số bản phân phối cần <code>libfuse2</code> để chạy AppImage (<code>sudo apt install libfuse2</code> trên Ubuntu 22.04 trở lên).</p>
+<h3>Gói Debian</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>Gói này thêm Dolisty vào menu ứng dụng và lệnh <code>dolisty</code> vào <code>PATH</code>. Gỡ bỏ bằng <code>sudo apt remove dolisty</code>. Các việc của bạn vẫn nằm trong <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Trên điện thoại, tải về <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Mở tệp vừa tải. Android sẽ hỏi có cho phép cài ứng dụng từ trình duyệt hoặc trình quản lý tệp không; chỉ cho phép với ứng dụng đó.</li>
+<li>Chạm <span class="path">Cài đặt</span>, rồi <span class="path">Mở</span>.</li>
+<li>Cho phép thông báo khi Dolisty hỏi, để lời nhắc vẫn đến được với bạn khi ứng dụng đã đóng.</li>
+</ol>
+<p>Dolisty chưa có trên Google Play. Các bản thử nghiệm được ký bằng khoá dùng tạm, nên nếu Android từ chối cập nhật một bản cũ hơn, hãy gỡ bản đó trước (nhớ xuất <a href="/docs/data/export-and-backups">bản sao lưu</a> trước khi gỡ).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Danh sách Hôm nay của Dolisty trên Android"><img src="/assets/docs/android-drawer.webp" alt="Menu bên của ứng dụng Android với các danh sách thông minh, dự án, bộ lọc, nhãn, tập trung, thói quen, karma và thống kê"><figcaption>Ứng dụng Android: Hôm nay và menu bên.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty chưa có trên App Store, nên bạn tự cài tệp <code>.ipa</code> bằng Apple ID của mình. Bạn không cần máy Mac: <a href="https://sideloadly.io/">Sideloadly</a> cũng chạy trên Windows.</p>
+<ol class="steps">
+<li>Tải <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> về máy tính và cài Sideloadly.</li>
+<li>Kết nối iPhone hoặc iPad bằng cáp và chạm <span class="path">Tin cậy</span> trên thiết bị.</li>
+<li>Kéo tệp <code>.ipa</code> vào Sideloadly, nhập Apple ID và nhấp <span class="path">Start</span>. Sideloadly sẽ ký ứng dụng bằng Apple ID của bạn và cài đặt nó.</li>
+<li>Trên điện thoại, bật <span class="path">Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển</span> và khởi động lại khi được hỏi.</li>
+<li>Mở <span class="path">Cài đặt → Cài đặt chung → Quản lý VPN &amp; thiết bị</span>, chạm vào Apple ID của bạn và tin cậy nó.</li>
+</ol>
+<p>Với Apple ID miễn phí, các ứng dụng cài ngoài sẽ không mở được sau 7 ngày cho đến khi bạn ký lại. Sideloadly có thể tự làm mới ứng dụng qua Wi-Fi. Các việc của bạn được giữ nguyên khi làm mới.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Danh sách Hôm nay của Dolisty trên iPhone"><img src="/assets/docs/ios-lists.webp" alt="Danh sách các danh sách trên iPhone: Hộp thư đến, Hôm nay, Sắp tới, Lúc nào đó, Sổ ghi, dự án, bộ lọc và nhãn"><figcaption>Ứng dụng iPhone: Hôm nay và danh sách các danh sách.</figcaption></figure>
+<div class="callout tip"><p>Không muốn cài ngoài? Hãy mở <a href="/docs/getting-started/web-app">ứng dụng web</a> trong Safari và thêm vào Màn hình chính. Ứng dụng chạy ngoại tuyến và đồng bộ qua Dropbox hoặc WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Không cần cài gì: mở <a href="https://dolisty.app/app/">dolisty.app/app</a> trong bất kỳ trình duyệt hiện đại nào. Để giữ nó trên điện thoại hoặc máy tính như một ứng dụng, hãy cài đặt:</p>
+<ul>
+<li><b>Chrome và Edge:</b> nhấp biểu tượng cài đặt ở bên phải thanh địa chỉ, hoặc <span class="path">⋮ → Cài đặt Dolisty</span>.</li>
+<li><b>Safari trên iPhone và iPad:</b> chạm <span class="path">Chia sẻ → Thêm vào Màn hình chính</span>.</li>
+<li><b>Safari trên Mac:</b> <span class="path">Tệp → Thêm vào Dock</span>.</li>
+<li><b>Chrome trên Android:</b> <span class="path">⋮ → Thêm vào màn hình chính</span> hoặc <span class="path">Cài đặt ứng dụng</span>.</li>
+</ul>
+<p>Đọc <a href="/docs/getting-started/web-app">Ứng dụng web</a> để biết những gì nó làm được và chưa làm được.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Kiểm tra xem đã chạy chưa</h2>
+<p>Dolisty mở ra ở Hôm nay, còn trống. Gõ một việc vào ô ở trên cùng, ví dụ <code>Try Dolisty tomorrow 9am p2</code>, rồi nhấn <kbd>Enter</kbd>. Việc đó xuất hiện trong Sắp tới với ngày, giờ và vòng ưu tiên màu cam. Sau đó hãy làm theo <a href="/docs/getting-started/first-steps">Mười phút đầu tiên</a>.</p>
+<p>Muốn xem thử với các việc mẫu trước? Mở <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: trang này nạp dữ liệu mẫu dùng trong mọi ảnh chụp màn hình ở đây và không lưu gì cả.</p>
+
+<h2>Cập nhật</h2>
+<p>Dolisty không tự cập nhật. Khi có phiên bản mới, hãy tải về và cài đè lên bản cũ: các việc và cài đặt của bạn vẫn giữ nguyên. Theo dõi <a href="https://github.com/iairu/dolisty/releases">trang phát hành</a> trên GitHub (<span class="path">Watch → Custom → Releases</span>) để được báo khi có phiên bản mới. Ứng dụng web tự cập nhật vào lần mở tiếp theo.</p>
+
+<h2>Tự dựng ứng dụng</h2>
+<p>Dolisty là phần mềm mã nguồn mở theo giấy phép MIT. Tệp <a href="https://github.com/iairu/dolisty#build-from-source">README</a> giải thích cách dựng ứng dụng máy tính bằng Rust, ứng dụng web bằng Trunk, ứng dụng Android bằng Gradle và ứng dụng iPhone bằng Xcode.</p>

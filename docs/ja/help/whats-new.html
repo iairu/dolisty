@@ -1,0 +1,43 @@
+<!--
+title: 新機能
+seo: Dolisty の新機能
+description: 最近の Dolisty の変更点:連携、Google カレンダー同期、ライブカレンダーフィード、賢くなったアシスタント、共有プロジェクトなど。
+-->
+<p>新しい変更から順に並んでいます。各バージョンのインストーラーと詳しいリリースノートは<a href="https://github.com/iairu/dolisty/releases">リリースページ</a>にあります。</p>
+
+<h2>0.5.7</h2>
+<ul>
+<li><b>サイドバーに連携ページ</b>を追加。ほかのアプリとのつながりを1か所にまとめ、Claude に加えて Cursor、VS Code、Windsurf、Gemini CLI、LM Studio、Codex の MCP 設定と、Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord 向けの <a href="/docs/integrations/webhooks">Webhook</a> を用意しました。<a href="/docs/integrations/integrations-page">詳しく見る</a></li>
+<li><b>ライブ .ics ファイル:</b>任意のカレンダービューを、常に最新の状態に保たれ、変更が Dolisty に戻る <code>.ics</code> ファイルとして保存できます。<a href="/docs/integrations/calendar-feeds">詳しく見る</a></li>
+<li><b>Google カレンダーと CalDAV の同期:</b>任意のカレンダービューを双方向に、時刻付きや複数日にわたるタスクも含めて無料で同期できます。iCloud、Fastmail、Nextcloud にも対応しています。<a href="/docs/integrations/google-calendar">詳しく見る</a></li>
+<li><b>アシスタントが日付変更、編集、サブタスクの追加に対応:</b>タスクを別の日時に移したり、名前、メモ、タグ、優先度、プロジェクトを変えたり、タスクをサブタスクに分けたりできます。いずれもあなたが承認してから行われます。<a href="/docs/integrations/assistant">詳しく見る</a></li>
+<li><b>PowerShell でコマンドラインが使えるように:</b>Windows のインストーラーが <code>dolisty</code> を PATH に追加し、設定には修正用のボタンがあります。<a href="/docs/integrations/command-line">詳しく見る</a></li>
+<li><b>GitHub Issues でのサポートとフィードバック:</b>設定と Mac のヘルプメニューから利用できます。<a href="/docs/help">詳しく見る</a></li>
+<li><b>ドキュメント</b>を dolisty.app/docs で公開。このページです。</li>
+</ul>
+
+<h2>0.5.6</h2>
+<ul>
+<li><b>共有プロジェクトと担当者:</b>WebDAV フォルダーを使って、すべてのプラットフォームで利用できます。<a href="/docs/sync/shared-projects">詳しく見る</a></li>
+<li><b>Claude(MCP):</b>Claude がタスクを読み取り、管理できるオプションの MCP サーバー。<a href="/docs/integrations/claude-mcp">詳しく見る</a></li>
+<li><b>ほかのアプリから保存:</b>「Dolistyに保存」ブックマーク、<code>.eml</code> 形式のメール、Mac のサービスメニュー、Android の共有シート。<a href="/docs/integrations/save-from-other-apps">詳しく見る</a></li>
+<li><b>Android のホーム画面ウィジェット</b>で今日のタスクを表示。</li>
+<li><b>アドレスでカレンダーを購読:</b>Google、Outlook、iCloud のカレンダーに対応。<a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">詳しく見る</a></li>
+<li><b>独自の Dropbox アプリキー</b>をクラウド同期に使えるように。<a href="/docs/sync/cloud-sync#use-your-own-dropbox-app">詳しく見る</a></li>
+<li>スマートフォンアプリが、テーマと整理の仕組みをデスクトップ版の Rust コアと共有するように。</li>
+</ul>
+
+<h2>0.5.5</h2>
+<ul>
+<li><b>Mac アプリが Windows や Linux と同じアプリに:</b>Mac のメニューバー、<kbd>⌘</kbd> のショートカット、通知センターでのリマインダーに対応。</li>
+<li><b>リマインダーが Windows の本物の通知に:</b>Dolisty を閉じていても届きます。</li>
+<li><b>プロジェクトや優先度で色分け:</b>リスト、ボード、マトリクス、タイムラインで使えます。</li>
+</ul>
+
+<h2>0.5.3</h2>
+<ul>
+<li><b>プロジェクトの色</b>をサイドバー、タイムライン、カレンダーに表示。</li>
+<li><b>タイムラインのバーのサイズ変更</b>で日付と所要時間を変更。</li>
+<li><b>アシスタントがタスクを操作可能に:</b>完了、削除、日付変更、移動、名前の変更、並べ替え。</li>
+<li>クイック追加でスペースを含むプロジェクト名に対応:<code>#"Home Renovation"</code>。</li>
+</ul>
