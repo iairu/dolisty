@@ -240,32 +240,32 @@ struct OrganizeSheet: View {
 
     private func save() {
         guard canSave else { return }
-        let d = model.data
+        // The core applies the desktop's rules (order, default group and
+        // colour, undo label); the dialog only passes what was typed.
+        let core = model.core
         switch what {
         case .newProject:
-            let order = DData.nextOrder((d.projects ?? []).map { $0.sortOrder })
-            if let id = model.create("project", ["name": trimmed, "color": colour, "parentId": group, "sortOrder": order, "viewStyle": "list"], label: T("Add project")) {
+            if let id = core.newProject(name: trimmed, colour: colour, groupId: group) {
+                model.changed()
                 model.selectedList = "project:" + id
             }
         case .editProject(let id):
-            model.patch("project", id, ["name": trimmed, "color": colour, "parentId": group], label: T("Edit"))
+            if core.editProject(id: id, name: trimmed, colour: colour, groupId: group) { model.changed() }
         case .newGroup:
-            let order = DData.nextOrder((d.projectGroups ?? []).map { $0.sortOrder })
-            model.create("group", ["name": trimmed, "sortOrder": order], label: T("Add group"))
+            if core.newGroup(name: trimmed) != nil { model.changed() }
         case .renameGroup(let id):
-            model.patch("group", id, ["name": trimmed], label: T("Rename group"))
+            if core.renameGroup(id: id, name: trimmed) { model.changed() }
         case .newSection(let project):
-            let order = DData.nextOrder(d.sections(of: project).map { $0.sortOrder })
-            model.create("section", ["name": trimmed, "projectId": project, "sortOrder": order], label: T("Add section"))
+            if core.newSection(projectId: project, name: trimmed) != nil { model.changed() }
         case .renameSection(let id):
-            model.patch("section", id, ["name": trimmed], label: T("Rename section"))
+            if core.renameSection(id: id, name: trimmed) { model.changed() }
         case .newFilter:
-            let order = DData.nextOrder((d.filters ?? []).map { $0.sortOrder })
-            if let id = model.create("filter", ["name": trimmed, "query": query, "color": colour, "sortOrder": order], label: T("Save filter")) {
+            if let id = core.newFilter(name: trimmed, query: query, colour: colour) {
+                model.changed()
                 model.selectedList = "filter:" + id
             }
         case .editFilter(let id):
-            model.patch("filter", id, ["name": trimmed, "query": query, "color": colour], label: T("Edit filter"))
+            if core.editFilter(id: id, name: trimmed, query: query, colour: colour) { model.changed() }
         case .renameTag(let old):
             if model.core.renameTag(old: old, new: trimmed) {
                 if model.selectedList == "tag:" + old {

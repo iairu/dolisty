@@ -753,3 +753,29 @@ fn tasks_are_assigned_by_name() {
         .is_some());
     assert!(app.shares().is_empty());
 }
+
+#[test]
+fn organizing_follows_the_desktop_rules_and_undoes_in_one_step() {
+    let (_dir, app) = open();
+    let g = app.new_group("Work".into()).unwrap();
+    assert!(app.new_group("  ".into()).is_none());
+    let p = app
+        .new_project("Launch".into(), Some("#123456".into()), g.clone())
+        .unwrap();
+    let groups = app.project_groups();
+    assert_eq!(groups[0].id, dolisty::core::model::DEFAULT_GROUP);
+    assert_eq!(groups.iter().find(|x| x.id == g).unwrap().project_ids, vec![p.clone()]);
+    assert!(app.new_section(p.clone(), "Design".into()).is_some());
+    assert!(app.new_section("nope".into(), "Design".into()).is_none());
+
+    // All seven days is every day, as on the desktop.
+    let h = app.new_habit("Read".into(), None, vec![0, 1, 2, 3, 4, 5, 6, 9]).unwrap();
+    let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
+    let habit = data["habits"].as_array().unwrap().iter().find(|x| x["id"] == h.as_str()).unwrap();
+    assert_eq!(habit["daysOfWeek"].as_array().unwrap().len(), 0);
+
+    assert!(app.new_filter("Urgent".into(), "p1".into(), None).is_some());
+    assert_eq!(app.undo().as_deref(), Some("Save filter"));
+    let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
+    assert!(data["filters"].as_array().unwrap().is_empty());
+}

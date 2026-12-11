@@ -1140,6 +1140,45 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func useTemplate(id: String, start: String, projectId: String?)  -> String?
     
+    func editFilter(id: String, name: String, query: String, colour: String)  -> Bool
+    
+    func editHabit(id: String, name: String, colour: String, days: [Int32])  -> Bool
+    
+    /**
+     * Rename, recolour (empty keeps the colour) or move a project.
+     */
+    func editProject(id: String, name: String, colour: String, groupId: String)  -> Bool
+    
+    /**
+     * A new saved filter; without a colour it takes the next one in turn.
+     */
+    func newFilter(name: String, query: String, colour: String?)  -> String?
+    
+    func newGroup(name: String)  -> String?
+    
+    /**
+     * A new habit on some weekdays (0 = Sunday … 6 = Saturday; none or all
+     * seven is every day); without a colour it takes the next one in turn.
+     */
+    func newHabit(name: String, colour: String?, days: [Int32])  -> String?
+    
+    /**
+     * A new project in a group (an unknown group is Default), with its
+     * colour if one was picked (`#RRGGBB`). Returns its id.
+     */
+    func newProject(name: String, colour: String?, groupId: String)  -> String?
+    
+    func newSection(projectId: String, name: String)  -> String?
+    
+    /**
+     * The project groups in the drawer's order, each with its projects.
+     */
+    func projectGroups()  -> [ProjectGroupItem]
+    
+    func renameGroup(id: String, name: String)  -> Bool
+    
+    func renameSection(id: String, name: String)  -> Bool
+    
     /**
      * A list's tasks dated from `from` to `to` (both included), for the
      * calendar. Completed ones are in when `show_completed`.
@@ -2569,6 +2608,150 @@ open func useTemplate(id: String, start: String, projectId: String?) -> String? 
 })
 }
     
+open func editFilter(id: String, name: String, query: String, colour: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_edit_filter(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(query),
+        FfiConverterString.lower(colour),uniffiCallStatus
+    )
+})
+}
+    
+open func editHabit(id: String, name: String, colour: String, days: [Int32]) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_edit_habit(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(colour),
+        FfiConverterSequenceInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Rename, recolour (empty keeps the colour) or move a project.
+     */
+open func editProject(id: String, name: String, colour: String, groupId: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_edit_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(colour),
+        FfiConverterString.lower(groupId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A new saved filter; without a colour it takes the next one in turn.
+     */
+open func newFilter(name: String, query: String, colour: String?) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_filter(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(query),
+        FfiConverterOptionString.lower(colour),uniffiCallStatus
+    )
+})
+}
+    
+open func newGroup(name: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_group(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A new habit on some weekdays (0 = Sunday … 6 = Saturday; none or all
+     * seven is every day); without a colour it takes the next one in turn.
+     */
+open func newHabit(name: String, colour: String?, days: [Int32]) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_habit(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterOptionString.lower(colour),
+        FfiConverterSequenceInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A new project in a group (an unknown group is Default), with its
+     * colour if one was picked (`#RRGGBB`). Returns its id.
+     */
+open func newProject(name: String, colour: String?, groupId: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterOptionString.lower(colour),
+        FfiConverterString.lower(groupId),uniffiCallStatus
+    )
+})
+}
+    
+open func newSection(projectId: String, name: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_section(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The project groups in the drawer's order, each with its projects.
+     */
+open func projectGroups() -> [ProjectGroupItem]  {
+    return try!  FfiConverterSequenceTypeProjectGroupItem.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_project_groups(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func renameGroup(id: String, name: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_rename_group(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+open func renameSection(id: String, name: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_rename_section(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
     /**
      * A list's tasks dated from `from` to `to` (both included), for the
      * calendar. Completed ones are in when `show_completed`.
@@ -3784,6 +3967,68 @@ public func FfiConverterTypePreferences_lift(_ buf: RustBuffer) throws -> Prefer
 #endif
 @Sendable public func FfiConverterTypePreferences_lower(_ value: Preferences) -> RustBuffer {
     return FfiConverterTypePreferences.lower(value)
+}
+
+
+/**
+ * A group of projects for the drawer: Default first, then the others in
+ * their order, each with its projects in order.
+ */
+public struct ProjectGroupItem: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var projectIds: [String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, projectIds: [String]) {
+        self.id = id
+        self.name = name
+        self.projectIds = projectIds
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ProjectGroupItem: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeProjectGroupItem: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ProjectGroupItem {
+        return
+            try ProjectGroupItem(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                projectIds: FfiConverterSequenceString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ProjectGroupItem, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterSequenceString.write(value.projectIds, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeProjectGroupItem_lift(_ buf: RustBuffer) throws -> ProjectGroupItem {
+    return try FfiConverterTypeProjectGroupItem.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeProjectGroupItem_lower(_ value: ProjectGroupItem) -> RustBuffer {
+    return FfiConverterTypeProjectGroupItem.lower(value)
 }
 
 
@@ -5179,6 +5424,31 @@ fileprivate struct FfiConverterOptionTypeTaskDetail: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceInt32: FfiConverterRustBuffer {
+    typealias SwiftType = [Int32]
+
+    public static func write(_ value: [Int32], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterInt32.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [Int32] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [Int32]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterInt32.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
     typealias SwiftType = [String]
 
@@ -5421,6 +5691,31 @@ fileprivate struct FfiConverterSequenceTypePlace: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypePlace.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeProjectGroupItem: FfiConverterRustBuffer {
+    typealias SwiftType = [ProjectGroupItem]
+
+    public static func write(_ value: [ProjectGroupItem], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeProjectGroupItem.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ProjectGroupItem] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ProjectGroupItem]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeProjectGroupItem.read(from: &buf))
         }
         return seq
     }
@@ -5980,6 +6275,39 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_use_template() != 34265) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_edit_filter() != 65026) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_edit_habit() != 46352) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_edit_project() != 48095) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_filter() != 22620) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_group() != 31426) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_habit() != 60046) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_project() != 14500) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_section() != 16082) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_project_groups() != 58840) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_rename_group() != 34859) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_rename_section() != 35901) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar() != 53059) {

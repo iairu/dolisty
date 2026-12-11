@@ -175,31 +175,17 @@ private fun OrganizeDialog(state: AppState, what: Organize) {
     fun save() {
         if (!canSave) return
         when (what) {
-            is Organize.NewProject -> {
-                val order = DData.nextOrder(d.projects.map { it.sortOrder })
-                state.create(
-                    "project",
-                    mapOf("name" to trimmed, "color" to colour, "parentId" to group, "sortOrder" to order, "viewStyle" to "list"),
-                    T("Add project"),
-                )?.let { state.show("project:$it") }
-            }
-            is Organize.EditProject ->
-                state.patch("project", what.id, mapOf("name" to trimmed, "color" to colour, "parentId" to group), T("Edit"))
-            Organize.NewGroup ->
-                state.create("group", mapOf("name" to trimmed, "sortOrder" to DData.nextOrder(d.groups.map { it.sortOrder })), T("Add group"))
-            is Organize.RenameGroup -> state.patch("group", what.id, mapOf("name" to trimmed), T("Rename group"))
-            is Organize.NewSection -> {
-                val order = DData.nextOrder(d.sectionsOf(what.project).map { it.sortOrder })
-                state.create("section", mapOf("name" to trimmed, "projectId" to what.project, "sortOrder" to order), T("Add section"))
-            }
-            is Organize.RenameSection -> state.patch("section", what.id, mapOf("name" to trimmed), T("Rename section"))
-            is Organize.NewFilter -> {
-                val order = DData.nextOrder(d.filters.map { it.sortOrder })
-                state.create("filter", mapOf("name" to trimmed, "query" to query, "color" to colour, "sortOrder" to order), T("Save filter"))
-                    ?.let { state.show("filter:$it") }
-            }
-            is Organize.EditFilter ->
-                state.patch("filter", what.id, mapOf("name" to trimmed, "query" to query, "color" to colour), T("Edit filter"))
+            // The core applies the desktop's rules (order, default group and colour, undo label).
+            is Organize.NewProject ->
+                state.core.newProject(trimmed, colour, group)?.let { state.changed(); state.show("project:$it") }
+            is Organize.EditProject -> if (state.core.editProject(what.id, trimmed, colour, group)) state.changed()
+            Organize.NewGroup -> if (state.core.newGroup(trimmed) != null) state.changed()
+            is Organize.RenameGroup -> if (state.core.renameGroup(what.id, trimmed)) state.changed()
+            is Organize.NewSection -> if (state.core.newSection(what.project, trimmed) != null) state.changed()
+            is Organize.RenameSection -> if (state.core.renameSection(what.id, trimmed)) state.changed()
+            is Organize.NewFilter ->
+                state.core.newFilter(trimmed, query, colour)?.let { state.changed(); state.show("filter:$it") }
+            is Organize.EditFilter -> if (state.core.editFilter(what.id, trimmed, query, colour)) state.changed()
             is Organize.RenameTag -> if (state.core.renameTag(what.tag, trimmed)) {
                 if (state.listId == "tag:" + what.tag) state.listId = "tag:" + trimmed.replace("@", "").replace(" ", "-")
                 state.changed()

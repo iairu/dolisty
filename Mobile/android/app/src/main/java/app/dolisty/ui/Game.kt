@@ -386,12 +386,13 @@ private fun HabitEditor(state: AppState, habit: DHabit?, close: () -> Unit) {
     fun save() {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) return
-        val fields = mapOf("name" to trimmed, "color" to colour, "daysOfWeek" to days.sorted())
-        if (habit != null) {
-            state.patch("habit", habit.id, fields, T("Edit"))
+        // The core keeps the days as the desktop does (all seven is every day).
+        val ok = if (habit != null) {
+            state.core.editHabit(habit.id, trimmed, colour, days.sorted())
         } else {
-            state.create("habit", fields + ("sortOrder" to DData.nextOrder(state.data.habits.map { it.sortOrder })), T("Add habit"))
+            state.core.newHabit(trimmed, colour, days.sorted()) != null
         }
+        if (ok) state.changed()
         close()
     }
     AlertDialog(

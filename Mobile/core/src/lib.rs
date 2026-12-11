@@ -33,6 +33,8 @@ mod plan;
 mod assistant;
 pub use assistant::*;
 pub use plan::*;
+mod organize;
+pub use organize::*;
 mod theme;
 pub use theme::*;
 mod voice;

@@ -8,6 +8,7 @@ pub mod karma;
 pub mod mindmap;
 pub mod model;
 pub mod ops;
+pub mod organize;
 pub mod outline;
 pub mod parser;
 pub mod recurrence;
