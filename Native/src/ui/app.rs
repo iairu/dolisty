@@ -302,6 +302,15 @@ pub struct App {
     /// Sync through Dropbox or WebDAV, while it is switched on.
     pub(crate) cloud: Option<crate::cloud::Sync>,
     pub cloud_ui: super::cloud::CloudUi,
+    /// Calendar syncs with a CalDAV server that are on, by their id.
+    pub(crate) caldav: Vec<(String, crate::cloud::caldav::Sync)>,
+    /// Live .ics files that are on, by their id.
+    pub(crate) live_files: std::collections::HashMap<String, super::caldav::LiveFile>,
+    pub caldav_ui: super::caldav::CalDavUi,
+    /// Other apps' events in the synced calendars, shown like followed
+    /// calendars, by sync.
+    pub(crate) caldav_events:
+        std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
     pub(crate) share_ui: super::share::ShareUi,
     /// When the data file was last written by this window.
@@ -398,6 +407,10 @@ impl App {
             sync: None,
             cloud: None,
             cloud_ui: Default::default(),
+            caldav: Vec::new(),
+            live_files: Default::default(),
+            caldav_ui: Default::default(),
+            caldav_events: Default::default(),
             shares: Default::default(),
             share_ui: Default::default(),
             file_written: None,
@@ -474,6 +487,7 @@ impl App {
     }
     /// Settings changes are saved but are not undo steps.
     pub fn settings_changed(&mut self) {
+        self.data.settings.updated_at = Some(chrono::Utc::now());
         // Remember the last light and the last dark theme for the switch.
         let s = &mut self.data.settings;
         if s.theme != "system" {
@@ -504,6 +518,7 @@ impl App {
         if let Some(cloud) = &mut self.cloud {
             cloud.publish(&self.data);
         }
+        self.caldav_publish();
         self.shares.publish(&self.data);
         if let Some(store) = &self.store {
             let result = store.save(&self.data);
@@ -1054,6 +1069,12 @@ impl App {
                 // paired devices cannot send the deleted tasks straight back.
                 settings.sync.enabled = false;
                 settings.cloud.enabled = false;
+                // Calendar sync would delete the tasks' events too: stop it
+                // and forget which item was which.
+                for c in settings.calendar_syncs.iter_mut() {
+                    c.enabled = false;
+                    c.links.clear();
+                }
                 if let Some(store) = &self.store {
                     store.remove_all_attachments();
                 }
@@ -1322,6 +1343,7 @@ impl App {
         self.lang_tick(ctx);
         self.sync_tick(ctx);
         self.cloud_tick(ctx);
+        self.caldav_tick(ctx);
         self.share_tick(ctx);
         self.files_tick();
         self.hooks_tick();

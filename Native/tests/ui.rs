@@ -1033,3 +1033,208 @@ fn the_mac_key_symbols_draw() {
     t.steps();
     assert!(t.has_text("⇧⌘Z"));
 }
+
+#[test]
+fn calendar_sync_finds_calendars_and_starts() {
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Calendar sync"));
+    t.click("iCloud");
+    assert_eq!(t.app().caldav_ui.server, "https://caldav.icloud.com");
+    t.click("Fastmail");
+    assert_eq!(t.app().caldav_ui.server, "https://caldav.fastmail.com");
+    // A live server when one is given (see tests/caldav.rs), else one that
+    // does not answer.
+    let live = std::env::var("DOLISTY_CALDAV_TEST").ok();
+    let (server, user, password) = match &live {
+        Some(url) => {
+            let (scheme, rest) = url.split_once("://").unwrap();
+            let (auth, host) = rest.rsplit_once('@').unwrap_or(("", rest));
+            let (u, p) = auth.split_once(':').unwrap_or((auth, ""));
+            (format!("{scheme}://{host}"), u.to_string(), p.to_string())
+        }
+        None => ("http://127.0.0.1:9/".into(), "me".into(), "pw".into()),
+    };
+    t.click("Other CalDAV");
+    t.app().caldav_ui.server = server;
+    t.app().caldav_ui.user = user;
+    t.app().caldav_ui.password = password;
+    t.steps();
+    t.click("Find calendars");
+    let wait = |t: &mut T| {
+        let start = std::time::Instant::now();
+        while t.app().caldav_ui.found.is_none() && t.app().caldav_ui.error.is_none() {
+            assert!(start.elapsed() < std::time::Duration::from_secs(20));
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            t.steps();
+        }
+        t.steps();
+    };
+    wait(&mut t);
+    if live.is_none() {
+        assert!(
+            t.app().caldav_ui.error.is_some(),
+            "the failed search is shown"
+        );
+        assert!(t.app().data.settings.calendar_syncs.is_empty());
+        return;
+    }
+    let before = t.app().caldav_ui.found.as_ref().unwrap().calendars.len();
+    t.click("Make a new Dolisty calendar");
+    let start = std::time::Instant::now();
+    while t.app().caldav_ui.found.as_ref().unwrap().calendars.len() == before {
+        assert!(start.elapsed() < std::time::Duration::from_secs(20));
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        t.steps();
+    }
+    t.steps();
+    t.click("To-dos, with their tick");
+    t.click("Start calendar sync");
+    let s = t.app().data.settings.calendar_syncs[0].clone();
+    assert!(s.enabled);
+    assert_eq!(s.view, "upcoming", "Upcoming by default");
+    assert_eq!(s.kind, "todo");
+    assert!(s.calendar_url.contains("dolisty-"));
+    assert!(t.has("Sync now"));
+    t.click("Stop");
+    assert!(t.app().data.settings.calendar_syncs.is_empty());
+    let _ = std::process::Command::new("curl")
+        .args([
+            "-s",
+            "-u",
+            &format!("{}:{}", s.user, s.password),
+            "-X",
+            "DELETE",
+            &s.calendar_url,
+        ])
+        .status();
+}
+
+#[test]
+fn a_calendar_view_syncs_with_google_or_a_live_file() {
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
+    // The calendar's Sync menu opens Settings for the view on screen.
+    t.app().view = View::Today;
+    t.app().mode = Mode::Calendar;
+    t.steps();
+    t.click("Sync…");
+    t.click("Sync with Google Calendar…");
+    t.steps();
+    assert!(t.app().page == Page::Settings);
+    assert_eq!(t.app().caldav_ui.view, "today");
+    assert!(t.has("Gmail address") && t.has("Other calendars"));
+    assert!(t.has("Make an app password") && t.has("Choose calendars to sync"));
+    // An address and an app password that cannot work here: the search fails
+    // and says so, nothing starts.
+    t.app().caldav_ui.user = "someone@gmail.com".into();
+    t.app().caldav_ui.password = "abcd efgh ijkl mnop".into();
+    t.steps();
+    t.click("Find calendars");
+    let start = std::time::Instant::now();
+    while t.app().caldav_ui.found.is_none() && t.app().caldav_ui.error.is_none() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30));
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        t.steps();
+    }
+    t.steps();
+    assert!(t.app().data.settings.calendar_syncs.is_empty());
+
+    // Calendars found: tick projects and pick each one's calendar.
+    use dolisty::cloud::caldav::{Calendar, Found};
+    let cal = |id: &str, name: &str| Calendar {
+        url: format!("https://www.google.com/calendar/dav/{id}/events/"),
+        name: name.into(),
+        events: true,
+        todos: false,
+    };
+    let first_project = t.app().data.projects[0].clone();
+    t.app().caldav_ui.found = Some(Found {
+        calendars: vec![
+            cal("someone@gmail.com", "someone@gmail.com"),
+            cal("abc@group.calendar.google.com", &first_project.name),
+            cal("xyz@group.calendar.google.com", "Gym"),
+        ],
+        home: None,
+    });
+    t.app().caldav_ui.google_map = [("inbox".to_string(), 0usize)].into();
+    t.steps();
+    assert!(t.has("Projects and their Google calendars"));
+    t.h.get_by_role_and_label(Role::CheckBox, &first_project.name)
+        .click();
+    t.steps();
+    t.click("Gym");
+    t.steps();
+    let gym = t
+        .app()
+        .data
+        .projects
+        .iter()
+        .find(|p| p.name == "Gym")
+        .expect("made")
+        .id
+        .clone();
+    let map = t.app().caldav_ui.google_map.clone();
+    assert_eq!(map.get(&format!("project:{}", first_project.id)), Some(&1));
+    assert_eq!(map.get(&format!("project:{gym}")), Some(&2));
+    t.click("Start syncing the ticked projects");
+    let syncs = t.app().data.settings.calendar_syncs.clone();
+    assert_eq!(syncs.len(), 3);
+    assert!(syncs
+        .iter()
+        .all(|s| s.service == "google" && s.kind == "event"));
+    assert!(syncs
+        .iter()
+        .any(|s| s.view == "inbox" && s.calendar_url.contains("someone@gmail.com")));
+    // Every event a task, as a choice.
+    t.click("Every event is a task");
+    assert!(t.app().data.settings.calendar_events_as_tasks);
+    t.app().data.settings.calendar_syncs.clear();
+    t.app().fixed_now = Some(t.app().now());
+    t.steps();
+
+    // A live file for the Upcoming view: written now, and edits made to it
+    // come back.
+    let dir = std::env::temp_dir().join(format!("dolisty-live-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("upcoming.ics");
+    let _ = std::fs::remove_file(&path);
+    t.app().live_file_start(
+        "upcoming",
+        path.display().to_string(),
+        dolisty::core::caldav::Kind::Event,
+    );
+    t.app().fixed_now = None;
+    let wait = |t: &mut T, what: &dyn Fn(&mut T) -> bool| {
+        let start = std::time::Instant::now();
+        while !what(t) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(20));
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            t.steps();
+        }
+    };
+    wait(&mut t, &|_| path.exists());
+    let text = std::fs::read_to_string(&path).unwrap();
+    assert!(text.contains("X-WR-CALNAME:Dolisty · Upcoming"), "{text}");
+    assert!(!t.app().data.settings.calendar_syncs[0].links.is_empty());
+    // Another app renames the first event.
+    let line = text
+        .lines()
+        .find(|l| l.starts_with("SUMMARY:"))
+        .unwrap()
+        .to_string();
+    let edited = text.replacen(&line, "SUMMARY:Renamed elsewhere", 1);
+    std::thread::sleep(std::time::Duration::from_millis(1100));
+    std::fs::write(&path, edited).unwrap();
+    wait(&mut t, &|t| {
+        t.app()
+            .data
+            .tasks
+            .iter()
+            .any(|x| x.title == "Renamed elsewhere")
+    });
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Show the file"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

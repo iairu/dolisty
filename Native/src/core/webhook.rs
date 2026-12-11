@@ -582,6 +582,22 @@ mod tests {
     }
 
     #[test]
+    fn webhooks_stay_on_their_device() {
+        let s = crate::core::model::Settings {
+            updated_at: Some(chrono::Utc::now()),
+            webhooks: vec![Webhook {
+                url: "https://example.com/h".into(),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        let shared = crate::core::sync::SharedSettings::of(&s).unwrap();
+        assert!(shared.settings.get("webhooks").is_none());
+        let other = crate::core::model::Settings::default();
+        assert!(shared.apply(&other).webhooks.is_empty());
+    }
+
+    #[test]
     fn kinds_and_addresses() {
         assert_eq!(
             Kind::of("https://maker.ifttt.com/trigger/a/with/key/b"),

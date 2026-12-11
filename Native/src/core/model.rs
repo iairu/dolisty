@@ -594,9 +594,92 @@ pub struct Settings {
     pub shares: Vec<ShareSettings>,
     /// Claude's access through `dolisty mcp` (see `crate::mcp`).
     pub mcp: McpSettings,
+    /// Calendar views kept in step with a calendar, both ways: on a CalDAV
+    /// server (iCloud, Google, Fastmail, Nextcloud…) or in a live .ics file
+    /// (see `core::caldav`). One entry per calendar.
+    pub calendar_syncs: Vec<CalDavSettings>,
+    /// Events in synced calendars become tasks, and every dated task is an
+    /// event (all-day when it has no time). Off: other apps' events show
+    /// beside the tasks, greyed.
+    pub calendar_events_as_tasks: bool,
+    /// When the settings were last changed here, or taken from another
+    /// device through cloud sync (see `core::sync::SharedSettings`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<DateTime<Utc>>,
     /// Addresses told about task changes made on this device (see
     /// `core::webhook`). Kept on this device, like the other settings.
     pub webhooks: Vec<crate::core::webhook::Webhook>,
+}
+
+/// Two-way sync of a calendar view with a calendar on a CalDAV server
+/// (iCloud, Google, Fastmail, Nextcloud and others) or with a live .ics
+/// file. Tasks go to the calendar as events or to-dos, and changes made
+/// there come back. With cloud sync on, the syncs (sign-ins included, in
+/// the encrypted file) go to your other devices; which task is which item
+/// (`links`) stays on each device.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CalDavSettings {
+    /// Tells the syncs apart.
+    pub id: String,
+    pub enabled: bool,
+    /// `google` for Google Calendar, `file` for a live .ics file, empty for
+    /// any other CalDAV server.
+    pub service: String,
+    /// The address the person typed: the server (`https://caldav.icloud.com`)
+    /// or a calendar's own address.
+    pub server: String,
+    pub user: String,
+    /// Best an app password, not the account's own.
+    pub password: String,
+    /// The calendar collection the tasks go to; for a live file, its path.
+    pub calendar_url: String,
+    pub calendar_name: String,
+    /// `event`: tasks show as events in the calendar. `todo`: as to-dos,
+    /// with their tick, for Reminders and tasks apps.
+    pub kind: String,
+    /// The calendar view whose tasks go to the calendar, by its id
+    /// (`View::sync_id`): `today`, `upcoming`, `project:<id>`, `tag:<name>`,
+    /// `filter:<id>`… Empty: every task.
+    pub view: String,
+    /// Only tasks with a date (always so for events).
+    pub only_dated: bool,
+    /// Which task is which item in the calendar, as last synced.
+    pub links: Vec<CalDavLink>,
+}
+
+impl Default for CalDavSettings {
+    fn default() -> Self {
+        CalDavSettings {
+            id: String::new(),
+            enabled: false,
+            service: String::new(),
+            server: String::new(),
+            user: String::new(),
+            password: String::new(),
+            calendar_url: String::new(),
+            calendar_name: String::new(),
+            kind: "event".into(),
+            view: String::new(),
+            only_dated: true,
+            links: Vec::new(),
+        }
+    }
+}
+
+/// A task and the calendar item it is kept in step with.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CalDavLink {
+    pub task_id: String,
+    /// The item's UID.
+    pub uid: String,
+    /// The item's full address.
+    pub href: String,
+    /// The item's ETag when last synced. Empty: read it again.
+    pub etag: String,
+    /// What the task looked like when last synced (`core::caldav::fingerprint`).
+    pub hash: String,
 }
 
 /// Let Claude (Claude Desktop, Claude Code) read and manage tasks through
@@ -753,6 +836,9 @@ impl Default for Settings {
             assistant: AssistantSettings::default(),
             mcp: McpSettings::default(),
             webhooks: Vec::new(),
+            calendar_syncs: Vec::new(),
+            calendar_events_as_tasks: false,
+            updated_at: None,
         }
     }
 }
@@ -776,6 +862,9 @@ pub struct AppData {
     /// Events read from the calendar files in Settings (not saved or synced).
     #[serde(skip)]
     pub calendar_events: Vec<CalendarEvent>,
+    /// Settings from another device, while copies are merged (cloud sync).
+    #[serde(skip)]
+    pub shared_settings: Option<super::sync::SharedSettings>,
     /// Records deleted here, so sync can delete them elsewhere too.
     pub tombstones: Vec<Tombstone>,
 }
@@ -801,6 +890,7 @@ impl Default for AppData {
             focus_sessions: Vec::new(),
             templates: Vec::new(),
             calendar_events: Vec::new(),
+            shared_settings: None,
             tombstones: Vec::new(),
         }
     }

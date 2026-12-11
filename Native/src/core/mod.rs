@@ -1,4 +1,5 @@
 pub mod assistant;
+pub mod caldav;
 pub mod capture;
 pub mod filter;
 pub mod habits;
@@ -6,6 +7,7 @@ pub mod history;
 pub mod ics;
 pub mod import;
 pub mod karma;
+pub mod livecal;
 pub mod mindmap;
 pub mod model;
 pub mod ops;
