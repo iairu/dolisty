@@ -16,6 +16,7 @@
 //! The same code runs in the desktop app, where it has a thread of its own,
 //! and in the web app, where it runs on the page's event loop.
 
+pub mod caldav;
 pub(crate) mod http;
 
 use crate::core::model::AppData;
@@ -149,7 +150,7 @@ pub fn base64url(bytes: &[u8]) -> String {
     out
 }
 
-fn base64(bytes: &[u8]) -> String {
+pub(crate) fn base64(bytes: &[u8]) -> String {
     let mut s = base64url(bytes).replace('-', "+").replace('_', "/");
     while !s.len().is_multiple_of(4) {
         s.push('=');
@@ -170,7 +171,7 @@ pub fn encode(text: &str) -> String {
     out
 }
 
-fn decode(text: &str) -> String {
+pub(crate) fn decode(text: &str) -> String {
     let bytes = text.as_bytes();
     let mut out = Vec::new();
     let mut i = 0;

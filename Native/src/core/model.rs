@@ -576,6 +576,68 @@ pub struct Settings {
     pub cloud: CloudSettings,
     /// Claude's access through `dolisty mcp` (see `crate::mcp`).
     pub mcp: McpSettings,
+    /// Two-way sync with a CalDAV calendar (see `core::caldav`).
+    pub caldav: CalDavSettings,
+}
+
+/// Two-way sync with a calendar on a CalDAV server: iCloud, Fastmail,
+/// Nextcloud and others. Tasks go to the calendar as events or to-dos, and
+/// changes made there come back. Like cloud sync, the sign-in stays on this
+/// device: settings are never synced.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CalDavSettings {
+    pub enabled: bool,
+    /// The address the person typed: the server (`https://caldav.icloud.com`)
+    /// or a calendar's own address.
+    pub server: String,
+    pub user: String,
+    /// Best an app password, not the account's own.
+    pub password: String,
+    /// The calendar collection the tasks go to.
+    pub calendar_url: String,
+    pub calendar_name: String,
+    /// `event`: tasks show as events in the calendar. `todo`: as to-dos,
+    /// with their tick, for Reminders and tasks apps.
+    pub kind: String,
+    /// Only the tasks of this project. Empty: every project.
+    pub project_id: String,
+    /// Only tasks with a date (always so for events).
+    pub only_dated: bool,
+    /// Which task is which item in the calendar, as last synced.
+    pub links: Vec<CalDavLink>,
+}
+
+impl Default for CalDavSettings {
+    fn default() -> Self {
+        CalDavSettings {
+            enabled: false,
+            server: String::new(),
+            user: String::new(),
+            password: String::new(),
+            calendar_url: String::new(),
+            calendar_name: String::new(),
+            kind: "event".into(),
+            project_id: String::new(),
+            only_dated: true,
+            links: Vec::new(),
+        }
+    }
+}
+
+/// A task and the calendar item it is kept in step with.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct CalDavLink {
+    pub task_id: String,
+    /// The item's UID.
+    pub uid: String,
+    /// The item's full address.
+    pub href: String,
+    /// The item's ETag when last synced. Empty: read it again.
+    pub etag: String,
+    /// What the task looked like when last synced (`core::caldav::fingerprint`).
+    pub hash: String,
 }
 
 /// Let Claude (Claude Desktop, Claude Code) read and manage tasks through
@@ -711,6 +773,7 @@ impl Default for Settings {
             cloud: CloudSettings::default(),
             assistant: AssistantSettings::default(),
             mcp: McpSettings::default(),
+            caldav: CalDavSettings::default(),
         }
     }
 }

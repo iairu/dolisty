@@ -6,7 +6,7 @@ use super::model::*;
 use super::recurrence;
 use chrono::{DateTime, Duration, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Utc};
 
-fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     text.replace('\\', "\\\\")
         .replace(';', "\\;")
         .replace(',', "\\,")
@@ -14,7 +14,7 @@ fn escape(text: &str) -> String {
         .replace('\n', "\\n")
 }
 
-fn unescape(text: &str) -> String {
+pub(crate) fn unescape(text: &str) -> String {
     let mut out = String::new();
     let mut chars = text.chars();
     while let Some(c) = chars.next() {
@@ -32,7 +32,7 @@ fn unescape(text: &str) -> String {
 }
 
 /// Lines longer than 75 bytes are folded, as the standard asks.
-fn fold(line: &str, out: &mut String) {
+pub(crate) fn fold(line: &str, out: &mut String) {
     let mut count = 0;
     for c in line.chars() {
         if count + c.len_utf8() > 74 {
@@ -45,7 +45,7 @@ fn fold(line: &str, out: &mut String) {
     out.push_str("\r\n");
 }
 
-fn utc_stamp(t: DateTime<Utc>) -> String {
+pub(crate) fn utc_stamp(t: DateTime<Utc>) -> String {
     t.format("%Y%m%dT%H%M%SZ").to_string()
 }
 
@@ -185,13 +185,13 @@ pub fn export(data: &AppData) -> String {
 }
 
 /// One property line: name, parameters, value.
-struct Prop {
-    name: String,
-    params: Vec<(String, String)>,
-    value: String,
+pub(crate) struct Prop {
+    pub(crate) name: String,
+    pub(crate) params: Vec<(String, String)>,
+    pub(crate) value: String,
 }
 
-fn unfold(text: &str) -> Vec<String> {
+pub(crate) fn unfold(text: &str) -> Vec<String> {
     let mut lines: Vec<String> = Vec::new();
     for raw in text.split('\n') {
         let raw = raw.strip_suffix('\r').unwrap_or(raw);
@@ -206,7 +206,7 @@ fn unfold(text: &str) -> Vec<String> {
     lines
 }
 
-fn prop(line: &str) -> Option<Prop> {
+pub(crate) fn prop(line: &str) -> Option<Prop> {
     // The value starts after the first colon that is not inside quotes.
     let mut quoted = false;
     let mut split = None;
@@ -237,7 +237,7 @@ fn prop(line: &str) -> Option<Prop> {
 
 /// A date or date-time value, in local time. `None` for the date when the
 /// value is a whole day.
-fn when(p: &Prop) -> Option<(NaiveDate, Option<NaiveTime>)> {
+pub(crate) fn when(p: &Prop) -> Option<(NaiveDate, Option<NaiveTime>)> {
     let v = p.value.trim();
     if p.params.iter().any(|(k, v)| k == "VALUE" && v == "DATE") || v.len() == 8 {
         return NaiveDate::parse_from_str(v, "%Y%m%d")
@@ -260,7 +260,7 @@ fn when(p: &Prop) -> Option<(NaiveDate, Option<NaiveTime>)> {
     Some((t.date(), Some(t.time())))
 }
 
-fn duration_of(text: &str) -> Option<Duration> {
+pub(crate) fn duration_of(text: &str) -> Option<Duration> {
     // PT1H30M, P1D, -PT15M
     let t = text.trim().trim_start_matches(['-', '+']);
     let t = t.strip_prefix('P')?;

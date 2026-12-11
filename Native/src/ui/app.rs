@@ -299,6 +299,11 @@ pub struct App {
     /// Sync through Dropbox or WebDAV, while it is switched on.
     pub(crate) cloud: Option<crate::cloud::Sync>,
     pub cloud_ui: super::cloud::CloudUi,
+    /// Two-way sync with a CalDAV calendar, while it is switched on.
+    pub(crate) caldav: Option<crate::cloud::caldav::Sync>,
+    pub caldav_ui: super::caldav::CalDavUi,
+    /// Other apps' events in the synced calendar, shown like followed calendars.
+    pub(crate) caldav_events: Vec<crate::core::model::CalendarEvent>,
     /// When the data file was last written by this window.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
@@ -389,6 +394,9 @@ impl App {
             sync: None,
             cloud: None,
             cloud_ui: Default::default(),
+            caldav: None,
+            caldav_ui: Default::default(),
+            caldav_events: Vec::new(),
             file_written: None,
             last_file_check: Instant::now(),
             web_seen: 0,
@@ -490,6 +498,9 @@ impl App {
         }
         if let Some(cloud) = &mut self.cloud {
             cloud.publish(&self.data);
+        }
+        if let Some(caldav) = &self.caldav {
+            caldav.publish(crate::core::caldav::snapshot(&self.data));
         }
         if let Some(store) = &self.store {
             let result = store.save(&self.data);
@@ -1037,6 +1048,10 @@ impl App {
                 // paired devices cannot send the deleted tasks straight back.
                 settings.sync.enabled = false;
                 settings.cloud.enabled = false;
+                // Calendar sync would delete the tasks' events too: stop it
+                // and forget which item was which.
+                settings.caldav.enabled = false;
+                settings.caldav.links.clear();
                 if let Some(store) = &self.store {
                     store.remove_all_attachments();
                 }
@@ -1305,6 +1320,7 @@ impl App {
         self.lang_tick(ctx);
         self.sync_tick(ctx);
         self.cloud_tick(ctx);
+        self.caldav_tick(ctx);
         self.files_tick();
         self.focus_tick(ctx);
         self.plan_day_tick();

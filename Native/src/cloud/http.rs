@@ -11,6 +11,9 @@ pub struct Request {
     pub url: String,
     pub headers: Vec<(String, String)>,
     pub body: Vec<u8>,
+    /// Follow redirects (the desktop app). CalDAV follows them itself, to
+    /// keep the method and the sign-in across them.
+    pub follow: bool,
 }
 
 impl Request {
@@ -20,6 +23,7 @@ impl Request {
             url: url.into(),
             headers: Vec::new(),
             body: Vec::new(),
+            follow: true,
         }
     }
     pub fn form(url: &str, body: String) -> Request {
@@ -58,9 +62,10 @@ mod imp {
     use super::*;
     use std::sync::{Arc, OnceLock};
 
-    fn agent() -> &'static ureq::Agent {
+    fn agent(follow: bool) -> &'static ureq::Agent {
         static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
-        AGENT.get_or_init(|| {
+        static STAY: OnceLock<ureq::Agent> = OnceLock::new();
+        (if follow { &AGENT } else { &STAY }).get_or_init(|| {
             let tls = ureq::tls::TlsConfig::builder()
                 .unversioned_rustls_crypto_provider(Arc::new(
                     // ring builds everywhere without extra tools.
@@ -70,6 +75,9 @@ mod imp {
                 .build();
             ureq::Agent::config_builder()
                 .http_status_as_error(false)
+                // WebDAV and CalDAV: MKCOL, PROPFIND, REPORT, MKCALENDAR.
+                .allow_non_standard_methods(true)
+                .max_redirects(if follow { 10 } else { 0 })
                 .timeout_global(Some(Duration::from_secs(60)))
                 .tls_config(tls)
                 .user_agent(concat!("Dolisty/", env!("CARGO_PKG_VERSION")))
@@ -86,7 +94,7 @@ mod imp {
             builder = builder.header(k, v);
         }
         let request = builder.body(req.body).map_err(|e| e.to_string())?;
-        let mut response = agent().run(request).map_err(|e| match e {
+        let mut response = agent(req.follow).run(request).map_err(|e| match e {
             ureq::Error::Io(e) => e.to_string(),
             e => e.to_string(),
         })?;

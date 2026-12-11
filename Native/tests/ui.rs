@@ -960,3 +960,68 @@ fn the_mac_key_symbols_draw() {
     t.steps();
     assert!(t.has_text("⇧⌘Z"));
 }
+
+#[test]
+fn calendar_sync_finds_calendars_and_starts() {
+    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Calendar sync"));
+    assert_eq!(t.app().caldav_ui.server, "https://caldav.icloud.com");
+    t.click("Fastmail");
+    assert_eq!(t.app().caldav_ui.server, "https://caldav.fastmail.com");
+    // A live server when one is given (see tests/caldav.rs), else one that
+    // does not answer.
+    let live = std::env::var("DOLISTY_CALDAV_TEST").ok();
+    let (server, user, password) = match &live {
+        Some(url) => {
+            let (scheme, rest) = url.split_once("://").unwrap();
+            let (auth, host) = rest.rsplit_once('@').unwrap_or(("", rest));
+            let (u, p) = auth.split_once(':').unwrap_or((auth, ""));
+            (format!("{scheme}://{host}"), u.to_string(), p.to_string())
+        }
+        None => ("http://127.0.0.1:9/".into(), "me".into(), "pw".into()),
+    };
+    t.click("Other");
+    t.app().caldav_ui.server = server;
+    t.app().caldav_ui.user = user;
+    t.app().caldav_ui.password = password;
+    t.steps();
+    t.click("Find calendars");
+    let wait = |t: &mut T| {
+        let start = std::time::Instant::now();
+        while t.app().caldav_ui.found.is_none() && t.app().caldav_ui.error.is_none() {
+            assert!(start.elapsed() < std::time::Duration::from_secs(20));
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            t.steps();
+        }
+        t.steps();
+    };
+    wait(&mut t);
+    if live.is_none() {
+        assert!(t.app().caldav_ui.error.is_some(), "the failed search is shown");
+        assert!(!t.app().data.settings.caldav.enabled);
+        return;
+    }
+    let before = t.app().caldav_ui.found.as_ref().unwrap().calendars.len();
+    t.click("Make a new Dolisty calendar");
+    let start = std::time::Instant::now();
+    while t.app().caldav_ui.found.as_ref().unwrap().calendars.len() == before {
+        assert!(start.elapsed() < std::time::Duration::from_secs(20));
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        t.steps();
+    }
+    t.steps();
+    t.click("To-dos, with their tick");
+    t.click("Start calendar sync");
+    let s = t.app().data.settings.caldav.clone();
+    assert!(s.enabled);
+    assert_eq!(s.kind, "todo");
+    assert!(s.calendar_url.contains("dolisty-"));
+    assert!(t.has("Stop calendar sync"));
+    t.click("Stop calendar sync");
+    assert!(!t.app().data.settings.caldav.enabled);
+    let _ = std::process::Command::new("curl")
+        .args(["-s", "-u", &format!("{}:{}", s.user, s.password), "-X", "DELETE", &s.calendar_url])
+        .status();
+}

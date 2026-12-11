@@ -30,7 +30,7 @@ default = ["gui"]
 gui = ["cloud", "dep:eframe", "dep:image", "dep:open", "dep:rfd", "dep:global-hotkey", "dep:raw-window-handle", "dep:tray-icon", "dep:windows-sys", "dep:windows", "dep:arboard", "dep:objc2", "dep:block2", "dep:objc2-foundation", "dep:objc2-app-kit", "dep:objc2-user-notifications"]
 # Sync through Dropbox or WebDAV (src/cloud). The desktop app talks HTTPS
 # with ureq; the web app uses the browser's fetch.
-cloud = ["dep:ureq", "dep:rustls", "dep:pollster"]
+cloud = ["dep:ureq", "dep:rustls", "dep:pollster", "dep:roxmltree"]
 
 [dependencies]
 eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit", "default_fonts"], optional = true }
@@ -48,6 +48,8 @@ hmac = "0.13"
 getrandom = "0.3"
 # Instant and SystemTime that also work in the browser.
 web-time = "1"
+# CalDAV answers (src/cloud/caldav.rs).
+roxmltree = { version = "0.21", optional = true }
 
 # The desktop app: window system, file dialogs, network sync, global shortcut.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

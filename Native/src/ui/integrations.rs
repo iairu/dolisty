@@ -16,7 +16,7 @@ impl App {
         self.read_calendars(true);
     }
 
-    fn read_calendars(&mut self, fetch: bool) {
+    pub(crate) fn read_calendars(&mut self, fetch: bool) {
         let mut events = Vec::new();
         let mut errors = Vec::new();
         for path in self.data.settings.calendar_files.clone() {
@@ -54,6 +54,8 @@ impl App {
                 }
             }
         }
+        // The synced CalDAV calendar's own events.
+        events.extend(self.caldav_events.iter().cloned());
         self.data.calendar_events = events;
         if fetch {
             self.calendars_read = Some((Instant::now(), self.data.settings.calendar_files.clone()));

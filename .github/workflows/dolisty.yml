@@ -61,6 +61,17 @@ jobs:
         run: >
           sudo apt-get update && sudo apt-get install -y
           xvfb libxkbcommon-x11-0 libegl1 libgl1-mesa-dri
+      # A real CalDAV server for the two-way calendar sync tests
+      # (tests/caldav.rs and the Settings test in tests/ui.rs).
+      - name: Start a CalDAV server (Radicale)
+        run: |
+          pip install --quiet radicale
+          printf 'tester:secret\n' > "$RUNNER_TEMP/users"
+          python3 -m radicale --server-hosts 127.0.0.1:5232 --auth-type htpasswd \
+            --auth-htpasswd-filename "$RUNNER_TEMP/users" --auth-htpasswd-encryption plain \
+            --storage-filesystem-folder "$RUNNER_TEMP/collections" > "$RUNNER_TEMP/radicale.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:5232/ && break; sleep 1; done
+          echo "DOLISTY_CALDAV_TEST=http://tester:secret@127.0.0.1:5232/" >> "$GITHUB_ENV"
       - name: Unit and UI tests
         working-directory: Native
         run: cargo test --locked
