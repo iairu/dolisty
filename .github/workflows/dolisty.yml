@@ -10,7 +10,6 @@ name: Dolisty
 # builds.yml once all of CI has passed (Scripts/release_dolisty.sh still builds one locally). The
 # release job below only runs if someone starts this workflow by hand on a
 # "dolisty-v<version>" tag.
-# The older Tauri build keeps its own workflow (release.yml, tags v*).
 #
 # CI does not run on feature branches, feature PRs or pushes to develop:
 # builds.yml runs this workflow, with every job, only on develop -> master
