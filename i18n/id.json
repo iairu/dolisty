@@ -939,5 +939,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 sampai p4 mengatur prioritas, #nama sebuah proyek, @nama sebuah label, +nama untuk siapa. Tanggal dan pengulangan dibaca dari teks (dalam bahasa Inggris).",
   "Dolisty cannot open {link}.": "Dolisty tidak dapat membuka {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty tidak dapat membaca {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Di Mac, Anda juga dapat membuka file .eml dengan Dolisty, menjatuhkannya ke Dolisty di Dock, atau memilih teks di aplikasi apa pun lalu memilih \"Save to Dolisty\" dari menu Layanan aplikasi itu."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Di Mac, Anda juga dapat membuka file .eml dengan Dolisty, menjatuhkannya ke Dolisty di Dock, atau memilih teks di aplikasi apa pun lalu memilih \"Save to Dolisty\" dari menu Layanan aplikasi itu.",
+  "Add this subtask; Undo takes it back": "Tambahkan subtugas ini; Urungkan membatalkannya",
+  "Clear the notes: {tasks}": "Hapus catatan: {tasks}",
+  "Edit tags": "Edit tag",
+  "Notes of {tasks}: {notes}": "Catatan {tasks}: {notes}",
+  "Reschedule what is overdue": "Jadwalkan ulang yang terlambat",
+  "Subtask of {task}: {title}": "Subtugas dari {task}: {title}",
+  "Tag {tasks} with {tags}": "Beri tag {tags} pada {tasks}",
+  "Untag {tags} from {tasks}": "Hapus tag {tags} dari {tasks}"
 }

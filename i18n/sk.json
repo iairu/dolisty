@@ -1061,5 +1061,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 až p4 nastaví prioritu, #názov projekt, @názov štítok, +meno komu je určená. Dátumy a opakovania sa čítajú z textu (po anglicky).",
   "Dolisty cannot open {link}.": "Dolisty nedokáže otvoriť {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty nemohol prečítať {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Na Macu môžete súbor .eml otvoriť aj v Dolisty, pustiť ho na Dolisty v Docku, alebo v ľubovoľnej aplikácii označiť text a v jej ponuke Služby zvoliť „Save to Dolisty“."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Na Macu môžete súbor .eml otvoriť aj v Dolisty, pustiť ho na Dolisty v Docku, alebo v ľubovoľnej aplikácii označiť text a v jej ponuke Služby zvoliť „Save to Dolisty“.",
+  "Add this subtask; Undo takes it back": "Pridať túto podúlohu; Späť ju vráti",
+  "Clear the notes: {tasks}": "Vymazať poznámky: {tasks}",
+  "Edit tags": "Upraviť štítky",
+  "Notes of {tasks}: {notes}": "Poznámky k {tasks}: {notes}",
+  "Reschedule what is overdue": "Preplánovať, čo je po termíne",
+  "Subtask of {task}: {title}": "Podúloha k {task}: {title}",
+  "Tag {tasks} with {tags}": "Označiť {tasks} štítkami {tags}",
+  "Untag {tags} from {tasks}": "Odobrať {tags} z {tasks}"
 }

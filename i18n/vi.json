@@ -939,5 +939,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 đến p4 đặt mức ưu tiên, #tên là dự án, @tên là nhãn, +tên là việc của ai. Ngày và lặp lại được đọc từ văn bản (tiếng Anh).",
   "Dolisty cannot open {link}.": "Dolisty không thể mở {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty không thể đọc {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Trên Mac, bạn cũng có thể mở tệp .eml bằng Dolisty, thả nó lên Dolisty trong Dock, hoặc chọn văn bản trong bất kỳ ứng dụng nào và chọn \"Save to Dolisty\" từ menu Dịch vụ của ứng dụng đó."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Trên Mac, bạn cũng có thể mở tệp .eml bằng Dolisty, thả nó lên Dolisty trong Dock, hoặc chọn văn bản trong bất kỳ ứng dụng nào và chọn \"Save to Dolisty\" từ menu Dịch vụ của ứng dụng đó.",
+  "Add this subtask; Undo takes it back": "Thêm việc con này; Hoàn tác sẽ gỡ nó",
+  "Clear the notes: {tasks}": "Xóa ghi chú: {tasks}",
+  "Edit tags": "Sửa thẻ",
+  "Notes of {tasks}: {notes}": "Ghi chú của {tasks}: {notes}",
+  "Reschedule what is overdue": "Lên lịch lại việc quá hạn",
+  "Subtask of {task}: {title}": "Việc con của {task}: {title}",
+  "Tag {tasks} with {tags}": "Gắn thẻ {tags} cho {tasks}",
+  "Untag {tags} from {tasks}": "Gỡ thẻ {tags} khỏi {tasks}"
 }

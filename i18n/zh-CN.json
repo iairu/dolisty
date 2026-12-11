@@ -939,5 +939,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 至 p4 设置优先级,#名称 设置项目,@名称 设置标签,+名字 设置负责人。日期和重复规则从文本中读取(英文)。",
   "Dolisty cannot open {link}.": "Dolisty 无法打开 {link}。",
   "Dolisty could not read {name}: {error}": "Dolisty 无法读取 {name}：{error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "在 Mac 上，你还可以用 Dolisty 打开 .eml 文件、把它拖到程序坞中的 Dolisty 上，或在任意 App 中选中文本，然后从该 App 的“服务”菜单中选择“Save to Dolisty”。"
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "在 Mac 上，你还可以用 Dolisty 打开 .eml 文件、把它拖到程序坞中的 Dolisty 上，或在任意 App 中选中文本，然后从该 App 的“服务”菜单中选择“Save to Dolisty”。",
+  "Add this subtask; Undo takes it back": "添加此子任务；撤销可将其移除",
+  "Clear the notes: {tasks}": "清除备注：{tasks}",
+  "Edit tags": "编辑标签",
+  "Notes of {tasks}: {notes}": "{tasks} 的备注：{notes}",
+  "Reschedule what is overdue": "重新安排逾期任务",
+  "Subtask of {task}: {title}": "{task} 的子任务：{title}",
+  "Tag {tasks} with {tags}": "为 {tasks} 添加标签 {tags}",
+  "Untag {tags} from {tasks}": "从 {tasks} 移除标签 {tags}"
 }

@@ -1021,5 +1021,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 से p4 प्राथमिकता तय करता है, #नाम प्रोजेक्ट, @नाम टैग, +नाम किसके लिए है। तारीखें और दोहराव टेक्स्ट से पढ़े जाते हैं (अंग्रेज़ी में)।",
   "Dolisty cannot open {link}.": "Dolisty {link} नहीं खोल सकता।",
   "Dolisty could not read {name}: {error}": "Dolisty {name} नहीं पढ़ सका: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac पर आप .eml फ़ाइल को Dolisty से भी खोल सकते हैं, उसे Dock में Dolisty पर छोड़ सकते हैं, या किसी भी ऐप में टेक्स्ट चुनकर उस ऐप के Services मेनू से \"Save to Dolisty\" चुन सकते हैं।"
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac पर आप .eml फ़ाइल को Dolisty से भी खोल सकते हैं, उसे Dock में Dolisty पर छोड़ सकते हैं, या किसी भी ऐप में टेक्स्ट चुनकर उस ऐप के Services मेनू से \"Save to Dolisty\" चुन सकते हैं।",
+  "Add this subtask; Undo takes it back": "यह उप-कार्य जोड़ें; पूर्ववत करने से यह हट जाएगा",
+  "Clear the notes: {tasks}": "नोट्स साफ़ करें: {tasks}",
+  "Edit tags": "टैग संपादित करें",
+  "Notes of {tasks}: {notes}": "{tasks} के नोट्स: {notes}",
+  "Reschedule what is overdue": "जो देर से है उसे फिर से शेड्यूल करें",
+  "Subtask of {task}: {title}": "{task} का उप-कार्य: {title}",
+  "Tag {tasks} with {tags}": "{tasks} पर {tags} टैग लगाएँ",
+  "Untag {tags} from {tasks}": "{tasks} से {tags} हटाएँ"
 }

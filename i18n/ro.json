@@ -1049,5 +1049,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1–p4 setează prioritatea, #nume un proiect, @nume o etichetă, +nume pentru cine este. Datele și repetările sunt citite din text (în engleză).",
   "Dolisty cannot open {link}.": "Dolisty nu poate deschide {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty nu a putut citi {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Pe un Mac poți și să deschizi un fișier .eml cu Dolisty, să-l tragi pe Dolisty în Dock sau să selectezi text în orice aplicație și să alegi „Save to Dolisty” din meniul Servicii al acelei aplicații."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Pe un Mac poți și să deschizi un fișier .eml cu Dolisty, să-l tragi pe Dolisty în Dock sau să selectezi text în orice aplicație și să alegi „Save to Dolisty” din meniul Servicii al acelei aplicații.",
+  "Add this subtask; Undo takes it back": "Adaugă această subsarcină; Anulare o retrage",
+  "Clear the notes: {tasks}": "Șterge notițele: {tasks}",
+  "Edit tags": "Editează etichetele",
+  "Notes of {tasks}: {notes}": "Notițele pentru {tasks}: {notes}",
+  "Reschedule what is overdue": "Reprogramează ce e întârziat",
+  "Subtask of {task}: {title}": "Subsarcină a {task}: {title}",
+  "Tag {tasks} with {tags}": "Etichetează {tasks} cu {tags}",
+  "Untag {tags} from {tasks}": "Scoate {tags} de la {tasks}"
 }

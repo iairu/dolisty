@@ -1021,5 +1021,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1 till p4 anger prioritet, #namn ett projekt, @namn en etikett, +namn vem den är till. Datum och upprepningar läses ur texten (på engelska).",
   "Dolisty cannot open {link}.": "Dolisty kan inte öppna {link}.",
   "Dolisty could not read {name}: {error}": "Dolisty kunde inte läsa {name}: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "På en Mac kan du också öppna en .eml-fil med Dolisty, släppa den på Dolisty i Dock eller markera text i valfri app och välja ”Save to Dolisty” i appens Tjänster-meny."
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "På en Mac kan du också öppna en .eml-fil med Dolisty, släppa den på Dolisty i Dock eller markera text i valfri app och välja ”Save to Dolisty” i appens Tjänster-meny.",
+  "Add this subtask; Undo takes it back": "Lägg till den här deluppgiften; Ångra tar bort den",
+  "Clear the notes: {tasks}": "Rensa anteckningarna: {tasks}",
+  "Edit tags": "Redigera taggar",
+  "Notes of {tasks}: {notes}": "Anteckningar för {tasks}: {notes}",
+  "Reschedule what is overdue": "Planera om det som är försenat",
+  "Subtask of {task}: {title}": "Deluppgift till {task}: {title}",
+  "Tag {tasks} with {tags}": "Tagga {tasks} med {tags}",
+  "Untag {tags} from {tasks}": "Ta bort {tags} från {tasks}"
 }

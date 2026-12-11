@@ -939,5 +939,13 @@
   "p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.": "p1〜p4 で優先度、#名前 でプロジェクト、@名前 でタグ、+名前 で担当を設定します。日付と繰り返しは文中から読み取られます(英語)。",
   "Dolisty cannot open {link}.": "Dolisty は {link} を開けません。",
   "Dolisty could not read {name}: {error}": "Dolisty は {name} を読み込めませんでした: {error}",
-  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac では、.eml ファイルを Dolisty で開いたり、Dock の Dolisty にドロップしたり、任意のアプリでテキストを選択してそのアプリの「サービス」メニューから「Save to Dolisty」を選んだりすることもできます。"
+  "On a Mac you can also open an .eml file with Dolisty, drop it on Dolisty in the Dock, or select text in any app and choose Save to Dolisty from that app's Services menu.": "Mac では、.eml ファイルを Dolisty で開いたり、Dock の Dolisty にドロップしたり、任意のアプリでテキストを選択してそのアプリの「サービス」メニューから「Save to Dolisty」を選んだりすることもできます。",
+  "Add this subtask; Undo takes it back": "このサブタスクを追加（元に戻すで取り消せます）",
+  "Clear the notes: {tasks}": "メモを消去: {tasks}",
+  "Edit tags": "タグを編集",
+  "Notes of {tasks}: {notes}": "{tasks} のメモ: {notes}",
+  "Reschedule what is overdue": "期限切れのタスクを再スケジュール",
+  "Subtask of {task}: {title}": "{task} のサブタスク: {title}",
+  "Tag {tasks} with {tags}": "{tasks} に {tags} を付ける",
+  "Untag {tags} from {tasks}": "{tasks} から {tags} を外す"
 }
