@@ -9,9 +9,8 @@ fn re(p: &str) -> Regex {
 }
 
 static AMPM: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b([ap])\.\s?m\.?"));
-static PRIORITY: LazyLock<Regex> = LazyLock::new(|| {
-    re(r"(?i)\b(?:priority|prio)\s+(one|two|three|four|1|2|3|4)\b")
-});
+static PRIORITY: LazyLock<Regex> =
+    LazyLock::new(|| re(r"(?i)\b(?:priority|prio)\s+(one|two|three|four|1|2|3|4)\b"));
 static URGENT: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)\b(?:high priority|urgent)\b"));
 static PROJECT: LazyLock<Regex> =
     LazyLock::new(|| re(r"(?i)\b(?:hashtag|hash|in project|project)\s+([\p{L}\p{N}_\-]+)"));
@@ -71,8 +70,17 @@ mod tests {
 
     #[test]
     fn spoken_text_becomes_quick_add_text() {
-        assert_eq!(normalise_spoken("call Anna tomorrow at 9 a.m. priority one."), "Call Anna tomorrow at 9am p1");
-        assert_eq!(normalise_spoken("Gym at 6 PM hashtag health"), "Gym at 6pm #health");
-        assert_eq!(normalise_spoken("pay rent at 5 o'clock tag home"), "Pay rent at 5:00 @home");
+        assert_eq!(
+            normalise_spoken("call Anna tomorrow at 9 a.m. priority one."),
+            "Call Anna tomorrow at 9am p1"
+        );
+        assert_eq!(
+            normalise_spoken("Gym at 6 PM hashtag health"),
+            "Gym at 6pm #health"
+        );
+        assert_eq!(
+            normalise_spoken("pay rent at 5 o'clock tag home"),
+            "Pay rent at 5:00 @home"
+        );
     }
 }

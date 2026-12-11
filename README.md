@@ -67,6 +67,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * [Languages](#languages)
 * [Sync](#sync)
 * [Cloud sync (Dropbox, WebDAV)](#cloud-sync-dropbox-webdav)
+* [Shared projects](#shared-projects)
 * [Your data and privacy](#your-data-and-privacy)
 * [Build from source](#build-from-source)
 * [Roadmap](#roadmap)
@@ -189,7 +190,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **97%** | `███████████████████░` | 52 | 1 |
+| **Dolisty** | **99%** | `████████████████████` | 53 | 1 |
 | TickTick | 93% | `███████████████████░` | 48 | 4 |
 | Todoist | 87% | `█████████████████░░░` | 46 | 2 |
 | Notion | 75% | `███████████████░░░░░` | 34 | 13 |
@@ -210,12 +211,12 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
 | Views | 9 | **8.5** 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
-| Platforms and data | 10 | **9** | 9.5 🏆 | 9.5 🏆 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 8.5 | 8.5 |
+| Platforms and data | 10 | **10** 🏆 | 9.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 8.5 | 8.5 |
 | Interface | 6 | **6** 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 | 5 | 3.5 | 5.5 | 5.5 | 5 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** External calendar sync (partly) · Sharing and assignees.
+**Dolisty missing or partial:** External calendar sync (partly).
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -273,7 +274,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Works without an account, data stays local | ● | ◐ | ◐ | ◐ | ● | ◐ | ○ | ○ | ◐ | ○ | ○ |
 | Export and backups | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ○ | ● | ● |
 | Import from other apps | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ● |
-| Sharing and assignees | ○ | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
+| Sharing and assignees | ● | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
 | API, automation or integrations | ● | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ● | ● |
 | Widgets, tray or menu bar | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● |
 | **Interface** | | | | | | | | | | | |
@@ -286,9 +287,9 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 **Notes**
 
-* **Quick add with natural language:** Dolisty parses dates, times, p1–p4, #project, @tag and repeats. Things parses dates only. Reminders and Notion (@today) read dates.
+* **Quick add with natural language:** Dolisty parses dates, times, p1–p4, #project, @tag, +assignee and repeats. Things parses dates only. Reminders and Notion (@today) read dates.
 * **Global quick-add hotkey from any app:** Dolisty: Ctrl+Alt+Space by default, and you can change it. Reminders adds from Control Center, the Action button or Siri. OneNote and Evernote have quick-note shortcuts.
-* **Capture from email, browser or chat apps:** Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux and web apps), sharing from other apps on Android and to the installed web app, and emails dropped on the window as .eml files. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
+* **Capture from email, browser or chat apps:** Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux, Mac and web apps), a Save to Dolisty item in the Mac Services menu, sharing from other apps on Android and to the installed web app, and emails as .eml files dropped on the window or opened with the Mac app. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
 * **Voice or AI capture:** Dolisty phones turn speech into tasks on the device, and the desktop assistant suggests tasks. Todoist has Ramble and Extract tasks, and TickTick has AI Voice Add. Things only works through Siri Shortcuts.
 * **Task and project templates:** Things duplicates projects or uses Shortcuts.
 * **Folders or groups of projects:** Dolisty project groups, Things areas, To Do list groups.
@@ -326,6 +327,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Works without an account, data stays local:** Reminders works on-device without iCloud.
 * **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
+* **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
 * **API, automation or integrations:** Dolisty has a command line (add, list, done, import, export), dolisty:add links, and an MCP server so Claude can read and manage tasks once you turn it on. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
 * **Undo and redo:** Dolisty logs every change and can undo it.
@@ -387,12 +389,13 @@ Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
 * **Bulk actions:** multi-select to move tasks between projects and sections or delete them, subtasks included.
 * **Undo and redo** for every change, from a tick to a deleted project, and a History Log of what happened.
 * **Templates** for projects and tasks, and a **Logbook** of everything you have finished.
+* **Shared projects and assignees:** share a project with other people through an encrypted file in a WebDAV folder you all reach, assign tasks with `+Anna`, see who wrote each comment, and filter with `assigned to me`. See [Shared projects](#shared-projects).
 
 ### Organisation and views
 
 * **Projects → sections → tasks**, with projects grouped into project groups. Drag tasks, sections and whole projects between them.
 * **Smart views:** Inbox, Today (with overdue), Upcoming and Someday.
-* **Tags** with sidebar multi-tag filtering, and **saved filters** with a query language: `(today | overdue) & p1`, `@work & !#Errands`. Conditions cover dates, deadlines, priorities, projects, sections, tags, repeats, notes, files and more.
+* **Tags** with sidebar multi-tag filtering, and **saved filters** with a query language: `(today | overdue) & p1`, `@work & !#Errands`. Conditions cover dates, deadlines, priorities, projects, sections, tags, assignees (`assigned to me`, `+Anna`, `unassigned`), repeats, notes, files and more.
 * **List, Board and Calendar** for every project and view, switched with two keys. The calendar has a month view and an hourly **week timetable** with an all-day row; drop a task on an hour to move it, or double-click a slot to add one there. Tasks with a duration fill their length, and events from subscribed `.ics` files show alongside.
 * **Eisenhower matrix** and a **five-week timeline**.
 * **Group** by date, project, section, priority or none, and **sort** manually or automatically.
@@ -415,7 +418,7 @@ Found a problem? [Open an issue](https://github.com/iairu/dolisty/issues).
 ### Desktop
 
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
-* **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too). Emails saved as `.eml` files can be dropped on the window. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
+* **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux, Mac or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too, and which start Dolisty when it is closed). Emails saved as `.eml` files can be dropped on the window. On a Mac, an `.eml` can also be opened with Dolisty from Finder or dropped on its Dock icon, and *Save to Dolisty* in any app's Services menu (or right-click menu) saves the selected text. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
 * **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
 * **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
@@ -451,6 +454,7 @@ Press <kbd>Q</kbd> anywhere and write one line. Dolisty reads the details out of
 | `#Work` | project |
 | `#"Home Renovation"` | project with spaces (an existing project also works without quotes) |
 | `@errands` | tag |
+| `+Anna` | who the task is for (in a shared project) |
 | `every 3 days`, `every friday`, `every weekday at 10:30am` | repeat |
 | `{friday}` | deadline, apart from the due date |
 | `for 45 min`, `for 1h30m` | duration |
@@ -577,9 +581,29 @@ For devices that are not on the same network, and for the [web app](#web-app), D
 2. Type a passphrase, the same on every device. It encrypts your data before it leaves the device (PBKDF2-SHA256, 600,000 rounds, then ChaCha20-Poly1305), so the provider only stores bytes it cannot read. Nobody can recover a forgotten passphrase.
 3. **Dropbox:** click *Sign in with Dropbox* and allow Dolisty. The web app comes straight back; the desktop app asks you to paste the code Dropbox shows. Dolisty only gets its own folder (*Apps* in your Dropbox), never the rest. **WebDAV:** type the folder's address, user name and an app password, and click *Connect*. For the web app, the server must allow the page's origin (CORS).
 
+**Your own Dropbox app (optional).** Dropbox lets an app link only a limited number of people until it approves the app for production. If signing in to Dropbox fails for that reason, open *Use your own Dropbox app* under the sign-in button and make one for yourself in the [Dropbox App Console](https://www.dropbox.com/developers/apps):
+
+1. *Create app* → *Scoped access* → *App folder*. Any name without the word "Dropbox" (Dropbox's naming rules), for example "Dolisty sync Anna".
+2. *Permissions* tab: tick `files.content.read` and `files.content.write`, then *Submit*.
+3. *Settings* tab: leave *Allow public clients (PKCE)* on. The desktop, Android, iPhone and Mac apps need no redirect URI (Dropbox shows a code to paste). The web app needs its own address under *OAuth 2 Redirect URIs* (for the hosted one, `https://dolisty.app/app/`); Settings shows the exact address.
+4. Copy the *App key* (never the App secret) into Dolisty, on every device. Each Dropbox app has its own folder (*Apps/&lt;your app's name&gt;*), so devices on different apps do not see each other's file.
+
+The app stays in development status, which is fine: it is linked only to your own account. The key is kept with the sign-in and stays when you sign out.
+
 Dolisty keeps one file, `dolisty.sync`, in that folder. Each device reads it every 30 seconds and a few seconds after you change something, merges it with its own copy exactly like network sync (the newest edit of each record wins), and writes the result back only if nobody else wrote in the meantime. A device with the wrong passphrase refuses the file and never overwrites it. Settings and attached files are not synced. The sign-in token stays in that device's settings.
 
 Why these two: Dropbox is the only big provider whose sign-in works entirely in a browser with no server of ours (OAuth with PKCE, CORS on the API) and stays signed in. Google Drive's browser sign-in needs a server-held secret or a new sign-in every hour, OneDrive signs browser apps out every 24 hours, MEGA has no OAuth (it would need your password), and iCloud needs Apple's paid developer program. WebDAV covers everyone who hosts their own. Builds can use their own Dropbox app with `DOLISTY_DROPBOX_KEY=<app key>`.
+
+## Shared projects
+
+A project can be shared with other people, each using their own Dolisty on any platform. There is still no Dolisty server and no account: the project lives in one encrypted file in a WebDAV folder every member can reach, such as a shared Nextcloud folder or a NAS.
+
+1. Set **Your name** under **Settings → Shared projects**, so the others see who wrote a comment and who a task is for.
+2. Open a project's menu and choose **Share project…**. Type the file's address (for example `https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty`; a folder address uses `dolisty.share` in it), the user name and app password, and a passphrase.
+3. Send the address and the passphrase to the others. They choose **Join a shared project…** in Settings, sign in to the same server, and the project appears.
+
+Only that project's tasks, sections and comments go into the file, encrypted like cloud sync. Each change is merged task by task (the newest edit wins), deletions stay inside the project, and a task moved out of it leaves the others' copies. Type `+Anna` in quick add or pick a person in the task window to assign a task; `assigned to me` and `unassigned` work in filters, and the command line and MCP server show and set the assignee. Sharing runs while the app is open, and on the phones while it is on screen. Dropbox app folders cannot be shared, so sharing needs WebDAV.
+
 
 ## Your data and privacy
 
@@ -640,7 +664,7 @@ Work happens on feature branches, which are squash-merged into `develop`; `devel
 
 - **Pull requests and feature branches** run only the basic checks: unit and UI tests, Clippy, the phone core's tests, the WebAssembly compile, and the Swift 5.7 and generated-files check.
 - **Pushes to `develop` and `master`** also build the apps and keep them as workflow artifacts: the Linux AppImage and deb, the Windows MSI (installed and uninstalled on Windows), the Android APK (run on an emulator), the unsigned iPhone IPA (tested on a simulator), the Mac app and its checks, and the screenshots. No other branch gets app artifacts, so to try a build of a feature, merge it into `develop`.
-- **Every push to `master`** is published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`). The first build of a version is tagged `dolisty-v<version>` (the version in `Native/Cargo.toml`), later ones of the same version `dolisty-v<version>-<commit>`.
+- **Releases** come only from a merged `develop` → `master` pull request, published on the [releases page](https://github.com/iairu/dolisty/releases) once all of that CI has passed (`.github/workflows/builds.yml`), as `dolisty-v<version>` (the version in `Native/Cargo.toml`). Other pushes to `master`, such as website changes and hotfixes, are built and tested but publish nothing. Each release needs a new version: bump it on `develop` with `Scripts/version.sh bump` (or `bump minor`, or `set 0.6.0`), which updates the desktop, phone, Android and Apple versions together. The release PR's "Release version" check fails if that version is already released, and the release job refuses to publish a version twice rather than adding a suffix.
 
 ## Roadmap
 
@@ -651,7 +675,7 @@ Next:
 * Publishing the first release (`dolisty-v0.3.0`) with desktop installers, the APK and the `.ipa`.
 * Signed phone builds: Google Play, and TestFlight or the App Store.
 * A notarized macOS `.dmg`, once there is a Developer ID.
-* Sharing lists and tasks with other people.
+* Sharing by invitation, without a folder every member has to reach.
 
 ## Repository layout
 

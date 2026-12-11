@@ -394,14 +394,15 @@ private struct HabitEditor: View {
 
     private func save() {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
-        let fields: [String: Any] = ["name": trimmed, "color": colour, "daysOfWeek": days.sorted()]
+        // The core keeps the days as the desktop does (all seven is every day).
+        let picked = days.sorted().map { Int32($0) }
+        let ok: Bool
         if let h = habit {
-            model.patch("habit", h.id, fields, label: T("Edit"))
+            ok = model.core.editHabit(id: h.id, name: trimmed, colour: colour, days: picked)
         } else {
-            var all = fields
-            all["sortOrder"] = DData.nextOrder((model.data.habits ?? []).map { $0.sortOrder })
-            model.create("habit", all, label: T("Add habit"))
+            ok = model.core.newHabit(name: trimmed, colour: colour, days: picked) != nil
         }
+        if ok { model.changed() }
         dismiss()
     }
 }

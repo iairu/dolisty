@@ -15,6 +15,28 @@ Mobile/
   strings/    the phones' own texts (en.json) -> strings.xml and the Apple apps' Localizable.strings
 ```
 
+## Why native screens on a Rust core (and not the desktop's egui screens)
+
+The phones share the desktop's Rust code for everything that is not a
+screen, and the rule is to keep it that way: anything that decides
+something (dates, repeats, sorting, filters, colours, sync, the data file)
+belongs in `Native/src/core` and reaches the phones through `core/`, so it
+cannot drift. The screens stay Jetpack Compose and SwiftUI on purpose.
+egui does run on Android and iOS, but on a phone it would cost what people
+notice most: the system keyboard's autocorrect, text selection handles and
+dictation, native scrolling and gestures, accessibility (TalkBack,
+VoiceOver), Dynamic Type, and Liquid Glass on iOS 26. The parts that must be
+native anyway (notifications, the Android widget and share target,
+location reminders, voice capture, the iOS share sheet) would remain
+Kotlin and Swift either way.
+
+So a phone file should only draw and call the core. When a screen needs a
+rule that the desktop also has, add it to the core and call it, rather
+than writing it again in Kotlin and Swift. The theme table is an example:
+`Native/src/core/theme.rs` is the one list of themes, the desktop turns it
+into egui colours and the phones read it with `themeList()` and
+`themeFor()`.
+
 ## What the apps do
 
 * Lists: Inbox, Today, Upcoming, Someday, Logbook, projects, saved filters and

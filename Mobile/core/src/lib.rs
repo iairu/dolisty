@@ -13,6 +13,7 @@ use chrono::{Duration, Local, NaiveDate, NaiveDateTime, TimeZone};
 use dolisty::core::model::{AppData, LocationReminder, Task};
 use dolisty::core::ops::{self, AddContext, GroupBy, SortBy, View};
 use dolisty::core::store::Store;
+use dolisty::cloud::shares::Shares;
 use dolisty::cloud::{self, Backend, Pkce};
 use dolisty::core::model::CloudSettings;
 use dolisty::core::sync::{self, Tracker};
@@ -26,10 +27,16 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 mod more;
+mod share;
+pub use share::*;
 mod plan;
 mod assistant;
 pub use assistant::*;
 pub use plan::*;
+mod organize;
+pub use organize::*;
+mod theme;
+pub use theme::*;
 mod voice;
 pub use more::*;
 pub use voice::normalise_spoken;
@@ -73,6 +80,8 @@ pub struct TaskRow {
     pub project_name: String,
     pub project_color: String,
     pub tags: Vec<String>,
+    /// Who it is for in a shared project.
+    pub assignee: Option<String>,
     /// 0 for a top-level task, 1 for its subtasks, and so on.
     pub depth: u32,
     pub subtasks_done: u32,
@@ -167,6 +176,8 @@ pub struct TaskDetail {
     pub project_id: Option<String>,
     pub project_name: String,
     pub tags: Vec<String>,
+    /// Who it is for in a shared project.
+    pub assignee: Option<String>,
     pub reminders: Vec<ReminderItem>,
     /// "Every week", "Every Monday and Friday".
     pub repeat: Option<String>,
@@ -257,6 +268,9 @@ pub struct CloudInfo {
     pub wrong_passphrase: bool,
     /// The sign-in stopped working: sign in again.
     pub signed_out: bool,
+    /// The App key of the person's own Dropbox app, or empty for
+    /// Dolisty's (see [`Dolisty::set_dropbox_app_key`]).
+    pub dropbox_app_key: String,
 }
 
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
@@ -290,6 +304,8 @@ struct State {
     tracker: Tracker,
     sync: Option<net::Sync>,
     cloud: Option<cloud::Sync>,
+    /// Shared projects, while the app is on screen.
+    shares: Shares,
     /// A Dropbox sign-in waiting for the code Dropbox shows.
     pkce: Option<Pkce>,
     /// Undo and redo (this session only, like the desktop).
@@ -314,6 +330,7 @@ impl State {
         if let Some(cloud) = &mut self.cloud {
             cloud.publish(&self.data);
         }
+        self.shares.publish(&self.data);
         if let Err(e) = self.store.save(&self.data) {
             self.note = Some(tf!("Could not save: {error}", error = e));
         }
@@ -329,6 +346,7 @@ impl State {
         let backend = match c.provider.as_str() {
             "dropbox" if !c.dropbox_token.is_empty() => Backend::Dropbox {
                 refresh_token: c.dropbox_token.clone(),
+                app_key: c.dropbox_app_key.clone(),
             },
             "webdav" if !c.webdav_url.trim().is_empty() => Backend::WebDav {
                 folder: c.webdav_url.clone(),
@@ -337,10 +355,7 @@ impl State {
             },
             _ => return None,
         };
-        Some(cloud::Config {
-            backend,
-            passphrase: c.passphrase.clone(),
-        })
+        Some(cloud::Config::own(backend, c.passphrase.clone()))
     }
 
     fn wanted_sync(&self) -> Option<net::Config> {
@@ -389,6 +404,20 @@ impl State {
                 changed = true;
             }
         }
+        // Shared projects run only while the app is on screen, like sync.
+        if !self.active {
+            self.shares = Shares::default();
+        } else if !self.data.settings.shares.is_empty() || !self.shares.is_empty() {
+            let tracker = &mut self.tracker;
+            let took = self.shares.tick(&mut self.data, Arc::new(|| {}), &mut |d| {
+                tracker.stamp(d);
+            });
+            if took.data {
+                self.tracker.stamp(&mut self.data);
+                self.tracker.reset(&self.data);
+            }
+            changed |= took.data || took.settings;
+        }
         if changed {
             if let Some(sync) = &mut self.sync {
                 sync.publish(&self.data);
@@ -396,6 +425,7 @@ impl State {
             if let Some(cloud) = &mut self.cloud {
                 cloud.publish(&self.data);
             }
+            self.shares.publish(&self.data);
             if let Err(e) = self.store.save(&self.data) {
                 self.note = Some(tf!("Could not save: {error}", error = e));
             }
@@ -424,6 +454,7 @@ impl State {
             },
             project_color: project.map(|p| p.color.clone()).unwrap_or_default(),
             tags: t.tags.clone(),
+            assignee: t.assignee.clone(),
             depth,
             subtasks_done: done as u32,
             subtasks_total: total as u32,
@@ -669,6 +700,7 @@ impl State {
             project_id: t.project_id.clone(),
             project_name: d.project_name(t.project_id.as_deref()),
             tags: t.tags.clone(),
+            assignee: t.assignee.clone(),
             reminders,
             repeat: t
                 .recurrence_rule
@@ -789,6 +821,7 @@ impl Dolisty {
             tracker,
             sync: None,
             cloud: None,
+            shares: Shares::default(),
             pkce: None,
             history: History::default(),
             assistant_refs: Vec::new(),
@@ -1373,15 +1406,53 @@ impl Dolisty {
             error: status.error,
             wrong_passphrase: status.wrong_passphrase,
             signed_out: status.signed_out,
+            dropbox_app_key: c.dropbox_app_key.clone(),
         }
+    }
+
+    /// Sign in to Dropbox through the person's own Dropbox app from now on
+    /// (empty: Dolisty's), for when Dolisty's app cannot link more people.
+    /// Only before signing in: a sign-in belongs to the app it was made
+    /// with. Returns an error to show, or `None`.
+    pub fn set_dropbox_app_key(&self, key: String) -> Option<String> {
+        let key = key.trim().to_string();
+        if !cloud::dropbox_key_ok(&key) {
+            return Some(
+                text("That does not look like an App key: it is letters and digits, like 1a2b3c4d5e6f7g8.")
+                    .into(),
+            );
+        }
+        let mut s = self.lock();
+        let c = &s.data.settings.cloud;
+        if c.enabled && !c.dropbox_token.is_empty() && c.dropbox_app_key != key {
+            return Some(text("Turn cloud sync off first, then sign in with the other app.").into());
+        }
+        s.data.settings.cloud.dropbox_app_key = key;
+        s.commit();
+        None
+    }
+
+    /// The steps for making a Dropbox app of one's own, for the phone and
+    /// Mac apps (they need no redirect address: Dropbox shows a code).
+    pub fn own_dropbox_app_steps(&self) -> Vec<String> {
+        [
+            "1. In the Dropbox App Console, choose Create app, then Scoped access and App folder. Name it anything without the word Dropbox, for example \"Dolisty sync\" and your name.",
+            "2. On the Permissions tab, tick files.content.read and files.content.write, then Submit.",
+            "3. Leave Allow public clients on. This app needs no redirect address; the web app needs its own page's address under OAuth 2 Redirect URIs.",
+            "4. Copy the App key from the Settings tab here (never the App secret). Use the same key on every device: each Dropbox app has its own folder, so devices on different apps do not see each other.",
+        ]
+        .into_iter()
+        .map(|step| text(step).to_string())
+        .collect()
     }
 
     /// The Dropbox page to open for signing in. Dropbox then shows a code
     /// to paste into [`Dolisty::dropbox_finish`].
     pub fn dropbox_sign_in_url(&self) -> String {
-        let pkce = Pkce::new();
+        let mut s = self.lock();
+        let pkce = Pkce::with_key(&s.data.settings.cloud.dropbox_app_key);
         let url = pkce.dropbox_url(None);
-        self.lock().pkce = Some(pkce);
+        s.pkce = Some(pkce);
         url
     }
 
@@ -1395,6 +1466,7 @@ impl Dolisty {
         let Some(pkce) = self.lock().pkce.clone() else {
             return Some(text("The Dropbox sign-in did not match; try again.").into());
         };
+        let app_key = pkce.app_key.clone();
         match pollster::block_on(cloud::dropbox_sign_in(code, pkce, None)) {
             Ok(token) => {
                 let mut s = self.lock();
@@ -1404,6 +1476,7 @@ impl Dolisty {
                     provider: "dropbox".into(),
                     passphrase: passphrase.trim().to_string(),
                     dropbox_token: token,
+                    dropbox_app_key: app_key,
                     ..CloudSettings::default()
                 };
                 s.commit();
@@ -1443,6 +1516,7 @@ impl Dolisty {
             webdav_url: url,
             webdav_user: user,
             webdav_password: password,
+            dropbox_app_key: s.data.settings.cloud.dropbox_app_key.clone(),
             ..CloudSettings::default()
         };
         s.commit();
@@ -1479,12 +1553,14 @@ impl Dolisty {
             s.data.settings.cloud.provider = c.provider;
             s.data.settings.cloud.webdav_url = c.webdav_url;
             s.data.settings.cloud.webdav_user = c.webdav_user;
+            s.data.settings.cloud.dropbox_app_key = c.dropbox_app_key.clone();
             s.cloud = None;
             s.commit();
-            c.dropbox_token
+            (c.dropbox_token, c.dropbox_app_key)
         };
+        let (token, app_key) = token;
         if !token.is_empty() {
-            cloud::spawn(cloud::dropbox_sign_out(token));
+            cloud::spawn(cloud::dropbox_sign_out(token, app_key));
         }
     }
 

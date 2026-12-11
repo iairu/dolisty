@@ -5,7 +5,7 @@ use super::app::{Action, App, Dialog, Mode, Page, TaskDrag};
 use super::theme;
 use super::widgets;
 use crate::core::filter;
-use crate::core::model::{SavedFilter, Task};
+use crate::core::model::Task;
 use crate::core::ops::{self, View};
 use crate::i18n::LocalFormat;
 use crate::i18n::{t, tf, tn};
@@ -179,18 +179,13 @@ impl App {
                         f.query = query;
                         f.id.clone()
                     }
-                    None => {
-                        let palette = ["#2468D8", "#6D4AE8", "#1E9E6A", "#C2378A", "#E07B00"];
-                        let f = SavedFilter {
-                            name,
-                            query,
-                            color: palette[self.data.filters.len() % palette.len()].into(),
-                            ..SavedFilter::default()
-                        };
-                        let id = f.id.clone();
-                        self.data.filters.push(f);
-                        id
-                    }
+                    None => match self.data.new_filter(&name, &query, None) {
+                        Some(id) => id,
+                        None => {
+                            self.history.discard();
+                            return;
+                        }
+                    },
                 };
                 self.touch();
                 self.apply(Action::Go(View::Filter(id)));
@@ -303,7 +298,7 @@ impl App {
                         None => ui.label(""),
                     };
                     ui.label(
-                        egui::RichText::new(t("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, recurring, someday, subtask, has notes, duration, completed, or words to search for."))
+                        egui::RichText::new(t("Join with & (and), | (or), ! (not), brackets. Conditions: today, tomorrow, overdue, no date, next 7 days, this week, date before: friday, deadline, p1 to p4, #Project, /Section, @tag, assigned to me, +Name, unassigned, recurring, someday, subtask, has notes, duration, completed, or words to search for."))
                             .font(theme::body(12.0))
                             .color(p.muted),
                     );
@@ -658,7 +653,10 @@ impl App {
             })
             .collect();
         rows.sort_by(|a, b| {
-            a.project.cmp(&b.project).then(a.from.cmp(&b.from)).then(a.title.cmp(&b.title))
+            a.project
+                .cmp(&b.project)
+                .then(a.from.cmp(&b.from))
+                .then(a.title.cmp(&b.title))
         });
         let label_w = if self.narrow() { 120.0 } else { 220.0 };
         let avail = ui.available_width() - side * 2.0;

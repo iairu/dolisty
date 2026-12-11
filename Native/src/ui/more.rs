@@ -553,18 +553,11 @@ impl App {
             );
         });
         if add && !self.habit_draft.name.trim().is_empty() {
-            let mut days = std::mem::take(&mut self.habit_draft.days);
-            days.sort_unstable();
-            let palette = ["#1E9E6A", "#2468D8", "#6D4AE8", "#E07B00", "#C2378A"];
-            let habit = Habit {
-                name: self.habit_draft.name.trim().to_string(),
-                days_of_week: if days.len() == 7 { Vec::new() } else { days },
-                color: palette[self.data.habits.len() % palette.len()].into(),
-                ..Habit::default()
-            };
+            let days = std::mem::take(&mut self.habit_draft.days);
+            let name = self.habit_draft.name.clone();
             self.habit_draft.name.clear();
             self.checkpoint(t("Add habit"));
-            self.data.habits.push(habit);
+            self.data.new_habit(&name, None, &days);
             self.touch();
         }
         if !toggles.is_empty() {
@@ -693,7 +686,9 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new(t("Statistics")).font(theme::display(22.0)));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        for (n, label) in [(90, t("90 days")), (30, t("30 days")), (14, t("14 days"))] {
+                        for (n, label) in
+                            [(90, t("90 days")), (30, t("30 days")), (14, t("14 days"))]
+                        {
                             ui.selectable_value(&mut self.stats_days, n, label);
                         }
                     });
@@ -1028,14 +1023,14 @@ impl App {
             });
 
         if net::AVAILABLE {
-        heading(ui, t("Sync between computers"));
-        ui.label(
+            heading(ui, t("Sync between computers"));
+            ui.label(
             egui::RichText::new(t("Computers on the same network with the same sync code keep the same tasks. Nothing goes through a server: they talk to each other directly, encrypted with the code."))
                 .font(theme::body(12.5))
                 .color(p.muted),
         );
-        ui.checkbox(&mut s.sync.enabled, t("Sync with my other computers"));
-        egui::Grid::new("settings-sync")
+            ui.checkbox(&mut s.sync.enabled, t("Sync with my other computers"));
+            egui::Grid::new("settings-sync")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
@@ -1089,19 +1084,19 @@ impl App {
                 });
                 ui.end_row();
             });
-        if s.sync.enabled && net::normalise_code(&s.sync.code).len() < 8 {
-            ui.label(
-                egui::RichText::new(t(t(
-                    "Use a code of at least 8 letters or digits; New code makes a strong one.",
-                )))
-                .color(p.accent_text),
-            );
-        }
-        if let Some(status) = status {
-            if let Some(e) = &status.error {
-                ui.label(egui::RichText::new(e).color(p.accent_text));
+            if s.sync.enabled && net::normalise_code(&s.sync.code).len() < 8 {
+                ui.label(
+                    egui::RichText::new(t(t(
+                        "Use a code of at least 8 letters or digits; New code makes a strong one.",
+                    )))
+                    .color(p.accent_text),
+                );
             }
-            ui.label(
+            if let Some(status) = status {
+                if let Some(e) = &status.error {
+                    ui.label(egui::RichText::new(e).color(p.accent_text));
+                }
+                ui.label(
                 egui::RichText::new(match status.port {
                     Some(port) => match net::local_address() {
                         // A phone on the same Wi-Fi types this address in.
@@ -1113,24 +1108,23 @@ impl App {
                 .font(theme::body(12.0))
                 .color(p.muted),
             );
-            if status.peers.is_empty() {
-                ui.label(egui::RichText::new(t("Looking for other computers…")).color(p.muted));
+                if status.peers.is_empty() {
+                    ui.label(egui::RichText::new(t("Looking for other computers…")).color(p.muted));
+                }
+                for peer in &status.peers {
+                    let name = if peer.name.is_empty() {
+                        &peer.addr
+                    } else {
+                        &peer.name
+                    };
+                    let state = match (&peer.last_sync, &peer.error) {
+                        (_, Some(e)) => tf!("not synced: {error}", error = e),
+                        (Some(at), None) => tf!("synced {time}", time = at.format("%H:%M:%S")),
+                        (None, None) => t("found").into(),
+                    };
+                    ui.label(format!("{name} ({})  {state}", peer.addr));
+                }
             }
-            for peer in &status.peers {
-                let name = if peer.name.is_empty() {
-                    &peer.addr
-                } else {
-                    &peer.name
-                };
-                let state = match (&peer.last_sync, &peer.error) {
-                    (_, Some(e)) => tf!("not synced: {error}", error = e),
-                    (Some(at), None) => tf!("synced {time}", time = at.format("%H:%M:%S")),
-                    (None, None) => t("found").into(),
-                };
-                ui.label(format!("{name} ({})  {state}", peer.addr));
-            }
-        }
-
         }
         heading(ui, t("Calendars"));
         egui::Grid::new("settings-calendars")
@@ -1256,8 +1250,8 @@ impl App {
         let s = &mut self.data.settings;
 
         if crate::hotkey::AVAILABLE {
-        heading(ui, t("Quick add from anywhere"));
-        egui::Grid::new("settings-hotkey")
+            heading(ui, t("Quick add from anywhere"));
+            egui::Grid::new("settings-hotkey")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {

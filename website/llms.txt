@@ -10,7 +10,6 @@ Key facts:
 - Natural-language quick add: dates, times, deadlines ({friday}), durations (for 1h30m), priorities p1-p4, #project, @tag, repeats. Global shortcut Ctrl+Alt+Space.
 - Focus (Pomodoro) timer, habit tracker, karma, levels, streaks, achievements, statistics.
 - Import from Todoist, TickTick, Microsoft To Do, Outlook, Any.do CSV and .ics; export JSON, CSV and an .ics calendar feed.
-- Two-way calendar sync with any CalDAV calendar (iCloud, Fastmail, Nextcloud, Radicale and others) on Windows, Mac and Linux: tasks show as events or to-dos, and edits made in the calendar come back. No Dolisty server: the app signs in to the calendar with an app password kept on the device.
 - Command line (dolisty add/list/done/import/export-ics), saved filters with a query language.
 - Private AI assistant through a local Ollama install; nothing leaves the computer.
 - 20 themes, 23 interface languages.

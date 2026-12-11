@@ -6,7 +6,7 @@ import UserNotifications
 /// the sidebar, so every setting has its place and the page scrolls when
 /// the window is small. On a phone they follow one another in one list.
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case appearance, preferences, reminders, cloud, computers, calendars, assistant, quickAdd, data
+    case appearance, preferences, reminders, cloud, sharing, computers, calendars, assistant, quickAdd, data
 
     var id: String { rawValue }
 
@@ -24,6 +24,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .preferences: return T("Preferences")
         case .reminders: return L("reminders")
         case .cloud: return L("cloud_sync")
+        case .sharing: return T("Shared projects")
         case .computers: return L("computers")
         case .calendars: return T("Calendars")
         case .assistant: return T("Assistant")
@@ -38,6 +39,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
         case .preferences: return "slider.horizontal.3"
         case .reminders: return "bell"
         case .cloud: return "icloud"
+        case .sharing: return "person.2"
         case .computers: return "desktopcomputer"
         case .calendars: return "calendar"
         case .assistant: return "sparkles"
@@ -144,6 +146,7 @@ struct SettingsView: View {
         case .preferences: preferences
         case .reminders: reminders
         case .cloud: CloudSyncSection(tick: tick)
+        case .sharing: SharesSection(tick: tick)
         case .computers: computers
         case .calendars: CalendarsSection()
         case .assistant: AssistantSection()
@@ -305,6 +308,9 @@ struct CloudSyncSection: View {
     @State private var working = false
     @State private var error: String?
     @State private var loaded = false
+    /// The App key of the person's own Dropbox app (empty: Dolisty's).
+    @State private var dropboxAppKey = ""
+    @State private var ownDropboxApp = false
 
     var body: some View {
         let _ = (model.rev, tick)
@@ -329,6 +335,8 @@ struct CloudSyncSection: View {
             if !info.provider.isEmpty { provider = info.provider }
             webdavURL = info.webdavUrl
             webdavUser = info.webdavUser
+            dropboxAppKey = info.dropboxAppKey
+            ownDropboxApp = !info.dropboxAppKey.isEmpty
         }
     }
 
@@ -339,6 +347,11 @@ struct CloudSyncSection: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(info.provider == "dropbox" ? L("cloud_dropbox") : info.webdavUrl)
                     .lineLimit(1)
+                if info.provider == "dropbox" && !info.dropboxAppKey.isEmpty {
+                    Text(L("own_dropbox_using", info.dropboxAppKey))
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                }
                 Text(info.busy ? L("syncing") : (info.lastSync ?? L("waiting_sync")))
                     .font(.footnote)
                     .foregroundColor(.secondary)
@@ -417,6 +430,12 @@ struct CloudSyncSection: View {
             .buttonStyle(.borderless)
         } else {
             Button(L("sign_in_dropbox")) {
+                // The person's own Dropbox app, when they gave one (empty: Dolisty's).
+                if let problem = model.core.setDropboxAppKey(key: dropboxAppKey) {
+                    error = problem
+                    return
+                }
+                error = nil
                 if let url = URL(string: model.core.dropboxSignInUrl()) {
                     waitingForCode = true
                     dropboxCode = ""
@@ -426,6 +445,20 @@ struct CloudSyncSection: View {
                 }
             }
             .disabled(!passphraseOK)
+            DisclosureGroup(L("own_dropbox_app"), isExpanded: $ownDropboxApp) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L("own_dropbox_app_explain"))
+                    ForEach(model.core.ownDropboxAppSteps(), id: \.self) { Text($0) }
+                }
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                if let console = URL(string: "https://www.dropbox.com/developers/apps") {
+                    Button(L("open_app_console")) { Platform.open(console) }
+                        .buttonStyle(.borderless)
+                }
+                TextField(L("app_key"), text: $dropboxAppKey, prompt: Text(L("app_key_hint")))
+                    .plainInput()
+            }
         }
         if !passphrase.isEmpty && !passphraseOK {
             Text(L("passphrase_short")).font(.footnote).foregroundColor(.brand)

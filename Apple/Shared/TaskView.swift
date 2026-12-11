@@ -250,6 +250,8 @@ struct TaskView: View {
                     .onDisappear { saveTags(task) }
             }
 
+            AssigneeSection(task: task)
+
             Section(L("reminders")) {
                 if task.dueDate == nil {
                     Text(L("reminders_need_date")).font(.footnote).foregroundColor(.secondary)

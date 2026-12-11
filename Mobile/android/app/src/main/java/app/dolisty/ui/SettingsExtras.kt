@@ -190,6 +190,8 @@ fun CloudSection(state: AppState) {
     var waiting by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var appKey by remember { mutableStateOf(info.dropboxAppKey) }
+    var ownApp by remember { mutableStateOf(info.dropboxAppKey.isNotBlank()) }
     val cloudOn = stringResource(R.string.cloud_on)
     val passphraseOK = passphrase.trim().length >= 8
 
@@ -231,6 +233,9 @@ fun CloudSection(state: AppState) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(if (info.provider == "dropbox") stringResource(R.string.cloud_dropbox) else info.webdavUrl, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (info.provider == "dropbox" && info.dropboxAppKey.isNotBlank()) {
+                    Text(stringResource(R.string.own_dropbox_using, info.dropboxAppKey), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 Text(
                     if (info.busy) stringResource(R.string.syncing) else info.lastSync ?: stringResource(R.string.waiting_sync),
                     style = MaterialTheme.typography.bodySmall,
@@ -309,10 +314,32 @@ fun CloudSection(state: AppState) {
             }
         } else {
             OutlinedButton(onClick = {
-                waiting = true
-                code = ""
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(state.core.dropboxSignInUrl()))) }
+                // The person's own Dropbox app, when they gave one (empty: Dolisty's).
+                error = state.core.setDropboxAppKey(appKey)
+                if (error == null) {
+                    waiting = true
+                    code = ""
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(state.core.dropboxSignInUrl()))) }
+                }
             }, enabled = passphraseOK) { Text(stringResource(R.string.sign_in_dropbox)) }
+            TextButton(onClick = { ownApp = !ownApp }) { Text(stringResource(R.string.own_dropbox_app)) }
+            if (ownApp) {
+                Text(stringResource(R.string.own_dropbox_app_explain), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                for (step in remember { state.core.ownDropboxAppSteps() }) {
+                    Text(step, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                TextButton(onClick = {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.dropbox.com/developers/apps"))) }
+                }) { Text(stringResource(R.string.open_app_console)) }
+                OutlinedTextField(
+                    value = appKey, onValueChange = { appKey = it },
+                    label = { Text(stringResource(R.string.app_key)) },
+                    placeholder = { Text(stringResource(R.string.app_key_hint)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
         if (working) CircularProgressIndicator(Modifier.size(24.dp))
     }

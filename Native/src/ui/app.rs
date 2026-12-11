@@ -206,6 +206,7 @@ pub struct Detail {
     /// Filters the task's comments.
     pub comment_search: String,
     pub tag_input: String,
+    pub assignee_input: String,
     pub due_input: String,
     pub time_input: String,
     pub repeat_input: String,
@@ -293,7 +294,7 @@ pub struct App {
     /// Reminders handed to the system's notifications (Windows).
     pub(crate) system: super::notify::SystemReminders,
     /// Stamps changed records so sync knows which copy is newer.
-    tracker: crate::core::sync::Tracker,
+    pub(crate) tracker: crate::core::sync::Tracker,
     /// Sync with other computers, while it is switched on.
     pub(crate) sync: Option<crate::net::Sync>,
     /// Sync through Dropbox or WebDAV, while it is switched on.
@@ -304,6 +305,8 @@ pub struct App {
     pub caldav_ui: super::caldav::CalDavUi,
     /// Other apps' events in the synced calendar, shown like followed calendars.
     pub(crate) caldav_events: Vec<crate::core::model::CalendarEvent>,
+    pub(crate) shares: crate::cloud::shares::Shares,
+    pub(crate) share_ui: super::share::ShareUi,
     /// When the data file was last written by this window.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,
@@ -397,6 +400,8 @@ impl App {
             caldav: None,
             caldav_ui: Default::default(),
             caldav_events: Vec::new(),
+            shares: Default::default(),
+            share_ui: Default::default(),
             file_written: None,
             last_file_check: Instant::now(),
             web_seen: 0,
@@ -502,6 +507,7 @@ impl App {
         if let Some(caldav) = &self.caldav {
             caldav.publish(crate::core::caldav::snapshot(&self.data));
         }
+        self.shares.publish(&self.data);
         if let Some(store) = &self.store {
             let result = store.save(&self.data);
             #[cfg(not(target_arch = "wasm32"))]
@@ -585,6 +591,7 @@ impl App {
             comment_input: String::new(),
             comment_search: String::new(),
             tag_input: String::new(),
+            assignee_input: String::new(),
             due_input: String::new(),
             time_input: task.due_time.clone().unwrap_or_default(),
             repeat_input: String::new(),
@@ -1321,6 +1328,7 @@ impl App {
         self.sync_tick(ctx);
         self.cloud_tick(ctx);
         self.caldav_tick(ctx);
+        self.share_tick(ctx);
         self.files_tick();
         self.focus_tick(ctx);
         self.plan_day_tick();
@@ -1689,6 +1697,7 @@ impl App {
         self.detail_modal(&ctx);
         self.preview_modal(&ctx);
         self.dialogs(&ctx);
+        self.share_dialog(&ctx);
         self.drag_ghost(&ctx);
         self.draw_toasts(&ctx);
         self.draw_sparkles(&ctx);
@@ -1767,7 +1776,7 @@ impl App {
                         self.focus_dialog = false;
                     }
                     let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-                    ui.label(egui::RichText::new(t("p1 to p4 sets priority, #name a project, @name a tag. Dates and repeats are read from the text.")).color(p.muted).font(theme::body(12.0)));
+                    ui.label(egui::RichText::new(t("p1 to p4 sets priority, #name a project, @name a tag, +name who it is for. Dates and repeats are read from the text.")).color(p.muted).font(theme::body(12.0)));
                     ui.add_space(4.0);
                     let mut add = enter;
                     ui.horizontal(|ui| {

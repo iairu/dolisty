@@ -6,15 +6,15 @@ name: Dolisty
 # started and uninstalled on a real Windows machine. The Mac build of this
 # same app runs on a Mac runner in apple.yml.
 #
-# Every push to master publishes a release through builds.yml once all of
-# CI has passed (Scripts/release_dolisty.sh still builds one locally). The
+# A merged develop -> master release PR publishes a release through
+# builds.yml once all of CI has passed (Scripts/release_dolisty.sh still builds one locally). The
 # release job below only runs if someone starts this workflow by hand on a
 # "dolisty-v<version>" tag.
 # The older Tauri build keeps its own workflow (release.yml, tags v*).
 #
 # Pull requests and feature branches get only the basic checks. Pushes to
 # develop and master run this workflow through builds.yml, which also builds
-# the apps and, on master, publishes a release once everything has passed.
+# the apps and, after a release PR merge into master, publishes a release.
 
 on:
   pull_request:
