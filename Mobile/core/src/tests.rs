@@ -656,6 +656,31 @@ fn assistant_lines_are_read_and_applied() {
         .tasks("today".into(), false)
         .iter()
         .any(|s| s.tasks.iter().any(|t| t.title == "Buy milk")));
+    // Rescheduling, edits and subtasks.
+    let b = app.add("Plan the trip".into(), "inbox".into(), None).unwrap();
+    assert!(app.assistant_brief(true, None).contains("| Plan the trip |"));
+    let r = app.assistant_brief(true, None);
+    let r = r
+        .lines()
+        .find(|l| l.contains("| Plan the trip |"))
+        .and_then(|l| l.strip_prefix("- "))
+        .and_then(|l| l.split(' ').next())
+        .unwrap()
+        .to_string();
+    let answer = format!(
+        "/due {r} dec 24 9am\n/notes {r} Window seat\n/tag {r} @travel\n/subtask {r} Book flights p2\n/sort date"
+    );
+    let lines = app.assistant_lines(answer);
+    assert_eq!(lines.len(), 4, "the phone apps have no /sort");
+    assert!(lines.iter().all(|l| l.ok));
+    for l in &lines {
+        assert!(app.assistant_apply(l.text.clone()), "{}", l.text);
+    }
+    let t = app.task(b.clone()).unwrap();
+    assert!(t.due_date.unwrap().ends_with("-12-24"));
+    assert_eq!(t.notes, "Window seat");
+    assert_eq!(t.tags, vec!["travel".to_string()]);
+    assert!(app.assistant_brief(true, None).contains(&format!("(subtask of {r}) Book flights")));
 }
 
 #[test]

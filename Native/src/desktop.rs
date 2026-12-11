@@ -52,11 +52,14 @@ fn main() -> eframe::Result<()> {
     }
     if dolisty::cli::wants(&args) {
         // A release build on Windows has no console of its own; borrow the
-        // terminal it was started from so the output shows up there.
+        // terminal it was started from so the output shows up there. Not
+        // when dolisty.com started it: that passes the output on itself.
         #[cfg(windows)]
-        unsafe {
-            use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
-            AttachConsole(ATTACH_PARENT_PROCESS);
+        if std::env::var_os("DOLISTY_CONSOLE").is_none() {
+            unsafe {
+                use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+                AttachConsole(ATTACH_PARENT_PROCESS);
+            }
         }
         std::process::exit(dolisty::cli::main(&args));
     }
@@ -67,9 +70,11 @@ fn main() -> eframe::Result<()> {
         .first()
         .filter(|a| *a == "--notifications-scheduled" || *a == "--notifications-test")
     {
-        unsafe {
-            use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
-            AttachConsole(ATTACH_PARENT_PROCESS);
+        if std::env::var_os("DOLISTY_CONSOLE").is_none() {
+            unsafe {
+                use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+                AttachConsole(ATTACH_PARENT_PROCESS);
+            }
         }
         let result = if check == "--notifications-test" {
             dolisty::toast::show_test()

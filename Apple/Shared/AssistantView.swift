@@ -207,7 +207,7 @@ struct AssistantView: View {
 
     private var starters: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ForEach([T("Plan my day"), T("What is overdue or due soon?"), T("Break the open task into subtasks")], id: \.self) { s in
+            ForEach([T("Plan my day"), T("What is overdue or due soon?"), T("Break the open task into subtasks"), T("Reschedule what is overdue")], id: \.self) { s in
                 Button(s) {
                     typed = s
                     send()

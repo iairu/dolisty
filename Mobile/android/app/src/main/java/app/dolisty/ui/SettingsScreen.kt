@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import app.dolisty.BuildConfig
 import app.dolisty.R
 import app.dolisty.Reminders
 import kotlinx.coroutines.delay
@@ -205,10 +206,33 @@ fun SettingsScreen(state: AppState) {
 
             Heading(T("Data"))
             DataSection(state)
+
+            Heading(T("Help"))
+            Text(
+                T("Questions, problems and ideas go to GitHub Issues. Open a new issue and we will get back to you."),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                OutlinedButton(onClick = { openLink(context, GET_HELP_URL) }) { Text(T("Get help on GitHub")) }
+                OutlinedButton(onClick = { openLink(context, feedbackUrl()) }) { Text(T("Submit feedback…")) }
+            }
             Spacer(Modifier.height(24.dp))
             Text(stringResource(R.string.about), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+}
+
+/** GitHub Issues is where people get help: the issue chooser (bug, idea, question). */
+private const val GET_HELP_URL = "https://github.com/iairu/dolisty/issues/new/choose"
+
+/** A new feedback issue with the version field filled in, like "0.5.7 on Android". */
+private fun feedbackUrl(): String =
+    "https://github.com/iairu/dolisty/issues/new?template=feedback.yml&version=" +
+        Uri.encode("${BuildConfig.VERSION_NAME} on Android")
+
+private fun openLink(context: android.content.Context, url: String) {
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 }
 
 @Composable

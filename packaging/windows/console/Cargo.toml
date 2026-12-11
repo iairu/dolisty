@@ -1,0 +1,22 @@
+# dolisty.com: the console front for the windowed dolisty.exe (see src/main.rs).
+# Built by packaging/windows/build-msi.sh and installed beside dolisty.exe.
+[package]
+name = "dolisty-console"
+# The exe carries the app's version (build.rs reads Native/Cargo.toml).
+version = "0.0.0"
+edition = "2021"
+description = "Runs dolisty.exe commands in the terminal that started them"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "dolisty-console"
+path = "src/main.rs"
+
+[build-dependencies]
+winresource = "0.1.34"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

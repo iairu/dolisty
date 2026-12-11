@@ -854,6 +854,18 @@ fn integrations_page_sets_up_webhooks_and_opens_each_card() {
 }
 
 #[test]
+fn settings_offer_the_terminal_command() {
+    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Terminal command"));
+    assert!(
+        t.has("Add the dolisty command") || t.has("Repair"),
+        "a button registers or repairs the command"
+    );
+}
+
+#[test]
 fn a_place_can_be_set_on_a_task_by_its_coordinates() {
     let mut t = start();
     t.click("Finish the brand book");
