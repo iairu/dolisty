@@ -6,6 +6,9 @@ pub mod core;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
+/// `dolisty mcp`: lets Claude read and manage tasks (off until turned on).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod mcp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod net;
 pub mod ollama;

@@ -798,6 +798,22 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
 }
 
 #[test]
+fn claude_access_is_off_until_turned_on_in_settings() {
+    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Claude (MCP)"));
+    assert!(!t.app().data.settings.mcp.enabled);
+    assert!(!t.has("Copy settings"), "no setup until it is on");
+    t.click("Let Claude use Dolisty");
+    assert!(t.app().data.settings.mcp.enabled);
+    assert!(t.has("Copy settings"));
+    assert!(t.has_text("claude mcp add --scope user dolisty"));
+    t.click("Read only: Claude can look at tasks but not change them");
+    assert!(t.app().data.settings.mcp.read_only);
+}
+
+#[test]
 fn a_place_can_be_set_on_a_task_by_its_coordinates() {
     let mut t = start();
     t.click("Finish the brand book");

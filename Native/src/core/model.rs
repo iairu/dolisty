@@ -574,6 +574,18 @@ pub struct Settings {
     pub sync: SyncSettings,
     pub assistant: AssistantSettings,
     pub cloud: CloudSettings,
+    /// Claude's access through `dolisty mcp` (see `crate::mcp`).
+    pub mcp: McpSettings,
+}
+
+/// Let Claude (Claude Desktop, Claude Code) read and manage tasks through
+/// the MCP server in `dolisty mcp`. Off until turned on in Settings.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct McpSettings {
+    pub enabled: bool,
+    /// Claude can look but not change anything.
+    pub read_only: bool,
 }
 
 /// Sync through the person's own cloud storage (see `crate::cloud`). The
@@ -698,6 +710,7 @@ impl Default for Settings {
             sync: SyncSettings::default(),
             cloud: CloudSettings::default(),
             assistant: AssistantSettings::default(),
+            mcp: McpSettings::default(),
         }
     }
 }
