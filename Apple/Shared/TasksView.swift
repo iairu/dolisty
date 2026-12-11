@@ -506,7 +506,7 @@ struct TaskMeta: View {
     let row: TaskRow
 
     var body: some View {
-        let has = row.dueLabel != nil || !row.projectName.isEmpty || !row.tags.isEmpty || row.recurring
+        let has = row.dueLabel != nil || !row.projectName.isEmpty || !row.tags.isEmpty || row.assignee != nil || row.recurring
             || row.hasLocation || row.hasNotes || row.subtasksTotal > 0 || row.deadlineLabel != nil
         if has {
             HStack(spacing: 8) {
@@ -519,6 +519,7 @@ struct TaskMeta: View {
                 if row.subtasksTotal > 0 { Text("\(row.subtasksDone)/\(row.subtasksTotal)") }
                 if row.hasLocation { Image(systemName: "location") }
                 if row.hasNotes { Image(systemName: "note.text") }
+                if let name = row.assignee { Text("+" + name).foregroundColor(.purple) }
                 ForEach(row.tags.prefix(3), id: \.self) { Text("@" + $0).foregroundColor(.blue) }
                 if !row.projectName.isEmpty {
                     Spacer(minLength: 4)

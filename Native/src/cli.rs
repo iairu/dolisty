@@ -17,7 +17,8 @@ With no command, Dolisty opens its window.
 
 Commands:
   add <text>            Add a task. Quick-add syntax works: dates, times,
-                        #project, @tag, p1-p4, {deadline}, \"for 30m\".
+                        #project, @tag, +name, p1-p4, {deadline},
+                        \"for 30m\".
   list [what]           List open tasks. `what` is today (default), inbox,
                         upcoming, someday, all, or a filter query such as
                         \"p1 | (today & @work)\".
@@ -264,6 +265,9 @@ fn line(data: &AppData, t: &crate::core::model::Task, today: chrono::NaiveDate) 
     }
     for tag in &t.tags {
         let _ = write!(s, "  @{tag}");
+    }
+    if let Some(name) = &t.assignee {
+        let _ = write!(s, "  +{name}");
     }
     s
 }

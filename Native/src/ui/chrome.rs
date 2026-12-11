@@ -105,7 +105,12 @@ impl App {
         } else {
             p.hover
         };
-        let mut x = bar.left() + if self.system_frame { MAC_BUTTONS_W } else { 8.0 };
+        let mut x = bar.left()
+            + if self.system_frame {
+                MAC_BUTTONS_W
+            } else {
+                8.0
+            };
         if self.wants_menu_button() {
             let r = Rect::from_min_size(pos2(x, bar.top() + 4.0), vec2(36.0, bar.height() - 8.0));
             let response = ui.interact(r, Id::unique("titlebar-menu"), Sense::click());

@@ -29,6 +29,8 @@ pub(crate) struct Row {
     pub time: Option<String>,
     pub repeat: Option<String>,
     pub tags: Vec<String>,
+    /// Who it is for, shown as `+Anna`.
+    pub assignee: Option<String>,
     pub depth: usize,
     pub kids: bool,
     pub collapsed: bool,
@@ -65,6 +67,7 @@ impl App {
                 .filter(|_| t.is_recurring)
                 .map(recurrence::describe),
             tags: t.tags.clone(),
+            assignee: t.assignee.clone(),
             depth,
             kids: progress.1 > 0,
             collapsed: t.collapsed,
@@ -362,7 +365,29 @@ impl App {
         self.plan_day_button(ui);
         if let View::Project(id) = self.view.clone() {
             if widgets::quiet_button(ui, &p, t("+ Section")).clicked() {
-                self.act(Action::Ask(Prompt::NewSection(id), String::new()));
+                self.act(Action::Ask(Prompt::NewSection(id.clone()), String::new()));
+            }
+            let members = self
+                .data
+                .projects
+                .iter()
+                .find(|pr| pr.id == id)
+                .map(|pr| pr.members.clone())
+                .unwrap_or_default();
+            let shared = self.is_shared(&id);
+            let label = if shared {
+                tf!("Shared · {n}", n = members.len().max(1))
+            } else {
+                t("Share").to_string()
+            };
+            let button = widgets::quiet_button(ui, &p, &label);
+            let button = if members.is_empty() {
+                button.on_hover_text(t("Share this project with others"))
+            } else {
+                button.on_hover_text(members.join(", "))
+            };
+            if button.clicked() {
+                self.open_share(&id);
             }
         }
     }
@@ -632,6 +657,9 @@ impl App {
                     }
                     for tag in &parsed.tags {
                         parts.push((format!("@{tag}"), p.p2));
+                    }
+                    if let Some(name) = &parsed.assignee {
+                        parts.push((format!("+{}", self.data.member_name(name)), p.p3));
                     }
                     if !parts.is_empty() {
                         ui.horizontal_wrapped(|ui| {
@@ -1205,6 +1233,9 @@ impl App {
             if let Some(repeat) = &row.repeat {
                 chips.push((repeat.to_string(), p.p3));
             }
+            if let Some(name) = &row.assignee {
+                chips.push((format!("+{name}"), p.p3));
+            }
             chips.extend(row.tags.iter().map(|t| (format!("@{t}"), p.p2)));
             for (text, colour) in chips {
                 let galley = painter.layout_no_wrap(text, theme::body(11.5), colour);
@@ -1430,6 +1461,9 @@ impl App {
         }
         if let Some(minutes) = row.duration {
             meta.push((parser::format_duration(minutes), p.muted));
+        }
+        if let Some(name) = &row.assignee {
+            meta.push((format!("+{name}"), p.p3));
         }
         meta.extend(row.tags.iter().take(3).map(|t| (format!("@{t}"), p.p2)));
         let height = title.size().y + if meta.is_empty() { 20.0 } else { 40.0 };

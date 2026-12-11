@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Repeat
@@ -264,6 +265,10 @@ fun TaskScreen(state: AppState, id: String) {
                     keyboardActions = KeyboardActions(onDone = { edit { core.setTags(id, tags.split(',', ' ').filter { it.isNotBlank() }) } }),
                     modifier = Modifier.fillMaxWidth(),
                 )
+            }
+
+            Field(Icons.Outlined.Person, T("Assigned to")) {
+                AssigneeField(state, task) { change -> edit(change) }
             }
 
             Field(Icons.Outlined.Alarm, stringResource(R.string.reminders)) {

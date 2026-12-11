@@ -11,6 +11,7 @@
 //! - `#Project`, `/Section`, `@tag`, `no tags`
 //! - `recurring`, `someday`, `subtask`, `has notes`, `has files`,
 //!   `has comments`, `has time`, `no time`, `duration`, `completed`
+//! - `assigned: Anna`, `assigned to me`, `assigned`, `unassigned`, `+Anna`
 //! - `search: words`, or any other words: tasks whose text holds them
 
 use super::model::{AppData, Task};
@@ -55,6 +56,11 @@ pub enum Term {
     HasTime,
     Duration,
     Completed,
+    /// Assigned to this name, or to you when it is `me`.
+    Assigned(String),
+    /// Assigned to anyone.
+    AnyAssignee,
+    Unassigned,
     Text(String),
 }
 
@@ -170,6 +176,7 @@ fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
             "date after" | "due after" => Term::DateAfter(date_of(value, today)?),
             "deadline before" => Term::DeadlineBefore(date_of(value, today)?),
             "search" => Term::Text(value.to_string()),
+            "assigned" | "assigned to" | "assignee" => Term::Assigned(value.to_string()),
             other => {
                 return Err(tf!(
                     "\"{condition}:\" is not a known condition.",
@@ -185,6 +192,12 @@ fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
     }
     if let Some(rest) = lower.strip_prefix('@') {
         return Ok(Term::Tag(rest.trim().to_string()));
+    }
+    if let Some(rest) = lower.strip_prefix('+') {
+        return Ok(Term::Assigned(rest.trim().to_string()));
+    }
+    if let Some(rest) = lower.strip_prefix("assigned to ") {
+        return Ok(Term::Assigned(rest.trim().to_string()));
     }
     if let Some(rest) = lower.strip_prefix('/') {
         return Ok(Term::Section(rest.trim().to_string()));
@@ -218,6 +231,8 @@ fn term(text: &str, today: NaiveDate) -> Result<Term, String> {
         "has time" => Term::HasTime,
         "duration" | "has duration" => Term::Duration,
         "completed" | "done" => Term::Completed,
+        "assigned" | "has assignee" => Term::AnyAssignee,
+        "unassigned" | "no assignee" => Term::Unassigned,
         _ => Term::Text(lower.to_string()),
     })
 }
@@ -320,6 +335,17 @@ fn term_matches(term: &Term, data: &AppData, t: &Task, today: NaiveDate) -> bool
         Term::HasTime => t.due_time.is_some(),
         Term::Duration => t.duration.is_some(),
         Term::Completed => t.is_checked,
+        Term::Assigned(name) => t.assignee.as_deref().is_some_and(|a| {
+            let a = a.to_lowercase();
+            let me = data.settings.your_name.trim().to_lowercase();
+            if name == "me" || name == "myself" {
+                !me.is_empty() && a == me
+            } else {
+                a == *name || a.split_whitespace().next() == Some(name.as_str())
+            }
+        }),
+        Term::AnyAssignee => t.assignee.is_some(),
+        Term::Unassigned => t.assignee.is_none(),
         Term::Text(words) => {
             let hay = format!("{} {} {}", t.title, t.notes, t.tags.join(" ")).to_lowercase();
             words.split_whitespace().all(|w| hay.contains(w))
@@ -328,7 +354,7 @@ fn term_matches(term: &Term, data: &AppData, t: &Task, today: NaiveDate) -> bool
 }
 
 /// Ready-made filters offered when making a new one.
-pub const EXAMPLES: [(&str, &str); 6] = [
+pub const EXAMPLES: [(&str, &str); 7] = [
     (mark("Urgent"), "(today | overdue) & (p1 | p2)"),
     (mark("This week"), "this week | overdue"),
     (
@@ -338,6 +364,7 @@ pub const EXAMPLES: [(&str, &str); 6] = [
     (mark("Quick wins"), "duration & !p1"),
     (mark("Undated"), "no date & !someday & !subtask"),
     (mark("Waiting"), "@waiting"),
+    (mark("Assigned to me"), "assigned to me & !completed"),
 ];
 
 #[cfg(test)]
@@ -388,6 +415,27 @@ mod tests {
         assert_eq!(hits(&d, "search: trip"), vec!["Plan trip"]);
         assert_eq!(hits(&d, "book"), vec!["Read book"]);
         assert_eq!(hits(&d, "").len(), 5);
+    }
+
+    #[test]
+    fn assignees() {
+        let mut d = data();
+        d.settings.your_name = "Ondrej".into();
+        for text in [
+            "Book venue +Anna",
+            "Order cake +ondrej",
+            "Send invites +Anna",
+        ] {
+            d.add_parsed(parser::parse(text, now()), &AddContext::default());
+        }
+        assert_eq!(
+            hits(&d, "assigned: anna"),
+            vec!["Book venue", "Send invites"]
+        );
+        assert_eq!(hits(&d, "+Anna & !search: book"), vec!["Send invites"]);
+        assert_eq!(hits(&d, "assigned to me"), vec!["Order cake"]);
+        assert_eq!(hits(&d, "assigned").len(), 3);
+        assert_eq!(hits(&d, "unassigned").len(), 5);
     }
 
     #[test]

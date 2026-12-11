@@ -590,6 +590,8 @@ impl Dolisty {
         if body.is_empty() {
             return false;
         }
+        let mine = self.lock().data.settings.your_name.trim().to_string();
+        let author = if mine.is_empty() { author } else { mine };
         self.edit(&id, "comments", |t| {
             t.comments.push(dolisty::core::model::Comment {
                 text: body,

@@ -237,7 +237,11 @@ pub fn page_address() -> String {
     window()
         .map(|w| {
             let l = w.location();
-            format!("{}{}", l.origin().unwrap_or_default(), l.pathname().unwrap_or_default())
+            format!(
+                "{}{}",
+                l.origin().unwrap_or_default(),
+                l.pathname().unwrap_or_default()
+            )
         })
         .unwrap_or_default()
 }
@@ -409,7 +413,8 @@ pub fn start() {
         if capture.is_some() {
             if let Some(w) = window() {
                 if let Ok(history) = w.history() {
-                    let _ = history.replace_state_with_url(&JsValue::NULL, "", Some(&page_address()));
+                    let _ =
+                        history.replace_state_with_url(&JsValue::NULL, "", Some(&page_address()));
                 }
             }
         }
