@@ -2,19 +2,20 @@
 title: Calendar feeds (.ics)
 nav: Calendar feeds
 seo: Calendar feeds: live .ics export and subscriptions
-description: Share any Dolisty calendar view as a live .ics feed, keep an .ics file of dated tasks, and show events from Google, Outlook and iCloud calendars.
+description: Keep any Dolisty calendar view in a live, two-way .ics file, keep an .ics copy of dated tasks, and show events from Google, Outlook and iCloud calendars.
 -->
 <p>Dolisty speaks iCalendar (<code>.ics</code>), the format every calendar app reads. Calendar feeds go both ways: your tasks out to other calendars, and other calendars' events into Dolisty's calendar views.</p>
 
-<h2>Live feed of a calendar view</h2>
-<div class="callout new"><p><b>New in 0.5.7.</b> Any calendar view can be exported as a live feed: Upcoming, a project, a tag or a saved filter.</p></div>
+<h2>Live .ics file of a calendar view</h2>
+<div class="callout new"><p><b>New in 0.5.7.</b> Any calendar view (Upcoming, a project, a tag or a saved filter) can be kept in a live <code>.ics</code> file that syncs both ways. Desktop only.</p></div>
 <ol class="steps">
-<li>Open the list you want to share, such as <span class="path">Upcoming</span> or a project, and switch it to the <a href="/docs/views/calendar">calendar view</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
-<li>Click <span class="path">Export as live calendar</span> at the top of the calendar.</li>
-<li>Dolisty writes that view's tasks to an <code>.ics</code> file and rewrites it after every change. Timed tasks become events of their length (their <a href="/docs/tasks/dates-and-repeats#durations">duration</a>, or an hour), tasks with only a date become all-day events, and tasks that span several days keep their length.</li>
-<li>Subscribe to the file from your calendar app, or keep it in a synced folder so your other devices see it.</li>
+<li>Open the list you want and switch it to the <a href="/docs/views/calendar">calendar view</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Click <span class="path">Sync…</span> at the right end of the calendar's bar and pick <span class="path">Keep in a live .ics file…</span>.</li>
+<li>Choose where to save the file. Dolisty writes that view's tasks to it at once and rewrites it after every change. Timed tasks become events of their <a href="/docs/tasks/dates-and-repeats#durations">length</a>, tasks with only a date become all-day events, and tasks that span several days keep their length.</li>
+<li>Open the file as a calendar in Thunderbird, Evolution, Outlook or Apple Calendar, or keep it in a synced folder.</li>
 </ol>
-<p>The feed is two-way where your calendar app can write back to it: moving an event, renaming it or deleting it there changes the task in Dolisty when the file is read again. Tasks completed in Dolisty leave the feed. To sync a view with Google Calendar, see <a href="/docs/integrations/google-calendar">Google Calendar sync</a>.</p>
+<p>It is two-way: Dolisty reads the file again whenever it changes on disk (within about 2 seconds, and at least once a minute), so moving, renaming or editing an event in an app that writes the file, such as Thunderbird or Evolution, changes the task in Dolisty. Apps that subscribe to the file are asked to refresh it every 15 minutes. <span class="path">Settings → Calendar sync</span> lists it with <span class="path">Sync now</span>, <span class="path">Stop</span> and <span class="path">Show the file</span>.</p>
+<p>Google Calendar's <em>From URL</em> subscription is read-only and needs a public address, so for Google use <a href="/docs/integrations/google-calendar">Google Calendar sync</a> instead.</p>
 
 <h2>Keep an .ics copy of every dated task</h2>
 <div class="os">
