@@ -191,7 +191,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **99%** | `████████████████████` | 56 | 1 |
+| **Dolisty** | **100%** | `████████████████████` | 57 | 0 |
 | TickTick | 91% | `██████████████████░░` | 50 | 4 |
 | Todoist | 88% | `██████████████████░░` | 49 | 2 |
 | Notion | 75% | `███████████████░░░░░` | 36 | 13 |
@@ -213,11 +213,11 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Views | 10 | **10** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
 | Platforms and data | 11 | **11** 🏆 | 10.5 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
-| Interface | 7 | **6.5** | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
+| Interface | 7 | **7** 🏆 | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** Help docs and support (partly).
+**Dolisty missing or partial:** nothing.
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -286,7 +286,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Drag and drop | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ● | ● | ◐ |
 | Themes | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| Help docs and support | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Help docs and support | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Languages other than English | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 
 **Notes**
@@ -339,7 +339,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
-* **Help docs and support:** Dolisty answers questions on GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. It has a README and an FAQ, but no help center yet. Every other app has a searchable help center and a support contact.
+* **Help docs and support:** Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.
 * **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
 
 </details>

@@ -133,7 +133,7 @@ html{scroll-padding-top:76px}
 <div>
 <div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" stroke-dasharray="170 44" transform="rotate(-62 56 70)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Dolisty feature research · updated 11 Dec 2026</div>
 <h1>Dolisty now ranks first of eleven to-do and notes apps, and it has no cloud of its own</h1>
-<p class="lede">Dolisty covers 99% of the 57 features, ahead of TickTick (91%) and Todoist (88%), and no row is missing outright. It runs on Windows, Linux and Mac, Android and iPhone, and in the browser, with sync over Wi-Fi or through your own Dropbox or WebDAV folder, encrypted end to end. Version 0.5.7 brings two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that every terminal finds, an assistant that edits tasks and adds subtasks, an Integrations page with MCP setup and webhooks, and help on GitHub Issues. The calendar sync brings back something Todoist dropped. Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;. In Dolisty, events can become tasks and tasks become events, with a calendar per project. Help docs are the one partial row left. Rows marked <span class="bld">Building</span> show work in progress, which is not counted until it ships.</p>
+<p class="lede">Dolisty now has all 57 features, ahead of TickTick (91%) and Todoist (88%), with no row partial or missing. It runs on Windows, Linux and Mac, Android and iPhone, and in the browser, with sync over Wi-Fi or through your own Dropbox or WebDAV folder, encrypted end to end. Version 0.5.7 brings two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that every terminal finds, an assistant that edits tasks and adds subtasks, an Integrations page with MCP setup and webhooks, and help on GitHub Issues. The calendar sync brings back something Todoist dropped. Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;. In Dolisty, events can become tasks and tasks become events, with a calendar per project. New documentation at dolisty.app/docs covers every feature in 23 languages.</p>
 <div class="kp">
 <div class="r"><b id="kDol"></b>Dolisty's coverage of the <span id="kN"></span> features</div>
 <div><b id="kMiss"></b>features Dolisty is missing</div>
@@ -264,12 +264,11 @@ const D=[
 ["Drag and drop","yyyyyyyyyyy",""],
 ["Multi-select and bulk edit","yyynyppnyyp",""],
 ["Themes","yyypppppppp","Dolisty has 20 themes, including retro styles with their own title bars."],
-["Help docs and support","pyyyyyyyyyy","Dolisty answers questions on GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. It has a README and an FAQ, but no help center yet. Every other app has a searchable help center and a support contact."],
+["Help docs and support","yyyyyyyyyyy","Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact."],
 ["Languages other than English","yyyyyyyyyyy","Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English."]]]
 ];
 // Work in progress on 11 Dec 2026: shown on the row, not yet counted in the score.
-const B={
-"Help docs and support":"Being built: a documentation site at dolisty.app/docs, with search and steps for each platform."};
+const B={};
 const rows=[];D.forEach(([c,fs])=>fs.forEach(f=>rows.push({c,n:f[0],s:f[1],note:f[2]})));
 const N=rows.length;
 const score=i=>rows.reduce((a,r)=>a+(r.s[i]=="y"?1:r.s[i]=="p"?.5:0),0);
@@ -280,6 +279,7 @@ const lead=r=>r.s[0]=="y"&&[...r.s.slice(1)].filter(x=>x=="y").length<=1;
 document.getElementById("kDol").textContent=Math.round(score(0)/N*100)+"%";
 document.getElementById("kN").textContent=N;
 document.getElementById("kBld").textContent=rows.filter(r=>B[r.n]).length;
+if(!Object.keys(B).length){document.getElementById("fBld").hidden=true;document.getElementById("kBld").parentElement.hidden=true}
 document.getElementById("kMiss").textContent=rows.filter(r=>r.s[0]=="n").length;
 document.getElementById("kOnly").textContent=rows.filter(lead).length;
 const L={y:"Has it",p:"Partial",n:"Missing"};
