@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id" data-docs="/id/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinkronkan Dolisty dengan Google Calendar, gratis · Dokumentasi Dolisty</title>
+<meta name="description" content="Sinkronisasi dua arah tampilan kalender Dolisty mana pun dengan Google Calendar, iCloud, Fastmail, atau Nextcloud, termasuk tugas berwaktu dan multi-hari, tanpa API berbayar.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Sinkronkan Dolisty dengan Google Calendar, gratis · Dokumentasi Dolisty">
+<meta property="og:description" content="Sinkronisasi dua arah tampilan kalender Dolisty mana pun dengan Google Calendar, iCloud, Fastmail, atau Nextcloud, termasuk tugas berwaktu dan multi-hari, tanpa API berbayar.">
+<meta property="og:url" content="https://dolisty.app/id/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentasi Dolisty: panduan untuk setiap fitur di Windows, Mac, Linux, Android, iPhone, dan web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sinkronkan Dolisty dengan Google Calendar, gratis · Dokumentasi Dolisty">
+<meta name="twitter:description" content="Sinkronisasi dua arah tampilan kalender Dolisty mana pun dengan Google Calendar, iCloud, Fastmail, atau Nextcloud, termasuk tugas berwaktu dan multi-hari, tanpa API berbayar.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/id/docs/integrations/google-calendar#page","url":"https://dolisty.app/id/docs/integrations/google-calendar","name":"Sinkronisasi Google Calendar dan CalDAV","headline":"Sinkronisasi Google Calendar dan CalDAV","description":"Sinkronisasi dua arah tampilan kalender Dolisty mana pun dengan Google Calendar, iCloud, Fastmail, atau Nextcloud, termasuk tugas berwaktu dan multi-hari, tanpa API berbayar.","inLanguage":"id","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentasi","item":"https://dolisty.app/id/docs"},{"@type":"ListItem","position":3,"name":"Integrasi","item":"https://dolisty.app/id/docs/integrations"},{"@type":"ListItem","position":4,"name":"Sinkronisasi Google Calendar","item":"https://dolisty.app/id/docs/integrations/google-calendar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah sinkronisasi Google Calendar berbayar?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Dolisty memakai akses CalDAV yang dimiliki setiap akun Google, dengan kata sandi aplikasi, bukan Calendar API Google yang berbayar, dan tidak ada server Dolisty di antaranya."}},{"@type":"Question","name":"Mengapa Dolisty memerlukan kata sandi aplikasi, bukan kata sandi Google saya?","acceptedAnswer":{"@type":"Answer","text":"Google tidak mengizinkan aplikasi masuk ke kalender dengan kata sandi biasa Anda. Kata sandi aplikasi hanya berfungsi untuk keperluan ini, bisa dicabut kapan saja di myaccount.google.com/apppasswords, dan disimpan di komputer Anda (serta di file sinkronisasi cloud terenkripsi Anda, jika Anda memakainya)."}},{"@type":"Question","name":"Bisakah saya menyinkronkan di ponsel?","acceptedAnswer":{"@type":"Answer","text":"Sinkronisasi kalender berjalan di aplikasi desktop. Acara yang tersinkron tampil di Google Calendar di ponsel Anda seperti acara lainnya, dan tugas Anda sampai ke aplikasi ponsel Dolisty lewat sinkronisasi Dolisty sendiri."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Langsung ke konten</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/id/docs">Dokumentasi</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Cari di dokumentasi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cari di dokumentasi</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Fitur</a>
+      <a href="/app/" class="opt">Aplikasi web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Unduh</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentasi"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Bagian dokumentasi">
+    <div class="tabs__in">
+      <a href="/id/docs/getting-started">Memulai</a>
+      <a href="/id/docs/tasks">Tugas</a>
+      <a href="/id/docs/organize">Mengatur</a>
+      <a href="/id/docs/views">Tampilan</a>
+      <a href="/id/docs/focus">Fokus dan mode permainan</a>
+      <a href="/id/docs/sync">Sinkronisasi dan berbagi</a>
+      <a href="/id/docs/integrations" aria-current="true">Integrasi</a>
+      <a href="/id/docs/data">Data Anda</a>
+      <a href="/id/docs/customize">Kustomisasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentasi">
+    <nav>
+<a class="side__home" href="/id/docs">Beranda dokumentasi</a>
+<details class="side__sec"><summary>Memulai</summary><ul><li><a href="/id/docs/getting-started">Ikhtisar</a></li><li><a href="/id/docs/getting-started/install">Pasang Dolisty</a></li><li><a href="/id/docs/getting-started/first-steps">Sepuluh menit pertama Anda</a></li><li><a href="/id/docs/getting-started/web-app">Aplikasi web</a></li><li><a href="/id/docs/getting-started/phone-apps">Aplikasi ponsel</a></li><li><a href="/id/docs/getting-started/switching">Pindah dari aplikasi lain</a></li></ul></details>
+<details class="side__sec"><summary>Tugas</summary><ul><li><a href="/id/docs/tasks">Ikhtisar</a></li><li><a href="/id/docs/tasks/quick-add">Tambah cepat</a></li><li><a href="/id/docs/tasks/task-window">Jendela tugas</a></li><li><a href="/id/docs/tasks/subtasks-and-mind-map">Subtugas dan peta pikiran</a></li><li><a href="/id/docs/tasks/dates-and-repeats">Tanggal dan pengulangan</a></li><li><a href="/id/docs/tasks/reminders">Pengingat</a></li><li><a href="/id/docs/tasks/notes-files-comments">Catatan, file, dan komentar</a></li><li><a href="/id/docs/tasks/bulk-undo-history">Edit massal, batalkan, dan riwayat</a></li><li><a href="/id/docs/tasks/templates">Templat</a></li></ul></details>
+<details class="side__sec"><summary>Mengatur</summary><ul><li><a href="/id/docs/organize">Ikhtisar</a></li><li><a href="/id/docs/organize/smart-views">Tampilan pintar</a></li><li><a href="/id/docs/organize/projects-and-sections">Proyek, bagian, dan grup</a></li><li><a href="/id/docs/organize/tags">Label</a></li><li><a href="/id/docs/organize/filters">Filter tersimpan</a></li></ul></details>
+<details class="side__sec"><summary>Tampilan</summary><ul><li><a href="/id/docs/views">Ikhtisar</a></li><li><a href="/id/docs/views/list">Tampilan daftar</a></li><li><a href="/id/docs/views/board">Tampilan papan</a></li><li><a href="/id/docs/views/calendar">Tampilan kalender</a></li><li><a href="/id/docs/views/matrix">Matriks prioritas</a></li><li><a href="/id/docs/views/timeline">Linimasa</a></li><li><a href="/id/docs/views/plan-my-day">Rencanakan hariku</a></li></ul></details>
+<details class="side__sec"><summary>Fokus dan mode permainan</summary><ul><li><a href="/id/docs/focus">Ikhtisar</a></li><li><a href="/id/docs/focus/focus-timer">Pengatur waktu fokus</a></li><li><a href="/id/docs/focus/habits">Kebiasaan</a></li><li><a href="/id/docs/focus/karma">Karma dan pencapaian</a></li><li><a href="/id/docs/focus/statistics">Statistik</a></li></ul></details>
+<details class="side__sec"><summary>Sinkronisasi dan berbagi</summary><ul><li><a href="/id/docs/sync">Ikhtisar</a></li><li><a href="/id/docs/sync/wifi-sync">Sinkronisasi Wi-Fi</a></li><li><a href="/id/docs/sync/cloud-sync">Sinkronisasi cloud</a></li><li><a href="/id/docs/sync/shared-projects">Proyek bersama</a></li></ul></details>
+<details class="side__sec" open><summary>Integrasi</summary><ul><li><a href="/id/docs/integrations">Ikhtisar</a></li><li><a href="/id/docs/integrations/integrations-page">Halaman Integrasi <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/calendar-feeds">Feed kalender</a></li><li><a href="/id/docs/integrations/google-calendar" aria-current="page">Sinkronisasi Google Calendar <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/assistant">Asisten (Ollama)</a></li><li><a href="/id/docs/integrations/claude-mcp">Aplikasi AI (MCP)</a></li><li><a href="/id/docs/integrations/webhooks">Webhook <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a></li><li><a href="/id/docs/integrations/command-line">Baris perintah</a></li></ul></details>
+<details class="side__sec"><summary>Data Anda</summary><ul><li><a href="/id/docs/data">Ikhtisar</a></li><li><a href="/id/docs/data/import">Impor</a></li><li><a href="/id/docs/data/export-and-backups">Ekspor dan cadangan</a></li><li><a href="/id/docs/data/privacy">Lokasi data dan privasi</a></li></ul></details>
+<details class="side__sec"><summary>Kustomisasi</summary><ul><li><a href="/id/docs/customize">Ikhtisar</a></li><li><a href="/id/docs/customize/themes-and-appearance">Tema dan tampilan</a></li><li><a href="/id/docs/customize/languages">Bahasa</a></li><li><a href="/id/docs/customize/keyboard-shortcuts">Pintasan keyboard</a></li><li><a href="/id/docs/customize/settings">Referensi pengaturan</a></li></ul></details>
+<details class="side__sec"><summary>Dapatkan bantuan</summary><ul><li><a href="/id/docs/help">Ikhtisar</a></li><li><a href="/id/docs/help/troubleshooting">Pemecahan masalah</a></li><li><a href="/id/docs/help/whats-new">Apa yang baru</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Jejak navigasi"><ol><li><a href="/">Dolisty</a></li><li><a href="/id/docs">Dokumentasi</a></li><li><a href="/id/docs/integrations">Integrasi</a></li><li><span aria-current="page">Sinkronisasi Google Calendar</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Sinkronisasi Google Calendar dan CalDAV</h1><span class="badge-new">Baru di 0.5.7</span>
+        <p class="lede">Sinkronisasi dua arah tampilan kalender Dolisty mana pun dengan Google Calendar, iCloud, Fastmail, atau Nextcloud, termasuk tugas berwaktu dan multi-hari, tanpa API berbayar.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty 0.5.7 bisa menjaga tampilan kalender mana pun tetap selaras dengan kalender di Google, iCloud, Fastmail, Nextcloud, atau server CalDAV lainnya. Buka <span class="path">Mendatang</span> dalam tampilan kalender, sinkronkan, dan tugas-tugas itu akan tampil di Google Calendar di ponsel Anda, di web, dan di setiap aplikasi yang membacanya. Perubahan yang Anda buat di sana kembali ke Dolisty. Dolisty berkomunikasi dengan Google seperti yang selama ini dilakukan aplikasi kalender (CalDAV, dengan kata sandi aplikasi), bukan lewat Calendar API Google yang berbayar, dan tidak memerlukan server Dolisty.</p>
+
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows, Mac, dan Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios web">Ponsel dan web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows, Mac, dan Linux</p>
+<p>Sinkronisasi kalender ada di aplikasi desktop. Sinkronisasi berjalan selama Dolisty terbuka.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios web"><p class="os-tabs__label">Ponsel dan web</p>
+<p>Sinkronisasi kalender hanya ada di aplikasi Windows, Mac, dan Linux. Siapkan di komputer: tugas yang tersinkron kemudian juga tampil di Google Calendar di ponsel Anda. Jika Anda memakai <a href="/id/docs/sync/cloud-sync">sinkronisasi cloud</a>, pengaturan sinkronisasi kalender ikut terbawa ke komputer Anda yang lain di dalam file terenkripsi.</p>
+</div>
+</div>
+
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Mulai dari tampilan kalender</h2>
+<ol class="steps">
+<li>Buka daftar yang Anda inginkan di kalender, seperti <span class="path">Mendatang</span>, sebuah proyek, label, atau filter tersimpan, lalu alihkan ke <a href="/id/docs/views/calendar">tampilan kalender</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klik <span class="path">Sinkronkan…</span> di ujung kanan bilah kalender lalu pilih <span class="path">Sinkronkan dengan Google Kalender…</span> atau <span class="path">Sinkronkan dengan iCloud, Fastmail, Nextcloud, atau CalDAV…</span>.</li>
+<li>Dolisty membuka <span class="path">Pengaturan → Sinkronisasi kalender</span> dengan tampilan itu sudah dipilih di <span class="path">Tampilan kalender</span>, dan layanannya di <span class="path">Sinkronkan dengan</span>.</li>
+</ol>
+<p>Setelah sebuah tampilan tersinkron, tombolnya bertuliskan <span class="path">Tersinkron · N</span>. Anda juga bisa memulai di <span class="path">Pengaturan → Sinkronisasi kalender</span> dan memilih tampilannya di sana: Semua tugas, Mendatang, Hari ini, Kotak Masuk, Suatu Saat, proyek apa pun, filter tersimpan apa pun, atau label apa pun.</p>
+
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Hubungkan Google Calendar</h2>
+<p>Google mengizinkan aplikasi kalender masuk dengan <em>kata sandi aplikasi</em>, kata sandi terpisah khusus untuk Dolisty yang bisa Anda cabut kapan saja. Gratis dan tidak memerlukan proyek Google Cloud.</p>
+<ol class="steps">
+<li>Nyalakan Verifikasi 2 Langkah untuk akun Google Anda, jika belum aktif. Lalu klik <span class="path">Buat sandi aplikasi</span> di Dolisty, yang membuka <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, dan buat satu kata sandi bernama Dolisty.</li>
+<li>Isi <span class="path">Alamat Gmail</span> dan <span class="path">Kata sandi aplikasi</span>.</li>
+<li>Opsional, untuk kalender selain kalender utama Anda: buka <span class="path">Pilih kalender untuk disinkronkan</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), centang kalender-kalendernya, lalu klik <span class="path">Save</span>. Kemudian tempelkan ID-nya ke <span class="path">Kalender lain</span>, satu per baris. ID kalender ada di Google Calendar di bawah <span class="path">Settings → kalender tersebut → Integrate calendar → Calendar ID</span>. Kalender utama Anda ditemukan tanpa langkah ini.</li>
+<li>Klik <span class="path">Cari kalender</span>.</li>
+<li>Pilih kalender Google untuk tampilan yang dipilih, lalu klik <span class="path">Mulai sinkronisasi kalender</span>.</li>
+</ol>
+<p>Untuk menyinkronkan beberapa proyek sekaligus, masing-masing dengan kalender Google-nya sendiri, gunakan <span class="path">Proyek dan kalender Google-nya</span>: centang proyek-proyeknya, pilih kalender untuk masing-masing, lalu klik <span class="path">Mulai sinkronkan proyek yang dicentang</span>. <span class="path">Proyek baru untuk:</span> membuat proyek Dolisty untuk kalender Google yang belum memilikinya.</p>
+<div class="callout warn"><p><b>Perlu diketahui.</b> Kalender Google hanya berisi acara, bukan to-do. Kalender Google baru harus dibuat di Google Calendar terlebih dahulu. Akun kantor dan sekolah sering memblokir kata sandi aplikasi; tanyakan kepada administrator Anda, atau gunakan <a href="/id/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">file .ics langsung</a>. Jika Google suatu saat menolak koneksi, Dolisty akan memberi tahu dan menyarankan file langsung sebagai gantinya.</p></div>
+
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud, dan server CalDAV lainnya</h2>
+<p>Pilih layanannya di <span class="path">Sinkronkan dengan</span>, masuk dengan nama akun dan kata sandi aplikasi Anda (iCloud dan Fastmail membuatnya di pengaturan akun; Nextcloud di <span class="path">Settings → Security</span>), klik <span class="path">Cari kalender</span>, pilih satu, lalu klik <span class="path">Mulai sinkronisasi kalender</span>. <span class="path">CalDAV lain</span> juga meminta alamat server.</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Yang disinkronkan</h2>
+<ul>
+<li>Tugas-tugas dari tampilan yang Anda sinkronkan, dan tidak ada yang lain.</li>
+<li>Judul, catatan, tanggal dan waktu, durasi, prioritas, label (sebagai kategori), dan pengulangan.</li>
+<li>Tugas berwaktu menjadi acara sesuai <a href="/id/docs/tasks/dates-and-repeats#durations">durasinya</a>. Tugas yang hanya bertanggal menjadi acara sepanjang hari. Tugas dengan durasi beberapa hari, atau dengan tenggat setelah tanggalnya, menjadi acara yang membentang selama hari-hari itu.</li>
+<li>Suntingan di kedua aplikasi: memindahkan acara mengubah tanggal dan waktu tugas, mengganti nama acara mengganti nama tugas. Jika kedua sisi berubah, suntingan yang lebih baru yang menang.</li>
+</ul>
+<p>Dolisty memeriksa perubahan setiap 60 detik dan mengirim suntingan Anda sekitar 3 detik setelah Anda membuatnya. Setiap sinkronisasi memiliki <span class="path">Sinkronkan sekarang</span> dan <span class="path">Hentikan</span>. Menghentikan sinkronisasi membiarkan kalender apa adanya.</p>
+
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Acara sebagai tugas</h2>
+<p><span class="path">Pengaturan → Sinkronisasi kalender → Acara kalender</span> menentukan apa yang terjadi pada acara yang dibuat di aplikasi lain:</p>
+<ul>
+<li><b>Tampilkan di samping tugas</b> (bawaan): acara tampil berwarna abu-abu di tampilan kalender Dolisty, seperti <a href="/id/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">kalender yang Anda ikuti</a>.</li>
+<li><b>Setiap acara adalah tugas</b>: setiap acara di kalender yang tersinkron menjadi tugas, dan setiap tugas bertanggal menjadi acara (sepanjang hari jika tidak memiliki waktu). Mencentang tugas tetap mempertahankan acaranya.</li>
+</ul>
+
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Pertanyaan</h2>
+<details class="faq"><summary>Apakah sinkronisasi Google Calendar berbayar?</summary>
+<p>Tidak. Dolisty memakai akses CalDAV yang dimiliki setiap akun Google, dengan kata sandi aplikasi, bukan Calendar API Google yang berbayar, dan tidak ada server Dolisty di antaranya.</p></details>
+<details class="faq"><summary>Mengapa Dolisty memerlukan kata sandi aplikasi, bukan kata sandi Google saya?</summary>
+<p>Google tidak mengizinkan aplikasi masuk ke kalender dengan kata sandi biasa Anda. Kata sandi aplikasi hanya berfungsi untuk keperluan ini, bisa dicabut kapan saja di myaccount.google.com/apppasswords, dan disimpan di komputer Anda (serta di file sinkronisasi cloud terenkripsi Anda, jika Anda memakainya).</p></details>
+<details class="faq"><summary>Bisakah saya menyinkronkan di ponsel?</summary>
+<p>Sinkronisasi kalender berjalan di aplikasi desktop. Acara yang tersinkron tampil di Google Calendar di ponsel Anda seperti acara lainnya, dan tugas Anda sampai ke aplikasi ponsel Dolisty lewat <a href="/id/docs/sync">sinkronisasi Dolisty sendiri</a>.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Diperbarui 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/id/integrations/google-calendar.html">Edit halaman ini di GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ada yang salah atau kurang? Beri tahu kami</a>
+      </div>
+      <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya">
+        <a class="pager__prev" href="/id/docs/integrations/calendar-feeds" rel="prev"><span>Sebelumnya</span><b>Feed kalender</b></a>
+        <a class="pager__next" href="/id/docs/integrations/assistant" rel="next"><span>Berikutnya</span><b>Asisten (Ollama)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Di halaman ini">
+    <p class="toc__title">Di halaman ini</p>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Mulai dari tampilan kalender</a></li><li class="l2"><a href="#connect-google-calendar">Hubungkan Google Calendar</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud, dan server CalDAV lainnya</a></li><li class="l2"><a href="#what-syncs">Yang disinkronkan</a></li><li class="l2"><a href="#events-as-tasks">Acara sebagai tugas</a></li><li class="l2"><a href="#questions">Pertanyaan</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Tidak ada hasil untuk “{q}”. Coba kata lain, atau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;tanyakan di GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Cari di dokumentasi">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Cari di dokumentasi, mis. ulangi, sinkronisasi, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Cari di dokumentasi"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Ketik untuk mencari di semua halaman, atau langsung ke salah satu bagian:</p>
+        <div class="search__quick"><a href="/id/docs/getting-started">Memulai</a><a href="/id/docs/tasks">Tugas</a><a href="/id/docs/organize">Mengatur</a><a href="/id/docs/views">Tampilan</a><a href="/id/docs/focus">Fokus dan mode permainan</a><a href="/id/docs/sync">Sinkronisasi dan berbagi</a><a href="/id/docs/integrations">Integrasi</a><a href="/id/docs/data">Data Anda</a><a href="/id/docs/customize">Kustomisasi</a><a href="/id/docs/help">Dapatkan bantuan</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis dan sumber terbuka di bawah lisensi MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/id/docs">Dokumentasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Kirim masukan</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Rilis</a>
+      <a href="/feature-gaps">Fitur yang belum ada</a>
+      <a href="/trust">Privasi &amp; kepercayaan</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

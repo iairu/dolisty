@@ -1,0 +1,41 @@
+<!--
+title: Fluxuri de calendar (.ics)
+nav: Fluxuri de calendar
+seo: Fluxuri de calendar: export .ics în timp real și abonamente
+description: Păstrați orice vizualizare de calendar Dolisty într-un fișier .ics în timp real, în ambele sensuri, și afișați evenimente din calendarele Google, Outlook și iCloud.
+-->
+<p>Dolisty vorbește iCalendar (<code>.ics</code>), formatul pe care îl citește orice aplicație de calendar. Fluxurile de calendar merg în ambele sensuri: sarcinile dumneavoastră către alte calendare și evenimentele altor calendare în vizualizările de calendar ale Dolisty.</p>
+
+<h2>Fișier .ics în timp real pentru o vizualizare de calendar</h2>
+<div class="callout new"><p><b>Nou în 0.5.7.</b> Orice vizualizare de calendar (Următoare, un proiect, o etichetă sau un filtru salvat) poate fi păstrată într-un fișier <code>.ics</code> în timp real, care se sincronizează în ambele sensuri. Doar pe computer.</p></div>
+<ol class="steps">
+<li>Deschideți lista dorită și comutați-o la <a href="/docs/views/calendar">vizualizarea calendar</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Faceți clic pe <span class="path">Sincronizează…</span> în capătul drept al barei calendarului și alegeți <span class="path">Păstrează într-un fișier .ics în timp real…</span>.</li>
+<li>Alegeți unde se salvează fișierul. Dolisty scrie imediat în el sarcinile acelei vizualizări și îl rescrie după fiecare modificare. Sarcinile cu oră devin evenimente de <a href="/docs/tasks/dates-and-repeats#durations">lungimea</a> lor, sarcinile doar cu dată devin evenimente de o zi întreagă, iar sarcinile care se întind pe mai multe zile își păstrează lungimea.</li>
+<li>Deschideți fișierul ca un calendar în Thunderbird, Evolution, Outlook sau Apple Calendar ori păstrați-l într-un dosar sincronizat.</li>
+</ol>
+<p>Funcționează în ambele sensuri: Dolisty recitește fișierul ori de câte ori se schimbă pe disc (în circa 2 secunde și cel puțin o dată pe minut), așa că mutarea, redenumirea sau editarea unui eveniment într-o aplicație care scrie fișierul, cum ar fi Thunderbird sau Evolution, modifică sarcina în Dolisty. Aplicațiile abonate la fișier sunt rugate să-l reîmprospăteze la fiecare 15 minute. <span class="path">Setări → Sincronizare calendar</span> îl listează, cu <span class="path">Sincronizați acum</span>, <span class="path">Oprire</span> și <span class="path">Arată fișierul</span>.</p>
+<p>Abonamentul <em>From URL</em> din Google Calendar este doar pentru citire și necesită o adresă publică, așa că pentru Google folosiți în schimb <a href="/docs/integrations/google-calendar">sincronizarea cu Google Calendar</a>.</p>
+
+<h2>Păstrați o copie .ics a fiecărei sarcini cu dată</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computer">
+<p>În <span class="path">Setări → Calendare → Păstrați o copie .ics</span>, faceți clic pe <span class="path">Alegeți fișierul…</span>. Dolisty scrie în acel fișier fiecare sarcină cu dată și îl rescrie după fiecare modificare. Abonați-vă la fișier din Outlook, Thunderbird sau Apple Calendar ori păstrați-l într-un dosar sincronizat. <span class="path">Oprire</span> îl dezactivează. <span class="path">Exportați sarcinile cu dată ca .ics…</span> scrie în schimb o copie unică.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplicația web nu poate ține un fișier la zi, dar <span class="path">Setări → Calendare → Exportați sarcinile cu dată ca .ics…</span> descarcă o copie pe care o puteți importa în orice calendar.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android și iPhone">
+<p>Aplicațiile pentru telefon nu scriu fișiere <code>.ics</code>. Păstrați fluxul pe un computer sau folosiți exportul din aplicația web.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>În linia de comandă, <code>dolisty export-ics ~/tasks.ics</code> scrie același fișier, gata pentru un script programat.</p>
+
+<h2>Afișați alte calendare în Dolisty</h2>
+<p>Evenimentele din celelalte calendare pot apărea în vizualizările de calendar ale Dolisty, estompate, lângă sarcini. Sunt recitite la fiecare 10 minute și nu sunt niciodată modificate de Dolisty.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Setări, Calendare: Afișați evenimente din, cu Adăugați fișier .ics și Exportați sarcinile cu dată ca .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>După adresă</b> (pe computer): lipiți adresa iCal secretă a unui calendar (<code>https://…</code> sau <code>webcal://…</code>) la <span class="path">Setări → Calendare → Afișați evenimente din</span> și faceți clic pe <span class="path">Urmărește</span>. În Google Calendar, deschideți <span class="path">Setări și permisiune de accesare</span> pentru calendar și copiați <em>Adresa secretă în format iCal</em>. În Outlook, publicați calendarul (<span class="path">Setări → Calendar → Calendare partajate → Publicați un calendar</span>) și copiați linkul ICS. În iCloud, partajați calendarul ca public și copiați linkul.</li>
+<li><b>Dintr-un fișier:</b> faceți clic pe <span class="path">Adăugați fișier .ics…</span> și alegeți un calendar exportat ca <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Recitiți</span> reîmprospătează acum; <span class="path">Eliminați</span> oprește urmărirea unui calendar. Pentru a aduce evenimentele unui calendar ca sarcini, <a href="/docs/data/import">importați</a> fișierul <code>.ics</code>.</p>

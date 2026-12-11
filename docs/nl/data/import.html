@@ -1,0 +1,39 @@
+<!--
+title: Importeren
+seo: Taken importeren uit Todoist, TickTick en meer
+description: Importeer taken in Dolisty uit Todoist, TickTick, elke CSV, .ics-agenda's, .txt- en .md-lijsten en back-ups van Dolisty of 2DoListy, of plak een lijst.
+-->
+<p>Open <span class="path">Instellingen → Gegevens → Importeren…</span> en kies een bestand. Dolisty herkent het formaat vanzelf en voegt de taken toe aan wat je al hebt; er wordt niets vervangen, en de hele import is één stap om ongedaan te maken. Vanuit een terminal doet <code>dolisty import &lt;file&gt;</code> hetzelfde.</p>
+
+<h2>Formaten</h2>
+<table>
+<thead><tr><th>Bestand</th><th>Wat er meekomt</th></tr></thead>
+<tbody>
+<tr><td>Todoist-CSV (een project geëxporteerd als sjabloon)</td><td>Taken, subtaken op basis van inspringing, secties, prioriteiten, labels, datums, herhalingen, beschrijvingen</td></tr>
+<tr><td>TickTick-back-up-CSV</td><td>Lijsten en mappen als projecten, labels, subtaken, prioriteiten, datums, herhalingen, voltooide taken</td></tr>
+<tr><td>Elke CSV met een kolom voor de titel (exports van Microsoft To Do en Outlook, Any.do, Google Tasks, spreadsheets)</td><td>Titel, plus datum en tijd, prioriteit, labels, notities en voltooid-status als die kolommen bestaan</td></tr>
+<tr><td><code>.ics</code>-agenda</td><td>To-do's en afspraken als taken met datums en tijden</td></tr>
+<tr><td><code>.txt</code>- en <code>.md</code>-lijsten</td><td>Eén taak per regel, met subtaken, projecten en secties, zoals hieronder</td></tr>
+<tr><td>Dolisty-JSON-back-up of Dolisty-CSV</td><td>Alles</td></tr>
+<tr><td>2DoListy-JSON-back-up</td><td>Alles uit de oude app</td></tr>
+</tbody>
+</table>
+<p>Zie <a href="/docs/getting-started/switching">Overstappen van een andere app</a> voor waar je de export in elke app vindt.</p>
+
+<h2>Een lijst plakken</h2>
+<p>Plak meerdere regels in het invoerveld en elke regel wordt een taak. Dezelfde regels gelden voor <code>.txt</code>- en <code>.md</code>-bestanden en voor <code>dolisty add-list</code>:</p>
+<ul>
+<li>Een streepje, sterretje, plusteken, opsommingsteken, nummer of selectievakje vooraan (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) markeert een taak; <code>[x]</code> is een voltooide taak.</li>
+<li>Regels die met tabs of spaties zijn ingesprongen onder een taak, zijn haar subtaken.</li>
+<li>Een regel die eindigt op <code>:</code> zonder streepje is een kop: een project als hij helemaal links staat, een sectie als hij onder een project staat.</li>
+<li>Regels zonder streepje onder een taak zijn haar notities.</li>
+<li>Elke taakregel mag de <a href="/docs/tasks/quick-add">syntaxis van snel toevoegen</a> gebruiken.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>maakt een project <em>Trip to Lisbon</em> met een sectie <em>Before</em>, de taken daaronder met een subtaak, en een taak zonder sectie. <kbd>Ctrl</kbd> <kbd>Z</kbd> maakt het hele plakken in één keer ongedaan.</p>

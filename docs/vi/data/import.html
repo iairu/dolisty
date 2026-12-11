@@ -1,0 +1,39 @@
+<!--
+title: Nhập
+seo: Nhập việc từ Todoist, TickTick và nhiều ứng dụng khác
+description: Nhập việc vào Dolisty từ Todoist, TickTick, mọi tệp CSV, lịch .ics, danh sách .txt và .md, bản sao lưu Dolisty hoặc 2DoListy, hoặc dán một danh sách.
+-->
+<p>Mở <span class="path">Cài đặt → Dữ liệu → Nhập…</span> và chọn một tệp. Dolisty tự nhận ra định dạng và thêm các việc vào những gì bạn đang có; không có gì bị thay thế, và toàn bộ lần nhập là một bước hoàn tác. Từ terminal, <code>dolisty import &lt;file&gt;</code> làm điều tương tự.</p>
+
+<h2>Định dạng</h2>
+<table>
+<thead><tr><th>Tệp</th><th>Những gì được chuyển sang</th></tr></thead>
+<tbody>
+<tr><td>CSV của Todoist (một dự án xuất dưới dạng mẫu)</td><td>Việc, việc con theo thụt lề, mục, mức ưu tiên, nhãn, ngày, lặp lại, mô tả</td></tr>
+<tr><td>CSV sao lưu của TickTick</td><td>Danh sách và thư mục thành dự án, nhãn, việc con, mức ưu tiên, ngày, lặp lại, việc đã hoàn thành</td></tr>
+<tr><td>Mọi tệp CSV có cột tiêu đề (bản xuất của Microsoft To Do và Outlook, Any.do, Google Tasks, bảng tính)</td><td>Tiêu đề, cùng ngày và giờ đến hạn, mức ưu tiên, nhãn, ghi chú và trạng thái hoàn thành nếu có các cột đó</td></tr>
+<tr><td>Lịch <code>.ics</code></td><td>Việc cần làm và sự kiện thành các việc có ngày và giờ</td></tr>
+<tr><td>Danh sách <code>.txt</code> và <code>.md</code></td><td>Mỗi dòng một việc, kèm việc con, dự án và mục, như bên dưới</td></tr>
+<tr><td>Bản sao lưu JSON hoặc tệp CSV của Dolisty</td><td>Tất cả</td></tr>
+<tr><td>Bản sao lưu JSON của 2DoListy</td><td>Mọi thứ từ ứng dụng cũ</td></tr>
+</tbody>
+</table>
+<p>Xem <a href="/docs/getting-started/switching">Chuyển từ ứng dụng khác</a> để biết tìm tính năng xuất ở đâu trong từng ứng dụng.</p>
+
+<h2>Dán một danh sách</h2>
+<p>Dán nhiều dòng vào ô thêm việc và mỗi dòng sẽ thành một việc. Cùng các quy tắc này được dùng để đọc tệp <code>.txt</code>, <code>.md</code> và lệnh <code>dolisty add-list</code>:</p>
+<ul>
+<li>Dấu gạch ngang, dấu sao, dấu cộng, dấu chấm tròn, số thứ tự hoặc ô đánh dấu ở đầu dòng (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) đánh dấu một việc; <code>[x]</code> là việc đã hoàn thành.</li>
+<li>Các dòng thụt lề bằng tab hoặc dấu cách bên dưới một việc là việc con của nó.</li>
+<li>Dòng kết thúc bằng <code>:</code> và không có gạch đầu dòng là một tiêu đề: là dự án nếu nằm sát lề trái, là mục nếu nằm dưới một dự án.</li>
+<li>Các dòng không có gạch đầu dòng bên dưới một việc là ghi chú của việc đó.</li>
+<li>Mỗi dòng việc đều có thể dùng <a href="/docs/tasks/quick-add">cú pháp thêm nhanh</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>sẽ tạo dự án <em>Trip to Lisbon</em> với mục <em>Before</em>, các việc bên dưới mục đó kèm một việc con, và một việc không thuộc mục nào. <kbd>Ctrl</kbd> <kbd>Z</kbd> hoàn tác toàn bộ lần dán.</p>

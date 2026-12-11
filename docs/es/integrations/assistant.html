@@ -1,0 +1,64 @@
+<!--
+title: Asistente (Ollama)
+nav: Asistente (Ollama)
+seo: Un asistente de IA privado para tus tareas con Ollama
+description: Habla con un modelo de IA local mediante Ollama: sugiere tareas, las reprograma y edita y añade subtareas cuando tú lo apruebas. Nada sale de tu red.
+-->
+<p>Pulsa <kbd>A</kbd>, o haz clic en <span class="path">Asistente</span> arriba a la derecha, para abrir un panel de chat. Le responde un modelo que se ejecuta en tu propio servidor <a href="https://ollama.com">Ollama</a>, en tu ordenador o en tu red, así que nada de lo que escribes ni ninguna tarea que lee sale de ahí.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="El panel del asistente junto a Hoy: ha respondido con un plan para el día y tres tareas sugeridas, cada una con un botón Añadir"></figure>
+
+<h2>Configurar Ollama</h2>
+<ol class="steps">
+<li>Instala Ollama desde <a href="https://ollama.com/download">ollama.com</a> e inícialo.</li>
+<li>Instala un modelo, por ejemplo <code>ollama pull llama3.2</code> (pequeño y rápido) o <code>ollama pull qwen3:8b</code> (mejor para planificar).</li>
+<li>Abre el asistente en Dolisty. Encuentra Ollama por sí solo y lista tus modelos arriba del panel; elige uno.</li>
+</ol>
+<p>Dolisty busca Ollama en este orden:</p>
+<ul>
+<li>En el mismo ordenador (<code>127.0.0.1:11434</code>), o donde apunte <code>OLLAMA_HOST</code>.</li>
+<li>Dentro de WSL 2, al que se llega desde Windows mediante el reenvío de localhost de WSL, o en la dirección propia de la máquina WSL (para eso, inícialo con <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama para Windows, cuando el propio Dolisty se ejecuta dentro de WSL.</li>
+<li>Cualquier otra dirección escrita en <span class="path">Ajustes → Asistente → Dirección de Ollama</span>, como un ordenador de tu red.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>En la app web, Ollama tiene que permitir que la página se comunique con él. Cierra Ollama e inícialo con <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (en Windows, define <code>OLLAMA_ORIGINS</code> en las variables de entorno del sistema y reinicia Ollama). Así, Chrome y Edge dejan que la página llegue a Ollama en el mismo ordenador; Safari no.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Escritorio">
+<p>No hay nada más que configurar: la app de escritorio se comunica directamente con Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android y iPhone">
+<p>Escribe la dirección de tu servidor Ollama (un ordenador de tu red, como <code>http://192.168.1.20:11434</code>) en los ajustes del asistente de la app. Inicia Ollama en ese ordenador con <code>OLLAMA_HOST=0.0.0.0</code> para que el móvil pueda llegar a él.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Si no encuentra Ollama, el panel explica por qué y cómo solucionarlo, con <span class="path">Reintentar</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="El panel del asistente diciendo que Ollama no está en marcha, con los pasos para Windows, macOS, Linux, WSL y el navegador"></figure>
+
+<h2>Qué puede hacer</h2>
+<p>El modelo recibe la fecha de hoy y tus tareas abiertas, así que puede responder sobre ellas y planificar con ellas. Solo puede proponer cambios en las tareas mientras esto esté activado (lo está por defecto): <span class="path">Ajustes → Asistente → Contarle al modelo mis tareas abiertas, para que planifique con ellas</span>.</p>
+<ul>
+<li><b>Sugerir tareas nuevas.</b> Cada una pasa por la entrada rápida, así que se leen las fechas, prioridades, proyectos y etiquetas que contengan.</li>
+<li><b>Reprogramar</b> <span class="badge-new">Novedad de la 0.5.7</span>: dar a una tarea otra fecha y hora, o quitarle la fecha.</li>
+<li><b>Editar</b> <span class="badge-new">Novedad de la 0.5.7</span>: renombrar una tarea, sustituir o vaciar sus notas, añadir o quitar etiquetas, cambiar su prioridad, moverla a un proyecto o a la Bandeja de entrada, completarla o borrarla.</li>
+<li><b>Añadir subtareas</b> <span class="badge-new">Novedad de la 0.5.7</span> bajo cualquier tarea, leídas con la sintaxis de entrada rápida, así que «Book flights fri p2» se convierte en una subtarea para el viernes con prioridad 2.</li>
+<li><b>Ordenar la lista</b> (escritorio y web).</li>
+</ul>
+
+<h2>Aplicar lo que propone</h2>
+<p>El asistente responde en el chat, y cada cambio que propone aparece como una fila bajo la respuesta, descrito con palabras, como <em>Vence 2026-12-12 09:00: Reply to Mira about the venue</em>. Cada fila tiene un botón <span class="path">Aplicar</span> (<span class="path">Añadir</span> para tareas y subtareas nuevas), que luego pasa a decir <span class="path">Aplicado</span> o <span class="path">Añadida</span>. Con dos filas o más, <span class="path">Aplicar todo</span> las aplica juntas.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="El asistente proponiendo reprogramar dos tareas, subir una prioridad, añadir notas, añadir una etiqueta y añadir dos subtareas, cada cosa con un botón Aplicar o Añadir, y Aplicar todo"><figcaption>«Reprogramar lo atrasado»: cada cambio propuesto espera a que pulses Aplicar.</figcaption></figure>
+<p>No cambia nada hasta que pulsas un botón, y cada cambio es un solo paso de deshacer (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Si te fías, marca <span class="path">Ajustes → Asistente → Aplicar los cambios del asistente sin preguntar</span>; Deshacer los revierte igualmente.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Las mismas propuestas después de Aplicar todo, cada una marcada como Aplicado o Añadida, con las tareas ya cambiadas en la lista"></figure>
+
+<h2>Qué preguntarle</h2>
+<ul>
+<li>«Plan my day.» (también es un botón arriba del panel)</li>
+<li>«Reschedule what is overdue.» (también es un botón arriba del panel)</li>
+<li>«Break the open task into subtasks.» (abre antes una tarea)</li>
+<li>«Mueve todo lo del lanzamiento al viernes y ponlo en p1.»</li>
+<li>«Etiqueta con @home todo lo que puedo hacer desde casa.»</li>
+<li>«Añade una nota a la tarea del dentista: llevar la tarjeta del seguro.»</li>
+<li>«Tengo que reformar el baño antes de marzo. Sugiéreme las tareas.»</li>
+</ul>
+<p><span class="path">Chat nuevo</span> empieza de cero; <span class="path">Cerrar</span> (o <kbd>A</kbd>) oculta el panel. <span class="path">Ajustes → Asistente → Mostrar el panel del asistente</span> lo deja abierto.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Ajustes, Asistente: mostrar el panel, dirección de Ollama, contarle al modelo mis tareas abiertas, aplicar los cambios sin preguntar y Buscar Ollama" style="width:min(100%,820px)"></figure>

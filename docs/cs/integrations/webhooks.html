@@ -1,0 +1,45 @@
+<!--
+title: Webhooky
+new: 0.5.7
+seo: Webhooky pro Zapier, Make, n8n a Slack
+description: Posílejte změny úkolů z Dolisty do Zapieru, Make, n8n, IFTTT, Home Assistantu, Slacku, Discordu nebo na vlastní server, volitelně s podpisem HMAC.
+-->
+<p>Webhook je webová adresa, na kterou Dolisty pošle zprávu, když se úkol přidá, splní, znovu otevře, změní nebo smaže. Použijte ho k přidání řádku do tabulky přes Zapier nebo Make, ke spuštění workflow v n8n, k bliknutí světlem přes Home Assistant nebo k odeslání zprávy do kanálu ve Slacku či Discordu.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Počítač">
+<p>Webhooky fungují v aplikacích pro Windows, Mac a Linux a mohou posílat na libovolnou adresu.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhooky fungují i ve webové aplikaci, ale prohlížeč může blokovat služby, které odmítají požadavky z webových stránek. Slack je odmítá; pro Slack použijte aplikaci pro počítač.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android a iPhone">
+<p>Aplikace pro telefony webhooky neposílají. Změny provedené v telefonu neodešle ani váš počítač, protože každé zařízení posílá jen své vlastní změny.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Přidání webhooku</h2>
+<ol class="steps">
+<li>Otevřete v postranním panelu <span class="path">Integrace</span> a klikněte na kartu <span class="path">Webhooky</span>.</li>
+<li>Pojmenujte webhook a vložte adresu ze služby, například URL <em>Catch Hook</em> ze Zapieru nebo příchozí webhook Slacku.</li>
+<li>Pod <span class="path">Poslat, když</span> zaškrtněte události: <em>úkol se přidá</em>, <em>úkol se dokončí</em>, <em>úkol se znovu otevře</em>, <em>úkol se změní</em>, <em>úkol se smaže</em>.</li>
+<li>Volitelně ho omezte na jeden <span class="path">Projekt</span>.</li>
+<li>Klikněte na <span class="path">Poslat test</span> a zkontrolujte, že ho služba přijala. <span class="path">Odebrat</span> webhook smaže; zaškrtávací políčko před jeho názvem ho pozastaví.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Nastavení webhooků: webhook Zapier posílající splněné úkoly do tabulky Google a webhook Slack pro projekt Launch, každý s volbami Poslat, když, Projekt, Podepisovat požadavky, Poslat test a Odebrat"><figcaption>Dva webhooky: splněné úkoly do Zapieru a nové a splněné úkoly z projektu Launch do Slacku.</figcaption></figure>
+
+<h2>Co se posílá</h2>
+<p>Dolisty pozná službu podle adresy a pošle to, co očekává:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> nebo váš vlastní server dostanou JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Událost je také v hlavičce <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) dostane <code>value1</code> (název), <code>value2</code> (událost) a <code>value3</code> (datum splnění nebo projekt).</li>
+<li>Příchozí webhooky <b>Slacku</b> a <b>Discordu</b> dostanou krátkou zprávu, například <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Podepsané požadavky</h3>
+<p>Kliknutím na <span class="path">Podepisovat požadavky</span> přidáte hlavičku <code>X-Dolisty-Signature: sha256=…</code>: HMAC-SHA256 těla s tajným klíčem, který vám aplikace ukáže, stejně jako GitHub podepisuje své webhooky. Ověřte ho na svém serveru, abyste měli jistotu, že požadavek přišel od vašeho Dolisty.</p>
+
+<h2>Dobré vědět</h2>
+<ul>
+<li>Posílají se jen změny provedené v tomto zařízení. Změnu, která dorazí synchronizací, už odeslalo zařízení, na kterém vznikla, takže se nic neposílá dvakrát.</li>
+<li>Požadavky jdou přímo z vašeho zařízení na adresu, nikdy přes server Dolisty. Po jednom uložení se jich odešle nejvýš 50, takže velký import kanál nezahltí.</li>
+<li>Webhooky se ukládají s vlastním nastavením zařízení. Nesynchronizují se do vašich dalších zařízení a nejsou součástí exportů.</li>
+</ul>

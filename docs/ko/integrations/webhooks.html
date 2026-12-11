@@ -1,0 +1,45 @@
+<!--
+title: 웹훅
+new: 0.5.7
+seo: Zapier, Make, n8n, Slack용 웹훅
+description: Dolisty 작업 변경을 Zapier, Make, n8n, IFTTT, Slack, Discord, 내 서버로 보내세요. HMAC 서명도 됩니다.
+-->
+<p>웹훅은 작업이 추가, 완료, 다시 열림, 변경, 삭제될 때 Dolisty가 요청을 보내는 웹 주소입니다. Zapier나 Make로 시트에 행을 추가하거나, n8n 워크플로를 실행하거나, Home Assistant로 조명을 깜빡이거나, Slack이나 Discord 채널에 글을 올릴 때 쓰세요.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="데스크톱">
+<p>웹훅은 Windows, Mac, Linux 앱에서 동작하며 어떤 주소로든 보낼 수 있습니다.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>웹훅은 웹 앱에서도 동작하지만, 웹 페이지의 요청을 거부하는 서비스는 브라우저가 막을 수 있습니다. Slack이 그렇습니다. Slack에는 데스크톱 앱을 쓰세요.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 및 iPhone">
+<p>휴대폰 앱은 웹훅을 보내지 않습니다. 기기마다 자기 변경 사항만 보내므로, 휴대폰에서 바꾼 내용은 컴퓨터도 보내지 않습니다.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>웹훅 추가하기</h2>
+<ol class="steps">
+<li>사이드바에서 <span class="path">연동</span>을 열고 <span class="path">웹훅</span> 카드를 클릭하세요.</li>
+<li>웹훅 이름을 정하고 서비스의 주소를 붙여 넣으세요. 예: Zapier의 <em>Catch Hook</em> URL이나 Slack 수신 웹훅.</li>
+<li><span class="path">보낼 때</span>에서 이벤트에 체크하세요: <em>할 일이 추가될 때</em>, <em>할 일이 완료될 때</em>, <em>할 일이 다시 열릴 때</em>, <em>할 일이 바뀔 때</em>, <em>할 일이 삭제될 때</em>.</li>
+<li>원한다면 <span class="path">프로젝트</span> 하나로 제한하세요.</li>
+<li><span class="path">테스트 보내기</span>를 클릭하고 서비스가 받았는지 확인하세요. <span class="path">제거</span>는 웹훅을 삭제하고, 이름 앞의 체크 상자는 웹훅을 일시 중지합니다.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="웹훅 설정: 완료한 작업을 Google 시트로 보내는 Zapier 웹훅과 Launch 프로젝트용 Slack 웹훅, 각각 보낼 때, 프로젝트, 요청에 서명, 테스트 보내기, 제거가 있습니다"><figcaption>웹훅 두 개: 완료한 작업은 Zapier로, Launch 프로젝트의 새 작업과 완료한 작업은 Slack으로.</figcaption></figure>
+
+<h2>보내는 내용</h2>
+<p>Dolisty는 주소를 보고 서비스를 알아내어 그 서비스가 기대하는 형식으로 보냅니다.</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b>나 내 서버는 JSON을 받습니다: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. 이벤트는 <code>X-Dolisty-Event</code> 헤더에도 들어 있습니다.</li>
+<li><b>IFTTT</b>(<code>maker.ifttt.com/trigger/…</code>)는 <code>value1</code>(제목), <code>value2</code>(이벤트), <code>value3</code>(예정일 또는 프로젝트)을 받습니다.</li>
+<li><b>Slack</b>과 <b>Discord</b> 수신 웹훅은 <em>Completed: Send the invoice (Work)</em> 같은 짧은 메시지를 받습니다.</li>
+</ul>
+<h3>서명된 요청</h3>
+<p><span class="path">요청에 서명</span>을 클릭하면 <code>X-Dolisty-Signature: sha256=…</code> 헤더가 추가됩니다. 앱이 보여 주는 비밀 값으로 본문의 HMAC-SHA256을 계산한 것으로, GitHub가 웹훅에 서명하는 방식과 같습니다. 서버에서 이를 확인하면 요청이 내 Dolisty에서 왔는지 확신할 수 있습니다.</p>
+
+<h2>알아 둘 점</h2>
+<ul>
+<li>이 기기에서 한 변경만 보냅니다. 동기화로 들어온 변경은 그 변경을 한 기기가 이미 보냈으므로, 같은 내용이 두 번 가지 않습니다.</li>
+<li>요청은 내 기기에서 주소로 곧바로 가며, Dolisty 서버를 거치지 않습니다. 한 번 저장할 때 최대 50개까지만 보내므로, 대량 가져오기가 채널을 도배하지 않습니다.</li>
+<li>웹훅은 기기 자체의 설정과 함께 보관됩니다. 다른 기기로 동기화되지 않으며 내보내기에도 포함되지 않습니다.</li>
+</ul>

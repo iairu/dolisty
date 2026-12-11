@@ -1,0 +1,53 @@
+<!--
+title: A feladatablak
+seo: A feladatablak: egy feladat minden részlete
+description: Nyisson meg egy feladatot a prioritás, dátumok, ismétlés, határidő, időtartam, emlékeztetők, projekt, címkék és felelős beállításához, jegyzetekhez és fájlokhoz.
+-->
+<p>Kattintson egy feladat címére (vagy nyomja meg az <kbd>Enter</kbd> billentyűt egy kijelölt feladaton) az ablakának megnyitásához. A feladat minden adata egy oldalon van: bal oldalon a tulajdonságok, jobb oldalon a jegyzetek, a részfeladatok, a fájlok és a megjegyzések. Az <kbd>Esc</kbd> vagy a <span class="path">Bezárás</span> bezárja; minden módosítás azonnal mentődik, és visszavonható.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux és web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="A feladatablak Windowson, bal oldalon a tulajdonságokkal, jobb oldalon a jegyzetekkel, részfeladatokkal, fájlokkal és megjegyzésekkel"></figure>
+<p>Keskeny ablakban a tulajdonságok saját <span class="path">Tulajdonságok</span> fülre kerülnek a <span class="path">Részletek</span> és a <span class="path">Gondolattérkép</span> mellé.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="A feladatablak macOS-en"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Egy feladat Androidon jegyzetekkel, dátummal, határidővel, időtartammal és ismétléssel"></figure>
+<p>Koppintson egy feladatra a megnyitásához. A felül lévő gombokkal fókuszidőszakot indíthat, sablonként mentheti, másolatot készíthet róla, vagy törölheti.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Egy feladat iPhone-on"></figure>
+<p>Koppintson egy feladatra a megnyitásához. Felül válthat a <span class="path">Részletek</span> és a <span class="path">Gondolattérkép</span> között.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Tulajdonságok</h2>
+<table>
+<thead><tr><th>Mező</th><th>Mire szolgál</th></tr></thead>
+<tbody>
+<tr><td>Prioritás</td><td>P1 (piros), P2 (narancssárga), P3 (kék) vagy Nincs. A feladat karikája mutatja a színt, és a felirat is mindig látható.</td></tr>
+<tr><td>Dátum és Idő</td><td>Mikorra tervezi. Írja be például: <code>friday</code>, <code>12.12.</code> vagy <code>in 3 days</code>, időpontnak pedig például <code>9am</code> vagy <code>14:30</code>.</td></tr>
+<tr><td>Ismétlés</td><td>Írjon be egy szabályt, például <code>every 2 weeks</code> vagy <code>weekdays</code>; az <span class="path">Ismétlés leállítása</span> eltávolítja. Lásd: <a href="/docs/tasks/dates-and-repeats#repeats">Ismétlések</a>.</td></tr>
+<tr><td>Határidő</td><td>Ameddig el kell készülnie, attól a dátumtól függetlenül, amikorra tervezi.</td></tr>
+<tr><td>Időtartam</td><td><code>45m</code>, <code>1h 30m</code> vagy <code>3d</code>. Ez határozza meg a feladat méretét a naptár heti nézetében és az idővonalon.</td></tr>
+<tr><td>Emlékeztetők</td><td><span class="path">Az esedékesség idején</span>, és tetszőleges számú korábbi: írja be, hogy <code>10m</code>, <code>1h</code> vagy <code>1d</code>. Lásd: <a href="/docs/tasks/reminders">Emlékeztetők</a>.</td></tr>
+<tr><td>Helymeghatározás</td><td><span class="path">Emlékeztessen egy helyen</span>, érkezéskor vagy távozáskor. Lásd: <a href="/docs/tasks/reminders#location-reminders">Helyhez kötött emlékeztetők</a>.</td></tr>
+<tr><td>Valamikor</td><td>A feladatot a <a href="/docs/organize/smart-views#someday">Valamikor</a> listára teszi félre, a Beérkezőkön kívülre.</td></tr>
+<tr><td>Projekt és Szakasz</td><td>Hol van a feladat. A Beérkezők azt jelenti, hogy nincs projekt.</td></tr>
+<tr><td>Címkék</td><td>Írjon be egy címkét, és nyomja meg az <kbd>Enter</kbd> billentyűt; a címkén lévő × jelre kattintva eltávolíthatja.</td></tr>
+<tr><td>Felelős</td><td>Egy <a href="/docs/sync/shared-projects">megosztott projektben</a> az, akinek a feladat szól.</td></tr>
+</tbody>
+</table>
+
+<h2>Jegyzetek, részfeladatok, fájlok és megjegyzések</h2>
+<ul>
+<li><b>A jegyzetek</b> Markdown formátumúak: címsorok, listák, félkövér szöveg, hivatkozások és kód. Írásához kattintson a <span class="path">Szerkesztés</span> gombra, a formázott nézethez a <span class="path">Kész</span> gombra. Lásd: <a href="/docs/tasks/notes-files-comments">Jegyzetek, fájlok és megjegyzések</a>.</li>
+<li><b>A részfeladatok</b> folyamatjelző sávval jelennek meg. Gépeljen a <span class="path">+ Részfeladat hozzáadása, nyomja meg az Entert</span> mezőbe (a gyors hozzáadás szintaxisa működik), és kattintson egy részfeladatra a saját ablakának megnyitásához. Lásd: <a href="/docs/tasks/subtasks-and-mind-map">Részfeladatok és gondolattérkép</a>.</li>
+<li><b>Fájlok</b>: a <span class="path">Fájl csatolása…</span> a fájlt a Dolisty adatmappájába másolja (a webalkalmazásban a böngésző tárhelyére). A képek és a szöveges fájlok előnézete a feladaton belül látható.</li>
+<li><b>A megjegyzések</b> dátummal ellátott szálat alkotnak a feladat alatt, keresőmezővel. Megosztott projektben minden megjegyzésnél látszik, ki írta.</li>
+</ul>
+
+<h2>Másolat és törlés</h2>
+<p>A <span class="path">Másolat</span> a részfeladatokkal együtt másolatot készít. A <span class="path">Törlés</span> eltávolítja a feladatot és a részfeladatait; a Dolisty előtte megkérdezi, hacsak ezt ki nem kapcsolta a <span class="path">Beállítások → Beállítások → Törlés</span> részen. Mindkettő visszavonható a <kbd>Ctrl</kbd> <kbd>Z</kbd> billentyűkkel.</p>
+<p>Az ablak alján látható, mikor jött létre a feladat.</p>

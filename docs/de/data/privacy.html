@@ -1,0 +1,34 @@
+<!--
+title: Wo deine Daten liegen, und Datenschutz
+nav: Speicherort und Datenschutz
+seo: Wo Dolisty deine Daten speichert, und Datenschutz
+description: Wo die Datendatei von Dolisty unter Windows, macOS, Linux, auf Handys und im Web liegt, wie du sie verschiebst, alles löschst und was Dolisty nie sendet.
+-->
+<h2>Wo deine Daten liegen</h2>
+<table>
+<thead><tr><th>Plattform</th><th>Speicherort</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>Im eigenen Speicher der App</td></tr>
+<tr><td>Web-App</td><td>Im lokalen Speicher des Browsers für dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Angehängte Dateien werden in denselben Ordner kopiert. Setze die Umgebungsvariable <code>DOLISTY_HOME</code>, um alles an einem anderen Ort aufzubewahren, etwa in einem synchronisierten Ordner (nutze eine Datei in einem synchronisierten Ordner immer nur auf einem Computer gleichzeitig; für mehrere nimm die <a href="/docs/sync">Synchronisierung von Dolisty</a>).</p>
+
+<h2>Was Dolisty sendet, und an wen</h2>
+<ul>
+<li><b>Nichts an uns.</b> Es gibt kein Konto, keine Analyse, keine Absturzberichte und keinen Dolisty-Server.</li>
+<li><b>Die WLAN-Synchronisierung</b> geht nur an deine eigenen Geräte, verschlüsselt.</li>
+<li><b>Cloud-Synchronisierung und geteilte Projekte</b> speichern eine verschlüsselte Datei in deinem Dropbox- oder WebDAV-Ordner, die der Anbieter nicht lesen kann.</li>
+<li><b>Der Ollama-Assistent</b> spricht nur mit dem Ollama-Server, den du gewählt hast.</li>
+<li><b>Abonnierte Kalender</b> werden von ihren Adressen heruntergeladen; <b>die Google-Kalender-Synchronisierung</b> spricht mit deinem Google-Konto.</li>
+<li><b>KI-Apps (MCP)</b> geben, wenn du die Funktion einschaltest, der KI-App das, was sie lesen möchte.</li>
+<li><b>Webhooks</b> senden, wenn du einen hinzufügst, die geänderte Aufgabe an die Adresse, die du eingegeben hast.</li>
+<li>Die Web-App wird wie jede Webseite vom Hoster von dolisty.app ausgeliefert; deine Aufgaben verlassen den Browser nie.</li>
+</ul>
+<p>Die Seite <a href="https://dolisty.app/trust">Datenschutz und Vertrauen</a> enthält die vollständige Übersicht der Daten, die Hinweise zu DSGVO und CCPA und eine ehrliche Darstellung, wo Dolisty bei SOC 2 steht.</p>
+
+<h2>Alles löschen</h2>
+<p><span class="path">Einstellungen → Gefahrenzone → Alle Daten löschen…</span> löscht die Aufgaben und angehängten Dateien auf diesem Gerät und schaltet WLAN- und Cloud-Synchronisierung aus. Das lässt sich nicht rückgängig machen; exportiere also vorher eine Sicherung, falls du sie vielleicht zurückhaben möchtest. Die Kopie in deinem Cloud-Ordner und auf deinen anderen Geräten wird dabei nicht gelöscht.</p>

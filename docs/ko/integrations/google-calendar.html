@@ -1,0 +1,64 @@
+<!--
+title: Google 캘린더 및 CalDAV 동기화
+nav: Google 캘린더 동기화
+new: 0.5.7
+seo: Dolisty와 Google 캘린더 무료 동기화
+description: Dolisty 캘린더 보기를 Google 캘린더, iCloud, Fastmail, Nextcloud와 양방향 동기화. 유료 API가 필요 없습니다.
+-->
+<p>Dolisty 0.5.7은 어떤 캘린더 보기든 Google, iCloud, Fastmail, Nextcloud 또는 다른 CalDAV 서버의 캘린더와 맞춰 둘 수 있습니다. <span class="path">예정</span>을 캘린더 보기로 열고 동기화하면, 그 작업들이 휴대폰과 웹의 Google 캘린더, 그리고 Google 캘린더를 읽는 모든 앱에 표시됩니다. 그곳에서 바꾼 내용은 Dolisty로 돌아옵니다. Dolisty는 캘린더 앱들이 늘 해 온 방식(앱 비밀번호를 쓰는 CalDAV)으로 Google과 통신하며, Google의 유료 Calendar API를 거치지 않고 Dolisty 서버도 필요 없습니다.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac 및 Linux">
+<p>캘린더 동기화는 데스크톱 앱에 있습니다. Dolisty가 열려 있는 동안 동작합니다.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="휴대폰 및 웹">
+<p>캘린더 동기화는 Windows, Mac, Linux 앱에만 있습니다. 컴퓨터에서 설정하면 동기화된 작업이 휴대폰의 Google 캘린더에도 표시됩니다. <a href="/docs/sync/cloud-sync">클라우드 동기화</a>를 쓴다면 캘린더 동기화 설정이 암호화된 파일에 담겨 다른 컴퓨터로도 전달됩니다.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>캘린더 보기에서 시작하기</h2>
+<ol class="steps">
+<li><span class="path">예정</span>, 프로젝트, 태그, 저장된 필터 등 캘린더에 넣고 싶은 목록을 열고 <a href="/docs/views/calendar">캘린더 보기</a>(<kbd>V</kbd> <kbd>C</kbd>)로 전환하세요.</li>
+<li>캘린더 막대 오른쪽 끝의 <span class="path">동기화…</span>를 클릭하고 <span class="path">Google 캘린더와 동기화…</span> 또는 <span class="path">iCloud, Fastmail, Nextcloud 또는 CalDAV와 동기화…</span>를 선택하세요.</li>
+<li>Dolisty가 <span class="path">설정 → 캘린더 동기화</span>를 열며, <span class="path">캘린더 보기</span>에는 그 보기가, <span class="path">동기화 대상</span>에는 그 서비스가 이미 선택되어 있습니다.</li>
+</ol>
+<p>보기가 동기화되면 버튼이 <span class="path">동기화됨 · N</span>으로 바뀝니다. <span class="path">설정 → 캘린더 동기화</span>에서 시작해 보기를 고를 수도 있습니다: 모든 할 일, 예정, 오늘, 받은 편지함, 언젠가, 모든 프로젝트, 저장된 필터, 태그.</p>
+
+<h2>Google 캘린더 연결하기</h2>
+<p>Google은 캘린더 앱이 <em>앱 비밀번호</em>로 접근하도록 허용합니다. 앱 비밀번호는 Dolisty 전용의 별도 비밀번호로, 언제든 취소할 수 있습니다. 무료이며 Google Cloud 프로젝트가 필요 없습니다.</p>
+<ol class="steps">
+<li>Google 계정의 2단계 인증이 꺼져 있다면 켜세요. 그런 다음 Dolisty에서 <span class="path">앱 비밀번호 만들기</span>를 클릭하면 <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>가 열리니, Dolisty라는 이름으로 하나 만드세요.</li>
+<li><span class="path">Gmail 주소</span>와 <span class="path">앱 비밀번호</span>를 입력하세요.</li>
+<li>선택 사항으로, 기본 캘린더가 아닌 캘린더를 쓰려면 <span class="path">동기화할 캘린더 선택</span>(<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>)을 열고 캘린더에 체크한 뒤 <span class="path">저장</span>을 클릭하세요. 그런 다음 그 ID를 <span class="path">다른 캘린더</span>에 한 줄에 하나씩 붙여 넣으세요. 캘린더 ID는 Google 캘린더의 <span class="path">설정 → 해당 캘린더 → 캘린더 통합 → 캘린더 ID</span>에 있습니다. 기본 캘린더는 이 단계 없이도 찾습니다.</li>
+<li><span class="path">캘린더 찾기</span>를 클릭하세요.</li>
+<li>선택한 보기에 쓸 Google 캘린더를 고르고 <span class="path">캘린더 동기화 시작</span>을 클릭하세요.</li>
+</ol>
+<p>여러 프로젝트를 각각 자기 Google 캘린더와 한 번에 동기화하려면 대신 <span class="path">프로젝트와 Google 캘린더</span>를 쓰세요. 프로젝트에 체크하고, 각각 캘린더를 고른 다음 <span class="path">체크한 프로젝트 동기화 시작</span>을 클릭하세요. <span class="path">새 프로젝트:</span>는 아직 프로젝트가 없는 Google 캘린더를 위해 Dolisty 프로젝트를 만듭니다.</p>
+<div class="callout warn"><p><b>알아 두세요.</b> Google 캘린더에는 일정만 담을 수 있고 할 일은 담을 수 없습니다. 새 Google 캘린더는 먼저 Google 캘린더에서 만들어야 합니다. 회사나 학교 계정은 앱 비밀번호를 막는 경우가 많으니 관리자에게 문의하거나 <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">실시간 .ics 파일</a>을 쓰세요. Google이 연결을 거부하면 Dolisty가 알려 주고 대신 실시간 파일을 제안합니다.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud 및 기타 CalDAV 서버</h2>
+<p><span class="path">동기화 대상</span>에서 서비스를 고르고, 계정 이름과 앱 비밀번호로 로그인한 다음(iCloud와 Fastmail은 계정 설정에서, Nextcloud는 <span class="path">설정 → 보안</span>에서 앱 비밀번호를 만듭니다), <span class="path">캘린더 찾기</span>를 클릭하고 캘린더를 골라 <span class="path">캘린더 동기화 시작</span>을 클릭하세요. <span class="path">기타 CalDAV</span>는 서버 주소도 묻습니다.</p>
+
+<h2>동기화되는 내용</h2>
+<ul>
+<li>동기화한 보기의 작업만 동기화되며, 그 밖의 것은 동기화되지 않습니다.</li>
+<li>제목, 메모, 날짜와 시간, 소요 시간, 우선순위, 태그(범주로), 반복.</li>
+<li>시간이 있는 작업은 <a href="/docs/tasks/dates-and-repeats#durations">소요 시간</a>만큼의 일정이 됩니다. 날짜만 있는 작업은 종일 일정이 됩니다. 소요 시간이 여러 날이거나 날짜 뒤에 기한이 있는 작업은 그 날들에 걸친 일정이 됩니다.</li>
+<li>어느 앱에서 편집하든 반영됩니다. 일정을 옮기면 작업의 날짜와 시간이 바뀌고, 이름을 바꾸면 작업 이름이 바뀝니다. 양쪽에서 모두 바뀌었다면 더 최근의 편집이 우선합니다.</li>
+</ul>
+<p>Dolisty는 60초마다 변경 사항을 확인하고, 편집한 내용은 약 3초 뒤에 보냅니다. 동기화마다 <span class="path">지금 동기화</span>와 <span class="path">중지</span>가 있습니다. 중지해도 캘린더는 그대로 남습니다.</p>
+
+<h2>일정을 작업으로</h2>
+<p><span class="path">설정 → 캘린더 동기화 → 캘린더 일정</span>에서 다른 앱에서 만든 일정을 어떻게 다룰지 정합니다.</p>
+<ul>
+<li><b>할 일 옆에 표시</b>(기본값): <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">구독하는 캘린더</a>처럼 Dolisty의 캘린더 보기에 회색으로 표시됩니다.</li>
+<li><b>모든 일정을 할 일로</b>: 동기화된 캘린더의 모든 일정이 작업이 되고, 날짜가 있는 모든 작업이 일정이 됩니다(시간이 없으면 종일 일정). 작업을 완료해도 일정은 남습니다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details class="faq"><summary>Google 캘린더 동기화에 비용이 드나요?</summary>
+<p>아니요. Dolisty는 Google의 유료 Calendar API가 아니라 모든 Google 계정에 있는 CalDAV 접근을 앱 비밀번호로 사용하며, 중간에 Dolisty 서버도 없습니다.</p></details>
+<details class="faq"><summary>왜 Google 비밀번호가 아니라 앱 비밀번호가 필요한가요?</summary>
+<p>Google은 앱이 일반 비밀번호로 캘린더에 로그인하는 것을 허용하지 않습니다. 앱 비밀번호는 이 용도로만 쓰이고, myaccount.google.com/apppasswords에서 언제든 취소할 수 있으며, 내 컴퓨터에(클라우드 동기화를 쓴다면 암호화된 동기화 파일에도) 보관됩니다.</p></details>
+<details class="faq"><summary>휴대폰에서도 동기화할 수 있나요?</summary>
+<p>캘린더 동기화는 데스크톱 앱에서 동작합니다. 동기화된 일정은 다른 일정처럼 휴대폰의 Google 캘린더에 표시되고, 작업은 <a href="/docs/sync">Dolisty 자체 동기화</a>를 통해 Dolisty 휴대폰 앱에 전달됩니다.</p></details>

@@ -1,0 +1,41 @@
+<!--
+title: Kalendárové kanály (.ics)
+nav: Kalendárové kanály
+seo: Kalendárové kanály: živý export .ics a odbery
+description: Udržiavajte ľubovoľné zobrazenie kalendára Dolisty v živom obojsmernom súbore .ics, majte kópiu .ics úloh s dátumom a zobrazte udalosti z Google, Outlooku a iCloudu.
+-->
+<p>Dolisty hovorí formátom iCalendar (<code>.ics</code>), ktorý číta každá kalendárová aplikácia. Kalendárové kanály fungujú oboma smermi: vaše úlohy idú von do iných kalendárov a udalosti z iných kalendárov prichádzajú do zobrazení kalendára v Dolisty.</p>
+
+<h2>Živý súbor .ics zo zobrazenia kalendára</h2>
+<div class="callout new"><p><b>Novinka vo verzii 0.5.7.</b> Ľubovoľné zobrazenie kalendára (Nadchádzajúce, projekt, štítok alebo uložený filter) môžete udržiavať v živom súbore <code>.ics</code>, ktorý sa synchronizuje oboma smermi. Len na počítači.</p></div>
+<ol class="steps">
+<li>Otvorte požadovaný zoznam a prepnite ho do <a href="/docs/views/calendar">zobrazenia kalendára</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kliknite na <span class="path">Synchronizovať…</span> na pravom konci lišty kalendára a vyberte <span class="path">Udržiavať v živom súbore .ics…</span>.</li>
+<li>Vyberte, kam súbor uložiť. Dolisty doň hneď zapíše úlohy daného zobrazenia a po každej zmene ho prepíše. Úlohy s časom sa stanú udalosťami svojej <a href="/docs/tasks/dates-and-repeats#durations">dĺžky</a>, úlohy iba s dátumom celodennými udalosťami a úlohy cez viac dní si zachovajú svoju dĺžku.</li>
+<li>Otvorte súbor ako kalendár v Thunderbirde, Evolution, Outlooku alebo Kalendári Apple, alebo ho majte v synchronizovanom priečinku.</li>
+</ol>
+<p>Funguje to oboma smermi: Dolisty súbor znova načíta vždy, keď sa na disku zmení (do približne 2 sekúnd a aspoň raz za minútu), takže presunutím, premenovaním alebo úpravou udalosti v aplikácii, ktorá do súboru zapisuje, napríklad v Thunderbirde alebo Evolution, sa zmení úloha v Dolisty. Aplikácie, ktoré súbor odoberajú, dostanú pokyn obnovovať ho každých 15 minút. <span class="path">Nastavenia → Synchronizácia kalendára</span> ho uvádza s tlačidlami <span class="path">Synchronizovať teraz</span>, <span class="path">Zastaviť</span> a <span class="path">Zobraziť súbor</span>.</p>
+<p>Odber <em>Z webovej adresy</em> v Kalendári Google je len na čítanie a vyžaduje verejnú adresu, preto pre Google použite radšej <a href="/docs/integrations/google-calendar">synchronizáciu s Kalendárom Google</a>.</p>
+
+<h2>Kópia .ics všetkých úloh s dátumom</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Počítač">
+<p>V <span class="path">Nastavenia → Kalendáre → Uchovávať kópiu .ics</span> kliknite na <span class="path">Vybrať súbor…</span>. Dolisty do tohto súboru zapíše každú úlohu s dátumom a po každej zmene ho prepíše. Prihláste sa na odber súboru v Outlooku, Thunderbirde alebo Kalendári Apple, alebo ho majte v synchronizovanom priečinku. <span class="path">Zastaviť</span> to vypne. <span class="path">Exportovať úlohy s dátumom ako .ics…</span> namiesto toho zapíše jednorazovú kópiu.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webová aplikácia nedokáže udržiavať súbor aktuálny, ale <span class="path">Nastavenia → Kalendáre → Exportovať úlohy s dátumom ako .ics…</span> stiahne kópiu, ktorú môžete importovať do ľubovoľného kalendára.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android a iPhone">
+<p>Aplikácie pre telefón súbory <code>.ics</code> nezapisujú. Majte kanál na počítači alebo použite export z webovej aplikácie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>V príkazovom riadku zapíše ten istý súbor príkaz <code>dolisty export-ics ~/tasks.ics</code>, pripravený pre plánovaný skript.</p>
+
+<h2>Zobrazenie iných kalendárov v Dolisty</h2>
+<p>Udalosti z vašich ostatných kalendárov sa môžu zobrazovať v zobrazeniach kalendára Dolisty sivou farbou vedľa vašich úloh. Znova sa načítavajú každých 10 minút a Dolisty ich nikdy nemení.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Nastavenia, Kalendáre: Zobraziť udalosti z, s tlačidlami Pridať súbor .ics a Exportovať úlohy s dátumom ako .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Podľa adresy</b> (počítač): vložte tajnú adresu iCal kalendára (<code>https://…</code> alebo <code>webcal://…</code>) do časti <span class="path">Nastavenia → Kalendáre → Zobraziť udalosti z</span> a kliknite na <span class="path">Sledovať</span>. V Kalendári Google otvorte pri kalendári <span class="path">Nastavenia a zdieľanie</span> a skopírujte <em>Tajná adresa vo formáte iCal</em>. V Outlooku kalendár publikujte (<span class="path">Nastavenia → Kalendár → Zdieľané kalendáre → Publikovať kalendár</span>) a skopírujte jeho odkaz ICS. V iCloude kalendár zdieľajte ako verejný a skopírujte jeho odkaz.</li>
+<li><b>Zo súboru:</b> kliknite na <span class="path">Pridať súbor .ics…</span> a vyberte kalendár exportovaný ako <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Načítať znova</span> obnoví hneď; <span class="path">Odstrániť</span> ukončí sledovanie kalendára. Ak chcete udalosti kalendára namiesto toho preniesť ako úlohy, <a href="/docs/data/import">importujte</a> súbor <code>.ics</code>.</p>

@@ -1,0 +1,34 @@
+<!--
+title: Az adatai helye és az adatvédelem
+nav: Adatok helye és adatvédelem
+seo: Hol tárolja a Dolisty az adatait, és adatvédelem
+description: Hol van a Dolisty adatfájlja Windowson, macOS-en, Linuxon, telefonon és a weben, hogyan helyezheti át, hogyan törölhet mindent, és mit nem küld el soha a Dolisty.
+-->
+<h2>Hol vannak az adatai</h2>
+<table>
+<thead><tr><th>Platform</th><th>Hely</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>Az alkalmazás saját tárhelyén</td></tr>
+<tr><td>Webalkalmazás</td><td>A böngésző helyi tárhelyén, a dolisty.app számára</td></tr>
+</tbody>
+</table>
+<p>A csatolt fájlok ugyanebbe a mappába másolódnak. Ha mindent máshol szeretne tartani, például egy szinkronizált mappában, állítsa be a <code>DOLISTY_HOME</code> környezeti változót (szinkronizált mappában lévő fájllal egyszerre csak egy számítógépet használjon; többhöz használja a <a href="/docs/sync">Dolisty szinkronizálását</a>).</p>
+
+<h2>Mit küld el a Dolisty, és kinek</h2>
+<ul>
+<li><b>Nekünk semmit.</b> Nincs fiók, nincs analitika, nincsenek hibajelentések, és nincs Dolisty-szerver.</li>
+<li><b>A Wi-Fi-szinkronizálás</b> csak a saját eszközeire megy, titkosítva.</li>
+<li><b>A felhőszinkronizálás és a megosztott projektek</b> egy titkosított fájlt tárolnak a Dropbox- vagy WebDAV-mappájában, amelyet a szolgáltató nem tud olvasni.</li>
+<li><b>Az Ollama-asszisztens</b> csak az Ön által választott Ollama-szerverrel kommunikál.</li>
+<li><b>A követett naptárak</b> a címükről töltődnek le; <b>a Google Naptár-szinkron</b> a Google-fiókjával kommunikál.</li>
+<li><b>Az MI-alkalmazások (MCP)</b>, ha bekapcsolja, megadják az MI-alkalmazásnak, amit olvasni kér.</li>
+<li><b>A webhookok</b>, ha felvesz egyet, a módosult feladatot az Ön által megadott címre küldik.</li>
+<li>A webalkalmazást a dolisty.app tárhelyszolgáltatója szolgálja ki, mint bármely weboldalt; a feladatai soha nem hagyják el a böngészőt.</li>
+</ul>
+<p>Az <a href="https://dolisty.app/trust">Adatvédelem és bizalom</a> oldalon megtalálja a teljes adatleltárt, a GDPR- és CCPA-tájékoztatót, valamint őszinte beszámolót arról, hol tart a Dolisty a SOC 2 tekintetében.</p>
+
+<h2>Minden törlése</h2>
+<p>A <span class="path">Beállítások → Veszélyzóna → Összes adat törlése…</span> törli a feladatokat és a csatolt fájlokat az adott eszközön, és kikapcsolja a Wi-Fi- és a felhőszinkronizálást. Nem vonható vissza, ezért ha esetleg vissza szeretné kapni őket, előbb exportáljon biztonsági mentést. A felhőmappájában és a többi eszközén lévő másolatot nem törli.</p>

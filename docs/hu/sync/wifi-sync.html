@@ -1,0 +1,51 @@
+<!--
+title: Wi-Fi-szinkronizálás
+seo: Szinkronizálás számítógépek és telefonok között Wi-Fi-n
+description: Szinkronizálja a Dolistyt számítógépek és telefonok között ugyanazon a Wi-Fi-n vagy helyi hálózaton egy közös kóddal: szerver és fiók nélkül, titkosítva, automatikusan.
+-->
+<p>Az ugyanazon a hálózaton lévő eszközök, amelyek ugyanazt a szinkronizálási kódot ismerik, ugyanazokat a feladatokat tartják. Közvetlenül egymással kommunikálnak, a kódból készült kulccsal titkosítva; semmi sem megy át szerveren, sem a miénken, sem másén.</p>
+
+<h2>Bekapcsolás</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac és Linux">
+<ol class="steps">
+<li>Nyissa meg a <span class="path">Beállítások → Szinkronizálás számítógépek között</span> részt, és jelölje be a <span class="path">Szinkronizálás a többi számítógépemmel</span> lehetőséget.</li>
+<li>Az első eszközön kattintson az <span class="path">Új kód</span>, majd a <span class="path">Másolás</span> gombra. Ugyanezt a kódot írja be vagy illessze be a többi eszközön is.</li>
+<li>Ha szeretné, adjon nevet minden eszköznek az <span class="path">E számítógép neve</span> mezőben.</li>
+<li>Az eszközök néhány másodpercen belül megtalálják egymást, és a <span class="path">Más számítógépek</span> alatt felsorolják egymást.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Nyissa meg a Beállításokat (a fogaskerék), és keresse meg a <span class="path">Szinkronizálás</span> részt.</li>
+<li>Kapcsolja be a szinkronizálást, és írja be ugyanazt a kódot, mint a számítógépén.</li>
+<li>Az Android magától megtalálja az ugyanazon a Wi-Fi-n lévő számítógépeket.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<ol class="steps">
+<li>Nyissa meg a Beállításokat, és keresse meg a <span class="path">Szinkronizálás</span> részt.</li>
+<li>Kapcsolja be a szinkronizálást, és írja be ugyanazt a kódot, mint a számítógépén.</li>
+<li>Írja be a számítógép címét, amelyet a számítógép a <span class="path">Beállítások → Szinkronizálás számítógépek között</span> részen mutat (például <code>192.168.1.20</code>). Az iOS nem engedi, hogy az alkalmazások felfedezzék egymást a hálózaton.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>A böngészők nem tudnak hálózati kapcsolatot nyitni más eszközökhöz, ezért a webalkalmazás nem használhat Wi-Fi-szinkronizálást. Használjon helyette <a href="/docs/sync/cloud-sync">felhőszinkronizálást</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Hogyan működik</h2>
+<ul>
+<li>Az eszközök UDP-szórással jelentik be magukat a <b>47322</b>-es porton, és TCP-n szinkronizálnak a <b>47321</b>-es porton.</li>
+<li>Minden ChaCha20-Poly1305 titkosítással megy, a kódból PBKDF2-vel készített kulccsal. Egy másik kóddal rendelkező eszköz semmit sem tud olvasni.</li>
+<li>Minden feladat, projekt és szűrő külön-külön egyesül: a legújabb módosítás nyer, és a törlések is átkerülnek.</li>
+<li>A szinkronizálás addig fut, amíg az alkalmazás nyitva van; a kikapcsolt eszköz behozza a lemaradást, amikor újra bekapcsol.</li>
+</ul>
+
+<h2>Ha az eszközök nem találják egymást</h2>
+<ul>
+<li>Egyes irodai, szállodai és vendéghálózatok letiltják a szórást, vagy elkülönítik egymástól az eszközöket. Írja be a másik eszköz címét a <span class="path">Más számítógépek</span> alatt, például: <code>192.168.1.20</code>.</li>
+<li>Engedélyezze a Dolistyt a tűzfalon, amikor a Windows vagy a macOS rákérdez, magánhálózatokon.</li>
+<li>Ellenőrizze, hogy minden eszközön pontosan ugyanaz a kód van-e.</li>
+<li>Különböző hálózatokon lévő eszközökhöz használjon <a href="/docs/sync/cloud-sync">felhőszinkronizálást</a>.</li>
+</ul>

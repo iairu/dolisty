@@ -1,0 +1,33 @@
+<!--
+title: Mutarea din altă aplicație
+seo: Treceți la Dolisty de la Todoist, TickTick sau To Do
+description: Aduceți-vă sarcinile în Dolisty din Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, un calendar sau o listă simplă, cu subsarcini și repetări.
+-->
+<p>Dolisty importă din majoritatea aplicațiilor de sarcini, așa că puteți trece la el fără să tastați totul din nou. Totul trece prin <span class="path">Setări → Date → Import…</span> (sau <code>dolisty import &lt;file&gt;</code> în <a href="/docs/integrations/command-line">linia de comandă</a>), care recunoaște singur fișierul. Sarcinile importate se adaugă la cele pe care le aveți deja; nimic nu este înlocuit.</p>
+
+<table>
+<thead><tr><th>Din</th><th>Exportul acolo</th><th>Ce se preia</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Pentru fiecare proiect: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Sarcini, subsarcini, secțiuni, priorități, etichete, date și repetări</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Liste, dosare, etichete, subsarcini, priorități, date și repetări</td></tr>
+<tr><td>Microsoft To Do și Outlook</td><td>În Outlook, <span class="path">Import and Export → Export to a file → CSV</span> pentru dosarul Tasks</td><td>Titluri, date scadente, note, categorii și liste</td></tr>
+<tr><td>Any.do</td><td>Exportul CSV din setările Any.do</td><td>Titluri, date scadente și note</td></tr>
+<tr><td>Things 3, Apple Reminders, Google Tasks, aplicații de notițe</td><td>Selectați sarcinile și copiați-le</td><td>Lipiți-le în câmpul de adăugare: o sarcină pe rând, rândurile indentate devin subsarcini</td></tr>
+<tr><td>Orice calendar</td><td>Un fișier <code>.ics</code></td><td>Sarcinile și evenimentele devin sarcini cu dată</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Setări → Date → Exportați JSON</span></td><td>Tot</td></tr>
+<tr><td>O foaie de calcul</td><td>Salvați ca CSV, cu o coloană numită <em>title</em>, <em>task</em>, <em>name</em> sau <em>subject</em></td><td>Titlurile, plus data scadentă, ora, prioritatea, etichetele, notele și starea de finalizare, dacă există aceste coloane</td></tr>
+</tbody>
+</table>
+
+<p>Vedeți <a href="/docs/data/import">Import</a> pentru detaliile fiecărui format.</p>
+
+<h2>Ce funcționează altfel</h2>
+<ul>
+<li><b>Fără cont.</b> Sarcinile sunt într-un fișier pe dispozitivul dumneavoastră. Pentru a folosi mai multe dispozitive, configurați <a href="/docs/sync">sincronizarea</a>.</li>
+<li><b>Labels sunt etichete.</b> Le tastați ca <code>@tag</code>. Mai multe etichete se pot filtra împreună din bara laterală.</li>
+<li><b>Prioritățile merg de la p1 (cea mai mare) la p4 (niciuna),</b> ca în Todoist. Prioritățile ridicată, medie și scăzută din TickTick devin p1, p2 și p3.</li>
+<li><b>Termenele limită sunt separate de datele scadente.</b> Tastați un termen limită între acolade: <code>{friday}</code>.</li>
+<li><b>Adăugarea rapidă seamănă mult cu cea din Todoist.</b> Vedeți <a href="/docs/tasks/quick-add">Adăugare rapidă</a> pentru diferențe.</li>
+</ul>
+
+<p>Paginile de comparație pentru <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> și <a href="https://dolisty.app/vs/any-do">Any.do</a> arată ce are și ce nu are Dolisty față de fiecare.</p>

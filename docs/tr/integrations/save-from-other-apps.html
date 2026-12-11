@@ -1,0 +1,41 @@
+<!--
+title: Diğer uygulamalardan kaydetme
+seo: Web sayfalarını, e-postaları ve metinleri Dolisty'ye kaydetme
+description: Bir web sayfasını, seçili metni, bir e-postayı veya paylaşılan bir mesajı Dolisty görevine dönüştürün: Dolisty'ye kaydet yer imi, .eml dosyaları, Mac Servisler, paylaşım menüsü.
+-->
+<p>Kaydettiğiniz her şey <a href="/docs/organize/smart-views#inbox">Gelen Kutusu'na</a> bir görev olarak düşer: başlık, bağlantı ve seçili metin ya da mesaj notlarda.</p>
+
+<h2>Tarayıcıdan: Dolisty'ye kaydet yer imi</h2>
+<ol class="steps">
+<li><span class="path">Ayarlar → Diğer uygulamalardan kaydet</span> bölümünü açın ve <span class="path">“Dolisty’ye kaydet” yer imini kopyala</span> öğesine tıklayın.</li>
+<li>Tarayıcınızda yeni bir yer imi oluşturun (yer imleri çubuğunu <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> ile gösterin), adını <em>Dolisty’ye kaydet</em> koyun ve kopyalanan metni adresi olarak yapıştırın.</li>
+<li>Herhangi bir sayfada yer imine tıklayın. Sayfanın başlığı, adresi ve seçtiğiniz metin bir görev olur.</li>
+</ol>
+<p>Yer imi her tarayıcıda çalışır ve Windows, Linux veya Mac uygulamasına (kapalıysa başlar) ya da web uygulamasına gider. Arka planda bir <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> bağlantısı açar; bu bağlantıyı betikler ve diğer uygulamalar da açabilir. Web uygulaması aynı alanları <code>https://dolisty.app/app/?add&amp;title=…</code> adresinden okur.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Ayarlar, Veriler ve Diğer uygulamalardan kaydet; Dolisty'ye kaydet yer imini kopyalama düğmesiyle" style="width:min(100%,820px)"></figure>
+
+<h2>E-postalar</h2>
+<p>Bir e-postayı <code>.eml</code> dosyası olarak kaydedin ve Dolisty'nin penceresine bırakın: konu başlık olur, gönderen, tarih ve ileti de notlara girer. İletileri doğrudan Thunderbird veya Apple Mail'den sürükleyin ya da Gmail'de <span class="path">İletiyi indir</span>, web'deki Outlook'ta <span class="path">Farklı kaydet</span> seçeneğini kullanın.</p>
+
+<h2>Platforma göre</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Servisler menüsü:</b> herhangi bir uygulamada metin seçin, ardından <span class="path">Uygulama menüsü → Servisler → Dolisty’ye kaydet</span> öğesini seçin ya da metne sağ tıklayıp <span class="path">Servisler → Dolisty’ye kaydet</span> öğesini seçin.</li>
+<li><b>E-postalar:</b> bir <code>.eml</code> dosyasını Finder'dan Dolisty ile açın ya da Dolisty'nin Dock simgesine bırakın.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows ve Linux">
+<p>Kurulum dosyası <code>dolisty:</code> bağlantı türünü kaydeder; böylece yer imi ve betikler Dolisty'yi açabilir. <code>.eml</code> dosyalarını pencereye bırakın.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Herhangi bir uygulamada <span class="path">Paylaş</span> öğesine dokunun ve <span class="path">Dolisty</span> öğesini seçin: bir web sayfası, e-posta veya mesaj görev olur.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone ve iPad">
+<p>Yer imini Safari'de kullanın: onu yer imi olarak ekleyin, ardından bir sayfadayken yer imlerinden açın. Web uygulamasını ya da bağlantı türü kayıtlıysa yerel uygulamayı açar.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Android'de kurulu web uygulaması paylaşım menüsünde görünür. Hiçbir masaüstü uygulaması kurulu değilse yer imi web uygulamasını açar.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Telefonlarda sesle ekleme ve bilgisayarlarda genel hızlı ekleme kısayolu da hızlı giriş yollarıdır; bkz. <a href="/docs/tasks/quick-add#where-to-type">Hızlı ekleme</a>.</p>

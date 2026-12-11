@@ -1,0 +1,41 @@
+<!--
+title: Stránka Integrace
+nav: Stránka Integrace
+new: 0.5.7
+seo: Stránka Integrace v Dolisty
+description: Jedna stránka v postranním panelu Dolisty pro všechna propojení: AI aplikace (MCP), webhooky, kalendáře, synchronizace, asistent, příkazový řádek a import.
+-->
+<p>Dolisty 0.5.7 shromažďuje vše, s čím se propojuje, na jedné stránce. Klikněte v postranním panelu na <span class="path">Integrace</span> s ikonou zástrčky. V širokém okně je dole v postranním panelu těsně nad <span class="path">Nastavení</span>; v úzkém okně nebo ve vysouvacím postranním panelu je za stránkami části PLÁN. Nastavení má také tlačítko <span class="path">Otevřít Integrace</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Stránka Integrace: devět karet pro AI aplikace (MCP), Webhooky, Kalendáře, Synchronizaci přes cloud, Synchronizaci přes Wi-Fi, Asistenta Ollama, Prohlížeč a e-mail, Příkazový řádek a odkazy a Import a export, každá se štítkem Zapnuto, Vypnuto nebo Připraveno"><figcaption>Stránka Integrace v aplikaci pro počítač. Kliknutím na kartu otevřete její nastavení pod kartami.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac a Linux">
+<p>V počítači fungují všechny karty.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webová aplikace stránku také má. Karty pro věci, které umí jen aplikace pro počítač, jako AI aplikace a Synchronizace přes Wi-Fi, ukazují <em>Jen aplikace pro počítač</em> nebo <em>Ne ve webové aplikaci</em>. Karta Příkazový řádek a odkazy místo toho ukazuje adresu webové aplikace <code>?add&amp;text=</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android a iPhone">
+<p>Aplikace pro telefony stránku Integrace nemají. Synchronizace přes cloud, synchronizace přes Wi-Fi a asistent jsou v Nastavení telefonu.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Karty</h2>
+<p>Každá karta jedním řádkem říká, co dělá, a nese štítek se svým stavem: <b>Zapnuto</b>, <b>Vypnuto</b>, <b>Připraveno</b> (funguje bez nastavení), <b>Jen aplikace pro počítač</b> nebo <b>Ne ve webové aplikaci</b>.</p>
+<table>
+<thead><tr><th>Karta</th><th>Co dělá</th><th>Více informací</th></tr></thead>
+<tbody>
+<tr><td>AI aplikace (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio a Codex čtou a spravují vaše úkoly. Jen v počítači.</td><td><a href="/docs/integrations/claude-mcp">AI aplikace a Claude (MCP)</a></td></tr>
+<tr><td>Webhooky</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack a Discord se dozvídají o změnách.</td><td><a href="/docs/integrations/webhooks">Webhooky</a></td></tr>
+<tr><td>Kalendáře</td><td>Řádek se stavem, <span class="path">Otevřít nastavení kalendářů</span> a export do <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Kalendářové kanály</a>, <a href="/docs/integrations/google-calendar">Synchronizace s Kalendářem Google</a></td></tr>
+<tr><td>Synchronizace přes cloud</td><td>Dropbox nebo WebDAV, s nastavením zobrazeným přímo na místě.</td><td><a href="/docs/sync/cloud-sync">Synchronizace přes cloud</a></td></tr>
+<tr><td>Synchronizace přes Wi-Fi</td><td>Otevře nastavení synchronizace přes Wi-Fi. Jen v počítači.</td><td><a href="/docs/sync/wifi-sync">Synchronizace přes Wi-Fi</a></td></tr>
+<tr><td>Asistent Ollama</td><td>Nastavení asistenta, zobrazené přímo na místě.</td><td><a href="/docs/integrations/assistant">Asistent</a></td></tr>
+<tr><td>Prohlížeč a e-mail</td><td>Záložka Uložit do Dolisty a přetahování souborů <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Ukládání z jiných aplikací</a></td></tr>
+<tr><td>Příkazový řádek a odkazy</td><td>Příklady příkazů <code>dolisty</code> a odkazy <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Příkazový řádek</a></td></tr>
+<tr><td>Import a export</td><td><span class="path">Importovat…</span>, export do CSV a JSON.</td><td><a href="/docs/data/import">Import</a>, <a href="/docs/data/export-and-backups">Export</a></td></tr>
+</tbody>
+</table>
+<p>Vše na této stránce běží z vašeho vlastního zařízení. Nic nejde přes server Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Stránka Integrace v tmavém motivu"><figcaption>Stejná stránka v tmavém motivu.</figcaption></figure>
+<div class="callout"><p><b>Chybí vám integrace?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Navrhněte ji na GitHubu</a>. Dolisty přidává jen integrace, které fungují bez účtu či serveru Dolisty.</p></div>

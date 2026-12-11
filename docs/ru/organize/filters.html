@@ -1,0 +1,51 @@
+<!--
+title: Фильтры и язык запросов
+nav: Сохранённые фильтры
+seo: Сохранённые фильтры и язык запросов фильтров
+description: Сохраняйте любой поиск как список на боковой панели с помощью языка запросов Dolisty: даты, крайние сроки, приоритеты, проекты, метки, исполнители, «и», «или», «не».
+-->
+<p>Фильтр — это сохранённый поиск, который показывается на боковой панели как отдельный список: <em>срочная работа</em>, <em>жду других</em>, <em>быстрые победы</em>. Его задачи берутся из всех проектов и обновляются по мере изменения задач.</p>
+
+<h2>Создание фильтра</h2>
+<ol class="steps">
+<li>Нажмите <span class="path">+ Фильтр</span> на боковой панели.</li>
+<li>Дайте ему имя и введите запрос. Пока вы печатаете, диалог считает подходящие задачи.</li>
+<li>Или начните с готового: <span class="path">Срочно</span>, <span class="path">Эта неделя</span>, <span class="path">Скоро крайние сроки</span>, <span class="path">Быстрые победы</span>, <span class="path">Без даты</span>, <span class="path">Ожидание</span> или <span class="path">Назначенные мне</span>.</li>
+<li>Нажмите <span class="path">Сохранить фильтр</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Диалог «Новый фильтр»: имя, запрос (today | overdue) &amp; p1, число подходящих задач, справка по синтаксису и готовые фильтры" style="width:min(100%,560px)"></figure>
+<p>Щёлкните фильтр на боковой панели правой кнопкой, чтобы выбрать <span class="path">Изменить фильтр</span> или <span class="path">Удалить фильтр</span>. Фильтры работают и в <a href="/docs/integrations/command-line">командной строке</a> (<code>dolisty list "@work &amp; p1"</code>), и в <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Язык запросов</h2>
+<p>Соединяйте условия с помощью <code>&amp;</code> (и), <code>|</code> (или) и <code>!</code> (не) и группируйте их скобками. Условия пишутся по-английски в интерфейсе на любом языке.</p>
+<table>
+<thead><tr><th>Условие</th><th>Что находит</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>По сроку</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Срок в этом промежутке</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Срок в указанную дату, до или после неё</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>По крайнему сроку</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>По приоритету</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>В проекте или разделе</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>По метке</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>По исполнителю, в <a href="/docs/sync/shared-projects">общих проектах</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Повторяющиеся, отложенные или подзадачи</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Задачи с заметками, файлами или комментариями</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Со временем или без него, с длительностью</td></tr>
+<tr><td><code>completed</code></td><td>Выполненные задачи (иначе — только открытые)</td></tr>
+<tr><td><code>search: words</code> или любые другие слова</td><td>Задачи, в названии или заметках которых есть эти слова</td></tr>
+</tbody>
+</table>
+
+<h2>Примеры</h2>
+<table>
+<thead><tr><th>Запрос</th><th>Что показывает</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Срочное и важное — прямо сейчас</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Задачи с меткой work вне проекта Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Приближающиеся крайние сроки</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Задачи с оценкой времени, которые ещё надо запланировать</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Чего вы ждёте от других</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Задачи, до которых никто не дошёл</td></tr>
+</tbody>
+</table>

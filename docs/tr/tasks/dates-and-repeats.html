@@ -1,0 +1,35 @@
+<!--
+title: Tarihler, tekrarlar, son tarihler ve süreler
+nav: Tarihler ve tekrarlar
+seo: Görev tarihleri, tekrarlar, son tarihler ve süreler
+description: Görevlere tarih ve saat verin, birkaç saatte, günde, haftada veya ayda bir tekrarlatın, yapılacağı tarihten ayrı bir son tarih belirleyin ve ne kadar süreceğini yazın.
+-->
+<p>Dolisty bir görevde dört tür zaman tutar ve her biri isteğe bağlıdır: görevi yapmayı planladığınız <b>tarih</b> (ve saat), bir <b>tekrar</b>, en geç ne zaman bitmesi gerektiğini gösteren bir <b>son tarih</b> ve bir <b>süre</b>.</p>
+
+<h2>Tarih ve saat</h2>
+<p>Bunları <a href="/docs/tasks/quick-add">hızlı eklemede</a> (<code>friday 3pm</code>) ya da görev penceresinin <span class="path">Tarih</span> ve <span class="path">Saat</span> alanlarında yazın. Tarihi olan bir görev o gün <a href="/docs/organize/smart-views">Bugün veya Yaklaşan</a> listesinde ve <a href="/docs/views/calendar">takvimde</a> görünür; saati olan bir görev, hatırlatıcılar açıksa o saatte bir hatırlatıcı da alır. Geçmişteki bir tarih kırmızıya döner ve görevi Bugün'ün en üstündeki <em>Geciken</em> bölümüne taşır.</p>
+<p>Tarihleri hızlıca değiştirmek için bir göreve sağ tıklayıp <span class="path">Tarih</span> menüsünü kullanın (bugün, yarın, gelecek hafta, tarih yok veya bir tarih yazın), görevi takvimde ya da Yaklaşan'da başka bir güne sürükleyin veya <a href="/docs/views/plan-my-day">Günümü planla</a> özelliğini kullanın.</p>
+<p>Saatler İngilizcede 9:00 AM, diğer tüm dillerde 09:00 olarak gösterilir. Hafta, <span class="path">Ayarlar → Tercihler</span> bölümünde seçtiğiniz gibi pazartesi veya pazar başlar.</p>
+
+<h2>Tekrarlar</h2>
+<p>Tekrarlanan bir görevin tek bir kuralı vardır. Onu tamamladığınızda kaybolmaz: bir sonraki tarihine geçer; tamamlama ise kaydedilir, karma kazandırır ve istatistiklerde sayılır.</p>
+<table>
+<thead><tr><th>Kural</th><th>Yazın</th></tr></thead>
+<tbody>
+<tr><td>Birkaç saatte bir</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Her gün veya birkaç günde bir</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>İş günleri (pazartesiden cumaya)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Haftanın seçilen günleri</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Birkaç haftada bir</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Birkaç ayda veya yılda bir</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Belirli bir saatte</td><td>saati ekleyin: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Görev penceresindeki <span class="path">Tekrarla</span> alanı aynı sözcükleri kabul eder ve kuralı görevin üzerinde sözcüklerle gösterir (<em>Her Cum 16:00</em>). <span class="path">Tekrarı durdur</span>, onu sıradan bir göreve dönüştürür. Telefonlarda Günlük, İş günleri, Haftalık, Aylık veya Yıllık seçeneğini seçin ya da bir kural yazın.</p>
+<div class="callout"><p>Bir sonraki tarih, görevi tamamladığınız andan sonraki kural tarihidir. Her cuma için ayarlanmış bir görev, hangi gün yapmış olursanız olun bir sonraki cuma geri gelir; <code>every 3 days</code> ise tamamlamanızdan üç gün sonra geri gelir. Son tarih, yeni tarihe olan uzaklığını korur. Tamamlanan kopya <a href="/docs/organize/smart-views#logbook">Günlük</a> listesinde kalır.</p></div>
+
+<h2>Son tarihler</h2>
+<p>Son tarih, bir şeyi yapmayı planladığınız zamandan ayrı olarak, en geç ne zaman bitmesi gerektiğidir. Hızlı eklemede süslü parantez içinde, <code>{friday}</code> veya <code>{dec 15}</code> diye, ya da görev penceresinin <span class="path">Son tarih</span> alanına yazın. Bir görevde ikisi birden olabilir: <em>pazartesiye planla, en geç cuma bitsin</em>. Son tarih görevin yanında bir bayrakla gösterilir, geçince kırmızıya döner ve <a href="/docs/organize/filters">filtrelerde</a> kullanılabilir (<code>deadline before: friday</code>).</p>
+
+<h2>Süreler</h2>
+<p>Süre, bir görevin ne kadar zaman aldığını söyler: hızlı eklemede <code>for 45 min</code> veya <code>for 1h30m</code>, görev penceresinde <code>45m</code>, <code>1h 30m</code> veya <code>3d</code>. Saati ve süresi olan bir görev, takvimin hafta görünümünde uzunluğu kadar yer kaplar ve <a href="/docs/views/timeline">zaman çizelgesinde</a> günlerine yayılır. Değiştirmek için hafta görünümünde bir bloğun alt kenarını sürükleyin.</p>

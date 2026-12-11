@@ -1,0 +1,53 @@
+<!--
+title: 작업 창
+seo: 작업 창: 작업의 모든 세부 정보
+description: 작업을 열어 우선순위, 날짜, 반복, 기한, 소요 시간, 알림, 프로젝트, 태그, 담당자를 정하고 메모, 하위 작업, 파일, 댓글을 추가하세요.
+-->
+<p>작업 제목을 클릭하면(또는 선택한 작업에서 <kbd>Enter</kbd>를 누르면) 작업 창이 열립니다. 작업에 관한 모든 것이 한 페이지에 있습니다. 왼쪽에는 속성이, 오른쪽에는 메모, 하위 작업, 파일, 댓글이 있습니다. <kbd>Esc</kbd>나 <span class="path">닫기</span>로 닫습니다. 모든 변경은 바로 저장되며 되돌릴 수 있습니다.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux 및 웹">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Windows의 작업 창: 왼쪽에 속성, 오른쪽에 메모, 하위 작업, 파일, 댓글"></figure>
+<p>창이 좁으면 속성은 <span class="path">세부 정보</span>와 <span class="path">마인드맵</span> 옆의 별도 <span class="path">속성</span> 탭으로 옮겨집니다.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="macOS의 작업 창"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="메모, 날짜, 기한, 소요 시간, 반복이 있는 Android의 작업"></figure>
+<p>작업을 탭하면 열립니다. 위쪽 버튼으로 집중 시간을 시작하거나, 템플릿으로 저장하거나, 복제하거나, 삭제합니다.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 및 iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="iPhone의 작업"></figure>
+<p>작업을 탭하면 열립니다. 위쪽에서 <span class="path">세부 정보</span>와 <span class="path">마인드맵</span>을 전환합니다.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>속성</h2>
+<table>
+<thead><tr><th>항목</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td>우선순위</td><td>P1(빨강), P2(주황), P3(파랑) 또는 없음. 작업의 원에 색이 표시되고, 라벨도 항상 함께 표시됩니다.</td></tr>
+<tr><td>날짜 및 시간</td><td>언제 할 계획인지. <code>friday</code>, <code>12.12.</code>, <code>in 3 days</code> 같은 날짜와 <code>9am</code>, <code>14:30</code> 같은 시간을 입력합니다.</td></tr>
+<tr><td>반복</td><td><code>every 2 weeks</code>나 <code>weekdays</code> 같은 규칙을 입력합니다. <span class="path">반복 중지</span>로 없앱니다. <a href="/docs/tasks/dates-and-repeats#repeats">반복</a>을 참고하세요.</td></tr>
+<tr><td>기한</td><td>할 계획인 날짜와 별개로, 반드시 끝내야 하는 날짜.</td></tr>
+<tr><td>소요 시간</td><td><code>45m</code>, <code>1h 30m</code> 또는 <code>3d</code>. 캘린더의 주 보기와 타임라인에서 작업 크기가 이에 따라 정해집니다.</td></tr>
+<tr><td>알림</td><td><span class="path">마감 시간에</span>와 원하는 만큼의 사전 알림: <code>10m</code>, <code>1h</code>, <code>1d</code>처럼 입력합니다. <a href="/docs/tasks/reminders">알림</a>을 참고하세요.</td></tr>
+<tr><td>위치</td><td>도착하거나 떠날 때 알리는 <span class="path">장소에서 알림</span>. <a href="/docs/tasks/reminders#location-reminders">위치 알림</a>을 참고하세요.</td></tr>
+<tr><td>언젠가</td><td>작업을 받은 편지함에서 빼서 <a href="/docs/organize/smart-views#someday">언젠가</a> 목록에 둡니다.</td></tr>
+<tr><td>프로젝트 및 섹션</td><td>작업이 있는 곳. 받은 편지함은 프로젝트가 없다는 뜻입니다.</td></tr>
+<tr><td>태그</td><td>태그를 입력하고 <kbd>Enter</kbd>를 누르세요. 태그의 ×를 클릭하면 제거됩니다.</td></tr>
+<tr><td>담당자</td><td><a href="/docs/sync/shared-projects">공유 프로젝트</a>에서 작업을 맡은 사람.</td></tr>
+</tbody>
+</table>
+
+<h2>메모, 하위 작업, 파일, 댓글</h2>
+<ul>
+<li><b>메모</b>는 Markdown을 지원합니다: 제목, 목록, 굵게, 링크, 코드. <span class="path">편집</span>을 클릭해 쓰고 <span class="path">완료</span>를 클릭하면 서식이 적용된 모습을 봅니다. <a href="/docs/tasks/notes-files-comments">메모, 파일, 댓글</a>을 참고하세요.</li>
+<li><b>하위 작업</b>은 진행률 막대와 함께 표시됩니다. <span class="path">+ 하위 작업을 추가하고 Enter를 누르세요</span>에 입력하고(빠른 추가 문법 사용 가능), 하위 작업을 클릭하면 그 작업의 창이 열립니다. <a href="/docs/tasks/subtasks-and-mind-map">하위 작업과 마인드맵</a>을 참고하세요.</li>
+<li><b>파일</b>: <span class="path">파일 첨부…</span>는 파일을 Dolisty 데이터 폴더(웹 앱에서는 브라우저 저장소)로 복사합니다. 사진과 텍스트 파일은 작업 안에서 미리 볼 수 있습니다.</li>
+<li><b>댓글</b>은 작업 아래에 날짜와 함께 쌓이는 스레드이며, 검색란이 있습니다. 공유 프로젝트에서는 댓글마다 작성자가 표시됩니다.</li>
+</ul>
+
+<h2>복제와 삭제</h2>
+<p><span class="path">복제</span>는 하위 작업까지 포함한 사본을 만듭니다. <span class="path">삭제</span>는 작업과 하위 작업을 지웁니다. <span class="path">설정 → 환경설정 → 삭제</span>에서 끄지 않았다면 Dolisty가 먼저 확인합니다. 둘 다 <kbd>Ctrl</kbd> <kbd>Z</kbd>로 되돌릴 수 있습니다.</p>
+<p>창 아래쪽에는 작업을 만든 시각이 표시됩니다.</p>

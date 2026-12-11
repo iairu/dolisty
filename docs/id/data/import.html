@@ -1,0 +1,39 @@
+<!--
+title: Impor
+seo: Impor tugas dari Todoist, TickTick, dan lainnya
+description: Impor tugas ke Dolisty dari Todoist, TickTick, CSV apa pun, kalender .ics, daftar .txt dan .md, serta cadangan Dolisty atau 2DoListy, atau tempelkan sebuah daftar.
+-->
+<p>Buka <span class="path">Pengaturan → Data → Impor…</span> lalu pilih file. Dolisty mengenali formatnya sendiri dan menambahkan tugas ke yang sudah Anda miliki; tidak ada yang diganti, dan seluruh impor dihitung sebagai satu langkah pembatalan. Dari terminal, <code>dolisty import &lt;file&gt;</code> melakukan hal yang sama.</p>
+
+<h2>Format</h2>
+<table>
+<thead><tr><th>File</th><th>Yang ikut terbawa</th></tr></thead>
+<tbody>
+<tr><td>CSV Todoist (proyek yang diekspor sebagai templat)</td><td>Tugas, subtugas berdasarkan inden, bagian, prioritas, label, tanggal, pengulangan, deskripsi</td></tr>
+<tr><td>CSV cadangan TickTick</td><td>Daftar dan folder sebagai proyek, label, subtugas, prioritas, tanggal, pengulangan, tugas yang sudah selesai</td></tr>
+<tr><td>CSV apa pun dengan kolom judul (ekspor Microsoft To Do dan Outlook, Any.do, Google Tasks, spreadsheet)</td><td>Judul, ditambah tanggal dan waktu jatuh tempo, prioritas, label, catatan, dan status selesai jika kolom-kolom itu ada</td></tr>
+<tr><td>Kalender <code>.ics</code></td><td>To-do dan acara sebagai tugas dengan tanggal dan waktu</td></tr>
+<tr><td>Daftar <code>.txt</code> dan <code>.md</code></td><td>Satu tugas per baris, dengan subtugas, proyek, dan bagian, seperti di bawah</td></tr>
+<tr><td>Cadangan JSON Dolisty atau CSV Dolisty</td><td>Semuanya</td></tr>
+<tr><td>Cadangan JSON 2DoListy</td><td>Semuanya dari aplikasi lama</td></tr>
+</tbody>
+</table>
+<p>Lihat <a href="/docs/getting-started/switching">Pindah dari aplikasi lain</a> untuk mengetahui letak fitur ekspor di setiap aplikasi.</p>
+
+<h2>Menempelkan daftar</h2>
+<p>Tempelkan beberapa baris ke kolom tambah, dan setiap baris menjadi tugas. Aturan yang sama dipakai untuk membaca file <code>.txt</code> dan <code>.md</code> serta <code>dolisty add-list</code>:</p>
+<ul>
+<li>Tanda hubung, bintang, plus, poin, nomor, atau kotak centang di depan (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) menandai tugas; <code>[x]</code> berarti tugas yang sudah selesai.</li>
+<li>Baris yang menjorok dengan tab atau spasi di bawah sebuah tugas adalah subtugasnya.</li>
+<li>Baris yang diakhiri <code>:</code> tanpa tanda hubung adalah judul: proyek jika di tepi kiri, bagian jika di bawah proyek.</li>
+<li>Baris tanpa tanda hubung di bawah sebuah tugas adalah catatannya.</li>
+<li>Setiap baris tugas boleh memakai <a href="/docs/tasks/quick-add">sintaks tambah cepat</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>membuat proyek <em>Trip to Lisbon</em> dengan bagian <em>Before</em>, tugas-tugas di bawahnya beserta satu subtugas, dan satu tugas tanpa bagian. <kbd>Ctrl</kbd> <kbd>Z</kbd> membatalkan seluruh tempelan.</p>

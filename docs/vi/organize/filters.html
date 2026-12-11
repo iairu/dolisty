@@ -1,0 +1,51 @@
+<!--
+title: Bộ lọc và ngôn ngữ truy vấn
+nav: Bộ lọc đã lưu
+seo: Bộ lọc đã lưu và ngôn ngữ truy vấn bộ lọc
+description: Lưu bất kỳ tìm kiếm nào thành danh sách ở thanh bên bằng ngôn ngữ truy vấn của Dolisty: ngày, hạn chót, ưu tiên, dự án, nhãn, người được giao, nối bằng và, hoặc, không.
+-->
+<p>Bộ lọc là một tìm kiếm đã lưu, hiển thị ở thanh bên như một danh sách riêng: <em>việc gấp</em>, <em>đang chờ người khác</em>, <em>việc nhanh gọn</em>. Các việc trong đó lấy từ mọi dự án và tự cập nhật khi việc thay đổi.</p>
+
+<h2>Tạo bộ lọc</h2>
+<ol class="steps">
+<li>Nhấp <span class="path">+ Bộ lọc</span> ở thanh bên.</li>
+<li>Đặt tên và gõ một truy vấn. Hộp thoại đếm số việc khớp ngay khi bạn gõ.</li>
+<li>Hoặc bắt đầu từ một bộ lọc có sẵn: <span class="path">Khẩn cấp</span>, <span class="path">Tuần này</span>, <span class="path">Sắp đến hạn chót</span>, <span class="path">Việc nhanh gọn</span>, <span class="path">Chưa có ngày</span>, <span class="path">Đang chờ</span> hoặc <span class="path">Giao cho tôi</span>.</li>
+<li>Nhấp <span class="path">Lưu bộ lọc</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Hộp thoại Bộ lọc mới với tên, truy vấn (today | overdue) &amp; p1, số việc khớp, phần trợ giúp cú pháp và các bộ lọc có sẵn" style="width:min(100%,560px)"></figure>
+<p>Nhấp chuột phải vào một bộ lọc ở thanh bên để <span class="path">Sửa bộ lọc</span> hoặc <span class="path">Xoá bộ lọc</span>. Bộ lọc cũng dùng được trên <a href="/docs/integrations/command-line">dòng lệnh</a> (<code>dolisty list "@work &amp; p1"</code>) và trong <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Ngôn ngữ truy vấn</h2>
+<p>Nối các điều kiện bằng <code>&amp;</code> (và), <code>|</code> (hoặc) và <code>!</code> (không), và nhóm chúng bằng dấu ngoặc đơn.</p>
+<table>
+<thead><tr><th>Điều kiện</th><th>Khớp với</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Theo ngày đến hạn</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Đến hạn trong khoảng đó</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Đến hạn vào, trước hoặc sau một ngày</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Theo hạn chót</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Theo mức ưu tiên</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>Trong một dự án hoặc một mục</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Theo nhãn</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Theo người được giao, trong <a href="/docs/sync/shared-projects">dự án chia sẻ</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Việc lặp lại, việc để dành, hoặc việc con</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Việc có ghi chú, tệp hoặc bình luận</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Có hoặc không có giờ, có thời lượng</td></tr>
+<tr><td><code>completed</code></td><td>Việc đã hoàn thành (nếu không thì chỉ việc đang mở)</td></tr>
+<tr><td><code>search: words</code>, hoặc bất kỳ từ nào khác</td><td>Việc có tiêu đề hoặc ghi chú chứa các từ đó</td></tr>
+</tbody>
+</table>
+
+<h2>Ví dụ</h2>
+<table>
+<thead><tr><th>Truy vấn</th><th>Hiển thị</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Gấp và quan trọng, ngay bây giờ</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Việc gắn nhãn work nằm ngoài dự án Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Các hạn chót sắp tới</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Việc đã ước lượng thời gian nhưng chưa xếp lịch</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Những gì bạn đang chờ</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Việc chưa ai xem tới</td></tr>
+</tbody>
+</table>

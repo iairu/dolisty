@@ -1,0 +1,39 @@
+<!--
+title: インポート
+seo: Todoist や TickTick などからタスクをインポート
+description: Todoist、TickTick、任意の CSV、.ics カレンダー、.txt や .md のリスト、Dolisty や 2DoListy のバックアップから Dolisty にタスクをインポート。リストの貼り付けも可能。
+-->
+<p><span class="path">設定 → データ → インポート…</span>を開き、ファイルを選びます。Dolisty は形式を自動で判別し、既存のタスクに追加します。何も置き換えられず、インポート全体を1回の操作で元に戻せます。ターミナルでは <code>dolisty import &lt;file&gt;</code> で同じことができます。</p>
+
+<h2>形式</h2>
+<table>
+<thead><tr><th>ファイル</th><th>引き継がれる内容</th></tr></thead>
+<tbody>
+<tr><td>Todoist の CSV(テンプレートとしてエクスポートしたプロジェクト)</td><td>タスク、インデントによるサブタスク、セクション、優先度、ラベル、日付、繰り返し、説明</td></tr>
+<tr><td>TickTick のバックアップ CSV</td><td>プロジェクトとしてのリストとフォルダー、タグ、サブタスク、優先度、日付、繰り返し、完了したタスク</td></tr>
+<tr><td>タイトルの列がある任意の CSV(Microsoft To Do や Outlook のエクスポート、Any.do、Google ToDo リスト、スプレッドシート)</td><td>タイトル。期限の日付と時刻、優先度、タグ、メモ、完了状態の列があればそれらも</td></tr>
+<tr><td><code>.ics</code> カレンダー</td><td>ToDo と予定を、日付と時刻付きのタスクとして</td></tr>
+<tr><td><code>.txt</code> と <code>.md</code> のリスト</td><td>1行に1タスク。下記のとおり、サブタスク、プロジェクト、セクションも</td></tr>
+<tr><td>Dolisty の JSON バックアップまたは Dolisty の CSV</td><td>すべて</td></tr>
+<tr><td>2DoListy の JSON バックアップ</td><td>旧アプリのすべて</td></tr>
+</tbody>
+</table>
+<p>各アプリでのエクスポート方法は、<a href="/docs/getting-started/switching">ほかのアプリから移行する</a>を参照してください。</p>
+
+<h2>リストを貼り付ける</h2>
+<p>追加欄に複数行を貼り付けると、各行がタスクになります。<code>.txt</code> や <code>.md</code> ファイル、<code>dolisty add-list</code> も同じルールで読み取られます。</p>
+<ul>
+<li>先頭のダッシュ、アスタリスク、プラス、中黒、番号、チェックボックス(<code>-</code>、<code>*</code>、<code>+</code>、<code>•</code>、<code>1.</code>、<code>[ ]</code>、<code>[x]</code>)はタスクを表します。<code>[x]</code> は完了したタスクです。</li>
+<li>タスクの下でタブやスペースでインデントされた行は、そのサブタスクになります。</li>
+<li>ダッシュがなく <code>:</code> で終わる行は見出しです。左端にあればプロジェクト、プロジェクトの下にあればセクションになります。</li>
+<li>タスクの下にあるダッシュのない行は、そのタスクのメモになります。</li>
+<li>各タスクの行には<a href="/docs/tasks/quick-add">クイック追加の書式</a>が使えます。</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>これで、<em>Trip to Lisbon</em> というプロジェクトに <em>Before</em> というセクションができ、その下にサブタスク付きのタスクが入り、さらにセクションのないタスクが1つできます。<kbd>Ctrl</kbd> <kbd>Z</kbd> で貼り付け全体を取り消せます。</p>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr" data-docs="/fr/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchroniser ordinateurs et téléphones par Wi-Fi · Documentation Dolisty</title>
+<meta name="description" content="Synchronisez Dolisty entre ordinateurs et téléphones sur le même Wi-Fi ou réseau local avec un code partagé : sans serveur ni compte, chiffré, détection auto.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/fr/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/wifi-sync">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/wifi-sync">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Synchroniser ordinateurs et téléphones par Wi-Fi · Documentation Dolisty">
+<meta property="og:description" content="Synchronisez Dolisty entre ordinateurs et téléphones sur le même Wi-Fi ou réseau local avec un code partagé : sans serveur ni compte, chiffré, détection auto.">
+<meta property="og:url" content="https://dolisty.app/fr/docs/sync/wifi-sync">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Documentation de Dolisty : des guides pour chaque fonctionnalité sur Windows, Mac, Linux, Android, iPhone et le web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Synchroniser ordinateurs et téléphones par Wi-Fi · Documentation Dolisty">
+<meta name="twitter:description" content="Synchronisez Dolisty entre ordinateurs et téléphones sur le même Wi-Fi ou réseau local avec un code partagé : sans serveur ni compte, chiffré, détection auto.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/fr/docs/sync/wifi-sync#page","url":"https://dolisty.app/fr/docs/sync/wifi-sync","name":"Synchronisation Wi-Fi","headline":"Synchronisation Wi-Fi","description":"Synchronisez Dolisty entre ordinateurs et téléphones sur le même Wi-Fi ou réseau local avec un code partagé : sans serveur ni compte, chiffré, détection auto.","inLanguage":"fr","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/wifi-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/fr/docs"},{"@type":"ListItem","position":3,"name":"Synchronisation et partage","item":"https://dolisty.app/fr/docs/sync"},{"@type":"ListItem","position":4,"name":"Synchronisation Wi-Fi","item":"https://dolisty.app/fr/docs/sync/wifi-sync"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Aller au contenu</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/fr/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Rechercher dans la documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher dans la documentation</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Fonctionnalités</a>
+      <a href="/app/" class="opt">App web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Langue"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Français</span></summary><ul><li><a href="/docs/sync/wifi-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/wifi-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/wifi-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/wifi-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/wifi-sync" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/id/docs/sync/wifi-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/wifi-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/wifi-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/wifi-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/wifi-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/wifi-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/wifi-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/wifi-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/wifi-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/wifi-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/wifi-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/wifi-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/wifi-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/wifi-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/wifi-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/wifi-sync" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Télécharger</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu de la documentation"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sections de la documentation">
+    <div class="tabs__in">
+      <a href="/fr/docs/getting-started">Premiers pas</a>
+      <a href="/fr/docs/tasks">Tâches</a>
+      <a href="/fr/docs/organize">Organiser</a>
+      <a href="/fr/docs/views">Vues</a>
+      <a href="/fr/docs/focus">Concentration et mode jeu</a>
+      <a href="/fr/docs/sync" aria-current="true">Synchronisation et partage</a>
+      <a href="/fr/docs/integrations">Intégrations</a>
+      <a href="/fr/docs/data">Vos données</a>
+      <a href="/fr/docs/customize">Personnaliser</a>
+      <a href="/fr/docs/help">Get help</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Docs">
+    <nav>
+<a class="side__home" href="/fr/docs">Accueil de la documentation</a>
+<details class="side__sec"><summary>Premiers pas</summary><ul><li><a href="/fr/docs/getting-started">Vue d’ensemble</a></li><li><a href="/fr/docs/getting-started/install">Installer Dolisty</a></li><li><a href="/fr/docs/getting-started/first-steps">Vos dix premières minutes</a></li><li><a href="/fr/docs/getting-started/web-app">L’app web</a></li><li><a href="/fr/docs/getting-started/phone-apps">Apps mobiles</a></li><li><a href="/fr/docs/getting-started/switching">Venir d’une autre app</a></li></ul></details>
+<details class="side__sec"><summary>Tâches</summary><ul><li><a href="/fr/docs/tasks">Vue d’ensemble</a></li><li><a href="/fr/docs/tasks/quick-add">Ajout rapide</a></li><li><a href="/fr/docs/tasks/task-window">La fenêtre de tâche</a></li><li><a href="/fr/docs/tasks/subtasks-and-mind-map">Sous-tâches et carte mentale</a></li><li><a href="/fr/docs/tasks/dates-and-repeats">Dates et répétitions</a></li><li><a href="/fr/docs/tasks/reminders">Rappels</a></li><li><a href="/fr/docs/tasks/notes-files-comments">Notes, fichiers et commentaires</a></li><li><a href="/fr/docs/tasks/bulk-undo-history">Modification groupée, annulation et historique</a></li><li><a href="/fr/docs/tasks/templates">Modèles</a></li></ul></details>
+<details class="side__sec"><summary>Organiser</summary><ul><li><a href="/fr/docs/organize">Vue d’ensemble</a></li><li><a href="/fr/docs/organize/smart-views">Vues intelligentes</a></li><li><a href="/fr/docs/organize/projects-and-sections">Projets, sections et groupes</a></li><li><a href="/fr/docs/organize/tags">Étiquettes</a></li><li><a href="/fr/docs/organize/filters">Filtres enregistrés</a></li></ul></details>
+<details class="side__sec"><summary>Vues</summary><ul><li><a href="/fr/docs/views">Vue d’ensemble</a></li><li><a href="/fr/docs/views/list">Vue liste</a></li><li><a href="/fr/docs/views/board">Vue tableau</a></li><li><a href="/fr/docs/views/calendar">Vue calendrier</a></li><li><a href="/fr/docs/views/matrix">Matrice des priorités</a></li><li><a href="/fr/docs/views/timeline">Frise</a></li><li><a href="/fr/docs/views/plan-my-day">Planifier ma journée</a></li></ul></details>
+<details class="side__sec"><summary>Concentration et mode jeu</summary><ul><li><a href="/fr/docs/focus">Vue d’ensemble</a></li><li><a href="/fr/docs/focus/focus-timer">Minuteur de concentration</a></li><li><a href="/fr/docs/focus/habits">Habitudes</a></li><li><a href="/fr/docs/focus/karma">Karma et succès</a></li><li><a href="/fr/docs/focus/statistics">Statistiques</a></li></ul></details>
+<details class="side__sec" open><summary>Synchronisation et partage</summary><ul><li><a href="/fr/docs/sync">Vue d’ensemble</a></li><li><a href="/fr/docs/sync/wifi-sync" aria-current="page">Synchronisation Wi-Fi</a></li><li><a href="/fr/docs/sync/cloud-sync">Synchronisation cloud</a></li><li><a href="/fr/docs/sync/shared-projects">Projets partagés</a></li></ul></details>
+<details class="side__sec"><summary>Intégrations</summary><ul><li><a href="/fr/docs/integrations">Vue d’ensemble</a></li><li><a href="/fr/docs/integrations/integrations-page">Page Intégrations <span class="dot-new" title="nouveau">nouveau</span></a></li><li><a href="/fr/docs/integrations/calendar-feeds">Flux de calendrier</a></li><li><a href="/fr/docs/integrations/google-calendar">Synchronisation Google Agenda <span class="dot-new" title="nouveau">nouveau</span></a></li><li><a href="/fr/docs/integrations/assistant">Assistant (Ollama)</a></li><li><a href="/fr/docs/integrations/claude-mcp">Apps d’IA (MCP)</a></li><li><a href="/fr/docs/integrations/webhooks">Webhooks <span class="dot-new" title="nouveau">nouveau</span></a></li><li><a href="/fr/docs/integrations/save-from-other-apps">Enregistrer depuis d’autres apps</a></li><li><a href="/fr/docs/integrations/command-line">Ligne de commande</a></li></ul></details>
+<details class="side__sec"><summary>Vos données</summary><ul><li><a href="/fr/docs/data">Vue d’ensemble</a></li><li><a href="/fr/docs/data/import">Importer</a></li><li><a href="/fr/docs/data/export-and-backups">Export et sauvegardes</a></li><li><a href="/fr/docs/data/privacy">Emplacement des données et confidentialité</a></li></ul></details>
+<details class="side__sec"><summary>Personnaliser</summary><ul><li><a href="/fr/docs/customize">Vue d’ensemble</a></li><li><a href="/fr/docs/customize/themes-and-appearance">Thèmes et apparence</a></li><li><a href="/fr/docs/customize/languages">Langues</a></li><li><a href="/fr/docs/customize/keyboard-shortcuts">Raccourcis clavier</a></li><li><a href="/fr/docs/customize/settings">Référence des paramètres</a></li></ul></details>
+<details class="side__sec"><summary>Get help</summary><ul><li><a href="/fr/docs/help">Vue d’ensemble</a></li><li><a href="/fr/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/fr/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Dolisty</a></li><li><a href="/fr/docs">Docs</a></li><li><a href="/fr/docs/sync">Synchronisation et partage</a></li><li><span aria-current="page">Synchronisation Wi-Fi</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Synchronisation Wi-Fi</h1>
+        <p class="lede">Synchronisez Dolisty entre ordinateurs et téléphones sur le même Wi-Fi ou réseau local avec un code partagé : sans serveur ni compte, chiffré, détection auto.</p>
+      </header>
+      <div class="prose">
+<p>Les appareils d’un même réseau qui connaissent le même code de synchronisation gardent les mêmes tâches. Ils communiquent directement entre eux, de façon chiffrée avec une clé dérivée du code ; rien ne passe par un serveur, ni le nôtre ni celui de quiconque.</p>
+
+<h2 id="turn-it-on"><a class="anchor" href="#turn-it-on" aria-hidden="true" tabindex="-1">#</a>L’activer</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Plateforme"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows, Mac et Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android">Android</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="ios">iPhone et iPad</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="web">App web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows, Mac et Linux</p>
+<ol class="steps">
+<li>Ouvrez <span class="path">Paramètres → Synchronisation entre ordinateurs</span> et cochez <span class="path">Synchroniser avec mes autres ordinateurs</span>.</li>
+<li>Sur le premier appareil, cliquez sur <span class="path">Nouveau code</span>, puis sur <span class="path">Copier</span>. Tapez ou collez le même code sur chacun des autres.</li>
+<li>Si vous le souhaitez, donnez un nom à chaque appareil sous <span class="path">Nom de cet ordinateur</span>.</li>
+<li>Les appareils se trouvent en quelques secondes et s’affichent mutuellement sous <span class="path">Autres ordinateurs</span>.</li>
+</ol>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android"><p class="os-tabs__label">Android</p>
+<ol class="steps">
+<li>Ouvrez les Paramètres (la roue dentée) et trouvez <span class="path">Synchronisation</span>.</li>
+<li>Activez la synchronisation et tapez le même code que sur votre ordinateur.</li>
+<li>Android trouve tout seul les ordinateurs sur le même Wi-Fi.</li>
+</ol>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="ios"><p class="os-tabs__label">iPhone et iPad</p>
+<ol class="steps">
+<li>Ouvrez les Paramètres et trouvez <span class="path">Synchronisation</span>.</li>
+<li>Activez la synchronisation et tapez le même code que sur votre ordinateur.</li>
+<li>Tapez l’adresse de l’ordinateur, affichée sur celui-ci sous <span class="path">Paramètres → Synchronisation entre ordinateurs</span> (par exemple <code>192.168.1.20</code>). iOS ne permet pas aux apps de se découvrir sur le réseau.</li>
+</ol>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="web"><p class="os-tabs__label">App web</p>
+<p>Les navigateurs ne peuvent pas ouvrir de connexions réseau vers d’autres appareils : l’app web ne peut donc pas utiliser la synchronisation Wi-Fi. Utilisez plutôt la <a href="/fr/docs/sync/cloud-sync">synchronisation cloud</a>.</p>
+</div>
+</div>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Fonctionnement</h2>
+<ul>
+<li>Les appareils s’annoncent par une diffusion UDP sur le port <b>47322</b> et se synchronisent en TCP sur le port <b>47321</b>.</li>
+<li>Tout est chiffré avec ChaCha20-Poly1305, avec une clé dérivée du code par PBKDF2. Un appareil qui a un autre code ne peut rien lire.</li>
+<li>Chaque tâche, projet et filtre est fusionné séparément : la modification la plus récente l’emporte, et les suppressions sont aussi transmises.</li>
+<li>La synchronisation fonctionne tant que l’app est ouverte ; un appareil qui était éteint rattrape son retard à son retour.</li>
+</ul>
+
+<h2 id="when-devices-do-not-find-each-other"><a class="anchor" href="#when-devices-do-not-find-each-other" aria-hidden="true" tabindex="-1">#</a>Quand les appareils ne se trouvent pas</h2>
+<ul>
+<li>Certains réseaux de bureau, d’hôtel ou d’invités bloquent les diffusions ou isolent les appareils. Tapez l’adresse de l’autre appareil sous <span class="path">Autres ordinateurs</span>, par exemple <code>192.168.1.20</code>.</li>
+<li>Autorisez Dolisty à traverser le pare-feu quand Windows ou macOS le demande, sur les réseaux privés.</li>
+<li>Vérifiez que tous les appareils ont exactement le même code.</li>
+<li>Pour des appareils sur des réseaux différents, utilisez la <a href="/fr/docs/sync/cloud-sync">synchronisation cloud</a>.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Mis à jour le 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/fr/sync/wifi-sync.html">Modifier cette page sur GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Une erreur ou un oubli ? Dites-le-nous</a>
+      </div>
+      <nav class="pager" aria-label="Page précédente et suivante">
+        <a class="pager__prev" href="/fr/docs/sync" rel="prev"><span>Précédent</span><b>Synchronisation et partage</b></a>
+        <a class="pager__next" href="/fr/docs/sync/cloud-sync" rel="next"><span>Suivant</span><b>Synchronisation cloud</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Sur cette page">
+    <p class="toc__title">Sur cette page</p>
+    <nav><ul><li class="l2"><a href="#turn-it-on">L’activer</a></li><li class="l2"><a href="#how-it-works">Fonctionnement</a></li><li class="l2"><a href="#when-devices-do-not-find-each-other">Quand les appareils ne se trouvent pas</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Aucun résultat pour « {q} ». Essayez un autre mot, ou &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;posez la question sur GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Rechercher dans la documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Rechercher, par exemple répéter, synchronisation, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Rechercher dans la documentation"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tapez pour chercher dans toutes les pages, ou allez directement à une section :</p>
+        <div class="search__quick"><a href="/fr/docs/getting-started">Premiers pas</a><a href="/fr/docs/tasks">Tâches</a><a href="/fr/docs/organize">Organiser</a><a href="/fr/docs/views">Vues</a><a href="/fr/docs/focus">Concentration et mode jeu</a><a href="/fr/docs/sync">Synchronisation et partage</a><a href="/fr/docs/integrations">Intégrations</a><a href="/fr/docs/data">Vos données</a><a href="/fr/docs/customize">Personnaliser</a><a href="/fr/docs/help">Get help</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Libre et gratuit, sous licence MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/fr/docs">Docs</a>
+      <a href="/fr/docs/help">Obtenir de l’aide</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Envoyer un commentaire</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Versions</a>
+      <a href="/feature-gaps">Fonctionnalités manquantes</a>
+      <a href="/trust">Confidentialité et confiance</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Langue"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Français</span></summary><ul><li><a href="/docs/sync/wifi-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/wifi-sync" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/sync/wifi-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/wifi-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/wifi-sync" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/id/docs/sync/wifi-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/wifi-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/wifi-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/wifi-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/wifi-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/wifi-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/wifi-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/wifi-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/wifi-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/wifi-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/wifi-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/wifi-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/wifi-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/wifi-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/wifi-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/wifi-sync" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

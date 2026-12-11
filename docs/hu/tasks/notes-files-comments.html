@@ -1,0 +1,32 @@
+<!--
+title: Jegyzetek, fájlok és megjegyzések
+seo: Markdown-jegyzetek, mellékletek és megjegyzések a feladatokhoz
+description: Írjon Markdown-jegyzeteket bármely feladathoz, csatoljon fájlokat kép- és szövegelőnézettel, és vezessen kereshető megjegyzésszálat, megosztott projektben szerzőkkel.
+-->
+<h2>Jegyzetek</h2>
+<p>Minden feladatnak vannak Markdownban írt jegyzetei. Nyissa meg a feladatot, kattintson a <span class="path">Jegyzetek</span> melletti <span class="path">Szerkesztés</span> gombra, írjon, majd kattintson a <span class="path">Kész</span> gombra a formázott nézethez. A feladatlistában a <em>Jegyzetek</em> felirat látható azok mellett a feladatok mellett, amelyeknek van jegyzetük.</p>
+<table>
+<thead><tr><th>Beírva</th><th>Megjelenése</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Címsorok</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>félkövér</b>, <em>dőlt</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> vagy <code>1. item</code></td><td>Listák</td></tr>
+<tr><td><code>[text](https://example.com)</code> vagy egy puszta cím</td><td>A böngészőben megnyíló hivatkozás</td></tr>
+</tbody>
+</table>
+<p>A jegyzetekben az oldalsáv keresője és a <code>has notes</code> <a href="/docs/organize/filters">szűrő</a> is keres. A Dolistyba mentett e-mailek a jegyzetekben megőrzik a feladót, a dátumot és az üzenetet; lásd: <a href="/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a>.</p>
+
+<h2>Fájlok</h2>
+<p>Az asztali alkalmazásban és a webalkalmazásban kattintson a <span class="path">Fájlok</span> alatti <span class="path">Fájl csatolása…</span> gombra. A képek és a szöveges fájlok előnézete a feladaton belül látható, és kattintásra nagyobb méretben nyílnak meg; a többi fájl a <span class="path">Megnyitás</span> gombbal a saját alkalmazásában nyílik meg. Az <span class="path">Eltávolítás</span> leveszi a fájlt a feladatról.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Asztali gép">
+<p>A fájl a Dolisty adatmappájába, a <code>data.json</code> mellé másolódik, így akkor is a feladattal marad, ha az eredetit törli. Lásd: <a href="/docs/data/privacy#where-your-data-is">hol található ez a mappa</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>A fájl a böngésző tárhelyén tárolódik, összesen legfeljebb néhány megabájtig. A <span class="path">Letöltés</span> ismét elmenti.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>A csatolt fájlokat a <a href="/docs/sync/cloud-sync">felhőszinkronizálás</a> nem szinkronizálja, az csak a feladatokat, projekteket és szűrőket viszi át. A nagy vagy közös fájlokat tartsa egy megosztott mappában, és helyette illesszen be egy hivatkozást a jegyzetekbe.</p></div>
+
+<h2>Megjegyzések</h2>
+<p>A <span class="path">Megjegyzések</span> alatt írjon az <span class="path">Írjon megjegyzést</span> mezőbe, és kattintson a <span class="path">Megjegyzés</span> gombra (vagy nyomja meg az <kbd>Enter</kbd> billentyűt). Minden megjegyzés dátummal van ellátva, és törölhető. A fölöttük lévő keresőmező szavakat keres egy hosszú szálban, a <code>has comments</code> szűrő pedig megtalálja azokat a feladatokat, amelyeknek van megjegyzésük. <a href="/docs/sync/shared-projects">Megosztott projektben</a> minden megjegyzésnél látszik, ki írta, a <span class="path">Beállítások → Megosztott projektek → A neved</span> részen megadott név alapján.</p>

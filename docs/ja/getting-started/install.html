@@ -1,0 +1,82 @@
+<!--
+title: Dolisty をインストールする
+seo: Dolisty のインストール方法(Windows・Mac・Linux・スマホ)
+description: Windows、macOS、Linux、Android、iPhone に Dolisty をインストールする手順と、表示される警告への対処法。Web アプリも使えます。
+-->
+<p>すべてのインストーラーは、常に最新リリースにリンクしている<a href="https://dolisty.app/#download">ホームページのダウンロードセクション</a>と、<a href="https://github.com/iairu/dolisty/releases">GitHub のリリースページ</a>にあります。お使いのプラットフォームを選んでください。</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li><code>Dolisty-&lt;version&gt;-x64.msi</code> をダウンロードします(ブラウザーや会社のポリシーで <code>.msi</code> のダウンロードがブロックされる場合は、それを含む <code>.zip</code> をダウンロードします)。</li>
+<li>ファイルを開きます。セットアップウィザードがライセンスを表示したあと、コンピューターのすべてのユーザー向けに Dolisty をインストールし、スタートメニューに追加します。</li>
+<li>Windows SmartScreen に<em>WindowsによってPCが保護されました</em>と表示されたら、<span class="path">詳細情報 → 実行</span>をクリックします。インストーラーはまだ有料の証明書で署名されていませんが、GitHub Actions によって公開ソースからビルドされています。</li>
+<li>スタートメニューから <span class="path">Dolisty</span> を起動します。</li>
+</ol>
+<p>インストーラーは <code>dolisty</code> コマンドを <code>PATH</code> にも追加するので、PowerShell やコマンドプロンプトで<a href="/docs/integrations/command-line">コマンドライン</a>が使えます。インストール後は新しいターミナルウィンドウを開いてください。それでも <code>dolisty</code> が見つからない場合は、<span class="path">設定 → ターミナルコマンド → dolisty コマンドを追加</span>を使います。</p>
+<p>アンインストールするには、<span class="path">設定 → アプリ → インストールされているアプリ</span>(Windows 10 では<span class="path">アプリと機能</span>)を開き、Dolisty を探して<span class="path">アンインストール</span>を選びます。タスクは、<code>%APPDATA%\Dolisty</code> フォルダーを削除するまで残ります。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li><code>Dolisty-&lt;version&gt;-macos.dmg</code> をダウンロードします。Apple シリコンと Intel の Mac の両方でネイティブに動作します。</li>
+<li>ディスクイメージを開き、<span class="path">Dolisty</span> を<span class="path">アプリケーション</span>にドラッグします。</li>
+<li>このアプリはまだ Apple の公証を受けていないため、初回はアプリケーションフォルダーで Dolisty を右クリック(または Control キーを押しながらクリック)して<span class="path">開く</span>を選び、もう一度<span class="path">開く</span>を選びます。macOS 15 以降で「開く」ボタンがない場合は、<span class="path">システム設定 → プライバシーとセキュリティ</span>を開き、下にスクロールして Dolisty の横にある<span class="path">このまま開く</span>をクリックします。</li>
+<li>以降は、ほかのアプリと同じように開けます。</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="macOS 上の Dolisty。今日ビュー、Mac のメニューバー、信号機型のウィンドウボタンが見える"><figcaption>Mac 版の Dolisty。Mac のメニューバー、<kbd>⌘</kbd> ショートカット、リマインダー用の通知センターを使います。</figcaption></figure>
+<p>アンインストールするには、Dolisty をアプリケーションフォルダーからゴミ箱にドラッグします。タスクは <code>~/Library/Application Support/Dolisty</code> に残ります。</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>どのディストリビューションでも動く AppImage か、Debian、Ubuntu、Linux Mint とその派生向けの <code>.deb</code> を選びます。</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>ディストリビューションによっては、AppImage の実行に <code>libfuse2</code> が必要です(Ubuntu 22.04 以降では <code>sudo apt install libfuse2</code>)。</p>
+<h3>Debian パッケージ</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>このパッケージは Dolisty をアプリケーションメニューに、<code>dolisty</code> コマンドを <code>PATH</code> に追加します。削除するには <code>sudo apt remove dolisty</code> を実行します。タスクは <code>~/.local/share/Dolisty</code> に残ります。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>スマートフォンで <code>Dolisty-&lt;version&gt;-android.apk</code> をダウンロードします。</li>
+<li>ダウンロードしたファイルを開きます。ブラウザーやファイルマネージャーからのアプリのインストールを許可するよう求められるので、そのアプリに限って許可します。</li>
+<li><span class="path">インストール</span>をタップし、続けて<span class="path">開く</span>をタップします。</li>
+<li>Dolisty から通知の許可を求められたら許可してください。アプリを閉じていてもリマインダーが届くようになります。</li>
+</ol>
+<p>Dolisty はまだ Google Play にはありません。テストビルドは使い捨ての鍵で署名されているため、Android が古いビルドの更新を拒否した場合は、先にアンインストールしてください(その前に<a href="/docs/data/export-and-backups">バックアップ</a>をエクスポートしておきましょう)。</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Android 版 Dolisty の今日リスト"><img src="/assets/docs/android-drawer.webp" alt="Android アプリのサイドメニュー。スマートリスト、プロジェクト、フィルター、タグ、集中、習慣、カルマ、統計が並ぶ"><figcaption>Android アプリ:今日とサイドメニュー。</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty はまだ App Store にないため、自分の Apple ID を使って <code>.ipa</code> を自分でインストールします。Mac は必要ありません。<a href="https://sideloadly.io/">Sideloadly</a> は Windows でも使えます。</p>
+<ol class="steps">
+<li>パソコンで <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> をダウンロードし、Sideloadly をインストールします。</li>
+<li>iPhone または iPad をケーブルで接続し、デバイス側で<span class="path">信頼</span>をタップします。</li>
+<li><code>.ipa</code> を Sideloadly にドラッグし、Apple ID を入力して <span class="path">Start</span> をクリックします。Sideloadly がアプリを Apple ID で署名してインストールします。</li>
+<li>デバイスで<span class="path">設定 → プライバシーとセキュリティ → デベロッパモード</span>をオンにし、求められたら再起動します。</li>
+<li><span class="path">設定 → 一般 → VPNとデバイス管理</span>を開き、自分の Apple ID をタップして信頼します。</li>
+</ol>
+<p>無料の Apple ID の場合、サイドロードしたアプリは7日たつと、もう一度署名するまで開けなくなります。Sideloadly は Wi-Fi 経由でアプリを自動的に更新できます。更新してもタスクは残ります。</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="iPhone 版 Dolisty の今日リスト"><img src="/assets/docs/ios-lists.webp" alt="iPhone のリスト一覧:インボックス、今日、近日中、いつか、ログブック、プロジェクト、フィルター、タグ"><figcaption>iPhone アプリ:今日とリスト一覧。</figcaption></figure>
+<div class="callout tip"><p>サイドロードしたくない場合は、Safari で<a href="/docs/getting-started/web-app">Web アプリ</a>を開き、ホーム画面に追加してください。オフラインで動作し、Dropbox や WebDAV で同期できます。</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>インストールは不要です。最新のブラウザーで <a href="https://dolisty.app/app/">dolisty.app/app</a> を開くだけです。スマートフォンやパソコンでアプリのように使いたい場合は、インストールします。</p>
+<ul>
+<li><b>Chrome と Edge:</b>アドレスバーの右にあるインストールアイコンをクリックするか、<span class="path">⋮ → Dolisty をインストール</span>を選びます。</li>
+<li><b>iPhone と iPad の Safari:</b><span class="path">共有 → ホーム画面に追加</span>をタップします。</li>
+<li><b>Mac の Safari:</b><span class="path">ファイル → Dockに追加</span>を選びます。</li>
+<li><b>Android の Chrome:</b><span class="path">⋮ → ホーム画面に追加</span>または<span class="path">アプリをインストール</span>を選びます。</li>
+</ul>
+<p>できることとできないことについては、<a href="/docs/getting-started/web-app">Web アプリ</a>を参照してください。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>動作を確認する</h2>
+<p>Dolisty は空の「今日」で開きます。上部の入力欄にタスクを入力し(例:<code>Try Dolisty tomorrow 9am p2</code>)、<kbd>Enter</kbd> を押します。タスクは日付、時刻、オレンジ色の優先度リング付きで「近日中」に表示されます。続いて<a href="/docs/getting-started/first-steps">最初の10分</a>に進みましょう。</p>
+<p>まずはサンプルのタスクで試してみたい場合は、<a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> を開いてください。このドキュメントのスクリーンショットすべてで使われているデモデータが読み込まれ、何も保存されません。</p>
+
+<h2>アップデート</h2>
+<p>Dolisty は自動ではアップデートされません。新しいバージョンが出たら、ダウンロードして古いバージョンの上からインストールしてください。タスクと設定はそのまま残ります。新しいバージョンの通知を受け取るには、GitHub の<a href="https://github.com/iairu/dolisty/releases">リリースページ</a>をウォッチします(<span class="path">Watch → Custom → Releases</span>)。Web アプリは、次に開いたときに自動でアップデートされます。</p>
+
+<h2>自分でビルドする</h2>
+<p>Dolisty は MIT ライセンスのオープンソースです。<a href="https://github.com/iairu/dolisty#build-from-source">README</a> に、Rust でデスクトップアプリを、Trunk で Web アプリを、Gradle で Android アプリを、Xcode で iPhone アプリをビルドする方法が書かれています。</p>

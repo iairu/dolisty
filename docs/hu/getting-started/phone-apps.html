@@ -1,0 +1,44 @@
+<!--
+title: Telefonos alkalmazások
+seo: Dolisty Androidra és iPhone-ra
+description: A Dolisty natív Android- és iPhone-alkalmazása: listák, gyors hozzáadás hanggal, emlékeztetők bezárt alkalmazással, helyhez kötött emlékeztetők, widget és szinkron.
+-->
+<p>Az Android-alkalmazás (Kotlin és Jetpack Compose) és az iPhone- és iPad-alkalmazás (SwiftUI) natív alkalmazások, amelyek az asztali alkalmazás saját Rust-kódjára épülnek. A gyors hozzáadás, az ismétlési szabályok, az emlékeztetők, a fordítások és a szinkronizálás mindenhol ugyanaz a kód, így egy feladat minden eszközön ugyanúgy néz ki és ugyanúgy viselkedik. A telefonra való telepítést a <a href="/docs/getting-started/install">Telepítés</a> oldal írja le.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="A Ma lista Androidon a késésben lévő és a mai feladatokkal"><img src="/assets/docs/android-task.webp" alt="Egy feladat Androidon jegyzetekkel, dátummal, határidővel, időtartammal és ismétléssel"><img src="/assets/docs/android-board.webp" alt="Egy projekt táblaként Androidon"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="A Ma lista iPhone-on"><img src="/assets/docs/ios-task.webp" alt="Egy feladat iPhone-on a jegyzeteivel és a dátumával"><img src="/assets/docs/ios-mindmap.webp" alt="Egy feladat gondolattérképe iPhone-on"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Mit tudnak</h2>
+<ul>
+<li><b>Minden lista:</b> Beérkezők, Ma, Közelgő, Valamikor, Napló, projektek, mentett szűrők és címkék, részfeladatokkal, kereséssel, valamint lista-, tábla-, naptár-, mátrix- és idővonalnézettel.</li>
+<li><b>Gyors hozzáadás</b> élő előnézettel arról, amit felismert, és egy feladatképernyő a dátumhoz és időponthoz, ismétléshez, határidőhöz, időtartamhoz, prioritáshoz, projekthez, címkékhez, emlékeztetőkhöz, helyszínhez, részfeladatokhoz és a gondolattérképhez.</li>
+<li><b>Csúsztassa el</b> a feladatot a befejezéséhez vagy a törléséhez.</li>
+<li><b>Hangalapú bevitel</b>, amelyet maga a telefon ismer fel: koppintson a mikrofonra, és mondja például: „call Anna tomorrow at 9 a.m. priority one”; a „priority one” <code>p1</code> lesz, a „9 a.m.” pedig <code>9am</code>.</li>
+<li><b>Emlékeztetők bezárt alkalmazással:</b> a következő két hét emlékeztetőit a rendszer kapja meg, az értesítésen pedig egy <span class="path">Kész</span> gomb van.</li>
+<li><b>Helyhez kötött emlékeztetők</b>, amikor megérkezik egy helyre, vagy elhagyja azt. Lásd: <a href="/docs/tasks/reminders#location-reminders">Helyhez kötött emlékeztetők</a>.</li>
+<li><b>Fókusz, szokások, karma és statisztika</b>, ugyanúgy, mint az asztali gépen.</li>
+<li><b>Témák</b> és mind a 23 nyelv.</li>
+</ul>
+
+<h2>Csak Androidon</h2>
+<ul>
+<li><b>Kezdőképernyő-widget:</b> nyomja hosszan a kezdőképernyőt, és válassza a <span class="path">Widgetek → Dolisty</span> lehetőséget. A mai feladatokat mutatja; koppintson egy karikára egy feladat befejezéséhez, vagy a <span class="path">+</span> jelre egy új hozzáadásához.</li>
+<li><b>Megosztás a Dolistyba:</b> bármely alkalmazásból megoszthat egy weboldalt, e-mailt vagy üzenetet a Dolistyval, és az a Beérkezők közé kerül.</li>
+<li><b>A Wi-Fi-szinkronizálás magától megtalálja a számítógépeket.</b> Androidon még nincs <a href="/docs/sync/cloud-sync">felhőszinkronizálás</a>; használja a Wi-Fi-szinkronizálást, vagy a telepített webalkalmazást felhőszinkronizálással.</li>
+</ul>
+
+<h2>Csak iPhone-on és iPaden</h2>
+<ul>
+<li><b>Felhőszinkronizálás</b> Dropboxon vagy WebDAV-on keresztül.</li>
+<li><b>Liquid Glass</b> iOS 26 és újabb rendszeren.</li>
+<li>A <a href="/docs/sync/wifi-sync">Wi-Fi-szinkronizáláshoz</a> írja be a számítógép címét, amelyet az asztali alkalmazás a <span class="path">Beállítások → Szinkronizálás számítógépek között</span> részen mutat; az iOS nem engedi, hogy az alkalmazások maguktól megtalálják egymást a hálózaton.</li>
+</ul>
+
+<h2>Mentés és költözés</h2>
+<p>A telefon Beállításai JSON biztonsági mentést tudnak exportálni és importálni, ugyanabban a formátumban, mint az asztali alkalmazás. Ezzel költözhet egyik telefonról a másikra, vagy indíthatja a telefont az asztali gép feladataival szinkronizálás beállítása nélkül.</p>

@@ -1,0 +1,35 @@
+<!--
+title: Datums, herhalingen, deadlines en duur
+nav: Datums en herhalingen
+seo: Datums, herhalende taken, deadlines en duur
+description: Geef taken een datum en tijd, laat ze om de zoveel uur, dagen, weken of maanden herhalen, stel een deadline los van de plandatum in en geef aan hoe lang ze duren.
+-->
+<p>Dolisty houdt vier soorten tijd bij voor een taak, en elk ervan is optioneel: de <b>datum</b> (en tijd) waarop je de taak wilt doen, een <b>herhaling</b>, een <b>deadline</b> waarvoor ze af moet zijn, en een <b>duur</b>.</p>
+
+<h2>Datum en tijd</h2>
+<p>Typ ze bij <a href="/docs/tasks/quick-add">snel toevoegen</a> (<code>friday 3pm</code>) of in de velden <span class="path">Datum</span> en <span class="path">Tijd</span> van het taakvenster. Een taak met een datum verschijnt op die dag in <a href="/docs/organize/smart-views">Vandaag of Binnenkort</a> en in de <a href="/docs/views/calendar">agenda</a>; een taak met een tijd krijgt op dat tijdstip ook een herinnering, als herinneringen aanstaan. Een datum in het verleden wordt rood en verplaatst de taak naar <em>Te laat</em> bovenaan Vandaag.</p>
+<p>Datums wijzig je snel door met rechts op een taak te klikken en <span class="path">Datum</span> te gebruiken (vandaag, morgen, volgende week, geen datum, of typ er een), door de taak naar een andere dag te slepen in de agenda of in Binnenkort, of met <a href="/docs/views/plan-my-day">Plan mijn dag</a>.</p>
+<p>Tijden worden in het Engels getoond als 9:00 AM en in alle andere talen als 09:00. De week begint op maandag of zondag, zoals je kiest in <span class="path">Instellingen → Voorkeuren</span>.</p>
+
+<h2>Herhalingen</h2>
+<p>Een herhalende taak heeft één regel. Vink je haar af, dan verdwijnt ze niet: ze schuift door naar de volgende datum, en de voltooiing wordt gelogd, levert karma op en telt mee in de statistieken.</p>
+<table>
+<thead><tr><th>Regel</th><th>Typ</th></tr></thead>
+<tbody>
+<tr><td>Om de zoveel uur</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Elke dag, of om de zoveel dagen</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Werkdagen (maandag tot en met vrijdag)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Bepaalde dagen van de week</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Om de zoveel weken</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Om de zoveel maanden of jaren</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>Op een vast tijdstip</td><td>voeg de tijd toe: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Het veld <span class="path">Herhalen</span> in het taakvenster neemt dezelfde woorden aan en toont de regel in woorden bij de taak (<em>Elke vr om 16:00</em>). <span class="path">Stoppen met herhalen</span> maakt er een gewone taak van. Op de telefoons kies je Dagelijks, Werkdagen, Wekelijks, Maandelijks of Jaarlijks, of typ je een regel.</p>
+<div class="callout"><p>De volgende datum is de eerstvolgende datum volgens de regel na het moment waarop je de taak afvinkt. Een taak voor elke vrijdag komt volgende vrijdag terug, op welke dag je haar ook hebt gedaan; <code>every 3 days</code> komt drie dagen nadat je haar hebt afgevinkt terug. Een deadline houdt dezelfde afstand tot de nieuwe datum. De voltooide kopie blijft in het <a href="/docs/organize/smart-views#logbook">Logboek</a> staan.</p></div>
+
+<h2>Deadlines</h2>
+<p>Een deadline is wanneer iets af moet zijn, los van wanneer je het wilt doen. Typ hem bij snel toevoegen tussen accolades, <code>{friday}</code> of <code>{dec 15}</code>, of in het veld <span class="path">Deadline</span> van het taakvenster. Een taak kan beide hebben: <em>inplannen voor maandag, af uiterlijk vrijdag</em>. De deadline staat met een vlaggetje naast de taak, wordt rood zodra hij verstreken is, en kan worden gebruikt in <a href="/docs/organize/filters">filters</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Duur</h2>
+<p>Een duur geeft aan hoe lang een taak duurt: <code>for 45 min</code> of <code>for 1h30m</code> bij snel toevoegen, of <code>45m</code>, <code>1h 30m</code> of <code>3d</code> in het taakvenster. Een taak met een tijd en een duur vult haar lengte in de weekweergave van de agenda, en beslaat haar dagen in de <a href="/docs/views/timeline">tijdlijn</a>. Sleep de onderrand van een blok in de weekweergave om de duur te wijzigen.</p>

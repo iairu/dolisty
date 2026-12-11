@@ -1,0 +1,34 @@
+<!--
+title: Projets partagés
+seo: Partager un projet et attribuer des tâches
+description: Partagez un projet Dolisty via un fichier chiffré dans un dossier WebDAV accessible à tous. Attribuez des tâches avec +Nom et voyez qui a commenté.
+-->
+<p>Un projet peut être partagé avec d’autres personnes, chacune utilisant son propre Dolisty sur n’importe quelle plateforme. Il n’y a toujours ni serveur Dolisty ni compte : le projet vit dans un seul fichier chiffré, dans un dossier WebDAV accessible à chaque membre, comme un dossier Nextcloud partagé ou un NAS. Vos autres projets ne sont pas partagés.</p>
+
+<h2>Partager un projet</h2>
+<ol class="steps">
+<li>Renseignez <span class="path">Paramètres → Projets partagés → Votre nom</span>, pour que les autres voient qui a écrit un commentaire et à qui une tâche est attribuée.</li>
+<li>Faites un clic droit sur le projet dans la barre latérale et choisissez <span class="path">Partager le projet…</span>.</li>
+<li>Tapez l’<span class="path">Adresse du fichier</span> (par exemple <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code> ; avec une adresse de dossier, le fichier <code>dolisty.share</code> y est utilisé), votre <span class="path">Nom d’utilisateur</span> et votre <span class="path">Mot de passe d’application</span>, et une phrase secrète d’au moins 8 caractères. Cliquez sur <span class="path">Partager</span>.</li>
+<li>Envoyez aux autres l’adresse et la phrase secrète, par exemple avec <span class="path">Copier l’adresse</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Paramètres, Projets partagés : Votre nom et Rejoindre un projet partagé" style="width:min(100%,820px)"></figure>
+
+<h2>Rejoindre un projet partagé</h2>
+<p>Dans <span class="path">Paramètres → Projets partagés</span>, cliquez sur <span class="path">Rejoindre un projet partagé…</span>, collez l’adresse et la phrase secrète qu’on vous a envoyées, connectez-vous au même serveur WebDAV et cliquez sur <span class="path">Rejoindre</span>. Le projet apparaît une fois lu.</p>
+
+<h2>Attribuer des tâches</h2>
+<ul>
+<li>Tapez <code>+Anna</code> dans l’ajout rapide, ou choisissez une personne dans le champ <span class="path">Attribuée à</span> de la fenêtre de tâche.</li>
+<li>Filtrez avec <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> ou <code>unassigned</code>. Le filtre tout prêt <span class="path">Attribuées à moi</span> est à un clic dans <span class="path">+ Filtre</span>.</li>
+<li>La <a href="/docs/integrations/command-line">ligne de commande</a> et <a href="/docs/integrations/claude-mcp">Claude</a> affichent et définissent aussi la personne attribuée.</li>
+</ul>
+
+<h2>Fonctionnement</h2>
+<ul>
+<li>Seuls les tâches, sections et commentaires de ce projet vont dans le fichier, chiffré comme pour la <a href="/docs/sync/cloud-sync">synchronisation cloud</a>.</li>
+<li>Chaque modification est fusionnée tâche par tâche (la plus récente l’emporte). Les suppressions restent limitées au projet, et une tâche sortie du projet disparaît des copies des autres.</li>
+<li>Le partage fonctionne tant que l’app est ouverte et, sur les téléphones, tant qu’elle est à l’écran.</li>
+<li><span class="path">Arrêter le partage</span>, dans les réglages de partage du projet, quitte le fichier partagé ; les tâches restent sur votre appareil.</li>
+<li>Les dossiers d’app Dropbox ne peuvent pas être partagés : le partage nécessite donc WebDAV.</li>
+</ul>

@@ -1,0 +1,41 @@
+<!--
+title: Pagina Integrări
+nav: Pagina Integrări
+new: 0.5.7
+seo: Pagina Integrări din Dolisty
+description: O singură pagină în bara laterală Dolisty pentru fiecare conexiune: aplicații AI (MCP), webhookuri, calendare, sincronizare, asistent, linie de comandă și import.
+-->
+<p>Dolisty 0.5.7 adună pe o singură pagină tot ce conectează. Faceți clic pe <span class="path">Integrări</span>, cu pictograma de ștecher, în bara laterală. Într-o fereastră lată se află la baza barei laterale, chiar deasupra <span class="path">Setări</span>; într-o fereastră îngustă sau în panoul lateral glisant vine după paginile PLAN. Setările au și un buton <span class="path">Deschideți Integrări</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Pagina Integrări: nouă carduri pentru Aplicații AI (MCP), Webhookuri, Calendare, Sincronizare prin cloud, Sincronizare prin Wi-Fi, Asistent Ollama, Browser și e-mail, Linie de comandă și linkuri și Import și export, fiecare cu o etichetă Pornit, Oprit sau Gata"><figcaption>Pagina Integrări în aplicația pentru computer. Faceți clic pe un card pentru a-i deschide configurarea sub carduri.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac și Linux">
+<p>Toate cele nouă carduri funcționează pe computer.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Aplicația web are și ea pagina. Cardurile pentru lucrurile pe care le poate face doar aplicația pentru computer, cum ar fi Aplicații AI și Sincronizare prin Wi-Fi, afișează <em>Doar aplicația pentru computer</em> sau <em>Nu în aplicația web</em>. Cardul Linie de comandă afișează în schimb adresa <code>?add&amp;text=</code> a aplicației web.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android și iPhone">
+<p>Aplicațiile pentru telefon nu au pagina Integrări. Sincronizarea prin cloud, sincronizarea prin Wi-Fi și asistentul se află în Setările telefonului.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Cardurile</h2>
+<p>Fiecare card spune într-un rând ce face și are o etichetă care îi arată starea: <b>Pornit</b>, <b>Oprit</b>, <b>Gata</b> (funcționează fără configurare), <b>Doar aplicația pentru computer</b> sau <b>Nu în aplicația web</b>.</p>
+<table>
+<thead><tr><th>Card</th><th>Ce face</th><th>Citiți mai mult</th></tr></thead>
+<tbody>
+<tr><td>Aplicații AI (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio și Codex vă citesc și vă gestionează sarcinile. Doar pe computer.</td><td><a href="/docs/integrations/claude-mcp">Aplicații AI și Claude (MCP)</a></td></tr>
+<tr><td>Webhookuri</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack și Discord află despre modificări.</td><td><a href="/docs/integrations/webhooks">Webhookuri</a></td></tr>
+<tr><td>Calendare</td><td>Un rând de stare, <span class="path">Deschideți setările calendarelor</span> și exportul <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Fluxuri de calendar</a>, <a href="/docs/integrations/google-calendar">Sincronizare cu Google Calendar</a></td></tr>
+<tr><td>Sincronizare prin cloud</td><td>Dropbox sau WebDAV, cu setările afișate pe loc.</td><td><a href="/docs/sync/cloud-sync">Sincronizare prin cloud</a></td></tr>
+<tr><td>Sincronizare prin Wi-Fi</td><td>Deschide setările sincronizării prin Wi-Fi. Doar pe computer.</td><td><a href="/docs/sync/wifi-sync">Sincronizare prin Wi-Fi</a></td></tr>
+<tr><td>Asistent Ollama</td><td>Setările asistentului, afișate pe loc.</td><td><a href="/docs/integrations/assistant">Asistent</a></td></tr>
+<tr><td>Browser și e-mail</td><td>Marcajul Salvează în Dolisty și plasarea fișierelor <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Salvare din alte aplicații</a></td></tr>
+<tr><td>Linie de comandă și linkuri</td><td>Exemple <code>dolisty</code> și linkuri <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Linia de comandă</a></td></tr>
+<tr><td>Import și export</td><td><span class="path">Import…</span>, export CSV și JSON.</td><td><a href="/docs/data/import">Import</a>, <a href="/docs/data/export-and-backups">Export</a></td></tr>
+</tbody>
+</table>
+<p>Totul pe această pagină rulează pe propriul dispozitiv. Nimic nu trece printr-un server Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Pagina Integrări într-o temă întunecată"><figcaption>Aceeași pagină într-o temă întunecată.</figcaption></figure>
+<div class="callout"><p><b>Vă lipsește o integrare?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Propuneți una pe GitHub</a>. Dolisty adaugă doar integrări care funcționează fără cont sau server Dolisty.</p></div>

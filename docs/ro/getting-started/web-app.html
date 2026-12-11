@@ -1,0 +1,33 @@
+<!--
+title: Aplicația web
+seo: Aplicația web Dolisty: instalare și folosire offline
+description: Folosiți Dolisty în orice browser la dolisty.app/app: ce stochează și unde, cum o instalați ca aplicație și ce pot face doar aplicațiile pentru computer și telefon.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> este aplicația pentru computer compilată în WebAssembly. Are aceleași vizualizări, adăugare rapidă, fereastră a sarcinii, hărți mentale, teme, mod joc și limbi, în orice browser modern, pe computer sau pe telefon.</p>
+
+<h2>Unde sunt păstrate sarcinile</h2>
+<p>Doar în acel browser, în stocarea lui locală, în același format JSON ca fișierul <code>data.json</code> de pe computer. Nu există server și nici cont: nimic nu este trimis către dolisty.app. Asta înseamnă și că:</p>
+<ul>
+<li>Ștergerea datelor de site ale browserului pentru dolisty.app vă șterge sarcinile. Păstrați o <a href="/docs/data/export-and-backups">copie de rezervă</a> sau activați <a href="/docs/sync/cloud-sync">sincronizarea prin cloud</a>.</li>
+<li>Un alt browser sau o fereastră privată pornește gol.</li>
+<li>Safari șterge stocarea site-urilor pe care nu le-ați deschis de șapte zile, cu excepția cazului în care aplicația web este adăugată pe ecranul principal sau în Dock. Adăugați-o.</li>
+</ul>
+
+<h2>Instalați-o</h2>
+<p>Odată instalată, aplicația web se deschide în propria fereastră, funcționează offline și își păstrează stocarea. În Chrome sau Edge, faceți clic pe pictograma de instalare din bara de adrese. În Safari pe iPhone sau iPad, atingeți <span class="path">Partajează → Adaugă pe ecranul principal</span>; pe Mac, <span class="path">Fișier → Adaugă în Dock</span>. Pe Android, <span class="path">⋮ → Instalați aplicația</span>.</p>
+
+<h2>Ce funcționează în browser</h2>
+<ul>
+<li><b>Mementourile</b> apar în aplicație cu un sunet și, după ce le permiteți, ca notificări de sistem cât timp fila este în fundal. Pe iPhone, adăugați mai întâi aplicația pe ecranul principal; browserele nu vă pot aminti nimic când pagina este închisă.</li>
+<li><b>Mementourile de loc</b> se declanșează cât timp aplicația este deschisă pe un telefon.</li>
+<li><b>Captura vocală:</b> butonul de microfon din câmpul de adăugare folosește recunoașterea vocală a browserului, acolo unde browserul o are (Chrome, Edge, Safari).</li>
+<li><b>Partajarea către Dolisty:</b> aplicația web instalată pe Android apare în meniul de partajare, iar <a href="/docs/integrations/save-from-other-apps">marcajul Salvează în Dolisty</a> o poate deschide.</li>
+<li><b>Sincronizarea prin cloud</b> prin spațiul dumneavoastră <a href="/docs/sync/cloud-sync">Dropbox sau WebDAV</a> o ține la zi cu celelalte dispozitive.</li>
+<li><b>Asistentul</b> funcționează cu Ollama pe același computer; porniți Ollama cu <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Vedeți <a href="/docs/integrations/assistant">Asistent</a>.</li>
+</ul>
+
+<h2>Ce pot face doar aplicațiile</h2>
+<p>Browserele nu permit unei pagini să facă aceste lucruri, așa că aplicația web nu le are: <a href="/docs/sync/wifi-sync">sincronizarea prin Wi-Fi</a> (folosiți în schimb sincronizarea prin cloud), comanda rapidă globală pentru adăugare rapidă, pictograma din zona de notificare, <a href="/docs/integrations/command-line">linia de comandă</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> și scrierea de fișiere într-un dosar (exportul automat și fișierul <code>.ics</code>).</p>
+
+<h2>Încercați-o cu date de exemplu</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> deschide sarcinile demonstrative folosite în această documentație fără să le atingă pe ale dumneavoastră: nimic din ce faceți acolo nu se salvează.</p>

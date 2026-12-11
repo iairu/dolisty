@@ -1,0 +1,51 @@
+<!--
+title: Đồng bộ qua Wi-Fi
+seo: Đồng bộ giữa máy tính và điện thoại qua Wi-Fi
+description: Đồng bộ Dolisty giữa máy tính và điện thoại trên cùng Wi-Fi hoặc mạng LAN bằng một mã chung: không máy chủ, không tài khoản, có mã hoá, tự tìm thấy nhau.
+-->
+<p>Các thiết bị trên cùng một mạng và có cùng mã đồng bộ sẽ giữ cùng các việc. Chúng nói chuyện trực tiếp với nhau, được mã hoá bằng một khoá tạo từ mã đó; không có gì đi qua máy chủ, dù của chúng tôi hay của ai khác.</p>
+
+<h2>Bật đồng bộ</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac và Linux">
+<ol class="steps">
+<li>Mở <span class="path">Cài đặt → Đồng bộ giữa các máy tính</span> và đánh dấu <span class="path">Đồng bộ với các máy tính khác của tôi</span>.</li>
+<li>Trên thiết bị đầu tiên, nhấp <span class="path">Mã mới</span>, rồi <span class="path">Sao chép</span>. Gõ hoặc dán cùng mã đó trên từng thiết bị còn lại.</li>
+<li>Bạn có thể đặt tên cho từng thiết bị trong <span class="path">Tên máy tính này</span>.</li>
+<li>Các thiết bị tìm thấy nhau trong vài giây và liệt kê nhau trong <span class="path">Máy tính khác</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Mở Cài đặt (biểu tượng bánh răng) và tìm <span class="path">Đồng bộ</span>.</li>
+<li>Bật đồng bộ và nhập cùng mã như trên máy tính của bạn.</li>
+<li>Android tự tìm thấy các máy tính trên cùng Wi-Fi.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone và iPad">
+<ol class="steps">
+<li>Mở Cài đặt và tìm <span class="path">Đồng bộ</span>.</li>
+<li>Bật đồng bộ và nhập cùng mã như trên máy tính của bạn.</li>
+<li>Nhập địa chỉ của máy tính, hiển thị trên máy tính trong <span class="path">Cài đặt → Đồng bộ giữa các máy tính</span> (ví dụ <code>192.168.1.20</code>). iOS không cho các ứng dụng tự tìm thấy nhau trên mạng.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Trình duyệt không thể mở kết nối mạng tới các thiết bị khác, nên ứng dụng web không dùng được đồng bộ qua Wi-Fi. Hãy dùng <a href="/docs/sync/cloud-sync">đồng bộ qua đám mây</a> thay thế.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Cách hoạt động</h2>
+<ul>
+<li>Các thiết bị tự thông báo sự có mặt bằng gói tin UDP broadcast trên cổng <b>47322</b> và đồng bộ qua TCP trên cổng <b>47321</b>.</li>
+<li>Mọi thứ được mã hoá bằng ChaCha20-Poly1305, với khoá được tạo từ mã bằng PBKDF2. Thiết bị dùng mã khác không đọc được gì.</li>
+<li>Mỗi việc, dự án và bộ lọc được hợp nhất riêng: bản sửa mới nhất được giữ, và thao tác xoá cũng được đồng bộ.</li>
+<li>Đồng bộ chạy khi ứng dụng đang mở; thiết bị đã tắt sẽ bắt kịp khi bật lại.</li>
+</ul>
+
+<h2>Khi các thiết bị không tìm thấy nhau</h2>
+<ul>
+<li>Một số mạng văn phòng, khách sạn và mạng khách chặn gói tin broadcast hoặc cách ly các thiết bị. Hãy nhập địa chỉ của thiết bị kia trong <span class="path">Máy tính khác</span>, ví dụ <code>192.168.1.20</code>.</li>
+<li>Cho phép Dolisty qua tường lửa khi Windows hoặc macOS hỏi, trên mạng riêng tư.</li>
+<li>Kiểm tra mọi thiết bị đều có đúng cùng một mã.</li>
+<li>Với các thiết bị ở mạng khác nhau, hãy dùng <a href="/docs/sync/cloud-sync">đồng bộ qua đám mây</a>.</li>
+</ul>

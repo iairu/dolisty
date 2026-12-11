@@ -1,0 +1,50 @@
+<!--
+title: Dropbox または WebDAV でクラウド同期
+nav: クラウド同期
+seo: 自分の Dropbox・WebDAV でクラウド同期
+description: 自分の Dropbox や WebDAV(Nextcloud、NAS)を通じて、どこでも Dolisty を同期。パスフレーズでエンドツーエンド暗号化。アカウント不要。
+-->
+<p>同じネットワーク上にないデバイスや <a href="/docs/getting-started/web-app">Web アプリ</a>では、Dolisty はすでに持っているストレージを通じて同期します。Dropbox か、Nextcloud、ownCloud、NAS などの WebDAV サーバーです。この場合も、Dolisty のサーバーやアカウントはありません。</p>
+<p>データはデバイスから送られる前に、パスフレーズを使ってデバイス上で暗号化されます(PBKDF2-SHA256 を 600,000 回、その後 ChaCha20-Poly1305)。そのため、ストレージ事業者が保管するのは読めないバイト列だけです。</p>
+
+<h2>設定する</h2>
+<p>デスクトップアプリ、Web アプリ、iPhone・iPad アプリの各デバイスで、次の手順を行います。Android アプリにはまだクラウド同期がありません。代わりに Android に Web アプリをインストールしてください。</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="デスクトップと Web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="設定のクラウド同期:ストレージに Dropbox か WebDAV、パスフレーズ、Dropbox でサインイン、自分の Dropbox アプリを使う" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone と iPad">
+<p>設定を開き、<span class="path">クラウド同期</span>を開きます。手順は以下と同じです。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>まだ使えません。<a href="/docs/sync/wifi-sync">Wi-Fi 同期</a>を使うか、クラウド同期のある<a href="https://dolisty.app/app/">Web アプリ</a>をスマートフォンにインストールしてください。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li><span class="path">設定 → クラウド同期</span>を開き、<span class="path">Dropbox(アプリ フォルダー)</span>または <span class="path">WebDAV(Nextcloud など)</span>を選びます。</li>
+<li>8文字以上のパスフレーズを入力します。すべてのデバイスで同じものを使います。パスフレーズは誰にも復元できません。忘れるとクラウド上のコピーは読めなくなります(デバイス上のタスクは残ります)。</li>
+<li><b>Dropbox:</b><span class="path">Dropbox でサインイン</span>をクリックし、Dolisty を許可します。Web アプリはそのまま戻ってきます。デスクトップアプリでは<span class="path">Dropbox のコード</span>が表示されるので、Dropbox に表示されたコードを貼り付けて<span class="path">サインインを完了</span>をクリックします。Dolisty が見られるのは自分専用のフォルダー(<em>Apps/Dolisty</em>)だけで、Dropbox のほかの部分は見られません。<br><b>WebDAV:</b><span class="path">フォルダーのアドレス</span>(Nextcloud なら <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>)、ユーザー名、アプリ パスワードを入力して、<span class="path">接続</span>をクリックします。Web アプリで使う場合は、サーバーが <code>https://dolisty.app</code> からのリクエストを許可している(CORS)必要があります。</li>
+<li>設定に<em>クラウド同期がオン</em>であることと、最後に同期した時刻が表示されます。<span class="path">今すぐ同期</span>ですぐに同期します。</li>
+</ol>
+
+<h2>仕組み</h2>
+<ul>
+<li>Dolisty は、そのフォルダーに <code>dolisty.sync</code> というファイルを1つ置きます。</li>
+<li>各デバイスは30秒ごと、および何かを変更した数秒後にこのファイルを読み込み、自分のタスクと統合し(各レコードのいちばん新しい編集が優先されます)、その間にほかのデバイスが書き込んでいなければ書き戻します。</li>
+<li>パスフレーズが違うデバイスはファイルを受け付けず、上書きすることもありません。</li>
+<li>設定と添付ファイルは同期されません。サインイン情報は、そのデバイスの設定に保存されます。</li>
+<li><span class="path">オフにしてサインアウト</span>で同期を止め、サインイン情報を消去します。タスクはデバイスに残ります。</li>
+</ul>
+
+<h2>自分の Dropbox アプリを使う</h2>
+<p>Dropbox では、新しいアプリは承認されるまで、連携できる人数が限られています。そのためにサインインできない場合は、数分で自分専用の Dropbox アプリを作れます。使うのは自分だけです。サインインボタンの下にある<span class="path">自分の Dropbox アプリを使う</span>を開きます。</p>
+<ol class="steps">
+<li><span class="path">Dropbox App Console を開く</span>をクリックし、<span class="path">Create app → Scoped access → App folder</span>を選びます。名前は「Dropbox」という単語を含まなければ何でもかまいません。たとえば <em>Dolisty sync Anna</em> などです。</li>
+<li><span class="path">Permissions</span> タブで <code>files.content.read</code> と <code>files.content.write</code> にチェックを入れ、<span class="path">Submit</span> をクリックします。</li>
+<li><span class="path">Settings</span> タブで、<span class="path">Allow public clients (PKCE)</span> はオンのままにします。デスクトップアプリとスマートフォンアプリには、リダイレクト先のアドレスは不要です。Web アプリで使う場合は、<span class="path">OAuth 2 Redirect URIs</span> に <code>https://dolisty.app/app/</code> を追加します。</li>
+<li><span class="path">App key</span>(App secret ではありません)をコピーし、すべてのデバイスで Dolisty の<span class="path">アプリ キー</span>に貼り付けます。別々の Dropbox アプリを使っているデバイス同士は、互いのデータを見られません。アプリごとに専用のフォルダーがあるためです。</li>
+</ol>
+<p>アプリは開発中のステータスのままでかまいません。連携するのは自分のアカウントだけです。</p>
+
+<h2>Dropbox と WebDAV を使う理由</h2>
+<p>大手のストレージ事業者の中で、間にサーバーを挟まずにブラウザーだけでサインインが完結し、サインインしたままでいられるのは Dropbox だけです。Google ドライブのブラウザーでのサインインには、サーバーで保管する秘密鍵か、1時間ごとの再サインインが必要です。OneDrive はブラウザーアプリを24時間ごとにサインアウトさせ、MEGA ではパスワードが必要になり、iCloud には Apple の有料デベロッパープログラムが必要です。WebDAV なら、自分でストレージをホストしているすべての人に対応できます。</p>

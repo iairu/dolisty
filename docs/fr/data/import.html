@@ -1,0 +1,39 @@
+<!--
+title: Importer
+seo: Importer des tâches depuis Todoist, TickTick et d’autres
+description: Importez des tâches depuis Todoist, TickTick, tout CSV, des calendriers .ics, des listes .txt et .md, des sauvegardes Dolisty ou 2DoListy, ou collez une liste.
+-->
+<p>Ouvrez <span class="path">Paramètres → Données → Importer…</span> et choisissez un fichier. Dolisty reconnaît le format tout seul et ajoute les tâches à celles que vous avez ; rien n’est remplacé, et tout l’import compte pour une seule étape d’annulation. Depuis un terminal, <code>dolisty import &lt;file&gt;</code> fait la même chose.</p>
+
+<h2>Formats</h2>
+<table>
+<thead><tr><th>Fichier</th><th>Ce qui est repris</th></tr></thead>
+<tbody>
+<tr><td>CSV Todoist (un projet exporté comme modèle)</td><td>Tâches, sous-tâches selon le retrait, sections, priorités, libellés, dates, répétitions, descriptions</td></tr>
+<tr><td>CSV de sauvegarde TickTick</td><td>Listes et dossiers en tant que projets, étiquettes, sous-tâches, priorités, dates, répétitions, tâches terminées</td></tr>
+<tr><td>Tout CSV avec une colonne de titre (exports Microsoft To Do et Outlook, Any.do, Google Tasks, tableurs)</td><td>Le titre, plus la date et l’heure, la priorité, les étiquettes, les notes et l’état terminé quand ces colonnes existent</td></tr>
+<tr><td>Calendrier <code>.ics</code></td><td>Tâches et événements, sous forme de tâches avec dates et heures</td></tr>
+<tr><td>Listes <code>.txt</code> et <code>.md</code></td><td>Une tâche par ligne, avec sous-tâches, projets et sections, comme ci-dessous</td></tr>
+<tr><td>Sauvegarde JSON Dolisty ou CSV Dolisty</td><td>Tout</td></tr>
+<tr><td>Sauvegarde JSON 2DoListy</td><td>Tout ce que contenait l’ancienne app</td></tr>
+</tbody>
+</table>
+<p>Voir <a href="/docs/getting-started/switching">Venir d’une autre app</a> pour savoir où trouver l’export dans chaque app.</p>
+
+<h2>Coller une liste</h2>
+<p>Collez plusieurs lignes dans le champ d’ajout et chaque ligne devient une tâche. Les mêmes règles s’appliquent aux fichiers <code>.txt</code> et <code>.md</code> et à <code>dolisty add-list</code> :</p>
+<ul>
+<li>Un tiret, une étoile, un plus, une puce, un numéro ou une case à cocher en début de ligne (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) indique une tâche ; <code>[x]</code> indique une tâche terminée.</li>
+<li>Les lignes en retrait (tabulations ou espaces) sous une tâche sont ses sous-tâches.</li>
+<li>Une ligne qui se termine par <code>:</code>, sans tiret, est un titre : un projet si elle est au bord gauche, une section si elle est sous un projet.</li>
+<li>Les lignes sans tiret sous une tâche sont ses notes.</li>
+<li>Chaque ligne de tâche peut utiliser la <a href="/docs/tasks/quick-add">syntaxe de l’ajout rapide</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>crée un projet <em>Trip to Lisbon</em> avec une section <em>Before</em>, les tâches qu’elle contient avec une sous-tâche, et une tâche sans section. <kbd>Ctrl</kbd> <kbd>Z</kbd> annule tout le collage d’un coup.</p>

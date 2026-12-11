@@ -1,0 +1,64 @@
+<!--
+title: Asistent (Ollama)
+nav: Asistent (Ollama)
+seo: Soukromý AI asistent pro vaše úkoly s Ollamou
+description: Povídejte si s místním AI modelem přes Ollamu: navrhuje úkoly, přeplánovává a upravuje je a po vašem schválení přidává podúkoly. Nic neopustí vaši síť.
+-->
+<p>Stisknutím <kbd>A</kbd> nebo kliknutím na <span class="path">Asistent</span> vpravo nahoře otevřete panel chatu. Odpovídá v něm model běžící na vašem vlastním serveru <a href="https://ollama.com">Ollama</a>, ve vašem počítači nebo ve vaší síti, takže nic, co napíšete, ani žádný úkol, který přečte, ho neopustí.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Panel asistenta vedle Dnes: odpověděl plánem dne a třemi navrženými úkoly, každý s tlačítkem Přidat"></figure>
+
+<h2>Nastavení Ollamy</h2>
+<ol class="steps">
+<li>Nainstalujte Ollamu z <a href="https://ollama.com/download">ollama.com</a> a spusťte ji.</li>
+<li>Nainstalujte model, například <code>ollama pull llama3.2</code> (malý a rychlý) nebo <code>ollama pull qwen3:8b</code> (lepší v plánování).</li>
+<li>Otevřete asistenta v Dolisty. Ollamu najde sám a nahoře v panelu vypíše vaše modely; jeden vyberte.</li>
+</ol>
+<p>Dolisty hledá Ollamu v tomto pořadí:</p>
+<ul>
+<li>Na stejném počítači (<code>127.0.0.1:11434</code>), nebo tam, kam ukazuje <code>OLLAMA_HOST</code>.</li>
+<li>Uvnitř WSL 2, dostupnou z Windows přes přesměrování localhostu ve WSL, nebo na vlastní adrese stroje WSL (k tomu ji spusťte příkazem <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollamu pro Windows, když samotné Dolisty běží uvnitř WSL.</li>
+<li>Jakoukoli jinou adresu zadanou v <span class="path">Nastavení → Asistent → Adresa Ollamy</span>, například počítač ve vaší síti.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>Ve webové aplikaci musí Ollama stránce povolit, aby s ní komunikovala. Ukončete Ollamu a spusťte ji příkazem <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (ve Windows nastavte <code>OLLAMA_ORIGINS</code> v proměnných prostředí systému a Ollamu restartujte). Chrome a Edge pak stránce dovolí dosáhnout na Ollamu na stejném počítači; Safari ne.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Počítač">
+<p>Nic dalšího nastavovat nemusíte: aplikace pro počítač komunikuje s Ollamou přímo.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android a iPhone">
+<p>Zadejte adresu svého serveru Ollama (počítač ve vaší síti, například <code>http://192.168.1.20:11434</code>) v nastavení asistenta v aplikaci. Na daném počítači spusťte Ollamu s <code>OLLAMA_HOST=0.0.0.0</code>, aby se k ní telefon dostal.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Pokud se Ollama nenajde, panel řekne proč a jak to napravit, s tlačítkem <span class="path">Zkusit znovu</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Panel asistenta s hlášením, že Ollama neběží, a s postupem pro Windows, macOS, Linux, WSL a prohlížeč"></figure>
+
+<h2>Co umí</h2>
+<p>Model zná dnešní datum a vaše otevřené úkoly, takže o nich umí odpovídat a plánovat s nimi. Změny úkolů může navrhovat jen tehdy, když je zapnuto (výchozí stav) <span class="path">Nastavení → Asistent → Říct modelu o mých otevřených úkolech, aby s nimi mohl plánovat</span>.</p>
+<ul>
+<li><b>Navrhovat nové úkoly.</b> Každý projde rychlým přidáním, takže se z něj přečtou data, priority, projekty a štítky.</li>
+<li><b>Přeplánovat</b> <span class="badge-new">Novinka ve verzi 0.5.7</span>: dát úkolu jiné datum a čas, nebo mu datum odebrat.</li>
+<li><b>Upravit</b> <span class="badge-new">Novinka ve verzi 0.5.7</span>: přejmenovat úkol, nahradit nebo vymazat jeho poznámky, přidat či odebrat štítky, změnit prioritu, přesunout ho do projektu nebo do Doručených, splnit ho nebo smazat.</li>
+<li><b>Přidat podúkoly</b> <span class="badge-new">Novinka ve verzi 0.5.7</span> pod libovolný úkol, čtené syntaxí rychlého přidání, takže z „Book flights fri p2“ se stane podúkol splatný v pátek s prioritou 2.</li>
+<li><b>Seřadit seznam</b> (počítač a web).</li>
+</ul>
+
+<h2>Použití navržených změn</h2>
+<p>Asistent odpovídá v chatu a každá navržená změna se zobrazí jako řádek pod odpovědí, popsaný slovy, například <em>Due 2026-12-12 09:00: Reply to Mira about the venue</em>. Každý řádek má tlačítko <span class="path">Použít</span> (<span class="path">Přidat</span> u nových úkolů a podúkolů), na kterém se pak objeví <span class="path">Použito</span> nebo <span class="path">Přidáno</span>. Při dvou a více řádcích je použije najednou <span class="path">Použít vše</span>.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="Asistent navrhuje přeplánovat dva úkoly, zvýšit prioritu, přidat poznámky, přidat štítek a přidat dva podúkoly, každý s tlačítkem Použít nebo Přidat, a Použít vše"><figcaption>„Přeplánovat, co je po termínu“: každá navržená změna čeká na Použít.</figcaption></figure>
+<p>Nic se nezmění, dokud nestisknete tlačítko, a každá změna je jeden krok zpět (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Pokud asistentovi důvěřujete, zaškrtněte <span class="path">Nastavení → Asistent → Použít změny asistenta bez ptaní</span>; Zpět je i tak vrátí.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Stejné návrhy po Použít vše, každý nyní označený Použito nebo Přidáno, s úkoly změněnými v seznamu"></figure>
+
+<h2>Na co se zeptat</h2>
+<ul>
+<li>„Naplánovat den.“ (také tlačítko nahoře v panelu)</li>
+<li>„Přeplánovat, co je po termínu.“ (také tlačítko nahoře v panelu)</li>
+<li>„Rozděl otevřený úkol na podúkoly.“ (nejdřív otevřete úkol)</li>
+<li>„Přesuň všechno, co se týká spuštění, na pátek a dej tomu p1.“</li>
+<li>„Označ všechno, co můžu dělat z domova, štítkem @home.“</li>
+<li>„Přidej k úkolu se zubařem poznámku: vzít kartičku pojišťovny.“</li>
+<li>„Do března potřebuju zrekonstruovat koupelnu. Navrhni úkoly.“</li>
+</ul>
+<p><span class="path">Nová konverzace</span> začne znovu; <span class="path">Zavřít</span> (nebo <kbd>A</kbd>) panel skryje. <span class="path">Nastavení → Asistent → Zobrazit panel asistenta</span> ho nechá otevřený.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Nastavení, Asistent: zobrazit panel, adresa Ollamy, říct modelu o mých otevřených úkolech, použít změny bez ptaní a Najít Ollamu" style="width:min(100%,820px)"></figure>

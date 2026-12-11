@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi" data-docs="/vi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook cho Zapier, Make, n8n và Slack · Dolisty Docs</title>
+<meta name="description" content="Gửi thay đổi của việc trong Dolisty tới Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord hoặc máy chủ của riêng bạn, có thể ký bằng HMAC.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/vi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/webhooks">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/webhooks">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/webhooks">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/webhooks">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/webhooks">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/webhooks">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/webhooks">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/webhooks">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/webhooks">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/webhooks">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/webhooks">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/webhooks">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Webhook cho Zapier, Make, n8n và Slack · Dolisty Docs">
+<meta property="og:description" content="Gửi thay đổi của việc trong Dolisty tới Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord hoặc máy chủ của riêng bạn, có thể ký bằng HMAC.">
+<meta property="og:url" content="https://dolisty.app/vi/docs/integrations/webhooks">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty documentation: guides for every feature on Windows, Mac, Linux, Android, iPhone and the web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Webhook cho Zapier, Make, n8n và Slack · Dolisty Docs">
+<meta name="twitter:description" content="Gửi thay đổi của việc trong Dolisty tới Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord hoặc máy chủ của riêng bạn, có thể ký bằng HMAC.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/vi/docs/integrations/webhooks#page","url":"https://dolisty.app/vi/docs/integrations/webhooks","name":"Webhook","headline":"Webhook","description":"Gửi thay đổi của việc trong Dolisty tới Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord hoặc máy chủ của riêng bạn, có thể ký bằng HMAC.","inLanguage":"vi","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/webhooks#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/vi/docs"},{"@type":"ListItem","position":3,"name":"Tích hợp","item":"https://dolisty.app/vi/docs/integrations"},{"@type":"ListItem","position":4,"name":"Webhook","item":"https://dolisty.app/vi/docs/integrations/webhooks"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/vi/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Search the documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Features</a>
+      <a href="/app/" class="opt">Web app</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Documentation sections">
+    <div class="tabs__in">
+      <a href="/vi/docs/getting-started">Bắt đầu</a>
+      <a href="/vi/docs/tasks">Việc</a>
+      <a href="/vi/docs/organize">Sắp xếp</a>
+      <a href="/vi/docs/views">Chế độ xem</a>
+      <a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a>
+      <a href="/vi/docs/sync">Đồng bộ và chia sẻ</a>
+      <a href="/vi/docs/integrations" aria-current="true">Tích hợp</a>
+      <a href="/vi/docs/data">Dữ liệu của bạn</a>
+      <a href="/vi/docs/customize">Tuỳ chỉnh</a>
+      <a href="/vi/docs/help">Get help</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Docs">
+    <nav>
+<a class="side__home" href="/vi/docs">Documentation home</a>
+<details class="side__sec"><summary>Bắt đầu</summary><ul><li><a href="/vi/docs/getting-started">Overview</a></li><li><a href="/vi/docs/getting-started/install">Cài đặt Dolisty</a></li><li><a href="/vi/docs/getting-started/first-steps">Mười phút đầu tiên</a></li><li><a href="/vi/docs/getting-started/web-app">Ứng dụng web</a></li><li><a href="/vi/docs/getting-started/phone-apps">Ứng dụng điện thoại</a></li><li><a href="/vi/docs/getting-started/switching">Chuyển từ ứng dụng khác</a></li></ul></details>
+<details class="side__sec"><summary>Việc</summary><ul><li><a href="/vi/docs/tasks">Overview</a></li><li><a href="/vi/docs/tasks/quick-add">Thêm nhanh</a></li><li><a href="/vi/docs/tasks/task-window">Cửa sổ việc</a></li><li><a href="/vi/docs/tasks/subtasks-and-mind-map">Việc con và sơ đồ tư duy</a></li><li><a href="/vi/docs/tasks/dates-and-repeats">Ngày và lặp lại</a></li><li><a href="/vi/docs/tasks/reminders">Lời nhắc</a></li><li><a href="/vi/docs/tasks/notes-files-comments">Ghi chú, tệp và bình luận</a></li><li><a href="/vi/docs/tasks/bulk-undo-history">Sửa hàng loạt, hoàn tác và lịch sử</a></li><li><a href="/vi/docs/tasks/templates">Mẫu</a></li></ul></details>
+<details class="side__sec"><summary>Sắp xếp</summary><ul><li><a href="/vi/docs/organize">Overview</a></li><li><a href="/vi/docs/organize/smart-views">Chế độ xem thông minh</a></li><li><a href="/vi/docs/organize/projects-and-sections">Dự án, mục và nhóm</a></li><li><a href="/vi/docs/organize/tags">Nhãn</a></li><li><a href="/vi/docs/organize/filters">Bộ lọc đã lưu</a></li></ul></details>
+<details class="side__sec"><summary>Chế độ xem</summary><ul><li><a href="/vi/docs/views">Overview</a></li><li><a href="/vi/docs/views/list">Chế độ xem danh sách</a></li><li><a href="/vi/docs/views/board">Chế độ xem bảng</a></li><li><a href="/vi/docs/views/calendar">Chế độ xem lịch</a></li><li><a href="/vi/docs/views/matrix">Ma trận ưu tiên</a></li><li><a href="/vi/docs/views/timeline">Dòng thời gian</a></li><li><a href="/vi/docs/views/plan-my-day">Lên kế hoạch cho ngày</a></li></ul></details>
+<details class="side__sec"><summary>Tập trung và chế độ trò chơi</summary><ul><li><a href="/vi/docs/focus">Overview</a></li><li><a href="/vi/docs/focus/focus-timer">Hẹn giờ tập trung</a></li><li><a href="/vi/docs/focus/habits">Thói quen</a></li><li><a href="/vi/docs/focus/karma">Karma và thành tích</a></li><li><a href="/vi/docs/focus/statistics">Thống kê</a></li></ul></details>
+<details class="side__sec"><summary>Đồng bộ và chia sẻ</summary><ul><li><a href="/vi/docs/sync">Overview</a></li><li><a href="/vi/docs/sync/wifi-sync">Đồng bộ qua Wi-Fi</a></li><li><a href="/vi/docs/sync/cloud-sync">Đồng bộ qua đám mây</a></li><li><a href="/vi/docs/sync/shared-projects">Dự án chia sẻ</a></li></ul></details>
+<details class="side__sec" open><summary>Tích hợp</summary><ul><li><a href="/vi/docs/integrations">Overview</a></li><li><a href="/vi/docs/integrations/integrations-page">Trang Tích hợp <span class="dot-new" title="new">new</span></a></li><li><a href="/vi/docs/integrations/calendar-feeds">Nguồn cấp lịch</a></li><li><a href="/vi/docs/integrations/google-calendar">Đồng bộ Google Calendar <span class="dot-new" title="new">new</span></a></li><li><a href="/vi/docs/integrations/assistant">Trợ lý (Ollama)</a></li><li><a href="/vi/docs/integrations/claude-mcp">Ứng dụng AI (MCP)</a></li><li><a href="/vi/docs/integrations/webhooks" aria-current="page">Webhook <span class="dot-new" title="new">new</span></a></li><li><a href="/vi/docs/integrations/save-from-other-apps">Lưu từ ứng dụng khác</a></li><li><a href="/vi/docs/integrations/command-line">Dòng lệnh</a></li></ul></details>
+<details class="side__sec"><summary>Dữ liệu của bạn</summary><ul><li><a href="/vi/docs/data">Overview</a></li><li><a href="/vi/docs/data/import">Nhập</a></li><li><a href="/vi/docs/data/export-and-backups">Xuất và sao lưu</a></li><li><a href="/vi/docs/data/privacy">Vị trí dữ liệu và quyền riêng tư</a></li></ul></details>
+<details class="side__sec"><summary>Tuỳ chỉnh</summary><ul><li><a href="/vi/docs/customize">Overview</a></li><li><a href="/vi/docs/customize/themes-and-appearance">Giao diện và cách hiển thị</a></li><li><a href="/vi/docs/customize/languages">Ngôn ngữ</a></li><li><a href="/vi/docs/customize/keyboard-shortcuts">Phím tắt</a></li><li><a href="/vi/docs/customize/settings">Tham khảo cài đặt</a></li></ul></details>
+<details class="side__sec"><summary>Get help</summary><ul><li><a href="/vi/docs/help">Overview</a></li><li><a href="/vi/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/vi/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/vi/docs">Docs</a></li><li><a href="/vi/docs/integrations">Tích hợp</a></li><li><span aria-current="page">Webhook</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Webhook</h1><span class="badge-new">New in 0.5.7</span>
+        <p class="lede">Gửi thay đổi của việc trong Dolisty tới Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord hoặc máy chủ của riêng bạn, có thể ký bằng HMAC.</p>
+      </header>
+      <div class="prose">
+<p>Webhook là một địa chỉ web mà Dolisty gửi yêu cầu tới khi một việc được thêm, hoàn thành, mở lại, thay đổi hoặc bị xoá. Hãy dùng nó để thêm một hàng vào bảng tính bằng Zapier hoặc Make, chạy một quy trình n8n, nháy đèn bằng Home Assistant, hoặc đăng lên một kênh Slack hay Discord.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Máy tính</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">Web app</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android và iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Máy tính</p>
+<p>Webhook hoạt động trong ứng dụng Windows, Mac và Linux và có thể gửi tới mọi địa chỉ.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">Web app</p>
+<p>Webhook cũng hoạt động trong ứng dụng web, nhưng trình duyệt có thể chặn các dịch vụ từ chối yêu cầu từ trang web. Slack là một ví dụ; hãy dùng ứng dụng máy tính cho Slack.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android và iPhone</p>
+<p>Ứng dụng điện thoại không gửi webhook. Thay đổi bạn thực hiện trên điện thoại cũng không được máy tính gửi đi, vì mỗi thiết bị chỉ gửi thay đổi của chính nó.</p>
+</div>
+</div>
+
+<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>Thêm webhook</h2>
+<ol class="steps">
+<li>Mở <span class="path">Tích hợp</span> ở thanh bên và nhấp vào thẻ <span class="path">Webhook</span>.</li>
+<li>Đặt tên cho webhook và dán địa chỉ từ dịch vụ, như URL <em>Catch Hook</em> của Zapier hoặc một incoming webhook của Slack.</li>
+<li>Trong <span class="path">Gửi khi</span>, đánh dấu các sự kiện: <em>một việc được thêm</em>, <em>một việc được hoàn thành</em>, <em>một việc được mở lại</em>, <em>một việc thay đổi</em>, <em>một việc bị xóa</em>.</li>
+<li>Nếu muốn, giới hạn cho một <span class="path">Dự án</span>.</li>
+<li>Nhấp <span class="path">Gửi thử</span> và kiểm tra dịch vụ đã nhận được chưa. <span class="path">Gỡ bỏ</span> để xoá webhook; ô đánh dấu trước tên dùng để tạm dừng nó.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Phần thiết lập Webhook: một webhook Zapier gửi các việc đã hoàn thành tới Google Sheet, và một webhook Slack cho dự án Launch, mỗi webhook có Gửi khi, Dự án, Ký yêu cầu, Gửi thử và Gỡ bỏ" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Hai webhook: việc đã hoàn thành gửi tới Zapier, và việc mới cùng việc đã hoàn thành trong dự án Launch gửi tới Slack.</figcaption></figure>
+
+<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>Những gì được gửi</h2>
+<p>Dolisty nhận ra dịch vụ từ địa chỉ của nó và gửi đúng thứ dịch vụ đó cần:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> hoặc máy chủ của riêng bạn nhận JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Sự kiện cũng có trong header <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) nhận <code>value1</code> (tiêu đề), <code>value2</code> (sự kiện) và <code>value3</code> (ngày đến hạn hoặc dự án).</li>
+<li>Incoming webhook của <b>Slack</b> và <b>Discord</b> nhận một tin nhắn ngắn, như <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>Yêu cầu có chữ ký</h3>
+<p>Nhấp <span class="path">Ký yêu cầu</span> để thêm header <code>X-Dolisty-Signature: sha256=…</code>: giá trị HMAC-SHA256 của nội dung với một khoá bí mật mà ứng dụng hiển thị cho bạn, giống cách GitHub ký webhook của mình. Kiểm tra nó trên máy chủ để chắc chắn yêu cầu đến từ Dolisty của bạn.</p>
+
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>Cần biết</h2>
+<ul>
+<li>Chỉ những thay đổi thực hiện trên thiết bị này mới được gửi. Một thay đổi đến qua đồng bộ đã được gửi bởi thiết bị nơi nó được thực hiện, nên không có gì bị gửi hai lần.</li>
+<li>Yêu cầu đi thẳng từ thiết bị của bạn tới địa chỉ, không bao giờ qua máy chủ Dolisty. Mỗi lần lưu chỉ gửi tối đa 50 yêu cầu, nên một lần nhập lớn sẽ không làm tràn ngập một kênh.</li>
+<li>Webhook được lưu cùng cài đặt riêng của thiết bị. Chúng không được đồng bộ sang các thiết bị khác và không có trong các bản xuất.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Updated 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/vi/integrations/webhooks.html">Edit this page on GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Something wrong or missing? Tell us</a>
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager__prev" href="/vi/docs/integrations/claude-mcp" rel="prev"><span>Previous</span><b>Ứng dụng AI (MCP)</b></a>
+        <a class="pager__next" href="/vi/docs/integrations/save-from-other-apps" rel="next"><span>Next</span><b>Lưu từ ứng dụng khác</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <nav><ul><li class="l2"><a href="#add-a-webhook">Thêm webhook</a></li><li class="l2"><a href="#what-gets-sent">Những gì được gửi</a></li><li class="l3"><a href="#signed-requests">Yêu cầu có chữ ký</a></li><li class="l2"><a href="#good-to-know">Cần biết</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nothing found for “{q}”. Try another word, or &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;ask on GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search the docs, e.g. repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search the documentation"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Type to search every page, or jump to a section:</p>
+        <div class="search__quick"><a href="/vi/docs/getting-started">Bắt đầu</a><a href="/vi/docs/tasks">Việc</a><a href="/vi/docs/organize">Sắp xếp</a><a href="/vi/docs/views">Chế độ xem</a><a href="/vi/docs/focus">Tập trung và chế độ trò chơi</a><a href="/vi/docs/sync">Đồng bộ và chia sẻ</a><a href="/vi/docs/integrations">Tích hợp</a><a href="/vi/docs/data">Dữ liệu của bạn</a><a href="/vi/docs/customize">Tuỳ chỉnh</a><a href="/vi/docs/help">Get help</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="/vi/docs">Docs</a>
+      <a href="/vi/docs/help">Get help</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Submit feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Feature gaps</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tiếng Việt</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

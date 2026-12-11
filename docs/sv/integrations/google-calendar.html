@@ -1,0 +1,64 @@
+<!--
+title: Synk med Google Kalender och CalDAV
+nav: Synk med Google Kalender
+new: 0.5.7
+seo: Synka Dolisty med Google Kalender gratis
+description: Tvåvägssynk av valfri kalendervy i Dolisty med Google Kalender, iCloud, Fastmail eller Nextcloud, även uppgifter med tid och flera dagar, utan betalt API.
+-->
+<p>Dolisty 0.5.7 kan hålla valfri kalendervy i takt med en kalender hos Google, iCloud, Fastmail, Nextcloud eller någon annan CalDAV-server. Öppna <span class="path">Kommande</span> i kalendervyn, synka den, så visas uppgifterna i Google Kalender på mobilen, på webben och i alla appar som läser den. Ändringar som du gör där kommer tillbaka till Dolisty. Dolisty pratar med Google på samma sätt som kalenderappar alltid har gjort (CalDAV, med ett applösenord), inte via Googles betalda Calendar API, och behöver ingen Dolisty-server.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac och Linux">
+<p>Kalendersynk finns i datorappen. Den körs medan Dolisty är öppet.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Mobil och webb">
+<p>Kalendersynk finns bara i apparna för Windows, Mac och Linux. Ställ in den på en dator: de synkade uppgifterna visas sedan i Google Kalender på mobilen också. Om du använder <a href="/docs/sync/cloud-sync">molnsynk</a> följer inställningarna för kalendersynk med till dina andra datorer i den krypterade filen.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Börja från en kalendervy</h2>
+<ol class="steps">
+<li>Öppna listan du vill ha i kalendern, till exempel <span class="path">Kommande</span>, ett projekt, en etikett eller ett sparat filter, och byt till <a href="/docs/views/calendar">kalendervyn</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klicka på <span class="path">Synkronisera…</span> längst till höger i kalenderfältet och välj <span class="path">Synkronisera med Google Kalender…</span> eller <span class="path">Synkronisera med iCloud, Fastmail, Nextcloud eller CalDAV…</span>.</li>
+<li>Dolisty öppnar <span class="path">Inställningar → Kalendersynk</span> med vyn redan vald under <span class="path">Kalendervy</span> och tjänsten under <span class="path">Synkronisera med</span>.</li>
+</ol>
+<p>När en vy synkas visar dess knapp <span class="path">Synkroniserad · N</span>. Du kan också börja i <span class="path">Inställningar → Kalendersynk</span> och välja vyn där: Alla uppgifter, Kommande, I dag, Inkorg, Någon gång, valfritt projekt, valfritt sparat filter eller valfri etikett.</p>
+
+<h2>Anslut Google Kalender</h2>
+<p>Google släpper in kalenderappar med ett <em>applösenord</em>, ett separat lösenord bara för Dolisty som du kan återkalla när som helst. Det är gratis och kräver inget Google Cloud-projekt.</p>
+<ol class="steps">
+<li>Slå på tvåstegsverifiering för ditt Google-konto, om den inte redan är på. Klicka sedan på <span class="path">Skapa ett applösenord</span> i Dolisty, som öppnar <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, och skapa ett som heter Dolisty.</li>
+<li>Fyll i <span class="path">Gmail-adress</span> och <span class="path">Applösenord</span>.</li>
+<li>Valfritt, för andra kalendrar än din huvudkalender: öppna <span class="path">Välj kalendrar att synkronisera</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), bocka för kalendrarna och klicka på <span class="path">Spara</span>. Klistra sedan in deras id:n i <span class="path">Andra kalendrar</span>, ett per rad. Du hittar en kalenders id i Google Kalender under <span class="path">Inställningar → kalendern → Integrera kalender → Kalender-id</span>. Din huvudkalender hittas utan det här steget.</li>
+<li>Klicka på <span class="path">Hitta kalendrar</span>.</li>
+<li>Välj Google-kalendern för den valda vyn och klicka på <span class="path">Starta kalendersynk</span>.</li>
+</ol>
+<p>Om du vill synka flera projekt samtidigt, vart och ett med sin egen Google-kalender, använder du i stället <span class="path">Projekt och deras Google-kalendrar</span>: bocka för projekten, välj en kalender för vart och ett och klicka på <span class="path">Börja synkronisera de förbockade projekten</span>. <span class="path">Nytt projekt för:</span> skapar ett Dolisty-projekt för en Google-kalender som inte har något än.</p>
+<div class="callout warn"><p><b>Bra att veta.</b> Google-kalendrar innehåller bara händelser, inga att göra-poster. Nya Google-kalendrar måste skapas i Google Kalender först. Jobb- och skolkonton blockerar ofta applösenord; fråga din administratör, eller använd en <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">levande .ics-fil</a>. Om Google någon gång vägrar anslutningen säger Dolisty det och föreslår den levande filen i stället.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud och andra CalDAV-servrar</h2>
+<p>Välj tjänsten under <span class="path">Synkronisera med</span>, logga in med ditt kontonamn och ett applösenord (iCloud och Fastmail skapar ett i kontoinställningarna; Nextcloud under <span class="path">Inställningar → Säkerhet</span>), klicka på <span class="path">Hitta kalendrar</span>, välj en och klicka på <span class="path">Starta kalendersynk</span>. <span class="path">Annan CalDAV</span> frågar också efter serverns adress.</p>
+
+<h2>Det här synkas</h2>
+<ul>
+<li>Uppgifterna i vyn som du synkade, och inget annat.</li>
+<li>Titel, anteckningar, datum och tid, längd, prioritet, etiketter (som kategorier) och upprepningar.</li>
+<li>Uppgifter med tid blir händelser med sin <a href="/docs/tasks/dates-and-repeats#durations">längd</a>. Uppgifter med bara datum blir heldagshändelser. En uppgift med en längd på flera dagar, eller en deadline efter sitt datum, blir en händelse som sträcker sig över de dagarna.</li>
+<li>Ändringar i båda apparna: flyttar du en händelse ändras uppgiftens datum och tid, byter du namn på den byter uppgiften namn. När båda sidor har ändrats vinner den senaste ändringen.</li>
+</ul>
+<p>Dolisty letar efter ändringar var 60:e sekund och skickar dina ändringar ungefär 3 sekunder efter att du har gjort dem. Varje synk har <span class="path">Synka nu</span> och <span class="path">Stoppa</span>. Om du stoppar lämnas kalendern som den är.</p>
+
+<h2>Händelser som uppgifter</h2>
+<p><span class="path">Inställningar → Kalendersynk → Kalenderhändelser</span> bestämmer vad som händer med händelser som skapades i den andra appen:</p>
+<ul>
+<li><b>Visa dem bredvid uppgifterna</b> (standard): de visas gråade i Dolistys kalendervyer, som <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">kalendrar du följer</a>.</li>
+<li><b>Varje händelse är en uppgift</b>: varje händelse i en synkad kalender blir en uppgift, och varje uppgift med datum blir en händelse (heldag när den saknar tid). Om du bockar av en uppgift behålls dess händelse.</li>
+</ul>
+
+<h2>Frågor</h2>
+<details class="faq"><summary>Kostar synk med Google Kalender något?</summary>
+<p>Nej. Dolisty använder den CalDAV-åtkomst som alla Google-konton har, med ett applösenord, inte Googles betalda Calendar API, och det finns ingen Dolisty-server emellan.</p></details>
+<details class="faq"><summary>Varför behöver Dolisty ett applösenord och inte mitt Google-lösenord?</summary>
+<p>Google låter inte appar logga in i kalendrar med ditt vanliga lösenord. Ett applösenord fungerar bara för det här, kan återkallas på myaccount.google.com/apppasswords när som helst och sparas på din dator (och i din krypterade molnsynkfil, om du använder en).</p></details>
+<details class="faq"><summary>Kan jag synka på mobilen?</summary>
+<p>Kalendersynken körs i datorappen. De synkade händelserna visas i Google Kalender på mobilen precis som andra händelser, och dina uppgifter når Dolistys mobilapp via <a href="/docs/sync">Dolistys egen synk</a>.</p></details>

@@ -1,0 +1,35 @@
+<!--
+title: Dates, répétitions, échéances et durées
+nav: Dates et répétitions
+seo: Dates, tâches répétées, échéances et durées
+description: Donnez une date et une heure aux tâches, répétez-les toutes les heures, jours, semaines ou mois, fixez une échéance distincte et indiquez leur durée.
+-->
+<p>Dolisty gère quatre types de temps sur une tâche, tous facultatifs : la <b>date</b> (et l’heure) à laquelle vous prévoyez de la faire, une <b>répétition</b>, une <b>échéance</b> avant laquelle elle doit être faite, et une <b>durée</b>.</p>
+
+<h2>Date et heure</h2>
+<p>Tapez-les dans l’<a href="/docs/tasks/quick-add">ajout rapide</a> (<code>friday 3pm</code>) ou dans les champs <span class="path">Date</span> et <span class="path">Heure</span> de la fenêtre de tâche. Une tâche datée apparaît dans <a href="/docs/organize/smart-views">Aujourd’hui ou À venir</a> ce jour-là et dans le <a href="/docs/views/calendar">calendrier</a> ; une tâche avec une heure reçoit aussi un rappel à cette heure si les rappels sont activés. Une date passée devient rouge et fait passer la tâche dans <em>En retard</em>, en haut d’Aujourd’hui.</p>
+<p>Pour changer rapidement de date, faites un clic droit sur une tâche et utilisez <span class="path">Date</span> (aujourd’hui, demain, semaine prochaine, sans date, ou tapez-en une), faites-la glisser vers un autre jour dans le calendrier ou dans À venir, ou utilisez <a href="/docs/views/plan-my-day">Planifier ma journée</a>.</p>
+<p>Les heures s’affichent sous la forme 9:00 AM en anglais et 09:00 dans toutes les autres langues. La semaine commence le lundi ou le dimanche, selon votre choix dans <span class="path">Paramètres → Préférences</span>.</p>
+
+<h2>Répétitions</h2>
+<p>Une tâche répétée a une seule règle. Quand vous la cochez, elle ne disparaît pas : elle passe à la date suivante, et l’exécution est consignée, rapporte du karma et compte dans les statistiques.</p>
+<table>
+<thead><tr><th>Règle</th><th>À taper</th></tr></thead>
+<tbody>
+<tr><td>Toutes les quelques heures</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Tous les jours, ou tous les quelques jours</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Jours de semaine (du lundi au vendredi)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Certains jours de la semaine</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Toutes les quelques semaines</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Tous les quelques mois ou années</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>À une heure fixe</td><td>ajoutez l’heure : <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Le champ <span class="path">Répéter</span> de la fenêtre de tâche accepte les mêmes mots et affiche la règle en toutes lettres sur la tâche (<em>Chaque ven. à 16:00</em>). <span class="path">Arrêter de répéter</span> en fait une tâche ordinaire. Sur les téléphones, choisissez Tous les jours, Jours de semaine, Toutes les semaines, Tous les mois ou Tous les ans, ou tapez une règle.</p>
+<div class="callout"><p>La date suivante est la prochaine date de la règle après le moment où vous cochez la tâche. Une tâche prévue chaque vendredi revient le vendredi suivant, quel que soit le jour où vous l’avez faite ; <code>every 3 days</code> revient trois jours après que vous l’avez cochée. Une échéance garde le même écart avec la nouvelle date. La copie terminée reste dans le <a href="/docs/organize/smart-views#logbook">Journal</a>.</p></div>
+
+<h2>Échéances</h2>
+<p>Une échéance est la date à laquelle quelque chose doit être fait, indépendamment de la date où vous prévoyez de le faire. Tapez-la entre accolades dans l’ajout rapide, <code>{friday}</code> ou <code>{dec 15}</code>, ou dans le champ <span class="path">Échéance</span> de la fenêtre de tâche. Une tâche peut avoir les deux : <em>prévue lundi, à rendre vendredi</em>. L’échéance s’affiche à côté de la tâche avec un drapeau, devient rouge une fois dépassée et peut servir dans les <a href="/docs/organize/filters">filtres</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Durées</h2>
+<p>Une durée indique combien de temps prend une tâche : <code>for 45 min</code> ou <code>for 1h30m</code> dans l’ajout rapide, ou <code>45m</code>, <code>1h 30m</code> ou <code>3d</code> dans la fenêtre de tâche. Une tâche avec une heure et une durée occupe toute sa longueur dans la vue semaine du calendrier, et s’étend sur ses jours dans la <a href="/docs/views/timeline">frise</a>. Faites glisser le bord inférieur d’un bloc dans la vue semaine pour la modifier.</p>

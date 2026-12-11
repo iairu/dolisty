@@ -1,0 +1,33 @@
+<!--
+title: A webalkalmazás
+seo: Dolisty webalkalmazás: telepítés és offline használat
+description: A Dolisty bármely böngészőben a dolisty.app/app címen: mit és hol tárol, hogyan telepítheti alkalmazásként, és mire képes csak az asztali és a telefonos alkalmazás.
+-->
+<p>A <a href="https://dolisty.app/app/">dolisty.app/app</a> az asztali alkalmazás WebAssemblyre fordítva. Ugyanazok a nézetek, a gyors hozzáadás, a feladatablak, a gondolattérképek, a témák, a játékmód és a nyelvek érhetők el benne, bármely modern böngészőben, számítógépen vagy telefonon.</p>
+
+<h2>Hol tárolódnak a feladatai</h2>
+<p>Csak abban a böngészőben, annak helyi tárhelyén, ugyanabban a JSON-formátumban, mint az asztali alkalmazás <code>data.json</code> fájlja. Nincs szerver és nincs fiók: semmi sem kerül a dolisty.app-ra. Ez azt is jelenti, hogy:</p>
+<ul>
+<li>Ha törli a böngészőben a dolisty.app webhelyadatait, a feladatai is törlődnek. Készítsen <a href="/docs/data/export-and-backups">biztonsági mentést</a>, vagy kapcsolja be a <a href="/docs/sync/cloud-sync">felhőszinkronizálást</a>.</li>
+<li>Egy másik böngésző vagy egy privát ablak üresen indul.</li>
+<li>A Safari törli azoknak a webhelyeknek a tárhelyét, amelyeket hét napja nem nyitott meg, hacsak a webalkalmazás nincs hozzáadva a Főképernyőhöz vagy a Dockhoz. Adja hozzá.</li>
+</ul>
+
+<h2>Telepítés</h2>
+<p>Telepítve a webalkalmazás saját ablakban nyílik meg, offline is működik, és megtartja a tárhelyét. Chrome-ban vagy Edge-ben kattintson a címsorban a telepítés ikonra. iPhone-on vagy iPaden a Safariban koppintson a <span class="path">Megosztás → Főképernyőhöz adás</span> lehetőségre; Macen válassza a <span class="path">Fájl → Hozzáadás a Dockhoz</span> parancsot. Androidon: <span class="path">⋮ → Alkalmazás telepítése</span>.</p>
+
+<h2>Mi működik a böngészőben</h2>
+<ul>
+<li><b>Az emlékeztetők</b> hanggal jelennek meg az alkalmazásban, és ha engedélyezi őket, rendszerértesítésként is, amíg a lap a háttérben van. iPhone-on előbb adja hozzá az alkalmazást a Főképernyőhöz; a böngészők nem tudnak emlékeztetni, ha az oldal be van zárva.</li>
+<li><b>A helyhez kötött emlékeztetők</b> akkor szólalnak meg, amikor az alkalmazás nyitva van egy telefonon.</li>
+<li><b>Hangalapú bevitel:</b> a hozzáadási mező mikrofongombja a böngésző beszédfelismerését használja, ahol a böngésző támogatja (Chrome, Edge, Safari).</li>
+<li><b>Megosztás a Dolistyba:</b> Androidon a telepített webalkalmazás megjelenik a megosztási lapon, és a <a href="/docs/integrations/save-from-other-apps">Mentés a Dolistybe könyvjelző</a> is megnyithatja.</li>
+<li><b>A felhőszinkronizálás</b> a <a href="/docs/sync/cloud-sync">Dropbox- vagy WebDAV-tárhelyén</a> keresztül összhangban tartja a többi eszközével.</li>
+<li><b>Az asszisztens</b> az ugyanazon a számítógépen futó Ollamával működik; az Ollamát az <code>OLLAMA_ORIGINS=https://dolisty.app</code> beállítással indítsa. Lásd: <a href="/docs/integrations/assistant">Asszisztens</a>.</li>
+</ul>
+
+<h2>Amire csak az alkalmazások képesek</h2>
+<p>A böngészők ezeket nem engedik meg egy weboldalnak, ezért a webalkalmazásban nincsenek meg: <a href="/docs/sync/wifi-sync">Wi-Fi-szinkronizálás</a> (helyette használja a felhőszinkronizálást), a globális gyors hozzáadás billentyűparancs, a tálcaikon, a <a href="/docs/integrations/command-line">parancssor</a>, a <a href="/docs/integrations/claude-mcp">Claude (MCP)</a> és a mappába történő fájlírás (automatikus exportálás és az <code>.ics</code> fájl).</p>
+
+<h2>Kipróbálás mintaadatokkal</h2>
+<p>A <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> a dokumentációban használt bemutató feladatokat nyitja meg, a saját feladatai érintése nélkül: semmi sem mentődik, amit ott csinál.</p>

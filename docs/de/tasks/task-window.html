@@ -1,0 +1,53 @@
+<!--
+title: Das Aufgabenfenster
+seo: Das Aufgabenfenster: alle Details einer Aufgabe
+description: Öffne eine Aufgabe, um Priorität, Termine, Wiederholung, Frist, Dauer, Erinnerungen, Projekt, Schlagwörter und Zuständige festzulegen.
+-->
+<p>Klicke auf den Titel einer Aufgabe (oder drücke <kbd>Enter</kbd> bei einer ausgewählten Aufgabe), um ihr Fenster zu öffnen. Alles zur Aufgabe steht auf einer Seite: links die Eigenschaften, rechts Notizen, Unteraufgaben, Dateien und Kommentare. <kbd>Esc</kbd> oder <span class="path">Schließen</span> schließt es; jede Änderung wird sofort gespeichert und lässt sich rückgängig machen.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux und Web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Das Aufgabenfenster unter Windows mit den Eigenschaften links und Notizen, Unteraufgaben, Dateien und Kommentaren rechts"></figure>
+<p>In einem schmalen Fenster wandern die Eigenschaften in einen eigenen Tab <span class="path">Eigenschaften</span> neben <span class="path">Details</span> und <span class="path">Mindmap</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="Das Aufgabenfenster unter macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Eine Aufgabe unter Android mit Notizen, Datum, Frist, Dauer und Wiederholung"></figure>
+<p>Tippe auf eine Aufgabe, um sie zu öffnen. Mit den Schaltflächen oben startest du eine Fokusphase, speicherst sie als Vorlage, duplizierst sie oder löschst sie.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone und iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Eine Aufgabe auf dem iPhone"></figure>
+<p>Tippe auf eine Aufgabe, um sie zu öffnen. Oben wechselst du zwischen <span class="path">Details</span> und <span class="path">Mindmap</span>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Eigenschaften</h2>
+<table>
+<thead><tr><th>Feld</th><th>Was es tut</th></tr></thead>
+<tbody>
+<tr><td>Priorität</td><td>P1 (rot), P2 (orange), P3 (blau) oder keine. Der Kreis der Aufgabe zeigt die Farbe, und die Beschriftung steht immer zusätzlich da.</td></tr>
+<tr><td>Datum und Uhrzeit</td><td>Wann du sie erledigen willst. Tippe <code>friday</code>, <code>12.12.</code> oder <code>in 3 days</code> und eine Uhrzeit wie <code>9am</code> oder <code>14:30</code>.</td></tr>
+<tr><td>Wiederholen</td><td>Tippe eine Regel wie <code>every 2 weeks</code> oder <code>weekdays</code>; <span class="path">Wiederholung beenden</span> entfernt sie. Siehe <a href="/docs/tasks/dates-and-repeats#repeats">Wiederholungen</a>.</td></tr>
+<tr><td>Frist</td><td>Bis wann sie erledigt sein muss, unabhängig vom Datum, an dem du sie einplanst.</td></tr>
+<tr><td>Dauer</td><td><code>45m</code>, <code>1h 30m</code> oder <code>3d</code>. Bestimmt die Größe der Aufgabe in der Wochenansicht des Kalenders und in der Zeitleiste.</td></tr>
+<tr><td>Erinnerungen</td><td><span class="path">Zur Fälligkeitszeit</span> und beliebig viele frühere: Tippe <code>10m</code>, <code>1h</code> oder <code>1d</code>. Siehe <a href="/docs/tasks/reminders">Erinnerungen</a>.</td></tr>
+<tr><td>Standort</td><td><span class="path">An einem Ort erinnern</span>, beim Ankommen oder Verlassen. Siehe <a href="/docs/tasks/reminders#location-reminders">Ortserinnerungen</a>.</td></tr>
+<tr><td>Irgendwann</td><td>Parkt die Aufgabe in der Liste <a href="/docs/organize/smart-views#someday">Irgendwann</a>, raus aus dem Eingang.</td></tr>
+<tr><td>Projekt und Abschnitt</td><td>Wo die Aufgabe hingehört. Eingang heißt: kein Projekt.</td></tr>
+<tr><td>Schlagwörter</td><td>Tippe ein Schlagwort und drücke <kbd>Enter</kbd>; klicke auf das × an einem Schlagwort, um es zu entfernen.</td></tr>
+<tr><td>Zugewiesen an</td><td>In einem <a href="/docs/sync/shared-projects">geteilten Projekt</a>: für wen die Aufgabe ist.</td></tr>
+</tbody>
+</table>
+
+<h2>Notizen, Unteraufgaben, Dateien und Kommentare</h2>
+<ul>
+<li><b>Notizen</b> sind Markdown: Überschriften, Listen, Fettdruck, Links und Code. Klicke auf <span class="path">Bearbeiten</span>, um zu schreiben, und auf <span class="path">Erledigt</span>, um sie formatiert zu sehen. Siehe <a href="/docs/tasks/notes-files-comments">Notizen, Dateien und Kommentare</a>.</li>
+<li><b>Unteraufgaben</b> erscheinen mit einem Fortschrittsbalken. Tippe in <span class="path">+ Unteraufgabe hinzufügen, Enter drücken</span> (die Syntax der Schnelleingabe funktioniert), und klicke auf eine Unteraufgabe, um ihr eigenes Fenster zu öffnen. Siehe <a href="/docs/tasks/subtasks-and-mind-map">Unteraufgaben und Mindmap</a>.</li>
+<li><b>Dateien</b>: <span class="path">Datei anhängen…</span> kopiert die Datei in den Datenordner von Dolisty (in der Web-App in den Speicher des Browsers). Bilder und Textdateien werden direkt in der Aufgabe in der Vorschau angezeigt.</li>
+<li><b>Kommentare</b> sind ein datierter Verlauf unter der Aufgabe, mit einem Suchfeld. In einem geteilten Projekt zeigt jeder Kommentar, wer ihn geschrieben hat.</li>
+</ul>
+
+<h2>Duplizieren und löschen</h2>
+<p><span class="path">Duplizieren</span> erstellt eine Kopie samt Unteraufgaben. <span class="path">Löschen</span> entfernt die Aufgabe und ihre Unteraufgaben; Dolisty fragt vorher nach, sofern du das nicht unter <span class="path">Einstellungen → Einstellungen → Löschen</span> abgeschaltet hast. Beides lässt sich mit <kbd>Ctrl</kbd> <kbd>Z</kbd> rückgängig machen.</p>
+<p>Unten im Fenster steht, wann die Aufgabe erstellt wurde.</p>

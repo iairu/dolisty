@@ -1,0 +1,44 @@
+<!--
+title: 휴대폰 앱
+seo: Android 및 iPhone용 Dolisty
+description: Dolisty의 Android·iPhone 네이티브 앱: 목록, 음성 빠른 추가, 앱이 닫혀도 오는 알림, 위치 알림, Android 위젯, 동기화.
+-->
+<p>Android 앱(Kotlin과 Jetpack Compose)과 iPhone 및 iPad 앱(SwiftUI)은 데스크톱 앱의 Rust 코드를 그대로 바탕으로 만든 네이티브 앱입니다. 빠른 추가, 반복 규칙, 알림, 번역, 동기화가 모든 곳에서 같은 코드이므로, 작업은 어느 기기에서나 똑같이 보이고 똑같이 동작합니다. 휴대폰에 설치하는 방법은 <a href="/docs/getting-started/install">설치</a>를 참고하세요.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Android의 오늘 목록: 기한이 지난 작업과 오늘 할 작업"><img src="/assets/docs/android-task.webp" alt="메모, 날짜, 기한, 소요 시간, 반복이 있는 Android의 작업"><img src="/assets/docs/android-board.webp" alt="Android에서 보드로 본 프로젝트"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 및 iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="iPhone의 오늘 목록"><img src="/assets/docs/ios-task.webp" alt="메모와 날짜가 있는 iPhone의 작업"><img src="/assets/docs/ios-mindmap.webp" alt="iPhone에서 본 작업의 마인드맵"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>제공 기능</h2>
+<ul>
+<li><b>모든 목록:</b> 받은 편지함, 오늘, 예정, 언젠가, 로그북, 프로젝트, 저장된 필터, 태그. 하위 작업과 검색, 그리고 목록·보드·캘린더·매트릭스·타임라인 보기를 지원합니다.</li>
+<li>읽어 낸 내용을 실시간으로 미리 보여 주는 <b>빠른 추가</b>, 그리고 날짜와 시간, 반복, 기한, 소요 시간, 우선순위, 프로젝트, 태그, 알림, 장소, 하위 작업, 마인드맵을 다루는 작업 화면.</li>
+<li>작업을 <b>스와이프</b>해서 완료하거나 삭제합니다.</li>
+<li>휴대폰 자체에서 인식하는 <b>음성 입력</b>: 마이크를 탭하고 "call Anna tomorrow at 9 a.m. priority one"이라고 말하면 "priority one"은 <code>p1</code>이, "9 a.m."은 <code>9am</code>이 됩니다.</li>
+<li><b>앱이 닫혀 있어도 오는 알림:</b> 앞으로 2주 동안의 알림을 시스템에 넘겨 두며, 알림에는 <span class="path">완료</span> 버튼이 있습니다.</li>
+<li>장소에 도착하거나 떠날 때 오는 <b>위치 알림</b>. <a href="/docs/tasks/reminders#location-reminders">위치 알림</a>을 참고하세요.</li>
+<li>데스크톱과 똑같은 <b>집중, 습관, 카르마, 통계</b>.</li>
+<li><b>테마</b>와 23개 언어 전체.</li>
+</ul>
+
+<h2>Android 전용</h2>
+<ul>
+<li><b>홈 화면 위젯:</b> 홈 화면을 길게 누르고 <span class="path">위젯 → Dolisty</span>를 선택하세요. 오늘의 작업을 보여 주며, 원을 탭하면 완료하고 <span class="path">+</span>를 탭하면 추가합니다.</li>
+<li><b>Dolisty로 공유:</b> 어떤 앱에서든 웹 페이지, 이메일, 메시지를 Dolisty로 공유하면 받은 편지함에 들어갑니다.</li>
+<li><b>Wi-Fi 동기화가 컴퓨터를 자동으로 찾습니다.</b> Android에는 아직 <a href="/docs/sync/cloud-sync">클라우드 동기화</a>가 없습니다. Wi-Fi 동기화를 쓰거나, 설치한 웹 앱에서 클라우드 동기화를 쓰세요.</li>
+</ul>
+
+<h2>iPhone 및 iPad 전용</h2>
+<ul>
+<li>Dropbox 또는 WebDAV를 통한 <b>클라우드 동기화</b>.</li>
+<li>iOS 26 이상에서 <b>Liquid Glass</b>.</li>
+<li><a href="/docs/sync/wifi-sync">Wi-Fi 동기화</a>를 하려면 데스크톱의 <span class="path">설정 → 컴퓨터 간 동기화</span>에 표시된 컴퓨터 주소를 입력하세요. iOS에서는 앱이 네트워크에서 서로를 스스로 찾을 수 없습니다.</li>
+</ul>
+
+<h2>백업과 옮기기</h2>
+<p>휴대폰의 설정에서 데스크톱과 같은 형식의 JSON 백업을 내보내고 가져올 수 있습니다. 휴대폰을 바꿀 때나, 동기화를 설정하지 않고 데스크톱의 작업으로 휴대폰을 시작하고 싶을 때 쓰세요.</p>

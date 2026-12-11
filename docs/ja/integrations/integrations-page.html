@@ -1,0 +1,41 @@
+<!--
+title: 連携ページ
+nav: 連携ページ
+new: 0.5.7
+seo: Dolisty の連携ページ
+description: Dolisty のサイドバーにある、あらゆる接続をまとめた1ページ。AI アプリ(MCP)、Webhook、カレンダー、同期、アシスタント、コマンドライン、インポート。
+-->
+<p>Dolisty 0.5.7 では、つながるものすべてを1ページにまとめました。サイドバーで、プラグのアイコンが付いた<span class="path">連携</span>をクリックします。幅の広いウィンドウでは、サイドバーの下端、<span class="path">設定</span>のすぐ上にあります。幅の狭いウィンドウやサイドバーのドロワーでは、「計画」のページの後にあります。設定にも<span class="path">連携を開く</span>ボタンがあります。</p>
+<figure><img src="/assets/docs/integrations.webp" alt="連携ページ:AI アプリ (MCP)、Webhook、カレンダー、クラウド同期、Wi-Fi で同期、Ollama アシスタント、ブラウザーとメール、コマンドラインとリンク、インポートとエクスポートの9枚のカード。それぞれにオン、オフ、準備完了のチップ"><figcaption>デスクトップアプリの連携ページ。カードをクリックすると、カードの下に設定が開きます。</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows、Mac、Linux">
+<p>デスクトップでは9枚のカードすべてが使えます。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Web アプリにもこのページがあります。AI アプリや Wi-Fi で同期など、デスクトップアプリでしかできない機能のカードには、<em>デスクトップアプリのみ</em>または<em>ウェブアプリにはありません</em>と表示されます。コマンドラインのカードには、代わりに Web アプリの <code>?add&amp;text=</code> アドレスが表示されます。</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android と iPhone">
+<p>スマートフォンアプリには連携ページはありません。クラウド同期、Wi-Fi 同期、アシスタントはスマートフォンの設定にあります。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>カード</h2>
+<p>各カードには、何ができるかが1行で書かれ、状態を示すチップが付いています:<b>オン</b>、<b>オフ</b>、<b>準備完了</b>(設定なしで動作)、<b>デスクトップアプリのみ</b>、<b>ウェブアプリにはありません</b>。</p>
+<table>
+<thead><tr><th>カード</th><th>できること</th><th>詳細</th></tr></thead>
+<tbody>
+<tr><td>AI アプリ (MCP)</td><td>Claude Desktop、Claude Code、Cursor、VS Code、Windsurf、Gemini CLI、LM Studio、Codex がタスクを読み取り、管理します。デスクトップのみ。</td><td><a href="/docs/integrations/claude-mcp">AI アプリと Claude(MCP)</a></td></tr>
+<tr><td>Webhook</td><td>Zapier、Make、n8n、IFTTT、Home Assistant、Slack、Discord に変更を知らせます。</td><td><a href="/docs/integrations/webhooks">Webhook</a></td></tr>
+<tr><td>カレンダー</td><td>状態の表示、<span class="path">カレンダー設定を開く</span>、<code>.ics</code> エクスポート。</td><td><a href="/docs/integrations/calendar-feeds">カレンダーフィード</a>、<a href="/docs/integrations/google-calendar">Google カレンダーとの同期</a></td></tr>
+<tr><td>クラウド同期</td><td>Dropbox または WebDAV。設定はその場に表示されます。</td><td><a href="/docs/sync/cloud-sync">クラウド同期</a></td></tr>
+<tr><td>Wi-Fi で同期</td><td>Wi-Fi 同期の設定を開きます。デスクトップのみ。</td><td><a href="/docs/sync/wifi-sync">Wi-Fi 同期</a></td></tr>
+<tr><td>Ollama アシスタント</td><td>アシスタントの設定。その場に表示されます。</td><td><a href="/docs/integrations/assistant">アシスタント</a></td></tr>
+<tr><td>ブラウザーとメール</td><td>「Dolistyに保存」ブックマークと、<code>.eml</code> ファイルのドロップ。</td><td><a href="/docs/integrations/save-from-other-apps">ほかのアプリから保存</a></td></tr>
+<tr><td>コマンドラインとリンク</td><td><code>dolisty</code> の使用例と <code>dolisty:add</code> リンク。</td><td><a href="/docs/integrations/command-line">コマンドライン</a></td></tr>
+<tr><td>インポートとエクスポート</td><td><span class="path">インポート…</span>、CSV と JSON のエクスポート。</td><td><a href="/docs/data/import">インポート</a>、<a href="/docs/data/export-and-backups">エクスポート</a></td></tr>
+</tbody>
+</table>
+<p>このページの機能はすべて自分のデバイス上で動作します。Dolisty のサーバーを経由するものはありません。</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="ダークテーマの連携ページ"><figcaption>ダークテーマで表示した同じページ。</figcaption></figure>
+<div class="callout"><p><b>欲しい連携がありませんか?</b><a href="https://github.com/iairu/dolisty/issues/new/choose">GitHub で提案してください</a>。Dolisty が追加するのは、Dolisty のアカウントやサーバーなしで動作する連携だけです。</p></div>

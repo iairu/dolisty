@@ -1,0 +1,50 @@
+<!--
+title: Felhőszinkronizálás Dropboxszal vagy WebDAV-val
+nav: Felhőszinkronizálás
+seo: Felhőszinkronizálás saját Dropboxon vagy WebDAV-on át
+description: Szinkronizálja a Dolistyt bárhol a saját Dropbox- vagy WebDAV-tárhelyén (Nextcloud, NAS) keresztül, végponttól végpontig titkosítva a jelmondatával. Fiók nélkül.
+-->
+<p>A nem ugyanazon a hálózaton lévő eszközökhöz és a <a href="/docs/getting-started/web-app">webalkalmazáshoz</a> a Dolisty olyan tárhelyen keresztül szinkronizál, amely már megvan Önnek: a Dropboxán, vagy bármely WebDAV-szerveren, például Nextcloudon, ownCloudon vagy egy NAS-on. Továbbra sincs Dolisty-szerver és fiók.</p>
+<p>Az adatai az eszközön, a jelmondatával titkosítódnak, mielőtt elhagynák azt (PBKDF2-SHA256 600 000 körrel, majd ChaCha20-Poly1305), így a tárhelyszolgáltató csak olyan bájtokat tárol, amelyeket nem tud olvasni.</p>
+
+<h2>Beállítás</h2>
+<p>Ezt minden eszközön el kell végeznie: az asztali alkalmazásokban, a webalkalmazásban, valamint az iPhone- és iPad-alkalmazásban. Az Android-alkalmazásban még nincs felhőszinkronizálás; Androidon helyette telepítse a webalkalmazást.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Asztali gép és web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Beállítások, Felhőszinkronizálás: Tárhely (Dropbox vagy WebDAV), jelmondat, Bejelentkezés Dropboxszal és Saját Dropbox-alkalmazás használata" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<p>Nyissa meg a Beállításokat, majd a <span class="path">Felhőszinkronizálás</span> részt. A lépések ugyanazok, mint alább.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Még nem érhető el. Használja a <a href="/docs/sync/wifi-sync">Wi-Fi-szinkronizálást</a>, vagy a telefonra telepített <a href="https://dolisty.app/app/">webalkalmazást</a>, amelyben van felhőszinkronizálás.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Nyissa meg a <span class="path">Beállítások → Felhőszinkronizálás</span> részt, és válassza a <span class="path">Dropbox (Alkalmazások mappa)</span> vagy a <span class="path">WebDAV (Nextcloud és mások)</span> lehetőséget.</li>
+<li>Írjon be egy legalább 8 karakteres jelmondatot, minden eszközön ugyanazt. Senki sem tudja visszaállítani: nélküle a felhőben lévő másolat nem olvasható (az eszközein lévő feladatok megmaradnak).</li>
+<li><b>Dropbox:</b> kattintson a <span class="path">Bejelentkezés Dropboxszal</span> gombra, és engedélyezze a Dolistyt. A webalkalmazás közvetlenül visszatér; az asztali alkalmazás a <span class="path">Kód a Dropboxtól</span> mezőt mutatja, ahová beillesztheti a Dropbox által mutatott kódot, majd kattintson a <span class="path">Bejelentkezés befejezése</span> gombra. A Dolisty csak a saját mappáját (<em>Apps/Dolisty</em>) látja, a Dropboxa többi részét soha.<br><b>WebDAV:</b> írja be a <span class="path">Mappa címe</span> mezőbe a címet (Nextcloud esetén <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), a felhasználónevét és egy alkalmazásjelszót, majd kattintson a <span class="path">Csatlakozás</span> gombra. A webalkalmazáshoz a szervernek engedélyeznie kell a <code>https://dolisty.app</code> felől érkező kéréseket (CORS).</li>
+<li>A beállításokban megjelenik az <em>A felhőszinkronizálás be van kapcsolva</em> felirat és a legutóbbi szinkronizálás ideje. A <span class="path">Szinkronizálás most</span> azonnal szinkronizál.</li>
+</ol>
+
+<h2>Hogyan működik</h2>
+<ul>
+<li>A Dolisty egyetlen fájlt tart abban a mappában: <code>dolisty.sync</code>.</li>
+<li>Minden eszköz 30 másodpercenként és néhány másodperccel egy módosítás után beolvassa, egyesíti a saját feladataival (minden rekordnál a legújabb módosítás nyer), és csak akkor írja vissza, ha közben senki más nem írt bele.</li>
+<li>A rossz jelmondattal rendelkező eszköz elutasítja a fájlt, és soha nem írja felül.</li>
+<li>A beállítások és a csatolt fájlok nem szinkronizálódnak. A bejelentkezés az adott eszköz beállításaiban marad.</li>
+<li>A <span class="path">Kikapcsolás és kijelentkezés</span> leállítja a szinkronizálást, és elfelejti a bejelentkezést; a feladatai az eszközön maradnak.</li>
+</ul>
+
+<h2>Saját Dropbox-alkalmazás használata</h2>
+<p>A Dropbox egy új alkalmazást csak korlátozott számú felhasználóhoz enged kapcsolni, amíg jóvá nem hagyja. Ha emiatt nem sikerül a bejelentkezés, néhány perc alatt létrehozhat saját Dropbox-alkalmazást; csak Ön fogja használni. Nyissa meg a bejelentkezés gomb alatti <span class="path">Saját Dropbox-alkalmazás használata</span> részt:</p>
+<ol class="steps">
+<li>Kattintson a <span class="path">Dropbox App Console megnyitása</span> gombra, majd válassza a <span class="path">Create app → Scoped access → App folder</span> lehetőséget. Adjon neki bármilyen nevet, amely nem tartalmazza a „Dropbox” szót, például <em>Dolisty sync Anna</em>.</li>
+<li>A <span class="path">Permissions</span> fülön jelölje be a <code>files.content.read</code> és a <code>files.content.write</code> jogosultságot, majd kattintson a <span class="path">Submit</span> gombra.</li>
+<li>A <span class="path">Settings</span> fülön hagyja bekapcsolva az <span class="path">Allow public clients (PKCE)</span> lehetőséget. Az asztali és a telefonos alkalmazásoknak nem kell átirányítási cím. A webalkalmazáshoz adja hozzá a <code>https://dolisty.app/app/</code> címet az <span class="path">OAuth 2 Redirect URIs</span> alatt.</li>
+<li>Másolja az <span class="path">App key</span> értékét (soha ne az App secretet) a Dolisty <span class="path">Alkalmazáskulcs</span> mezőjébe, minden eszközön. A különböző Dropbox-alkalmazásokat használó eszközök nem látják egymást, mert minden alkalmazásnak saját mappája van.</li>
+</ol>
+<p>Az alkalmazás maradhat fejlesztési állapotban: csak az Ön saját fiókjához van kapcsolva.</p>
+
+<h2>Miért Dropbox és WebDAV</h2>
+<p>A Dropbox az egyetlen nagy szolgáltató, amelynek bejelentkezése teljes egészében a böngészőben működik, köztes szerver nélkül, és bejelentkezve is marad. A Google Drive böngészős bejelentkezéséhez szerveren tárolt titok vagy óránként új bejelentkezés kell, a OneDrive 24 óránként kijelentkezteti a böngészős alkalmazásokat, a MEGA-hoz a jelszavára lenne szükség, az iCloudhoz pedig az Apple fizetős fejlesztői programja kell. A WebDAV mindenkit lefed, aki saját tárhelyet üzemeltet.</p>

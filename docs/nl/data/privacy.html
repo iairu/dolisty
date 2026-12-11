@@ -1,0 +1,34 @@
+<!--
+title: Waar je gegevens staan, en privacy
+nav: Opslaglocatie en privacy
+seo: Waar Dolisty je gegevens bewaart, en privacy
+description: Waar het gegevensbestand van Dolisty staat op Windows, macOS, Linux, telefoons en het web, hoe je het verplaatst, hoe je alles wist, en wat Dolisty nooit verstuurt.
+-->
+<h2>Waar je gegevens staan</h2>
+<table>
+<thead><tr><th>Platform</th><th>Locatie</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>In de eigen opslag van de app</td></tr>
+<tr><td>Webapp</td><td>De lokale opslag van de browser voor dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Bijgevoegde bestanden worden naar dezelfde map gekopieerd. Stel de omgevingsvariabele <code>DOLISTY_HOME</code> in om alles ergens anders te bewaren, bijvoorbeeld in een gesynchroniseerde map (gebruik dan maar één computer tegelijk met een bestand in een gesynchroniseerde map; gebruik voor meerdere computers <a href="/docs/sync">de synchronisatie van Dolisty</a>).</p>
+
+<h2>Wat Dolisty verstuurt, en naar wie</h2>
+<ul>
+<li><b>Niets naar ons.</b> Er is geen account, geen analytics, geen crashrapporten en geen Dolisty-server.</li>
+<li><b>Synchroniseren via wifi</b> gaat alleen naar je eigen apparaten, versleuteld.</li>
+<li><b>Cloudsynchronisatie en gedeelde projecten</b> bewaren een versleuteld bestand in je Dropbox- of WebDAV-map, dat de aanbieder niet kan lezen.</li>
+<li><b>De Ollama-assistent</b> praat alleen met de Ollama-server die je hebt gekozen.</li>
+<li><b>Agenda's die je volgt</b> worden gedownload van hun adressen; <b>synchronisatie met Google Agenda</b> praat met je Google-account.</li>
+<li><b>AI-apps (MCP)</b> geven, als je dit aanzet, de AI-app wat die vraagt om te lezen.</li>
+<li><b>Webhooks</b> sturen, als je er een toevoegt, de gewijzigde taak naar het adres dat je hebt ingevuld.</li>
+<li>De webapp wordt door de host van dolisty.app geleverd, zoals elke webpagina; je taken verlaten de browser nooit.</li>
+</ul>
+<p>De pagina <a href="https://dolisty.app/trust">Privacy en vertrouwen</a> bevat het volledige overzicht van gegevens, de AVG- en CCPA-verklaring en een eerlijk verslag van waar Dolisty staat met SOC 2.</p>
+
+<h2>Alles verwijderen</h2>
+<p><span class="path">Instellingen → Gevarenzone → Alle gegevens verwijderen…</span> wist de taken en bijgevoegde bestanden op dat apparaat en zet synchroniseren via wifi en cloudsynchronisatie uit. Dit kan niet ongedaan worden gemaakt, dus exporteer eerst een back-up als je ze misschien terug wilt. De kopie in je cloudmap of op je andere apparaten wordt niet verwijderd.</p>

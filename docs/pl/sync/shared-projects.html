@@ -1,0 +1,34 @@
+<!--
+title: Udostępnione projekty
+seo: Udostępnianie projektu i przypisywanie zadań
+description: Udostępnij projekt Dolisty innym osobom przez zaszyfrowany plik w folderze WebDAV, do którego wszyscy macie dostęp. Przypisuj zadania przez +Imię i zobacz autorów komentarzy.
+-->
+<p>Projekt można udostępnić innym osobom, z których każda używa własnego Dolisty na dowolnej platformie. Nadal nie ma serwera Dolisty ani konta: projekt jest przechowywany w jednym zaszyfrowanym pliku w folderze WebDAV, do którego ma dostęp każdy członek, np. w udostępnionym folderze Nextcloud lub na NAS. Twoje pozostałe projekty nie są udostępniane.</p>
+
+<h2>Udostępnianie projektu</h2>
+<ol class="steps">
+<li>Ustaw <span class="path">Ustawienia → Udostępnione projekty → Twoje imię</span>, aby inni widzieli, kto napisał komentarz i dla kogo jest zadanie.</li>
+<li>Kliknij projekt na pasku bocznym prawym przyciskiem i wybierz <span class="path">Udostępnij projekt…</span>.</li>
+<li>Wpisz <span class="path">Adres pliku</span> (np. <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; adres folderu zostanie uzupełniony o <code>dolisty.share</code>), swoją <span class="path">Nazwę użytkownika</span> i <span class="path">Hasło aplikacji</span> oraz hasło szyfrujące o długości co najmniej 8 znaków. Kliknij <span class="path">Udostępnij</span>.</li>
+<li>Wyślij pozostałym adres i hasło szyfrujące, na przykład za pomocą <span class="path">Kopiuj adres</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Ustawienia, Udostępnione projekty: Twoje imię i Dołącz do udostępnionego projektu" style="width:min(100%,820px)"></figure>
+
+<h2>Dołączanie do udostępnionego projektu</h2>
+<p>W <span class="path">Ustawienia → Udostępnione projekty</span> kliknij <span class="path">Dołącz do udostępnionego projektu…</span>, wklej otrzymany adres i hasło szyfrujące, zaloguj się do tego samego serwera WebDAV i kliknij <span class="path">Dołącz</span>. Projekt pojawi się po odczytaniu.</p>
+
+<h2>Przypisywanie zadań</h2>
+<ul>
+<li>Wpisz <code>+Anna</code> w szybkim dodawaniu albo wybierz osobę w polu <span class="path">Przypisane do</span> w oknie zadania.</li>
+<li>Filtruj przez <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> lub <code>unassigned</code>. Gotowy filtr <span class="path">Przypisane do mnie</span> to jedno kliknięcie w <span class="path">+ Filtr</span>.</li>
+<li><a href="/docs/integrations/command-line">Wiersz poleceń</a> i <a href="/docs/integrations/claude-mcp">Claude</a> też pokazują i ustawiają przypisaną osobę.</li>
+</ul>
+
+<h2>Jak to działa</h2>
+<ul>
+<li>Do pliku trafiają tylko zadania, sekcje i komentarze tego projektu, zaszyfrowane tak jak przy <a href="/docs/sync/cloud-sync">synchronizacji w chmurze</a>.</li>
+<li>Każda zmiana jest scalana zadanie po zadaniu (wygrywa najnowsza zmiana). Usunięcia pozostają w obrębie projektu, a zadanie z niego przeniesione znika z kopii pozostałych osób.</li>
+<li>Udostępnianie działa, gdy aplikacja jest otwarta, a na telefonach, gdy jest na ekranie.</li>
+<li><span class="path">Przestań udostępniać</span> w ustawieniach udostępniania projektu odłącza Cię od wspólnego pliku; zadania zostają na Twoim urządzeniu.</li>
+<li>Folderów aplikacji Dropbox nie da się udostępniać, więc udostępnianie wymaga WebDAV.</li>
+</ul>

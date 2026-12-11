@@ -1,0 +1,64 @@
+<!--
+title: Synchronizacja z Kalendarzem Google i CalDAV
+nav: Synchronizacja z Kalendarzem Google
+new: 0.5.7
+seo: Darmowa synchronizacja Dolisty z Kalendarzem Google
+description: Dwukierunkowa synchronizacja dowolnego widoku kalendarza Dolisty z Kalendarzem Google, iCloud, Fastmail lub Nextcloud, z zadaniami z godziną i wielodniowymi, bez płatnego API.
+-->
+<p>Dolisty 0.5.7 potrafi utrzymywać dowolny widok kalendarza w zgodzie z kalendarzem w Google, iCloud, Fastmail, Nextcloud lub na dowolnym innym serwerze CalDAV. Otwórz <span class="path">Nadchodzące</span> w widoku kalendarza, zsynchronizuj je, a te zadania pojawią się w Kalendarzu Google na telefonie, w przeglądarce i w każdej aplikacji, która go czyta. Zmiany, które tam wprowadzisz, wracają do Dolisty. Dolisty łączy się z Google tak, jak aplikacje kalendarza robiły to od zawsze (przez CalDAV, z hasłem aplikacji), a nie przez płatne Calendar API Google, i nie potrzebuje serwera Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac i Linux">
+<p>Synchronizacja kalendarza jest w aplikacji na komputer. Działa, gdy Dolisty jest otwarte.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefony i przeglądarka">
+<p>Synchronizacja kalendarza jest dostępna tylko w aplikacjach na Windows, Mac i Linux. Skonfiguruj ją na komputerze: synchronizowane zadania pojawią się wtedy także w Kalendarzu Google na telefonie. Jeśli korzystasz z <a href="/docs/sync/cloud-sync">synchronizacji w chmurze</a>, ustawienia synchronizacji kalendarza trafiają na Twoje inne komputery w zaszyfrowanym pliku.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Zacznij od widoku kalendarza</h2>
+<ol class="steps">
+<li>Otwórz listę, którą chcesz mieć w kalendarzu, np. <span class="path">Nadchodzące</span>, projekt, etykietę lub zapisany filtr, i przełącz ją na <a href="/docs/views/calendar">widok kalendarza</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kliknij <span class="path">Synchronizuj…</span> na prawym końcu paska kalendarza i wybierz <span class="path">Synchronizuj z Kalendarzem Google…</span> lub <span class="path">Synchronizuj z iCloud, Fastmail, Nextcloud lub CalDAV…</span>.</li>
+<li>Dolisty otworzy <span class="path">Ustawienia → Synchronizacja kalendarza</span> z tym widokiem już wybranym w polu <span class="path">Widok kalendarza</span> i usługą w polu <span class="path">Synchronizuj z</span>.</li>
+</ol>
+<p>Gdy widok jest synchronizowany, jego przycisk ma napis <span class="path">Zsynchronizowano · N</span>. Możesz też zacząć od <span class="path">Ustawienia → Synchronizacja kalendarza</span> i tam wybrać widok: Wszystkie zadania, Nadchodzące, Dzisiaj, Skrzynka, Kiedyś, dowolny projekt, dowolny zapisany filtr lub dowolna etykieta.</p>
+
+<h2>Łączenie z Kalendarzem Google</h2>
+<p>Google wpuszcza aplikacje kalendarza za pomocą <em>hasła aplikacji</em>, osobnego hasła tylko dla Dolisty, które możesz w każdej chwili unieważnić. Jest darmowe i nie wymaga projektu Google Cloud.</p>
+<ol class="steps">
+<li>Włącz weryfikację dwuetapową na koncie Google, jeśli nie jest jeszcze włączona. Następnie kliknij <span class="path">Utwórz hasło aplikacji</span> w Dolisty, co otworzy <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, i utwórz hasło o nazwie Dolisty.</li>
+<li>Wypełnij pola <span class="path">Adres Gmail</span> i <span class="path">Hasło aplikacji</span>.</li>
+<li>Opcjonalnie, dla kalendarzy innych niż główny: otwórz <span class="path">Wybierz kalendarze do synchronizacji</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), zaznacz kalendarze i kliknij <span class="path">Zapisz</span>. Następnie wklej ich identyfikatory w polu <span class="path">Inne kalendarze</span>, po jednym w linii. Identyfikator kalendarza znajdziesz w Kalendarzu Google w <span class="path">Ustawienia → wybrany kalendarz → Integracja kalendarza → Identyfikator kalendarza</span>. Główny kalendarz zostanie znaleziony bez tego kroku.</li>
+<li>Kliknij <span class="path">Znajdź kalendarze</span>.</li>
+<li>Wybierz kalendarz Google dla wybranego widoku i kliknij <span class="path">Włącz synchronizację kalendarza</span>.</li>
+</ol>
+<p>Aby zsynchronizować naraz kilka projektów, każdy z własnym kalendarzem Google, użyj zamiast tego sekcji <span class="path">Projekty i ich kalendarze Google</span>: zaznacz projekty, wybierz kalendarz dla każdego i kliknij <span class="path">Zacznij synchronizować zaznaczone projekty</span>. <span class="path">Nowy projekt dla:</span> tworzy projekt Dolisty dla kalendarza Google, który jeszcze go nie ma.</p>
+<div class="callout warn"><p><b>Warto wiedzieć.</b> Kalendarze Google przechowują tylko wydarzenia, bez zadań do zrobienia. Nowe kalendarze Google trzeba najpierw utworzyć w Kalendarzu Google. Konta służbowe i szkolne często blokują hasła aplikacji; zapytaj administratora albo użyj <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">żywego pliku .ics</a>. Jeśli Google kiedyś odrzuci połączenie, Dolisty poinformuje o tym i zaproponuje żywy plik.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud i inne serwery CalDAV</h2>
+<p>Wybierz usługę w polu <span class="path">Synchronizuj z</span>, zaloguj się nazwą konta i hasłem aplikacji (iCloud i Fastmail tworzą je w ustawieniach konta, Nextcloud w <span class="path">Ustawienia → Bezpieczeństwo</span>), kliknij <span class="path">Znajdź kalendarze</span>, wybierz kalendarz i kliknij <span class="path">Włącz synchronizację kalendarza</span>. <span class="path">Inny CalDAV</span> prosi dodatkowo o adres serwera.</p>
+
+<h2>Co jest synchronizowane</h2>
+<ul>
+<li>Zadania z synchronizowanego widoku i nic poza nimi.</li>
+<li>Tytuł, notatki, data i godzina, długość, priorytet, etykiety (jako kategorie) i powtarzanie.</li>
+<li>Zadania z godziną stają się wydarzeniami o ich <a href="/docs/tasks/dates-and-repeats#durations">długości</a>. Zadania tylko z datą stają się wydarzeniami całodniowymi. Zadanie z czasem trwania kilku dni albo z terminem ostatecznym późniejszym niż data staje się wydarzeniem obejmującym te dni.</li>
+<li>Zmiany w dowolnej z aplikacji: przeniesienie wydarzenia zmienia datę i godzinę zadania, zmiana nazwy zmienia nazwę zadania. Gdy zmieniono obie strony, wygrywa nowsza zmiana.</li>
+</ul>
+<p>Dolisty sprawdza zmiany co 60 sekund i wysyła Twoje zmiany około 3 sekund po ich wprowadzeniu. Każda synchronizacja ma przyciski <span class="path">Synchronizuj teraz</span> i <span class="path">Stop</span>. Zatrzymanie zostawia kalendarz bez zmian.</p>
+
+<h2>Wydarzenia jako zadania</h2>
+<p><span class="path">Ustawienia → Synchronizacja kalendarza → Wydarzenia kalendarza</span> decyduje, co dzieje się z wydarzeniami utworzonymi w drugiej aplikacji:</p>
+<ul>
+<li><b>Pokazuj je obok zadań</b> (domyślnie): pojawiają się wyszarzone w widokach kalendarza Dolisty, tak jak <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">obserwowane kalendarze</a>.</li>
+<li><b>Każde wydarzenie to zadanie</b>: każde wydarzenie w synchronizowanym kalendarzu staje się zadaniem, a każde zadanie z datą jest wydarzeniem (całodniowym, jeśli nie ma godziny). Odhaczenie zadania zostawia jego wydarzenie.</li>
+</ul>
+
+<h2>Pytania</h2>
+<details class="faq"><summary>Czy synchronizacja z Kalendarzem Google coś kosztuje?</summary>
+<p>Nie. Dolisty korzysta z dostępu CalDAV, który ma każde konto Google, z hasłem aplikacji, a nie z płatnego Calendar API Google, i nie ma po drodze żadnego serwera Dolisty.</p></details>
+<details class="faq"><summary>Dlaczego Dolisty potrzebuje hasła aplikacji, a nie mojego hasła Google?</summary>
+<p>Google nie pozwala aplikacjom logować się do kalendarzy zwykłym hasłem. Hasło aplikacji działa tylko do tego celu, można je w każdej chwili unieważnić na myaccount.google.com/apppasswords i jest przechowywane na Twoim komputerze (oraz w zaszyfrowanym pliku synchronizacji w chmurze, jeśli z niej korzystasz).</p></details>
+<details class="faq"><summary>Czy mogę synchronizować na telefonie?</summary>
+<p>Synchronizacja kalendarza działa w aplikacji na komputer. Synchronizowane wydarzenia pojawiają się w Kalendarzu Google na telefonie jak wszystkie inne wydarzenia, a Twoje zadania trafiają do aplikacji Dolisty na telefon przez <a href="/docs/sync">własną synchronizację Dolisty</a>.</p></details>

@@ -1,0 +1,64 @@
+<!--
+title: Sincronização com o Google Agenda e CalDAV
+nav: Sincronização com o Google Agenda
+new: 0.5.7
+seo: Sincronize o Dolisty com o Google Agenda, de graça
+description: Sincronização nos dois sentidos de qualquer visualização de calendário do Dolisty com Google Agenda, iCloud, Fastmail ou Nextcloud, sem API paga.
+-->
+<p>O Dolisty 0.5.7 pode manter qualquer visualização de calendário em dia com uma agenda no Google, iCloud, Fastmail, Nextcloud ou qualquer outro servidor CalDAV. Abra <span class="path">Próximas</span> na visualização em calendário, sincronize, e essas tarefas aparecem no Google Agenda no seu celular, na web e em todo app que o lê. As mudanças que você fizer lá voltam para o Dolisty. Ele conversa com o Google como os apps de agenda sempre fizeram (CalDAV, com uma senha de app), e não pela Calendar API paga do Google, e não precisa de servidor do Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac e Linux">
+<p>A sincronização de agenda fica no app para computador. Ela roda enquanto o Dolisty estiver aberto.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Celulares e web">
+<p>A sincronização de agenda existe só nos apps para Windows, Mac e Linux. Configure-a em um computador: as tarefas sincronizadas também aparecem depois no Google Agenda do seu celular. Se você usa a <a href="/docs/sync/cloud-sync">sincronização na nuvem</a>, as configurações da sincronização de agenda vão para os seus outros computadores dentro do arquivo criptografado.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Comece por uma visualização de calendário</h2>
+<ol class="steps">
+<li>Abra a lista que você quer na sua agenda, como <span class="path">Próximas</span>, um projeto, uma etiqueta ou um filtro salvo, e mude-a para a <a href="/docs/views/calendar">visualização em calendário</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Clique em <span class="path">Sincronizar…</span>, na ponta direita da barra do calendário, e escolha <span class="path">Sincronizar com o Google Agenda…</span> ou <span class="path">Sincronizar com iCloud, Fastmail, Nextcloud ou CalDAV…</span>.</li>
+<li>O Dolisty abre <span class="path">Configurações → Sincronização de agenda</span> com essa visualização já escolhida em <span class="path">Visualização em calendário</span>, e o serviço em <span class="path">Sincronizar com</span>.</li>
+</ol>
+<p>Depois que uma visualização sincroniza, o botão dela mostra <span class="path">Sincronizado · N</span>. Você também pode começar em <span class="path">Configurações → Sincronização de agenda</span> e escolher a visualização lá: Todas as tarefas, Próximas, Hoje, Caixa de entrada, Algum dia, qualquer projeto, qualquer filtro salvo ou qualquer etiqueta.</p>
+
+<h2>Conecte o Google Agenda</h2>
+<p>O Google deixa apps de agenda entrarem com uma <em>senha de app</em>, uma senha separada só para o Dolisty, que você pode revogar a qualquer momento. É gratuito e não precisa de projeto no Google Cloud.</p>
+<ol class="steps">
+<li>Ative a verificação em duas etapas na sua Conta do Google, se ainda não estiver ativada. Depois clique em <span class="path">Criar uma senha de app</span> no Dolisty, que abre <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, e crie uma com o nome Dolisty.</li>
+<li>Preencha <span class="path">Endereço do Gmail</span> e <span class="path">Senha de app</span>.</li>
+<li>Opcional, para agendas além da principal: abra <span class="path">Escolher agendas para sincronizar</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), marque as agendas e clique em <span class="path">Salvar</span>. Depois cole os IDs delas em <span class="path">Outras agendas</span>, um por linha. Você encontra o ID de uma agenda no Google Agenda em <span class="path">Configurações → a agenda → Integrar agenda → ID da agenda</span>. Sua agenda principal é encontrada sem esse passo.</li>
+<li>Clique em <span class="path">Procurar agendas</span>.</li>
+<li>Escolha a agenda do Google para a visualização escolhida e clique em <span class="path">Iniciar a sincronização de agenda</span>.</li>
+</ol>
+<p>Para sincronizar vários projetos de uma vez, cada um com a própria agenda do Google, use <span class="path">Projetos e suas agendas do Google</span>: marque os projetos, escolha uma agenda para cada um e clique em <span class="path">Começar a sincronizar os projetos marcados</span>. <span class="path">Novo projeto para:</span> cria um projeto no Dolisty para uma agenda do Google que ainda não tem um.</p>
+<div class="callout warn"><p><b>Bom saber.</b> As agendas do Google guardam só eventos, não tarefas. Novas agendas do Google precisam ser criadas primeiro no Google Agenda. Contas de trabalho e de escola costumam bloquear senhas de app; fale com o administrador, ou use um <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">arquivo .ics ao vivo</a>. Se o Google recusar a conexão, o Dolisty avisa e sugere o arquivo ao vivo.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud e outros servidores CalDAV</h2>
+<p>Escolha o serviço em <span class="path">Sincronizar com</span>, entre com o nome da sua conta e uma senha de app (o iCloud e o Fastmail criam uma nas configurações da conta; o Nextcloud em <span class="path">Configurações → Segurança</span>), clique em <span class="path">Procurar agendas</span>, escolha uma e clique em <span class="path">Iniciar a sincronização de agenda</span>. <span class="path">Outro CalDAV</span> também pede o endereço do servidor.</p>
+
+<h2>O que é sincronizado</h2>
+<ul>
+<li>As tarefas da visualização que você sincronizou, e nada além disso.</li>
+<li>Título, notas, data e horário, duração, prioridade, etiquetas (como categorias) e repetições.</li>
+<li>As tarefas com horário viram eventos com a <a href="/docs/tasks/dates-and-repeats#durations">duração</a> delas. As tarefas só com data viram eventos de dia inteiro. Uma tarefa com duração de vários dias, ou com prazo depois da data, vira um evento que ocupa esses dias.</li>
+<li>Edições em qualquer um dos apps: mover um evento muda a data e o horário da tarefa, renomeá-lo renomeia a tarefa. Quando os dois lados mudaram, a edição mais recente vence.</li>
+</ul>
+<p>O Dolisty procura mudanças a cada 60 segundos e envia suas edições cerca de 3 segundos depois que você as faz. Cada sincronização tem <span class="path">Sincronizar agora</span> e <span class="path">Parar</span>. Parar deixa a agenda como está.</p>
+
+<h2>Eventos como tarefas</h2>
+<p><span class="path">Configurações → Sincronização de agenda → Eventos da agenda</span> decide o que acontece com os eventos criados no outro app:</p>
+<ul>
+<li><b>Mostrar ao lado das tarefas</b> (o padrão): eles aparecem em cinza nas visualizações de calendário do Dolisty, como as <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">agendas que você segue</a>.</li>
+<li><b>Todo evento é uma tarefa</b>: todo evento em uma agenda sincronizada vira uma tarefa, e toda tarefa com data é um evento (de dia inteiro quando não tem horário). Marcar uma tarefa como feita mantém o evento dela.</li>
+</ul>
+
+<h2>Perguntas</h2>
+<details class="faq"><summary>A sincronização com o Google Agenda custa alguma coisa?</summary>
+<p>Não. O Dolisty usa o acesso CalDAV que toda Conta do Google tem, com uma senha de app, e não a Calendar API paga do Google, e não há servidor do Dolisty no meio.</p></details>
+<details class="faq"><summary>Por que o Dolisty precisa de uma senha de app e não da minha senha do Google?</summary>
+<p>O Google não deixa os apps entrarem nas agendas com a sua senha normal. Uma senha de app só serve para isso, pode ser revogada a qualquer momento em myaccount.google.com/apppasswords e fica guardada no seu computador (e no seu arquivo criptografado da sincronização na nuvem, se você usar uma).</p></details>
+<details class="faq"><summary>Posso sincronizar no celular?</summary>
+<p>A sincronização de agenda roda no app para computador. Os eventos sincronizados aparecem no Google Agenda do seu celular como quaisquer outros eventos, e suas tarefas chegam ao app do Dolisty para celular pela <a href="/docs/sync">própria sincronização do Dolisty</a>.</p></details>

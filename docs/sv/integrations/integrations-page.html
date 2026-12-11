@@ -1,0 +1,41 @@
+<!--
+title: Sidan Integrationer
+nav: Sidan Integrationer
+new: 0.5.7
+seo: Sidan Integrationer i Dolisty
+description: En sida i Dolistys sidofält för alla kopplingar: AI-appar (MCP), webhooks, kalendrar, synk, assistenten, kommandoraden och import.
+-->
+<p>Dolisty 0.5.7 samlar allt som appen kopplas till på en sida. Klicka på <span class="path">Integrationer</span>, med kontaktikonen, i sidofältet. I ett brett fönster ligger den längst ner i sidofältet, precis ovanför <span class="path">Inställningar</span>; i ett smalt fönster eller i den utdragbara sidopanelen kommer den efter PLAN-sidorna. Inställningar har också knappen <span class="path">Öppna Integrationer</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Sidan Integrationer: nio kort för AI-appar (MCP), Webhooks, Kalendrar, Molnsynk, Synka via wifi, Ollama-assistent, Webbläsare och e-post, Kommandorad och länkar samt Import och export, vart och ett med märket På, Av eller Redo"><figcaption>Sidan Integrationer i datorappen. Klicka på ett kort för att öppna dess inställningar under korten.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac och Linux">
+<p>Alla nio kort fungerar på datorn.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webbappen har också sidan. Kort för sådant som bara datorappen kan göra, som AI-appar och Synka via wifi, visar <em>Bara datorappen</em> eller <em>Inte i webbappen</em>. Kortet för kommandoraden visar i stället webbappens adress med <code>?add&amp;text=</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android och iPhone">
+<p>Mobilapparna har inte sidan Integrationer. Molnsynk, Wi-Fi-synk och assistenten finns i mobilens Inställningar.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Korten</h2>
+<p>Varje kort beskriver på en rad vad det gör och har ett märke som visar dess status: <b>På</b>, <b>Av</b>, <b>Redo</b> (fungerar utan inställning), <b>Bara datorappen</b> eller <b>Inte i webbappen</b>.</p>
+<table>
+<thead><tr><th>Kort</th><th>Vad det gör</th><th>Läs mer</th></tr></thead>
+<tbody>
+<tr><td>AI-appar (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio och Codex läser och hanterar dina uppgifter. Bara på datorn.</td><td><a href="/docs/integrations/claude-mcp">AI-appar och Claude (MCP)</a></td></tr>
+<tr><td>Webhooks</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack och Discord får veta om ändringar.</td><td><a href="/docs/integrations/webhooks">Webhooks</a></td></tr>
+<tr><td>Kalendrar</td><td>En statusrad, <span class="path">Öppna kalenderinställningar</span> och export till <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Kalenderflöden</a>, <a href="/docs/integrations/google-calendar">Synk med Google Kalender</a></td></tr>
+<tr><td>Molnsynk</td><td>Dropbox eller WebDAV, med inställningarna direkt på plats.</td><td><a href="/docs/sync/cloud-sync">Molnsynk</a></td></tr>
+<tr><td>Synka via wifi</td><td>Öppnar inställningarna för Wi-Fi-synk. Bara på datorn.</td><td><a href="/docs/sync/wifi-sync">Wi-Fi-synk</a></td></tr>
+<tr><td>Ollama-assistent</td><td>Assistentens inställningar, direkt på plats.</td><td><a href="/docs/integrations/assistant">Assistent</a></td></tr>
+<tr><td>Webbläsare och e-post</td><td>Bokmärket Spara i Dolisty och att släppa <code>.eml</code>-filer.</td><td><a href="/docs/integrations/save-from-other-apps">Spara från andra appar</a></td></tr>
+<tr><td>Kommandorad och länkar</td><td>Exempel med <code>dolisty</code> och <code>dolisty:add</code>-länkar.</td><td><a href="/docs/integrations/command-line">Kommandorad</a></td></tr>
+<tr><td>Import och export</td><td><span class="path">Importera…</span>, export till CSV och JSON.</td><td><a href="/docs/data/import">Import</a>, <a href="/docs/data/export-and-backups">Export</a></td></tr>
+</tbody>
+</table>
+<p>Allt på sidan körs från din egen enhet. Ingenting går via en Dolisty-server.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Sidan Integrationer i ett mörkt tema"><figcaption>Samma sida i ett mörkt tema.</figcaption></figure>
+<div class="callout"><p><b>Saknar du en integration?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Föreslå en på GitHub</a>. Dolisty lägger bara till integrationer som fungerar utan Dolisty-konto eller Dolisty-server.</p></div>

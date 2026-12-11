@@ -1,0 +1,33 @@
+<!--
+title: Aplikasi web
+seo: Aplikasi web Dolisty: pasang dan pakai secara offline
+description: Pakai Dolisty di peramban apa pun di dolisty.app/app: apa yang disimpan dan di mana, cara memasangnya sebagai aplikasi, dan apa yang hanya bisa dilakukan aplikasi desktop dan ponsel.
+-->
+<p><a href="https://dolisty.app/app/">dolisty.app/app</a> adalah aplikasi desktop yang dikompilasi ke WebAssembly. Aplikasi ini memiliki tampilan, tambah cepat, jendela tugas, peta pikiran, tema, mode permainan, dan bahasa yang sama, di peramban modern apa pun, di komputer maupun ponsel.</p>
+
+<h2>Tempat tugas Anda disimpan</h2>
+<p>Hanya di peramban itu, di penyimpanan lokalnya, dengan format JSON yang sama seperti <code>data.json</code> di desktop. Tidak ada server dan tidak ada akun: tidak ada yang dikirim ke dolisty.app. Itu juga berarti:</p>
+<ul>
+<li>Menghapus data situs dolisty.app di peramban akan menghapus tugas Anda. Simpan <a href="/docs/data/export-and-backups">cadangan</a>, atau nyalakan <a href="/docs/sync/cloud-sync">sinkronisasi cloud</a>.</li>
+<li>Peramban lain, atau jendela pribadi, dimulai dalam keadaan kosong.</li>
+<li>Safari menghapus penyimpanan situs yang tidak Anda buka selama tujuh hari, kecuali aplikasi web ditambahkan ke Layar Utama atau Dock. Tambahkan saja.</li>
+</ul>
+
+<h2>Pasang aplikasinya</h2>
+<p>Setelah dipasang, aplikasi web terbuka di jendelanya sendiri, berfungsi offline, dan mempertahankan penyimpanannya. Di Chrome atau Edge, klik ikon pasang di bilah alamat. Di Safari pada iPhone atau iPad, ketuk <span class="path">Share → Add to Home Screen</span>; di Mac, <span class="path">File → Add to Dock</span>. Di Android, <span class="path">⋮ → Install app</span>.</p>
+
+<h2>Yang berfungsi di peramban</h2>
+<ul>
+<li><b>Pengingat</b> muncul di dalam aplikasi dengan suara, dan sebagai notifikasi sistem saat tab berada di latar belakang setelah Anda mengizinkannya. Di iPhone, tambahkan aplikasi ke Layar Utama terlebih dahulu; peramban tidak bisa mengingatkan Anda saat halaman ditutup.</li>
+<li><b>Pengingat lokasi</b> berbunyi saat aplikasi terbuka di ponsel.</li>
+<li><b>Input suara:</b> tombol mikrofon di kolom tambah memakai pengenalan suara peramban, jika peramban memilikinya (Chrome, Edge, Safari).</li>
+<li><b>Berbagi ke Dolisty:</b> aplikasi web yang terpasang di Android muncul di lembar berbagi, dan <a href="/docs/integrations/save-from-other-apps">bookmark Simpan ke Dolisty</a> bisa membukanya.</li>
+<li><b>Sinkronisasi cloud</b> lewat penyimpanan <a href="/docs/sync/cloud-sync">Dropbox atau WebDAV</a> Anda menjaganya tetap selaras dengan perangkat Anda yang lain.</li>
+<li><b>Asisten</b> berfungsi dengan Ollama di komputer yang sama; jalankan Ollama dengan <code>OLLAMA_ORIGINS=https://dolisty.app</code>. Lihat <a href="/docs/integrations/assistant">Asisten</a>.</li>
+</ul>
+
+<h2>Yang hanya bisa dilakukan aplikasi</h2>
+<p>Peramban tidak mengizinkan halaman web melakukan hal-hal berikut, jadi aplikasi web tidak memilikinya: <a href="/docs/sync/wifi-sync">sinkronisasi Wi-Fi</a> (gunakan sinkronisasi cloud sebagai gantinya), pintasan tambah cepat global, ikon baki sistem, <a href="/docs/integrations/command-line">baris perintah</a>, <a href="/docs/integrations/claude-mcp">Claude (MCP)</a>, dan menulis file ke folder (ekspor otomatis dan file <code>.ics</code>).</p>
+
+<h2>Coba dengan data contoh</h2>
+<p><a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a> membuka tugas demo yang dipakai di dokumentasi ini tanpa menyentuh tugas Anda sendiri: apa pun yang Anda lakukan di sana tidak disimpan.</p>

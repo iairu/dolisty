@@ -1,0 +1,44 @@
+<!--
+title: スマートフォンアプリ
+seo: Dolisty の Android・iPhone アプリ
+description: Dolisty の Android・iPhone ネイティブアプリ。リスト、音声付きクイック追加、アプリを閉じても届くリマインダー、場所リマインダー、ウィジェット、同期。
+-->
+<p>Android アプリ(Kotlin と Jetpack Compose)と iPhone・iPad アプリ(SwiftUI)は、デスクトップアプリと同じ Rust のコードの上に作られたネイティブアプリです。クイック追加、繰り返しのルール、リマインダー、翻訳、同期はどこでも同じコードなので、タスクはどのデバイスでも同じように表示され、同じように動作します。スマートフォンへの導入方法は<a href="/docs/getting-started/install">インストール</a>を参照してください。</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Android の今日。期限切れのタスクと今日のタスク"><img src="/assets/docs/android-task.webp" alt="Android のタスク。メモ、日付、締め切り、所要時間、繰り返し"><img src="/assets/docs/android-board.webp" alt="Android でボード表示したプロジェクト"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone と iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="iPhone の今日"><img src="/assets/docs/ios-task.webp" alt="iPhone のタスク。メモと日付"><img src="/assets/docs/ios-mindmap.webp" alt="iPhone でのタスクのマインドマップ"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>主な機能</h2>
+<ul>
+<li><b>すべてのリスト:</b>インボックス、今日、近日中、いつか、ログブック、プロジェクト、保存したフィルター、タグ。サブタスク、検索、リスト・ボード・カレンダー・マトリックス・タイムラインの各ビューにも対応しています。</li>
+<li><b>クイック追加</b>は読み取った内容をリアルタイムでプレビューします。タスク画面では、日付と時刻、繰り返し、締め切り、所要時間、優先度、プロジェクト、タグ、リマインダー、場所、サブタスク、マインドマップを設定できます。</li>
+<li>タスクを<b>スワイプ</b>すると、完了または削除できます。</li>
+<li><b>音声入力</b>は端末上で認識されます。マイクをタップして「call Anna tomorrow at 9 a.m. priority one」のように話すと、「priority one」は <code>p1</code> に、「9 a.m.」は <code>9am</code> になります。</li>
+<li><b>アプリを閉じていても届くリマインダー:</b>今後2週間分のリマインダーがシステムに渡され、通知には<span class="path">完了</span>ボタンが付きます。</li>
+<li>ある場所に着いたときや離れたときに通知する<b>場所リマインダー</b>。<a href="/docs/tasks/reminders#location-reminders">場所リマインダー</a>を参照してください。</li>
+<li><b>集中、習慣、カルマ、統計</b>はデスクトップ版と同じです。</li>
+<li><b>テーマ</b>と23の言語すべて。</li>
+</ul>
+
+<h2>Android だけの機能</h2>
+<ul>
+<li><b>ホーム画面ウィジェット:</b>ホーム画面を長押しして<span class="path">ウィジェット → Dolisty</span>を選びます。今日のタスクが表示され、丸をタップすると完了、<span class="path">+</span> をタップするとタスクを追加できます。</li>
+<li><b>Dolisty への共有:</b>どのアプリからでも、Web ページ、メール、メッセージを Dolisty に共有すると、インボックスに入ります。</li>
+<li><b>Wi-Fi 同期はコンピューターを自動で見つけます。</b>Android にはまだ<a href="/docs/sync/cloud-sync">クラウド同期</a>がありません。Wi-Fi 同期を使うか、インストールした Web アプリでクラウド同期を使ってください。</li>
+</ul>
+
+<h2>iPhone と iPad だけの機能</h2>
+<ul>
+<li>Dropbox または WebDAV による<b>クラウド同期</b>。</li>
+<li>iOS 26 以降での <b>Liquid Glass</b>。</li>
+<li><a href="/docs/sync/wifi-sync">Wi-Fi 同期</a>では、デスクトップ版の<span class="path">設定 → コンピューター間の同期</span>に表示されるコンピューターのアドレスを入力します。iOS では、アプリがネットワーク上で互いを自動的に見つけることができないためです。</li>
+</ul>
+
+<h2>バックアップと移行</h2>
+<p>スマートフォンの設定から、デスクトップ版と同じ形式の JSON バックアップをエクスポート・インポートできます。スマートフォンを買い替えるときや、同期を設定せずにデスクトップのタスクをスマートフォンで使い始めたいときに便利です。</p>

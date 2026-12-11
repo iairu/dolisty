@@ -1,0 +1,51 @@
+<!--
+title: Filters en de zoektaal
+nav: Opgeslagen filters
+seo: Opgeslagen filters en de zoektaal voor filters
+description: Bewaar elke zoekopdracht als lijst in de zijbalk met de zoektaal van Dolisty: datums, deadlines, prioriteiten, projecten, labels, toewijzingen, gecombineerd met en, of, niet.
+-->
+<p>Een filter is een opgeslagen zoekopdracht die in de zijbalk staat als een eigen lijst: <em>dringend werk</em>, <em>wachten op anderen</em>, <em>snelle successen</em>. De taken komen uit alle projecten en worden bijgewerkt als taken veranderen.</p>
+
+<h2>Een filter maken</h2>
+<ol class="steps">
+<li>Klik op <span class="path">+ Filter</span> in de zijbalk.</li>
+<li>Geef het een naam en typ een zoekopdracht. Het venster telt de overeenkomende taken terwijl je typt.</li>
+<li>Of begin met een kant-en-klaar filter: <span class="path">Urgent</span>, <span class="path">Deze week</span>, <span class="path">Deadlines binnenkort</span>, <span class="path">Snelle successen</span>, <span class="path">Zonder datum</span>, <span class="path">Wachtend</span> of <span class="path">Aan mij toegewezen</span>.</li>
+<li>Klik op <span class="path">Filter opslaan</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Het venster Nieuw filter met een naam, de zoekopdracht (today | overdue) &amp; p1, het aantal overeenkomende taken, hulp bij de syntaxis en kant-en-klare filters" style="width:min(100%,560px)"></figure>
+<p>Klik met rechts op een filter in de zijbalk voor <span class="path">Filter bewerken</span> of <span class="path">Filter verwijderen</span>. Filters werken ook op de <a href="/docs/integrations/command-line">opdrachtregel</a> (<code>dolisty list "@work &amp; p1"</code>) en in <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>De zoektaal</h2>
+<p>Combineer voorwaarden met <code>&amp;</code> (en), <code>|</code> (of) en <code>!</code> (niet), en groepeer ze met haakjes.</p>
+<table>
+<thead><tr><th>Voorwaarde</th><th>Vindt</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Op datum</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>Gepland binnen die periode</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Gepland op, voor of na een datum</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Op deadline</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Op prioriteit</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>In een project of een sectie</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Op label</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Op toegewezen persoon, in <a href="/docs/sync/shared-projects">gedeelde projecten</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Herhalend, geparkeerd, of subtaken</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Taken met notities, bestanden of opmerkingen</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Met of zonder tijd, met een duur</td></tr>
+<tr><td><code>completed</code></td><td>Voltooide taken (anders alleen open taken)</td></tr>
+<tr><td><code>search: words</code>, of andere woorden</td><td>Taken waarvan de titel of notities die woorden bevatten</td></tr>
+</tbody>
+</table>
+
+<h2>Voorbeelden</h2>
+<table>
+<thead><tr><th>Zoekopdracht</th><th>Toont</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Dringend en belangrijk, nu</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Taken met het label work buiten het project Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Naderende deadlines</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Taken met een duur die nog ingepland moeten worden</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Waar je op wacht</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Taken waar nog niemand naar heeft gekeken</td></tr>
+</tbody>
+</table>

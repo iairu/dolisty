@@ -1,0 +1,72 @@
+<!--
+title: Komut satırı
+seo: Dolisty komut satırı (CLI) başvurusu
+description: Dolisty'yi PowerShell, Terminal veya bir betikten kullanın: hızlı ekleme sözdizimiyle görev ekleyin, filtrelerle listeleyin, tamamlayın, içe aktarın; CSV, metin ve .ics dışa aktarın.
+-->
+<p>Pencereyi açan aynı <code>dolisty</code> programı, aynı veri dosyası üzerinde bir terminalde veya betikte de çalışır. Açık bir pencere değişiklikleri kendiliğinden alır.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Komutlar</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Bir görev ekler. <a href="/docs/tasks/quick-add">Hızlı ekleme sözdizimi</a> çalışır: tarihler, saatler, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Açık görevleri listeler: <code>today</code> (varsayılan), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code> ya da <code>"p1 | (today &amp; @work)"</code> gibi bir <a href="/docs/organize/filters">filtre sorgusu</a>. Her satır görevin kısa kimliğiyle başlar.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Kimliğinin ilk karakterleriyle bir görevi tamamlar.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Bir Todoist, TickTick veya To Do/Outlook CSV'sini, bir <code>.ics</code> dosyasını, bir <code>.txt</code> veya <code>.md</code> listesini ya da bir Dolisty yedeğini veya CSV'sini içe aktarır. Bkz. <a href="/docs/data/import">İçe aktarma</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Tarihi olan görevleri bir iCalendar dosyasına yazar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Tüm görevleri, yeniden içe aktarılabilen bir CSV'ye yazar.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Açık görevleri tireli, sekmeyle girintili bir liste olarak yazar.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Bir dosyadan veya standart girdiden tireli ya da girintili bir liste ekler.</td></tr>
+<tr><td><code>mcp</code></td><td>Claude ve diğer yapay zekâ uygulamaları için <a href="/docs/integrations/claude-mcp">MCP sunucusunu</a> çalıştırır (yalnızca Entegrasyonlar'da açıldığında).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Yardım ve sürüm.</td></tr>
+</tbody>
+</table>
+
+<h2>Platformunuzda çalıştırma</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>0.5.7 sürümünde yeni.</b> Kurulum dosyası <code>C:\Program Files\Dolisty\</code> klasörünü sistem <code>PATH</code> değişkenine ekler (ve kaldırdığınızda yeniden çıkarır); böylece <code>dolisty</code> PowerShell, Windows Terminal ve Komut İstemi'nde çalışır. Komutun bitmesini bekler, çıktısını aynı pencerede yazdırır ve çıkış kodunu betiğinize geri iletir.</p></div>
+<p>Kurulumdan sonra <em>yeni</em> bir terminal penceresi açın, çünkü zaten açık olan pencereler değişikliği görmez; ardından <code>dolisty help</code> yazın.</p>
+<p>PowerShell hâlâ <em>The term 'dolisty' is not recognized</em> diyorsa aşağıda açıklanan düğmeyi kullanın ya da programı tam yoluyla çağırın:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Program uygulamanın içindedir. Ayarlar'da (aşağıda) onu <code>/usr/local/bin/dolisty</code> konumuna bağlayan <span class="path">dolisty komutunu ekle</span> öğesine tıklayın. macOS yönetici parolanızı isteyebilir. Ardından yeni bir Terminal penceresi açın ve <code>dolisty help</code> yazın.</p>
+<p>Aynısını elle yapmak için:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p><code>.deb</code> paketi <code>/usr/bin/dolisty</code> dosyasını kurar; yapacak bir şey yoktur. AppImage ile Ayarlar'da (aşağıda) <span class="path">dolisty komutunu ekle</span> öğesine tıklayın. Bu, <code>~/.local/bin/dolisty</code> bağlantısını AppImage'a yönlendirir. <code>~/.local/bin</code> henüz <code>PATH</code> değişkeninizde değilse <code>~/.profile</code> dosyasına bir satır ekler; bir kez oturumu kapatıp yeniden açmanız gerekir.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefonlar ve web">
+<p>Komut satırı yalnızca Windows, Mac ve Linux'tadır. Başka yerlerdeki betiklerden görev eklemek için bir <code>dolisty:add?title=…</code> bağlantısı veya <code>https://dolisty.app/app/?add&amp;title=…</code> açın; bkz. <a href="/docs/integrations/save-from-other-apps">Diğer uygulamalardan kaydetme</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ayarlar'dan kurma</h2>
+<p>Windows, Mac ve Linux'ta <span class="path">Ayarlar → Terminal komutu</span>, bir terminalin Dolisty'yi bulup bulamadığını gösterir:</p>
+<ul>
+<li><b>Hazır: yeni bir terminal bu Dolisty kopyasını çalıştırır.</b> Yapacak bir şey yok. Daha sonra bir şey bunu değiştirirse diye düğmede <span class="path">Onar</span> yazar.</li>
+<li><b>Bir terminal başka bir Dolisty kopyasını çalıştırıyor</b>, ardından onun yolu. Daha eski bir kurulum <code>PATH</code> değişkeninizde önce gelir. Komutu bu kopyaya yönlendirmek için düğmeye tıklayın.</li>
+<li><b>Ayarlanmadı: terminal henüz dolisty komutunu bulamıyor.</b> <span class="path">dolisty komutunu ekle</span> öğesine tıklayın.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Ayarlar'da 'Ayarlanmadı: terminal henüz dolisty komutunu bulamıyor.' yazan ve dolisty komutunu ekle düğmesi bulunan Terminal komutu bölümü"><figcaption>Komut kurulmadan önce Ayarlar → Terminal komutu.</figcaption></figure>
+<p>Windows'ta düğme, yönetici hakları gerektirmeden Dolisty'nin klasörünü kendi kullanıcı <code>PATH</code> değişkeninize ekler ve <em>Tamam. Yeni bir terminal penceresi açın ve dolisty help yazın.</em> der.</p>
+
+<h2>Betik yazma</h2>
+<ul>
+<li>Varsayılandan farklı bir veri klasörü kullanmak için <code>DOLISTY_HOME</code> değişkenini ayarlayın.</li>
+<li>Bir listeyi borudan aktarın: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Görev Zamanlayıcı, launchd veya cron ile her saat bir takvim dışa aktarın: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code>, kendi klavye kısayolunuz için hızlı ekleme penceresini açar (Wayland altında işe yarar).</li>
+</ul>

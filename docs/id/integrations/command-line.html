@@ -1,0 +1,72 @@
+<!--
+title: Baris perintah
+seo: Referensi baris perintah (CLI) Dolisty
+description: Pakai Dolisty dari PowerShell, Terminal, atau skrip: tambahkan tugas dengan sintaks tambah cepat, tampilkan dengan filter, selesaikan, impor, serta ekspor CSV, teks, dan .ics.
+-->
+<p>Program <code>dolisty</code> yang sama yang membuka jendela aplikasi juga berfungsi di terminal atau skrip, pada file data yang sama. Jendela yang sedang terbuka menangkap perubahannya dengan sendirinya.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Perintah</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Menambahkan tugas. <a href="/docs/tasks/quick-add">Sintaks tambah cepat</a> berfungsi: tanggal, waktu, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Menampilkan tugas terbuka: <code>today</code> (bawaan), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, atau <a href="/docs/organize/filters">kueri filter</a> seperti <code>"p1 | (today &amp; @work)"</code>. Setiap baris diawali ID singkat tugas.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Menyelesaikan tugas, berdasarkan karakter awal ID-nya.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Mengimpor CSV Todoist, TickTick, atau To Do/Outlook, file <code>.ics</code>, daftar <code>.txt</code> atau <code>.md</code>, atau cadangan atau CSV Dolisty. Lihat <a href="/docs/data/import">Impor</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Menulis tugas bertanggal ke file iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Menulis setiap tugas ke CSV yang bisa diimpor kembali.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Menulis tugas terbuka sebagai daftar bertanda hubung dengan inden tab.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Menambahkan daftar bertanda hubung atau menjorok dari file, atau dari input standar.</td></tr>
+<tr><td><code>mcp</code></td><td>Menjalankan <a href="/docs/integrations/claude-mcp">server MCP</a> untuk Claude dan aplikasi AI lainnya (hanya jika dinyalakan di Integrasi).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Bantuan dan versi.</td></tr>
+</tbody>
+</table>
+
+<h2>Menjalankannya di platform Anda</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>Baru di 0.5.7.</b> Penginstal menambahkan <code>C:\Program Files\Dolisty\</code> ke <code>PATH</code> sistem (dan menghapusnya lagi saat Anda mencopot pemasangan), sehingga <code>dolisty</code> berfungsi di PowerShell, Windows Terminal, dan Command Prompt. Perintah ini menunggu hingga selesai, mencetak keluarannya di jendela yang sama, dan meneruskan kode keluarnya ke skrip Anda.</p></div>
+<p>Buka jendela terminal <em>baru</em> setelah pemasangan, karena jendela yang sudah terbuka tidak melihat perubahannya, lalu ketik <code>dolisty help</code>.</p>
+<p>Jika PowerShell masih menampilkan <em>The term 'dolisty' is not recognized</em>, gunakan tombol yang dijelaskan di bawah, atau panggil program dengan path lengkapnya:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Program ini berada di dalam aplikasi. Klik <span class="path">Tambahkan perintah dolisty</span> di Pengaturan (lihat di bawah), yang menautkannya ke <code>/usr/local/bin/dolisty</code>. macOS mungkin meminta kata sandi administrator Anda. Lalu buka jendela Terminal baru dan ketik <code>dolisty help</code>.</p>
+<p>Untuk melakukan hal yang sama secara manual:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Paket <code>.deb</code> memasang <code>/usr/bin/dolisty</code>, jadi tidak ada yang perlu dilakukan. Dengan AppImage, klik <span class="path">Tambahkan perintah dolisty</span> di Pengaturan (lihat di bawah). Tombol ini menautkan <code>~/.local/bin/dolisty</code> ke AppImage. Jika belum ada yang menambahkan <code>~/.local/bin</code> ke <code>PATH</code> Anda, tombol ini menambahkan satu baris ke <code>~/.profile</code>, dan Anda perlu keluar lalu masuk lagi satu kali.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Ponsel dan web">
+<p>Baris perintah hanya ada di Windows, Mac, dan Linux. Untuk menambahkan tugas dari skrip di tempat lain, buka tautan <code>dolisty:add?title=…</code> atau <code>https://dolisty.app/app/?add&amp;title=…</code>; lihat <a href="/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Menyiapkannya dari Pengaturan</h2>
+<p>Di Windows, Mac, dan Linux, <span class="path">Pengaturan → Perintah terminal</span> menunjukkan apakah terminal bisa menemukan Dolisty:</p>
+<ul>
+<li><b>Siap: terminal baru menjalankan salinan Dolisty ini.</b> Tidak ada yang perlu dilakukan. Tombolnya bertuliskan <span class="path">Perbaiki</span>, untuk berjaga-jaga jika nanti ada yang mengubahnya.</li>
+<li><b>Terminal menjalankan salinan Dolisty lain</b>, diikuti path-nya. Pemasangan lama berada lebih dulu di <code>PATH</code> Anda. Klik tombolnya untuk mengarahkan perintah ke salinan ini.</li>
+<li><b>Belum diatur: terminal belum menemukan dolisty.</b> Klik <span class="path">Tambahkan perintah dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Bagian Perintah terminal di Pengaturan, bertuliskan 'Belum diatur: terminal belum menemukan dolisty.' dengan tombol Tambahkan perintah dolisty"><figcaption>Pengaturan → Perintah terminal, sebelum perintah disiapkan.</figcaption></figure>
+<p>Di Windows, tombol ini menambahkan folder Dolisty ke <code>PATH</code> pengguna Anda sendiri, tanpa memerlukan hak administrator, lalu menampilkan <em>Selesai. Buka jendela terminal baru lalu ketik dolisty help.</em></p>
+
+<h2>Skrip</h2>
+<ul>
+<li>Atur <code>DOLISTY_HOME</code> untuk memakai folder data selain yang bawaan.</li>
+<li>Salurkan daftar lewat pipe: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Ekspor kalender setiap jam dengan Task Scheduler, launchd, atau cron: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> membuka jendela tambah cepat, untuk pintasan keyboard buatan Anda sendiri (berguna di Wayland).</li>
+</ul>

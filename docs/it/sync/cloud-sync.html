@@ -1,0 +1,50 @@
+<!--
+title: Sincronizzazione cloud con Dropbox o WebDAV
+nav: Sincronizzazione cloud
+seo: Sincronizzazione cloud con il tuo Dropbox o WebDAV
+description: Sincronizza Dolisty ovunque tramite il tuo spazio Dropbox o WebDAV (Nextcloud, un NAS), con crittografia end-to-end tramite la tua passphrase. Nessun account.
+-->
+<p>Per i dispositivi che non sono sulla stessa rete, e per l'<a href="/docs/getting-started/web-app">app web</a>, Dolisty si sincronizza tramite uno spazio di archiviazione che hai già: il tuo Dropbox, o qualsiasi server WebDAV come Nextcloud, ownCloud o un NAS. Anche così non c'è nessun server di Dolisty e nessun account.</p>
+<p>I tuoi dati vengono cifrati sul dispositivo con la tua passphrase prima di uscirne (PBKDF2-SHA256 con 600.000 iterazioni, poi ChaCha20-Poly1305), quindi il fornitore dello spazio di archiviazione conserva solo byte che non può leggere.</p>
+
+<h2>Configurarla</h2>
+<p>Fallo su ogni dispositivo: le app desktop, l'app web e l'app per iPhone e iPad. L'app Android non ha ancora la sincronizzazione cloud; su Android installa invece l'app web.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Desktop e web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Impostazioni, Sincronizzazione cloud: archiviazione Dropbox o WebDAV, una passphrase, Accedi con Dropbox e Usa una tua app Dropbox" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<p>Apri le Impostazioni, poi <span class="path">Sincronizzazione cloud</span>. I passaggi sono gli stessi descritti sotto.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Non ancora disponibile. Usa la <a href="/docs/sync/wifi-sync">sincronizzazione via Wi-Fi</a>, oppure <a href="https://dolisty.app/app/">l'app web</a> installata sul telefono, che ha la sincronizzazione cloud.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Apri <span class="path">Impostazioni → Sincronizzazione cloud</span> e scegli <span class="path">Dropbox (cartella App)</span> o <span class="path">WebDAV (Nextcloud e altri)</span>.</li>
+<li>Scrivi una passphrase di almeno 8 caratteri, la stessa su ogni dispositivo. Nessuno può recuperarla: senza di essa la copia nel cloud non può essere letta (le attività sui tuoi dispositivi restano).</li>
+<li><b>Dropbox:</b> fai clic su <span class="path">Accedi con Dropbox</span> e autorizza Dolisty. L'app web torna indietro da sola; l'app desktop mostra <span class="path">Codice da Dropbox</span>, dove incolli il codice mostrato da Dropbox, poi fai clic su <span class="path">Completa l'accesso</span>. Dolisty vede solo la propria cartella (<em>App/Dolisty</em>), mai il resto del tuo Dropbox.<br><b>WebDAV:</b> scrivi l'<span class="path">Indirizzo della cartella</span> (per Nextcloud, <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), il tuo nome utente e una password per app, e fai clic su <span class="path">Connetti</span>. Per l'app web, il server deve consentire le richieste da <code>https://dolisty.app</code> (CORS).</li>
+<li>Le impostazioni mostrano <em>La sincronizzazione cloud è attiva</em> e l'ora dell'ultima sincronizzazione. <span class="path">Sincronizza ora</span> sincronizza subito.</li>
+</ol>
+
+<h2>Come funziona</h2>
+<ul>
+<li>Dolisty tiene un solo file, <code>dolisty.sync</code>, in quella cartella.</li>
+<li>Ogni dispositivo lo legge ogni 30 secondi e pochi secondi dopo ogni tua modifica, lo unisce alle proprie attività (vince la modifica più recente di ogni elemento) e lo riscrive solo se nel frattempo nessun altro lo ha scritto.</li>
+<li>Un dispositivo con la passphrase sbagliata rifiuta il file e non lo sovrascrive mai.</li>
+<li>Le impostazioni e i file allegati non vengono sincronizzati. L'accesso resta nelle impostazioni di quel dispositivo.</li>
+<li><span class="path">Disattiva ed esci</span> interrompe la sincronizzazione e dimentica l'accesso; le tue attività restano sul dispositivo.</li>
+</ul>
+
+<h2>Usare una tua app Dropbox</h2>
+<p>Dropbox permette a una nuova app di collegare solo un numero limitato di persone finché non la approva. Se l'accesso non riesce per questo motivo, crea in pochi minuti una tua app Dropbox; la userai solo tu. Apri <span class="path">Usa una tua app Dropbox</span> sotto il pulsante di accesso:</p>
+<ol class="steps">
+<li>Fai clic su <span class="path">Apri la console delle app Dropbox</span>, poi su <span class="path">Create app → Scoped access → App folder</span>. Dalle un nome qualsiasi che non contenga la parola "Dropbox", ad esempio <em>Dolisty sync Anna</em>.</li>
+<li>Nella scheda <span class="path">Permissions</span>, spunta <code>files.content.read</code> e <code>files.content.write</code>, poi <span class="path">Submit</span>.</li>
+<li>Nella scheda <span class="path">Settings</span>, lascia attivo <span class="path">Allow public clients (PKCE)</span>. Le app desktop e per telefono non hanno bisogno di un indirizzo di reindirizzamento. Per l'app web, aggiungi <code>https://dolisty.app/app/</code> in <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Copia l'<span class="path">App key</span> (mai l'App secret) in <span class="path">Chiave app</span> in Dolisty, su ogni dispositivo. I dispositivi collegati ad app Dropbox diverse non si vedono tra loro, perché ogni app ha la propria cartella.</li>
+</ol>
+<p>L'app può restare in stato di sviluppo: è collegata solo al tuo account.</p>
+
+<h2>Perché Dropbox e WebDAV</h2>
+<p>Dropbox è l'unico grande fornitore il cui accesso funziona interamente nel browser, senza un server in mezzo, e resta attivo nel tempo. L'accesso via browser di Google Drive richiede un segreto custodito su un server o un nuovo accesso ogni ora, OneDrive disconnette le app web ogni 24 ore, MEGA richiederebbe la tua password e iCloud richiede il programma per sviluppatori a pagamento di Apple. WebDAV copre chiunque ospiti da sé il proprio spazio di archiviazione.</p>

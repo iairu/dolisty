@@ -1,0 +1,32 @@
+<!--
+title: メモ、ファイル、コメント
+seo: Markdown のメモ、添付ファイル、コメント
+description: どのタスクにも Markdown でメモを書き、画像やテキストをプレビューできるファイルを添付し、検索できるコメントを残せます。共有プロジェクトでは投稿者も表示。
+-->
+<h2>メモ</h2>
+<p>すべてのタスクに、Markdown で書けるメモがあります。タスクを開き、<span class="path">メモ</span>の横にある<span class="path">編集</span>をクリックして書き、<span class="path">完了</span>をクリックすると整形された表示になります。メモのあるタスクには、タスクリストで<em>メモ</em>と表示されます。</p>
+<table>
+<thead><tr><th>入力</th><th>表示</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>、<code>## Smaller heading</code></td><td>見出し</td></tr>
+<tr><td><code>**bold**</code>、<code>*italic*</code>、<code>`code`</code></td><td><b>太字</b>、<em>斜体</em>、<code>code</code></td></tr>
+<tr><td><code>- item</code> または <code>1. item</code></td><td>リスト</td></tr>
+<tr><td><code>[text](https://example.com)</code> または URL だけ</td><td>ブラウザーで開くリンク</td></tr>
+</tbody>
+</table>
+<p>メモは、サイドバーの検索と <code>has notes</code> <a href="/docs/organize/filters">フィルター</a>の対象になります。Dolisty に保存したメールは、差出人、日付、本文がメモに残ります。<a href="/docs/integrations/save-from-other-apps">ほかのアプリから保存する</a>を参照してください。</p>
+
+<h2>ファイル</h2>
+<p>デスクトップと Web アプリでは、<span class="path">ファイル</span>の下にある<span class="path">ファイルを添付…</span>をクリックします。画像とテキストファイルはタスク内でプレビューでき、クリックすると大きく表示されます。そのほかのファイルは<span class="path">開く</span>でそれぞれのアプリで開きます。<span class="path">削除</span>でファイルをタスクから外します。</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="デスクトップ">
+<p>ファイルは Dolisty のデータフォルダー(<code>data.json</code> と同じ場所)にコピーされるので、元のファイルを削除してもタスクに残ります。<a href="/docs/data/privacy#where-your-data-is">フォルダーの場所</a>を参照してください。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>ファイルはブラウザーのストレージに保存されます。容量は全体で数メガバイトまでです。<span class="path">ダウンロード</span>で再び保存できます。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>添付ファイルは<a href="/docs/sync/cloud-sync">クラウド同期</a>では同期されません。クラウド同期で送られるのはタスク、プロジェクト、フィルターだけです。大きなファイルや共有するファイルは共有フォルダーに置き、代わりにそのリンクをメモに貼り付けてください。</p></div>
+
+<h2>コメント</h2>
+<p><span class="path">コメント</span>の下にある<span class="path">コメントを書く</span>に入力し、<span class="path">コメント</span>をクリック(または <kbd>Enter</kbd> を押す)します。各コメントには日付が付き、削除もできます。上にある検索欄で長いスレッドから言葉を探せます。<code>has comments</code> フィルターでは、コメントのあるタスクを探せます。<a href="/docs/sync/shared-projects">共有プロジェクト</a>では、<span class="path">設定 → 共有プロジェクト → あなたの名前</span>で設定した名前で、各コメントを書いた人が表示されます。</p>

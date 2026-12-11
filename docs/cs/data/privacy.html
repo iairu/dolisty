@@ -1,0 +1,34 @@
+<!--
+title: Kde jsou vaše data a soukromí
+nav: Umístění dat a soukromí
+seo: Kde Dolisty ukládá vaše data a soukromí
+description: Kde je datový soubor Dolisty ve Windows, macOS, Linuxu, telefonech a na webu, jak ho přesunout, jak vše smazat a co Dolisty nikdy neposílá.
+-->
+<h2>Kde jsou vaše data</h2>
+<table>
+<thead><tr><th>Platforma</th><th>Umístění</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>Ve vlastním úložišti aplikace</td></tr>
+<tr><td>Webová aplikace</td><td>V místním úložišti prohlížeče pro dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Přiložené soubory se kopírují do stejné složky. Chcete-li mít vše jinde, například ve synchronizované složce, nastavte proměnnou prostředí <code>DOLISTY_HOME</code> (se souborem ve synchronizované složce pracujte vždy jen na jednom počítači; pro více počítačů použijte <a href="/docs/sync">synchronizaci Dolisty</a>).</p>
+
+<h2>Co Dolisty posílá a komu</h2>
+<ul>
+<li><b>Nám nic.</b> Není tu žádný účet, analytika, hlášení o pádech ani server Dolisty.</li>
+<li><b>Synchronizace přes Wi-Fi</b> jde jen do vašich vlastních zařízení, šifrovaně.</li>
+<li><b>Synchronizace přes cloud a sdílené projekty</b> ukládají šifrovaný soubor do vaší složky v Dropboxu nebo WebDAV, který poskytovatel nedokáže přečíst.</li>
+<li><b>Asistent s Ollamou</b> komunikuje jen se serverem Ollama, který jste zvolili.</li>
+<li><b>Kalendáře, které sledujete</b>, se stahují z jejich adres; <b>synchronizace s Kalendářem Google</b> komunikuje s vaším účtem Google.</li>
+<li><b>AI aplikace (MCP)</b>, pokud je zapnete, dostanou to, co si vyžádají ke čtení.</li>
+<li><b>Webhooky</b>, pokud nějaký přidáte, posílají změněný úkol na adresu, kterou jste zadali.</li>
+<li>Webovou aplikaci poskytuje hosting dolisty.app jako kteroukoli webovou stránku; vaše úkoly nikdy neopustí prohlížeč.</li>
+</ul>
+<p>Stránka <a href="https://dolisty.app/trust">Soukromí a důvěra</a> obsahuje úplný soupis dat, informace podle GDPR a CCPA a poctivý popis toho, jak je na tom Dolisty se SOC 2.</p>
+
+<h2>Smazání všeho</h2>
+<p><span class="path">Nastavení → Nebezpečná zóna → Smazat všechna data…</span> vymaže úkoly a přiložené soubory v daném zařízení a vypne synchronizaci přes Wi-Fi i přes cloud. Nelze to vrátit, takže pokud je možná budete chtít zpět, nejdřív exportujte zálohu. Kopii ve vaší cloudové složce ani ve vašich dalších zařízeních to nesmaže.</p>

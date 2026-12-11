@@ -1,0 +1,39 @@
+<!--
+title: Importálás
+seo: Feladatok importálása Todoistból, TickTickből és máshonnan
+description: Importáljon feladatokat a Dolistyba Todoistból, TickTickből, bármely CSV-ből, .ics naptárakból, .txt és .md listákból, Dolisty- vagy 2DoListy-mentésekből, vagy illesszen be listát.
+-->
+<p>Nyissa meg a <span class="path">Beállítások → Adatok → Importálás…</span> menüpontot, és válasszon ki egy fájlt. A Dolisty magától felismeri a formátumot, és a feladatokat a meglévőkhöz adja; semmi sem íródik felül, és a teljes importálás egyetlen visszavonási lépés. Terminálból a <code>dolisty import &lt;file&gt;</code> ugyanezt teszi.</p>
+
+<h2>Formátumok</h2>
+<table>
+<thead><tr><th>Fájl</th><th>Mi kerül át</th></tr></thead>
+<tbody>
+<tr><td>Todoist CSV (sablonként exportált projekt)</td><td>Feladatok, részfeladatok behúzás szerint, szakaszok, prioritások, címkék, dátumok, ismétlések, leírások</td></tr>
+<tr><td>TickTick biztonsági mentés (CSV)</td><td>Listák és mappák projektként, címkék, részfeladatok, prioritások, dátumok, ismétlések, befejezett feladatok</td></tr>
+<tr><td>Bármely CSV címoszloppal (Microsoft To Do- és Outlook-exportok, Any.do, Google Tasks, táblázatok)</td><td>Cím, továbbá esedékességi dátum és időpont, prioritás, címkék, jegyzetek és befejezettségi állapot, ha vannak ilyen oszlopok</td></tr>
+<tr><td><code>.ics</code> naptár</td><td>Teendők és események dátummal és időponttal rendelkező feladatokként</td></tr>
+<tr><td><code>.txt</code> és <code>.md</code> listák</td><td>Soronként egy feladat, részfeladatokkal, projektekkel és szakaszokkal, ahogy alább</td></tr>
+<tr><td>Dolisty JSON biztonsági mentés vagy Dolisty CSV</td><td>Minden</td></tr>
+<tr><td>2DoListy JSON biztonsági mentés</td><td>Minden a régi alkalmazásból</td></tr>
+</tbody>
+</table>
+<p>Hogy az egyes alkalmazásokban hol találja az exportálást, azt az <a href="/docs/getting-started/switching">Áttérés másik alkalmazásból</a> oldal írja le.</p>
+
+<h2>Lista beillesztése</h2>
+<p>Ha több sort illeszt be a hozzáadási mezőbe, minden sorból feladat lesz. Ugyanezek a szabályok vonatkoznak a <code>.txt</code> és <code>.md</code> fájlokra, valamint a <code>dolisty add-list</code> parancsra:</p>
+<ul>
+<li>Az elöl álló kötőjel, csillag, plusz, felsorolásjel, szám vagy jelölőnégyzet (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) feladatot jelöl; az <code>[x]</code> befejezett feladatot.</li>
+<li>Egy feladat alatt tabulátorral vagy szóközzel behúzott sorok a részfeladatai.</li>
+<li>A kötőjel nélküli, <code>:</code> jelre végződő sor címsor: a bal szélen projekt, egy projekt alatt szakasz.</li>
+<li>Egy feladat alatti kötőjel nélküli sorok a jegyzetei.</li>
+<li>Minden feladatsorban használható a <a href="/docs/tasks/quick-add">gyors hozzáadás szintaxisa</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>ebből egy <em>Trip to Lisbon</em> projekt lesz egy <em>Before</em> szakasszal, alatta a feladatokkal és egy részfeladattal, valamint egy szakasz nélküli feladattal. A <kbd>Ctrl</kbd> <kbd>Z</kbd> a teljes beillesztést visszavonja.</p>

@@ -1,0 +1,34 @@
+<!--
+title: Sdílené projekty
+seo: Sdílení projektu a přiřazování úkolů
+description: Sdílejte projekt Dolisty s dalšími lidmi přes šifrovaný soubor ve složce WebDAV, ke které máte všichni přístup. Přiřazujte úkoly pomocí +Jméno a vizte, kdo komentoval.
+-->
+<p>Projekt lze sdílet s dalšími lidmi, z nichž každý používá vlastní Dolisty na libovolné platformě. Stále tu není žádný server Dolisty ani účet: projekt žije v jednom šifrovaném souboru ve složce WebDAV, ke které mají přístup všichni členové, například ve sdílené složce Nextcloudu nebo na NAS. Vaše ostatní projekty sdílené nejsou.</p>
+
+<h2>Sdílení projektu</h2>
+<ol class="steps">
+<li>Nastavte <span class="path">Nastavení → Sdílené projekty → Vaše jméno</span>, aby ostatní viděli, kdo napsal komentář a komu je úkol určen.</li>
+<li>Klikněte pravým tlačítkem na projekt v postranním panelu a zvolte <span class="path">Sdílet projekt…</span>.</li>
+<li>Zadejte <span class="path">Adresa souboru</span> (například <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; adresa složky v ní použije <code>dolisty.share</code>), <span class="path">Uživatelské jméno</span> a <span class="path">Heslo aplikace</span> a heslo o délce alespoň 8 znaků. Klikněte na <span class="path">Sdílet</span>.</li>
+<li>Pošlete ostatním adresu a heslo, například pomocí <span class="path">Kopírovat adresu</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Nastavení, Sdílené projekty: Vaše jméno a Připojit se ke sdílenému projektu" style="width:min(100%,820px)"></figure>
+
+<h2>Připojení ke sdílenému projektu</h2>
+<p>V <span class="path">Nastavení → Sdílené projekty</span> klikněte na <span class="path">Připojit se ke sdílenému projektu…</span>, vložte adresu a heslo, které jste dostali, přihlaste se ke stejnému serveru WebDAV a klikněte na <span class="path">Připojit se</span>. Projekt se objeví, jakmile se načte.</p>
+
+<h2>Přiřazování úkolů</h2>
+<ul>
+<li>Napište <code>+Anna</code> v rychlém přidání nebo vyberte osobu v poli <span class="path">Přiřazeno</span> v okně úkolu.</li>
+<li>Filtrujte pomocí <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> nebo <code>unassigned</code>. Připravený filtr <span class="path">Přiřazeno mně</span> je v <span class="path">+ Filtr</span> na jedno kliknutí.</li>
+<li><a href="/docs/integrations/command-line">Příkazový řádek</a> i <a href="/docs/integrations/claude-mcp">Claude</a> řešitele také zobrazují a nastavují.</li>
+</ul>
+
+<h2>Jak to funguje</h2>
+<ul>
+<li>Do souboru jdou jen úkoly, sekce a komentáře daného projektu, šifrované stejně jako u <a href="/docs/sync/cloud-sync">synchronizace přes cloud</a>.</li>
+<li>Každá změna se slučuje úkol po úkolu (vyhrává nejnovější úprava). Smazání zůstávají uvnitř projektu a úkol přesunutý mimo projekt zmizí z kopií ostatních.</li>
+<li>Sdílení běží, dokud je aplikace otevřená, a v telefonech, dokud je na obrazovce.</li>
+<li><span class="path">Přestat sdílet</span> v nastavení sdílení projektu opustí sdílený soubor; úkoly ve vašem zařízení zůstanou.</li>
+<li>Složky aplikací v Dropboxu nelze sdílet, takže sdílení vyžaduje WebDAV.</li>
+</ul>

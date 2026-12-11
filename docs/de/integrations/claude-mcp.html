@@ -1,0 +1,61 @@
+<!--
+title: KI-Apps und Claude (MCP)
+nav: KI-Apps (MCP)
+seo: Dolisty mit Claude, Cursor und anderen KI-Apps
+description: Lass Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio und Codex deine Dolisty-Aufgaben über MCP lesen und verwalten.
+-->
+<p>Dolisty hat einen eingebauten <a href="https://modelcontextprotocol.io">MCP</a>-Server. Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex und jeder andere MCP-Client können damit deine Aufgaben auflisten, hinzufügen, ändern und erledigen, wenn du sie darum bittest. Er ist aus, bis du ihn einschaltest, und läuft unter Windows, Mac und Linux.</p>
+
+<h2>Einschalten</h2>
+<ol class="steps">
+<li>Öffne <span class="path">Integrationen</span> in der Seitenleiste und klicke auf die Karte <span class="path">KI-Apps (MCP)</span>. In 0.5.7 ist sie von <span class="path">Einstellungen → Claude (MCP)</span> hierher umgezogen.</li>
+<li>Hake <span class="path">KI-Apps Dolisty nutzen lassen</span> an.</li>
+<li>Hake bei Bedarf <span class="path">Nur lesen: KI-Apps können Aufgaben sehen, aber nicht ändern</span> an.</li>
+<li>Verbinde deine App wie unten beschrieben.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Integrationen, KI-Apps (MCP): KI-Apps Dolisty nutzen lassen, Nur lesen sowie Claude Desktop, Cursor, VS Code und Windsurf, jeweils mit Einstellungen kopieren und dem Speicherort der Einstellungsdatei"><figcaption>Jede App zeigt, ob Dolisty sie auf diesem Computer gefunden hat und wo ihre Einstellungsdatei liegt.</figcaption></figure>
+
+<h2>Eine App verbinden</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI und LM Studio</h3>
+<p>Klicke bei jeder App, die Dolisty auf dem Computer findet, auf <span class="path">Zu dieser App hinzufügen</span>: Dolisty trägt sich in die MCP-Einstellungsdatei dieser App ein und lässt alles andere darin unverändert (eine Datei mit Kommentaren überlässt es dir zum Bearbeiten). Starte die App neu. <span class="path">Aktualisieren</span> korrigiert den Eintrag, nachdem Dolisty umgezogen ist, und <span class="path">Entfernen</span> nimmt ihn wieder heraus.</p>
+<p>Steht bei einer App <em>Auf diesem Computer nicht gefunden</em>, klicke auf <span class="path">Einstellungen kopieren</span> und füge den Block selbst in ihre Einstellungsdatei ein. Die Seite nennt die Datei für jede App:</p>
+<table>
+<thead><tr><th>App</th><th>Einstellungsdatei</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (Befehlspalette → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code und Codex</h3>
+<p>Kopiere den Befehl, der auf der Seite steht, und führe ihn einmal in einem Terminal aus. Er sieht so aus, mit dem Pfad zu deinem Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>Unter Windows lautet der Pfad meist <code>"C:\Program Files\Dolisty\dolisty.exe"</code>, auf dem Mac <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Jeder andere MCP-Client</h3>
+<p>Die Seite zeigt einen allgemeinen Befehl: Der Client soll <code>dolisty mcp</code> starten und über Standardeingabe und -ausgabe damit sprechen.</p>
+
+<h2>Was die App tun kann</h2>
+<table>
+<thead><tr><th>Werkzeug</th><th>Tut</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Listet eine Ansicht (today, upcoming, inbox…) oder eine beliebige <a href="/docs/organize/filters">Filterabfrage</a> auf</td></tr>
+<tr><td><code>get_task</code></td><td>Liest eine Aufgabe mit ihren Notizen und Unteraufgaben</td></tr>
+<tr><td><code>list_projects</code></td><td>Listet Projekte und Abschnitte auf</td></tr>
+<tr><td><code>add_task</code></td><td>Fügt eine Aufgabe in der Syntax der Schnelleingabe hinzu, mit Unteraufgaben</td></tr>
+<tr><td><code>add_task_list</code></td><td>Fügt eine Liste mit Aufzählungszeichen oder Einrückungen hinzu</td></tr>
+<tr><td><code>update_task</code></td><td>Ändert Titel, Termine, Priorität, Projekt, Schlagwörter, zuständige Person und Notizen einer Aufgabe</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Erledigt oder löscht eine Aufgabe</td></tr>
+<tr><td><code>add_project</code></td><td>Fügt ein Projekt hinzu</td></tr>
+</tbody>
+</table>
+<p>Ist <span class="path">Nur lesen</span> eingeschaltet, bekommt die App nur die ersten drei. Frag dann etwa „Was steht heute in Dolisty für mich an?“ oder „Füge die To-dos aus dieser E-Mail meinem Projekt Work in Dolisty hinzu.“</p>
+
+<h2>Datenschutz</h2>
+<ul>
+<li>Die App startet <code>dolisty mcp</code> selbst und spricht über Standardeingabe und -ausgabe damit. Es wird kein Netzwerkport geöffnet.</li>
+<li>Sie arbeitet mit derselben Datendatei wie das Fenster, das die Änderungen von selbst übernimmt.</li>
+<li>Entfernst du das Häkchen bei <span class="path">KI-Apps Dolisty nutzen lassen</span>, endet der Zugriff aller Apps auf einen Schlag: Der Server startet nicht mehr, und ein bereits laufender lehnt jeden Aufruf ab.</li>
+<li>Was die App liest, wird an ihren KI-Dienst gesendet, etwa an Claude (Anthropic), wie alles andere, was du ihr zeigst. Lass die Funktion aus, wenn deine Aufgaben auf diesem Computer bleiben müssen; der <a href="/docs/integrations/assistant">Ollama-Assistent</a> hält alles lokal.</li>
+</ul>

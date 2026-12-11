@@ -1,0 +1,72 @@
+<!--
+title: Príkazový riadok
+seo: Príkazový riadok Dolisty (CLI): prehľad príkazov
+description: Používajte Dolisty z PowerShellu, Terminálu alebo skriptu: pridávajte úlohy syntaxou rýchleho pridania, vypisujte ich s filtrami, splňte, importujte a exportujte do CSV, textu a .ics.
+-->
+<p>Ten istý program <code>dolisty</code>, ktorý otvára okno, funguje aj v termináli alebo skripte, s tým istým dátovým súborom. Otvorené okno si zmeny načíta samo.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Príkazy</h2>
+<table>
+<thead><tr><th>Príkaz</th><th>Čo robí</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Pridá úlohu. <a href="/docs/tasks/quick-add">Syntax rýchleho pridania</a> funguje: dátumy, časy, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Vypíše otvorené úlohy: <code>today</code> (predvolené), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code> alebo <a href="/docs/organize/filters">dopyt filtra</a>, napríklad <code>"p1 | (today &amp; @work)"</code>. Každý riadok začína krátkym ID úlohy.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Splní úlohu podľa prvých znakov jej ID.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Importuje CSV z Todoistu, TickTicku alebo To Do/Outlooku, súbor <code>.ics</code>, zoznam <code>.txt</code> alebo <code>.md</code>, alebo zálohu či CSV z Dolisty. Pozrite si <a href="/docs/data/import">Import</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Zapíše úlohy s dátumom do súboru iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Zapíše všetky úlohy do CSV, ktoré sa dá znova importovať.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Zapíše otvorené úlohy ako zoznam s pomlčkami odsadený tabulátormi.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Pridá zoznam s pomlčkami alebo odsadením zo súboru alebo zo štandardného vstupu.</td></tr>
+<tr><td><code>mcp</code></td><td>Spustí <a href="/docs/integrations/claude-mcp">server MCP</a> pre Claude a ďalšie AI aplikácie (len ak je zapnutý v Integráciách).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Nápoveda a verzia.</td></tr>
+</tbody>
+</table>
+
+<h2>Spustenie na vašej platforme</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>Novinka vo verzii 0.5.7.</b> Inštalátor pridá <code>C:\Program Files\Dolisty\</code> do systémovej premennej <code>PATH</code> (a pri odinštalovaní ho z nej opäť odoberie), takže <code>dolisty</code> funguje v PowerShelli, Windows Terminal aj príkazovom riadku. Počká, kým sa príkaz dokončí, vypíše výstup v tom istom okne a vráti návratový kód vášmu skriptu.</p></div>
+<p>Po inštalácii otvorte <em>nové</em> okno terminálu, pretože okná, ktoré už boli otvorené, zmenu nevidia, a napíšte <code>dolisty help</code>.</p>
+<p>Ak PowerShell stále hlási <em>The term 'dolisty' is not recognized</em>, použite tlačidlo popísané nižšie alebo program zavolajte celou cestou:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Program je vnútri aplikácie. Kliknite na <span class="path">Pridať príkaz dolisty</span> v Nastaveniach (pozri nižšie), čím sa prepojí s <code>/usr/local/bin/dolisty</code>. macOS si môže vypýtať heslo správcu. Potom otvorte nové okno Terminálu a napíšte <code>dolisty help</code>.</p>
+<p>Ak to chcete urobiť ručne:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Balík <code>.deb</code> nainštaluje <code>/usr/bin/dolisty</code>, takže netreba nič robiť. S AppImage kliknite na <span class="path">Pridať príkaz dolisty</span> v Nastaveniach (pozri nižšie). Prepojí <code>~/.local/bin/dolisty</code> s AppImage. Ak <code>~/.local/bin</code> ešte nič nepridáva do vašej premennej <code>PATH</code>, pridá riadok do <code>~/.profile</code> a vy sa budete musieť raz odhlásiť a znova prihlásiť.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefóny a web">
+<p>Príkazový riadok je len vo Windows, na Macu a v Linuxe. Ak chcete pridávať úlohy zo skriptov inde, otvorte odkaz <code>dolisty:add?title=…</code> alebo <code>https://dolisty.app/app/?add&amp;title=…</code>; pozrite si <a href="/docs/integrations/save-from-other-apps">Ukladanie z iných aplikácií</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Nastavenie v Nastaveniach</h2>
+<p>Vo Windows, na Macu a v Linuxe <span class="path">Nastavenia → Príkaz v termináli</span> ukazuje, či terminál dokáže Dolisty nájsť:</p>
+<ul>
+<li><b>Pripravené: nový terminál spustí túto kópiu Dolisty.</b> Netreba nič robiť. Na tlačidle stojí <span class="path">Opraviť</span> pre prípad, že to niečo neskôr zmení.</li>
+<li><b>Terminál spúšťa inú kópiu Dolisty</b>, za čím nasleduje jej cesta. Staršia inštalácia je vo vašej premennej <code>PATH</code> skôr. Kliknutím na tlačidlo nasmerujete príkaz na túto kópiu.</li>
+<li><b>Nenastavené: terminál zatiaľ nenájde dolisty.</b> Kliknite na <span class="path">Pridať príkaz dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Časť Príkaz v termináli v Nastaveniach s textom „Nenastavené: terminál zatiaľ nenájde dolisty.“ a tlačidlom Pridať príkaz dolisty"><figcaption>Nastavenia → Príkaz v termináli, pred nastavením príkazu.</figcaption></figure>
+<p>Vo Windows tlačidlo pridá priečinok Dolisty do vašej vlastnej používateľskej premennej <code>PATH</code>, bez potreby práv správcu, a napíše <em>Hotovo. Otvorte nové okno terminálu a napíšte dolisty help.</em></p>
+
+<h2>Skriptovanie</h2>
+<ul>
+<li>Ak chcete použiť iný dátový priečinok ako predvolený, nastavte <code>DOLISTY_HOME</code>.</li>
+<li>Zoznam môžete poslať rúrou: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Exportujte kalendár každú hodinu pomocou Plánovača úloh, launchd alebo cronu: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> otvorí okno rýchleho pridania, na vlastnú klávesovú skratku (užitočné vo Waylande).</li>
+</ul>

@@ -1,0 +1,51 @@
+<!--
+title: Synchronizácia cez Wi-Fi
+seo: Synchronizácia medzi počítačmi a telefónmi cez Wi-Fi
+description: Synchronizujte Dolisty medzi počítačmi a telefónmi v rovnakej Wi-Fi alebo LAN pomocou spoločného kódu: bez servera, bez účtu, šifrovane, s automatickým vyhľadaním.
+-->
+<p>Zariadenia v rovnakej sieti, ktoré poznajú rovnaký kód synchronizácie, majú rovnaké úlohy. Komunikujú priamo medzi sebou, šifrovane kľúčom odvodeným z kódu; nič nejde cez server, ani náš, ani nikoho iného.</p>
+
+<h2>Zapnutie</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac a Linux">
+<ol class="steps">
+<li>Otvorte <span class="path">Nastavenia → Synchronizácia medzi počítačmi</span> a zaškrtnite <span class="path">Synchronizovať s mojimi ďalšími počítačmi</span>.</li>
+<li>Na prvom zariadení kliknite na <span class="path">Nový kód</span> a potom na <span class="path">Kopírovať</span>. Na každom ďalšom zariadení rovnaký kód napíšte alebo vložte.</li>
+<li>Ak chcete, pomenujte každé zariadenie v poli <span class="path">Názov tohto počítača</span>.</li>
+<li>Zariadenia sa navzájom nájdu do pár sekúnd a uvedú sa navzájom v časti <span class="path">Ostatné počítače</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Otvorte Nastavenia (ozubené koliesko) a nájdite <span class="path">Synchronizácia</span>.</li>
+<li>Zapnite synchronizáciu a napíšte rovnaký kód ako v počítači.</li>
+<li>Android nájde počítače v rovnakej Wi-Fi sám.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<ol class="steps">
+<li>Otvorte Nastavenia a nájdite <span class="path">Synchronizácia</span>.</li>
+<li>Zapnite synchronizáciu a napíšte rovnaký kód ako v počítači.</li>
+<li>Napíšte adresu počítača, ktorú počítač zobrazuje v <span class="path">Nastavenia → Synchronizácia medzi počítačmi</span> (napríklad <code>192.168.1.20</code>). iOS nedovoľuje aplikáciám, aby sa v sieti navzájom našli.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Prehliadače nedokážu otvárať sieťové spojenia s inými zariadeniami, takže webová aplikácia nemôže synchronizovať cez Wi-Fi. Namiesto toho použite <a href="/docs/sync/cloud-sync">synchronizáciu cez cloud</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ako to funguje</h2>
+<ul>
+<li>Zariadenia sa ohlasujú vysielaním UDP na porte <b>47322</b> a synchronizujú sa cez TCP na porte <b>47321</b>.</li>
+<li>Všetko je šifrované pomocou ChaCha20-Poly1305 kľúčom, ktorý sa z kódu odvodí cez PBKDF2. Zariadenie s iným kódom nedokáže prečítať nič.</li>
+<li>Každá úloha, projekt a filter sa zlučuje samostatne: vyhráva najnovšia úprava a prenášajú sa aj odstránenia.</li>
+<li>Synchronizácia beží, kým je aplikácia otvorená; zariadenie, ktoré bolo vypnuté, to dobehne, keď sa vráti.</li>
+</ul>
+
+<h2>Keď sa zariadenia nenájdu</h2>
+<ul>
+<li>Niektoré firemné, hotelové a hosťovské siete blokujú vysielanie alebo zariadenia od seba izolujú. Napíšte adresu druhého zariadenia do časti <span class="path">Ostatné počítače</span>, napríklad <code>192.168.1.20</code>.</li>
+<li>Keď sa Windows alebo macOS spýta, povoľte Dolisty vo firewalle pre súkromné siete.</li>
+<li>Skontrolujte, či majú všetky zariadenia presne rovnaký kód.</li>
+<li>Pre zariadenia v rôznych sieťach použite <a href="/docs/sync/cloud-sync">synchronizáciu cez cloud</a>.</li>
+</ul>

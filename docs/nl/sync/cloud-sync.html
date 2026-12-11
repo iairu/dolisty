@@ -1,0 +1,50 @@
+<!--
+title: Cloudsynchronisatie met Dropbox of WebDAV
+nav: Cloudsynchronisatie
+seo: Cloudsync via je eigen Dropbox of WebDAV
+description: Synchroniseer Dolisty overal via je eigen Dropbox- of WebDAV-opslag (Nextcloud, een NAS), end-to-end versleuteld met je wachtzin. Zonder account.
+-->
+<p>Voor apparaten die niet op hetzelfde netwerk zitten, en voor de <a href="/docs/getting-started/web-app">webapp</a>, synchroniseert Dolisty via opslag die je al hebt: je Dropbox, of een WebDAV-server zoals Nextcloud, ownCloud of een NAS. Ook dan is er geen Dolisty-server en geen account.</p>
+<p>Je gegevens worden op het apparaat versleuteld met je wachtzin voordat ze het apparaat verlaten (PBKDF2-SHA256 met 600.000 rondes, daarna ChaCha20-Poly1305), dus de opslagaanbieder bewaart alleen bytes die hij niet kan lezen.</p>
+
+<h2>Instellen</h2>
+<p>Doe dit op elk apparaat: de desktopapps, de webapp en de app voor iPhone en iPad. De Android-app heeft nog geen cloudsynchronisatie; installeer op Android in plaats daarvan de webapp.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Desktop en web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Instellingen, Cloudsynchronisatie: opslag Dropbox of WebDAV, een wachtzin, Aanmelden met Dropbox, en Je eigen Dropbox-app gebruiken" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone en iPad">
+<p>Open Instellingen en daarna <span class="path">Cloudsynchronisatie</span>. De stappen zijn dezelfde als hieronder.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Nog niet beschikbaar. Gebruik <a href="/docs/sync/wifi-sync">synchroniseren via wifi</a>, of <a href="https://dolisty.app/app/">de webapp</a>, geïnstalleerd op de telefoon, die wel cloudsynchronisatie heeft.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Open <span class="path">Instellingen → Cloudsynchronisatie</span> en kies <span class="path">Dropbox (map Apps)</span> of <span class="path">WebDAV (Nextcloud en andere)</span>.</li>
+<li>Typ een wachtzin van minstens 8 tekens, op elk apparaat dezelfde. Niemand kan hem herstellen: zonder wachtzin is de kopie in de cloud niet te lezen (de taken op je apparaten blijven wel staan).</li>
+<li><b>Dropbox:</b> klik op <span class="path">Aanmelden met Dropbox</span> en geef Dolisty toestemming. De webapp komt direct terug; de desktopapp toont <span class="path">Code van Dropbox</span>, waar je de code plakt die Dropbox laat zien, en dan klik je op <span class="path">Aanmelden voltooien</span>. Dolisty ziet alleen zijn eigen map (<em>Apps/Dolisty</em>), nooit de rest van je Dropbox.<br><b>WebDAV:</b> typ het <span class="path">Adres van de map</span> (voor Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), je gebruikersnaam en een app-wachtwoord, en klik op <span class="path">Verbinden</span>. Voor de webapp moet de server verzoeken van <code>https://dolisty.app</code> toestaan (CORS).</li>
+<li>De instellingen tonen <em>Cloudsynchronisatie staat aan</em> en het tijdstip van de laatste synchronisatie. <span class="path">Nu synchroniseren</span> synchroniseert meteen.</li>
+</ol>
+
+<h2>Hoe het werkt</h2>
+<ul>
+<li>Dolisty bewaart één bestand, <code>dolisty.sync</code>, in die map.</li>
+<li>Elk apparaat leest het elke 30 seconden en een paar seconden nadat je iets wijzigt, voegt het samen met zijn eigen taken (de nieuwste wijziging van elk item wint), en schrijft het alleen terug als niemand anders er in de tussentijd naar heeft geschreven.</li>
+<li>Een apparaat met de verkeerde wachtzin weigert het bestand en overschrijft het nooit.</li>
+<li>Instellingen en bijgevoegde bestanden worden niet gesynchroniseerd. De aanmelding blijft in de instellingen van dat apparaat.</li>
+<li><span class="path">Uitzetten en afmelden</span> stopt de synchronisatie en vergeet de aanmelding; je taken blijven op het apparaat.</li>
+</ul>
+
+<h2>Je eigen Dropbox-app gebruiken</h2>
+<p>Dropbox laat een nieuwe app maar een beperkt aantal mensen koppelen totdat Dropbox de app heeft goedgekeurd. Mislukt het aanmelden om die reden, maak dan in een paar minuten je eigen Dropbox-app; alleen jij gebruikt hem. Open <span class="path">Je eigen Dropbox-app gebruiken</span> onder de aanmeldknop:</p>
+<ol class="steps">
+<li>Klik op <span class="path">Dropbox App Console openen</span> en daarna op <span class="path">Create app → Scoped access → App folder</span>. Geef de app een naam zonder het woord "Dropbox", zoals <em>Dolisty sync Anna</em>.</li>
+<li>Vink op het tabblad <span class="path">Permissions</span> <code>files.content.read</code> en <code>files.content.write</code> aan, en klik op <span class="path">Submit</span>.</li>
+<li>Laat op het tabblad <span class="path">Settings</span> <span class="path">Allow public clients (PKCE)</span> aan staan. De desktop- en telefoonapps hebben geen doorstuuradres nodig. Voeg voor de webapp <code>https://dolisty.app/app/</code> toe onder <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Kopieer de <span class="path">App key</span> (nooit het App secret) naar <span class="path">Appsleutel</span> in Dolisty, op elk apparaat. Apparaten met verschillende Dropbox-apps zien elkaar niet, omdat elke app een eigen map heeft.</li>
+</ol>
+<p>De app kan de ontwikkelstatus houden: hij is alleen aan je eigen account gekoppeld.</p>
+
+<h2>Waarom Dropbox en WebDAV</h2>
+<p>Dropbox is de enige grote aanbieder waarvan het aanmelden volledig in een browser werkt, zonder server ertussen, en die je aangemeld houdt. Aanmelden bij Google Drive vanuit de browser vraagt om een geheim op een server of om elk uur opnieuw aanmelden, OneDrive meldt browserapps elke 24 uur af, MEGA zou je wachtwoord nodig hebben, en iCloud vereist het betaalde ontwikkelaarsprogramma van Apple. WebDAV dekt iedereen die zijn eigen opslag host.</p>

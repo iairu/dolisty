@@ -1,0 +1,34 @@
+<!--
+title: Emplacement de vos données et confidentialité
+nav: Emplacement des données et confidentialité
+seo: Où Dolisty garde vos données, et confidentialité
+description: Où se trouve le fichier de données de Dolisty sur Windows, macOS, Linux, mobile et web, comment le déplacer, tout supprimer, et ce que Dolisty n’envoie jamais.
+-->
+<h2>Où se trouvent vos données</h2>
+<table>
+<thead><tr><th>Plateforme</th><th>Emplacement</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>Dans le stockage propre à l’app</td></tr>
+<tr><td>App web</td><td>Le stockage local du navigateur pour dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Les fichiers joints sont copiés dans le même dossier. Définissez la variable d’environnement <code>DOLISTY_HOME</code> pour tout garder ailleurs, par exemple dans un dossier synchronisé (n’utilisez alors qu’un ordinateur à la fois avec un fichier dans un dossier synchronisé ; pour plusieurs ordinateurs, utilisez <a href="/docs/sync">la synchronisation de Dolisty</a>).</p>
+
+<h2>Ce que Dolisty envoie, et à qui</h2>
+<ul>
+<li><b>Rien à nous.</b> Il n’y a ni compte, ni statistiques d’utilisation, ni rapports de plantage, ni serveur Dolisty.</li>
+<li><b>La synchronisation Wi-Fi</b> ne va qu’à vos propres appareils, chiffrée.</li>
+<li><b>La synchronisation cloud et les projets partagés</b> stockent un fichier chiffré dans votre dossier Dropbox ou WebDAV, que le fournisseur ne peut pas lire.</li>
+<li><b>L’assistant Ollama</b> ne communique qu’avec le serveur Ollama que vous avez choisi.</li>
+<li><b>Les calendriers que vous suivez</b> sont téléchargés depuis leurs adresses ; <b>la synchronisation avec Google Agenda</b> communique avec votre compte Google.</li>
+<li><b>Les apps d’IA (MCP)</b>, quand vous les activez, donnent à l’app d’IA ce qu’elle demande à lire.</li>
+<li><b>Les webhooks</b>, quand vous en ajoutez un, envoient la tâche modifiée à l’adresse que vous avez saisie.</li>
+<li>L’app web est servie par l’hébergeur de dolisty.app comme n’importe quelle page web ; vos tâches ne quittent jamais le navigateur.</li>
+</ul>
+<p>La page <a href="https://dolisty.app/trust">Confidentialité et confiance</a> contient l’inventaire complet des données, l’avis RGPD et CCPA, et un état des lieux honnête de la position de Dolisty vis-à-vis de SOC 2.</p>
+
+<h2>Tout supprimer</h2>
+<p><span class="path">Paramètres → Zone de danger → Supprimer toutes les données…</span> efface les tâches et les fichiers joints sur cet appareil et désactive la synchronisation Wi-Fi et cloud. C’est irréversible : exportez d’abord une sauvegarde si vous pourriez vouloir les récupérer. Cela ne supprime pas la copie dans votre dossier cloud ni celles de vos autres appareils.</p>

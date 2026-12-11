@@ -1,0 +1,70 @@
+<!--
+title: Entrada rápida
+seo: Sintaxis de la entrada rápida: fechas, prioridades, repeticiones
+description: Escribe una tarea en una línea: Dolisty lee fechas, horas, prioridades p1 a p4, #proyectos, @etiquetas, +personas, repeticiones, {fechas límite} y duraciones.
+-->
+<p>La entrada rápida convierte una línea de texto en una tarea completa. Escríbela como lo dirías, pulsa <kbd>Enter</kbd> y Dolisty saca los detalles del título.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>se convierte en una tarea llamada <em>Draft the landing page copy</em>, para el viernes a las 10:00, de dos horas de duración, con prioridad 2, en el proyecto Website, con la etiqueta <em>writing</em> y con fecha límite el 15 de diciembre.</p>
+
+<h2>Dónde escribir</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux y web">
+<ul>
+<li>El <b>campo para añadir</b>, arriba de cada lista (<kbd>N</kbd> salta a él). Una tarea añadida dentro de un proyecto, una sección o una etiqueta va ahí.</li>
+<li><b>Entrada rápida</b> sobre la página actual: pulsa <kbd>Q</kbd>.</li>
+<li><b>Desde cualquier app</b> (Windows y Linux): pulsa <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> mientras Dolisty está en marcha, aunque esté en la bandeja del sistema. Cambia o desactiva el atajo en <span class="path">Ajustes → Entrada rápida desde cualquier lugar</span>. En Linux funciona en sesiones X11; en Wayland, asigna el comando <code>dolisty --quick-add</code> a una tecla en los ajustes de teclado de tu escritorio.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>El <b>campo para añadir</b>, arriba de cada lista (<kbd>N</kbd> o <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Entrada rápida</b> sobre la página actual: pulsa <kbd>Q</kbd>.</li>
+<li><b>Desde cualquier app:</b> pulsa <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> mientras Dolisty está en marcha (puede quedarse en la barra de menús con la ventana cerrada). Cambia el atajo en <span class="path">Ajustes → Entrada rápida desde cualquier lugar</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android y iPhone">
+<p>Escribe en el campo de arriba de cualquier lista. Bajo el campo, una vista previa en directo muestra lo que Dolisty ha leído (la fecha, el proyecto, la prioridad, etc.) antes de que añadas la tarea. Toca el micrófono para dictar la tarea; consulta <a href="/docs/getting-started/phone-apps">Apps del móvil</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Qué lee Dolisty</h2>
+<table>
+<thead><tr><th>Escribes</th><th>Significa</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Fecha de vencimiento</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>El próximo día de ese nombre</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Una fecha contada desde hoy</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Una fecha del calendario</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Hora</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioridad, p1 la más alta; p4 significa ninguna</td></tr>
+<tr><td><code>#Work</code></td><td>Proyecto (se crea si no existe)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Proyecto con espacios; si ya existe, también funciona sin comillas</td></tr>
+<tr><td><code>@errands</code></td><td>Etiqueta (se admiten varias)</td></tr>
+<tr><td><code>+Anna</code></td><td>Asignada a Anna, en un <a href="/docs/sync/shared-projects">proyecto compartido</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Repetición</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Fecha límite</a>, aparte de la fecha de vencimiento</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Duración</a></td></tr>
+<tr><td><code>!</code> al principio</td><td>Una nota sin casilla</td></tr>
+</tbody>
+</table>
+<p>Las palabras que Dolisty no entiende se quedan en el título. Las palabras de la entrada rápida están en inglés en todos los idiomas de la interfaz, así que <code>tomorrow</code> también funciona con la interfaz en español.</p>
+
+<h2>Ejemplos</h2>
+<table>
+<thead><tr><th>Escrito</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Mañana, prioridad 1, proyecto Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Se repite todos los viernes a las 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Empieza hoy y luego cada tres días desde que la marcas</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Sin fecha de vencimiento, con fecha límite el 30 de abril y tres horas de duración</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Una nota en Home, sin casilla</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Asignada a Mira, para el viernes</td></tr>
+</tbody>
+</table>
+
+<h2>Notas sin casilla</h2>
+<p>Una tarea cuyo título empieza por <code>!</code> se muestra como nota: sin anillo, sin karma, nada que completar. Úsala para información que pertenece a una lista, como el código de una puerta o un enlace.</p>
+
+<h2>Pegar muchas tareas a la vez</h2>
+<p>Pega varias líneas en el campo para añadir y cada línea se convierte en una tarea. Las listas con guiones (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) o con sangría conservan su estructura: las líneas sangradas se convierten en subtareas, y una línea que termina en <code>:</code> se convierte en un proyecto o una sección. Cada línea puede usar la sintaxis de entrada rápida. <kbd>Ctrl</kbd> <kbd>Z</kbd> deshace todo lo pegado de una vez. Consulta <a href="/docs/data/import#paste-a-list">Pegar una lista</a>.</p>

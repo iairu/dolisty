@@ -1,0 +1,53 @@
+<!--
+title: Okno úlohy
+seo: Okno úlohy: všetky podrobnosti úlohy
+description: Otvorte úlohu a nastavte jej prioritu, dátumy, opakovanie, termín, trvanie, pripomienky, projekt, štítky a riešiteľa, a pridajte poznámky, podúlohy, súbory a komentáre.
+-->
+<p>Kliknite na názov úlohy (alebo stlačte <kbd>Enter</kbd> na vybranej úlohe) a otvorí sa jej okno. Všetko o úlohe je na jednej stránke: vľavo vlastnosti, vpravo poznámky, podúlohy, súbory a komentáre. <kbd>Esc</kbd> alebo <span class="path">Zavrieť</span> ho zavrie; každá zmena sa ukladá hneď, ako ju urobíte, a dá sa vrátiť späť.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux a web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Okno úlohy vo Windows s vlastnosťami vľavo a poznámkami, podúlohami, súbormi a komentármi vpravo"></figure>
+<p>V úzkom okne sa vlastnosti presunú na vlastnú kartu <span class="path">Vlastnosti</span> vedľa kariet <span class="path">Podrobnosti</span> a <span class="path">Myšlienková mapa</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="Okno úlohy v macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Úloha v Androide s poznámkami, dátumom, termínom, trvaním a opakovaním"></figure>
+<p>Úlohu otvoríte ťuknutím. Tlačidlá hore spustia obdobie sústredenia, uložia úlohu ako šablónu, duplikujú ju a odstránia ju.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Úloha na iPhone"></figure>
+<p>Úlohu otvoríte ťuknutím. Medzi <span class="path">Podrobnosti</span> a <span class="path">Myšlienková mapa</span> prepínate hore.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Vlastnosti</h2>
+<table>
+<thead><tr><th>Pole</th><th>Čo robí</th></tr></thead>
+<tbody>
+<tr><td>Priorita</td><td>P1 (červená), P2 (oranžová), P3 (modrá) alebo Žiadne. Farbu ukazuje krúžok úlohy a vždy je tam aj popis.</td></tr>
+<tr><td>Dátum a Čas</td><td>Kedy to plánujete urobiť. Napíšte <code>friday</code>, <code>12.12.</code> alebo <code>in 3 days</code> a čas, napríklad <code>9am</code> alebo <code>14:30</code>.</td></tr>
+<tr><td>Opakovať</td><td>Napíšte pravidlo, napríklad <code>every 2 weeks</code> alebo <code>weekdays</code>; <span class="path">Ukončiť opakovanie</span> ho odstráni. Pozrite si <a href="/docs/tasks/dates-and-repeats#repeats">Opakovania</a>.</td></tr>
+<tr><td>Termín</td><td>Dokedy to musí byť hotové, nezávisle od dátumu, kedy to plánujete urobiť.</td></tr>
+<tr><td>Trvanie</td><td><code>45m</code>, <code>1h 30m</code> alebo <code>3d</code>. Určuje veľkosť úlohy v týždennom zobrazení kalendára a na časovej osi.</td></tr>
+<tr><td>Pripomienky</td><td><span class="path">V čase splnenia</span> a ľubovoľný počet skorších: napíšte <code>10m</code>, <code>1h</code> alebo <code>1d</code>. Pozrite si <a href="/docs/tasks/reminders">Pripomienky</a>.</td></tr>
+<tr><td>Poloha</td><td><span class="path">Pripomenúť na mieste</span>, pri príchode alebo odchode. Pozrite si <a href="/docs/tasks/reminders#location-reminders">Pripomienky podľa miesta</a>.</td></tr>
+<tr><td>Niekedy</td><td>Odloží úlohu do zoznamu <a href="/docs/organize/smart-views#someday">Niekedy</a>, mimo zoznamu Doručené.</td></tr>
+<tr><td>Projekt a Sekcia</td><td>Kam úloha patrí. Doručené znamená bez projektu.</td></tr>
+<tr><td>Štítky</td><td>Napíšte štítok a stlačte <kbd>Enter</kbd>; štítok odstránite kliknutím na × pri ňom.</td></tr>
+<tr><td>Priradené</td><td>V <a href="/docs/sync/shared-projects">zdieľanom projekte</a> komu je úloha určená.</td></tr>
+</tbody>
+</table>
+
+<h2>Poznámky, podúlohy, súbory a komentáre</h2>
+<ul>
+<li><b>Poznámky</b> sú v Markdowne: nadpisy, zoznamy, tučné písmo, odkazy a kód. Kliknutím na <span class="path">Upraviť</span> píšete a kliknutím na <span class="path">Hotovo</span> ich uvidíte naformátované. Pozrite si <a href="/docs/tasks/notes-files-comments">Poznámky, súbory a komentáre</a>.</li>
+<li><b>Podúlohy</b> sa zobrazujú s ukazovateľom priebehu. Píšte do <span class="path">+ Pridať podúlohu, stlačte Enter</span> (syntax rýchleho pridania funguje) a kliknutím na podúlohu otvoríte jej vlastné okno. Pozrite si <a href="/docs/tasks/subtasks-and-mind-map">Podúlohy a myšlienková mapa</a>.</li>
+<li><b>Súbory</b>: <span class="path">Priložiť súbor…</span> skopíruje súbor do dátového priečinka Dolisty (vo webovej aplikácii do úložiska prehliadača). Obrázky a textové súbory sa dajú zobraziť priamo v úlohe.</li>
+<li><b>Komentáre</b> sú vlákno s dátumami pod úlohou, s poľom na vyhľadávanie. V zdieľanom projekte je pri každom komentári uvedené, kto ho napísal.</li>
+</ul>
+
+<h2>Duplikovanie a odstránenie</h2>
+<p><span class="path">Duplikovať</span> vytvorí kópiu aj s podúlohami. <span class="path">Vymazať</span> odstráni úlohu aj s jej podúlohami; Dolisty sa najprv opýta, pokiaľ ste to nevypli v <span class="path">Nastavenia → Predvoľby → Mazanie</span>. Obe akcie sa dajú vrátiť pomocou <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>V spodnej časti okna je uvedené, kedy bola úloha vytvorená.</p>

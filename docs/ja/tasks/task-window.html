@@ -1,0 +1,53 @@
+<!--
+title: タスクウィンドウ
+seo: タスクウィンドウ:タスクの詳細をすべて設定
+description: タスクを開いて優先度、日付、繰り返し、締め切り、所要時間、リマインダー、プロジェクト、タグ、担当を設定し、メモやサブタスク、ファイル、コメントを追加。
+-->
+<p>タスクのタイトルをクリックする(または選択したタスクで <kbd>Enter</kbd> を押す)と、そのウィンドウが開きます。タスクのすべてが1ページにまとまっていて、左側にプロパティ、右側にメモ、サブタスク、ファイル、コメントがあります。<kbd>Esc</kbd> または<span class="path">閉じる</span>で閉じます。変更はその都度保存され、元に戻すこともできます。</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows、Linux、Web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Windows のタスクウィンドウ。左にプロパティ、右にメモ、サブタスク、ファイル、コメント"></figure>
+<p>ウィンドウの幅が狭いときは、プロパティが<span class="path">詳細</span>と<span class="path">マインドマップ</span>の隣にある専用の<span class="path">プロパティ</span>タブに移ります。</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="macOS のタスクウィンドウ"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Android のタスク。メモ、日付、締め切り、所要時間、繰り返し"></figure>
+<p>タスクをタップすると開きます。上部のボタンで、集中タイムの開始、テンプレートとして保存、複製、削除ができます。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone と iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="iPhone のタスク"></figure>
+<p>タスクをタップすると開きます。上部で<span class="path">詳細</span>と<span class="path">マインドマップ</span>を切り替えます。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>プロパティ</h2>
+<table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>優先度</td><td>P1(赤)、P2(オレンジ)、P3(青)、なし。タスクのリングに色が付き、ラベルも常に表示されます。</td></tr>
+<tr><td>日付と時刻</td><td>タスクを行う予定の日時。<code>friday</code>、<code>12.12.</code>、<code>in 3 days</code> のように入力し、時刻は <code>9am</code> や <code>14:30</code> のように入力します。</td></tr>
+<tr><td>繰り返し</td><td><code>every 2 weeks</code> や <code>weekdays</code> のようなルールを入力します。<span class="path">繰り返しを止める</span>で解除できます。<a href="/docs/tasks/dates-and-repeats#repeats">繰り返し</a>を参照してください。</td></tr>
+<tr><td>締め切り</td><td>行う予定の日付とは別に、いつまでに終わらせる必要があるか。</td></tr>
+<tr><td>所要時間</td><td><code>45m</code>、<code>1h 30m</code>、<code>3d</code>。カレンダーの週表示とタイムラインでのタスクの大きさが決まります。</td></tr>
+<tr><td>リマインダー</td><td><span class="path">期限の時刻</span>のほか、それより前のリマインダーをいくつでも追加できます。<code>10m</code>、<code>1h</code>、<code>1d</code> のように入力します。<a href="/docs/tasks/reminders">リマインダー</a>を参照してください。</td></tr>
+<tr><td>位置情報</td><td><span class="path">場所で通知</span>:ある場所に着いたとき、または離れたときに通知します。<a href="/docs/tasks/reminders#location-reminders">場所リマインダー</a>を参照してください。</td></tr>
+<tr><td>いつか</td><td>タスクをインボックスから外し、<a href="/docs/organize/smart-views#someday">いつか</a>リストに置いておきます。</td></tr>
+<tr><td>プロジェクトとセクション</td><td>タスクの置き場所。インボックスはプロジェクトなしを意味します。</td></tr>
+<tr><td>タグ</td><td>タグを入力して <kbd>Enter</kbd> を押します。タグの × をクリックすると削除されます。</td></tr>
+<tr><td>担当</td><td><a href="/docs/sync/shared-projects">共有プロジェクト</a>で、タスクを誰が担当するか。</td></tr>
+</tbody>
+</table>
+
+<h2>メモ、サブタスク、ファイル、コメント</h2>
+<ul>
+<li><b>メモ</b>は Markdown で書けます。見出し、リスト、太字、リンク、コードが使えます。<span class="path">編集</span>をクリックして書き、<span class="path">完了</span>で整形された表示になります。<a href="/docs/tasks/notes-files-comments">メモ、ファイル、コメント</a>を参照してください。</li>
+<li><b>サブタスク</b>は進捗バー付きで表示されます。<span class="path">+ サブタスクを追加して Enter</span>に入力し(クイック追加の書式が使えます)、サブタスクをクリックするとそのウィンドウが開きます。<a href="/docs/tasks/subtasks-and-mind-map">サブタスクとマインドマップ</a>を参照してください。</li>
+<li><b>ファイル</b>:<span class="path">ファイルを添付…</span>でファイルを Dolisty のデータフォルダーにコピーします(Web アプリではブラウザーのストレージにコピーします)。画像とテキストファイルはタスク内でプレビューできます。</li>
+<li><b>コメント</b>は、タスクの下に日付付きで並ぶスレッドで、検索欄もあります。共有プロジェクトでは、各コメントに書いた人が表示されます。</li>
+</ul>
+
+<h2>複製と削除</h2>
+<p><span class="path">複製</span>は、サブタスクごとコピーを作ります。<span class="path">削除</span>はタスクとそのサブタスクを削除します。<span class="path">設定 → 設定 → 削除</span>でオフにしていない限り、削除の前に確認されます。どちらも <kbd>Ctrl</kbd> <kbd>Z</kbd> で元に戻せます。</p>
+<p>ウィンドウの下部には、タスクの作成日時が表示されます。</p>

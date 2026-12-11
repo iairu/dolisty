@@ -1,0 +1,34 @@
+<!--
+title: Proiecte partajate
+seo: Partajați un proiect și atribuiți sarcini
+description: Partajați un proiect Dolisty printr-un fișier criptat într-un dosar WebDAV accesibil tuturor. Atribuiți sarcini cu +Nume și vedeți cine a comentat.
+-->
+<p>Un proiect poate fi partajat cu alte persoane, fiecare folosind propriul Dolisty, pe orice platformă. Nici aici nu există server Dolisty și nici cont: proiectul stă într-un singur fișier criptat, într-un dosar WebDAV la care are acces fiecare membru, cum ar fi un dosar Nextcloud partajat sau un NAS. Celelalte proiecte nu sunt partajate.</p>
+
+<h2>Partajați un proiect</h2>
+<ol class="steps">
+<li>Setați <span class="path">Setări → Proiecte partajate → Numele tău</span>, ca ceilalți să vadă cine a scris un comentariu și pentru cine este o sarcină.</li>
+<li>Faceți clic dreapta pe proiect în bara laterală și alegeți <span class="path">Partajează proiectul…</span>.</li>
+<li>Tastați <span class="path">Adresa fișierului</span> (de exemplu <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; o adresă de dosar folosește <code>dolisty.share</code> în el), <span class="path">Nume de utilizator</span> și <span class="path">Parolă de aplicație</span>, plus o frază de acces de cel puțin 8 caractere. Faceți clic pe <span class="path">Partajează</span>.</li>
+<li>Trimiteți-le celorlalți adresa și fraza de acces, de exemplu cu <span class="path">Copiază adresa</span>.</li>
+</ol>
+<figure><img src="/assets/docs/settings-shared.webp" alt="Setări, Proiecte partajate: Numele tău și Alătură-te unui proiect partajat" style="width:min(100%,820px)"></figure>
+
+<h2>Alăturați-vă unui proiect partajat</h2>
+<p>În <span class="path">Setări → Proiecte partajate</span>, faceți clic pe <span class="path">Alătură-te unui proiect partajat…</span>, lipiți adresa și fraza de acces primite, conectați-vă la același server WebDAV și faceți clic pe <span class="path">Alătură-te</span>. Proiectul apare după ce a fost citit.</p>
+
+<h2>Atribuiți sarcini</h2>
+<ul>
+<li>Tastați <code>+Anna</code> în adăugarea rapidă sau alegeți o persoană în câmpul <span class="path">Atribuită lui</span> din fereastra sarcinii.</li>
+<li>Filtrați cu <code>assigned to me</code>, <code>+Anna</code>, <code>assigned</code> sau <code>unassigned</code>. Filtrul gata făcut <span class="path">Atribuite mie</span> este la un clic distanță în <span class="path">+ Filtru</span>.</li>
+<li><a href="/docs/integrations/command-line">Linia de comandă</a> și <a href="/docs/integrations/claude-mcp">Claude</a> afișează și setează și ele persoana atribuită.</li>
+</ul>
+
+<h2>Cum funcționează</h2>
+<ul>
+<li>În fișier ajung doar sarcinile, secțiunile și comentariile acelui proiect, criptate ca la <a href="/docs/sync/cloud-sync">sincronizarea prin cloud</a>.</li>
+<li>Fiecare modificare este îmbinată sarcină cu sarcină (câștigă cea mai nouă modificare). Ștergerile rămân în interiorul proiectului, iar o sarcină mutată în afara lui dispare din copiile celorlalți.</li>
+<li>Partajarea rulează cât timp aplicația este deschisă, iar pe telefoane cât timp este pe ecran.</li>
+<li><span class="path">Oprește partajarea</span>, din setările de partajare ale proiectului, părăsește fișierul partajat; sarcinile rămân pe dispozitivul dumneavoastră.</li>
+<li>Dosarele de aplicație Dropbox nu pot fi partajate, așa că partajarea necesită WebDAV.</li>
+</ul>

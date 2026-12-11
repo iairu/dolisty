@@ -1,0 +1,64 @@
+<!--
+title: Assistente (Ollama)
+nav: Assistente (Ollama)
+seo: Un assistente IA privato per le tue attività con Ollama
+description: Chatta con un modello di IA locale tramite Ollama: suggerisce attività, le ripianifica, le modifica e aggiunge sottoattività dopo la tua approvazione. Nulla lascia la tua rete.
+-->
+<p>Premi <kbd>A</kbd>, oppure fai clic su <span class="path">Assistente</span> in alto a destra, per aprire un pannello di chat. A rispondere è un modello in esecuzione sul tuo server <a href="https://ollama.com">Ollama</a>, sul tuo computer o nella tua rete, quindi nulla di ciò che scrivi e nessuna attività che legge esce da lì.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Il pannello dell'assistente accanto a Oggi: ha risposto con un piano per la giornata e tre attività suggerite, ognuna con un pulsante Aggiungi"></figure>
+
+<h2>Configurare Ollama</h2>
+<ol class="steps">
+<li>Installa Ollama da <a href="https://ollama.com/download">ollama.com</a> e avvialo.</li>
+<li>Installa un modello, ad esempio <code>ollama pull llama3.2</code> (piccolo e veloce) o <code>ollama pull qwen3:8b</code> (migliore nella pianificazione).</li>
+<li>Apri l'assistente in Dolisty. Trova Ollama da solo ed elenca i tuoi modelli in cima al pannello; scegline uno.</li>
+</ol>
+<p>Dolisty cerca Ollama in quest'ordine:</p>
+<ul>
+<li>Sullo stesso computer (<code>127.0.0.1:11434</code>), o dovunque punti <code>OLLAMA_HOST</code>.</li>
+<li>Dentro WSL 2, raggiunto da Windows tramite l'inoltro di localhost di WSL, oppure all'indirizzo della macchina WSL (in questo caso avvialo con <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama per Windows, quando Dolisty stesso è in esecuzione dentro WSL.</li>
+<li>Qualsiasi altro indirizzo scritto in <span class="path">Impostazioni → Assistente → Indirizzo di Ollama</span>, ad esempio un computer della tua rete.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>Nell'app web, Ollama deve consentire alla pagina di comunicare con lui. Chiudi Ollama e avvialo con <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (su Windows, imposta <code>OLLAMA_ORIGINS</code> nelle variabili d'ambiente di sistema e riavvia Ollama). Chrome ed Edge permettono allora alla pagina di raggiungere Ollama sullo stesso computer; Safari no.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Nient'altro da configurare: l'app desktop comunica direttamente con Ollama.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android e iPhone">
+<p>Scrivi l'indirizzo del tuo server Ollama (un computer della tua rete, ad esempio <code>http://192.168.1.20:11434</code>) nelle impostazioni dell'assistente dell'app. Avvia Ollama su quel computer con <code>OLLAMA_HOST=0.0.0.0</code> perché il telefono possa raggiungerlo.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Se Ollama non viene trovato, il pannello spiega perché e come risolvere, con <span class="path">Riprova</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Il pannello dell'assistente che indica che Ollama non è in esecuzione, con i passaggi per Windows, macOS, Linux, WSL e il browser"></figure>
+
+<h2>Cosa può fare</h2>
+<p>Il modello riceve la data di oggi e le tue attività aperte, così può rispondere su di esse e pianificare con esse. Può proporre modifiche alle attività solo mentre questa opzione è attiva (lo è per impostazione predefinita): <span class="path">Impostazioni → Assistente → Comunica al modello le mie attività aperte, per pianificare con esse</span>.</p>
+<ul>
+<li><b>Suggerire nuove attività.</b> Ognuna passa dall'aggiunta rapida, quindi date, priorità, progetti ed etichette al loro interno vengono riconosciuti.</li>
+<li><b>Ripianificare</b> <span class="badge-new">Novità della 0.5.7</span>: dare a un'attività un'altra data e un altro orario, o toglierle la data.</li>
+<li><b>Modificare</b> <span class="badge-new">Novità della 0.5.7</span>: rinominare un'attività, sostituirne o cancellarne le note, aggiungere o rimuovere etichette, cambiarne la priorità, spostarla in un progetto o nella Posta in arrivo, completarla o eliminarla.</li>
+<li><b>Aggiungere sottoattività</b> <span class="badge-new">Novità della 0.5.7</span> sotto qualsiasi attività, lette con la sintassi dell'aggiunta rapida, così "Book flights fri p2" diventa una sottoattività per venerdì con priorità 2.</li>
+<li><b>Ordinare l'elenco</b> (desktop e web).</li>
+</ul>
+
+<h2>Applicare ciò che propone</h2>
+<p>L'assistente risponde nella chat, e ogni modifica che propone compare come una riga sotto la risposta, descritta a parole, ad esempio <em>Scadenza 2026-12-12 09:00: Reply to Mira about the venue</em>. Ogni riga ha un pulsante <span class="path">Applica</span> (<span class="path">Aggiungi</span> per nuove attività e sottoattività), che poi diventa <span class="path">Applicato</span> o <span class="path">Aggiunta</span>. Con due o più righe, <span class="path">Applica tutto</span> le applica insieme.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="L'assistente che propone di ripianificare due attività, alzare una priorità, aggiungere note, aggiungere un'etichetta e aggiungere due sottoattività, ognuna con un pulsante Applica o Aggiungi, e Applica tutto"><figcaption>"Ripianifica ciò che è scaduto": ogni modifica proposta attende Applica.</figcaption></figure>
+<p>Nulla cambia finché non premi un pulsante, e ogni modifica è un singolo passo di annullamento (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Se ti fidi, spunta <span class="path">Impostazioni → Assistente → Applica le modifiche dell'assistente senza chiedere</span>; Annulla le ripristina comunque.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Le stesse proposte dopo Applica tutto, ognuna ora segnata come Applicato o Aggiunta, con le attività modificate nell'elenco"></figure>
+
+<h2>Cose da chiedere</h2>
+<ul>
+<li>"Pianifica la mia giornata." (anche un pulsante in cima al pannello)</li>
+<li>"Ripianifica ciò che è scaduto." (anche un pulsante in cima al pannello)</li>
+<li>"Dividi l'attività aperta in sottoattività." (apri prima un'attività)</li>
+<li>"Sposta tutto ciò che riguarda il lancio a venerdì e rendilo p1."</li>
+<li>"Aggiungi l'etichetta @home a tutto ciò che posso fare da casa."</li>
+<li>"Aggiungi una nota all'attività del dentista: portare la tessera sanitaria."</li>
+<li>"Devo ristrutturare il bagno entro marzo. Suggeriscimi le attività."</li>
+</ul>
+<p><span class="path">Nuova chat</span> ricomincia da capo; <span class="path">Chiudi</span> (o <kbd>A</kbd>) nasconde il pannello. <span class="path">Impostazioni → Assistente → Mostra il pannello dell'assistente</span> lo tiene aperto.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Impostazioni, Assistente: mostra il pannello, indirizzo di Ollama, comunica al modello le mie attività aperte, applica le modifiche senza chiedere e Trova Ollama" style="width:min(100%,820px)"></figure>

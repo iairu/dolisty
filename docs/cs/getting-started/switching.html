@@ -1,0 +1,33 @@
+<!--
+title: Přechod z jiné aplikace
+seo: Přechod na Dolisty z Todoistu, TickTicku nebo To Do
+description: Přeneste si úkoly do Dolisty z Todoistu, TickTicku, Microsoft To Do, Outlooku, Any.do, Things, kalendáře nebo prostého seznamu, i s podúkoly a opakováním.
+-->
+<p>Dolisty umí importovat z většiny aplikací na úkoly, takže můžete přejít bez přepisování. Vše jde přes <span class="path">Nastavení → Data → Importovat…</span> (nebo <code>dolisty import &lt;file&gt;</code> v <a href="/docs/integrations/command-line">příkazovém řádku</a>), které soubor rozpozná samo. Importované úkoly se přidají k těm, které už máte; nic se nenahrazuje.</p>
+
+<table>
+<thead><tr><th>Odkud</th><th>Jak tam exportovat</th><th>Co se přenese</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>U každého projektu: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Úkoly, podúkoly, sekce, priority, štítky, data a opakování</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Seznamy, složky, štítky, podúkoly, priority, data a opakování</td></tr>
+<tr><td>Microsoft To Do a Outlook</td><td>V Outlooku <span class="path">Import and Export → Export to a file → CSV</span> ze složky Úkoly</td><td>Názvy, data splnění, poznámky, kategorie a seznamy</td></tr>
+<tr><td>Any.do</td><td>Export CSV z nastavení Any.do</td><td>Názvy, data splnění a poznámky</td></tr>
+<tr><td>Things 3, Připomínky Apple, Google Tasks, aplikace na poznámky</td><td>Vyberte úkoly a zkopírujte je</td><td>Vložte je do pole pro přidání: jeden úkol na řádek, odsazené řádky jako podúkoly</td></tr>
+<tr><td>Jakýkoli kalendář</td><td>Soubor <code>.ics</code></td><td>Úkoly a události jako úkoly s daty</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Nastavení → Data → Exportovat JSON</span></td><td>Vše</td></tr>
+<tr><td>Tabulka</td><td>Uložte jako CSV se sloupcem pojmenovaným <em>title</em>, <em>task</em>, <em>name</em> nebo <em>subject</em></td><td>Názvy a k tomu datum splnění, čas, priorita, štítky, poznámky a stav splnění, pokud tyto sloupce existují</td></tr>
+</tbody>
+</table>
+
+<p>Podrobnosti o každém formátu najdete v části <a href="/docs/data/import">Import</a>.</p>
+
+<h2>Co funguje jinak</h2>
+<ul>
+<li><b>Žádný účet.</b> Vaše úkoly jsou v souboru ve vašem zařízení. Chcete-li používat více zařízení, nastavte <a href="/docs/sync">synchronizaci</a>.</li>
+<li><b>Labely jsou štítky.</b> Pište je jako <code>@tag</code>. Více štítků lze v postranním panelu kombinovat jako filtr.</li>
+<li><b>Priority jdou od p1 (nejvyšší) po p4 (žádná),</b> stejně jako v Todoistu. Vysoká, střední a nízká priorita z TickTicku se stanou p1, p2 a p3.</li>
+<li><b>Termíny jsou oddělené od dat splnění.</b> Termín zapište do složených závorek: <code>{friday}</code>.</li>
+<li><b>Rychlé přidání se blíží Todoistu.</b> Rozdíly najdete v části <a href="/docs/tasks/quick-add">Rychlé přidání</a>.</li>
+</ul>
+
+<p>Srovnávací stránky pro <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> a <a href="https://dolisty.app/vs/any-do">Any.do</a> ukazují, co Dolisty oproti každé z nich má a co mu chybí.</p>

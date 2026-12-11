@@ -1,0 +1,64 @@
+<!--
+title: Synchronizácia s Kalendárom Google a CalDAV
+nav: Synchronizácia s Kalendárom Google
+new: 0.5.7
+seo: Synchronizácia Dolisty s Kalendárom Google zadarmo
+description: Obojsmerná synchronizácia ľubovoľného zobrazenia kalendára Dolisty s Kalendárom Google, iCloud, Fastmail alebo Nextcloud, aj s úlohami s časom a viacdňovými, bez plateného API.
+-->
+<p>Dolisty 0.5.7 dokáže udržiavať ľubovoľné zobrazenie kalendára v súlade s kalendárom v Google, iCloud, Fastmail, Nextcloud alebo na akomkoľvek inom serveri CalDAV. Otvorte <span class="path">Nadchádzajúce</span> v zobrazení kalendára, zapnite synchronizáciu a tieto úlohy sa zobrazia v Kalendári Google v telefóne, na webe aj v každej aplikácii, ktorá ho číta. Zmeny, ktoré tam urobíte, sa vrátia do Dolisty. S Googlom komunikuje tak, ako to kalendárové aplikácie robili vždy (CalDAV s heslom aplikácie), nie cez platené Calendar API od Googlu, a nepotrebuje žiadny server Dolisty.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac a Linux">
+<p>Synchronizácia kalendára je v aplikácii pre počítač. Beží, kým je Dolisty otvorený.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefóny a web">
+<p>Synchronizácia kalendára je len v aplikáciách pre Windows, Mac a Linux. Nastavte ju na počítači: synchronizované úlohy sa potom zobrazia v Kalendári Google aj v telefóne. Ak používate <a href="/docs/sync/cloud-sync">synchronizáciu cez cloud</a>, nastavenia synchronizácie kalendára sa v zašifrovanom súbore prenesú aj do vašich ďalších počítačov.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Začnite zo zobrazenia kalendára</h2>
+<ol class="steps">
+<li>Otvorte zoznam, ktorý chcete mať v kalendári, napríklad <span class="path">Nadchádzajúce</span>, projekt, štítok alebo uložený filter, a prepnite ho do <a href="/docs/views/calendar">zobrazenia kalendára</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kliknite na <span class="path">Synchronizovať…</span> na pravom konci lišty kalendára a vyberte <span class="path">Synchronizovať s Kalendárom Google…</span> alebo <span class="path">Synchronizovať s iCloud, Fastmail, Nextcloud alebo CalDAV…</span>.</li>
+<li>Dolisty otvorí <span class="path">Nastavenia → Synchronizácia kalendára</span> s týmto zobrazením už vybraným v časti <span class="path">Zobrazenie kalendára</span> a so službou v časti <span class="path">Synchronizovať s</span>.</li>
+</ol>
+<p>Keď sa zobrazenie synchronizuje, jeho tlačidlo ukazuje <span class="path">Synchronizované · N</span>. Môžete začať aj v <span class="path">Nastavenia → Synchronizácia kalendára</span> a zobrazenie vybrať tam: Všetky úlohy, Nadchádzajúce, Dnes, Doručené, Niekedy, ľubovoľný projekt, ľubovoľný uložený filter alebo ľubovoľný štítok.</p>
+
+<h2>Pripojenie Kalendára Google</h2>
+<p>Google púšťa kalendárové aplikácie pomocou <em>hesla aplikácie</em>, samostatného hesla len pre Dolisty, ktoré môžete kedykoľvek zrušiť. Je zadarmo a nepotrebuje žiadny projekt v Google Cloud.</p>
+<ol class="steps">
+<li>Zapnite pre svoj účet Google dvojstupňové overenie, ak ešte nie je zapnuté. Potom v Dolisty kliknite na <span class="path">Vytvoriť heslo aplikácie</span>, čím sa otvorí <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, a vytvorte heslo s názvom Dolisty.</li>
+<li>Vyplňte <span class="path">Adresa Gmail</span> a <span class="path">Heslo aplikácie</span>.</li>
+<li>Nepovinné, pre iné kalendáre ako hlavný: otvorte <span class="path">Vybrať kalendáre na synchronizáciu</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), zaškrtnite kalendáre a kliknite na <span class="path">Uložiť</span>. Potom vložte ich ID do poľa <span class="path">Ďalšie kalendáre</span>, každé na samostatný riadok. ID kalendára nájdete v Kalendári Google v časti <span class="path">Nastavenia → kalendár → Integrovať kalendár → ID kalendára</span>. Váš hlavný kalendár sa nájde aj bez tohto kroku.</li>
+<li>Kliknite na <span class="path">Nájsť kalendáre</span>.</li>
+<li>Vyberte kalendár Google pre zvolené zobrazenie a kliknite na <span class="path">Zapnúť synchronizáciu kalendára</span>.</li>
+</ol>
+<p>Ak chcete synchronizovať niekoľko projektov naraz, každý s vlastným kalendárom Google, použite radšej <span class="path">Projekty a ich kalendáre Google</span>: zaškrtnite projekty, každému vyberte kalendár a kliknite na <span class="path">Začať synchronizovať zaškrtnuté projekty</span>. <span class="path">Nový projekt pre:</span> vytvorí projekt Dolisty pre kalendár Google, ktorý ho ešte nemá.</p>
+<div class="callout warn"><p><b>Dobré vedieť.</b> Kalendáre Google obsahujú len udalosti, nie úlohy. Nové kalendáre Google treba najprv vytvoriť v Kalendári Google. Pracovné a školské účty heslá aplikácií často blokujú; obráťte sa na správcu alebo použite <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">živý súbor .ics</a>. Ak Google pripojenie niekedy odmietne, Dolisty vám to povie a navrhne namiesto toho živý súbor.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud a ďalšie servery CalDAV</h2>
+<p>Vyberte službu v časti <span class="path">Synchronizovať s</span>, prihláste sa menom účtu a heslom aplikácie (iCloud a Fastmail ho vytvoria v nastaveniach účtu; Nextcloud v <span class="path">Nastavenia → Zabezpečenie</span>), kliknite na <span class="path">Nájsť kalendáre</span>, vyberte jeden a kliknite na <span class="path">Zapnúť synchronizáciu kalendára</span>. <span class="path">Iný CalDAV</span> si vypýta aj adresu servera.</p>
+
+<h2>Čo sa synchronizuje</h2>
+<ul>
+<li>Úlohy zobrazenia, ktoré ste synchronizovali, a nič iné.</li>
+<li>Názov, poznámky, dátum a čas, dĺžka, priorita, štítky (ako kategórie) a opakovania.</li>
+<li>Úlohy s časom sa stanú udalosťami svojej <a href="/docs/tasks/dates-and-repeats#durations">dĺžky</a>. Úlohy iba s dátumom sa stanú celodennými udalosťami. Úloha s trvaním niekoľkých dní alebo s termínom po svojom dátume sa stane udalosťou, ktorá sa tiahne cez tieto dni.</li>
+<li>Úpravy v ktorejkoľvek aplikácii: presunutím udalosti sa zmení dátum a čas úlohy, premenovaním sa premenuje úloha. Keď sa zmenili obe strany, vyhráva novšia úprava.</li>
+</ul>
+<p>Dolisty hľadá zmeny každých 60 sekúnd a vaše úpravy posiela asi 3 sekundy po tom, čo ich urobíte. Každá synchronizácia má tlačidlá <span class="path">Synchronizovať teraz</span> a <span class="path">Zastaviť</span>. Zastavenie nechá kalendár tak, ako je.</p>
+
+<h2>Udalosti ako úlohy</h2>
+<p><span class="path">Nastavenia → Synchronizácia kalendára → Udalosti kalendára</span> určuje, čo sa stane s udalosťami vytvorenými v druhej aplikácii:</p>
+<ul>
+<li><b>Zobraziť ich vedľa úloh</b> (predvolené): zobrazia sa sivou farbou v zobrazeniach kalendára Dolisty, ako <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">kalendáre, ktoré sledujete</a>.</li>
+<li><b>Každá udalosť je úloha</b>: každá udalosť v synchronizovanom kalendári sa stane úlohou a každá úloha s dátumom je udalosťou (celodennou, ak nemá čas). Odškrtnutím úlohy jej udalosť zostane.</li>
+</ul>
+
+<h2>Otázky</h2>
+<details class="faq"><summary>Stojí synchronizácia s Kalendárom Google niečo?</summary>
+<p>Nie. Dolisty používa prístup cez CalDAV, ktorý má každý účet Google, s heslom aplikácie, nie platené Calendar API od Googlu, a medzi tým nie je žiadny server Dolisty.</p></details>
+<details class="faq"><summary>Prečo Dolisty potrebuje heslo aplikácie, a nie moje heslo Google?</summary>
+<p>Google nedovoľuje aplikáciám prihlasovať sa ku kalendárom vaším bežným heslom. Heslo aplikácie funguje len na tento účel, môžete ho kedykoľvek zrušiť na myaccount.google.com/apppasswords a je uložené vo vašom počítači (a v zašifrovanom súbore synchronizácie cez cloud, ak ju používate).</p></details>
+<details class="faq"><summary>Môžem synchronizovať v telefóne?</summary>
+<p>Synchronizácia kalendára beží v aplikácii pre počítač. Synchronizované udalosti sa v Kalendári Google v telefóne zobrazujú ako všetky ostatné udalosti a vaše úlohy sa do aplikácie Dolisty v telefóne dostanú cez <a href="/docs/sync">vlastnú synchronizáciu Dolisty</a>.</p></details>

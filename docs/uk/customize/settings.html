@@ -1,0 +1,48 @@
+<!--
+title: Довідник налаштувань
+seo: Dolisty налаштування: пояснення кожного параметра
+description: Кожен розділ налаштувань Dolisty і що він робить: вигляд, ігровий режим, нагадування, фокус, синхронізація, календарі, спільний доступ, асистент, Claude, дані.
+-->
+<p>Усі налаштування Dolisty розташовано на одній сторінці, поділеній на розділи. Тут показано, де вони і що робить кожен, з посиланням на сторінку з повним поясненням.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux і веб">
+<p>Відкрийте налаштування внизу бічної панелі або натисніть <kbd>,</kbd>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Виберіть у рядку меню <span class="path">Dolisty → Налаштування…</span> або натисніть <kbd>⌘</kbd> <kbd>,</kbd>.</p>
+<figure><img src="/assets/docs/mac-settings.webp" alt="Налаштування в застосунку для Mac"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Торкніться шестерні у верхньому правому куті будь-якого списку. Застосунки для телефона мають ті розділи, що мають сенс на телефоні: нагадування, списки, вигляд, синхронізацію, резервні копії та відомості про застосунок.</p>
+<figure class="phone"><img src="/assets/docs/android-settings.webp" alt="Налаштування на Android: нагадування, списки й вигляд із темами"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone та iPad">
+<p>Поверніться до переліку списків і торкніться шестерні у верхньому правому куті.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<table>
+<thead><tr><th>Розділ</th><th>Що містить</th><th>Докладніше</th></tr></thead>
+<tbody>
+<tr><td>Вигляд</td><td>Мова, тема (улюблені світла й темна), розмір тексту, компактний макет, підказки клавіш, анімації</td><td><a href="/docs/customize/themes-and-appearance">Теми</a>, <a href="/docs/customize/languages">Мови</a></td></tr>
+<tr><td>Ігровий режим</td><td>Увімкнення й вимкнення карми, рівнів і досягнень; іскри</td><td><a href="/docs/focus/karma">Карма</a></td></tr>
+<tr><td>Уподобання</td><td>Типовий вигляд, сортування й групування; перший день тижня; запит перед видаленням; скільки часу показуються нагадування; звуки нагадувань і виконання; тестове нагадування</td><td><a href="/docs/views/list">Вигляд списку</a>, <a href="/docs/tasks/reminders">Нагадування</a></td></tr>
+<tr><td>Автоекспорт</td><td>Резервна копія JSON у папку за таймером і під час закриття (комп’ютер)</td><td><a href="/docs/data/export-and-backups">Експорт і резервні копії</a></td></tr>
+<tr><td>Нагадування й фокус</td><td>Сповіщення у фоновому режимі (веб), час нагадування для завдань лише з датою, тривалість фокусу й перерви, пропозиція «Спланувати день» щоранку</td><td><a href="/docs/tasks/reminders">Нагадування</a>, <a href="/docs/focus/focus-timer">Таймер фокусу</a></td></tr>
+<tr><td>Синхронізація між комп'ютерами</td><td>Синхронізація через Wi-Fi, код синхронізації, назва цього пристрою, адреси інших пристроїв (комп’ютер)</td><td><a href="/docs/sync/wifi-sync">Синхронізація через Wi-Fi</a></td></tr>
+<tr><td>Синхронізація календаря</td><td>Синхронізація вигляду календаря з Google Calendar, iCloud, Fastmail, Nextcloud, CalDAV або живим файлом .ics; події як завдання (комп’ютер, нове у 0.5.7)</td><td><a href="/docs/integrations/google-calendar">Синхронізація з Google Calendar</a>, <a href="/docs/integrations/calendar-feeds">Календарні канали</a></td></tr>
+<tr><td>Календарі</td><td>Копія .ics, експорт завдань з датою, показ подій із файлів і за адресами</td><td><a href="/docs/integrations/calendar-feeds">Календарні канали</a></td></tr>
+<tr><td>Швидке додавання звідусіль</td><td>Глобальна комбінація клавіш, робота Dolisty в системному треї чи рядку меню</td><td><a href="/docs/tasks/quick-add">Швидке додавання</a></td></tr>
+<tr><td>Синхронізація через хмару</td><td>Dropbox або WebDAV, парольна фраза, вхід, власний застосунок Dropbox</td><td><a href="/docs/sync/cloud-sync">Синхронізація через хмару</a></td></tr>
+<tr><td>Спільні проєкти</td><td>Ваше ім’я, приєднання до спільного проєкту</td><td><a href="/docs/sync/shared-projects">Спільні проєкти</a></td></tr>
+<tr><td>Асистент</td><td>Показ панелі, адреса Ollama, передавання відкритих завдань моделі, застосування змін без запиту, «Знайти Ollama»</td><td><a href="/docs/integrations/assistant">Асистент</a></td></tr>
+<tr><td>Команда термінала</td><td>Чи знаходить термінал <code>dolisty</code>, і кнопка «Додати команду dolisty» (комп’ютер, нове у 0.5.7)</td><td><a href="/docs/integrations/command-line">Командний рядок</a></td></tr>
+<tr><td>Інтеграції</td><td>Кнопка <span class="path">Відкрити «Інтеграції»</span>. ШІ-застосунки (MCP) і вебхуки у 0.5.7 переїхали на сторінку «Інтеграції»</td><td><a href="/docs/integrations/integrations-page">Сторінка «Інтеграції»</a></td></tr>
+<tr><td>Дані</td><td>Експорт JSON, CSV і тексту; імпорт</td><td><a href="/docs/data/import">Імпорт</a>, <a href="/docs/data/export-and-backups">Експорт</a></td></tr>
+<tr><td>Збереження з інших застосунків</td><td>Закладка «Зберегти в Dolisty», листи</td><td><a href="/docs/integrations/save-from-other-apps">Збереження з інших застосунків</a></td></tr>
+<tr><td>Довідка</td><td>Допомога на GitHub, Надіслати відгук</td><td><a href="/docs/help">Отримати допомогу</a></td></tr>
+<tr><td>Комбінації клавіш</td><td>Повний список</td><td><a href="/docs/customize/keyboard-shortcuts">Комбінації клавіш</a></td></tr>
+<tr><td>Небезпечна зона</td><td>Видалення всіх даних</td><td><a href="/docs/data/privacy#delete-everything">Видалення всього</a></td></tr>
+</tbody>
+</table>
+<p>Версію Dolisty показано в самому низу налаштувань. Налаштування зберігаються на кожному пристрої окремо й не синхронізуються.</p>

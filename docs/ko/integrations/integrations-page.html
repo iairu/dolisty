@@ -1,0 +1,41 @@
+<!--
+title: 연동 페이지
+nav: 연동 페이지
+new: 0.5.7
+seo: Dolisty의 연동 페이지
+description: 모든 연결을 모은 Dolisty 사이드바의 한 페이지: AI 앱(MCP), 웹훅, 캘린더, 동기화, 도우미, 명령줄, 가져오기.
+-->
+<p>Dolisty 0.5.7은 연결되는 모든 것을 한 페이지에 모았습니다. 사이드바에서 플러그 아이콘이 있는 <span class="path">연동</span>을 클릭하세요. 창이 넓으면 사이드바 아래쪽 <span class="path">설정</span> 바로 위에 있고, 창이 좁거나 사이드바 서랍에서는 계획 페이지들 다음에 있습니다. 설정에도 <span class="path">연동 열기</span> 버튼이 있습니다.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="연동 페이지: AI 앱(MCP), 웹훅, 캘린더, 클라우드 동기화, Wi-Fi로 동기화, Ollama 도우미, 브라우저와 이메일, 명령줄과 링크, 가져오기와 내보내기의 카드 9개와 각각의 켬, 끔, 준비됨 표시"><figcaption>데스크톱 앱의 연동 페이지. 카드를 클릭하면 카드 아래에 설정이 열립니다.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac 및 Linux">
+<p>데스크톱에서는 카드 9개가 모두 동작합니다.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>웹 앱에도 이 페이지가 있습니다. AI 앱이나 Wi-Fi로 동기화처럼 데스크톱 앱만 할 수 있는 기능의 카드에는 <em>데스크톱 앱 전용</em> 또는 <em>웹 앱에는 없음</em>이 표시됩니다. 명령줄 카드에는 대신 웹 앱의 <code>?add&amp;text=</code> 주소가 표시됩니다.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android 및 iPhone">
+<p>휴대폰 앱에는 연동 페이지가 없습니다. 클라우드 동기화, Wi-Fi 동기화, 도우미는 휴대폰의 설정에 있습니다.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>카드</h2>
+<p>카드마다 하는 일이 한 줄로 적혀 있고, 상태를 보여 주는 표시가 붙어 있습니다: <b>켬</b>, <b>끔</b>, <b>준비됨</b>(설정 없이 동작), <b>데스크톱 앱 전용</b>, <b>웹 앱에는 없음</b>.</p>
+<table>
+<thead><tr><th>카드</th><th>하는 일</th><th>자세히 보기</th></tr></thead>
+<tbody>
+<tr><td>AI 앱 (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio, Codex가 작업을 읽고 관리합니다. 데스크톱 전용.</td><td><a href="/docs/integrations/claude-mcp">AI 앱과 Claude(MCP)</a></td></tr>
+<tr><td>웹훅</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord에 변경 사항을 알립니다.</td><td><a href="/docs/integrations/webhooks">웹훅</a></td></tr>
+<tr><td>캘린더</td><td>상태 표시줄, <span class="path">캘린더 설정 열기</span>, <code>.ics</code> 내보내기.</td><td><a href="/docs/integrations/calendar-feeds">캘린더 피드</a>, <a href="/docs/integrations/google-calendar">Google 캘린더 동기화</a></td></tr>
+<tr><td>클라우드 동기화</td><td>Dropbox 또는 WebDAV. 설정이 그 자리에 표시됩니다.</td><td><a href="/docs/sync/cloud-sync">클라우드 동기화</a></td></tr>
+<tr><td>Wi-Fi로 동기화</td><td>Wi-Fi 동기화 설정을 엽니다. 데스크톱 전용.</td><td><a href="/docs/sync/wifi-sync">Wi-Fi 동기화</a></td></tr>
+<tr><td>Ollama 도우미</td><td>도우미 설정이 그 자리에 표시됩니다.</td><td><a href="/docs/integrations/assistant">도우미</a></td></tr>
+<tr><td>브라우저와 이메일</td><td>Dolisty에 저장 북마크와 <code>.eml</code> 파일 끌어다 놓기.</td><td><a href="/docs/integrations/save-from-other-apps">다른 앱에서 저장</a></td></tr>
+<tr><td>명령줄과 링크</td><td><code>dolisty</code> 예시와 <code>dolisty:add</code> 링크.</td><td><a href="/docs/integrations/command-line">명령줄</a></td></tr>
+<tr><td>가져오기와 내보내기</td><td><span class="path">가져오기…</span>, CSV 및 JSON 내보내기.</td><td><a href="/docs/data/import">가져오기</a>, <a href="/docs/data/export-and-backups">내보내기</a></td></tr>
+</tbody>
+</table>
+<p>이 페이지의 모든 기능은 내 기기에서 실행됩니다. Dolisty 서버를 거치는 것은 없습니다.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="어두운 테마의 연동 페이지"><figcaption>어두운 테마로 본 같은 페이지.</figcaption></figure>
+<div class="callout"><p><b>원하는 연동이 없나요?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">GitHub에서 제안해 주세요</a>. Dolisty는 Dolisty 계정이나 서버 없이 동작하는 연동만 추가합니다.</p></div>

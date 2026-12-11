@@ -1,0 +1,39 @@
+<!--
+title: Import
+seo: Import zadań z Todoist, TickTick i innych
+description: Importuj zadania do Dolisty z Todoist, TickTick, dowolnego pliku CSV, kalendarzy .ics, list .txt i .md oraz kopii Dolisty lub 2DoListy, albo wklej listę.
+-->
+<p>Otwórz <span class="path">Ustawienia → Dane → Importuj…</span> i wybierz plik. Dolisty samo rozpoznaje format i dodaje zadania do tych, które już masz; nic nie zostaje zastąpione, a cały import to jeden krok cofania. W terminalu to samo robi <code>dolisty import &lt;file&gt;</code>.</p>
+
+<h2>Formaty</h2>
+<table>
+<thead><tr><th>Plik</th><th>Co zostaje przeniesione</th></tr></thead>
+<tbody>
+<tr><td>CSV z Todoist (projekt wyeksportowany jako szablon)</td><td>Zadania, podzadania według wcięć, sekcje, priorytety, etykiety, daty, powtarzanie, opisy</td></tr>
+<tr><td>Kopia zapasowa CSV z TickTick</td><td>Listy i foldery jako projekty, etykiety, podzadania, priorytety, daty, powtarzanie, ukończone zadania</td></tr>
+<tr><td>Dowolny CSV z kolumną tytułu (eksporty z Microsoft To Do i Outlooka, Any.do, Google Tasks, arkusze kalkulacyjne)</td><td>Tytuł, a także termin i godzina, priorytet, etykiety, notatki i stan ukończenia, jeśli takie kolumny istnieją</td></tr>
+<tr><td>Kalendarz <code>.ics</code></td><td>Zadania i wydarzenia jako zadania z datami i godzinami</td></tr>
+<tr><td>Listy <code>.txt</code> i <code>.md</code></td><td>Jedno zadanie w linii, z podzadaniami, projektami i sekcjami, jak opisano poniżej</td></tr>
+<tr><td>Kopia zapasowa JSON lub CSV z Dolisty</td><td>Wszystko</td></tr>
+<tr><td>Kopia zapasowa JSON z 2DoListy</td><td>Wszystko ze starej aplikacji</td></tr>
+</tbody>
+</table>
+<p>Gdzie znaleźć eksport w poszczególnych aplikacjach, opisuje strona <a href="/docs/getting-started/switching">Przejście z innej aplikacji</a>.</p>
+
+<h2>Wklejanie listy</h2>
+<p>Wklej kilka linii do pola dodawania, a każda linia stanie się zadaniem. Te same zasady dotyczą plików <code>.txt</code> i <code>.md</code> oraz polecenia <code>dolisty add-list</code>:</p>
+<ul>
+<li>Myślnik, gwiazdka, plus, punktor, numer lub pole wyboru na początku (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) oznacza zadanie; <code>[x]</code> to zadanie ukończone.</li>
+<li>Linie wcięte tabulatorami lub spacjami pod zadaniem to jego podzadania.</li>
+<li>Linia zakończona <code>:</code> bez myślnika to nagłówek: projekt, jeśli zaczyna się przy lewej krawędzi, a sekcja, jeśli jest pod projektem.</li>
+<li>Linie bez myślnika pod zadaniem to jego notatki.</li>
+<li>W każdej linii zadania można używać <a href="/docs/tasks/quick-add">składni szybkiego dodawania</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>tworzy projekt <em>Trip to Lisbon</em> z sekcją <em>Before</em>, zadaniami w niej (jedno z podzadaniem) oraz zadaniem bez sekcji. <kbd>Ctrl</kbd> <kbd>Z</kbd> cofa całe wklejenie.</p>

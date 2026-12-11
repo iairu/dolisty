@@ -1,0 +1,34 @@
+<!--
+title: Var dina data finns, och integritet
+nav: Dataplats och integritet
+seo: Var Dolisty sparar dina data, och integritet
+description: Var Dolistys datafil ligger på Windows, macOS, Linux, mobiler och webben, hur du flyttar den, hur du raderar allt och vad Dolisty aldrig skickar.
+-->
+<h2>Var dina data finns</h2>
+<table>
+<thead><tr><th>Plattform</th><th>Plats</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>%APPDATA%\Dolisty\data.json</code></td></tr>
+<tr><td>macOS</td><td><code>~/Library/Application Support/Dolisty/data.json</code></td></tr>
+<tr><td>Linux</td><td><code>~/.local/share/Dolisty/data.json</code></td></tr>
+<tr><td>Android, iPhone, iPad</td><td>I appens egen lagring</td></tr>
+<tr><td>Webbapp</td><td>Webbläsarens lokala lagring för dolisty.app</td></tr>
+</tbody>
+</table>
+<p>Bifogade filer kopieras till samma mapp. Ange miljövariabeln <code>DOLISTY_HOME</code> för att spara allt någon annanstans, till exempel i en synkad mapp (använd bara en dator i taget med en fil i en synkad mapp; för flera använder du <a href="/docs/sync">Dolistys synk</a>).</p>
+
+<h2>Vad Dolisty skickar, och till vem</h2>
+<ul>
+<li><b>Ingenting till oss.</b> Det finns inget konto, ingen analys, inga kraschrapporter och ingen Dolisty-server.</li>
+<li><b>Wi-Fi-synk</b> går bara till dina egna enheter, krypterat.</li>
+<li><b>Molnsynk och delade projekt</b> sparar en krypterad fil i din Dropbox- eller WebDAV-mapp, som leverantören inte kan läsa.</li>
+<li><b>Ollama-assistenten</b> pratar bara med den Ollama-server som du har valt.</li>
+<li><b>Kalendrar du följer</b> hämtas från sina adresser; <b>synk med Google Kalender</b> pratar med ditt Google-konto.</li>
+<li><b>AI-appar (MCP)</b> ger, när du slår på funktionen, AI-appen det som den ber att få läsa.</li>
+<li><b>Webhooks</b> skickar, när du lägger till en, den ändrade uppgiften till adressen du angav.</li>
+<li>Webbappen levereras av dolisty.app:s webbvärd som vilken webbsida som helst; dina uppgifter lämnar aldrig webbläsaren.</li>
+</ul>
+<p>Sidan <a href="https://dolisty.app/trust">Integritet och förtroende</a> har den fullständiga dataförteckningen, informationen enligt GDPR och CCPA och en ärlig redogörelse för var Dolisty står när det gäller SOC 2.</p>
+
+<h2>Radera allt</h2>
+<p><span class="path">Inställningar → Farozon → Radera all data…</span> raderar uppgifterna och de bifogade filerna på den enheten och stänger av Wi-Fi-synk och molnsynk. Det går inte att ångra, så exportera en säkerhetskopia först om du kanske vill ha tillbaka dem. Kopian i din molnmapp och på dina andra enheter raderas inte.</p>

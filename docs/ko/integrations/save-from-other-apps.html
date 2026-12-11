@@ -1,0 +1,41 @@
+<!--
+title: 다른 앱에서 저장
+seo: 웹 페이지, 이메일, 텍스트를 Dolisty에 저장
+description: 웹 페이지, 선택한 텍스트, 이메일, 공유한 메시지를 Dolisty 작업으로: Dolisty에 저장 북마크, .eml 파일, Mac 서비스, 공유 시트.
+-->
+<p>무엇을 저장하든 <a href="/docs/organize/smart-views#inbox">받은 편지함</a>에 작업으로 들어갑니다. 제목과 링크, 그리고 선택한 텍스트나 메시지는 메모에 담깁니다.</p>
+
+<h2>브라우저에서: Dolisty에 저장 북마크</h2>
+<ol class="steps">
+<li><span class="path">설정 → 다른 앱에서 저장</span>을 열고 <span class="path">‘Dolisty에 저장’ 북마크 복사</span>를 클릭하세요.</li>
+<li>브라우저에서 새 북마크를 만들고(<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>로 북마크바 표시), 이름을 <em>Dolisty에 저장</em>으로 정한 다음 복사한 텍스트를 주소로 붙여 넣으세요.</li>
+<li>아무 페이지에서나 북마크를 클릭하세요. 페이지 제목, 주소, 선택한 텍스트가 작업이 됩니다.</li>
+</ol>
+<p>이 북마크는 모든 브라우저에서 동작하며, Windows, Linux, Mac 앱(닫혀 있으면 실행됩니다)이나 웹 앱으로 보냅니다. 내부적으로는 <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> 링크를 여는데, 스크립트와 다른 앱도 이 링크를 열 수 있습니다. 웹 앱은 <code>https://dolisty.app/app/?add&amp;title=…</code>에서 같은 항목을 읽습니다.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="설정의 데이터와 다른 앱에서 저장: Dolisty에 저장 북마크를 복사하는 버튼" style="width:min(100%,820px)"></figure>
+
+<h2>이메일</h2>
+<p>이메일을 <code>.eml</code> 파일로 저장해 Dolisty 창에 끌어다 놓으세요. 제목은 작업 제목이 되고, 보낸 사람, 날짜, 본문은 메모에 들어갑니다. Thunderbird나 Apple Mail에서 메시지를 바로 드래그하거나, Gmail의 <span class="path">메일 다운로드</span>, 웹용 Outlook의 <span class="path">다른 이름으로 저장</span>을 쓰세요.</p>
+
+<h2>플랫폼별</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>서비스 메뉴:</b> 아무 앱에서나 텍스트를 선택한 다음 <span class="path">앱 메뉴 → 서비스 → Dolisty에 저장</span>을 선택하거나, 오른쪽 클릭하고 <span class="path">서비스 → Dolisty에 저장</span>을 고르세요.</li>
+<li><b>이메일:</b> Finder에서 <code>.eml</code> 파일을 Dolisty로 열거나, Dock의 Dolisty 아이콘에 끌어다 놓으세요.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows 및 Linux">
+<p>설치 프로그램이 <code>dolisty:</code> 링크 형식을 등록하므로, 북마크와 스크립트가 Dolisty를 열 수 있습니다. <code>.eml</code> 파일은 창에 끌어다 놓으세요.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>아무 앱에서나 <span class="path">공유</span>를 탭하고 <span class="path">Dolisty</span>를 고르세요. 웹 페이지, 이메일, 메시지가 작업이 됩니다.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone 및 iPad">
+<p>Safari에서 북마크를 쓰세요. 북마크로 추가한 다음, 페이지를 보는 중에 북마크에서 여세요. 웹 앱이 열리며, 링크 형식이 등록되어 있으면 네이티브 앱이 열립니다.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Android에 설치한 웹 앱은 공유 시트에 나타납니다. 데스크톱 앱이 설치되어 있지 않으면 북마크가 웹 앱을 엽니다.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>휴대폰의 음성 입력과 컴퓨터의 전역 빠른 추가 단축키도 빠르게 작업을 넣는 방법입니다. <a href="/docs/tasks/quick-add#where-to-type">빠른 추가</a>를 참고하세요.</p>

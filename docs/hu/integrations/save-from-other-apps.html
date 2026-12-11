@@ -1,0 +1,41 @@
+<!--
+title: Mentés más alkalmazásokból
+seo: Weboldalak, e-mailek és szöveg mentése a Dolistyba
+description: Alakítson feladattá egy weboldalt, kijelölést, e-mailt vagy megosztott üzenetet: a Mentés a Dolistybe könyvjelző, .eml fájlok, Mac Szolgáltatások, megosztási lap.
+-->
+<p>Bármit ment, az feladatként a <a href="/docs/organize/smart-views#inbox">Beérkezők</a> közé kerül: a cím, a hivatkozás, a jegyzetekbe pedig a kijelölt szöveg vagy az üzenet.</p>
+
+<h2>A böngészőből: a Mentés a Dolistybe könyvjelző</h2>
+<ol class="steps">
+<li>Nyissa meg a <span class="path">Beállítások → Mentés más alkalmazásokból</span> részt, és kattintson az <span class="path">A „Mentés a Dolistybe” könyvjelző másolása</span> gombra.</li>
+<li>Hozzon létre egy új könyvjelzőt a böngészőjében (a könyvjelzősávot a <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> billentyűkkel jelenítheti meg), nevezze el <em>Mentés a Dolistybe</em> néven, és illessze be címként a kimásolt szöveget.</li>
+<li>Bármely oldalon kattintson a könyvjelzőre. Az oldal címéből, a címéből és a kijelölt szövegből feladat lesz.</li>
+</ol>
+<p>A könyvjelző minden böngészőben működik, és a Windows-, Linux- vagy Mac-alkalmazáshoz (amely elindul, ha be van zárva) vagy a webalkalmazáshoz kerül. A háttérben egy <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> hivatkozást nyit meg, amelyet szkriptek és más alkalmazások is megnyithatnak; a webalkalmazás ugyanezeket a mezőket a <code>https://dolisty.app/app/?add&amp;title=…</code> címből olvassa ki.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Beállítások, Adatok és Mentés más alkalmazásokból, a Mentés a Dolistybe könyvjelző másolására szolgáló gombbal" style="width:min(100%,820px)"></figure>
+
+<h2>E-mailek</h2>
+<p>Mentsen el egy e-mailt <code>.eml</code> fájlként, és ejtse rá a Dolisty ablakára: a tárgyból lesz a cím, a feladó, a dátum és az üzenet pedig a jegyzetekbe kerül. Húzza ki az üzeneteket közvetlenül a Thunderbirdből vagy az Apple Mailből, vagy használja a Gmailben az <span class="path">Üzenet letöltése</span>, a webes Outlookban pedig a <span class="path">Mentés másként</span> lehetőséget.</p>
+
+<h2>Platformonként</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Szolgáltatások menü:</b> jelöljön ki szöveget bármely alkalmazásban, majd válassza az <span class="path">Alkalmazásmenü → Szolgáltatások → Save to Dolisty</span> lehetőséget, vagy kattintson rá jobb gombbal, és válassza a <span class="path">Szolgáltatások → Save to Dolisty</span> lehetőséget.</li>
+<li><b>E-mailek:</b> nyisson meg egy <code>.eml</code> fájlt a Dolistyval a Finderből, vagy ejtse rá a Dolisty Dock-ikonjára.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows és Linux">
+<p>A telepítő regisztrálja a <code>dolisty:</code> hivatkozástípust, így a könyvjelző és a szkriptek megnyithatják a Dolistyt. Az <code>.eml</code> fájlokat ejtse az ablakra.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Bármely alkalmazásban koppintson a <span class="path">Megosztás</span> gombra, és válassza a <span class="path">Dolisty</span> lehetőséget: egy weboldalból, e-mailből vagy üzenetből feladat lesz.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<p>Használja a könyvjelzőt a Safariban: vegye fel könyvjelzőként, majd egy oldalon állva nyissa meg a könyvjelzők közül. A webalkalmazást nyitja meg, vagy a natív alkalmazást, ha a hivatkozástípus regisztrálva van.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Androidon a telepített webalkalmazás megjelenik a megosztási lapon. A könyvjelző a webalkalmazást nyitja meg, ha nincs telepítve asztali alkalmazás.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>A telefonokon a hangalapú bevitel, a számítógépeken pedig a globális gyors hozzáadás billentyűparancs további gyors bejutási módok; lásd: <a href="/docs/tasks/quick-add#where-to-type">Gyors hozzáadás</a>.</p>

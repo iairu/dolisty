@@ -1,0 +1,41 @@
+<!--
+title: ほかのアプリから保存
+seo: Web ページ・メール・テキストを Dolisty に保存
+description: Web ページ、選択したテキスト、メール、共有されたメッセージを Dolisty のタスクに。「Dolistyに保存」ブックマーク、.eml、Mac のサービス、共有シート。
+-->
+<p>保存したものは、すべてタスクとして<a href="/docs/organize/smart-views#inbox">インボックス</a>に入ります。タイトルとリンクが入り、選択したテキストやメッセージはメモに入ります。</p>
+
+<h2>ブラウザーから:「Dolistyに保存」ブックマーク</h2>
+<ol class="steps">
+<li><span class="path">設定 → 他のアプリから保存</span>を開き、<span class="path">「Dolistyに保存」ブックマークをコピー</span>をクリックします。</li>
+<li>ブラウザーで新しいブックマークを作り(<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> でブックマークバーを表示できます)、名前を<em>Dolistyに保存</em>にして、コピーしたテキストを URL として貼り付けます。</li>
+<li>どのページでも、このブックマークをクリックします。ページのタイトル、アドレス、選択したテキストがタスクになります。</li>
+</ol>
+<p>このブックマークはどのブラウザーでも使え、Windows、Linux、Mac のアプリ(閉じていれば起動します)か Web アプリにタスクを送ります。内部では <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> というリンクを開いていて、このリンクはスクリプトやほかのアプリからも開けます。Web アプリは、<code>https://dolisty.app/app/?add&amp;title=…</code> から同じ項目を読み取ります。</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="設定のデータと他のアプリから保存。「Dolistyに保存」ブックマークをコピーするボタンがある" style="width:min(100%,820px)"></figure>
+
+<h2>メール</h2>
+<p>メールを <code>.eml</code> ファイルとして保存し、Dolisty のウィンドウにドロップします。件名がタイトルになり、差出人、日付、本文がメモに入ります。Thunderbird や Apple のメールからメッセージを直接ドラッグするか、Gmail の<span class="path">メッセージをダウンロード</span>や Outlook on the web の<span class="path">名前を付けて保存</span>を使います。</p>
+
+<h2>プラットフォーム別</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>サービスメニュー:</b>どのアプリでもテキストを選択し、<span class="path">アプリケーションメニュー → サービス → Dolistyに保存</span>を選ぶか、右クリックして<span class="path">サービス → Dolistyに保存</span>を選びます。</li>
+<li><b>メール:</b>Finder から <code>.eml</code> ファイルを Dolisty で開くか、Dock の Dolisty アイコンにドロップします。</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows と Linux">
+<p>インストーラーが <code>dolisty:</code> リンクの種類を登録するので、ブックマークやスクリプトから Dolisty を開けます。<code>.eml</code> ファイルはウィンドウにドロップします。</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>どのアプリでも<span class="path">共有</span>をタップして <span class="path">Dolisty</span> を選ぶと、Web ページ、メール、メッセージがタスクになります。</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone と iPad">
+<p>Safari でブックマークを使います。ブックマークとして追加しておき、ページを開いているときにブックマークから開きます。Web アプリが開くか、リンクの種類が登録されていればネイティブアプリが開きます。</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Android でインストールした Web アプリは共有シートに表示されます。デスクトップアプリがインストールされていなければ、ブックマークは Web アプリを開きます。</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>スマートフォンの音声入力や、パソコンのグローバルなクイック追加ショートカットも、すばやく追加する方法です。<a href="/docs/tasks/quick-add#where-to-type">クイック追加</a>を参照してください。</p>

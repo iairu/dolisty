@@ -1,0 +1,45 @@
+<!--
+title: Webhooks
+new: 0.5.7
+seo: Webhooks pour Zapier, Make, n8n et Slack
+description: Envoyez les changements de tâches Dolisty à Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord ou votre propre serveur, avec signature HMAC en option.
+-->
+<p>Un webhook est une adresse web à laquelle Dolisty envoie une requête quand une tâche est ajoutée, terminée, rouverte, modifiée ou supprimée. Servez-vous-en pour ajouter une ligne à une feuille de calcul avec Zapier ou Make, lancer un workflow n8n, faire clignoter une lampe avec Home Assistant, ou publier dans un canal Slack ou Discord.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Ordinateur">
+<p>Les webhooks fonctionnent dans les apps Windows, Mac et Linux et peuvent envoyer vers n’importe quelle adresse.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Les webhooks fonctionnent aussi dans l’app web, mais le navigateur peut bloquer les services qui refusent les requêtes venant de pages web. C’est le cas de Slack ; pour Slack, utilisez l’app pour ordinateur.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android et iPhone">
+<p>Les apps mobiles n’envoient pas de webhooks. Les changements faits sur un téléphone ne sont pas non plus envoyés par votre ordinateur, car chaque appareil n’envoie que ses propres changements.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Ajouter un webhook</h2>
+<ol class="steps">
+<li>Ouvrez <span class="path">Intégrations</span> dans la barre latérale et cliquez sur la carte <span class="path">Webhooks</span>.</li>
+<li>Donnez un nom au webhook et collez l’adresse fournie par le service, comme l’URL <em>Catch Hook</em> de Zapier ou un webhook entrant Slack.</li>
+<li>Sous <span class="path">Envoyer quand</span>, cochez les événements : <em>une tâche est ajoutée</em>, <em>une tâche est terminée</em>, <em>une tâche est rouverte</em>, <em>une tâche change</em>, <em>une tâche est supprimée</em>.</li>
+<li>Si vous le souhaitez, limitez-le à un seul <span class="path">Projet</span>.</li>
+<li>Cliquez sur <span class="path">Envoyer un test</span> et vérifiez que le service l’a bien reçu. <span class="path">Retirer</span> supprime le webhook ; la case à cocher devant son nom le met en pause.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="La configuration des webhooks : un webhook Zapier qui envoie les tâches terminées vers une feuille Google Sheets, et un webhook Slack pour le projet Launch, chacun avec Envoyer quand, Projet, Signer les requêtes, Envoyer un test et Retirer"><figcaption>Deux webhooks : les tâches terminées vers Zapier, et les tâches nouvelles et terminées du projet Launch vers Slack.</figcaption></figure>
+
+<h2>Ce qui est envoyé</h2>
+<p>Dolisty reconnaît le service à son adresse et envoie ce qu’il attend :</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> ou votre propre serveur reçoivent du JSON : <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. L’événement figure aussi dans l’en-tête <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) reçoit <code>value1</code> (le titre), <code>value2</code> (l’événement) et <code>value3</code> (la date prévue ou le projet).</li>
+<li>Les webhooks entrants <b>Slack</b> et <b>Discord</b> reçoivent un court message, comme <em>Terminée : Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Requêtes signées</h3>
+<p>Cliquez sur <span class="path">Signer les requêtes</span> pour ajouter un en-tête <code>X-Dolisty-Signature: sha256=…</code> : le HMAC-SHA256 du corps avec un secret que l’app vous affiche, à la manière dont GitHub signe ses webhooks. Vérifiez-le sur votre serveur pour être sûr qu’une requête vient bien de votre Dolisty.</p>
+
+<h2>Bon à savoir</h2>
+<ul>
+<li>Seuls les changements faits sur cet appareil sont envoyés. Un changement arrivé par synchronisation a déjà été envoyé par l’appareil où il a été fait : rien n’est donc envoyé deux fois.</li>
+<li>Les requêtes vont directement de votre appareil à l’adresse, jamais par un serveur Dolisty. Au maximum 50 requêtes sont envoyées après un enregistrement, pour qu’un gros import n’inonde pas un canal.</li>
+<li>Les webhooks sont conservés avec les réglages propres à l’appareil. Ils ne sont pas synchronisés avec vos autres appareils et ne sont pas inclus dans les exports.</li>
+</ul>

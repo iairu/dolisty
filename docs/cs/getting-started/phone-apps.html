@@ -1,0 +1,44 @@
+<!--
+title: Aplikace pro telefony
+seo: Dolisty pro Android a iPhone
+description: Nativní aplikace Dolisty pro Android a iPhone: seznamy, rychlé přidání hlasem, připomenutí při zavřené aplikaci, připomínky podle místa, widget a synchronizace.
+-->
+<p>Aplikace pro Android (Kotlin a Jetpack Compose) a aplikace pro iPhone a iPad (SwiftUI) jsou nativní aplikace postavené na stejném kódu v Rustu jako aplikace pro počítač. Rychlé přidání, pravidla opakování, připomenutí, překlady a synchronizace jsou všude stejný kód, takže úkol vypadá a chová se stejně na každém zařízení. Jak je dostat do telefonu, popisuje <a href="/docs/getting-started/install">Instalace</a>.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Dnes v Androidu s úkoly po termínu a dnešními úkoly"><img src="/assets/docs/android-task.webp" alt="Úkol v Androidu s poznámkami, datem, termínem, délkou a opakováním"><img src="/assets/docs/android-board.webp" alt="Projekt jako nástěnka v Androidu"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Dnes na iPhonu"><img src="/assets/docs/ios-task.webp" alt="Úkol na iPhonu s poznámkami a datem"><img src="/assets/docs/ios-mindmap.webp" alt="Myšlenková mapa úkolu na iPhonu"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Co umějí</h2>
+<ul>
+<li><b>Všechny seznamy:</b> Doručené, Dnes, Nadcházející, Někdy, Deník, projekty, uložené filtry a štítky, s podúkoly, hledáním a zobrazeními seznam, nástěnka, kalendář, matice a časová osa.</li>
+<li><b>Rychlé přidání</b> s živým náhledem toho, co aplikace vyčetla, a obrazovka úkolu pro datum a čas, opakování, termín, délku, prioritu, projekt, štítky, připomenutí, místo, podúkoly a myšlenkovou mapu.</li>
+<li><b>Přejetím</b> úkol splníte nebo smažete.</li>
+<li><b>Hlasové zadávání</b>, rozpoznávané přímo v telefonu: klepněte na mikrofon a řekněte „call Anna tomorrow at 9 a.m. priority one“; z „priority one“ se stane <code>p1</code> a z „9 a.m.“ <code>9am</code>.</li>
+<li><b>Připomenutí při zavřené aplikaci:</b> připomenutí na příští dva týdny se předají systému a oznámení má tlačítko <span class="path">Hotovo</span>.</li>
+<li><b>Připomínky podle místa</b>, když na místo dorazíte nebo ho opustíte. Viz <a href="/docs/tasks/reminders#location-reminders">Připomínky podle místa</a>.</li>
+<li><b>Soustředění, návyky, karma a statistiky</b>, stejně jako v počítači.</li>
+<li><b>Motivy</b> a všech 23 jazyků.</li>
+</ul>
+
+<h2>Jen v Androidu</h2>
+<ul>
+<li><b>Widget na plochu:</b> podržte prst na ploše a zvolte <span class="path">Widgety → Dolisty</span>. Zobrazuje dnešní úkoly; klepnutím na kroužek úkol splníte, klepnutím na <span class="path">+</span> přidáte nový.</li>
+<li><b>Sdílení do Dolisty:</b> sdílejte webovou stránku, e-mail nebo zprávu z libovolné aplikace do Dolisty a objeví se v Doručených.</li>
+<li><b>Synchronizace přes Wi-Fi najde počítače sama.</b> Android zatím nemá <a href="/docs/sync/cloud-sync">synchronizaci přes cloud</a>; použijte synchronizaci přes Wi-Fi nebo nainstalovanou webovou aplikaci se synchronizací přes cloud.</li>
+</ul>
+
+<h2>Jen na iPhonu a iPadu</h2>
+<ul>
+<li><b>Synchronizace přes cloud</b> pomocí Dropboxu nebo WebDAV.</li>
+<li><b>Liquid Glass</b> v iOS 26 a novějším.</li>
+<li>Pro <a href="/docs/sync/wifi-sync">synchronizaci přes Wi-Fi</a> zadejte adresu počítače, kterou ukazuje <span class="path">Nastavení → Synchronizace mezi počítači</span> v aplikaci pro počítač; iOS nedovoluje aplikacím, aby se v síti našly samy.</li>
+</ul>
+
+<h2>Zálohování a přesun</h2>
+<p>Nastavení v telefonu umí exportovat a importovat zálohu JSON ve stejném formátu jako v počítači. Použijte ji k přechodu z jednoho telefonu na druhý nebo k tomu, abyste v telefonu začali s úkoly z počítače bez nastavování synchronizace.</p>

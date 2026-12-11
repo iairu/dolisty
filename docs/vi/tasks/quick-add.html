@@ -1,0 +1,70 @@
+<!--
+title: Thêm nhanh
+seo: Cú pháp thêm nhanh: ngày, mức ưu tiên, lặp lại
+description: Gõ một việc trên một dòng: Dolisty đọc ra ngày, giờ, mức ưu tiên p1 đến p4, #dự án, @nhãn, +người, lặp lại, {hạn chót} và thời lượng.
+-->
+<p>Thêm nhanh biến một dòng văn bản thành một việc hoàn chỉnh. Hãy gõ như cách bạn nói, nhấn <kbd>Enter</kbd>, và Dolisty sẽ tách các chi tiết ra khỏi tiêu đề.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>sẽ thành một việc có tên <em>Draft the landing page copy</em>, đến hạn thứ Sáu lúc 10:00, dài hai giờ, ưu tiên 2, trong dự án Website, gắn nhãn <em>writing</em>, với hạn chót là ngày 15 tháng 12.</p>
+
+<h2>Gõ ở đâu</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux và web">
+<ul>
+<li><b>Ô thêm việc</b> ở đầu mỗi danh sách (<kbd>N</kbd> để nhảy tới đó). Việc được thêm bên trong một dự án, mục hoặc nhãn sẽ thuộc về nơi đó.</li>
+<li><b>Thêm nhanh</b> ngay trên trang hiện tại: nhấn <kbd>Q</kbd>.</li>
+<li><b>Từ bất kỳ ứng dụng nào</b> (Windows và Linux): nhấn <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> khi Dolisty đang chạy, kể cả khi chỉ ở khay hệ thống. Đổi hoặc tắt phím tắt này trong <span class="path">Cài đặt → Thêm nhanh từ mọi nơi</span>. Trên Linux, tính năng này hoạt động trong phiên X11; với Wayland, hãy gán lệnh <code>dolisty --quick-add</code> cho một phím trong phần cài đặt bàn phím của môi trường desktop.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li><b>Ô thêm việc</b> ở đầu mỗi danh sách (<kbd>N</kbd> hoặc <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Thêm nhanh</b> ngay trên trang hiện tại: nhấn <kbd>Q</kbd>.</li>
+<li><b>Từ bất kỳ ứng dụng nào:</b> nhấn <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> khi Dolisty đang chạy (ứng dụng có thể ở lại thanh menu khi đã đóng cửa sổ). Đổi phím tắt trong <span class="path">Cài đặt → Thêm nhanh từ mọi nơi</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android và iPhone">
+<p>Gõ vào ô ở đầu bất kỳ danh sách nào. Bên dưới ô, bản xem trước trực tiếp cho biết Dolisty đã đọc được gì (ngày, dự án, mức ưu tiên, v.v.) trước khi bạn thêm việc. Chạm vào micrô để nói thay vì gõ; xem <a href="/docs/getting-started/phone-apps">Ứng dụng điện thoại</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Dolisty đọc được gì</h2>
+<table>
+<thead><tr><th>Bạn gõ</th><th>Ý nghĩa</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Ngày đến hạn</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>Ngày thứ đó sắp tới</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Một ngày tính từ hôm nay</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Một ngày cụ thể</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Giờ</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Mức ưu tiên, p1 là cao nhất; p4 nghĩa là không có</td></tr>
+<tr><td><code>#Work</code></td><td>Dự án (được tạo nếu chưa có)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Dự án có dấu cách; dự án đã có thì không cần dấu ngoặc kép</td></tr>
+<tr><td><code>@errands</code></td><td>Nhãn (có thể nhiều nhãn)</td></tr>
+<tr><td><code>+Anna</code></td><td>Giao cho Anna, trong một <a href="/docs/sync/shared-projects">dự án chia sẻ</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Lặp lại</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Hạn chót</a>, tách riêng với ngày đến hạn</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Thời lượng</a></td></tr>
+<tr><td><code>!</code> ở đầu dòng</td><td>Một ghi chú không có ô đánh dấu</td></tr>
+</tbody>
+</table>
+<p>Những từ Dolisty không hiểu sẽ giữ lại trong tiêu đề. Các từ khoá thêm nhanh là tiếng Anh ở mọi ngôn ngữ giao diện, nên <code>tomorrow</code> vẫn dùng được khi giao diện là tiếng Việt.</p>
+
+<h2>Ví dụ</h2>
+<table>
+<thead><tr><th>Gõ</th><th>Kết quả</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Ngày mai, ưu tiên 1, dự án Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Lặp lại mỗi thứ Sáu lúc 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Bắt đầu từ hôm nay, sau đó cứ ba ngày một lần kể từ khi bạn đánh dấu xong</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Không có ngày đến hạn, hạn chót là 30 tháng 4, dài ba giờ</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Một ghi chú trong Home, không có ô đánh dấu</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Giao cho Mira, đến hạn thứ Sáu</td></tr>
+</tbody>
+</table>
+
+<h2>Ghi chú không có ô đánh dấu</h2>
+<p>Một việc có tiêu đề bắt đầu bằng <code>!</code> được hiển thị như một ghi chú: không có vòng tròn, không có karma, không có gì để hoàn thành. Hãy dùng nó cho thông tin cần nằm trong danh sách, như mã cửa hay một đường liên kết.</p>
+
+<h2>Dán nhiều việc cùng lúc</h2>
+<p>Dán nhiều dòng vào ô thêm việc và mỗi dòng sẽ thành một việc. Danh sách có gạch đầu dòng (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) hoặc thụt lề sẽ giữ nguyên cấu trúc: các dòng thụt lề thành việc con, và dòng kết thúc bằng <code>:</code> thành một dự án hoặc một mục. Mỗi dòng đều dùng được cú pháp thêm nhanh. <kbd>Ctrl</kbd> <kbd>Z</kbd> hoàn tác toàn bộ lần dán. Xem <a href="/docs/data/import#paste-a-list">Dán một danh sách</a>.</p>

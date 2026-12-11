@@ -1,0 +1,50 @@
+<!--
+title: Dropbox veya WebDAV ile bulut eşitleme
+nav: Bulut eşitleme
+seo: Kendi Dropbox veya WebDAV'ınızla bulut eşitleme
+description: Dolisty'yi kendi Dropbox veya WebDAV depolamanız (Nextcloud, NAS) üzerinden her yerde eşitleyin; parola ifadenizle uçtan uca şifreli. Hesap gerekmez.
+-->
+<p>Aynı ağda olmayan cihazlar ve <a href="/docs/getting-started/web-app">web uygulaması</a> için Dolisty, zaten sahip olduğunuz bir depolama üzerinden eşitlenir: Dropbox'ınız ya da Nextcloud, ownCloud veya bir NAS gibi herhangi bir WebDAV sunucusu. Yine de bir Dolisty sunucusu ve hesap yoktur.</p>
+<p>Verileriniz cihazdan çıkmadan önce parola ifadenizle cihazda şifrelenir (600.000 turlu PBKDF2-SHA256, ardından ChaCha20-Poly1305); böylece depolama sağlayıcısı yalnızca okuyamadığı baytları saklar.</p>
+
+<h2>Kurulum</h2>
+<p>Bunu her cihazda yapın: masaüstü uygulamaları, web uygulaması ve iPhone ile iPad uygulaması. Android uygulamasında henüz bulut eşitleme yoktur; bunun yerine Android'e web uygulamasını kurun.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Masaüstü ve web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Ayarlar, Bulut eşitleme: Depolama olarak Dropbox veya WebDAV, bir parola ifadesi, Dropbox ile oturum aç ve Kendi Dropbox uygulamanızı kullanın" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone ve iPad">
+<p>Ayarlar'ı, ardından <span class="path">Bulut eşitleme</span> bölümünü açın. Adımlar aşağıdakiyle aynıdır.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Henüz kullanılamıyor. <a href="/docs/sync/wifi-sync">Wi-Fi eşitlemeyi</a> ya da telefona kurulu, bulut eşitlemesi olan <a href="https://dolisty.app/app/">web uygulamasını</a> kullanın.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li><span class="path">Ayarlar → Bulut eşitleme</span> bölümünü açın ve <span class="path">Dropbox (Uygulamalar klasörü)</span> veya <span class="path">WebDAV (Nextcloud ve diğerleri)</span> seçeneğini seçin.</li>
+<li>Her cihazda aynı olan, en az 8 karakterlik bir parola ifadesi yazın. Kimse onu kurtaramaz: o olmadan buluttaki kopya okunamaz (cihazlarınızdaki görevler kalır).</li>
+<li><b>Dropbox:</b> <span class="path">Dropbox ile oturum aç</span> öğesine tıklayın ve Dolisty'ye izin verin. Web uygulaması doğrudan geri döner; masaüstü uygulaması ise Dropbox'ın gösterdiği kodu yapıştıracağınız <span class="path">Dropbox'tan gelen kod</span> alanını gösterir, ardından <span class="path">Oturum açmayı bitir</span> öğesine tıklayın. Dolisty yalnızca kendi klasörünü (<em>Apps/Dolisty</em>) görebilir, Dropbox'ınızın geri kalanını asla göremez.<br><b>WebDAV:</b> <span class="path">Klasör adresi</span> alanına adresi (Nextcloud için <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), kullanıcı adınızı ve bir uygulama parolasını yazın ve <span class="path">Bağlan</span> öğesine tıklayın. Web uygulaması için sunucunun <code>https://dolisty.app</code> kaynağından gelen isteklere (CORS) izin vermesi gerekir.</li>
+<li>Ayarlar <em>Bulut eşitleme açık</em> ifadesini ve son eşitlemenin saatini gösterir. <span class="path">Şimdi eşitle</span> hemen eşitler.</li>
+</ol>
+
+<h2>Nasıl çalışır</h2>
+<ul>
+<li>Dolisty o klasörde tek bir dosya, <code>dolisty.sync</code> tutar.</li>
+<li>Her cihaz onu 30 saniyede bir ve siz bir şeyi değiştirdikten birkaç saniye sonra okur, kendi görevleriyle birleştirir (her kaydın en yeni düzenlemesi kazanır) ve yalnızca bu arada başka kimse yazmadıysa geri yazar.</li>
+<li>Parola ifadesi yanlış olan bir cihaz dosyayı reddeder ve asla üzerine yazmaz.</li>
+<li>Ayarlar ve eklenen dosyalar eşitlenmez. Oturum bilgisi o cihazın ayarlarında kalır.</li>
+<li><span class="path">Kapat ve oturumu kapat</span> eşitlemeyi durdurur ve oturum bilgisini unutur; görevleriniz cihazda kalır.</li>
+</ul>
+
+<h2>Kendi Dropbox uygulamanızı kullanın</h2>
+<p>Dropbox, yeni bir uygulamanın onu onaylayana kadar yalnızca sınırlı sayıda kişiye bağlanmasına izin verir. Oturum açma bu nedenle başarısız olursa birkaç dakikada kendinize ait bir Dropbox uygulaması oluşturun; onu yalnızca siz kullanırsınız. Oturum açma düğmesinin altındaki <span class="path">Kendi Dropbox uygulamanızı kullanın</span> bölümünü açın:</p>
+<ol class="steps">
+<li><span class="path">Dropbox App Console'u açın</span> öğesine, ardından <span class="path">Create app → Scoped access → App folder</span> öğesine tıklayın. Ona "Dropbox" sözcüğünü içermeyen herhangi bir ad verin, örneğin <em>Dolisty sync Anna</em>.</li>
+<li><span class="path">Permissions</span> sekmesinde <code>files.content.read</code> ve <code>files.content.write</code> seçeneklerini işaretleyin, ardından <span class="path">Submit</span> öğesine tıklayın.</li>
+<li><span class="path">Settings</span> sekmesinde <span class="path">Allow public clients (PKCE)</span> seçeneğini açık bırakın. Masaüstü ve telefon uygulamaları bir yönlendirme adresine ihtiyaç duymaz. Web uygulaması için <span class="path">OAuth 2 Redirect URIs</span> altına <code>https://dolisty.app/app/</code> ekleyin.</li>
+<li><span class="path">App key</span> değerini (asla App secret'ı değil) her cihazda Dolisty'deki <span class="path">Uygulama anahtarı</span> alanına kopyalayın. Farklı Dropbox uygulamalarındaki cihazlar birbirini görmez, çünkü her uygulamanın kendi klasörü vardır.</li>
+</ol>
+<p>Uygulama geliştirme durumunda kalabilir: yalnızca kendi hesabınıza bağlıdır.</p>
+
+<h2>Neden Dropbox ve WebDAV</h2>
+<p>Dropbox, oturum açma işlemi arada sunucu olmadan tamamen tarayıcıda çalışan ve oturumu açık kalan tek büyük sağlayıcıdır. Google Drive'ın tarayıcıda oturum açması sunucuda tutulan bir gizli anahtar ya da her saat yeniden oturum açmayı gerektirir, OneDrive tarayıcı uygulamalarının oturumunu her 24 saatte bir kapatır, MEGA parolanızı ister, iCloud ise Apple'ın ücretli geliştirici programını gerektirir. WebDAV, kendi depolamasını barındıran herkesi kapsar.</p>

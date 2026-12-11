@@ -1,0 +1,50 @@
+<!--
+title: Sincronización en la nube con Dropbox o WebDAV
+nav: Sincronización en la nube
+seo: Sincronización en la nube con tu propio Dropbox o WebDAV
+description: Sincroniza Dolisty desde cualquier lugar a través de tu propio Dropbox o WebDAV (Nextcloud, un NAS), cifrado de extremo a extremo con tu frase de contraseña. Sin cuenta.
+-->
+<p>Para los dispositivos que no están en la misma red, y para la <a href="/docs/getting-started/web-app">app web</a>, Dolisty se sincroniza a través de un almacenamiento que ya tienes: tu Dropbox o cualquier servidor WebDAV, como Nextcloud, ownCloud o un NAS. Sigue sin haber servidor de Dolisty ni cuenta.</p>
+<p>Tus datos se cifran en el dispositivo con tu frase de contraseña antes de salir (PBKDF2-SHA256 con 600.000 iteraciones y después ChaCha20-Poly1305), así que el proveedor de almacenamiento solo guarda bytes que no puede leer.</p>
+
+<h2>Configurarla</h2>
+<p>Hazlo en cada dispositivo: las apps de escritorio, la app web y la app de iPhone y iPad. La app de Android aún no tiene sincronización en la nube; instala en su lugar la app web en Android.</p>
+<div class="os">
+<div data-os="windows,mac,linux,web" data-label="Escritorio y web">
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Ajustes, Sincronización en la nube: almacenamiento Dropbox o WebDAV, una frase de contraseña, Iniciar sesión con Dropbox y Usar tu propia app de Dropbox" style="width:min(100%,820px)"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone y iPad">
+<p>Abre Ajustes y luego <span class="path">Sincronización en la nube</span>. Los pasos son los mismos que abajo.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Aún no está disponible. Usa la <a href="/docs/sync/wifi-sync">sincronización por Wi-Fi</a>, o <a href="https://dolisty.app/app/">la app web</a> instalada en el móvil, que tiene sincronización en la nube.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<ol class="steps">
+<li>Abre <span class="path">Ajustes → Sincronización en la nube</span> y elige <span class="path">Dropbox (carpeta Aplicaciones)</span> o <span class="path">WebDAV (Nextcloud y otros)</span>.</li>
+<li>Escribe una frase de contraseña de al menos 8 caracteres, la misma en todos los dispositivos. Nadie puede recuperarla: sin ella, la copia en la nube no se puede leer (las tareas de tus dispositivos se quedan).</li>
+<li><b>Dropbox:</b> haz clic en <span class="path">Iniciar sesión con Dropbox</span> y autoriza a Dolisty. La app web vuelve directamente; la app de escritorio muestra <span class="path">Código de Dropbox</span>, donde pegas el código que muestra Dropbox, y luego haces clic en <span class="path">Terminar el inicio de sesión</span>. Dolisty solo puede ver su propia carpeta (<em>Aplicaciones/Dolisty</em>), nunca el resto de tu Dropbox.<br><b>WebDAV:</b> escribe la <span class="path">Dirección de la carpeta</span> (en Nextcloud, <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), tu nombre de usuario y una contraseña de aplicación, y haz clic en <span class="path">Conectar</span>. Para la app web, el servidor debe permitir peticiones desde <code>https://dolisty.app</code> (CORS).</li>
+<li>Los ajustes muestran <em>La sincronización en la nube está activada</em> y la hora de la última sincronización. <span class="path">Sincronizar ahora</span> sincroniza al momento.</li>
+</ol>
+
+<h2>Cómo funciona</h2>
+<ul>
+<li>Dolisty guarda un solo archivo, <code>dolisty.sync</code>, en esa carpeta.</li>
+<li>Cada dispositivo lo lee cada 30 segundos y unos segundos después de que cambies algo, lo combina con sus propias tareas (gana la edición más reciente de cada registro) y solo lo vuelve a escribir si nadie más ha escrito entretanto.</li>
+<li>Un dispositivo con una frase de contraseña incorrecta rechaza el archivo y nunca lo sobrescribe.</li>
+<li>Los ajustes y los archivos adjuntos no se sincronizan. El inicio de sesión se queda en los ajustes de ese dispositivo.</li>
+<li><span class="path">Desactivar y cerrar sesión</span> detiene la sincronización y olvida el inicio de sesión; tus tareas se quedan en el dispositivo.</li>
+</ul>
+
+<h2>Usar tu propia app de Dropbox</h2>
+<p>Dropbox solo deja que una app nueva se vincule con un número limitado de personas hasta que la aprueba. Si el inicio de sesión falla por ese motivo, crea tu propia app de Dropbox en unos minutos; solo la usarás tú. Abre <span class="path">Usar tu propia app de Dropbox</span>, bajo el botón de inicio de sesión:</p>
+<ol class="steps">
+<li>Haz clic en <span class="path">Abrir la App Console de Dropbox</span> y luego en <span class="path">Create app → Scoped access → App folder</span>. Ponle cualquier nombre sin la palabra «Dropbox», como <em>Dolisty sync Anna</em>.</li>
+<li>En la pestaña <span class="path">Permissions</span>, marca <code>files.content.read</code> y <code>files.content.write</code> y luego <span class="path">Submit</span>.</li>
+<li>En la pestaña <span class="path">Settings</span>, deja activado <span class="path">Allow public clients (PKCE)</span>. Las apps de escritorio y del móvil no necesitan dirección de redirección. Para la app web, añade <code>https://dolisty.app/app/</code> en <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Copia la <span class="path">App key</span> (nunca el App secret) en <span class="path">Clave de la app</span> en Dolisty, en todos los dispositivos. Los dispositivos con apps de Dropbox distintas no se ven entre sí, porque cada app tiene su propia carpeta.</li>
+</ol>
+<p>La app puede quedarse en estado de desarrollo: solo está vinculada a tu propia cuenta.</p>
+
+<h2>Por qué Dropbox y WebDAV</h2>
+<p>Dropbox es el único gran proveedor cuyo inicio de sesión funciona por completo en un navegador, sin un servidor de por medio, y se mantiene iniciado. El inicio de sesión de Google Drive en el navegador necesita un secreto guardado en un servidor o volver a iniciar sesión cada hora, OneDrive cierra la sesión de las apps de navegador cada 24 horas, MEGA necesitaría tu contraseña e iCloud exige el programa de desarrolladores de pago de Apple. WebDAV cubre a todos los que alojan su propio almacenamiento.</p>

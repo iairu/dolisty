@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk" data-docs="/uk/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Командний рядок Dolisty (CLI): довідник команд · Документація Dolisty</title>
+<meta name="description" content="Dolisty з PowerShell, Термінала чи скрипта: додавайте завдання синтаксисом швидкого додавання, фільтруйте, виконуйте, імпортуйте й експортуйте CSV, текст і .ics.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/command-line">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/command-line">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/command-line">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/command-line">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/command-line">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/command-line">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/command-line">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/command-line">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/command-line">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/command-line">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/command-line">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/command-line">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Командний рядок Dolisty (CLI): довідник команд · Документація Dolisty">
+<meta property="og:description" content="Dolisty з PowerShell, Термінала чи скрипта: додавайте завдання синтаксисом швидкого додавання, фільтруйте, виконуйте, імпортуйте й експортуйте CSV, текст і .ics.">
+<meta property="og:url" content="https://dolisty.app/uk/docs/integrations/command-line">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Документація Dolisty: посібники з кожної функції для Windows, Mac, Linux, Android, iPhone і вебу.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Командний рядок Dolisty (CLI): довідник команд · Документація Dolisty">
+<meta name="twitter:description" content="Dolisty з PowerShell, Термінала чи скрипта: додавайте завдання синтаксисом швидкого додавання, фільтруйте, виконуйте, імпортуйте й експортуйте CSV, текст і .ics.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/uk/docs/integrations/command-line#page","url":"https://dolisty.app/uk/docs/integrations/command-line","name":"Командний рядок","headline":"Командний рядок","description":"Dolisty з PowerShell, Термінала чи скрипта: додавайте завдання синтаксисом швидкого додавання, фільтруйте, виконуйте, імпортуйте й експортуйте CSV, текст і .ics.","inLanguage":"uk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/command-line#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Документація","item":"https://dolisty.app/uk/docs"},{"@type":"ListItem","position":3,"name":"Інтеграції","item":"https://dolisty.app/uk/docs/integrations"},{"@type":"ListItem","position":4,"name":"Командний рядок","item":"https://dolisty.app/uk/docs/integrations/command-line"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Перейти до вмісту</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/uk/docs">Документація</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Пошук у документації"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Пошук у документації</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Можливості</a>
+      <a href="/app/" class="opt">Вебзастосунок</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Завантажити</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Меню документації"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Розділи документації">
+    <div class="tabs__in">
+      <a href="/uk/docs/getting-started">Початок роботи</a>
+      <a href="/uk/docs/tasks">Завдання</a>
+      <a href="/uk/docs/organize">Упорядкування</a>
+      <a href="/uk/docs/views">Вигляди</a>
+      <a href="/uk/docs/focus">Фокус та ігровий режим</a>
+      <a href="/uk/docs/sync">Синхронізація та спільний доступ</a>
+      <a href="/uk/docs/integrations" aria-current="true">Інтеграції</a>
+      <a href="/uk/docs/data">Ваші дані</a>
+      <a href="/uk/docs/customize">Персоналізація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Документація">
+    <nav>
+<a class="side__home" href="/uk/docs">Головна сторінка документації</a>
+<details class="side__sec"><summary>Початок роботи</summary><ul><li><a href="/uk/docs/getting-started">Огляд</a></li><li><a href="/uk/docs/getting-started/install">Установлення Dolisty</a></li><li><a href="/uk/docs/getting-started/first-steps">Перші десять хвилин</a></li><li><a href="/uk/docs/getting-started/web-app">Вебзастосунок</a></li><li><a href="/uk/docs/getting-started/phone-apps">Застосунки для телефона</a></li><li><a href="/uk/docs/getting-started/switching">Перехід з іншого застосунку</a></li></ul></details>
+<details class="side__sec"><summary>Завдання</summary><ul><li><a href="/uk/docs/tasks">Огляд</a></li><li><a href="/uk/docs/tasks/quick-add">Швидке додавання</a></li><li><a href="/uk/docs/tasks/task-window">Вікно завдання</a></li><li><a href="/uk/docs/tasks/subtasks-and-mind-map">Підзавдання й карта думок</a></li><li><a href="/uk/docs/tasks/dates-and-repeats">Дати й повтори</a></li><li><a href="/uk/docs/tasks/reminders">Нагадування</a></li><li><a href="/uk/docs/tasks/notes-files-comments">Нотатки, файли й коментарі</a></li><li><a href="/uk/docs/tasks/bulk-undo-history">Масові зміни, скасування й історія</a></li><li><a href="/uk/docs/tasks/templates">Шаблони</a></li></ul></details>
+<details class="side__sec"><summary>Упорядкування</summary><ul><li><a href="/uk/docs/organize">Огляд</a></li><li><a href="/uk/docs/organize/smart-views">Розумні вигляди</a></li><li><a href="/uk/docs/organize/projects-and-sections">Проєкти, розділи й групи</a></li><li><a href="/uk/docs/organize/tags">Мітки</a></li><li><a href="/uk/docs/organize/filters">Збережені фільтри</a></li></ul></details>
+<details class="side__sec"><summary>Вигляди</summary><ul><li><a href="/uk/docs/views">Огляд</a></li><li><a href="/uk/docs/views/list">Вигляд списку</a></li><li><a href="/uk/docs/views/board">Вигляд дошки</a></li><li><a href="/uk/docs/views/calendar">Вигляд календаря</a></li><li><a href="/uk/docs/views/matrix">Матриця пріоритетів</a></li><li><a href="/uk/docs/views/timeline">Шкала часу</a></li><li><a href="/uk/docs/views/plan-my-day">Спланувати день</a></li></ul></details>
+<details class="side__sec"><summary>Фокус та ігровий режим</summary><ul><li><a href="/uk/docs/focus">Огляд</a></li><li><a href="/uk/docs/focus/focus-timer">Таймер фокусу</a></li><li><a href="/uk/docs/focus/habits">Звички</a></li><li><a href="/uk/docs/focus/karma">Карма й досягнення</a></li><li><a href="/uk/docs/focus/statistics">Статистика</a></li></ul></details>
+<details class="side__sec"><summary>Синхронізація та спільний доступ</summary><ul><li><a href="/uk/docs/sync">Огляд</a></li><li><a href="/uk/docs/sync/wifi-sync">Синхронізація через Wi-Fi</a></li><li><a href="/uk/docs/sync/cloud-sync">Синхронізація через хмару</a></li><li><a href="/uk/docs/sync/shared-projects">Спільні проєкти</a></li></ul></details>
+<details class="side__sec" open><summary>Інтеграції</summary><ul><li><a href="/uk/docs/integrations">Огляд</a></li><li><a href="/uk/docs/integrations/integrations-page">Сторінка «Інтеграції» <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/calendar-feeds">Календарні канали</a></li><li><a href="/uk/docs/integrations/google-calendar">Синхронізація з Google Calendar <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/assistant">Асистент (Ollama)</a></li><li><a href="/uk/docs/integrations/claude-mcp">ШІ-застосунки (MCP)</a></li><li><a href="/uk/docs/integrations/webhooks">Вебхуки <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/save-from-other-apps">Збереження з інших застосунків</a></li><li><a href="/uk/docs/integrations/command-line" aria-current="page">Командний рядок</a></li></ul></details>
+<details class="side__sec"><summary>Ваші дані</summary><ul><li><a href="/uk/docs/data">Огляд</a></li><li><a href="/uk/docs/data/import">Імпорт</a></li><li><a href="/uk/docs/data/export-and-backups">Експорт і резервні копії</a></li><li><a href="/uk/docs/data/privacy">Розташування даних і приватність</a></li></ul></details>
+<details class="side__sec"><summary>Персоналізація</summary><ul><li><a href="/uk/docs/customize">Огляд</a></li><li><a href="/uk/docs/customize/themes-and-appearance">Теми й вигляд</a></li><li><a href="/uk/docs/customize/languages">Мови</a></li><li><a href="/uk/docs/customize/keyboard-shortcuts">Комбінації клавіш</a></li><li><a href="/uk/docs/customize/settings">Довідник налаштувань</a></li></ul></details>
+<details class="side__sec"><summary>Отримати допомогу</summary><ul><li><a href="/uk/docs/help">Огляд</a></li><li><a href="/uk/docs/help/troubleshooting">Усунення проблем</a></li><li><a href="/uk/docs/help/whats-new">Що нового</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><ol><li><a href="/">Dolisty</a></li><li><a href="/uk/docs">Документація</a></li><li><a href="/uk/docs/integrations">Інтеграції</a></li><li><span aria-current="page">Командний рядок</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Командний рядок</h1>
+        <p class="lede">Dolisty з PowerShell, Термінала чи скрипта: додавайте завдання синтаксисом швидкого додавання, фільтруйте, виконуйте, імпортуйте й експортуйте CSV, текст і .ics.</p>
+      </header>
+      <div class="prose">
+<p>Та сама програма <code>dolisty</code>, що відкриває вікно, працює й у терміналі чи скрипті з тим самим файлом даних. Відкрите вікно саме підхоплює зміни.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Команди</h2>
+<table>
+<thead><tr><th>Команда</th><th>Що робить</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Додає завдання. Працює <a href="/uk/docs/tasks/quick-add">синтаксис швидкого додавання</a>: дати, час, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Показує відкриті завдання: <code>today</code> (типово), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code> або <a href="/uk/docs/organize/filters">запит фільтра</a>, як-от <code>"p1 | (today &amp; @work)"</code>. Кожен рядок починається з короткого ідентифікатора завдання.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Виконує завдання за першими символами його ідентифікатора.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Імпортує CSV з Todoist, TickTick чи To Do/Outlook, файл <code>.ics</code>, список <code>.txt</code> чи <code>.md</code> або резервну копію чи CSV з Dolisty. Див. <a href="/uk/docs/data/import">Імпорт</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Записує завдання з датами у файл iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Записує всі завдання в CSV, який можна імпортувати назад.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Записує відкриті завдання як список із дефісами й відступами табуляцією.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Додає список із дефісами чи відступами з файлу або зі стандартного вводу.</td></tr>
+<tr><td><code>mcp</code></td><td>Запускає <a href="/uk/docs/integrations/claude-mcp">сервер MCP</a> для Claude та інших ШІ-застосунків (лише якщо його ввімкнено в «Інтеграціях»).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Довідка й версія.</td></tr>
+</tbody>
+</table>
+
+<h2 id="run-it-on-your-platform"><a class="anchor" href="#run-it-on-your-platform" aria-hidden="true" tabindex="-1">#</a>Запуск на вашій платформі</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Платформа"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows">Windows</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="linux">Linux</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="android ios web">Телефони й веб</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows"><p class="os-tabs__label">Windows</p>
+<div class="callout new"><p><b>Нове у 0.5.7.</b> Інсталятор додає <code>C:\Program Files\Dolisty\</code> до системного <code>PATH</code> (і прибирає звідти під час видалення), тож <code>dolisty</code> працює в PowerShell, Windows Terminal і командному рядку Windows. Він чекає на завершення команди, виводить результат у тому самому вікні й повертає код виходу вашому скрипту.</p></div>
+<p>Після встановлення відкрийте <em>нове</em> вікно термінала, бо вже відкриті вікна не бачать змін, і введіть <code>dolisty help</code>.</p>
+<p>Якщо PowerShell усе одно пише <em>The term 'dolisty' is not recognized</em>, скористайтеся кнопкою, описаною нижче, або викличте програму за повним шляхом:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>Програма розташована всередині застосунку. Натисніть <span class="path">Додати команду dolisty</span> у налаштуваннях (див. нижче) — це створить посилання на неї в <code>/usr/local/bin/dolisty</code>. macOS може попросити пароль адміністратора. Потім відкрийте нове вікно Термінала й введіть <code>dolisty help</code>.</p>
+<p>Щоб зробити те саме вручну:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="linux"><p class="os-tabs__label">Linux</p>
+<p>Пакет <code>.deb</code> установлює <code>/usr/bin/dolisty</code>, тож робити нічого не потрібно. З AppImage натисніть <span class="path">Додати команду dolisty</span> у налаштуваннях (див. нижче). Це створює посилання <code>~/.local/bin/dolisty</code> на AppImage. Якщо <code>~/.local/bin</code> ще не додано до вашого <code>PATH</code>, кнопка допише рядок у <code>~/.profile</code>, і вам потрібно буде один раз вийти із системи й увійти знову.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="android ios web"><p class="os-tabs__label">Телефони й веб</p>
+<p>Командний рядок є лише у Windows, на Mac і в Linux. Щоб додавати завдання зі скриптів деінде, відкрийте посилання <code>dolisty:add?title=…</code> або <code>https://dolisty.app/app/?add&amp;title=…</code>; див. <a href="/uk/docs/integrations/save-from-other-apps">Збереження з інших застосунків</a>.</p>
+</div>
+</div>
+
+<h2 id="set-it-up-from-settings"><a class="anchor" href="#set-it-up-from-settings" aria-hidden="true" tabindex="-1">#</a>Налаштування з налаштувань застосунку</h2>
+<p>У Windows, на Mac і в Linux <span class="path">Налаштування → Команда термінала</span> показує, чи може термінал знайти Dolisty:</p>
+<ul>
+<li><b>Готово до роботи: новий термінал запускає цю копію Dolisty.</b> Нічого робити не потрібно. Кнопка має напис <span class="path">Виправити</span> на випадок, якщо щось змінить це пізніше.</li>
+<li><b>Термінал запускає іншу копію Dolisty</b>, а далі її шлях. Старіша інсталяція стоїть першою у вашому <code>PATH</code>. Натисніть кнопку, щоб команда вказувала на цю копію.</li>
+<li><b>Не налаштовано: термінал ще не знаходить dolisty.</b> Натисніть <span class="path">Додати команду dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Розділ «Команда термінала» в налаштуваннях із написом «Не налаштовано: термінал ще не знаходить dolisty.» і кнопкою «Додати команду dolisty»" width="840" height="120" loading="lazy" decoding="async"><figcaption>Налаштування → Команда термінала до налаштування команди.</figcaption></figure>
+<p>У Windows кнопка додає папку Dolisty до вашого власного користувацького <code>PATH</code> без потреби в правах адміністратора й повідомляє: <em>Готово. Відкрийте нове вікно термінала й введіть dolisty help.</em></p>
+
+<h2 id="scripting"><a class="anchor" href="#scripting" aria-hidden="true" tabindex="-1">#</a>Скрипти</h2>
+<ul>
+<li>Задайте <code>DOLISTY_HOME</code>, щоб використовувати іншу папку даних замість типової.</li>
+<li>Передайте список через конвеєр: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Експортуйте календар щогодини за допомогою Планувальника завдань, launchd чи cron: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> відкриває вікно швидкого додавання — для власної комбінації клавіш (корисно під Wayland).</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Оновлено 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/uk/integrations/command-line.html">Редагувати цю сторінку на GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Щось неправильно чи бракує? Повідомте нам</a>
+      </div>
+      <nav class="pager" aria-label="Попередня й наступна сторінки">
+        <a class="pager__prev" href="/uk/docs/integrations/save-from-other-apps" rel="prev"><span>Назад</span><b>Збереження з інших застосунків</b></a>
+        <a class="pager__next" href="/uk/docs/data" rel="next"><span>Далі</span><b>Ваші дані</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    <p class="toc__title">На цій сторінці</p>
+    <nav><ul><li class="l2"><a href="#commands">Команди</a></li><li class="l2"><a href="#run-it-on-your-platform">Запуск на вашій платформі</a></li><li class="l2"><a href="#set-it-up-from-settings">Налаштування з налаштувань застосунку</a></li><li class="l2"><a href="#scripting">Скрипти</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="За запитом «{q}» нічого не знайдено. Спробуйте інше слово або &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;запитайте на GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Пошук у документації">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Шукайте в документації, напр. повтор, синхронізація, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Пошук у документації"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Почніть вводити, щоб шукати на всіх сторінках, або перейдіть до розділу:</p>
+        <div class="search__quick"><a href="/uk/docs/getting-started">Початок роботи</a><a href="/uk/docs/tasks">Завдання</a><a href="/uk/docs/organize">Упорядкування</a><a href="/uk/docs/views">Вигляди</a><a href="/uk/docs/focus">Фокус та ігровий режим</a><a href="/uk/docs/sync">Синхронізація та спільний доступ</a><a href="/uk/docs/integrations">Інтеграції</a><a href="/uk/docs/data">Ваші дані</a><a href="/uk/docs/customize">Персоналізація</a><a href="/uk/docs/help">Отримати допомогу</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Безкоштовний і відкритий код за ліцензією MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/uk/docs">Документація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Надіслати відгук</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Випуски</a>
+      <a href="/feature-gaps">Чого бракує</a>
+      <a href="/trust">Приватність і довіра</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

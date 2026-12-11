@@ -1,0 +1,32 @@
+<!--
+title: Notatki, pliki i komentarze
+seo: Notatki do zadań w Markdownie, załączniki i komentarze
+description: Pisz notatki w Markdownie przy każdym zadaniu, załączaj pliki z podglądem obrazów i tekstu i prowadź przeszukiwalne komentarze z autorami w udostępnionych projektach.
+-->
+<h2>Notatki</h2>
+<p>Każde zadanie ma notatki pisane w Markdownie. Otwórz zadanie, kliknij <span class="path">Edytuj</span> obok <span class="path">Notatki</span>, napisz tekst i kliknij <span class="path">Gotowe</span>, aby zobaczyć go sformatowanego. Lista zadań pokazuje <em>Notatki</em> obok zadania, które je ma.</p>
+<table>
+<thead><tr><th>Wpisz</th><th>Wyświetla się jako</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Nagłówki</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>pogrubienie</b>, <em>kursywa</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> lub <code>1. item</code></td><td>Listy</td></tr>
+<tr><td><code>[text](https://example.com)</code> lub sam adres</td><td>Link, który otwiera się w przeglądarce</td></tr>
+</tbody>
+</table>
+<p>Notatki przeszukuje wyszukiwarka na pasku bocznym oraz <a href="/docs/organize/filters">filtr</a> <code>has notes</code>. E-maile zapisane w Dolisty zachowują w notatkach nadawcę, datę i treść wiadomości; zobacz <a href="/docs/integrations/save-from-other-apps">Zapisywanie z innych aplikacji</a>.</p>
+
+<h2>Pliki</h2>
+<p>Na komputerze i w aplikacji webowej kliknij <span class="path">Załącz plik…</span> pod <span class="path">Pliki</span>. Obrazy i pliki tekstowe mają podgląd w zadaniu i po kliknięciu otwierają się w większym rozmiarze; inne pliki otwierają się we własnej aplikacji przyciskiem <span class="path">Otwórz</span>. <span class="path">Usuń</span> odłącza plik od zadania.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Komputer">
+<p>Plik jest kopiowany do folderu danych Dolisty, obok <code>data.json</code>, więc zostaje przy zadaniu, nawet jeśli usuniesz oryginał. Zobacz, <a href="/docs/data/privacy#where-your-data-is">gdzie jest ten folder</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Plik jest przechowywany w pamięci przeglądarki, łącznie do kilku megabajtów. <span class="path">Pobierz</span> zapisuje go ponownie na dysku.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Załączone pliki nie są synchronizowane przez <a href="/docs/sync/cloud-sync">synchronizację w chmurze</a>, która przenosi tylko zadania, projekty i filtry. Duże lub wspólne pliki trzymaj w udostępnionym folderze, a w notatkach wklej do nich link.</p></div>
+
+<h2>Komentarze</h2>
+<p>Pod <span class="path">Komentarze</span> wpisz tekst w polu <span class="path">Napisz komentarz</span> i kliknij <span class="path">Komentarz</span> (lub naciśnij <kbd>Enter</kbd>). Każdy komentarz ma datę i można go usunąć. Pole wyszukiwania nad nimi znajduje słowa w długiej dyskusji, a filtr <code>has comments</code> znajduje zadania z jakimkolwiek komentarzem. W <a href="/docs/sync/shared-projects">udostępnionym projekcie</a> każdy komentarz pokazuje autora, według imienia ustawionego w <span class="path">Ustawienia → Udostępnione projekty → Twoje imię</span>.</p>

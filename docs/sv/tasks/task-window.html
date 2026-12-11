@@ -1,0 +1,53 @@
+<!--
+title: Uppgiftsfönstret
+seo: Uppgiftsfönstret: alla detaljer för en uppgift
+description: Öppna en uppgift för att ange prioritet, datum, upprepning, deadline, längd, påminnelser, projekt, etiketter och tilldelning, och lägg till anteckningar och filer.
+-->
+<p>Klicka på en uppgifts titel (eller tryck på <kbd>Enter</kbd> på en markerad uppgift) för att öppna dess fönster. Allt om uppgiften finns på en sida: egenskaper till vänster, och anteckningar, deluppgifter, filer och kommentarer till höger. <kbd>Esc</kbd> eller <span class="path">Stäng</span> stänger fönstret; varje ändring sparas direkt och kan ångras.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux och webb">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Uppgiftsfönstret i Windows med egenskaper till vänster och anteckningar, deluppgifter, filer och kommentarer till höger"></figure>
+<p>I ett smalt fönster flyttas egenskaperna till en egen flik, <span class="path">Egenskaper</span>, bredvid <span class="path">Detaljer</span> och <span class="path">Tankekarta</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="Uppgiftsfönstret på macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="En uppgift på Android med anteckningar, datum, deadline, längd och upprepning"></figure>
+<p>Tryck på en uppgift för att öppna den. Knapparna högst upp startar ett fokuspass, sparar uppgiften som mall, duplicerar den och raderar den.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="En uppgift på iPhone"></figure>
+<p>Tryck på en uppgift för att öppna den. Växla mellan <span class="path">Detaljer</span> och <span class="path">Tankekarta</span> högst upp.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Egenskaper</h2>
+<table>
+<thead><tr><th>Fält</th><th>Vad det gör</th></tr></thead>
+<tbody>
+<tr><td>Prioritet</td><td>P1 (röd), P2 (orange), P3 (blå) eller Ingen. Uppgiftens ring visar färgen, och etiketten visas alltid också.</td></tr>
+<tr><td>Datum och Tid</td><td>När du planerar att göra den. Skriv <code>friday</code>, <code>12.12.</code> eller <code>in 3 days</code>, och en tid som <code>9am</code> eller <code>14:30</code>.</td></tr>
+<tr><td>Upprepa</td><td>Skriv en regel som <code>every 2 weeks</code> eller <code>weekdays</code>; <span class="path">Sluta upprepa</span> tar bort den. Se <a href="/docs/tasks/dates-and-repeats#repeats">Upprepningar</a>.</td></tr>
+<tr><td>Deadline</td><td>När den måste vara klar, skilt från datumet då du planerar att göra den.</td></tr>
+<tr><td>Längd</td><td><code>45m</code>, <code>1h 30m</code> eller <code>3d</code>. Bestämmer uppgiftens storlek i kalenderns veckovy och i tidslinjen.</td></tr>
+<tr><td>Påminnelser</td><td><span class="path">Vid förfallotiden</span>, och hur många tidigare som helst: skriv <code>10m</code>, <code>1h</code> eller <code>1d</code>. Se <a href="/docs/tasks/reminders">Påminnelser</a>.</td></tr>
+<tr><td>Plats</td><td><span class="path">Påminn mig på en plats</span>, vid ankomst eller avfärd. Se <a href="/docs/tasks/reminders#location-reminders">Platspåminnelser</a>.</td></tr>
+<tr><td>Någon gång</td><td>Parkerar uppgiften i listan <a href="/docs/organize/smart-views#someday">Någon gång</a>, utanför Inkorgen.</td></tr>
+<tr><td>Projekt och Avsnitt</td><td>Var uppgiften hör hemma. Inkorg betyder inget projekt.</td></tr>
+<tr><td>Etiketter</td><td>Skriv en etikett och tryck på <kbd>Enter</kbd>; klicka på × på en etikett för att ta bort den.</td></tr>
+<tr><td>Tilldelad</td><td>I ett <a href="/docs/sync/shared-projects">delat projekt</a>: vem uppgiften är till för.</td></tr>
+</tbody>
+</table>
+
+<h2>Anteckningar, deluppgifter, filer och kommentarer</h2>
+<ul>
+<li><b>Anteckningar</b> skrivs i Markdown: rubriker, listor, fetstil, länkar och kod. Klicka på <span class="path">Redigera</span> för att skriva och på <span class="path">Klar</span> för att se dem formaterade. Se <a href="/docs/tasks/notes-files-comments">Anteckningar, filer och kommentarer</a>.</li>
+<li><b>Deluppgifter</b> visas med en förloppsindikator. Skriv i <span class="path">+ Lägg till en deluppgift, tryck Enter</span> (snabbtilläggssyntax fungerar), och klicka på en deluppgift för att öppna dess eget fönster. Se <a href="/docs/tasks/subtasks-and-mind-map">Deluppgifter och tankekarta</a>.</li>
+<li><b>Filer</b>: <span class="path">Bifoga en fil…</span> kopierar filen till Dolistys datamapp (i webbappen till webbläsarens lagring). Bilder och textfiler förhandsvisas i uppgiften.</li>
+<li><b>Kommentarer</b> är en daterad tråd under uppgiften, med ett sökfält. I ett delat projekt visar varje kommentar vem som skrev den.</li>
+</ul>
+
+<h2>Duplicera och radera</h2>
+<p><span class="path">Duplicera</span> skapar en kopia med deluppgifterna. <span class="path">Radera</span> tar bort uppgiften och dess deluppgifter; Dolisty frågar först om du inte har stängt av det i <span class="path">Inställningar → Inställningar → Radering</span>. Båda kan ångras med <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>Längst ner i fönstret står när uppgiften skapades.</p>

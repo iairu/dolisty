@@ -1,0 +1,61 @@
+<!--
+title: ИИ-приложения и Claude (MCP)
+nav: ИИ-приложения (MCP)
+seo: Dolisty с Claude, Cursor и другими ИИ-приложениями
+description: Позвольте Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio и Codex читать задачи Dolisty и управлять ими через MCP.
+-->
+<p>В Dolisty встроен сервер <a href="https://modelcontextprotocol.io">MCP</a>, поэтому Claude Desktop, Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Gemini CLI, LM Studio, Codex и любой другой клиент MCP могут по вашей просьбе показывать, добавлять, изменять и выполнять ваши задачи. Он выключен, пока вы его не включите, и работает в Windows, Mac и Linux.</p>
+
+<h2>Включение</h2>
+<ol class="steps">
+<li>Откройте <span class="path">Интеграции</span> на боковой панели и щёлкните карточку <span class="path">ИИ-приложения (MCP)</span>. В версии 0.5.7 она переехала сюда из <span class="path">Настройки → Claude (MCP)</span>.</li>
+<li>Отметьте <span class="path">Разрешить ИИ-приложениям использовать Dolisty</span>.</li>
+<li>При желании отметьте <span class="path">Только чтение: ИИ-приложения видят задачи, но не могут их менять</span>.</li>
+<li>Подключите своё приложение, как описано ниже.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-ai.webp" alt="Интеграции, «ИИ-приложения (MCP)»: «Разрешить ИИ-приложениям использовать Dolisty», «Только чтение» и Claude Desktop, Cursor, VS Code и Windsurf — у каждого «Скопировать настройки» и путь к файлу настроек"><figcaption>Для каждого приложения показано, нашёл ли его Dolisty на этом компьютере и где лежит его файл настроек.</figcaption></figure>
+
+<h2>Подключение приложения</h2>
+<h3>Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI и LM Studio</h3>
+<p>Для каждого приложения, которое Dolisty нашёл на компьютере, нажмите <span class="path">Добавить в это приложение</span>: Dolisty впишет себя в файл настроек MCP этого приложения, сохранив всё остальное (файл с комментариями остаётся вам для ручной правки). Перезапустите приложение. <span class="path">Обновить</span> исправляет запись после того, как Dolisty переместили, а <span class="path">Убрать</span> снова удаляет её.</p>
+<p>Если для приложения написано <em>Не найдено на этом компьютере</em>, нажмите <span class="path">Скопировать настройки</span> и вставьте блок в его файл настроек сами. Страница называет файл для каждого приложения:</p>
+<table>
+<thead><tr><th>Приложение</th><th>Файл настроек</th></tr></thead>
+<tbody>
+<tr><td>Claude Desktop</td><td><code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>)</td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code> (<span class="path">Cursor Settings → MCP → Add new global MCP server</span>)</td></tr>
+<tr><td>VS Code (GitHub Copilot)</td><td><code>mcp.json</code> (палитра команд → <span class="path">MCP: Open User Configuration</span>)</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code> (<span class="path">Windsurf Settings → Cascade → MCP servers</span>)</td></tr>
+</tbody>
+</table>
+<h3>Claude Code и Codex</h3>
+<p>Скопируйте команду, показанную на странице, и один раз выполните её в терминале. Она выглядит так, только с путём к вашему Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp
+codex mcp add dolisty -- /path/to/dolisty mcp</code></pre>
+<p>В Windows путь обычно такой: <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; на Mac — <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+<h3>Любой другой клиент MCP</h3>
+<p>Страница показывает общую команду: клиент должен запускать <code>dolisty mcp</code> и общаться с ним через стандартные ввод и вывод.</p>
+
+<h2>Что может приложение</h2>
+<table>
+<thead><tr><th>Инструмент</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Показывает вид (today, upcoming, inbox…) или любой <a href="/docs/organize/filters">запрос фильтра</a></td></tr>
+<tr><td><code>get_task</code></td><td>Читает одну задачу с заметками и подзадачами</td></tr>
+<tr><td><code>list_projects</code></td><td>Показывает проекты и разделы</td></tr>
+<tr><td><code>add_task</code></td><td>Добавляет задачу в синтаксисе быстрого добавления, с подзадачами</td></tr>
+<tr><td><code>add_task_list</code></td><td>Добавляет список с маркерами или отступами</td></tr>
+<tr><td><code>update_task</code></td><td>Меняет название, даты, приоритет, проект, метки, исполнителя и заметки задачи</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Выполняет или удаляет задачу</td></tr>
+<tr><td><code>add_project</code></td><td>Добавляет проект</td></tr>
+</tbody>
+</table>
+<p>При включённом режиме <span class="path">Только чтение</span> приложению доступны только первые три. Дальше спрашивайте, например: «Что у меня сегодня в Dolisty?» или «Добавь пункты к исполнению из этого письма в мой проект Work в Dolisty».</p>
+
+<h2>Конфиденциальность</h2>
+<ul>
+<li>Приложение само запускает <code>dolisty mcp</code> и общается с ним через стандартные ввод и вывод. Никакой сетевой порт не открывается.</li>
+<li>Оно работает с тем же файлом данных, что и окно Dolisty, а окно подхватывает изменения само.</li>
+<li>Снятие флажка <span class="path">Разрешить ИИ-приложениям использовать Dolisty</span> разом закрывает доступ всем приложениям: сервер отказывается запускаться, а уже запущенный отклоняет любые вызовы.</li>
+<li>То, что читает приложение, отправляется в его ИИ-сервис, например в Claude (Anthropic), как и всё остальное, что вы ему показываете. Не включайте эту функцию, если задачи должны оставаться на этом компьютере; <a href="/docs/integrations/assistant">ассистент Ollama</a> держит всё локально.</li>
+</ul>

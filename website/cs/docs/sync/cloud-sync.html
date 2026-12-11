@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs" data-docs="/cs/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronizace přes vlastní Dropbox nebo WebDAV · Dolisty Docs</title>
+<meta name="description" content="Synchronizujte Dolisty odkudkoli přes vlastní úložiště Dropbox nebo WebDAV (Nextcloud, NAS), koncově šifrované vaším heslem. Bez účtu.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/cs/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/sync/cloud-sync">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/sync/cloud-sync">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Synchronizace přes vlastní Dropbox nebo WebDAV · Dolisty Docs">
+<meta property="og:description" content="Synchronizujte Dolisty odkudkoli přes vlastní úložiště Dropbox nebo WebDAV (Nextcloud, NAS), koncově šifrované vaším heslem. Bez účtu.">
+<meta property="og:url" content="https://dolisty.app/cs/docs/sync/cloud-sync">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty documentation: guides for every feature on Windows, Mac, Linux, Android, iPhone and the web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Synchronizace přes vlastní Dropbox nebo WebDAV · Dolisty Docs">
+<meta name="twitter:description" content="Synchronizujte Dolisty odkudkoli přes vlastní úložiště Dropbox nebo WebDAV (Nextcloud, NAS), koncově šifrované vaším heslem. Bez účtu.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/cs/docs/sync/cloud-sync#page","url":"https://dolisty.app/cs/docs/sync/cloud-sync","name":"Synchronizace přes cloud s Dropboxem nebo WebDAV","headline":"Synchronizace přes cloud s Dropboxem nebo WebDAV","description":"Synchronizujte Dolisty odkudkoli přes vlastní úložiště Dropbox nebo WebDAV (Nextcloud, NAS), koncově šifrované vaším heslem. Bez účtu.","inLanguage":"cs","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/sync/cloud-sync#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/cs/docs"},{"@type":"ListItem","position":3,"name":"Synchronizace a sdílení","item":"https://dolisty.app/cs/docs/sync"},{"@type":"ListItem","position":4,"name":"Synchronizace přes cloud","item":"https://dolisty.app/cs/docs/sync/cloud-sync"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/cs/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Search the documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Features</a>
+      <a href="/app/" class="opt">Web app</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Čeština</span></summary><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Documentation sections">
+    <div class="tabs__in">
+      <a href="/cs/docs/getting-started">Začínáme</a>
+      <a href="/cs/docs/tasks">Tasks</a>
+      <a href="/cs/docs/organize">Organizace</a>
+      <a href="/cs/docs/views">Zobrazení</a>
+      <a href="/cs/docs/focus">Soustředění a herní režim</a>
+      <a href="/cs/docs/sync" aria-current="true">Synchronizace a sdílení</a>
+      <a href="/cs/docs/integrations">Integrace</a>
+      <a href="/cs/docs/data">Vaše data</a>
+      <a href="/cs/docs/customize">Přizpůsobení</a>
+      <a href="/cs/docs/help">Nápověda</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Docs">
+    <nav>
+<a class="side__home" href="/cs/docs">Documentation home</a>
+<details class="side__sec"><summary>Začínáme</summary><ul><li><a href="/cs/docs/getting-started">Overview</a></li><li><a href="/cs/docs/getting-started/install">Instalace Dolisty</a></li><li><a href="/cs/docs/getting-started/first-steps">Prvních deset minut</a></li><li><a href="/cs/docs/getting-started/web-app">Webová aplikace</a></li><li><a href="/cs/docs/getting-started/phone-apps">Aplikace pro telefony</a></li><li><a href="/cs/docs/getting-started/switching">Přechod z jiné aplikace</a></li></ul></details>
+<details class="side__sec"><summary>Tasks</summary><ul><li><a href="/cs/docs/tasks">Overview</a></li><li><a href="/cs/docs/tasks/quick-add">Quick add</a></li><li><a href="/cs/docs/tasks/task-window">Okno úkolu</a></li><li><a href="/cs/docs/tasks/subtasks-and-mind-map">Podúkoly a myšlenková mapa</a></li><li><a href="/cs/docs/tasks/dates-and-repeats">Data a opakování</a></li><li><a href="/cs/docs/tasks/reminders">Připomenutí</a></li><li><a href="/cs/docs/tasks/notes-files-comments">Poznámky, soubory a komentáře</a></li><li><a href="/cs/docs/tasks/bulk-undo-history">Hromadné úpravy, zpět a historie</a></li><li><a href="/cs/docs/tasks/templates">Šablony</a></li></ul></details>
+<details class="side__sec"><summary>Organizace</summary><ul><li><a href="/cs/docs/organize">Overview</a></li><li><a href="/cs/docs/organize/smart-views">Chytrá zobrazení</a></li><li><a href="/cs/docs/organize/projects-and-sections">Projekty, sekce a skupiny</a></li><li><a href="/cs/docs/organize/tags">Štítky</a></li><li><a href="/cs/docs/organize/filters">Uložené filtry</a></li></ul></details>
+<details class="side__sec"><summary>Zobrazení</summary><ul><li><a href="/cs/docs/views">Overview</a></li><li><a href="/cs/docs/views/list">Zobrazení seznamu</a></li><li><a href="/cs/docs/views/board">Zobrazení nástěnky</a></li><li><a href="/cs/docs/views/calendar">Zobrazení kalendáře</a></li><li><a href="/cs/docs/views/matrix">Matice priorit</a></li><li><a href="/cs/docs/views/timeline">Časová osa</a></li><li><a href="/cs/docs/views/plan-my-day">Naplánovat den</a></li></ul></details>
+<details class="side__sec"><summary>Soustředění a herní režim</summary><ul><li><a href="/cs/docs/focus">Overview</a></li><li><a href="/cs/docs/focus/focus-timer">Časovač soustředění</a></li><li><a href="/cs/docs/focus/habits">Návyky</a></li><li><a href="/cs/docs/focus/karma">Karma a úspěchy</a></li><li><a href="/cs/docs/focus/statistics">Statistiky</a></li></ul></details>
+<details class="side__sec" open><summary>Synchronizace a sdílení</summary><ul><li><a href="/cs/docs/sync">Overview</a></li><li><a href="/cs/docs/sync/wifi-sync">Synchronizace přes Wi-Fi</a></li><li><a href="/cs/docs/sync/cloud-sync" aria-current="page">Synchronizace přes cloud</a></li><li><a href="/cs/docs/sync/shared-projects">Sdílené projekty</a></li></ul></details>
+<details class="side__sec"><summary>Integrace</summary><ul><li><a href="/cs/docs/integrations">Overview</a></li><li><a href="/cs/docs/integrations/integrations-page">Stránka Integrace <span class="dot-new" title="new">new</span></a></li><li><a href="/cs/docs/integrations/calendar-feeds">Kalendářové kanály</a></li><li><a href="/cs/docs/integrations/google-calendar">Synchronizace s Kalendářem Google <span class="dot-new" title="new">new</span></a></li><li><a href="/cs/docs/integrations/assistant">Asistent (Ollama)</a></li><li><a href="/cs/docs/integrations/claude-mcp">AI aplikace (MCP)</a></li><li><a href="/cs/docs/integrations/webhooks">Webhooky <span class="dot-new" title="new">new</span></a></li><li><a href="/cs/docs/integrations/save-from-other-apps">Ukládání z jiných aplikací</a></li><li><a href="/cs/docs/integrations/command-line">Příkazový řádek</a></li></ul></details>
+<details class="side__sec"><summary>Vaše data</summary><ul><li><a href="/cs/docs/data">Overview</a></li><li><a href="/cs/docs/data/import">Import</a></li><li><a href="/cs/docs/data/export-and-backups">Export a zálohy</a></li><li><a href="/cs/docs/data/privacy">Umístění dat a soukromí</a></li></ul></details>
+<details class="side__sec"><summary>Přizpůsobení</summary><ul><li><a href="/cs/docs/customize">Overview</a></li><li><a href="/cs/docs/customize/themes-and-appearance">Motivy a vzhled</a></li><li><a href="/cs/docs/customize/languages">Jazyky</a></li><li><a href="/cs/docs/customize/keyboard-shortcuts">Klávesové zkratky</a></li><li><a href="/cs/docs/customize/settings">Přehled nastavení</a></li></ul></details>
+<details class="side__sec"><summary>Nápověda</summary><ul><li><a href="/cs/docs/help">Overview</a></li><li><a href="/cs/docs/help/troubleshooting">Řešení potíží</a></li><li><a href="/cs/docs/help/whats-new">Co je nového</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/cs/docs">Docs</a></li><li><a href="/cs/docs/sync">Synchronizace a sdílení</a></li><li><span aria-current="page">Synchronizace přes cloud</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Synchronizace přes cloud s Dropboxem nebo WebDAV</h1>
+        <p class="lede">Synchronizujte Dolisty odkudkoli přes vlastní úložiště Dropbox nebo WebDAV (Nextcloud, NAS), koncově šifrované vaším heslem. Bez účtu.</p>
+      </header>
+      <div class="prose">
+<p>Pro zařízení, která nejsou ve stejné síti, a pro <a href="/cs/docs/getting-started/web-app">webovou aplikaci</a> synchronizuje Dolisty přes úložiště, které už máte: váš Dropbox nebo jakýkoli server WebDAV, například Nextcloud, ownCloud nebo NAS. Stále tu není žádný server Dolisty ani účet.</p>
+<p>Vaše data se před odesláním zašifrují v zařízení vaším heslem (PBKDF2-SHA256 s 600 000 iteracemi, pak ChaCha20-Poly1305), takže poskytovatel úložiště uchovává jen bajty, které nedokáže přečíst.</p>
+
+<h2 id="set-it-up"><a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a>Nastavení</h2>
+<p>Proveďte to na každém zařízení: v aplikacích pro počítač, ve webové aplikaci a v aplikaci pro iPhone a iPad. Aplikace pro Android zatím synchronizaci přes cloud nemá; místo ní si v Androidu nainstalujte webovou aplikaci.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux web">Počítač a web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="ios">iPhone a iPad</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android">Android</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux web"><p class="os-tabs__label">Počítač a web</p>
+<figure><img src="/assets/docs/settings-cloud-sync-web.webp" alt="Nastavení, Synchronizace přes cloud: úložiště Dropbox nebo WebDAV, heslo, Přihlásit se přes Dropbox a Použít vlastní aplikaci Dropbox" style="width:min(100%,820px)" width="966" height="262" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="ios"><p class="os-tabs__label">iPhone a iPad</p>
+<p>Otevřete Nastavení a pak <span class="path">Synchronizace přes cloud</span>. Postup je stejný jako níže.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android"><p class="os-tabs__label">Android</p>
+<p>Zatím není k dispozici. Použijte <a href="/cs/docs/sync/wifi-sync">synchronizaci přes Wi-Fi</a> nebo <a href="https://dolisty.app/app/">webovou aplikaci</a> nainstalovanou v telefonu, která synchronizaci přes cloud má.</p>
+</div>
+</div>
+<ol class="steps">
+<li>Otevřete <span class="path">Nastavení → Synchronizace přes cloud</span> a vyberte <span class="path">Dropbox (složka Apps)</span> nebo <span class="path">WebDAV (Nextcloud a další)</span>.</li>
+<li>Zadejte heslo o délce alespoň 8 znaků, na každém zařízení stejné. Nikdo ho nedokáže obnovit: bez něj nelze kopii v cloudu přečíst (úkoly ve vašich zařízeních zůstanou).</li>
+<li><b>Dropbox:</b> klikněte na <span class="path">Přihlásit se přes Dropbox</span> a povolte Dolisty přístup. Webová aplikace se vrátí rovnou; aplikace pro počítač zobrazí pole <span class="path">Kód z Dropboxu</span>, kam vložíte kód zobrazený Dropboxem, a pak kliknete na <span class="path">Dokončit přihlášení</span>. Dolisty vidí jen vlastní složku (<em>Apps/Dolisty</em>), nikdy zbytek vašeho Dropboxu.<br><b>WebDAV:</b> zadejte <span class="path">Adresa složky</span> (pro Nextcloud <code>https://cloud.example.com/remote.php/dav/files/&lt;you&gt;/Dolisty</code>), své uživatelské jméno a heslo aplikace a klikněte na <span class="path">Připojit</span>. Pro webovou aplikaci musí server povolovat požadavky z <code>https://dolisty.app</code> (CORS).</li>
+<li>Nastavení ukáže <em>Synchronizace přes cloud je zapnutá</em> a čas poslední synchronizace. <span class="path">Synchronizovat nyní</span> synchronizuje okamžitě.</li>
+</ol>
+
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>Jak to funguje</h2>
+<ul>
+<li>Dolisty v této složce uchovává jeden soubor, <code>dolisty.sync</code>.</li>
+<li>Každé zařízení ho čte každých 30 sekund a několik sekund po každé vaší změně, sloučí ho s vlastními úkoly (u každého záznamu vyhrává nejnovější úprava) a zapíše ho zpět, jen pokud mezitím nezapisoval nikdo jiný.</li>
+<li>Zařízení se špatným heslem soubor odmítne a nikdy ho nepřepíše.</li>
+<li>Nastavení a přiložené soubory se nesynchronizují. Přihlášení zůstává v nastavení daného zařízení.</li>
+<li><span class="path">Vypnout a odhlásit</span> zastaví synchronizaci a zapomene přihlášení; vaše úkoly v zařízení zůstanou.</li>
+</ul>
+
+<h2 id="use-your-own-dropbox-app"><a class="anchor" href="#use-your-own-dropbox-app" aria-hidden="true" tabindex="-1">#</a>Vlastní aplikace Dropbox</h2>
+<p>Dropbox dovoluje nové aplikaci propojit jen omezený počet lidí, dokud ji neschválí. Pokud přihlášení z tohoto důvodu selže, vytvořte si za pár minut vlastní aplikaci Dropbox; používat ji budete jen vy. Otevřete <span class="path">Použít vlastní aplikaci Dropbox</span> pod tlačítkem přihlášení:</p>
+<ol class="steps">
+<li>Klikněte na <span class="path">Otevřít Dropbox App Console</span> a pak na <span class="path">Create app → Scoped access → App folder</span>. Pojmenujte ji jakkoli bez slova „Dropbox“, například <em>Dolisty sync Anna</em>.</li>
+<li>Na kartě <span class="path">Permissions</span> zaškrtněte <code>files.content.read</code> a <code>files.content.write</code> a pak klikněte na <span class="path">Submit</span>.</li>
+<li>Na kartě <span class="path">Settings</span> nechte zapnuté <span class="path">Allow public clients (PKCE)</span>. Aplikace pro počítač a telefon nepotřebují žádnou adresu přesměrování. Pro webovou aplikaci přidejte <code>https://dolisty.app/app/</code> pod <span class="path">OAuth 2 Redirect URIs</span>.</li>
+<li>Zkopírujte <span class="path">App key</span> (nikdy ne App secret) do pole <span class="path">App key</span> v Dolisty, na každém zařízení. Zařízení s různými aplikacemi Dropbox se navzájem nevidí, protože každá aplikace má vlastní složku.</li>
+</ol>
+<p>Aplikace může zůstat ve stavu vývoje: je propojená jen s vaším vlastním účtem.</p>
+
+<h2 id="why-dropbox-and-webdav"><a class="anchor" href="#why-dropbox-and-webdav" aria-hidden="true" tabindex="-1">#</a>Proč Dropbox a WebDAV</h2>
+<p>Dropbox je jediný velký poskytovatel, jehož přihlášení funguje celé v prohlížeči bez serveru uprostřed a zůstává přihlášené. Přihlášení Google Drive v prohlížeči potřebuje tajný klíč uložený na serveru nebo nové přihlášení každou hodinu, OneDrive odhlašuje aplikace v prohlížeči každých 24 hodin, MEGA by potřebovala vaše heslo a iCloud vyžaduje placený vývojářský program Apple. WebDAV pokrývá každého, kdo si úložiště provozuje sám.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Updated 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/cs/sync/cloud-sync.html">Edit this page on GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Something wrong or missing? Tell us</a>
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager__prev" href="/cs/docs/sync/wifi-sync" rel="prev"><span>Previous</span><b>Synchronizace přes Wi-Fi</b></a>
+        <a class="pager__next" href="/cs/docs/sync/shared-projects" rel="next"><span>Next</span><b>Sdílené projekty</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <nav><ul><li class="l2"><a href="#set-it-up">Nastavení</a></li><li class="l2"><a href="#how-it-works">Jak to funguje</a></li><li class="l2"><a href="#use-your-own-dropbox-app">Vlastní aplikace Dropbox</a></li><li class="l2"><a href="#why-dropbox-and-webdav">Proč Dropbox a WebDAV</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nothing found for “{q}”. Try another word, or &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;ask on GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search the docs, e.g. repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search the documentation"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Type to search every page, or jump to a section:</p>
+        <div class="search__quick"><a href="/cs/docs/getting-started">Začínáme</a><a href="/cs/docs/tasks">Tasks</a><a href="/cs/docs/organize">Organizace</a><a href="/cs/docs/views">Zobrazení</a><a href="/cs/docs/focus">Soustředění a herní režim</a><a href="/cs/docs/sync">Synchronizace a sdílení</a><a href="/cs/docs/integrations">Integrace</a><a href="/cs/docs/data">Vaše data</a><a href="/cs/docs/customize">Přizpůsobení</a><a href="/cs/docs/help">Nápověda</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="/cs/docs">Docs</a>
+      <a href="/cs/docs/help">Get help</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Submit feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Feature gaps</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Čeština</span></summary><ul><li><a href="/docs/sync/cloud-sync" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/sync/cloud-sync" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li><li><a href="/de/docs/sync/cloud-sync" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/sync/cloud-sync" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/sync/cloud-sync" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/sync/cloud-sync" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/sync/cloud-sync" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/sync/cloud-sync" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/sync/cloud-sync" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/sync/cloud-sync" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/sync/cloud-sync" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/sync/cloud-sync" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/sync/cloud-sync" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/sync/cloud-sync" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/sync/cloud-sync" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/sync/cloud-sync" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/sync/cloud-sync" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/sync/cloud-sync" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/sync/cloud-sync" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/sync/cloud-sync" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/sync/cloud-sync" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

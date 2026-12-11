@@ -1,0 +1,41 @@
+<!--
+title: Podúkoly a myšlenková mapa
+seo: Vnořené podúkoly a myšlenková mapa pro každý úkol
+description: Rozdělte libovolný úkol na podúkoly do libovolné hloubky, sledujte průběh a zobrazte každý úkol jako myšlenkovou mapu s vlastními uzly a propojeními.
+-->
+<h2>Podúkoly</h2>
+<p>Každý úkol může mít podúkoly a ty zase vlastní podúkoly, bez omezení hloubky. Nadřazený úkol ukazuje, kolik jeho podúkolů je hotových, například <em>1/3</em>, a šipkou před ním je můžete sbalit.</p>
+<figure><img src="/assets/docs/desktop-today.webp" alt="Úkol Finish the brand book s 1 ze 3 hotových podúkolů, rozbalený v seznamu Dnes"></figure>
+<h3>Přidání podúkolů</h3>
+<ul>
+<li>V <a href="/docs/tasks/task-window">okně úkolu</a> pište do pole <span class="path">+ Přidat podúkol, stiskněte Enter</span>. Syntaxe rychlého přidání funguje, takže podúkol může mít vlastní datum, prioritu a štítky.</li>
+<li>Přetažením úkolu na jiný úkol z něj uděláte podúkol. Chcete-li z něj znovu udělat samostatný úkol, klikněte na něj pravým tlačítkem a zvolte <span class="path">Udělat hlavním úkolem</span>.</li>
+<li>Vložte do pole pro přidání odsazený seznam: odsazené řádky se stanou podúkoly.</li>
+</ul>
+<h3>Jak se podúkoly chovají</h3>
+<ul>
+<li>Splněním nadřazeného úkolu se jeho podúkoly nesplní; nadřazený úkol ukazuje, kolik jich je hotových, a okno úkolu zobrazuje ukazatel průběhu.</li>
+<li>Přesunutím nebo smazáním nadřazeného úkolu se přesunou nebo smažou i jeho podúkoly.</li>
+<li>Podúkoly s vlastním datem se v Dnes a Nadcházejících zobrazují samostatně, s názvem nadřazeného úkolu vedle.</li>
+<li>Každý podúkol přinese při splnění karmu.</li>
+</ul>
+
+<h2>Myšlenková mapa</h2>
+<p>Každý úkol má myšlenkovou mapu: otevřete úkol a přepněte na kartu <span class="path">Myšlenková mapa</span>. Hlavní uzel je samotný úkol a řídí se jeho názvem. Každý podúkol je uzel s ním propojený a zůstává synchronizovaný: přejmenujete uzel a přejmenuje se podúkol, přidáte podúkol a objeví se uzel. Kolem nich můžete přidávat vlastní volné uzly a propojit libovolné dva uzly, abyste si načrtli nápady, které nejsou úkoly.</p>
+<div class="os">
+<div data-os="windows,linux,mac,web" data-label="Počítač a web">
+<figure><img src="/assets/docs/mac-mindmap.webp" alt="Myšlenková mapa úkolu v počítači s podúkoly jako uzly kolem hlavního uzlu"></figure>
+<ul>
+<li><b>Přesun</b> uzlu provedete přetažením; přetažením prázdného místa posunete pohled.</li>
+<li><b>Přidat</b> uzel můžete tlačítkem <span class="path">+ Uzel</span> nebo dvojklikem na prázdné místo.</li>
+<li><b>Propojit</b> uzly: vyberte uzel, klikněte na <span class="path">Propojit s…</span> a pak klikněte na druhý uzel. <span class="path">Zrušit propojení</span> odebere propojení vybraného uzlu.</li>
+<li><b>Upravit</b> název a podrobnosti vybraného uzlu můžete v polích nahoře; <span class="path">Smazat uzel</span> odstraní volný uzel.</li>
+<li><b>Zvětšit</b> či zmenšit můžete tlačítky <span class="path">+</span> a <span class="path">−</span> nebo klávesou <kbd>Ctrl</kbd> a kolečkem myši. <span class="path">Obnovit zobrazení</span> vrátí vše doprostřed.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android a iPhone">
+<figure class="phone"><img src="/assets/docs/android-mindmap.webp" alt="Myšlenková mapa v Androidu"><img src="/assets/docs/ios-mindmap.webp" alt="Myšlenková mapa na iPhonu"></figure>
+<p>Uzly přetahujte prstem a přibližujte roztažením prstů. Tlačítka nahoře přidají uzel, přiblíží a přizpůsobí mapu obrazovce. Nový podúkol napsaný dole se objeví jako uzel.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Rozložení mapy se ukládá s úkolem, takže se synchronizuje na vaše další zařízení jako všechno ostatní.</p>

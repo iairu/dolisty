@@ -1,0 +1,51 @@
+<!--
+title: Synchroniseren via wifi
+seo: Computers en telefoons synchroniseren via wifi
+description: Synchroniseer Dolisty tussen computers en telefoons op dezelfde wifi of hetzelfde LAN met een gedeelde code: geen server, geen account, versleuteld en automatisch gevonden.
+-->
+<p>Apparaten op hetzelfde netwerk die dezelfde synccode kennen, houden dezelfde taken. Ze praten rechtstreeks met elkaar, versleuteld met een sleutel die van de code is afgeleid; er gaat niets via een server, niet die van ons en ook niet die van iemand anders.</p>
+
+<h2>Aanzetten</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac en Linux">
+<ol class="steps">
+<li>Open <span class="path">Instellingen → Synchroniseren tussen computers</span> en vink <span class="path">Synchroniseren met mijn andere computers</span> aan.</li>
+<li>Klik op het eerste apparaat op <span class="path">Nieuwe code</span> en dan op <span class="path">Kopiëren</span>. Typ of plak dezelfde code op elk van de andere apparaten.</li>
+<li>Geef desgewenst elk apparaat een naam onder <span class="path">Naam van deze computer</span>.</li>
+<li>De apparaten vinden elkaar binnen een paar seconden en tonen elkaar onder <span class="path">Andere computers</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Open Instellingen (het tandwiel) en zoek <span class="path">Synchroniseren</span>.</li>
+<li>Zet synchronisatie aan en typ dezelfde code als op je computer.</li>
+<li>Android vindt computers op dezelfde wifi vanzelf.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone en iPad">
+<ol class="steps">
+<li>Open Instellingen en zoek <span class="path">Synchroniseren</span>.</li>
+<li>Zet synchronisatie aan en typ dezelfde code als op je computer.</li>
+<li>Typ het adres van de computer, dat op de computer staat onder <span class="path">Instellingen → Synchroniseren tussen computers</span> (bijvoorbeeld <code>192.168.1.20</code>). iOS laat apps elkaar niet ontdekken op het netwerk.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Browsers kunnen geen netwerkverbindingen met andere apparaten openen, dus de webapp kan niet synchroniseren via wifi. Gebruik in plaats daarvan <a href="/docs/sync/cloud-sync">cloudsynchronisatie</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Hoe het werkt</h2>
+<ul>
+<li>Apparaten maken zich bekend met een UDP-broadcast op poort <b>47322</b> en synchroniseren via TCP op poort <b>47321</b>.</li>
+<li>Alles wordt versleuteld met ChaCha20-Poly1305, met een sleutel die met PBKDF2 van de code wordt afgeleid. Een apparaat met een andere code kan niets lezen.</li>
+<li>Elke taak, elk project en elk filter wordt afzonderlijk samengevoegd: de nieuwste wijziging wint, en verwijderingen gaan ook mee.</li>
+<li>Synchronisatie loopt zolang de app open is; een apparaat dat uit stond, haalt de achterstand in zodra het weer aan is.</li>
+</ul>
+
+<h2>Als apparaten elkaar niet vinden</h2>
+<ul>
+<li>Sommige kantoor-, hotel- en gastnetwerken blokkeren broadcasts of houden apparaten van elkaar gescheiden. Typ het adres van het andere apparaat onder <span class="path">Andere computers</span>, bijvoorbeeld <code>192.168.1.20</code>.</li>
+<li>Laat Dolisty door de firewall toe als Windows of macOS erom vraagt, op privénetwerken.</li>
+<li>Controleer of elk apparaat precies dezelfde code heeft.</li>
+<li>Gebruik voor apparaten op verschillende netwerken <a href="/docs/sync/cloud-sync">cloudsynchronisatie</a>.</li>
+</ul>

@@ -1,0 +1,35 @@
+<!--
+title: Dátumy, opakovania, termíny a trvanie
+nav: Dátumy a opakovania
+seo: Dátumy splnenia, opakovania, termíny a trvanie úloh
+description: Dajte úlohám dátum a čas, nechajte ich opakovať každých pár hodín, dní, týždňov či mesiacov, nastavte termín nezávisle od dátumu a určte, ako dlho trvajú.
+-->
+<p>Dolisty pri úlohe uchováva štyri druhy času a každý je nepovinný: <b>dátum</b> (a čas), kedy ju plánujete urobiť, <b>opakovanie</b>, <b>termín</b>, dokedy musí byť hotová, a <b>trvanie</b>.</p>
+
+<h2>Dátum a čas</h2>
+<p>Napíšte ich v <a href="/docs/tasks/quick-add">rýchlom pridaní</a> (<code>friday 3pm</code>) alebo do polí <span class="path">Dátum</span> a <span class="path">Čas</span> v okne úlohy. Úloha s dátumom sa v daný deň zobrazí v zozname <a href="/docs/organize/smart-views">Dnes alebo Nadchádzajúce</a> a v <a href="/docs/views/calendar">kalendári</a>; úloha s časom dostane v tom čase aj pripomienku, ak sú pripomienky zapnuté. Dátum v minulosti sa zafarbí načerveno a presunie úlohu do skupiny <em>Po termíne</em> v hornej časti zoznamu Dnes.</p>
+<p>Ak chcete dátumy meniť rýchlo, kliknite na úlohu pravým tlačidlom a použite <span class="path">Dátum</span> (dnes, zajtra, budúci týždeň, bez dátumu, alebo ho napíšte), potiahnite ju na iný deň v kalendári alebo v zozname Nadchádzajúce, alebo použite <a href="/docs/views/plan-my-day">Naplánovať deň</a>.</p>
+<p>Časy sa v angličtine zobrazujú ako 9:00 AM a vo všetkých ostatných jazykoch ako 09:00. Týždeň začína v pondelok alebo v nedeľu, podľa toho, čo si vyberiete v <span class="path">Nastavenia → Predvoľby</span>.</p>
+
+<h2>Opakovania</h2>
+<p>Opakujúca sa úloha má jedno pravidlo. Keď ju odškrtnete, nezmizne: presunie sa na ďalší dátum a splnenie sa zaznamená, prinesie karmu a započíta sa do štatistík.</p>
+<table>
+<thead><tr><th>Pravidlo</th><th>Napíšte</th></tr></thead>
+<tbody>
+<tr><td>Každých pár hodín</td><td><code>hourly</code>, <code>every 4 hours</code></td></tr>
+<tr><td>Každý deň alebo každých pár dní</td><td><code>daily</code>, <code>every day</code>, <code>every 3 days</code></td></tr>
+<tr><td>Pracovné dni (pondelok až piatok)</td><td><code>weekdays</code>, <code>every weekday</code></td></tr>
+<tr><td>Vybrané dni v týždni</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
+<tr><td>Každých pár týždňov</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
+<tr><td>Každých pár mesiacov alebo rokov</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>V stanovenom čase</td><td>pridajte čas: <code>every weekday at 10:30am</code></td></tr>
+</tbody>
+</table>
+<p>Pole <span class="path">Opakovať</span> v okne úlohy prijíma tie isté slová a pravidlo zobrazí pri úlohe slovami (<em>Každý pi o 16:00</em>). <span class="path">Ukončiť opakovanie</span> z nej urobí obyčajnú úlohu. V telefónoch vyberte Denne, Pracovné dni, Týždenne, Mesačne alebo Ročne, alebo pravidlo napíšte.</p>
+<div class="callout"><p>Ďalší dátum je najbližší dátum podľa pravidla po okamihu, keď úlohu odškrtnete. Úloha nastavená na každý piatok sa vráti budúci piatok, nech ste ju urobili v ktorýkoľvek deň; <code>every 3 days</code> sa vráti tri dni po odškrtnutí. Termín si od nového dátumu zachová rovnaký odstup. Splnená kópia zostane v <a href="/docs/organize/smart-views#logbook">Denníku</a>.</p></div>
+
+<h2>Termíny</h2>
+<p>Termín je čas, dokedy musí byť niečo hotové, nezávisle od toho, kedy to plánujete urobiť. Napíšte ho v rýchlom pridaní do zložených zátvoriek, <code>{friday}</code> alebo <code>{dec 15}</code>, alebo do poľa <span class="path">Termín</span> v okne úlohy. Úloha môže mať oboje: <em>naplánovať na pondelok, hotové do piatku</em>. Termín sa zobrazuje pri úlohe s vlajočkou, po uplynutí sa zafarbí načerveno a dá sa použiť vo <a href="/docs/organize/filters">filtroch</a> (<code>deadline before: friday</code>).</p>
+
+<h2>Trvanie</h2>
+<p>Trvanie hovorí, ako dlho úloha trvá: <code>for 45 min</code> alebo <code>for 1h30m</code> v rýchlom pridaní, alebo <code>45m</code>, <code>1h 30m</code> či <code>3d</code> v okne úlohy. Úloha s časom a trvaním vyplní svoju dĺžku v týždennom zobrazení kalendára a na <a href="/docs/views/timeline">časovej osi</a> sa roztiahne cez svoje dni. Ak ho chcete zmeniť, potiahnite spodný okraj bloku v týždennom zobrazení.</p>

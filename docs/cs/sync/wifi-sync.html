@@ -1,0 +1,51 @@
+<!--
+title: Synchronizace přes Wi-Fi
+seo: Synchronizace počítačů a telefonů přes Wi-Fi
+description: Synchronizujte Dolisty mezi počítači a telefony ve stejné Wi-Fi nebo LAN pomocí společného kódu: bez serveru, bez účtu, šifrovaně, s automatickým vyhledáním.
+-->
+<p>Zařízení ve stejné síti, která znají stejný synchronizační kód, mají stejné úkoly. Komunikují spolu přímo, šifrovaně klíčem odvozeným z kódu; nic nejde přes server, náš ani cizí.</p>
+
+<h2>Zapnutí</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac a Linux">
+<ol class="steps">
+<li>Otevřete <span class="path">Nastavení → Synchronizace mezi počítači</span> a zaškrtněte <span class="path">Synchronizovat s mými dalšími počítači</span>.</li>
+<li>Na prvním zařízení klikněte na <span class="path">Nový kód</span> a pak na <span class="path">Kopírovat</span>. Na každém z ostatních zadejte nebo vložte stejný kód.</li>
+<li>Volitelně dejte každému zařízení název v poli <span class="path">Název tohoto počítače</span>.</li>
+<li>Zařízení se během několika sekund najdou a navzájem se uvedou pod <span class="path">Ostatní počítače</span>.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Otevřete Nastavení (ozubené kolečko) a najděte <span class="path">Synchronizace</span>.</li>
+<li>Zapněte synchronizaci a zadejte stejný kód jako v počítači.</li>
+<li>Android najde počítače ve stejné Wi-Fi sám.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<ol class="steps">
+<li>Otevřete Nastavení a najděte <span class="path">Synchronizace</span>.</li>
+<li>Zapněte synchronizaci a zadejte stejný kód jako v počítači.</li>
+<li>Zadejte adresu počítače, kterou počítač ukazuje v <span class="path">Nastavení → Synchronizace mezi počítači</span> (například <code>192.168.1.20</code>). iOS nedovoluje aplikacím, aby se v síti vyhledaly.</li>
+</ol>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Prohlížeče nemohou otevírat síťová spojení k jiným zařízením, takže webová aplikace synchronizaci přes Wi-Fi používat nemůže. Místo ní použijte <a href="/docs/sync/cloud-sync">synchronizaci přes cloud</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Jak to funguje</h2>
+<ul>
+<li>Zařízení se ohlašují vysíláním UDP na portu <b>47322</b> a synchronizují se přes TCP na portu <b>47321</b>.</li>
+<li>Vše je šifrováno pomocí ChaCha20-Poly1305 klíčem odvozeným z kódu funkcí PBKDF2. Zařízení s jiným kódem nic nepřečte.</li>
+<li>Každý úkol, projekt a filtr se slučuje zvlášť: vyhrává nejnovější úprava a přenášejí se i smazání.</li>
+<li>Synchronizace běží, dokud je aplikace otevřená; zařízení, které bylo vypnuté, se po návratu dorovná.</li>
+</ul>
+
+<h2>Když se zařízení nenajdou</h2>
+<ul>
+<li>Některé kancelářské, hotelové a hostovské sítě blokují vysílání nebo zařízení od sebe oddělují. Zadejte adresu druhého zařízení pod <span class="path">Ostatní počítače</span>, například <code>192.168.1.20</code>.</li>
+<li>Když se Windows nebo macOS zeptají, povolte Dolisty průchod bránou firewall v soukromých sítích.</li>
+<li>Zkontrolujte, že všechna zařízení mají přesně stejný kód.</li>
+<li>Pro zařízení v různých sítích použijte <a href="/docs/sync/cloud-sync">synchronizaci přes cloud</a>.</li>
+</ul>

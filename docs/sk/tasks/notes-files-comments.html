@@ -1,0 +1,32 @@
+<!--
+title: Poznámky, súbory a komentáre
+seo: Poznámky k úlohám v Markdowne, prílohy a komentáre
+description: Píšte poznámky v Markdowne ku každej úlohe, prikladajte súbory s náhľadom obrázkov a textu a veďte prehľadávateľné komentáre s autormi v zdieľaných projektoch.
+-->
+<h2>Poznámky</h2>
+<p>Každá úloha má poznámky písané v Markdowne. Otvorte úlohu, kliknite na <span class="path">Upraviť</span> vedľa <span class="path">Poznámky</span>, píšte a kliknutím na <span class="path">Hotovo</span> ich uvidíte naformátované. Zoznam úloh ukazuje <em>Poznámky</em> pri úlohe, ktorá ich má.</p>
+<table>
+<thead><tr><th>Napíšete</th><th>Zobrazí sa ako</th></tr></thead>
+<tbody>
+<tr><td><code># Heading</code>, <code>## Smaller heading</code></td><td>Nadpisy</td></tr>
+<tr><td><code>**bold**</code>, <code>*italic*</code>, <code>`code`</code></td><td><b>tučné</b>, <em>kurzíva</em>, <code>code</code></td></tr>
+<tr><td><code>- item</code> alebo <code>1. item</code></td><td>Zoznamy</td></tr>
+<tr><td><code>[text](https://example.com)</code> alebo holá adresa</td><td>Odkaz, ktorý sa otvorí v prehliadači</td></tr>
+</tbody>
+</table>
+<p>V poznámkach hľadá vyhľadávanie v bočnom paneli aj podmienka <code>has notes</code> vo <a href="/docs/organize/filters">filtroch</a>. E-maily uložené do Dolisty si v poznámkach ponechajú odosielateľa, dátum a správu; pozrite si <a href="/docs/integrations/save-from-other-apps">Ukladanie z iných aplikácií</a>.</p>
+
+<h2>Súbory</h2>
+<p>Na počítači a vo webovej aplikácii kliknite na <span class="path">Priložiť súbor…</span> pod <span class="path">Súbory</span>. Obrázky a textové súbory sa dajú zobraziť priamo v úlohe a kliknutím sa otvoria vo väčšom; ostatné súbory otvoríte v ich vlastnej aplikácii tlačidlom <span class="path">Otvoriť</span>. <span class="path">Odstrániť</span> súbor z úlohy odoberie.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Počítač">
+<p>Súbor sa skopíruje do dátového priečinka Dolisty vedľa <code>data.json</code>, takže zostane pri úlohe, aj keď originál odstránite. Pozrite si, <a href="/docs/data/privacy#where-your-data-is">kde je tento priečinok</a>.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Súbor sa uloží do úložiska prehliadača, spolu najviac niekoľko megabajtov. <span class="path">Stiahnuť</span> ho znova uloží.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<div class="callout warn"><p>Priložené súbory sa <a href="/docs/sync/cloud-sync">synchronizáciou cez cloud</a> neprenášajú, tá prenáša len úlohy, projekty a filtre. Veľké alebo zdieľané súbory majte radšej v zdieľanom priečinku a do poznámok vložte odkaz.</p></div>
+
+<h2>Komentáre</h2>
+<p>V časti <span class="path">Komentáre</span> píšte do poľa <span class="path">Napíšte komentár</span> a kliknite na <span class="path">Komentár</span> (alebo stlačte <kbd>Enter</kbd>). Každý komentár má dátum a dá sa odstrániť. Pole na vyhľadávanie nad nimi nájde slová v dlhom vlákne a filter <code>has comments</code> nájde úlohy s akýmikoľvek komentármi. V <a href="/docs/sync/shared-projects">zdieľanom projekte</a> je pri každom komentári uvedené, kto ho napísal, podľa mena nastaveného v <span class="path">Nastavenia → Zdieľané projekty → Vaše meno</span>.</p>

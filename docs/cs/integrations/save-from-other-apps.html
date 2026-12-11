@@ -1,0 +1,41 @@
+<!--
+title: Ukládání z jiných aplikací
+seo: Ukládání webových stránek, e-mailů a textu do Dolisty
+description: Udělejte z webové stránky, výběru, e-mailu nebo sdílené zprávy úkol v Dolisty: záložka Uložit do Dolisty, soubory .eml, Služby na Macu, nabídka sdílení.
+-->
+<p>Cokoli uložíte, skončí jako úkol v <a href="/docs/organize/smart-views#inbox">Doručených</a>: název, odkaz a v poznámkách případný vybraný text nebo zpráva.</p>
+
+<h2>Z prohlížeče: záložka Uložit do Dolisty</h2>
+<ol class="steps">
+<li>Otevřete <span class="path">Nastavení → Ukládání z jiných aplikací</span> a klikněte na <span class="path">Zkopírovat záložku „Uložit do Dolisty“</span>.</li>
+<li>V prohlížeči vytvořte novou záložku (lištu záložek zobrazíte pomocí <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), pojmenujte ji <em>Uložit do Dolisty</em> a jako adresu vložte zkopírovaný text.</li>
+<li>Na libovolné stránce klikněte na záložku. Z názvu stránky, její adresy a případného vybraného textu vznikne úkol.</li>
+</ol>
+<p>Záložka funguje v každém prohlížeči a míří do aplikace pro Windows, Linux nebo Mac (která se spustí, pokud je zavřená) nebo do webové aplikace. Na pozadí otevírá odkaz <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, který mohou otevírat i skripty a jiné aplikace; webová aplikace čte stejná pole z <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Nastavení, Data a Ukládání z jiných aplikací, s tlačítkem pro zkopírování záložky Uložit do Dolisty" style="width:min(100%,820px)"></figure>
+
+<h2>E-maily</h2>
+<p>Uložte e-mail jako soubor <code>.eml</code> a přetáhněte ho na okno Dolisty: z předmětu se stane název a odesílatel, datum a zpráva přijdou do poznámek. Zprávy přetahujte přímo z Thunderbirdu nebo Apple Mail, nebo použijte <span class="path">Stáhnout zprávu</span> v Gmailu a <span class="path">Uložit jako</span> v Outlooku na webu.</p>
+
+<h2>Podle platformy</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Nabídka Služby:</b> vyberte text v libovolné aplikaci a zvolte <span class="path">Nabídka aplikace → Služby → Uložit do Dolisty</span>, nebo na něj klikněte pravým tlačítkem a zvolte <span class="path">Služby → Uložit do Dolisty</span>.</li>
+<li><b>E-maily:</b> otevřete soubor <code>.eml</code> v Dolisty z Finderu, nebo ho přetáhněte na ikonu Dolisty v Docku.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows a Linux">
+<p>Instalační program zaregistruje typ odkazu <code>dolisty:</code>, takže záložka i skripty mohou Dolisty otevřít. Soubory <code>.eml</code> přetahujte na okno.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>V libovolné aplikaci klepněte na <span class="path">Sdílet</span> a vyberte <span class="path">Dolisty</span>: z webové stránky, e-mailu nebo zprávy se stane úkol.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone a iPad">
+<p>Použijte záložku v Safari: přidejte ji jako záložku a pak ji na stránce otevřete ze záložek. Otevře webovou aplikaci, nebo nativní aplikaci, pokud je typ odkazu zaregistrovaný.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Nainstalovaná webová aplikace se v Androidu objeví v nabídce sdílení. Záložka otevře webovou aplikaci, když není nainstalovaná žádná aplikace pro počítač.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Dalšími rychlými cestami jsou hlasové zadávání v telefonech a globální zkratka rychlého přidání v počítačích; viz <a href="/docs/tasks/quick-add#where-to-type">Rychlé přidání</a>.</p>

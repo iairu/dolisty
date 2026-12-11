@@ -1,0 +1,52 @@
+<!--
+title: Lembretes
+seo: Lembretes, adiar e lembretes de local
+description: Seja lembrado quando uma tarefa vence, antes disso, ou quando você chega a um lugar ou sai dele. Como os lembretes funcionam em cada plataforma.
+-->
+<p>Uma tarefa com horário lembra você nesse horário. Você pode adicionar lembretes antecipados, um horário padrão para tarefas que têm só data e, nos celulares, um lembrete para um local.</p>
+
+<h2>Adicionar lembretes</h2>
+<p>Abra a tarefa e use <span class="path">Lembretes</span>. <span class="path">No horário de vencimento</span> fica ligado para toda tarefa com horário. Digite <code>10m</code>, <code>1h</code> ou <code>1d</code> em <span class="path">Adicionar: 10m, 1h, 1d antes</span> e pressione <kbd>Enter</kbd> para adicionar um lembrete antecipado; adicione quantos quiser. O × ao lado de um lembrete o remove.</p>
+<p>As tarefas que têm só data lembram no horário definido em <span class="path">Configurações → Lembretes e foco → Tarefas só com data</span> (9:00 por padrão). Deixe esse campo vazio para não receber lembrete nas tarefas sem horário.</p>
+
+<h2>Como os lembretes chegam até você</h2>
+<div class="os">
+<div data-os="windows">
+<p>Os lembretes são notificações do Windows. O Dolisty entrega os próximos ao Windows com antecedência, então eles chegam mesmo com o Dolisty fechado ou na bandeja do sistema. Cada um tem botões para concluir a tarefa ou adiá-la; clicar na notificação abre a tarefa. Se elas não aparecerem, permita as notificações do Dolisty em <span class="path">Configurações → Sistema → Notificações</span> e confira se o Assistente de foco (Não incomodar) está desligado.</p>
+<p>Use <span class="path">Configurações → Preferências → Lembretes → Mostrar um lembrete de teste</span> no Dolisty para ver um agora.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Os lembretes aparecem na Central de Notificações. O Dolisty entrega ao macOS, com antecedência, os lembretes das próximas duas semanas, então eles chegam mesmo com o Dolisty fechado. Cada um tem <span class="path">Feito</span>, <span class="path">Adiar 10 min</span> e <span class="path">Adiar 1 hora</span>; clicar nele abre a tarefa. Permita as notificações na primeira vez que o macOS perguntar, ou depois em <span class="path">Ajustes do Sistema → Notificações → Dolisty</span>. Se o macOS não puder mostrá-las (por exemplo, quando o Dolisty roda fora da pasta Aplicativos), o Dolisty mostra os lembretes em uma janela própria.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Uma pequena janela no estilo do tema aparece no canto da tela com o título, o projeto, o horário e a prioridade da tarefa. Nela você pode concluir a tarefa, abri-la ou adiá-la por 10, 30 ou 60 minutos. Ela fecha após 8 segundos (espera enquanto o ponteiro estiver sobre ela) ou fica até você fechá-la, como você escolher em <span class="path">Configurações → Preferências</span> (<em>Fechar após 8 segundos</em> ou manter até fechar). Um som toca, a menos que você o desligue. Os lembretes precisam do Dolisty aberto; deixe a janela aberta ou minimizada.</p>
+<p>Use <span class="path">Configurações → Preferências → Lembretes → Mostrar um lembrete de teste</span> para ver um agora.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Os lembretes são notificações do sistema, mesmo com o app fechado: o Dolisty entrega ao Android os lembretes das próximas duas semanas. Cada um tem um botão <span class="path">Feito</span>. Ative <span class="path">Configurações → Lembretes → Notificações</span> e toque em <span class="path">Permitir lembretes exatos</span> para que cheguem no minuto certo; sem isso, o Android pode entregá-los alguns minutos atrasados.</p>
+<p>A economia de bateria de alguns celulares (Xiaomi, Huawei, Samsung e outros) interrompe os alarmes dos apps. Se os lembretes não chegarem, defina o uso de bateria do Dolisty como <em>Sem restrições</em>.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<p>Os lembretes são notificações do sistema, mesmo com o app fechado: o Dolisty agenda os próximos lembretes no iOS, cada um com a ação <span class="path">Feito</span>. Permita as notificações na primeira vez que o Dolisty pedir, ou em <span class="path">Ajustes → Notificações → Dolisty</span>. O iOS guarda no máximo 64 notificações agendadas por app, então abra o Dolisty de vez em quando se você tiver muitos lembretes com semanas de antecedência.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Enquanto o app web está aberto, os lembretes aparecem dentro dele com um som. Permita as notificações quando for pedido (ou clique em <span class="path">Configurações → Lembretes e foco → Em segundo plano</span>) e elas também chegam como notificações do sistema enquanto a aba estiver em segundo plano. Os navegadores não oferecem nenhuma forma de lembrar você com a página fechada. No iPhone e no iPad, as notificações exigem o app web na Tela de Início.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Lembretes de local</h2>
+<p>Uma tarefa pode lembrar você quando você <b>chega a</b> um lugar ou <b>sai</b> dele: abra a tarefa, escolha <span class="path">Localização → Lembrar em um local</span>, dê um nome ao local (Casa, Escritório, um endereço), toque em <span class="path">Usar minha localização</span> enquanto estiver lá ou digite a latitude e a longitude, defina o raio em metros e escolha <span class="path">Ao chegar</span> ou <span class="path">Ao sair</span>.</p>
+<div class="os">
+<div data-os="android">
+<p>O Android pede acesso à localização quando você define o primeiro local, e a opção <em>Permitir o tempo todo</em> para poder lembrar você com o app fechado. Não é preciso ter o Google Play Services.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone e iPad">
+<p>O iOS pede acesso à localização <em>Durante o Uso do App</em>; isso basta, porque o próprio iOS observa o local para o Dolisty.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>O app web, aberto em um celular, acompanha onde o celular está enquanto a página estiver aberta e lembra você ao chegar ou ao sair.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Computador">
+<p>Um computador não sabe onde está, então no computador você digita as coordenadas do local (ou define o local no celular). O computador guarda e mostra o local; seu celular faz o lembrete depois que a tarefa for <a href="/docs/sync">sincronizada</a> com ele.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->

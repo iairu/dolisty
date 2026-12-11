@@ -1,0 +1,52 @@
+<!--
+title: Emlékeztetők
+seo: Emlékeztetők, szundi és helyhez kötött emlékeztetők
+description: Emlékeztetést kaphat, amikor egy feladat esedékes, korábban, vagy amikor egy helyre ér vagy elhagyja. Az emlékeztetők működése Windowson, Macen, Linuxon, telefonon és a weben.
+-->
+<p>Az időponttal rendelkező feladat abban az időpontban emlékezteti. Hozzáadhat korábbi emlékeztetőket, alapértelmezett időpontot a csak dátummal rendelkező feladatokhoz, telefonon pedig helyhez kötött emlékeztetőt is.</p>
+
+<h2>Emlékeztetők hozzáadása</h2>
+<p>Nyissa meg a feladatot, és használja az <span class="path">Emlékeztetők</span> részt. Az <span class="path">Az esedékesség idején</span> minden időponttal rendelkező feladatnál be van kapcsolva. Korábbi emlékeztető hozzáadásához írja be a <code>10m</code>, <code>1h</code> vagy <code>1d</code> értéket a <span class="path">Hozzáadás: 10m, 1h, 1d előtte</span> mezőbe, és nyomja meg az <kbd>Enter</kbd> billentyűt; annyit adhat hozzá, amennyit szeretne. Az emlékeztető melletti × eltávolítja.</p>
+<p>A csak dátummal rendelkező feladatok a <span class="path">Beállítások → Emlékeztetők és fókusz → Csak dátummal rendelkező feladatok</span> részen megadott időpontban emlékeztetnek (alapértelmezés szerint 9:00-kor). Ha üresen hagyja ezt a mezőt, az időpont nélküli feladatok nem emlékeztetnek.</p>
+
+<h2>Hogyan érik el az emlékeztetők</h2>
+<div class="os">
+<div data-os="windows">
+<p>Az emlékeztetők Windows-értesítések. A Dolisty előre átadja a közelgőket a Windowsnak, így akkor is megérkeznek, ha a Dolisty be van zárva vagy a tálcán van. Mindegyiken vannak gombok a feladat befejezéséhez vagy elhalasztásához; az értesítésre kattintva megnyílik a feladat. Ha nem jelennek meg, engedélyezze a Dolisty értesítéseit a <span class="path">Gépház → Rendszer → Értesítések</span> részen, és ellenőrizze, hogy a Fókuszsegéd (Ne zavarjanak) ki van-e kapcsolva.</p>
+<p>Ha most szeretne látni egyet, használja a Dolistyban a <span class="path">Beállítások → Beállítások → Emlékeztetők → Próbaemlékeztető megjelenítése</span> lehetőséget.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Az emlékeztetők az Értesítési központban jelennek meg. A Dolisty előre átadja a következő két hét emlékeztetőit a macOS-nek, így akkor is megérkeznek, ha a Dolisty be van zárva. Mindegyiken van <span class="path">Kész</span>, <span class="path">Szundi 10 perc</span> és <span class="path">Szundi 1 óra</span> gomb; rákattintva megnyílik a feladat. Engedélyezze az értesítéseket, amikor a macOS először rákérdez, vagy később a <span class="path">Rendszerbeállítások → Értesítések → Dolisty</span> részen. Ha a macOS nem tudja megjeleníteni őket (például ha a Dolisty az Alkalmazások mappán kívülről fut), a Dolisty a saját ablakában mutatja az emlékeztetőket.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>A képernyő sarkában egy kis, a témához illő ablak jelenik meg a feladat címével, projektjével, időpontjával és prioritásával. Innen befejezheti, megnyithatja vagy 10, 30 vagy 60 percre elhalaszthatja a feladatot. 8 másodperc után bezárul (amíg az egérmutató fölötte van, vár), vagy addig marad, amíg be nem zárja, ahogy a <span class="path">Beállítások → Beállítások</span> részen választja (<em>Bezárás 8 másodperc után</em> vagy marad bezárásig). Hang is szól, hacsak ki nem kapcsolja. Az emlékeztetőkhöz a Dolistynak futnia kell; hagyja nyitva vagy kis méretre állítva az ablakát.</p>
+<p>Ha most szeretne látni egyet, használja a <span class="path">Beállítások → Beállítások → Emlékeztetők → Próbaemlékeztető megjelenítése</span> lehetőséget.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Az emlékeztetők rendszerértesítések, bezárt alkalmazás mellett is: a Dolisty a következő két hét emlékeztetőit átadja az Androidnak. Mindegyiken van egy <span class="path">Kész</span> gomb. Kapcsolja be a <span class="path">Beállítások → Emlékeztetők → Értesítések</span> lehetőséget, és koppintson a <span class="path">Pontos emlékeztetők engedélyezése</span> gombra, hogy percre pontosan érkezzenek; enélkül az Android néhány perc késéssel is kézbesítheti őket.</p>
+<p>Egyes telefonok (Xiaomi, Huawei, Samsung és mások) akkumulátorkímélő funkciói leállítják az alkalmazások ébresztéseit. Ha nem érkeznek emlékeztetők, állítsa a Dolisty akkumulátorhasználatát <em>Korlátlan</em> értékre.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<p>Az emlékeztetők rendszerértesítések, bezárt alkalmazás mellett is: a Dolisty a következő emlékeztetőket az iOS-szel ütemezteti, mindegyiket <span class="path">Kész</span> művelettel. Engedélyezze az értesítéseket, amikor a Dolisty először rákérdez, vagy a <span class="path">Beállítások → Értesítések → Dolisty</span> részen. Az iOS alkalmazásonként legfeljebb 64 ütemezett értesítést tart nyilván, ezért ha sok, hetekkel későbbi emlékeztetője van, időnként nyissa meg a Dolistyt.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Amíg a webalkalmazás nyitva van, az emlékeztetők hanggal jelennek meg benne. Engedélyezze az értesítéseket, amikor rákérdez (vagy kattintson a <span class="path">Beállítások → Emlékeztetők és fókusz → A háttérben</span> lehetőségre), és akkor rendszerértesítésként is megérkeznek, amíg a lap a háttérben van. A böngészők nem teszik lehetővé, hogy bezárt oldal mellett emlékeztessen. iPhone-on és iPaden az értesítésekhez a webalkalmazásnak a Főképernyőn kell lennie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Helyhez kötött emlékeztetők</h2>
+<p>Egy feladat emlékeztetheti, amikor egy helyre <b>megérkezik</b>, vagy <b>elhagyja</b> azt: nyissa meg, válassza a <span class="path">Helymeghatározás → Emlékeztessen egy helyen</span> lehetőséget, adjon nevet a helynek (Otthon, Iroda, egy cím), koppintson a <span class="path">Helyzetem használata</span> gombra, amíg ott van, vagy írja be a szélességi és hosszúsági fokát, adja meg a sugarat méterben, és válassza az <span class="path">Érkezéskor</span> vagy a <span class="path">Távozáskor</span> lehetőséget.</p>
+<div class="os">
+<div data-os="android">
+<p>Az Android az első ilyen emlékeztető beállításakor helyhozzáférést kér, valamint a <em>Mindig engedélyezve</em> lehetőséget, hogy bezárt alkalmazás mellett is emlékeztethessen. Nincs szükség hozzá Google Play-szolgáltatásokra.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone és iPad">
+<p>Az iOS <em>Az app használata közben</em> helyhozzáférést kér; ez elég, mert az iOS figyeli a helyet a Dolisty helyett.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>A telefonon megnyitott webalkalmazás követi a telefon helyzetét, amíg az oldal nyitva van, és érkezéskor vagy távozáskor emlékezteti.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Asztali gép">
+<p>A számítógép nem tudja, hol van, ezért az asztali alkalmazásban a hely koordinátáit kell beírnia (vagy a helyet a telefonon állíthatja be). Az asztali alkalmazás tárolja és mutatja a helyet; az emlékeztetést a telefonja végzi, miután a feladat <a href="/docs/sync">szinkronizálódott</a> rá.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->

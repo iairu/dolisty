@@ -1,0 +1,53 @@
+<!--
+title: La ventana de tarea
+seo: La ventana de tarea: todos los detalles de una tarea
+description: Abre una tarea para fijar prioridad, fechas, repetición, fecha límite, duración, recordatorios, proyecto, etiquetas y asignación, y añadir notas, subtareas y archivos.
+-->
+<p>Haz clic en el título de una tarea (o pulsa <kbd>Enter</kbd> sobre una tarea seleccionada) para abrir su ventana. Todo lo relativo a la tarea está en una sola página: las propiedades a la izquierda, y las notas, subtareas, archivos y comentarios a la derecha. <kbd>Esc</kbd> o <span class="path">Cerrar</span> la cierra; cada cambio se guarda en el momento y se puede deshacer.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux y web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="La ventana de tarea en Windows con las propiedades a la izquierda y las notas, subtareas, archivos y comentarios a la derecha"></figure>
+<p>En una ventana estrecha, las propiedades pasan a su propia pestaña <span class="path">Propiedades</span>, junto a <span class="path">Detalles</span> y <span class="path">Mapa mental</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="La ventana de tarea en macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Una tarea en Android con notas, fecha, fecha límite, duración y repetición"></figure>
+<p>Toca una tarea para abrirla. Los botones de arriba inician un periodo de concentración, la guardan como plantilla, la duplican y la borran.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone y iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Una tarea en iPhone"></figure>
+<p>Toca una tarea para abrirla. Cambia entre <span class="path">Detalles</span> y <span class="path">Mapa mental</span> arriba.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Propiedades</h2>
+<table>
+<thead><tr><th>Campo</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td>Prioridad</td><td>P1 (rojo), P2 (naranja), P3 (azul) o Ninguno. El anillo de la tarea muestra el color, y la etiqueta de texto también aparece siempre.</td></tr>
+<tr><td>Fecha y Hora</td><td>Cuándo piensas hacerla. Escribe <code>friday</code>, <code>12.12.</code> o <code>in 3 days</code>, y una hora como <code>9am</code> o <code>14:30</code>.</td></tr>
+<tr><td>Repetir</td><td>Escribe una regla como <code>every 2 weeks</code> o <code>weekdays</code>; <span class="path">Dejar de repetir</span> la quita. Consulta <a href="/docs/tasks/dates-and-repeats#repeats">Repeticiones</a>.</td></tr>
+<tr><td>Fecha límite</td><td>Cuándo tiene que estar hecha, aparte de la fecha en que piensas hacerla.</td></tr>
+<tr><td>Duración</td><td><code>45m</code>, <code>1h 30m</code> o <code>3d</code>. Da tamaño a la tarea en la vista semanal del calendario y en la línea de tiempo.</td></tr>
+<tr><td>Recordatorios</td><td><span class="path">A la hora de vencimiento</span>, y tantos anteriores como quieras: escribe <code>10m</code>, <code>1h</code> o <code>1d</code>. Consulta <a href="/docs/tasks/reminders">Recordatorios</a>.</td></tr>
+<tr><td>Ubicación</td><td><span class="path">Recordármelo en un lugar</span>, al llegar o al salir. Consulta <a href="/docs/tasks/reminders#location-reminders">Recordatorios de lugar</a>.</td></tr>
+<tr><td>Algún día</td><td>Aparca la tarea en la lista <a href="/docs/organize/smart-views#someday">Algún día</a>, fuera de la Bandeja de entrada.</td></tr>
+<tr><td>Proyecto y Sección</td><td>Dónde está la tarea. Bandeja de entrada significa sin proyecto.</td></tr>
+<tr><td>Etiquetas</td><td>Escribe una etiqueta y pulsa <kbd>Enter</kbd>; haz clic en la × de una etiqueta para quitarla.</td></tr>
+<tr><td>Asignada a</td><td>En un <a href="/docs/sync/shared-projects">proyecto compartido</a>, para quién es la tarea.</td></tr>
+</tbody>
+</table>
+
+<h2>Notas, subtareas, archivos y comentarios</h2>
+<ul>
+<li><b>Las notas</b> usan Markdown: títulos, listas, negrita, enlaces y código. Haz clic en <span class="path">Editar</span> para escribir y en <span class="path">Hecho</span> para verlas con formato. Consulta <a href="/docs/tasks/notes-files-comments">Notas, archivos y comentarios</a>.</li>
+<li><b>Las subtareas</b> aparecen con una barra de progreso. Escribe en <span class="path">+ Añadir una subtarea, pulsa Intro</span> (funciona la sintaxis de entrada rápida) y haz clic en una subtarea para abrir su propia ventana. Consulta <a href="/docs/tasks/subtasks-and-mind-map">Subtareas y mapa mental</a>.</li>
+<li><b>Archivos</b>: <span class="path">Adjuntar archivo…</span> copia el archivo en la carpeta de datos de Dolisty (en la app web, en el almacenamiento del navegador). Las imágenes y los archivos de texto se previsualizan dentro de la tarea.</li>
+<li><b>Los comentarios</b> forman un hilo con fechas bajo la tarea, con un campo de búsqueda. En un proyecto compartido, cada comentario muestra quién lo escribió.</li>
+</ul>
+
+<h2>Duplicar y borrar</h2>
+<p><span class="path">Duplicar</span> hace una copia con sus subtareas. <span class="path">Borrar</span> elimina la tarea y sus subtareas; Dolisty pregunta antes, salvo que lo hayas desactivado en <span class="path">Ajustes → Preferencias → Borrado</span>. Ambas cosas se pueden deshacer con <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>La parte inferior de la ventana muestra cuándo se creó la tarea.</p>

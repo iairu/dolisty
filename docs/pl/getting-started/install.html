@@ -1,0 +1,82 @@
+<!--
+title: Instalacja Dolisty
+seo: Zainstaluj Dolisty na Windows, Mac, Linux i telefonie
+description: Pobierz i zainstaluj Dolisty na Windows, macOS, Linux, Android lub iPhone albo otwórz aplikację webową. Krok po kroku, z rozwiązaniami dla ostrzeżeń.
+-->
+<p>Wszystkie instalatory są w <a href="https://dolisty.app/#download">sekcji pobierania na stronie głównej</a>, która zawsze prowadzi do najnowszego wydania, oraz na <a href="https://github.com/iairu/dolisty/releases">stronie wydań na GitHubie</a>. Wybierz swoją platformę:</p>
+
+<div class="os">
+<div data-os="windows">
+<ol class="steps">
+<li>Pobierz <code>Dolisty-&lt;version&gt;-x64.msi</code> (albo plik <code>.zip</code>, który go zawiera, jeśli Twoja przeglądarka lub firma blokuje pobieranie plików <code>.msi</code>).</li>
+<li>Otwórz go. Kreator instalacji pokaże licencję, a potem zainstaluje Dolisty dla wszystkich użytkowników komputera i doda je do menu Start.</li>
+<li>Jeśli Windows SmartScreen wyświetli komunikat <em>System Windows ochronił ten komputer</em>, kliknij <span class="path">Więcej informacji → Uruchom mimo to</span>. Instalator nie jest jeszcze podpisany płatnym certyfikatem; jest budowany z publicznego kodu źródłowego przez GitHub Actions.</li>
+<li>Uruchom <span class="path">Dolisty</span> z menu Start.</li>
+</ol>
+<p>Instalator dodaje też polecenie <code>dolisty</code> do zmiennej <code>PATH</code>, więc <a href="/docs/integrations/command-line">wiersz poleceń</a> działa w PowerShellu i Wierszu polecenia. Po instalacji otwórz nowe okno terminala. Jeśli <code>dolisty</code> nadal nie jest znajdowane, użyj <span class="path">Ustawienia → Polecenie w terminalu → Dodaj polecenie dolisty</span>.</p>
+<p>Aby odinstalować, otwórz <span class="path">Ustawienia → Aplikacje → Zainstalowane aplikacje</span> (w Windows 10 <span class="path">Aplikacje i funkcje</span>), znajdź Dolisty i wybierz <span class="path">Odinstaluj</span>. Twoje zadania zostają w <code>%APPDATA%\Dolisty</code>, dopóki nie usuniesz tego folderu.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ol class="steps">
+<li>Pobierz <code>Dolisty-&lt;version&gt;-macos.dmg</code>. Działa natywnie na Macach z Apple silicon i z procesorem Intel.</li>
+<li>Otwórz obraz dysku i przeciągnij <span class="path">Dolisty</span> do folderu <span class="path">Aplikacje</span>.</li>
+<li>Aplikacja nie jest jeszcze notaryzowana przez Apple, więc za pierwszym razem kliknij Dolisty w Aplikacjach prawym przyciskiem (lub z klawiszem Control), wybierz <span class="path">Otwórz</span>, a potem jeszcze raz <span class="path">Otwórz</span>. Jeśli w macOS 15 lub nowszym nie ma przycisku Otwórz, przejdź do <span class="path">Ustawienia systemowe → Prywatność i ochrona</span>, przewiń w dół i kliknij <span class="path">Otwórz mimo to</span> obok Dolisty.</li>
+<li>Od tej pory otwieraj ją jak każdą inną aplikację.</li>
+</ol>
+<figure><img src="/assets/docs/mac-window.webp" alt="Dolisty na macOS z widokiem Dzisiaj, paskiem menu Maca i kolorowymi przyciskami okna"><figcaption>Dolisty na Macu. Korzysta z paska menu Maca, skrótów <kbd>⌘</kbd> i Centrum powiadomień do przypomnień.</figcaption></figure>
+<p>Aby odinstalować, przeciągnij Dolisty z Aplikacji do Kosza. Twoje zadania zostają w <code>~/Library/Application Support/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Wybierz AppImage, który działa w każdej dystrybucji, albo pakiet <code>.deb</code> dla Debiana, Ubuntu, Linux Mint i pokrewnych.</p>
+<h3>AppImage</h3>
+<pre><code>chmod +x Dolisty-&lt;version&gt;-x86_64.AppImage
+./Dolisty-&lt;version&gt;-x86_64.AppImage</code></pre>
+<p>Niektóre dystrybucje potrzebują do AppImage biblioteki <code>libfuse2</code> (<code>sudo apt install libfuse2</code> w Ubuntu 22.04 i nowszym).</p>
+<h3>Pakiet Debiana</h3>
+<pre><code>sudo apt install ./dolisty_&lt;version&gt;_amd64.deb</code></pre>
+<p>Pakiet dodaje Dolisty do menu aplikacji, a polecenie <code>dolisty</code> do zmiennej <code>PATH</code>. Usuniesz go poleceniem <code>sudo apt remove dolisty</code>. Twoje zadania zostają w <code>~/.local/share/Dolisty</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<ol class="steps">
+<li>Na telefonie pobierz <code>Dolisty-&lt;version&gt;-android.apk</code>.</li>
+<li>Otwórz pobrany plik. Android poprosi o zgodę na instalowanie aplikacji z przeglądarki lub menedżera plików; zezwól tylko tej jednej aplikacji.</li>
+<li>Stuknij <span class="path">Zainstaluj</span>, a potem <span class="path">Otwórz</span>.</li>
+<li>Gdy Dolisty zapyta, zezwól na powiadomienia, aby przypomnienia docierały do Ciebie przy zamkniętej aplikacji.</li>
+</ol>
+<p>Dolisty nie ma jeszcze w Google Play. Wersje testowe są podpisywane jednorazowym kluczem, więc jeśli Android odmówi aktualizacji starszej wersji, najpierw ją odinstaluj (wcześniej wyeksportuj <a href="/docs/data/export-and-backups">kopię zapasową</a>).</p>
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Lista Dzisiaj w Dolisty na Androidzie"><img src="/assets/docs/android-drawer.webp" alt="Menu boczne aplikacji na Androida z inteligentnymi listami, projektami, filtrami, etykietami, skupieniem, nawykami, karmą i statystykami"><figcaption>Aplikacja na Androida: Dzisiaj i menu boczne.</figcaption></figure>
+</div> <!-- /panel -->
+<div data-os="ios">
+<p>Dolisty nie ma jeszcze w App Store, więc plik <code>.ipa</code> instalujesz samodzielnie, za pomocą własnego Apple ID. Nie potrzebujesz Maca: <a href="https://sideloadly.io/">Sideloadly</a> działa też na Windows.</p>
+<ol class="steps">
+<li>Pobierz na komputer <code>Dolisty-&lt;version&gt;-ios-unsigned.ipa</code> i zainstaluj Sideloadly.</li>
+<li>Podłącz iPhone'a lub iPada kablem i stuknij na nim <span class="path">Ufaj</span>.</li>
+<li>Przeciągnij plik <code>.ipa</code> do Sideloadly, wpisz swój Apple ID i kliknij <span class="path">Start</span>. Sideloadly podpisze aplikację Twoim Apple ID i ją zainstaluje.</li>
+<li>Na telefonie włącz <span class="path">Ustawienia → Prywatność i ochrona → Tryb dewelopera</span> i uruchom urządzenie ponownie, gdy pojawi się prośba.</li>
+<li>Otwórz <span class="path">Ustawienia → Ogólne → VPN i urządzenia zarządzane</span>, stuknij swój Apple ID i zaufaj mu.</li>
+</ol>
+<p>Przy darmowym Apple ID zainstalowane w ten sposób aplikacje przestają się otwierać po 7 dniach, dopóki nie podpiszesz ich ponownie. Sideloadly może automatycznie odświeżać aplikację przez Wi-Fi. Twoje zadania zostają zachowane przy odświeżaniu.</p>
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Lista Dzisiaj w Dolisty na iPhonie"><img src="/assets/docs/ios-lists.webp" alt="Zestawienie list na iPhonie: Skrzynka, Dzisiaj, Nadchodzące, Kiedyś, Dziennik, projekty, filtry i etykiety"><figcaption>Aplikacja na iPhone'a: Dzisiaj i zestawienie list.</figcaption></figure>
+<div class="callout tip"><p>Nie chcesz instalować w ten sposób? Otwórz <a href="/docs/getting-started/web-app">aplikację webową</a> w Safari i dodaj ją do ekranu początkowego. Działa offline i synchronizuje się przez Dropbox lub WebDAV.</p></div>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Nie trzeba nic instalować: otwórz <a href="https://dolisty.app/app/">dolisty.app/app</a> w dowolnej nowoczesnej przeglądarce. Aby mieć ją na telefonie lub komputerze jak zwykłą aplikację, zainstaluj ją:</p>
+<ul>
+<li><b>Chrome i Edge:</b> kliknij ikonę instalacji po prawej stronie paska adresu albo <span class="path">⋮ → Zainstaluj Dolisty</span>.</li>
+<li><b>Safari na iPhonie i iPadzie:</b> stuknij <span class="path">Udostępnij → Do ekranu początkowego</span>.</li>
+<li><b>Safari na Macu:</b> <span class="path">Plik → Dodaj do Docka</span>.</li>
+<li><b>Chrome na Androidzie:</b> <span class="path">⋮ → Dodaj do ekranu głównego</span> lub <span class="path">Zainstaluj aplikację</span>.</li>
+</ul>
+<p>Na stronie <a href="/docs/getting-started/web-app">Aplikacja webowa</a> przeczytasz, co potrafi, a czego nie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Sprawdź, czy działa</h2>
+<p>Dolisty otwiera się na pustej liście Dzisiaj. Wpisz zadanie w polu u góry, na przykład <code>Try Dolisty tomorrow 9am p2</code>, i naciśnij <kbd>Enter</kbd>. Pojawi się w Nadchodzących z datą, godziną i pomarańczowym kółkiem priorytetu. Następnie przejdź przez <a href="/docs/getting-started/first-steps">Pierwsze dziesięć minut</a>.</p>
+<p>Chcesz najpierw rozejrzeć się na przykładowych zadaniach? Otwórz <a href="https://dolisty.app/app/?demo">dolisty.app/app/?demo</a>: wczytuje dane demonstracyjne użyte na wszystkich zrzutach ekranu i niczego nie zapisuje.</p>
+
+<h2>Aktualizacje</h2>
+<p>Dolisty nie aktualizuje się samo. Gdy wyjdzie nowa wersja, pobierz ją i zainstaluj na starej: Twoje zadania i ustawienia zostaną na miejscu. Obserwuj <a href="https://github.com/iairu/dolisty/releases">stronę wydań</a> na GitHubie (<span class="path">Watch → Custom → Releases</span>), aby dowiadywać się o nowych wersjach. Aplikacja webowa aktualizuje się sama przy następnym otwarciu.</p>
+
+<h2>Zbuduj samodzielnie</h2>
+<p>Dolisty jest otwartym oprogramowaniem na licencji MIT. <a href="https://github.com/iairu/dolisty#build-from-source">README</a> wyjaśnia, jak zbudować aplikację na komputer w Ruście, aplikację webową za pomocą Trunk, aplikację na Androida za pomocą Gradle i aplikację na iPhone'a w Xcode.</p>

@@ -1,0 +1,41 @@
+<!--
+title: Feeds de calendário (.ics)
+nav: Feeds de calendário
+seo: Feeds de calendário: exportação .ics ao vivo e assinaturas
+description: Mantenha uma visualização de calendário do Dolisty em um arquivo .ics ao vivo nos dois sentidos e veja eventos do Google, Outlook e iCloud.
+-->
+<p>O Dolisty fala iCalendar (<code>.ics</code>), o formato que todo app de agenda lê. Os feeds de calendário funcionam nos dois sentidos: suas tarefas vão para outras agendas, e os eventos de outras agendas entram nas visualizações de calendário do Dolisty.</p>
+
+<h2>Arquivo .ics ao vivo de uma visualização de calendário</h2>
+<div class="callout new"><p><b>Novo na 0.5.7.</b> Qualquer visualização de calendário (Próximas, um projeto, uma etiqueta ou um filtro salvo) pode ser mantida em um arquivo <code>.ics</code> ao vivo que sincroniza nos dois sentidos. Só no computador.</p></div>
+<ol class="steps">
+<li>Abra a lista que você quer e mude para a <a href="/docs/views/calendar">visualização em calendário</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Clique em <span class="path">Sincronizar…</span>, na ponta direita da barra do calendário, e escolha <span class="path">Manter em um arquivo .ics ao vivo…</span>.</li>
+<li>Escolha onde salvar o arquivo. O Dolisty grava nele as tarefas daquela visualização na hora e o regrava após cada mudança. Tarefas com horário viram eventos com a <a href="/docs/tasks/dates-and-repeats#durations">duração</a> delas, tarefas só com data viram eventos de dia inteiro, e tarefas que se estendem por vários dias mantêm essa duração.</li>
+<li>Abra o arquivo como agenda no Thunderbird, Evolution, Outlook ou Calendário da Apple, ou mantenha-o em uma pasta sincronizada.</li>
+</ol>
+<p>Funciona nos dois sentidos: o Dolisty lê o arquivo de novo sempre que ele muda no disco (em cerca de 2 segundos, e pelo menos uma vez por minuto), então mover, renomear ou editar um evento em um app que grava o arquivo, como o Thunderbird ou o Evolution, altera a tarefa no Dolisty. Os apps que assinam o arquivo são orientados a atualizá-lo a cada 15 minutos. <span class="path">Configurações → Sincronização de agenda</span> o lista com <span class="path">Sincronizar agora</span>, <span class="path">Parar</span> e <span class="path">Mostrar o arquivo</span>.</p>
+<p>A assinatura <em>Por URL</em> do Google Agenda é somente leitura e precisa de um endereço público, então, para o Google, use a <a href="/docs/integrations/google-calendar">sincronização com o Google Agenda</a>.</p>
+
+<h2>Manter uma cópia .ics de todas as tarefas com data</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Computador">
+<p>Em <span class="path">Configurações → Calendários → Manter uma cópia .ics</span>, clique em <span class="path">Escolher arquivo…</span>. O Dolisty grava nesse arquivo todas as tarefas com data e o regrava após cada mudança. Assine o arquivo no Outlook, Thunderbird ou Calendário da Apple, ou mantenha-o em uma pasta sincronizada. <span class="path">Parar</span> desativa a cópia. <span class="path">Exportar tarefas com data como .ics…</span> grava uma cópia avulsa.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>O app web não consegue manter um arquivo atualizado, mas <span class="path">Configurações → Calendários → Exportar tarefas com data como .ics…</span> baixa uma cópia que você pode importar em qualquer agenda.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android e iPhone">
+<p>Os apps para celular não gravam arquivos <code>.ics</code>. Mantenha o feed em um computador, ou use a exportação do app web.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Na linha de comando, <code>dolisty export-ics ~/tasks.ics</code> grava o mesmo arquivo, pronto para um script agendado.</p>
+
+<h2>Mostrar outras agendas no Dolisty</h2>
+<p>Os eventos das suas outras agendas podem aparecer nas visualizações de calendário do Dolisty, em cinza, ao lado das suas tarefas. Eles são relidos a cada 10 minutos e nunca são alterados pelo Dolisty.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Configurações, Calendários: Mostrar eventos de, com Adicionar arquivo .ics e Exportar tarefas com data como .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Pelo endereço</b> (computador): cole o endereço iCal secreto de uma agenda (<code>https://…</code> ou <code>webcal://…</code>) em <span class="path">Configurações → Calendários → Mostrar eventos de</span> e clique em <span class="path">Seguir</span>. No Google Agenda, abra <span class="path">Configurações e compartilhamento</span> da agenda e copie o <em>Endereço secreto no formato iCal</em>. No Outlook, publique a agenda (<span class="path">Configurações → Calendário → Calendários compartilhados → Publicar um calendário</span>) e copie o link ICS. No iCloud, compartilhe a agenda como agenda pública e copie o link dela.</li>
+<li><b>De um arquivo:</b> clique em <span class="path">Adicionar arquivo .ics…</span> e escolha uma agenda exportada como <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Ler de novo</span> atualiza na hora; <span class="path">Remover</span> deixa de seguir uma agenda. Para trazer os eventos de uma agenda como tarefas, <a href="/docs/data/import">importe</a> o arquivo <code>.ics</code>.</p>

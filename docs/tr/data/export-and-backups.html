@@ -1,0 +1,31 @@
+<!--
+title: Dışa aktarma ve yedekler
+seo: Görevleri dışa aktarma ve Dolisty'yi otomatik yedekleme
+description: Dolisty'yi JSON yedeği, yeniden içe aktarılabilen bir CSV, metin taslağı veya .ics takvimi olarak dışa aktarın ve bir klasöre zamanlanmış otomatik dışa aktarmayı açın.
+-->
+<h2>Dışa aktarma</h2>
+<p><span class="path">Ayarlar → Veriler</span> bölümünü açın:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Ayarlar, Veriler: JSON yedeği dışa aktar, CSV dışa aktar, Metin listesi dışa aktar ve İçe aktar" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Düğme</th><th>Ne yazar</th><th>Ne için kullanılır</th></tr></thead>
+<tbody>
+<tr><td><span class="path">JSON yedeği dışa aktar…</span></td><td>Her şey: görevler, projeler, bölümler, filtreler, alışkanlıklar, şablonlar, geçmiş ve ayarlar</td><td>Yedekler ve başka bir cihaza geçiş</td></tr>
+<tr><td><span class="path">CSV dışa aktar…</span></td><td>Tüm alanlarıyla her görev, yeniden içe aktarılabilen bir CSV'de</td><td>Elektronik tablolar, diğer uygulamalar</td></tr>
+<tr><td><span class="path">Metin listesi dışa aktar…</span></td><td>Açık görevler, tireli ve sekmeyle girintili bir taslak olarak</td><td>Not uygulamaları, e-posta, yazdırma</td></tr>
+<tr><td><span class="path">Tarihli görevleri .ics olarak dışa aktar…</span> (Takvimler altında)</td><td>Tarihi olan görevler, takvim etkinlikleri olarak</td><td>Takvim uygulamaları; bkz. <a href="/docs/integrations/calendar-feeds">Takvim akışları</a></td></tr>
+</tbody>
+</table>
+<p>Telefon uygulamaları aynı JSON yedeğini kendi Ayarlar bölümlerinden dışa ve içe aktarır. Web uygulamasında dışa aktarılan dosyalar tarayıcı tarafından indirilir.</p>
+
+<h2>Otomatik dışa aktarma</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Masaüstü">
+<p><span class="path">Ayarlar → Otomatik dışa aktarma</span> bölümünde <span class="path">Belirli aralıklarla yedek dosyası yaz</span> seçeneğini işaretleyin, kaç dakikada bir yazılacağını belirleyin ve <span class="path">Klasör seç…</span> öğesine tıklayın. Dolisty bu aralıklarla ve kapanırken oraya bir JSON yedeği yazar. Hiç düşünmeniz gerekmeyen yedekler için onu yedeklenen veya eşitlenen bir klasöre (OneDrive, iCloud Drive, Dropbox, bir NAS) yönlendirin.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefonlar ve web">
+<p>Otomatik dışa aktarma için yazılacak bir klasör gerekir; bu yüzden yalnızca masaüstü uygulamalarında vardır. Telefonlarda ve web uygulamasında arada bir yedek dışa aktarın ya da başka bir cihazın bir kopya tutması için <a href="/docs/sync">eşitlemeyi</a> açın.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Bir yedeği geri yükleme</h2>
+<p>JSON yedeğini <span class="path">Ayarlar → Veriler → İçe aktar…</span> ile içe aktarın. Kayıtları mevcut verilerinizle birleştirilir; bu yüzden aynı yedeği iki kez içe aktarmak hiçbir şeyi ikilemez.</p>

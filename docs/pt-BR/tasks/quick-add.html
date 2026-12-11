@@ -1,0 +1,70 @@
+<!--
+title: Adição rápida
+seo: Sintaxe da adição rápida: datas, prioridades, repetições
+description: Digite uma tarefa em uma linha: o Dolisty extrai datas, horários, prioridades de p1 a p4, #projetos, @etiquetas, +pessoas, repetições, {prazos} e durações.
+-->
+<p>A adição rápida transforma uma linha de texto em uma tarefa completa. Digite do jeito que você falaria, pressione <kbd>Enter</kbd>, e o Dolisty tira os detalhes do título.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>vira uma tarefa chamada <em>Draft the landing page copy</em>, para sexta-feira às 10:00, com duas horas de duração, prioridade 2, no projeto Website, com a etiqueta <em>writing</em> e prazo em 15 de dezembro.</p>
+
+<h2>Onde digitar</h2>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux e web">
+<ul>
+<li>O <b>campo de adição</b> no topo de toda lista (<kbd>N</kbd> leva até ele). Uma tarefa adicionada dentro de um projeto, seção ou etiqueta vai para lá.</li>
+<li><b>Adição rápida</b> sobre a página atual: pressione <kbd>Q</kbd>.</li>
+<li><b>De qualquer app</b> (Windows e Linux): pressione <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> enquanto o Dolisty estiver aberto, mesmo na bandeja do sistema. Mude ou desative o atalho em <span class="path">Configurações → Adição rápida de qualquer lugar</span>. No Linux, isso funciona em sessões X11; no Wayland, associe o comando <code>dolisty --quick-add</code> a uma tecla nas configurações de teclado do seu ambiente de trabalho.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="mac">
+<ul>
+<li>O <b>campo de adição</b> no topo de toda lista (<kbd>N</kbd> ou <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li><b>Adição rápida</b> sobre a página atual: pressione <kbd>Q</kbd>.</li>
+<li><b>De qualquer app:</b> pressione <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> enquanto o Dolisty estiver aberto (ele pode ficar na barra de menus com a janela fechada). Mude o atalho em <span class="path">Configurações → Adição rápida de qualquer lugar</span>.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android e iPhone">
+<p>Digite no campo no topo de qualquer lista. Abaixo do campo, uma prévia ao vivo mostra o que o Dolisty entendeu (a data, o projeto, a prioridade e assim por diante) antes de você adicionar a tarefa. Toque no microfone para ditar a tarefa; veja <a href="/docs/getting-started/phone-apps">Apps para celular</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>O que o Dolisty entende</h2>
+<table>
+<thead><tr><th>Você digita</th><th>Significa</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Data de vencimento (hoje, hoje à noite, amanhã)</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>O próximo dia da semana com esse nome</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>Uma data contada a partir de hoje</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Uma data do calendário</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Horário</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioridade, p1 é a mais alta; p4 significa nenhuma</td></tr>
+<tr><td><code>#Work</code></td><td>Projeto (criado se não existir)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Projeto com espaços; um que já existe também funciona sem aspas</td></tr>
+<tr><td><code>@errands</code></td><td>Etiqueta (pode haver várias)</td></tr>
+<tr><td><code>+Anna</code></td><td>Atribuída à Anna, em um <a href="/docs/sync/shared-projects">projeto compartilhado</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/docs/tasks/dates-and-repeats#repeats">Repetição</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/docs/tasks/dates-and-repeats#deadlines">Prazo</a>, separado da data de vencimento</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/docs/tasks/dates-and-repeats#durations">Duração</a></td></tr>
+<tr><td><code>!</code> no início</td><td>Uma nota sem caixa de seleção</td></tr>
+</tbody>
+</table>
+<p>As palavras que o Dolisty não entende ficam no título. As palavras da adição rápida são em inglês em todos os idiomas da interface, então <code>tomorrow</code> também funciona com a interface em português.</p>
+
+<h2>Exemplos</h2>
+<table>
+<thead><tr><th>Digitado</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Amanhã, prioridade 1, projeto Personal</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Repete toda sexta-feira às 16:00</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Começa hoje, depois a cada três dias depois que você a marca</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Sem data de vencimento, prazo em 30 de abril, três horas de duração</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Uma nota em Home, sem caixa de seleção</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Atribuída à Mira, para sexta-feira</td></tr>
+</tbody>
+</table>
+
+<h2>Notas sem caixa de seleção</h2>
+<p>Uma tarefa cujo título começa com <code>!</code> aparece como nota: sem anel, sem karma, nada para concluir. Use para informações que pertencem a uma lista, como o código de um portão ou um link.</p>
+
+<h2>Cole várias tarefas de uma vez</h2>
+<p>Cole várias linhas no campo de adição e cada linha vira uma tarefa. Listas com marcadores (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) ou com recuo mantêm a estrutura: as linhas recuadas viram subtarefas, e uma linha que termina em <code>:</code> vira um projeto ou uma seção. Toda linha pode usar a sintaxe da adição rápida. <kbd>Ctrl</kbd> <kbd>Z</kbd> desfaz a colagem inteira. Veja <a href="/docs/data/import#paste-a-list">Colar uma lista</a>.</p>

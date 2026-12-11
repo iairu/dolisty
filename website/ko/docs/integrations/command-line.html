@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko" data-docs="/ko/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty 명령줄(CLI) 참조 · Dolisty Docs</title>
+<meta name="description" content="PowerShell, 터미널, 스크립트에서 Dolisty를 쓰세요: 빠른 추가 문법으로 추가, 필터로 나열, 완료, 가져오기, CSV·텍스트·.ics 내보내기.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/command-line">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/command-line">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/command-line">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/command-line">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/command-line">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/command-line">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/command-line">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/command-line">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/command-line">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/command-line">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/command-line">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/command-line">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/command-line">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/command-line">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/command-line">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/command-line">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/command-line">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/command-line">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/command-line">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="Dolisty 명령줄(CLI) 참조 · Dolisty Docs">
+<meta property="og:description" content="PowerShell, 터미널, 스크립트에서 Dolisty를 쓰세요: 빠른 추가 문법으로 추가, 필터로 나열, 완료, 가져오기, CSV·텍스트·.ics 내보내기.">
+<meta property="og:url" content="https://dolisty.app/ko/docs/integrations/command-line">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty documentation: guides for every feature on Windows, Mac, Linux, Android, iPhone and the web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty 명령줄(CLI) 참조 · Dolisty Docs">
+<meta name="twitter:description" content="PowerShell, 터미널, 스크립트에서 Dolisty를 쓰세요: 빠른 추가 문법으로 추가, 필터로 나열, 완료, 가져오기, CSV·텍스트·.ics 내보내기.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/ko/docs/integrations/command-line#page","url":"https://dolisty.app/ko/docs/integrations/command-line","name":"명령줄","headline":"명령줄","description":"PowerShell, 터미널, 스크립트에서 Dolisty를 쓰세요: 빠른 추가 문법으로 추가, 필터로 나열, 완료, 가져오기, CSV·텍스트·.ics 내보내기.","inLanguage":"ko","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/command-line#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/ko/docs"},{"@type":"ListItem","position":3,"name":"연동","item":"https://dolisty.app/ko/docs/integrations"},{"@type":"ListItem","position":4,"name":"명령줄","item":"https://dolisty.app/ko/docs/integrations/command-line"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/ko/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Search the documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Features</a>
+      <a href="/app/" class="opt">Web app</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>한국어</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Documentation sections">
+    <div class="tabs__in">
+      <a href="/ko/docs/getting-started">시작하기</a>
+      <a href="/ko/docs/tasks">작업</a>
+      <a href="/ko/docs/organize">정리</a>
+      <a href="/ko/docs/views">보기</a>
+      <a href="/ko/docs/focus">집중과 게임 모드</a>
+      <a href="/ko/docs/sync">동기화와 공유</a>
+      <a href="/ko/docs/integrations" aria-current="true">연동</a>
+      <a href="/ko/docs/data">내 데이터</a>
+      <a href="/ko/docs/customize">사용자 지정</a>
+      <a href="/ko/docs/help">도움 받기</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Docs">
+    <nav>
+<a class="side__home" href="/ko/docs">Documentation home</a>
+<details class="side__sec"><summary>시작하기</summary><ul><li><a href="/ko/docs/getting-started">Overview</a></li><li><a href="/ko/docs/getting-started/install">Dolisty 설치</a></li><li><a href="/ko/docs/getting-started/first-steps">처음 10분</a></li><li><a href="/ko/docs/getting-started/web-app">웹 앱</a></li><li><a href="/ko/docs/getting-started/phone-apps">휴대폰 앱</a></li><li><a href="/ko/docs/getting-started/switching">다른 앱에서 옮겨 오기</a></li></ul></details>
+<details class="side__sec"><summary>작업</summary><ul><li><a href="/ko/docs/tasks">Overview</a></li><li><a href="/ko/docs/tasks/quick-add">빠른 추가</a></li><li><a href="/ko/docs/tasks/task-window">작업 창</a></li><li><a href="/ko/docs/tasks/subtasks-and-mind-map">하위 작업과 마인드맵</a></li><li><a href="/ko/docs/tasks/dates-and-repeats">날짜와 반복</a></li><li><a href="/ko/docs/tasks/reminders">알림</a></li><li><a href="/ko/docs/tasks/notes-files-comments">메모, 파일, 댓글</a></li><li><a href="/ko/docs/tasks/bulk-undo-history">일괄 편집, 실행 취소, 기록</a></li><li><a href="/ko/docs/tasks/templates">템플릿</a></li></ul></details>
+<details class="side__sec"><summary>정리</summary><ul><li><a href="/ko/docs/organize">Overview</a></li><li><a href="/ko/docs/organize/smart-views">스마트 보기</a></li><li><a href="/ko/docs/organize/projects-and-sections">프로젝트, 섹션, 그룹</a></li><li><a href="/ko/docs/organize/tags">태그</a></li><li><a href="/ko/docs/organize/filters">저장된 필터</a></li></ul></details>
+<details class="side__sec"><summary>보기</summary><ul><li><a href="/ko/docs/views">Overview</a></li><li><a href="/ko/docs/views/list">목록 보기</a></li><li><a href="/ko/docs/views/board">보드 보기</a></li><li><a href="/ko/docs/views/calendar">캘린더 보기</a></li><li><a href="/ko/docs/views/matrix">우선순위 매트릭스</a></li><li><a href="/ko/docs/views/timeline">타임라인</a></li><li><a href="/ko/docs/views/plan-my-day">하루 계획하기</a></li></ul></details>
+<details class="side__sec"><summary>집중과 게임 모드</summary><ul><li><a href="/ko/docs/focus">Overview</a></li><li><a href="/ko/docs/focus/focus-timer">집중 타이머</a></li><li><a href="/ko/docs/focus/habits">습관</a></li><li><a href="/ko/docs/focus/karma">카르마와 업적</a></li><li><a href="/ko/docs/focus/statistics">통계</a></li></ul></details>
+<details class="side__sec"><summary>동기화와 공유</summary><ul><li><a href="/ko/docs/sync">Overview</a></li><li><a href="/ko/docs/sync/wifi-sync">Wi-Fi 동기화</a></li><li><a href="/ko/docs/sync/cloud-sync">클라우드 동기화</a></li><li><a href="/ko/docs/sync/shared-projects">공유 프로젝트</a></li></ul></details>
+<details class="side__sec" open><summary>연동</summary><ul><li><a href="/ko/docs/integrations">Overview</a></li><li><a href="/ko/docs/integrations/integrations-page">연동 페이지 <span class="dot-new" title="new">new</span></a></li><li><a href="/ko/docs/integrations/calendar-feeds">캘린더 피드</a></li><li><a href="/ko/docs/integrations/google-calendar">Google 캘린더 동기화 <span class="dot-new" title="new">new</span></a></li><li><a href="/ko/docs/integrations/assistant">도우미(Ollama)</a></li><li><a href="/ko/docs/integrations/claude-mcp">AI 앱(MCP)</a></li><li><a href="/ko/docs/integrations/webhooks">웹훅 <span class="dot-new" title="new">new</span></a></li><li><a href="/ko/docs/integrations/save-from-other-apps">다른 앱에서 저장</a></li><li><a href="/ko/docs/integrations/command-line" aria-current="page">명령줄</a></li></ul></details>
+<details class="side__sec"><summary>내 데이터</summary><ul><li><a href="/ko/docs/data">Overview</a></li><li><a href="/ko/docs/data/import">가져오기</a></li><li><a href="/ko/docs/data/export-and-backups">내보내기와 백업</a></li><li><a href="/ko/docs/data/privacy">데이터 위치와 개인정보</a></li></ul></details>
+<details class="side__sec"><summary>사용자 지정</summary><ul><li><a href="/ko/docs/customize">Overview</a></li><li><a href="/ko/docs/customize/themes-and-appearance">테마와 모양</a></li><li><a href="/ko/docs/customize/languages">언어</a></li><li><a href="/ko/docs/customize/keyboard-shortcuts">키보드 단축키</a></li><li><a href="/ko/docs/customize/settings">설정 참조</a></li></ul></details>
+<details class="side__sec"><summary>도움 받기</summary><ul><li><a href="/ko/docs/help">Overview</a></li><li><a href="/ko/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/ko/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/ko/docs">Docs</a></li><li><a href="/ko/docs/integrations">연동</a></li><li><span aria-current="page">명령줄</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>명령줄</h1>
+        <p class="lede">PowerShell, 터미널, 스크립트에서 Dolisty를 쓰세요: 빠른 추가 문법으로 추가, 필터로 나열, 완료, 가져오기, CSV·텍스트·.ics 내보내기.</p>
+      </header>
+      <div class="prose">
+<p>창을 여는 바로 그 <code>dolisty</code> 프로그램은 터미널이나 스크립트에서도 같은 데이터 파일로 동작합니다. 열려 있는 창은 변경 사항을 스스로 반영합니다.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>명령</h2>
+<table>
+<thead><tr><th>명령</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>작업을 추가합니다. <a href="/ko/docs/tasks/quick-add">빠른 추가 문법</a>을 쓸 수 있습니다: 날짜, 시간, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>열린 작업을 나열합니다: <code>today</code>(기본값), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code>, 또는 <code>"p1 | (today &amp; @work)"</code> 같은 <a href="/ko/docs/organize/filters">필터 쿼리</a>. 각 줄은 작업의 짧은 ID로 시작합니다.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>ID의 앞 몇 글자로 작업을 완료합니다.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Todoist, TickTick, To Do/Outlook CSV, <code>.ics</code>, <code>.txt</code>나 <code>.md</code> 목록, Dolisty 백업이나 CSV를 가져옵니다. <a href="/ko/docs/data/import">가져오기</a>를 참고하세요.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>날짜가 있는 작업을 iCalendar 파일로 씁니다.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>모든 작업을 다시 가져올 수 있는 CSV로 씁니다.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>열린 작업을 기호를 붙이고 탭으로 들여쓴 목록으로 씁니다.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>파일이나 표준 입력에서 기호를 붙이거나 들여쓴 목록을 추가합니다.</td></tr>
+<tr><td><code>mcp</code></td><td>Claude와 다른 AI 앱을 위한 <a href="/ko/docs/integrations/claude-mcp">MCP 서버</a>를 실행합니다(연동에서 켠 경우에만).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>도움말과 버전.</td></tr>
+</tbody>
+</table>
+
+<h2 id="run-it-on-your-platform"><a class="anchor" href="#run-it-on-your-platform" aria-hidden="true" tabindex="-1">#</a>플랫폼별 실행 방법</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows">Windows</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="linux">Linux</button><button type="button" role="tab" id="os1-t3" aria-controls="os1-p3" aria-selected="false" data-os="android ios web">휴대폰 및 웹</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows"><p class="os-tabs__label">Windows</p>
+<div class="callout new"><p><b>0.5.7의 새 기능.</b> 설치 프로그램이 <code>C:\Program Files\Dolisty\</code>를 시스템 <code>PATH</code>에 추가하므로(제거하면 다시 뺍니다), PowerShell, Windows 터미널, 명령 프롬프트에서 <code>dolisty</code>를 쓸 수 있습니다. 명령이 끝날 때까지 기다리고, 같은 창에 출력을 표시하며, 종료 코드를 스크립트에 돌려줍니다.</p></div>
+<p>설치 후에는 <em>새</em> 터미널 창을 여세요. 이미 열려 있던 창은 변경 사항을 모릅니다. 그런 다음 <code>dolisty help</code>를 입력하세요.</p>
+<p>그래도 PowerShell이 <em>'dolisty' 용어가 cmdlet, 함수, 스크립트 파일 또는 실행할 수 있는 프로그램 이름으로 인식되지 않습니다</em>라고 하면, 아래에 설명한 버튼을 쓰거나 전체 경로로 프로그램을 실행하세요.</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<p>프로그램은 앱 안에 있습니다. 설정에서 <span class="path">dolisty 명령 추가</span>를 클릭하면(아래 참고) <code>/usr/local/bin/dolisty</code>에 연결됩니다. macOS가 관리자 암호를 물을 수 있습니다. 그런 다음 새 터미널 창을 열고 <code>dolisty help</code>를 입력하세요.</p>
+<p>직접 하려면:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="linux"><p class="os-tabs__label">Linux</p>
+<p><code>.deb</code>는 <code>/usr/bin/dolisty</code>를 설치하므로 할 일이 없습니다. AppImage를 쓴다면 설정에서 <span class="path">dolisty 명령 추가</span>를 클릭하세요(아래 참고). <code>~/.local/bin/dolisty</code>를 AppImage에 연결합니다. 아직 <code>~/.local/bin</code>이 <code>PATH</code>에 없으면 <code>~/.profile</code>에 한 줄을 추가하며, 이때는 한 번 로그아웃했다가 다시 로그인해야 합니다.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p3" aria-labelledby="os1-t3" data-os="android ios web"><p class="os-tabs__label">휴대폰 및 웹</p>
+<p>명령줄은 Windows, Mac, Linux에만 있습니다. 다른 곳에서 스크립트로 작업을 추가하려면 <code>dolisty:add?title=…</code> 링크나 <code>https://dolisty.app/app/?add&amp;title=…</code>를 여세요. <a href="/ko/docs/integrations/save-from-other-apps">다른 앱에서 저장</a>을 참고하세요.</p>
+</div>
+</div>
+
+<h2 id="set-it-up-from-settings"><a class="anchor" href="#set-it-up-from-settings" aria-hidden="true" tabindex="-1">#</a>설정에서 준비하기</h2>
+<p>Windows, Mac, Linux에서는 <span class="path">설정 → 터미널 명령</span>에 터미널이 Dolisty를 찾을 수 있는지 표시됩니다.</p>
+<ul>
+<li><b>준비됨: 새 터미널이 이 Dolisty 사본을 실행합니다.</b> 할 일이 없습니다. 나중에 무언가 바뀔 때를 대비해 버튼은 <span class="path">복구</span>로 표시됩니다.</li>
+<li><b>터미널이 다른 Dolisty 사본을 실행합니다</b>와 함께 그 경로가 표시됩니다. 이전에 설치한 사본이 <code>PATH</code>에서 먼저 나온다는 뜻입니다. 버튼을 클릭해 명령이 이 사본을 가리키게 하세요.</li>
+<li><b>설정되지 않음: 터미널이 아직 dolisty를 찾지 못합니다.</b> <span class="path">dolisty 명령 추가</span>를 클릭하세요.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="설정의 터미널 명령 섹션: '설정되지 않음: 터미널이 아직 dolisty를 찾지 못합니다.'라는 문구와 dolisty 명령 추가 버튼" width="840" height="120" loading="lazy" decoding="async"><figcaption>명령을 설정하기 전의 설정 → 터미널 명령.</figcaption></figure>
+<p>Windows에서는 이 버튼이 관리자 권한 없이 Dolisty 폴더를 내 사용자 <code>PATH</code>에 추가하고, <em>완료했습니다. 새 터미널 창을 열고 dolisty help를 입력하세요.</em>라고 표시합니다.</p>
+
+<h2 id="scripting"><a class="anchor" href="#scripting" aria-hidden="true" tabindex="-1">#</a>스크립트</h2>
+<ul>
+<li>기본값이 아닌 데이터 폴더를 쓰려면 <code>DOLISTY_HOME</code>을 설정하세요.</li>
+<li>목록을 파이프로 넘기세요: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>작업 스케줄러, launchd, cron으로 매시간 캘린더를 내보내세요: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code>는 빠른 추가 창을 엽니다. 직접 정한 키보드 단축키에 연결하세요(Wayland에서 유용).</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Updated 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/ko/integrations/command-line.html">Edit this page on GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Something wrong or missing? Tell us</a>
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager__prev" href="/ko/docs/integrations/save-from-other-apps" rel="prev"><span>Previous</span><b>다른 앱에서 저장</b></a>
+        <a class="pager__next" href="/ko/docs/data" rel="next"><span>Next</span><b>내 데이터</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <nav><ul><li class="l2"><a href="#commands">명령</a></li><li class="l2"><a href="#run-it-on-your-platform">플랫폼별 실행 방법</a></li><li class="l2"><a href="#set-it-up-from-settings">설정에서 준비하기</a></li><li class="l2"><a href="#scripting">스크립트</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nothing found for “{q}”. Try another word, or &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;ask on GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search the docs, e.g. repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search the documentation"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Type to search every page, or jump to a section:</p>
+        <div class="search__quick"><a href="/ko/docs/getting-started">시작하기</a><a href="/ko/docs/tasks">작업</a><a href="/ko/docs/organize">정리</a><a href="/ko/docs/views">보기</a><a href="/ko/docs/focus">집중과 게임 모드</a><a href="/ko/docs/sync">동기화와 공유</a><a href="/ko/docs/integrations">연동</a><a href="/ko/docs/data">내 데이터</a><a href="/ko/docs/customize">사용자 지정</a><a href="/ko/docs/help">도움 받기</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="/ko/docs">Docs</a>
+      <a href="/ko/docs/help">Get help</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Submit feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Feature gaps</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>한국어</span></summary><ul><li><a href="/docs/integrations/command-line" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/command-line" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/command-line" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/command-line" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/command-line" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/command-line" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/command-line" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/command-line" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/command-line" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/command-line" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/command-line" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/command-line" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/command-line" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/command-line" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/command-line" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/command-line" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/command-line" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/command-line" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/command-line" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/command-line" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/command-line" hreflang="ko" lang="ko" aria-current="true">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

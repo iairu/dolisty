@@ -1,0 +1,64 @@
+<!--
+title: Google-Kalender- und CalDAV-Synchronisierung
+nav: Google-Kalender-Synchronisierung
+new: 0.5.7
+seo: Dolisty kostenlos mit Google Kalender synchronisieren
+description: Synchronisiere jede Kalenderansicht von Dolisty in beide Richtungen mit Google Kalender, iCloud, Fastmail oder Nextcloud, ohne kostenpflichtige API.
+-->
+<p>Dolisty 0.5.7 kann jede Kalenderansicht mit einem Kalender bei Google, iCloud, Fastmail, Nextcloud oder einem anderen CalDAV-Server abgleichen. Öffne <span class="path">Demnächst</span> in der Kalenderansicht, synchronisiere sie, und diese Aufgaben erscheinen in Google Kalender auf deinem Handy, im Web und in jeder App, die ihn liest. Änderungen, die du dort machst, kommen zu Dolisty zurück. Dolisty spricht mit Google so, wie Kalender-Apps es schon immer getan haben (CalDAV mit einem App-Passwort), nicht über die kostenpflichtige Calendar API von Google, und braucht keinen Dolisty-Server.</p>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac und Linux">
+<p>Die Kalendersynchronisierung ist Teil der Desktop-App. Sie läuft, solange Dolisty geöffnet ist.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Handys und Web">
+<p>Die Kalendersynchronisierung gibt es nur in den Apps für Windows, Mac und Linux. Richte sie auf einem Computer ein: Die synchronisierten Aufgaben erscheinen dann auch in Google Kalender auf deinem Handy. Wenn du die <a href="/docs/sync/cloud-sync">Cloud-Synchronisierung</a> nutzt, wandern die Einstellungen der Kalendersynchronisierung in der verschlüsselten Datei zu deinen anderen Computern.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Mit einer Kalenderansicht beginnen</h2>
+<ol class="steps">
+<li>Öffne die Liste, die du in deinem Kalender haben willst, etwa <span class="path">Demnächst</span>, ein Projekt, ein Schlagwort oder einen gespeicherten Filter, und wechsle zur <a href="/docs/views/calendar">Kalenderansicht</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Klicke am rechten Ende der Kalenderleiste auf <span class="path">Synchronisieren…</span> und wähle <span class="path">Mit Google Kalender synchronisieren…</span> oder <span class="path">Mit iCloud, Fastmail, Nextcloud oder CalDAV synchronisieren…</span>.</li>
+<li>Dolisty öffnet <span class="path">Einstellungen → Kalendersynchronisierung</span>, mit dieser Ansicht bereits unter <span class="path">Kalenderansicht</span> und dem Dienst unter <span class="path">Synchronisieren mit</span> ausgewählt.</li>
+</ol>
+<p>Sobald eine Ansicht synchronisiert, zeigt ihre Schaltfläche <span class="path">Synchronisiert · N</span>. Du kannst auch unter <span class="path">Einstellungen → Kalendersynchronisierung</span> beginnen und die Ansicht dort wählen: Alle Aufgaben, Demnächst, Heute, Eingang, Irgendwann, ein beliebiges Projekt, ein gespeicherter Filter oder ein Schlagwort.</p>
+
+<h2>Google Kalender verbinden</h2>
+<p>Google lässt Kalender-Apps mit einem <em>App-Passwort</em> herein, einem eigenen Passwort nur für Dolisty, das du jederzeit widerrufen kannst. Das ist kostenlos und braucht kein Google-Cloud-Projekt.</p>
+<ol class="steps">
+<li>Schalte die Bestätigung in zwei Schritten für dein Google-Konto ein, falls sie noch nicht aktiv ist. Klicke dann in Dolisty auf <span class="path">App-Passwort erstellen</span>; das öffnet <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>. Erstelle dort eines mit dem Namen Dolisty.</li>
+<li>Fülle <span class="path">Gmail-Adresse</span> und <span class="path">App-Passwort</span> aus.</li>
+<li>Optional, für andere Kalender als deinen Hauptkalender: Öffne <span class="path">Kalender zum Synchronisieren auswählen</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), hake die Kalender an und klicke auf <span class="path">Speichern</span>. Füge dann ihre IDs unter <span class="path">Weitere Kalender</span> ein, eine pro Zeile. Die ID eines Kalenders findest du in Google Kalender unter <span class="path">Einstellungen → der Kalender → Kalender integrieren → Kalender-ID</span>. Dein Hauptkalender wird ohne diesen Schritt gefunden.</li>
+<li>Klicke auf <span class="path">Kalender suchen</span>.</li>
+<li>Wähle den Google-Kalender für die gewählte Ansicht und klicke auf <span class="path">Kalendersynchronisierung starten</span>.</li>
+</ol>
+<p>Um mehrere Projekte auf einmal zu synchronisieren, jedes mit seinem eigenen Google-Kalender, nutze stattdessen <span class="path">Projekte und ihre Google-Kalender</span>: Hake die Projekte an, wähle für jedes einen Kalender und klicke auf <span class="path">Angehakte Projekte synchronisieren</span>. <span class="path">Neues Projekt für:</span> legt ein Dolisty-Projekt für einen Google-Kalender an, der noch keines hat.</p>
+<div class="callout warn"><p><b>Gut zu wissen.</b> Google-Kalender enthalten nur Termine, keine To-dos. Neue Google-Kalender müssen zuerst in Google Kalender angelegt werden. Arbeits- und Schulkonten sperren App-Passwörter oft; frag deine Administration oder nutze eine <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">Live-.ics-Datei</a>. Lehnt Google die Verbindung einmal ab, sagt Dolisty das und schlägt stattdessen die Live-Datei vor.</p></div>
+
+<h2>iCloud, Fastmail, Nextcloud und andere CalDAV-Server</h2>
+<p>Wähle den Dienst unter <span class="path">Synchronisieren mit</span>, melde dich mit deinem Kontonamen und einem App-Passwort an (iCloud und Fastmail erstellen eines in ihren Kontoeinstellungen, Nextcloud unter <span class="path">Einstellungen → Sicherheit</span>), klicke auf <span class="path">Kalender suchen</span>, wähle einen aus und klicke auf <span class="path">Kalendersynchronisierung starten</span>. <span class="path">Anderer CalDAV</span> fragt zusätzlich nach der Serveradresse.</p>
+
+<h2>Was synchronisiert wird</h2>
+<ul>
+<li>Die Aufgaben der synchronisierten Ansicht und sonst nichts.</li>
+<li>Titel, Notizen, Datum und Uhrzeit, Dauer, Priorität, Schlagwörter (als Kategorien) und Wiederholungen.</li>
+<li>Aufgaben mit Uhrzeit werden zu Terminen ihrer <a href="/docs/tasks/dates-and-repeats#durations">Dauer</a>. Aufgaben nur mit Datum werden zu ganztägigen Terminen. Eine Aufgabe mit einer Dauer von mehreren Tagen oder einer Frist nach ihrem Datum wird zu einem Termin, der sich über diese Tage erstreckt.</li>
+<li>Änderungen in beiden Apps: Wenn du einen Termin verschiebst, ändern sich Datum und Uhrzeit der Aufgabe; benennst du ihn um, wird die Aufgabe umbenannt. Haben sich beide Seiten geändert, gewinnt die neuere Änderung.</li>
+</ul>
+<p>Dolisty sucht alle 60 Sekunden nach Änderungen und sendet deine Änderungen etwa 3 Sekunden, nachdem du sie gemacht hast. Jede Synchronisierung hat <span class="path">Jetzt synchronisieren</span> und <span class="path">Stopp</span>. Beim Stoppen bleibt der Kalender, wie er ist.</p>
+
+<h2>Termine als Aufgaben</h2>
+<p><span class="path">Einstellungen → Kalendersynchronisierung → Kalendertermine</span> legt fest, was mit Terminen passiert, die in der anderen App angelegt wurden:</p>
+<ul>
+<li><b>Neben den Aufgaben zeigen</b> (die Vorgabe): Sie erscheinen ausgegraut in den Kalenderansichten von Dolisty, wie <a href="/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">abonnierte Kalender</a>.</li>
+<li><b>Jeder Termin ist eine Aufgabe</b>: Jeder Termin in einem synchronisierten Kalender wird zu einer Aufgabe, und jede Aufgabe mit Datum ist ein Termin (ganztägig, wenn sie keine Uhrzeit hat). Wenn du eine Aufgabe abhakst, bleibt ihr Termin erhalten.</li>
+</ul>
+
+<h2>Fragen</h2>
+<details class="faq"><summary>Kostet die Synchronisierung mit Google Kalender etwas?</summary>
+<p>Nein. Dolisty nutzt den CalDAV-Zugang, den jedes Google-Konto hat, mit einem App-Passwort, nicht die kostenpflichtige Calendar API von Google, und es gibt keinen Dolisty-Server dazwischen.</p></details>
+<details class="faq"><summary>Warum braucht Dolisty ein App-Passwort und nicht mein Google-Passwort?</summary>
+<p>Google lässt Apps sich nicht mit deinem normalen Passwort bei Kalendern anmelden. Ein App-Passwort funktioniert nur hierfür, lässt sich jederzeit unter myaccount.google.com/apppasswords widerrufen und wird auf deinem Computer gespeichert (und in deiner verschlüsselten Cloud-Sync-Datei, falls du eine nutzt).</p></details>
+<details class="faq"><summary>Kann ich auf meinem Handy synchronisieren?</summary>
+<p>Die Kalendersynchronisierung läuft in der Desktop-App. Die synchronisierten Termine erscheinen in Google Kalender auf deinem Handy wie alle anderen Termine, und deine Aufgaben erreichen die Dolisty-App auf dem Handy über die <a href="/docs/sync">eigene Synchronisierung von Dolisty</a>.</p></details>

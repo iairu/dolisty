@@ -1,0 +1,41 @@
+<!--
+title: Nguồn cấp lịch (.ics)
+nav: Nguồn cấp lịch
+seo: Nguồn cấp lịch: xuất .ics trực tiếp và đăng ký lịch
+description: Giữ mọi chế độ xem lịch của Dolisty trong một tệp .ics trực tiếp, hai chiều, giữ bản .ics của các việc có ngày, và hiện sự kiện từ lịch Google, Outlook và iCloud.
+-->
+<p>Dolisty hiểu iCalendar (<code>.ics</code>), định dạng mà mọi ứng dụng lịch đều đọc được. Nguồn cấp lịch đi theo cả hai chiều: các việc của bạn sang các lịch khác, và sự kiện của các lịch khác vào chế độ xem lịch của Dolisty.</p>
+
+<h2>Tệp .ics trực tiếp cho một chế độ xem lịch</h2>
+<div class="callout new"><p><b>Mới trong 0.5.7.</b> Mọi chế độ xem lịch (Sắp tới, một dự án, một nhãn hoặc một bộ lọc đã lưu) đều có thể được giữ trong một tệp <code>.ics</code> trực tiếp, đồng bộ hai chiều. Chỉ có trên máy tính.</p></div>
+<ol class="steps">
+<li>Mở danh sách bạn muốn và chuyển sang <a href="/docs/views/calendar">chế độ xem lịch</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Nhấp <span class="path">Đồng bộ…</span> ở đầu bên phải thanh lịch và chọn <span class="path">Giữ trong một tệp .ics trực tiếp…</span>.</li>
+<li>Chọn nơi lưu tệp. Dolisty ghi ngay các việc của chế độ xem đó vào tệp và ghi lại sau mỗi thay đổi. Việc có giờ thành sự kiện có <a href="/docs/tasks/dates-and-repeats#durations">độ dài</a> tương ứng, việc chỉ có ngày thành sự kiện cả ngày, và việc kéo dài nhiều ngày giữ nguyên độ dài.</li>
+<li>Mở tệp dưới dạng một lịch trong Thunderbird, Evolution, Outlook hoặc Lịch của Apple, hoặc để nó trong một thư mục được đồng bộ.</li>
+</ol>
+<p>Tệp hoạt động hai chiều: Dolisty đọc lại tệp mỗi khi nó thay đổi trên ổ đĩa (trong khoảng 2 giây, và ít nhất mỗi phút một lần), nên việc di chuyển, đổi tên hay sửa một sự kiện trong ứng dụng có ghi vào tệp, như Thunderbird hoặc Evolution, sẽ thay đổi việc tương ứng trong Dolisty. Các ứng dụng đăng ký tệp được yêu cầu làm mới nó 15 phút một lần. <span class="path">Cài đặt → Đồng bộ lịch</span> liệt kê tệp kèm <span class="path">Đồng bộ ngay</span>, <span class="path">Dừng</span> và <span class="path">Hiện tệp</span>.</p>
+<p>Đăng ký lịch <em>Từ URL</em> của Google Calendar chỉ đọc và cần một địa chỉ công khai, nên với Google hãy dùng <a href="/docs/integrations/google-calendar">đồng bộ Google Calendar</a>.</p>
+
+<h2>Giữ bản .ics của mọi việc có ngày</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Máy tính">
+<p>Trong <span class="path">Cài đặt → Lịch → Giữ một bản .ics</span>, nhấp <span class="path">Chọn tệp…</span>. Dolisty ghi mọi việc có ngày vào tệp đó và ghi lại sau mỗi thay đổi. Đăng ký tệp từ Outlook, Thunderbird hoặc Lịch của Apple, hoặc để nó trong một thư mục được đồng bộ. <span class="path">Dừng</span> để tắt. <span class="path">Xuất các việc có ngày thành .ics…</span> thì chỉ ghi một bản sao một lần.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Ứng dụng web không thể giữ một tệp luôn cập nhật, nhưng <span class="path">Cài đặt → Lịch → Xuất các việc có ngày thành .ics…</span> sẽ tải về một bản sao mà bạn có thể nhập vào bất kỳ lịch nào.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android và iPhone">
+<p>Ứng dụng điện thoại không ghi tệp <code>.ics</code>. Hãy giữ nguồn cấp trên máy tính, hoặc dùng tính năng xuất của ứng dụng web.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Trên dòng lệnh, <code>dolisty export-ics ~/tasks.ics</code> ghi ra cùng tệp đó, sẵn sàng cho một script chạy theo lịch.</p>
+
+<h2>Hiện các lịch khác trong Dolisty</h2>
+<p>Sự kiện từ các lịch khác của bạn có thể hiện trong chế độ xem lịch của Dolisty, màu xám, bên cạnh các việc. Chúng được đọc lại 10 phút một lần và không bao giờ bị Dolisty thay đổi.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Cài đặt, Lịch: Hiện sự kiện từ, cùng Thêm tệp .ics và Xuất các việc có ngày thành .ics" style="width:min(100%,820px)"></figure>
+<ul>
+<li><b>Theo địa chỉ</b> (máy tính): dán địa chỉ iCal bí mật của một lịch (<code>https://…</code> hoặc <code>webcal://…</code>) vào <span class="path">Cài đặt → Lịch → Hiện sự kiện từ</span> và nhấp <span class="path">Theo dõi</span>. Trong Google Calendar, mở <span class="path">Cài đặt và chia sẻ</span> của lịch và sao chép <em>Địa chỉ bí mật ở định dạng iCal</em>. Trong Outlook, xuất bản lịch (<span class="path">Cài đặt → Lịch → Lịch được chia sẻ → Phát hành lịch</span>) và sao chép liên kết ICS của nó. Trong iCloud, chia sẻ lịch dưới dạng lịch công khai và sao chép liên kết của nó.</li>
+<li><b>Từ một tệp:</b> nhấp <span class="path">Thêm tệp .ics…</span> và chọn một lịch đã xuất dưới dạng <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Đọc lại</span> để làm mới ngay; <span class="path">Gỡ bỏ</span> để ngừng theo dõi một lịch. Để đưa sự kiện của một lịch vào thành việc, hãy <a href="/docs/data/import">nhập</a> tệp <code>.ics</code>.</p>

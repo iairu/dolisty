@@ -1,0 +1,57 @@
+<!--
+title: Problemen oplossen en veelgestelde vragen
+nav: Problemen oplossen
+seo: Dolisty: problemen oplossen en veelgestelde vragen
+description: Antwoorden op veelgestelde vragen over Dolisty: waarschuwingen bij installeren, ontbrekende herinneringen, sync die geen verbinding maakt, dolisty in PowerShell, verdwenen taken.
+-->
+<p>De meest gestelde vragen, met oplossingen. Staat die van jou er niet tussen, <a href="/docs/help">open dan een issue op GitHub</a>.</p>
+
+<h2>Installeren</h2>
+<details class="faq"><summary>Windows zegt "Windows heeft uw pc beveiligd". Is Dolisty veilig?</summary>
+<p>Het installatieprogramma is nog niet ondertekend met een betaald certificaat voor codeondertekening, dus SmartScreen herkent het niet. Het wordt door GitHub Actions gebouwd uit de openbare broncode. Klik op <b>Meer informatie</b> en daarna op <b>Toch uitvoeren</b>.</p></details>
+<details class="faq"><summary>macOS zegt dat Dolisty niet kan worden geopend omdat de ontwikkelaar niet kan worden geverifieerd.</summary>
+<p>De Mac-app is nog niet genotariseerd. Klik met rechts op Dolisty in Programma's en kies <b>Open</b>, en dan nogmaals <b>Open</b>. Ga in macOS 15 en nieuwer naar Systeeminstellingen, Privacy en beveiliging, en klik op <b>Open toch</b> naast Dolisty.</p></details>
+<details class="faq"><summary>Android wil de update niet over mijn oudere Dolisty heen installeren.</summary>
+<p>Testversies zijn ondertekend met een wegwerpsleutel, dus een nieuwere versie kan een oudere soms niet bijwerken. Exporteer een JSON-back-up vanuit Instellingen, verwijder Dolisty, installeer de nieuwe APK en importeer de back-up.</p></details>
+<details class="faq"><summary>Mijn zelf geïnstalleerde iPhone-app opent niet meer.</summary>
+<p>Apps die met een gratis Apple ID zijn ondertekend, verlopen na 7 dagen. Sluit de telefoon aan en onderteken de app opnieuw met Sideloadly (of laat Sideloadly hem via wifi vernieuwen). Je taken blijven behouden.</p></details>
+
+<h2>Opdrachtregel</h2>
+<details class="faq"><summary>PowerShell zegt "The term 'dolisty' is not recognized" (of "De term dolisty wordt niet herkend").</summary>
+<p>Open een nieuw PowerShell-venster: vensters die tijdens de installatie open waren, zien het nieuwe PATH niet. Lukt het dan nog steeds niet, open dan in Dolisty Instellingen → Terminalopdracht, klik op Opdracht dolisty toevoegen (of Herstellen), en open een nieuw venster. Dolisty 0.5.6 en ouder voegden zichzelf niet toe aan het PATH; werk bij naar 0.5.7.</p></details>
+<details class="faq"><summary>Hoe gebruik ik de opdrachtregel op een Mac?</summary>
+<p>Open Instellingen → Terminalopdracht en klik op Opdracht dolisty toevoegen. Dit koppelt het programma in de app aan <code>/usr/local/bin/dolisty</code> en kan om je beheerderswachtwoord vragen. Open daarna een nieuw Terminal-venster.</p></details>
+
+<h2>Herinneringen</h2>
+<details class="faq"><summary>Herinneringen komen niet op Windows of Mac.</summary>
+<p>Controleer of meldingen voor Dolisty zijn toegestaan in de systeeminstellingen en of Niet storen of Focus uit staat. In Dolisty toont Instellingen, Voorkeuren, Testherinnering tonen er meteen een. Een taak heeft een tijd nodig, of een datum plus een standaardtijd voor herinneringen in Instellingen, om je te herinneren.</p></details>
+<details class="faq"><summary>Herinneringen komen op Android te laat, of helemaal niet.</summary>
+<p>Sta exacte herinneringen toe in de instellingen van Dolisty, en zet het batterijgebruik van Dolisty in de instellingen van de telefoon op Onbeperkt. Sommige telefoons houden de alarmen van apps tegen om batterij te sparen.</p></details>
+<details class="faq"><summary>De webapp herinnert me niet als hij gesloten is.</summary>
+<p>Browsers laten een gesloten pagina je niet herinneren. Houd de webapp open (geïnstalleerd kan hij op de achtergrond blijven), of gebruik de desktop- of telefoonapp.</p></details>
+
+<h2>Synchronisatie</h2>
+<details class="faq"><summary>Mijn computers vinden elkaar niet met synchroniseren via wifi.</summary>
+<p>Controleer of beide precies dezelfde synccode gebruiken en op hetzelfde netwerk zitten, en laat Dolisty op privénetwerken door de firewall toe. Kantoor- en gastnetwerken blokkeren vaak het vinden van apparaten: typ het adres van de andere computer onder Andere computers. Gebruik tussen verschillende netwerken cloudsynchronisatie.</p></details>
+<details class="faq"><summary>Aanmelden bij Dropbox mislukt.</summary>
+<p>Dropbox beperkt hoeveel mensen een nieuwe app kunnen koppelen. Maak in een paar minuten je eigen Dropbox-app en plak de App key onder Je eigen Dropbox-app gebruiken; zie de pagina over cloudsynchronisatie.</p></details>
+<details class="faq"><summary>Cloudsynchronisatie zegt dat het bestand niet kan worden gelezen.</summary>
+<p>Dat apparaat heeft een andere wachtzin dan die waarmee het bestand is geschreven. Typ dezelfde wachtzin als op je andere apparaten. Dolisty overschrijft nooit een bestand dat het niet kan lezen.</p></details>
+<details class="faq"><summary>Heeft Android cloudsynchronisatie?</summary>
+<p>Nog niet. Gebruik synchroniseren via wifi met je computer, of installeer de webapp op de telefoon, die wel cloudsynchronisatie heeft.</p></details>
+
+<h2>Gegevens</h2>
+<details class="faq"><summary>Mijn taken zijn verdwenen uit de webapp.</summary>
+<p>De webapp bewaart taken in de opslag van de browser. Na het wissen van sitegegevens, in een privévenster of in een andere browser begin je leeg, en Safari verwijdert de opslag van sites die zeven dagen niet zijn geopend, tenzij de webapp op het beginscherm of in het Dock staat. Zet een back-up terug, of zet cloudsynchronisatie aan zodat een ander apparaat een kopie bewaart.</p></details>
+<details class="faq"><summary>Waar staan mijn gegevens, en hoe maak ik er een back-up van?</summary>
+<p>In één bestand, data.json: in %APPDATA%\Dolisty op Windows, in ~/Library/Application Support/Dolisty op een Mac, in ~/.local/share/Dolisty op Linux. Kopieer het, of zet Automatisch exporteren aan in Instellingen.</p></details>
+<details class="faq"><summary>Hoe verhuis ik naar een nieuwe computer?</summary>
+<p>Exporteer een JSON-back-up op de oude computer en importeer die op de nieuwe, of stel op beide synchroniseren via wifi of cloudsynchronisatie in en laat ze synchroniseren.</p></details>
+
+<h2>Overige vragen</h2>
+<details class="faq"><summary>Is Dolisty echt gratis?</summary>
+<p>Ja. Het is open source onder de MIT-licentie, zonder betaald abonnement, zonder advertenties, zonder account en zonder telemetrie.</p></details>
+<details class="faq"><summary>Staat Dolisty in de App Store of Google Play?</summary>
+<p>Nog niet. De Android-APK en de iPhone-IPA staan op de downloadpagina, en de webapp werkt op elke telefoon.</p></details>
+<details class="faq"><summary>De assistent zegt dat Ollama niet draait.</summary>
+<p>Installeer Ollama vanaf ollama.com, start het en download een model, en klik dan op Opnieuw proberen. Start Ollama voor de webapp met OLLAMA_ORIGINS=https://dolisty.app, zodat de pagina ermee mag praten.</p></details>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl" data-docs="/pl/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darmowa synchronizacja Dolisty z Kalendarzem Google · Dokumentacja Dolisty</title>
+<meta name="description" content="Dwukierunkowa synchronizacja dowolnego widoku kalendarza Dolisty z Kalendarzem Google, iCloud, Fastmail lub Nextcloud, z zadaniami z godziną i wielodniowymi, bez płatnego API.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Darmowa synchronizacja Dolisty z Kalendarzem Google · Dokumentacja Dolisty">
+<meta property="og:description" content="Dwukierunkowa synchronizacja dowolnego widoku kalendarza Dolisty z Kalendarzem Google, iCloud, Fastmail lub Nextcloud, z zadaniami z godziną i wielodniowymi, bez płatnego API.">
+<meta property="og:url" content="https://dolisty.app/pl/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentacja Dolisty: poradniki do każdej funkcji na Windows, Mac, Linux, Android, iPhone i w przeglądarce.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Darmowa synchronizacja Dolisty z Kalendarzem Google · Dokumentacja Dolisty">
+<meta name="twitter:description" content="Dwukierunkowa synchronizacja dowolnego widoku kalendarza Dolisty z Kalendarzem Google, iCloud, Fastmail lub Nextcloud, z zadaniami z godziną i wielodniowymi, bez płatnego API.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/pl/docs/integrations/google-calendar#page","url":"https://dolisty.app/pl/docs/integrations/google-calendar","name":"Synchronizacja z Kalendarzem Google i CalDAV","headline":"Synchronizacja z Kalendarzem Google i CalDAV","description":"Dwukierunkowa synchronizacja dowolnego widoku kalendarza Dolisty z Kalendarzem Google, iCloud, Fastmail lub Nextcloud, z zadaniami z godziną i wielodniowymi, bez płatnego API.","inLanguage":"pl","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/google-calendar#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentacja","item":"https://dolisty.app/pl/docs"},{"@type":"ListItem","position":3,"name":"Integracje","item":"https://dolisty.app/pl/docs/integrations"},{"@type":"ListItem","position":4,"name":"Synchronizacja z Kalendarzem Google","item":"https://dolisty.app/pl/docs/integrations/google-calendar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy synchronizacja z Kalendarzem Google coś kosztuje?","acceptedAnswer":{"@type":"Answer","text":"Nie. Dolisty korzysta z dostępu CalDAV, który ma każde konto Google, z hasłem aplikacji, a nie z płatnego Calendar API Google, i nie ma po drodze żadnego serwera Dolisty."}},{"@type":"Question","name":"Dlaczego Dolisty potrzebuje hasła aplikacji, a nie mojego hasła Google?","acceptedAnswer":{"@type":"Answer","text":"Google nie pozwala aplikacjom logować się do kalendarzy zwykłym hasłem. Hasło aplikacji działa tylko do tego celu, można je w każdej chwili unieważnić na myaccount.google.com/apppasswords i jest przechowywane na Twoim komputerze (oraz w zaszyfrowanym pliku synchronizacji w chmurze, jeśli z niej korzystasz)."}},{"@type":"Question","name":"Czy mogę synchronizować na telefonie?","acceptedAnswer":{"@type":"Answer","text":"Synchronizacja kalendarza działa w aplikacji na komputer. Synchronizowane wydarzenia pojawiają się w Kalendarzu Google na telefonie jak wszystkie inne wydarzenia, a Twoje zadania trafiają do aplikacji Dolisty na telefon przez własną synchronizację Dolisty."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Przejdź do treści</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/pl/docs">Dokumentacja</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Przeszukaj dokumentację"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Szukaj w dokumentacji</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkcje</a>
+      <a href="/app/" class="opt">Aplikacja webowa</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Język"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Polski</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Pobierz</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentacji"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Sekcje dokumentacji">
+    <div class="tabs__in">
+      <a href="/pl/docs/getting-started">Pierwsze kroki</a>
+      <a href="/pl/docs/tasks">Zadania</a>
+      <a href="/pl/docs/organize">Porządkowanie</a>
+      <a href="/pl/docs/views">Widoki</a>
+      <a href="/pl/docs/focus">Skupienie i tryb gry</a>
+      <a href="/pl/docs/sync">Synchronizacja i udostępnianie</a>
+      <a href="/pl/docs/integrations" aria-current="true">Integracje</a>
+      <a href="/pl/docs/data">Twoje dane</a>
+      <a href="/pl/docs/customize">Dostosowywanie</a>
+      <a href="/pl/docs/help">Uzyskaj pomoc</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentacja">
+    <nav>
+<a class="side__home" href="/pl/docs">Strona główna dokumentacji</a>
+<details class="side__sec"><summary>Pierwsze kroki</summary><ul><li><a href="/pl/docs/getting-started">Przegląd</a></li><li><a href="/pl/docs/getting-started/install">Instalacja Dolisty</a></li><li><a href="/pl/docs/getting-started/first-steps">Pierwsze dziesięć minut</a></li><li><a href="/pl/docs/getting-started/web-app">Aplikacja webowa</a></li><li><a href="/pl/docs/getting-started/phone-apps">Aplikacje na telefon</a></li><li><a href="/pl/docs/getting-started/switching">Przejście z innej aplikacji</a></li></ul></details>
+<details class="side__sec"><summary>Zadania</summary><ul><li><a href="/pl/docs/tasks">Przegląd</a></li><li><a href="/pl/docs/tasks/quick-add">Szybkie dodawanie</a></li><li><a href="/pl/docs/tasks/task-window">Okno zadania</a></li><li><a href="/pl/docs/tasks/subtasks-and-mind-map">Podzadania i mapa myśli</a></li><li><a href="/pl/docs/tasks/dates-and-repeats">Daty i powtarzanie</a></li><li><a href="/pl/docs/tasks/reminders">Przypomnienia</a></li><li><a href="/pl/docs/tasks/notes-files-comments">Notatki, pliki i komentarze</a></li><li><a href="/pl/docs/tasks/bulk-undo-history">Edycja zbiorcza, cofanie i historia</a></li><li><a href="/pl/docs/tasks/templates">Szablony</a></li></ul></details>
+<details class="side__sec"><summary>Porządkowanie</summary><ul><li><a href="/pl/docs/organize">Przegląd</a></li><li><a href="/pl/docs/organize/smart-views">Inteligentne widoki</a></li><li><a href="/pl/docs/organize/projects-and-sections">Projekty, sekcje i grupy</a></li><li><a href="/pl/docs/organize/tags">Etykiety</a></li><li><a href="/pl/docs/organize/filters">Zapisane filtry</a></li></ul></details>
+<details class="side__sec"><summary>Widoki</summary><ul><li><a href="/pl/docs/views">Przegląd</a></li><li><a href="/pl/docs/views/list">Widok listy</a></li><li><a href="/pl/docs/views/board">Widok tablicy</a></li><li><a href="/pl/docs/views/calendar">Widok kalendarza</a></li><li><a href="/pl/docs/views/matrix">Macierz priorytetów</a></li><li><a href="/pl/docs/views/timeline">Oś czasu</a></li><li><a href="/pl/docs/views/plan-my-day">Zaplanuj mój dzień</a></li></ul></details>
+<details class="side__sec"><summary>Skupienie i tryb gry</summary><ul><li><a href="/pl/docs/focus">Przegląd</a></li><li><a href="/pl/docs/focus/focus-timer">Minutnik skupienia</a></li><li><a href="/pl/docs/focus/habits">Nawyki</a></li><li><a href="/pl/docs/focus/karma">Karma i osiągnięcia</a></li><li><a href="/pl/docs/focus/statistics">Statystyki</a></li></ul></details>
+<details class="side__sec"><summary>Synchronizacja i udostępnianie</summary><ul><li><a href="/pl/docs/sync">Przegląd</a></li><li><a href="/pl/docs/sync/wifi-sync">Synchronizacja przez Wi-Fi</a></li><li><a href="/pl/docs/sync/cloud-sync">Synchronizacja w chmurze</a></li><li><a href="/pl/docs/sync/shared-projects">Udostępnione projekty</a></li></ul></details>
+<details class="side__sec" open><summary>Integracje</summary><ul><li><a href="/pl/docs/integrations">Przegląd</a></li><li><a href="/pl/docs/integrations/integrations-page">Strona Integracje <span class="dot-new" title="nowe">nowe</span></a></li><li><a href="/pl/docs/integrations/calendar-feeds">Kanały kalendarza</a></li><li><a href="/pl/docs/integrations/google-calendar" aria-current="page">Synchronizacja z Kalendarzem Google <span class="dot-new" title="nowe">nowe</span></a></li><li><a href="/pl/docs/integrations/assistant">Asystent (Ollama)</a></li><li><a href="/pl/docs/integrations/claude-mcp">Aplikacje AI (MCP)</a></li><li><a href="/pl/docs/integrations/webhooks">Webhooki <span class="dot-new" title="nowe">nowe</span></a></li><li><a href="/pl/docs/integrations/save-from-other-apps">Zapisywanie z innych aplikacji</a></li><li><a href="/pl/docs/integrations/command-line">Wiersz poleceń</a></li></ul></details>
+<details class="side__sec"><summary>Twoje dane</summary><ul><li><a href="/pl/docs/data">Przegląd</a></li><li><a href="/pl/docs/data/import">Import</a></li><li><a href="/pl/docs/data/export-and-backups">Eksport i kopie zapasowe</a></li><li><a href="/pl/docs/data/privacy">Położenie danych i prywatność</a></li></ul></details>
+<details class="side__sec"><summary>Dostosowywanie</summary><ul><li><a href="/pl/docs/customize">Przegląd</a></li><li><a href="/pl/docs/customize/themes-and-appearance">Motywy i wygląd</a></li><li><a href="/pl/docs/customize/languages">Języki</a></li><li><a href="/pl/docs/customize/keyboard-shortcuts">Skróty klawiszowe</a></li><li><a href="/pl/docs/customize/settings">Spis ustawień</a></li></ul></details>
+<details class="side__sec"><summary>Uzyskaj pomoc</summary><ul><li><a href="/pl/docs/help">Przegląd</a></li><li><a href="/pl/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/pl/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><ol><li><a href="/">Dolisty</a></li><li><a href="/pl/docs">Dokumentacja</a></li><li><a href="/pl/docs/integrations">Integracje</a></li><li><span aria-current="page">Synchronizacja z Kalendarzem Google</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Synchronizacja z Kalendarzem Google i CalDAV</h1><span class="badge-new">Nowość w 0.5.7</span>
+        <p class="lede">Dwukierunkowa synchronizacja dowolnego widoku kalendarza Dolisty z Kalendarzem Google, iCloud, Fastmail lub Nextcloud, z zadaniami z godziną i wielodniowymi, bez płatnego API.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty 0.5.7 potrafi utrzymywać dowolny widok kalendarza w zgodzie z kalendarzem w Google, iCloud, Fastmail, Nextcloud lub na dowolnym innym serwerze CalDAV. Otwórz <span class="path">Nadchodzące</span> w widoku kalendarza, zsynchronizuj je, a te zadania pojawią się w Kalendarzu Google na telefonie, w przeglądarce i w każdej aplikacji, która go czyta. Zmiany, które tam wprowadzisz, wracają do Dolisty. Dolisty łączy się z Google tak, jak aplikacje kalendarza robiły to od zawsze (przez CalDAV, z hasłem aplikacji), a nie przez płatne Calendar API Google, i nie potrzebuje serwera Dolisty.</p>
+
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platforma"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Windows, Mac i Linux</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios web">Telefony i przeglądarka</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Windows, Mac i Linux</p>
+<p>Synchronizacja kalendarza jest w aplikacji na komputer. Działa, gdy Dolisty jest otwarte.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios web"><p class="os-tabs__label">Telefony i przeglądarka</p>
+<p>Synchronizacja kalendarza jest dostępna tylko w aplikacjach na Windows, Mac i Linux. Skonfiguruj ją na komputerze: synchronizowane zadania pojawią się wtedy także w Kalendarzu Google na telefonie. Jeśli korzystasz z <a href="/pl/docs/sync/cloud-sync">synchronizacji w chmurze</a>, ustawienia synchronizacji kalendarza trafiają na Twoje inne komputery w zaszyfrowanym pliku.</p>
+</div>
+</div>
+
+<h2 id="start-from-a-calendar-view"><a class="anchor" href="#start-from-a-calendar-view" aria-hidden="true" tabindex="-1">#</a>Zacznij od widoku kalendarza</h2>
+<ol class="steps">
+<li>Otwórz listę, którą chcesz mieć w kalendarzu, np. <span class="path">Nadchodzące</span>, projekt, etykietę lub zapisany filtr, i przełącz ją na <a href="/pl/docs/views/calendar">widok kalendarza</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Kliknij <span class="path">Synchronizuj…</span> na prawym końcu paska kalendarza i wybierz <span class="path">Synchronizuj z Kalendarzem Google…</span> lub <span class="path">Synchronizuj z iCloud, Fastmail, Nextcloud lub CalDAV…</span>.</li>
+<li>Dolisty otworzy <span class="path">Ustawienia → Synchronizacja kalendarza</span> z tym widokiem już wybranym w polu <span class="path">Widok kalendarza</span> i usługą w polu <span class="path">Synchronizuj z</span>.</li>
+</ol>
+<p>Gdy widok jest synchronizowany, jego przycisk ma napis <span class="path">Zsynchronizowano · N</span>. Możesz też zacząć od <span class="path">Ustawienia → Synchronizacja kalendarza</span> i tam wybrać widok: Wszystkie zadania, Nadchodzące, Dzisiaj, Skrzynka, Kiedyś, dowolny projekt, dowolny zapisany filtr lub dowolna etykieta.</p>
+
+<h2 id="connect-google-calendar"><a class="anchor" href="#connect-google-calendar" aria-hidden="true" tabindex="-1">#</a>Łączenie z Kalendarzem Google</h2>
+<p>Google wpuszcza aplikacje kalendarza za pomocą <em>hasła aplikacji</em>, osobnego hasła tylko dla Dolisty, które możesz w każdej chwili unieważnić. Jest darmowe i nie wymaga projektu Google Cloud.</p>
+<ol class="steps">
+<li>Włącz weryfikację dwuetapową na koncie Google, jeśli nie jest jeszcze włączona. Następnie kliknij <span class="path">Utwórz hasło aplikacji</span> w Dolisty, co otworzy <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, i utwórz hasło o nazwie Dolisty.</li>
+<li>Wypełnij pola <span class="path">Adres Gmail</span> i <span class="path">Hasło aplikacji</span>.</li>
+<li>Opcjonalnie, dla kalendarzy innych niż główny: otwórz <span class="path">Wybierz kalendarze do synchronizacji</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), zaznacz kalendarze i kliknij <span class="path">Zapisz</span>. Następnie wklej ich identyfikatory w polu <span class="path">Inne kalendarze</span>, po jednym w linii. Identyfikator kalendarza znajdziesz w Kalendarzu Google w <span class="path">Ustawienia → wybrany kalendarz → Integracja kalendarza → Identyfikator kalendarza</span>. Główny kalendarz zostanie znaleziony bez tego kroku.</li>
+<li>Kliknij <span class="path">Znajdź kalendarze</span>.</li>
+<li>Wybierz kalendarz Google dla wybranego widoku i kliknij <span class="path">Włącz synchronizację kalendarza</span>.</li>
+</ol>
+<p>Aby zsynchronizować naraz kilka projektów, każdy z własnym kalendarzem Google, użyj zamiast tego sekcji <span class="path">Projekty i ich kalendarze Google</span>: zaznacz projekty, wybierz kalendarz dla każdego i kliknij <span class="path">Zacznij synchronizować zaznaczone projekty</span>. <span class="path">Nowy projekt dla:</span> tworzy projekt Dolisty dla kalendarza Google, który jeszcze go nie ma.</p>
+<div class="callout warn"><p><b>Warto wiedzieć.</b> Kalendarze Google przechowują tylko wydarzenia, bez zadań do zrobienia. Nowe kalendarze Google trzeba najpierw utworzyć w Kalendarzu Google. Konta służbowe i szkolne często blokują hasła aplikacji; zapytaj administratora albo użyj <a href="/pl/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">żywego pliku .ics</a>. Jeśli Google kiedyś odrzuci połączenie, Dolisty poinformuje o tym i zaproponuje żywy plik.</p></div>
+
+<h2 id="icloud-fastmail-nextcloud-and-other-caldav-servers"><a class="anchor" href="#icloud-fastmail-nextcloud-and-other-caldav-servers" aria-hidden="true" tabindex="-1">#</a>iCloud, Fastmail, Nextcloud i inne serwery CalDAV</h2>
+<p>Wybierz usługę w polu <span class="path">Synchronizuj z</span>, zaloguj się nazwą konta i hasłem aplikacji (iCloud i Fastmail tworzą je w ustawieniach konta, Nextcloud w <span class="path">Ustawienia → Bezpieczeństwo</span>), kliknij <span class="path">Znajdź kalendarze</span>, wybierz kalendarz i kliknij <span class="path">Włącz synchronizację kalendarza</span>. <span class="path">Inny CalDAV</span> prosi dodatkowo o adres serwera.</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>Co jest synchronizowane</h2>
+<ul>
+<li>Zadania z synchronizowanego widoku i nic poza nimi.</li>
+<li>Tytuł, notatki, data i godzina, długość, priorytet, etykiety (jako kategorie) i powtarzanie.</li>
+<li>Zadania z godziną stają się wydarzeniami o ich <a href="/pl/docs/tasks/dates-and-repeats#durations">długości</a>. Zadania tylko z datą stają się wydarzeniami całodniowymi. Zadanie z czasem trwania kilku dni albo z terminem ostatecznym późniejszym niż data staje się wydarzeniem obejmującym te dni.</li>
+<li>Zmiany w dowolnej z aplikacji: przeniesienie wydarzenia zmienia datę i godzinę zadania, zmiana nazwy zmienia nazwę zadania. Gdy zmieniono obie strony, wygrywa nowsza zmiana.</li>
+</ul>
+<p>Dolisty sprawdza zmiany co 60 sekund i wysyła Twoje zmiany około 3 sekund po ich wprowadzeniu. Każda synchronizacja ma przyciski <span class="path">Synchronizuj teraz</span> i <span class="path">Stop</span>. Zatrzymanie zostawia kalendarz bez zmian.</p>
+
+<h2 id="events-as-tasks"><a class="anchor" href="#events-as-tasks" aria-hidden="true" tabindex="-1">#</a>Wydarzenia jako zadania</h2>
+<p><span class="path">Ustawienia → Synchronizacja kalendarza → Wydarzenia kalendarza</span> decyduje, co dzieje się z wydarzeniami utworzonymi w drugiej aplikacji:</p>
+<ul>
+<li><b>Pokazuj je obok zadań</b> (domyślnie): pojawiają się wyszarzone w widokach kalendarza Dolisty, tak jak <a href="/pl/docs/integrations/calendar-feeds#show-other-calendars-in-dolisty">obserwowane kalendarze</a>.</li>
+<li><b>Każde wydarzenie to zadanie</b>: każde wydarzenie w synchronizowanym kalendarzu staje się zadaniem, a każde zadanie z datą jest wydarzeniem (całodniowym, jeśli nie ma godziny). Odhaczenie zadania zostawia jego wydarzenie.</li>
+</ul>
+
+<h2 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Pytania</h2>
+<details class="faq"><summary>Czy synchronizacja z Kalendarzem Google coś kosztuje?</summary>
+<p>Nie. Dolisty korzysta z dostępu CalDAV, który ma każde konto Google, z hasłem aplikacji, a nie z płatnego Calendar API Google, i nie ma po drodze żadnego serwera Dolisty.</p></details>
+<details class="faq"><summary>Dlaczego Dolisty potrzebuje hasła aplikacji, a nie mojego hasła Google?</summary>
+<p>Google nie pozwala aplikacjom logować się do kalendarzy zwykłym hasłem. Hasło aplikacji działa tylko do tego celu, można je w każdej chwili unieważnić na myaccount.google.com/apppasswords i jest przechowywane na Twoim komputerze (oraz w zaszyfrowanym pliku synchronizacji w chmurze, jeśli z niej korzystasz).</p></details>
+<details class="faq"><summary>Czy mogę synchronizować na telefonie?</summary>
+<p>Synchronizacja kalendarza działa w aplikacji na komputer. Synchronizowane wydarzenia pojawiają się w Kalendarzu Google na telefonie jak wszystkie inne wydarzenia, a Twoje zadania trafiają do aplikacji Dolisty na telefon przez <a href="/pl/docs/sync">własną synchronizację Dolisty</a>.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Zaktualizowano 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/pl/integrations/google-calendar.html">Edytuj tę stronę na GitHubie</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Coś się nie zgadza lub czegoś brakuje? Daj nam znać</a>
+      </div>
+      <nav class="pager" aria-label="Poprzednia i następna strona">
+        <a class="pager__prev" href="/pl/docs/integrations/calendar-feeds" rel="prev"><span>Wstecz</span><b>Kanały kalendarza</b></a>
+        <a class="pager__next" href="/pl/docs/integrations/assistant" rel="next"><span>Dalej</span><b>Asystent (Ollama)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Na tej stronie">
+    <p class="toc__title">Na tej stronie</p>
+    <nav><ul><li class="l2"><a href="#start-from-a-calendar-view">Zacznij od widoku kalendarza</a></li><li class="l2"><a href="#connect-google-calendar">Łączenie z Kalendarzem Google</a></li><li class="l2"><a href="#icloud-fastmail-nextcloud-and-other-caldav-servers">iCloud, Fastmail, Nextcloud i inne serwery CalDAV</a></li><li class="l2"><a href="#what-syncs">Co jest synchronizowane</a></li><li class="l2"><a href="#events-as-tasks">Wydarzenia jako zadania</a></li><li class="l2"><a href="#questions">Pytania</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nic nie znaleziono dla „{q}”. Spróbuj innego słowa albo &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;zapytaj na GitHubie&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Przeszukaj dokumentację">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Szukaj w dokumentacji, np. powtarzanie, synchronizacja, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Przeszukaj dokumentację"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Zacznij pisać, aby przeszukać wszystkie strony, albo przejdź do sekcji:</p>
+        <div class="search__quick"><a href="/pl/docs/getting-started">Pierwsze kroki</a><a href="/pl/docs/tasks">Zadania</a><a href="/pl/docs/organize">Porządkowanie</a><a href="/pl/docs/views">Widoki</a><a href="/pl/docs/focus">Skupienie i tryb gry</a><a href="/pl/docs/sync">Synchronizacja i udostępnianie</a><a href="/pl/docs/integrations">Integracje</a><a href="/pl/docs/data">Twoje dane</a><a href="/pl/docs/customize">Dostosowywanie</a><a href="/pl/docs/help">Uzyskaj pomoc</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Bezpłatne i otwarte oprogramowanie na licencji MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/pl/docs">Dokumentacja</a>
+      <a href="/pl/docs/help">Uzyskaj pomoc</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Wyślij opinię</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Wydania</a>
+      <a href="/feature-gaps">Brakujące funkcje</a>
+      <a href="/trust">Prywatność i zaufanie</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Język"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Polski</span></summary><ul><li><a href="/docs/integrations/google-calendar" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/google-calendar" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/google-calendar" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/google-calendar" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/google-calendar" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/google-calendar" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/google-calendar" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/google-calendar" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/google-calendar" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/google-calendar" hreflang="pl" lang="pl" aria-current="true">Polski</a></li><li><a href="/pt-br/docs/integrations/google-calendar" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/google-calendar" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/google-calendar" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/google-calendar" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/google-calendar" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/google-calendar" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/google-calendar" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/google-calendar" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/google-calendar" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/google-calendar" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/google-calendar" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

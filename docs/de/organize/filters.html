@@ -1,0 +1,51 @@
+<!--
+title: Filter und die Abfragesprache
+nav: Gespeicherte Filter
+seo: Gespeicherte Filter und die Abfragesprache für Filter
+description: Speichere jede Suche als Liste in der Seitenleiste, mit Termin, Frist, Priorität, Projekt, Schlagwort und Zuständigen, verknüpft mit und, oder, nicht.
+-->
+<p>Ein Filter ist eine gespeicherte Suche, die in der Seitenleiste wie eine eigene Liste erscheint: <em>dringende Arbeit</em>, <em>wartet auf andere</em>, <em>schnelle Erfolge</em>. Seine Aufgaben stammen aus allen Projekten und aktualisieren sich, wenn sich Aufgaben ändern.</p>
+
+<h2>Einen Filter anlegen</h2>
+<ol class="steps">
+<li>Klicke in der Seitenleiste auf <span class="path">+ Filter</span>.</li>
+<li>Gib ihm einen Namen und tippe eine Abfrage ein. Der Dialog zählt beim Tippen die passenden Aufgaben.</li>
+<li>Oder beginne mit einem fertigen Filter: <span class="path">Dringend</span>, <span class="path">Diese Woche</span>, <span class="path">Bald fällige Fristen</span>, <span class="path">Schnelle Erfolge</span>, <span class="path">Ohne Datum</span>, <span class="path">Wartet</span> oder <span class="path">Mir zugewiesen</span>.</li>
+<li>Klicke auf <span class="path">Filter speichern</span>.</li>
+</ol>
+<figure><img src="/assets/docs/filter-editor.webp" alt="Der Dialog „Neuer Filter“ mit einem Namen, der Abfrage (today | overdue) &amp; p1, der Anzahl passender Aufgaben, der Syntaxhilfe und fertigen Filtern" style="width:min(100%,560px)"></figure>
+<p>Klicke in der Seitenleiste mit der rechten Maustaste auf einen Filter, um <span class="path">Filter bearbeiten</span> oder <span class="path">Filter löschen</span> zu wählen. Filter funktionieren auch in der <a href="/docs/integrations/command-line">Befehlszeile</a> (<code>dolisty list "@work &amp; p1"</code>) und in <a href="/docs/integrations/claude-mcp">Claude</a>.</p>
+
+<h2>Die Abfragesprache</h2>
+<p>Verknüpfe Bedingungen mit <code>&amp;</code> (und), <code>|</code> (oder) und <code>!</code> (nicht), und gruppiere sie mit Klammern. Wie die Schnelleingabe verwendet auch die Abfragesprache in jeder Sprache der Oberfläche englische Wörter.</p>
+<table>
+<thead><tr><th>Bedingung</th><th>Findet</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tomorrow</code>, <code>overdue</code>, <code>no date</code></td><td>Nach Fälligkeitsdatum</td></tr>
+<tr><td><code>next 7 days</code>, <code>this week</code></td><td>In diesem Zeitraum fällig</td></tr>
+<tr><td><code>date: friday</code>, <code>date before: 20.12.</code>, <code>date after: today</code></td><td>Fällig an, vor oder nach einem Datum</td></tr>
+<tr><td><code>deadline</code>, <code>no deadline</code>, <code>deadline before: friday</code></td><td>Nach Frist</td></tr>
+<tr><td><code>p1</code> … <code>p4</code>, <code>no priority</code></td><td>Nach Priorität</td></tr>
+<tr><td><code>#Project</code>, <code>/Section</code></td><td>In einem Projekt oder Abschnitt</td></tr>
+<tr><td><code>@tag</code>, <code>no tags</code></td><td>Nach Schlagwort</td></tr>
+<tr><td><code>assigned to me</code>, <code>assigned: Anna</code>, <code>+Anna</code>, <code>assigned</code>, <code>unassigned</code></td><td>Nach zuständiger Person, in <a href="/docs/sync/shared-projects">geteilten Projekten</a></td></tr>
+<tr><td><code>recurring</code>, <code>someday</code>, <code>subtask</code></td><td>Wiederkehrend, geparkt oder Unteraufgaben</td></tr>
+<tr><td><code>has notes</code>, <code>has files</code>, <code>has comments</code></td><td>Aufgaben mit Notizen, Dateien oder Kommentaren</td></tr>
+<tr><td><code>has time</code>, <code>no time</code>, <code>duration</code></td><td>Mit oder ohne Uhrzeit, mit Dauer</td></tr>
+<tr><td><code>completed</code></td><td>Erledigte Aufgaben (sonst nur offene)</td></tr>
+<tr><td><code>search: words</code> oder beliebige andere Wörter</td><td>Aufgaben, deren Titel oder Notizen sie enthalten</td></tr>
+</tbody>
+</table>
+
+<h2>Beispiele</h2>
+<table>
+<thead><tr><th>Abfrage</th><th>Zeigt</th></tr></thead>
+<tbody>
+<tr><td><code>(today | overdue) &amp; p1</code></td><td>Dringend und wichtig, jetzt</td></tr>
+<tr><td><code>@work &amp; !#Errands</code></td><td>Aufgaben mit dem Schlagwort „work“ außerhalb des Projekts Errands</td></tr>
+<tr><td><code>deadline before: next week &amp; !completed</code></td><td>Anstehende Fristen</td></tr>
+<tr><td><code>duration &amp; no date</code></td><td>Aufgaben mit Dauer, die noch eingeplant werden müssen</td></tr>
+<tr><td><code>@waiting | assigned: Mira</code></td><td>Worauf du wartest</td></tr>
+<tr><td><code>no date &amp; no priority &amp; !someday</code></td><td>Aufgaben, die sich noch niemand angesehen hat</td></tr>
+</tbody>
+</table>

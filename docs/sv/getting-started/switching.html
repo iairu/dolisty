@@ -1,0 +1,33 @@
+<!--
+title: Flytta från en annan app
+seo: Byt till Dolisty från Todoist, TickTick eller To Do
+description: Ta med dina uppgifter till Dolisty från Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, en kalender eller en lista, med deluppgifter och upprepningar.
+-->
+<p>Dolisty kan importera från de flesta att-göra-appar, så du kan byta utan att skriva in allt igen. Allt går via <span class="path">Inställningar → Data → Importera…</span> (eller <code>dolisty import &lt;file&gt;</code> på <a href="/docs/integrations/command-line">kommandoraden</a>), som känner igen filen av sig själv. Importerade uppgifter läggs till bland dem du redan har; ingenting ersätts.</p>
+
+<table>
+<thead><tr><th>Från</th><th>Exportera där</th><th>Det här följer med</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>För varje projekt: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Uppgifter, deluppgifter, avsnitt, prioriteter, etiketter, datum och upprepningar</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Listor, mappar, etiketter, deluppgifter, prioriteter, datum och upprepningar</td></tr>
+<tr><td>Microsoft To Do och Outlook</td><td>Outlooks <span class="path">Import and Export → Export to a file → CSV</span> för mappen Uppgifter</td><td>Titlar, förfallodatum, anteckningar, kategorier och listor</td></tr>
+<tr><td>Any.do</td><td>CSV-exporten i Any.dos inställningar</td><td>Titlar, förfallodatum och anteckningar</td></tr>
+<tr><td>Things 3, Apple Påminnelser, Google Tasks, anteckningsappar</td><td>Markera uppgifterna och kopiera dem</td><td>Klistra in i inmatningsfältet: en uppgift per rad, indragna rader blir deluppgifter</td></tr>
+<tr><td>Valfri kalender</td><td>En <code>.ics</code>-fil</td><td>Att göra-poster och händelser som uppgifter med datum</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Inställningar → Data → Exportera JSON</span></td><td>Allt</td></tr>
+<tr><td>Ett kalkylark</td><td>Spara som CSV med en kolumn som heter <em>title</em>, <em>task</em>, <em>name</em> eller <em>subject</em></td><td>Titlar, plus förfallodatum, tid, prioritet, etiketter, anteckningar och slutfört-status när de kolumnerna finns</td></tr>
+</tbody>
+</table>
+
+<p>Se <a href="/docs/data/import">Import</a> för detaljer om varje format.</p>
+
+<h2>Saker som fungerar annorlunda</h2>
+<ul>
+<li><b>Inget konto.</b> Dina uppgifter finns i en fil på din enhet. Om du vill använda flera enheter ställer du in <a href="/docs/sync">synk</a>.</li>
+<li><b>Labels är etiketter.</b> Skriv dem som <code>@tag</code>. Flera etiketter filtrerar tillsammans från sidofältet.</li>
+<li><b>Prioriteterna går från p1 (högst) till p4 (ingen),</b> som i Todoist. TickTicks hög, medel och låg blir p1, p2 och p3.</li>
+<li><b>Deadlines är skilda från förfallodatum.</b> Skriv en deadline inom klammerparenteser: <code>{friday}</code>.</li>
+<li><b>Snabbtillägget liknar Todoists.</b> Se <a href="/docs/tasks/quick-add">Snabbtillägg</a> för skillnaderna.</li>
+</ul>
+
+<p>Jämförelsesidorna för <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> och <a href="https://dolisty.app/vs/any-do">Any.do</a> visar vad Dolisty har och saknar jämfört med var och en.</p>

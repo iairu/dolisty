@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr" data-docs="/tr/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty sorun giderme ve sık sorulan sorular · Dolisty Belgeleri</title>
+<meta name="description" content="Sık sorulan Dolisty sorularının yanıtları: kurulum uyarıları, gelmeyen hatırlatıcılar, bağlanmayan eşitleme, PowerShell'de dolisty, web uygulamasında kaybolan görevler.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/help/troubleshooting">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/help/troubleshooting">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/help/troubleshooting">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/help/troubleshooting">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/help/troubleshooting">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/help/troubleshooting">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/help/troubleshooting">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/help/troubleshooting">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/help/troubleshooting">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/help/troubleshooting">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Dolisty sorun giderme ve sık sorulan sorular · Dolisty Belgeleri">
+<meta property="og:description" content="Sık sorulan Dolisty sorularının yanıtları: kurulum uyarıları, gelmeyen hatırlatıcılar, bağlanmayan eşitleme, PowerShell'de dolisty, web uygulamasında kaybolan görevler.">
+<meta property="og:url" content="https://dolisty.app/tr/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty belgeleri: Windows, Mac, Linux, Android, iPhone ve web'de her özellik için kılavuzlar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty sorun giderme ve sık sorulan sorular · Dolisty Belgeleri">
+<meta name="twitter:description" content="Sık sorulan Dolisty sorularının yanıtları: kurulum uyarıları, gelmeyen hatırlatıcılar, bağlanmayan eşitleme, PowerShell'de dolisty, web uygulamasında kaybolan görevler.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/tr/docs/help/troubleshooting#page","url":"https://dolisty.app/tr/docs/help/troubleshooting","name":"Sorun giderme ve SSS","headline":"Sorun giderme ve SSS","description":"Sık sorulan Dolisty sorularının yanıtları: kurulum uyarıları, gelmeyen hatırlatıcılar, bağlanmayan eşitleme, PowerShell'de dolisty, web uygulamasında kaybolan görevler.","inLanguage":"tr","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/help/troubleshooting#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Belgeler","item":"https://dolisty.app/tr/docs"},{"@type":"ListItem","position":3,"name":"Yardım alın","item":"https://dolisty.app/tr/docs/help"},{"@type":"ListItem","position":4,"name":"Sorun giderme","item":"https://dolisty.app/tr/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows \"Windows bilgisayarınızı korudu\" diyor. Dolisty güvenli mi?","acceptedAnswer":{"@type":"Answer","text":"Kurulum dosyası henüz ücretli bir kod imzalama sertifikasıyla imzalanmadığı için SmartScreen onu tanımıyor. Dosya, GitHub Actions tarafından herkese açık kaynak koddan derlenir. Ek bilgi öğesine, ardından Yine de çalıştır öğesine tıklayın."}},{"@type":"Question","name":"macOS, geliştirici doğrulanamadığı için Dolisty'nin açılamayacağını söylüyor.","acceptedAnswer":{"@type":"Answer","text":"Mac uygulaması henüz noter onaylı değildir. Uygulamalar'da Dolisty'ye sağ tıklayın ve Aç öğesini, ardından yeniden Aç düğmesini seçin. macOS 15 ve sonrasında Sistem Ayarları'nda Gizlilik ve Güvenlik bölümüne gidin ve Dolisty'nin yanındaki Yine de Aç düğmesine tıklayın."}},{"@type":"Question","name":"Android, güncellemeyi eski Dolisty'min üzerine kurmuyor.","acceptedAnswer":{"@type":"Answer","text":"Test sürümleri geçici bir anahtarla imzalandığından daha yeni bir sürüm eskisini güncellemeyebilir. Ayarlar'dan bir JSON yedeği dışa aktarın, Dolisty'yi kaldırın, yeni APK'yı kurun ve yedeği içe aktarın."}},{"@type":"Question","name":"Sideload ettiğim iPhone uygulaması açılmıyor.","acceptedAnswer":{"@type":"Answer","text":"Ücretsiz bir Apple kimliğiyle imzalanan uygulamaların süresi 7 gün sonra dolar. Telefonu bağlayın ve uygulamayı Sideloadly ile yeniden imzalayın (ya da Sideloadly'nin onu Wi-Fi üzerinden yenilemesine izin verin). Görevleriniz korunur."}},{"@type":"Question","name":"PowerShell \"The term 'dolisty' is not recognized\" diyor.","acceptedAnswer":{"@type":"Answer","text":"Yeni bir PowerShell penceresi açın: kurulum sırasında açık olan pencereler yeni PATH'i görmez. Yine olmuyorsa Dolisty'de Ayarlar → Terminal komutu bölümünü açın, dolisty komutunu ekle (veya Onar) öğesine tıklayın ve yeni bir pencere açın. Dolisty 0.5.6 ve öncesi kendini PATH'e eklemiyordu; 0.5.7'ye güncelleyin."}},{"@type":"Question","name":"Mac'te komut satırını nasıl kullanırım?","acceptedAnswer":{"@type":"Answer","text":"Ayarlar → Terminal komutu bölümünü açın ve dolisty komutunu ekle öğesine tıklayın. Bu, uygulamanın içindeki programı /usr/local/bin/dolisty konumuna bağlar ve yönetici parolanızı isteyebilir. Ardından yeni bir Terminal penceresi açın."}},{"@type":"Question","name":"Windows'ta veya Mac'te hatırlatıcılar gelmiyor.","acceptedAnswer":{"@type":"Answer","text":"Sistem ayarlarında Dolisty için bildirimlere izin verildiğini ve Rahatsız Etmeyin ya da Odak modunun kapalı olduğunu kontrol edin. Dolisty'de Ayarlar → Tercihler → Deneme hatırlatıcısı göster hemen bir tane gösterir. Bir görevin size hatırlatabilmesi için bir saati ya da tarihi ve Ayarlar'da belirlenmiş varsayılan bir hatırlatma saati olması gerekir."}},{"@type":"Question","name":"Android'de hatırlatıcılar geç geliyor ya da hiç gelmiyor.","acceptedAnswer":{"@type":"Answer","text":"Dolisty'nin Ayarlar'ında Tam zamanlı hatırlatıcılara izin ver seçeneğini kullanın ve telefonun ayarlarında Dolisty'nin pil kullanımını Kısıtlamasız olarak ayarlayın. Bazı telefonlar pil tasarrufu için uygulamaların alarmlarını durdurur."}},{"@type":"Question","name":"Web uygulaması kapalıyken bana hatırlatmıyor.","acceptedAnswer":{"@type":"Answer","text":"Tarayıcılar kapalı bir sayfanın size hatırlatmasına izin vermez. Web uygulamasını açık tutun (kurulu olduğunda arka planda kalabilir) ya da masaüstü veya telefon uygulamasını kullanın."}},{"@type":"Question","name":"Bilgisayarlarım Wi-Fi eşitlemeyle birbirini bulamıyor.","acceptedAnswer":{"@type":"Answer","text":"İkisinin de tam olarak aynı eşitleme kodunu kullandığını ve aynı ağda olduğunu kontrol edin, özel ağlarda Dolisty'ye güvenlik duvarından izin verin. Ofis ve misafir ağları keşfi çoğu zaman engeller: diğer bilgisayarın adresini Diğer bilgisayarlar altına yazın. Farklı ağlar arasında bulut eşitlemeyi kullanın."}},{"@type":"Question","name":"Dropbox'ta oturum açılamıyor.","acceptedAnswer":{"@type":"Answer","text":"Dropbox, yeni bir uygulamanın kaç kişiye bağlanabileceğini sınırlar. Birkaç dakikada kendi Dropbox uygulamanızı oluşturun ve App key değerini Kendi Dropbox uygulamanızı kullanın altına yapıştırın; bulut eşitleme sayfasına bakın."}},{"@type":"Question","name":"Bulut eşitleme dosyanın okunamadığını söylüyor.","acceptedAnswer":{"@type":"Answer","text":"O cihazdaki parola ifadesi, dosyanın yazıldığı parola ifadesinden farklıdır. Diğer cihazlarınızdakiyle aynı parola ifadesini yazın. Dolisty okuyamadığı bir dosyanın asla üzerine yazmaz."}},{"@type":"Question","name":"Android'de bulut eşitleme var mı?","acceptedAnswer":{"@type":"Answer","text":"Henüz yok. Bilgisayarınızla Wi-Fi eşitlemeyi kullanın ya da telefona bulut eşitlemesi olan web uygulamasını kurun."}},{"@type":"Question","name":"Görevlerim web uygulamasından kayboldu.","acceptedAnswer":{"@type":"Answer","text":"Web uygulaması görevleri tarayıcının depolamasında tutar. Site verilerini temizlemek, gizli bir pencere veya başka bir tarayıcı boş başlar; Safari de web uygulaması Ana Ekranda veya Dock'ta değilse yedi gündür açılmayan sitelerin depolamasını siler. Bir yedeği geri yükleyin ya da başka bir cihazın bir kopya tutması için bulut eşitlemeyi açın."}},{"@type":"Question","name":"Verilerim nerede ve nasıl yedeklerim?","acceptedAnswer":{"@type":"Answer","text":"Tek bir dosyada, data.json: Windows'ta %APPDATA%\\Dolisty, Mac'te ~/Library/Application Support/Dolisty, Linux'ta ~/.local/share/Dolisty içinde. Onu kopyalayın ya da Ayarlar'da Otomatik dışa aktarma'yı açın."}},{"@type":"Question","name":"Yeni bir bilgisayara nasıl geçerim?","acceptedAnswer":{"@type":"Answer","text":"Eskisinde bir JSON yedeği dışa aktarıp yenisinde içe aktarın ya da ikisinde de Wi-Fi veya bulut eşitlemeyi kurup eşitlenmelerini bekleyin."}},{"@type":"Question","name":"Dolisty gerçekten ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. MIT lisansıyla açık kaynaktır; ücretli plan, reklam, hesap ve telemetri yoktur."}},{"@type":"Question","name":"Dolisty App Store'da veya Google Play'de var mı?","acceptedAnswer":{"@type":"Answer","text":"Henüz yok. Android APK'sı ve iPhone IPA'sı indirme sayfasındadır; web uygulaması da her telefonda çalışır."}},{"@type":"Question","name":"Asistan Ollama'nın çalışmadığını söylüyor.","acceptedAnswer":{"@type":"Answer","text":"Ollama'yı ollama.com adresinden kurun, başlatın ve bir model indirin, ardından Yeniden dene öğesine tıklayın. Web uygulamasında, sayfanın onunla konuşabilmesi için Ollama'yı OLLAMA_ORIGINS=https://dolisty.app ile başlatın."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">İçeriğe geç</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/tr/docs">Belgeler</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Belgelerde ara"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Belgelerde ara</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Özellikler</a>
+      <a href="/app/" class="opt">Web uygulaması</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Dil"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Türkçe</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">İndir</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Belgeler menüsü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Belge bölümleri">
+    <div class="tabs__in">
+      <a href="/tr/docs/getting-started">Başlarken</a>
+      <a href="/tr/docs/tasks">Görevler</a>
+      <a href="/tr/docs/organize">Düzenleme</a>
+      <a href="/tr/docs/views">Görünümler</a>
+      <a href="/tr/docs/focus">Odak ve oyun modu</a>
+      <a href="/tr/docs/sync">Eşitleme ve paylaşım</a>
+      <a href="/tr/docs/integrations">Entegrasyonlar</a>
+      <a href="/tr/docs/data">Verileriniz</a>
+      <a href="/tr/docs/customize">Özelleştirme</a>
+      <a href="/tr/docs/help" aria-current="true">Yardım alın</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Belgeler">
+    <nav>
+<a class="side__home" href="/tr/docs">Belgeler ana sayfası</a>
+<details class="side__sec"><summary>Başlarken</summary><ul><li><a href="/tr/docs/getting-started">Genel bakış</a></li><li><a href="/tr/docs/getting-started/install">Dolisty'yi kurun</a></li><li><a href="/tr/docs/getting-started/first-steps">İlk on dakikanız</a></li><li><a href="/tr/docs/getting-started/web-app">Web uygulaması</a></li><li><a href="/tr/docs/getting-started/phone-apps">Telefon uygulamaları</a></li><li><a href="/tr/docs/getting-started/switching">Başka bir uygulamadan geçiş</a></li></ul></details>
+<details class="side__sec"><summary>Görevler</summary><ul><li><a href="/tr/docs/tasks">Genel bakış</a></li><li><a href="/tr/docs/tasks/quick-add">Hızlı ekleme</a></li><li><a href="/tr/docs/tasks/task-window">Görev penceresi</a></li><li><a href="/tr/docs/tasks/subtasks-and-mind-map">Alt görevler ve zihin haritası</a></li><li><a href="/tr/docs/tasks/dates-and-repeats">Tarihler ve tekrarlar</a></li><li><a href="/tr/docs/tasks/reminders">Hatırlatıcılar</a></li><li><a href="/tr/docs/tasks/notes-files-comments">Notlar, dosyalar ve yorumlar</a></li><li><a href="/tr/docs/tasks/bulk-undo-history">Toplu düzenleme, geri alma ve geçmiş</a></li><li><a href="/tr/docs/tasks/templates">Şablonlar</a></li></ul></details>
+<details class="side__sec"><summary>Düzenleme</summary><ul><li><a href="/tr/docs/organize">Genel bakış</a></li><li><a href="/tr/docs/organize/smart-views">Akıllı görünümler</a></li><li><a href="/tr/docs/organize/projects-and-sections">Projeler, bölümler ve gruplar</a></li><li><a href="/tr/docs/organize/tags">Etiketler</a></li><li><a href="/tr/docs/organize/filters">Kayıtlı filtreler</a></li></ul></details>
+<details class="side__sec"><summary>Görünümler</summary><ul><li><a href="/tr/docs/views">Genel bakış</a></li><li><a href="/tr/docs/views/list">Liste görünümü</a></li><li><a href="/tr/docs/views/board">Pano görünümü</a></li><li><a href="/tr/docs/views/calendar">Takvim görünümü</a></li><li><a href="/tr/docs/views/matrix">Öncelik matrisi</a></li><li><a href="/tr/docs/views/timeline">Zaman çizelgesi</a></li><li><a href="/tr/docs/views/plan-my-day">Günümü planla</a></li></ul></details>
+<details class="side__sec"><summary>Odak ve oyun modu</summary><ul><li><a href="/tr/docs/focus">Genel bakış</a></li><li><a href="/tr/docs/focus/focus-timer">Odak zamanlayıcısı</a></li><li><a href="/tr/docs/focus/habits">Alışkanlıklar</a></li><li><a href="/tr/docs/focus/karma">Karma ve başarılar</a></li><li><a href="/tr/docs/focus/statistics">İstatistikler</a></li></ul></details>
+<details class="side__sec"><summary>Eşitleme ve paylaşım</summary><ul><li><a href="/tr/docs/sync">Genel bakış</a></li><li><a href="/tr/docs/sync/wifi-sync">Wi-Fi eşitleme</a></li><li><a href="/tr/docs/sync/cloud-sync">Bulut eşitleme</a></li><li><a href="/tr/docs/sync/shared-projects">Paylaşılan projeler</a></li></ul></details>
+<details class="side__sec"><summary>Entegrasyonlar</summary><ul><li><a href="/tr/docs/integrations">Genel bakış</a></li><li><a href="/tr/docs/integrations/integrations-page">Entegrasyonlar sayfası <span class="dot-new" title="yeni">yeni</span></a></li><li><a href="/tr/docs/integrations/calendar-feeds">Takvim akışları</a></li><li><a href="/tr/docs/integrations/google-calendar">Google Calendar eşitlemesi <span class="dot-new" title="yeni">yeni</span></a></li><li><a href="/tr/docs/integrations/assistant">Asistan (Ollama)</a></li><li><a href="/tr/docs/integrations/claude-mcp">Yapay zekâ uygulamaları (MCP)</a></li><li><a href="/tr/docs/integrations/webhooks">Webhook'lar <span class="dot-new" title="yeni">yeni</span></a></li><li><a href="/tr/docs/integrations/save-from-other-apps">Diğer uygulamalardan kaydetme</a></li><li><a href="/tr/docs/integrations/command-line">Komut satırı</a></li></ul></details>
+<details class="side__sec"><summary>Verileriniz</summary><ul><li><a href="/tr/docs/data">Genel bakış</a></li><li><a href="/tr/docs/data/import">İçe aktarma</a></li><li><a href="/tr/docs/data/export-and-backups">Dışa aktarma ve yedekler</a></li><li><a href="/tr/docs/data/privacy">Veri konumu ve gizlilik</a></li></ul></details>
+<details class="side__sec"><summary>Özelleştirme</summary><ul><li><a href="/tr/docs/customize">Genel bakış</a></li><li><a href="/tr/docs/customize/themes-and-appearance">Temalar ve görünüm</a></li><li><a href="/tr/docs/customize/languages">Diller</a></li><li><a href="/tr/docs/customize/keyboard-shortcuts">Klavye kısayolları</a></li><li><a href="/tr/docs/customize/settings">Ayarlar başvurusu</a></li></ul></details>
+<details class="side__sec" open><summary>Yardım alın</summary><ul><li><a href="/tr/docs/help">Genel bakış</a></li><li><a href="/tr/docs/help/troubleshooting" aria-current="page">Sorun giderme</a></li><li><a href="/tr/docs/help/whats-new">Yenilikler</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="İçerik haritası"><ol><li><a href="/">Dolisty</a></li><li><a href="/tr/docs">Belgeler</a></li><li><a href="/tr/docs/help">Yardım alın</a></li><li><span aria-current="page">Sorun giderme</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Sorun giderme ve SSS</h1>
+        <p class="lede">Sık sorulan Dolisty sorularının yanıtları: kurulum uyarıları, gelmeyen hatırlatıcılar, bağlanmayan eşitleme, PowerShell'de dolisty, web uygulamasında kaybolan görevler.</p>
+      </header>
+      <div class="prose">
+<p>En sık sorulan sorular ve çözümleri. Sorunuz burada yoksa <a href="/tr/docs/help">GitHub'da bir issue açın</a>.</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>Kurulum</h2>
+<details class="faq"><summary>Windows "Windows bilgisayarınızı korudu" diyor. Dolisty güvenli mi?</summary>
+<p>Kurulum dosyası henüz ücretli bir kod imzalama sertifikasıyla imzalanmadığı için SmartScreen onu tanımıyor. Dosya, GitHub Actions tarafından herkese açık kaynak koddan derlenir. <b>Ek bilgi</b> öğesine, ardından <b>Yine de çalıştır</b> öğesine tıklayın.</p></details>
+<details class="faq"><summary>macOS, geliştirici doğrulanamadığı için Dolisty'nin açılamayacağını söylüyor.</summary>
+<p>Mac uygulaması henüz noter onaylı değildir. Uygulamalar'da Dolisty'ye sağ tıklayın ve <b>Aç</b> öğesini, ardından yeniden <b>Aç</b> düğmesini seçin. macOS 15 ve sonrasında Sistem Ayarları'nda Gizlilik ve Güvenlik bölümüne gidin ve Dolisty'nin yanındaki <b>Yine de Aç</b> düğmesine tıklayın.</p></details>
+<details class="faq"><summary>Android, güncellemeyi eski Dolisty'min üzerine kurmuyor.</summary>
+<p>Test sürümleri geçici bir anahtarla imzalandığından daha yeni bir sürüm eskisini güncellemeyebilir. Ayarlar'dan bir JSON yedeği dışa aktarın, Dolisty'yi kaldırın, yeni APK'yı kurun ve yedeği içe aktarın.</p></details>
+<details class="faq"><summary>Sideload ettiğim iPhone uygulaması açılmıyor.</summary>
+<p>Ücretsiz bir Apple kimliğiyle imzalanan uygulamaların süresi 7 gün sonra dolar. Telefonu bağlayın ve uygulamayı Sideloadly ile yeniden imzalayın (ya da Sideloadly'nin onu Wi-Fi üzerinden yenilemesine izin verin). Görevleriniz korunur.</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Komut satırı</h2>
+<details class="faq"><summary>PowerShell "The term 'dolisty' is not recognized" diyor.</summary>
+<p>Yeni bir PowerShell penceresi açın: kurulum sırasında açık olan pencereler yeni PATH'i görmez. Yine olmuyorsa Dolisty'de Ayarlar → Terminal komutu bölümünü açın, dolisty komutunu ekle (veya Onar) öğesine tıklayın ve yeni bir pencere açın. Dolisty 0.5.6 ve öncesi kendini PATH'e eklemiyordu; 0.5.7'ye güncelleyin.</p></details>
+<details class="faq"><summary>Mac'te komut satırını nasıl kullanırım?</summary>
+<p>Ayarlar → Terminal komutu bölümünü açın ve dolisty komutunu ekle öğesine tıklayın. Bu, uygulamanın içindeki programı <code>/usr/local/bin/dolisty</code> konumuna bağlar ve yönetici parolanızı isteyebilir. Ardından yeni bir Terminal penceresi açın.</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>Hatırlatıcılar</h2>
+<details class="faq"><summary>Windows'ta veya Mac'te hatırlatıcılar gelmiyor.</summary>
+<p>Sistem ayarlarında Dolisty için bildirimlere izin verildiğini ve Rahatsız Etmeyin ya da Odak modunun kapalı olduğunu kontrol edin. Dolisty'de Ayarlar → Tercihler → Deneme hatırlatıcısı göster hemen bir tane gösterir. Bir görevin size hatırlatabilmesi için bir saati ya da tarihi ve Ayarlar'da belirlenmiş varsayılan bir hatırlatma saati olması gerekir.</p></details>
+<details class="faq"><summary>Android'de hatırlatıcılar geç geliyor ya da hiç gelmiyor.</summary>
+<p>Dolisty'nin Ayarlar'ında Tam zamanlı hatırlatıcılara izin ver seçeneğini kullanın ve telefonun ayarlarında Dolisty'nin pil kullanımını Kısıtlamasız olarak ayarlayın. Bazı telefonlar pil tasarrufu için uygulamaların alarmlarını durdurur.</p></details>
+<details class="faq"><summary>Web uygulaması kapalıyken bana hatırlatmıyor.</summary>
+<p>Tarayıcılar kapalı bir sayfanın size hatırlatmasına izin vermez. Web uygulamasını açık tutun (kurulu olduğunda arka planda kalabilir) ya da masaüstü veya telefon uygulamasını kullanın.</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>Eşitleme</h2>
+<details class="faq"><summary>Bilgisayarlarım Wi-Fi eşitlemeyle birbirini bulamıyor.</summary>
+<p>İkisinin de tam olarak aynı eşitleme kodunu kullandığını ve aynı ağda olduğunu kontrol edin, özel ağlarda Dolisty'ye güvenlik duvarından izin verin. Ofis ve misafir ağları keşfi çoğu zaman engeller: diğer bilgisayarın adresini Diğer bilgisayarlar altına yazın. Farklı ağlar arasında bulut eşitlemeyi kullanın.</p></details>
+<details class="faq"><summary>Dropbox'ta oturum açılamıyor.</summary>
+<p>Dropbox, yeni bir uygulamanın kaç kişiye bağlanabileceğini sınırlar. Birkaç dakikada kendi Dropbox uygulamanızı oluşturun ve App key değerini Kendi Dropbox uygulamanızı kullanın altına yapıştırın; bulut eşitleme sayfasına bakın.</p></details>
+<details class="faq"><summary>Bulut eşitleme dosyanın okunamadığını söylüyor.</summary>
+<p>O cihazdaki parola ifadesi, dosyanın yazıldığı parola ifadesinden farklıdır. Diğer cihazlarınızdakiyle aynı parola ifadesini yazın. Dolisty okuyamadığı bir dosyanın asla üzerine yazmaz.</p></details>
+<details class="faq"><summary>Android'de bulut eşitleme var mı?</summary>
+<p>Henüz yok. Bilgisayarınızla Wi-Fi eşitlemeyi kullanın ya da telefona bulut eşitlemesi olan web uygulamasını kurun.</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>Veriler</h2>
+<details class="faq"><summary>Görevlerim web uygulamasından kayboldu.</summary>
+<p>Web uygulaması görevleri tarayıcının depolamasında tutar. Site verilerini temizlemek, gizli bir pencere veya başka bir tarayıcı boş başlar; Safari de web uygulaması Ana Ekranda veya Dock'ta değilse yedi gündür açılmayan sitelerin depolamasını siler. Bir yedeği geri yükleyin ya da başka bir cihazın bir kopya tutması için bulut eşitlemeyi açın.</p></details>
+<details class="faq"><summary>Verilerim nerede ve nasıl yedeklerim?</summary>
+<p>Tek bir dosyada, data.json: Windows'ta %APPDATA%\Dolisty, Mac'te ~/Library/Application Support/Dolisty, Linux'ta ~/.local/share/Dolisty içinde. Onu kopyalayın ya da Ayarlar'da Otomatik dışa aktarma'yı açın.</p></details>
+<details class="faq"><summary>Yeni bir bilgisayara nasıl geçerim?</summary>
+<p>Eskisinde bir JSON yedeği dışa aktarıp yenisinde içe aktarın ya da ikisinde de Wi-Fi veya bulut eşitlemeyi kurup eşitlenmelerini bekleyin.</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>Diğer her şey</h2>
+<details class="faq"><summary>Dolisty gerçekten ücretsiz mi?</summary>
+<p>Evet. MIT lisansıyla açık kaynaktır; ücretli plan, reklam, hesap ve telemetri yoktur.</p></details>
+<details class="faq"><summary>Dolisty App Store'da veya Google Play'de var mı?</summary>
+<p>Henüz yok. Android APK'sı ve iPhone IPA'sı indirme sayfasındadır; web uygulaması da her telefonda çalışır.</p></details>
+<details class="faq"><summary>Asistan Ollama'nın çalışmadığını söylüyor.</summary>
+<p>Ollama'yı ollama.com adresinden kurun, başlatın ve bir model indirin, ardından Yeniden dene öğesine tıklayın. Web uygulamasında, sayfanın onunla konuşabilmesi için Ollama'yı OLLAMA_ORIGINS=https://dolisty.app ile başlatın.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Güncellenme: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/tr/help/troubleshooting.html">Bu sayfayı GitHub'da düzenleyin</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Yanlış veya eksik bir şey mi var? Bize bildirin</a>
+      </div>
+      <nav class="pager" aria-label="Önceki ve sonraki sayfa">
+        <a class="pager__prev" href="/tr/docs/help" rel="prev"><span>Önceki</span><b>Yardım alın</b></a>
+        <a class="pager__next" href="/tr/docs/help/whats-new" rel="next"><span>Sonraki</span><b>Yenilikler</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Bu sayfada">
+    <p class="toc__title">Bu sayfada</p>
+    <nav><ul><li class="l2"><a href="#installing">Kurulum</a></li><li class="l2"><a href="#command-line">Komut satırı</a></li><li class="l2"><a href="#reminders">Hatırlatıcılar</a></li><li class="l2"><a href="#sync">Eşitleme</a></li><li class="l2"><a href="#data">Veriler</a></li><li class="l2"><a href="#everything-else">Diğer her şey</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” için bir şey bulunamadı. Başka bir sözcük deneyin veya &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub'da sorun&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Belgelerde ara">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Belgelerde arayın, ör. tekrar, eşitleme, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Belgelerde ara"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Tüm sayfalarda aramak için yazın veya bir bölüme gidin:</p>
+        <div class="search__quick"><a href="/tr/docs/getting-started">Başlarken</a><a href="/tr/docs/tasks">Görevler</a><a href="/tr/docs/organize">Düzenleme</a><a href="/tr/docs/views">Görünümler</a><a href="/tr/docs/focus">Odak ve oyun modu</a><a href="/tr/docs/sync">Eşitleme ve paylaşım</a><a href="/tr/docs/integrations">Entegrasyonlar</a><a href="/tr/docs/data">Verileriniz</a><a href="/tr/docs/customize">Özelleştirme</a><a href="/tr/docs/help">Yardım alın</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT lisansıyla ücretsiz ve açık kaynak.</span>
+    <nav aria-label="Footer">
+      <a href="/tr/docs">Belgeler</a>
+      <a href="/tr/docs/help">Yardım alın</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Geri bildirim gönderin</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Sürümler</a>
+      <a href="/feature-gaps">Eksik özellikler</a>
+      <a href="/trust">Gizlilik ve güven</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Dil"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Türkçe</span></summary><ul><li><a href="/docs/help/troubleshooting" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/help/troubleshooting" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/help/troubleshooting" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/help/troubleshooting" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/help/troubleshooting" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/help/troubleshooting" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/help/troubleshooting" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/help/troubleshooting" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/help/troubleshooting" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/help/troubleshooting" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/help/troubleshooting" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/help/troubleshooting" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/help/troubleshooting" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/help/troubleshooting" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/help/troubleshooting" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/help/troubleshooting" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ru/docs/help/troubleshooting" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/help/troubleshooting" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/help/troubleshooting" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/help/troubleshooting" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/help/troubleshooting" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl" data-docs="/nl/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een privé-AI-assistent voor je taken met Ollama · Dolisty-documentatie</title>
+<meta name="description" content="Chat met een lokaal AI-model via Ollama: het stelt taken voor, verzet en bewerkt ze en voegt subtaken toe nadat jij goedkeurt. Niets verlaat je netwerk.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/nl/docs/integrations/assistant">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/integrations/assistant">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/integrations/assistant">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/integrations/assistant">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/integrations/assistant">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/integrations/assistant">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/integrations/assistant">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/integrations/assistant">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/integrations/assistant">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/integrations/assistant">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/integrations/assistant">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/integrations/assistant">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/integrations/assistant">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/integrations/assistant">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/integrations/assistant">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/integrations/assistant">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/integrations/assistant">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/integrations/assistant">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/integrations/assistant">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/integrations/assistant">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/assistant">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Een privé-AI-assistent voor je taken met Ollama · Dolisty-documentatie">
+<meta property="og:description" content="Chat met een lokaal AI-model via Ollama: het stelt taken voor, verzet en bewerkt ze en voegt subtaken toe nadat jij goedkeurt. Niets verlaat je netwerk.">
+<meta property="og:url" content="https://dolisty.app/nl/docs/integrations/assistant">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty-documentatie: handleidingen voor elke functie op Windows, Mac, Linux, Android, iPhone en het web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Een privé-AI-assistent voor je taken met Ollama · Dolisty-documentatie">
+<meta name="twitter:description" content="Chat met een lokaal AI-model via Ollama: het stelt taken voor, verzet en bewerkt ze en voegt subtaken toe nadat jij goedkeurt. Niets verlaat je netwerk.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/nl/docs/integrations/assistant#page","url":"https://dolisty.app/nl/docs/integrations/assistant","name":"Assistent (Ollama)","headline":"Assistent (Ollama)","description":"Chat met een lokaal AI-model via Ollama: het stelt taken voor, verzet en bewerkt ze en voegt subtaken toe nadat jij goedkeurt. Niets verlaat je netwerk.","inLanguage":"nl","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/integrations/assistant#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Documentatie","item":"https://dolisty.app/nl/docs"},{"@type":"ListItem","position":3,"name":"Integraties","item":"https://dolisty.app/nl/docs/integrations"},{"@type":"ListItem","position":4,"name":"Assistent (Ollama)","item":"https://dolisty.app/nl/docs/integrations/assistant"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Naar de inhoud</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/nl/docs">Documentatie</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Zoeken in de documentatie"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoeken in de documentatie</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Functies</a>
+      <a href="/app/" class="opt">Webapp</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Downloaden</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentatiemenu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Onderdelen van de documentatie">
+    <div class="tabs__in">
+      <a href="/nl/docs/getting-started">Aan de slag</a>
+      <a href="/nl/docs/tasks">Taken</a>
+      <a href="/nl/docs/organize">Ordenen</a>
+      <a href="/nl/docs/views">Weergaven</a>
+      <a href="/nl/docs/focus">Focus en spelmodus</a>
+      <a href="/nl/docs/sync">Synchroniseren en delen</a>
+      <a href="/nl/docs/integrations" aria-current="true">Integraties</a>
+      <a href="/nl/docs/data">Je gegevens</a>
+      <a href="/nl/docs/customize">Aanpassen</a>
+      <a href="/nl/docs/help">Hulp krijgen</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentatie">
+    <nav>
+<a class="side__home" href="/nl/docs">Startpagina van de documentatie</a>
+<details class="side__sec"><summary>Aan de slag</summary><ul><li><a href="/nl/docs/getting-started">Overzicht</a></li><li><a href="/nl/docs/getting-started/install">Dolisty installeren</a></li><li><a href="/nl/docs/getting-started/first-steps">Je eerste tien minuten</a></li><li><a href="/nl/docs/getting-started/web-app">De webapp</a></li><li><a href="/nl/docs/getting-started/phone-apps">Telefoonapps</a></li><li><a href="/nl/docs/getting-started/switching">Overstappen van een andere app</a></li></ul></details>
+<details class="side__sec"><summary>Taken</summary><ul><li><a href="/nl/docs/tasks">Overzicht</a></li><li><a href="/nl/docs/tasks/quick-add">Snel toevoegen</a></li><li><a href="/nl/docs/tasks/task-window">Het taakvenster</a></li><li><a href="/nl/docs/tasks/subtasks-and-mind-map">Subtaken en mindmap</a></li><li><a href="/nl/docs/tasks/dates-and-repeats">Datums en herhalingen</a></li><li><a href="/nl/docs/tasks/reminders">Herinneringen</a></li><li><a href="/nl/docs/tasks/notes-files-comments">Notities, bestanden en opmerkingen</a></li><li><a href="/nl/docs/tasks/bulk-undo-history">Bulkbewerking, ongedaan maken en geschiedenis</a></li><li><a href="/nl/docs/tasks/templates">Sjablonen</a></li></ul></details>
+<details class="side__sec"><summary>Ordenen</summary><ul><li><a href="/nl/docs/organize">Overzicht</a></li><li><a href="/nl/docs/organize/smart-views">Slimme weergaven</a></li><li><a href="/nl/docs/organize/projects-and-sections">Projecten, secties en groepen</a></li><li><a href="/nl/docs/organize/tags">Labels</a></li><li><a href="/nl/docs/organize/filters">Opgeslagen filters</a></li></ul></details>
+<details class="side__sec"><summary>Weergaven</summary><ul><li><a href="/nl/docs/views">Overzicht</a></li><li><a href="/nl/docs/views/list">Lijstweergave</a></li><li><a href="/nl/docs/views/board">Bordweergave</a></li><li><a href="/nl/docs/views/calendar">Agendaweergave</a></li><li><a href="/nl/docs/views/matrix">Prioriteitenmatrix</a></li><li><a href="/nl/docs/views/timeline">Tijdlijn</a></li><li><a href="/nl/docs/views/plan-my-day">Plan mijn dag</a></li></ul></details>
+<details class="side__sec"><summary>Focus en spelmodus</summary><ul><li><a href="/nl/docs/focus">Overzicht</a></li><li><a href="/nl/docs/focus/focus-timer">Focustimer</a></li><li><a href="/nl/docs/focus/habits">Gewoonten</a></li><li><a href="/nl/docs/focus/karma">Karma en prestaties</a></li><li><a href="/nl/docs/focus/statistics">Statistieken</a></li></ul></details>
+<details class="side__sec"><summary>Synchroniseren en delen</summary><ul><li><a href="/nl/docs/sync">Overzicht</a></li><li><a href="/nl/docs/sync/wifi-sync">Synchroniseren via wifi</a></li><li><a href="/nl/docs/sync/cloud-sync">Cloudsynchronisatie</a></li><li><a href="/nl/docs/sync/shared-projects">Gedeelde projecten</a></li></ul></details>
+<details class="side__sec" open><summary>Integraties</summary><ul><li><a href="/nl/docs/integrations">Overzicht</a></li><li><a href="/nl/docs/integrations/integrations-page">Pagina Integraties <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/calendar-feeds">Agendafeeds</a></li><li><a href="/nl/docs/integrations/google-calendar">Synchroniseren met Google Agenda <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/assistant" aria-current="page">Assistent (Ollama)</a></li><li><a href="/nl/docs/integrations/claude-mcp">AI-apps (MCP)</a></li><li><a href="/nl/docs/integrations/webhooks">Webhooks <span class="dot-new" title="nieuw">nieuw</span></a></li><li><a href="/nl/docs/integrations/save-from-other-apps">Save from other apps</a></li><li><a href="/nl/docs/integrations/command-line">Opdrachtregel</a></li></ul></details>
+<details class="side__sec"><summary>Je gegevens</summary><ul><li><a href="/nl/docs/data">Overzicht</a></li><li><a href="/nl/docs/data/import">Importeren</a></li><li><a href="/nl/docs/data/export-and-backups">Exporteren en back-ups</a></li><li><a href="/nl/docs/data/privacy">Opslaglocatie en privacy</a></li></ul></details>
+<details class="side__sec"><summary>Aanpassen</summary><ul><li><a href="/nl/docs/customize">Overzicht</a></li><li><a href="/nl/docs/customize/themes-and-appearance">Thema's en weergave</a></li><li><a href="/nl/docs/customize/languages">Talen</a></li><li><a href="/nl/docs/customize/keyboard-shortcuts">Sneltoetsen</a></li><li><a href="/nl/docs/customize/settings">Overzicht van instellingen</a></li></ul></details>
+<details class="side__sec"><summary>Hulp krijgen</summary><ul><li><a href="/nl/docs/help">Overzicht</a></li><li><a href="/nl/docs/help/troubleshooting">Problemen oplossen</a></li><li><a href="/nl/docs/help/whats-new">Wat is er nieuw</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Kruimelpad"><ol><li><a href="/">Dolisty</a></li><li><a href="/nl/docs">Documentatie</a></li><li><a href="/nl/docs/integrations">Integraties</a></li><li><span aria-current="page">Assistent (Ollama)</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Assistent (Ollama)</h1>
+        <p class="lede">Chat met een lokaal AI-model via Ollama: het stelt taken voor, verzet en bewerkt ze en voegt subtaken toe nadat jij goedkeurt. Niets verlaat je netwerk.</p>
+      </header>
+      <div class="prose">
+<p>Druk op <kbd>A</kbd>, of klik rechtsboven op <span class="path">Assistent</span>, om een chatpaneel te openen. Antwoorden komen van een model dat draait op je eigen <a href="https://ollama.com">Ollama</a>-server, op je computer of in je netwerk, dus niets wat je schrijft en geen enkele taak die het leest, verlaat die server.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="Het assistentpaneel naast Vandaag: het antwoordde met een dagplanning en drie voorgestelde taken, elk met een knop Toevoegen" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="set-up-ollama"><a class="anchor" href="#set-up-ollama" aria-hidden="true" tabindex="-1">#</a>Ollama instellen</h2>
+<ol class="steps">
+<li>Installeer Ollama vanaf <a href="https://ollama.com/download">ollama.com</a> en start het.</li>
+<li>Installeer een model, bijvoorbeeld <code>ollama pull llama3.2</code> (klein en snel) of <code>ollama pull qwen3:8b</code> (beter in plannen).</li>
+<li>Open de assistent in Dolisty. Hij vindt Ollama vanzelf en toont je modellen bovenaan het paneel; kies er een.</li>
+</ol>
+<p>Dolisty zoekt Ollama in deze volgorde:</p>
+<ul>
+<li>Op dezelfde computer (<code>127.0.0.1:11434</code>), of waar <code>OLLAMA_HOST</code> naar wijst.</li>
+<li>In WSL 2, vanuit Windows bereikt via de localhost-doorsturing van WSL, of op het eigen adres van de WSL-machine (start het daarvoor met <code>OLLAMA_HOST=0.0.0.0 ollama serve</code>).</li>
+<li>Ollama voor Windows, als Dolisty zelf in WSL draait.</li>
+<li>Elk ander adres dat je typt in <span class="path">Instellingen → Assistent → Ollama-adres</span>, zoals een computer in je netwerk.</li>
+</ul>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="web">Webapp</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="windows mac linux">Desktop</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android en iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="web"><p class="os-tabs__label">Webapp</p>
+<p>In de webapp moet Ollama de pagina toestaan ermee te praten. Sluit Ollama af en start het met <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (stel op Windows <code>OLLAMA_ORIGINS</code> in bij de omgevingsvariabelen van het systeem en herstart Ollama). Chrome en Edge laten de pagina dan Ollama op dezelfde computer bereiken; Safari doet dat niet.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="windows mac linux"><p class="os-tabs__label">Desktop</p>
+<p>Verder hoef je niets in te stellen: de desktopapp praat rechtstreeks met Ollama.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android en iPhone</p>
+<p>Typ het adres van je Ollama-server (een computer in je netwerk, zoals <code>http://192.168.1.20:11434</code>) in de assistentinstellingen van de app. Start Ollama op die computer met <code>OLLAMA_HOST=0.0.0.0</code>, zodat de telefoon het kan bereiken.</p>
+</div>
+</div>
+<p>Wordt Ollama niet gevonden, dan legt het paneel uit waarom en hoe je dat oplost, met <span class="path">Opnieuw proberen</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="Het assistentpaneel meldt dat Ollama niet draait, met stappen voor Windows, macOS, Linux, WSL en de browser" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="what-it-can-do"><a class="anchor" href="#what-it-can-do" aria-hidden="true" tabindex="-1">#</a>Wat hij kan</h2>
+<p>Het model krijgt de datum van vandaag en je open taken te horen, zodat het er vragen over kan beantwoorden en ermee kan plannen. Het kan alleen wijzigingen aan taken voorstellen als deze instelling aan staat (standaard is dat zo): <span class="path">Instellingen → Assistent → Vertel het model over mijn open taken, zodat het ermee kan plannen</span>.</p>
+<ul>
+<li><b>Nieuwe taken voorstellen.</b> Elke taak gaat door snel toevoegen, dus datums, prioriteiten, projecten en labels erin worden gelezen.</li>
+<li><b>Verzetten</b> <span class="badge-new">Nieuw in 0.5.7</span>: een taak een andere datum en tijd geven, of haar datum weghalen.</li>
+<li><b>Bewerken</b> <span class="badge-new">Nieuw in 0.5.7</span>: een taak hernoemen, haar notities vervangen of wissen, labels toevoegen of verwijderen, haar prioriteit wijzigen, haar naar een project of de Inbox verplaatsen, haar voltooien of verwijderen.</li>
+<li><b>Subtaken toevoegen</b> <span class="badge-new">Nieuw in 0.5.7</span> onder elke taak, gelezen met de syntaxis van snel toevoegen, zodat "Book flights fri p2" een subtaak wordt voor vrijdag met prioriteit 2.</li>
+<li><b>De lijst sorteren</b> (desktop en web).</li>
+</ul>
+
+<h2 id="apply-what-it-proposes"><a class="anchor" href="#apply-what-it-proposes" aria-hidden="true" tabindex="-1">#</a>Voorstellen toepassen</h2>
+<p>De assistent antwoordt in de chat, en elke wijziging die hij voorstelt, verschijnt als regel onder het antwoord, in woorden beschreven, zoals <em>Deadline 2026-12-12 09:00: Reply to Mira about the venue</em>. Elke regel heeft een knop <span class="path">Toepassen</span> (<span class="path">Toevoegen</span> voor nieuwe taken en subtaken), waarop daarna <span class="path">Toegepast</span> of <span class="path">Toegevoegd</span> staat. Bij twee of meer regels past <span class="path">Alles toepassen</span> ze in één keer toe.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="De assistent stelt voor om twee taken te verzetten, een prioriteit te verhogen, notities toe te voegen, een label toe te voegen en twee subtaken toe te voegen, elk met een knop Toepassen of Toevoegen, en Alles toepassen" width="1440" height="900" loading="lazy" decoding="async"><figcaption>"Achterstallige taken opnieuw plannen": elke voorgestelde wijziging wacht op Toepassen.</figcaption></figure>
+<p>Er verandert niets totdat je op een knop drukt, en elke wijziging is één stap om ongedaan te maken (<kbd>Ctrl</kbd> <kbd>Z</kbd>). Vertrouw je hem, vink dan <span class="path">Instellingen → Assistent → Wijzigingen van de assistent zonder vragen toepassen</span> aan; ongedaan maken draait ze nog steeds terug.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="Dezelfde voorstellen na Alles toepassen, elk nu gemarkeerd als Toegepast of Toegevoegd, met de gewijzigde taken in de lijst" width="1440" height="900" loading="lazy" decoding="async"></figure>
+
+<h2 id="things-to-ask"><a class="anchor" href="#things-to-ask" aria-hidden="true" tabindex="-1">#</a>Wat je kunt vragen</h2>
+<ul>
+<li>"Plan mijn dag." (ook een knop bovenaan het paneel)</li>
+<li>"Achterstallige taken opnieuw plannen." (ook een knop bovenaan het paneel)</li>
+<li>"Deel de geopende taak op in subtaken." (open eerst een taak)</li>
+<li>"Zet alles over de lancering op vrijdag en maak het p1."</li>
+<li>"Geef alles wat ik thuis kan doen het label @home."</li>
+<li>"Voeg een notitie toe aan de taak voor de tandarts: verzekeringspas meenemen."</li>
+<li>"Ik moet de badkamer voor maart verbouwen. Stel de taken voor."</li>
+</ul>
+<p><span class="path">Nieuw gesprek</span> begint opnieuw; <span class="path">Sluiten</span> (of <kbd>A</kbd>) verbergt het paneel. <span class="path">Instellingen → Assistent → Assistentpaneel tonen</span> houdt het open.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Instellingen, Assistent: het paneel tonen, Ollama-adres, het model over mijn open taken vertellen, wijzigingen zonder vragen toepassen, en Ollama zoeken" style="width:min(100%,820px)" width="966" height="230" loading="lazy" decoding="async"></figure>
+
+      </div>
+      <div class="doc-meta">
+        <span>Bijgewerkt op 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/nl/integrations/assistant.html">Deze pagina bewerken op GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Klopt er iets niet of mis je iets? Laat het ons weten</a>
+      </div>
+      <nav class="pager" aria-label="Vorige en volgende pagina">
+        <a class="pager__prev" href="/nl/docs/integrations/google-calendar" rel="prev"><span>Vorige</span><b>Synchroniseren met Google Agenda</b></a>
+        <a class="pager__next" href="/nl/docs/integrations/claude-mcp" rel="next"><span>Volgende</span><b>AI-apps (MCP)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Op deze pagina">
+    <p class="toc__title">Op deze pagina</p>
+    <nav><ul><li class="l2"><a href="#set-up-ollama">Ollama instellen</a></li><li class="l2"><a href="#what-it-can-do">Wat hij kan</a></li><li class="l2"><a href="#apply-what-it-proposes">Voorstellen toepassen</a></li><li class="l2"><a href="#things-to-ask">Wat je kunt vragen</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Niets gevonden voor “{q}”. Probeer een ander woord, of &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;stel je vraag op GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Zoeken in de documentatie">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Zoek in de documentatie, bijv. herhalen, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Zoeken in de documentatie"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Typ om alle pagina's te doorzoeken, of ga naar een onderdeel:</p>
+        <div class="search__quick"><a href="/nl/docs/getting-started">Aan de slag</a><a href="/nl/docs/tasks">Taken</a><a href="/nl/docs/organize">Ordenen</a><a href="/nl/docs/views">Weergaven</a><a href="/nl/docs/focus">Focus en spelmodus</a><a href="/nl/docs/sync">Synchroniseren en delen</a><a href="/nl/docs/integrations">Integraties</a><a href="/nl/docs/data">Je gegevens</a><a href="/nl/docs/customize">Aanpassen</a><a href="/nl/docs/help">Hulp krijgen</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis en open source onder de MIT-licentie.</span>
+    <nav aria-label="Footer">
+      <a href="/nl/docs">Documentatie</a>
+      <a href="/nl/docs/help">Hulp krijgen</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Feedback sturen</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Ontbrekende functies</a>
+      <a href="/trust">Privacy en vertrouwen</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Taal"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Nederlands</span></summary><ul><li><a href="/docs/integrations/assistant" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/assistant" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/assistant" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/assistant" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/assistant" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/assistant" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/assistant" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/assistant" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/assistant" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/docs/integrations/assistant" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/assistant" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/assistant" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/assistant" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/assistant" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/assistant" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/assistant" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/assistant" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/assistant" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/assistant" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/integrations/assistant" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/assistant" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

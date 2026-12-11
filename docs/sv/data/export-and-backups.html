@@ -1,0 +1,31 @@
+<!--
+title: Export och säkerhetskopior
+seo: Exportera uppgifter och säkerhetskopiera Dolisty automatiskt
+description: Exportera Dolisty som JSON-säkerhetskopia, en CSV som kan importeras igen, en textdisposition eller en .ics-kalender, och slå på automatisk export till en mapp.
+-->
+<h2>Export</h2>
+<p>Öppna <span class="path">Inställningar → Data</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Inställningar, Data: Exportera JSON-säkerhetskopia, Exportera CSV, Exportera textlista och Importera" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Knapp</th><th>Skriver</th><th>Använd den för</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Exportera JSON-säkerhetskopia…</span></td><td>Allt: uppgifter, projekt, avsnitt, filter, vanor, mallar, historik och inställningar</td><td>Säkerhetskopior och flytt till en annan enhet</td></tr>
+<tr><td><span class="path">Exportera CSV…</span></td><td>Alla uppgifter med alla fält, i en CSV som kan importeras igen</td><td>Kalkylark, andra appar</td></tr>
+<tr><td><span class="path">Exportera textlista…</span></td><td>Öppna uppgifter som en punktlista med tabbindrag</td><td>Anteckningsappar, e-post, utskrift</td></tr>
+<tr><td><span class="path">Exportera daterade uppgifter som .ics…</span> (under Kalendrar)</td><td>Uppgifter med datum som kalenderhändelser</td><td>Kalenderappar; se <a href="/docs/integrations/calendar-feeds">Kalenderflöden</a></td></tr>
+</tbody>
+</table>
+<p>Mobilapparna exporterar och importerar samma JSON-säkerhetskopia från sina Inställningar. I webbappen laddas exporterna ner av webbläsaren.</p>
+
+<h2>Automatisk export</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Dator">
+<p>Bocka för <span class="path">Skriv en säkerhetskopia med jämna mellanrum</span> i <span class="path">Inställningar → Automatisk export</span>, ange hur många minuter det ska gå mellan dem och klicka på <span class="path">Välj mapp…</span>. Dolisty skriver en JSON-säkerhetskopia dit med det intervallet och när appen stängs. Välj en mapp som säkerhetskopieras eller synkas (OneDrive, iCloud Drive, Dropbox, en NAS) för säkerhetskopior som du aldrig behöver tänka på.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Mobil och webb">
+<p>Automatisk export behöver en mapp att skriva till, så den finns bara i datorapparna. På mobilen och i webbappen exporterar du en säkerhetskopia då och då, eller slår på <a href="/docs/sync">synk</a> så att en annan enhet har en kopia.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Återställ en säkerhetskopia</h2>
+<p>Importera JSON-säkerhetskopian med <span class="path">Inställningar → Data → Importera…</span>. Dess poster sammanfogas med det du har, så om du importerar samma säkerhetskopia två gånger dubbleras ingenting.</p>

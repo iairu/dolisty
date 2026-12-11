@@ -1,0 +1,33 @@
+<!--
+title: Перехід з іншого застосунку
+seo: Перехід на Dolisty з Todoist, TickTick чи To Do
+description: Перенесіть завдання в Dolisty з Todoist, TickTick, Microsoft To Do, Outlook, Any.do, Things, календаря чи простого списку разом із підзавданнями й повторами.
+-->
+<p>Dolisty імпортує дані з більшості застосунків для списків справ, тож перейти можна без повторного введення. Усе робиться через <span class="path">Налаштування → Дані → Імпорт…</span> (або <code>dolisty import &lt;file&gt;</code> у <a href="/docs/integrations/command-line">командному рядку</a>), що сам розпізнає файл. Імпортовані завдання додаються до наявних; нічого не замінюється.</p>
+
+<table>
+<thead><tr><th>Звідки</th><th>Як експортувати там</th><th>Що переноситься</th></tr></thead>
+<tbody>
+<tr><td>Todoist</td><td>Для кожного проєкту: <span class="path">⋯ → Export as a template → Export as a file</span> (CSV)</td><td>Завдання, підзавдання, розділи, пріоритети, мітки, дати й повтори</td></tr>
+<tr><td>TickTick</td><td><span class="path">Settings → Account → Backup &amp; Import → Generate backup</span> (CSV)</td><td>Списки, папки, теги, підзавдання, пріоритети, дати й повтори</td></tr>
+<tr><td>Microsoft To Do та Outlook</td><td>В Outlook: <span class="path">Import and Export → Export to a file → CSV</span> для папки «Завдання»</td><td>Назви, терміни, нотатки, категорії та списки</td></tr>
+<tr><td>Any.do</td><td>Експорт CSV у налаштуваннях Any.do</td><td>Назви, терміни й нотатки</td></tr>
+<tr><td>Things 3, Нагадування Apple, Google Tasks, застосунки для нотаток</td><td>Виділіть завдання й скопіюйте їх</td><td>Вставте в поле додавання: одне завдання на рядок, рядки з відступом — підзавдання</td></tr>
+<tr><td>Будь-який календар</td><td>Файл <code>.ics</code></td><td>Справи й події як завдання з датами</td></tr>
+<tr><td>2DoListy</td><td><span class="path">Налаштування → Дані → Експорт JSON</span></td><td>Усе</td></tr>
+<tr><td>Електронна таблиця</td><td>Збережіть як CSV зі стовпцем <em>title</em>, <em>task</em>, <em>name</em> або <em>subject</em></td><td>Назви, а також термін, час, пріоритет, мітки, нотатки й стан виконання, якщо такі стовпці є</td></tr>
+</tbody>
+</table>
+
+<p>Подробиці про кожен формат див. на сторінці <a href="/docs/data/import">Імпорт</a>.</p>
+
+<h2>Що працює інакше</h2>
+<ul>
+<li><b>Без облікового запису.</b> Ваші завдання лежать у файлі на вашому пристрої. Щоб користуватися кількома пристроями, налаштуйте <a href="/docs/sync">синхронізацію</a>.</li>
+<li><b>Ярлики — це мітки.</b> Вводьте їх як <code>@tag</code>. Кілька міток фільтруються разом з бічної панелі.</li>
+<li><b>Пріоритети йдуть від p1 (найвищий) до p4 (без пріоритету),</b> як у Todoist. Високий, середній і низький пріоритети TickTick стають p1, p2 і p3.</li>
+<li><b>Крайні терміни окремі від дат виконання.</b> Вводьте крайній термін у фігурних дужках: <code>{friday}</code>.</li>
+<li><b>Швидке додавання близьке до Todoist.</b> Відмінності описано на сторінці <a href="/docs/tasks/quick-add">Швидке додавання</a>.</li>
+</ul>
+
+<p>Сторінки порівняння з <a href="https://dolisty.app/vs/todoist">Todoist</a>, <a href="https://dolisty.app/vs/ticktick">TickTick</a>, <a href="https://dolisty.app/vs/microsoft-to-do">Microsoft To Do</a>, <a href="https://dolisty.app/vs/things-3">Things 3</a> і <a href="https://dolisty.app/vs/any-do">Any.do</a> показують, що Dolisty має і чого йому бракує порівняно з кожним.</p>

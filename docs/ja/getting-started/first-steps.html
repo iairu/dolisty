@@ -1,0 +1,47 @@
+<!--
+title: 最初の10分
+seo: 10分でわかる Dolisty の使い方
+description: Dolisty をひととおり体験。クイック追加、プロジェクト作成、サブタスク、リスト・ボード・カレンダーの切り替え、完了してカルマを獲得。
+-->
+<p>このツアーは約10分で、毎日使う Dolisty の機能をひととおり体験できます。デスクトップアプリと Web アプリを例にしていますが、スマートフォンアプリでもキーの代わりにタップで同じように操作できます。</p>
+
+<h2>1. 画面を見てみる</h2>
+<figure><img src="/assets/docs/desktop-today.webp" alt="Dolisty のウィンドウ。左にサイドバー、中央に今日のリストと上部の追加欄、右上にビューの切り替え"></figure>
+<ul>
+<li>左側の<b>サイドバー</b>には、スマートリスト(<a href="/docs/organize/smart-views">インボックス、今日、近日中、いつか</a>)、<a href="/docs/organize/filters">フィルター</a>、<a href="/docs/organize/tags">タグ</a>、<a href="/docs/organize/projects-and-sections">プロジェクト</a>が並び、下部にはカルマとアクティビティ、履歴ログ、設定があります。</li>
+<li>各リストの上部にある<b>追加欄</b>には、<a href="/docs/tasks/quick-add">クイック追加の書式</a>で新しいタスクを入力できます。</li>
+<li>右上の<b>ビューの切り替え</b>を使うと、同じタスクを<a href="/docs/views/list">リスト</a>、<a href="/docs/views/board">ボード</a>、<a href="/docs/views/calendar">カレンダー</a>で表示できます。<span class="path">その他</span>には<a href="/docs/views/matrix">マトリックス</a>、<a href="/docs/views/timeline">タイムライン</a>、その他のページがあります。</li>
+<li>ボタンの横に表示される <kbd>G</kbd> <kbd>T</kbd> などの<b>キーのヒント</b>は、キーボードショートカットを示します。設定で非表示にできます。</li>
+</ul>
+
+<h2>2. タスクをいくつか追加する</h2>
+<p>追加欄をクリック(または <kbd>N</kbd> を押す)して次のように入力し、1行ごとに <kbd>Enter</kbd> を押します。</p>
+<pre><code>Call the dentist tomorrow 9am
+Pay rent every month on the 1st p1
+Read the onboarding notes friday #Work @reading
+Plan the trip {dec 20} for 2h</code></pre>
+<p>Dolisty は各行から日付、時刻、優先度、プロジェクト、タグ、繰り返し、締め切り、所要時間を読み取り、残りをタイトルにします。どこでも <kbd>Q</kbd> を押すと、現在のページの上にクイック追加が開きます。使える単語はすべて<a href="/docs/tasks/quick-add">クイック追加</a>に載っています。</p>
+<div class="callout tip"><p><b>ヒント:</b>複数行のリストを追加欄に貼り付けると、各行がタスクになり、インデントされた行はサブタスクになります。<a href="/docs/data/import#paste-a-list">リストを貼り付ける</a>を参照してください。</p></div>
+
+<h2>3. プロジェクトを作る</h2>
+<p>サイドバーの <span class="path">+ プロジェクト</span>をクリック(または <kbd>C</kbd> <kbd>P</kbd> を押す)し、名前を付けて色を選びます。プロジェクトを開いてそこでタスクを追加するか、タスクをサイドバーのプロジェクトにドラッグして移動します。プロジェクト内では、<span class="path">+ セクション</span>でリストを<em>未着手</em>、<em>進行中</em>、<em>完了</em>のような部分に分けられます。セクションはボードの列になります。</p>
+
+<h2>4. タスクを開く</h2>
+<p>タスクのタイトルをクリックすると<a href="/docs/tasks/task-window">タスクウィンドウ</a>が開きます。左側に優先度、日付、繰り返し、締め切り、所要時間、リマインダー、タグがあり、右側にメモ、サブタスク、ファイル、コメントがあります。<span class="path">マインドマップ</span>タブでは、タスクとそのサブタスクを広げていけるマップとして表示できます。</p>
+<figure><img src="/assets/docs/desktop-task.webp" alt="タスクウィンドウ。左にプロパティ、右にメモ、サブタスク、ファイル、コメント"></figure>
+
+<h2>5. ビューを切り替える</h2>
+<p><kbd>V</kbd> に続けて <kbd>B</kbd> を押すとボード、<kbd>V</kbd> <kbd>C</kbd> でカレンダー、<kbd>V</kbd> <kbd>L</kbd> でリストに戻ります。プロジェクトやスマートリストは、それぞれ自分のビューを記憶します。カードを別の列に、タスクを別の日にドラッグすると、その内容が変わります。</p>
+
+<h2>6. タスクを完了する</h2>
+<p>タスクの前にあるリングをクリックすると完了します。10カルマときらめきのエフェクトがもらえます。<a href="/docs/focus/karma">ゲームモード</a>では、レベル、1日の目標、連続記録、実績が加わります。繰り返しタスクの場合は、完了する代わりに次の日付に移動します。間違えたときは、<kbd>Ctrl</kbd> <kbd>Z</kbd>(<kbd>⌘</kbd> <kbd>Z</kbd>)でどんな操作も元に戻せます。何が起きたかは<a href="/docs/tasks/bulk-undo-history">履歴ログ</a>で確認できます。</p>
+
+<h2>7. 明日の計画を立てる</h2>
+<p>「今日」を開き、タイトルの横にある<span class="path">1日の計画</span>をクリックします。Dolisty が期限切れのタスクや日付のないタスクを1つずつ表示するので、ワンクリックで今日、明日、来週、いつかのいずれかに振り分けます。<a href="/docs/views/plan-my-day">1日の計画</a>を参照してください。</p>
+
+<h2>次のステップ</h2>
+<ul>
+<li>スマートフォンに Dolisty を入れて、パソコンと<a href="/docs/sync">同期</a>しましょう。</li>
+<li><a href="/docs/getting-started/switching">ほかのアプリ</a>からタスクを移しましょう。</li>
+<li><a href="/docs/customize/keyboard-shortcuts">キーボードショートカット</a>を覚えて、<a href="/docs/customize/themes-and-appearance">テーマ</a>を選びましょう。</li>
+</ul>

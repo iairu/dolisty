@@ -1,0 +1,45 @@
+<!--
+title: Webhook
+new: 0.5.7
+seo: Webhook untuk Zapier, Make, n8n, dan Slack
+description: Kirim perubahan tugas Dolisty ke Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord, atau server Anda sendiri, dengan penandatanganan HMAC opsional.
+-->
+<p>Webhook adalah alamat web yang menjadi tujuan kiriman Dolisty saat sebuah tugas ditambahkan, diselesaikan, dibuka lagi, diubah, atau dihapus. Gunakan untuk menambahkan baris ke spreadsheet dengan Zapier atau Make, menjalankan alur kerja n8n, menyalakan lampu dengan Home Assistant, atau mengirim pesan ke kanal Slack atau Discord.</p>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Webhook berfungsi di aplikasi Windows, Mac, dan Linux dan bisa mengirim ke alamat apa pun.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Webhook juga berfungsi di aplikasi web, tetapi peramban mungkin memblokir layanan yang menolak permintaan dari halaman web. Slack termasuk di antaranya; gunakan aplikasi desktop untuk Slack.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android dan iPhone">
+<p>Aplikasi ponsel tidak mengirim webhook. Perubahan yang Anda buat di ponsel juga tidak dikirim oleh komputer Anda, karena setiap perangkat hanya mengirim perubahannya sendiri.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Tambahkan webhook</h2>
+<ol class="steps">
+<li>Buka <span class="path">Integrasi</span> di bilah samping lalu klik kartu <span class="path">Webhook</span>.</li>
+<li>Beri nama webhook lalu tempelkan alamat dari layanannya, misalnya URL <em>Catch Hook</em> dari Zapier atau incoming webhook Slack.</li>
+<li>Di bawah <span class="path">Kirim saat</span>, centang peristiwanya: <em>tugas ditambahkan</em>, <em>tugas diselesaikan</em>, <em>tugas dibuka lagi</em>, <em>tugas berubah</em>, <em>tugas dihapus</em>.</li>
+<li>Jika mau, batasi ke satu <span class="path">Proyek</span>.</li>
+<li>Klik <span class="path">Kirim uji coba</span> dan pastikan layanan menerimanya. <span class="path">Hapus</span> menghapus webhook; kotak centang di depan namanya menjedanya.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="Penyiapan Webhook: webhook Zapier yang mengirim tugas selesai ke Google Sheet, dan webhook Slack untuk proyek Launch, masing-masing dengan Kirim saat, Proyek, Tandatangani permintaan, Kirim uji coba, dan Hapus"><figcaption>Dua webhook: tugas selesai ke Zapier, serta tugas baru dan selesai di proyek Launch ke Slack.</figcaption></figure>
+
+<h2>Yang dikirim</h2>
+<p>Dolisty mengenali layanan dari alamatnya dan mengirim apa yang diharapkan layanan itu:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b>, atau server Anda sendiri mendapat JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. Peristiwanya juga ada di header <code>X-Dolisty-Event</code>.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) mendapat <code>value1</code> (judul), <code>value2</code> (peristiwa), dan <code>value3</code> (tanggal jatuh tempo atau proyek).</li>
+<li>Incoming webhook <b>Slack</b> dan <b>Discord</b> mendapat pesan singkat, misalnya <em>Selesai: Send the invoice (Work)</em>.</li>
+</ul>
+<h3>Permintaan bertanda tangan</h3>
+<p>Klik <span class="path">Tandatangani permintaan</span> untuk menambahkan header <code>X-Dolisty-Signature: sha256=…</code>: HMAC-SHA256 dari isi permintaan dengan rahasia yang ditampilkan aplikasi kepada Anda, seperti cara GitHub menandatangani webhook-nya. Periksa di server Anda untuk memastikan permintaan memang berasal dari Dolisty Anda.</p>
+
+<h2>Perlu diketahui</h2>
+<ul>
+<li>Hanya perubahan yang dibuat di perangkat ini yang dikirim. Perubahan yang datang lewat sinkronisasi sudah dikirim oleh perangkat tempat perubahan itu dibuat, jadi tidak ada yang dikirim dua kali.</li>
+<li>Permintaan langsung dikirim dari perangkat Anda ke alamat tujuan, tidak pernah lewat server Dolisty. Paling banyak 50 permintaan dikirim setelah satu kali simpan, jadi impor besar tidak akan membanjiri sebuah kanal.</li>
+<li>Webhook disimpan bersama pengaturan perangkat itu sendiri. Webhook tidak disinkronkan ke perangkat Anda yang lain dan tidak disertakan dalam ekspor.</li>
+</ul>

@@ -1,0 +1,53 @@
+<!--
+title: Jendela tugas
+seo: Jendela tugas: setiap detail sebuah tugas
+description: Buka tugas untuk mengatur prioritas, tanggal, pengulangan, tenggat, durasi, pengingat, proyek, label, dan penerima tugas, serta menambahkan catatan, subtugas, file, dan komentar.
+-->
+<p>Klik judul tugas (atau tekan <kbd>Enter</kbd> pada tugas yang dipilih) untuk membuka jendelanya. Semua hal tentang tugas itu ada di satu halaman: properti di kiri, serta catatan, subtugas, file, dan komentar di kanan. <kbd>Esc</kbd> atau <span class="path">Tutup</span> menutupnya; setiap perubahan langsung disimpan dan bisa dibatalkan.</p>
+<div class="os">
+<div data-os="windows,linux,web" data-label="Windows, Linux, dan web">
+<figure><img src="/assets/docs/desktop-task.webp" alt="Jendela tugas di Windows dengan properti di kiri serta catatan, subtugas, file, dan komentar di kanan"></figure>
+<p>Pada jendela yang sempit, properti pindah ke tab <span class="path">Properti</span> tersendiri di samping <span class="path">Detail</span> dan <span class="path">Peta pikiran</span>.</p>
+</div> <!-- /panel -->
+<div data-os="mac">
+<figure><img src="/assets/docs/mac-task.webp" alt="Jendela tugas di macOS"></figure>
+</div> <!-- /panel -->
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-task.webp" alt="Sebuah tugas di Android dengan catatan, tanggal, tenggat, durasi, dan pengulangan"></figure>
+<p>Ketuk tugas untuk membukanya. Tombol di bagian atas memulai periode fokus, menyimpannya sebagai templat, menduplikatnya, dan menghapusnya.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone dan iPad">
+<figure class="phone"><img src="/assets/docs/ios-task.webp" alt="Sebuah tugas di iPhone"></figure>
+<p>Ketuk tugas untuk membukanya. Beralih antara <span class="path">Detail</span> dan <span class="path">Peta pikiran</span> di bagian atas.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Properti</h2>
+<table>
+<thead><tr><th>Kolom</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td>Prioritas</td><td>P1 (merah), P2 (oranye), P3 (biru), atau Tanpa. Lingkaran tugas menunjukkan warnanya, dan labelnya juga selalu ada.</td></tr>
+<tr><td>Tanggal dan Waktu</td><td>Kapan Anda berencana mengerjakannya. Ketik <code>friday</code>, <code>12.12.</code>, atau <code>in 3 days</code>, dan waktu seperti <code>9am</code> atau <code>14:30</code>.</td></tr>
+<tr><td>Ulangi</td><td>Ketik aturan seperti <code>every 2 weeks</code> atau <code>weekdays</code>; <span class="path">Berhenti mengulang</span> menghapusnya. Lihat <a href="/docs/tasks/dates-and-repeats#repeats">Pengulangan</a>.</td></tr>
+<tr><td>Tenggat</td><td>Kapan tugas harus selesai, terpisah dari tanggal Anda berencana mengerjakannya.</td></tr>
+<tr><td>Durasi</td><td><code>45m</code>, <code>1h 30m</code>, atau <code>3d</code>. Menentukan ukuran tugas di tampilan minggu pada kalender dan di linimasa.</td></tr>
+<tr><td>Pengingat</td><td><span class="path">Pada waktu jatuh tempo</span>, dan berapa pun pengingat yang lebih awal: ketik <code>10m</code>, <code>1h</code>, atau <code>1d</code>. Lihat <a href="/docs/tasks/reminders">Pengingat</a>.</td></tr>
+<tr><td>Lokasi</td><td><span class="path">Ingatkan saya di suatu tempat</span>, saat tiba atau pergi. Lihat <a href="/docs/tasks/reminders#location-reminders">Pengingat lokasi</a>.</td></tr>
+<tr><td>Suatu Saat</td><td>Memarkir tugas di daftar <a href="/docs/organize/smart-views#someday">Suatu Saat</a>, di luar Kotak Masuk.</td></tr>
+<tr><td>Proyek dan Bagian</td><td>Tempat tugas berada. Kotak Masuk berarti tanpa proyek.</td></tr>
+<tr><td>Label</td><td>Ketik label lalu tekan <kbd>Enter</kbd>; klik × pada label untuk menghapusnya.</td></tr>
+<tr><td>Ditugaskan ke</td><td>Di <a href="/docs/sync/shared-projects">proyek bersama</a>, untuk siapa tugas itu.</td></tr>
+</tbody>
+</table>
+
+<h2>Catatan, subtugas, file, dan komentar</h2>
+<ul>
+<li><b>Catatan</b> ditulis dalam Markdown: judul, daftar, huruf tebal, tautan, dan kode. Klik <span class="path">Edit</span> untuk menulis dan <span class="path">Selesai</span> untuk melihatnya dalam format jadi. Lihat <a href="/docs/tasks/notes-files-comments">Catatan, file, dan komentar</a>.</li>
+<li><b>Subtugas</b> ditampilkan dengan bilah kemajuan. Ketik di <span class="path">+ Tambah subtugas, tekan Enter</span> (sintaks tambah cepat berfungsi), dan klik subtugas untuk membuka jendelanya sendiri. Lihat <a href="/docs/tasks/subtasks-and-mind-map">Subtugas dan peta pikiran</a>.</li>
+<li><b>File</b>: <span class="path">Lampirkan file…</span> menyalin file ke folder data Dolisty (di aplikasi web, ke penyimpanan peramban). Gambar dan file teks ditampilkan pratinjaunya di dalam tugas.</li>
+<li><b>Komentar</b> adalah utas bertanggal di bawah tugas, dengan kolom pencarian. Di proyek bersama, setiap komentar menampilkan siapa penulisnya.</li>
+</ul>
+
+<h2>Duplikat dan hapus</h2>
+<p><span class="path">Duplikat</span> membuat salinan beserta subtugasnya. <span class="path">Hapus</span> menghapus tugas dan subtugasnya; Dolisty meminta konfirmasi terlebih dahulu kecuali Anda mematikannya di <span class="path">Pengaturan → Preferensi → Menghapus</span>. Keduanya bisa dibatalkan dengan <kbd>Ctrl</kbd> <kbd>Z</kbd>.</p>
+<p>Bagian bawah jendela menunjukkan kapan tugas itu dibuat.</p>

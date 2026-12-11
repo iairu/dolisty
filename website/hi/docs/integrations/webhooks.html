@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi" data-docs="/hi/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooks for Zapier, Make, n8n and Slack · Dolisty दस्तावेज़</title>
+<meta name="description" content="Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.">
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hi/docs/integrations/webhooks">
+
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Webhooks for Zapier, Make, n8n and Slack · Dolisty दस्तावेज़">
+<meta property="og:description" content="Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.">
+<meta property="og:url" content="https://dolisty.app/hi/docs/integrations/webhooks">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty दस्तावेज़: Windows, Mac, Linux, Android, iPhone और वेब पर हर सुविधा के लिए गाइड।">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Webhooks for Zapier, Make, n8n and Slack · Dolisty दस्तावेज़">
+<meta name="twitter:description" content="Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hi/docs/integrations/webhooks#page","url":"https://dolisty.app/hi/docs/integrations/webhooks","name":"Webhooks","headline":"Webhooks","description":"Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"दस्तावेज़","item":"https://dolisty.app/hi/docs"},{"@type":"ListItem","position":3,"name":"इंटीग्रेशन","item":"https://dolisty.app/hi/docs/integrations"},{"@type":"ListItem","position":4,"name":"Webhooks","item":"https://dolisty.app/hi/docs/integrations/webhooks"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">सामग्री पर जाएँ</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hi/docs">दस्तावेज़</a>
+    <button type="button" class="search-btn" data-search-open aria-label="दस्तावेज़ों में खोजें"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>दस्तावेज़ों में खोजें</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">सुविधाएँ</a>
+      <a href="/app/" class="opt">वेब ऐप</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">डाउनलोड</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="दस्तावेज़ मेनू"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="दस्तावेज़ों के भाग">
+    <div class="tabs__in">
+      <a href="/hi/docs/getting-started">शुरुआत करें</a>
+      <a href="/hi/docs/tasks">कार्य</a>
+      <a href="/hi/docs/organize">व्यवस्थित करें</a>
+      <a href="/hi/docs/views">दृश्य</a>
+      <a href="/hi/docs/focus">फ़ोकस और गेम मोड</a>
+      <a href="/hi/docs/sync">सिंक और साझा करना</a>
+      <a href="/hi/docs/integrations" aria-current="true">इंटीग्रेशन</a>
+      <a href="/hi/docs/data">आपका डेटा</a>
+      <a href="/hi/docs/customize">अपने अनुसार बनाएँ</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="दस्तावेज़">
+    <nav>
+<a class="side__home" href="/hi/docs">दस्तावेज़ों का मुखपृष्ठ</a>
+<details class="side__sec"><summary>शुरुआत करें</summary><ul><li><a href="/hi/docs/getting-started">अवलोकन</a></li><li><a href="/hi/docs/getting-started/install">Dolisty इंस्टॉल करें</a></li><li><a href="/hi/docs/getting-started/first-steps">आपके पहले दस मिनट</a></li><li><a href="/hi/docs/getting-started/web-app">वेब ऐप</a></li><li><a href="/hi/docs/getting-started/phone-apps">फ़ोन ऐप</a></li><li><a href="/hi/docs/getting-started/switching">किसी दूसरे ऐप से आएँ</a></li></ul></details>
+<details class="side__sec"><summary>कार्य</summary><ul><li><a href="/hi/docs/tasks">अवलोकन</a></li><li><a href="/hi/docs/tasks/quick-add">त्वरित जोड़</a></li><li><a href="/hi/docs/tasks/task-window">कार्य विंडो</a></li><li><a href="/hi/docs/tasks/subtasks-and-mind-map">उप-कार्य और माइंड मैप</a></li><li><a href="/hi/docs/tasks/dates-and-repeats">तारीखें और दोहराव</a></li><li><a href="/hi/docs/tasks/reminders">रिमाइंडर</a></li><li><a href="/hi/docs/tasks/notes-files-comments">नोट्स, फ़ाइलें और टिप्पणियाँ</a></li><li><a href="/hi/docs/tasks/bulk-undo-history">एक साथ बदलाव, पूर्ववत और इतिहास</a></li><li><a href="/hi/docs/tasks/templates">टेम्पलेट</a></li></ul></details>
+<details class="side__sec"><summary>व्यवस्थित करें</summary><ul><li><a href="/hi/docs/organize">अवलोकन</a></li><li><a href="/hi/docs/organize/smart-views">स्मार्ट व्यू</a></li><li><a href="/hi/docs/organize/projects-and-sections">प्रोजेक्ट, सेक्शन और समूह</a></li><li><a href="/hi/docs/organize/tags">टैग</a></li><li><a href="/hi/docs/organize/filters">सहेजे गए फ़िल्टर</a></li></ul></details>
+<details class="side__sec"><summary>दृश्य</summary><ul><li><a href="/hi/docs/views">अवलोकन</a></li><li><a href="/hi/docs/views/list">सूची दृश्य</a></li><li><a href="/hi/docs/views/board">बोर्ड दृश्य</a></li><li><a href="/hi/docs/views/calendar">कैलेंडर दृश्य</a></li><li><a href="/hi/docs/views/matrix">प्राथमिकता मैट्रिक्स</a></li><li><a href="/hi/docs/views/timeline">टाइमलाइन</a></li><li><a href="/hi/docs/views/plan-my-day">मेरा दिन योजना बनाएँ</a></li></ul></details>
+<details class="side__sec"><summary>फ़ोकस और गेम मोड</summary><ul><li><a href="/hi/docs/focus">अवलोकन</a></li><li><a href="/hi/docs/focus/focus-timer">फ़ोकस टाइमर</a></li><li><a href="/hi/docs/focus/habits">आदतें</a></li><li><a href="/hi/docs/focus/karma">कर्म और उपलब्धियाँ</a></li><li><a href="/hi/docs/focus/statistics">आँकड़े</a></li></ul></details>
+<details class="side__sec"><summary>सिंक और साझा करना</summary><ul><li><a href="/hi/docs/sync">अवलोकन</a></li><li><a href="/hi/docs/sync/wifi-sync">Wi-Fi सिंक</a></li><li><a href="/hi/docs/sync/cloud-sync">क्लाउड सिंक</a></li><li><a href="/hi/docs/sync/shared-projects">साझा प्रोजेक्ट</a></li></ul></details>
+<details class="side__sec" open><summary>इंटीग्रेशन</summary><ul><li><a href="/hi/docs/integrations">अवलोकन</a></li><li><a href="/hi/docs/integrations/integrations-page">इंटीग्रेशन पेज <span class="dot-new" title="नया">नया</span></a></li><li><a href="/hi/docs/integrations/calendar-feeds">Calendar feeds</a></li><li><a href="/hi/docs/integrations/google-calendar">Google Calendar sync <span class="dot-new" title="नया">नया</span></a></li><li><a href="/hi/docs/integrations/assistant">सहायक (Ollama)</a></li><li><a href="/hi/docs/integrations/claude-mcp">AI apps (MCP)</a></li><li><a href="/hi/docs/integrations/webhooks" aria-current="page">Webhooks <span class="dot-new" title="नया">नया</span></a></li><li><a href="/hi/docs/integrations/save-from-other-apps">Save from other apps</a></li><li><a href="/hi/docs/integrations/command-line">Command line</a></li></ul></details>
+<details class="side__sec"><summary>आपका डेटा</summary><ul><li><a href="/hi/docs/data">अवलोकन</a></li><li><a href="/hi/docs/data/import">आयात</a></li><li><a href="/hi/docs/data/export-and-backups">निर्यात और बैकअप</a></li><li><a href="/hi/docs/data/privacy">डेटा की जगह और गोपनीयता</a></li></ul></details>
+<details class="side__sec"><summary>अपने अनुसार बनाएँ</summary><ul><li><a href="/hi/docs/customize">अवलोकन</a></li><li><a href="/hi/docs/customize/themes-and-appearance">थीम और रूप-रंग</a></li><li><a href="/hi/docs/customize/languages">भाषाएँ</a></li><li><a href="/hi/docs/customize/keyboard-shortcuts">कीबोर्ड शॉर्टकट</a></li><li><a href="/hi/docs/customize/settings">सेटिंग्स संदर्भ</a></li></ul></details>
+<details class="side__sec"><summary>मदद पाएँ</summary><ul><li><a href="/hi/docs/help">अवलोकन</a></li><li><a href="/hi/docs/help/troubleshooting">समस्या निवारण</a></li><li><a href="/hi/docs/help/whats-new">क्या नया है</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article lang="en">
+      <nav class="crumbs" aria-label="ब्रेडक्रंब"><ol><li><a href="/">Dolisty</a></li><li><a href="/hi/docs">दस्तावेज़</a></li><li><a href="/hi/docs/integrations">इंटीग्रेशन</a></li><li><span aria-current="page">Webhooks</span></li></ol></nav>
+      <div class="callout warn" lang="hi"><p>इस पेज का अभी अनुवाद नहीं हुआ है, इसलिए यह अंग्रेज़ी में दिखाया गया है।</p></div>
+      <header class="doc-head">
+        <h1>Webhooks</h1><span class="badge-new">0.5.7 में नया</span>
+        <p class="lede">Send Dolisty task changes to Zapier, Make, n8n, IFTTT, Home Assistant, Slack, Discord or your own server, with optional HMAC signing.</p>
+      </header>
+      <div class="prose">
+<p>A webhook is a web address Dolisty posts to when a task is added, completed, reopened, changed or deleted. Use it to add a row to a sheet with Zapier or Make, run an n8n workflow, flash a light with Home Assistant, or post to a Slack or Discord channel.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="प्लेटफ़ॉर्म"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Desktop</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web">वेब ऐप</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android and iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Desktop</p>
+<p>Webhooks work in the Windows, Mac and Linux apps and can post to any address.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web"><p class="os-tabs__label">वेब ऐप</p>
+<p>Webhooks work in the web app too, but the browser may block services that refuse requests from web pages. Slack does; use the desktop app for Slack.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android and iPhone</p>
+<p>The phone apps do not send webhooks. Changes you make on a phone are not sent by your computer either, because each device sends only its own changes.</p>
+</div>
+</div>
+
+<h2 id="add-a-webhook"><a class="anchor" href="#add-a-webhook" aria-hidden="true" tabindex="-1">#</a>Add a webhook</h2>
+<ol class="steps">
+<li>Open <span class="path">Integrations</span> in the sidebar and click the <span class="path">Webhooks</span> card.</li>
+<li>Give the webhook a name and paste the address from the service, such as Zapier's <em>Catch Hook</em> URL or a Slack incoming webhook.</li>
+<li>Under <span class="path">Send when</span>, tick the events: <em>a task is added</em>, <em>a task is completed</em>, <em>a task is reopened</em>, <em>a task changes</em>, <em>a task is deleted</em>.</li>
+<li>Optionally limit it to one <span class="path">Project</span>.</li>
+<li>Click <span class="path">Send a test</span> and check that the service received it. <span class="path">Remove</span> deletes the webhook; the tick box in front of its name pauses it.</li>
+</ol>
+<figure><img src="/assets/docs/integrations-webhooks.webp" alt="The Webhooks setup: a Zapier webhook sending completed tasks to a Google Sheet, and a Slack webhook for the Launch project, each with Send when, Project, Sign requests, Send a test and Remove" width="1280" height="1000" loading="lazy" decoding="async"><figcaption>Two webhooks: completed tasks to Zapier, and new and completed tasks in the Launch project to Slack.</figcaption></figure>
+
+<h2 id="what-gets-sent"><a class="anchor" href="#what-gets-sent" aria-hidden="true" tabindex="-1">#</a>What gets sent</h2>
+<p>Dolisty recognises the service from its address and sends what it expects:</p>
+<ul>
+<li><b>Zapier, Make, n8n, Pipedream, Home Assistant</b> or your own server get JSON: <code>{"event": "task.completed", "occurredAt", "device", "summary", "task": {"id", "title", "notes", "completed", "priority", "dueDate", "dueTime", "deadline", "project", "tags", "assignee", "parentTitle", …}}</code>. The event is also in the <code>X-Dolisty-Event</code> header.</li>
+<li><b>IFTTT</b> (<code>maker.ifttt.com/trigger/…</code>) gets <code>value1</code> (the title), <code>value2</code> (the event) and <code>value3</code> (the due date or project).</li>
+<li><b>Slack</b> and <b>Discord</b> incoming webhooks get a short message, such as <em>Completed: Send the invoice (Work)</em>.</li>
+</ul>
+<h3 id="signed-requests"><a class="anchor" href="#signed-requests" aria-hidden="true" tabindex="-1">#</a>Signed requests</h3>
+<p>Click <span class="path">Sign requests</span> to add an <code>X-Dolisty-Signature: sha256=…</code> header: the HMAC-SHA256 of the body with a secret the app shows you, the way GitHub signs its webhooks. Check it on your server to be sure a request came from your Dolisty.</p>
+
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>Good to know</h2>
+<ul>
+<li>Only changes made on this device are sent. A change that arrives by sync was already sent by the device it was made on, so nothing is sent twice.</li>
+<li>Requests go straight from your device to the address, never through a Dolisty server. At most 50 are sent after one save, so a big import does not flood a channel.</li>
+<li>Webhooks are kept with the device's own settings. They are not synced to your other devices and not included in exports.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>2026-12-11 को अपडेट किया गया</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/en/integrations/webhooks.html">इस पेज को GitHub पर संपादित करें</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">कुछ गलत है या छूट गया है? हमें बताएँ</a>
+      </div>
+      <nav class="pager" aria-label="पिछला और अगला पेज">
+        <a class="pager__prev" href="/hi/docs/integrations/claude-mcp" rel="prev"><span>पिछला</span><b>AI apps (MCP)</b></a>
+        <a class="pager__next" href="/hi/docs/integrations/save-from-other-apps" rel="next"><span>अगला</span><b>Save from other apps</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="इस पेज पर">
+    <p class="toc__title">इस पेज पर</p>
+    <nav><ul><li class="l2"><a href="#add-a-webhook">Add a webhook</a></li><li class="l2"><a href="#what-gets-sent">What gets sent</a></li><li class="l3"><a href="#signed-requests">Signed requests</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="“{q}” के लिए कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ, या &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;GitHub पर पूछें&lt;/a&gt;।">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="दस्तावेज़ों में खोजें">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="दस्तावेज़ों में खोजें, जैसे repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="दस्तावेज़ों में खोजें"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>हर पेज में खोजने के लिए टाइप करें, या किसी भाग पर जाएँ:</p>
+        <div class="search__quick"><a href="/hi/docs/getting-started">शुरुआत करें</a><a href="/hi/docs/tasks">कार्य</a><a href="/hi/docs/organize">व्यवस्थित करें</a><a href="/hi/docs/views">दृश्य</a><a href="/hi/docs/focus">फ़ोकस और गेम मोड</a><a href="/hi/docs/sync">सिंक और साझा करना</a><a href="/hi/docs/integrations">इंटीग्रेशन</a><a href="/hi/docs/data">आपका डेटा</a><a href="/hi/docs/customize">अपने अनुसार बनाएँ</a><a href="/hi/docs/help">मदद पाएँ</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स।</span>
+    <nav aria-label="Footer">
+      <a href="/hi/docs">दस्तावेज़</a>
+      <a href="/hi/docs/help">मदद पाएँ</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">प्रतिक्रिया भेजें</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">रिलीज़</a>
+      <a href="/feature-gaps">कमी वाली सुविधाएँ</a>
+      <a href="/trust">गोपनीयता और भरोसा</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>हिन्दी</span></summary><ul><li><a href="/docs/integrations/webhooks" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/integrations/webhooks" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/integrations/webhooks" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/integrations/webhooks" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/integrations/webhooks" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/integrations/webhooks" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/integrations/webhooks" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/integrations/webhooks" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/integrations/webhooks" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/integrations/webhooks" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/integrations/webhooks" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/integrations/webhooks" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/integrations/webhooks" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/integrations/webhooks" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/integrations/webhooks" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/integrations/webhooks" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/integrations/webhooks" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/integrations/webhooks" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/integrations/webhooks" hreflang="hi" lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/ja/docs/integrations/webhooks" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/integrations/webhooks" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

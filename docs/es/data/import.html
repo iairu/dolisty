@@ -1,0 +1,39 @@
+<!--
+title: Importar
+seo: Importar tareas desde Todoist, TickTick y más
+description: Importa tareas en Dolisty desde Todoist, TickTick, cualquier CSV, calendarios .ics, listas .txt y .md, y copias de Dolisty o 2DoListy, o pega una lista.
+-->
+<p>Abre <span class="path">Ajustes → Datos → Importar…</span> y elige un archivo. Dolisty reconoce el formato por sí solo y añade las tareas a las que ya tienes; no se sustituye nada, y toda la importación es un solo paso de deshacer. Desde un terminal, <code>dolisty import &lt;file&gt;</code> hace lo mismo.</p>
+
+<h2>Formatos</h2>
+<table>
+<thead><tr><th>Archivo</th><th>Qué se importa</th></tr></thead>
+<tbody>
+<tr><td>CSV de Todoist (un proyecto exportado como plantilla)</td><td>Tareas, subtareas según la sangría, secciones, prioridades, etiquetas, fechas, repeticiones, descripciones</td></tr>
+<tr><td>CSV de copia de seguridad de TickTick</td><td>Listas y carpetas como proyectos, etiquetas, subtareas, prioridades, fechas, repeticiones, tareas completadas</td></tr>
+<tr><td>Cualquier CSV con una columna de título (exportaciones de Microsoft To Do y Outlook, Any.do, Google Tasks, hojas de cálculo)</td><td>Título, y además fecha y hora de vencimiento, prioridad, etiquetas, notas y estado completado cuando existen esas columnas</td></tr>
+<tr><td>Calendario <code>.ics</code></td><td>Tareas pendientes y eventos como tareas con fecha y hora</td></tr>
+<tr><td>Listas <code>.txt</code> y <code>.md</code></td><td>Una tarea por línea, con subtareas, proyectos y secciones, como se explica abajo</td></tr>
+<tr><td>Copia JSON o CSV de Dolisty</td><td>Todo</td></tr>
+<tr><td>Copia JSON de 2DoListy</td><td>Todo lo de la app antigua</td></tr>
+</tbody>
+</table>
+<p>Consulta <a href="/docs/getting-started/switching">Cambiar desde otra app</a> para saber dónde está la exportación en cada app.</p>
+
+<h2>Pegar una lista</h2>
+<p>Pega varias líneas en el campo para añadir y cada línea se convierte en una tarea. Las mismas reglas se aplican al leer archivos <code>.txt</code> y <code>.md</code> y con <code>dolisty add-list</code>:</p>
+<ul>
+<li>Un guion, asterisco, signo más, viñeta, número o casilla delante (<code>-</code>, <code>*</code>, <code>+</code>, <code>•</code>, <code>1.</code>, <code>[ ]</code>, <code>[x]</code>) marca una tarea; <code>[x]</code> es una tarea completada.</li>
+<li>Las líneas sangradas con tabuladores o espacios bajo una tarea son sus subtareas.</li>
+<li>Una línea que termina en <code>:</code> y no lleva guion es un encabezado: un proyecto si está en el margen izquierdo, una sección si está bajo un proyecto.</li>
+<li>Las líneas sin guion bajo una tarea son sus notas.</li>
+<li>Cada línea de tarea puede usar la <a href="/docs/tasks/quick-add">sintaxis de entrada rápida</a>.</li>
+</ul>
+<pre><code>Trip to Lisbon:
+  Before:
+    - Book flights {jan 10} p1
+    - Book the hotel
+      - Compare three near Alfama
+  - Pack friday @home
+</code></pre>
+<p>crea un proyecto <em>Trip to Lisbon</em> con una sección <em>Before</em>, las tareas que hay bajo ella con una subtarea, y una tarea sin sección. <kbd>Ctrl</kbd> <kbd>Z</kbd> deshace todo lo pegado de una vez.</p>

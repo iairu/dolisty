@@ -1,0 +1,41 @@
+<!--
+title: Страница «Интеграции»
+nav: Страница «Интеграции»
+new: 0.5.7
+seo: Страница «Интеграции» в Dolisty
+description: Одна страница на боковой панели Dolisty для всех подключений: ИИ-приложения (MCP), вебхуки, календари, синхронизация, ассистент, командная строка и импорт.
+-->
+<p>Dolisty 0.5.7 собирает всё, к чему он подключается, на одной странице. Нажмите <span class="path">Интеграции</span> со значком вилки на боковой панели. В широком окне этот пункт находится внизу боковой панели прямо над <span class="path">Настройки</span>; в узком окне или в выдвижной панели — после страниц раздела ПЛАН. В настройках тоже есть кнопка <span class="path">Открыть «Интеграции»</span>.</p>
+<figure><img src="/assets/docs/integrations.webp" alt="Страница «Интеграции»: девять карточек — ИИ-приложения (MCP), Вебхуки, Календари, Синхронизация через облако, Синхронизация по Wi-Fi, Ассистент Ollama, Браузер и почта, Командная строка и ссылки, Импорт и экспорт, — у каждой значок «Вкл.», «Выкл.» или «Готово»"><figcaption>Страница «Интеграции» в приложении для компьютера. Щёлкните карточку, чтобы открыть её настройку под карточками.</figcaption></figure>
+
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Windows, Mac и Linux">
+<p>На компьютере работают все девять карточек.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>В веб-приложении эта страница тоже есть. На карточках того, что умеет только приложение для компьютера, например ИИ-приложений и синхронизации по Wi-Fi, написано <em>Только в приложении для компьютера</em> или <em>Нет в веб-приложении</em>. Карточка «Командная строка» вместо этого показывает адрес веб-приложения с <code>?add&amp;text=</code>.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android и iPhone">
+<p>В приложениях для телефона страницы «Интеграции» нет. Облачная синхронизация, синхронизация по Wi-Fi и ассистент находятся в настройках телефона.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Карточки</h2>
+<p>На каждой карточке одной строкой сказано, что она делает, и есть значок состояния: <b>Вкл.</b>, <b>Выкл.</b>, <b>Готово</b> (работает без настройки), <b>Только в приложении для компьютера</b> или <b>Нет в веб-приложении</b>.</p>
+<table>
+<thead><tr><th>Карточка</th><th>Что она делает</th><th>Подробнее</th></tr></thead>
+<tbody>
+<tr><td>ИИ-приложения (MCP)</td><td>Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, LM Studio и Codex читают ваши задачи и управляют ими. Только на компьютере.</td><td><a href="/docs/integrations/claude-mcp">ИИ-приложения и Claude (MCP)</a></td></tr>
+<tr><td>Вебхуки</td><td>Zapier, Make, n8n, IFTTT, Home Assistant, Slack и Discord узнают об изменениях.</td><td><a href="/docs/integrations/webhooks">Вебхуки</a></td></tr>
+<tr><td>Календари</td><td>Строка состояния, <span class="path">Открыть настройки календарей</span> и экспорт в <code>.ics</code>.</td><td><a href="/docs/integrations/calendar-feeds">Ленты календаря</a>, <a href="/docs/integrations/google-calendar">Синхронизация с Google Календарём</a></td></tr>
+<tr><td>Синхронизация через облако</td><td>Dropbox или WebDAV, настройки показаны прямо на месте.</td><td><a href="/docs/sync/cloud-sync">Облачная синхронизация</a></td></tr>
+<tr><td>Синхронизация по Wi-Fi</td><td>Открывает настройки синхронизации по Wi-Fi. Только на компьютере.</td><td><a href="/docs/sync/wifi-sync">Синхронизация по Wi-Fi</a></td></tr>
+<tr><td>Ассистент Ollama</td><td>Настройки ассистента, показанные прямо на месте.</td><td><a href="/docs/integrations/assistant">Ассистент</a></td></tr>
+<tr><td>Браузер и почта</td><td>Закладка «Сохранить в Dolisty» и перетаскивание файлов <code>.eml</code>.</td><td><a href="/docs/integrations/save-from-other-apps">Сохранение из других приложений</a></td></tr>
+<tr><td>Командная строка и ссылки</td><td>Примеры команд <code>dolisty</code> и ссылки <code>dolisty:add</code>.</td><td><a href="/docs/integrations/command-line">Командная строка</a></td></tr>
+<tr><td>Импорт и экспорт</td><td><span class="path">Импорт…</span>, экспорт в CSV и JSON.</td><td><a href="/docs/data/import">Импорт</a>, <a href="/docs/data/export-and-backups">Экспорт</a></td></tr>
+</tbody>
+</table>
+<p>Всё на этой странице работает с вашего собственного устройства. Ничего не проходит через сервер Dolisty.</p>
+<figure><img src="/assets/docs/integrations-dark.webp" alt="Страница «Интеграции» в тёмной теме"><figcaption>Та же страница в тёмной теме.</figcaption></figure>
+<div class="callout"><p><b>Не хватает интеграции?</b> <a href="https://github.com/iairu/dolisty/issues/new/choose">Предложите её на GitHub</a>. Dolisty добавляет только интеграции, которые работают без учётной записи и сервера Dolisty.</p></div>

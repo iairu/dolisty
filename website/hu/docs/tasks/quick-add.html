@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hu" data-docs="/hu/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyors hozzáadás szintaxisa: dátumok, prioritások, ismétlések · Dolisty dokumentáció</title>
+<meta name="description" content="Írjon be egy feladatot egy sorba: a Dolisty kiolvassa belőle a dátumot, időpontot, p1–p4 prioritást, #projektet, @címkét, +személyt, ismétlést, {határidőt}, időtartamot.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/hu/docs/tasks/quick-add">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/tasks/quick-add">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/tasks/quick-add">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/tasks/quick-add">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/tasks/quick-add">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/tasks/quick-add">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/tasks/quick-add">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/tasks/quick-add">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/tasks/quick-add">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/tasks/quick-add">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/tasks/quick-add">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/tasks/quick-add">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Gyors hozzáadás szintaxisa: dátumok, prioritások, ismétlések · Dolisty dokumentáció">
+<meta property="og:description" content="Írjon be egy feladatot egy sorba: a Dolisty kiolvassa belőle a dátumot, időpontot, p1–p4 prioritást, #projektet, @címkét, +személyt, ismétlést, {határidőt}, időtartamot.">
+<meta property="og:url" content="https://dolisty.app/hu/docs/tasks/quick-add">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty dokumentáció: útmutatók minden funkcióhoz Windowson, Macen, Linuxon, Androidon, iPhone-on és a weben.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gyors hozzáadás szintaxisa: dátumok, prioritások, ismétlések · Dolisty dokumentáció">
+<meta name="twitter:description" content="Írjon be egy feladatot egy sorba: a Dolisty kiolvassa belőle a dátumot, időpontot, p1–p4 prioritást, #projektet, @címkét, +személyt, ismétlést, {határidőt}, időtartamot.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/hu/docs/tasks/quick-add#page","url":"https://dolisty.app/hu/docs/tasks/quick-add","name":"Gyors hozzáadás","headline":"Gyors hozzáadás","description":"Írjon be egy feladatot egy sorba: a Dolisty kiolvassa belőle a dátumot, időpontot, p1–p4 prioritást, #projektet, @címkét, +személyt, ismétlést, {határidőt}, időtartamot.","inLanguage":"hu","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/tasks/quick-add#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentáció","item":"https://dolisty.app/hu/docs"},{"@type":"ListItem","position":3,"name":"Feladatok","item":"https://dolisty.app/hu/docs/tasks"},{"@type":"ListItem","position":4,"name":"Gyors hozzáadás","item":"https://dolisty.app/hu/docs/tasks/quick-add"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Ugrás a tartalomhoz</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/hu/docs">Dokumentáció</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Keresés a dokumentációban"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keresés a dokumentációban</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Funkciók</a>
+      <a href="/app/" class="opt">Webalkalmazás</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Letöltés</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Dokumentáció menü"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Dokumentáció szakaszai">
+    <div class="tabs__in">
+      <a href="/hu/docs/getting-started">Első lépések</a>
+      <a href="/hu/docs/tasks" aria-current="true">Feladatok</a>
+      <a href="/hu/docs/organize">Rendszerezés</a>
+      <a href="/hu/docs/views">Nézetek</a>
+      <a href="/hu/docs/focus">Fókusz és játékmód</a>
+      <a href="/hu/docs/sync">Szinkronizálás és megosztás</a>
+      <a href="/hu/docs/integrations">Integrációk</a>
+      <a href="/hu/docs/data">Az Ön adatai</a>
+      <a href="/hu/docs/customize">Testreszabás</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentáció">
+    <nav>
+<a class="side__home" href="/hu/docs">A dokumentáció kezdőlapja</a>
+<details class="side__sec"><summary>Első lépések</summary><ul><li><a href="/hu/docs/getting-started">Áttekintés</a></li><li><a href="/hu/docs/getting-started/install">A Dolisty telepítése</a></li><li><a href="/hu/docs/getting-started/first-steps">Az első tíz perc</a></li><li><a href="/hu/docs/getting-started/web-app">A webalkalmazás</a></li><li><a href="/hu/docs/getting-started/phone-apps">Telefonos alkalmazások</a></li><li><a href="/hu/docs/getting-started/switching">Áttérés másik alkalmazásból</a></li></ul></details>
+<details class="side__sec" open><summary>Feladatok</summary><ul><li><a href="/hu/docs/tasks">Áttekintés</a></li><li><a href="/hu/docs/tasks/quick-add" aria-current="page">Gyors hozzáadás</a></li><li><a href="/hu/docs/tasks/task-window">A feladatablak</a></li><li><a href="/hu/docs/tasks/subtasks-and-mind-map">Részfeladatok és gondolattérkép</a></li><li><a href="/hu/docs/tasks/dates-and-repeats">Dátumok és ismétlések</a></li><li><a href="/hu/docs/tasks/reminders">Emlékeztetők</a></li><li><a href="/hu/docs/tasks/notes-files-comments">Jegyzetek, fájlok és megjegyzések</a></li><li><a href="/hu/docs/tasks/bulk-undo-history">Csoportos szerkesztés, visszavonás és előzmények</a></li><li><a href="/hu/docs/tasks/templates">Sablonok</a></li></ul></details>
+<details class="side__sec"><summary>Rendszerezés</summary><ul><li><a href="/hu/docs/organize">Áttekintés</a></li><li><a href="/hu/docs/organize/smart-views">Okos nézetek</a></li><li><a href="/hu/docs/organize/projects-and-sections">Projektek, szakaszok és csoportok</a></li><li><a href="/hu/docs/organize/tags">Címkék</a></li><li><a href="/hu/docs/organize/filters">Mentett szűrők</a></li></ul></details>
+<details class="side__sec"><summary>Nézetek</summary><ul><li><a href="/hu/docs/views">Áttekintés</a></li><li><a href="/hu/docs/views/list">Listanézet</a></li><li><a href="/hu/docs/views/board">Táblanézet</a></li><li><a href="/hu/docs/views/calendar">Naptárnézet</a></li><li><a href="/hu/docs/views/matrix">Prioritásmátrix</a></li><li><a href="/hu/docs/views/timeline">Idővonal</a></li><li><a href="/hu/docs/views/plan-my-day">Napom tervezése</a></li></ul></details>
+<details class="side__sec"><summary>Fókusz és játékmód</summary><ul><li><a href="/hu/docs/focus">Áttekintés</a></li><li><a href="/hu/docs/focus/focus-timer">Fókuszidőzítő</a></li><li><a href="/hu/docs/focus/habits">Szokások</a></li><li><a href="/hu/docs/focus/karma">Karma és eredmények</a></li><li><a href="/hu/docs/focus/statistics">Statisztika</a></li></ul></details>
+<details class="side__sec"><summary>Szinkronizálás és megosztás</summary><ul><li><a href="/hu/docs/sync">Áttekintés</a></li><li><a href="/hu/docs/sync/wifi-sync">Wi-Fi-szinkronizálás</a></li><li><a href="/hu/docs/sync/cloud-sync">Felhőszinkronizálás</a></li><li><a href="/hu/docs/sync/shared-projects">Megosztott projektek</a></li></ul></details>
+<details class="side__sec"><summary>Integrációk</summary><ul><li><a href="/hu/docs/integrations">Áttekintés</a></li><li><a href="/hu/docs/integrations/integrations-page">Integrációk oldal <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/calendar-feeds">Naptárcsatornák</a></li><li><a href="/hu/docs/integrations/google-calendar">Google Naptár-szinkron <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/assistant">Asszisztens (Ollama)</a></li><li><a href="/hu/docs/integrations/claude-mcp">MI-alkalmazások (MCP)</a></li><li><a href="/hu/docs/integrations/webhooks">Webhookok <span class="dot-new" title="új">új</span></a></li><li><a href="/hu/docs/integrations/save-from-other-apps">Mentés más alkalmazásokból</a></li><li><a href="/hu/docs/integrations/command-line">Parancssor</a></li></ul></details>
+<details class="side__sec"><summary>Az Ön adatai</summary><ul><li><a href="/hu/docs/data">Áttekintés</a></li><li><a href="/hu/docs/data/import">Importálás</a></li><li><a href="/hu/docs/data/export-and-backups">Exportálás és biztonsági mentések</a></li><li><a href="/hu/docs/data/privacy">Adatok helye és adatvédelem</a></li></ul></details>
+<details class="side__sec"><summary>Testreszabás</summary><ul><li><a href="/hu/docs/customize">Áttekintés</a></li><li><a href="/hu/docs/customize/themes-and-appearance">Themes and appearance</a></li><li><a href="/hu/docs/customize/languages">Languages</a></li><li><a href="/hu/docs/customize/keyboard-shortcuts">Keyboard shortcuts</a></li><li><a href="/hu/docs/customize/settings">Settings reference</a></li></ul></details>
+<details class="side__sec"><summary>Segítségkérés</summary><ul><li><a href="/hu/docs/help">Áttekintés</a></li><li><a href="/hu/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/hu/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Navigációs útvonal"><ol><li><a href="/">Dolisty</a></li><li><a href="/hu/docs">Dokumentáció</a></li><li><a href="/hu/docs/tasks">Feladatok</a></li><li><span aria-current="page">Gyors hozzáadás</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Gyors hozzáadás</h1>
+        <p class="lede">Írjon be egy feladatot egy sorba: a Dolisty kiolvassa belőle a dátumot, időpontot, p1–p4 prioritást, #projektet, @címkét, +személyt, ismétlést, {határidőt}, időtartamot.</p>
+      </header>
+      <div class="prose">
+<p>A gyors hozzáadás egyetlen sor szövegből teljes feladatot készít. Írja be úgy, ahogy mondaná, nyomja meg az <kbd>Enter</kbd> billentyűt, és a Dolisty kiveszi a részleteket a címből.</p>
+<pre><code>Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}</code></pre>
+<p>ebből egy <em>Draft the landing page copy</em> nevű feladat lesz, péntek 10:00-ra esedékes, két óra hosszú, 2-es prioritású, a Website projektben, <em>writing</em> címkével és december 15-i határidővel.</p>
+
+<h2 id="where-to-type"><a class="anchor" href="#where-to-type" aria-hidden="true" tabindex="-1">#</a>Hová írhat</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux web">Windows, Linux és web</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="mac">macOS</button><button type="button" role="tab" id="os1-t2" aria-controls="os1-p2" aria-selected="false" data-os="android ios">Android és iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux web"><p class="os-tabs__label">Windows, Linux és web</p>
+<ul>
+<li>Minden lista tetején a <b>hozzáadási mezőbe</b> (az <kbd>N</kbd> billentyű odaugrik). Egy projekten, szakaszon vagy címkén belül felvett feladat oda kerül.</li>
+<li>Az aktuális oldal fölötti <b>gyors hozzáadásba</b>: nyomja meg a <kbd>Q</kbd> billentyűt.</li>
+<li><b>Bármely alkalmazásból</b> (Windows és Linux): nyomja meg a <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> billentyűket, amíg a Dolisty fut, akár a tálcáról is. A billentyűparancsot a <span class="path">Beállítások → Gyors hozzáadás bárhonnan</span> részen módosíthatja vagy kapcsolhatja ki. Linuxon ez X11-munkameneteken működik; Wayland alatt rendelje a <code>dolisty --quick-add</code> parancsot egy billentyűhöz az asztali környezet billentyűzetbeállításaiban.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="mac"><p class="os-tabs__label">macOS</p>
+<ul>
+<li>Minden lista tetején a <b>hozzáadási mezőbe</b> (<kbd>N</kbd> vagy <kbd>⌘</kbd> <kbd>N</kbd>).</li>
+<li>Az aktuális oldal fölötti <b>gyors hozzáadásba</b>: nyomja meg a <kbd>Q</kbd> billentyűt.</li>
+<li><b>Bármely alkalmazásból:</b> nyomja meg a <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd> billentyűket, amíg a Dolisty fut (bezárt ablakkal a menüsorban is maradhat). A billentyűparancsot a <span class="path">Beállítások → Gyors hozzáadás bárhonnan</span> részen módosíthatja.</li>
+</ul>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p2" aria-labelledby="os1-t2" data-os="android ios"><p class="os-tabs__label">Android és iPhone</p>
+<p>Gépeljen bármely lista tetején lévő mezőbe. A mező alatt élő előnézet mutatja, mit olvasott ki a Dolisty (a dátumot, a projektet, a prioritást stb.), mielőtt felvenné a feladatot. Gépelés helyett a mikrofonra koppintva ki is mondhatja a feladatot; lásd: <a href="/hu/docs/getting-started/phone-apps">Telefonos alkalmazások</a>.</p>
+</div>
+</div>
+
+<h2 id="what-dolisty-reads"><a class="anchor" href="#what-dolisty-reads" aria-hidden="true" tabindex="-1">#</a>Mit olvas ki a Dolisty</h2>
+<table>
+<thead><tr><th>Amit beír</th><th>Jelentése</th></tr></thead>
+<tbody>
+<tr><td><code>today</code>, <code>tod</code>, <code>tonight</code>, <code>tomorrow</code>, <code>tmrw</code></td><td>Esedékességi dátum</td></tr>
+<tr><td><code>monday</code> … <code>sunday</code>, <code>mon</code>, <code>fri</code></td><td>A következő ilyen nap</td></tr>
+<tr><td><code>next week</code>, <code>in 3 days</code>, <code>in 2 weeks</code></td><td>A mai naptól számított dátum</td></tr>
+<tr><td><code>dec 24</code>, <code>24 dec</code>, <code>12.12.</code>, <code>2026-12-24</code></td><td>Naptári dátum</td></tr>
+<tr><td><code>9am</code>, <code>2:30pm</code>, <code>17:45</code></td><td>Időpont</td></tr>
+<tr><td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code></td><td>Prioritás, a p1 a legmagasabb; a p4 azt jelenti, hogy nincs</td></tr>
+<tr><td><code>#Work</code></td><td>Projekt (létrejön, ha még nem létezik)</td></tr>
+<tr><td><code>#"Home Renovation"</code></td><td>Szóközt tartalmazó projekt; egy már létező idézőjelek nélkül is működik</td></tr>
+<tr><td><code>@errands</code></td><td>Címke (több is megadható)</td></tr>
+<tr><td><code>+Anna</code></td><td>Annához rendelve, egy <a href="/hu/docs/sync/shared-projects">megosztott projektben</a></td></tr>
+<tr><td><code>every day</code>, <code>daily</code>, <code>every 3 days</code>, <code>every friday</code>, <code>every monday and thursday</code>, <code>every weekday at 10:30am</code>, <code>every 2 weeks</code>, <code>monthly</code>, <code>yearly</code>, <code>every 4 hours</code></td><td><a href="/hu/docs/tasks/dates-and-repeats#repeats">Ismétlés</a></td></tr>
+<tr><td><code>{friday}</code>, <code>{dec 15}</code>, <code>{in 2 weeks}</code></td><td><a href="/hu/docs/tasks/dates-and-repeats#deadlines">Határidő</a>, az esedékességi dátumtól külön</td></tr>
+<tr><td><code>for 45 min</code>, <code>for 1h30m</code>, <code>for 2h</code></td><td><a href="/hu/docs/tasks/dates-and-repeats#durations">Időtartam</a></td></tr>
+<tr><td><code>!</code> az elején</td><td>Jelölőnégyzet nélküli jegyzet</td></tr>
+</tbody>
+</table>
+<p>A Dolisty által nem értett szavak a címben maradnak. A gyors hozzáadás szavai minden felületi nyelven angolok, így a <code>tomorrow</code> a magyar felületen is működik.</p>
+
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Példák</h2>
+<table>
+<thead><tr><th>Beírva</th><th>Eredmény</th></tr></thead>
+<tbody>
+<tr><td><code>Buy milk tmrw p1 #Personal</code></td><td>Holnap, 1-es prioritás, Personal projekt</td></tr>
+<tr><td><code>Weekly review every friday 16:00 p2 #Work @planning</code></td><td>Minden pénteken 16:00-kor ismétlődik</td></tr>
+<tr><td><code>Water the plants every 3 days @home</code></td><td>Ma kezdődik, majd a kipipálás után háromnaponta</td></tr>
+<tr><td><code>Tax return {apr 30} for 3h</code></td><td>Nincs esedékességi dátum, határidő április 30., három óra hosszú</td></tr>
+<tr><td><code>! Gate code is 4711 #Home</code></td><td>Jegyzet a Home projektben, jelölőnégyzet nélkül</td></tr>
+<tr><td><code>Book the venue +Mira friday</code></td><td>Mirához rendelve, péntekre esedékes</td></tr>
+</tbody>
+</table>
+
+<h2 id="notes-without-a-checkbox"><a class="anchor" href="#notes-without-a-checkbox" aria-hidden="true" tabindex="-1">#</a>Jelölőnégyzet nélküli jegyzetek</h2>
+<p>Az a feladat, amelynek címe <code>!</code> jellel kezdődik, jegyzetként jelenik meg: nincs karika, nincs karma, nincs mit befejezni. Olyan információkhoz használja, amelyek egy listába tartoznak, például egy ajtókódhoz vagy egy hivatkozáshoz.</p>
+
+<h2 id="paste-many-tasks-at-once"><a class="anchor" href="#paste-many-tasks-at-once" aria-hidden="true" tabindex="-1">#</a>Sok feladat beillesztése egyszerre</h2>
+<p>Ha több sort illeszt be a hozzáadási mezőbe, minden sorból feladat lesz. A kötőjeles (<code>-</code>, <code>*</code>, <code>1.</code>, <code>[ ]</code>) vagy behúzott listák megtartják a szerkezetüket: a behúzott sorokból részfeladatok lesznek, a <code>:</code> jelre végződő sorból pedig projekt vagy szakasz. Minden sorban használható a gyors hozzáadás szintaxisa. A <kbd>Ctrl</kbd> <kbd>Z</kbd> a teljes beillesztést visszavonja. Lásd: <a href="/hu/docs/data/import#paste-a-list">Lista beillesztése</a>.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Frissítve: 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/hu/tasks/quick-add.html">Az oldal szerkesztése a GitHubon</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Valami hibás vagy hiányzik? Szóljon nekünk</a>
+      </div>
+      <nav class="pager" aria-label="Előző és következő oldal">
+        <a class="pager__prev" href="/hu/docs/tasks" rel="prev"><span>Előző</span><b>Feladatok</b></a>
+        <a class="pager__next" href="/hu/docs/tasks/task-window" rel="next"><span>Következő</span><b>A feladatablak</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Ezen az oldalon">
+    <p class="toc__title">Ezen az oldalon</p>
+    <nav><ul><li class="l2"><a href="#where-to-type">Hová írhat</a></li><li class="l2"><a href="#what-dolisty-reads">Mit olvas ki a Dolisty</a></li><li class="l2"><a href="#examples">Példák</a></li><li class="l2"><a href="#notes-without-a-checkbox">Jelölőnégyzet nélküli jegyzetek</a></li><li class="l2"><a href="#paste-many-tasks-at-once">Sok feladat beillesztése egyszerre</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Nincs találat erre: „{q}”. Próbálkozzon másik szóval, vagy &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;kérdezzen a GitHubon&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Keresés a dokumentációban">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Keresés a dokumentációban, pl. ismétlés, szinkronizálás, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Keresés a dokumentációban"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Gépeljen az összes oldalon való kereséshez, vagy ugorjon egy szakaszra:</p>
+        <div class="search__quick"><a href="/hu/docs/getting-started">Első lépések</a><a href="/hu/docs/tasks">Feladatok</a><a href="/hu/docs/organize">Rendszerezés</a><a href="/hu/docs/views">Nézetek</a><a href="/hu/docs/focus">Fókusz és játékmód</a><a href="/hu/docs/sync">Szinkronizálás és megosztás</a><a href="/hu/docs/integrations">Integrációk</a><a href="/hu/docs/data">Az Ön adatai</a><a href="/hu/docs/customize">Testreszabás</a><a href="/hu/docs/help">Segítségkérés</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Ingyenes és nyílt forráskódú, MIT-licenc alatt.</span>
+    <nav aria-label="Footer">
+      <a href="/hu/docs">Dokumentáció</a>
+      <a href="/hu/docs/help">Segítségkérés</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Visszajelzés küldése</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Kiadások</a>
+      <a href="/feature-gaps">Hiányzó funkciók</a>
+      <a href="/trust">Adatvédelem és bizalom</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Nyelv"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Magyar</span></summary><ul><li><a href="/docs/tasks/quick-add" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/tasks/quick-add" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/tasks/quick-add" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/tasks/quick-add" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/tasks/quick-add" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/tasks/quick-add" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/tasks/quick-add" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/tasks/quick-add" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li><li><a href="/nl/docs/tasks/quick-add" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/tasks/quick-add" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/tasks/quick-add" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/tasks/quick-add" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/tasks/quick-add" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/tasks/quick-add" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/tasks/quick-add" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/tasks/quick-add" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/tasks/quick-add" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/tasks/quick-add" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/tasks/quick-add" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/tasks/quick-add" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/tasks/quick-add" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" data-docs="/id/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tampilan daftar: kelompokkan, urutkan, dan warnai tugas · Dokumentasi Dolisty</title>
+<meta name="description" content="Tampilan daftar Dolisty: kelompokkan tugas menurut tanggal, proyek, bagian, atau prioritas, urutkan secara manual atau otomatis, dan warnai menurut prioritas atau proyek.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/id/docs/views/list">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/views/list">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/views/list">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/views/list">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/views/list">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/views/list">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/views/list">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/views/list">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/views/list">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/views/list">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/views/list">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/views/list">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/views/list">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/views/list">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/views/list">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/views/list">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/views/list">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/views/list">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/views/list">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/views/list">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/views/list">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/views/list">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/views/list">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Tampilan daftar: kelompokkan, urutkan, dan warnai tugas · Dokumentasi Dolisty">
+<meta property="og:description" content="Tampilan daftar Dolisty: kelompokkan tugas menurut tanggal, proyek, bagian, atau prioritas, urutkan secara manual atau otomatis, dan warnai menurut prioritas atau proyek.">
+<meta property="og:url" content="https://dolisty.app/id/docs/views/list">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dokumentasi Dolisty: panduan untuk setiap fitur di Windows, Mac, Linux, Android, iPhone, dan web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tampilan daftar: kelompokkan, urutkan, dan warnai tugas · Dokumentasi Dolisty">
+<meta name="twitter:description" content="Tampilan daftar Dolisty: kelompokkan tugas menurut tanggal, proyek, bagian, atau prioritas, urutkan secara manual atau otomatis, dan warnai menurut prioritas atau proyek.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/id/docs/views/list#page","url":"https://dolisty.app/id/docs/views/list","name":"Tampilan daftar","headline":"Tampilan daftar","description":"Tampilan daftar Dolisty: kelompokkan tugas menurut tanggal, proyek, bagian, atau prioritas, urutkan secara manual atau otomatis, dan warnai menurut prioritas atau proyek.","inLanguage":"id","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/views/list#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Dokumentasi","item":"https://dolisty.app/id/docs"},{"@type":"ListItem","position":3,"name":"Tampilan","item":"https://dolisty.app/id/docs/views"},{"@type":"ListItem","position":4,"name":"Tampilan daftar","item":"https://dolisty.app/id/docs/views/list"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Langsung ke konten</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/id/docs">Dokumentasi</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Cari di dokumentasi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cari di dokumentasi</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Fitur</a>
+      <a href="/app/" class="opt">Aplikasi web</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/views/list" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/views/list" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/views/list" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/views/list" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/views/list" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/views/list" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/views/list" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/views/list" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/views/list" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/views/list" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/views/list" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/views/list" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/views/list" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/views/list" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/views/list" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/views/list" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/views/list" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/views/list" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/views/list" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/views/list" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/views/list" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Unduh</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu dokumentasi"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Bagian dokumentasi">
+    <div class="tabs__in">
+      <a href="/id/docs/getting-started">Memulai</a>
+      <a href="/id/docs/tasks">Tugas</a>
+      <a href="/id/docs/organize">Mengatur</a>
+      <a href="/id/docs/views" aria-current="true">Tampilan</a>
+      <a href="/id/docs/focus">Fokus dan mode permainan</a>
+      <a href="/id/docs/sync">Sinkronisasi dan berbagi</a>
+      <a href="/id/docs/integrations">Integrasi</a>
+      <a href="/id/docs/data">Data Anda</a>
+      <a href="/id/docs/customize">Kustomisasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Dokumentasi">
+    <nav>
+<a class="side__home" href="/id/docs">Beranda dokumentasi</a>
+<details class="side__sec"><summary>Memulai</summary><ul><li><a href="/id/docs/getting-started">Ikhtisar</a></li><li><a href="/id/docs/getting-started/install">Pasang Dolisty</a></li><li><a href="/id/docs/getting-started/first-steps">Sepuluh menit pertama Anda</a></li><li><a href="/id/docs/getting-started/web-app">Aplikasi web</a></li><li><a href="/id/docs/getting-started/phone-apps">Aplikasi ponsel</a></li><li><a href="/id/docs/getting-started/switching">Pindah dari aplikasi lain</a></li></ul></details>
+<details class="side__sec"><summary>Tugas</summary><ul><li><a href="/id/docs/tasks">Ikhtisar</a></li><li><a href="/id/docs/tasks/quick-add">Tambah cepat</a></li><li><a href="/id/docs/tasks/task-window">Jendela tugas</a></li><li><a href="/id/docs/tasks/subtasks-and-mind-map">Subtugas dan peta pikiran</a></li><li><a href="/id/docs/tasks/dates-and-repeats">Tanggal dan pengulangan</a></li><li><a href="/id/docs/tasks/reminders">Pengingat</a></li><li><a href="/id/docs/tasks/notes-files-comments">Catatan, file, dan komentar</a></li><li><a href="/id/docs/tasks/bulk-undo-history">Edit massal, batalkan, dan riwayat</a></li><li><a href="/id/docs/tasks/templates">Templat</a></li></ul></details>
+<details class="side__sec"><summary>Mengatur</summary><ul><li><a href="/id/docs/organize">Ikhtisar</a></li><li><a href="/id/docs/organize/smart-views">Tampilan pintar</a></li><li><a href="/id/docs/organize/projects-and-sections">Proyek, bagian, dan grup</a></li><li><a href="/id/docs/organize/tags">Label</a></li><li><a href="/id/docs/organize/filters">Filter tersimpan</a></li></ul></details>
+<details class="side__sec" open><summary>Tampilan</summary><ul><li><a href="/id/docs/views">Ikhtisar</a></li><li><a href="/id/docs/views/list" aria-current="page">Tampilan daftar</a></li><li><a href="/id/docs/views/board">Tampilan papan</a></li><li><a href="/id/docs/views/calendar">Tampilan kalender</a></li><li><a href="/id/docs/views/matrix">Matriks prioritas</a></li><li><a href="/id/docs/views/timeline">Linimasa</a></li><li><a href="/id/docs/views/plan-my-day">Rencanakan hariku</a></li></ul></details>
+<details class="side__sec"><summary>Fokus dan mode permainan</summary><ul><li><a href="/id/docs/focus">Ikhtisar</a></li><li><a href="/id/docs/focus/focus-timer">Pengatur waktu fokus</a></li><li><a href="/id/docs/focus/habits">Kebiasaan</a></li><li><a href="/id/docs/focus/karma">Karma dan pencapaian</a></li><li><a href="/id/docs/focus/statistics">Statistik</a></li></ul></details>
+<details class="side__sec"><summary>Sinkronisasi dan berbagi</summary><ul><li><a href="/id/docs/sync">Ikhtisar</a></li><li><a href="/id/docs/sync/wifi-sync">Sinkronisasi Wi-Fi</a></li><li><a href="/id/docs/sync/cloud-sync">Sinkronisasi cloud</a></li><li><a href="/id/docs/sync/shared-projects">Proyek bersama</a></li></ul></details>
+<details class="side__sec"><summary>Integrasi</summary><ul><li><a href="/id/docs/integrations">Ikhtisar</a></li><li><a href="/id/docs/integrations/integrations-page">Halaman Integrasi <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/calendar-feeds">Feed kalender</a></li><li><a href="/id/docs/integrations/google-calendar">Sinkronisasi Google Calendar <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/assistant">Asisten (Ollama)</a></li><li><a href="/id/docs/integrations/claude-mcp">Aplikasi AI (MCP)</a></li><li><a href="/id/docs/integrations/webhooks">Webhook <span class="dot-new" title="baru">baru</span></a></li><li><a href="/id/docs/integrations/save-from-other-apps">Simpan dari aplikasi lain</a></li><li><a href="/id/docs/integrations/command-line">Baris perintah</a></li></ul></details>
+<details class="side__sec"><summary>Data Anda</summary><ul><li><a href="/id/docs/data">Ikhtisar</a></li><li><a href="/id/docs/data/import">Impor</a></li><li><a href="/id/docs/data/export-and-backups">Ekspor dan cadangan</a></li><li><a href="/id/docs/data/privacy">Lokasi data dan privasi</a></li></ul></details>
+<details class="side__sec"><summary>Kustomisasi</summary><ul><li><a href="/id/docs/customize">Ikhtisar</a></li><li><a href="/id/docs/customize/themes-and-appearance">Tema dan tampilan</a></li><li><a href="/id/docs/customize/languages">Bahasa</a></li><li><a href="/id/docs/customize/keyboard-shortcuts">Pintasan keyboard</a></li><li><a href="/id/docs/customize/settings">Referensi pengaturan</a></li></ul></details>
+<details class="side__sec"><summary>Dapatkan bantuan</summary><ul><li><a href="/id/docs/help">Ikhtisar</a></li><li><a href="/id/docs/help/troubleshooting">Pemecahan masalah</a></li><li><a href="/id/docs/help/whats-new">Apa yang baru</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Jejak navigasi"><ol><li><a href="/">Dolisty</a></li><li><a href="/id/docs">Dokumentasi</a></li><li><a href="/id/docs/views">Tampilan</a></li><li><span aria-current="page">Tampilan daftar</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Tampilan daftar</h1>
+        <p class="lede">Tampilan daftar Dolisty: kelompokkan tugas menurut tanggal, proyek, bagian, atau prioritas, urutkan secara manual atau otomatis, dan warnai menurut prioritas atau proyek.</p>
+      </header>
+      <div class="prose">
+<p>Daftar adalah tampilan bawaan: satu tugas per baris, dengan subtugas terlipat di bawah induknya. Setiap baris menampilkan lingkaran (berwarna menurut prioritas), judul, cip pengulangan dan label, serta di sebelah kanan apakah tugas punya catatan atau komentar, proyeknya, dan tanggalnya.</p>
+<figure><img src="/assets/docs/desktop-upcoming.webp" alt="Daftar yang dikelompokkan per hari, dengan cip pengulangan dan label, serta proyek dan tanggal di kanan" width="1240" height="800" loading="lazy" decoding="async"></figure>
+
+<h2 id="view-options"><a class="anchor" href="#view-options" aria-hidden="true" tabindex="-1">#</a>Opsi tampilan</h2>
+<p>Klik <span class="path">Opsi tampilan</span> di kanan atas untuk mengubah tampilan daftar yang sedang dibuka. Setiap daftar menyimpan pilihannya sendiri.</p>
+<figure><img src="/assets/docs/view-options.webp" alt="Menu Opsi tampilan: Kelompokkan menurut, Urutkan menurut, Warnai menurut, Tampilkan yang selesai, Tema gelap, dan Asisten" style="width:min(100%,640px)" width="640" height="600" loading="lazy" decoding="async"></figure>
+<ul>
+<li><b>Kelompokkan menurut</b> tanggal, proyek, bagian, prioritas, atau tanpa pengelompokan. Bawaan untuk daftar baru ada di <span class="path">Pengaturan → Preferensi → Pengelompokan bawaan</span>.</li>
+<li><b>Urutkan menurut</b> bawaan (urutan Anda sendiri: seret tugas untuk mengaturnya), prioritas, tanggal, atau nama.</li>
+<li><b>Warnai menurut</b> prioritas (warna lingkaran) atau proyek (warna proyek di setiap tugas), di daftar, papan, kalender, dan linimasa.</li>
+<li><b>Tampilkan yang selesai</b> (<kbd>H</kbd>) menampilkan tugas yang sudah dicentang, dalam keadaan dicoret.</li>
+<li><b>Tema gelap</b> beralih antara tema terang dan gelap Anda, dan <b>Asisten</b> membuka <a href="/id/docs/integrations/assistant">asisten</a>.</li>
+</ul>
+<p>Di bawah lebar 1100 poin, Dolisty beralih ke mode ringkas dan melipat tombol-tombol tampilan menjadi satu menu. Di bawah 760 poin, bilah samping menjadi laci yang dibuka dengan tombol menu atau <kbd>M</kbd>.</p>
+
+<h2 id="working-in-the-list"><a class="anchor" href="#working-in-the-list" aria-hidden="true" tabindex="-1">#</a>Bekerja di daftar</h2>
+<ul>
+<li>Klik lingkaran untuk menyelesaikan tugas; klik judul untuk membukanya.</li>
+<li>Seret tugas untuk mengubah urutannya, ke tugas lain untuk menjadikannya subtugas, ke proyek di bilah samping untuk memindahkannya, atau ke judul hari di Mendatang untuk menjadwalkannya ulang.</li>
+<li>Klik kanan tugas untuk membuka menunya: <span class="path">Buka</span>, <span class="path">Selesaikan</span>, <span class="path">Prioritas</span>, <span class="path">Tanggal</span>, <span class="path">Pindahkan ke</span>, <span class="path">Duplikat</span>, <span class="path">Suatu Saat</span>, <span class="path">Fokus pada ini</span>, <span class="path">Simpan sebagai templat</span>, <span class="path">Pilih</span>, dan <span class="path">Hapus</span>.</li>
+<li>Klik panah di depan tugas induk untuk melipat atau membentangkan subtugasnya.</li>
+</ul>
+<figure><img src="/assets/docs/menu-task.webp" alt="Menu klik kanan sebuah tugas" style="width:min(100%,636px)" width="636" height="480" loading="lazy" decoding="async"></figure>
+
+      </div>
+      <div class="doc-meta">
+        <span>Diperbarui 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/id/views/list.html">Edit halaman ini di GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Ada yang salah atau kurang? Beri tahu kami</a>
+      </div>
+      <nav class="pager" aria-label="Halaman sebelumnya dan berikutnya">
+        <a class="pager__prev" href="/id/docs/views" rel="prev"><span>Sebelumnya</span><b>Tampilan</b></a>
+        <a class="pager__next" href="/id/docs/views/board" rel="next"><span>Berikutnya</span><b>Tampilan papan</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="Di halaman ini">
+    <p class="toc__title">Di halaman ini</p>
+    <nav><ul><li class="l2"><a href="#view-options">Opsi tampilan</a></li><li class="l2"><a href="#working-in-the-list">Bekerja di daftar</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="Tidak ada hasil untuk “{q}”. Coba kata lain, atau &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;tanyakan di GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Cari di dokumentasi">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Cari di dokumentasi, mis. ulangi, sinkronisasi, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Cari di dokumentasi"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Ketik untuk mencari di semua halaman, atau langsung ke salah satu bagian:</p>
+        <div class="search__quick"><a href="/id/docs/getting-started">Memulai</a><a href="/id/docs/tasks">Tugas</a><a href="/id/docs/organize">Mengatur</a><a href="/id/docs/views">Tampilan</a><a href="/id/docs/focus">Fokus dan mode permainan</a><a href="/id/docs/sync">Sinkronisasi dan berbagi</a><a href="/id/docs/integrations">Integrasi</a><a href="/id/docs/data">Data Anda</a><a href="/id/docs/customize">Kustomisasi</a><a href="/id/docs/help">Dapatkan bantuan</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Gratis dan sumber terbuka di bawah lisensi MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/id/docs">Dokumentasi</a>
+      <a href="/id/docs/help">Dapatkan bantuan</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Kirim masukan</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Rilis</a>
+      <a href="/feature-gaps">Fitur yang belum ada</a>
+      <a href="/trust">Privasi &amp; kepercayaan</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Bahasa"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Bahasa Indonesia</span></summary><ul><li><a href="/docs/views/list" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/views/list" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/views/list" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/views/list" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/views/list" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/views/list" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/it/docs/views/list" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/views/list" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/views/list" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/views/list" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/views/list" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/views/list" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/views/list" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/views/list" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/views/list" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/views/list" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/views/list" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/views/list" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi/docs/views/list" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/views/list" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/views/list" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

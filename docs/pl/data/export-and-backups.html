@@ -1,0 +1,31 @@
+<!--
+title: Eksport i kopie zapasowe
+seo: Eksport zadań i automatyczne kopie zapasowe Dolisty
+description: Eksportuj Dolisty jako kopię zapasową JSON, plik CSV do ponownego importu, konspekt tekstowy lub kalendarz .ics i włącz automatyczny eksport do folderu według harmonogramu.
+-->
+<h2>Eksport</h2>
+<p>Otwórz <span class="path">Ustawienia → Dane</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Ustawienia, Dane: Eksportuj kopię JSON, Eksportuj CSV, Eksportuj listę tekstową i Importuj" style="width:min(100%,820px)"></figure>
+<table>
+<thead><tr><th>Przycisk</th><th>Zapisuje</th><th>Do czego</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Eksportuj kopię JSON…</span></td><td>Wszystko: zadania, projekty, sekcje, filtry, nawyki, szablony, historię i ustawienia</td><td>Kopie zapasowe i przenoszenie na inne urządzenie</td></tr>
+<tr><td><span class="path">Eksportuj CSV…</span></td><td>Każde zadanie ze wszystkimi polami, w pliku CSV, który można zaimportować z powrotem</td><td>Arkusze kalkulacyjne, inne aplikacje</td></tr>
+<tr><td><span class="path">Eksportuj listę tekstową…</span></td><td>Otwarte zadania jako konspekt z myślnikami i wcięciami tabulatorem</td><td>Aplikacje do notatek, e-mail, drukowanie</td></tr>
+<tr><td><span class="path">Eksportuj zadania z datą jako .ics…</span> (w sekcji Kalendarze)</td><td>Zadania z datą jako wydarzenia kalendarza</td><td>Aplikacje kalendarza; zobacz <a href="/docs/integrations/calendar-feeds">Kanały kalendarza</a></td></tr>
+</tbody>
+</table>
+<p>Aplikacje na telefon eksportują i importują tę samą kopię zapasową JSON w swoich Ustawieniach. W aplikacji webowej eksportowane pliki pobiera przeglądarka.</p>
+
+<h2>Automatyczny eksport</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Komputer">
+<p>W <span class="path">Ustawienia → Automatyczny eksport</span> zaznacz <span class="path">Zapisuj kopię zapasową według harmonogramu</span>, ustaw odstęp w minutach i kliknij <span class="path">Wybierz folder…</span>. Dolisty będzie zapisywać tam kopię zapasową JSON według tego harmonogramu i przy zamykaniu. Wskaż folder, który jest archiwizowany lub synchronizowany (OneDrive, iCloud Drive, Dropbox, NAS), a będziesz mieć kopie zapasowe, o których nie musisz pamiętać.</p>
+</div> <!-- /panel -->
+<div data-os="web,android,ios" data-label="Telefony i przeglądarka">
+<p>Automatyczny eksport wymaga folderu, w którym można zapisywać, więc jest dostępny tylko w aplikacjach na komputer. Na telefonach i w aplikacji webowej co jakiś czas eksportuj kopię zapasową albo włącz <a href="/docs/sync">synchronizację</a>, aby kopię miało inne urządzenie.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Przywracanie kopii zapasowej</h2>
+<p>Zaimportuj kopię zapasową JSON przez <span class="path">Ustawienia → Dane → Importuj…</span>. Jej rekordy są scalane z tym, co masz, więc dwukrotny import tej samej kopii niczego nie podwaja.</p>

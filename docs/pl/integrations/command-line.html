@@ -1,0 +1,72 @@
+<!--
+title: Wiersz poleceń
+seo: Wiersz poleceń Dolisty (CLI): opis poleceń
+description: Używaj Dolisty z PowerShella, Terminala lub skryptu: dodawaj zadania składnią szybkiego dodawania, wyświetlaj z filtrami, kończ, importuj i eksportuj CSV, tekst i .ics.
+-->
+<p>Ten sam program <code>dolisty</code>, który otwiera okno, działa też w terminalu lub skrypcie, na tym samym pliku danych. Otwarte okno samo wychwytuje zmiany.</p>
+<pre><code>dolisty add "Call Anna tomorrow 9am p1"     # quick-add syntax works
+dolisty list today                          # today (default), inbox, upcoming, someday, all
+dolisty list "@work &amp; p1"                   # or any filter query
+dolisty done 3f2a                           # the first characters of the id shown by list
+dolisty import todoist-export.csv           # Todoist, TickTick, To Do / Outlook CSV, .ics, .txt/.md, backups
+dolisty export-ics ~/tasks.ics              # tasks with dates as an iCalendar file
+dolisty export-csv tasks.csv                # every task, in a CSV that imports back
+dolisty export-txt tasks.txt                # open tasks as a dashed, tab-indented list
+dolisty add-list groceries.txt              # add a dashed or indented list (or pipe it in)
+dolisty help</code></pre>
+
+<h2>Polecenia</h2>
+<table>
+<thead><tr><th>Polecenie</th><th>Działanie</th></tr></thead>
+<tbody>
+<tr><td><code>add &lt;text&gt;</code></td><td>Dodaje zadanie. Działa <a href="/docs/tasks/quick-add">składnia szybkiego dodawania</a>: daty, godziny, <code>#project</code>, <code>@tag</code>, <code>+name</code>, <code>p1</code>–<code>p4</code>, <code>{deadline}</code>, <code>for 30m</code>.</td></tr>
+<tr><td><code>list [what]</code></td><td>Wyświetla otwarte zadania: <code>today</code> (domyślnie), <code>inbox</code>, <code>upcoming</code>, <code>someday</code>, <code>all</code> lub <a href="/docs/organize/filters">zapytanie filtra</a>, np. <code>"p1 | (today &amp; @work)"</code>. Każda linia zaczyna się od krótkiego identyfikatora zadania.</td></tr>
+<tr><td><code>done &lt;id&gt;</code></td><td>Kończy zadanie wskazane pierwszymi znakami jego identyfikatora.</td></tr>
+<tr><td><code>import &lt;file&gt;</code></td><td>Importuje plik CSV z Todoist, TickTick lub To Do/Outlooka, plik <code>.ics</code>, listę <code>.txt</code> lub <code>.md</code> albo kopię zapasową lub CSV z Dolisty. Zobacz <a href="/docs/data/import">Import</a>.</td></tr>
+<tr><td><code>export-ics &lt;file&gt;</code></td><td>Zapisuje zadania z datą do pliku iCalendar.</td></tr>
+<tr><td><code>export-csv &lt;file&gt;</code></td><td>Zapisuje wszystkie zadania do pliku CSV, który można zaimportować z powrotem.</td></tr>
+<tr><td><code>export-txt &lt;file&gt;</code></td><td>Zapisuje otwarte zadania jako listę z myślnikami i wcięciami tabulatorem.</td></tr>
+<tr><td><code>add-list [file]</code></td><td>Dodaje listę z myślnikami lub wcięciami z pliku albo ze standardowego wejścia.</td></tr>
+<tr><td><code>mcp</code></td><td>Uruchamia <a href="/docs/integrations/claude-mcp">serwer MCP</a> dla Claude i innych aplikacji AI (tylko gdy jest włączony w Integracjach).</td></tr>
+<tr><td><code>help</code>, <code>--version</code></td><td>Pomoc i wersja.</td></tr>
+</tbody>
+</table>
+
+<h2>Uruchamianie na Twojej platformie</h2>
+<div class="os">
+<div data-os="windows">
+<div class="callout new"><p><b>Nowość w 0.5.7.</b> Instalator dodaje <code>C:\Program Files\Dolisty\</code> do systemowej zmiennej <code>PATH</code> (i usuwa go przy odinstalowaniu), więc <code>dolisty</code> działa w PowerShellu, Terminalu Windows i Wierszu polecenia. Czeka na zakończenie polecenia, wypisuje wynik w tym samym oknie i przekazuje kod wyjścia do Twojego skryptu.</p></div>
+<p>Po instalacji otwórz <em>nowe</em> okno terminala, bo okna otwarte wcześniej nie widzą zmiany, i wpisz <code>dolisty help</code>.</p>
+<p>Jeśli PowerShell nadal pisze <em>The term 'dolisty' is not recognized</em>, użyj przycisku opisanego poniżej albo wywołaj program pełną ścieżką:</p>
+<pre><code>&amp; "C:\Program Files\Dolisty\dolisty.exe" list today</code></pre>
+</div> <!-- /panel -->
+<div data-os="mac">
+<p>Program znajduje się wewnątrz aplikacji. Kliknij <span class="path">Dodaj polecenie dolisty</span> w Ustawieniach (opis poniżej), co utworzy dowiązanie w <code>/usr/local/bin/dolisty</code>. macOS może poprosić o hasło administratora. Potem otwórz nowe okno Terminala i wpisz <code>dolisty help</code>.</p>
+<p>Aby zrobić to samo ręcznie:</p>
+<pre><code>sudo ln -sf /Applications/Dolisty.app/Contents/MacOS/dolisty /usr/local/bin/dolisty</code></pre>
+</div> <!-- /panel -->
+<div data-os="linux">
+<p>Pakiet <code>.deb</code> instaluje <code>/usr/bin/dolisty</code>, więc nie trzeba nic robić. Przy AppImage kliknij <span class="path">Dodaj polecenie dolisty</span> w Ustawieniach (opis poniżej). Utworzy to dowiązanie <code>~/.local/bin/dolisty</code> do pliku AppImage. Jeśli nic jeszcze nie dodaje <code>~/.local/bin</code> do Twojej zmiennej <code>PATH</code>, dopisze linię do <code>~/.profile</code>, a Ty musisz raz wylogować się i zalogować ponownie.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios,web" data-label="Telefony i przeglądarka">
+<p>Wiersz poleceń jest dostępny tylko na Windows, Mac i Linux. Aby dodawać zadania ze skryptów w innych miejscach, otwórz link <code>dolisty:add?title=…</code> lub <code>https://dolisty.app/app/?add&amp;title=…</code>; zobacz <a href="/docs/integrations/save-from-other-apps">Zapisywanie z innych aplikacji</a>.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Konfiguracja w Ustawieniach</h2>
+<p>Na Windows, Mac i Linux <span class="path">Ustawienia → Polecenie w terminalu</span> pokazuje, czy terminal może znaleźć Dolisty:</p>
+<ul>
+<li><b>Gotowe: nowy terminal uruchamia tę kopię Dolisty.</b> Nie trzeba nic robić. Przycisk ma wtedy napis <span class="path">Napraw</span>, na wypadek gdyby coś to później zmieniło.</li>
+<li><b>Terminal uruchamia inną kopię Dolisty</b>, a dalej jej ścieżka. Starsza instalacja jest wcześniej w Twojej zmiennej <code>PATH</code>. Kliknij przycisk, aby polecenie wskazywało na tę kopię.</li>
+<li><b>Nie skonfigurowano: terminal jeszcze nie znajduje dolisty.</b> Kliknij <span class="path">Dodaj polecenie dolisty</span>.</li>
+</ul>
+<figure><img src="/assets/docs/settings-terminal-command.webp" alt="Sekcja Polecenie w terminalu w Ustawieniach z komunikatem „Nie skonfigurowano: terminal jeszcze nie znajduje dolisty.” i przyciskiem Dodaj polecenie dolisty"><figcaption>Ustawienia → Polecenie w terminalu, zanim polecenie zostanie skonfigurowane.</figcaption></figure>
+<p>W Windows przycisk dodaje folder Dolisty do Twojej własnej zmiennej <code>PATH</code> użytkownika, bez uprawnień administratora, i wyświetla komunikat <em>Gotowe. Otwórz nowe okno terminala i wpisz dolisty help.</em></p>
+
+<h2>Skrypty</h2>
+<ul>
+<li>Ustaw <code>DOLISTY_HOME</code>, aby używać innego folderu danych niż domyślny.</li>
+<li>Przekaż listę potokiem: <code>cat todo.md | dolisty add-list</code>.</li>
+<li>Eksportuj kalendarz co godzinę za pomocą Harmonogramu zadań, launchd lub cron: <code>dolisty export-ics ~/Dropbox/tasks.ics</code>.</li>
+<li><code>dolisty --quick-add</code> otwiera okno szybkiego dodawania, do użycia z własnym skrótem klawiszowym (przydatne pod Waylandem).</li>
+</ul>

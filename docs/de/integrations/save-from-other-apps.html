@@ -1,0 +1,41 @@
+<!--
+title: Aus anderen Apps speichern
+seo: Webseiten, E-Mails und Text in Dolisty speichern
+description: Mach aus einer Webseite, einer Auswahl, einer E-Mail oder einer geteilten Nachricht eine Aufgabe: per Lesezeichen, .eml-Datei, Mac-Dienste oder Teilen-Menü.
+-->
+<p>Alles, was du speicherst, landet als Aufgabe im <a href="/docs/organize/smart-views#inbox">Eingang</a>: der Titel, der Link und markierter Text oder die Nachricht in den Notizen.</p>
+
+<h2>Aus dem Browser: das Lesezeichen „In Dolisty speichern“</h2>
+<ol class="steps">
+<li>Öffne <span class="path">Einstellungen → Aus anderen Apps speichern</span> und klicke auf <span class="path">Lesezeichen „In Dolisty speichern“ kopieren</span>.</li>
+<li>Lege in deinem Browser ein neues Lesezeichen an (die Lesezeichenleiste blendest du mit <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> ein), nenne es <em>In Dolisty speichern</em> und füge den kopierten Text als Adresse ein.</li>
+<li>Klicke auf einer beliebigen Seite auf das Lesezeichen. Titel und Adresse der Seite und markierter Text werden zu einer Aufgabe.</li>
+</ol>
+<p>Das Lesezeichen funktioniert in jedem Browser und führt zur App für Windows, Linux oder Mac (die startet, falls sie geschlossen ist) oder zur Web-App. Im Hintergrund öffnet es einen Link <code>dolisty:add?title=…&amp;url=…&amp;text=…</code>, den auch Skripte und andere Apps öffnen können; die Web-App liest dieselben Felder aus <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Einstellungen, Daten und Aus anderen Apps speichern, mit der Schaltfläche zum Kopieren des Lesezeichens „In Dolisty speichern“" style="width:min(100%,820px)"></figure>
+
+<h2>E-Mails</h2>
+<p>Speichere eine E-Mail als <code>.eml</code>-Datei und lass sie auf das Fenster von Dolisty fallen: Der Betreff wird zum Titel, und Absender, Datum und Nachricht kommen in die Notizen. Ziehe Nachrichten direkt aus Thunderbird oder Apple Mail, oder nutze <span class="path">Nachricht herunterladen</span> in Gmail und <span class="path">Speichern unter</span> in Outlook im Web.</p>
+
+<h2>Je nach Plattform</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Dienste-Menü:</b> Markiere Text in einer beliebigen App und wähle <span class="path">App-Menü → Dienste → In Dolisty speichern</span>, oder klicke mit der rechten Maustaste darauf und wähle <span class="path">Dienste → In Dolisty speichern</span>.</li>
+<li><b>E-Mails:</b> Öffne eine <code>.eml</code>-Datei im Finder mit Dolisty oder lass sie auf das Dock-Symbol von Dolisty fallen.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows und Linux">
+<p>Das Installationsprogramm registriert den Linktyp <code>dolisty:</code>, sodass das Lesezeichen und Skripte Dolisty öffnen können. Lass <code>.eml</code>-Dateien auf das Fenster fallen.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>Tippe in einer beliebigen App auf <span class="path">Teilen</span> und wähle <span class="path">Dolisty</span>: Eine Webseite, eine E-Mail oder eine Nachricht wird zu einer Aufgabe.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone und iPad">
+<p>Nutze das Lesezeichen in Safari: Lege es als Lesezeichen an und öffne es dann auf einer Seite aus den Lesezeichen. Es öffnet die Web-App oder die native App, wenn der Linktyp registriert ist.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>Die installierte Web-App erscheint unter Android im Teilen-Menü. Das Lesezeichen öffnet die Web-App, wenn keine Desktop-App installiert ist.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Die Spracheingabe auf Handys und das globale Tastenkürzel für die Schnelleingabe auf Computern sind weitere schnelle Wege; siehe <a href="/docs/tasks/quick-add#where-to-type">Schnelleingabe</a>.</p>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uk" data-docs="/uk/docs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таймер фокусу (Pomodoro), прив’язаний до завдання · Документація Dolisty</title>
+<meta name="description" content="Працюйте 25-хвилинними періодами фокусу з 5-хвилинними перервами, прив’язаними до завдання. Кожен завершений період дає карму й потрапляє в статистику.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/uk/docs/focus/focus-timer">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/focus/focus-timer">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs/docs/focus/focus-timer">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de/docs/focus/focus-timer">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es/docs/focus/focus-timer">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr/docs/focus/focus-timer">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id/docs/focus/focus-timer">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it/docs/focus/focus-timer">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu/docs/focus/focus-timer">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl/docs/focus/focus-timer">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl/docs/focus/focus-timer">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br/docs/focus/focus-timer">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro/docs/focus/focus-timer">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk/docs/focus/focus-timer">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv/docs/focus/focus-timer">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi/docs/focus/focus-timer">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr/docs/focus/focus-timer">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru/docs/focus/focus-timer">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk/docs/focus/focus-timer">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi/docs/focus/focus-timer">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja/docs/focus/focus-timer">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko/docs/focus/focus-timer">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/focus/focus-timer">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:title" content="Таймер фокусу (Pomodoro), прив’язаний до завдання · Документація Dolisty">
+<meta property="og:description" content="Працюйте 25-хвилинними періодами фокусу з 5-хвилинними перервами, прив’язаними до завдання. Кожен завершений період дає карму й потрапляє в статистику.">
+<meta property="og:url" content="https://dolisty.app/uk/docs/focus/focus-timer">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Документація Dolisty: посібники з кожної функції для Windows, Mac, Linux, Android, iPhone і вебу.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Таймер фокусу (Pomodoro), прив’язаний до завдання · Документація Dolisty">
+<meta name="twitter:description" content="Працюйте 25-хвилинними періодами фокусу з 5-хвилинними перервами, прив’язаними до завдання. Кожен завершений період дає карму й потрапляє в статистику.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/uk/docs/focus/focus-timer#page","url":"https://dolisty.app/uk/docs/focus/focus-timer","name":"Таймер фокусу","headline":"Таймер фокусу","description":"Працюйте 25-хвилинними періодами фокусу з 5-хвилинними перервами, прив’язаними до завдання. Кожен завершений період дає карму й потрапляє в статистику.","inLanguage":"uk","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"},"translationOfWork":{"@id":"https://dolisty.app/docs/focus/focus-timer#page"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Документація","item":"https://dolisty.app/uk/docs"},{"@type":"ListItem","position":3,"name":"Фокус та ігровий режим","item":"https://dolisty.app/uk/docs/focus"},{"@type":"ListItem","position":4,"name":"Таймер фокусу","item":"https://dolisty.app/uk/docs/focus/focus-timer"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Перейти до вмісту</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/uk/docs">Документація</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Пошук у документації"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Пошук у документації</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Можливості</a>
+      <a href="/app/" class="opt">Вебзастосунок</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <details class="lang lang--top"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><ul><li><a href="/docs/focus/focus-timer" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/focus/focus-timer" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/focus/focus-timer" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/focus/focus-timer" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/focus/focus-timer" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/focus/focus-timer" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/focus/focus-timer" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/focus/focus-timer" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/focus/focus-timer" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/focus/focus-timer" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/focus/focus-timer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/focus/focus-timer" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/focus/focus-timer" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/focus/focus-timer" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/focus/focus-timer" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/focus/focus-timer" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/focus/focus-timer" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/focus/focus-timer" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/focus/focus-timer" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/focus/focus-timer" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/focus/focus-timer" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+      <a class="btn" href="/#download">Завантажити</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Меню документації"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Розділи документації">
+    <div class="tabs__in">
+      <a href="/uk/docs/getting-started">Початок роботи</a>
+      <a href="/uk/docs/tasks">Завдання</a>
+      <a href="/uk/docs/organize">Упорядкування</a>
+      <a href="/uk/docs/views">Вигляди</a>
+      <a href="/uk/docs/focus" aria-current="true">Фокус та ігровий режим</a>
+      <a href="/uk/docs/sync">Синхронізація та спільний доступ</a>
+      <a href="/uk/docs/integrations">Інтеграції</a>
+      <a href="/uk/docs/data">Ваші дані</a>
+      <a href="/uk/docs/customize">Персоналізація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Документація">
+    <nav>
+<a class="side__home" href="/uk/docs">Головна сторінка документації</a>
+<details class="side__sec"><summary>Початок роботи</summary><ul><li><a href="/uk/docs/getting-started">Огляд</a></li><li><a href="/uk/docs/getting-started/install">Установлення Dolisty</a></li><li><a href="/uk/docs/getting-started/first-steps">Перші десять хвилин</a></li><li><a href="/uk/docs/getting-started/web-app">Вебзастосунок</a></li><li><a href="/uk/docs/getting-started/phone-apps">Застосунки для телефона</a></li><li><a href="/uk/docs/getting-started/switching">Перехід з іншого застосунку</a></li></ul></details>
+<details class="side__sec"><summary>Завдання</summary><ul><li><a href="/uk/docs/tasks">Огляд</a></li><li><a href="/uk/docs/tasks/quick-add">Швидке додавання</a></li><li><a href="/uk/docs/tasks/task-window">Вікно завдання</a></li><li><a href="/uk/docs/tasks/subtasks-and-mind-map">Підзавдання й карта думок</a></li><li><a href="/uk/docs/tasks/dates-and-repeats">Дати й повтори</a></li><li><a href="/uk/docs/tasks/reminders">Нагадування</a></li><li><a href="/uk/docs/tasks/notes-files-comments">Нотатки, файли й коментарі</a></li><li><a href="/uk/docs/tasks/bulk-undo-history">Масові зміни, скасування й історія</a></li><li><a href="/uk/docs/tasks/templates">Шаблони</a></li></ul></details>
+<details class="side__sec"><summary>Упорядкування</summary><ul><li><a href="/uk/docs/organize">Огляд</a></li><li><a href="/uk/docs/organize/smart-views">Розумні вигляди</a></li><li><a href="/uk/docs/organize/projects-and-sections">Проєкти, розділи й групи</a></li><li><a href="/uk/docs/organize/tags">Мітки</a></li><li><a href="/uk/docs/organize/filters">Збережені фільтри</a></li></ul></details>
+<details class="side__sec"><summary>Вигляди</summary><ul><li><a href="/uk/docs/views">Огляд</a></li><li><a href="/uk/docs/views/list">Вигляд списку</a></li><li><a href="/uk/docs/views/board">Вигляд дошки</a></li><li><a href="/uk/docs/views/calendar">Вигляд календаря</a></li><li><a href="/uk/docs/views/matrix">Матриця пріоритетів</a></li><li><a href="/uk/docs/views/timeline">Шкала часу</a></li><li><a href="/uk/docs/views/plan-my-day">Спланувати день</a></li></ul></details>
+<details class="side__sec" open><summary>Фокус та ігровий режим</summary><ul><li><a href="/uk/docs/focus">Огляд</a></li><li><a href="/uk/docs/focus/focus-timer" aria-current="page">Таймер фокусу</a></li><li><a href="/uk/docs/focus/habits">Звички</a></li><li><a href="/uk/docs/focus/karma">Карма й досягнення</a></li><li><a href="/uk/docs/focus/statistics">Статистика</a></li></ul></details>
+<details class="side__sec"><summary>Синхронізація та спільний доступ</summary><ul><li><a href="/uk/docs/sync">Огляд</a></li><li><a href="/uk/docs/sync/wifi-sync">Синхронізація через Wi-Fi</a></li><li><a href="/uk/docs/sync/cloud-sync">Синхронізація через хмару</a></li><li><a href="/uk/docs/sync/shared-projects">Спільні проєкти</a></li></ul></details>
+<details class="side__sec"><summary>Інтеграції</summary><ul><li><a href="/uk/docs/integrations">Огляд</a></li><li><a href="/uk/docs/integrations/integrations-page">Сторінка «Інтеграції» <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/calendar-feeds">Календарні канали</a></li><li><a href="/uk/docs/integrations/google-calendar">Синхронізація з Google Calendar <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/assistant">Асистент (Ollama)</a></li><li><a href="/uk/docs/integrations/claude-mcp">ШІ-застосунки (MCP)</a></li><li><a href="/uk/docs/integrations/webhooks">Вебхуки <span class="dot-new" title="нове">нове</span></a></li><li><a href="/uk/docs/integrations/save-from-other-apps">Збереження з інших застосунків</a></li><li><a href="/uk/docs/integrations/command-line">Командний рядок</a></li></ul></details>
+<details class="side__sec"><summary>Ваші дані</summary><ul><li><a href="/uk/docs/data">Огляд</a></li><li><a href="/uk/docs/data/import">Імпорт</a></li><li><a href="/uk/docs/data/export-and-backups">Експорт і резервні копії</a></li><li><a href="/uk/docs/data/privacy">Розташування даних і приватність</a></li></ul></details>
+<details class="side__sec"><summary>Персоналізація</summary><ul><li><a href="/uk/docs/customize">Огляд</a></li><li><a href="/uk/docs/customize/themes-and-appearance">Теми й вигляд</a></li><li><a href="/uk/docs/customize/languages">Мови</a></li><li><a href="/uk/docs/customize/keyboard-shortcuts">Комбінації клавіш</a></li><li><a href="/uk/docs/customize/settings">Довідник налаштувань</a></li></ul></details>
+<details class="side__sec"><summary>Отримати допомогу</summary><ul><li><a href="/uk/docs/help">Огляд</a></li><li><a href="/uk/docs/help/troubleshooting">Усунення проблем</a></li><li><a href="/uk/docs/help/whats-new">Що нового</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок"><ol><li><a href="/">Dolisty</a></li><li><a href="/uk/docs">Документація</a></li><li><a href="/uk/docs/focus">Фокус та ігровий режим</a></li><li><span aria-current="page">Таймер фокусу</span></li></ol></nav>
+      
+      <header class="doc-head">
+        <h1>Таймер фокусу</h1>
+        <p class="lede">Працюйте 25-хвилинними періодами фокусу з 5-хвилинними перервами, прив’язаними до завдання. Кожен завершений період дає карму й потрапляє в статистику.</p>
+      </header>
+      <div class="prose">
+<p>Таймер фокусу працює періодами в стилі Pomodoro: 25 хвилин роботи, потім 5 хвилин відпочинку. Відкрийте <span class="path">Фокус</span> у частині <em>ПЛАН</em> бічної панелі або клацніть завдання правою кнопкою й виберіть <span class="path">Зосередитися на цьому</span>.</p>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Платформа"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows linux mac web">Комп’ютер і веб</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="android ios">Android та iPhone</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows linux mac web"><p class="os-tabs__label">Комп’ютер і веб</p>
+<figure><img src="/assets/docs/desktop-focus.webp" alt="Сторінка «Фокус» із кільцем таймера 25:00, кнопками «Старт», «Скинути» й «Перейти до перерви» та вибором завдання «У роботі»" width="1240" height="800" loading="lazy" decoding="async"></figure>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="android ios"><p class="os-tabs__label">Android та iPhone</p>
+<figure class="phone"><img src="/assets/docs/android-focus.webp" alt="Таймер фокусу на Android" width="540" height="1200" loading="lazy" decoding="async"></figure>
+<p>Почніть період фокусу кнопкою таймера вгорі завдання або з пункту «Фокус» у бічному меню.</p>
+</div>
+</div>
+<ol class="steps">
+<li>Виберіть завдання в полі <span class="path">У роботі</span>. Список пропонує завдання на сьогодні, прострочені та з пріоритетом 1 чи 2; будь-яке інше завдання можна вибрати з його меню пунктом <span class="path">Зосередитися на цьому</span>. Можна також фокусуватися без завдання.</li>
+<li>Натисніть <span class="path">Старт</span>. Бічна панель показує, скільки часу лишилося, поки ви працюєте в інших частинах застосунку.</li>
+<li>Коли період закінчується, Dolisty відтворює звук, нараховує вам 5 карми й починає перерву. <span class="path">Перейти до перерви</span> і <span class="path">Пропустити перерву</span> переходять уперед; <span class="path">Скинути</span> починає спочатку.</li>
+</ol>
+<p>Завершені сьогодні періоди перелічено в блоці <span class="path">Сьогодні</span> на сторінці «Фокус», а хвилини враховуються в <a href="/uk/docs/focus/statistics">Статистиці</a>.</p>
+<p>Тривалість змінюється в <span class="path">Налаштування → Нагадування й фокус → Таймер фокусу</span>.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Оновлено 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/develop/docs/uk/focus/focus-timer.html">Редагувати цю сторінку на GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Щось неправильно чи бракує? Повідомте нам</a>
+      </div>
+      <nav class="pager" aria-label="Попередня й наступна сторінки">
+        <a class="pager__prev" href="/uk/docs/focus" rel="prev"><span>Назад</span><b>Фокус та ігровий режим</b></a>
+        <a class="pager__next" href="/uk/docs/focus/habits" rel="next"><span>Далі</span><b>Звички</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці">
+    
+  </aside>
+</div>
+<div class="search" id="search" hidden data-none="За запитом «{q}» нічого не знайдено. Спробуйте інше слово або &lt;a href=&quot;https://github.com/iairu/dolisty/issues/new/choose&quot;&gt;запитайте на GitHub&lt;/a&gt;.">
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Пошук у документації">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Шукайте в документації, напр. повтор, синхронізація, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Пошук у документації"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Почніть вводити, щоб шукати на всіх сторінках, або перейдіть до розділу:</p>
+        <div class="search__quick"><a href="/uk/docs/getting-started">Початок роботи</a><a href="/uk/docs/tasks">Завдання</a><a href="/uk/docs/organize">Упорядкування</a><a href="/uk/docs/views">Вигляди</a><a href="/uk/docs/focus">Фокус та ігровий режим</a><a href="/uk/docs/sync">Синхронізація та спільний доступ</a><a href="/uk/docs/integrations">Інтеграції</a><a href="/uk/docs/data">Ваші дані</a><a href="/uk/docs/customize">Персоналізація</a><a href="/uk/docs/help">Отримати допомогу</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Безкоштовний і відкритий код за ліцензією MIT.</span>
+    <nav aria-label="Footer">
+      <a href="/uk/docs">Документація</a>
+      <a href="/uk/docs/help">Отримати допомогу</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Надіслати відгук</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Випуски</a>
+      <a href="/feature-gaps">Чого бракує</a>
+      <a href="/trust">Приватність і довіра</a>
+    </nav>
+    <details class="lang lang--foot"><summary aria-label="Мова"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Українська</span></summary><ul><li><a href="/docs/focus/focus-timer" hreflang="en" lang="en">English</a></li><li><a href="/cs/docs/focus/focus-timer" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de/docs/focus/focus-timer" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/docs/focus/focus-timer" hreflang="es" lang="es">Español</a></li><li><a href="/fr/docs/focus/focus-timer" hreflang="fr" lang="fr">Français</a></li><li><a href="/id/docs/focus/focus-timer" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/docs/focus/focus-timer" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu/docs/focus/focus-timer" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl/docs/focus/focus-timer" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/docs/focus/focus-timer" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/docs/focus/focus-timer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro/docs/focus/focus-timer" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk/docs/focus/focus-timer" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv/docs/focus/focus-timer" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi/docs/focus/focus-timer" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr/docs/focus/focus-timer" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru/docs/focus/focus-timer" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk/docs/focus/focus-timer" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="/hi/docs/focus/focus-timer" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja/docs/focus/focus-timer" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/docs/focus/focus-timer" hreflang="ko" lang="ko">한국어</a></li></ul></details>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

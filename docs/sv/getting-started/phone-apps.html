@@ -1,0 +1,44 @@
+<!--
+title: Mobilappar
+seo: Dolisty för Android och iPhone
+description: Dolistys inbyggda appar för Android och iPhone: listor, snabbtillägg med röst, påminnelser när appen är stängd, platspåminnelser, Android-widgeten och synk.
+-->
+<p>Android-appen (Kotlin och Jetpack Compose) och appen för iPhone och iPad (SwiftUI) är inbyggda appar som bygger på datorappens egen Rust-kod. Snabbtillägg, upprepningsregler, påminnelser, översättningar och synk är samma kod överallt, så en uppgift ser ut och beter sig likadant på alla enheter. Se <a href="/docs/getting-started/install">Installera</a> för hur du får in dem på mobilen.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="I dag på Android, med försenade uppgifter och dagens uppgifter"><img src="/assets/docs/android-task.webp" alt="En uppgift på Android med anteckningar, datum, deadline, längd och upprepning"><img src="/assets/docs/android-board.webp" alt="Ett projekt som tavla på Android"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone och iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="I dag på iPhone"><img src="/assets/docs/ios-task.webp" alt="En uppgift på iPhone med anteckningar och datum"><img src="/assets/docs/ios-mindmap.webp" alt="Tankekartan för en uppgift på iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>Det här finns</h2>
+<ul>
+<li><b>Alla listor:</b> Inkorg, I dag, Kommande, Någon gång, Loggbok, projekt, sparade filter och etiketter, med deluppgifter, sökning och vyerna lista, tavla, kalender, matris och tidslinje.</li>
+<li><b>Snabbtillägg</b> med en direktförhandsvisning av vad som lästs in, och en uppgiftsskärm för datum och tid, upprepning, deadline, längd, prioritet, projekt, etiketter, påminnelser, plats, deluppgifter och tankekartan.</li>
+<li><b>Svep</b> på en uppgift för att slutföra eller radera den.</li>
+<li><b>Röstinmatning</b> som tolkas direkt på telefonen: tryck på mikrofonen och säg ”call Anna tomorrow at 9 a.m. priority one”; ”priority one” blir <code>p1</code> och ”9 a.m.” blir <code>9am</code>.</li>
+<li><b>Påminnelser när appen är stängd:</b> de kommande två veckornas påminnelser lämnas över till systemet, med en <span class="path">Klar</span>-knapp i aviseringen.</li>
+<li><b>Platspåminnelser</b> när du kommer till eller lämnar en plats. Se <a href="/docs/tasks/reminders#location-reminders">Platspåminnelser</a>.</li>
+<li><b>Fokus, vanor, karma och statistik</b>, precis som på datorn.</li>
+<li><b>Teman</b> och alla 23 språk.</li>
+</ul>
+
+<h2>Bara på Android</h2>
+<ul>
+<li><b>Widget för hemskärmen:</b> tryck länge på hemskärmen och välj <span class="path">Widgetar → Dolisty</span>. Den visar dagens uppgifter; tryck på en cirkel för att slutföra en uppgift, eller på <span class="path">+</span> för att lägga till en.</li>
+<li><b>Dela till Dolisty:</b> dela en webbsida, ett mejl eller ett meddelande från valfri app till Dolisty så hamnar det i Inkorgen.</li>
+<li><b>Wi-Fi-synken hittar datorer av sig själv.</b> Android har ännu inte <a href="/docs/sync/cloud-sync">molnsynk</a>; använd Wi-Fi-synk, eller den installerade webbappen med molnsynk.</li>
+</ul>
+
+<h2>Bara på iPhone och iPad</h2>
+<ul>
+<li><b>Molnsynk</b> via Dropbox eller WebDAV.</li>
+<li><b>Liquid Glass</b> i iOS 26 och senare.</li>
+<li>För <a href="/docs/sync/wifi-sync">Wi-Fi-synk</a> skriver du in datorns adress, som visas i datorappens <span class="path">Inställningar → Synka mellan datorer</span>; iOS låter inte appar hitta varandra på nätverket av sig själva.</li>
+</ul>
+
+<h2>Säkerhetskopiera och flytta</h2>
+<p>I inställningarna på mobilen kan du exportera och importera en JSON-säkerhetskopia i samma format som på datorn. Använd den för att flytta från en telefon till en annan, eller för att starta en telefon med datorns uppgifter utan att ställa in synk.</p>
