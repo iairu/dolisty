@@ -182,104 +182,159 @@ All screenshots are taken automatically by CI from the demo data on every build,
 
 ## How Dolisty compares
 
-From the [comparison on dolisty.app](https://dolisty.app/#compare), which also has a page for each app ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)): Dolisty against five popular task managers across **55 features** in 7 categories. The [feature gaps page](https://dolisty.app/feature-gaps) goes wider, with ten to-do and notes apps including Google Tasks, Apple Reminders, Notion, Evernote and OneNote. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free.
+<!--GAPS-->
+From the [feature gaps page on dolisty.app](https://dolisty.app/feature-gaps): Dolisty against 10 to-do and notes apps across **54 features** in 7 categories. A feature counts as 1, a partial one as ½. The other apps are scored on their current paid plans, so a feature behind a paywall still counts; Dolisty is free. The [home page](https://dolisty.app/#compare) has the same rows for five of them, with a page for each ([vs Todoist](https://dolisty.app/vs/todoist) · [vs TickTick](https://dolisty.app/vs/ticktick) · [vs Microsoft To Do](https://dolisty.app/vs/microsoft-to-do) · [vs Things 3](https://dolisty.app/vs/things-3) · [vs Any.do](https://dolisty.app/vs/any-do)).
+
+This section is generated from `website/feature-gaps.html` by `node Scripts/website_seo.mjs`; edit the data there.
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| TickTick | 91% | `██████████████████░░` | 48 | 4 |
-| **Dolisty** | **90%** | `██████████████████░░` | 47 | 5 |
-| Todoist | 85% | `█████████████████░░░` | 46 | 2 |
-| Any.do | 66% | `█████████████░░░░░░░` | 29 | 15 |
-| Things 3 | 55% | `███████████░░░░░░░░░` | 24 | 13 |
-| MS To Do | 46% | `█████████░░░░░░░░░░░` | 18 | 15 |
+| **Dolisty** | **97%** | `███████████████████░` | 52 | 1 |
+| TickTick | 93% | `███████████████████░` | 48 | 4 |
+| Todoist | 87% | `█████████████████░░░` | 46 | 2 |
+| Notion | 75% | `███████████████░░░░░` | 34 | 13 |
+| Any.do | 68% | `██████████████░░░░░░` | 29 | 15 |
+| Apple Reminders | 62% | `████████████░░░░░░░░` | 28 | 11 |
+| Evernote | 62% | `████████████░░░░░░░░` | 29 | 9 |
+| Things 3 | 56% | `███████████░░░░░░░░░` | 24 | 13 |
+| OneNote | 52% | `██████████░░░░░░░░░░` | 21 | 14 |
+| MS To Do | 46% | `█████████░░░░░░░░░░░` | 18 | 14 |
+| Google Tasks | 39% | `████████░░░░░░░░░░░░` | 16 | 10 |
 
 **By category** (points out of the number of features; 🏆 marks the best score):
 
-| Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Capture | 5 | **3.5** | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 |
-| Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 |
-| Schedule | 8 | **7** 🏆 | 7 🏆 | 7 🏆 | 3.5 | 5.5 | 6 |
-| Views | 9 | **8.5** 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 |
-| Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 |
-| Platforms and data | 11 | **8.5** | 9.5 🏆 | 9.5 🏆 | 7.5 | 5.5 | 8 |
-| Interface | 6 | **6** 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 |
+| Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do | OneNote | Google Tasks | Apple Reminders | Notion | Evernote |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Capture | 5 | **5** 🏆 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
+| Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 | 8.5 | 2.5 | 7.5 | 11 🏆 | 7.5 |
+| Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
+| Views | 9 | **8.5** 🏆 | 5.5 | 7.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
+| Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
+| Platforms and data | 10 | **9** | 9.5 🏆 | 9.5 🏆 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 8.5 | 8.5 |
+| Interface | 6 | **6** 🏆 | 6 🏆 | 5.5 | 4 | 5.5 | 4 | 5 | 3.5 | 5.5 | 5.5 | 5 |
 
-**Dolisty has, most others don't:** Eisenhower matrix · Timeline · Mind map per task · Focus or Pomodoro timer · Habit tracker · Points, levels, streaks, achievements · Works without an account · Free, open source.
+**Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** Voice or AI capture (partly) · Location reminders · Calendar sync (partly) · Mobile apps (partly) · Sharing and assignees.
-
-Other apps were checked against their help pages and changelogs on 8 December 2026. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.
+**Dolisty missing or partial:** External calendar sync (partly) · Sharing and assignees.
 
 <details>
-<summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing; <sup>0.3</sup> = new or improved in Dolisty 0.3)</summary>
+<summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
 
-| Feature | Dolisty | Todoist | TickTick | MS To Do | Things 3 | Any.do |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Capture** | | | | | | |
-| Quick add with natural language | ● | ● | ● | ◐ | ● | ● |
-| Quick add from any app (global shortcut) <sup>0.3</sup> | ● | ● | ● | ○ | ● | ◐ |
-| Capture from email, browser or chat | ● | ● | ● | ● | ● | ● |
-| Voice or AI capture <sup>0.3</sup> | ◐ | ● | ● | ○ | ◐ | ● |
-| Task and project templates <sup>0.3</sup> | ● | ● | ● | ○ | ◐ | ● |
-| **Organize** | | | | | | |
-| Projects or lists | ● | ● | ● | ● | ● | ● |
-| Folders or groups of projects | ● | ● | ● | ● | ● | ◐ |
-| Sections or headings | ● | ● | ● | ○ | ● | ● |
-| Subtasks | ● | ● | ● | ◐ | ◐ | ◐ |
-| Tags | ● | ● | ● | ○ | ● | ● |
-| Priorities | ● | ● | ● | ◐ | ○ | ◐ |
-| Saved filters or smart lists <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ◐ |
-| Markdown notes | ● | ● | ● | ◐ | ● | ◐ |
-| Attachments with previews | ● | ● | ● | ● | ○ | ● |
-| Comments | ● | ● | ● | ○ | ○ | ● |
-| Notes without a checkbox | ● | ● | ● | ○ | ○ | ○ |
-| **Schedule** | | | | | | |
-| Due date and time | ● | ● | ● | ● | ● | ● |
-| Recurring tasks | ● | ● | ● | ● | ● | ● |
-| Deadline apart from the do date <sup>0.3</sup> | ● | ● | ● | ○ | ● | ○ |
-| Durations or time estimates <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ○ |
-| Reminders with snooze | ● | ● | ● | ● | ● | ● |
-| Early or multiple reminders <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ● |
-| Location reminders | ○ | ● | ● | ○ | ○ | ● |
-| Someday or later list <sup>0.3</sup> | ● | ○ | ○ | ○ | ● | ● |
-| **Views** | | | | | | |
-| Today, upcoming and inbox | ● | ● | ● | ● | ● | ● |
-| Kanban board | ● | ● | ● | ○ | ○ | ● |
-| Calendar, month and week | ● | ● | ● | ○ | ◐ | ● |
-| Calendar sync <sup>0.3</sup> | ◐ | ● | ● | ● | ◐ | ● |
-| Eisenhower matrix <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
-| Timeline <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
-| Daily planning <sup>0.3</sup> | ● | ◐ | ◐ | ● | ● | ● |
-| Logbook of finished tasks <sup>0.3</sup> | ● | ● | ● | ● | ● | ◐ |
-| Mind map per task | ● | ○ | ○ | ○ | ○ | ○ |
-| **Focus and motivation** | | | | | | |
-| Focus or Pomodoro timer <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
-| Habit tracker <sup>0.3</sup> | ● | ○ | ● | ○ | ○ | ○ |
-| Points, levels, streaks, achievements | ● | ● | ◐ | ○ | ○ | ○ |
-| Productivity statistics <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ○ |
-| AI assistant <sup>0.3</sup> | ● | ● | ● | ○ | ○ | ● |
-| **Platforms and data** | | | | | | |
-| Sync between devices <sup>0.3</sup> | ◐ | ● | ● | ● | ● | ● |
-| Mobile apps | ○ | ● | ● | ● | ◐ | ● |
-| Desktop on Windows, macOS and Linux | ◐ | ● | ● | ◐ | ◐ | ◐ |
-| Web app | ○ | ● | ● | ● | ○ | ● |
-| Works without an account | ● | ◐ | ◐ | ◐ | ● | ◐ |
-| Export and backups | ● | ● | ● | ◐ | ◐ | ◐ |
-| Import from other apps <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ◐ |
-| Sharing and assignees | ○ | ● | ● | ● | ○ | ● |
-| API, automation or command line <sup>0.3</sup> | ● | ● | ● | ◐ | ◐ | ● |
-| Tray, widgets or menu bar <sup>0.3</sup> | ● | ● | ● | ◐ | ● | ● |
-| Free, open source | ● | ○ | ○ | ◐ | ○ | ○ |
-| **Interface** | | | | | | |
-| Undo and redo | ● | ● | ◐ | ● | ● | ◐ |
-| Keyboard shortcuts | ● | ● | ● | ◐ | ● | ◐ |
-| Drag and drop | ● | ● | ● | ● | ● | ● |
-| Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ |
-| Themes | ● | ● | ● | ◐ | ◐ | ◐ |
-| Languages other than English <sup>0.3</sup> | ● | ● | ● | ● | ● | ● |
+| Feature | Dolisty | Todoist | TickTick | MS To Do | Things 3 | Any.do | OneNote | Google Tasks | Apple Reminders | Notion | Evernote |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Capture** | | | | | | | | | | | |
+| Quick add with natural language | ● | ● | ● | ◐ | ● | ● | ○ | ○ | ◐ | ◐ | ○ |
+| Global quick-add hotkey from any app | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ◐ | ○ | ◐ |
+| Capture from email, browser or chat apps | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Voice or AI capture | ● | ● | ● | ○ | ◐ | ● | ● | ● | ● | ● | ● |
+| Task and project templates | ● | ● | ● | ○ | ◐ | ● | ● | ○ | ● | ● | ● |
+| **Organize** | | | | | | | | | | | |
+| Projects or lists | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Folders or groups of projects | ● | ● | ● | ● | ● | ◐ | ● | ○ | ● | ● | ● |
+| Sections or headings | ● | ● | ● | ○ | ● | ● | ● | ○ | ● | ● | ◐ |
+| Subtasks | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ● | ○ |
+| Tags | ● | ● | ● | ○ | ● | ● | ● | ○ | ● | ● | ◐ |
+| Priorities | ● | ● | ● | ◐ | ○ | ◐ | ◐ | ◐ | ● | ● | ◐ |
+| Saved filters or custom smart lists | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ● | ● | ● |
+| Markdown notes | ● | ● | ● | ◐ | ● | ◐ | ● | ◐ | ◐ | ● | ● |
+| Attachments with previews | ● | ● | ● | ● | ○ | ● | ● | ○ | ◐ | ● | ● |
+| Comments | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ○ | ● | ○ |
+| Non-task notes in a list | ● | ● | ● | ○ | ○ | ○ | ● | ○ | ○ | ● | ● |
+| **Schedule** | | | | | | | | | | | |
+| Due date and time | ● | ● | ● | ● | ● | ● | ◐ | ● | ● | ● | ● |
+| Recurring tasks | ● | ● | ● | ● | ● | ● | ◐ | ● | ● | ◐ | ● |
+| Separate deadline and do date | ● | ● | ● | ○ | ● | ○ | ○ | ○ | ○ | ● | ◐ |
+| Durations or time estimates | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
+| Reminders with snooze | ● | ● | ● | ● | ● | ● | ◐ | ◐ | ● | ◐ | ● |
+| Early or multiple reminders | ● | ● | ● | ◐ | ◐ | ● | ◐ | ○ | ◐ | ◐ | ● |
+| Location reminders | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ○ | ○ |
+| Someday or later list | ● | ○ | ○ | ○ | ● | ● | ○ | ○ | ○ | ◐ | ○ |
+| **Views** | | | | | | | | | | | |
+| Today, upcoming and inbox views | ● | ● | ● | ● | ● | ● | ○ | ◐ | ● | ◐ | ● |
+| Kanban board | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ● | ○ |
+| Calendar, month and week | ● | ● | ● | ○ | ◐ | ● | ○ | ● | ● | ● | ◐ |
+| External calendar sync | ◐ | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| Eisenhower matrix | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
+| Timeline or Gantt | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
+| Daily planning ritual | ● | ◐ | ◐ | ● | ● | ● | ○ | ○ | ○ | ○ | ○ |
+| Completed log | ● | ● | ● | ● | ● | ◐ | ○ | ● | ● | ◐ | ● |
+| Mind map | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| **Focus and motivation** | | | | | | | | | | | |
+| Pomodoro or focus timer | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Habit tracker | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
+| Points, levels, streaks, achievements | ● | ● | ◐ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Productivity statistics | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
+| AI assistant | ● | ● | ● | ○ | ○ | ● | ● | ● | ◐ | ● | ● |
+| **Platforms and data** | | | | | | | | | | | |
+| Sync across devices | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Mobile apps | ● | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● |
+| Desktop on Windows, macOS and Linux | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ◐ | ◐ | ◐ |
+| Web app | ● | ● | ● | ● | ○ | ● | ● | ● | ● | ● | ● |
+| Works without an account, data stays local | ● | ◐ | ◐ | ◐ | ● | ◐ | ○ | ○ | ◐ | ○ | ○ |
+| Export and backups | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ○ | ● | ● |
+| Import from other apps | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ● | ● |
+| Sharing and assignees | ○ | ● | ● | ● | ○ | ● | ● | ◐ | ● | ● | ● |
+| API, automation or integrations | ● | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ● | ● |
+| Widgets, tray or menu bar | ● | ● | ● | ◐ | ● | ● | ● | ● | ● | ● | ● |
+| **Interface** | | | | | | | | | | | |
+| Undo and redo | ● | ● | ◐ | ● | ● | ◐ | ● | ◐ | ● | ● | ● |
+| Keyboard shortcuts | ● | ● | ● | ◐ | ● | ◐ | ● | ◐ | ● | ● | ● |
+| Drag and drop | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Multi-select and bulk edit | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ● | ● | ◐ |
+| Themes | ● | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Languages other than English | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+
+**Notes**
+
+* **Quick add with natural language:** Dolisty parses dates, times, p1–p4, #project, @tag and repeats. Things parses dates only. Reminders and Notion (@today) read dates.
+* **Global quick-add hotkey from any app:** Dolisty: Ctrl+Alt+Space by default, and you can change it. Reminders adds from Control Center, the Action button or Siri. OneNote and Evernote have quick-note shortcuts.
+* **Capture from email, browser or chat apps:** Dolisty: a Save to Dolisty bookmark for any browser (Windows, Linux and web apps), sharing from other apps on Android and to the installed web app, and emails dropped on the window as .eml files. It has no forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
+* **Voice or AI capture:** Dolisty phones turn speech into tasks on the device, and the desktop assistant suggests tasks. Todoist has Ramble and Extract tasks, and TickTick has AI Voice Add. Things only works through Siri Shortcuts.
+* **Task and project templates:** Things duplicates projects or uses Shortcuts.
+* **Folders or groups of projects:** Dolisty project groups, Things areas, To Do list groups.
+* **Subtasks:** Dolisty: unlimited levels. Todoist 4, TickTick 5, Notion sub-items nest. To Do steps, Things checklists, Any.do, Google Tasks and Reminders subtasks are one level. OneNote has indented checkboxes.
+* **Tags:** Dolisty filters by several tags at once from the sidebar.
+* **Priorities:** To Do has only an Important star. Google Tasks has stars, OneNote an Important tag and Evernote a flag.
+* **Saved filters or custom smart lists:** Dolisty: queries such as (today \| overdue) & p1, pinned in the sidebar.
+* **Attachments with previews:** Dolisty previews pictures and text files.
+* **Comments:** Dolisty can search comments.
+* **Non-task notes in a list:** Dolisty: a title starting with ! drops the checkbox.
+* **Recurring tasks:** Dolisty: every n hours, days, weeks, months, years, weekdays, end date.
+* **Separate deadline and do date:** Things When and Deadline, Todoist deadlines, TickTick start and due. Evernote separates the due date from the reminder.
+* **Durations or time estimates:** Dolisty durations size the blocks in the week view. Todoist has durations, and TickTick has estimated Pomos and durations.
+* **Reminders with snooze:** Dolisty: themed corner window, snooze 10, 30 or 60 minutes.
+* **Early or multiple reminders:** Dolisty: several per task, plus a default time for undated reminders. To Do and Things allow one reminder.
+* **Location reminders:** Dolisty, on Android and iPhone.
+* **Today, upcoming and inbox views:** To Do: My Day and Planned.
+* **Kanban board:** Reminders shows lists as columns.
+* **Calendar, month and week:** Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
+* **External calendar sync:** Dolisty writes an .ics file that calendars can subscribe to, and follows Google, Outlook or iCloud calendars by their iCal address, read again every 10 minutes. It has no two-way account sync.
+* **Eisenhower matrix:** TickTick can save several matrix views. Notion can build one from a database.
+* **Timeline or Gantt:** Dolisty: a five-week timeline; drag a bar to move its dates.
+* **Daily planning ritual:** To Do My Day suggestions, Things This Evening, Any.do Plan my Day.
+* **Completed log:** Dolisty: a searchable logbook by day.
+* **Mind map:** Only Dolisty.
+* **Pomodoro or focus timer:** Dolisty focus periods earn karma.
+* **Habit tracker:** Notion only through templates.
+* **Points, levels, streaks, achievements:** Dolisty game mode, Todoist Karma, TickTick achievement score.
+* **Productivity statistics:** Dolisty: completed per day, focus minutes, by project, on-time rate. Notion only through database charts.
+* **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename and sort them after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
+* **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
+* **Mobile apps:** Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only.
+* **Desktop on Windows, macOS and Linux:** Dolisty has Windows, Linux and a native Mac app (macOS 12+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app.
+* **Web app:** Dolisty runs at dolisty.app/app: the same app compiled to WebAssembly and installable as an offline web app. It has Dropbox or WebDAV sync, place reminders and voice capture.
+* **Works without an account, data stays local:** Reminders works on-device without iCloud.
+* **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export. To Do's export tool is promised before retirement.
+* **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
+* **API, automation or integrations:** Dolisty has a command line (add, list, done, import, export), dolisty:add links, and an MCP server so Claude can read and manage tasks once you turn it on. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
+* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
+* **Undo and redo:** Dolisty logs every change and can undo it.
+* **Keyboard shortcuts:** Dolisty shows key hints on buttons.
+* **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
+* **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
 
 </details>
+<!--/GAPS-->
 
 ## Download
 
