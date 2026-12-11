@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Renders the link preview images for dolisty.app and the GitHub social preview:
 //   website/assets/og.png              home page (1200 x 630)
-//   website/assets/og/<page>.png       one per subpage (1200 x 630)
+//   website/assets/og/<page>.png       one per subpage (1200 x 630), docs.png for all of /docs
 //   _Assets/github-social-preview.png  for the repository's Settings → Social preview (1280 x 640)
 // Uses the brand fonts and screenshots from website/assets. Needs Playwright with Chromium.
 //   node Scripts/website_og.mjs
@@ -66,6 +66,7 @@ const jobs = [
   ["website/assets/og/letter-not-the-best.png", { eyebrow: "An open letter to to-do app makers", title: "We don't want<br>to be <em>the best.</em>", sub: "We want people to own their lists and move freely between apps.", foot: "dolisty.app/letters" }],
   ["website/assets/og/letter-take-our-code.png", { eyebrow: "An open letter to app builders", title: "You're free to<br><em>take our code.</em>", sub: "Dolisty is MIT licensed. The quick-add parser, the sync, the mind map: no permission needed.", foot: "dolisty.app/letters" }],
   ["website/assets/og/trust.png", { eyebrow: "Privacy and trust", title: "Your tasks stay<br><em>on your devices.</em>", sub: "Our GDPR and CCPA notice, your rights, and an honest SOC 2 readiness report.", foot: "dolisty.app/trust" }],
+  ["website/assets/og/docs.png", { eyebrow: "dolisty.app/docs", title: "Dolisty<br><em>documentation.</em>", sub: "Every feature, step by step, on Windows, Mac, Linux, Android, iPhone and the web.", shot: "today", foot: "Guides · Shortcuts · Sync · Integrations" }],
   ["website/assets/og/brand.png", { eyebrow: "Brand book", title: "Logo, colour,<br>type and <em>voice.</em>", sub: "Tick Red #E8321F, Bricolage Grotesque, Instrument Sans and JetBrains Mono.", foot: "dolisty.app/brand" }],
   ["_Assets/github-social-preview.png", { w: 1280, h: 640, title: "The free, open-source<br><em>to-do list app.</em>", sub: "Nested tasks, mind maps, board, calendar, habits and karma. No account.", shot: "today", foot: "github.com/iairu/dolisty · dolisty.app" }],
 ];

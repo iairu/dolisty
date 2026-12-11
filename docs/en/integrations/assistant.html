@@ -1,0 +1,64 @@
+<!--
+title: Assistant (Ollama)
+nav: Assistant (Ollama)
+seo: A private AI assistant for your tasks with Ollama
+description: Chat with a local AI model through Ollama: it suggests tasks, reschedules and edits them and adds subtasks after you approve. Nothing leaves your network.
+-->
+<p>Press <kbd>A</kbd>, or click <span class="path">Assistant</span> at the top right, to open a chat pane. It is answered by a model running on your own <a href="https://ollama.com">Ollama</a> server, on your computer or your network, so nothing you write or any task it reads leaves it.</p>
+<figure><img src="/assets/docs/assistant-chat.webp" alt="The assistant pane next to Today: it answered with a plan for the day and three suggested tasks, each with an Add button"></figure>
+
+<h2>Set up Ollama</h2>
+<ol class="steps">
+<li>Install Ollama from <a href="https://ollama.com/download">ollama.com</a> and start it.</li>
+<li>Install a model, for example <code>ollama pull llama3.2</code> (small and fast) or <code>ollama pull qwen3:8b</code> (better at planning).</li>
+<li>Open the assistant in Dolisty. It finds Ollama by itself and lists your models at the top of the pane; pick one.</li>
+</ol>
+<p>Dolisty looks for Ollama in this order:</p>
+<ul>
+<li>On the same computer (<code>127.0.0.1:11434</code>), or wherever <code>OLLAMA_HOST</code> points.</li>
+<li>Inside WSL 2, reached from Windows through WSL's localhost forwarding, or at the WSL machine's own address (start it with <code>OLLAMA_HOST=0.0.0.0 ollama serve</code> for that).</li>
+<li>Ollama for Windows, when Dolisty itself runs inside WSL.</li>
+<li>Any other address typed in <span class="path">Settings → Assistant → Ollama address</span>, such as a computer on your network.</li>
+</ul>
+<div class="os">
+<div data-os="web">
+<p>In the web app, Ollama must allow the page to talk to it. Quit Ollama and start it with <code>OLLAMA_ORIGINS=https://dolisty.app ollama serve</code> (on Windows, set <code>OLLAMA_ORIGINS</code> in the system's environment variables and restart Ollama). Chrome and Edge then let the page reach Ollama on the same computer; Safari does not.</p>
+</div> <!-- /panel -->
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>Nothing else to set up: the desktop app talks to Ollama directly.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android and iPhone">
+<p>Type your Ollama server's address (a computer on your network, such as <code>http://192.168.1.20:11434</code>) in the app's assistant settings. Start Ollama on that computer with <code>OLLAMA_HOST=0.0.0.0</code> so the phone can reach it.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>If Ollama is not found, the pane says why and how to fix it, with <span class="path">Try again</span>.</p>
+<figure><img src="/assets/docs/assistant-not-found.webp" alt="The assistant pane saying Ollama is not running, with steps for Windows, macOS, Linux, WSL and the browser"></figure>
+
+<h2>What it can do</h2>
+<p>The model is told today's date and your open tasks, so it can answer about them and plan with them. It can only propose changes to tasks while this is on (it is by default): <span class="path">Settings → Assistant → Tell the model about my open tasks, so it can plan with them</span>.</p>
+<ul>
+<li><b>Suggest new tasks.</b> Each goes through quick add, so dates, priorities, projects and tags in them are read.</li>
+<li><b>Reschedule</b> <span class="badge-new">New in 0.5.7</span>: give a task another date and time, or take its date away.</li>
+<li><b>Edit</b> <span class="badge-new">New in 0.5.7</span>: rename a task, replace or clear its notes, add or remove tags, change its priority, move it to a project or the Inbox, complete it or delete it.</li>
+<li><b>Add subtasks</b> <span class="badge-new">New in 0.5.7</span> under any task, read with quick-add syntax, so "Book flights fri p2" becomes a subtask due Friday with priority 2.</li>
+<li><b>Sort the list</b> (desktop and web).</li>
+</ul>
+
+<h2>Apply what it proposes</h2>
+<p>The assistant answers in the chat, and each change it proposes shows as a row under the answer, described in words, such as <em>Due 2026-12-12 09:00: Reply to Mira about the venue</em>. Each row has an <span class="path">Apply</span> button (<span class="path">Add</span> for new tasks and subtasks), which then reads <span class="path">Applied</span> or <span class="path">Added</span>. With two or more rows, <span class="path">Apply all</span> applies them together.</p>
+<figure><img src="/assets/docs/assistant-edit-proposals.webp" alt="The assistant proposing to reschedule two tasks, raise a priority, add notes, add a tag and add two subtasks, each with an Apply or Add button, and Apply all"><figcaption>"Reschedule what is overdue": each proposed change waits for Apply.</figcaption></figure>
+<p>Nothing changes until you press a button, and each change is one undo step (<kbd>Ctrl</kbd> <kbd>Z</kbd>). If you trust it, tick <span class="path">Settings → Assistant → Apply the assistant's changes without asking</span>; undo still takes them back.</p>
+<figure><img src="/assets/docs/assistant-edit-applied.webp" alt="The same proposals after Apply all, each now marked Applied or Added, with the tasks changed in the list"></figure>
+
+<h2>Things to ask</h2>
+<ul>
+<li>"Plan my day." (also a button at the top of the pane)</li>
+<li>"Reschedule what is overdue." (also a button at the top of the pane)</li>
+<li>"Break the open task into subtasks." (open a task first)</li>
+<li>"Move everything about the launch to Friday and make it p1."</li>
+<li>"Tag everything I can do from home with @home."</li>
+<li>"Add a note to the dentist task: bring the insurance card."</li>
+<li>"I need to renovate the bathroom by March. Suggest the tasks."</li>
+</ul>
+<p><span class="path">New chat</span> starts over; <span class="path">Close</span> (or <kbd>A</kbd>) hides the pane. <span class="path">Settings → Assistant → Show the assistant pane</span> keeps it open.</p>
+<figure><img src="/assets/docs/settings-assistant.webp" alt="Settings, Assistant: show the pane, Ollama address, tell the model about my open tasks, apply changes without asking, and Find Ollama" style="max-width:820px"></figure>

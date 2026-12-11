@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolisty troubleshooting and FAQ · Dolisty Docs</title>
+<meta name="description" content="Answers to common Dolisty questions: installer warnings, missing reminders, sync that does not connect, dolisty in PowerShell, lost web app tasks.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/help/troubleshooting">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dolisty troubleshooting and FAQ · Dolisty Docs">
+<meta property="og:description" content="Answers to common Dolisty questions: installer warnings, missing reminders, sync that does not connect, dolisty in PowerShell, lost web app tasks.">
+<meta property="og:url" content="https://dolisty.app/docs/help/troubleshooting">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty documentation: guides for every feature on Windows, Mac, Linux, Android, iPhone and the web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dolisty troubleshooting and FAQ · Dolisty Docs">
+<meta name="twitter:description" content="Answers to common Dolisty questions: installer warnings, missing reminders, sync that does not connect, dolisty in PowerShell, lost web app tasks.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/docs/help/troubleshooting#page","url":"https://dolisty.app/docs/help/troubleshooting","name":"Troubleshooting and FAQ","headline":"Troubleshooting and FAQ","description":"Answers to common Dolisty questions: installer warnings, missing reminders, sync that does not connect, dolisty in PowerShell, lost web app tasks.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/docs"},{"@type":"ListItem","position":3,"name":"Get help","item":"https://dolisty.app/docs/help"},{"@type":"ListItem","position":4,"name":"Troubleshooting","item":"https://dolisty.app/docs/help/troubleshooting"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows says \"Windows protected your PC\". Is Dolisty safe?","acceptedAnswer":{"@type":"Answer","text":"The installer is not signed with a paid code-signing certificate yet, so SmartScreen does not recognise it. It is built from the public source code by GitHub Actions. Click More info, then Run anyway."}},{"@type":"Question","name":"macOS says Dolisty cannot be opened because the developer cannot be verified.","acceptedAnswer":{"@type":"Answer","text":"The Mac app is not notarized yet. Right-click Dolisty in Applications and choose Open, then Open again. On macOS 15 and newer, go to System Settings, Privacy and Security, and click Open Anyway next to Dolisty."}},{"@type":"Question","name":"Android will not install the update over my older Dolisty.","acceptedAnswer":{"@type":"Answer","text":"Test builds are signed with a throwaway key, so a newer build may not update an older one. Export a JSON backup from Settings, uninstall Dolisty, install the new APK and import the backup."}},{"@type":"Question","name":"My sideloaded iPhone app stopped opening.","acceptedAnswer":{"@type":"Answer","text":"Apps signed with a free Apple ID expire after 7 days. Connect the phone and sign the app again with Sideloadly (or let Sideloadly refresh it over Wi-Fi). Your tasks are kept."}},{"@type":"Question","name":"PowerShell says \"The term 'dolisty' is not recognized\".","acceptedAnswer":{"@type":"Answer","text":"Open a new PowerShell window: windows that were open during the install do not see the new PATH. If it still fails, open Settings → Terminal command in Dolisty, click Add the dolisty command (or Repair), and open a new window. Dolisty 0.5.6 and older did not add themselves to the PATH; update to 0.5.7."}},{"@type":"Question","name":"How do I use the command line on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Open Settings → Terminal command and click Add the dolisty command. It links the program inside the app to /usr/local/bin/dolisty and may ask for your administrator password. Then open a new Terminal window."}},{"@type":"Question","name":"Reminders do not come on Windows or Mac.","acceptedAnswer":{"@type":"Answer","text":"Check that notifications for Dolisty are allowed in the system's settings and that Do not disturb or Focus is off. In Dolisty, Settings, Preferences, Show a test reminder shows one now. A task needs a time, or a date with a default reminder time set in Settings, to remind you."}},{"@type":"Question","name":"Reminders come late on Android, or not at all.","acceptedAnswer":{"@type":"Answer","text":"Allow exact reminders in Dolisty's Settings, and set Dolisty's battery use to Unrestricted in the phone's settings. Some phones stop apps' alarms to save battery."}},{"@type":"Question","name":"The web app does not remind me when it is closed.","acceptedAnswer":{"@type":"Answer","text":"Browsers do not let a closed page remind you. Keep the web app open (installed, it can stay in the background), or use the desktop or phone app."}},{"@type":"Question","name":"My computers do not find each other with Wi-Fi sync.","acceptedAnswer":{"@type":"Answer","text":"Check that both use exactly the same sync code and are on the same network, and allow Dolisty through the firewall on private networks. Office and guest networks often block discovery: type the other computer's address under Other computers. Across networks, use cloud sync."}},{"@type":"Question","name":"Signing in to Dropbox fails.","acceptedAnswer":{"@type":"Answer","text":"Dropbox limits how many people a new app can link. Make your own Dropbox app in a few minutes and paste its App key under Use your own Dropbox app; see the cloud sync page."}},{"@type":"Question","name":"Cloud sync says the file cannot be read.","acceptedAnswer":{"@type":"Answer","text":"That device has a different passphrase from the one the file was written with. Type the same passphrase as on your other devices. Dolisty never overwrites a file it cannot read."}},{"@type":"Question","name":"Does Android have cloud sync?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Use Wi-Fi sync with your computer, or install the web app on the phone, which has cloud sync."}},{"@type":"Question","name":"My tasks are gone from the web app.","acceptedAnswer":{"@type":"Answer","text":"The web app keeps tasks in the browser's storage. Clearing site data, a private window or another browser starts empty, and Safari deletes storage of sites not opened for seven days unless the web app is on the Home Screen or in the Dock. Restore a backup, or turn on cloud sync so another device keeps a copy."}},{"@type":"Question","name":"Where is my data, and how do I back it up?","acceptedAnswer":{"@type":"Answer","text":"In one file, data.json: in %APPDATA%\\Dolisty on Windows, ~/Library/Application Support/Dolisty on a Mac, ~/.local/share/Dolisty on Linux. Copy it, or turn on Auto export in Settings."}},{"@type":"Question","name":"How do I move to a new computer?","acceptedAnswer":{"@type":"Answer","text":"Export a JSON backup on the old one and import it on the new one, or set up Wi-Fi or cloud sync on both and let them sync."}},{"@type":"Question","name":"Is Dolisty really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is open source under the MIT license, with no paid plan, no ads, no account and no telemetry."}},{"@type":"Question","name":"Is Dolisty in the App Store or Google Play?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The Android APK and the iPhone IPA are on the download page, and the web app works on any phone."}},{"@type":"Question","name":"The assistant says Ollama is not running.","acceptedAnswer":{"@type":"Answer","text":"Install Ollama from ollama.com, start it and pull a model, then click Try again. In the web app, start Ollama with OLLAMA_ORIGINS=https://dolisty.app so the page may talk to it."}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Search the documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Features</a>
+      <a href="/app/" class="opt">Web app</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Documentation sections">
+    <div class="tabs__in">
+      <a href="/docs/getting-started">Getting started</a>
+      <a href="/docs/tasks">Tasks</a>
+      <a href="/docs/organize">Organize</a>
+      <a href="/docs/views">Views</a>
+      <a href="/docs/focus">Focus and game mode</a>
+      <a href="/docs/sync">Sync and sharing</a>
+      <a href="/docs/integrations">Integrations</a>
+      <a href="/docs/data">Your data</a>
+      <a href="/docs/customize">Customize</a>
+      <a href="/docs/help" aria-current="true">Get help</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentation">
+    <nav>
+<a class="side__home" href="/docs">Documentation home</a>
+<details class="side__sec"><summary>Getting started</summary><ul><li><a href="/docs/getting-started">Overview</a></li><li><a href="/docs/getting-started/install">Install Dolisty</a></li><li><a href="/docs/getting-started/first-steps">Your first ten minutes</a></li><li><a href="/docs/getting-started/web-app">The web app</a></li><li><a href="/docs/getting-started/phone-apps">Phone apps</a></li><li><a href="/docs/getting-started/switching">Move from another app</a></li></ul></details>
+<details class="side__sec"><summary>Tasks</summary><ul><li><a href="/docs/tasks">Overview</a></li><li><a href="/docs/tasks/quick-add">Quick add</a></li><li><a href="/docs/tasks/task-window">The task window</a></li><li><a href="/docs/tasks/subtasks-and-mind-map">Subtasks and mind map</a></li><li><a href="/docs/tasks/dates-and-repeats">Dates and repeats</a></li><li><a href="/docs/tasks/reminders">Reminders</a></li><li><a href="/docs/tasks/notes-files-comments">Notes, files and comments</a></li><li><a href="/docs/tasks/bulk-undo-history">Bulk edit, undo and history</a></li><li><a href="/docs/tasks/templates">Templates</a></li></ul></details>
+<details class="side__sec"><summary>Organize</summary><ul><li><a href="/docs/organize">Overview</a></li><li><a href="/docs/organize/smart-views">Smart views</a></li><li><a href="/docs/organize/projects-and-sections">Projects, sections and groups</a></li><li><a href="/docs/organize/tags">Tags</a></li><li><a href="/docs/organize/filters">Saved filters</a></li></ul></details>
+<details class="side__sec"><summary>Views</summary><ul><li><a href="/docs/views">Overview</a></li><li><a href="/docs/views/list">List view</a></li><li><a href="/docs/views/board">Board view</a></li><li><a href="/docs/views/calendar">Calendar view</a></li><li><a href="/docs/views/matrix">Priority matrix</a></li><li><a href="/docs/views/timeline">Timeline</a></li><li><a href="/docs/views/plan-my-day">Plan my day</a></li></ul></details>
+<details class="side__sec"><summary>Focus and game mode</summary><ul><li><a href="/docs/focus">Overview</a></li><li><a href="/docs/focus/focus-timer">Focus timer</a></li><li><a href="/docs/focus/habits">Habits</a></li><li><a href="/docs/focus/karma">Karma and achievements</a></li><li><a href="/docs/focus/statistics">Statistics</a></li></ul></details>
+<details class="side__sec"><summary>Sync and sharing</summary><ul><li><a href="/docs/sync">Overview</a></li><li><a href="/docs/sync/wifi-sync">Wi-Fi sync</a></li><li><a href="/docs/sync/cloud-sync">Cloud sync</a></li><li><a href="/docs/sync/shared-projects">Shared projects</a></li></ul></details>
+<details class="side__sec"><summary>Integrations</summary><ul><li><a href="/docs/integrations">Overview</a></li><li><a href="/docs/integrations/integrations-page">Integrations page <span class="dot-new" title="New">new</span></a></li><li><a href="/docs/integrations/calendar-feeds">Calendar feeds</a></li><li><a href="/docs/integrations/google-calendar">Google Calendar sync <span class="dot-new" title="New">new</span></a></li><li><a href="/docs/integrations/assistant">Assistant (Ollama)</a></li><li><a href="/docs/integrations/claude-mcp">Claude (MCP)</a></li><li><a href="/docs/integrations/save-from-other-apps">Save from other apps</a></li><li><a href="/docs/integrations/command-line">Command line</a></li></ul></details>
+<details class="side__sec"><summary>Your data</summary><ul><li><a href="/docs/data">Overview</a></li><li><a href="/docs/data/import">Import</a></li><li><a href="/docs/data/export-and-backups">Export and backups</a></li><li><a href="/docs/data/privacy">Data location and privacy</a></li></ul></details>
+<details class="side__sec"><summary>Customize</summary><ul><li><a href="/docs/customize">Overview</a></li><li><a href="/docs/customize/themes-and-appearance">Themes and appearance</a></li><li><a href="/docs/customize/languages">Languages</a></li><li><a href="/docs/customize/keyboard-shortcuts">Keyboard shortcuts</a></li><li><a href="/docs/customize/settings">Settings reference</a></li></ul></details>
+<details class="side__sec" open><summary>Get help</summary><ul><li><a href="/docs/help">Overview</a></li><li><a href="/docs/help/troubleshooting" aria-current="page">Troubleshooting</a></li><li><a href="/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/docs">Docs</a></li><li><a href="/docs/help">Get help</a></li><li><span aria-current="page">Troubleshooting</span></li></ol></nav>
+      <header class="doc-head">
+        <h1>Troubleshooting and FAQ</h1>
+        <p class="lede">Answers to common Dolisty questions: installer warnings, missing reminders, sync that does not connect, dolisty in PowerShell, lost web app tasks.</p>
+      </header>
+      <div class="prose">
+<p>The most common questions, with fixes. If yours is not here, <a href="/docs/help">open an issue on GitHub</a>.</p>
+
+<h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true" tabindex="-1">#</a>Installing</h2>
+<details class="faq"><summary>Windows says "Windows protected your PC". Is Dolisty safe?</summary>
+<p>The installer is not signed with a paid code-signing certificate yet, so SmartScreen does not recognise it. It is built from the public source code by GitHub Actions. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+<details class="faq"><summary>macOS says Dolisty cannot be opened because the developer cannot be verified.</summary>
+<p>The Mac app is not notarized yet. Right-click Dolisty in Applications and choose <b>Open</b>, then <b>Open</b> again. On macOS 15 and newer, go to System Settings, Privacy and Security, and click <b>Open Anyway</b> next to Dolisty.</p></details>
+<details class="faq"><summary>Android will not install the update over my older Dolisty.</summary>
+<p>Test builds are signed with a throwaway key, so a newer build may not update an older one. Export a JSON backup from Settings, uninstall Dolisty, install the new APK and import the backup.</p></details>
+<details class="faq"><summary>My sideloaded iPhone app stopped opening.</summary>
+<p>Apps signed with a free Apple ID expire after 7 days. Connect the phone and sign the app again with Sideloadly (or let Sideloadly refresh it over Wi-Fi). Your tasks are kept.</p></details>
+
+<h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Command line</h2>
+<details class="faq"><summary>PowerShell says "The term 'dolisty' is not recognized".</summary>
+<p>Open a new PowerShell window: windows that were open during the install do not see the new PATH. If it still fails, open Settings → Terminal command in Dolisty, click Add the dolisty command (or Repair), and open a new window. Dolisty 0.5.6 and older did not add themselves to the PATH; update to 0.5.7.</p></details>
+<details class="faq"><summary>How do I use the command line on a Mac?</summary>
+<p>Open Settings → Terminal command and click Add the dolisty command. It links the program inside the app to <code>/usr/local/bin/dolisty</code> and may ask for your administrator password. Then open a new Terminal window.</p></details>
+
+<h2 id="reminders"><a class="anchor" href="#reminders" aria-hidden="true" tabindex="-1">#</a>Reminders</h2>
+<details class="faq"><summary>Reminders do not come on Windows or Mac.</summary>
+<p>Check that notifications for Dolisty are allowed in the system's settings and that Do not disturb or Focus is off. In Dolisty, Settings, Preferences, Show a test reminder shows one now. A task needs a time, or a date with a default reminder time set in Settings, to remind you.</p></details>
+<details class="faq"><summary>Reminders come late on Android, or not at all.</summary>
+<p>Allow exact reminders in Dolisty's Settings, and set Dolisty's battery use to Unrestricted in the phone's settings. Some phones stop apps' alarms to save battery.</p></details>
+<details class="faq"><summary>The web app does not remind me when it is closed.</summary>
+<p>Browsers do not let a closed page remind you. Keep the web app open (installed, it can stay in the background), or use the desktop or phone app.</p></details>
+
+<h2 id="sync"><a class="anchor" href="#sync" aria-hidden="true" tabindex="-1">#</a>Sync</h2>
+<details class="faq"><summary>My computers do not find each other with Wi-Fi sync.</summary>
+<p>Check that both use exactly the same sync code and are on the same network, and allow Dolisty through the firewall on private networks. Office and guest networks often block discovery: type the other computer's address under Other computers. Across networks, use cloud sync.</p></details>
+<details class="faq"><summary>Signing in to Dropbox fails.</summary>
+<p>Dropbox limits how many people a new app can link. Make your own Dropbox app in a few minutes and paste its App key under Use your own Dropbox app; see the cloud sync page.</p></details>
+<details class="faq"><summary>Cloud sync says the file cannot be read.</summary>
+<p>That device has a different passphrase from the one the file was written with. Type the same passphrase as on your other devices. Dolisty never overwrites a file it cannot read.</p></details>
+<details class="faq"><summary>Does Android have cloud sync?</summary>
+<p>Not yet. Use Wi-Fi sync with your computer, or install the web app on the phone, which has cloud sync.</p></details>
+
+<h2 id="data"><a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a>Data</h2>
+<details class="faq"><summary>My tasks are gone from the web app.</summary>
+<p>The web app keeps tasks in the browser's storage. Clearing site data, a private window or another browser starts empty, and Safari deletes storage of sites not opened for seven days unless the web app is on the Home Screen or in the Dock. Restore a backup, or turn on cloud sync so another device keeps a copy.</p></details>
+<details class="faq"><summary>Where is my data, and how do I back it up?</summary>
+<p>In one file, data.json: in %APPDATA%\Dolisty on Windows, ~/Library/Application Support/Dolisty on a Mac, ~/.local/share/Dolisty on Linux. Copy it, or turn on Auto export in Settings.</p></details>
+<details class="faq"><summary>How do I move to a new computer?</summary>
+<p>Export a JSON backup on the old one and import it on the new one, or set up Wi-Fi or cloud sync on both and let them sync.</p></details>
+
+<h2 id="everything-else"><a class="anchor" href="#everything-else" aria-hidden="true" tabindex="-1">#</a>Everything else</h2>
+<details class="faq"><summary>Is Dolisty really free?</summary>
+<p>Yes. It is open source under the MIT license, with no paid plan, no ads, no account and no telemetry.</p></details>
+<details class="faq"><summary>Is Dolisty in the App Store or Google Play?</summary>
+<p>Not yet. The Android APK and the iPhone IPA are on the download page, and the web app works on any phone.</p></details>
+<details class="faq"><summary>The assistant says Ollama is not running.</summary>
+<p>Install Ollama from ollama.com, start it and pull a model, then click Try again. In the web app, start Ollama with OLLAMA_ORIGINS=https://dolisty.app so the page may talk to it.</p></details>
+
+      </div>
+      <div class="doc-meta">
+        <span>Updated 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/master/docs/en/help/troubleshooting.html">Edit this page on GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Something wrong or missing? Tell us</a>
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager__prev" href="/docs/help" rel="prev"><span>Previous</span><b>Get help</b></a>
+        <a class="pager__next" href="/docs/help/whats-new" rel="next"><span>Next</span><b>What's new</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <nav><ul><li class="l2"><a href="#installing">Installing</a></li><li class="l2"><a href="#command-line">Command line</a></li><li class="l2"><a href="#reminders">Reminders</a></li><li class="l2"><a href="#sync">Sync</a></li><li class="l2"><a href="#data">Data</a></li><li class="l2"><a href="#everything-else">Everything else</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden>
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search the docs, e.g. repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Type to search every page, or jump to a section:</p>
+        <div class="search__quick"><a href="/docs/getting-started">Getting started</a><a href="/docs/tasks">Tasks</a><a href="/docs/organize">Organize</a><a href="/docs/views">Views</a><a href="/docs/focus">Focus and game mode</a><a href="/docs/sync">Sync and sharing</a><a href="/docs/integrations">Integrations</a><a href="/docs/data">Your data</a><a href="/docs/customize">Customize</a><a href="/docs/help">Get help</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="/docs">Docs</a>
+      <a href="/docs/help">Get help</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Submit feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Feature gaps</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

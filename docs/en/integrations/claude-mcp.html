@@ -1,0 +1,44 @@
+<!--
+title: Claude (MCP)
+seo: Use Dolisty with Claude through MCP
+description: Let Claude Desktop, Claude Code and other MCP clients read and manage your Dolisty tasks. Off until you turn it on, with a read-only mode.
+-->
+<p>Dolisty has a built-in <a href="https://modelcontextprotocol.io">MCP</a> server, so Claude Desktop, Claude Code and other MCP clients can list, add, change and complete your tasks when you ask them to. It is off until you turn it on, and it runs only on Windows, Mac and Linux.</p>
+
+<h2>Turn it on</h2>
+<ol class="steps">
+<li>Open <span class="path">Settings → Claude (MCP)</span> (or the <span class="path">Integrations</span> page) and tick <span class="path">Let Claude use Dolisty</span>.</li>
+<li>Optionally tick <span class="path">Read only: Claude can look at tasks but not change them</span>.</li>
+<li>Connect Claude, as below.</li>
+</ol>
+<figure><img src="/assets/docs/settings-claude-mcp.webp" alt="Settings, Claude (MCP): Let Claude use Dolisty, Read only, Copy settings for Claude Desktop and the Claude Code command" style="max-width:700px"></figure>
+<h3>Claude Desktop</h3>
+<p>Click <span class="path">Add to Claude Desktop</span>: Dolisty writes itself into Claude Desktop's settings. Restart Claude Desktop. If Claude Desktop is not found, click <span class="path">Copy settings</span> and paste the block into <code>claude_desktop_config.json</code> (<span class="path">Claude Desktop → Settings → Developer → Edit Config</span>), then restart it.</p>
+<h3>Claude Code</h3>
+<p>Copy the command shown in Settings and run it in a terminal. It looks like this, with the path to your Dolisty:</p>
+<pre><code>claude mcp add --scope user dolisty -- /path/to/dolisty mcp</code></pre>
+<p>On Windows the path is usually <code>"C:\Program Files\Dolisty\dolisty.exe"</code>; on a Mac, <code>/Applications/Dolisty.app/Contents/MacOS/dolisty</code>.</p>
+
+<h2>What Claude can do</h2>
+<table>
+<thead><tr><th>Tool</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>list_tasks</code></td><td>Lists a view (today, upcoming, inbox…) or any <a href="/docs/organize/filters">filter query</a></td></tr>
+<tr><td><code>get_task</code></td><td>Reads one task with its notes and subtasks</td></tr>
+<tr><td><code>list_projects</code></td><td>Lists projects and sections</td></tr>
+<tr><td><code>add_task</code></td><td>Adds a task in quick-add syntax, with subtasks</td></tr>
+<tr><td><code>add_task_list</code></td><td>Adds a dashed or indented list</td></tr>
+<tr><td><code>update_task</code></td><td>Changes a task's title, dates, priority, project, tags, assignee, notes</td></tr>
+<tr><td><code>complete_task</code>, <code>delete_task</code></td><td>Completes or deletes a task</td></tr>
+<tr><td><code>add_project</code></td><td>Adds a project</td></tr>
+</tbody>
+</table>
+<p>With <span class="path">Read only</span> on, Claude gets only the first three. Then ask Claude things like "What's on my plate today in Dolisty?" or "Add the action items from this email to my Work project in Dolisty."</p>
+
+<h2>Privacy</h2>
+<ul>
+<li>Claude starts <code>dolisty mcp</code> itself and talks to it over standard input and output. No network port is opened.</li>
+<li>It works on the same data file as the window, which picks up the changes by itself.</li>
+<li>Unticking <span class="path">Let Claude use Dolisty</span> stops Claude's access at once: the server refuses to start, and one already running refuses every call.</li>
+<li>What Claude reads is sent to Claude (Anthropic) like anything else you show it. Leave it off if your tasks must stay on this computer; the <a href="/docs/integrations/assistant">Ollama assistant</a> keeps everything local.</li>
+</ul>

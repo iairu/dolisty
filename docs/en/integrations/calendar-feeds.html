@@ -1,0 +1,40 @@
+<!--
+title: Calendar feeds (.ics)
+nav: Calendar feeds
+seo: Calendar feeds: live .ics export and subscriptions
+description: Share any Dolisty calendar view as a live .ics feed, keep an .ics file of dated tasks, and show events from Google, Outlook and iCloud calendars.
+-->
+<p>Dolisty speaks iCalendar (<code>.ics</code>), the format every calendar app reads. Calendar feeds go both ways: your tasks out to other calendars, and other calendars' events into Dolisty's calendar views.</p>
+
+<h2>Live feed of a calendar view</h2>
+<div class="callout new"><p><b>New in 0.5.7.</b> Any calendar view can be exported as a live feed: Upcoming, a project, a tag or a saved filter.</p></div>
+<ol class="steps">
+<li>Open the list you want to share, such as <span class="path">Upcoming</span> or a project, and switch it to the <a href="/docs/views/calendar">calendar view</a> (<kbd>V</kbd> <kbd>C</kbd>).</li>
+<li>Click <span class="path">Export as live calendar</span> at the top of the calendar.</li>
+<li>Dolisty writes that view's tasks to an <code>.ics</code> file and rewrites it after every change. Timed tasks become events of their length (their <a href="/docs/tasks/dates-and-repeats#durations">duration</a>, or an hour), tasks with only a date become all-day events, and tasks that span several days keep their length.</li>
+<li>Subscribe to the file from your calendar app, or keep it in a synced folder so your other devices see it.</li>
+</ol>
+<p>The feed is two-way where your calendar app can write back to it: moving an event, renaming it or deleting it there changes the task in Dolisty when the file is read again. Tasks completed in Dolisty leave the feed. To sync a view with Google Calendar, see <a href="/docs/integrations/google-calendar">Google Calendar sync</a>.</p>
+
+<h2>Keep an .ics copy of every dated task</h2>
+<div class="os">
+<div data-os="windows,mac,linux" data-label="Desktop">
+<p>In <span class="path">Settings → Calendars → Keep an .ics copy</span>, click <span class="path">Choose file…</span>. Dolisty writes every task with a date to that file and rewrites it after every change. Subscribe to the file from Outlook, Thunderbird or Apple Calendar, or keep it in a synced folder. <span class="path">Stop</span> turns it off. <span class="path">Export dated tasks as .ics…</span> writes a one-off copy instead.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>The web app cannot keep a file up to date, but <span class="path">Settings → Calendars → Export dated tasks as .ics…</span> downloads a copy you can import into any calendar.</p>
+</div> <!-- /panel -->
+<div data-os="android,ios" data-label="Android and iPhone">
+<p>The phone apps do not write <code>.ics</code> files. Keep the feed on a computer, or use the web app's export.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>On the command line, <code>dolisty export-ics ~/tasks.ics</code> writes the same file, ready for a scheduled script.</p>
+
+<h2>Show other calendars in Dolisty</h2>
+<p>Events from your other calendars can show in Dolisty's calendar views, greyed, next to your tasks. They are read again every 10 minutes and are never changed by Dolisty.</p>
+<figure><img src="/assets/docs/settings-calendars.webp" alt="Settings, Calendars: Show events from, with Add .ics file and Export dated tasks as .ics" style="max-width:820px"></figure>
+<ul>
+<li><b>By address</b> (desktop): paste a calendar's secret iCal address (<code>https://…</code> or <code>webcal://…</code>) under <span class="path">Settings → Calendars → Show events from</span> and click <span class="path">Follow</span>. In Google Calendar, open the calendar's <span class="path">Settings and sharing</span> and copy <em>Secret address in iCal format</em>. In Outlook, publish the calendar (<span class="path">Settings → Calendar → Shared calendars → Publish a calendar</span>) and copy its ICS link. In iCloud, share the calendar as a public calendar and copy its link.</li>
+<li><b>From a file:</b> click <span class="path">Add .ics file…</span> and pick a calendar exported as <code>.ics</code>.</li>
+</ul>
+<p><span class="path">Read again</span> refreshes now; <span class="path">Remove</span> stops following a calendar. To bring a calendar's events in as tasks instead, <a href="/docs/data/import">import</a> the <code>.ics</code> file.</p>

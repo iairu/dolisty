@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export tasks and back up Dolisty automatically · Dolisty Docs</title>
+<meta name="description" content="Export Dolisty as a JSON backup, a CSV that imports back, a text outline or an .ics calendar, and turn on automatic export to a folder on a schedule.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/docs/data/export-and-backups">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/data/export-and-backups">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/data/export-and-backups">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Export tasks and back up Dolisty automatically · Dolisty Docs">
+<meta property="og:description" content="Export Dolisty as a JSON backup, a CSV that imports back, a text outline or an .ics calendar, and turn on automatic export to a folder on a schedule.">
+<meta property="og:url" content="https://dolisty.app/docs/data/export-and-backups">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty documentation: guides for every feature on Windows, Mac, Linux, Android, iPhone and the web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export tasks and back up Dolisty automatically · Dolisty Docs">
+<meta name="twitter:description" content="Export Dolisty as a JSON backup, a CSV that imports back, a text outline or an .ics calendar, and turn on automatic export to a folder on a schedule.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/docs/data/export-and-backups#page","url":"https://dolisty.app/docs/data/export-and-backups","name":"Export and backups","headline":"Export and backups","description":"Export Dolisty as a JSON backup, a CSV that imports back, a text outline or an .ics calendar, and turn on automatic export to a folder on a schedule.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/docs"},{"@type":"ListItem","position":3,"name":"Your data","item":"https://dolisty.app/docs/data"},{"@type":"ListItem","position":4,"name":"Export and backups","item":"https://dolisty.app/docs/data/export-and-backups"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Search the documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Features</a>
+      <a href="/app/" class="opt">Web app</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Documentation sections">
+    <div class="tabs__in">
+      <a href="/docs/getting-started">Getting started</a>
+      <a href="/docs/tasks">Tasks</a>
+      <a href="/docs/organize">Organize</a>
+      <a href="/docs/views">Views</a>
+      <a href="/docs/focus">Focus and game mode</a>
+      <a href="/docs/sync">Sync and sharing</a>
+      <a href="/docs/integrations">Integrations</a>
+      <a href="/docs/data" aria-current="true">Your data</a>
+      <a href="/docs/customize">Customize</a>
+      <a href="/docs/help">Get help</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentation">
+    <nav>
+<a class="side__home" href="/docs">Documentation home</a>
+<details class="side__sec"><summary>Getting started</summary><ul><li><a href="/docs/getting-started">Overview</a></li><li><a href="/docs/getting-started/install">Install Dolisty</a></li><li><a href="/docs/getting-started/first-steps">Your first ten minutes</a></li><li><a href="/docs/getting-started/web-app">The web app</a></li><li><a href="/docs/getting-started/phone-apps">Phone apps</a></li><li><a href="/docs/getting-started/switching">Move from another app</a></li></ul></details>
+<details class="side__sec"><summary>Tasks</summary><ul><li><a href="/docs/tasks">Overview</a></li><li><a href="/docs/tasks/quick-add">Quick add</a></li><li><a href="/docs/tasks/task-window">The task window</a></li><li><a href="/docs/tasks/subtasks-and-mind-map">Subtasks and mind map</a></li><li><a href="/docs/tasks/dates-and-repeats">Dates and repeats</a></li><li><a href="/docs/tasks/reminders">Reminders</a></li><li><a href="/docs/tasks/notes-files-comments">Notes, files and comments</a></li><li><a href="/docs/tasks/bulk-undo-history">Bulk edit, undo and history</a></li><li><a href="/docs/tasks/templates">Templates</a></li></ul></details>
+<details class="side__sec"><summary>Organize</summary><ul><li><a href="/docs/organize">Overview</a></li><li><a href="/docs/organize/smart-views">Smart views</a></li><li><a href="/docs/organize/projects-and-sections">Projects, sections and groups</a></li><li><a href="/docs/organize/tags">Tags</a></li><li><a href="/docs/organize/filters">Saved filters</a></li></ul></details>
+<details class="side__sec"><summary>Views</summary><ul><li><a href="/docs/views">Overview</a></li><li><a href="/docs/views/list">List view</a></li><li><a href="/docs/views/board">Board view</a></li><li><a href="/docs/views/calendar">Calendar view</a></li><li><a href="/docs/views/matrix">Priority matrix</a></li><li><a href="/docs/views/timeline">Timeline</a></li><li><a href="/docs/views/plan-my-day">Plan my day</a></li></ul></details>
+<details class="side__sec"><summary>Focus and game mode</summary><ul><li><a href="/docs/focus">Overview</a></li><li><a href="/docs/focus/focus-timer">Focus timer</a></li><li><a href="/docs/focus/habits">Habits</a></li><li><a href="/docs/focus/karma">Karma and achievements</a></li><li><a href="/docs/focus/statistics">Statistics</a></li></ul></details>
+<details class="side__sec"><summary>Sync and sharing</summary><ul><li><a href="/docs/sync">Overview</a></li><li><a href="/docs/sync/wifi-sync">Wi-Fi sync</a></li><li><a href="/docs/sync/cloud-sync">Cloud sync</a></li><li><a href="/docs/sync/shared-projects">Shared projects</a></li></ul></details>
+<details class="side__sec"><summary>Integrations</summary><ul><li><a href="/docs/integrations">Overview</a></li><li><a href="/docs/integrations/integrations-page">Integrations page <span class="dot-new" title="New">new</span></a></li><li><a href="/docs/integrations/calendar-feeds">Calendar feeds</a></li><li><a href="/docs/integrations/google-calendar">Google Calendar sync <span class="dot-new" title="New">new</span></a></li><li><a href="/docs/integrations/assistant">Assistant (Ollama)</a></li><li><a href="/docs/integrations/claude-mcp">Claude (MCP)</a></li><li><a href="/docs/integrations/save-from-other-apps">Save from other apps</a></li><li><a href="/docs/integrations/command-line">Command line</a></li></ul></details>
+<details class="side__sec" open><summary>Your data</summary><ul><li><a href="/docs/data">Overview</a></li><li><a href="/docs/data/import">Import</a></li><li><a href="/docs/data/export-and-backups" aria-current="page">Export and backups</a></li><li><a href="/docs/data/privacy">Data location and privacy</a></li></ul></details>
+<details class="side__sec"><summary>Customize</summary><ul><li><a href="/docs/customize">Overview</a></li><li><a href="/docs/customize/themes-and-appearance">Themes and appearance</a></li><li><a href="/docs/customize/languages">Languages</a></li><li><a href="/docs/customize/keyboard-shortcuts">Keyboard shortcuts</a></li><li><a href="/docs/customize/settings">Settings reference</a></li></ul></details>
+<details class="side__sec"><summary>Get help</summary><ul><li><a href="/docs/help">Overview</a></li><li><a href="/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/docs">Docs</a></li><li><a href="/docs/data">Your data</a></li><li><span aria-current="page">Export and backups</span></li></ol></nav>
+      <header class="doc-head">
+        <h1>Export and backups</h1>
+        <p class="lede">Export Dolisty as a JSON backup, a CSV that imports back, a text outline or an .ics calendar, and turn on automatic export to a folder on a schedule.</p>
+      </header>
+      <div class="prose">
+<h2 id="export"><a class="anchor" href="#export" aria-hidden="true" tabindex="-1">#</a>Export</h2>
+<p>Open <span class="path">Settings → Data</span>:</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Settings, Data: Export JSON backup, Export CSV, Export text list and Import" style="max-width:820px" width="966" height="228" loading="lazy" decoding="async"></figure>
+<table>
+<thead><tr><th>Button</th><th>Writes</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td><span class="path">Export JSON backup…</span></td><td>Everything: tasks, projects, sections, filters, habits, templates, history and settings</td><td>Backups and moving to another device</td></tr>
+<tr><td><span class="path">Export CSV…</span></td><td>Every task with all its fields, in a CSV that imports back</td><td>Spreadsheets, other apps</td></tr>
+<tr><td><span class="path">Export text list…</span></td><td>Open tasks as a dashed, tab-indented outline</td><td>Notes apps, email, printing</td></tr>
+<tr><td><span class="path">Export dated tasks as .ics…</span> (under Calendars)</td><td>Tasks with dates as calendar events</td><td>Calendar apps; see <a href="/docs/integrations/calendar-feeds">Calendar feeds</a></td></tr>
+</tbody>
+</table>
+<p>The phone apps export and import the same JSON backup from their Settings. In the web app, exports are downloaded by the browser.</p>
+
+<h2 id="automatic-export"><a class="anchor" href="#automatic-export" aria-hidden="true" tabindex="-1">#</a>Automatic export</h2>
+<div class="os-tabs" data-os-group>
+<div class="os-tabs__bar" role="tablist" aria-label="Platform"><button type="button" role="tab" id="os1-t0" aria-controls="os1-p0" aria-selected="true" data-os="windows mac linux">Desktop</button><button type="button" role="tab" id="os1-t1" aria-controls="os1-p1" aria-selected="false" data-os="web android ios">Phones and web</button></div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p0" aria-labelledby="os1-t0" data-os="windows mac linux"><p class="os-tabs__label">Desktop</p>
+<p>In <span class="path">Settings → Auto export</span>, tick <span class="path">Write a backup file on a timer</span>, set how many minutes apart, and click <span class="path">Choose folder…</span>. Dolisty writes a JSON backup there on that timer and when it closes. Point it at a folder that is backed up or synced (OneDrive, iCloud Drive, Dropbox, a NAS) for backups you never think about.</p>
+</div>
+<div class="os-tabs__panel" role="tabpanel" id="os1-p1" aria-labelledby="os1-t1" data-os="web android ios"><p class="os-tabs__label">Phones and web</p>
+<p>Automatic export needs a folder to write to, so it is only in the desktop apps. On phones and in the web app, export a backup now and then, or turn on <a href="/docs/sync">sync</a> so another device holds a copy.</p>
+</div>
+</div>
+
+<h2 id="restore-a-backup"><a class="anchor" href="#restore-a-backup" aria-hidden="true" tabindex="-1">#</a>Restore a backup</h2>
+<p>Import the JSON backup with <span class="path">Settings → Data → Import…</span>. Its records are merged with what you have, so importing the same backup twice does not double anything.</p>
+
+      </div>
+      <div class="doc-meta">
+        <span>Updated 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/master/docs/en/data/export-and-backups.html">Edit this page on GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Something wrong or missing? Tell us</a>
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager__prev" href="/docs/data/import" rel="prev"><span>Previous</span><b>Import</b></a>
+        <a class="pager__next" href="/docs/data/privacy" rel="next"><span>Next</span><b>Data location and privacy</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <nav><ul><li class="l2"><a href="#export">Export</a></li><li class="l2"><a href="#automatic-export">Automatic export</a></li><li class="l2"><a href="#restore-a-backup">Restore a backup</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden>
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search the docs, e.g. repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Type to search every page, or jump to a section:</p>
+        <div class="search__quick"><a href="/docs/getting-started">Getting started</a><a href="/docs/tasks">Tasks</a><a href="/docs/organize">Organize</a><a href="/docs/views">Views</a><a href="/docs/focus">Focus and game mode</a><a href="/docs/sync">Sync and sharing</a><a href="/docs/integrations">Integrations</a><a href="/docs/data">Your data</a><a href="/docs/customize">Customize</a><a href="/docs/help">Get help</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="/docs">Docs</a>
+      <a href="/docs/help">Get help</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Submit feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Feature gaps</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

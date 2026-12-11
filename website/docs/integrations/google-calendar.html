@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync Dolisty with Google Calendar, free · Dolisty Docs</title>
+<meta name="description" content="Sync any Dolisty calendar view with a Google calendar, timed and multi-day tasks included, through Google's free calendar sync. Step by step.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="canonical" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="en" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="alternate" hreflang="x-default" href="https://dolisty.app/docs/integrations/google-calendar">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Sync Dolisty with Google Calendar, free · Dolisty Docs">
+<meta property="og:description" content="Sync any Dolisty calendar view with a Google calendar, timed and multi-day tasks included, through Google's free calendar sync. Step by step.">
+<meta property="og:url" content="https://dolisty.app/docs/integrations/google-calendar">
+<meta property="og:image" content="https://dolisty.app/assets/og/docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty documentation: guides for every feature on Windows, Mac, Linux, Android, iPhone and the web.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sync Dolisty with Google Calendar, free · Dolisty Docs">
+<meta name="twitter:description" content="Sync any Dolisty calendar view with a Google calendar, timed and multi-day tasks included, through Google's free calendar sync. Step by step.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og/docs.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://dolisty.app/docs/integrations/google-calendar#page","url":"https://dolisty.app/docs/integrations/google-calendar","name":"Google Calendar sync","headline":"Google Calendar sync","description":"Sync any Dolisty calendar view with a Google calendar, timed and multi-day tasks included, through Google's free calendar sync. Step by step.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","image":"https://dolisty.app/assets/og/docs.png","isPartOf":{"@type":"WebSite","@id":"https://dolisty.app/#website","name":"Dolisty","url":"https://dolisty.app/"},"about":{"@type":"SoftwareApplication","name":"Dolisty","applicationCategory":"ProductivityApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://dolisty.app/"},"publisher":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty","url":"https://dolisty.app/","logo":"https://dolisty.app/assets/icon-512.png"},"author":{"@type":"Organization","@id":"https://dolisty.app/#org","name":"Dolisty"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dolisty","item":"https://dolisty.app/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://dolisty.app/docs"},{"@type":"ListItem","position":3,"name":"Integrations","item":"https://dolisty.app/docs/integrations"},{"@type":"ListItem","position":4,"name":"Google Calendar sync","item":"https://dolisty.app/docs/integrations/google-calendar"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top__in">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <a class="top__docs" href="/docs">Docs</a>
+    <button type="button" class="search-btn" data-search-open aria-label="Search the documentation"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the docs</span><kbd>Ctrl K</kbd></button>
+    <nav class="top__nav" aria-label="Site">
+      <a href="/#features" class="opt">Features</a>
+      <a href="/app/" class="opt">Web app</a>
+      <a href="https://github.com/iairu/dolisty" class="opt">GitHub</a>
+      <a class="btn" href="/#download">Download</a>
+    </nav>
+    <button type="button" class="nav-btn" aria-expanded="false" aria-controls="docs-nav" aria-label="Documentation menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="tabs" aria-label="Documentation sections">
+    <div class="tabs__in">
+      <a href="/docs/getting-started">Getting started</a>
+      <a href="/docs/tasks">Tasks</a>
+      <a href="/docs/organize">Organize</a>
+      <a href="/docs/views">Views</a>
+      <a href="/docs/focus">Focus and game mode</a>
+      <a href="/docs/sync">Sync and sharing</a>
+      <a href="/docs/integrations" aria-current="true">Integrations</a>
+      <a href="/docs/data">Your data</a>
+      <a href="/docs/customize">Customize</a>
+      <a href="/docs/help">Get help</a>
+    </div>
+  </nav>
+</header>
+<div class="docs">
+  <aside class="side" id="docs-nav" aria-label="Documentation">
+    <nav>
+<a class="side__home" href="/docs">Documentation home</a>
+<details class="side__sec"><summary>Getting started</summary><ul><li><a href="/docs/getting-started">Overview</a></li><li><a href="/docs/getting-started/install">Install Dolisty</a></li><li><a href="/docs/getting-started/first-steps">Your first ten minutes</a></li><li><a href="/docs/getting-started/web-app">The web app</a></li><li><a href="/docs/getting-started/phone-apps">Phone apps</a></li><li><a href="/docs/getting-started/switching">Move from another app</a></li></ul></details>
+<details class="side__sec"><summary>Tasks</summary><ul><li><a href="/docs/tasks">Overview</a></li><li><a href="/docs/tasks/quick-add">Quick add</a></li><li><a href="/docs/tasks/task-window">The task window</a></li><li><a href="/docs/tasks/subtasks-and-mind-map">Subtasks and mind map</a></li><li><a href="/docs/tasks/dates-and-repeats">Dates and repeats</a></li><li><a href="/docs/tasks/reminders">Reminders</a></li><li><a href="/docs/tasks/notes-files-comments">Notes, files and comments</a></li><li><a href="/docs/tasks/bulk-undo-history">Bulk edit, undo and history</a></li><li><a href="/docs/tasks/templates">Templates</a></li></ul></details>
+<details class="side__sec"><summary>Organize</summary><ul><li><a href="/docs/organize">Overview</a></li><li><a href="/docs/organize/smart-views">Smart views</a></li><li><a href="/docs/organize/projects-and-sections">Projects, sections and groups</a></li><li><a href="/docs/organize/tags">Tags</a></li><li><a href="/docs/organize/filters">Saved filters</a></li></ul></details>
+<details class="side__sec"><summary>Views</summary><ul><li><a href="/docs/views">Overview</a></li><li><a href="/docs/views/list">List view</a></li><li><a href="/docs/views/board">Board view</a></li><li><a href="/docs/views/calendar">Calendar view</a></li><li><a href="/docs/views/matrix">Priority matrix</a></li><li><a href="/docs/views/timeline">Timeline</a></li><li><a href="/docs/views/plan-my-day">Plan my day</a></li></ul></details>
+<details class="side__sec"><summary>Focus and game mode</summary><ul><li><a href="/docs/focus">Overview</a></li><li><a href="/docs/focus/focus-timer">Focus timer</a></li><li><a href="/docs/focus/habits">Habits</a></li><li><a href="/docs/focus/karma">Karma and achievements</a></li><li><a href="/docs/focus/statistics">Statistics</a></li></ul></details>
+<details class="side__sec"><summary>Sync and sharing</summary><ul><li><a href="/docs/sync">Overview</a></li><li><a href="/docs/sync/wifi-sync">Wi-Fi sync</a></li><li><a href="/docs/sync/cloud-sync">Cloud sync</a></li><li><a href="/docs/sync/shared-projects">Shared projects</a></li></ul></details>
+<details class="side__sec" open><summary>Integrations</summary><ul><li><a href="/docs/integrations">Overview</a></li><li><a href="/docs/integrations/integrations-page">Integrations page <span class="dot-new" title="New">new</span></a></li><li><a href="/docs/integrations/calendar-feeds">Calendar feeds</a></li><li><a href="/docs/integrations/google-calendar" aria-current="page">Google Calendar sync <span class="dot-new" title="New">new</span></a></li><li><a href="/docs/integrations/assistant">Assistant (Ollama)</a></li><li><a href="/docs/integrations/claude-mcp">Claude (MCP)</a></li><li><a href="/docs/integrations/save-from-other-apps">Save from other apps</a></li><li><a href="/docs/integrations/command-line">Command line</a></li></ul></details>
+<details class="side__sec"><summary>Your data</summary><ul><li><a href="/docs/data">Overview</a></li><li><a href="/docs/data/import">Import</a></li><li><a href="/docs/data/export-and-backups">Export and backups</a></li><li><a href="/docs/data/privacy">Data location and privacy</a></li></ul></details>
+<details class="side__sec"><summary>Customize</summary><ul><li><a href="/docs/customize">Overview</a></li><li><a href="/docs/customize/themes-and-appearance">Themes and appearance</a></li><li><a href="/docs/customize/languages">Languages</a></li><li><a href="/docs/customize/keyboard-shortcuts">Keyboard shortcuts</a></li><li><a href="/docs/customize/settings">Settings reference</a></li></ul></details>
+<details class="side__sec"><summary>Get help</summary><ul><li><a href="/docs/help">Overview</a></li><li><a href="/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/docs/help/whats-new">What's new</a></li></ul></details>
+    </nav>
+  </aside>
+  <main class="content" id="content">
+    <article>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Dolisty</a></li><li><a href="/docs">Docs</a></li><li><a href="/docs/integrations">Integrations</a></li><li><span aria-current="page">Google Calendar sync</span></li></ol></nav>
+      <header class="doc-head">
+        <h1>Google Calendar sync</h1><span class="badge-new">New in 0.5.7</span>
+        <p class="lede">Sync any Dolisty calendar view with a Google calendar, timed and multi-day tasks included, through Google's free calendar sync. Step by step.</p>
+      </header>
+      <div class="prose">
+<p>Dolisty 0.5.7 can keep any calendar view in step with a Google calendar: open <span class="path">Upcoming</span> in the calendar view, sync it, and those tasks show in Google Calendar on your phone, on the web and in every app that reads it. It uses the free calendar sync Google offers every account (the same one phones use), not Google's paid Calendar API, and needs no Dolisty server.</p>
+
+<h2 id="what-syncs"><a class="anchor" href="#what-syncs" aria-hidden="true" tabindex="-1">#</a>What syncs</h2>
+<ul>
+<li>The tasks of the view you synced, such as Upcoming, a project, a tag or a filter, and nothing else.</li>
+<li>Timed tasks as events at their time and of their <a href="/docs/tasks/dates-and-repeats#durations">length</a> (an hour if they have none).</li>
+<li>Tasks with only a date as all-day events, and tasks that span several days across those days.</li>
+<li>Changes you make in Google Calendar to those events: moving one changes the task's date and time, renaming it renames the task, and deleting it removes the task's date.</li>
+</ul>
+<p>Dolisty keeps the synced tasks in a calendar of their own in your Google account, so your other events are never touched.</p>
+
+<h2 id="set-it-up"><a class="anchor" href="#set-it-up" aria-hidden="true" tabindex="-1">#</a>Set it up</h2>
+<ol class="steps">
+<li>In Dolisty, open the list you want in Google Calendar and switch it to the <a href="/docs/views/calendar">calendar view</a>.</li>
+<li>Click <span class="path">Sync with Google Calendar</span> at the top of the calendar and follow the steps Dolisty shows. It signs in to your Google account in your browser; the sign-in is kept on this computer only.</li>
+<li>If the calendar does not appear on your phone, open <a href="https://calendar.google.com/calendar/u/0/syncselect">Google's calendar sync settings</a>, tick the new Dolisty calendar and click <span class="path">Save</span>. This page decides which calendars Google sends to phones and other apps.</li>
+<li>Changes go both ways every few minutes while Dolisty runs. <span class="path">Sync now</span> syncs at once, and <span class="path">Stop syncing</span> leaves Google Calendar as it is.</li>
+</ol>
+
+<h2 id="good-to-know"><a class="anchor" href="#good-to-know" aria-hidden="true" tabindex="-1">#</a>Good to know</h2>
+<ul>
+<li>Sync runs while the desktop app is open. Your other devices get the same tasks through <a href="/docs/sync">Dolisty's own sync</a>.</li>
+<li>Completing a task in Dolisty removes its event; Google Calendar cannot tick tasks off.</li>
+<li>Repeating tasks sync their next date.</li>
+<li>For a read-only feed any calendar app can subscribe to, see <a href="/docs/integrations/calendar-feeds">Calendar feeds</a>.</li>
+</ul>
+
+      </div>
+      <div class="doc-meta">
+        <span>Updated 2026-12-11</span>
+        <a href="https://github.com/iairu/dolisty/blob/master/docs/en/integrations/google-calendar.html">Edit this page on GitHub</a>
+        <a href="https://github.com/iairu/dolisty/issues/new/choose">Something wrong or missing? Tell us</a>
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager__prev" href="/docs/integrations/calendar-feeds" rel="prev"><span>Previous</span><b>Calendar feeds</b></a>
+        <a class="pager__next" href="/docs/integrations/assistant" rel="next"><span>Next</span><b>Assistant (Ollama)</b></a>
+      </nav>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc__title">On this page</p>
+    <nav><ul><li class="l2"><a href="#what-syncs">What syncs</a></li><li class="l2"><a href="#set-it-up">Set it up</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></nav>
+  </aside>
+</div>
+<div class="search" id="search" hidden>
+  <div class="search__backdrop" data-search-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Search the documentation">
+    <div class="search__field"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 21l-5.2-5.2M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search the docs, e.g. repeat, sync, Dropbox" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="search__results" id="search-results" role="listbox">
+      <div class="search__empty">
+        <p>Type to search every page, or jump to a section:</p>
+        <div class="search__quick"><a href="/docs/getting-started">Getting started</a><a href="/docs/tasks">Tasks</a><a href="/docs/organize">Organize</a><a href="/docs/views">Views</a><a href="/docs/focus">Focus and game mode</a><a href="/docs/sync">Sync and sharing</a><a href="/docs/integrations">Integrations</a><a href="/docs/data">Your data</a><a href="/docs/customize">Customize</a><a href="/docs/help">Get help</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <div class="foot__in">
+    <a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a>
+    <span>Free and open source under the MIT license.</span>
+    <nav aria-label="Footer">
+      <a href="/docs">Docs</a>
+      <a href="/docs/help">Get help</a>
+      <a href="https://github.com/iairu/dolisty/issues/new/choose">Submit feedback</a>
+      <a href="https://github.com/iairu/dolisty">GitHub</a>
+      <a href="https://github.com/iairu/dolisty/releases">Releases</a>
+      <a href="/feature-gaps">Feature gaps</a>
+      <a href="/trust">Privacy &amp; trust</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/docs.js" defer></script>
+</body>
+</html>

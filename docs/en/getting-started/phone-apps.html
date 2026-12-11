@@ -1,0 +1,44 @@
+<!--
+title: Phone apps
+seo: Dolisty for Android and iPhone
+description: Dolisty's native Android and iPhone apps: lists, quick add with voice, reminders with the app closed, location reminders, the Android widget and sync.
+-->
+<p>The Android app (Kotlin and Jetpack Compose) and the iPhone and iPad app (SwiftUI) are native apps built on the desktop app's own Rust code. Quick add, repeat rules, reminders, translations and sync are the same code everywhere, so a task looks and behaves the same on every device. See <a href="/docs/getting-started/install">Install</a> to put them on your phone.</p>
+
+<div class="os">
+<div data-os="android">
+<figure class="phone"><img src="/assets/docs/android-today.webp" alt="Today on Android, with overdue and today's tasks"><img src="/assets/docs/android-task.webp" alt="A task on Android with notes, date, deadline, duration and repeat"><img src="/assets/docs/android-board.webp" alt="A project as a board on Android"></figure>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<figure class="phone"><img src="/assets/docs/ios-light.webp" alt="Today on iPhone"><img src="/assets/docs/ios-task.webp" alt="A task on iPhone with its notes and date"><img src="/assets/docs/ios-mindmap.webp" alt="The mind map of a task on iPhone"></figure>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+
+<h2>What they have</h2>
+<ul>
+<li><b>Every list:</b> Inbox, Today, Upcoming, Someday, Logbook, projects, saved filters and tags, with subtasks, search, and list, board, calendar, matrix and timeline views.</li>
+<li><b>Quick add</b> with a live preview of what it read, and a task screen for date and time, repeat, deadline, duration, priority, project, tags, reminders, place, subtasks and the mind map.</li>
+<li><b>Swipe</b> a task to complete it or delete it.</li>
+<li><b>Voice capture</b>, recognised on the phone itself: tap the microphone and say "call Anna tomorrow at 9 a.m. priority one"; "priority one" becomes <code>p1</code> and "9 a.m." becomes <code>9am</code>.</li>
+<li><b>Reminders with the app closed:</b> the next two weeks of reminders are handed to the system, with a <span class="path">Done</span> button on the notification.</li>
+<li><b>Location reminders</b> when you arrive at or leave a place. See <a href="/docs/tasks/reminders#location-reminders">Location reminders</a>.</li>
+<li><b>Focus, habits, karma and statistics</b>, the same as on the desktop.</li>
+<li><b>Themes</b> and all 23 languages.</li>
+</ul>
+
+<h2>Only on Android</h2>
+<ul>
+<li><b>Home screen widget:</b> long-press the home screen, choose <span class="path">Widgets → Dolisty</span>. It shows today's tasks; tap a circle to complete one, or <span class="path">+</span> to add one.</li>
+<li><b>Share to Dolisty:</b> share a web page, an email or a message from any app to Dolisty and it lands in the Inbox.</li>
+<li><b>Wi-Fi sync finds computers by itself.</b> Android does not have <a href="/docs/sync/cloud-sync">cloud sync</a> yet; use Wi-Fi sync, or the installed web app with cloud sync.</li>
+</ul>
+
+<h2>Only on iPhone and iPad</h2>
+<ul>
+<li><b>Cloud sync</b> through Dropbox or WebDAV.</li>
+<li><b>Liquid Glass</b> on iOS 26 and newer.</li>
+<li>For <a href="/docs/sync/wifi-sync">Wi-Fi sync</a>, type the computer's address shown in the desktop's <span class="path">Settings → Sync between computers</span>; iOS does not let apps find each other on the network by themselves.</li>
+</ul>
+
+<h2>Back up and move</h2>
+<p>Settings on the phone can export and import a JSON backup, in the same format as the desktop. Use it to move from one phone to another, or to start a phone with your desktop's tasks without setting up sync.</p>

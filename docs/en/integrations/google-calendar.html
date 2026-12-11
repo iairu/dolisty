@@ -1,0 +1,32 @@
+<!--
+title: Google Calendar sync
+new: 0.5.7
+seo: Sync Dolisty with Google Calendar, free
+description: Sync any Dolisty calendar view with a Google calendar, timed and multi-day tasks included, through Google's free calendar sync. Step by step.
+-->
+<p>Dolisty 0.5.7 can keep any calendar view in step with a Google calendar: open <span class="path">Upcoming</span> in the calendar view, sync it, and those tasks show in Google Calendar on your phone, on the web and in every app that reads it. It uses the free calendar sync Google offers every account (the same one phones use), not Google's paid Calendar API, and needs no Dolisty server.</p>
+
+<h2>What syncs</h2>
+<ul>
+<li>The tasks of the view you synced, such as Upcoming, a project, a tag or a filter, and nothing else.</li>
+<li>Timed tasks as events at their time and of their <a href="/docs/tasks/dates-and-repeats#durations">length</a> (an hour if they have none).</li>
+<li>Tasks with only a date as all-day events, and tasks that span several days across those days.</li>
+<li>Changes you make in Google Calendar to those events: moving one changes the task's date and time, renaming it renames the task, and deleting it removes the task's date.</li>
+</ul>
+<p>Dolisty keeps the synced tasks in a calendar of their own in your Google account, so your other events are never touched.</p>
+
+<h2>Set it up</h2>
+<ol class="steps">
+<li>In Dolisty, open the list you want in Google Calendar and switch it to the <a href="/docs/views/calendar">calendar view</a>.</li>
+<li>Click <span class="path">Sync with Google Calendar</span> at the top of the calendar and follow the steps Dolisty shows. It signs in to your Google account in your browser; the sign-in is kept on this computer only.</li>
+<li>If the calendar does not appear on your phone, open <a href="https://calendar.google.com/calendar/u/0/syncselect">Google's calendar sync settings</a>, tick the new Dolisty calendar and click <span class="path">Save</span>. This page decides which calendars Google sends to phones and other apps.</li>
+<li>Changes go both ways every few minutes while Dolisty runs. <span class="path">Sync now</span> syncs at once, and <span class="path">Stop syncing</span> leaves Google Calendar as it is.</li>
+</ol>
+
+<h2>Good to know</h2>
+<ul>
+<li>Sync runs while the desktop app is open. Your other devices get the same tasks through <a href="/docs/sync">Dolisty's own sync</a>.</li>
+<li>Completing a task in Dolisty removes its event; Google Calendar cannot tick tasks off.</li>
+<li>Repeating tasks sync their next date.</li>
+<li>For a read-only feed any calendar app can subscribe to, see <a href="/docs/integrations/calendar-feeds">Calendar feeds</a>.</li>
+</ul>

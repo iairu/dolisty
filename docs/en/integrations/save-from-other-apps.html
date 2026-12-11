@@ -1,0 +1,41 @@
+<!--
+title: Save from other apps
+seo: Save web pages, emails and text to Dolisty
+description: Turn a web page, a selection, an email or a shared message into a Dolisty task: the Save to Dolisty bookmark, .eml files, Mac Services, the share sheet.
+-->
+<p>Whatever you save lands in the <a href="/docs/organize/smart-views#inbox">Inbox</a> as a task: the title, the link, and any selected text or message in the notes.</p>
+
+<h2>From the browser: the Save to Dolisty bookmark</h2>
+<ol class="steps">
+<li>Open <span class="path">Settings → Save from other apps</span> and click <span class="path">Copy the "Save to Dolisty" bookmark</span>.</li>
+<li>In your browser, make a new bookmark (show the bookmarks bar with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>), name it <em>Save to Dolisty</em>, and paste the copied text as its address.</li>
+<li>On any page, click the bookmark. The page's title, its address and any text you selected become a task.</li>
+</ol>
+<p>The bookmark works in every browser and goes to the Windows, Linux or Mac app (which starts if it is closed) or to the web app. Under the hood it opens a <code>dolisty:add?title=…&amp;url=…&amp;text=…</code> link, which scripts and other apps can open too; the web app reads the same fields from <code>https://dolisty.app/app/?add&amp;title=…</code>.</p>
+<figure><img src="/assets/docs/settings-data.webp" alt="Settings, Data and Save from other apps, with the button to copy the Save to Dolisty bookmark" style="max-width:820px"></figure>
+
+<h2>Emails</h2>
+<p>Save an email as an <code>.eml</code> file and drop it on Dolisty's window: the subject becomes the title, and the sender, date and message go into the notes. Drag messages straight out of Thunderbird or Apple Mail, or use <span class="path">Download message</span> in Gmail and <span class="path">Save as</span> in Outlook on the web.</p>
+
+<h2>Per platform</h2>
+<div class="os">
+<div data-os="mac">
+<ul>
+<li><b>Services menu:</b> select text in any app, then choose <span class="path">App menu → Services → Save to Dolisty</span>, or right-click it and pick <span class="path">Services → Save to Dolisty</span>.</li>
+<li><b>Emails:</b> open an <code>.eml</code> file with Dolisty from Finder, or drop it on Dolisty's Dock icon.</li>
+</ul>
+</div> <!-- /panel -->
+<div data-os="windows,linux" data-label="Windows and Linux">
+<p>The installer registers the <code>dolisty:</code> link type, so the bookmark and scripts can open Dolisty. Drop <code>.eml</code> files on the window.</p>
+</div> <!-- /panel -->
+<div data-os="android">
+<p>In any app, tap <span class="path">Share</span> and pick <span class="path">Dolisty</span>: a web page, an email or a message becomes a task.</p>
+</div> <!-- /panel -->
+<div data-os="ios" data-label="iPhone and iPad">
+<p>Use the bookmark in Safari: add it as a bookmark, then open it from the bookmarks while on a page. It opens the web app, or the native app if the link type is registered.</p>
+</div> <!-- /panel -->
+<div data-os="web">
+<p>The installed web app on Android appears in the share sheet. The bookmark opens the web app when no desktop app is installed.</p>
+</div> <!-- /panel -->
+</div> <!-- /os -->
+<p>Voice capture on phones and the global quick-add shortcut on computers are other quick ways in; see <a href="/docs/tasks/quick-add#where-to-type">Quick add</a>.</p>
