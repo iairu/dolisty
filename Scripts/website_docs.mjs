@@ -36,6 +36,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { sections } from "../docs/nav.mjs";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -126,6 +127,10 @@ for (const s of sections) {
 }
 const ENG = new Map(STRUCT.map((e) => { const pg = readPage(join(DOCS, "en", e.file)); return [e.key, { ...pg, ids: headingIds(pg.body) }]; }));
 const RELS = new Set(STRUCT.map((e) => e.rel));
+
+// Content hashes of the docs stylesheet and script, so browsers fetch a new copy after a change
+// (vercel.json caches /assets for a week).
+const ASSET_V = Object.fromEntries(["css", "js"].map((x) => [x, createHash("sha1").update(readFileSync(join(SITE_DIR, "assets", `docs.${x}`))).digest("hex").slice(0, 10)]));
 
 // Languages that have docs.
 const LIVE = LANGS.filter((l) => l.code === "en" || existsSync(join(DOCS, l.code)));
@@ -225,7 +230,7 @@ ${panels.map((p, i) => `<div class="os-tabs__panel" role="tabpanel" id="${id}-p$
     return have.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.base}${e.rel}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/docs${e.rel}">`;
   };
   const rel = (page) => STRUCT.find((e) => e.key === page.key).rel;
-  const langMenu = (page, where) => `<details class="lang lang--${where}"><summary aria-label="${esc(T.language)}">${ICON_LANG}<span>${esc(L.name)}</span></summary><ul>${LIVE.map((l) => `<li><a href="${l.base}${rel(page)}" hreflang="${l.code}" lang="${l.code}"${l === L ? ' aria-current="true"' : ""}>${esc(l.name)}</a></li>`).join("")}</ul></details>`;
+  const langMenu = (page, where) => `<details class="lang lang--${where}"><summary aria-label="${esc(T.language)}">${ICON_LANG}<span>${esc(L.name)}</span></summary><div class="lang__menu"><p class="lang__title">${esc(T.language)}</p><ul>${LIVE.map((l) => `<li><a href="${l.base}${rel(page)}" hreflang="${l.code}" lang="${l.code}"${l === L ? ' aria-current="true"' : ""}>${esc(l.name)}</a></li>`).join("")}</ul></div></details>`;
 
   function head(page, { title, desc, ld }) {
     const url = SITE + page.path;
@@ -264,7 +269,7 @@ ${LIVE.filter((l) => l !== L).map((l) => `<meta property="og:locale:alternate" c
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/docs.css">
+<link rel="stylesheet" href="/assets/docs.css?v=${ASSET_V.css}">
 <script>try{var o=localStorage.getItem("dolisty-docs-os");if(o)document.documentElement.dataset.os=o}catch(e){}</script>
 ${ld.map(ldTag).join("\n")}
 </head>
@@ -324,7 +329,7 @@ ${MARK}
     ${langMenu(page, "foot")}
   </div>
 </footer>
-<script src="/assets/docs.js" defer></script>
+<script src="/assets/docs.js?v=${ASSET_V.js}" defer></script>
 </body>
 </html>
 `;

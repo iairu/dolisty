@@ -173,3 +173,16 @@
   var q = new URLSearchParams(location.search).get("q");
   if (q) { open(); input.value = q; load().then(function () { search(q); }); }
 })();
+
+// Language menu: close it on a click outside, on Escape, and when the other one opens.
+(function () {
+  var menus = document.querySelectorAll("details.lang");
+  menus.forEach(function (d) {
+    d.addEventListener("toggle", function () { if (d.open) menus.forEach(function (o) { if (o !== d) o.open = false; }); });
+  });
+  document.addEventListener("click", function (e) { menus.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    menus.forEach(function (d) { if (d.open) { d.open = false; d.querySelector("summary").focus(); } });
+  });
+})();
