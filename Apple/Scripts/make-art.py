@@ -115,14 +115,57 @@ def png(im):
     return b.getvalue()
 
 
+def packbits(channel):
+    """The icns run-length coding of one 8-bit channel."""
+    out, lit, i, n = bytearray(), bytearray(), 0, len(channel)
+    while i < n:
+        run = 1
+        while i + run < n and run < 130 and channel[i + run] == channel[i]:
+            run += 1
+        if run >= 3:
+            if lit:
+                out += bytes([len(lit) - 1]) + lit
+                lit = bytearray()
+            out += bytes([run + 0x7D, channel[i]])
+            i += run
+        else:
+            lit.append(channel[i])
+            i += 1
+            if len(lit) == 128:
+                out += bytes([127]) + lit
+                lit = bytearray()
+    if lit:
+        out += bytes([len(lit) - 1]) + lit
+    return bytes(out)
+
+
+def argb(im):
+    """An ic04/ic05 entry: 'ARGB', then each channel run-length coded. The
+    trailing zero byte keeps Apple silicon from dropping the last run."""
+    a, r, g, b = (im.getchannel(c).tobytes() for c in 'ARGB')
+    return b'ARGB' + packbits(a) + packbits(r) + packbits(g) + packbits(b) + b'\x00'
+
+
+def icon_at(master, px):
+    """The icon at `px` pixels: a large one is scaled from the master, a
+    small one drawn at twice its size first so the mark stays crisp."""
+    src = master if px >= 256 else mac_icon(max(px * 2, 64))
+    return src.resize((px, px), Image.LANCZOS)
+
+
 def write_icns(path, master):
-    """An .icns of PNG entries (what iconutil writes)."""
-    entries = [(b'icp4', 16), (b'icp5', 32), (b'icp6', 64), (b'ic07', 128), (b'ic08', 256),
-               (b'ic09', 512), (b'ic10', 1024), (b'ic11', 32), (b'ic12', 64), (b'ic13', 256), (b'ic14', 512)]
-    body = b''
-    for tag, size in entries:
-        data = png(master.resize((size, size), Image.LANCZOS))
-        body += tag + struct.pack('>I', len(data) + 8) + data
+    """An .icns laid out the way iconutil writes one: PNGs from 32 to 1024
+    pixels, and the 16 and 32 pixel (1x) icons as ARGB. icp4, icp5 and
+    icp6 are 24-bit RGB slots (icp6 is 48 pixels), not PNGs; PNGs in them
+    are what Finder, Launchpad and the app switcher drew as a glitch."""
+    entries = [(b'ic12', png(icon_at(master, 64))), (b'ic07', png(icon_at(master, 128))),
+               (b'ic13', png(icon_at(master, 256))), (b'ic08', png(icon_at(master, 256))),
+               (b'ic04', argb(icon_at(master, 16))), (b'ic14', png(icon_at(master, 512))),
+               (b'ic09', png(icon_at(master, 512))), (b'ic05', argb(icon_at(master, 32))),
+               (b'ic10', png(icon_at(master, 1024))), (b'ic11', png(icon_at(master, 32)))]
+    toc = b''.join(tag + struct.pack('>I', len(data) + 8) for tag, data in entries)
+    body = b'TOC ' + struct.pack('>I', len(toc) + 8) + toc
+    body += b''.join(tag + struct.pack('>I', len(data) + 8) + data for tag, data in entries)
     with open(path, 'wb') as f:
         f.write(b'icns' + struct.pack('>I', len(body) + 8) + body)
 
@@ -172,8 +215,7 @@ def main():
         for scale in (1, 2):
             px = size * scale
             name = 'icon-%d@%dx.png' % (size, scale)
-            src = master if px >= 256 else mac_icon(max(px * 2, 64))
-            src.resize((px, px), Image.LANCZOS).save(os.path.join(mac_set, name), optimize=True)
+            icon_at(master, px).save(os.path.join(mac_set, name), optimize=True)
             images.append({'filename': name, 'idiom': 'mac', 'scale': '%dx' % scale, 'size': '%dx%d' % (size, size)})
     with open(os.path.join(mac_set, 'Contents.json'), 'w') as f:
         json.dump({'images': images, 'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
@@ -198,7 +240,14 @@ def main():
     dmg_background(1).save(os.path.join(dmg, 'background.png'), optimize=True)
     dmg_background(2).save(os.path.join(dmg, 'background@2x.png'), optimize=True)
     write_icns(os.path.join(dmg, 'VolumeIcon.icns'), master)
+
+    # The Mac app (the Rust desktop app, Native/packaging/macos) uses the
+    # same icon and the same volume icon.
+    mac = os.path.join(root, 'Native', 'packaging', 'macos')
+    write_icns(os.path.join(mac, 'Dolisty.icns'), master)
+    write_icns(os.path.join(mac, 'dmg', 'VolumeIcon.icns'), master)
     print('Wrote the app icons, the accent colour and the disk image art.')
 
 
-main()
+if __name__ == '__main__':
+    main()

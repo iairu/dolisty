@@ -105,6 +105,7 @@
 "repeat_yearly" = "毎年";
 "repeats" = "繰り返し";
 "save" = "保存";
+"saved_to_inbox" = "受信箱に保存しました。";
 "search" = "検索";
 "search_hint" = "タスクを検索";
 "settings" = "設定";
@@ -140,3 +141,8 @@
 "waiting_sync" = "同期を待っています。";
 "when_arriving" = "到着時";
 "when_leaving" = "出発時";
+"widget_add" = "タスクを追加";
+"widget_complete" = "完了";
+"widget_description" = "今日のタスク。丸をタップで完了、+ で追加。";
+"widget_empty" = "今日の残りはありません。";
+"widget_name" = "Dolisty: 今日";

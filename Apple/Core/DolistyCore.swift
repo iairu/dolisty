@@ -715,6 +715,14 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func alarms(hours: UInt32, limit: UInt32)  -> [Alarm]
     
+    /**
+     * Text, a web page or an email shared from another app, added to the
+     * Inbox (see `dolisty::core::capture`). A subject or page title is the
+     * title as it is; without one the text's first line is read like quick
+     * add. The rest of the text and the link go to the notes.
+     */
+    func capture(title: String?, text: String?, url: String?)  -> String?
+    
     func cloudInfo()  -> CloudInfo
     
     /**
@@ -774,6 +782,12 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func newSyncCode()  -> String
     
+    /**
+     * The steps for making a Dropbox app of one's own, for the phone and
+     * Mac apps (they need no redirect address: Dropbox shows a code).
+     */
+    func ownDropboxAppSteps()  -> [String]
+    
     func preferences()  -> Preferences
     
     /**
@@ -803,6 +817,14 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func setCloudPassphrase(passphrase: String)  -> String?
     
     func setDeadline(id: String, date: String?)  -> Bool
+    
+    /**
+     * Sign in to Dropbox through the person's own Dropbox app from now on
+     * (empty: Dolisty's), for when Dolisty's app cannot link more people.
+     * Only before signing in: a sign-in belongs to the app it was made
+     * with. Returns an error to show, or `None`.
+     */
+    func setDropboxAppKey(key: String)  -> String?
     
     /**
      * `date` is `YYYY-MM-DD`, `time` is `HH:MM`; `None` clears them. A
@@ -1132,6 +1154,45 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func useTemplate(id: String, start: String, projectId: String?)  -> String?
     
+    func editFilter(id: String, name: String, query: String, colour: String)  -> Bool
+    
+    func editHabit(id: String, name: String, colour: String, days: [Int32])  -> Bool
+    
+    /**
+     * Rename, recolour (empty keeps the colour) or move a project.
+     */
+    func editProject(id: String, name: String, colour: String, groupId: String)  -> Bool
+    
+    /**
+     * A new saved filter; without a colour it takes the next one in turn.
+     */
+    func newFilter(name: String, query: String, colour: String?)  -> String?
+    
+    func newGroup(name: String)  -> String?
+    
+    /**
+     * A new habit on some weekdays (0 = Sunday … 6 = Saturday; none or all
+     * seven is every day); without a colour it takes the next one in turn.
+     */
+    func newHabit(name: String, colour: String?, days: [Int32])  -> String?
+    
+    /**
+     * A new project in a group (an unknown group is Default), with its
+     * colour if one was picked (`#RRGGBB`). Returns its id.
+     */
+    func newProject(name: String, colour: String?, groupId: String)  -> String?
+    
+    func newSection(projectId: String, name: String)  -> String?
+    
+    /**
+     * The project groups in the drawer's order, each with its projects.
+     */
+    func projectGroups()  -> [ProjectGroupItem]
+    
+    func renameGroup(id: String, name: String)  -> Bool
+    
+    func renameSection(id: String, name: String)  -> Bool
+    
     /**
      * A list's tasks dated from `from` to `to` (both included), for the
      * calendar. Completed ones are in when `show_completed`.
@@ -1183,6 +1244,47 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * The first day of the week holding `day`, by the first day of week setting.
      */
     func weekStart(day: String)  -> String
+    
+    /**
+     * Everyone a task can be assigned to: you, the members of shared
+     * projects and anyone assigned before.
+     */
+    func people()  -> [String]
+    
+    /**
+     * Assign a task to someone, or to nobody with `None`. A typed name
+     * takes the spelling of someone already known ("anna" → "Anna").
+     */
+    func setAssignee(id: String, name: String?)  -> Bool
+    
+    func setYourName(name: String) 
+    
+    /**
+     * Share a project through a file at `address` (a WebDAV file or
+     * folder address), or join one with an empty `project_id`. Checks the
+     * server: call it off the main thread. Returns an error, or `None`.
+     */
+    func shareProject(projectId: String, address: String, user: String, password: String, passphrase: String)  -> String?
+    
+    /**
+     * Look at the shared files now.
+     */
+    func shareSyncNow() 
+    
+    /**
+     * The shared projects on this device.
+     */
+    func shares()  -> [ShareInfo]
+    
+    /**
+     * Stop sharing a project on this device. Its tasks stay.
+     */
+    func stopShare(projectId: String) 
+    
+    /**
+     * How the others in a shared project see you.
+     */
+    func yourName()  -> String
     
 }
 /**
@@ -1321,6 +1423,24 @@ open func alarms(hours: UInt32, limit: UInt32) -> [Alarm]  {
             self.uniffiCloneHandle(),
         FfiConverterUInt32.lower(hours),
         FfiConverterUInt32.lower(limit),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Text, a web page or an email shared from another app, added to the
+     * Inbox (see `dolisty::core::capture`). A subject or page title is the
+     * title as it is; without one the text's first line is read like quick
+     * add. The rest of the text and the link go to the notes.
+     */
+open func capture(title: String?, text: String?, url: String?) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_capture(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionString.lower(title),
+        FfiConverterOptionString.lower(text),
+        FfiConverterOptionString.lower(url),uniffiCallStatus
     )
 })
 }
@@ -1486,6 +1606,19 @@ open func newSyncCode() -> String  {
 })
 }
     
+    /**
+     * The steps for making a Dropbox app of one's own, for the phone and
+     * Mac apps (they need no redirect address: Dropbox shows a code).
+     */
+open func ownDropboxAppSteps() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_own_dropbox_app_steps(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func preferences() -> Preferences  {
     return try!  FfiConverterTypePreferences_lift(try! rustCall() {
         uniffiCallStatus in
@@ -1574,6 +1707,22 @@ open func setDeadline(id: String, date: String?) -> Bool  {
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),
         FfiConverterOptionString.lower(date),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Sign in to Dropbox through the person's own Dropbox app from now on
+     * (empty: Dolisty's), for when Dolisty's app cannot link more people.
+     * Only before signing in: a sign-in belongs to the app it was made
+     * with. Returns an error to show, or `None`.
+     */
+open func setDropboxAppKey(key: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_dropbox_app_key(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(key),uniffiCallStatus
     )
 })
 }
@@ -2502,6 +2651,150 @@ open func useTemplate(id: String, start: String, projectId: String?) -> String? 
 })
 }
     
+open func editFilter(id: String, name: String, query: String, colour: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_edit_filter(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(query),
+        FfiConverterString.lower(colour),uniffiCallStatus
+    )
+})
+}
+    
+open func editHabit(id: String, name: String, colour: String, days: [Int32]) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_edit_habit(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(colour),
+        FfiConverterSequenceInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Rename, recolour (empty keeps the colour) or move a project.
+     */
+open func editProject(id: String, name: String, colour: String, groupId: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_edit_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(colour),
+        FfiConverterString.lower(groupId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A new saved filter; without a colour it takes the next one in turn.
+     */
+open func newFilter(name: String, query: String, colour: String?) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_filter(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterString.lower(query),
+        FfiConverterOptionString.lower(colour),uniffiCallStatus
+    )
+})
+}
+    
+open func newGroup(name: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_group(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A new habit on some weekdays (0 = Sunday … 6 = Saturday; none or all
+     * seven is every day); without a colour it takes the next one in turn.
+     */
+open func newHabit(name: String, colour: String?, days: [Int32]) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_habit(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterOptionString.lower(colour),
+        FfiConverterSequenceInt32.lower(days),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A new project in a group (an unknown group is Default), with its
+     * colour if one was picked (`#RRGGBB`). Returns its id.
+     */
+open func newProject(name: String, colour: String?, groupId: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),
+        FfiConverterOptionString.lower(colour),
+        FfiConverterString.lower(groupId),uniffiCallStatus
+    )
+})
+}
+    
+open func newSection(projectId: String, name: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_new_section(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The project groups in the drawer's order, each with its projects.
+     */
+open func projectGroups() -> [ProjectGroupItem]  {
+    return try!  FfiConverterSequenceTypeProjectGroupItem.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_project_groups(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func renameGroup(id: String, name: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_rename_group(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+open func renameSection(id: String, name: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_rename_section(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
     /**
      * A list's tasks dated from `from` to `to` (both included), for the
      * calendar. Completed ones are in when `show_completed`.
@@ -2630,6 +2923,109 @@ open func weekStart(day: String) -> String  {
     uniffi_dolisty_mobile_fn_method_dolisty_week_start(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(day),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Everyone a task can be assigned to: you, the members of shared
+     * projects and anyone assigned before.
+     */
+open func people() -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_people(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Assign a task to someone, or to nobody with `None`. A typed name
+     * takes the spelling of someone already known ("anna" → "Anna").
+     */
+open func setAssignee(id: String, name: String?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_assignee(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(name),uniffiCallStatus
+    )
+})
+}
+    
+open func setYourName(name: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_your_name(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(name),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Share a project through a file at `address` (a WebDAV file or
+     * folder address), or join one with an empty `project_id`. Checks the
+     * server: call it off the main thread. Returns an error, or `None`.
+     */
+open func shareProject(projectId: String, address: String, user: String, password: String, passphrase: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_share_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),
+        FfiConverterString.lower(address),
+        FfiConverterString.lower(user),
+        FfiConverterString.lower(password),
+        FfiConverterString.lower(passphrase),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Look at the shared files now.
+     */
+open func shareSyncNow()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_share_sync_now(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * The shared projects on this device.
+     */
+open func shares() -> [ShareInfo]  {
+    return try!  FfiConverterSequenceTypeShareInfo.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_shares(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Stop sharing a project on this device. Its tasks stay.
+     */
+open func stopShare(projectId: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_stop_share(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * How the others in a shared project see you.
+     */
+open func yourName() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_your_name(
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
 }
@@ -2948,6 +3344,11 @@ public struct CloudInfo: Equatable, Hashable {
      * The sign-in stopped working: sign in again.
      */
     public var signedOut: Bool
+    /**
+     * The App key of the person's own Dropbox app, or empty for
+     * Dolisty's (see [`Dolisty::set_dropbox_app_key`]).
+     */
+    public var dropboxAppKey: String
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -2969,7 +3370,11 @@ public struct CloudInfo: Equatable, Hashable {
          */wrongPassphrase: Bool, 
         /**
          * The sign-in stopped working: sign in again.
-         */signedOut: Bool) {
+         */signedOut: Bool, 
+        /**
+         * The App key of the person's own Dropbox app, or empty for
+         * Dolisty's (see [`Dolisty::set_dropbox_app_key`]).
+         */dropboxAppKey: String) {
         self.enabled = enabled
         self.provider = provider
         self.webdavUrl = webdavUrl
@@ -2980,6 +3385,7 @@ public struct CloudInfo: Equatable, Hashable {
         self.error = error
         self.wrongPassphrase = wrongPassphrase
         self.signedOut = signedOut
+        self.dropboxAppKey = dropboxAppKey
     }
 
     
@@ -3007,7 +3413,8 @@ public struct FfiConverterTypeCloudInfo: FfiConverterRustBuffer {
                 lastSync: FfiConverterOptionString.read(from: &buf), 
                 error: FfiConverterOptionString.read(from: &buf), 
                 wrongPassphrase: FfiConverterBool.read(from: &buf), 
-                signedOut: FfiConverterBool.read(from: &buf)
+                signedOut: FfiConverterBool.read(from: &buf), 
+                dropboxAppKey: FfiConverterString.read(from: &buf)
         )
     }
 
@@ -3022,6 +3429,7 @@ public struct FfiConverterTypeCloudInfo: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.error, into: &buf)
         FfiConverterBool.write(value.wrongPassphrase, into: &buf)
         FfiConverterBool.write(value.signedOut, into: &buf)
+        FfiConverterString.write(value.dropboxAppKey, into: &buf)
     }
 }
 
@@ -3617,6 +4025,68 @@ public func FfiConverterTypePreferences_lift(_ buf: RustBuffer) throws -> Prefer
 }
 
 
+/**
+ * A group of projects for the drawer: Default first, then the others in
+ * their order, each with its projects in order.
+ */
+public struct ProjectGroupItem: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    public var projectIds: [String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, projectIds: [String]) {
+        self.id = id
+        self.name = name
+        self.projectIds = projectIds
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ProjectGroupItem: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeProjectGroupItem: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ProjectGroupItem {
+        return
+            try ProjectGroupItem(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                projectIds: FfiConverterSequenceString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ProjectGroupItem, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterSequenceString.write(value.projectIds, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeProjectGroupItem_lift(_ buf: RustBuffer) throws -> ProjectGroupItem {
+    return try FfiConverterTypeProjectGroupItem.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeProjectGroupItem_lower(_ value: ProjectGroupItem) -> RustBuffer {
+    return FfiConverterTypeProjectGroupItem.lower(value)
+}
+
+
 public struct ProjectItem: Equatable, Hashable {
     public var id: String
     public var name: String
@@ -3732,6 +4202,99 @@ public func FfiConverterTypeReminderItem_lift(_ buf: RustBuffer) throws -> Remin
 #endif
 @Sendable public func FfiConverterTypeReminderItem_lower(_ value: ReminderItem) -> RustBuffer {
     return FfiConverterTypeReminderItem.lower(value)
+}
+
+
+/**
+ * A shared project, as Settings and the project screen show it.
+ */
+public struct ShareInfo: Equatable, Hashable {
+    /**
+     * Empty until a joined project has been read.
+     */
+    public var projectId: String
+    public var projectName: String
+    public var address: String
+    public var user: String
+    public var members: [String]
+    public var busy: Bool
+    /**
+     * "Last synced at 10:42:05."
+     */
+    public var lastSync: String?
+    public var error: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Empty until a joined project has been read.
+         */projectId: String, projectName: String, address: String, user: String, members: [String], busy: Bool, 
+        /**
+         * "Last synced at 10:42:05."
+         */lastSync: String?, error: String?) {
+        self.projectId = projectId
+        self.projectName = projectName
+        self.address = address
+        self.user = user
+        self.members = members
+        self.busy = busy
+        self.lastSync = lastSync
+        self.error = error
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ShareInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeShareInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ShareInfo {
+        return
+            try ShareInfo(
+                projectId: FfiConverterString.read(from: &buf), 
+                projectName: FfiConverterString.read(from: &buf), 
+                address: FfiConverterString.read(from: &buf), 
+                user: FfiConverterString.read(from: &buf), 
+                members: FfiConverterSequenceString.read(from: &buf), 
+                busy: FfiConverterBool.read(from: &buf), 
+                lastSync: FfiConverterOptionString.read(from: &buf), 
+                error: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ShareInfo, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.projectId, into: &buf)
+        FfiConverterString.write(value.projectName, into: &buf)
+        FfiConverterString.write(value.address, into: &buf)
+        FfiConverterString.write(value.user, into: &buf)
+        FfiConverterSequenceString.write(value.members, into: &buf)
+        FfiConverterBool.write(value.busy, into: &buf)
+        FfiConverterOptionString.write(value.lastSync, into: &buf)
+        FfiConverterOptionString.write(value.error, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeShareInfo_lift(_ buf: RustBuffer) throws -> ShareInfo {
+    return try FfiConverterTypeShareInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeShareInfo_lower(_ value: ShareInfo) -> RustBuffer {
+    return FfiConverterTypeShareInfo.lower(value)
 }
 
 
@@ -4041,6 +4604,10 @@ public struct TaskDetail: Equatable, Hashable {
     public var projectId: String?
     public var projectName: String
     public var tags: [String]
+    /**
+     * Who it is for in a shared project.
+     */
+    public var assignee: String?
     public var reminders: [ReminderItem]
     /**
      * "Every week", "Every Monday and Friday".
@@ -4063,7 +4630,10 @@ public struct TaskDetail: Equatable, Hashable {
          */dueDate: String?, 
         /**
          * `HH:MM`.
-         */dueTime: String?, dueLabel: String?, deadline: String?, durationLabel: String?, projectId: String?, projectName: String, tags: [String], reminders: [ReminderItem], 
+         */dueTime: String?, dueLabel: String?, deadline: String?, durationLabel: String?, projectId: String?, projectName: String, tags: [String], 
+        /**
+         * Who it is for in a shared project.
+         */assignee: String?, reminders: [ReminderItem], 
         /**
          * "Every week", "Every Monday and Friday".
          */`repeat`: String?, location: Place?, locationLabel: String?, someday: Bool, parentId: String?, subtasks: [TaskRow]) {
@@ -4080,6 +4650,7 @@ public struct TaskDetail: Equatable, Hashable {
         self.projectId = projectId
         self.projectName = projectName
         self.tags = tags
+        self.assignee = assignee
         self.reminders = reminders
         self.`repeat` = `repeat`
         self.location = location
@@ -4118,6 +4689,7 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
                 projectId: FfiConverterOptionString.read(from: &buf), 
                 projectName: FfiConverterString.read(from: &buf), 
                 tags: FfiConverterSequenceString.read(from: &buf), 
+                assignee: FfiConverterOptionString.read(from: &buf), 
                 reminders: FfiConverterSequenceTypeReminderItem.read(from: &buf), 
                 repeat: FfiConverterOptionString.read(from: &buf), 
                 location: FfiConverterOptionTypePlace.read(from: &buf), 
@@ -4142,6 +4714,7 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.projectId, into: &buf)
         FfiConverterString.write(value.projectName, into: &buf)
         FfiConverterSequenceString.write(value.tags, into: &buf)
+        FfiConverterOptionString.write(value.assignee, into: &buf)
         FfiConverterSequenceTypeReminderItem.write(value.reminders, into: &buf)
         FfiConverterOptionString.write(value.`repeat`, into: &buf)
         FfiConverterOptionTypePlace.write(value.location, into: &buf)
@@ -4196,6 +4769,10 @@ public struct TaskRow: Equatable, Hashable {
     public var projectColor: String
     public var tags: [String]
     /**
+     * Who it is for in a shared project.
+     */
+    public var assignee: String?
+    /**
      * 0 for a top-level task, 1 for its subtasks, and so on.
      */
     public var depth: UInt32
@@ -4236,6 +4813,9 @@ public struct TaskRow: Equatable, Hashable {
          * Empty in the project's own list and for Inbox tasks.
          */projectName: String, projectColor: String, tags: [String], 
         /**
+         * Who it is for in a shared project.
+         */assignee: String?, 
+        /**
          * 0 for a top-level task, 1 for its subtasks, and so on.
          */depth: UInt32, subtasksDone: UInt32, subtasksTotal: UInt32, collapsed: Bool, hasLocation: Bool, recurring: Bool, hasNotes: Bool, hasReminder: Bool, 
         /**
@@ -4255,6 +4835,7 @@ public struct TaskRow: Equatable, Hashable {
         self.projectName = projectName
         self.projectColor = projectColor
         self.tags = tags
+        self.assignee = assignee
         self.depth = depth
         self.subtasksDone = subtasksDone
         self.subtasksTotal = subtasksTotal
@@ -4299,6 +4880,7 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
                 projectName: FfiConverterString.read(from: &buf), 
                 projectColor: FfiConverterString.read(from: &buf), 
                 tags: FfiConverterSequenceString.read(from: &buf), 
+                assignee: FfiConverterOptionString.read(from: &buf), 
                 depth: FfiConverterUInt32.read(from: &buf), 
                 subtasksDone: FfiConverterUInt32.read(from: &buf), 
                 subtasksTotal: FfiConverterUInt32.read(from: &buf), 
@@ -4329,6 +4911,7 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
         FfiConverterString.write(value.projectName, into: &buf)
         FfiConverterString.write(value.projectColor, into: &buf)
         FfiConverterSequenceString.write(value.tags, into: &buf)
+        FfiConverterOptionString.write(value.assignee, into: &buf)
         FfiConverterUInt32.write(value.depth, into: &buf)
         FfiConverterUInt32.write(value.subtasksDone, into: &buf)
         FfiConverterUInt32.write(value.subtasksTotal, into: &buf)
@@ -4427,6 +5010,149 @@ public func FfiConverterTypeTaskSection_lift(_ buf: RustBuffer) throws -> TaskSe
 #endif
 @Sendable public func FfiConverterTypeTaskSection_lower(_ value: TaskSection) -> RustBuffer {
     return FfiConverterTypeTaskSection.lower(value)
+}
+
+
+/**
+ * A theme's colours, each `0xRRGGBB`.
+ */
+public struct ThemeColours: Equatable, Hashable {
+    public var id: String
+    /**
+     * The English name; translate it with `translate`.
+     */
+    public var name: String
+    public var dark: Bool
+    public var bg: UInt32
+    /**
+     * Cards, the drawer and grouped rows.
+     */
+    public var sidebar: UInt32
+    public var hover: UInt32
+    public var line: UInt32
+    public var text: UInt32
+    public var muted: UInt32
+    public var accent: UInt32
+    /**
+     * The accent at text sizes.
+     */
+    public var accentText: UInt32
+    /**
+     * Text on the accent.
+     */
+    public var onAccent: UInt32
+    public var karma: UInt32
+    public var p2: UInt32
+    public var p3: UInt32
+    /**
+     * `modern`, `retro98`, `xp`, `classic2012` or `pony`.
+     */
+    public var look: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, 
+        /**
+         * The English name; translate it with `translate`.
+         */name: String, dark: Bool, bg: UInt32, 
+        /**
+         * Cards, the drawer and grouped rows.
+         */sidebar: UInt32, hover: UInt32, line: UInt32, text: UInt32, muted: UInt32, accent: UInt32, 
+        /**
+         * The accent at text sizes.
+         */accentText: UInt32, 
+        /**
+         * Text on the accent.
+         */onAccent: UInt32, karma: UInt32, p2: UInt32, p3: UInt32, 
+        /**
+         * `modern`, `retro98`, `xp`, `classic2012` or `pony`.
+         */look: String) {
+        self.id = id
+        self.name = name
+        self.dark = dark
+        self.bg = bg
+        self.sidebar = sidebar
+        self.hover = hover
+        self.line = line
+        self.text = text
+        self.muted = muted
+        self.accent = accent
+        self.accentText = accentText
+        self.onAccent = onAccent
+        self.karma = karma
+        self.p2 = p2
+        self.p3 = p3
+        self.look = look
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ThemeColours: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeThemeColours: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ThemeColours {
+        return
+            try ThemeColours(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                dark: FfiConverterBool.read(from: &buf), 
+                bg: FfiConverterUInt32.read(from: &buf), 
+                sidebar: FfiConverterUInt32.read(from: &buf), 
+                hover: FfiConverterUInt32.read(from: &buf), 
+                line: FfiConverterUInt32.read(from: &buf), 
+                text: FfiConverterUInt32.read(from: &buf), 
+                muted: FfiConverterUInt32.read(from: &buf), 
+                accent: FfiConverterUInt32.read(from: &buf), 
+                accentText: FfiConverterUInt32.read(from: &buf), 
+                onAccent: FfiConverterUInt32.read(from: &buf), 
+                karma: FfiConverterUInt32.read(from: &buf), 
+                p2: FfiConverterUInt32.read(from: &buf), 
+                p3: FfiConverterUInt32.read(from: &buf), 
+                look: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ThemeColours, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterBool.write(value.dark, into: &buf)
+        FfiConverterUInt32.write(value.bg, into: &buf)
+        FfiConverterUInt32.write(value.sidebar, into: &buf)
+        FfiConverterUInt32.write(value.hover, into: &buf)
+        FfiConverterUInt32.write(value.line, into: &buf)
+        FfiConverterUInt32.write(value.text, into: &buf)
+        FfiConverterUInt32.write(value.muted, into: &buf)
+        FfiConverterUInt32.write(value.accent, into: &buf)
+        FfiConverterUInt32.write(value.accentText, into: &buf)
+        FfiConverterUInt32.write(value.onAccent, into: &buf)
+        FfiConverterUInt32.write(value.karma, into: &buf)
+        FfiConverterUInt32.write(value.p2, into: &buf)
+        FfiConverterUInt32.write(value.p3, into: &buf)
+        FfiConverterString.write(value.look, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeThemeColours_lift(_ buf: RustBuffer) throws -> ThemeColours {
+    return try FfiConverterTypeThemeColours.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeThemeColours_lower(_ value: ThemeColours) -> RustBuffer {
+    return FfiConverterTypeThemeColours.lower(value)
 }
 
 
@@ -4753,6 +5479,31 @@ fileprivate struct FfiConverterOptionTypeTaskDetail: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceInt32: FfiConverterRustBuffer {
+    typealias SwiftType = [Int32]
+
+    public static func write(_ value: [Int32], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterInt32.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [Int32] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [Int32]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterInt32.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
     typealias SwiftType = [String]
 
@@ -5003,6 +5754,31 @@ fileprivate struct FfiConverterSequenceTypePlace: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeProjectGroupItem: FfiConverterRustBuffer {
+    typealias SwiftType = [ProjectGroupItem]
+
+    public static func write(_ value: [ProjectGroupItem], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeProjectGroupItem.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ProjectGroupItem] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ProjectGroupItem]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeProjectGroupItem.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeProjectItem: FfiConverterRustBuffer {
     typealias SwiftType = [ProjectItem]
 
@@ -5045,6 +5821,31 @@ fileprivate struct FfiConverterSequenceTypeReminderItem: FfiConverterRustBuffer 
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeReminderItem.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeShareInfo: FfiConverterRustBuffer {
+    typealias SwiftType = [ShareInfo]
+
+    public static func write(_ value: [ShareInfo], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeShareInfo.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ShareInfo] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ShareInfo]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeShareInfo.read(from: &buf))
         }
         return seq
     }
@@ -5128,6 +5929,31 @@ fileprivate struct FfiConverterSequenceTypeTaskSection: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeThemeColours: FfiConverterRustBuffer {
+    typealias SwiftType = [ThemeColours]
+
+    public static func write(_ value: [ThemeColours], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeThemeColours.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ThemeColours] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ThemeColours]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeThemeColours.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
     typealias SwiftType = [TimelineBar]
 
@@ -5148,6 +5974,32 @@ fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
         }
         return seq
     }
+}
+/**
+ * The theme on screen for the settings: `id` is the theme setting
+ * (`system` follows the device between the `light` and `dark` themes
+ * picked last).
+ */
+public func themeFor(id: String, systemDark: Bool, light: String, dark: String) -> ThemeColours  {
+    return try!  FfiConverterTypeThemeColours_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_func_theme_for(
+        FfiConverterString.lower(id),
+        FfiConverterBool.lower(systemDark),
+        FfiConverterString.lower(light),
+        FfiConverterString.lower(dark),uniffiCallStatus
+    )
+})
+}
+/**
+ * Every theme, in the order of the settings.
+ */
+public func themeList() -> [ThemeColours]  {
+    return try!  FfiConverterSequenceTypeThemeColours.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_func_theme_list(uniffiCallStatus
+    )
+})
 }
 /**
  * Turn dictated text into quick-add text: "Call Anna tomorrow at 9 a.m.
@@ -5177,6 +6029,12 @@ private let initializationResult: InitializationResult = {
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_func_theme_for() != 34723) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_func_theme_list() != 62290) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_func_normalise_spoken() != 63191) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -5193,6 +6051,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_alarms() != 61720) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_capture() != 61035) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_cloud_info() != 23520) {
@@ -5237,6 +6098,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_new_sync_code() != 17300) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_own_dropbox_app_steps() != 27385) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_preferences() != 17562) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -5259,6 +6123,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_deadline() != 21411) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_dropbox_app_key() != 60722) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_due() != 47890) {
@@ -5471,6 +6338,39 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_use_template() != 34265) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_edit_filter() != 65026) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_edit_habit() != 46352) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_edit_project() != 48095) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_filter() != 22620) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_group() != 31426) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_habit() != 60046) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_project() != 14500) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_new_section() != 16082) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_project_groups() != 58840) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_rename_group() != 34859) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_rename_section() != 35901) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar() != 53059) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -5496,6 +6396,30 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_week_start() != 54682) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_people() != 61367) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_assignee() != 58877) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_your_name() != 21415) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_share_project() != 34198) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_share_sync_now() != 55698) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_shares() != 63006) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_stop_share() != 26641) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_your_name() != 3399) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_constructor_dolisty_open() != 19563) {

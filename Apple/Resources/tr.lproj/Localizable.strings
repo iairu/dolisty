@@ -105,6 +105,7 @@
 "repeat_yearly" = "Her yıl";
 "repeats" = "Tekrarlar";
 "save" = "Kaydet";
+"saved_to_inbox" = "Gelen Kutusu’na kaydedildi.";
 "search" = "Ara";
 "search_hint" = "Görev ara";
 "settings" = "Ayarlar";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Eşitleme bekleniyor.";
 "when_arriving" = "Varınca";
 "when_leaving" = "Ayrılınca";
+"widget_add" = "Görev ekle";
+"widget_complete" = "Tamamla";
+"widget_description" = "Bugünün görevleri. Tamamlamak için daireye, eklemek için +’ya dokunun.";
+"widget_empty" = "Bugün için bir şey kalmadı.";
+"widget_name" = "Dolisty: Bugün";

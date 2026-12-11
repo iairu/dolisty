@@ -19,7 +19,7 @@ The promotional site for Dolisty at https://dolisty.app. Plain HTML, CSS and a l
 * `.well-known/security.txt`: where to report vulnerabilities.
 * `vercel.json`: caching and security headers (HSTS, Content-Security-Policy on every page, Permissions-Policy), and a permanent redirect from `dolisty.vercel.app` to `dolisty.app`. Add any new external host the pages call to `connect-src`, and give a new page its own CSP entry.
 
-The download buttons ask the GitHub API for the newest release whose tag starts with `dolisty-v` (exactly `dolisty-v<major>.<minor>.<patch>`; a commit-suffixed tag such as `dolisty-v0.5.5-613fbc9` is ignored) and link straight to its `.msi`, `.zip`, `.AppImage`, `.deb`, `.apk`, `.dmg` and `.ipa`, so a new release needs no edit here. A platform missing from that release keeps the link written in the HTML, which is also what visitors see without JavaScript; point those links at the newest release now and then and run `node Scripts/website_seo.mjs`, which reads the version for the JSON-LD from them.
+The download buttons ask the GitHub API for the newest release whose tag starts with `dolisty-v` (exactly `dolisty-v<major>.<minor>.<patch>`; a commit-suffixed tag such as `dolisty-v0.5.5-613fbc9` is ignored) and link straight to its `.msi`, `.zip`, `.AppImage`, `.deb`, `.apk`, `.dmg` and `.ipa`, so a new release needs no edit here. The links written in the HTML (what visitors see without JavaScript, and what the JSON-LD version is read from) are kept current by CI: after every release, the `website` job in `.github/workflows/builds.yml` runs `node Scripts/website_release_links.mjs <tag>` and `node Scripts/website_seo.mjs` and commits the result to master. A platform missing from that release keeps its older link. To do it by hand, run the same two commands (with no tag, the first takes the newest release).
 
 Preview locally with any static server, for example `python3 -m http.server -d website`.
 
@@ -27,7 +27,7 @@ Deploy: a Vercel project with **Root Directory** set to `website` and **Framewor
 
 ## SEO
 
-The comparison data lives in `feature-gaps.html` (its `APPS` and `D` arrays); the script copies the rows for the home page's six apps into `CMP` in `index.html`, so both pages show the same percentages. Do not edit `CMP` by hand. The FAQ on the home page is the source of truth for the FAQ. After changing either, run
+The comparison data lives in `feature-gaps.html` (its `APPS` and `D` arrays); the script copies the rows for the home page's six apps into `CMP` in `index.html`, so both pages show the same percentages, and writes the whole comparison into the repository's `README.md` (between `<!--GAPS-->` markers). Do not edit `CMP` by hand. The FAQ on the home page is the source of truth for the FAQ. After changing either, run
 
 ```
 node Scripts/website_seo.mjs

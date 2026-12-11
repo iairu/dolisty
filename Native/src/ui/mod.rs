@@ -4,10 +4,14 @@
 pub mod app;
 pub mod assistant;
 pub mod assistant_changes;
+mod capture;
 mod chrome;
+#[cfg(not(target_arch = "wasm32"))]
+mod claude;
 pub mod cloud;
 pub mod demo;
 mod detail;
+mod flow;
 mod integrations;
 mod more;
 mod notify;
@@ -16,9 +20,9 @@ mod places;
 mod planning;
 mod preview;
 pub mod reminder;
+mod share;
 mod sidebar;
 mod syncing;
-mod flow;
 mod tasks;
 pub mod theme;
 pub mod widgets;
@@ -75,6 +79,9 @@ pub struct Window {
     inject: Vec<egui::Event>,
     /// The check of everyday clicks in the real window (`DOLISTY_FLOW`).
     flow: Option<flow::Flow>,
+    /// `dolisty:add` links handed over by a second Dolisty (see `crate::links`).
+    #[cfg(all(unix, not(target_arch = "wasm32")))]
+    links: Option<crate::links::Inbox>,
 }
 
 impl Window {
@@ -88,6 +95,8 @@ impl Window {
             quitting: false,
             inject: Vec::new(),
             flow: flow::Flow::from_env(),
+            #[cfg(all(unix, not(target_arch = "wasm32")))]
+            links: None,
         }
     }
 }
@@ -100,6 +109,40 @@ impl Window {
         let demo = self.screenshot.is_some() || self.app.fixed_now.is_some();
         if demo && !cfg!(target_os = "macos") {
             return;
+        }
+        // Pages and text sent with `dolisty:add` links while this window is open.
+        #[cfg(all(unix, not(target_arch = "wasm32")))]
+        if !demo {
+            let inbox = self
+                .links
+                .get_or_insert_with(|| crate::links::Inbox::listen(ctx.clone()));
+            let links = inbox.take();
+            if !links.is_empty() {
+                for link in links {
+                    self.app.capture_link(&link);
+                }
+                self.show(ctx);
+            }
+        }
+        // On a Mac: `dolisty:` links, emails opened with Dolisty and text
+        // from the Services menu (see `crate::mac`).
+        #[cfg(target_os = "macos")]
+        {
+            let opened = crate::mac::take_opened();
+            if !opened.is_empty() && !demo {
+                self.app.take_opened(opened);
+                self.show(ctx);
+            }
+        }
+        #[cfg(windows)]
+        if !demo {
+            let links = crate::links::take_requests();
+            if !links.is_empty() {
+                for link in links {
+                    self.app.capture_link(&link);
+                }
+                self.show(ctx);
+            }
         }
         let hotkeys = self.hotkeys.get_or_insert_with(|| {
             #[cfg(target_os = "macos")]
@@ -126,8 +169,7 @@ impl Window {
                     self.show(ctx);
                 }
                 crate::hotkey::Event::Show => self.show(ctx),
-                crate::hotkey::Event::Quit
-                | crate::hotkey::Event::Menu(MenuCommand::Quit) => {
+                crate::hotkey::Event::Quit | crate::hotkey::Event::Menu(MenuCommand::Quit) => {
                     self.quitting = true;
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 }
@@ -171,6 +213,29 @@ impl Window {
     }
 }
 
+/// Over the window while files are dragged onto it.
+fn drop_hint(ctx: &egui::Context, pal: &theme::Pal) {
+    let rect = ctx.content_rect();
+    let painter = ctx.layer_painter(egui::LayerId::new(
+        egui::Order::Foreground,
+        egui::Id::unique("drop-hint"),
+    ));
+    painter.rect_filled(rect, 0.0, pal.bg.gamma_multiply(0.86));
+    painter.rect_stroke(
+        rect.shrink(10.0),
+        12.0,
+        egui::Stroke::new(2.0, pal.accent),
+        egui::StrokeKind::Inside,
+    );
+    painter.text(
+        rect.center(),
+        egui::Align2::CENTER_CENTER,
+        crate::i18n::t("Drop emails to add them as tasks, or exports to import them"),
+        egui::FontId::proportional(18.0),
+        pal.text,
+    );
+}
+
 /// The clipboard's text, for the Mac's Edit > Paste.
 fn clipboard_text() -> Option<String> {
     #[cfg(target_os = "macos")]
@@ -191,7 +256,15 @@ impl eframe::App for Window {
         let ctx = ui.ctx().clone();
         self.app.maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
         self.desktop(&ctx);
+        // Emails, exports and lists dropped on the window.
+        let dropped = capture::dropped_files(&ctx);
+        if !dropped.is_empty() && self.screenshot.is_none() {
+            self.app.take_dropped(dropped);
+        }
         self.app.draw(ui);
+        if ctx.input(|i| !i.raw.hovered_files.is_empty()) {
+            drop_hint(&ctx, &self.app.pal);
+        }
         for cmd in self.app.window_cmd.drain(..) {
             ctx.send_viewport_cmd(cmd);
         }

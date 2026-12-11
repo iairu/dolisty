@@ -576,7 +576,7 @@ pub fn activate(url: &str) -> Next {
 }
 
 /// The main window of a Dolisty that is already running (from this exe).
-fn running_window() -> Option<windows_sys::Win32::Foundation::HWND> {
+pub(crate) fn running_window() -> Option<windows_sys::Win32::Foundation::HWND> {
     use windows_sys::core::BOOL;
     use windows_sys::Win32::Foundation::{CloseHandle, HWND, LPARAM};
     use windows_sys::Win32::System::Threading::{
@@ -633,7 +633,7 @@ fn running_window() -> Option<windows_sys::Win32::Foundation::HWND> {
     search.found
 }
 
-fn bring_forward(hwnd: windows_sys::Win32::Foundation::HWND) {
+pub(crate) fn bring_forward(hwnd: windows_sys::Win32::Foundation::HWND) {
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         IsIconic, SetForegroundWindow, ShowWindow, SW_RESTORE, SW_SHOW,
     };

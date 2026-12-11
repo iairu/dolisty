@@ -798,6 +798,22 @@ fn cloud_sync_asks_for_a_passphrase_and_reports_a_bad_server() {
 }
 
 #[test]
+fn claude_access_is_off_until_turned_on_in_settings() {
+    let mut t = harness_sized(demo_app(), 1240.0, 6000.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t.has("Claude (MCP)"));
+    assert!(!t.app().data.settings.mcp.enabled);
+    assert!(!t.has("Copy settings"), "no setup until it is on");
+    t.click("Let Claude use Dolisty");
+    assert!(t.app().data.settings.mcp.enabled);
+    assert!(t.has("Copy settings"));
+    assert!(t.has_text("claude mcp add --scope user dolisty"));
+    t.click("Read only: Claude can look at tasks but not change them");
+    assert!(t.app().data.settings.mcp.read_only);
+}
+
+#[test]
 fn a_place_can_be_set_on_a_task_by_its_coordinates() {
     let mut t = start();
     t.click("Finish the brand book");
@@ -860,13 +876,15 @@ fn timeline_bars_resize_and_move_and_stay_that_way() {
     app.mode = Mode::Timeline;
     let mut t = harness(app);
     let before = t.task("Water the plants");
-    let bar = t
-        .h
-        .get_by_role_and_label(Role::Button, "Water the plants")
-        .rect();
-    let day = (t.h.get_by_role_and_label(Role::Button, "Pay electricity bill").rect().left()
-        - bar.left())
-    .max(1.0);
+    let bar =
+        t.h.get_by_role_and_label(Role::Button, "Water the plants")
+            .rect();
+    let day =
+        (t.h.get_by_role_and_label(Role::Button, "Pay electricity bill")
+            .rect()
+            .left()
+            - bar.left())
+        .max(1.0);
     let drag = |t: &mut T, from: egui::Pos2, dx: f32| {
         t.h.event(egui::Event::PointerMoved(from));
         t.steps();
@@ -878,7 +896,9 @@ fn timeline_bars_resize_and_move_and_stay_that_way() {
         });
         t.steps();
         for i in 1..=4 {
-            t.h.event(egui::Event::PointerMoved(from + egui::vec2(dx * i as f32 / 4.0, 0.0)));
+            t.h.event(egui::Event::PointerMoved(
+                from + egui::vec2(dx * i as f32 / 4.0, 0.0),
+            ));
             t.steps();
         }
         t.h.event(egui::Event::PointerButton {
@@ -890,15 +910,24 @@ fn timeline_bars_resize_and_move_and_stay_that_way() {
         t.steps();
     };
     // The right end: two more days.
-    drag(&mut t, egui::pos2(bar.right() - 2.0, bar.center().y), day * 2.0);
+    drag(
+        &mut t,
+        egui::pos2(bar.right() - 2.0, bar.center().y),
+        day * 2.0,
+    );
     let after = t.task("Water the plants");
     assert_eq!(after.due_date, before.due_date);
     assert_eq!(after.duration, Some(3 * 1440));
     // The middle: one day later, keeping the length.
-    let bar = t.h.get_by_role_and_label(Role::Button, "Water the plants").rect();
+    let bar =
+        t.h.get_by_role_and_label(Role::Button, "Water the plants")
+            .rect();
     drag(&mut t, bar.center(), day);
     let moved = t.task("Water the plants");
-    assert_eq!(moved.due_date, before.due_date.map(|d| d + chrono::Duration::days(1)));
+    assert_eq!(
+        moved.due_date,
+        before.due_date.map(|d| d + chrono::Duration::days(1))
+    );
     assert_eq!(moved.duration, Some(3 * 1440));
 }
 
@@ -929,7 +958,13 @@ fn a_project_takes_a_colour_from_the_palette() {
     t.app().act(Action::Undo);
     t.steps();
     assert_ne!(
-        t.app().data.projects.iter().find(|p| p.name == "Home").unwrap().color,
+        t.app()
+            .data
+            .projects
+            .iter()
+            .find(|p| p.name == "Home")
+            .unwrap()
+            .color,
         "#2BB3C0"
     );
 }
@@ -938,7 +973,9 @@ fn a_project_takes_a_colour_from_the_palette() {
 fn the_mac_key_symbols_draw() {
     // A Mac says ⌘Z and ⇧⌘Z where the others say Ctrl+Z and Ctrl+Y.
     let mut t = start();
-    let text = dolisty::i18n::mac_keys("Deleted 1 task. Ctrl+Z brings it back, Ctrl+Y does it again. ⌫ ⌥ ⌃");
+    let text = dolisty::i18n::mac_keys(
+        "Deleted 1 task. Ctrl+Z brings it back, Ctrl+Y does it again. ⌫ ⌥ ⌃",
+    );
     assert!(text.contains("⌘Z") && text.contains("⇧⌘Z"));
     t.app().toast(text);
     t.steps();

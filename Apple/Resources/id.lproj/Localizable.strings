@@ -105,6 +105,7 @@
 "repeat_yearly" = "Tahunan";
 "repeats" = "Pengulangan";
 "save" = "Simpan";
+"saved_to_inbox" = "Disimpan ke Kotak Masuk.";
 "search" = "Cari";
 "search_hint" = "Cari tugas";
 "settings" = "Pengaturan";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Menunggu sinkronisasi.";
 "when_arriving" = "Saat tiba";
 "when_leaving" = "Saat pergi";
+"widget_add" = "Tambah tugas";
+"widget_complete" = "Selesaikan";
+"widget_description" = "Tugas hari ini. Ketuk lingkaran untuk menyelesaikan, + untuk menambah.";
+"widget_empty" = "Tidak ada lagi untuk hari ini.";
+"widget_name" = "Dolisty: Hari ini";

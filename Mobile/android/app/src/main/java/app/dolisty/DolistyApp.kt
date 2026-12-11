@@ -20,10 +20,11 @@ class DolistyApp : Application() {
         createChannels()
     }
 
-    /** After any change: hand the coming reminders and the watched places to the system. */
+    /** After any change: hand the coming reminders and the watched places to the system, and redraw the widget. */
     fun refreshSystem() {
         Reminders.schedule(this, core)
         Places.register(this, core)
+        runCatching { TodayWidget.refresh(this) }
     }
 
     private fun deviceName(): String {

@@ -244,6 +244,9 @@ pub struct Task {
     /// desktop keeps it and shows it, but cannot tell where you are.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub location: Option<LocationReminder>,
+    /// Who it is for, by name, in a shared project (typed as `+Anna`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub assignee: Option<String>,
 }
 
 /// A place a task reminds you at.
@@ -330,6 +333,7 @@ impl Default for Task {
             reminders: Vec::new(),
             someday: false,
             location: None,
+            assignee: None,
         }
     }
 }
@@ -368,6 +372,13 @@ pub struct Project {
     pub sort_order: f64,
     #[serde(deserialize_with = "flex_time")]
     pub updated_at: DateTime<Utc>,
+    /// The people who share it, by name (see `core::share`). Empty for a
+    /// project only you use.
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub members: Vec<String>,
 }
 
 impl Default for Project {
@@ -382,6 +393,7 @@ impl Default for Project {
             parent_id: None,
             sort_order: now.timestamp_millis() as f64,
             updated_at: now,
+            members: Vec::new(),
         }
     }
 }
@@ -574,6 +586,24 @@ pub struct Settings {
     pub sync: SyncSettings,
     pub assistant: AssistantSettings,
     pub cloud: CloudSettings,
+    /// Your name, as the people you share projects with see it: on tasks
+    /// assigned to you and on your comments. Empty: not set yet.
+    pub your_name: String,
+    /// Projects shared through a folder on a WebDAV server (see
+    /// `core::share`). The sign-ins stay on this device.
+    pub shares: Vec<ShareSettings>,
+    /// Claude's access through `dolisty mcp` (see `crate::mcp`).
+    pub mcp: McpSettings,
+}
+
+/// Let Claude (Claude Desktop, Claude Code) read and manage tasks through
+/// the MCP server in `dolisty mcp`. Off until turned on in Settings.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct McpSettings {
+    pub enabled: bool,
+    /// Claude can look but not change anything.
+    pub read_only: bool,
 }
 
 /// Sync through the person's own cloud storage (see `crate::cloud`). The
@@ -589,11 +619,29 @@ pub struct CloudSettings {
     pub passphrase: String,
     /// Dropbox's long-lived refresh token. Empty: not signed in.
     pub dropbox_token: String,
+    /// The App key of the person's own Dropbox app, for when Dolisty's app
+    /// cannot take more people. Empty: Dolisty's app. Kept after signing out.
+    pub dropbox_app_key: String,
     /// The WebDAV folder (`https://cloud.example.com/remote.php/dav/files/me/Dolisty`).
     pub webdav_url: String,
     pub webdav_user: String,
     /// Best an app password, not the account's own.
     pub webdav_password: String,
+}
+
+/// A project shared with other people through one encrypted file in a
+/// WebDAV folder they can all reach (a shared Nextcloud or ownCloud
+/// folder, a NAS share).
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ShareSettings {
+    pub project_id: String,
+    /// The shared folder (`https://cloud.example.com/remote.php/dav/files/me/Shared/Groceries`).
+    pub webdav_url: String,
+    pub webdav_user: String,
+    pub webdav_password: String,
+    /// Encrypts the shared file; everyone in the project types the same one.
+    pub passphrase: String,
 }
 
 /// The assistant pane, answered by a local Ollama server.
@@ -697,7 +745,10 @@ impl Default for Settings {
             plan_day_last: String::new(),
             sync: SyncSettings::default(),
             cloud: CloudSettings::default(),
+            your_name: String::new(),
+            shares: Vec::new(),
             assistant: AssistantSettings::default(),
+            mcp: McpSettings::default(),
         }
     }
 }

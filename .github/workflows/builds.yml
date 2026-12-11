@@ -5,14 +5,18 @@ name: Builds and release
 # basic checks).
 #
 # Releases: only a merged develop -> master pull request publishes one,
-# once all of the builds below have passed, as "dolisty-v<version>" (the
-# version in Native/Cargo.toml). Any other push to master (a website fix,
-# a hotfix PR from another branch, a direct push) publishes nothing. If that
-# version already has a release on another commit the job fails instead of
-# publishing a copy: bump the version on develop (Scripts/version.sh bump).
+# once all of the builds below have passed. It is named after the version
+# in Native/Cargo.toml: "dolisty-v<version>", "Dolisty <version>". Any other
+# push to master (a website fix, a hotfix PR from another branch, a direct
+# push) is built and tested but publishes nothing. If that version already
+# has a release the job fails instead of publishing a copy: bump the version
+# on develop first (Scripts/version.sh bump). release-pr.yml checks this on
+# the release PR before it is merged. Re-running a release run for the same
+# commit finishes that release.
 #
-# The website deploys separately (web_deploy.yml); the older Tauri build
-# keeps release.yml.
+# After a release, the "website" job points dolisty.app's download links
+# at it and commits that to master. The website itself deploys through
+# Vercel; the older Tauri build keeps release.yml.
 
 on:
   push:
@@ -167,3 +171,62 @@ jobs:
             echo "::warning::No Mac or iPhone build to add to $TAG"; exit 0
           fi
           gh release upload "$TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+
+  website:
+    name: Point the website's downloads at the release
+    # After the Mac and iPhone files are in (or failed to build), so the
+    # site links whatever the release ended up holding. Pushes with the
+    # workflow token, which starts no new workflow run, so this cannot loop;
+    # Vercel deploys dolisty.app from the new master commit.
+    needs: [release, apple-files]
+    if: always() && needs.release.result == 'success' && needs.release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          # website_seo.mjs dates pages from their git history.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rewrite the download links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          node Scripts/website_release_links.mjs "$TAG"
+          node Scripts/website_seo.mjs
+      - name: Commit to master
+        id: commit
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          if git diff --quiet -- website; then
+            echo "The website already links $TAG"; exit 0
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website
+          git commit -m "Website: download links for $TAG [skip ci]"
+          # master may have moved while the apps were building.
+          for try in 1 2 3; do
+            git push origin HEAD:master && exit 0
+            git pull --rebase origin master
+          done
+          exit 1
+      # Vercel's Git integration normally deploys that commit by itself. A
+      # Hobby Vercel account may skip commits not authored by its owner, so
+      # if the VERCEL_DEPLOY_HOOK secret (a Deploy Hook URL for master) is
+      # set, ask Vercel to deploy master too (at worst the static site is
+      # deployed twice).
+      - name: Deploy the website
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "No VERCEL_DEPLOY_HOOK: leaving the deploy to Vercel's Git integration"; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Vercel deploy requested"

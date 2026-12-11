@@ -21,6 +21,8 @@ pub struct Parsed {
     pub deadline: Option<NaiveDate>,
     /// `for 45m`, `for 1h30m`: how long it takes, in minutes.
     pub duration: Option<u32>,
+    /// `+Anna`: who the task is for in a shared project.
+    pub assignee: Option<String>,
 }
 
 fn re(p: &str) -> Regex {
@@ -33,6 +35,8 @@ static PROJECT: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)#([\p{L}\p{N}_\-
 static PROJECT_QUOTED: LazyLock<Regex> =
     LazyLock::new(|| re(r#"(?:^|\s)#(?:"([^"]+)"|\[([^\]]+)\]|“([^”]+)”)"#));
 static TAG: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)@([\p{L}\p{N}_\-]+)"));
+/// `+Anna`: a name starting with a letter, so "+1" and "C++" stay in the title.
+static ASSIGNEE: LazyLock<Regex> = LazyLock::new(|| re(r"(?:^|\s)\+(\p{L}[\p{L}\p{N}_\-.]*)"));
 static TIME_AT: LazyLock<Regex> =
     LazyLock::new(|| re(r"(?i)\bat\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)\b"));
 static TIME_AMPM: LazyLock<Regex> =
@@ -303,6 +307,11 @@ pub fn parse_in(input: &str, now: NaiveDateTime, projects: &[String]) -> Parsed 
         .collect();
     out.tags.dedup();
     title = TAG.replace_all(&title, " ").into_owned();
+    if let Some(c) = ASSIGNEE.captures(&title) {
+        out.assignee = Some(c[1].trim_end_matches('.').to_string());
+        let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+        cut(&mut title, range);
+    }
 
     if let Some(c) = DEADLINE.captures(&title) {
         if let Some((_, date)) = find_date(&c[1], today) {
@@ -393,6 +402,18 @@ mod tests {
     }
     fn p(s: &str) -> Parsed {
         parse(s, now())
+    }
+
+    #[test]
+    fn assignee_after_plus() {
+        let got = p("Book the venue +Anna tomorrow #Party");
+        assert_eq!(got.assignee.as_deref(), Some("Anna"));
+        assert_eq!(got.title, "Book the venue");
+        assert_eq!(got.project.as_deref(), Some("Party"));
+        assert_eq!(p("Ask for review +Jo.").assignee.as_deref(), Some("Jo"));
+        let plain = p("Learn C++ and vote +1");
+        assert_eq!(plain.assignee, None);
+        assert_eq!(plain.title, "Learn C++ and vote +1");
     }
 
     #[test]

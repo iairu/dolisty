@@ -282,6 +282,24 @@ fn cloud_passphrase_must_be_long_enough() {
         .starts_with("https://www.dropbox.com/oauth2/authorize?"));
 }
 
+#[test]
+fn own_dropbox_app_key() {
+    let (_d, app) = open();
+    assert_eq!(app.cloud_info().dropbox_app_key, "");
+    assert!(app.set_dropbox_app_key("not a key".into()).is_some());
+    assert!(app.set_dropbox_app_key(" abc123def456ghi ".into()).is_none());
+    assert_eq!(app.cloud_info().dropbox_app_key, "abc123def456ghi");
+    assert!(app
+        .dropbox_sign_in_url()
+        .contains("client_id=abc123def456ghi&"));
+    // Signing out keeps the app picked for the next sign-in.
+    app.cloud_sign_out();
+    assert_eq!(app.cloud_info().dropbox_app_key, "abc123def456ghi");
+    assert_eq!(app.own_dropbox_app_steps().len(), 4);
+    assert!(app.set_dropbox_app_key("".into()).is_none());
+    assert!(!app.dropbox_sign_in_url().contains("abc123def456ghi"));
+}
+
 /// A WebDAV folder that keeps one file, with ETags and If-Match, enough
 /// for two phones to sync through it.
 fn fake_webdav() -> String {
@@ -712,4 +730,70 @@ fn two_devices_sync_through_dropbox() {
         std::thread::sleep(std::time::Duration::from_millis(250));
     }
     assert!(ok, "a never got the task back: {:?}", a.cloud_info());
+}
+
+#[test]
+fn shared_pages_and_emails_land_in_the_inbox() {
+    let (_d, app) = open();
+    // A page from a browser: the title as it is, the link in the notes.
+    let id = app
+        .capture(
+            Some("Plans for today #rust".into()),
+            None,
+            Some("https://example.com/post".into()),
+        )
+        .unwrap();
+    let t = app.task(id).unwrap();
+    assert_eq!(t.title, "Plans for today #rust");
+    assert_eq!(t.notes, "https://example.com/post");
+    assert!(t.due_date.is_none());
+    // Chat text: read like quick add.
+    let id = app.capture(None, Some("Call Anna p1\nabout the trip".into()), None).unwrap();
+    let t = app.task(id).unwrap();
+    assert_eq!((t.title.as_str(), t.priority, t.notes.as_str()), ("Call Anna", 1, "about the trip"));
+    assert!(app.capture(None, Some(" ".into()), None).is_none());
+}
+
+#[test]
+fn tasks_are_assigned_by_name() {
+    let (_d, app) = open();
+    app.set_your_name("Ondrej".into());
+    let id = app.add("Book venue +anna #Party".into(), "inbox".into(), None).unwrap();
+    assert_eq!(app.task(id.clone()).unwrap().assignee.as_deref(), Some("Anna"));
+    assert!(app.set_assignee(id.clone(), Some("ondrej".into())));
+    assert_eq!(app.task(id.clone()).unwrap().assignee.as_deref(), Some("Ondrej"));
+    assert_eq!(app.people(), vec!["Ondrej".to_string()]);
+    assert!(app.set_assignee(id.clone(), None));
+    assert_eq!(app.task(id).unwrap().assignee, None);
+    // A share needs a passphrase long enough before it looks at the server.
+    assert!(app
+        .share_project(String::new(), "https://x/y.dolisty".into(), String::new(), String::new(), "short".into())
+        .is_some());
+    assert!(app.shares().is_empty());
+}
+
+#[test]
+fn organizing_follows_the_desktop_rules_and_undoes_in_one_step() {
+    let (_dir, app) = open();
+    let g = app.new_group("Work".into()).unwrap();
+    assert!(app.new_group("  ".into()).is_none());
+    let p = app
+        .new_project("Launch".into(), Some("#123456".into()), g.clone())
+        .unwrap();
+    let groups = app.project_groups();
+    assert_eq!(groups[0].id, dolisty::core::model::DEFAULT_GROUP);
+    assert_eq!(groups.iter().find(|x| x.id == g).unwrap().project_ids, vec![p.clone()]);
+    assert!(app.new_section(p.clone(), "Design".into()).is_some());
+    assert!(app.new_section("nope".into(), "Design".into()).is_none());
+
+    // All seven days is every day, as on the desktop.
+    let h = app.new_habit("Read".into(), None, vec![0, 1, 2, 3, 4, 5, 6, 9]).unwrap();
+    let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
+    let habit = data["habits"].as_array().unwrap().iter().find(|x| x["id"] == h.as_str()).unwrap();
+    assert_eq!(habit["daysOfWeek"].as_array().unwrap().len(), 0);
+
+    assert!(app.new_filter("Urgent".into(), "p1".into(), None).is_some());
+    assert_eq!(app.undo().as_deref(), Some("Save filter"));
+    let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
+    assert!(data["filters"].as_array().unwrap().is_empty());
 }

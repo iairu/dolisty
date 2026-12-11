@@ -6,23 +6,28 @@ pub mod core;
 #[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
 pub mod hotkey;
 pub mod i18n;
+#[cfg(all(feature = "gui", not(target_arch = "wasm32")))]
+pub mod links;
+#[cfg(all(target_os = "macos", feature = "gui"))]
+pub mod mac;
+#[cfg(all(target_os = "macos", feature = "gui"))]
+pub mod macnote;
+/// `dolisty mcp`: lets Claude read and manage tasks (off until turned on).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod mcp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod net;
 pub mod ollama;
 #[cfg(feature = "gui")]
 pub mod sound;
+#[cfg(all(windows, feature = "gui"))]
+pub mod toast;
 #[cfg(feature = "gui")]
 pub mod ui;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 #[cfg(all(windows, feature = "gui"))]
-pub mod toast;
-#[cfg(all(windows, feature = "gui"))]
 pub mod win;
-#[cfg(all(target_os = "macos", feature = "gui"))]
-pub mod mac;
-#[cfg(all(target_os = "macos", feature = "gui"))]
-pub mod macnote;
 /// Reminders handed to the system's notifications: Windows notifications or
 /// the Mac's Notification Centre, with the same interface.
 #[cfg(all(any(windows, target_os = "macos"), feature = "gui"))]

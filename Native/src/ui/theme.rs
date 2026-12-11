@@ -1,11 +1,16 @@
 //! Colours, fonts and the stock-widget styling. The default light and dark
 //! palettes are the ones in the Dolisty brand book.
 
-use crate::i18n::{mark, Script};
+use crate::i18n::Script;
 use eframe::egui::{
     self, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Stroke,
 };
 use std::sync::Arc;
+
+/// The theme table itself (ids, names and colours) is in `core/theme.rs`,
+/// shared with the phone and Apple apps; this is its egui form.
+pub use crate::core::theme::Look;
+use crate::core::theme::{self as table, Colours};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Pal {
@@ -33,47 +38,6 @@ pub struct Pal {
     pub bar_text: Color32,
 }
 
-/// The drawing style of a theme.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Look {
-    /// Rounded and flat: the Dolisty brand.
-    Modern,
-    /// Windows 98: grey, square, raised and sunken edges.
-    Retro98,
-    /// Windows XP: blue title bar, rounded buttons.
-    Xp,
-    /// A 2012 social network: blue bar, paper noise, blue checkmarks.
-    Classic2012,
-    /// Pink and very round.
-    Pony,
-}
-
-impl Look {
-    /// Corner radius of buttons and fields.
-    pub fn radius(self) -> u8 {
-        match self {
-            Look::Retro98 => 0,
-            Look::Xp | Look::Classic2012 => 3,
-            Look::Pony => 10,
-            Look::Modern => 6,
-        }
-    }
-    /// Corner radius of dialogs and the task window.
-    pub fn window_radius(self) -> u8 {
-        match self {
-            Look::Retro98 => 0,
-            Look::Xp => 8,
-            Look::Classic2012 => 4,
-            Look::Pony => 16,
-            Look::Modern => 12,
-        }
-    }
-    /// Square checkboxes instead of the round ring.
-    pub fn square_checkbox(self) -> bool {
-        matches!(self, Look::Retro98 | Look::Xp)
-    }
-}
-
 pub const fn hex(v: u32) -> Color32 {
     Color32::from_rgb((v >> 16) as u8, (v >> 8) as u8, v as u8)
 }
@@ -88,94 +52,35 @@ pub fn parse_hex(s: &str) -> Option<Color32> {
 }
 
 impl Pal {
-    pub const fn light() -> Pal {
+    /// The egui colours of a theme from the shared table.
+    pub const fn from_colours(c: Colours) -> Pal {
         Pal {
-            dark: false,
-            bg: hex(0xFFFFFF),
-            sidebar: hex(0xF6F3F3),
-            hover: hex(0xEDE8E8),
-            line: hex(0xE6E0E0),
-            text: hex(0x1C1718),
-            muted: hex(0x6B6163),
-            accent: hex(0xE8321F),
-            accent_text: hex(0xB8230F),
-            on_accent: hex(0xFFFFFF),
-            karma: hex(0x6D4AE8),
-            p2: hex(0xE07B00),
-            p3: hex(0x2468D8),
-            look: Look::Modern,
-            bar: None,
-            bar_text: hex(0x1C1718),
+            dark: c.dark,
+            bg: hex(c.bg),
+            sidebar: hex(c.sidebar),
+            hover: hex(c.hover),
+            line: hex(c.line),
+            text: hex(c.text),
+            muted: hex(c.muted),
+            accent: hex(c.accent),
+            accent_text: hex(c.accent_text),
+            on_accent: hex(c.on_accent),
+            karma: hex(c.karma),
+            p2: hex(c.p2),
+            p3: hex(c.p3),
+            look: c.look,
+            bar: match c.bar {
+                Some([a, b]) => Some([hex(a), hex(b)]),
+                None => None,
+            },
+            bar_text: hex(c.bar_text),
         }
+    }
+    pub const fn light() -> Pal {
+        Pal::from_colours(Colours::light())
     }
     pub const fn dark() -> Pal {
-        Pal {
-            dark: true,
-            bg: hex(0x171313),
-            sidebar: hex(0x211C1C),
-            hover: hex(0x2D2626),
-            line: hex(0x352D2D),
-            text: hex(0xF4EEEE),
-            muted: hex(0xA99E9F),
-            accent: hex(0xFF5B47),
-            accent_text: hex(0xFF7A68),
-            on_accent: hex(0x1C1718),
-            karma: hex(0x9B86FF),
-            p2: hex(0xF59A2E),
-            p3: hex(0x6BA2F5),
-            look: Look::Modern,
-            bar: None,
-            bar_text: hex(0xF4EEEE),
-        }
-    }
-    #[allow(clippy::too_many_arguments)]
-    const fn tinted(
-        dark: bool,
-        bg: u32,
-        sidebar: u32,
-        hover: u32,
-        line: u32,
-        text: u32,
-        muted: u32,
-        accent: u32,
-        karma: u32,
-    ) -> Pal {
-        let base = if dark { Pal::dark() } else { Pal::light() };
-        Pal {
-            dark,
-            bg: hex(bg),
-            sidebar: hex(sidebar),
-            hover: hex(hover),
-            line: hex(line),
-            text: hex(text),
-            muted: hex(muted),
-            accent: hex(accent),
-            accent_text: hex(accent),
-            on_accent: if dark { hex(bg) } else { hex(0xFFFFFF) },
-            karma: hex(karma),
-            p2: base.p2,
-            p3: base.p3,
-            look: Look::Modern,
-            bar: None,
-            bar_text: hex(text),
-        }
-    }
-    /// A tinted palette with its own drawing style and title bar.
-    const fn styled(
-        base: Pal,
-        look: Look,
-        p3: u32,
-        bar_from: u32,
-        bar_to: u32,
-        bar_text: u32,
-    ) -> Pal {
-        Pal {
-            look,
-            p3: hex(p3),
-            bar: Some([hex(bar_from), hex(bar_to)]),
-            bar_text: hex(bar_text),
-            ..base
-        }
+        Pal::from_colours(Colours::dark())
     }
     pub fn priority(&self, p: u8) -> Color32 {
         match p {
@@ -196,176 +101,31 @@ pub struct Theme {
     pub pal: Pal,
 }
 
-pub const THEMES: &[Theme] = &[
-    Theme {
-        id: "light",
-        name: mark("Dolisty Light"),
-        pal: Pal::light(),
-    },
-    Theme {
-        id: "dark",
-        name: mark("Dolisty Dark"),
-        pal: Pal::dark(),
-    },
-    Theme {
-        id: "nord",
-        name: mark("Nord"),
-        pal: Pal::tinted(
-            true, 0x2E3440, 0x3B4252, 0x434C5E, 0x4C566A, 0xECEFF4, 0xB5BECD, 0x88C0D0, 0xB48EAD,
-        ),
-    },
-    Theme {
-        id: "dracula",
-        name: mark("Dracula"),
-        pal: Pal::tinted(
-            true, 0x282A36, 0x21222C, 0x343746, 0x44475A, 0xF8F8F2, 0xA7ABC4, 0xFF79C6, 0xBD93F9,
-        ),
-    },
-    Theme {
-        id: "solarized",
-        name: mark("Solarized"),
-        pal: Pal::tinted(
-            false, 0xFDF6E3, 0xEEE8D5, 0xE4DDC8, 0xD9D2BD, 0x073642, 0x586E75, 0xB5490F, 0x5B60B8,
-        ),
-    },
-    Theme {
-        id: "sepia",
-        name: mark("Sepia"),
-        pal: Pal::tinted(
-            false, 0xF8F1E3, 0xEFE5D0, 0xE5D9C0, 0xD8CBB0, 0x3B2F25, 0x6F5F4F, 0x9A4A1F, 0x6D4AE8,
-        ),
-    },
-    Theme {
-        id: "ocean",
-        name: mark("Ocean"),
-        pal: Pal::tinted(
-            true, 0x0F1C2E, 0x14253B, 0x1C3350, 0x25405F, 0xE6F1FF, 0x9DB2CC, 0x4FC3F7, 0x9B86FF,
-        ),
-    },
-    Theme {
-        id: "forest",
-        name: mark("Forest"),
-        pal: Pal::tinted(
-            true, 0x141F17, 0x1A2A1F, 0x23382A, 0x2D4635, 0xE8F3EA, 0xA3B8A8, 0x7BD88F, 0xC5A3FF,
-        ),
-    },
-    Theme {
-        id: "sakura",
-        name: mark("Sakura"),
-        pal: Pal::tinted(
-            false, 0xFFF7FA, 0xFFE9F0, 0xFFDCE7, 0xF7CAD8, 0x3A2630, 0x7A5967, 0xC2376E, 0x7A4AE8,
-        ),
-    },
-    Theme {
-        id: "midnight",
-        name: mark("Midnight"),
-        pal: Pal::tinted(
-            true, 0x0B0B14, 0x12121F, 0x1B1B2E, 0x26263D, 0xEDEDF7, 0xA0A0BC, 0x8C7BFF, 0x4FD1C5,
-        ),
-    },
-    Theme {
-        id: "matrix",
-        name: mark("Matrix"),
-        pal: Pal::tinted(
-            true, 0x030A04, 0x061208, 0x0B1F0E, 0x123317, 0xC8FACC, 0x6FBF78, 0x00FF41, 0x00FF41,
-        ),
-    },
-    Theme {
-        id: "arctic",
-        name: mark("Arctic"),
-        pal: Pal::tinted(
-            false, 0xF7FAFC, 0xEAF1F6, 0xDDE8F0, 0xCFDCE7, 0x18242E, 0x54687A, 0x1767B0, 0x6D4AE8,
-        ),
-    },
-    Theme {
-        id: "cyberpunk",
-        name: mark("Cyberpunk"),
-        pal: Pal::tinted(
-            true, 0x0D0D12, 0x15151E, 0x1F1F2B, 0x2B2B3B, 0xF2F2F2, 0xA8A8B8, 0xFCEE0A, 0x00F0FF,
-        ),
-    },
-    Theme {
-        id: "pastel",
-        name: mark("Pastel"),
-        pal: Pal::tinted(
-            false, 0xFBF8FF, 0xF1EAFB, 0xE7DDF7, 0xDCCFF0, 0x2E2640, 0x62577A, 0x7E44CF, 0xC4458A,
-        ),
-    },
-    Theme {
-        id: "sunset",
-        name: mark("Sunset"),
-        pal: Pal::tinted(
-            true, 0x1E1214, 0x281719, 0x351E21, 0x44262A, 0xFBEDE6, 0xC2A39B, 0xFF8A4C, 0xFF5C8A,
-        ),
-    },
-    Theme {
-        id: "space",
-        name: mark("Deep Space"),
-        pal: Pal::tinted(
-            true, 0x0A0E1A, 0x10162A, 0x182036, 0x222C48, 0xE8ECFF, 0x9CA6C8, 0x7AA2FF, 0xC38BFF,
-        ),
-    },
-    Theme {
-        id: "retro98",
-        name: mark("Retro 98"),
-        pal: Pal::styled(
-            Pal::tinted(
-                false, 0xC0C0C0, 0xC0C0C0, 0xD4D4D4, 0x808080, 0x000000, 0x303030, 0x000080,
-                0x800080,
-            ),
-            Look::Retro98,
-            0x006060,
-            0x000080,
-            0x1084D0,
-            0xFFFFFF,
-        ),
-    },
-    Theme {
-        id: "retroXP",
-        name: mark("Retro XP"),
-        pal: Pal::styled(
-            Pal::tinted(
-                false, 0xFFFFFF, 0xD6DFF7, 0xC1D2EE, 0x7F9DB9, 0x000000, 0x3D4F6E, 0x1C4FC4,
-                0x6D4AE8,
-            ),
-            Look::Xp,
-            0x2E7D32,
-            0x2C7BF5,
-            0x0048CC,
-            0xFFFFFF,
-        ),
-    },
-    Theme {
-        id: "classic2012",
-        name: mark("Classic 2012"),
-        pal: Pal::styled(
-            Pal::tinted(
-                false, 0xE9EBEE, 0xDFE3EE, 0xD3DAE8, 0xBDC7D8, 0x1D2129, 0x4B4F56, 0x3B5998,
-                0x6D4AE8,
-            ),
-            Look::Classic2012,
-            0x2E7D32,
-            0x5470AD,
-            0x3B5998,
-            0xFFFFFF,
-        ),
-    },
-    Theme {
-        id: "ponyhoof",
-        name: mark("Ponyhoof"),
-        pal: Pal::styled(
-            Pal::tinted(
-                false, 0xFFF6FB, 0xFDE6F3, 0xF9D3EA, 0xF0BCDD, 0x3A1F33, 0x74496A, 0xB0368A,
-                0x6D4AE8,
-            ),
-            Look::Pony,
-            0x2468D8,
-            0xC2549F,
-            0xE07FC0,
-            0xFFFFFF,
-        ),
-    },
-];
+const THEME_COUNT: usize = table::THEMES.len();
+
+const THEME_ARRAY: [Theme; THEME_COUNT] = {
+    let mut out = [const {
+        Theme {
+            id: "",
+            name: "",
+            pal: Pal::light(),
+        }
+    }; THEME_COUNT];
+    let mut i = 0;
+    while i < THEME_COUNT {
+        let t = &table::THEMES[i];
+        out[i] = Theme {
+            id: t.id,
+            name: t.name,
+            pal: Pal::from_colours(t.colours),
+        };
+        i += 1;
+    }
+    out
+};
+
+/// Every theme, in the order of the settings.
+pub const THEMES: &[Theme] = &THEME_ARRAY;
 
 /// The palette for a settings value. `system` follows the desktop.
 pub fn palette(id: &str, system_dark: bool) -> Pal {
@@ -375,22 +135,12 @@ pub fn palette(id: &str, system_dark: bool) -> Pal {
 /// Like [`palette`], with `system` switching between the light and dark
 /// themes the person picked last.
 pub fn palette_with(id: &str, system_dark: bool, light: &str, dark: &str) -> Pal {
-    let find = |id: &str| THEMES.iter().find(|t| t.id == id).map(|t| t.pal);
-    match id {
-        "system" => {
-            if system_dark {
-                find(dark).filter(|p| p.dark).unwrap_or(Pal::dark())
-            } else {
-                find(light).filter(|p| !p.dark).unwrap_or(Pal::light())
-            }
-        }
-        other => find(other).unwrap_or(Pal::light()),
-    }
+    Pal::from_colours(table::colours_for(id, system_dark, light, dark))
 }
 
 /// Whether a theme id is a dark theme.
 pub fn is_dark(id: &str) -> bool {
-    THEMES.iter().any(|t| t.id == id && t.pal.dark)
+    table::is_dark(id)
 }
 
 pub fn body(size: f32) -> FontId {

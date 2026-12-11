@@ -105,6 +105,7 @@
 "repeat_yearly" = "Ежегодно";
 "repeats" = "Повторы";
 "save" = "Сохранить";
+"saved_to_inbox" = "Сохранено во «Входящие».";
 "search" = "Поиск";
 "search_hint" = "Поиск задач";
 "settings" = "Настройки";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Ожидание синхронизации.";
 "when_arriving" = "При прибытии";
 "when_leaving" = "При уходе";
+"widget_add" = "Добавить задачу";
+"widget_complete" = "Выполнить";
+"widget_description" = "Задачи на сегодня. Нажмите на кружок, чтобы выполнить, + чтобы добавить.";
+"widget_empty" = "На сегодня ничего не осталось.";
+"widget_name" = "Dolisty: Сегодня";

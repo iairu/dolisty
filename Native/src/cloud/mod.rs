@@ -16,7 +16,8 @@
 //! The same code runs in the desktop app, where it has a thread of its own,
 //! and in the web app, where it runs on the page's event loop.
 
-mod http;
+pub(crate) mod http;
+pub mod shares;
 
 use crate::core::model::AppData;
 use crate::core::sync::{self, SyncDoc};
@@ -36,6 +37,24 @@ pub const DROPBOX_APP_KEY: &str = match option_env!("DOLISTY_DROPBOX_KEY") {
     None => "69asb7mu4bengxg",
 };
 
+/// The App key to sign in with: the person's own Dropbox app when they
+/// entered one in Settings, otherwise [`DROPBOX_APP_KEY`]. Each app has a
+/// folder of its own (`Apps/<app name>`), so every device must use the same.
+pub fn dropbox_key(custom: &str) -> &str {
+    match custom.trim() {
+        "" => DROPBOX_APP_KEY,
+        key => key,
+    }
+}
+
+/// Whether `key` looks like a Dropbox App key (letters and digits, 15 of
+/// them today). Empty is fine: it means Dolisty's own app.
+pub fn dropbox_key_ok(key: &str) -> bool {
+    let key = key.trim();
+    key.is_empty()
+        || ((8..=64).contains(&key.len()) && key.chars().all(|c| c.is_ascii_alphanumeric()))
+}
+
 /// The file every device reads and writes.
 pub const FILE_NAME: &str = "dolisty.sync";
 const MAGIC: &[u8; 8] = b"DLCLOUD1";
@@ -49,8 +68,13 @@ const SETTLE: Duration = Duration::from_secs(3);
 /// Where the file is kept.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Backend {
-    /// A Dropbox app folder (`Apps/<app name>/dolisty.sync`).
-    Dropbox { refresh_token: String },
+    /// A Dropbox app folder (`Apps/<app name>/dolisty.sync`). `app_key` is
+    /// the person's own Dropbox app, or empty for Dolisty's
+    /// (see [`dropbox_key`]); the refresh token only works with that key.
+    Dropbox {
+        refresh_token: String,
+        app_key: String,
+    },
     /// A folder on a WebDAV server.
     WebDav {
         folder: String,
@@ -64,6 +88,49 @@ pub enum Backend {
 pub struct Config {
     pub backend: Backend,
     pub passphrase: String,
+    /// The file's name in the folder: [`FILE_NAME`] for your own data, the
+    /// shared file's name for a shared project.
+    pub file: String,
+}
+
+impl Config {
+    /// Your own data's sync, in [`FILE_NAME`].
+    pub fn own(backend: Backend, passphrase: String) -> Config {
+        Config {
+            backend,
+            passphrase,
+            file: FILE_NAME.into(),
+        }
+    }
+
+    /// A shared project's file, from its full address
+    /// (`https://server/folder/Party.dolisty`).
+    pub fn shared(address: &str, user: String, password: String, passphrase: String) -> Config {
+        let (folder, file) = split_address(address);
+        Config {
+            backend: Backend::WebDav {
+                folder: folder.into(),
+                user,
+                password,
+            },
+            passphrase,
+            file: file.into(),
+        }
+    }
+}
+
+/// The shared file's name when an address names only a folder.
+pub const SHARE_FILE: &str = "dolisty.share";
+
+/// A shared file's address split into its folder and its name; an address
+/// without a file name (no dot in its last part) is a folder holding
+/// [`SHARE_FILE`].
+pub fn split_address(address: &str) -> (&str, &str) {
+    let address = address.trim().trim_end_matches('/');
+    match address.rsplit_once('/') {
+        Some((folder, file)) if file.contains('.') && !folder.ends_with('/') => (folder, file),
+        _ => (address, SHARE_FILE),
+    }
 }
 
 /// What the Settings page shows.
@@ -221,13 +288,20 @@ fn json_field(body: &[u8], field: &str) -> Option<String> {
 pub struct Pkce {
     pub verifier: String,
     pub state: String,
+    /// The person's own Dropbox App key, or empty for Dolisty's.
+    pub app_key: String,
 }
 
 impl Pkce {
     pub fn new() -> Pkce {
+        Pkce::with_key("")
+    }
+    /// A sign-in to the person's own Dropbox app (empty: Dolisty's).
+    pub fn with_key(app_key: &str) -> Pkce {
         Pkce {
             verifier: base64url(&random::<32>()),
             state: base64url(&random::<12>()),
+            app_key: app_key.trim().to_string(),
         }
     }
     fn challenge(&self) -> String {
@@ -238,7 +312,7 @@ impl Pkce {
     pub fn dropbox_url(&self, redirect: Option<&str>) -> String {
         let mut url = format!(
             "https://www.dropbox.com/oauth2/authorize?client_id={}&response_type=code&token_access_type=offline&code_challenge={}&code_challenge_method=S256",
-            encode(DROPBOX_APP_KEY),
+            encode(dropbox_key(&self.app_key)),
             self.challenge(),
         );
         if let Some(redirect) = redirect {
@@ -268,7 +342,7 @@ pub async fn dropbox_sign_in(
         ("code", code.trim()),
         ("grant_type", "authorization_code"),
         ("code_verifier", pkce.verifier.as_str()),
-        ("client_id", DROPBOX_APP_KEY),
+        ("client_id", dropbox_key(&pkce.app_key)),
     ];
     if let Some(r) = &redirect {
         pairs.push(("redirect_uri", r));
@@ -286,8 +360,8 @@ pub async fn dropbox_sign_in(
 }
 
 /// Let go of a refresh token, so it stops working (best effort).
-pub async fn dropbox_sign_out(refresh_token: String) {
-    if let Ok(access) = dropbox_access(&refresh_token).await {
+pub async fn dropbox_sign_out(refresh_token: String, app_key: String) {
+    if let Ok(access) = dropbox_access(&refresh_token, &app_key).await {
         let mut req = Request::new(
             "POST",
             &api("https://api.dropboxapi.com/2/auth/token/revoke"),
@@ -322,13 +396,13 @@ fn dropbox_error(r: &Response) -> String {
     format!("Dropbox {}: {}", r.status, detail.trim())
 }
 
-async fn dropbox_access(refresh_token: &str) -> Result<String, Failure> {
+async fn dropbox_access(refresh_token: &str, app_key: &str) -> Result<String, Failure> {
     let response = http::send(Request::form(
         &api("https://api.dropboxapi.com/oauth2/token"),
         form(&[
             ("grant_type", "refresh_token"),
             ("refresh_token", refresh_token),
-            ("client_id", DROPBOX_APP_KEY),
+            ("client_id", dropbox_key(app_key)),
         ]),
     ))
     .await
@@ -369,11 +443,16 @@ enum Put {
 struct Store {
     backend: Backend,
     access: Option<String>,
+    file: String,
 }
 
 impl Store {
-    fn webdav_url(folder: &str) -> String {
-        format!("{}/{FILE_NAME}", folder.trim().trim_end_matches('/'))
+    fn webdav_url(&self, folder: &str) -> String {
+        format!("{}/{}", folder.trim().trim_end_matches('/'), self.file)
+    }
+
+    fn dropbox_path(&self) -> String {
+        format!("/{}", self.file)
     }
 
     fn webdav_auth(req: &mut Request, user: &str, password: &str) {
@@ -386,12 +465,16 @@ impl Store {
     }
 
     async fn dropbox(&mut self, mut req: Request) -> Result<Response, Failure> {
-        let Backend::Dropbox { refresh_token } = &self.backend else {
+        let Backend::Dropbox {
+            refresh_token,
+            app_key,
+        } = &self.backend
+        else {
             unreachable!()
         };
         for attempt in 0..2 {
             if self.access.is_none() {
-                self.access = Some(dropbox_access(refresh_token).await?);
+                self.access = Some(dropbox_access(refresh_token, app_key).await?);
             }
             let mut r = req.clone();
             r.header(
@@ -421,7 +504,7 @@ impl Store {
                     &api("https://api.dropboxapi.com/2/files/get_metadata"),
                 );
                 req.header("Content-Type", "application/json");
-                req.body = format!("{{\"path\":\"/{FILE_NAME}\"}}").into_bytes();
+                req.body = format!("{{\"path\":\"{}\"}}", self.dropbox_path()).into_bytes();
                 let r = self.dropbox(req).await?;
                 match r.status {
                     200 => Ok(json_field(&r.body, "rev")),
@@ -434,7 +517,7 @@ impl Store {
                 user,
                 password,
             } => {
-                let mut req = Request::new("HEAD", &Self::webdav_url(&folder));
+                let mut req = Request::new("HEAD", &self.webdav_url(&folder));
                 Self::webdav_auth(&mut req, &user, &password);
                 let r = http::send(req).await?;
                 webdav_status(&r)?;
@@ -450,7 +533,10 @@ impl Store {
                     "POST",
                     &api("https://content.dropboxapi.com/2/files/download"),
                 );
-                req.header("Dropbox-API-Arg", &format!("{{\"path\":\"/{FILE_NAME}\"}}"));
+                req.header(
+                    "Dropbox-API-Arg",
+                    &format!("{{\"path\":\"{}\"}}", self.dropbox_path()),
+                );
                 let r = self.dropbox(req).await?;
                 match r.status {
                     200 => {
@@ -472,7 +558,7 @@ impl Store {
                 user,
                 password,
             } => {
-                let mut req = Request::new("GET", &Self::webdav_url(&folder));
+                let mut req = Request::new("GET", &self.webdav_url(&folder));
                 Self::webdav_auth(&mut req, &user, &password);
                 let r = http::send(req).await?;
                 webdav_status(&r)?;
@@ -502,7 +588,10 @@ impl Store {
                 );
                 req.header(
                     "Dropbox-API-Arg",
-                    &format!("{{\"path\":\"/{FILE_NAME}\",\"mode\":{mode},\"autorename\":false,\"mute\":true}}"),
+                    &format!(
+                        "{{\"path\":\"{}\",\"mode\":{mode},\"autorename\":false,\"mute\":true}}",
+                        self.dropbox_path()
+                    ),
                 );
                 req.header("Content-Type", "application/octet-stream");
                 req.body = bytes;
@@ -518,7 +607,7 @@ impl Store {
                 user,
                 password,
             } => {
-                let url = Self::webdav_url(&folder);
+                let url = self.webdav_url(&folder);
                 let mut req = Request::new("PUT", &url);
                 Self::webdav_auth(&mut req, &user, &password);
                 req.header("Content-Type", "application/octet-stream");
@@ -606,7 +695,15 @@ impl Sync {
         data: &AppData,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
-        let doc = SyncDoc::of(data);
+        Sync::start_doc(config, SyncDoc::of(data), wake)
+    }
+
+    /// Start with a part of the data, as a shared project sends it.
+    pub fn start_doc(
+        config: Config,
+        doc: SyncDoc,
+        wake: impl Fn() + Send + std::marker::Sync + 'static,
+    ) -> Sync {
         let hash = doc_hash(&doc);
         let shared = Arc::new(Mutex::new(Shared {
             local: doc,
@@ -631,7 +728,11 @@ impl Sync {
 
     /// Hand over the app's current data; sent after a short pause.
     pub fn publish(&mut self, data: &AppData) {
-        let doc = SyncDoc::of(data);
+        self.publish_doc(SyncDoc::of(data));
+    }
+
+    /// Hand over a part of the data (a shared project's records).
+    pub fn publish_doc(&mut self, doc: SyncDoc) {
         let hash = doc_hash(&doc);
         if hash == self.last_published {
             return;
@@ -694,6 +795,7 @@ async fn run(
     let mut store = Store {
         backend: config.backend.clone(),
         access: None,
+        file: config.file.clone(),
     };
     let mut keys = Keys {
         passphrase: config.passphrase.clone(),
@@ -867,6 +969,16 @@ async fn round(
 
 /// Check a WebDAV folder and the sign-in, for the Connect button.
 pub async fn webdav_check(folder: String, user: String, password: String) -> Result<(), String> {
+    webdav_check_file(folder, FILE_NAME.into(), user, password).await
+}
+
+/// Check a WebDAV folder and the sign-in for a given file.
+pub async fn webdav_check_file(
+    folder: String,
+    file: String,
+    user: String,
+    password: String,
+) -> Result<(), String> {
     let mut store = Store {
         backend: Backend::WebDav {
             folder,
@@ -874,6 +986,7 @@ pub async fn webdav_check(folder: String, user: String, password: String) -> Res
             password,
         },
         access: None,
+        file,
     };
     match store.version().await {
         Ok(_) => Ok(()),
@@ -909,14 +1022,51 @@ mod tests {
     }
 
     #[test]
+    fn shared_addresses() {
+        assert_eq!(
+            split_address("https://dav.example.com/team/Party.dolisty"),
+            ("https://dav.example.com/team", "Party.dolisty")
+        );
+        assert_eq!(
+            split_address("https://dav.example.com/team/ "),
+            ("https://dav.example.com/team", SHARE_FILE)
+        );
+        assert_eq!(
+            split_address("https://dav.example.com"),
+            ("https://dav.example.com", SHARE_FILE)
+        );
+        let c = Config::shared("https://x/y/z.share", "u".into(), "p".into(), "pw".into());
+        assert_eq!(c.file, "z.share");
+    }
+
+    #[test]
     fn pkce_challenge_matches_the_rfc_example() {
         // RFC 7636, appendix B.
         let p = Pkce {
             verifier: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk".into(),
             state: "s".into(),
+            app_key: String::new(),
         };
         assert_eq!(p.challenge(), "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");
         assert_eq!(Pkce::new().verifier.len(), 43);
+    }
+
+    #[test]
+    fn own_dropbox_app_key() {
+        assert_eq!(dropbox_key(""), DROPBOX_APP_KEY);
+        assert_eq!(dropbox_key("  "), DROPBOX_APP_KEY);
+        assert_eq!(dropbox_key(" abc123def456ghi "), "abc123def456ghi");
+        assert!(Pkce::new()
+            .dropbox_url(None)
+            .contains(&format!("client_id={DROPBOX_APP_KEY}&")));
+        assert!(Pkce::with_key("abc123def456ghi")
+            .dropbox_url(None)
+            .contains("client_id=abc123def456ghi&"));
+        assert!(dropbox_key_ok(""));
+        assert!(dropbox_key_ok("abc123def456ghi"));
+        assert!(!dropbox_key_ok("abc 123"));
+        assert!(!dropbox_key_ok("short"));
+        assert!(!dropbox_key_ok("https://www.dropbox.com"));
     }
 
     #[test]

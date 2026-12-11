@@ -105,6 +105,7 @@
 "repeat_yearly" = "每年";
 "repeats" = "重複";
 "save" = "儲存";
+"saved_to_inbox" = "已儲存到收件匣。";
 "search" = "搜尋";
 "search_hint" = "搜尋任務";
 "settings" = "設定";
@@ -140,3 +141,8 @@
 "waiting_sync" = "等待同步。";
 "when_arriving" = "抵達時";
 "when_leaving" = "離開時";
+"widget_add" = "新增任務";
+"widget_complete" = "完成";
+"widget_description" = "今天的任務。點圓圈完成，點 + 新增。";
+"widget_empty" = "今天沒有剩下的任務。";
+"widget_name" = "Dolisty：今天";

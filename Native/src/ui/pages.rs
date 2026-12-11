@@ -809,7 +809,10 @@ impl App {
 
             self.settings_more(ui);
             self.settings_cloud(ui);
+            self.settings_sharing(ui);
             self.settings_assistant(ui);
+            #[cfg(not(target_arch = "wasm32"))]
+            self.settings_claude(ui);
 
             heading(ui, t("Data"));
             ui.horizontal_wrapped(|ui| {
@@ -861,6 +864,8 @@ impl App {
                         .color(p.muted),
                 ),
             };
+
+            self.settings_capture(ui);
 
             heading(ui, t("Keyboard shortcuts"));
             shortcut_table(ui, &p);

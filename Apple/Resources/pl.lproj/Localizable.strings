@@ -105,6 +105,7 @@
 "repeat_yearly" = "Co rok";
 "repeats" = "Powtórzenia";
 "save" = "Zapisz";
+"saved_to_inbox" = "Zapisano w Skrzynce.";
 "search" = "Szukaj";
 "search_hint" = "Szukaj zadań";
 "settings" = "Ustawienia";
@@ -140,3 +141,8 @@
 "waiting_sync" = "Czeka na synchronizację.";
 "when_arriving" = "Przyjazd";
 "when_leaving" = "Wyjazd";
+"widget_add" = "Dodaj zadanie";
+"widget_complete" = "Ukończ";
+"widget_description" = "Dzisiejsze zadania. Stuknij kółko, aby ukończyć zadanie, + aby dodać nowe.";
+"widget_empty" = "Na dziś nic nie zostało.";
+"widget_name" = "Dolisty: Dziś";
