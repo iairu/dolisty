@@ -41,7 +41,7 @@ regex = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde", "unstable-locales"] }
 uuid = { version = "1", features = ["v4"] }
 
-chacha20poly1305 = "0.10"
+chacha20poly1305 = "0.11"
 sha2 = "0.11"
 pbkdf2 = "0.13"
 hmac = "0.13"
