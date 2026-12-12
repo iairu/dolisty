@@ -2066,6 +2066,21 @@ impl App {
                     );
                 }
             }
+            // Moves and stretches snap to the step picked in Settings.
+            let step = self.data.settings.calendar_snap_minutes.clamp(1, 60);
+            // Where in the dragged task the pointer holds it, so it lands
+            // where its top is shown rather than where the pointer is.
+            let grab = ui
+                .ctx()
+                .data(|d| d.get_temp::<(String, f32)>(Id::unique(WEEK_GRAB)));
+            let drop_start = |id: &str, y: f32| {
+                let held = match &grab {
+                    Some((g, off)) if g == id => *off,
+                    _ => 0.0,
+                };
+                snap_start((y - held - grid.top()) / HOUR * 60.0, step)
+            };
+            let pointer = ui.ctx().pointer_interact_pos();
             for (i, day) in days.iter().enumerate() {
                 let x = x_of(i);
                 ui.painter()
@@ -2076,20 +2091,51 @@ impl App {
                         Rect::from_min_size(pos2(x, grid.top() + h as f32 * HOUR), vec2(col, HOUR));
                     let response =
                         ui.interact(slot, Id::unique(("week-slot", i, h)), Sense::click());
-                    if response.dnd_hover_payload::<TaskDrag>().is_some() {
-                        ui.painter().rect_filled(
-                            slot,
-                            CornerRadius::ZERO,
-                            p.accent.gamma_multiply(0.12),
+                    if let (Some(drag), Some(at)) =
+                        (response.dnd_hover_payload::<TaskDrag>(), pointer)
+                    {
+                        // Where the task would land, as long as it lasts.
+                        let start = drop_start(&drag.0, at.y);
+                        let length = self
+                            .data
+                            .task(&drag.0)
+                            .and_then(|t| t.duration)
+                            .unwrap_or(60)
+                            .clamp(step, 24 * 60 - start);
+                        let ghost = Rect::from_min_size(
+                            pos2(x + 2.0, grid.top() + start as f32 / 60.0 * HOUR),
+                            vec2(col - 4.0, length as f32 / 60.0 * HOUR),
+                        );
+                        let painter = ui.painter();
+                        painter.rect_filled(
+                            ghost,
+                            CornerRadius::same(4),
+                            p.accent.gamma_multiply(0.18),
+                        );
+                        painter.rect_stroke(
+                            ghost,
+                            CornerRadius::same(4),
+                            Stroke::new(1.0, p.accent),
+                            StrokeKind::Inside,
+                        );
+                        painter.text(
+                            pos2(ghost.left() + 6.0, ghost.top() + 3.0),
+                            Align2::LEFT_TOP,
+                            recurrence::format_time(&clock(start)),
+                            theme::semi(10.5),
+                            p.accent,
                         );
                     }
                     if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
                         let id = drag.0.clone();
                         let day = *day;
+                        let at = pointer.map_or(h * 60, |at| drop_start(&id, at.y));
                         self.edit_task(&id, "date", |t| {
                             t.due_date = Some(day);
-                            t.due_time = Some(format!("{h:02}:00"));
+                            t.due_time = Some(clock(at));
                         });
+                        ui.ctx()
+                            .data_mut(|d| d.remove::<(String, f32)>(Id::unique(WEEK_GRAB)));
                     }
                     if response.double_clicked() {
                         self.dialog = Dialog::QuickAdd;
@@ -2098,6 +2144,9 @@ impl App {
                     }
                 }
                 // Timed tasks, side by side when they share an hour.
+                let stretching = ui
+                    .ctx()
+                    .data(|d| d.get_temp::<(String, u32)>(Id::unique(WEEK_STRETCH)));
                 let timed: Vec<(Row, bool, f32)> = items
                     .get(day)
                     .map(|l| {
@@ -2105,11 +2154,14 @@ impl App {
                             .filter_map(|(r, rep)| {
                                 let t = r.time.as_deref()?;
                                 let tm = chrono::NaiveTime::parse_from_str(t, "%H:%M").ok()?;
-                                Some((
-                                    r.clone(),
-                                    *rep,
-                                    tm.hour() as f32 + tm.minute() as f32 / 60.0,
-                                ))
+                                let mut r = r.clone();
+                                // Show a task being stretched at its new length.
+                                if let Some((id, minutes)) = &stretching {
+                                    if *id == r.id && !*rep {
+                                        r.duration = Some(*minutes);
+                                    }
+                                }
+                                Some((r, *rep, tm.hour() as f32 + tm.minute() as f32 / 60.0))
                             })
                             .collect()
                     })
@@ -2137,6 +2189,50 @@ impl App {
                         vec2(width - 2.0, height),
                     );
                     self.week_chip(ui, chip, row, *repeat, ("week-timed", i, n));
+                    // Drag the bottom edge to change when the task ends.
+                    if !*repeat {
+                        let edge = Rect::from_min_max(
+                            pos2(chip.left(), chip.bottom() - 5.0),
+                            pos2(chip.right(), chip.bottom() + 2.0),
+                        );
+                        let handle =
+                            ui.interact(edge, Id::unique(("week-stretch", &row.id)), Sense::drag());
+                        let title = row.title.clone();
+                        handle.widget_info(move || {
+                            WidgetInfo::labeled(
+                                Role::Splitter,
+                                true,
+                                tf!("Change when {task} ends", task = title),
+                            )
+                        });
+                        if handle.hovered() || handle.dragged() {
+                            ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeVertical);
+                        }
+                        let begin = (at * 60.0).round() as u32;
+                        if handle.dragged() {
+                            if let Some(pos) = pointer.or(ui.ctx().pointer_interact_pos()) {
+                                let end = (pos.y - grid.top()) / HOUR * 60.0;
+                                let length = stretch_to(begin, end, step);
+                                ui.ctx().data_mut(|d| {
+                                    d.insert_temp(
+                                        Id::unique(WEEK_STRETCH),
+                                        (row.id.clone(), length),
+                                    )
+                                });
+                            }
+                        }
+                        if handle.drag_stopped() {
+                            let live = ui.ctx().data_mut(|d| {
+                                d.remove_temp::<(String, u32)>(Id::unique(WEEK_STRETCH))
+                            });
+                            if let Some((id, length)) = live {
+                                let before = self.data.task(&id).and_then(|t| t.duration);
+                                if id == row.id && before != Some(length) {
+                                    self.edit_task(&id, "duration", |t| t.duration = Some(length));
+                                }
+                            }
+                        }
+                    }
                 }
                 // Now, on today's column.
                 if *day == today {
@@ -2221,6 +2317,12 @@ impl App {
             self.act(Action::Open(row.id.clone()));
         }
         if response.drag_started() && !repeat {
+            let held = ui
+                .ctx()
+                .input(|i| i.pointer.press_origin())
+                .map_or(0.0, |at| (at.y - chip.top()).clamp(0.0, chip.height()));
+            ui.ctx()
+                .data_mut(|d| d.insert_temp(Id::unique(WEEK_GRAB), (row.id.clone(), held)));
             response.dnd_set_drag_payload(TaskDrag(row.id.clone()));
         }
         response.context_menu(|ui| self.task_menu(ui, row));
@@ -2357,6 +2459,34 @@ impl App {
 }
 
 /// The start of the week that holds `day`.
+/// Where the week view keeps how far down the dragged task is held.
+const WEEK_GRAB: &str = "week-drag-grab";
+/// Where the week view keeps the length of the task being stretched.
+const WEEK_STRETCH: &str = "week-stretch-live";
+
+/// `HH:MM` for minutes after midnight.
+fn clock(minutes: u32) -> String {
+    format!("{:02}:{:02}", minutes / 60 % 24, minutes % 60)
+}
+
+/// The start, in minutes after midnight, that a task dropped at `minutes`
+/// snaps to: the nearest multiple of `step`, inside the day.
+pub fn snap_start(minutes: f32, step: u32) -> u32 {
+    let step = step.clamp(1, 60);
+    let snapped = (minutes / step as f32).round().max(0.0) as u32 * step;
+    snapped.min(24 * 60 - step)
+}
+
+/// The length a task starting at `begin` takes when its end is dragged to
+/// `end` (both minutes after midnight): snapped to `step`, at least one
+/// step, and not past midnight.
+pub fn stretch_to(begin: u32, end: f32, step: u32) -> u32 {
+    let step = step.clamp(1, 60);
+    let snapped = (end / step as f32).round().max(0.0) as u32 * step;
+    let last = (24 * 60u32).saturating_sub(begin).max(step);
+    snapped.saturating_sub(begin).clamp(step, last)
+}
+
 pub fn week_start(day: NaiveDate, first_dow: u8) -> NaiveDate {
     let offset = (day.weekday().num_days_from_sunday() as i64 - first_dow as i64).rem_euclid(7);
     day - Duration::days(offset)
@@ -2378,6 +2508,31 @@ pub fn file_label(stored: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn drops_snap_to_the_chosen_step() {
+        // 9:07 lands on 9:00 with 15 minutes, 9:10 with 5 or 10.
+        assert_eq!(snap_start(547.0, 15), 540);
+        assert_eq!(snap_start(553.0, 15), 555);
+        assert_eq!(snap_start(548.0, 5), 550);
+        assert_eq!(snap_start(548.0, 10), 550);
+        assert_eq!(snap_start(570.0, 60), 600);
+        // Never before midnight, and the last step of the day at most.
+        assert_eq!(snap_start(-30.0, 15), 0);
+        assert_eq!(snap_start(1500.0, 15), 1425);
+        assert_eq!(clock(555), "09:15");
+        assert_eq!(clock(0), "00:00");
+    }
+
+    #[test]
+    fn stretching_snaps_the_end_and_keeps_one_step() {
+        // From 9:00, an end dragged to 10:20 snaps to 10:15.
+        assert_eq!(stretch_to(540, 620.0, 15), 75);
+        // Dragged above the start: one step long.
+        assert_eq!(stretch_to(540, 500.0, 15), 15);
+        // Not past midnight.
+        assert_eq!(stretch_to(1380, 1500.0, 30), 60);
+    }
 
     #[test]
     fn weeks_start_on_the_chosen_day() {
