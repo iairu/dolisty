@@ -213,7 +213,7 @@ impl App {
         let response = egui::Modal::new(Id::unique("share-project")).show(ctx, |ui| {
             ui.set_width(520.0_f32.min(ctx.content_rect().width() - 56.0).max(200.0));
             ui.label(egui::RichText::new(&title).font(theme::display(18.0)));
-            ui.label(muted(if joining {
+            super::widgets::link_label(ui, muted(if joining {
                 t("Paste the address and the passphrase the person who shared it sent you. You need a sign-in to the same WebDAV server or shared folder.")
             } else {
                 t("Everyone who opens this project's file sees its tasks and sections and can change them. The file is encrypted with the passphrase, kept in a WebDAV folder you all can reach (a shared Nextcloud folder, a NAS and others). Your other projects are not shared.")
@@ -261,7 +261,7 @@ impl App {
                 });
             if !joining && !members.is_empty() {
                 ui.add_space(4.0);
-                ui.label(muted(&tf!("Members: {names}", names = members.join(", "))));
+                super::widgets::link_label(ui, muted(&tf!("Members: {names}", names = members.join(", "))));
             }
             if self.data.settings.your_name.trim().is_empty() {
                 ui.add_space(4.0);

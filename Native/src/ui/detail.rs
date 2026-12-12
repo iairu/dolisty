@@ -776,25 +776,35 @@ impl App {
         });
         if d.preview && !d.notes.trim().is_empty() {
             // Read the notes as formatted text; a click switches to editing.
+            // A click on a link opens it instead.
             let frame = egui::Frame::new()
                 .fill(p.sidebar)
                 .corner_radius(CornerRadius::same(8))
                 .inner_margin(egui::Margin::symmetric(12, 10))
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
-                    widgets::markdown(ui, &p, &d.notes);
+                    widgets::markdown(ui, &p, &d.notes)
                 });
+            let link = frame.inner;
             let open = ui
                 .interact(
                     frame.response.rect,
                     Id::unique("notes-preview"),
                     Sense::click(),
                 )
-                .on_hover_cursor(egui::CursorIcon::Text);
+                .on_hover_cursor(if link.is_some() {
+                    egui::CursorIcon::PointingHand
+                } else {
+                    egui::CursorIcon::Text
+                });
             open.widget_info(|| WidgetInfo::labeled(Role::Button, true, t("Edit notes")));
             if open.clicked() {
-                d.preview = false;
-                d.focus_notes = true;
+                if let Some(url) = link {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(url));
+                } else {
+                    d.preview = false;
+                    d.focus_notes = true;
+                }
             }
             return;
         }

@@ -17,7 +17,7 @@ impl App {
                 .font(theme::body(12.0))
                 .color(p.muted)
         };
-        ui.label(muted(t("Let AI apps such as Claude, Cursor or VS Code see and manage your tasks and projects. The app starts Dolisty as a program on this computer (an MCP server) and talks to it directly; nothing goes through the internet on Dolisty's side, but what the app reads is sent to its AI service.").to_string()));
+        super::widgets::link_label(ui, muted(t("Let AI apps such as Claude, Cursor or VS Code see and manage your tasks and projects. The app starts Dolisty as a program on this computer (an MCP server) and talks to it directly; nothing goes through the internet on Dolisty's side, but what the app reads is sent to its AI service.").to_string()));
         let m = &mut self.data.settings.mcp;
         ui.checkbox(&mut m.enabled, t("Let AI apps use Dolisty"));
         if !m.enabled {
@@ -85,11 +85,14 @@ impl App {
                 }
             });
             let (file, menu) = client.file_and_menu();
-            ui.label(muted(tf!(
-                "Its settings file is {file} ({menu}). Restart the app after a change.",
-                file = file,
-                menu = menu
-            )));
+            super::widgets::link_label(
+                ui,
+                muted(tf!(
+                    "Its settings file is {file} ({menu}). Restart the app after a change.",
+                    file = file,
+                    menu = menu
+                )),
+            );
         }
 
         for (name, line) in [
@@ -100,15 +103,16 @@ impl App {
             ui.label(egui::RichText::new(name).strong());
             self.copy_line(ui, &line);
         }
-        ui.label(muted(t("Run it once in a terminal.").to_string()));
+        super::widgets::link_label(ui, muted(t("Run it once in a terminal.").to_string()));
 
         ui.add_space(6.0);
         ui.label(egui::RichText::new(t("Other AI apps")).strong());
-        ui.label(muted(t("Any app that runs local MCP servers over standard input and output can use Dolisty: give it this program with the argument mcp.").to_string()));
+        super::widgets::link_label(ui, muted(t("Any app that runs local MCP servers over standard input and output can use Dolisty: give it this program with the argument mcp.").to_string()));
         self.copy_line(ui, &format!("{command} mcp"));
         ui.add_space(4.0);
-        ui.label(muted(
-            t("Turning this setting off stops every app's access at once.").to_string(),
-        ));
+        super::widgets::link_label(
+            ui,
+            muted(t("Turning this setting off stops every app's access at once.").to_string()),
+        );
     }
 }

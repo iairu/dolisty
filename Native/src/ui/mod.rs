@@ -251,6 +251,32 @@ fn clipboard_text() -> Option<String> {
     None
 }
 
+/// Open the web addresses the frame asked for (links in settings and notes)
+/// in the system browser: the window itself has no browser to hand them to.
+/// In the web app the browser opens them itself.
+#[cfg(target_arch = "wasm32")]
+fn open_links(_ctx: &egui::Context) {}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn open_links(ctx: &egui::Context) {
+    let urls: Vec<String> = ctx.output_mut(|o| {
+        let mut urls = Vec::new();
+        o.commands.retain(|c| match c {
+            egui::OutputCommand::OpenUrl(open) => {
+                urls.push(open.url.clone());
+                false
+            }
+            _ => true,
+        });
+        urls
+    });
+    for url in urls {
+        if let Err(e) = open::that_detached(&url) {
+            eprintln!("could not open {url}: {e}");
+        }
+    }
+}
+
 impl eframe::App for Window {
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
         raw_input.events.append(&mut self.inject);
@@ -269,6 +295,7 @@ impl eframe::App for Window {
             self.app.take_dropped(dropped);
         }
         self.app.draw(ui);
+        open_links(&ctx);
         if ctx.input(|i| !i.raw.hovered_files.is_empty()) {
             drop_hint(&ctx, &self.app.pal);
         }

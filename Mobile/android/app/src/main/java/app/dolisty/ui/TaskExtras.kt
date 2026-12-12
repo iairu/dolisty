@@ -58,6 +58,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -252,13 +256,34 @@ fun MarkdownText(text: String) {
     }
 }
 
-/** **bold**, *italic* and `code` in a line. */
+/**
+ * **bold**, *italic*, `code` and links in a line: `[label](https://…)` and
+ * bare web addresses, which open in the browser when tapped.
+ */
 @Composable
 private fun inline(text: String) = buildAnnotatedString {
     val code = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
+    val linkStyle = TextLinkStyles(
+        SpanStyle(color = MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline),
+    )
+    // Addresses first, so a `_` or `*` inside one is not read as emphasis.
+    val links = findWebLinks(text).associateBy { it.start }
     var i = 0
     while (i < text.length) {
+        val link = links[i]
+        val close = if (text[i] == '[') text.indexOf("](", i) else -1
+        val shut = if (close > i + 1) text.indexOf(')', close + 2) else -1
+        val target = if (shut > close) text.substring(close + 2, shut) else ""
         when {
+            link != null -> {
+                withLink(LinkAnnotation.Url(link.url, linkStyle)) { append(text.substring(link.start, link.end)) }
+                i = link.end
+            }
+            shut > close && close > i + 1 && !text.substring(i + 1, close).contains('[') && target.none { it.isWhitespace() } &&
+                (target.startsWith("https://", true) || target.startsWith("http://", true) || target.startsWith("mailto:", true)) -> {
+                withLink(LinkAnnotation.Url(target, linkStyle)) { append(text.substring(i + 1, close)) }
+                i = shut + 1
+            }
             text.startsWith("**", i) && text.indexOf("**", i + 2) > i -> {
                 val end = text.indexOf("**", i + 2)
                 withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(text.substring(i + 2, end)) }
