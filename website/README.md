@@ -26,7 +26,7 @@ Preview locally with any static server, for example `python3 -m http.server -d w
 
 Deploy: a Vercel project with **Root Directory** set to `website` and **Framework Preset** set to Other. No build command or output directory is needed.
 
-Vercel builds only production (pushes to master) and previews of branches with an open pull request into `develop` or `master`. `vercel.json` sets `ignoreCommand` to `Scripts/vercel_ignore_build.mjs`, which asks the GitHub API for the branch's open pull requests and skips every other deployment; Dependabot branches are not deployed at all. Vercel does not deploy again when a pull request is opened, so push once more after opening one to get a preview.
+Vercel builds only production (pushes to master) and previews of feature branches with an open pull request into `develop`. Develop itself, develop → master release pull requests and every other branch get no preview. `vercel.json` sets `ignoreCommand` to `Scripts/vercel_ignore_build.mjs`, which asks the GitHub API for the branch's open pull requests and skips every other deployment; Dependabot branches and develop are not deployed at all. Vercel does not deploy again when a pull request is opened, so push once more after opening one to get a preview.
 
 ## SEO
 
