@@ -163,6 +163,7 @@
   "Calendar": "Calendar",
   "Calendar events": "Calendar events",
   "Calendar IDs, one per line": "Calendar IDs, one per line",
+  "Calendar snapping": "Calendar snapping",
   "Calendar sync": "Calendar sync",
   "Calendar sync is on.": "Calendar sync is on.",
   "Calendar sync settings": "Calendar sync settings",
@@ -175,6 +176,7 @@
   "Change priority": "Change priority",
   "Change project color": "Change project color",
   "Change the place": "Change the place",
+  "Change when {task} ends": "Change when {task} ends",
   "Changed": "Changed",
   "Check again": "Check again",
   "Choose a folder to start. The file is dolisty_backup_auto.json.": "Choose a folder to start. The file is dolisty_backup_auto.json.",
@@ -479,6 +481,7 @@
   "Home Assistant: make an automation with a Webhook trigger, and paste http://homeassistant.local:8123/api/webhook/<id>.": "Home Assistant: make an automation with a Webhook trigger, and paste http://homeassistant.local:8123/api/webhook/<id>.",
   "home, errand": "home, errand",
   "Home, Office, a street address": "Home, Office, a street address",
+  "How far a task moves or stretches at a time when you drag it in the calendar's week view": "How far a task moves or stretches at a time when you drag it in the calendar's week view",
   "How the others see you": "How the others see you",
   "https://… or webcal://… address": "https://… or webcal://… address",
   "Ideas": "Ideas",
@@ -1209,6 +1212,10 @@
   "{n} hours before": [
     "{n} hour before",
     "{n} hours before"
+  ],
+  "{n} minutes": [
+    "{n} minute",
+    "{n} minutes"
   ],
   "{n} minutes before": [
     "{n} minute before",

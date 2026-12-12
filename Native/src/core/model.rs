@@ -559,6 +559,9 @@ pub struct Settings {
     pub default_group_by: String,
     /// 0 = Sunday, 1 = Monday.
     pub first_day_of_week: u8,
+    /// Minutes a task snaps to when it is moved or stretched in the
+    /// calendar's week view: 5, 10, 15, 30 or 60.
+    pub calendar_snap_minutes: u32,
     /// What colours tasks in the list, board, calendar, matrix and
     /// timeline: `project` or `priority`. (Named for the calendar, where
     /// the switch started.)
@@ -816,6 +819,7 @@ impl Default for Settings {
             default_sort: "default".into(),
             default_group_by: "date".into(),
             first_day_of_week: 1,
+            calendar_snap_minutes: 15,
             calendar_colour: "project".into(),
             show_completed: false,
             sidebar_open: true,

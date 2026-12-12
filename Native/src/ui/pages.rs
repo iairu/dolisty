@@ -726,6 +726,24 @@ impl App {
                         ui.selectable_value(&mut s.first_day_of_week, 0, t("Sunday"));
                     });
                     ui.end_row();
+                    ui.label(t("Calendar snapping"));
+                    egui::ComboBox::from_id_salt("calendar-snap")
+                        .selected_text(tn!("{n} minute", "{n} minutes", s.calendar_snap_minutes))
+                        .show_ui(ui, |ui| {
+                            for step in [5u32, 10, 15, 30, 60] {
+                                ui.selectable_value(
+                                    &mut s.calendar_snap_minutes,
+                                    step,
+                                    tn!("{n} minute", "{n} minutes", step),
+                                );
+                            }
+                        })
+                        .response
+                        .on_hover_text(t("How far a task moves or stretches at a time when you drag it in the calendar's week view"))
+                        .widget_info(|| {
+                            WidgetInfo::labeled(Role::ComboBox, true, t("Calendar snapping"))
+                        });
+                    ui.end_row();
                     ui.label(t("Deleting"));
                     ui.checkbox(&mut s.confirm_delete, t("Ask before deleting tasks"));
                     ui.end_row();
