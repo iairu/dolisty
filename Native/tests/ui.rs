@@ -534,6 +534,46 @@ fn notes_subtasks_files_and_comments_share_one_page() {
     assert!(t.has_text("Write the voice chapter"));
 }
 
+/// The web addresses the last frame asked to open.
+fn opened(t: &T) -> Vec<String> {
+    t.h.output()
+        .platform_output
+        .commands
+        .iter()
+        .filter_map(|c| match c {
+            egui::OutputCommand::OpenUrl(u) => Some(u.url.clone()),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn a_link_in_notes_opens_and_the_rest_of_the_notes_edits() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    t.app()
+        .data
+        .tasks
+        .iter_mut()
+        .find(|x| x.id == id)
+        .unwrap()
+        .notes = "dolisty.app/brand\n\nRead the brief first.".into();
+    t.click("Finish the brand book");
+    assert!(t.app().detail.as_ref().unwrap().preview);
+    // A click on the address opens it and leaves the notes as they read.
+    t.h.get_by_label("dolisty.app/brand").click();
+    t.h.step();
+    assert_eq!(opened(&t), vec!["https://dolisty.app/brand".to_string()]);
+    t.steps();
+    assert!(t.app().detail.as_ref().unwrap().preview);
+    // A click elsewhere in the notes edits them.
+    t.h.get_by_label("Read the brief first.").click();
+    t.h.step();
+    assert!(opened(&t).is_empty());
+    t.steps();
+    assert!(!t.app().detail.as_ref().unwrap().preview);
+}
+
 #[test]
 fn a_subtask_added_on_the_task_page_lands_under_it() {
     let mut t = start();
@@ -1237,4 +1277,120 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     t.steps();
     assert!(t.has("Show the file"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn settings_list_their_sections_and_jump_to_one() {
+    let mut t = harness_sized(demo_app(), 1240.0, 800.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    let entry = |t: &T, name: &str, selected: bool| {
+        t.h.query_all_by(|n| {
+            n.role() == Role::Button
+                && n.label().as_deref() == Some(name)
+                && (!selected || n.toggled() == Some(egui::accesskit::Toggled::True))
+        })
+        .next()
+        .is_some()
+    };
+    // The list beside the page names every section, the first one current.
+    assert!(entry(&t, "Appearance", true));
+    assert!(
+        entry(&t, "Danger zone", false),
+        "the last section is listed"
+    );
+    // Picking a section far down scrolls there and marks it.
+    t.h.get_by(|n| n.role() == Role::Button && n.label().as_deref() == Some("Data"))
+        .click();
+    for _ in 0..10 {
+        t.steps();
+    }
+    assert!(entry(&t, "Data", true), "the picked section is current");
+    assert!(!entry(&t, "Appearance", true));
+}
+
+#[test]
+fn narrow_settings_show_sections_above_the_page() {
+    let mut t = start_narrow();
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t
+        .h
+        .query_all_by(|n| n.role() == Role::Button && n.label().as_deref() == Some("Preferences"))
+        .next()
+        .is_some());
+}
+
+#[test]
+fn week_view_tasks_stretch_and_move_in_snapped_steps() {
+    let mut app = demo_app();
+    app.view = View::Upcoming;
+    app.mode = Mode::Calendar;
+    app.week_view = true;
+    app.month = noon().date();
+    let id = app
+        .data
+        .tasks
+        .iter()
+        .find(|t| t.title == "Pay electricity bill")
+        .unwrap()
+        .id
+        .clone();
+    app.data.edit(&id, "time", |t| {
+        t.due_time = Some("13:00".into());
+        t.duration = Some(60);
+    });
+    let mut t = harness(app);
+    let drag = |t: &mut T, from: egui::Pos2, dy: f32| {
+        t.h.event(egui::Event::PointerMoved(from));
+        t.steps();
+        t.h.event(egui::Event::PointerButton {
+            pos: from,
+            button: egui::PointerButton::Primary,
+            pressed: true,
+            modifiers: Default::default(),
+        });
+        t.steps();
+        for i in 1..=4 {
+            t.h.event(egui::Event::PointerMoved(
+                from + egui::vec2(0.0, dy * i as f32 / 4.0),
+            ));
+            t.steps();
+        }
+        t.h.event(egui::Event::PointerButton {
+            pos: from + egui::vec2(0.0, dy),
+            button: egui::PointerButton::Primary,
+            pressed: false,
+            modifiers: Default::default(),
+        });
+        t.steps();
+    };
+    // An hour is 44 points tall: the bottom edge dragged 24 points down
+    // (33 minutes) ends the task half an hour later.
+    let edge =
+        t.h.get_by_role_and_label(Role::Splitter, "Change when Pay electricity bill ends")
+            .rect();
+    drag(&mut t, edge.center(), 24.0);
+    let after = t.task("Pay electricity bill");
+    assert_eq!(after.duration, Some(90));
+    assert_eq!(after.due_time.as_deref(), Some("13:00"));
+    // The chip dragged 12 points down (16 minutes) starts a quarter later.
+    let chip =
+        t.h.get_by_role_and_label(Role::Button, "Pay electricity bill")
+            .rect();
+    drag(&mut t, chip.center(), 12.0);
+    let moved = t.task("Pay electricity bill");
+    assert_eq!(moved.due_time.as_deref(), Some("13:15"));
+    assert_eq!(moved.duration, Some(90));
+    // With hour steps a small drag back up lands on the whole hour.
+    t.app().data.settings.calendar_snap_minutes = 60;
+    t.steps();
+    let chip =
+        t.h.get_by_role_and_label(Role::Button, "Pay electricity bill")
+            .rect();
+    drag(&mut t, chip.center(), -12.0);
+    assert_eq!(
+        t.task("Pay electricity bill").due_time.as_deref(),
+        Some("13:00")
+    );
 }

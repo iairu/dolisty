@@ -550,23 +550,29 @@ impl App {
         if self.assistant.searching() && self.assistant.server.is_none() {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(small(t("Looking for Ollama…"), p.muted));
+                super::widgets::link_label(ui, small(t("Looking for Ollama…"), p.muted));
             });
             return;
         }
         if let Some(server) = self.assistant.server.clone() {
             if server.models.is_empty() {
-                ui.label(small(
-                    &tf!(
-                        "Ollama {version} has no models yet.",
-                        version = server.version
+                super::widgets::link_label(
+                    ui,
+                    small(
+                        &tf!(
+                            "Ollama {version} has no models yet.",
+                            version = server.version
+                        ),
+                        p.accent_text,
                     ),
-                    p.accent_text,
-                ));
-                ui.label(small(
-                    t("Download one in a terminal, for example: ollama pull llama3.2"),
-                    p.muted,
-                ));
+                );
+                super::widgets::link_label(
+                    ui,
+                    small(
+                        t("Download one in a terminal, for example: ollama pull llama3.2"),
+                        p.muted,
+                    ),
+                );
                 if ui.button(t("Check again")).clicked() {
                     self.assistant.search_again();
                 }
@@ -604,29 +610,35 @@ impl App {
                     }
                 },
             );
-            ui.label(small(
-                &tf!(
-                    "Ollama {version} at {address} ({source})",
-                    version = server.version,
-                    address = server.url.trim_start_matches("http://"),
-                    source = t_dyn(&server.found_by)
+            super::widgets::link_label(
+                ui,
+                small(
+                    &tf!(
+                        "Ollama {version} at {address} ({source})",
+                        version = server.version,
+                        address = server.url.trim_start_matches("http://"),
+                        source = t_dyn(&server.found_by)
+                    ),
+                    p.muted,
                 ),
-                p.muted,
-            ));
+            );
             return;
         }
         if let Some(tried) = self.assistant.not_found.clone() {
-            ui.label(small(
-                t("Ollama is not running, or could not be reached."),
-                p.accent_text,
-            ));
+            super::widgets::link_label(
+                ui,
+                small(
+                    t("Ollama is not running, or could not be reached."),
+                    p.accent_text,
+                ),
+            );
             ui.add_space(2.0);
             for line in [
                 t("Install it from ollama.com and start it (Windows, macOS and Linux)."),
                 t("In WSL, run ollama serve inside WSL. If Windows cannot reach it, start it with OLLAMA_HOST=0.0.0.0 ollama serve."),
                 t("Elsewhere on the network: type its address in Settings, under Assistant."),
             ] {
-                ui.label(small(&format!("•  {line}"), p.muted));
+                super::widgets::link_label(ui, small(&format!("•  {line}"), p.muted));
             }
             #[cfg(target_arch = "wasm32")]
             {
@@ -635,7 +647,7 @@ impl App {
                 let origin = web_sys::window()
                     .and_then(|w| w.location().origin().ok())
                     .unwrap_or_default();
-                ui.label(small(
+                super::widgets::link_label(ui, small(
                     &format!(
                         "•  {}",
                         tf!(
@@ -650,7 +662,7 @@ impl App {
                 .id_salt("assistant-tried")
                 .show(ui, |ui| {
                     for (url, why) in &tried {
-                        ui.label(small(&format!("{url}: {why}"), p.muted));
+                        super::widgets::link_label(ui, small(&format!("{url}: {why}"), p.muted));
                     }
                 });
             ui.horizontal(|ui| {

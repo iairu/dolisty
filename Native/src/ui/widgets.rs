@@ -481,9 +481,13 @@ fn inline(job: &mut LayoutJob, text: &str, p: &Pal, size: f32, base: Color32) {
 }
 
 /// Render notes written in Markdown: headings, lists, check items, quotes,
-/// bold, italic and inline code.
-pub fn markdown(ui: &mut Ui, p: &Pal, text: &str) {
+/// bold, italic, inline code and links (`[label](address)` and bare web
+/// addresses), which open in the browser when clicked. Returns the address
+/// under the pointer, for a caller that covers the text with its own click
+/// area.
+pub fn markdown(ui: &mut Ui, p: &Pal, text: &str) -> Option<String> {
     let width = ui.available_width();
+    let mut hovered = None;
     for line in text.lines() {
         let trimmed = line.trim_start();
         let indent = (line.len() - trimmed.len()) as f32 * 6.0;
@@ -521,17 +525,148 @@ pub fn markdown(ui: &mut Ui, p: &Pal, text: &str) {
         if !lead.is_empty() {
             job.append(lead, 0.0, TextFormat::simple(theme::body(size), p.muted));
         }
-        if heading {
-            job.append(body, 0.0, TextFormat::simple(theme::display(size), colour));
+        let plain = if heading {
+            TextFormat::simple(theme::display(size), colour)
         } else {
-            inline(&mut job, body, p, size, colour);
+            TextFormat::simple(theme::body(size), colour)
+        };
+        let mut links = Vec::new();
+        let mut from = 0;
+        // Addresses first, so a `_` or `*` inside one is not read as emphasis.
+        for link in crate::core::weblinks::find(body, true) {
+            let gap = &body[from..link.range.start];
+            if heading {
+                job.append(gap, 0.0, plain.clone());
+            } else {
+                inline(&mut job, gap, p, size, colour);
+            }
+            let start = job.text.chars().count();
+            job.append(
+                &body[link.shown.clone()],
+                0.0,
+                link_format(&plain, p.accent_text),
+            );
+            links.push((start..job.text.chars().count(), link.url));
+            from = link.range.end;
+        }
+        if heading {
+            job.append(&body[from..], 0.0, plain.clone());
+        } else {
+            inline(&mut job, &body[from..], p, size, colour);
         }
         ui.horizontal(|ui| {
             ui.add_space(indent);
             // Wrap at the width set above; a row on its own would not.
-            ui.add(egui::Label::new(job).wrap());
+            let (_, over) = label_with_links(ui, job, &links, true);
+            hovered = hovered.take().or(over);
         });
     }
+    hovered
+}
+
+/// How a link reads inside text of `format`.
+fn link_format(format: &TextFormat, colour: Color32) -> TextFormat {
+    TextFormat {
+        color: colour,
+        underline: Stroke::new(1.0, colour),
+        ..format.clone()
+    }
+}
+
+/// A label like `ui.label`, with the web addresses in it underlined and
+/// opened in the browser when clicked (`ollama.com`, `https://…`).
+pub fn link_label(ui: &mut Ui, text: impl Into<egui::WidgetText>) -> Response {
+    let text: egui::WidgetText = text.into();
+    let found = crate::core::weblinks::find(text.text(), false);
+    if found.is_empty() {
+        return ui.label(text);
+    }
+    let job = text.into_layout_job(ui.style(), egui::FontSelection::Default, ui.text_valign());
+    let job = Arc::unwrap_or_clone(job);
+    let Some(base) = job.sections.first().map(|s| s.format.clone()) else {
+        return ui.label(job);
+    };
+    let colour = ui.visuals().hyperlink_color;
+    let mut out = LayoutJob {
+        text: String::new(),
+        sections: Vec::new(),
+        ..job.clone()
+    };
+    let mut links = Vec::new();
+    let mut from = 0;
+    for link in found {
+        out.append(&job.text[from..link.range.start], 0.0, base.clone());
+        let start = out.text.chars().count();
+        out.append(
+            &job.text[link.shown.clone()],
+            0.0,
+            link_format(&base, colour),
+        );
+        links.push((start..out.text.chars().count(), link.url));
+        from = link.range.end;
+    }
+    out.append(&job.text[from..], 0.0, base);
+    label_with_links(ui, out, &links, false).0
+}
+
+/// Lay out `job` as a label in which the character ranges of `links` open
+/// their address when clicked. Returns the label's response and the address
+/// under the pointer, which is found even when another widget covers the
+/// label.
+pub fn label_with_links(
+    ui: &mut Ui,
+    job: LayoutJob,
+    links: &[(std::ops::Range<usize>, String)],
+    wrap: bool,
+) -> (Response, Option<String>) {
+    let mut label = egui::Label::new(job)
+        .sense(Sense::click())
+        .selectable(false);
+    if wrap {
+        label = label.wrap();
+    }
+    let (pos, galley, response) = label.layout_in_ui(ui);
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, ui.is_enabled(), galley.text()));
+    if ui.is_rect_visible(response.rect) {
+        ui.painter()
+            .galley(pos, galley.clone(), ui.visuals().text_color());
+    }
+    let over = ui
+        .ctx()
+        .pointer_hover_pos()
+        .filter(|_| ui.rect_contains_pointer(response.rect))
+        .and_then(|at| link_at(&galley, at - pos.to_vec2(), links));
+    if let Some(url) = &over {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        if response.clicked() {
+            ui.ctx().open_url(egui::OpenUrl::new_tab(url));
+        }
+    }
+    let response = match &over {
+        Some(url) => response.on_hover_text_at_pointer(url.as_str()),
+        None => response,
+    };
+    (response, over)
+}
+
+/// The link under `at`, a point relative to the galley.
+fn link_at(
+    galley: &Galley,
+    at: Pos2,
+    links: &[(std::ops::Range<usize>, String)],
+) -> Option<String> {
+    galley.rows.iter().find(|r| r.rect().contains(at))?;
+    let cursor = galley.cursor_from_pos(at.to_vec2());
+    let mut index = cursor.index.0;
+    // The cursor lands between characters: the one under the pointer is
+    // the one before it when the pointer is left of the cursor.
+    if index > 0 && galley.pos_from_cursor(cursor).min.x > at.x {
+        index -= 1;
+    }
+    links
+        .iter()
+        .find(|(range, _)| range.contains(&index))
+        .map(|(_, url)| url.clone())
 }
 
 #[cfg(test)]

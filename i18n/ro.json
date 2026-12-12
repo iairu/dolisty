@@ -1258,5 +1258,12 @@
   "{service} message": "Mesaj {service}",
   "Claude Code": "Claude Code",
   "Copied.": "Copiat.",
-  "Copy settings": "Copiați setările"
+  "Copy settings": "Copiați setările",
+  "Days kept in step": "Zile sincronizate",
+  "days back": "zile în urmă",
+  "days ahead": "zile înainte",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Sincronizările cu Google Calendar și CalDAV citesc și trimit doar sarcinile și evenimentele din aceste zile; restul calendarului rămâne neschimbat. O sarcină mutată în afara lor este totuși actualizată acolo.",
+  "Send edits after": "Trimite modificările după",
+  "seconds without edits": "secunde fără modificări",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Mai multe modificări la rând ajung o singură dată la serverul calendarului. Ce mai așteaptă se trimite la închiderea Dolisty."
 }

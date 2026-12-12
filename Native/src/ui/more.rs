@@ -1251,12 +1251,16 @@ impl App {
 
         if crate::hotkey::AVAILABLE {
             heading(ui, t("Quick add from anywhere"));
+            // Room for the notes beside the labels: a grid's cells do not
+            // wrap text at the page's edge on their own.
+            let room = (ui.available_width() - 180.0).max(160.0);
             egui::Grid::new("settings-hotkey")
             .num_columns(2)
             .spacing(vec2(24.0, 10.0))
             .show(ui, |ui| {
                 ui.label(t("Shortcut"));
                 ui.vertical(|ui| {
+                    ui.set_max_width(room);
                     egui::ComboBox::from_id_salt("global-hotkey")
                         .selected_text(if s.global_hotkey.is_empty() {
                             t("Off")
@@ -1282,11 +1286,14 @@ impl App {
                     ui.end_row();
                 }
                 ui.label(t("Command line"));
-                ui.label(
-                    egui::RichText::new(t("dolisty add \"Buy milk tmrw p1\", dolisty list today, dolisty done <id>, dolisty import <file>. A running Dolisty picks the changes up."))
-                        .font(theme::body(12.0))
-                        .color(p.muted),
-                );
+                ui.vertical(|ui| {
+                    ui.set_max_width(room);
+                    ui.label(
+                        egui::RichText::new(t("dolisty add \"Buy milk tmrw p1\", dolisty list today, dolisty done <id>, dolisty import <file>. A running Dolisty picks the changes up."))
+                            .font(theme::body(12.0))
+                            .color(p.muted),
+                    );
+                });
                 ui.end_row();
             });
         }

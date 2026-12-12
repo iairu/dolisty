@@ -150,7 +150,8 @@ impl App {
         let p = self.pal;
         super::pages::heading(ui, t("Save from other apps"));
         let muted = |ui: &mut egui::Ui, text: String| {
-            ui.label(
+            super::widgets::link_label(
+                ui,
                 egui::RichText::new(text)
                     .font(super::theme::body(12.0))
                     .color(p.muted),

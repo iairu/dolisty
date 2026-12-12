@@ -284,10 +284,13 @@ impl App {
             };
             ui.label(tf!("Syncing with {place}.", place = place));
             if c.provider == "dropbox" && !c.dropbox_app_key.trim().is_empty() {
-                ui.label(muted(&tf!(
-                    "Through your own Dropbox app ({key}).",
-                    key = c.dropbox_app_key.trim()
-                )));
+                super::widgets::link_label(
+                    ui,
+                    muted(&tf!(
+                        "Through your own Dropbox app ({key}).",
+                        key = c.dropbox_app_key.trim()
+                    )),
+                );
             }
             let line = if status.busy {
                 t("Syncing…").to_string()
@@ -296,7 +299,7 @@ impl App {
             } else {
                 t("Waiting to sync.").to_string()
             };
-            ui.label(muted(&line));
+            super::widgets::link_label(ui, muted(&line));
             if let Some(e) = &status.error {
                 ui.label(egui::RichText::new(e).color(p.accent_text));
             }
@@ -381,7 +384,7 @@ impl App {
                         );
                         ui.checkbox(&mut self.cloud_ui.show_passphrase, t("Show"));
                     });
-                    ui.label(muted(t("Use the same passphrase on every device. Nobody can recover it: without it, the copy in the cloud cannot be read, but the tasks on your devices stay.")));
+                    super::widgets::link_label(ui, muted(t("Use the same passphrase on every device. Nobody can recover it: without it, the copy in the cloud cannot be read, but the tasks on your devices stay.")));
                 });
                 ui.end_row();
                 if self.cloud_ui.provider == "webdav" {
@@ -393,7 +396,7 @@ impl App {
                                 .desired_width(360.0)
                                 .id(Id::unique("cloud-webdav-url")),
                         );
-                        ui.label(muted(t("Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).")));
+                        super::widgets::link_label(ui, muted(t("Dolisty keeps one encrypted file in this folder. In the web app, the server must allow this page (CORS).")));
                     });
                     ui.end_row();
                     ui.label(t("User name"));
@@ -447,7 +450,10 @@ impl App {
             );
         }
         if self.cloud_ui.provider == "dropbox" && key_ok && !dropbox_ready {
-            ui.label(muted(t("This build of Dolisty has no Dropbox app key.")));
+            super::widgets::link_label(
+                ui,
+                muted(t("This build of Dolisty has no Dropbox app key.")),
+            );
         }
         if self.cloud_ui.provider == "dropbox" {
             self.own_dropbox_app(ui);
@@ -474,9 +480,9 @@ impl App {
             .id_salt("cloud-own-dropbox-app")
             .open(self.cloud_ui.own_app_open.then_some(true))
             .show(ui, |ui| {
-                ui.label(small(t("Optional. Dropbox lets a new app link only a limited number of people until it approves the app. If signing in fails for that reason, make a Dropbox app of your own in a few minutes; only you will use it.").into()));
+                super::widgets::link_label(ui, small(t("Optional. Dropbox lets a new app link only a limited number of people until it approves the app. If signing in fails for that reason, make a Dropbox app of your own in a few minutes; only you will use it.").into()));
                 for step in own_app_steps() {
-                    ui.label(small(step));
+                    super::widgets::link_label(ui, small(step));
                 }
                 ui.hyperlink_to(
                     t("Open the Dropbox App Console"),

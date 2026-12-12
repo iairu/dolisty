@@ -156,10 +156,43 @@ struct MarkdownText: View {
 
     private func inline(_ s: String) -> Text {
         let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        if let attributed = try? AttributedString(markdown: s, options: options) {
+        if var attributed = try? AttributedString(markdown: s, options: options) {
+            MarkdownText.linkAddresses(in: &attributed)
             return Text(attributed)
         }
         return Text(s)
+    }
+
+    /// Endings that make a bare `name.ending` an address, as on the desktop
+    /// (Native/src/core/weblinks.rs); file names such as `main.rs` stay text.
+    private static let webEndings: Set<String> = [
+        "com", "org", "net", "app", "io", "dev", "ai", "co", "me", "info", "edu", "gov", "eu", "uk",
+        "de", "sk", "cz", "fr", "nl", "at", "ch", "ca", "us", "tv", "fm", "gg", "xyz", "page",
+        "site", "cloud", "tech", "blog", "news",
+    ]
+
+    /// Web addresses written without Markdown (`ollama.com`, `https://…`)
+    /// become links too, which open in the browser when tapped.
+    static func linkAddresses(in attributed: inout AttributedString) {
+        let plain = String(attributed.characters)
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else { return }
+        let whole = NSRange(plain.startIndex..., in: plain)
+        for match in detector.matches(in: plain, options: [], range: whole) {
+            guard let url = match.url,
+                  let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+                  let written = Range<String.Index>(match.range, in: plain),
+                  let range = Range<AttributedString.Index>(match.range, in: attributed)
+            else { continue }
+            let text = plain[written].lowercased()
+            let host = url.host?.lowercased() ?? ""
+            let ending = host.split(separator: ".").last.map(String.init) ?? ""
+            let addressed = text.hasPrefix("http://") || text.hasPrefix("https://") || text.hasPrefix("www.")
+            guard addressed || webEndings.contains(ending),
+                  !host.contains("example."), !host.hasSuffix(".local"),
+                  attributed[range].link == nil
+            else { continue }
+            attributed[range].link = url
+        }
     }
 }
 
