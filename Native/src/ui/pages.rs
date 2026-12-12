@@ -10,10 +10,16 @@ use crate::i18n::{t, tf, tn};
 use chrono::Local;
 use eframe::egui::accesskit::Role;
 use eframe::egui::{
-    self, pos2, vec2, Align2, CornerRadius, Rect, Sense, Stroke, StrokeKind, Ui, WidgetInfo,
+    self, pos2, vec2, Align2, CornerRadius, Rect, Sense, Stroke, StrokeKind, Ui, UiBuilder,
+    WidgetInfo,
 };
 
 pub(crate) fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
+    page_scroll(ui, add);
+}
+
+/// [`page_frame`], telling where it is scrolled to.
+fn page_scroll(ui: &mut Ui, add: impl FnOnce(&mut Ui)) -> egui::scroll_area::ScrollAreaOutput<()> {
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
@@ -30,12 +36,25 @@ pub(crate) fn page_frame(ui: &mut Ui, add: impl FnOnce(&mut Ui)) {
                     ui.spacing_mut().item_spacing.y = 8.0;
                     add(ui);
                 });
-        });
+        })
 }
 
 pub(crate) fn heading(ui: &mut Ui, text: &str) {
-    ui.add_space(12.0);
+    let in_settings = SECTIONS.with(|s| s.borrow().as_ref().map(|v| !v.is_empty()));
+    if in_settings == Some(true) {
+        // Settings: a rule between one section and the next.
+        ui.add_space(16.0);
+        ui.separator();
+        ui.add_space(2.0);
+    } else {
+        ui.add_space(12.0);
+    }
     let shown = ui.label(egui::RichText::new(text).font(theme::display(16.0)));
+    SECTIONS.with(|s| {
+        if let Some(seen) = s.borrow_mut().as_mut() {
+            seen.push((text.to_string(), shown.rect.top()));
+        }
+    });
     // Asked to open Settings at this section (from the Integrations page).
     let id = egui::Id::unique(JUMP);
     if ui.data(|d| d.get_temp::<String>(id)).as_deref() == Some(text) {
@@ -46,6 +65,173 @@ pub(crate) fn heading(ui: &mut Ui, text: &str) {
 
 /// Where Settings should scroll to next: the text of a section heading.
 const JUMP: &str = "settings-jump";
+
+thread_local! {
+    /// While Settings is drawn: each section heading and where it is on screen.
+    static SECTIONS: std::cell::RefCell<Option<Vec<(String, f32)>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// The section list beside Settings, as the last frame left it.
+#[derive(Clone, Default)]
+struct SettingsNav {
+    sections: Vec<String>,
+    /// The section scrolled to: the last heading at or above the top.
+    current: usize,
+    /// The section last picked in the list. A short section at the very end
+    /// cannot reach the top, so it counts as current once the page is there.
+    picked: Option<String>,
+    /// The current section moved: the narrow strip brings its chip into view.
+    moved: bool,
+}
+
+/// Wide enough for the section list beside Settings; narrower windows get a
+/// strip of sections above the page instead.
+const NAV_WIDE: f32 = 720.0;
+const NAV_WIDTH: f32 = 210.0;
+
+/// Draws the section list (beside the page, or above it when narrow) and
+/// returns where the page itself goes.
+fn settings_nav(ui: &mut Ui, p: &theme::Pal) -> (Rect, egui::Id, SettingsNav) {
+    let nav_id = egui::Id::unique("settings-nav");
+    let mut nav: SettingsNav = ui.data(|d| d.get_temp(nav_id)).unwrap_or_default();
+    let full = ui.available_rect_before_wrap();
+    let mut pick = None;
+    let content = if full.width() >= NAV_WIDE {
+        let side = Rect::from_min_max(full.min, pos2(full.left() + NAV_WIDTH, full.bottom()));
+        ui.scope_builder(UiBuilder::new().max_rect(side), |ui| {
+            egui::ScrollArea::vertical()
+                .id_salt("settings-nav")
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
+                    egui::Frame::new()
+                        .inner_margin(egui::Margin {
+                            left: 10,
+                            right: 10,
+                            // Level with the first section of the page.
+                            top: 58,
+                            bottom: 16,
+                        })
+                        .show(ui, |ui| {
+                            ui.spacing_mut().item_spacing.y = 2.0;
+                            for (i, name) in nav.sections.iter().enumerate() {
+                                if nav_entry(ui, p, name, i == nav.current).clicked() {
+                                    pick = Some(name.clone());
+                                }
+                            }
+                        });
+                });
+        });
+        ui.painter()
+            .vline(side.right(), full.y_range(), Stroke::new(1.0, p.line));
+        Rect::from_min_max(pos2(side.right() + 1.0, full.top()), full.max)
+    } else {
+        let strip = Rect::from_min_size(full.min, vec2(full.width(), 40.0));
+        ui.scope_builder(UiBuilder::new().max_rect(strip), |ui| {
+            egui::ScrollArea::horizontal()
+                .id_salt("settings-nav-strip")
+                .auto_shrink([false, false])
+                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                .show(ui, |ui| {
+                    ui.horizontal_centered(|ui| {
+                        ui.add_space(16.0);
+                        for (i, name) in nav.sections.iter().enumerate() {
+                            let active = i == nav.current;
+                            let chip = ui.selectable_label(active, name.as_str());
+                            if active && nav.moved {
+                                chip.scroll_to_me(Some(egui::Align::Center));
+                            }
+                            if chip.clicked() {
+                                pick = Some(name.clone());
+                            }
+                        }
+                        ui.add_space(16.0);
+                    });
+                });
+        });
+        ui.painter()
+            .hline(full.x_range(), strip.bottom(), Stroke::new(1.0, p.line));
+        Rect::from_min_max(pos2(full.left(), strip.bottom() + 1.0), full.max)
+    };
+    if let Some(name) = pick {
+        ui.data_mut(|d| d.insert_temp(egui::Id::unique(JUMP), name.clone()));
+        nav.picked = Some(name);
+    }
+    (content, nav_id, nav)
+}
+
+/// After the page is drawn: which section is on screen, for the next frame.
+fn settings_nav_after(
+    ui: &mut Ui,
+    nav_id: egui::Id,
+    nav: &mut SettingsNav,
+    seen: &[(String, f32)],
+    page: &egui::scroll_area::ScrollAreaOutput<()>,
+    hovered: bool,
+) {
+    let view = page.inner_rect;
+    if hovered && ui.input(|i| i.smooth_scroll_delta.y != 0.0) {
+        // Scrolled by hand: the last pick no longer says where the reader is.
+        nav.picked = None;
+    }
+    let mut current = seen
+        .iter()
+        .rposition(|(_, top)| *top <= view.top() + 40.0)
+        .unwrap_or(0);
+    let end = (page.content_size.y - view.height()).max(0.0);
+    if page.state.clamped_offset().y >= end - 2.0 {
+        if let Some(i) = nav
+            .picked
+            .as_ref()
+            .and_then(|name| seen.iter().position(|(n, _)| n == name))
+        {
+            if seen[i].1 < view.bottom() {
+                current = i;
+            }
+        }
+    }
+    let sections: Vec<String> = seen.iter().map(|(n, _)| n.clone()).collect();
+    if sections != nav.sections {
+        // The list shows last frame's sections: draw again with these.
+        ui.ctx().request_repaint();
+    }
+    nav.moved = current != nav.current;
+    nav.current = current;
+    nav.sections = sections;
+    ui.data_mut(|d| d.insert_temp(nav_id, nav.clone()));
+}
+
+/// One entry in the section list beside Settings.
+fn nav_entry(ui: &mut Ui, p: &theme::Pal, label: &str, active: bool) -> egui::Response {
+    let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
+    let name = label.to_string();
+    response.widget_info(move || WidgetInfo::selected(Role::Button, true, active, &name));
+    if ui.is_rect_visible(rect) {
+        let painter = ui.painter();
+        if active {
+            painter.rect_filled(
+                rect,
+                CornerRadius::same(7),
+                p.accent.gamma_multiply(if p.dark { 0.22 } else { 0.12 }),
+            );
+        } else if response.hovered() {
+            painter.rect_filled(rect, CornerRadius::same(7), p.hover);
+        }
+        let colour = if active { p.accent_text } else { p.text };
+        let font = if active {
+            theme::semi(13.0)
+        } else {
+            theme::body(13.0)
+        };
+        let galley = widgets::fit(painter, label, font, colour, rect.width() - 20.0, false);
+        painter.galley(
+            pos2(rect.left() + 10.0, rect.center().y - galley.size().y / 2.0),
+            galley,
+            colour,
+        );
+    }
+    response.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
 
 impl App {
     /// Open Settings scrolled to the section with this heading.
@@ -514,7 +700,9 @@ impl App {
         let mut test_reminder = false;
         let data_dir = self.store.as_ref().map(|s| s.dir.display().to_string());
         let auto_compact = self.auto_compact();
-        page_frame(ui, |ui| {
+        let (content, nav_id, mut nav) = settings_nav(ui, &p);
+        SECTIONS.with(|s| *s.borrow_mut() = Some(Vec::new()));
+        let out = ui.scope_builder(UiBuilder::new().max_rect(content), |ui| page_scroll(ui, |ui| {
             ui.label(egui::RichText::new(t("Settings")).font(theme::display(22.0)));
 
             heading(ui, t("Appearance"));
@@ -946,7 +1134,11 @@ impl App {
                     .font(theme::mono(11.0))
                     .color(p.muted),
             );
-        });
+        }));
+        let seen = SECTIONS.with(|s| s.borrow_mut().take()).unwrap_or_default();
+        let page = out.inner;
+        let hovered = ui.rect_contains_pointer(page.inner_rect);
+        settings_nav_after(ui, nav_id, &mut nav, &seen, &page, hovered);
         if self.data.settings != before {
             self.settings_changed();
         }
