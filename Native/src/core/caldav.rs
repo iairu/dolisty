@@ -20,6 +20,13 @@
 //! When an item is rewritten, only the properties Dolisty knows are
 //! replaced: alarms, attendees, locations and anything else another app put
 //! there are kept.
+//!
+//! The other way round, a task keeps what the calendar can't hold: not every
+//! server keeps every property (Google Calendar drops priorities and tags),
+//! so an item without one leaves the task's own as it is, until the
+//! calendar has been seen to keep that property (`CalDavSettings::carries`).
+//! The project, reminders, subtasks of events and anything else that is not
+//! in an `Item` is never touched.
 
 use super::ics::{self, Prop};
 use super::model::{AppData, CalDavLink, CalDavSettings, Task};
@@ -218,6 +225,31 @@ pub struct Remote {
     pub modified: Option<DateTime<Utc>>,
     /// The whole file, to rewrite it without losing what other apps keep.
     pub text: String,
+    /// Which of the `OPTIONAL` properties the item has.
+    pub has: Vec<String>,
+}
+
+/// Properties not every calendar keeps. When an item lacks one, it may be
+/// that the server dropped it, not that someone cleared it.
+pub const OPTIONAL: &[&str] = &["PRIORITY", "CATEGORIES", "RELATED-TO"];
+
+/// The item as it should be taken into a task that is `mine` now: each
+/// optional property the item lacks and the calendar isn't known to keep
+/// (`carries`) stays as the task has it.
+pub fn keeping(remote: &Remote, mine: &Item, carries: &[String]) -> Item {
+    let mut item = remote.item.clone();
+    let unknown =
+        |name: &str| !remote.has.iter().any(|h| h == name) && !carries.iter().any(|c| c == name);
+    if unknown("PRIORITY") {
+        item.priority = mine.priority;
+    }
+    if unknown("CATEGORIES") {
+        item.tags = mine.tags.clone();
+    }
+    if unknown("RELATED-TO") {
+        item.parent = mine.parent.clone();
+    }
+    item
 }
 
 /// The lines of the main component (the one without a RECURRENCE-ID):
@@ -358,12 +390,18 @@ pub fn parse(text: &str) -> Option<Remote> {
     let modified = get("LAST-MODIFIED")
         .or_else(|| get("DTSTAMP"))
         .and_then(stamp);
+    let has = OPTIONAL
+        .iter()
+        .filter(|name| props.iter().any(|p| p.name == **name))
+        .map(|name| name.to_string())
+        .collect();
     Some(Remote {
         uid,
         kind,
         item,
         modified,
         text: text.to_string(),
+        has,
     })
 }
 
@@ -1184,6 +1222,19 @@ pub fn take_in(
         .iter()
         .map(|l| (l.uid.clone(), l.task_id.clone()))
         .collect();
+    // What the calendar keeps: what it was seen to keep before, and what
+    // the items read this round have.
+    let mut carries = settings.carries.clone();
+    for step in &steps {
+        if let Step::Pull { remote, .. } | Step::Create { remote, .. } = step {
+            for name in &remote.has {
+                if !carries.contains(name) {
+                    carries.push(name.clone());
+                }
+            }
+        }
+    }
+    carries.sort();
     let mut changed = 0usize;
     let mut parents: Vec<(String, Option<String>)> = Vec::new();
     let mut ticks: Vec<(String, bool)> = Vec::new();
@@ -1209,8 +1260,10 @@ pub fn take_in(
                     .find(|l| l.task_id == task_id)
                     .and_then(|l| l.item.parent.clone());
                 let mine = Item::of(task, kind, parent);
+                // What the calendar can't hold stays as the task has it.
+                let theirs = keeping(&remote, &mine, &carries);
                 let mut copy = task.clone();
-                let applied = apply(&remote.item, &mine, kind, &mut copy);
+                let applied = apply(&theirs, &mine, kind, &mut copy);
                 if applied.changed {
                     data.edit(&task_id, "calendar", |t| *t = copy);
                     changed += 1;
@@ -1295,6 +1348,9 @@ pub fn take_in(
         return changed;
     };
     data.settings.calendar_syncs[at].links = links;
+    if data.settings.calendar_syncs[at].carries != carries {
+        data.settings.calendar_syncs[at].carries = carries;
+    }
     let settings = data.settings.calendar_syncs[at].clone();
     let snap = snapshot(data, &settings, today);
     let fps: HashMap<String, String> = snap
@@ -1914,5 +1970,140 @@ mod tests {
             ),
             "https://www.google.com/calendar/dav/me@gmail.com/events/a1%20b@dolisty.ics"
         );
+    }
+
+    /// A linked task and the item Google Calendar hands back for it after
+    /// someone moved it there: Google keeps no PRIORITY or CATEGORIES.
+    fn google_round(carries: &[&str]) -> (AppData, Vec<Step>, Vec<CalDavLink>, Snapshot) {
+        let mut d = AppData::default();
+        d.settings.calendar_syncs.push(CalDavSettings {
+            id: "g".into(),
+            enabled: true,
+            service: "google".into(),
+            calendar_url: "https://dav.example/cal/".into(),
+            carries: carries.iter().map(|c| c.to_string()).collect(),
+            ..CalDavSettings::default()
+        });
+        let mut t = task("Plan trip");
+        t.due_time = Some("10:00".into());
+        t.priority = 1;
+        t.tags = vec!["travel".into()];
+        t.notes = "Book the train".into();
+        t.project_id = Some("p1".into());
+        t.updated_at = now() - Duration::days(1);
+        d.tasks.push(t.clone());
+        let l = local(&t);
+        d.settings.calendar_syncs[0].links = vec![link(&l, "\"1\"")];
+        let s = d.settings.calendar_syncs[0].clone();
+        let sn = snapshot(&d, &s, NaiveDate::from_ymd_opt(2026, 12, 11).unwrap());
+        // Moved to 11:00 in Google; what comes back has lost the rest.
+        let mut moved = l.item.clone();
+        moved.time = NaiveTime::from_hms_opt(11, 0, 0);
+        let text: String = render(&uid_for(&t.id), &moved, Kind::Event, &[], None, now())
+            .split_inclusive("\r\n")
+            .filter(|line| !line.starts_with("PRIORITY") && !line.starts_with("CATEGORIES"))
+            .collect();
+        let remote = parse(&text).unwrap();
+        assert_eq!(remote.item.priority, 4);
+        assert!(remote.item.tags.is_empty());
+        assert!(remote.has.is_empty());
+        let href = d.settings.calendar_syncs[0].links[0].href.clone();
+        let listing = HashMap::from([(href.clone(), "\"2\"".to_string())]);
+        let fetched = HashMap::from([(href, ("\"2\"".to_string(), remote))]);
+        let steps = plan(&sn, &listing, &fetched);
+        assert!(matches!(steps.as_slice(), [Step::Pull { .. }]), "{steps:?}");
+        let links = d.settings.calendar_syncs[0].links.clone();
+        (d, steps, links, sn)
+    }
+
+    #[test]
+    fn what_the_calendar_drops_is_kept() {
+        let (mut d, steps, links, sn) = google_round(&[]);
+        let at = NaiveDate::from_ymd_opt(2026, 12, 11)
+            .unwrap()
+            .and_hms_opt(9, 0, 0)
+            .unwrap();
+        assert_eq!(take_in(&mut d, "g", steps, links, &sn, at), 1);
+        let t = &d.tasks[0];
+        // The move came in…
+        assert_eq!(t.due_time.as_deref(), Some("11:00"));
+        // …and nothing Google can't hold was wiped.
+        assert_eq!(t.priority, 1);
+        assert_eq!(t.tags, vec!["travel"]);
+        assert_eq!(t.notes, "Book the train");
+        assert_eq!(t.project_id.as_deref(), Some("p1"));
+        assert!(d.settings.calendar_syncs[0].carries.is_empty());
+    }
+
+    #[test]
+    fn what_the_calendar_keeps_can_be_cleared_there() {
+        // A server seen to keep priorities and tags: an item without them
+        // was cleared in another app.
+        let (mut d, steps, links, sn) = google_round(&["CATEGORIES", "PRIORITY"]);
+        let at = NaiveDate::from_ymd_opt(2026, 12, 11)
+            .unwrap()
+            .and_hms_opt(9, 0, 0)
+            .unwrap();
+        take_in(&mut d, "g", steps, links, &sn, at);
+        assert_eq!(d.tasks[0].priority, 4);
+        assert!(d.tasks[0].tags.is_empty());
+    }
+
+    #[test]
+    fn the_calendar_is_learned_from_what_it_keeps() {
+        let mut t = task("Water plants");
+        t.priority = 2;
+        t.tags = vec!["home".into()];
+        let mine = Item::of(&t, Kind::Todo, Some("p@x".into()));
+        let text = render("w@dolisty", &mine, Kind::Todo, &[], None, now());
+        let r = parse(&text).unwrap();
+        assert_eq!(r.has, vec!["PRIORITY", "CATEGORIES", "RELATED-TO"]);
+        // Everything there: taken as it is.
+        let mut other = mine.clone();
+        other.priority = 4;
+        other.tags.clear();
+        other.parent = None;
+        assert_eq!(keeping(&r, &other, &[]), mine);
+        // Nothing optional there, nothing known: the task's own stay.
+        let bare = Remote {
+            has: Vec::new(),
+            item: Item {
+                priority: 4,
+                tags: Vec::new(),
+                parent: None,
+                ..mine.clone()
+            },
+            ..r.clone()
+        };
+        assert_eq!(keeping(&bare, &mine, &[]), mine);
+        // Known to be kept: an item without them cleared them.
+        let all: Vec<String> = OPTIONAL.iter().map(|s| s.to_string()).collect();
+        assert_eq!(keeping(&bare, &mine, &all), bare.item);
+        // Learned in a round from the items read.
+        let mut d = AppData::default();
+        d.settings.calendar_syncs.push(CalDavSettings {
+            id: "n".into(),
+            kind: "todo".into(),
+            only_dated: false,
+            ..CalDavSettings::default()
+        });
+        let s = d.settings.calendar_syncs[0].clone();
+        let sn = snapshot(&d, &s, NaiveDate::from_ymd_opt(2026, 12, 11).unwrap());
+        let steps = vec![Step::Create {
+            task_id: "w".into(),
+            href: "https://dav.example/cal/w.ics".into(),
+            etag: "\"1\"".into(),
+            remote: r,
+        }];
+        let at = NaiveDate::from_ymd_opt(2026, 12, 11)
+            .unwrap()
+            .and_hms_opt(9, 0, 0)
+            .unwrap();
+        take_in(&mut d, "n", steps, Vec::new(), &sn, at);
+        assert_eq!(
+            d.settings.calendar_syncs[0].carries,
+            vec!["CATEGORIES", "PRIORITY", "RELATED-TO"]
+        );
+        assert_eq!(d.tasks[0].priority, 2);
     }
 }

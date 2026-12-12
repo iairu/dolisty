@@ -705,6 +705,7 @@ impl App {
                 view,
                 only_dated: true,
                 links: Vec::new(),
+                carries: Vec::new(),
             });
             started += 1;
         }
@@ -933,6 +934,7 @@ impl App {
             view: ui.view.clone(),
             only_dated: ui.only_dated || kind == Kind::Event,
             links: Vec::new(),
+            carries: Vec::new(),
         });
         self.caldav_ui.password.clear();
         self.caldav_ui.found = None;
