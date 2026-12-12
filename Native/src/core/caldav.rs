@@ -664,6 +664,54 @@ pub struct Local {
     pub fingerprint: String,
     pub updated: DateTime<Utc>,
     pub reminders: Vec<i32>,
+    /// Inside the sync window (always so without one). A task outside it is
+    /// not sent, and its item is left alone unless the task is edited.
+    pub in_window: bool,
+}
+
+/// The days a sync with a server keeps in step, both ends included; the
+/// rest of the calendar is left as it is, so a round reads and sends only
+/// what is near.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Window {
+    pub from: NaiveDate,
+    pub to: NaiveDate,
+}
+
+impl Window {
+    /// From `back` days before `today` to `ahead` days after it.
+    pub fn around(today: NaiveDate, back: u32, ahead: u32) -> Window {
+        Window {
+            from: today - Duration::days(back as i64),
+            to: today + Duration::days(ahead as i64),
+        }
+    }
+
+    /// Whether an item falls in the window: some of its days do, or it
+    /// repeats and has started by the window's end. Undated items (to-dos)
+    /// always do.
+    pub fn holds(&self, item: &Item) -> bool {
+        let Some(start) = item.date else {
+            return true;
+        };
+        if item.rrule.is_some() {
+            return start <= self.to;
+        }
+        let mut end = start;
+        if let Some(days) = item.days {
+            end = start + Duration::days(days.max(1) as i64 - 1);
+        }
+        if let (Some(time), Some(minutes)) = (item.time, item.minutes) {
+            let at = start.and_time(time) + Duration::minutes(minutes as i64);
+            end = end.max(at.date());
+        }
+        start <= self.to && end >= self.from
+    }
+}
+
+/// Whether an item is in the window, when there is one.
+fn holds(window: Option<Window>, item: &Item) -> bool {
+    window.is_none_or(|w| w.holds(item))
 }
 
 /// Everything a round needs from the app.
@@ -678,6 +726,8 @@ pub struct Snapshot {
     /// Every event is a task: other apps' events become tasks too, and
     /// finished tasks stay in the calendar.
     pub adopt: bool,
+    /// Only these days are kept in step (syncs with a server); `None`: all.
+    pub window: Option<Window>,
 }
 
 impl Kind {
@@ -710,6 +760,13 @@ pub fn snapshot(data: &AppData, s: &CalDavSettings, today: NaiveDate) -> Snapsho
         Some(v) => Box::new(data.in_view(v, today)),
         None => Box::new(|_| true),
     };
+    let window = (s.service != "file").then(|| {
+        Window::around(
+            today,
+            data.settings.calendar_days_back,
+            data.settings.calendar_days_ahead,
+        )
+    });
     let wanted_ids: HashSet<&str> = data
         .tasks
         .iter()
@@ -726,10 +783,16 @@ pub fn snapshot(data: &AppData, s: &CalDavSettings, today: NaiveDate) -> Snapsho
         .tasks
         .iter()
         .filter(|t| wanted_ids.contains(t.id.as_str()) || linked.contains_key(t.id.as_str()))
-        .map(|t| {
+        .filter_map(|t| {
             let parent = t.parent_id.as_deref().and_then(uid_of);
             let item = Item::of(t, kind, parent);
-            Local {
+            let in_window = holds(window, &item);
+            // Outside the window and not in the calendar: nothing to do.
+            if !in_window && !linked.contains_key(t.id.as_str()) {
+                return None;
+            }
+            Some(Local {
+                in_window,
                 task_id: t.id.clone(),
                 wanted: wanted_ids.contains(t.id.as_str()),
                 done: t.is_checked,
@@ -737,7 +800,7 @@ pub fn snapshot(data: &AppData, s: &CalDavSettings, today: NaiveDate) -> Snapsho
                 item,
                 updated: t.updated_at,
                 reminders: t.reminders.clone(),
-            }
+            })
         })
         .collect();
     Snapshot {
@@ -747,6 +810,7 @@ pub fn snapshot(data: &AppData, s: &CalDavSettings, today: NaiveDate) -> Snapsho
         links: s.links.clone(),
         buried: data.tombstones.iter().map(|t| t.id.clone()).collect(),
         adopt: data.settings.calendar_events_as_tasks && kind == Kind::Event,
+        window,
     }
 }
 
@@ -759,7 +823,7 @@ pub fn pending(snap: &Snapshot) -> bool {
         .iter()
         .any(|l| match links.get(l.task_id.as_str()) {
             Some(link) => link.hash != l.fingerprint,
-            None => l.wanted,
+            None => l.wanted && l.in_window,
         })
         || {
             let here: HashSet<&str> = snap.locals.iter().map(|l| l.task_id.as_str()).collect();
@@ -872,9 +936,14 @@ pub fn plan(
         let local = locals.get(link.task_id.as_str()).copied();
         let remote_etag = listing.get(&link.href);
         let Some(local) = local else {
-            // Deleted here (or gone some other way).
+            // Deleted here (or gone some other way). With a window the
+            // listing holds only what is near: delete it wherever it is.
             steps.push(match remote_etag {
                 Some(_) => Step::Delete {
+                    task_id: link.task_id.clone(),
+                    href: link.href.clone(),
+                },
+                None if snap.window.is_some() => Step::Delete {
                     task_id: link.task_id.clone(),
                     href: link.href.clone(),
                 },
@@ -892,6 +961,33 @@ pub fn plan(
             if_match,
             base,
         };
+        // Done events leave the calendar; done to-dos stay, ticked.
+        let leaving = !local.wanted && !((kind == Kind::Todo || snap.adopt) && local.done);
+        let remote_near = fetched
+            .get(&link.href)
+            .is_some_and(|(_, r)| holds(snap.window, &r.item));
+        if !local.in_window && !remote_near {
+            // Outside the window on both sides: left alone, unless edited
+            // here (moved out of the window, say), then the edit goes out.
+            if changed_here {
+                if leaving {
+                    steps.push(Step::Delete {
+                        task_id: link.task_id.clone(),
+                        href: link.href.clone(),
+                    });
+                } else {
+                    match fetched.get(&link.href) {
+                        Some((e, r)) => steps.push(push(Some(e.clone()), Some(r.text.clone()))),
+                        // Read first, so other apps' properties are kept.
+                        None => steps.push(push(
+                            Some(remote_etag.cloned().unwrap_or_else(|| link.etag.clone())),
+                            None,
+                        )),
+                    }
+                }
+            }
+            continue;
+        }
         let Some(etag) = remote_etag else {
             // Deleted in the calendar.
             if local.done || !local.wanted {
@@ -908,8 +1004,6 @@ pub fn plan(
             continue;
         };
         let changed_there = link.etag.is_empty() || link.etag != *etag;
-        // Done events leave the calendar; done to-dos stay, ticked.
-        let leaving = !local.wanted && !((kind == Kind::Todo || snap.adopt) && local.done);
         if !changed_there {
             if leaving {
                 steps.push(Step::Delete {
@@ -1014,7 +1108,10 @@ pub fn plan(
         // Other apps' events only show in the calendar; their to-dos, and
         // Dolisty items from another device, become tasks. Finished to-dos
         // stay there: they would only fill the logbook.
-        if (ours || kind == Kind::Todo || snap.adopt) && !remote.item.done {
+        if (ours || kind == Kind::Todo || snap.adopt)
+            && !remote.item.done
+            && holds(snap.window, &remote.item)
+        {
             handled.insert(task_id.clone());
             steps.push(Step::Create {
                 task_id,
@@ -1028,7 +1125,7 @@ pub fn plan(
     // Tasks not in the calendar yet.
     let taken: HashSet<&str> = listing.keys().map(|h| h.as_str()).collect();
     for local in &snap.locals {
-        if !local.wanted || handled.contains(&local.task_id) {
+        if !local.wanted || !local.in_window || handled.contains(&local.task_id) {
             continue;
         }
         let href = href_for(&snap.calendar_url, &uid_for(&local.task_id));
@@ -1356,6 +1453,7 @@ mod tests {
             links,
             buried: HashSet::new(),
             adopt: false,
+            window: None,
         }
     }
 
@@ -1369,6 +1467,7 @@ mod tests {
             item,
             updated: t.updated_at,
             reminders: Vec::new(),
+            in_window: true,
         }
     }
 
@@ -1573,6 +1672,112 @@ mod tests {
     }
 
     #[test]
+    fn the_window_scopes_the_tasks() {
+        let today = NaiveDate::from_ymd_opt(2026, 12, 11).unwrap();
+        let w = Window::around(today, 1, 14);
+        let day = |d: i64| Some(today + Duration::days(d));
+        let item = |date, days, rrule: Option<&str>| Item {
+            date,
+            days,
+            rrule: rrule.map(String::from),
+            ..Item::default()
+        };
+        assert!(w.holds(&item(day(0), None, None)));
+        assert!(w.holds(&item(day(-1), None, None)));
+        assert!(!w.holds(&item(day(-2), None, None)));
+        assert!(w.holds(&item(day(14), None, None)));
+        assert!(!w.holds(&item(day(15), None, None)));
+        assert!(w.holds(&item(None, None, None)), "undated to-dos");
+        assert!(w.holds(&item(day(-5), Some(5), None)), "ends in the window");
+        assert!(
+            w.holds(&item(day(-60), None, Some("FREQ=WEEKLY"))),
+            "repeats"
+        );
+        assert!(!w.holds(&item(day(20), None, Some("FREQ=WEEKLY"))));
+        let mut late = item(day(-2), None, None);
+        late.time = NaiveTime::from_hms_opt(23, 30, 0);
+        late.minutes = Some(24 * 60);
+        assert!(w.holds(&late), "runs into the window");
+
+        // Only tasks in the window are sent; settings move it.
+        let mut d = AppData::default();
+        let mut near = task("near");
+        near.due_date = day(3);
+        let mut far = task("far");
+        far.due_date = day(40);
+        d.tasks = vec![near, far];
+        let s = CalDavSettings::default();
+        let ids = |d: &AppData| -> Vec<String> {
+            let mut v: Vec<String> = snapshot(d, &s, today)
+                .locals
+                .into_iter()
+                .map(|l| l.task_id)
+                .collect();
+            v.sort();
+            v
+        };
+        assert_eq!(ids(&d), vec!["id-near"]);
+        d.settings.calendar_days_ahead = 60;
+        assert_eq!(ids(&d), vec!["id-far", "id-near"]);
+        // A live file has no window.
+        d.settings.calendar_days_ahead = 14;
+        let file = CalDavSettings {
+            service: "file".into(),
+            ..CalDavSettings::default()
+        };
+        assert_eq!(snapshot(&d, &file, today).locals.len(), 2);
+    }
+
+    #[test]
+    fn outside_the_window_items_are_left_alone() {
+        let today = NaiveDate::from_ymd_opt(2026, 12, 11).unwrap();
+        let mut t = task("far");
+        t.due_date = Some(today + Duration::days(40));
+        let mut l = local(&t);
+        l.in_window = false;
+        let lk = link(&l, "\"1\"");
+        let mut sn = snap(vec![l.clone()], vec![lk.clone()]);
+        sn.window = Some(Window::around(today, 1, 14));
+        // Not in the (time-ranged) listing: neither deleted nor sent.
+        assert!(plan(&sn, &HashMap::new(), &HashMap::new()).is_empty());
+        // Edited here (moved further out): the edit goes out, read first.
+        let mut moved = t.clone();
+        moved.due_date = Some(today + Duration::days(41));
+        let mut l2 = local(&moved);
+        l2.in_window = false;
+        sn.locals = vec![l2];
+        assert_eq!(
+            plan(&sn, &HashMap::new(), &HashMap::new()),
+            vec![Step::Push {
+                task_id: lk.task_id.clone(),
+                uid: lk.uid.clone(),
+                href: lk.href.clone(),
+                if_match: Some("\"1\"".into()),
+                base: None,
+            }]
+        );
+        // Deleted here: deleted there, wherever it is.
+        sn.locals = vec![];
+        assert_eq!(
+            plan(&sn, &HashMap::new(), &HashMap::new()),
+            vec![Step::Delete {
+                task_id: lk.task_id.clone(),
+                href: lk.href.clone(),
+            }]
+        );
+        // Another app's event far away is not taken in.
+        let mut far_event = remote_of(&l, "theirs", now());
+        far_event.uid = "x@elsewhere".into();
+        let mut sn2 = snap(vec![], vec![]);
+        sn2.adopt = true;
+        sn2.window = Some(Window::around(today, 1, 14));
+        let href = "https://dav.example/cal/x.ics".to_string();
+        let listing = HashMap::from([(href.clone(), "\"9\"".to_string())]);
+        let fetched = HashMap::from([(href, ("\"9\"".to_string(), far_event))]);
+        assert!(plan(&sn2, &listing, &fetched).is_empty());
+    }
+
+    #[test]
     fn views_choose_the_tasks() {
         let mut d = AppData::default();
         let today = NaiveDate::from_ymd_opt(2026, 12, 11).unwrap();
@@ -1583,6 +1788,8 @@ mod tests {
         let mut tagged = task("call");
         tagged.tags = vec!["phone".into()];
         d.tasks = vec![work, old, tagged];
+        // Wide enough for the old task.
+        d.settings.calendar_days_back = 30;
         let ids = |view: &str| {
             let s = CalDavSettings {
                 view: view.into(),
@@ -1679,10 +1886,12 @@ mod tests {
                 fingerprint: fp,
                 updated: now(),
                 reminders: vec![],
+                in_window: true,
             }],
             links: vec![link],
             buried: Default::default(),
             adopt: false,
+            window: None,
         };
         let moved = "https://dav.example/cal/stored-name.ics".to_string();
         let text = render(&uid, &item, Kind::Event, &[], None, now());

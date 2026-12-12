@@ -605,6 +605,16 @@ pub struct Settings {
     /// event (all-day when it has no time). Off: other apps' events show
     /// beside the tasks, greyed.
     pub calendar_events_as_tasks: bool,
+    /// Calendar sync with a server (Google, CalDAV) keeps only the tasks
+    /// and events from this many days back…
+    pub calendar_days_back: u32,
+    /// …to this many days ahead in step; the rest of the calendar is left
+    /// as it is.
+    pub calendar_days_ahead: u32,
+    /// Edits wait this many seconds (counted from the last edit) before
+    /// they go to the calendar server, so a burst of edits is sent once.
+    /// Whatever waits is sent when Dolisty closes.
+    pub calendar_send_delay: u32,
     /// When the settings were last changed here, or taken from another
     /// device through cloud sync (see `core::sync::SharedSettings`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -613,6 +623,12 @@ pub struct Settings {
     /// `core::webhook`). Kept on this device, like the other settings.
     pub webhooks: Vec<crate::core::webhook::Webhook>,
 }
+
+/// Calendar sync's window, by default: a day back and two weeks ahead.
+pub const CALENDAR_DAYS_BACK: u32 = 1;
+pub const CALENDAR_DAYS_AHEAD: u32 = 14;
+/// Seconds an edit waits before it goes to the calendar server.
+pub const CALENDAR_SEND_DELAY: u32 = 10;
 
 /// Two-way sync of a calendar view with a calendar on a CalDAV server
 /// (iCloud, Google, Fastmail, Nextcloud and others) or with a live .ics
@@ -842,6 +858,9 @@ impl Default for Settings {
             webhooks: Vec::new(),
             calendar_syncs: Vec::new(),
             calendar_events_as_tasks: false,
+            calendar_days_back: CALENDAR_DAYS_BACK,
+            calendar_days_ahead: CALENDAR_DAYS_AHEAD,
+            calendar_send_delay: CALENDAR_SEND_DELAY,
             updated_at: None,
         }
     }

@@ -1140,5 +1140,12 @@
   "{service} message": "{service} 메시지",
   "Claude Code": "Claude Code",
   "Copied.": "복사했습니다.",
-  "Copy settings": "설정 복사"
+  "Copy settings": "설정 복사",
+  "Days kept in step": "동기화할 날짜",
+  "days back": "일 전",
+  "days ahead": "일 후",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google 캘린더와 CalDAV 동기화는 이 기간의 작업과 일정만 읽고 보냅니다. 나머지 캘린더는 그대로 둡니다. 기간 밖으로 옮긴 작업도 그곳에서 업데이트됩니다.",
+  "Send edits after": "편집 보내기",
+  "seconds without edits": "초 동안 편집이 없으면",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "연속된 편집은 캘린더 서버로 한 번만 보냅니다. 아직 대기 중인 편집은 Dolisty를 닫을 때 보냅니다."
 }

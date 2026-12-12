@@ -2045,6 +2045,8 @@ impl App {
         if auto.enabled && auto.on_exit && !auto.folder.is_empty() {
             self.auto_export();
         }
+        // Calendar edits still waiting go out now.
+        self.caldav_flush();
         if self.dirty {
             self.save_now();
         }

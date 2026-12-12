@@ -1226,5 +1226,12 @@
   "{service} message": "{service} संदेश",
   "Claude Code": "Claude Code",
   "Copied.": "कॉपी किया।",
-  "Copy settings": "सेटिंग कॉपी करें"
+  "Copy settings": "सेटिंग कॉपी करें",
+  "Days kept in step": "सिंक होने वाले दिन",
+  "days back": "दिन पीछे",
+  "days ahead": "दिन आगे",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google Calendar और CalDAV सिंक केवल इन दिनों के कार्य और इवेंट पढ़ते और भेजते हैं; बाकी कैलेंडर जैसा है वैसा रहता है। इनसे बाहर ले जाया गया कार्य वहाँ फिर भी अपडेट होता है।",
+  "Send edits after": "बदलाव भेजें",
+  "seconds without edits": "सेकंड तक कोई बदलाव न होने पर",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "लगातार किए गए कई बदलाव कैलेंडर सर्वर को एक ही बार भेजे जाते हैं। जो अभी बाकी है, वह Dolisty बंद होने पर भेजा जाता है।"
 }
