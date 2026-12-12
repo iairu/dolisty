@@ -665,6 +665,11 @@ pub struct CalDavSettings {
     pub only_dated: bool,
     /// Which task is which item in the calendar, as last synced.
     pub links: Vec<CalDavLink>,
+    /// The optional properties (`PRIORITY`, `CATEGORIES`, `RELATED-TO`)
+    /// this calendar has been seen to keep. Until one is seen, an item
+    /// without it says nothing about the task: Google Calendar drops
+    /// priorities and tags, and the task keeps its own.
+    pub carries: Vec<String>,
 }
 
 impl Default for CalDavSettings {
@@ -682,6 +687,7 @@ impl Default for CalDavSettings {
             view: String::new(),
             only_dated: true,
             links: Vec::new(),
+            carries: Vec::new(),
         }
     }
 }
