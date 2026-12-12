@@ -64,6 +64,12 @@ struct Device {
 
 impl Device {
     fn new(mut data: AppData, acc: &Account, cal: &caldav::Calendar, kind: Kind) -> Device {
+        // These tests use fixed dates: a window wide enough for them, unless
+        // the data sets one.
+        if data.settings.calendar_days_ahead == dolisty::core::model::CALENDAR_DAYS_AHEAD {
+            data.settings.calendar_days_back = 3650;
+            data.settings.calendar_days_ahead = 3650;
+        }
         data.settings.calendar_syncs = vec![CalDavSettings {
             id: "cal".into(),
             enabled: true,
@@ -82,7 +88,7 @@ impl Device {
             calendar_name: cal.name.clone(),
             kind,
         };
-        let sync = Sync::start(config, snap(&data), || {});
+        let sync = Sync::start(config, snap(&data), Duration::from_secs(3), || {});
         let mut d = Device { data, sync };
         d.take();
         d
@@ -143,6 +149,144 @@ fn dated(title: &str, day: u32, time: Option<&str>) -> Task {
     t.due_time = time.map(str::to_string);
     t.updated_at = Utc::now() - chrono::Duration::minutes(5);
     t
+}
+
+fn on(title: &str, date: NaiveDate) -> Task {
+    let mut t = Task::new(title);
+    t.id = dolisty::core::model::new_id();
+    t.due_date = Some(date);
+    t.updated_at = Utc::now() - chrono::Duration::minutes(5);
+    t
+}
+
+fn put_event(acc: &Account, cal: &caldav::Calendar, uid: &str, title: &str, date: NaiveDate) {
+    let text = format!(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:test\r\nBEGIN:VEVENT\r\nUID:{uid}\r\nDTSTAMP:20261201T000000Z\r\nDTSTART;VALUE=DATE:{}\r\nSUMMARY:{title}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        date.format("%Y%m%d")
+    );
+    curl(
+        acc,
+        &[
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            &text,
+            &format!("{}{uid}.ics", cal.url),
+        ],
+    );
+}
+
+#[test]
+fn only_the_window_is_kept_in_step() {
+    let Some((_, acc)) = server() else { return };
+    let home = block(caldav::discover(acc.clone())).unwrap().home.unwrap();
+    let cal = block(caldav::make_calendar(
+        acc.clone(),
+        home,
+        "Dolisty window".into(),
+        Kind::Event,
+    ))
+    .unwrap();
+    let today = chrono::Local::now().date_naive();
+    let day = |d: i64| today + chrono::Duration::days(d);
+    // About the default window: a day back, two weeks ahead (a day more,
+    // so Device::new keeps it).
+    let mut data = AppData::default();
+    data.settings.calendar_days_ahead = 15;
+    data.tasks.push(on("Near", day(3)));
+    data.tasks.push(on("Far", day(40)));
+    data.tasks.push(on("Long ago", day(-30)));
+    let near = data.tasks[0].id.clone();
+    let mut a = Device::new(data, &acc, &cal, Kind::Event);
+    a.round();
+    let links = &a.data.settings.calendar_syncs[0].links;
+    assert_eq!(links.len(), 1, "only the task in the window is sent");
+    assert_eq!(links[0].task_id, near);
+
+    // Other apps' events: only those in the window are read.
+    put_event(&acc, &cal, "soon@example", "Soon", day(5));
+    put_event(&acc, &cal, "later@example", "Later", day(60));
+    let events = a.round().expect("events");
+    assert!(events.iter().any(|e| e.title == "Soon"));
+    assert!(!events.iter().any(|e| e.title == "Later"));
+
+    // Moved far ahead in the calendar app: the task follows, though the
+    // event is outside the window now.
+    let href = a.href(&near);
+    let text = curl(&acc, &[&href]);
+    let from = format!("{}", day(3).format("%Y%m%d"));
+    let to = format!("{}", day(50).format("%Y%m%d"));
+    let to_end = format!("{}", day(51).format("%Y%m%d"));
+    let from_end = format!("{}", day(4).format("%Y%m%d"));
+    let moved = text
+        .replace(
+            &format!("DTSTART;VALUE=DATE:{from}"),
+            &format!("DTSTART;VALUE=DATE:{to}"),
+        )
+        .replace(
+            &format!("DTEND;VALUE=DATE:{from_end}"),
+            &format!("DTEND;VALUE=DATE:{to_end}"),
+        );
+    assert_ne!(moved, text, "{text}");
+    let moved = moved.replace(
+        text.lines()
+            .find(|l| l.starts_with("LAST-MODIFIED"))
+            .unwrap(),
+        &format!("LAST-MODIFIED:{}", Utc::now().format("%Y%m%dT%H%M%SZ")),
+    );
+    curl(
+        &acc,
+        &[
+            "-X",
+            "PUT",
+            "-H",
+            "Content-Type: text/calendar",
+            "--data-binary",
+            &moved,
+            &href,
+        ],
+    );
+    a.round();
+    assert_eq!(a.data.task(&near).unwrap().due_date, Some(day(50)));
+    assert_eq!(
+        a.data.settings.calendar_syncs[0].links.len(),
+        1,
+        "still linked"
+    );
+
+    // Edited here while outside the window: the edit still goes out.
+    a.data
+        .edit(&near, "title", |t| t.title = "Near, renamed".into());
+    a.round();
+    assert!(curl(&acc, &[&href]).contains("SUMMARY:Near\\, renamed"));
+
+    // Closing: what waits out its delay is sent at once.
+    a.sync.set_delay(Duration::from_secs(600));
+    a.data
+        .edit(&near, "title", |t| t.title = "Near, closing".into());
+    a.sync.publish(snap(&a.data));
+    std::thread::sleep(Duration::from_millis(1500));
+    assert!(!curl(&acc, &[&href]).contains("closing"), "still waiting");
+    let round = a.sync.flush(snap(&a.data)).expect("an edit waits");
+    let start = Instant::now();
+    while a.sync.rounds() < round {
+        assert!(start.elapsed() < Duration::from_secs(10));
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    assert!(curl(&acc, &[&href]).contains("SUMMARY:Near\\, closing"));
+    a.take();
+    assert_eq!(a.sync.flush(snap(&a.data)), None, "nothing waits now");
+    a.sync.set_delay(Duration::from_secs(3));
+
+    // Deleted here: deleted there too, wherever it is.
+    a.data.delete_task(&near);
+    a.round();
+    assert!(curl(&acc, &["-o", "/dev/null", "-w", "%{http_code}", &href]).starts_with("404"));
+    assert!(a.data.settings.calendar_syncs[0].links.is_empty());
+
+    curl(&acc, &["-X", "DELETE", &cal.url]);
 }
 
 #[test]

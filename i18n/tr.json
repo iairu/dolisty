@@ -1226,5 +1226,12 @@
   "{service} message": "{service} mesajı",
   "Claude Code": "Claude Code",
   "Copied.": "Kopyalandı.",
-  "Copy settings": "Ayarları kopyala"
+  "Copy settings": "Ayarları kopyala",
+  "Days kept in step": "Eşitlenen günler",
+  "days back": "gün geri",
+  "days ahead": "gün ileri",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google Takvim ve CalDAV eşitlemeleri yalnızca bu günlerdeki görevleri ve etkinlikleri okur ve gönderir; takvimin geri kalanı olduğu gibi bırakılır. Bu günlerin dışına taşınan bir görev orada yine de güncellenir.",
+  "Send edits after": "Düzenlemeleri gönder:",
+  "seconds without edits": "saniye düzenleme olmadan",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Art arda yapılan düzenlemeler takvim sunucusuna bir kez gönderilir. Hâlâ bekleyenler Dolisty kapanırken gönderilir."
 }

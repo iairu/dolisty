@@ -1258,5 +1258,12 @@
   "{service} message": "Zpráva pro {service}",
   "Claude Code": "Claude Code",
   "Copied.": "Zkopírováno.",
-  "Copy settings": "Kopírovat nastavení"
+  "Copy settings": "Kopírovat nastavení",
+  "Days kept in step": "Synchronizované dny",
+  "days back": "dní zpět",
+  "days ahead": "dní dopředu",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Synchronizace s Google Kalendářem a CalDAV čte a odesílá jen úkoly a události v těchto dnech; zbytek kalendáře zůstane, jak je. Úkol přesunutý mimo ně se tam přesto aktualizuje.",
+  "Send edits after": "Odeslat úpravy po",
+  "seconds without edits": "sekundách bez úprav",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Několik úprav za sebou se na server kalendáře odešle jednou. Co ještě čeká, se odešle při zavření Dolisty."
 }

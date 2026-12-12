@@ -1280,3 +1280,77 @@ fn narrow_settings_show_sections_above_the_page() {
         .next()
         .is_some());
 }
+
+#[test]
+fn week_view_tasks_stretch_and_move_in_snapped_steps() {
+    let mut app = demo_app();
+    app.view = View::Upcoming;
+    app.mode = Mode::Calendar;
+    app.week_view = true;
+    app.month = noon().date();
+    let id = app
+        .data
+        .tasks
+        .iter()
+        .find(|t| t.title == "Pay electricity bill")
+        .unwrap()
+        .id
+        .clone();
+    app.data.edit(&id, "time", |t| {
+        t.due_time = Some("13:00".into());
+        t.duration = Some(60);
+    });
+    let mut t = harness(app);
+    let drag = |t: &mut T, from: egui::Pos2, dy: f32| {
+        t.h.event(egui::Event::PointerMoved(from));
+        t.steps();
+        t.h.event(egui::Event::PointerButton {
+            pos: from,
+            button: egui::PointerButton::Primary,
+            pressed: true,
+            modifiers: Default::default(),
+        });
+        t.steps();
+        for i in 1..=4 {
+            t.h.event(egui::Event::PointerMoved(
+                from + egui::vec2(0.0, dy * i as f32 / 4.0),
+            ));
+            t.steps();
+        }
+        t.h.event(egui::Event::PointerButton {
+            pos: from + egui::vec2(0.0, dy),
+            button: egui::PointerButton::Primary,
+            pressed: false,
+            modifiers: Default::default(),
+        });
+        t.steps();
+    };
+    // An hour is 44 points tall: the bottom edge dragged 24 points down
+    // (33 minutes) ends the task half an hour later.
+    let edge =
+        t.h.get_by_role_and_label(Role::Splitter, "Change when Pay electricity bill ends")
+            .rect();
+    drag(&mut t, edge.center(), 24.0);
+    let after = t.task("Pay electricity bill");
+    assert_eq!(after.duration, Some(90));
+    assert_eq!(after.due_time.as_deref(), Some("13:00"));
+    // The chip dragged 12 points down (16 minutes) starts a quarter later.
+    let chip =
+        t.h.get_by_role_and_label(Role::Button, "Pay electricity bill")
+            .rect();
+    drag(&mut t, chip.center(), 12.0);
+    let moved = t.task("Pay electricity bill");
+    assert_eq!(moved.due_time.as_deref(), Some("13:15"));
+    assert_eq!(moved.duration, Some(90));
+    // With hour steps a small drag back up lands on the whole hour.
+    t.app().data.settings.calendar_snap_minutes = 60;
+    t.steps();
+    let chip =
+        t.h.get_by_role_and_label(Role::Button, "Pay electricity bill")
+            .rect();
+    drag(&mut t, chip.center(), -12.0);
+    assert_eq!(
+        t.task("Pay electricity bill").due_time.as_deref(),
+        Some("13:00")
+    );
+}

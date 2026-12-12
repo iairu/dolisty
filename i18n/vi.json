@@ -1140,5 +1140,12 @@
   "{service} message": "Tin nhắn {service}",
   "Claude Code": "Claude Code",
   "Copied.": "Đã sao chép.",
-  "Copy settings": "Sao chép cài đặt"
+  "Copy settings": "Sao chép cài đặt",
+  "Days kept in step": "Số ngày được đồng bộ",
+  "days back": "ngày trước",
+  "days ahead": "ngày sau",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Đồng bộ với Google Lịch và CalDAV chỉ đọc và gửi công việc và sự kiện trong những ngày này; phần còn lại của lịch được giữ nguyên. Công việc bị dời ra ngoài vẫn được cập nhật ở đó.",
+  "Send edits after": "Gửi chỉnh sửa sau",
+  "seconds without edits": "giây không chỉnh sửa",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Nhiều chỉnh sửa liên tiếp chỉ được gửi lên máy chủ lịch một lần. Những gì còn chờ sẽ được gửi khi Dolisty đóng."
 }

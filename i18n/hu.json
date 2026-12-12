@@ -1226,5 +1226,12 @@
   "{service} message": "{service}-üzenet",
   "Claude Code": "Claude Code",
   "Copied.": "Másolva.",
-  "Copy settings": "Beállítások másolása"
+  "Copy settings": "Beállítások másolása",
+  "Days kept in step": "Szinkronizált napok",
+  "days back": "nap vissza",
+  "days ahead": "nap előre",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "A Google Naptár és CalDAV szinkron csak ezeknek a napoknak a feladatait és eseményeit olvassa és küldi; a naptár többi része változatlan marad. A kívülre áthelyezett feladat ott is frissül.",
+  "Send edits after": "Módosítások küldése",
+  "seconds without edits": "másodperc szünet után",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Több egymás utáni módosítás egyszer megy el a naptárszerverre. Ami még vár, a Dolisty bezárásakor elküldődik."
 }
