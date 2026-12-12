@@ -732,7 +732,7 @@ impl App {
         ui.label(
             egui::RichText::new(t("Projects and their Google calendars")).font(theme::semi(13.0)),
         );
-        ui.label(muted(t("Tick the projects to sync and choose each one's calendar. Projects left unticked stay out of Google Calendar.")));
+        super::widgets::link_label(ui, muted(t("Tick the projects to sync and choose each one's calendar. Projects left unticked stay out of Google Calendar.")));
         let mut rows: Vec<(String, String)> = vec![(View::Inbox.sync_id(), t("Inbox").to_string())];
         let mut projects: Vec<(String, String)> = self
             .data
@@ -757,7 +757,7 @@ impl App {
                 for (view, name) in rows {
                     if synced.contains(&view) {
                         ui.add_enabled(false, egui::Checkbox::new(&mut true, &name));
-                        ui.label(muted(t("Synced already")));
+                        super::widgets::link_label(ui, muted(t("Synced already")));
                         ui.end_row();
                         continue;
                     }
@@ -809,7 +809,7 @@ impl App {
         let mut make = None;
         if !names.is_empty() {
             ui.horizontal_wrapped(|ui| {
-                ui.label(muted(t("New project for:")));
+                super::widgets::link_label(ui, muted(t("New project for:")));
                 for n in &names {
                     if ui.small_button(n).clicked() {
                         make = Some(n.clone());
@@ -827,7 +827,7 @@ impl App {
                     .insert(View::Project(id).sync_id(), i);
             }
         }
-        ui.label(muted(t("Google's address for calendar apps cannot make calendars: for a new one, make it in Google Calendar, tick it at calendar.google.com/calendar/u/0/syncselect and find calendars again.")));
+        super::widgets::link_label(ui, muted(t("Google's address for calendar apps cannot make calendars: for a new one, make it in Google Calendar, tick it at calendar.google.com/calendar/u/0/syncselect and find calendars again.")));
         ui.add_space(4.0);
         ui.add_enabled(
             !self.caldav_ui.google_map.is_empty(),
@@ -1143,9 +1143,9 @@ impl App {
         if std::mem::take(&mut self.caldav_ui.scroll_to) {
             ui.scroll_to_cursor(Some(egui::Align::TOP));
         }
-        ui.label(muted(t("Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud, any CalDAV calendar or a live .ics file, both ways. All-day, timed and multi-day tasks show as such, and moving, renaming, ticking off or deleting them there changes them here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account.")));
+        super::widgets::link_label(ui, muted(t("Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud, any CalDAV calendar or a live .ics file, both ways. All-day, timed and multi-day tasks show as such, and moving, renaming, ticking off or deleting them there changes them here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account.")));
         if self.data.settings.cloud.enabled {
-            ui.label(muted(t("Cloud sync is on: these calendar syncs, their sign-ins (in the encrypted file) and your other settings go to your other devices too.")));
+            super::widgets::link_label(ui, muted(t("Cloud sync is on: these calendar syncs, their sign-ins (in the encrypted file) and your other settings go to your other devices too.")));
         }
         ui.add_space(4.0);
         let mut adopt = self.data.settings.calendar_events_as_tasks;
@@ -1160,7 +1160,7 @@ impl App {
                 ui.vertical(|ui| {
                     ui.radio_value(&mut adopt, false, t("Show them beside the tasks"));
                     ui.radio_value(&mut adopt, true, t("Every event is a task"));
-                    ui.label(muted(t("Every event is a task: events in synced calendars become tasks, and every task with a date is an event, all day when it has no time. Ticking a task off keeps its event.")));
+                    super::widgets::link_label(ui, muted(t("Every event is a task: events in synced calendars become tasks, and every task with a date is an event, all day when it has no time. Ticking a task off keeps its event.")));
                 });
                 ui.end_row();
 
@@ -1173,7 +1173,7 @@ impl App {
                         ui.add(egui::DragValue::new(&mut ahead).range(1..=730));
                         ui.label(t("days ahead"));
                     });
-                    ui.label(muted(t("Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.")));
+                    super::widgets::link_label(ui, muted(t("Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.")));
                 });
                 ui.end_row();
 
@@ -1183,7 +1183,7 @@ impl App {
                         ui.add(egui::DragValue::new(&mut delay).range(1..=600));
                         ui.label(t("seconds without edits"));
                     });
-                    ui.label(muted(t("Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.")));
+                    super::widgets::link_label(ui, muted(t("Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.")));
                 });
                 ui.end_row();
             });
@@ -1245,7 +1245,7 @@ impl App {
                     Kind::Event => tn!("{n} task in the calendar", "{n} tasks in the calendar", c.links.len() as i64),
                     Kind::Todo => tn!("{n} task in the to-do list", "{n} tasks in the to-do list", c.links.len() as i64),
                 };
-                ui.label(muted(&format!("{line} {what}.")));
+                super::widgets::link_label(ui, muted(&format!("{line} {what}.")));
                 let signin = status.error.as_deref() == Some(t("The server refused the user name or password."));
                 if let Some(e) = &status.error {
                     let e = if signin && service == Service::Google {
@@ -1253,7 +1253,7 @@ impl App {
                     } else {
                         e.as_str()
                     };
-                    ui.label(egui::RichText::new(e).color(p.accent_text));
+                    super::widgets::link_label(ui, egui::RichText::new(e).color(p.accent_text));
                 }
                 ui.horizontal(|ui| {
                     if ui.button(t("Sync now")).clicked() {
@@ -1346,7 +1346,7 @@ impl App {
                                 });
                                 choose_file = ui.button(t("Choose file…")).clicked();
                             });
-                            ui.label(muted(service.help()));
+                            super::widgets::link_label(ui, muted(service.help()));
                         });
                         ui.end_row();
                     }
@@ -1359,7 +1359,7 @@ impl App {
                                     .desired_width(260.0)
                                     .id(Id::unique("caldav-user")),
                             );
-                            ui.label(muted(service.help()));
+                            super::widgets::link_label(ui, muted(service.help()));
                         });
                         ui.end_row();
                         ui.label(t("App password"));
@@ -1380,7 +1380,7 @@ impl App {
                                     .desired_width(360.0)
                                     .id(Id::unique("caldav-google-calendar")),
                             );
-                            ui.label(muted(t("Your main calendar is found by itself. For others, tick them at calendar.google.com/calendar/u/0/syncselect and paste their IDs here (Google Calendar → Settings → the calendar → Integrate calendar → Calendar ID).")));
+                            super::widgets::link_label(ui, muted(t("Your main calendar is found by itself. For others, tick them at calendar.google.com/calendar/u/0/syncselect and paste their IDs here (Google Calendar → Settings → the calendar → Integrate calendar → Calendar ID).")));
                             ui.horizontal(|ui| {
                                 ui.hyperlink_to(t("Make an app password"), "https://myaccount.google.com/apppasswords");
                                 ui.hyperlink_to(t("Choose calendars to sync"), "https://calendar.google.com/calendar/u/0/syncselect");
@@ -1397,7 +1397,7 @@ impl App {
                                     .desired_width(360.0)
                                     .id(Id::unique("caldav-server")),
                             );
-                            ui.label(muted(service.help()));
+                            super::widgets::link_label(ui, muted(service.help()));
                         });
                         ui.end_row();
                         ui.label(t("User name"));
@@ -1491,7 +1491,7 @@ impl App {
             } else {
                 e.as_str()
             };
-            ui.label(egui::RichText::new(e).color(p.accent_text));
+            super::widgets::link_label(ui, egui::RichText::new(e).color(p.accent_text));
         }
 
         let Some(found) = self.caldav_ui.found.clone() else {
@@ -1510,7 +1510,7 @@ impl App {
                 ui.label(t("Calendar"));
                 ui.vertical(|ui| {
                     if found.calendars.is_empty() {
-                        ui.label(muted(t("This account has no calendar Dolisty can write to yet.")));
+                        super::widgets::link_label(ui, muted(t("This account has no calendar Dolisty can write to yet.")));
                     }
                     for (i, cal) in found.calendars.iter().enumerate() {
                         let holds = match (cal.events, cal.todos) {
@@ -1542,17 +1542,17 @@ impl App {
                     if service == Service::Google {
                         kind = Kind::Event;
                         ui.label(t("Events in the calendar"));
-                        ui.label(muted(t("Google Calendar keeps all-day, timed and multi-day events, not to-dos.")));
+                        super::widgets::link_label(ui, muted(t("Google Calendar keeps all-day, timed and multi-day events, not to-dos.")));
                         return;
                     }
                     ui.add_enabled_ui(cal.is_some_and(|c| c.events), |ui| {
                         ui.radio_value(&mut kind, Kind::Event, t("Events in the calendar"));
                     });
-                    ui.label(muted(t("For Apple, Google, Outlook and other calendars. Ticking a task off takes it out of the calendar.")));
+                    super::widgets::link_label(ui, muted(t("For Apple, Google, Outlook and other calendars. Ticking a task off takes it out of the calendar.")));
                     ui.add_enabled_ui(cal.is_some_and(|c| c.todos), |ui| {
                         ui.radio_value(&mut kind, Kind::Todo, t("To-dos, with their tick"));
                     });
-                    ui.label(muted(t("For Nextcloud Tasks, Thunderbird, Tasks.org, Fantastical and others. To-dos made there come here too.")));
+                    super::widgets::link_label(ui, muted(t("For Nextcloud Tasks, Thunderbird, Tasks.org, Fantastical and others. To-dos made there come here too.")));
                     if kind == Kind::Todo {
                         ui.checkbox(&mut only_dated, t("Only tasks with a date"));
                     }
@@ -1584,7 +1584,7 @@ impl App {
         if service == Service::Google && !found.calendars.is_empty() {
             to_projects = self.google_map_ui(ui, &found.calendars);
         }
-        ui.label(muted(t("Tasks already in the calendar are matched, not doubled. The sign-in stays on this computer.")));
+        super::widgets::link_label(ui, muted(t("Tasks already in the calendar are matched, not doubled. The sign-in stays on this computer.")));
         if to_projects {
             self.google_start_map(&found.calendars);
             return;

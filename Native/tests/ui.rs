@@ -534,6 +534,46 @@ fn notes_subtasks_files_and_comments_share_one_page() {
     assert!(t.has_text("Write the voice chapter"));
 }
 
+/// The web addresses the last frame asked to open.
+fn opened(t: &T) -> Vec<String> {
+    t.h.output()
+        .platform_output
+        .commands
+        .iter()
+        .filter_map(|c| match c {
+            egui::OutputCommand::OpenUrl(u) => Some(u.url.clone()),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn a_link_in_notes_opens_and_the_rest_of_the_notes_edits() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    t.app()
+        .data
+        .tasks
+        .iter_mut()
+        .find(|x| x.id == id)
+        .unwrap()
+        .notes = "dolisty.app/brand\n\nRead the brief first.".into();
+    t.click("Finish the brand book");
+    assert!(t.app().detail.as_ref().unwrap().preview);
+    // A click on the address opens it and leaves the notes as they read.
+    t.h.get_by_label("dolisty.app/brand").click();
+    t.h.step();
+    assert_eq!(opened(&t), vec!["https://dolisty.app/brand".to_string()]);
+    t.steps();
+    assert!(t.app().detail.as_ref().unwrap().preview);
+    // A click elsewhere in the notes edits them.
+    t.h.get_by_label("Read the brief first.").click();
+    t.h.step();
+    assert!(opened(&t).is_empty());
+    t.steps();
+    assert!(!t.app().detail.as_ref().unwrap().preview);
+}
+
 #[test]
 fn a_subtask_added_on_the_task_page_lands_under_it() {
     let mut t = start();

@@ -314,7 +314,8 @@ impl App {
     }
 
     pub(crate) fn muted(&self, ui: &mut Ui, text: &str) {
-        ui.label(
+        super::widgets::link_label(
+            ui,
             egui::RichText::new(text)
                 .font(theme::body(12.0))
                 .color(self.pal.muted),
