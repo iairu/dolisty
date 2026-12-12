@@ -26,7 +26,7 @@ Preview locally with any static server, for example `python3 -m http.server -d w
 
 Deploy: a Vercel project with **Root Directory** set to `website` and **Framework Preset** set to Other. No build command or output directory is needed.
 
-Vercel builds only production (pushes to master) and previews of branches with an open pull request into `develop` or `master`. `vercel.json` sets `ignoreCommand` to `Scripts/vercel_ignore_build.mjs`, which asks the GitHub API for the branch's open pull requests and skips every other deployment; Dependabot branches are not deployed at all. Vercel does not deploy again when a pull request is opened, so push once more after opening one to get a preview.
+Vercel builds only production (pushes to master) and previews of feature branches with an open pull request into `develop`. Develop itself, develop → master release pull requests and every other branch get no preview. `vercel.json` sets `ignoreCommand` to `Scripts/vercel_ignore_build.mjs`, which asks the GitHub API for the branch's open pull requests and skips every other deployment; Dependabot branches and develop are not deployed at all. Vercel does not deploy again when a pull request is opened, so push once more after opening one to get a preview.
 
 ## SEO
 
@@ -40,7 +40,19 @@ It prerenders the comparison table into `index.html` (so it reads without JavaSc
 
 It also writes the JSON-LD for the hand-written pages (`feature-gaps`, the letters, `trust`: WebPage, BreadcrumbList and Article) from each page's own title, description, canonical URL and `og:image`, so edit those in the page and run the script. Dates come from git: `datePublished` is the commit that added the file and `dateModified` and the sitemap's `lastmod` are its last commit (today while it has uncommitted changes), so run it just before committing.
 
-Every page has a unique title and description, a canonical URL on dolisty.app, Open Graph and Twitter cards, and one `h1`. Keep titles under about 60 characters and descriptions under about 160. URLs have no trailing slash (`vercel.json` redirects one away) except `/app/`, which needs it for the web app's scope. The site is English only, so `hreflang` lists `en` and `x-default`; add per-language URLs if the site is ever translated.
+Every page has a unique title and description, a canonical URL on dolisty.app, Open Graph and Twitter cards, and one `h1`. Keep titles under about 60 characters and descriptions under about 160. URLs have no trailing slash (`vercel.json` redirects one away) except `/app/`, which needs it for the web app's scope. The home page, `feature-gaps` and the two open letters are translated into 22 languages (see Translations below); each page lists every translation in `hreflang` plus `x-default`. The `vs/*`, `trust`, `brand` and `404` pages are English only.
+
+## Translations
+
+The home page, `feature-gaps.html` and `letters/*.html` are written in English and translated by
+
+```
+node Scripts/website_i18n.mjs            # all languages (website_seo.mjs runs it too)
+node Scripts/website_i18n.mjs de         # one language
+node Scripts/website_i18n.mjs --check    # report missing strings, write nothing
+```
+
+It cuts the English pages into strings (text, inline markup, `alt`/`title`/`aria-label`/`placeholder`, titles and descriptions), writes them to `website-i18n/en.json` and looks each one up in `website-i18n/<code>.json`. Numbers become `{0}`, `{1}` and so on, so a version or a percentage can change without touching the translations. It writes `<slug>.html`, `<slug>/feature-gaps.html` and `<slug>/letters/*.html` (`/de`, `/de/feature-gaps`, ...), keeps links inside the language, sets `lang`, canonical, `hreflang`, `og:locale` and the JSON-LD, and fills the language menu between the `<!--LANG-->` markers. Strings the pages' scripts write go through `T("...")`, which looks them up in the page's `window.I18N`. A string with no translation stays in English, and the menu lists only languages that have a catalog. See `website-i18n/README.md` for how to translate. Never edit the generated pages by hand.
 
 ## Documentation
 

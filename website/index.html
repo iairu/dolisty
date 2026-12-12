@@ -13,6 +13,28 @@
 <meta name="theme-color" content="#E8321F">
 <link rel="canonical" href="https://dolisty.app/">
 <link rel="alternate" hreflang="en" href="https://dolisty.app/">
+<link rel="alternate" hreflang="cs" href="https://dolisty.app/cs">
+<link rel="alternate" hreflang="de" href="https://dolisty.app/de">
+<link rel="alternate" hreflang="es" href="https://dolisty.app/es">
+<link rel="alternate" hreflang="fr" href="https://dolisty.app/fr">
+<link rel="alternate" hreflang="id" href="https://dolisty.app/id">
+<link rel="alternate" hreflang="it" href="https://dolisty.app/it">
+<link rel="alternate" hreflang="hu" href="https://dolisty.app/hu">
+<link rel="alternate" hreflang="nl" href="https://dolisty.app/nl">
+<link rel="alternate" hreflang="pl" href="https://dolisty.app/pl">
+<link rel="alternate" hreflang="pt-BR" href="https://dolisty.app/pt-br">
+<link rel="alternate" hreflang="ro" href="https://dolisty.app/ro">
+<link rel="alternate" hreflang="sk" href="https://dolisty.app/sk">
+<link rel="alternate" hreflang="sv" href="https://dolisty.app/sv">
+<link rel="alternate" hreflang="vi" href="https://dolisty.app/vi">
+<link rel="alternate" hreflang="tr" href="https://dolisty.app/tr">
+<link rel="alternate" hreflang="ru" href="https://dolisty.app/ru">
+<link rel="alternate" hreflang="uk" href="https://dolisty.app/uk">
+<link rel="alternate" hreflang="hi" href="https://dolisty.app/hi">
+<link rel="alternate" hreflang="ja" href="https://dolisty.app/ja">
+<link rel="alternate" hreflang="ko" href="https://dolisty.app/ko">
+<link rel="alternate" hreflang="zh-CN" href="https://dolisty.app/zh-cn">
+<link rel="alternate" hreflang="zh-TW" href="https://dolisty.app/zh-tw">
 <link rel="alternate" hreflang="x-default" href="https://dolisty.app/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -22,6 +44,28 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dolisty">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:title" content="Dolisty: the to-do list where finishing feels like something">
 <meta property="og:description" content="A free, open-source to-do app for Windows, Mac, Linux, Android, iPhone and the browser. Nested tasks, mind maps, board and calendar, habits and karma. No account.">
 <meta property="og:url" content="https://dolisty.app/">
@@ -39,6 +83,7 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lang.css">
 <style>
 :root {
   --red: #E8321F; --red-text: #B8230F; --on-red: #FFFFFF;
@@ -90,6 +135,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .top.scrolled { border-bottom-color: var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 .top nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+/* Links that do not fit (longer words in other languages) drop to a second line, which is clipped. */
+.top nav { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; height: 24px; line-height: 24px; overflow: hidden; }
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
 .top nav a { white-space: nowrap; }
@@ -360,7 +407,10 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   .top .wrap { gap: 12px; }
   .menu-btn { display: flex; order: 3; margin-left: 0; }
   .top .btn.small { margin-left: auto; }
+  .top .lang { margin-left: auto; }
+  .top .lang + .btn.small { margin-left: 0; }
   .top nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column; gap: 0; margin: 0; padding: 8px 18px 16px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px -18px rgba(0,0,0,.35); font-size: 17px; }
+  .top nav { height: auto; line-height: inherit; overflow: visible; flex-wrap: nowrap; justify-content: flex-start; }
   .top nav.open { display: flex; }
   .top nav a { padding: 12px 6px; border-bottom: 1px solid var(--line); color: var(--ink); }
   .top nav a:last-child { border-bottom: 0; }
@@ -479,6 +529,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
       <a href="#letters">Letters</a>
       <a href="https://github.com/iairu/dolisty">GitHub</a>
     </nav>
+    <!--LANG--><details class="lang" translate="no"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3c2.3 2.5 3.5 5.5 3.5 9s-1.2 6.5-3.5 9c-2.3-2.5-3.5-5.5-3.5-9s1.2-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>English</span></summary><div class="lang__menu"><p class="lang__title">Language</p><ul><li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/cs" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/de" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es" hreflang="es" lang="es">Español</a></li><li><a href="/fr" hreflang="fr" lang="fr">Français</a></li><li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it" hreflang="it" lang="it">Italiano</a></li><li><a href="/hu" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/nl" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ro" hreflang="ro" lang="ro">Română</a></li><li><a href="/sk" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sv" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/tr" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ru" hreflang="ru" lang="ru">Русский</a></li><li><a href="/uk" hreflang="uk" lang="uk">Українська</a></li><li><a href="/hi" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ja" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-cn" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="/zh-tw" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul></div></details><script>(function(){var d=document.currentScript.previousElementSibling;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script><!--/LANG-->
     <a class="btn primary small" href="#download"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
   </div>
 </header>
@@ -892,6 +943,8 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
 
 <script>
 (function () {
+  // T() translates a string on the translated pages (Scripts/website_i18n.mjs); here it returns it as is.
+  var T = window.T || function (s) { return s; };
   var REPO = "iairu/dolisty";
   var RELEASES = "https://github.com/" + REPO + "/releases";
 
@@ -915,11 +968,11 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
 
   // Quick add demo
   var examples = [
-    { parts: [["Buy oat milk ", ""], ["tmrw", "tok-d"], [" ", ""], ["@errands", "tok-t"]], title: "Buy oat milk", ring: "", chips: [["@errands", "var(--p2)"]], when: "Tomorrow" },
-    { parts: [["Ship release notes ", ""], ["fri 3pm", "tok-d"], [" ", ""], ["p1", "tok-p"], [" ", ""], ["#Launch", "tok-h"]], title: "Ship release notes", ring: "p1", chips: [["Launch", "var(--muted)"]], when: "Fri 3:00 PM" },
-    { parts: [["Water the plants ", ""], ["every 3 days", "tok-r"], [" ", ""], ["@home", "tok-t"]], title: "Water the plants", ring: "", chips: [["Every 3 days", "var(--p3)"], ["@home", "var(--p2)"]], when: "Today" },
-    { parts: [["Weekly review ", ""], ["every friday 4pm", "tok-r"], [" ", ""], ["p2", "tok-p"]], title: "Weekly review", ring: "p2", chips: [["Every Fri at 4 PM", "var(--p3)"]], when: "Fri 4:00 PM" },
-    { parts: [["Write the report ", ""], ["tmrw", "tok-d"], [" ", ""], ["{friday}", "tok-dl"], [" ", ""], ["for 1h30m", "tok-du"]], title: "Write the report", ring: "", chips: [["Deadline Fri", "var(--red-text)"], ["1h 30m", "var(--muted)"]], when: "Tomorrow" }
+    { parts: [[T("Buy oat milk") + " ", ""], ["tmrw", "tok-d"], [" ", ""], ["@errands", "tok-t"]], title: T("Buy oat milk"), ring: "", chips: [["@errands", "var(--p2)"]], when: T("Tomorrow") },
+    { parts: [[T("Ship release notes") + " ", ""], ["fri 3pm", "tok-d"], [" ", ""], ["p1", "tok-p"], [" ", ""], ["#Launch", "tok-h"]], title: T("Ship release notes"), ring: "p1", chips: [["Launch", "var(--muted)"]], when: T("Fri 3:00 PM") },
+    { parts: [[T("Water the plants") + " ", ""], ["every 3 days", "tok-r"], [" ", ""], ["@home", "tok-t"]], title: T("Water the plants"), ring: "", chips: [[T("Every 3 days"), "var(--p3)"], ["@home", "var(--p2)"]], when: T("Today") },
+    { parts: [[T("Weekly review") + " ", ""], ["every friday 4pm", "tok-r"], [" ", ""], ["p2", "tok-p"]], title: T("Weekly review"), ring: "p2", chips: [[T("Every Fri at 4 PM"), "var(--p3)"]], when: T("Fri 4:00 PM") },
+    { parts: [[T("Write the report") + " ", ""], ["tmrw", "tok-d"], [" ", ""], ["{friday}", "tok-dl"], [" ", ""], ["for 1h30m", "tok-du"]], title: T("Write the report"), ring: "", chips: [[T("Deadline Fri"), "var(--red-text)"], ["1h 30m", "var(--muted)"]], when: T("Tomorrow") }
   ];
   var qtext = document.getElementById("qtext"), qres = document.getElementById("qresult");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -956,22 +1009,22 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
 
   // Views tabs
   var views = {
-    upcoming: ["List", "Today, Upcoming, Inbox, Someday and your saved filters, grouped by date, project, section or priority. Overdue tasks rise to the top, and subtasks fold under their parent."],
-    board: ["Board", "Columns by date, section or project. Drag a card across to reschedule or move it. Add a task straight into any column."],
-    calendar: ["Calendar", "A month to see what's coming, and a week with hourly slots and an all-day row. Drop a task on an hour to schedule it, or double-click a slot to add one."],
-    matrix: ["Priority matrix", "Important and urgent, sorted into four boxes: do first, schedule, fit in, later. Drag a task to another box and its priority or date changes to match."],
-    timeline: ["Timeline", "Five weeks of tasks as bars, grouped by project. Drag a bar to shift its dates."],
-    plan: ["Plan my day", "Steps through late, due and important undated tasks one at a time. Send each to Today, Tomorrow, Next week or Someday, mark it done, or skip it."],
-    task: ["Task window", "Priority, date, time, repeat, deadline, length, reminders and project on the left. Notes, subtasks with a progress bar, files and comments on the right, and the mind map one tab away."]
+    upcoming: [T("List"), T("Today, Upcoming, Inbox, Someday and your saved filters, grouped by date, project, section or priority. Overdue tasks rise to the top, and subtasks fold under their parent.")],
+    board: [T("Board"), T("Columns by date, section or project. Drag a card across to reschedule or move it. Add a task straight into any column.")],
+    calendar: [T("Calendar"), T("A month to see what's coming, and a week with hourly slots and an all-day row. Drop a task on an hour to schedule it, or double-click a slot to add one.")],
+    matrix: [T("Priority matrix"), T("Important and urgent, sorted into four boxes: do first, schedule, fit in, later. Drag a task to another box and its priority or date changes to match.")],
+    timeline: [T("Timeline"), T("Five weeks of tasks as bars, grouped by project. Drag a bar to shift its dates.")],
+    plan: [T("Plan my day"), T("Steps through late, due and important undated tasks one at a time. Send each to Today, Tomorrow, Next week or Someday, mark it done, or skip it.")],
+    task: [T("Task window"), T("Priority, date, time, repeat, deadline, length, reminders and project on the left. Notes, subtasks with a progress bar, files and comments on the right, and the mind map one tab away.")]
   };
   var vImg = document.getElementById("view-img"), vDark = document.getElementById("view-dark");
   function show(v) {
     document.getElementById("view-title").textContent = views[v][0];
     document.getElementById("view-text").textContent = views[v][1];
-    vImg.alt = "Dolisty " + views[v][0] + " view";
+    vImg.alt = T("Dolisty {view} view").replace("{view}", views[v][0]);
     vImg.style.opacity = .35;
-    vDark.srcset = "assets/shots/" + v + "-dark.webp";
-    vImg.src = "assets/shots/" + v + "-light.webp";
+    vDark.srcset = "/assets/shots/" + v + "-dark.webp";
+    vImg.src = "/assets/shots/" + v + "-light.webp";
     vImg.onload = function () { vImg.style.opacity = 1; };
     document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.view === v)); });
   }
@@ -980,7 +1033,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   Object.keys(views).forEach(function (v) { var i = new Image(); i.src = "assets/shots/" + v + (matchMedia("(prefers-color-scheme: dark)").matches ? "-dark" : "-light") + ".webp"; });
 
   // Themes
-  var T = [
+  var THEMES = [
     ["Dolisty Light", "#FFFFFF", "#1C1718", "#E8321F"], ["Dolisty Dark", "#171313", "#F4EEEE", "#FF5B47"],
     ["Nord", "#2E3440", "#ECEFF4", "#88C0D0"], ["Dracula", "#282A36", "#F8F8F2", "#FF79C6"],
     ["Solarized", "#FDF6E3", "#073642", "#B5490F"], ["Sepia", "#F8F1E3", "#3B2F25", "#9A4A1F"],
@@ -992,7 +1045,7 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
     ["Retro 98", "#C0C0C0", "#000000", "#000080", "retro"], ["Retro XP", "#D6DFF7", "#000000", "#1C4FC4"],
     ["Classic 2012", "#E9EBEE", "#1D2129", "#3B5998"], ["Ponyhoof", "#FFF6FB", "#3A1F33", "#B0368A"]
   ];
-  document.getElementById("themes-grid").innerHTML = T.map(function (t) {
+  document.getElementById("themes-grid").innerHTML = THEMES.map(function (t) {
     return '<div class="theme' + (t[4] ? " " + t[4] : "") + '" style="background:' + t[1] + ";color:" + t[2] + ";--a:" + t[3] + '"><div class="rows" aria-hidden="true"><i></i><i></i><i></i></div><span>' + t[0] + "</span></div>";
   }).join("");
 
@@ -1082,23 +1135,23 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   var order = APPS.map(function (a, i) { return i; }).sort(function (a, b) { return score(b) - score(a); });
   var barsEl = document.getElementById("cBars");
   barsEl.innerHTML = order.map(function (i) {
-    return '<div class="cbar' + (i === 0 ? " me" : "") + '"><span class="nm">' + APPS[i] + '</span><span class="track" title="' + cnt(i, "y") + " yes, " + cnt(i, "p") + ' partly"><i class="y" data-w="' + (cnt(i, "y") / N * 100) + '" style="width:0"></i><i class="p" data-w="' + (cnt(i, "p") / N * 50) + '" style="width:0"></i></span><span class="v">' + Math.round(score(i) / N * 100) + "%</span></div>";
+    return '<div class="cbar' + (i === 0 ? " me" : "") + '"><span class="nm">' + APPS[i] + '</span><span class="track" title="' + T(cnt(i, "y") + " yes, " + cnt(i, "p") + " partly") + '"><i class="y" data-w="' + (cnt(i, "y") / N * 100) + '" style="width:0"></i><i class="p" data-w="' + (cnt(i, "p") / N * 50) + '" style="width:0"></i></span><span class="v">' + Math.round(score(i) / N * 100) + "%</span></div>";
   }).join("");
   var grow = function () { barsEl.querySelectorAll("i[data-w]").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); };
   if ("IntersectionObserver" in window && !reduce) {
     var bo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { grow(); bo.disconnect(); } }, { threshold: .3 });
     bo.observe(barsEl);
   } else grow();
-  var L = { y: "Has it", p: "Partly", n: "Missing" };
+  var L = { y: T("Has it"), p: T("Partly"), n: T("Missing") };
   var HEAD = { "TickTick": "Tick&shy;Tick", "Things 3": "Things 3", "MS To Do": "MS To Do" };
-  document.getElementById("cHead").innerHTML = "<th>Feature</th>" + APPS.map(function (a, i) { return '<th class="c' + (i === 0 ? " me" : "") + '">' + (HEAD[a] || a) + "</th>"; }).join("");
+  document.getElementById("cHead").innerHTML = "<th>" + T("Feature") + "</th>" + APPS.map(function (a, i) { return '<th class="c' + (i === 0 ? " me" : "") + '">' + (HEAD[a] || a) + "</th>"; }).join("");
   var lead = function (r) { return r.s[0] === "y" && r.s.slice(1).split("").filter(function (x) { return x === "y"; }).length <= 1; };
   var F = "all";
   var drawCmp = function () {
     var out = "", last = "";
     rows.filter(function (r) { return F === "all" || (F === "miss" ? r.s[0] !== "y" : lead(r)); }).forEach(function (r) {
-      if (r.c !== last) { out += '<tr class="cat"><td colspan="7">' + r.c + "</td></tr>"; last = r.c; }
-      out += '<tr><td class="f">' + r.n + (r.nw ? '<span class="new">new in 0.4</span>' : "") + (r.note ? "<small>" + r.note + "</small>" : "") + "</td>" +
+      if (r.c !== last) { out += '<tr class="cat"><td colspan="7">' + T(r.c) + "</td></tr>"; last = r.c; }
+      out += '<tr><td class="f">' + T(r.n) + (r.nw ? '<span class="new">' + T("new in 0.4") + "</span>" : "") + (r.note ? "<small>" + T(r.note) + "</small>" : "") + "</td>" +
         r.s.split("").map(function (k, i) { return '<td class="c' + (i === 0 ? " me" : "") + '"><i class="dot ' + k + '" role="img" aria-label="' + APPS[i] + ": " + L[k] + '" title="' + L[k] + '"></i></td>'; }).join("") + "</tr>";
     });
     document.getElementById("cBody").innerHTML = out;
@@ -1115,13 +1168,13 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
   var plat = os && document.querySelector('.plat[data-os="' + os + '"]');
   if (plat) plat.classList.add("mine");
   var heroLabel = document.getElementById("hero-dl-label");
-  if (os === "windows") heroLabel.textContent = "Download for Windows";
-  if (os === "linux") heroLabel.textContent = "Download for Linux";
-  if (os === "mac") heroLabel.textContent = "Download for Mac";
+  if (os === "windows") heroLabel.textContent = T("Download for Windows");
+  if (os === "linux") heroLabel.textContent = T("Download for Linux");
+  if (os === "mac") heroLabel.textContent = T("Download for Mac");
 
   // Latest dolisty-v* release from GitHub
   var ver = document.getElementById("dl-ver");
-  function link(href, label, cls) { return '<a class="btn ' + cls + ' small" href="' + href + '">' + label + "</a>"; }
+  function link(href, label, cls) { return '<a class="btn ' + cls + ' small" href="' + href + '">' + T(label) + "</a>"; }
   fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
@@ -1135,18 +1188,19 @@ table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; }
       if (apk) document.getElementById("dl-android").innerHTML = link(apk, "Get .apk", "primary");
       var dmg = find(/mac.*\.dmg$/i), dmgZip = find(/mac.*\.zip$/i), ipa = find(/\.ipa$/i);
       if (dmg || dmgZip) document.getElementById("dl-mac").innerHTML = link(dmg || dmgZip, "Get .dmg", "primary") + (dmg && dmgZip ? link(dmgZip, ".zip", "ghost") : "");
-      if (ipa) document.getElementById("dl-ios").innerHTML = link(ipa, "Get .ipa", "primary") + '<a class="btn ghost small" href="https://github.com/iairu/dolisty/blob/master/Mobile/README.md#iphone-without-a-mac">How to install</a>';
+      if (ipa) document.getElementById("dl-ios").innerHTML = link(ipa, "Get .ipa", "primary") + '<a class="btn ghost small" href="https://github.com/iairu/dolisty/blob/master/Mobile/README.md#iphone-without-a-mac">' + T("How to install") + "</a>";
       document.getElementById("dl-linux").innerHTML = (app ? link(app, "AppImage", "primary") : link(rel.html_url, "AppImage", "primary")) + (deb ? link(deb, ".deb", "ghost") : "");
-      var date = new Date(rel.published_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
-      var hv = document.getElementById("hero-ver"); if (hv) hv.textContent = "Version " + v;
-      ver.innerHTML = "Version " + esc(v) + " · " + esc(date) + ' · <a href="' + rel.html_url + '">Release notes</a>';
+      var date = new Date(rel.published_at).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" });
+      var hv = document.getElementById("hero-ver"); if (hv) hv.textContent = T("Version " + v);
+      ver.innerHTML = T("Version " + esc(v)) + " · " + esc(date) + ' · <a href="' + rel.html_url + '">' + T("Release notes") + "</a>";
+      ver.dataset.live = "1";
       var hero = document.getElementById("hero-dl");
       if (os === "windows" && msi) hero.href = msi;
       if (os === "linux" && app) hero.href = app;
       if (os === "mac" && (dmgZip || dmg)) hero.href = dmg || dmgZip;
     })
     .catch(function () {
-      if (!/Version/.test(ver.textContent)) ver.innerHTML = '<a href="' + RELEASES + '">See all releases on GitHub</a>';
+      if (!ver.dataset.live && !/\d/.test(ver.textContent)) ver.innerHTML = '<a href="' + RELEASES + '">' + T("See all releases on GitHub") + "</a>";
     });
 })();
 </script>

@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { build as buildTranslations, translatedPages } from "./website_i18n.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "website");
 const SITE = "https://dolisty.app";
@@ -393,12 +394,18 @@ ${footer}
 </html>
 `);
 
-// ---- 6. sitemap ----
+// ---- 6. the translated pages ----
+// The home page, feature gaps and the letters in every language of website-i18n/ (Scripts/website_i18n.mjs).
+buildTranslations();
+
+// ---- 7. sitemap ----
+const PRIORITY = { "/": "0.9", "/feature-gaps": "0.5", "/letters/not-the-best": "0.4", "/letters/take-our-code": "0.4" };
 const pages = [
   ["/", "1.0", "weekly"], ["/app/", "0.8", "weekly"],
   ...C.map((c) => [`/vs/${c.slug}`, "0.7", "monthly"]),
   ["/feature-gaps", "0.6", "monthly"], ["/letters/not-the-best", "0.5", "yearly"], ["/letters/take-our-code", "0.5", "yearly"],
   ["/brand", "0.4", "yearly"], ["/trust", "0.4", "yearly"],
+  ...translatedPages().map((t) => [t.path, PRIORITY[t.path.replace(/^\/[a-z-]+/, "") || "/"] || "0.4", t.path.split("/").length === 2 ? "weekly" : "monthly"]),
   // The docs, built by Scripts/website_docs.mjs (run it first).
   // English at /docs, other languages at /<lang>/docs, each with its own search index.
   ...["", "cs/", "de/", "es/", "fr/", "id/", "it/", "hu/", "nl/", "pl/", "pt-br/", "ro/", "sk/", "sv/", "vi/", "tr/", "ru/", "uk/", "hi/", "ja/", "ko/", "zh-cn/", "zh-tw/"]
