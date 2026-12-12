@@ -14,14 +14,12 @@ use crate::core::caldav::{self as plan, Kind, Remote, Snapshot, Step};
 use crate::core::model::{CalDavLink, CalendarEvent};
 use crate::i18n::t;
 use chrono::{DateTime, Local, Utc};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 /// How often to look for changes made in the calendar.
 const POLL: Duration = Duration::from_secs(60);
-/// How long to wait after an edit before sending it.
-const SETTLE: Duration = Duration::from_secs(3);
 /// Items read per REPORT.
 const BATCH: usize = 50;
 
@@ -521,6 +519,42 @@ async fn list(acc: &Account, calendar: &str) -> Result<HashMap<String, String>, 
         .collect())
 }
 
+/// The events near the window: address → ETag. `None` when the server
+/// cannot query by time (then the whole calendar is listed).
+async fn list_near(
+    acc: &Account,
+    calendar: &str,
+    window: plan::Window,
+) -> Result<Option<HashMap<String, String>>, Failure> {
+    // A day either side, for time zones; the plan looks at the dates itself.
+    let start = window.from - chrono::Duration::days(1);
+    let end = window.to + chrono::Duration::days(2);
+    let body = format!(
+        r#"<?xml version="1.0" encoding="utf-8"?><c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:prop><d:getetag/></d:prop><c:filter><c:comp-filter name="VCALENDAR"><c:comp-filter name="VEVENT"><c:time-range start="{}T000000Z" end="{}T000000Z"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>"#,
+        start.format("%Y%m%d"),
+        end.format("%Y%m%d"),
+    );
+    let (r, at) = dav(acc, "REPORT", calendar, Some("1"), Some(body), &[]).await?;
+    match r.status {
+        207 => {}
+        401 => return Err(status_error("REPORT", &r)),
+        404 => return Err(Failure::Other(t("The calendar is no longer there.").into())),
+        _ => return Ok(None),
+    }
+    let me = canonical(calendar.trim_end_matches('/'));
+    Ok(Some(
+        entries(&r.body)
+            .map_err(Failure::Other)?
+            .into_iter()
+            .filter(|e| e.found && !e.collection)
+            .filter_map(|e| {
+                let url = join(&at, &e.href);
+                (url.trim_end_matches('/') != me).then_some((url, e.etag.unwrap_or_default()))
+            })
+            .collect(),
+    ))
+}
+
 /// Read items: address → (ETag, file).
 async fn read(
     acc: &Account,
@@ -618,6 +652,9 @@ pub struct Config {
     pub kind: Kind,
 }
 
+/// Edits that keep coming are sent at the latest after this many delays.
+const LONGEST_WAIT: u32 = 6;
+
 /// What the Settings page shows.
 #[derive(Clone, Debug, Default)]
 pub struct Status {
@@ -648,7 +685,17 @@ pub struct Outcome {
 struct Shared {
     snap: Snapshot,
     rev: u64,
+    /// The revision the last round sent.
+    sent_rev: u64,
+    /// When the snapshot last changed, and when the oldest edit not yet
+    /// sent was made.
     edited: web_time::Instant,
+    unsent_since: web_time::Instant,
+    /// Rounds run so far, finished or failed.
+    rounds: u64,
+    /// How long edits wait, counted from the last one, before a round
+    /// sends them: a burst of edits goes out once.
+    delay: Duration,
     outcome: Option<Outcome>,
     /// An outcome is out and not yet taken in.
     waiting: bool,
@@ -675,12 +722,17 @@ impl Sync {
     pub fn start(
         config: Config,
         snap: Snapshot,
+        delay: Duration,
         wake: impl Fn() + Send + std::marker::Sync + 'static,
     ) -> Sync {
         let shared = Arc::new(Mutex::new(Shared {
             snap,
             rev: 1,
+            sent_rev: 0,
             edited: web_time::Instant::now(),
+            unsent_since: web_time::Instant::now(),
+            rounds: 0,
+            delay,
             outcome: None,
             waiting: false,
             status: Status {
@@ -694,15 +746,43 @@ impl Sync {
         Sync { config, shared }
     }
 
-    /// The app's tasks as they are now; sent after a short pause.
+    /// The app's tasks as they are now; sent once edits pause for the
+    /// delay.
     pub fn publish(&self, snap: Snapshot) {
         if let Ok(mut s) = self.shared.lock() {
             if s.snap != snap {
                 s.snap = snap;
-                s.rev += 1;
-                s.edited = web_time::Instant::now();
+                s.bump();
             }
         }
+    }
+
+    /// Send what waits now, without the delay (Dolisty is closing). Returns
+    /// the round to wait for (see `rounds`), or `None` when nothing waits.
+    pub fn flush(&self, snap: Snapshot) -> Option<u64> {
+        let mut s = self.shared.lock().ok()?;
+        if s.snap != snap {
+            s.snap = snap;
+            s.bump();
+        }
+        if s.rev == s.sent_rev {
+            return None;
+        }
+        s.poke = true;
+        // A round under way started from older tasks: wait for the next.
+        Some(s.rounds + if s.status.busy { 2 } else { 1 })
+    }
+
+    /// How long edits wait before they are sent.
+    pub fn set_delay(&self, delay: Duration) {
+        if let Ok(mut s) = self.shared.lock() {
+            s.delay = delay;
+        }
+    }
+
+    /// How many rounds ran so far.
+    pub fn rounds(&self) -> u64 {
+        self.shared.lock().map(|s| s.rounds).unwrap_or(u64::MAX)
     }
 
     /// What the last round brought, once.
@@ -716,8 +796,7 @@ impl Sync {
         if let Ok(mut s) = self.shared.lock() {
             s.status.linked = snap.links.len();
             if s.status.error.is_none() && plan::pending(&snap) {
-                s.rev += 1;
-                s.edited = web_time::Instant::now();
+                s.bump();
             }
             s.snap = snap;
             s.waiting = false;
@@ -739,6 +818,34 @@ impl Sync {
     }
 }
 
+impl Shared {
+    /// The tasks changed: a round is due once they settle.
+    fn bump(&mut self) {
+        let now = web_time::Instant::now();
+        if self.rev == self.sent_rev {
+            self.unsent_since = now;
+        }
+        self.rev += 1;
+        self.edited = now;
+    }
+}
+
+/// Whether a round is due. Edits wait until none came for `delay` (or the
+/// oldest has waited `LONGEST_WAIT` delays), and a look at the calendar
+/// waits for them too, so half-made edits are not sent; Sync now and
+/// closing don't wait.
+fn due(
+    poke: bool,
+    unsent: bool,
+    since_edit: Duration,
+    since_first: Duration,
+    since_look: Duration,
+    delay: Duration,
+) -> bool {
+    let settled = !unsent || since_edit >= delay || since_first >= delay * LONGEST_WAIT;
+    poke || (settled && (unsent || since_look >= POLL))
+}
+
 /// Events of other apps, kept between rounds: address → (ETag, events).
 type Foreign = HashMap<String, (String, Vec<CalendarEvent>)>;
 
@@ -747,29 +854,43 @@ async fn run(
     shared: Arc<Mutex<Shared>>,
     wake: Arc<dyn Fn() + Send + std::marker::Sync>,
 ) {
-    let mut sent_rev = 0u64;
     let mut last_look = web_time::Instant::now();
     let mut foreign: Foreign = HashMap::new();
     let mut first = true;
     loop {
-        let (stop, poke, rev, edited, waiting) = match shared.lock() {
-            Ok(s) => (s.stop, s.poke, s.rev, s.edited, s.waiting),
+        let (stop, poke, rev, sent_rev, edited, first_edit, waiting, delay) = match shared.lock() {
+            Ok(s) => (
+                s.stop,
+                s.poke,
+                s.rev,
+                s.sent_rev,
+                s.edited,
+                s.unsent_since,
+                s.waiting,
+                s.delay,
+            ),
             Err(_) => return,
         };
         if stop {
             return;
         }
-        let due =
-            poke || last_look.elapsed() >= POLL || (rev != sent_rev && edited.elapsed() >= SETTLE);
+        let due = due(
+            poke,
+            rev != sent_rev,
+            edited.elapsed(),
+            first_edit.elapsed(),
+            last_look.elapsed(),
+            delay,
+        );
         if waiting || !due {
             sleep(Duration::from_millis(400)).await;
             continue;
         }
-        let snap = match shared.lock() {
+        let (snap, rev) = match shared.lock() {
             Ok(mut s) => {
                 s.poke = false;
                 s.status.busy = true;
-                s.snap.clone()
+                (s.snap.clone(), s.rev)
             }
             Err(_) => return,
         };
@@ -779,6 +900,7 @@ async fn run(
         first = false;
         if let Ok(mut s) = shared.lock() {
             s.status.busy = false;
+            s.rounds += 1;
             match result {
                 Ok((outcome, sent, failed)) => {
                     let received = outcome.steps.len();
@@ -791,7 +913,7 @@ async fn run(
                     s.status.error = failed;
                     s.outcome = Some(outcome);
                     s.waiting = true;
-                    sent_rev = rev;
+                    s.sent_rev = rev;
                 }
                 Err(e) => s.status.error = Some(e.text()),
             }
@@ -811,7 +933,17 @@ async fn round(
 ) -> Result<(Outcome, usize, Option<String>), Failure> {
     let acc = &config.account;
     let kind = config.kind;
-    let listing = list(acc, &config.calendar_url).await?;
+    // With a window, events are listed only near it (to-do lists are
+    // short, and to-dos without a date belong to no time).
+    let near = match snap.window {
+        Some(w) if kind == Kind::Event => list_near(acc, &config.calendar_url, w).await?,
+        _ => None,
+    };
+    let windowed = near.is_some();
+    let mut listing = match near {
+        Some(l) => l,
+        None => list(acc, &config.calendar_url).await?,
+    };
     let mut links: Vec<CalDavLink> = snap
         .links
         .iter()
@@ -825,6 +957,29 @@ async fn round(
         ..snap
     };
 
+    // Tasks near the window whose item the listing left out: moved away
+    // there, or deleted. Read them to tell which.
+    let mut files: HashMap<String, (String, String)> = HashMap::new();
+    if windowed {
+        let near_here: HashSet<&str> = snap
+            .locals
+            .iter()
+            .filter(|l| l.in_window)
+            .map(|l| l.task_id.as_str())
+            .collect();
+        let missing: Vec<String> = links
+            .iter()
+            .filter(|l| near_here.contains(l.task_id.as_str()) && !listing.contains_key(&l.href))
+            .map(|l| l.href.clone())
+            .collect();
+        if !missing.is_empty() {
+            for (href, (etag, text)) in read(acc, &config.calendar_url, &missing).await? {
+                listing.insert(href.clone(), etag.clone());
+                files.insert(href, (etag, text));
+            }
+        }
+    }
+
     // Every event a task: other apps' events are read again, to take in.
     let adopting = snap.adopt && !foreign.is_empty();
     if adopting {
@@ -833,13 +988,14 @@ async fn round(
     // Read what is new or changed (other apps' events only when they change).
     let wanted: Vec<String> = plan::to_fetch(&links, &listing)
         .into_iter()
+        .filter(|h| !files.contains_key(h))
         .filter(|h| {
             foreign
                 .get(h)
                 .is_none_or(|(e, _)| e.is_empty() || Some(e) != listing.get(h))
         })
         .collect();
-    let files = read(acc, &config.calendar_url, &wanted).await?;
+    files.extend(read(acc, &config.calendar_url, &wanted).await?);
     let mut fetched: HashMap<String, (String, Remote)> = HashMap::new();
     let before = foreign.len();
     let mut events_changed = first || adopting;
@@ -1043,6 +1199,24 @@ async fn round(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn edits_wait_for_a_pause() {
+        let d = Duration::from_secs(10);
+        let s = Duration::from_secs;
+        // Nothing waits: only the regular look.
+        assert!(!due(false, false, s(0), s(0), s(5), d));
+        assert!(due(false, false, s(0), s(0), POLL, d));
+        // An edit 2 s ago waits, even past the regular look.
+        assert!(!due(false, true, s(2), s(2), s(5), d));
+        assert!(!due(false, true, s(2), s(20), POLL, d));
+        // Quiet for the delay: sent.
+        assert!(due(false, true, s(10), s(30), s(5), d));
+        // Edits that keep coming are sent at the latest after six delays.
+        assert!(due(false, true, s(1), s(60), s(5), d));
+        // Sync now (and closing) don't wait.
+        assert!(due(true, true, s(0), s(0), s(0), d));
+    }
 
     #[test]
     fn addresses() {

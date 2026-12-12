@@ -1226,5 +1226,12 @@
   "{service} message": "Messaggio {service}",
   "Claude Code": "Claude Code",
   "Copied.": "Copiato.",
-  "Copy settings": "Copia impostazioni"
+  "Copy settings": "Copia impostazioni",
+  "Days kept in step": "Giorni sincronizzati",
+  "days back": "giorni prima",
+  "days ahead": "giorni dopo",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Le sincronizzazioni con Google Calendar e CalDAV leggono e inviano solo attività ed eventi di questi giorni; il resto del calendario resta com’è. Un’attività spostata fuori viene comunque aggiornata lì.",
+  "Send edits after": "Invia le modifiche dopo",
+  "seconds without edits": "secondi senza modifiche",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Più modifiche di seguito vengono inviate una sola volta al server del calendario. Ciò che è ancora in attesa viene inviato alla chiusura di Dolisty."
 }

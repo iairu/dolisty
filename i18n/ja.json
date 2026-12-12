@@ -1140,5 +1140,12 @@
   "{service} message": "{service} メッセージ",
   "Claude Code": "Claude Code",
   "Copied.": "コピーしました。",
-  "Copy settings": "設定をコピー"
+  "Copy settings": "設定をコピー",
+  "Days kept in step": "同期する日数",
+  "days back": "日前まで",
+  "days ahead": "日後まで",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google カレンダーと CalDAV の同期では、この期間のタスクと予定だけを読み書きします。それ以外のカレンダーはそのままです。期間外に移したタスクも、そこで更新されます。",
+  "Send edits after": "編集の送信",
+  "seconds without edits": "秒間編集がなければ送信",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "続けて行った編集はカレンダーサーバーに一度だけ送られます。待っている編集は Dolisty を閉じるときに送られます。"
 }

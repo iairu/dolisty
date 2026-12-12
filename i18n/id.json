@@ -1140,5 +1140,12 @@
   "{service} message": "Pesan {service}",
   "Claude Code": "Claude Code",
   "Copied.": "Disalin.",
-  "Copy settings": "Salin pengaturan"
+  "Copy settings": "Salin pengaturan",
+  "Days kept in step": "Hari yang disinkronkan",
+  "days back": "hari ke belakang",
+  "days ahead": "hari ke depan",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Sinkronisasi Google Kalender dan CalDAV hanya membaca dan mengirim tugas dan acara pada hari-hari ini; bagian kalender lainnya dibiarkan apa adanya. Tugas yang dipindah ke luar rentang ini tetap diperbarui di sana.",
+  "Send edits after": "Kirim perubahan setelah",
+  "seconds without edits": "detik tanpa perubahan",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Beberapa perubahan berturut-turut dikirim ke server kalender sekali saja. Yang masih menunggu dikirim saat Dolisty ditutup."
 }

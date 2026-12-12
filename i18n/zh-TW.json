@@ -1140,5 +1140,12 @@
   "{service} message": "{service} 訊息",
   "Claude Code": "Claude Code",
   "Copied.": "已複製。",
-  "Copy settings": "複製設定"
+  "Copy settings": "複製設定",
+  "Days kept in step": "同步的日期範圍",
+  "days back": "天之前",
+  "days ahead": "天之後",
+  "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google 日曆和 CalDAV 同步只讀取和傳送這段日期內的任務和活動，日曆的其餘部分保持不變。移出該範圍的任務仍會在那裡更新。",
+  "Send edits after": "傳送編輯的時機",
+  "seconds without edits": "秒內無編輯後",
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "連續多次編輯只會向日曆伺服器傳送一次。仍在等待的編輯會在 Dolisty 關閉時傳送。"
 }

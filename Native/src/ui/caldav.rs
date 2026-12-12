@@ -266,9 +266,15 @@ impl App {
         plan::snapshot(&self.data, s, self.today())
     }
 
+    /// How long calendar edits wait before they are sent.
+    fn send_delay(&self) -> Duration {
+        Duration::from_secs(self.data.settings.calendar_send_delay.max(1) as u64)
+    }
+
     /// The tasks as they are now, to every sync that is on.
     pub(crate) fn caldav_publish(&self) {
         for (id, sync) in &self.caldav {
+            sync.set_delay(self.send_delay());
             if let Some(s) = self
                 .data
                 .settings
@@ -373,25 +379,15 @@ impl App {
                 continue;
             };
             let wake = ctx.clone();
-            let sync = caldav::Sync::start(config, self.sync_snapshot(s), move || {
-                wake.request_repaint()
-            });
+            let sync = caldav::Sync::start(
+                config,
+                self.sync_snapshot(s),
+                self.send_delay(),
+                move || wake.request_repaint(),
+            );
             self.caldav.push((id, sync));
         }
-        let outcomes: Vec<(String, caldav::Outcome)> = self
-            .caldav
-            .iter()
-            .filter_map(|(id, s)| s.take().map(|o| (id.clone(), o)))
-            .collect();
-        for (id, outcome) in outcomes {
-            self.caldav_take_in(
-                &id,
-                outcome.steps,
-                outcome.links,
-                &outcome.based_on,
-                outcome.events,
-            );
-        }
+        self.caldav_take_outcomes();
         #[cfg(not(target_arch = "wasm32"))]
         self.live_files_tick();
         // Events of syncs that stopped.
@@ -410,6 +406,75 @@ impl App {
         }
         if !self.caldav.is_empty() || !self.live_files.is_empty() {
             ctx.request_repaint_after(Duration::from_secs(2));
+        }
+    }
+
+    /// Take in what the CalDAV syncs' last rounds brought.
+    fn caldav_take_outcomes(&mut self) {
+        let outcomes: Vec<(String, caldav::Outcome)> = self
+            .caldav
+            .iter()
+            .filter_map(|(id, s)| s.take().map(|o| (id.clone(), o)))
+            .collect();
+        for (id, outcome) in outcomes {
+            self.caldav_take_in(
+                &id,
+                outcome.steps,
+                outcome.links,
+                &outcome.based_on,
+                outcome.events,
+            );
+        }
+    }
+
+    /// Dolisty is closing: send the edits still waiting out their delay,
+    /// for a few seconds at most, and keep what the rounds bring.
+    pub(crate) fn caldav_flush(&mut self) {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            const LIMIT: Duration = Duration::from_secs(8);
+            let start = Instant::now();
+            if self.fixed_now.is_some() {
+                return;
+            }
+            // Live files: write them now.
+            if !self.live_files.is_empty() {
+                for f in self.live_files.values_mut() {
+                    f.poke = true;
+                }
+                self.live_files_tick();
+            }
+            if self.caldav.is_empty() {
+                return;
+            }
+            self.caldav_take_outcomes();
+            let mut waits: Vec<(String, u64)> = Vec::new();
+            for (id, sync) in &self.caldav {
+                let Some(s) = self
+                    .data
+                    .settings
+                    .calendar_syncs
+                    .iter()
+                    .find(|s| s.id == *id)
+                else {
+                    continue;
+                };
+                if let Some(round) = sync.flush(self.sync_snapshot(s)) {
+                    waits.push((id.clone(), round));
+                }
+            }
+            while !waits.is_empty() && start.elapsed() < LIMIT {
+                std::thread::sleep(Duration::from_millis(50));
+                // Taking in lets a sync go on to its next round.
+                self.caldav_take_outcomes();
+                waits.retain(|(id, round)| {
+                    self.caldav
+                        .iter()
+                        .find(|(i, _)| i == id)
+                        .is_some_and(|(_, s)| s.rounds() < *round)
+                });
+            }
+            self.caldav_take_outcomes();
         }
     }
 
@@ -1082,6 +1147,9 @@ impl App {
         }
         ui.add_space(4.0);
         let mut adopt = self.data.settings.calendar_events_as_tasks;
+        let mut back = self.data.settings.calendar_days_back;
+        let mut ahead = self.data.settings.calendar_days_ahead;
+        let mut delay = self.data.settings.calendar_send_delay;
         egui::Grid::new("settings-caldav-mode")
             .num_columns(2)
             .spacing(vec2(24.0, 6.0))
@@ -1093,7 +1161,45 @@ impl App {
                     ui.label(muted(t("Every event is a task: events in synced calendars become tasks, and every task with a date is an event, all day when it has no time. Ticking a task off keeps its event.")));
                 });
                 ui.end_row();
+
+                ui.label(t("Days kept in step"));
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.add(egui::DragValue::new(&mut back).range(0..=365));
+                        ui.label(t("days back"));
+                        ui.add_space(8.0);
+                        ui.add(egui::DragValue::new(&mut ahead).range(1..=730));
+                        ui.label(t("days ahead"));
+                    });
+                    ui.label(muted(t("Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.")));
+                });
+                ui.end_row();
+
+                ui.label(t("Send edits after"));
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.add(egui::DragValue::new(&mut delay).range(1..=600));
+                        ui.label(t("seconds without edits"));
+                    });
+                    ui.label(muted(t("Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.")));
+                });
+                ui.end_row();
             });
+        let s = &self.data.settings;
+        if (back, ahead, delay)
+            != (
+                s.calendar_days_back,
+                s.calendar_days_ahead,
+                s.calendar_send_delay,
+            )
+        {
+            let s = &mut self.data.settings;
+            s.calendar_days_back = back;
+            s.calendar_days_ahead = ahead;
+            s.calendar_send_delay = delay;
+            self.settings_changed();
+            self.caldav_publish();
+        }
         if adopt != self.data.settings.calendar_events_as_tasks {
             self.data.settings.calendar_events_as_tasks = adopt;
             self.settings_changed();
