@@ -1238,3 +1238,45 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     assert!(t.has("Show the file"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn settings_list_their_sections_and_jump_to_one() {
+    let mut t = harness_sized(demo_app(), 1240.0, 800.0);
+    t.app().page = Page::Settings;
+    t.steps();
+    let entry = |t: &T, name: &str, selected: bool| {
+        t.h.query_all_by(|n| {
+            n.role() == Role::Button
+                && n.label().as_deref() == Some(name)
+                && (!selected || n.toggled() == Some(egui::accesskit::Toggled::True))
+        })
+        .next()
+        .is_some()
+    };
+    // The list beside the page names every section, the first one current.
+    assert!(entry(&t, "Appearance", true));
+    assert!(
+        entry(&t, "Danger zone", false),
+        "the last section is listed"
+    );
+    // Picking a section far down scrolls there and marks it.
+    t.h.get_by(|n| n.role() == Role::Button && n.label().as_deref() == Some("Data"))
+        .click();
+    for _ in 0..10 {
+        t.steps();
+    }
+    assert!(entry(&t, "Data", true), "the picked section is current");
+    assert!(!entry(&t, "Appearance", true));
+}
+
+#[test]
+fn narrow_settings_show_sections_above_the_page() {
+    let mut t = start_narrow();
+    t.app().page = Page::Settings;
+    t.steps();
+    assert!(t
+        .h
+        .query_all_by(|n| n.role() == Role::Button && n.label().as_deref() == Some("Preferences"))
+        .next()
+        .is_some());
+}
