@@ -1,6 +1,6 @@
 [package]
 name = "dolisty"
-version = "0.5.8"
+version = "0.5.9"
 edition = "2021"
 description = "Dolisty: a fast, native to-do list with nested tasks, boards, a calendar and karma"
 license = "MIT"
