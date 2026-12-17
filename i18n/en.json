@@ -380,6 +380,7 @@
   "Drag to move. Double-click empty space to add a node. Ctrl+scroll to zoom.": "Drag to move. Double-click empty space to add a node. Ctrl+scroll to zoom.",
   "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.": "Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.",
   "Drop emails to add them as tasks, or exports to import them": "Drop emails to add them as tasks, or exports to import them",
+  "Drop here to make it a task of its own": "Drop here to make it a task of its own",
   "Drop tasks here": "Drop tasks here",
   "Dropbox (Apps folder)": "Dropbox (Apps folder)",
   "Dropbox did not send a sign-in token.": "Dropbox did not send a sign-in token.",

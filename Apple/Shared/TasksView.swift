@@ -439,7 +439,7 @@ struct TasksView: View {
             }
             .contentShape(Rectangle())
             .onDrop(of: [taskDragType], isTargeted: nil) { providers in
-                dropTasks(providers, on: column.target, before: nil)
+                dropOut(providers, on: column.target)
             }
         }
     }

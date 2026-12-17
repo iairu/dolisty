@@ -949,7 +949,13 @@ impl App {
             rect.bottom() - 1.0,
             p.line_stroke(),
         );
-        if response.dnd_hover_payload::<TaskDrag>().is_some() && group.target != Target::Nothing {
+        // A heading takes a task dragged onto it: to its date, priority or
+        // section, and a subtask out of its parent as a task of its own.
+        let takes = |d: &TaskDrag| group.target != Target::Nothing || self.is_subtask(&d.0);
+        if response
+            .dnd_hover_payload::<TaskDrag>()
+            .is_some_and(|d| takes(&d))
+        {
             painter.rect_stroke(
                 rect.shrink2(vec2(16.0, 2.0)),
                 CornerRadius::same(6),
@@ -958,7 +964,9 @@ impl App {
             );
         }
         if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
-            self.act(Action::Drop(drag.0.clone(), group.target.clone()));
+            if takes(&drag) {
+                self.act(Action::DropOut(drag.0.clone(), group.target.clone()));
+            }
         }
         if let Target::Section(Some(section)) = &group.target {
             let (section, label) = (section.clone(), group.label.clone());
@@ -1015,8 +1023,58 @@ impl App {
                         self.task_row(ui, row, true);
                     }
                 }
-                ui.add_space(40.0);
+                self.drop_out_zone(ui);
             });
+    }
+
+    /// Whether a task sits under another one.
+    fn is_subtask(&self, id: &str) -> bool {
+        self.data.task(id).is_some_and(|t| t.parent_id.is_some())
+    }
+
+    /// The room under the list's rows. A subtask dragged here comes out of
+    /// its parent as a task of its own.
+    fn drop_out_zone(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let height = ui.available_height().max(40.0);
+        let (rect, response) =
+            ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::hover());
+        let subtask = |app: &Self, d: &TaskDrag| app.is_subtask(&d.0);
+        let dragging =
+            egui::DragAndDrop::payload::<TaskDrag>(ui.ctx()).is_some_and(|d| subtask(self, &d));
+        if dragging {
+            let side = if self.narrow() { 10.0 } else { 20.0 };
+            let zone = Rect::from_min_size(
+                rect.min + vec2(side, 6.0),
+                vec2(rect.width() - 2.0 * side, 40.0_f32.min(rect.height() - 8.0)),
+            );
+            let hot = response.dnd_hover_payload::<TaskDrag>().is_some();
+            let painter = ui.painter();
+            if hot {
+                painter.rect_filled(zone, CornerRadius::same(6), p.accent.gamma_multiply(0.08));
+            }
+            painter.rect_stroke(
+                zone,
+                CornerRadius::same(6),
+                Stroke::new(
+                    if hot { 1.5 } else { 1.0 },
+                    if hot { p.accent } else { p.line },
+                ),
+                StrokeKind::Inside,
+            );
+            painter.text(
+                zone.center(),
+                Align2::CENTER_CENTER,
+                t("Drop here to make it a task of its own"),
+                theme::body(13.0),
+                if hot { p.accent_text } else { p.muted },
+            );
+        }
+        if let Some(drag) = response.dnd_release_payload::<TaskDrag>() {
+            if subtask(self, &drag) {
+                self.act(Action::DropOut(drag.0.clone(), Target::Nothing));
+            }
+        }
     }
 
     fn empty_state(&mut self, ui: &mut Ui) {

@@ -295,6 +295,7 @@
   "Made {n} tasks from the template.": "テンプレートから {n} 件のタスクを作成しました。",
   "Make a project": "プロジェクトを作成",
   "Make a top-level task": "最上位のタスクにする",
+  "Drop here to make it a task of its own": "ここにドロップすると独立したタスクになります",
   "Mark as not done": "未完了にする",
   "Mark today": "今日に印を付ける",
   "Master Achiever": "マスターアチーバー",

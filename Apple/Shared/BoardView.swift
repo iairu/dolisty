@@ -27,6 +27,18 @@ func dropTasks(_ providers: [NSItemProvider], on target: String, before: String?
     }
 }
 
+/// A task dropped on a list's heading: to the heading's date, priority or
+/// section, and a subtask out of its parent as a task of its own.
+func dropOut(_ providers: [NSItemProvider], on target: String) -> Bool {
+    loadDraggedTask(providers) { id in
+        let model = AppModel.shared
+        var moved = false
+        if !target.isEmpty { moved = model.core.dropOn(id: id, target: target) }
+        if model.core.task(id: id)?.parentId != nil, model.core.setParent(id: id, parentId: nil) { moved = true }
+        if moved { model.changed() }
+    }
+}
+
 /// Columns side by side, one per section (or date, priority, project);
 /// cards are dragged between them and added at the bottom of each.
 struct BoardView: View {

@@ -611,6 +611,7 @@
   "Make a new Dolisty calendar": "יצירת לוח שנה חדש של Dolisty",
   "Make a project": "יצירת פרויקט",
   "Make a top-level task": "הפיכה למשימה ברמה העליונה",
+  "Drop here to make it a task of its own": "שחררו כאן כדי להפוך אותה למשימה עצמאית",
   "Make an app password": "יצירת סיסמת אפליקציה",
   "Make this change; Undo takes it back": "ביצוע השינוי הזה; ביטול מחזיר אותו",
   "Make: start a scenario with Webhooks → Custom webhook, and paste its address.": "Make: מתחילים תרחיש עם Webhooks → Custom webhook ומדביקים את הכתובת שלו.",
