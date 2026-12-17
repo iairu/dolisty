@@ -123,14 +123,14 @@ struct Cipher(ChaCha20Poly1305);
 
 impl Cipher {
     fn new(key: &[u8; 32]) -> Cipher {
-        Cipher(ChaCha20Poly1305::new(Key::from_slice(key)))
+        Cipher(ChaCha20Poly1305::new(&Key::from(*key)))
     }
     fn send(&self, stream: &mut TcpStream, plain: &[u8]) -> Result<(), String> {
         let mut nonce = [0u8; 12];
         getrandom::fill(&mut nonce).map_err(|e| e.to_string())?;
         let sealed = self
             .0
-            .encrypt(Nonce::from_slice(&nonce), plain)
+            .encrypt(&Nonce::from(nonce), plain)
             .map_err(|_| crate::i18n::t("could not encrypt").to_string())?;
         let len = (sealed.len() + 12) as u32;
         let mut frame = Vec::with_capacity(sealed.len() + 16);
@@ -148,8 +148,11 @@ impl Cipher {
         }
         let mut body = vec![0u8; len];
         stream.read_exact(&mut body).map_err(|e| e.to_string())?;
+        let nonce: [u8; 12] = body[..12]
+            .try_into()
+            .map_err(|_| crate::i18n::t("not a Dolisty sync message").to_string())?;
         self.0
-            .decrypt(Nonce::from_slice(&body[..12]), &body[12..])
+            .decrypt(&Nonce::from(nonce), &body[12..])
             .map_err(|_| crate::i18n::t("the other computer has a different sync code").to_string())
     }
 }

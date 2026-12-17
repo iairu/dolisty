@@ -1153,5 +1153,7 @@
   "Export selected to CSV": "将所选项导出为 CSV",
   "No tasks to export in this view.": "此视图中没有可导出的任务。",
   "Save the selected tasks as a CSV file": "将所选任务保存为 CSV 文件",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "将此视图中的任务（或仅所选任务）按显示顺序保存为 CSV 文件"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "将此视图中的任务（或仅所选任务）按显示顺序保存为 CSV 文件",
+  "Added \"{title}\".": "已添加\"{title}\"。",
+  "Open Dolisty once to see today's tasks here.": "打开一次 Dolisty，即可在此查看今天的任务。"
 }

@@ -1280,7 +1280,7 @@ impl App {
                     );
                 });
                 ui.end_row();
-                if crate::hotkey::HAS_TRAY {
+                if crate::hotkey::HAS_TRAY && crate::hotkey::tray_available() {
                     ui.label(t("Closing the window"));
                     ui.checkbox(&mut s.close_to_tray, t("Keep Dolisty running in the tray, for reminders, sync and the shortcut"));
                     ui.end_row();

@@ -313,6 +313,8 @@ pub struct App {
     pub(crate) sync: Option<crate::net::Sync>,
     /// Sync through Dropbox or WebDAV, while it is switched on.
     pub(crate) cloud: Option<crate::cloud::Sync>,
+    /// The calendar feed in the cloud storage, while it is switched on.
+    pub(crate) feed: Option<crate::cloud::feed::Feed>,
     pub cloud_ui: super::cloud::CloudUi,
     /// Calendar syncs with a CalDAV server that are on, by their id.
     pub(crate) caldav: Vec<(String, crate::cloud::caldav::Sync)>,
@@ -421,6 +423,7 @@ impl App {
             tracker: crate::core::sync::Tracker::new(&data),
             sync: None,
             cloud: None,
+            feed: None,
             cloud_ui: Default::default(),
             caldav: Vec::new(),
             live_files: Default::default(),
@@ -591,6 +594,7 @@ impl App {
         }
         self.dirty = false;
         self.write_ics_copy();
+        self.publish_feed();
         self.hooks_fire();
     }
 
@@ -2046,7 +2050,7 @@ impl App {
                 match self.quick_return.take() {
                     Some(true) => {
                         self.hidden = true;
-                        self.window_cmd.push(egui::ViewportCommand::Visible(false));
+                        self.window_cmd.push(crate::hotkey::hide_command());
                     }
                     Some(false) => self.window_cmd.push(egui::ViewportCommand::Minimized(true)),
                     None => {}

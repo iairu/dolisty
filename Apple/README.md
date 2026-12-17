@@ -17,9 +17,10 @@ Built with an older Xcode, they look like any app of that SDK.
 
 ```
 Apple/
-  Dolisty.xcodeproj   the project: "Dolisty iOS", "Dolisty macOS", DolistyTests
+  Dolisty.xcodeproj   the project: "Dolisty iOS" (with "Dolisty Widget"), "Dolisty macOS", DolistyTests
   Shared/             the screens and logic both apps share
-  iOS/                the iPhone/iPad app's entry point, voice capture, Info.plist, icon
+  iOS/                the iPhone/iPad app's entry point, voice capture, Shortcuts, Info.plist, icon
+  Widget/             the Home Screen and Lock Screen widget extension
   macOS/              the Mac app's entry point (three columns, menus, Settings window)
   Core/               the Swift bindings of the Rust core (written by UniFFI, committed)
   Resources/          Localizable.strings for the 23 languages
@@ -43,7 +44,8 @@ Apple/
    later builds only what changed.
 
 3. For a real iPhone, pick your Apple ID's team under Signing & Capabilities
-   of the Dolisty iOS target (Xcode → Settings → Accounts to add it). The
+   of the Dolisty iOS and Dolisty Widget targets (Xcode → Settings →
+   Accounts to add it); both use the App Group `group.app.dolisty.ios`. The
    Mac app is signed "to run locally" and needs no account.
 
 From the command line:
@@ -83,6 +85,15 @@ the task screen, reminders that come with the app closed and a Done button,
 location reminders on iPhone, on-device voice capture on iPhone, Wi-Fi sync
 with your computers, karma, JSON backup), plus:
 
+* **A Today widget** on the Home Screen (small, medium, large) and the
+  Lock Screen (iOS 16+): today's and overdue tasks, a tap opens one, + opens
+  quick add, and from iOS 17 the circle completes a task without opening
+  the app (`Widget/`). The app writes the widget's tasks to an App Group
+  (`group.app.dolisty.ios`) after every change; a sideloading tool that
+  renames the group is followed through the provisioning profile.
+* **Shortcuts and Siri** (iOS 16+, `iOS/Shortcuts.swift`): Add Task (read
+  like quick add), Get Today's Tasks, Complete Task and Show Today, and
+  `dolisty://today`, `dolisty://task/<id>` and `dolisty://add?title=…` links.
 * **Cloud sync through Dropbox or WebDAV** (Settings → Cloud sync): the same
   encrypted sync file and passphrase as the desktop and web apps,
   so an iPhone, a Mac, a Windows PC and the web app all stay the same. The

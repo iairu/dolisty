@@ -109,6 +109,7 @@
 "search" = "検索";
 "search_hint" = "タスクを検索";
 "settings" = "設定";
+"shortcut_added" = "「%1$@」を追加しました。";
 "show_completed" = "完了したタスクを表示";
 "sign_in_again" = "もう一度サインイン";
 "sign_in_dropbox" = "Dropbox でサインイン";
@@ -146,3 +147,4 @@
 "widget_description" = "今日のタスク。丸をタップで完了、+ で追加。";
 "widget_empty" = "今日の残りはありません。";
 "widget_name" = "Dolisty: 今日";
+"widget_open_app" = "Dolisty を一度開くと、ここに今日のタスクが表示されます。";

@@ -109,6 +109,7 @@
 "search" = "搜索";
 "search_hint" = "搜索任务";
 "settings" = "设置";
+"shortcut_added" = "已添加\"%1$@\"。";
 "show_completed" = "显示已完成的任务";
 "sign_in_again" = "重新登录";
 "sign_in_dropbox" = "使用 Dropbox 登录";
@@ -146,3 +147,4 @@
 "widget_description" = "今天的任务。点圆圈完成，点 + 添加。";
 "widget_empty" = "今天没有剩余任务。";
 "widget_name" = "Dolisty：今天";
+"widget_open_app" = "打开一次 Dolisty，即可在此查看今天的任务。";

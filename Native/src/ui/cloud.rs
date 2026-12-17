@@ -5,6 +5,7 @@ use super::app::App;
 use super::pages::heading;
 use super::theme;
 use crate::cloud::{self, Backend, Pkce};
+use crate::core::ics;
 use crate::core::model::CloudSettings;
 use crate::i18n::{t, tf};
 use eframe::egui::{self, vec2, Id, Ui};
@@ -37,6 +38,7 @@ fn own_app_steps() -> Vec<String> {
     let mut steps = vec![
         t("1. In the Dropbox App Console, choose Create app, then Scoped access and App folder. Name it anything without the word Dropbox, for example \"Dolisty sync\" and your name.").to_string(),
         t("2. On the Permissions tab, tick files.content.read and files.content.write, then Submit.").to_string(),
+        t("For a calendar feed with a public link, also tick sharing.read and sharing.write.").to_string(),
     ];
     #[cfg(target_arch = "wasm32")]
     steps.push(tf!(
@@ -57,10 +59,20 @@ impl App {
     /// The cloud sync settings as the sync needs them, or `None` when off.
     pub(crate) fn wanted_cloud(&self) -> Option<cloud::Config> {
         let c = &self.data.settings.cloud;
-        if !c.enabled || c.passphrase.trim().is_empty() {
+        if c.passphrase.trim().is_empty() {
             return None;
         }
-        let backend = match c.provider.as_str() {
+        let backend = self.cloud_backend()?;
+        Some(cloud::Config::own(backend, c.passphrase.clone()))
+    }
+
+    /// Where cloud sync keeps its file, or `None` when it is off.
+    fn cloud_backend(&self) -> Option<Backend> {
+        let c = &self.data.settings.cloud;
+        if !c.enabled {
+            return None;
+        }
+        Some(match c.provider.as_str() {
             "dropbox" if !c.dropbox_token.is_empty() => Backend::Dropbox {
                 refresh_token: c.dropbox_token.clone(),
                 app_key: c.dropbox_app_key.clone(),
@@ -71,8 +83,51 @@ impl App {
                 password: c.webdav_password.clone(),
             },
             _ => return None,
-        };
-        Some(cloud::Config::own(backend, c.passphrase.clone()))
+        })
+    }
+
+    /// The calendar feed's storage, when Settings ask for one.
+    fn wanted_feed(&self) -> Option<Backend> {
+        if !self.data.settings.cloud.feed || self.wanted_cloud().is_none() {
+            return None;
+        }
+        self.cloud_backend()
+    }
+
+    /// Start or stop the calendar feed, and keep the address it found.
+    fn feed_tick(&mut self, ctx: &egui::Context) {
+        let want = self.wanted_feed();
+        if want.as_ref() != self.feed.as_ref().map(|f| &f.backend) {
+            self.feed = None;
+            if let Some(backend) = want {
+                let wake = ctx.clone();
+                let known = self.data.settings.cloud.feed_url.clone();
+                self.feed = Some(cloud::feed::Feed::start(
+                    backend,
+                    ics::export(&self.data),
+                    Some(known),
+                    move || wake.request_repaint(),
+                ));
+            }
+        }
+        let Some(feed) = &self.feed else { return };
+        let status = feed.status();
+        if status.busy {
+            return;
+        }
+        let url = status.url.unwrap_or_default();
+        let found = status.error.is_none() && status.last_upload.is_some();
+        if found && url != self.data.settings.cloud.feed_url {
+            self.data.settings.cloud.feed_url = url;
+            self.settings_changed();
+        }
+    }
+
+    /// After each save: hand the calendar feed the dated tasks as they are.
+    pub(crate) fn publish_feed(&mut self) {
+        if let Some(feed) = &self.feed {
+            feed.publish(&ics::export(&self.data));
+        }
     }
 
     /// Once per frame: start or stop cloud sync, merge what it read, and
@@ -82,7 +137,13 @@ impl App {
             if let Ok(result) = rx.try_recv() {
                 self.cloud_ui.waiting = None;
                 match result {
-                    Ok(settings) => {
+                    Ok(mut settings) => {
+                        // Signing in again keeps the calendar feed as it was.
+                        let old = &self.data.settings.cloud;
+                        settings.feed = old.feed;
+                        if old.provider == settings.provider {
+                            settings.feed_url = old.feed_url.clone();
+                        }
                         self.data.settings.cloud = settings;
                         self.cloud_ui.pkce = None;
                         self.cloud_ui.code.clear();
@@ -98,6 +159,7 @@ impl App {
         if self.fixed_now.is_some() {
             return;
         }
+        self.feed_tick(ctx);
         let want = self.wanted_cloud();
         if want.as_ref() != self.cloud.as_ref().map(|s| &s.config) {
             self.cloud = None;
@@ -348,6 +410,9 @@ impl App {
                 self.cloud_sign_out();
             }
             self.dropbox_code_box(ui);
+            if self.data.settings.cloud.enabled {
+                self.settings_feed(ui);
+            }
             return;
         }
 
@@ -546,6 +611,104 @@ impl App {
         if cancel {
             self.cloud_ui.pkce = None;
             self.cloud_ui.code.clear();
+        }
+    }
+}
+
+impl App {
+    /// Settings → Cloud sync → Calendar feed: the .ics of dated tasks in the
+    /// storage, with a public address calendar apps subscribe to.
+    fn settings_feed(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let muted = |text: &str| {
+            egui::RichText::new(text.to_string())
+                .font(theme::body(12.0))
+                .color(p.muted)
+        };
+        ui.add_space(10.0);
+        ui.label(egui::RichText::new(t("Calendar feed")).strong());
+        ui.label(muted(t("Put an .ics of your dated tasks in the same storage, with a link that Google Calendar, Outlook.com, Apple Calendar or a phone can subscribe to. Changes reach the feed about a minute after you make them; calendar apps read it again every few hours.")));
+        let mut on = self.data.settings.cloud.feed;
+        if ui
+            .checkbox(&mut on, t("Publish a calendar feed"))
+            .on_hover_text(t(
+                "The feed is not encrypted: anyone who has its link can see your dated tasks.",
+            ))
+            .changed()
+        {
+            if !on {
+                // Take the file away, so the link stops showing the tasks.
+                if let Some(backend) = self.feed.as_ref().map(|f| f.backend.clone()) {
+                    cloud::spawn(cloud::feed::remove(backend));
+                }
+                self.data.settings.cloud.feed_url.clear();
+            }
+            self.data.settings.cloud.feed = on;
+            self.settings_changed();
+        }
+        if !self.data.settings.cloud.feed {
+            ui.label(muted(t("Unlike the sync file, the feed is not encrypted: calendar apps must be able to read it. Anyone who has its link can see your dated tasks.")));
+            return;
+        }
+        let status = self.feed.as_ref().map(|f| f.status()).unwrap_or_default();
+        if let Some(e) = &status.error {
+            ui.label(egui::RichText::new(e).color(p.accent_text));
+        }
+        let mut copied = false;
+        let mut again = false;
+        if let Some(url) = &status.url {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(
+                    egui::RichText::new(url)
+                        .font(theme::mono(11.5))
+                        .color(p.text),
+                );
+            });
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(t("Copy link")).clicked() {
+                    ui.ctx().copy_text(url.clone());
+                    copied = true;
+                }
+                if ui.button(t("Add to Google Calendar")).clicked() {
+                    ui.ctx()
+                        .open_url(egui::OpenUrl::new_tab(cloud::feed::google_add(url)));
+                }
+                if ui.button(t("Open in a calendar app")).clicked() {
+                    ui.ctx()
+                        .open_url(egui::OpenUrl::new_tab(cloud::feed::webcal(url)));
+                }
+                if ui.button(t("Upload now")).clicked() {
+                    again = true;
+                }
+            });
+            ui.label(muted(t("In Google Calendar: Other calendars, +, From URL, and paste the link. In Outlook.com: Add calendar, Subscribe from web.")));
+        } else if let Some(file) = &status.file {
+            ui.label(muted(&tf!(
+                "The feed is at {address}. This server offers no public links Dolisty can make: share the file in its web page and subscribe to that link.",
+                address = file
+            )));
+            if ui.button(t("Upload now")).clicked() {
+                again = true;
+            }
+        } else if status.busy || status.error.is_none() {
+            ui.label(muted(t("Uploading the feed…")));
+        } else if ui.button(t("Try again")).clicked() {
+            again = true;
+        }
+        if let Some(at) = status.last_upload {
+            ui.label(muted(&tf!(
+                "Feed updated at {time}.",
+                time = at.format("%H:%M:%S")
+            )));
+        }
+        if again {
+            if let Some(f) = &self.feed {
+                f.publish(&ics::export(&self.data));
+                f.poke();
+            }
+        }
+        if copied {
+            self.toast(t("Copied."));
         }
     }
 }
