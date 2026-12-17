@@ -117,6 +117,26 @@ fn main() -> eframe::Result<()> {
     };
     #[cfg(not(windows))]
     let open_task: Option<String> = None;
+    let demo = std::env::var(DEMO_ENV)
+        .map(|v| !v.is_empty() && v != "0")
+        .unwrap_or(false);
+    let screenshot = std::env::var(SHOT_ENV)
+        .ok()
+        .filter(|v| !v.is_empty())
+        .map(std::path::PathBuf::from);
+    // `dolisty --quick-add`, bound to a key in the desktop's settings:
+    // quick add in the window that is open, or in a new one.
+    let quick_add = args.first().is_some_and(|a| a == dolisty::links::QUICK_ADD_ARG);
+    if quick_add && !demo && screenshot.is_none() && dolisty::links::send(dolisty::links::QUICK_ADD) {
+        return Ok(());
+    }
+    // One Dolisty at a time: started again (from the Start menu, the Dock,
+    // a shortcut or `dolisty` in a terminal) while it runs, perhaps closed
+    // into the tray, it brings that window forward and exits. Demo data and
+    // screenshots run on their own.
+    if !demo && screenshot.is_none() && dolisty::links::show_running() {
+        return Ok(());
+    }
     // Answers to reminders reach Notification Centre's delegate, also the
     // one that started Dolisty: be it before the window opens.
     #[cfg(target_os = "macos")]
@@ -130,13 +150,6 @@ fn main() -> eframe::Result<()> {
     dolisty::win::refresh_shell_icons(
         &store::data_dir().join(format!(".icons-refreshed-{}", env!("CARGO_PKG_VERSION"))),
     );
-    let demo = std::env::var(DEMO_ENV)
-        .map(|v| !v.is_empty() && v != "0")
-        .unwrap_or(false);
-    let screenshot = std::env::var(SHOT_ENV)
-        .ok()
-        .filter(|v| !v.is_empty())
-        .map(std::path::PathBuf::from);
 
     // Windows machines without an OpenGL 2 driver (virtual machines, remote
     // desktop, old graphics drivers) cannot start the first renderer; the
@@ -144,6 +157,7 @@ fn main() -> eframe::Result<()> {
     let start = Start {
         open_task,
         capture,
+        quick_add,
     };
     let result = run(eframe::Renderer::Glow, demo, screenshot.clone(), start.clone());
     #[cfg(windows)]
@@ -170,6 +184,8 @@ struct Start {
     open_task: Option<String>,
     /// A `dolisty:add` link to add as a task.
     capture: Option<String>,
+    /// Started with `--quick-add`.
+    quick_add: bool,
 }
 
 /// What the window shows: the saved tasks, or the demo set.
@@ -200,6 +216,9 @@ fn load(demo: bool, start: Start) -> App {
     }
     if let Some(link) = start.capture.filter(|_| !demo) {
         app.capture_link(&link);
+    }
+    if start.quick_add {
+        app.open_quick_add();
     }
     app
 }

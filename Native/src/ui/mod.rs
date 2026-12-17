@@ -15,6 +15,8 @@ pub mod demo;
 mod detail;
 mod flow;
 mod integrations;
+mod mailbox;
+mod mirror;
 mod more;
 mod notify;
 mod pages;
@@ -43,6 +45,7 @@ pub enum MenuCommand {
     NewProject,
     Import,
     ExportJson,
+    ExportViewCsv,
     CloseWindow,
     Undo,
     Redo,
@@ -125,10 +128,7 @@ impl Window {
                 .get_or_insert_with(|| crate::links::Inbox::listen(ctx.clone()));
             let links = inbox.take();
             if !links.is_empty() {
-                for link in links {
-                    self.app.capture_link(&link);
-                }
-                self.show(ctx);
+                self.take_links(ctx, links);
             }
         }
         // On a Mac: `dolisty:` links, emails opened with Dolisty and text
@@ -145,10 +145,7 @@ impl Window {
         if !demo {
             let links = crate::links::take_requests();
             if !links.is_empty() {
-                for link in links {
-                    self.app.capture_link(&link);
-                }
-                self.show(ctx);
+                self.take_links(ctx, links);
             }
         }
         let hotkeys = self.hotkeys.get_or_insert_with(|| {
@@ -168,13 +165,7 @@ impl Window {
         for event in hotkeys.events() {
             let minimised = ctx.input(|i| i.viewport().minimized.unwrap_or(false));
             match event {
-                crate::hotkey::Event::QuickAdd => {
-                    if self.app.hidden || minimised {
-                        self.app.quick_return = Some(self.app.hidden);
-                    }
-                    self.app.open_quick_add();
-                    self.show(ctx);
-                }
+                crate::hotkey::Event::QuickAdd => self.quick_add(ctx, minimised),
                 crate::hotkey::Event::Show => self.show(ctx),
                 crate::hotkey::Event::Quit | crate::hotkey::Event::Menu(MenuCommand::Quit) => {
                     self.quitting = true;
@@ -202,7 +193,7 @@ impl Window {
             && !demo
         {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
-            ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+            ctx.send_viewport_cmd(crate::hotkey::hide_command());
             self.app.hidden = true;
             self.app.save_now();
         }
@@ -212,11 +203,47 @@ impl Window {
         }
     }
 
+    /// Quick add over whatever is in front, going back out of sight after.
+    fn quick_add(&mut self, ctx: &egui::Context, minimised: bool) {
+        if self.app.hidden || minimised {
+            self.app.quick_return = Some(self.app.hidden);
+        }
+        self.app.open_quick_add();
+        self.show(ctx);
+    }
+
+    /// Links a second Dolisty handed over: pages and text to add, quick
+    /// add (`dolisty --quick-add`), or only a wish to see the window.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn take_links(&mut self, ctx: &egui::Context, links: Vec<String>) {
+        let mut quick = false;
+        for link in links {
+            if link == crate::links::QUICK_ADD {
+                quick = true;
+            } else {
+                self.app.capture_link(&link);
+            }
+        }
+        if quick {
+            let minimised = ctx.input(|i| i.viewport().minimized.unwrap_or(false));
+            self.quick_add(ctx, minimised);
+        } else {
+            self.show(ctx);
+        }
+    }
+
     fn show(&mut self, ctx: &egui::Context) {
         self.app.hidden = false;
         ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
         ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+        // Wayland lets no program raise its own window: ask the desktop to
+        // bring it forward (KDE does; GNOME says Dolisty is ready).
+        if crate::hotkey::wayland() {
+            ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(
+                egui::UserAttentionType::Informational,
+            ));
+        }
     }
 }
 
@@ -379,6 +406,14 @@ pub fn open_page(app: &mut App, page: &str) {
         "integrations-ai" => {
             app.page = crate::ui::Page::Integrations;
             app.data.settings.mcp.enabled = true;
+        }
+        "integrations-email" => {
+            app.page = crate::ui::Page::Integrations;
+            app.integration = connect::Integration::Capture;
+            let m = &mut app.data.settings.mail_inbox;
+            m.enabled = true;
+            m.user = "you@gmail.com".into();
+            m.password = "abcd efgh ijkl mnop".into();
         }
         "integrations-webhooks" => {
             use crate::core::webhook::{self, Webhook};

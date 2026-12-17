@@ -11,6 +11,8 @@
 "allow_notifications" = "Izinkan notifikasi";
 "always_explain" = "Untuk mengingatkanmu saat tiba atau pergi ketika Dolisty ditutup, ponsel harus mengizinkannya memeriksa lokasimu di latar belakang. Di layar berikutnya, pilih \"Izinkan sepanjang waktu\". Dolisty hanya meminta sistem memantau tempat yang kamu atur; lokasimu tidak pernah keluar dari ponsel.";
 "always_title" = "Tetap ingatkan meski Dolisty ditutup?";
+"app_key" = "Kunci aplikasi";
+"app_key_hint" = "Kosong: aplikasi milik Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Kata sandi aplikasi";
 "back" = "Kembali";
@@ -79,6 +81,10 @@
 "notes_hint" = "Catatan";
 "notifications" = "Notifikasi";
 "ok" = "OK";
+"open_app_console" = "Buka Dropbox App Console";
+"own_dropbox_app" = "Gunakan aplikasi Dropbox Anda sendiri";
+"own_dropbox_app_explain" = "Opsional. Dropbox hanya mengizinkan aplikasi baru menautkan sejumlah orang terbatas sampai aplikasi disetujui. Jika masuk gagal karena itu, buat aplikasi Dropbox Anda sendiri dalam beberapa menit; hanya Anda yang akan menggunakannya.";
+"own_dropbox_using" = "Melalui aplikasi Dropbox Anda sendiri (%1$@).";
 "passphrase" = "Frasa sandi";
 "passphrase_explain" = "Gunakan frasa sandi yang sama di setiap perangkat. Tidak ada yang bisa memulihkannya: tanpanya, salinan di cloud tidak bisa dibaca, tetapi tugas di perangkat Anda tetap ada.";
 "passphrase_hint" = "Minimal 8 karakter";
@@ -109,6 +115,7 @@
 "search" = "Cari";
 "search_hint" = "Cari tugas";
 "settings" = "Pengaturan";
+"shortcut_added" = "\"%1$@\" ditambahkan.";
 "show_completed" = "Tampilkan tugas yang selesai";
 "sign_in_again" = "Masuk lagi";
 "sign_in_dropbox" = "Masuk dengan Dropbox";
@@ -146,3 +153,4 @@
 "widget_description" = "Tugas hari ini. Ketuk lingkaran untuk menyelesaikan, + untuk menambah.";
 "widget_empty" = "Tidak ada lagi untuk hari ini.";
 "widget_name" = "Dolisty: Hari ini";
+"widget_open_app" = "Buka Dolisty sekali untuk melihat tugas hari ini di sini.";

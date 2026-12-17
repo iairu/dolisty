@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dolisty.app/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://dolisty.app/assets/shots/today-light.webp</image:loc></image:image>
@@ -25,37 +25,37 @@
   </url>
   <url>
     <loc>https://dolisty.app/vs/todoist</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dolisty.app/vs/ticktick</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dolisty.app/vs/microsoft-to-do</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dolisty.app/vs/things-3</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dolisty.app/vs/any-do</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://dolisty.app/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -85,13 +85,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/cs</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/cs/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -109,13 +109,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/de</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/de/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -133,13 +133,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/es</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/es/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -157,13 +157,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/fr</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/fr/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -181,13 +181,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/id</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/id/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -205,13 +205,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/it</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/it/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -229,13 +229,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/hu</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/hu/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -253,13 +253,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/nl</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/nl/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -277,13 +277,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/pl</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/pl/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -301,13 +301,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/pt-br</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/pt-br/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -325,13 +325,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/ro</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/ro/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -349,13 +349,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/sk</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/sk/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -373,13 +373,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/sv</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/sv/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -397,13 +397,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/vi</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/vi/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -421,13 +421,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/tr</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/tr/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -445,13 +445,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/ru</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/ru/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -469,13 +469,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/uk</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/uk/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -493,13 +493,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/hi</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/hi/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -517,13 +517,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/ja</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/ja/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -541,13 +541,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/ko</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/ko/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -565,13 +565,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/zh-cn</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/zh-cn/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -589,13 +589,13 @@
   </url>
   <url>
     <loc>https://dolisty.app/zh-tw</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://dolisty.app/zh-tw/feature-gaps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -685,7 +685,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -835,7 +835,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/docs/integrations</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -853,7 +853,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/docs/integrations/google-calendar</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -877,7 +877,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/docs/integrations/save-from-other-apps</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1033,7 +1033,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/cs/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1381,7 +1381,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/de/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1729,7 +1729,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/es/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2077,7 +2077,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/fr/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2425,7 +2425,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/id/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2773,7 +2773,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/it/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -3121,7 +3121,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/hu/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -3469,7 +3469,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/nl/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -3817,7 +3817,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/pl/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4165,7 +4165,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/pt-br/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4513,7 +4513,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/ro/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4861,7 +4861,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/sk/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5209,7 +5209,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/sv/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5557,7 +5557,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/vi/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5905,7 +5905,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/tr/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6253,7 +6253,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/ru/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6601,7 +6601,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/uk/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6949,7 +6949,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/hi/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -7297,7 +7297,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/ja/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -7645,7 +7645,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/ko/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -7993,7 +7993,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/zh-cn/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -8341,7 +8341,7 @@
   </url>
   <url>
     <loc>https://dolisty.app/zh-tw/docs/tasks/reminders</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

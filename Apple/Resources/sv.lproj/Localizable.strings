@@ -11,6 +11,8 @@
 "allow_notifications" = "Tillåt aviseringar";
 "always_explain" = "För att påminna dig när du kommer fram eller går medan Dolisty är stängt måste telefonen låta det kontrollera din plats i bakgrunden. Välj ”Tillåt alltid” på nästa skärm. Dolisty ber bara systemet att bevaka platserna du anger; din plats lämnar aldrig telefonen.";
 "always_title" = "Påminna dig även när Dolisty är stängt?";
+"app_key" = "Appnyckel";
+"app_key_hint" = "Tomt: Dolistys egen app";
 "app_name" = "Dolisty";
 "app_password" = "Applösenord";
 "back" = "Tillbaka";
@@ -79,6 +81,10 @@
 "notes_hint" = "Anteckningar";
 "notifications" = "Aviseringar";
 "ok" = "OK";
+"open_app_console" = "Öppna Dropbox App Console";
+"own_dropbox_app" = "Använd en egen Dropbox-app";
+"own_dropbox_app_explain" = "Valfritt. Dropbox låter bara ett begränsat antal personer koppla en ny app tills Dropbox godkänner den. Om inloggningen misslyckas av det skälet kan du skapa en egen Dropbox-app på några minuter; bara du använder den.";
+"own_dropbox_using" = "Via din egen Dropbox-app (%1$@).";
 "passphrase" = "Lösenfras";
 "passphrase_explain" = "Använd samma lösenfras på alla enheter. Ingen kan återställa den: utan den går kopian i molnet inte att läsa, men uppgifterna på dina enheter finns kvar.";
 "passphrase_hint" = "Minst 8 tecken";
@@ -109,6 +115,7 @@
 "search" = "Sök";
 "search_hint" = "Sök uppgifter";
 "settings" = "Inställningar";
+"shortcut_added" = "La till \"%1$@\".";
 "show_completed" = "Visa slutförda uppgifter";
 "sign_in_again" = "Logga in igen";
 "sign_in_dropbox" = "Logga in med Dropbox";
@@ -146,3 +153,4 @@
 "widget_description" = "Dagens uppgifter. Tryck på cirkeln för att slutföra en, + för att lägga till.";
 "widget_empty" = "Inget kvar för idag.";
 "widget_name" = "Dolisty: Idag";
+"widget_open_app" = "Öppna Dolisty en gång för att se dagens uppgifter här.";

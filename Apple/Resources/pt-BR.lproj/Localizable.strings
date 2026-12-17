@@ -11,6 +11,8 @@
 "allow_notifications" = "Permitir notificações";
 "always_explain" = "Para lembrar você ao chegar ou sair enquanto o Dolisty está fechado, o celular precisa deixá-lo verificar sua localização em segundo plano. Na próxima tela, escolha \"Permitir o tempo todo\". O Dolisty só pede ao sistema para observar os locais que você definir; sua localização nunca sai do celular.";
 "always_title" = "Lembrar você mesmo com o Dolisty fechado?";
+"app_key" = "Chave do app";
+"app_key_hint" = "Vazio: o app do próprio Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Senha de app";
 "back" = "Voltar";
@@ -79,6 +81,10 @@
 "notes_hint" = "Notas";
 "notifications" = "Notificações";
 "ok" = "OK";
+"open_app_console" = "Abrir o Dropbox App Console";
+"own_dropbox_app" = "Usar seu próprio app do Dropbox";
+"own_dropbox_app_explain" = "Opcional. O Dropbox deixa um app novo conectar só um número limitado de pessoas até aprová-lo. Se o login falhar por isso, crie seu próprio app do Dropbox em poucos minutos; só você vai usá-lo.";
+"own_dropbox_using" = "Pelo seu próprio app do Dropbox (%1$@).";
 "passphrase" = "Frase secreta";
 "passphrase_explain" = "Use a mesma frase secreta em todos os dispositivos. Ninguém consegue recuperá-la: sem ela, a cópia na nuvem não pode ser lida, mas as tarefas nos seus dispositivos continuam.";
 "passphrase_hint" = "Pelo menos 8 caracteres";
@@ -109,6 +115,7 @@
 "search" = "Buscar";
 "search_hint" = "Buscar tarefas";
 "settings" = "Configurações";
+"shortcut_added" = "\"%1$@\" adicionada.";
 "show_completed" = "Mostrar tarefas concluídas";
 "sign_in_again" = "Entrar novamente";
 "sign_in_dropbox" = "Entrar com o Dropbox";
@@ -146,3 +153,4 @@
 "widget_description" = "As tarefas de hoje. Toque no círculo para concluir uma, + para adicionar.";
 "widget_empty" = "Nada mais para hoje.";
 "widget_name" = "Dolisty: Hoje";
+"widget_open_app" = "Abra o Dolisty uma vez para ver aqui as tarefas de hoje.";

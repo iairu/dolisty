@@ -1,0 +1,162 @@
+name: Dolisty for iPhone
+
+# The native iPhone/iPad app in Apple/ (SwiftUI on the Rust core of
+# Mobile/core): tests on an iPhone simulator and an unsigned .ipa to
+# sideload.
+#
+# Optional. GitHub's Mac runners can take long to be handed out, or never
+# are, so builds.yml runs this beside the release rather than before it: the
+# release, the Mac .dmg and the website links never wait for it, and a
+# failure here does not fail the run. When the .ipa is built on a release
+# run it is added to the release and the website links it.
+#
+# CI does not run on feature branches, feature PRs or pushes to develop:
+# builds.yml runs this only on develop -> master pull requests and on
+# pushes to master.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  ios:
+    name: iPhone (tests and unsigned IPA)
+    timeout-minutes: 90
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/dolisty-v') || github.event_name == 'pull_request'
+    # The newest Apple silicon image (macOS 27 with Xcode 27). GitHub has no
+    # "macos-27" label; its macOS 27 image is labelled by Xcode version.
+    runs-on: xcode-27
+    # Optional: a failure here does not fail the run or block a release.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Mobile/core
+          key: ios
+      - name: Xcode
+        run: xcodebuild -version
+      - name: Tests on a simulator
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcodebuild test -project Dolisty.xcodeproj -scheme "Dolisty iOS" -destination "id=$device" \
+            -skip-testing:DolistyUITests \
+            -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO > xcodebuild-test.log 2>&1 || {
+            grep -E "error:|failed|FAILED" xcodebuild-test.log | head -60
+            tail -60 xcodebuild-test.log
+            exit 1
+          }
+          grep -E "Test (Case|Suite).*(passed|failed)|warning: .*Swift" xcodebuild-test.log | tail -20
+      - name: Screenshots on the simulator
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b > /dev/null
+          app=$(ls -d build/DerivedData/Build/Products/Debug-iphonesimulator/Dolisty.app)
+          xcrun simctl install "$device" "$app"
+          mkdir -p ../screenshots
+          for look in light dark; do
+            xcrun simctl ui "$device" appearance $look
+            sleep 2
+            xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo > /dev/null
+            sleep 8
+            xcrun simctl io "$device" screenshot "../screenshots/ios-$look.png"
+          done
+          xcrun simctl ui "$device" appearance light
+          sleep 2
+          xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask > /dev/null
+          sleep 10
+          xcrun simctl io "$device" screenshot "../screenshots/ios-task.png"
+          xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask -DolistyMindMap > /dev/null
+          sleep 10
+          xcrun simctl io "$device" screenshot "../screenshots/ios-mindmap.png"
+          xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyLists > /dev/null
+          sleep 8
+          xcrun simctl io "$device" screenshot "../screenshots/ios-lists.png"
+      - name: Dropbox sync in the iPhone app
+        working-directory: Apple
+        run: |
+          device=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; print(next(x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v))")
+          python3 Scripts/mock-dropbox.py 9917 2> mock-dropbox.log &
+          sleep 1
+          data=$(xcrun simctl get_app_container "$device" app.dolisty.ios data)
+          out="$data/tmp/cloud-check.txt"
+          rm -f "$out"
+          xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyCloudCheck "$out" -DolistyDropboxServer http://127.0.0.1:9917 > /dev/null
+          for i in $(seq 1 120); do [ -s "$out" ] && break; sleep 1; done
+          cat "$out" || { echo "No answer from the app"; exit 1; }
+          # Dropbox itself answered the made-up sign-in code (so the app
+          # reaches it over TLS), and two devices synced both ways.
+          grep -q '^real-dropbox: Dropbox 4' "$out"
+          grep -q '^a-to-b: ok' "$out"
+          grep -q '^b-to-a: ok' "$out"
+      - name: Unsigned IPA for sideloading
+        working-directory: Apple
+        run: |
+          xcodebuild build -project Dolisty.xcodeproj -scheme "Dolisty iOS" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > xcodebuild-ipa.log 2>&1 || {
+            grep -E "error:" xcodebuild-ipa.log | head -60
+            tail -40 xcodebuild-ipa.log
+            exit 1
+          }
+          tail -3 xcodebuild-ipa.log
+          rm -rf Payload && mkdir -p Payload ../dist
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/Dolisty.app Payload/
+          # The widget rides inside the app. Signed ad hoc with their App
+          # Group, so the tool that signs the app for an iPhone keeps the
+          # group the app and the widget share.
+          test -d Payload/Dolisty.app/PlugIns/DolistyWidget.appex
+          codesign -f -s - --entitlements Widget/DolistyWidget.entitlements Payload/Dolisty.app/PlugIns/DolistyWidget.appex
+          codesign -f -s - --entitlements iOS/Dolisty.entitlements Payload/Dolisty.app
+          /usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' Payload/Dolisty.app/Info.plist
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Payload/Dolisty.app/Info.plist)
+          name="Dolisty-$version-ios-unsigned.ipa"
+          zip -qr "../dist/$name" Payload
+          ls -la ../dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dolisty-ios
+          path: dist/*.ipa
+      # Taps a task in every view of a list (list, board, calendar, matrix,
+      # timeline), a subtask, a mind map node, every page and Settings,
+      # checking each opens and that going back leaves a working screen.
+      # A screenshot of every step lands in screenshots-ios-taps.
+      - name: Tap through the iPhone app (UI tests)
+        working-directory: Apple
+        continue-on-error: true
+        run: |
+          device=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; print(next(x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v))")
+          mkdir -p ../screenshots/taps
+          TEST_RUNNER_SCREENSHOT_DIR="$PWD/../screenshots/taps" xcodebuild test -project Dolisty.xcodeproj -scheme "Dolisty iOS" \
+            -destination "id=$device" -only-testing:DolistyUITests -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO > xcodebuild-uitest.log 2>&1 && ok=1 || ok=0
+          grep -E "error:|Test Case .*(passed|failed)" xcodebuild-uitest.log | head -80
+          ls ../screenshots/taps | head -100
+          if [ "$ok" != 1 ]; then tail -40 xcodebuild-uitest.log; exit 1; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-ios
+          path: screenshots/*.png
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-ios-taps
+          path: screenshots/taps/*.png

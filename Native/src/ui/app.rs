@@ -103,6 +103,8 @@ pub enum Export {
     Csv,
     Ics,
     Outline,
+    /// The tasks of the open view (or only the selected ones) as CSV.
+    ViewCsv,
 }
 
 #[derive(Clone, Debug)]
@@ -126,6 +128,9 @@ pub enum Action {
     Duplicate(String),
     Collapse(String),
     Select(String),
+    /// Shift-click: select every task shown between the last one clicked
+    /// and this one.
+    SelectRange(String),
     ClearSelection,
     Undo,
     Redo,
@@ -245,11 +250,18 @@ pub struct App {
     pub view: View,
     pub page: Page,
     pub mode: Mode,
-    pub group: GroupBy,
-    pub sort: SortBy,
+    /// Subtasks under a task's details show completed ones too, whatever
+    /// the page's choice.
+    pub completed_override: bool,
     pub quick: String,
     pub search: String,
     pub selected: BTreeSet<String>,
+    /// The task last clicked to select or deselect, where a shift-click
+    /// range starts.
+    pub select_anchor: Option<String>,
+    /// The tasks the list (or matrix or board) showed this frame, top to
+    /// bottom, for shift-click ranges.
+    pub shown_rows: Vec<String>,
     pub detail: Option<Detail>,
     pub dialog: Dialog,
     pub dialog_text: String,
@@ -301,6 +313,8 @@ pub struct App {
     pub(crate) sync: Option<crate::net::Sync>,
     /// Sync through Dropbox or WebDAV, while it is switched on.
     pub(crate) cloud: Option<crate::cloud::Sync>,
+    /// The calendar feed in the cloud storage, while it is switched on.
+    pub(crate) feed: Option<crate::cloud::feed::Feed>,
     pub cloud_ui: super::cloud::CloudUi,
     /// Calendar syncs with a CalDAV server that are on, by their id.
     pub(crate) caldav: Vec<(String, crate::cloud::caldav::Sync)>,
@@ -355,6 +369,8 @@ pub struct App {
     pub(crate) hook_seen: Option<crate::core::webhook::Snapshot>,
     /// The integration open on the Integrations page.
     pub integration: super::connect::Integration,
+    /// Email to task: the looks at the mail folder.
+    pub(crate) mail: super::mailbox::MailCheck,
 }
 
 impl App {
@@ -369,11 +385,12 @@ impl App {
             view: View::Inbox,
             page: Page::Tasks,
             mode: Mode::from_id(&settings.default_view),
-            group: GroupBy::from_id(&settings.default_group_by),
-            sort: SortBy::from_id(&settings.default_sort),
+            completed_override: false,
             quick: String::new(),
             search: String::new(),
             selected: BTreeSet::new(),
+            select_anchor: None,
+            shown_rows: Vec::new(),
             detail: None,
             dialog: Dialog::None,
             dialog_text: String::new(),
@@ -406,6 +423,7 @@ impl App {
             tracker: crate::core::sync::Tracker::new(&data),
             sync: None,
             cloud: None,
+            feed: None,
             cloud_ui: Default::default(),
             caldav: Vec::new(),
             live_files: Default::default(),
@@ -436,6 +454,7 @@ impl App {
             assistant: Default::default(),
             hook_seen: None,
             integration: Default::default(),
+            mail: Default::default(),
             data,
         }
     }
@@ -486,6 +505,42 @@ impl App {
         self.touch();
     }
     /// Settings changes are saved but are not undo steps.
+    /// The open page's grouping (its own, or the default one).
+    pub fn group(&self) -> GroupBy {
+        GroupBy::from_id(&self.data.settings.group_for(&self.view.sync_id()))
+    }
+    /// The open page's order (its own, or the default one).
+    pub fn sort(&self) -> SortBy {
+        SortBy::from_id(&self.data.settings.sort_for(&self.view.sync_id()))
+    }
+    /// Whether the open page shows completed tasks.
+    pub fn show_completed(&self) -> bool {
+        self.completed_override || self.data.settings.show_completed_for(&self.view.sync_id())
+    }
+    pub fn set_group(&mut self, group: GroupBy) {
+        if group != self.group() {
+            let key = self.view.sync_id();
+            self.data.settings.view_prefs_mut(&key).group_by = Some(group.id().into());
+            self.settings_changed();
+        }
+    }
+    pub fn set_sort(&mut self, sort: SortBy) {
+        if sort != self.sort() {
+            let key = self.view.sync_id();
+            self.data.settings.view_prefs_mut(&key).sort = Some(sort.id().into());
+            self.settings_changed();
+        }
+    }
+    pub fn set_show_completed(&mut self, show: bool) {
+        let key = self.view.sync_id();
+        self.data.settings.view_prefs_mut(&key).show_completed = Some(show);
+        self.settings_changed();
+    }
+    pub fn toggle_completed(&mut self) {
+        let show = self.show_completed();
+        self.set_show_completed(!show);
+    }
+
     pub fn settings_changed(&mut self) {
         self.data.settings.updated_at = Some(chrono::Utc::now());
         // Remember the last light and the last dark theme for the switch.
@@ -539,6 +594,7 @@ impl App {
         }
         self.dirty = false;
         self.write_ics_copy();
+        self.publish_feed();
         self.hooks_fire();
     }
 
@@ -915,10 +971,28 @@ impl App {
             Action::Collapse(id) => self.edit_quietly(&id, |t| t.collapsed = !t.collapsed),
             Action::Select(id) => {
                 if !self.selected.remove(&id) {
-                    self.selected.insert(id);
+                    self.selected.insert(id.clone());
+                }
+                self.select_anchor = Some(id);
+            }
+            Action::SelectRange(id) => {
+                let range = self
+                    .select_anchor
+                    .as_deref()
+                    .filter(|_| !self.selected.is_empty())
+                    .and_then(|anchor| range_between(&self.shown_rows, anchor, &id));
+                match range {
+                    Some(ids) => self.selected.extend(ids),
+                    None => {
+                        self.selected.insert(id.clone());
+                        self.select_anchor = Some(id);
+                    }
                 }
             }
-            Action::ClearSelection => self.selected.clear(),
+            Action::ClearSelection => {
+                self.selected.clear();
+                self.select_anchor = None;
+            }
             Action::Undo => match self.history.undo(&mut self.data) {
                 Some(label) => {
                     self.touch();
@@ -1156,12 +1230,88 @@ impl App {
                 "ics",
             ),
             Export::Outline => (
-                crate::core::outline::export(&self.data, self.data.settings.show_completed),
+                crate::core::outline::export(&self.data, self.show_completed()),
                 format!("dolisty_tasks_{}.txt", self.today()),
                 "txt",
             ),
+            Export::ViewCsv => {
+                let ids = self.export_ids();
+                if ids.is_empty() {
+                    self.toast(t("No tasks to export in this view."));
+                    return;
+                }
+                let tasks: Vec<&crate::core::model::Task> =
+                    ids.iter().filter_map(|id| self.data.task(id)).collect();
+                (
+                    store::export_csv_tasks(&self.data, &tasks),
+                    format!(
+                        "dolisty_{}_{}.csv",
+                        file_slug(&self.view_title()),
+                        self.today()
+                    ),
+                    "csv",
+                )
+            }
         };
         self.save_file(&name, filter, text.as_bytes());
+    }
+
+    /// The tasks the open view shows, in its order (by its grouping and
+    /// sort, each task followed by its subtasks, folded ones included).
+    pub fn view_task_ids(&self) -> Vec<String> {
+        let groups = self.data.grouped(
+            &self.view,
+            self.group(),
+            self.sort(),
+            self.today(),
+            self.show_completed(),
+        );
+        let mut out = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        fn walk(
+            app: &App,
+            id: &str,
+            depth: usize,
+            out: &mut Vec<String>,
+            seen: &mut std::collections::HashSet<String>,
+        ) {
+            if depth > 12 || app.data.task(id).is_none() || !seen.insert(id.to_string()) {
+                return;
+            }
+            out.push(id.to_string());
+            for child in app.data.children(id) {
+                if child.is_checked && !app.show_completed() {
+                    continue;
+                }
+                walk(app, &child.id, depth + 1, out, seen);
+            }
+        }
+        for group in &groups {
+            for id in &group.task_ids {
+                walk(self, id, 0, &mut out, &mut seen);
+            }
+        }
+        out
+    }
+
+    /// What "Export to CSV" writes: the selected tasks when some are
+    /// selected, otherwise every task in the view; in the view's order.
+    pub fn export_ids(&self) -> Vec<String> {
+        let all = self.view_task_ids();
+        if self.selected.is_empty() {
+            return all;
+        }
+        let mut out: Vec<String> = all
+            .into_iter()
+            .filter(|id| self.selected.contains(id))
+            .collect();
+        // Selected tasks the view no longer shows go last.
+        for id in &self.selected {
+            if !out.contains(id) && self.data.task(id).is_some() {
+                out.push(id.clone());
+            }
+        }
+        out
     }
 
     /// Ask where to keep a file and write it there. In the browser the file
@@ -1310,11 +1460,18 @@ impl App {
             return;
         }
         let script = crate::i18n::current().script;
+        // Arabic and Hebrew: text right to left (set before any text is laid
+        // out again; the fonts below clear the laid-out text).
+        let was_rtl = egui::epaint::text::bidi::rtl_interface();
+        egui::epaint::text::bidi::set_rtl_interface(script.is_rtl());
+        if script.is_rtl() {
+            super::mirror::install(ctx);
+        }
         let had_extra = self.applied_lang.as_ref().is_some_and(|(c, all)| {
             *all || crate::i18n::by_code(c)
                 .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
         });
-        if script != crate::i18n::Script::Bundled || all || had_extra {
+        if script != crate::i18n::Script::Bundled || all || had_extra || was_rtl {
             theme::install_fonts_with(ctx, &theme::scripts_for(script, all));
         }
         self.applied_lang = Some(want);
@@ -1347,6 +1504,7 @@ impl App {
         self.share_tick(ctx);
         self.files_tick();
         self.hooks_tick();
+        self.mail_tick(ctx);
         self.focus_tick(ctx);
         self.plan_day_tick();
         #[cfg(target_arch = "wasm32")]
@@ -1525,10 +1683,7 @@ impl App {
                     self.focus_search = true;
                 }
                 ',' => self.act(Action::GoPage(Page::Settings)),
-                'h' => {
-                    self.data.settings.show_completed = !self.data.settings.show_completed;
-                    self.settings_changed();
-                }
+                'h' => self.toggle_completed(),
                 'n' => self.focus_quick = true,
                 _ => {}
             }
@@ -1559,6 +1714,7 @@ impl App {
             )),
             C::Import => self.act(Action::Import),
             C::ExportJson => self.act(Action::Export(Export::Json)),
+            C::ExportViewCsv => self.act(Action::Export(Export::ViewCsv)),
             C::Undo if typing => return vec![key(Key::Z, false)],
             C::Undo => self.act(Action::Undo),
             C::Redo if typing => return vec![key(Key::Z, true)],
@@ -1584,10 +1740,7 @@ impl App {
             C::Matrix => self.act(Action::SetMode(Mode::Matrix)),
             C::Timeline => self.act(Action::SetMode(Mode::Timeline)),
             C::Sidebar => self.toggle_sidebar(),
-            C::Completed => {
-                self.data.settings.show_completed = !self.data.settings.show_completed;
-                self.settings_changed();
-            }
+            C::Completed => self.toggle_completed(),
             C::Assistant => self.toggle_assistant(),
             C::Shortcuts => self.dialog = Dialog::Cheatsheet,
             C::Website => {
@@ -1632,6 +1785,7 @@ impl App {
         if let Some(rows) = &mut self.drawn_rows {
             rows.clear();
         }
+        self.shown_rows.clear();
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
@@ -1903,7 +2057,7 @@ impl App {
                 match self.quick_return.take() {
                     Some(true) => {
                         self.hidden = true;
-                        self.window_cmd.push(egui::ViewportCommand::Visible(false));
+                        self.window_cmd.push(crate::hotkey::hide_command());
                     }
                     Some(false) => self.window_cmd.push(egui::ViewportCommand::Minimized(true)),
                     None => {}
@@ -2119,4 +2273,53 @@ pub(crate) fn pasted_outline(ctx: &egui::Context, id: Id) -> Option<String> {
             _ => None,
         }
     })
+}
+
+/// The ids from `anchor` to `to` (both included) in the order shown, or
+/// `None` when either is not shown.
+pub(crate) fn range_between(shown: &[String], anchor: &str, to: &str) -> Option<Vec<String>> {
+    let a = shown.iter().position(|id| id == anchor)?;
+    let b = shown.iter().position(|id| id == to)?;
+    let (lo, hi) = if a <= b { (a, b) } else { (b, a) };
+    Some(shown[lo..=hi].to_vec())
+}
+
+/// A view's name made safe for a file name.
+pub(crate) fn file_slug(name: &str) -> String {
+    let mut out = String::new();
+    for c in name.chars() {
+        if c.is_alphanumeric() {
+            out.extend(c.to_lowercase());
+        } else if !out.is_empty() && !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    let out = out.trim_end_matches('-').to_string();
+    if out.is_empty() {
+        "tasks".into()
+    } else {
+        out
+    }
+}
+
+#[cfg(test)]
+mod selection_tests {
+    use super::*;
+
+    #[test]
+    fn a_range_runs_either_way_and_needs_both_ends_shown() {
+        let shown: Vec<String> = ["a", "b", "c", "d"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(range_between(&shown, "b", "d").unwrap(), ["b", "c", "d"]);
+        assert_eq!(range_between(&shown, "c", "a").unwrap(), ["a", "b", "c"]);
+        assert_eq!(range_between(&shown, "b", "b").unwrap(), ["b"]);
+        assert!(range_between(&shown, "x", "b").is_none());
+    }
+
+    #[test]
+    fn view_names_make_safe_file_names() {
+        assert_eq!(file_slug("Today"), "today");
+        assert_eq!(file_slug("@work / Q4!"), "work-q4");
+        assert_eq!(file_slug("Úlohy domov"), "úlohy-domov");
+        assert_eq!(file_slug("***"), "tasks");
+    }
 }

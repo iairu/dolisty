@@ -935,6 +935,68 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func assistantReset() 
     
+    /**
+     * Start syncing `view` with a calendar from `calendar_find`. `todos`:
+     * as to-dos with their tick rather than events (not for Google).
+     * Returns an error to show, or `None`.
+     */
+    func calendarAdd(service: String, server: String, user: String, password: String, calendar: CalendarChoice, view: String, todos: Bool, onlyDated: Bool)  -> String?
+    
+    /**
+     * Sign in and list the account's calendars. `google_ids`: other Google
+     * calendars' IDs, one per line or comma. Talks to the server: call it
+     * off the main thread.
+     */
+    func calendarFind(service: String, server: String, user: String, password: String, googleIds: String)  -> CalendarFound
+    
+    /**
+     * Make a calendar named "Dolisty" at `home` (from `calendar_find`).
+     * Talks to the server: call it off the main thread.
+     */
+    func calendarMake(service: String, server: String, user: String, password: String, home: String, todos: Bool)  -> CalendarFound
+    
+    func calendarOptions()  -> CalendarSyncOptions
+    
+    /**
+     * Stop a sync and forget it. The calendar keeps its items.
+     */
+    func calendarRemove(id: String) 
+    
+    /**
+     * The services a view can sync with (a live .ics file is the
+     * desktop's own).
+     */
+    func calendarServices()  -> [CalendarService]
+    
+    /**
+     * Turn a sync on or off; its calendar and links are kept.
+     */
+    func calendarSetEnabled(id: String, enabled: Bool) 
+    
+    /**
+     * Other apps' events in the synced calendars, for the calendar views:
+     * the same JSON as `calendar_events`.
+     */
+    func calendarSyncEvents()  -> String
+    
+    /**
+     * Look at every calendar now.
+     */
+    func calendarSyncNow() 
+    
+    /**
+     * The calendar syncs in Settings, with how each is doing.
+     */
+    func calendarSyncs()  -> [CalendarSyncInfo]
+    
+    /**
+     * The views that can sync: every task, the smart lists, projects,
+     * filters and tags.
+     */
+    func calendarViews()  -> [SyncView]
+    
+    func setCalendarOptions(options: CalendarSyncOptions) 
+    
     func achievements()  -> [AchievementInfo]
     
     /**
@@ -2048,6 +2110,171 @@ open func assistantReset()  {try! rustCall() {
         uniffiCallStatus in
     uniffi_dolisty_mobile_fn_method_dolisty_assistant_reset(
             self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Start syncing `view` with a calendar from `calendar_find`. `todos`:
+     * as to-dos with their tick rather than events (not for Google).
+     * Returns an error to show, or `None`.
+     */
+open func calendarAdd(service: String, server: String, user: String, password: String, calendar: CalendarChoice, view: String, todos: Bool, onlyDated: Bool) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_add(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(service),
+        FfiConverterString.lower(server),
+        FfiConverterString.lower(user),
+        FfiConverterString.lower(password),
+        FfiConverterTypeCalendarChoice_lower(calendar),
+        FfiConverterString.lower(view),
+        FfiConverterBool.lower(todos),
+        FfiConverterBool.lower(onlyDated),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Sign in and list the account's calendars. `google_ids`: other Google
+     * calendars' IDs, one per line or comma. Talks to the server: call it
+     * off the main thread.
+     */
+open func calendarFind(service: String, server: String, user: String, password: String, googleIds: String) -> CalendarFound  {
+    return try!  FfiConverterTypeCalendarFound_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_find(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(service),
+        FfiConverterString.lower(server),
+        FfiConverterString.lower(user),
+        FfiConverterString.lower(password),
+        FfiConverterString.lower(googleIds),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Make a calendar named "Dolisty" at `home` (from `calendar_find`).
+     * Talks to the server: call it off the main thread.
+     */
+open func calendarMake(service: String, server: String, user: String, password: String, home: String, todos: Bool) -> CalendarFound  {
+    return try!  FfiConverterTypeCalendarFound_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_make(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(service),
+        FfiConverterString.lower(server),
+        FfiConverterString.lower(user),
+        FfiConverterString.lower(password),
+        FfiConverterString.lower(home),
+        FfiConverterBool.lower(todos),uniffiCallStatus
+    )
+})
+}
+    
+open func calendarOptions() -> CalendarSyncOptions  {
+    return try!  FfiConverterTypeCalendarSyncOptions_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_options(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Stop a sync and forget it. The calendar keeps its items.
+     */
+open func calendarRemove(id: String)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_remove(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * The services a view can sync with (a live .ics file is the
+     * desktop's own).
+     */
+open func calendarServices() -> [CalendarService]  {
+    return try!  FfiConverterSequenceTypeCalendarService.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_services(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Turn a sync on or off; its calendar and links are kept.
+     */
+open func calendarSetEnabled(id: String, enabled: Bool)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_set_enabled(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Other apps' events in the synced calendars, for the calendar views:
+     * the same JSON as `calendar_events`.
+     */
+open func calendarSyncEvents() -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_sync_events(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Look at every calendar now.
+     */
+open func calendarSyncNow()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_sync_now(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * The calendar syncs in Settings, with how each is doing.
+     */
+open func calendarSyncs() -> [CalendarSyncInfo]  {
+    return try!  FfiConverterSequenceTypeCalendarSyncInfo.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_syncs(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The views that can sync: every task, the smart lists, projects,
+     * filters and tags.
+     */
+open func calendarViews() -> [SyncView]  {
+    return try!  FfiConverterSequenceTypeSyncView.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_calendar_views(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func setCalendarOptions(options: CalendarSyncOptions)  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_calendar_options(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeCalendarSyncOptions_lower(options),uniffiCallStatus
     )
 }
 }
@@ -3313,6 +3540,451 @@ public func FfiConverterTypeAssistantLine_lift(_ buf: RustBuffer) throws -> Assi
 
 
 /**
+ * A calendar found in an account.
+ */
+public struct CalendarChoice: Equatable, Hashable {
+    public var url: String
+    public var name: String
+    public var events: Bool
+    public var todos: Bool
+    /**
+     * Another sync already uses it.
+     */
+    public var taken: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(url: String, name: String, events: Bool, todos: Bool, 
+        /**
+         * Another sync already uses it.
+         */taken: Bool) {
+        self.url = url
+        self.name = name
+        self.events = events
+        self.todos = todos
+        self.taken = taken
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CalendarChoice: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCalendarChoice: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CalendarChoice {
+        return
+            try CalendarChoice(
+                url: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                events: FfiConverterBool.read(from: &buf), 
+                todos: FfiConverterBool.read(from: &buf), 
+                taken: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CalendarChoice, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.url, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterBool.write(value.events, into: &buf)
+        FfiConverterBool.write(value.todos, into: &buf)
+        FfiConverterBool.write(value.taken, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCalendarChoice_lift(_ buf: RustBuffer) throws -> CalendarChoice {
+    return try FfiConverterTypeCalendarChoice.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCalendarChoice_lower(_ value: CalendarChoice) -> RustBuffer {
+    return FfiConverterTypeCalendarChoice.lower(value)
+}
+
+
+/**
+ * What signing in found.
+ */
+public struct CalendarFound: Equatable, Hashable {
+    public var calendars: [CalendarChoice]
+    /**
+     * Where a new calendar can be made; empty when the server says not.
+     */
+    public var home: String
+    public var error: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(calendars: [CalendarChoice], 
+        /**
+         * Where a new calendar can be made; empty when the server says not.
+         */home: String, error: String?) {
+        self.calendars = calendars
+        self.home = home
+        self.error = error
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CalendarFound: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCalendarFound: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CalendarFound {
+        return
+            try CalendarFound(
+                calendars: FfiConverterSequenceTypeCalendarChoice.read(from: &buf), 
+                home: FfiConverterString.read(from: &buf), 
+                error: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CalendarFound, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeCalendarChoice.write(value.calendars, into: &buf)
+        FfiConverterString.write(value.home, into: &buf)
+        FfiConverterOptionString.write(value.error, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCalendarFound_lift(_ buf: RustBuffer) throws -> CalendarFound {
+    return try FfiConverterTypeCalendarFound.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCalendarFound_lower(_ value: CalendarFound) -> RustBuffer {
+    return FfiConverterTypeCalendarFound.lower(value)
+}
+
+
+/**
+ * A calendar service, for the picker.
+ */
+public struct CalendarService: Equatable, Hashable {
+    public var id: String
+    public var name: String
+    /**
+     * The server address to fill in, empty when the person types one.
+     */
+    public var address: String
+    /**
+     * How to sign in.
+     */
+    public var help: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String, 
+        /**
+         * The server address to fill in, empty when the person types one.
+         */address: String, 
+        /**
+         * How to sign in.
+         */help: String) {
+        self.id = id
+        self.name = name
+        self.address = address
+        self.help = help
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CalendarService: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCalendarService: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CalendarService {
+        return
+            try CalendarService(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf), 
+                address: FfiConverterString.read(from: &buf), 
+                help: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CalendarService, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.address, into: &buf)
+        FfiConverterString.write(value.help, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCalendarService_lift(_ buf: RustBuffer) throws -> CalendarService {
+    return try FfiConverterTypeCalendarService.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCalendarService_lower(_ value: CalendarService) -> RustBuffer {
+    return FfiConverterTypeCalendarService.lower(value)
+}
+
+
+/**
+ * A calendar sync in Settings.
+ */
+public struct CalendarSyncInfo: Equatable, Hashable {
+    public var id: String
+    public var enabled: Bool
+    /**
+     * `google`, `icloud`, `fastmail`, `nextcloud`, empty for another
+     * CalDAV server, `file` for a desktop's live .ics file (not run here).
+     */
+    public var service: String
+    /**
+     * "Google Calendar", "iCloud"…
+     */
+    public var serviceName: String
+    public var user: String
+    public var calendarName: String
+    /**
+     * `event` or `todo`.
+     */
+    public var kind: String
+    /**
+     * The view whose tasks go to the calendar (`upcoming`, `project:<id>`…,
+     * empty for every task) and its name.
+     */
+    public var view: String
+    public var viewName: String
+    public var onlyDated: Bool
+    /**
+     * Running on this phone now.
+     */
+    public var running: Bool
+    public var busy: Bool
+    public var linked: UInt32
+    /**
+     * "Last synced at 14:02." and what the last round moved.
+     */
+    public var lastSync: String?
+    public var error: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, enabled: Bool, 
+        /**
+         * `google`, `icloud`, `fastmail`, `nextcloud`, empty for another
+         * CalDAV server, `file` for a desktop's live .ics file (not run here).
+         */service: String, 
+        /**
+         * "Google Calendar", "iCloud"…
+         */serviceName: String, user: String, calendarName: String, 
+        /**
+         * `event` or `todo`.
+         */kind: String, 
+        /**
+         * The view whose tasks go to the calendar (`upcoming`, `project:<id>`…,
+         * empty for every task) and its name.
+         */view: String, viewName: String, onlyDated: Bool, 
+        /**
+         * Running on this phone now.
+         */running: Bool, busy: Bool, linked: UInt32, 
+        /**
+         * "Last synced at 14:02." and what the last round moved.
+         */lastSync: String?, error: String?) {
+        self.id = id
+        self.enabled = enabled
+        self.service = service
+        self.serviceName = serviceName
+        self.user = user
+        self.calendarName = calendarName
+        self.kind = kind
+        self.view = view
+        self.viewName = viewName
+        self.onlyDated = onlyDated
+        self.running = running
+        self.busy = busy
+        self.linked = linked
+        self.lastSync = lastSync
+        self.error = error
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CalendarSyncInfo: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCalendarSyncInfo: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CalendarSyncInfo {
+        return
+            try CalendarSyncInfo(
+                id: FfiConverterString.read(from: &buf), 
+                enabled: FfiConverterBool.read(from: &buf), 
+                service: FfiConverterString.read(from: &buf), 
+                serviceName: FfiConverterString.read(from: &buf), 
+                user: FfiConverterString.read(from: &buf), 
+                calendarName: FfiConverterString.read(from: &buf), 
+                kind: FfiConverterString.read(from: &buf), 
+                view: FfiConverterString.read(from: &buf), 
+                viewName: FfiConverterString.read(from: &buf), 
+                onlyDated: FfiConverterBool.read(from: &buf), 
+                running: FfiConverterBool.read(from: &buf), 
+                busy: FfiConverterBool.read(from: &buf), 
+                linked: FfiConverterUInt32.read(from: &buf), 
+                lastSync: FfiConverterOptionString.read(from: &buf), 
+                error: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CalendarSyncInfo, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterBool.write(value.enabled, into: &buf)
+        FfiConverterString.write(value.service, into: &buf)
+        FfiConverterString.write(value.serviceName, into: &buf)
+        FfiConverterString.write(value.user, into: &buf)
+        FfiConverterString.write(value.calendarName, into: &buf)
+        FfiConverterString.write(value.kind, into: &buf)
+        FfiConverterString.write(value.view, into: &buf)
+        FfiConverterString.write(value.viewName, into: &buf)
+        FfiConverterBool.write(value.onlyDated, into: &buf)
+        FfiConverterBool.write(value.running, into: &buf)
+        FfiConverterBool.write(value.busy, into: &buf)
+        FfiConverterUInt32.write(value.linked, into: &buf)
+        FfiConverterOptionString.write(value.lastSync, into: &buf)
+        FfiConverterOptionString.write(value.error, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCalendarSyncInfo_lift(_ buf: RustBuffer) throws -> CalendarSyncInfo {
+    return try FfiConverterTypeCalendarSyncInfo.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCalendarSyncInfo_lower(_ value: CalendarSyncInfo) -> RustBuffer {
+    return FfiConverterTypeCalendarSyncInfo.lower(value)
+}
+
+
+/**
+ * The calendar-wide settings.
+ */
+public struct CalendarSyncOptions: Equatable, Hashable {
+    /**
+     * Events become tasks, and every dated task is an event.
+     */
+    public var eventsAsTasks: Bool
+    public var daysBack: UInt32
+    public var daysAhead: UInt32
+    /**
+     * Seconds edits wait before they go out.
+     */
+    public var sendDelay: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Events become tasks, and every dated task is an event.
+         */eventsAsTasks: Bool, daysBack: UInt32, daysAhead: UInt32, 
+        /**
+         * Seconds edits wait before they go out.
+         */sendDelay: UInt32) {
+        self.eventsAsTasks = eventsAsTasks
+        self.daysBack = daysBack
+        self.daysAhead = daysAhead
+        self.sendDelay = sendDelay
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension CalendarSyncOptions: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeCalendarSyncOptions: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> CalendarSyncOptions {
+        return
+            try CalendarSyncOptions(
+                eventsAsTasks: FfiConverterBool.read(from: &buf), 
+                daysBack: FfiConverterUInt32.read(from: &buf), 
+                daysAhead: FfiConverterUInt32.read(from: &buf), 
+                sendDelay: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: CalendarSyncOptions, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.eventsAsTasks, into: &buf)
+        FfiConverterUInt32.write(value.daysBack, into: &buf)
+        FfiConverterUInt32.write(value.daysAhead, into: &buf)
+        FfiConverterUInt32.write(value.sendDelay, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeCalendarSyncOptions_lift(_ buf: RustBuffer) throws -> CalendarSyncOptions {
+    return try FfiConverterTypeCalendarSyncOptions.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeCalendarSyncOptions_lower(_ value: CalendarSyncOptions) -> RustBuffer {
+    return FfiConverterTypeCalendarSyncOptions.lower(value)
+}
+
+
+/**
  * Cloud sync through the person's own Dropbox or WebDAV storage.
  */
 public struct CloudInfo: Equatable, Hashable {
@@ -3950,6 +4622,10 @@ public func FfiConverterTypePlace_lift(_ buf: RustBuffer) throws -> Place {
 public struct Preferences: Equatable, Hashable {
     public var notifications: Bool
     /**
+     * Leave out the reminders of tasks completed before their time.
+     */
+    public var skipDoneReminders: Bool
+    /**
      * `HH:MM`, empty for off: when dated tasks without a time remind.
      */
     public var defaultReminderTime: String
@@ -3964,12 +4640,16 @@ public struct Preferences: Equatable, Hashable {
     // declare one manually.
     public init(notifications: Bool, 
         /**
+         * Leave out the reminders of tasks completed before their time.
+         */skipDoneReminders: Bool, 
+        /**
          * `HH:MM`, empty for off: when dated tasks without a time remind.
          */defaultReminderTime: String, showCompleted: Bool, gameMode: Bool, 
         /**
          * 0 = Sunday, 1 = Monday.
          */firstDayOfWeek: UInt8) {
         self.notifications = notifications
+        self.skipDoneReminders = skipDoneReminders
         self.defaultReminderTime = defaultReminderTime
         self.showCompleted = showCompleted
         self.gameMode = gameMode
@@ -3993,6 +4673,7 @@ public struct FfiConverterTypePreferences: FfiConverterRustBuffer {
         return
             try Preferences(
                 notifications: FfiConverterBool.read(from: &buf), 
+                skipDoneReminders: FfiConverterBool.read(from: &buf), 
                 defaultReminderTime: FfiConverterString.read(from: &buf), 
                 showCompleted: FfiConverterBool.read(from: &buf), 
                 gameMode: FfiConverterBool.read(from: &buf), 
@@ -4002,6 +4683,7 @@ public struct FfiConverterTypePreferences: FfiConverterRustBuffer {
 
     public static func write(_ value: Preferences, into buf: inout [UInt8]) {
         FfiConverterBool.write(value.notifications, into: &buf)
+        FfiConverterBool.write(value.skipDoneReminders, into: &buf)
         FfiConverterString.write(value.defaultReminderTime, into: &buf)
         FfiConverterBool.write(value.showCompleted, into: &buf)
         FfiConverterBool.write(value.gameMode, into: &buf)
@@ -4575,6 +5257,63 @@ public func FfiConverterTypeSyncPeer_lift(_ buf: RustBuffer) throws -> SyncPeer 
 #endif
 @Sendable public func FfiConverterTypeSyncPeer_lower(_ value: SyncPeer) -> RustBuffer {
     return FfiConverterTypeSyncPeer.lower(value)
+}
+
+
+/**
+ * A view that can sync, for the picker.
+ */
+public struct SyncView: Equatable, Hashable {
+    public var id: String
+    public var name: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, name: String) {
+        self.id = id
+        self.name = name
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension SyncView: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSyncView: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SyncView {
+        return
+            try SyncView(
+                id: FfiConverterString.read(from: &buf), 
+                name: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: SyncView, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSyncView_lift(_ buf: RustBuffer) throws -> SyncView {
+    return try FfiConverterTypeSyncView.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSyncView_lower(_ value: SyncView) -> RustBuffer {
+    return FfiConverterTypeSyncView.lower(value)
 }
 
 
@@ -5604,6 +6343,81 @@ fileprivate struct FfiConverterSequenceTypeAssistantLine: FfiConverterRustBuffer
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeCalendarChoice: FfiConverterRustBuffer {
+    typealias SwiftType = [CalendarChoice]
+
+    public static func write(_ value: [CalendarChoice], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeCalendarChoice.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [CalendarChoice] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [CalendarChoice]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeCalendarChoice.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeCalendarService: FfiConverterRustBuffer {
+    typealias SwiftType = [CalendarService]
+
+    public static func write(_ value: [CalendarService], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeCalendarService.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [CalendarService] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [CalendarService]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeCalendarService.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeCalendarSyncInfo: FfiConverterRustBuffer {
+    typealias SwiftType = [CalendarSyncInfo]
+
+    public static func write(_ value: [CalendarSyncInfo], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeCalendarSyncInfo.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [CalendarSyncInfo] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [CalendarSyncInfo]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeCalendarSyncInfo.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeColumn: FfiConverterRustBuffer {
     typealias SwiftType = [Column]
 
@@ -5871,6 +6685,31 @@ fileprivate struct FfiConverterSequenceTypeSyncPeer: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeSyncPeer.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeSyncView: FfiConverterRustBuffer {
+    typealias SwiftType = [SyncView]
+
+    public static func write(_ value: [SyncView], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeSyncView.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [SyncView] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [SyncView]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeSyncView.read(from: &buf))
         }
         return seq
     }
@@ -6204,6 +7043,42 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_assistant_reset() != 24674) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_add() != 10036) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_find() != 19802) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_make() != 41902) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_options() != 63363) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_remove() != 18216) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_services() != 36957) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_set_enabled() != 7702) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_sync_events() != 42498) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_sync_now() != 17995) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_syncs() != 4308) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_views() != 9308) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_calendar_options() != 39540) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_achievements() != 22183) {

@@ -11,6 +11,8 @@
 "allow_notifications" = "Meldingen toestaan";
 "always_explain" = "Om je te herinneren als je aankomt of vertrekt terwijl Dolisty gesloten is, moet de telefoon het je locatie op de achtergrond laten controleren. Kies op het volgende scherm 'Altijd toestaan'. Dolisty vraagt het systeem alleen de plaatsen te volgen die jij instelt; je locatie verlaat de telefoon nooit.";
 "always_title" = "Ook herinneren als Dolisty gesloten is?";
+"app_key" = "App-sleutel";
+"app_key_hint" = "Leeg: Dolisty’s eigen app";
 "app_name" = "Dolisty";
 "app_password" = "App-wachtwoord";
 "back" = "Terug";
@@ -79,6 +81,10 @@
 "notes_hint" = "Notities";
 "notifications" = "Meldingen";
 "ok" = "OK";
+"open_app_console" = "Dropbox App Console openen";
+"own_dropbox_app" = "Je eigen Dropbox-app gebruiken";
+"own_dropbox_app_explain" = "Optioneel. Dropbox laat een nieuwe app maar een beperkt aantal mensen koppelen tot Dropbox de app goedkeurt. Mislukt het aanmelden daardoor, maak dan in een paar minuten je eigen Dropbox-app; alleen jij gebruikt hem.";
+"own_dropbox_using" = "Via je eigen Dropbox-app (%1$@).";
 "passphrase" = "Wachtzin";
 "passphrase_explain" = "Gebruik op elk apparaat dezelfde wachtzin. Niemand kan hem herstellen: zonder wachtzin is de kopie in de cloud onleesbaar, maar de taken op je apparaten blijven.";
 "passphrase_hint" = "Minstens 8 tekens";
@@ -109,6 +115,7 @@
 "search" = "Zoeken";
 "search_hint" = "Taken zoeken";
 "settings" = "Instellingen";
+"shortcut_added" = "\"%1$@\" toegevoegd.";
 "show_completed" = "Voltooide taken tonen";
 "sign_in_again" = "Opnieuw aanmelden";
 "sign_in_dropbox" = "Aanmelden met Dropbox";
@@ -146,3 +153,4 @@
 "widget_description" = "De taken van vandaag. Tik op het rondje om er een af te ronden, + om er een toe te voegen.";
 "widget_empty" = "Niets meer voor vandaag.";
 "widget_name" = "Dolisty: Vandaag";
+"widget_open_app" = "Open Dolisty één keer om hier de taken van vandaag te zien.";

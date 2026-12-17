@@ -179,6 +179,32 @@ impl Capture {
         })
     }
 
+    /// From a message read in the mail folder of email to task (see
+    /// `cloud::imap`): as an .eml file, without the "Fwd:" of a forwarded
+    /// message. With `read_subject` the subject is read as quick add, so
+    /// "Call Anna friday #work p1" sent to yourself comes with its date,
+    /// project and priority.
+    pub fn from_mailbox(bytes: &[u8], read_subject: bool) -> Option<Capture> {
+        let mut c = Capture::from_email(bytes)?;
+        let mut title = c.title.as_str();
+        // "Fwd: Re: FW: …" as mail programs and languages write it.
+        loop {
+            let lower = title.to_lowercase();
+            let Some(p) = FORWARD_PREFIXES
+                .iter()
+                .find(|p| lower.starts_with(*p) && title.is_char_boundary(p.len()))
+            else {
+                break;
+            };
+            title = title[p.len()..].trim_start();
+        }
+        if !title.is_empty() {
+            c.title = title.to_string();
+        }
+        c.quick = read_subject;
+        Some(c)
+    }
+
     /// Add it to the Inbox (or wherever `ctx` says). Returns the new task's id.
     pub fn add(&self, data: &mut AppData, ctx: &AddContext, now: NaiveDateTime) -> Option<String> {
         let parsed = if self.quick {
@@ -198,6 +224,12 @@ impl Capture {
         Some(id)
     }
 }
+
+/// What forwarded and answered subjects start with, in lower case.
+const FORWARD_PREFIXES: &[&str] = &[
+    "fwd:", "fw:", "re:", "aw:", "wg:", "tr:", "rv:", "enc:", "odp:", "pd:", "vs:", "sv:", "fwd :",
+    "fw :", "re :", "tr :",
+];
 
 /// Whether a dropped or opened file looks like a saved email.
 pub fn is_email_file(name: &str) -> bool {
@@ -804,6 +836,31 @@ PGh0bWw+PGhlYWQ+PHN0eWxlPnB7fTwvc3R5bGU+PC9oZWFkPjxwPk9uZSAmYW1wOyB0d288L3A+PHA+
         let c = Capture::from_email(b"From: Anna <a@e.com>\n\nhello").unwrap();
         assert_eq!(c.title, "Email from Anna");
         assert!(Capture::from_email(b"just some text").is_none());
+    }
+
+    #[test]
+    fn mailbox_subjects() {
+        let mail = b"Subject: Fwd: RE: Call Anna friday #work p1\r\nFrom: Me <me@example.com>\r\n\r\nHi\r\n";
+        let c = Capture::from_mailbox(mail, true).unwrap();
+        assert_eq!(c.title, "Call Anna friday #work p1");
+        assert!(c.quick);
+        assert!(c.notes.contains("Hi"));
+        assert!(!Capture::from_mailbox(mail, false).unwrap().quick);
+        // A subject that is only "Fwd:" keeps it.
+        let bare = b"Subject: Fwd:\r\nFrom: a@b.c\r\n\r\nx";
+        assert_eq!(Capture::from_mailbox(bare, false).unwrap().title, "Fwd:");
+        assert!(Capture::from_mailbox(b"", true).is_none());
+    }
+
+    #[test]
+    fn link_from_the_browser_extension() {
+        // What Extension/send.js builds (see Extension/test/send.test.js).
+        let c = Capture::from_link("dolisty:add?title=Rust%20%26%20egui%3A%20a%2Bb%3F&url=https%3A%2F%2Fexample.com%2Fa%3Fb%3D1%26c%3D2&text=picked%20text").unwrap();
+        assert_eq!(c.title, "Rust & egui: a+b?");
+        assert_eq!(c.notes, "picked text\n\nhttps://example.com/a?b=1&c=2");
+        assert!(!c.quick);
+        let c = Capture::from_link("?add&title=T&url=https%3A%2F%2Fx.y%2F").unwrap();
+        assert_eq!((c.title.as_str(), c.notes.as_str()), ("T", "https://x.y/"));
     }
 
     #[test]

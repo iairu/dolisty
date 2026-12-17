@@ -57,11 +57,17 @@ final class AppModel: ObservableObject {
         ThemeState.update(data.prefs)
     }
 
+    /// Redraw after a view choice kept on this device (a list's colours).
+    func lookChanged() { rev += 1 }
+
     /// Call after changing the data.
     func changed() {
         rev += 1
         ThemeState.update(data.prefs)
         Reminders.schedule(core)
+        #if os(iOS)
+        WidgetFeedWriter.update(core)
+        #endif
     }
 
     private var pendingChange: DispatchWorkItem?
@@ -106,11 +112,18 @@ final class AppModel: ObservableObject {
         if active {
             // Offered once a day when Settings ask for it.
             if core.planDayDue() { planning = true }
+            #if os(iOS)
+            // Tasks completed in the widget, and a widget up to date.
+            WidgetFeedWriter.applyQueued()
+            #endif
             FocusClock.shared.catchUp()
             timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
                 DispatchQueue.global(qos: .utility).async {
                     if core.tick() {
-                        DispatchQueue.main.async { AppModel.shared.changed() }
+                        DispatchQueue.main.async {
+                            AppModel.shared.changed()
+                            CalendarFeeds.shared.refreshSynced()
+                        }
                     }
                 }
             }

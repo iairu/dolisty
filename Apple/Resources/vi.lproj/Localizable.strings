@@ -11,6 +11,8 @@
 "allow_notifications" = "Cho phép thông báo";
 "always_explain" = "Để nhắc bạn khi đến hoặc rời đi trong lúc Dolisty đóng, điện thoại phải cho phép nó kiểm tra vị trí của bạn ở chế độ nền. Ở màn hình tiếp theo, hãy chọn \"Luôn cho phép\". Dolisty chỉ yêu cầu hệ thống theo dõi những địa điểm bạn đặt; vị trí của bạn không bao giờ rời khỏi điện thoại.";
 "always_title" = "Vẫn nhắc bạn khi Dolisty đã đóng?";
+"app_key" = "Khóa ứng dụng";
+"app_key_hint" = "Để trống: ứng dụng của Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Mật khẩu ứng dụng";
 "back" = "Quay lại";
@@ -79,6 +81,10 @@
 "notes_hint" = "Ghi chú";
 "notifications" = "Thông báo";
 "ok" = "OK";
+"open_app_console" = "Mở Dropbox App Console";
+"own_dropbox_app" = "Dùng ứng dụng Dropbox của riêng bạn";
+"own_dropbox_app_explain" = "Tùy chọn. Dropbox chỉ cho một ứng dụng mới liên kết với số người giới hạn cho đến khi Dropbox phê duyệt. Nếu đăng nhập thất bại vì lý do đó, hãy tạo ứng dụng Dropbox của riêng bạn trong vài phút; chỉ mình bạn dùng nó.";
+"own_dropbox_using" = "Qua ứng dụng Dropbox của riêng bạn (%1$@).";
 "passphrase" = "Cụm mật khẩu";
 "passphrase_explain" = "Dùng cùng một cụm mật khẩu trên mọi thiết bị. Không ai khôi phục được nó: thiếu nó thì bản sao trên đám mây không đọc được, nhưng công việc trên thiết bị của bạn vẫn còn.";
 "passphrase_hint" = "Ít nhất 8 ký tự";
@@ -109,6 +115,7 @@
 "search" = "Tìm kiếm";
 "search_hint" = "Tìm việc";
 "settings" = "Cài đặt";
+"shortcut_added" = "Đã thêm \"%1$@\".";
 "show_completed" = "Hiện việc đã xong";
 "sign_in_again" = "Đăng nhập lại";
 "sign_in_dropbox" = "Đăng nhập bằng Dropbox";
@@ -146,3 +153,4 @@
 "widget_description" = "Công việc hôm nay. Chạm vòng tròn để hoàn thành, + để thêm.";
 "widget_empty" = "Hôm nay không còn gì.";
 "widget_name" = "Dolisty: Hôm nay";
+"widget_open_app" = "Mở Dolisty một lần để xem việc hôm nay tại đây.";

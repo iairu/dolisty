@@ -42,6 +42,26 @@ pub mod sysnote {
     pub use crate::toast::*;
 }
 
+/// Take back from the system the reminders of tasks that a command outside
+/// the window completed or deleted (the command line, a Windows
+/// notification's Done button, the MCP server), so they do not come while
+/// Dolisty is closed. `before` is [`core::model::AppData::reminding`] from
+/// before the change. An open window does the same by itself.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn take_back_reminders(
+    before: &std::collections::HashSet<String>,
+    data: &core::model::AppData,
+) {
+    let now = data.reminding();
+    let gone: std::collections::HashSet<String> = before.difference(&now).cloned().collect();
+    #[cfg(all(any(windows, target_os = "macos"), feature = "gui"))]
+    if !gone.is_empty() {
+        sysnote::forget(&gone);
+    }
+    #[cfg(not(all(any(windows, target_os = "macos"), feature = "gui")))]
+    let _ = gone;
+}
+
 // The web app uses stand-ins with the same names for the parts a browser
 // cannot do (global shortcut, network sync).
 #[cfg(target_arch = "wasm32")]

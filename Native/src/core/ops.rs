@@ -68,14 +68,19 @@ pub enum GroupBy {
     Project,
     Section,
     Priority,
+    /// By the title's first letter.
+    Name,
 }
 
 impl GroupBy {
-    pub const ALL: [GroupBy; 5] = [
+    /// Every grouping, the same choices as Sort by offers (with None in
+    /// place of Default).
+    pub const ALL: [GroupBy; 6] = [
         GroupBy::Date,
         GroupBy::Project,
         GroupBy::Section,
         GroupBy::Priority,
+        GroupBy::Name,
         GroupBy::None,
     ];
     pub fn label(self) -> &'static str {
@@ -85,6 +90,7 @@ impl GroupBy {
             GroupBy::Project => t("Project"),
             GroupBy::Section => t("Section"),
             GroupBy::Priority => t("Priority"),
+            GroupBy::Name => t("Name"),
         }
     }
     pub fn id(self) -> &'static str {
@@ -94,6 +100,7 @@ impl GroupBy {
             GroupBy::Project => "project",
             GroupBy::Section => "section",
             GroupBy::Priority => "priority",
+            GroupBy::Name => "name",
         }
     }
     pub fn from_id(id: &str) -> GroupBy {
@@ -110,13 +117,19 @@ pub enum SortBy {
     Priority,
     Date,
     Name,
+    Project,
+    Section,
 }
 
 impl SortBy {
-    pub const ALL: [SortBy; 4] = [
+    /// Every order, the same choices as Group by offers (with Default in
+    /// place of None).
+    pub const ALL: [SortBy; 6] = [
         SortBy::Default,
-        SortBy::Priority,
         SortBy::Date,
+        SortBy::Project,
+        SortBy::Section,
+        SortBy::Priority,
         SortBy::Name,
     ];
     pub fn label(self) -> &'static str {
@@ -125,6 +138,8 @@ impl SortBy {
             SortBy::Priority => t("Priority"),
             SortBy::Date => t("Date"),
             SortBy::Name => t("Name"),
+            SortBy::Project => t("Project"),
+            SortBy::Section => t("Section"),
         }
     }
     pub fn id(self) -> &'static str {
@@ -133,6 +148,8 @@ impl SortBy {
             SortBy::Priority => "priority",
             SortBy::Date => "date",
             SortBy::Name => "name",
+            SortBy::Project => "project",
+            SortBy::Section => "section",
         }
     }
     pub fn from_id(id: &str) -> SortBy {
@@ -741,6 +758,33 @@ impl AppData {
                     .then(a.kanban_order.total_cmp(&b.kanban_order))
             }),
             SortBy::Name => tasks.sort_by_key(|t| t.display_title().to_lowercase()),
+            SortBy::Project => {
+                // Tasks outside any project first, then by project name.
+                let key = |t: &Task| match t.project_id.as_deref() {
+                    None => (false, String::new()),
+                    Some(id) => (true, self.project_name(Some(id)).to_lowercase()),
+                };
+                tasks.sort_by(|a, b| {
+                    key(a)
+                        .cmp(&key(b))
+                        .then(a.kanban_order.total_cmp(&b.kanban_order))
+                })
+            }
+            SortBy::Section => {
+                // Tasks outside any section first, then in the sections' order.
+                let key = |t: &Task| {
+                    t.section_id
+                        .as_deref()
+                        .and_then(|id| self.sections.iter().find(|s| s.id == id))
+                        .map(section_key)
+                        .unwrap_or_else(|| "0".into())
+                };
+                tasks.sort_by(|a, b| {
+                    key(a)
+                        .cmp(&key(b))
+                        .then(a.kanban_order.total_cmp(&b.kanban_order))
+                })
+            }
         }
     }
 
@@ -822,6 +866,19 @@ impl AppData {
                     false,
                     Target::Priority(t.priority),
                 ),
+                GroupBy::Name => {
+                    let letter = t
+                        .display_title()
+                        .trim()
+                        .chars()
+                        .next()
+                        .filter(|c| c.is_alphabetic())
+                        .map(|c| c.to_uppercase().collect::<String>());
+                    match letter {
+                        Some(l) => (format!("1{}", l.to_lowercase()), l, false, Target::Nothing),
+                        None => ("0".into(), "#".into(), false, Target::Nothing),
+                    }
+                }
             };
             match buckets.iter_mut().find(|b| b.key == key) {
                 Some(b) => b.tasks.push(t),
@@ -920,6 +977,22 @@ impl AppData {
 }
 
 impl AppData {
+    /// Whether a task's reminders still come: it is not a note, and it is
+    /// still open (or Settings want reminders of done tasks too).
+    pub fn reminds(&self, t: &Task) -> bool {
+        !t.is_note() && (!t.is_checked || !self.settings.skip_done_reminders)
+    }
+
+    /// The tasks whose reminders still come, by id. A reminder of any other
+    /// task, handed to the system before, is taken back.
+    pub fn reminding(&self) -> std::collections::HashSet<String> {
+        self.tasks
+            .iter()
+            .filter(|t| self.reminds(t))
+            .map(|t| t.id.clone())
+            .collect()
+    }
+
     /// Reminders whose time has come in the last 12 hours, as (task id, a
     /// key naming this one reminder). A task reminds at its due time, or at
     /// each of its own reminders before it; a task with a date but no time
@@ -943,7 +1016,7 @@ impl AppData {
         let default_time = recurrence::parse_time(&self.settings.default_reminder_time)
             .and_then(|t| chrono::NaiveTime::parse_from_str(&t, "%H:%M").ok());
         let mut out = Vec::new();
-        for t in self.tasks.iter().filter(|t| !t.is_checked && !t.is_note()) {
+        for t in self.tasks.iter().filter(|t| self.reminds(t)) {
             let Some(date) = t.due_date else {
                 continue;
             };
@@ -1171,6 +1244,83 @@ mod tests {
     }
 
     #[test]
+    fn sort_and_group_offer_the_same_choices() {
+        let groups: Vec<&str> = GroupBy::ALL
+            .iter()
+            .map(|g| g.id())
+            .filter(|id| *id != "none")
+            .collect();
+        let mut sorts: Vec<&str> = SortBy::ALL
+            .iter()
+            .map(|s| s.id())
+            .filter(|id| *id != "default")
+            .collect();
+        let mut g = groups.clone();
+        g.sort();
+        sorts.sort();
+        assert_eq!(g, sorts);
+        for id in groups {
+            assert_eq!(GroupBy::from_id(id).id(), id);
+            assert_eq!(SortBy::from_id(id).id(), id);
+        }
+    }
+
+    #[test]
+    fn group_by_name_and_sort_by_project() {
+        let mut d = AppData::default();
+        add(&mut d, "banana #Zoo");
+        add(&mut d, "apple #Art");
+        add(&mut d, "avocado");
+        add(&mut d, "42 things");
+        let today = at().date();
+        let mut tasks: Vec<&Task> = d.tasks.iter().collect();
+        d.sort_tasks(&mut tasks, SortBy::Project);
+        let titles: Vec<&str> = tasks.iter().map(|t| t.display_title()).collect();
+        // No project first, then Art, then Zoo.
+        assert_eq!(titles[2], "apple");
+        assert_eq!(titles[3], "banana");
+        let mut d2 = AppData::default();
+        add(&mut d2, "avocado");
+        add(&mut d2, "apple");
+        add(&mut d2, "banana");
+        add(&mut d2, "42 things");
+        let groups = d2.grouped(&View::Inbox, GroupBy::Name, SortBy::Name, today, false);
+        assert_eq!(
+            groups.iter().map(|g| g.label.as_str()).collect::<Vec<_>>(),
+            vec!["#", "A", "B"]
+        );
+        assert_eq!(groups[1].task_ids.len(), 2);
+    }
+
+    #[test]
+    fn each_page_keeps_its_own_view_options() {
+        use crate::core::model::Settings;
+        let mut s = Settings {
+            default_sort: "priority".into(),
+            show_completed: true,
+            calendar_colour: "priority".into(),
+            ..Default::default()
+        };
+        // Pages without their own choice follow the old global ones.
+        assert_eq!(s.sort_for("today"), "priority");
+        assert!(s.show_completed_for("inbox"));
+        assert_eq!(s.colour_for("project:x"), "priority");
+        s.view_prefs_mut("today").sort = Some("name".into());
+        s.view_prefs_mut("today").show_completed = Some(false);
+        s.view_prefs_mut("search:abc").group_by = Some("name".into());
+        assert_eq!(s.sort_for("today"), "name");
+        assert!(!s.show_completed_for("today"));
+        assert_eq!(s.sort_for("inbox"), "priority");
+        assert_eq!(s.group_for("search:other"), "name");
+        let json = serde_json::to_string(&s).unwrap();
+        let back: Settings = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.view_prefs, s.view_prefs);
+        // Settings saved before view options were per page still load.
+        let old: Settings = serde_json::from_str(r#"{"showCompleted":true}"#).unwrap();
+        assert!(old.show_completed_for("today"));
+    }
+
+    #[test]
     fn deleting_a_project_keeps_its_tasks() {
         let mut d = AppData::default();
         let id = add(&mut d, "Task #Temp");
@@ -1211,6 +1361,36 @@ mod tests {
         assert_eq!(parse_reminder("soon"), None);
         assert_eq!(describe_reminder(120), "2 hours before");
         assert_eq!(describe_reminder(1), "1 minute before");
+    }
+
+    #[test]
+    fn tasks_done_early_skip_their_reminders() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Meeting at 10:30am");
+        let later = at() + Duration::hours(2);
+        assert_eq!(d.reminder_times(at(), later).len(), 1);
+        assert!(d.reminding().contains(&id));
+        d.task_mut(&id).unwrap().is_checked = true;
+        assert!(
+            d.reminder_times(at(), later).is_empty(),
+            "done before 10:30"
+        );
+        assert!(
+            !d.reminding().contains(&id),
+            "handed-over ones are taken back"
+        );
+        d.settings.skip_done_reminders = false;
+        assert_eq!(
+            d.reminder_times(at(), later).len(),
+            1,
+            "Settings want it anyway"
+        );
+        assert!(d.reminding().contains(&id));
+        let old: Settings = serde_json::from_str("{}").unwrap();
+        assert!(
+            old.skip_done_reminders,
+            "on for data from before the setting"
+        );
     }
 
     #[test]

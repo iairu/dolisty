@@ -17,7 +17,12 @@
 //! and in the web app, where it runs on the page's event loop.
 
 pub mod caldav;
+pub mod calsync;
+pub mod feed;
+pub mod google;
 pub(crate) mod http;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod imap;
 pub mod shares;
 
 use crate::core::model::AppData;
@@ -155,7 +160,7 @@ pub fn key_for(passphrase: &str, salt: &[u8]) -> [u8; 32] {
     key
 }
 
-fn random<const N: usize>() -> [u8; N] {
+pub(crate) fn random<const N: usize>() -> [u8; N] {
     let mut out = [0u8; N];
     let _ = getrandom::fill(&mut out);
     out
@@ -165,8 +170,8 @@ fn random<const N: usize>() -> [u8; N] {
 pub fn seal(key: &[u8; 32], salt: &[u8; 16], doc: &SyncDoc) -> Result<Vec<u8>, String> {
     let plain = serde_json::to_vec(doc).map_err(|e| e.to_string())?;
     let nonce: [u8; 12] = random();
-    let sealed = ChaCha20Poly1305::new(Key::from_slice(key))
-        .encrypt(Nonce::from_slice(&nonce), plain.as_slice())
+    let sealed = ChaCha20Poly1305::new(&Key::from(*key))
+        .encrypt(&Nonce::from(nonce), plain.as_slice())
         .map_err(|_| "could not encrypt".to_string())?;
     let mut out = Vec::with_capacity(36 + sealed.len());
     out.extend_from_slice(MAGIC);
@@ -192,8 +197,9 @@ pub fn open(key: &[u8; 32], bytes: &[u8]) -> Result<SyncDoc, OpenError> {
     if salt_of(bytes).is_none() {
         return Err(OpenError::NotDolisty);
     }
-    let plain = ChaCha20Poly1305::new(Key::from_slice(key))
-        .decrypt(Nonce::from_slice(&bytes[24..36]), &bytes[36..])
+    let nonce: [u8; 12] = bytes[24..36].try_into().map_err(|_| OpenError::Damaged)?;
+    let plain = ChaCha20Poly1305::new(&Key::from(*key))
+        .decrypt(&Nonce::from(nonce), &bytes[36..])
         .map_err(|_| OpenError::WrongKey)?;
     serde_json::from_slice(&plain).map_err(|_| OpenError::Damaged)
 }
@@ -269,7 +275,7 @@ pub fn query_value(query: &str, name: &str) -> Option<String> {
         .map(decode)
 }
 
-fn form(pairs: &[(&str, &str)]) -> String {
+pub(crate) fn form(pairs: &[(&str, &str)]) -> String {
     pairs
         .iter()
         .map(|(k, v)| format!("{k}={}", encode(v)))
@@ -277,7 +283,7 @@ fn form(pairs: &[(&str, &str)]) -> String {
         .join("&")
 }
 
-fn json_field(body: &[u8], field: &str) -> Option<String> {
+pub(crate) fn json_field(body: &[u8], field: &str) -> Option<String> {
     let v: serde_json::Value = serde_json::from_slice(body).ok()?;
     v.get(field)?.as_str().map(str::to_string)
 }

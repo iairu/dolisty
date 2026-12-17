@@ -32,7 +32,19 @@ final class CalendarFeeds: ObservableObject {
     }
 
     @Published private(set) var events: [Event] = []
+    /// Other apps' events in the calendars synced in Settings → Calendar sync.
+    @Published private(set) var synced: [Event] = []
     private var loadedAt: Date?
+
+    /// Read the synced calendars' events again (after sync brought something).
+    func refreshSynced() {
+        let core = AppModel.shared.core
+        DispatchQueue.global(qos: .utility).async {
+            let json = core.calendarSyncEvents()
+            let got = (try? JSONDecoder().decode([Event].self, from: Data(json.utf8))) ?? []
+            DispatchQueue.main.async { self.synced = got }
+        }
+    }
 
     /// The files (paths) the calendars come from.
     var files: [String] {
@@ -53,6 +65,7 @@ final class CalendarFeeds: ObservableObject {
     }
 
     func refreshIfOld() {
+        refreshSynced()
         if let at = loadedAt, Date().timeIntervalSince(at) < 600 { return }
         reload()
     }
@@ -73,7 +86,7 @@ final class CalendarFeeds: ObservableObject {
     }
 
     func on(_ day: String) -> [Event] {
-        events.filter { $0.day == day }
+        events.filter { $0.day == day } + synced.filter { $0.day == day }
     }
 
     func add(_ url: URL) {

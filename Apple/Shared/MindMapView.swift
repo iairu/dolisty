@@ -94,6 +94,8 @@ struct MindMapView: View {
                     .onEnded { _ in zoomStart = zoom }
             )
         }
+        // The map is a picture: it keeps its sides in right-to-left languages too.
+        .environment(\.layoutDirection, .leftToRight)
         .navigationTitle(T("Edit mind map"))
         .inlineTitle()
         .toolbar {

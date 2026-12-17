@@ -26,6 +26,8 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 
+mod calendar;
+pub use calendar::*;
 mod more;
 mod share;
 pub use share::*;
@@ -286,6 +288,8 @@ pub struct KarmaInfo {
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
 pub struct Preferences {
     pub notifications: bool,
+    /// Leave out the reminders of tasks completed before their time.
+    pub skip_done_reminders: bool,
     /// `HH:MM`, empty for off: when dated tasks without a time remind.
     pub default_reminder_time: String,
     pub show_completed: bool,
@@ -304,6 +308,8 @@ struct State {
     tracker: Tracker,
     sync: Option<net::Sync>,
     cloud: Option<cloud::Sync>,
+    /// Calendar sync (Google Calendar, CalDAV), while the app is on screen.
+    calendar: cloud::calsync::Syncs,
     /// Shared projects, while the app is on screen.
     shares: Shares,
     /// A Dropbox sign-in waiting for the code Dropbox shows.
@@ -331,6 +337,8 @@ impl State {
             cloud.publish(&self.data);
         }
         self.shares.publish(&self.data);
+        self.calendar
+            .publish(&self.data, Local::now().date_naive());
         if let Err(e) = self.store.save(&self.data) {
             self.note = Some(tf!("Could not save: {error}", error = e));
         }
@@ -426,11 +434,13 @@ impl State {
                 cloud.publish(&self.data);
             }
             self.shares.publish(&self.data);
+            self.calendar
+                .publish(&self.data, Local::now().date_naive());
             if let Err(e) = self.store.save(&self.data) {
                 self.note = Some(tf!("Could not save: {error}", error = e));
             }
         }
-        changed
+        changed | self.calendar_tick()
     }
 
     fn row(&self, t: &Task, depth: u32, list_project: Option<&str>, today: NaiveDate) -> TaskRow {
@@ -821,6 +831,7 @@ impl Dolisty {
             tracker,
             sync: None,
             cloud: None,
+            calendar: Default::default(),
             shares: Shares::default(),
             pkce: None,
             history: History::default(),
@@ -1285,6 +1296,7 @@ impl Dolisty {
         let st = &s.data.settings;
         Preferences {
             notifications: st.notifications,
+            skip_done_reminders: st.skip_done_reminders,
             default_reminder_time: st.default_reminder_time.clone(),
             show_completed: st.show_completed,
             game_mode: st.game_mode,
@@ -1296,6 +1308,7 @@ impl Dolisty {
         let mut s = self.lock();
         let st = &mut s.data.settings;
         st.notifications = prefs.notifications;
+        st.skip_done_reminders = prefs.skip_done_reminders;
         st.default_reminder_time = recurrence::parse_time(&prefs.default_reminder_time)
             .unwrap_or_default();
         st.show_completed = prefs.show_completed;

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Send to Dolisty options</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+  <h1>Send pages to</h1>
+  <label class="choice">
+    <input type="radio" name="target" value="desktop">
+    <span><strong>The Dolisty app on this computer</strong><br>
+    <span class="muted">Windows, Linux or Mac. Start Dolisty once so the browser knows it opens <code>dolisty:</code> links; the first time, the browser asks to open it.</span></span>
+  </label>
+  <label class="choice">
+    <input type="radio" name="target" value="web">
+    <span><strong>The Dolisty web app</strong><br>
+    <span class="muted">Opens the web app in a new tab and adds the task there.</span></span>
+  </label>
+  <label for="webAddress">Web app address</label>
+  <input id="webAddress" type="url" placeholder="https://dolisty.app/app/">
+  <p class="muted" id="saved" aria-live="polite"></p>
+  <script src="send.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

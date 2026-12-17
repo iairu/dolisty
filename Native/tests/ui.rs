@@ -454,7 +454,24 @@ fn a_medium_window_switches_compact_mode_on_by_itself() {
     t.click("View options");
     assert!(t.has_text("Group by"));
     t.click_first("Priority");
-    assert_eq!(t.app().group, dolisty::core::ops::GroupBy::Priority);
+    assert_eq!(t.app().group(), dolisty::core::ops::GroupBy::Priority);
+    // Grouping is the page's own: another page keeps the default.
+    let first = t.app().view.clone();
+    let other = if first == View::Today {
+        View::Inbox
+    } else {
+        View::Today
+    };
+    t.app().view = other.clone();
+    let default = dolisty::core::ops::GroupBy::from_id(&t.app().data.settings.default_group_by);
+    assert_eq!(t.app().group(), default);
+    t.app().toggle_completed();
+    let shown = t.app().show_completed();
+    t.app().view = first;
+    assert_eq!(t.app().group(), dolisty::core::ops::GroupBy::Priority);
+    assert_ne!(t.app().show_completed(), shown);
+    t.app().view = other;
+    assert_eq!(t.app().show_completed(), shown);
 }
 
 #[test]
@@ -1153,7 +1170,14 @@ fn calendar_sync_finds_calendars_and_starts() {
 
 #[test]
 fn a_calendar_view_syncs_with_google_or_a_live_file() {
-    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
+    // The live file runs on the real clock, so the demo tasks are dated
+    // around today: dated around a fixed day, they would fall out of the
+    // Upcoming view once that day is past and the file would hold nothing.
+    let today = dolisty::core::ops::now();
+    let mut app = App::new(demo::data(today), None);
+    app.fixed_now = Some(today);
+    app.data.settings.theme = "light".into();
+    let mut t = harness_sized(app, 1240.0, 7000.0);
     // The calendar's Sync menu opens Settings for the view on screen.
     t.app().view = View::Today;
     t.app().mode = Mode::Calendar;
@@ -1163,6 +1187,65 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     t.steps();
     assert!(t.app().page == Page::Settings);
     assert_eq!(t.app().caldav_ui.view, "today");
+    // Sign in with Google first: the client of a Google Cloud app of one's
+    // own, with the steps to make one.
+    assert!(t.app().caldav_ui.google_oauth);
+    assert!(t.has("Client ID") && t.has("Client secret") && t.has("Other calendars"));
+    assert!(!t.has("Make an app password"));
+    t.click("How to get a client ID (once, about five minutes)");
+    t.steps();
+    assert!(t.has("2. Under APIs & Services → Library, find CalDAV API and click Enable."));
+    // Without a client ID there is nothing to sign in with, nor calendars
+    // to find.
+    assert!(!t.app().caldav_ui.google_signed.is_some());
+    t.app().caldav_ui.google_client_id = "not an id".into();
+    t.steps();
+    assert!(t.has("That does not look like a client ID: it ends in .apps.googleusercontent.com."));
+    t.app().caldav_ui.google_client_id = "123-abc.apps.googleusercontent.com".into();
+    t.steps();
+    assert!(!t.has("That does not look like a client ID: it ends in .apps.googleusercontent.com."));
+    // Signed in (the browser part is in tests/google.rs): a sync started
+    // now keeps the sign-in, not a password, at the CalDAV API's address.
+    t.app().caldav_ui.user = "someone@gmail.com".into();
+    t.app().caldav_ui.google_signed = Some(dolisty::cloud::google::GoogleAuth {
+        client_id: "123-abc.apps.googleusercontent.com".into(),
+        client_secret: "GOCSPX-x".into(),
+        refresh_token: "1//refresh".into(),
+    });
+    t.steps();
+    assert!(t.has("Signed in as someone@gmail.com."));
+    {
+        use dolisty::cloud::caldav::{Calendar, Found};
+        t.app().caldav_ui.found = Some(Found {
+            calendars: vec![Calendar {
+                url: dolisty::cloud::google::address("someone@gmail.com", true),
+                name: "someone@gmail.com".into(),
+                events: true,
+                todos: false,
+            }],
+            home: None,
+        });
+        t.app().caldav_ui.google_map.clear();
+    }
+    t.steps();
+    t.click("Start calendar sync");
+    t.steps();
+    let s = t.app().data.settings.calendar_syncs[0].clone();
+    assert_eq!(s.google_refresh_token, "1//refresh");
+    assert_eq!(s.google_client_id, "123-abc.apps.googleusercontent.com");
+    assert!(s.password.is_empty());
+    assert!(s
+        .calendar_url
+        .starts_with("https://apidata.googleusercontent.com/caldav/v2/"));
+    assert!(t.app().caldav_ui.google_signed.is_none());
+    t.app().fixed_now = Some(t.app().now());
+    t.app().data.settings.calendar_syncs.clear();
+    t.app().fixed_now = None;
+    t.steps();
+
+    // The app password at Google's older address is still offered.
+    t.click("App password (Google's older address)");
+    t.steps();
     assert!(t.has("Gmail address") && t.has("Other calendars"));
     assert!(t.has("Make an app password") && t.has("Choose calendars to sync"));
     // An address and an app password that cannot work here: the search fails
@@ -1393,4 +1476,99 @@ fn week_view_tasks_stretch_and_move_in_snapped_steps() {
         t.task("Pay electricity bill").due_time.as_deref(),
         Some("13:00")
     );
+}
+
+#[test]
+fn shift_click_selects_every_task_shown_in_between() {
+    let mut t = start();
+    let shown = t.app().shown_rows.clone();
+    assert!(shown.len() >= 4, "Today shows several tasks: {shown:?}");
+    t.app().act(Action::Select(shown[1].clone()));
+    t.steps();
+    t.app().act(Action::SelectRange(shown[3].clone()));
+    t.steps();
+    let picked: Vec<String> = t.app().selected.iter().cloned().collect();
+    let mut want = shown[1..=3].to_vec();
+    want.sort();
+    assert_eq!(picked, want);
+    // Upwards from the same anchor adds the tasks above it too.
+    t.app().act(Action::SelectRange(shown[0].clone()));
+    t.steps();
+    assert_eq!(t.app().selected.len(), 4);
+    // Export follows the order shown, not the order of the ids.
+    let ids = t.app().export_ids();
+    assert_eq!(ids, shown[0..=3].to_vec());
+    t.app().act(Action::ClearSelection);
+    t.steps();
+    // A shift-click with nothing selected selects just that task.
+    t.app().act(Action::SelectRange(shown[2].clone()));
+    t.steps();
+    assert_eq!(t.app().selected.len(), 1);
+}
+
+#[test]
+fn export_without_a_selection_takes_the_whole_view_in_order() {
+    let mut t = start();
+    let shown = t.app().shown_rows.clone();
+    let ids = t.app().export_ids();
+    assert_eq!(ids, shown, "every open task of Today, as listed");
+    let tasks: Vec<&dolisty::core::model::Task> = ids
+        .iter()
+        .filter_map(|id| t.h.state().data.task(id))
+        .collect();
+    let csv = dolisty::core::store::export_csv_tasks(&t.h.state().data, &tasks);
+    let mut at = 0;
+    for id in &ids {
+        let found = csv[at..]
+            .find(&format!("\"{id}\","))
+            .expect("each task has a row");
+        at += found + 1;
+    }
+    assert!(csv.contains("Reply to Mira about the venue"));
+    assert!(
+        !csv.contains("Pay electricity bill"),
+        "tomorrow's task is not in Today"
+    );
+}
+
+#[test]
+fn email_to_task_is_set_up_with_the_browser_extension() {
+    let mut t = harness_sized(demo_app(), 1240.0, 4000.0);
+    t.app().page = Page::Integrations;
+    t.app().integration = dolisty::ui::connect::Integration::Capture;
+    t.steps();
+    assert!(t.has("Get the Send to Dolisty browser extension"));
+    assert!(!t.has("Check now"));
+    t.click("Turn new emails in a mail folder into tasks");
+    assert!(t.app().data.settings.mail_inbox.enabled);
+    assert!(t.has_text("IMAP server"));
+    assert!(t.has("Check now"));
+    t.click("Mark the emails read once they are tasks");
+    assert!(!t.app().data.settings.mail_inbox.mark_read);
+    // Demo data and tests never reach a mail server.
+    t.click("Check now");
+    assert!(t.app().mail_status().is_none());
+}
+
+#[test]
+fn hebrew_mirrors_the_window_and_clicks_land_where_they_show() {
+    let mut app = demo_app();
+    app.data.settings.language = "he".into();
+    let mut t = harness(app);
+    t.steps();
+    // The sidebar sits on the right and the tasks on the left.
+    let inbox =
+        t.h.get_all_by_label("תיבת הדואר הנכנס")
+            .map(|n| n.rect())
+            .fold(egui::Rect::NOTHING, |a, b| a.union(b));
+    assert!(inbox.left() > 620.0, "sidebar at {inbox:?}");
+    let task =
+        t.h.get_by_role_and_label(Role::Button, "Water the plants")
+            .rect();
+    assert!(task.right() < inbox.left(), "task at {task:?}");
+    // A click where the Inbox item shows (pointer events at its mirrored
+    // place) opens the Inbox.
+    t.click("תיבת הדואר הנכנס");
+    assert_eq!(t.app().view, View::Inbox);
+    dolisty::i18n::set_thread("en");
 }
