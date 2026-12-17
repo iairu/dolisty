@@ -109,6 +109,7 @@
 "search" = "Tìm kiếm";
 "search_hint" = "Tìm việc";
 "settings" = "Cài đặt";
+"shortcut_added" = "Đã thêm \"%1$@\".";
 "show_completed" = "Hiện việc đã xong";
 "sign_in_again" = "Đăng nhập lại";
 "sign_in_dropbox" = "Đăng nhập bằng Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Công việc hôm nay. Chạm vòng tròn để hoàn thành, + để thêm.";
 "widget_empty" = "Hôm nay không còn gì.";
 "widget_name" = "Dolisty: Hôm nay";
+"widget_open_app" = "Mở Dolisty một lần để xem việc hôm nay tại đây.";

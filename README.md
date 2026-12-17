@@ -335,7 +335,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
 * **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
-* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
+* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android and iPhone home screens (and the iPhone Lock Screen), a tray icon on Windows and a menu bar icon on Mac.
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
@@ -437,7 +437,8 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
 * **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux, Mac or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too, and which start Dolisty when it is closed). Emails saved as `.eml` files can be dropped on the window. On a Mac, an `.eml` can also be opened with Dolisty from Finder or dropped on its Dock icon, and *Save to Dolisty* in any app's Services menu (or right-click menu) saves the selected text. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
-* **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
+* **Home screen widget** on Android and iPhone: today's tasks; tap the circle to complete one, + to add one. On iPhone also on the Lock Screen.
+* **Shortcuts and Siri** on iPhone: add a task, get today's tasks, complete a task or open Today from the Shortcuts app or by voice.
 * **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.

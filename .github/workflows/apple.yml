@@ -67,7 +67,7 @@ jobs:
       - name: Every Swift file parses with Swift 5.7
         run: |
           swiftc --version
-          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/macOS/*.swift Apple/Tests/*.swift; do
+          for f in Apple/Shared/*.swift Apple/iOS/*.swift Apple/Widget/*.swift Apple/macOS/*.swift Apple/Tests/*.swift; do
             swiftc -parse -swift-version 5 "$f"
           done
       - name: The core's bindings compile and run with Swift 5.7
@@ -173,6 +173,12 @@ jobs:
           tail -3 xcodebuild-ipa.log
           rm -rf Payload && mkdir -p Payload ../dist
           cp -R build/DerivedData/Build/Products/Release-iphoneos/Dolisty.app Payload/
+          # The widget rides inside the app. Signed ad hoc with their App
+          # Group, so the tool that signs the app for an iPhone keeps the
+          # group the app and the widget share.
+          test -d Payload/Dolisty.app/PlugIns/DolistyWidget.appex
+          codesign -f -s - --entitlements Widget/DolistyWidget.entitlements Payload/Dolisty.app/PlugIns/DolistyWidget.appex
+          codesign -f -s - --entitlements iOS/Dolisty.entitlements Payload/Dolisty.app
           /usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' Payload/Dolisty.app/Info.plist
           version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Payload/Dolisty.app/Info.plist)
           name="Dolisty-$version-ios-unsigned.ipa"

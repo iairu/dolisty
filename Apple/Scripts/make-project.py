@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Writes Apple/Dolisty.xcodeproj: the iPhone/iPad app, the Mac app and
-the tests, from the files under Apple/. Run it after adding or removing a
+"""Writes Apple/Dolisty.xcodeproj: the iPhone/iPad app with its widget
+extension, the Mac app and the tests, from the files under Apple/. Run it after adding or removing a
 Swift file or a language, and commit the result:
 
     python3 Apple/Scripts/make-project.py
@@ -98,7 +98,7 @@ def group(key, name, children, path=None):
 
 refs = {}
 folder_groups = []
-for folder in ('Shared', 'Core', 'iOS', 'macOS', 'Tests'):
+for folder in ('Shared', 'Core', 'iOS', 'Widget', 'macOS', 'Tests'):
     names = sorted(n for n in os.listdir(os.path.join(apple, folder)) if not n.startswith('.'))
     children = []
     for n in names:
@@ -119,8 +119,9 @@ folder_groups.append(group('Resources', 'Resources', [strings], path='Resources'
 
 ios_app = add('product/ios', 'PBXFileReference', explicitFileType='wrapper.application', includeInIndex='0', path='Dolisty.app', sourceTree='BUILT_PRODUCTS_DIR')
 mac_app = add('product/mac', 'PBXFileReference', explicitFileType='wrapper.application', includeInIndex='0', path='Dolisty.app', sourceTree='BUILT_PRODUCTS_DIR')
+widget_appex = add('product/widget', 'PBXFileReference', explicitFileType='wrapper.app-extension', includeInIndex='0', path='DolistyWidget.appex', sourceTree='BUILT_PRODUCTS_DIR')
 tests_bundle = add('product/tests', 'PBXFileReference', explicitFileType='wrapper.cfbundle', includeInIndex='0', path='DolistyTests.xctest', sourceTree='BUILT_PRODUCTS_DIR')
-products = group('Products', 'Products', [ios_app, mac_app, tests_bundle])
+products = group('Products', 'Products', [ios_app, widget_appex, mac_app, tests_bundle])
 main_group = group('main', 'main', folder_groups + [products])
 del objects[main_group]['name']
 
@@ -149,6 +150,9 @@ def swift(folder):
 
 
 core_swift = [refs['Core/DolistyCore.swift']]
+# Built into the iPhone app as well as the widget: the feed the app writes
+# for the widget, and the widget's "complete" intent.
+widget_shared_swift = [refs['Widget/WidgetShared.swift']]
 
 # ---------------------------------------------------------------- settings
 
@@ -201,6 +205,7 @@ link_core = ['$(inherited)', '-ldolisty_mobile', '-framework', 'Security', '-fra
 ios_settings = {
     'ASSETCATALOG_COMPILER_APPICON_NAME': 'AppIcon',
     'ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME': 'AccentColor',
+    'CODE_SIGN_ENTITLEMENTS': 'iOS/Dolisty.entitlements',
     'CODE_SIGN_STYLE': 'Automatic',
     'DEVELOPMENT_TEAM': '',
     'ENABLE_PREVIEWS': 'YES',
@@ -213,6 +218,25 @@ ios_settings = {
     'SDKROOT': 'iphoneos',
     'SUPPORTED_PLATFORMS': 'iphoneos iphonesimulator',
     'SUPPORTS_MACCATALYST': 'NO',
+    'SWIFT_EMIT_LOC_STRINGS': 'NO',
+    'TARGETED_DEVICE_FAMILY': '1,2',
+}
+# The home screen and Lock Screen widget (Widget/): no Rust core of its
+# own, it reads what the app writes to the shared App Group.
+widget_settings = {
+    'APPLICATION_EXTENSION_API_ONLY': 'YES',
+    'CODE_SIGN_ENTITLEMENTS': 'Widget/DolistyWidget.entitlements',
+    'CODE_SIGN_STYLE': 'Automatic',
+    'DEVELOPMENT_TEAM': '',
+    'INFOPLIST_FILE': 'Widget/Info.plist',
+    'LD_RUNPATH_SEARCH_PATHS': ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks'],
+    'PRODUCT_BUNDLE_IDENTIFIER': 'app.dolisty.ios.widget',
+    'PRODUCT_NAME': 'DolistyWidget',
+    'SDKROOT': 'iphoneos',
+    'SKIP_INSTALL': 'YES',
+    'SUPPORTED_PLATFORMS': 'iphoneos iphonesimulator',
+    'SUPPORTS_MACCATALYST': 'NO',
+    'SWIFT_ACTIVE_COMPILATION_CONDITIONS': '$(inherited) DOLISTY_WIDGET',
     'SWIFT_EMIT_LOC_STRINGS': 'NO',
     'TARGETED_DEVICE_FAMILY': '1,2',
 }
@@ -260,22 +284,36 @@ def config_list(key, debug, release):
 
 # ---------------------------------------------------------------- targets
 
-def app_target(key, name, product, platform_swift, assets, settings):
+def app_target(key, name, product, platform_swift, assets, settings, extra_phases=(), dependencies=()):
     phases = [
         rust_phase(key),
         phase(key, 'PBXSourcesBuildPhase', swift('Shared') + core_swift + platform_swift),
         phase(key, 'PBXFrameworksBuildPhase', []),
         phase(key, 'PBXResourcesBuildPhase', [assets, strings]),
-    ]
+    ] + list(extra_phases)
     return add('target/' + key, 'PBXNativeTarget', buildConfigurationList=config_list(key, settings, settings),
-               buildPhases=phases, buildRules=[], dependencies=[], name=name, productName='Dolisty',
+               buildPhases=phases, buildRules=[], dependencies=list(dependencies), name=name, productName='Dolisty',
                productReference=product, productType='com.apple.product-type.application')
 
 
-ios_target = app_target('ios', 'Dolisty iOS', ios_app, swift('iOS'), refs['iOS/Assets.xcassets'], ios_settings)
-mac_target = app_target('mac', 'Dolisty macOS', mac_app, swift('macOS'), refs['macOS/Assets.xcassets'], mac_settings)
-
 project_id = oid('project')
+
+widget_target = add('target/widget', 'PBXNativeTarget', buildConfigurationList=config_list('widget', widget_settings, widget_settings),
+                    buildPhases=[phase('widget', 'PBXSourcesBuildPhase', swift('Widget')), phase('widget', 'PBXFrameworksBuildPhase', []),
+                                 phase('widget', 'PBXResourcesBuildPhase', [strings])],
+                    buildRules=[], dependencies=[], name='Dolisty Widget', productName='DolistyWidget',
+                    productReference=widget_appex, productType='com.apple.product-type.app-extension')
+widget_proxy = add('proxy/widget', 'PBXContainerItemProxy', containerPortal=project_id, proxyType='1',
+                   remoteGlobalIDString=widget_target, remoteInfo='Dolisty Widget')
+widget_dep = add('dependency/widget', 'PBXTargetDependency', target=widget_target, targetProxy=widget_proxy)
+embed_widget = add('phase/ios/embed', 'PBXCopyFilesBuildPhase', buildActionMask='2147483647', dstPath='',
+                   dstSubfolderSpec='13', files=[add('build/ios/embed/widget', 'PBXBuildFile', fileRef=widget_appex,
+                                                     settings={'ATTRIBUTES': ['RemoveHeadersOnCopy']})],
+                   name='Embed Foundation Extensions', runOnlyForDeploymentPostprocessing='0')
+
+ios_target = app_target('ios', 'Dolisty iOS', ios_app, swift('iOS') + widget_shared_swift, refs['iOS/Assets.xcassets'], ios_settings,
+                        extra_phases=[embed_widget], dependencies=[widget_dep])
+mac_target = app_target('mac', 'Dolisty macOS', mac_app, swift('macOS'), refs['macOS/Assets.xcassets'], mac_settings)
 proxy = add('proxy/tests', 'PBXContainerItemProxy', containerPortal=project_id, proxyType='1',
             remoteGlobalIDString=ios_target, remoteInfo='Dolisty iOS')
 dep = add('dependency/tests', 'PBXTargetDependency', target=ios_target, targetProxy=proxy)
@@ -293,6 +331,7 @@ objects[project_id] = {
         'LastUpgradeCheck': '1420',
         'TargetAttributes': {
             ios_target: {'CreatedOnToolsVersion': '14.2'},
+            widget_target: {'CreatedOnToolsVersion': '14.2'},
             mac_target: {'CreatedOnToolsVersion': '14.2'},
             tests_target: {'CreatedOnToolsVersion': '14.2', 'TestTargetID': ios_target},
         },
@@ -306,12 +345,12 @@ objects[project_id] = {
     'productRefGroup': products,
     'projectDirPath': '',
     'projectRoot': '',
-    'targets': [ios_target, mac_target, tests_target],
+    'targets': [ios_target, widget_target, mac_target, tests_target],
 }
 
 # ---------------------------------------------------------------- write
 
-order = ['PBXBuildFile', 'PBXContainerItemProxy', 'PBXFileReference', 'PBXFrameworksBuildPhase', 'PBXGroup',
+order = ['PBXBuildFile', 'PBXContainerItemProxy', 'PBXCopyFilesBuildPhase', 'PBXFileReference', 'PBXFrameworksBuildPhase', 'PBXGroup',
          'PBXNativeTarget', 'PBXProject', 'PBXResourcesBuildPhase', 'PBXShellScriptBuildPhase', 'PBXSourcesBuildPhase',
          'PBXTargetDependency', 'PBXVariantGroup', 'XCBuildConfiguration', 'XCConfigurationList']
 out = '// !$*UTF8*$!\n{\n\tarchiveVersion = 1;\n\tclasses = {\n\t};\n\tobjectVersion = 56;\n\tobjects = {\n'

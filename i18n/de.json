@@ -1239,5 +1239,7 @@
   "Export selected to CSV": "Auswahl als CSV exportieren",
   "No tasks to export in this view.": "In dieser Ansicht gibt es keine Aufgaben zum Exportieren.",
   "Save the selected tasks as a CSV file": "Die ausgewählten Aufgaben als CSV-Datei speichern",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Die Aufgaben dieser Ansicht, oder nur die ausgewählten, in der angezeigten Reihenfolge als CSV-Datei speichern"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Die Aufgaben dieser Ansicht, oder nur die ausgewählten, in der angezeigten Reihenfolge als CSV-Datei speichern",
+  "Added \"{title}\".": "„{title}“ hinzugefügt.",
+  "Open Dolisty once to see today's tasks here.": "Öffne Dolisty einmal, um hier die heutigen Aufgaben zu sehen."
 }

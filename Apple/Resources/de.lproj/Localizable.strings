@@ -109,6 +109,7 @@
 "search" = "Suchen";
 "search_hint" = "Aufgaben suchen";
 "settings" = "Einstellungen";
+"shortcut_added" = "„%1$@“ hinzugefügt.";
 "show_completed" = "Erledigte Aufgaben zeigen";
 "sign_in_again" = "Erneut anmelden";
 "sign_in_dropbox" = "Mit Dropbox anmelden";
@@ -146,3 +147,4 @@
 "widget_description" = "Die heutigen Aufgaben. Tippe auf den Kreis, um eine zu erledigen, + fügt eine hinzu.";
 "widget_empty" = "Für heute ist nichts mehr übrig.";
 "widget_name" = "Dolisty: Heute";
+"widget_open_app" = "Öffne Dolisty einmal, um hier die heutigen Aufgaben zu sehen.";
