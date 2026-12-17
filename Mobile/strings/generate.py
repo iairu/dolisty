@@ -57,9 +57,15 @@ def translated(code, key):
     return value
 
 
+# Android looks Hebrew up under its old code, iw, as the platform's own
+# resources do.
+ANDROID_CODE = {'he': 'iw'}
+
+
 def android_dir(code):
     if code == 'en':
         return 'values'
+    code = ANDROID_CODE.get(code, code)
     if '-' in code:
         lang, region = code.split('-', 1)
         return 'values-%s-r%s' % (lang, region.upper())

@@ -1549,3 +1549,26 @@ fn email_to_task_is_set_up_with_the_browser_extension() {
     t.click("Check now");
     assert!(t.app().mail_status().is_none());
 }
+
+#[test]
+fn hebrew_mirrors_the_window_and_clicks_land_where_they_show() {
+    let mut app = demo_app();
+    app.data.settings.language = "he".into();
+    let mut t = harness(app);
+    t.steps();
+    // The sidebar sits on the right and the tasks on the left.
+    let inbox =
+        t.h.get_all_by_label("תיבת הדואר הנכנס")
+            .map(|n| n.rect())
+            .fold(egui::Rect::NOTHING, |a, b| a.union(b));
+    assert!(inbox.left() > 620.0, "sidebar at {inbox:?}");
+    let task =
+        t.h.get_by_role_and_label(Role::Button, "Water the plants")
+            .rect();
+    assert!(task.right() < inbox.left(), "task at {task:?}");
+    // A click where the Inbox item shows (pointer events at its mirrored
+    // place) opens the Inbox.
+    t.click("תיבת הדואר הנכנס");
+    assert_eq!(t.app().view, View::Inbox);
+    dolisty::i18n::set_thread("en");
+}

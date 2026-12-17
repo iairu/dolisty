@@ -93,13 +93,13 @@ struct CalendarView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Button { anchor = shift(-1) } label: { Image(systemName: "chevron.left") }
+            Button { anchor = shift(-1) } label: { Image(systemName: "chevron.backward") }
                 .accessibilityLabel(T("Earlier"))
             Button(T("Today")) {
                 anchor = dayString(Date())
                 picked = anchor
             }
-            Button { anchor = shift(1) } label: { Image(systemName: "chevron.right") }
+            Button { anchor = shift(1) } label: { Image(systemName: "chevron.forward") }
                 .accessibilityLabel(T("Later"))
             Text(title)
                 .font(.headline)
@@ -635,6 +635,9 @@ struct TimelineView: View {
             .buttonStyle(.borderless)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+            // The bars are placed and dragged by x, so time runs left to
+            // right in right-to-left languages too.
+            .environment(\.layoutDirection, .leftToRight)
             Divider()
             if bars.isEmpty {
                 EmptyState(text: T("No dated tasks in these five weeks. Give tasks a date and a deadline to see them as bars."), systemImage: "chart.bar.xaxis")
@@ -657,6 +660,7 @@ struct TimelineView: View {
                         .padding(8)
                         .frame(minWidth: geo.size.width, minHeight: geo.size.height, alignment: .topLeading)
                     }
+                    .environment(\.layoutDirection, .leftToRight)
                 }
             }
         }

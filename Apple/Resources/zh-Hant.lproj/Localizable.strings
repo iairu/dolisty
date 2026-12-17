@@ -11,6 +11,8 @@
 "allow_notifications" = "允許通知";
 "always_explain" = "若要在 Dolisty 關閉時於你抵達或離開時提醒,手機需要允許它在背景檢查你的位置。在下一個畫面中選擇「永遠允許」。Dolisty 只請系統留意你設定的地點;你的位置永遠不會離開手機。";
 "always_title" = "即使 Dolisty 關閉也提醒你?";
+"app_key" = "App 金鑰";
+"app_key_hint" = "留空：使用 Dolisty 自己的 App";
 "app_name" = "Dolisty";
 "app_password" = "應用程式密碼";
 "back" = "返回";
@@ -21,7 +23,7 @@
 "clear" = "清除";
 "close" = "關閉";
 "cloud_dropbox" = "Dropbox（應用程式資料夾）";
-"cloud_explain" = "透過你自己的 Dropbox 或 WebDAV 儲存空間，讓每台裝置（包括網頁版）上的工作保持一致。所有內容在離開本裝置前都會用你的密語加密，儲存服務商無法讀取。沒有 Dolisty 伺服器，也不需要帳號。";
+"cloud_explain" = "透過你自己的 Dropbox 或 WebDAV 儲存空間，讓每台裝置（包括網頁版）上的任務保持一致。所有內容在離開本裝置前都會用你的密語加密，儲存服務商無法讀取。沒有 Dolisty 伺服器，也不需要帳號。";
 "cloud_on" = "雲端同步已開啟。";
 "cloud_sync" = "雲端同步";
 "cloud_webdav" = "WebDAV（Nextcloud 等）";
@@ -79,8 +81,12 @@
 "notes_hint" = "備註";
 "notifications" = "通知";
 "ok" = "確定";
+"open_app_console" = "開啟 Dropbox App Console";
+"own_dropbox_app" = "使用你自己的 Dropbox App";
+"own_dropbox_app_explain" = "選用。Dropbox 在核准新 App 之前，只允許有限人數連結它。若因此登入失敗，花幾分鐘建立你自己的 Dropbox App 即可；只有你會使用它。";
+"own_dropbox_using" = "透過你自己的 Dropbox App（%1$@）。";
 "passphrase" = "密語";
-"passphrase_explain" = "在每台裝置上使用相同的密語。沒有人能找回它：沒有它就無法讀取雲端副本，但你裝置上的工作會保留。";
+"passphrase_explain" = "在每台裝置上使用相同的密語。沒有人能找回它：沒有它就無法讀取雲端副本，但你裝置上的任務會保留。";
 "passphrase_hint" = "至少 8 個字元";
 "passphrase_short" = "請使用至少 8 個字元的密語。";
 "place_name" = "地點";
@@ -147,4 +153,4 @@
 "widget_description" = "今天的任務。點圓圈完成，點 + 新增。";
 "widget_empty" = "今天沒有剩下的任務。";
 "widget_name" = "Dolisty：今天";
-"widget_open_app" = "開啟一次 Dolisty，即可在此查看今天的工作。";
+"widget_open_app" = "開啟一次 Dolisty，即可在此查看今天的任務。";

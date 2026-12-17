@@ -11,6 +11,8 @@
 "allow_notifications" = "알림 허용";
 "always_explain" = "Dolisty가 닫혀 있을 때 도착하거나 떠날 때 알려 주려면 휴대폰이 백그라운드에서 위치를 확인하도록 허용해야 합니다. 다음 화면에서 \"항상 허용\"을 선택하세요. Dolisty는 설정한 장소만 지켜보도록 시스템에 요청하며, 위치 정보는 휴대폰 밖으로 나가지 않습니다.";
 "always_title" = "Dolisty가 닫혀 있을 때도 알릴까요?";
+"app_key" = "앱 키";
+"app_key_hint" = "비워 두기: Dolisty 자체 앱";
 "app_name" = "Dolisty";
 "app_password" = "앱 비밀번호";
 "back" = "뒤로";
@@ -79,6 +81,10 @@
 "notes_hint" = "메모";
 "notifications" = "알림";
 "ok" = "확인";
+"open_app_console" = "Dropbox App Console 열기";
+"own_dropbox_app" = "내 Dropbox 앱 사용";
+"own_dropbox_app_explain" = "선택 사항. Dropbox는 새 앱을 승인하기 전까지 연결할 수 있는 사람 수를 제한합니다. 이 때문에 로그인에 실패하면 몇 분 만에 내 Dropbox 앱을 만드세요. 나만 사용하게 됩니다.";
+"own_dropbox_using" = "내 Dropbox 앱을 통해 연결됨(%1$@).";
 "passphrase" = "암호 문구";
 "passphrase_explain" = "모든 기기에서 같은 암호 문구를 사용하세요. 누구도 복구할 수 없습니다. 암호 문구가 없으면 클라우드의 사본은 읽을 수 없지만 기기의 작업은 그대로 남습니다.";
 "passphrase_hint" = "8자 이상";

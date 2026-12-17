@@ -11,6 +11,8 @@
 "allow_notifications" = "通知を許可";
 "always_explain" = "Dolisty を閉じているときに到着や出発を通知するには、スマートフォンがバックグラウンドで位置情報を確認できるよう許可する必要があります。次の画面で「常に許可」を選んでください。Dolisty がシステムに監視を頼むのは設定した場所だけで、位置情報がスマートフォンの外に出ることはありません。";
 "always_title" = "Dolisty を閉じていても通知しますか?";
+"app_key" = "アプリキー";
+"app_key_hint" = "空欄: Dolisty 自身のアプリ";
 "app_name" = "Dolisty";
 "app_password" = "アプリ パスワード";
 "back" = "戻る";
@@ -79,6 +81,10 @@
 "notes_hint" = "メモ";
 "notifications" = "通知";
 "ok" = "OK";
+"open_app_console" = "Dropbox App Console を開く";
+"own_dropbox_app" = "自分の Dropbox アプリを使う";
+"own_dropbox_app_explain" = "任意。Dropbox は新しいアプリを承認するまで、リンクできる人数を制限しています。そのためにサインインできない場合は、数分で自分用の Dropbox アプリを作成してください。使うのは自分だけです。";
+"own_dropbox_using" = "自分の Dropbox アプリ経由（%1$@）。";
 "passphrase" = "パスフレーズ";
 "passphrase_explain" = "すべてのデバイスで同じパスフレーズを使ってください。誰も復元できません。パスフレーズがなければクラウドのコピーは読めませんが、デバイス上のタスクは残ります。";
 "passphrase_hint" = "8 文字以上";
@@ -105,7 +111,7 @@
 "repeat_yearly" = "毎年";
 "repeats" = "繰り返し";
 "save" = "保存";
-"saved_to_inbox" = "受信箱に保存しました。";
+"saved_to_inbox" = "インボックスに保存しました。";
 "search" = "検索";
 "search_hint" = "タスクを検索";
 "settings" = "設定";

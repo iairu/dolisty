@@ -11,6 +11,8 @@
 "allow_notifications" = "Bildirimlere izin ver";
 "always_explain" = "Dolisty kapalıyken varış veya ayrılışta size hatırlatabilmesi için telefonun konumunuzu arka planda kontrol etmesine izin vermesi gerekir. Sonraki ekranda \"Her zaman izin ver\"i seçin. Dolisty sistemden yalnızca belirlediğiniz yerleri izlemesini ister; konumunuz telefondan hiç çıkmaz.";
 "always_title" = "Dolisty kapalıyken de hatırlatılsın mı?";
+"app_key" = "Uygulama anahtarı";
+"app_key_hint" = "Boş: Dolisty'nin kendi uygulaması";
 "app_name" = "Dolisty";
 "app_password" = "Uygulama parolası";
 "back" = "Geri";
@@ -79,6 +81,10 @@
 "notes_hint" = "Notlar";
 "notifications" = "Bildirimler";
 "ok" = "Tamam";
+"open_app_console" = "Dropbox App Console'u aç";
+"own_dropbox_app" = "Kendi Dropbox uygulamanızı kullanın";
+"own_dropbox_app_explain" = "İsteğe bağlı. Dropbox yeni bir uygulamayı onaylayana kadar yalnızca sınırlı sayıda kişinin bağlanmasına izin verir. Oturum açma bu nedenle başarısız olursa birkaç dakikada kendi Dropbox uygulamanızı oluşturun; onu yalnızca siz kullanacaksınız.";
+"own_dropbox_using" = "Kendi Dropbox uygulamanız üzerinden (%1$@).";
 "passphrase" = "Parola ifadesi";
 "passphrase_explain" = "Her cihazda aynı parola ifadesini kullanın. Kimse onu kurtaramaz: o olmadan buluttaki kopya okunamaz, ama cihazlarınızdaki görevler kalır.";
 "passphrase_hint" = "En az 8 karakter";

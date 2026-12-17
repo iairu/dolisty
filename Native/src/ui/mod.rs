@@ -16,6 +16,7 @@ mod detail;
 mod flow;
 mod integrations;
 mod mailbox;
+mod mirror;
 mod more;
 mod notify;
 mod pages;

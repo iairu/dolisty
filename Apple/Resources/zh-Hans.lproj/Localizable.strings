@@ -11,6 +11,8 @@
 "allow_notifications" = "允许通知";
 "always_explain" = "要在 Dolisty 关闭时于你到达或离开时提醒,手机需要允许它在后台检查你的位置。在下一个屏幕中选择“始终允许”。Dolisty 只请求系统关注你设置的地点;你的位置永远不会离开手机。";
 "always_title" = "即使 Dolisty 关闭也提醒你?";
+"app_key" = "应用密钥";
+"app_key_hint" = "留空：使用 Dolisty 自己的应用";
 "app_name" = "Dolisty";
 "app_password" = "应用密码";
 "back" = "返回";
@@ -79,6 +81,10 @@
 "notes_hint" = "备注";
 "notifications" = "通知";
 "ok" = "确定";
+"open_app_console" = "打开 Dropbox App Console";
+"own_dropbox_app" = "使用你自己的 Dropbox 应用";
+"own_dropbox_app_explain" = "可选。Dropbox 在批准新应用前，只允许有限人数连接它。如果因此登录失败，花几分钟创建你自己的 Dropbox 应用即可；只有你会使用它。";
+"own_dropbox_using" = "通过你自己的 Dropbox 应用（%1$@）。";
 "passphrase" = "密码短语";
 "passphrase_explain" = "在每台设备上使用相同的密码短语。没有人能找回它：没有它就无法读取云端副本，但你设备上的任务会保留。";
 "passphrase_hint" = "至少 8 个字符";

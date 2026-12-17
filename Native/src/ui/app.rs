@@ -1460,11 +1460,18 @@ impl App {
             return;
         }
         let script = crate::i18n::current().script;
+        // Arabic and Hebrew: text right to left (set before any text is laid
+        // out again; the fonts below clear the laid-out text).
+        let was_rtl = egui::epaint::text::bidi::rtl_interface();
+        egui::epaint::text::bidi::set_rtl_interface(script.is_rtl());
+        if script.is_rtl() {
+            super::mirror::install(ctx);
+        }
         let had_extra = self.applied_lang.as_ref().is_some_and(|(c, all)| {
             *all || crate::i18n::by_code(c)
                 .is_some_and(|l| l.script != crate::i18n::Script::Bundled)
         });
-        if script != crate::i18n::Script::Bundled || all || had_extra {
+        if script != crate::i18n::Script::Bundled || all || had_extra || was_rtl {
             theme::install_fonts_with(ctx, &theme::scripts_for(script, all));
         }
         self.applied_lang = Some(want);

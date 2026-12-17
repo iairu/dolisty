@@ -11,6 +11,8 @@
 "allow_notifications" = "Permitir notificaciones";
 "always_explain" = "Para recordarte algo al llegar o salir mientras Dolisty está cerrado, el móvil tiene que dejarle comprobar tu ubicación en segundo plano. En la siguiente pantalla, elige «Permitir siempre». Dolisty solo pide al sistema que vigile los lugares que configures; tu ubicación nunca sale del móvil.";
 "always_title" = "¿Recordarte también cuando Dolisty esté cerrado?";
+"app_key" = "Clave de la app";
+"app_key_hint" = "Vacío: la app propia de Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Contraseña de aplicación";
 "back" = "Atrás";
@@ -79,6 +81,10 @@
 "notes_hint" = "Notas";
 "notifications" = "Notificaciones";
 "ok" = "Aceptar";
+"open_app_console" = "Abrir la Dropbox App Console";
+"own_dropbox_app" = "Usar tu propia app de Dropbox";
+"own_dropbox_app_explain" = "Opcional. Dropbox solo deja vincular una app nueva a un número limitado de personas hasta que la aprueba. Si el inicio de sesión falla por eso, crea tu propia app de Dropbox en unos minutos; solo la usarás tú.";
+"own_dropbox_using" = "A través de tu propia app de Dropbox (%1$@).";
 "passphrase" = "Frase de contraseña";
 "passphrase_explain" = "Usa la misma frase de contraseña en todos los dispositivos. Nadie puede recuperarla: sin ella, la copia en la nube no se puede leer, pero las tareas de tus dispositivos se quedan.";
 "passphrase_hint" = "Al menos 8 caracteres";

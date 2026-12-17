@@ -31,6 +31,8 @@ language needs, in CLDR order:
 | `[one, few, other]` (few = 2–4) | cs, sk |
 | `[one, few, many]` | pl, ru, uk |
 | `[one, few, other]` | ro |
+| `[one, two, other]` | he |
+| `[zero, one, two, few, many, other]` | ar |
 
 ```json
 "{n} tasks": ["{n} úloha", "{n} úlohy", "{n} úloh"]
@@ -58,5 +60,9 @@ system" follows the computer's language.
 2. Add a line to `LANGS` in `Native/src/i18n.rs` with its name, plural rule
    and script.
 
-Right-to-left languages (Arabic, Hebrew, Persian) are not listed yet: the
-interface toolkit does not lay text out right to left.
+A right-to-left language (Arabic, Hebrew; Persian or Urdu would follow the
+same way) gets `Script::Arabic` or `Script::Hebrew`. Its `is_rtl()` turns on
+two things in the desktop and web app: the bidi layout in the patched text
+engine (`Native/vendor/epaint`, see its `DOLISTY.md`), and `ui/mirror.rs`,
+which mirrors the whole window. The phones mirror on their own. Bundled Noto
+fonts cover both scripts, so no system font is needed.

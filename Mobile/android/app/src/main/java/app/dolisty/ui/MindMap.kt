@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -176,6 +177,7 @@ fun MindMap(state: AppState, taskId: String) {
                         zoom = (zoom * change).coerceIn(0.3f, 2.5f)
                     }
                 },
+            contentAlignment = AbsoluteAlignment.TopLeft,
         ) {
             val w = constraints.maxWidth.toFloat()
             val h = constraints.maxHeight.toFloat()
@@ -221,7 +223,8 @@ fun MindMap(state: AppState, taskId: String) {
                 val p = topLeft(node)
                 Box(
                     Modifier
-                        .offset { IntOffset(p.x.roundToInt(), p.y.roundToInt()) }
+                        // The map is a picture: it keeps its sides in right-to-left languages too.
+                        .absoluteOffset { IntOffset(p.x.roundToInt(), p.y.roundToInt()) }
                         .size((node.width * zoom).dp, (node.height * zoom).dp)
                         .background(bg, RoundedCornerShape((12 * zoom).dp))
                         .background(if (node.isMain) tint.copy(alpha = 0.9f) else tint.copy(alpha = 0.14f), RoundedCornerShape((12 * zoom).dp))
