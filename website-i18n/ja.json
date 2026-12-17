@@ -281,7 +281,6 @@
   "Help docs and support": "ヘルプドキュメントとサポート",
   "Dolisty has documentation at dolisty.app/docs in English and {0} other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.": "Dolistyのドキュメントはdolisty.app/docsにあり、英語と他の{0}言語で、検索、スクリーンショット、各プラットフォームの手順を備えています。質問はGitHub Issuesで受け付けており、不具合、アイデア、質問のフォームがあります。どのアプリにも「フィードバックを送信」があります。他のすべてのアプリにはヘルプセンターとサポート窓口があります。",
   "Languages other than English": "英語以外の言語",
-  "Dolisty speaks {0} languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.": "Dolistyはデスクトップとスマートフォンで英語に加えて{0}言語に対応しています。アラビア語やヘブライ語などの右から左に書く言語には対応しておらず、クイック追加の構文は英語で入力します。",
   "Other apps checked against their help pages and changelogs on {0} December {1}. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.": "他のアプリは{1}年12月{0}日時点のヘルプページと変更履歴で確認しました。製品は頻繁に変わるため、個々のセルは目安としてご覧ください。各名称はそれぞれの所有者に帰属し、比較のためだけに使用しています。",
   "Questions": "質問",
   "Good to know.": "知っておきたいこと。",
@@ -442,7 +441,6 @@
   "Not ironed out: the Integrations page is on desktop and web only, there is no HTTP API, and webhooks send only the changes made on that device. It is new in {0}.": "未完成：連携ページはデスクトップとWebのみで、HTTP APIはなく、Webhookはそのデバイスで行った変更しか送信しません。{0}の新機能です。",
   "Not ironed out: the PATH setup is new in {0}. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.": "未完成：PATHの設定は{0}の新機能です。Windowsインストーラーの部分は今のところ自動テストでしか確認しておらず、Macの部分はMacで実行していません。",
   "Not ironed out: the docs are new, and the {0} translations were made by AI and not yet reviewed by native speakers. Support is GitHub Issues only, with no email or chat.": "未完成：ドキュメントは新しく、{0}の翻訳はAIによるもので、ネイティブスピーカーによる確認はまだです。サポートはGitHub Issuesのみで、メールやチャットはありません。",
-  "Not ironed out: the translations were made by AI and not yet reviewed by native speakers, and there is no right-to-left support.": "未完成：翻訳はAIによるもので、ネイティブスピーカーによる確認はまだです。右から左に書く言語にも対応していません。",
   "{0} present, {1} partial": "{0}件あり、{1}件一部",
   "Research": "調査",
   "We don't want to be the best · An open letter from Dolisty": "私たちは一番になりたくない · Dolistyからの公開書簡",
@@ -509,5 +507,8 @@
   "Not ironed out: the browser extension is installed by hand from the release, not from the browser stores. Email to task reads the folder with an app password, so Outlook.com and Microsoft {0} are not supported, there is no Dolisty-hosted forwarding address, and the web app cannot do it.": "まだ粗削り：ブラウザー拡張機能はブラウザーのストアではなく、リリースから手動でインストールします。メールからのタスク作成はアプリパスワードでフォルダーを読むため、Outlook.comとMicrosoft {0}には対応しておらず、Dolistyが用意する転送用アドレスもなく、Webアプリでは使えません。",
   "Not ironed out: Google sign-in has not been confirmed with a real Google account yet, and it is made in the desktop app; the phones reuse it through cloud sync. The phones sync only while the app is open, and the web app needs a relay you run yourself.": "まだ粗削り：Googleのサインインは実際のGoogleアカウントでまだ確認されておらず、デスクトップアプリで行います。スマートフォンはクラウド同期でそれを引き継ぎます。スマートフォンはアプリを開いている間だけ同期し、Webアプリには自分で動かすリレーが必要です。",
   "Not ironed out: the published feed is not encrypted and updates about a minute after an edit. WebDAV servers other than Nextcloud and ownCloud show only the file's address for you to share, and the phones cannot publish it.": "まだ粗削り：公開したフィードは暗号化されず、編集から約1分後に更新されます。NextcloudとownCloud以外のWebDAVサーバーではファイルのアドレスが表示されるだけなので自分で共有する必要があり、スマートフォンからは公開できません。",
-  "Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.": "まだ粗削り：iPhoneのウィジェットとLinuxのトレイアイコンは新しく、実際のiPhoneやLinuxデスクトップでの手動テストはまだです。"
+  "Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.": "まだ粗削り：iPhoneのウィジェットとLinuxのトレイアイコンは新しく、実際のiPhoneやLinuxデスクトップでの手動テストはまだです。",
+  "Arabic and Hebrew join the app's languages, with the whole window mirrored right to left.": "アプリの言語にアラビア語とヘブライ語が加わり、ウィンドウ全体が右から左に反転します。",
+  "Dolisty speaks {0} languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick-add syntax is typed in English.": "Dolistyはデスクトップとスマートフォンで英語に加えて{0}の言語に対応し、その中にはウィンドウ全体を右から左に反転するアラビア語とヘブライ語も含まれます。クイック追加の構文は英語で入力します。",
+  "Not ironed out: the translations were made by AI and not yet reviewed by native speakers. Right-to-left is new, and the text cursor inside Arabic or Hebrew text still moves left to right.": "まだ粗削り：翻訳はAIによるもので、ネイティブスピーカーの確認はまだです。右から左へのレイアウトは新しく、アラビア語やヘブライ語のテキスト内ではカーソルがまだ左から右に動きます。"
 }

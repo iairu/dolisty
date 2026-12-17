@@ -183,6 +183,7 @@ html{scroll-padding-top:76px}
 <p class="lede">Dolisty covers 98% of the 57 features, ahead of TickTick (91%) and Todoist (88%), and no row is missing outright. But a row marked as present is not always finished. Two features are partial, and 13 of the 57 are still a work in progress: they work, with rough edges that each row marked <span class="bld">In progress</span> spells out. The phone apps are not in the app stores, Google Calendar sign-in has not been confirmed with a real Google account, calendar sync in the web app needs a relay you run yourself, and the translations have not been reviewed by native speakers.</p>
 <p>Versions 0.5.8 to 0.6.3 smooth out daily use. Any view, or just the tasks you selected, exports to CSV in the order shown, Shift-click selects a range of tasks, and each page keeps its own sort, grouping, completed tasks and colours. The phones and the Mac get a compact one-line list, the week view stretches tasks by their edge and snaps moves to 15 minutes, calendar sync keeps a window of days in step and no longer loses the priorities and tags Google drops, web addresses in notes open with a click, and opening Dolisty a second time brings the running window forward from the tray.</p>
 <p>Version 0.6.3 also closes most of the remaining partial rows. Two-way calendar sync now runs on Android and iPhone as well, and Google Calendar signs in with your Google account instead of an app password. The calendar feed can be published to your Dropbox or WebDAV storage as a link Google Calendar subscribes to. A Send to Dolisty browser extension and email to task cover capture, the iPhone gets a Today widget and Shortcuts, and Linux gets a tray icon.</p>
+<p>Arabic and Hebrew join the app's languages, with the whole window mirrored right to left.</p>
 <p>Version 0.5.7 adds two-way sync between any calendar view and Google Calendar or any CalDAV calendar, a live .ics file for any view, a dolisty command that terminals find, an assistant that edits tasks, an Integrations page with MCP setup and webhooks, and documentation at dolisty.app/docs. The calendar sync brings back something Todoist dropped: Todoist retired its old Google Calendar sync on 10 March 2025, and its help page now says calendar events can no longer become tasks, with &#8220;no plans to implement this feature&#8221;.</p>
 <div class="kp">
 <div class="r"><b id="kDol"></b>Dolisty's coverage of the <span id="kN"></span> features</div>
@@ -220,7 +221,7 @@ html{scroll-padding-top:76px}
 <div><h3>Unlimited nesting</h3><p>Todoist stops at 4 subtask levels and TickTick at 5. Microsoft To Do, Things, Any.do, Google Tasks and Reminders allow one. Only Notion also nests freely.</p></div>
 <div><h3>Game mode</h3><p>Karma, levels, streaks and achievements, now also earned from focus periods and habits. Only Todoist Karma comes close.</p></div>
 <div><h3>Local, free, no account</h3><p>MIT licensed, and your tasks stay in one file on your device. Sync runs over your own network, with no cloud, and a published privacy and trust page explains how data is handled. Only Things is also account-free, and it is Apple-only and paid.</p></div>
-<div><h3>One app on every screen</h3><p>The same Rust core runs the Windows and Linux app, the Android and iPhone apps, and the browser version. That is why every view, theme and all 22 languages are the same everywhere.</p></div>
+<div><h3>One app on every screen</h3><p>The same Rust core runs the Windows and Linux app, the Android and iPhone apps, and the browser version. That is why every view, theme and all 25 languages are the same everywhere.</p></div>
 <div><h3>Themes with character</h3><p>Retro 98, XP, Classic 2012, Ponyhoof and more, each with its own controls and title bar.</p></div>
 <div><h3>Ready for To Do refugees</h3><p>Microsoft says To Do retires on June 30, 2027. Dolisty now reads To Do and Outlook CSV exports, so people looking for a new home can bring their lists over.</p></div>
 </div>
@@ -317,7 +318,7 @@ const D=[
 ["Multi-select and bulk edit","yyynyppnyyp","Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board."],
 ["Themes","yyypppppppp","Dolisty has 20 themes, including retro styles with their own title bars."],
 ["Help docs and support","yyyyyyyyyyy","Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact."],
-["Languages other than English","yyyyyyyyyyy","Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English."]]]
+["Languages other than English","yyyyyyyyyyy","Dolisty speaks 24 languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick-add syntax is typed in English."]]]
 ];
 // Honest notes on 17 Dec 2026: rows where Dolisty is partial or not ironed out yet.
 const B={
@@ -333,7 +334,7 @@ const B={
 "Command line":"Not ironed out: the PATH setup is new in 0.5.7. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.",
 "Widgets, tray or menu bar":"Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.",
 "Help docs and support":"Not ironed out: the docs are new, and the 22 translations were made by AI and not yet reviewed by native speakers. Support is GitHub Issues only, with no email or chat.",
-"Languages other than English":"Not ironed out: the translations were made by AI and not yet reviewed by native speakers, and there is no right-to-left support."};
+"Languages other than English":"Not ironed out: the translations were made by AI and not yet reviewed by native speakers. Right-to-left is new, and the text cursor inside Arabic or Hebrew text still moves left to right."};
 const rows=[];D.forEach(([c,fs])=>fs.forEach(f=>rows.push({c,n:f[0],s:f[1],note:f[2]})));
 const N=rows.length;
 const score=i=>rows.reduce((a,r)=>a+(r.s[i]=="y"?1:r.s[i]=="p"?.5:0),0);
