@@ -1,0 +1,72 @@
+name: Website download links
+
+# Points dolisty.app's download links at a release and commits that to
+# master. Called by builds.yml after a release (and again once the iPhone
+# app is added to it). Pushes with the workflow token, which starts no new
+# workflow run, so this cannot loop; Vercel deploys dolisty.app from the
+# new master commit.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      VERCEL_DEPLOY_HOOK:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  links:
+    name: Rewrite the download links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          # website_seo.mjs dates pages from their git history.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Rewrite the download links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          node Scripts/website_release_links.mjs "$TAG"
+          node Scripts/website_seo.mjs
+      - name: Commit to master
+        id: commit
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if git diff --quiet -- website; then
+            echo "The website already links $TAG"; exit 0
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website
+          git commit -m "Website: download links for $TAG [skip ci]"
+          # master may have moved while the apps were building.
+          for try in 1 2 3; do
+            git push origin HEAD:master && exit 0
+            git pull --rebase origin master
+          done
+          exit 1
+      # Vercel's Git integration normally deploys that commit by itself. A
+      # Hobby Vercel account may skip commits not authored by its owner, so
+      # if the VERCEL_DEPLOY_HOOK secret (a Deploy Hook URL for master) is
+      # set, ask Vercel to deploy master too (at worst the static site is
+      # deployed twice).
+      - name: Deploy the website
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "No VERCEL_DEPLOY_HOOK: leaving the deploy to Vercel's Git integration"; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Vercel deploy requested"
