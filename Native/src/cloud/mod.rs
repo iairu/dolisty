@@ -17,6 +17,7 @@
 //! and in the web app, where it runs on the page's event loop.
 
 pub mod caldav;
+pub mod calsync;
 pub(crate) mod http;
 pub mod shares;
 

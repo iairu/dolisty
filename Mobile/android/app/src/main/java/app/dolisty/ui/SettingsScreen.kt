@@ -199,6 +199,9 @@ fun SettingsScreen(state: AppState) {
             Heading(T("Shared projects"))
             SharesSection(state)
 
+            Heading(T("Calendar sync"))
+            CalendarSyncSection(state)
+
             Heading(T("Calendars"))
             CalendarsSection(state)
 

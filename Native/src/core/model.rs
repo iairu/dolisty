@@ -616,6 +616,11 @@ pub struct Settings {
     /// they go to the calendar server, so a burst of edits is sent once.
     /// Whatever waits is sent when Dolisty closes.
     pub calendar_send_delay: u32,
+    /// The web app: a relay that passes calendar requests on to servers
+    /// that do not let web pages reach them (CORS), such as the Cloudflare
+    /// Worker in `Native/web/calendar-relay/`. The target address is
+    /// appended to it. Empty: calendars are reached directly.
+    pub calendar_relay: String,
     /// When the settings were last changed here, or taken from another
     /// device through cloud sync (see `core::sync::SharedSettings`).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -930,6 +935,7 @@ impl Default for Settings {
             calendar_days_back: CALENDAR_DAYS_BACK,
             calendar_days_ahead: CALENDAR_DAYS_AHEAD,
             calendar_send_delay: CALENDAR_SEND_DELAY,
+            calendar_relay: String::new(),
             updated_at: None,
             view_prefs: Default::default(),
         }

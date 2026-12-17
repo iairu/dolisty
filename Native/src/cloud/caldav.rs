@@ -140,6 +140,56 @@ fn xml_escape(s: &str) -> String {
 
 // ---------------------------------------------------------------- requests
 
+/// The web app's relay (Settings → Calendar sync), see `set_relay`.
+static RELAY: Mutex<String> = Mutex::new(String::new());
+
+/// Send calendar requests through `relay` (the web app, for servers that do
+/// not allow web pages): the target address is appended to it, so
+/// `https://relay.example.workers.dev/` asks for
+/// `https://relay.example.workers.dev/https://caldav.icloud.com/…`. Empty:
+/// straight to the server. Only the web app uses it.
+pub fn set_relay(relay: &str) {
+    if let Ok(mut r) = RELAY.lock() {
+        let relay = relay.trim();
+        if *r != relay {
+            *r = relay.to_string();
+        }
+    }
+}
+
+/// The address a request goes to: through the relay in the web app.
+fn relayed(url: &str) -> String {
+    if !crate::WEB {
+        return url.to_string();
+    }
+    match RELAY.lock() {
+        Ok(r) if !r.is_empty() => {
+            let r = with_scheme(&r);
+            if r.ends_with('/') {
+                format!("{r}{url}")
+            } else {
+                format!("{r}/{url}")
+            }
+        }
+        _ => url.to_string(),
+    }
+}
+
+/// Whether the web app has a relay set.
+pub fn has_relay() -> bool {
+    RELAY.lock().is_ok_and(|r| !r.is_empty())
+}
+
+/// What the status says when a server gave no answer at all: in the web
+/// app this is mostly a server that does not allow web pages (CORS).
+pub fn no_answer() -> &'static str {
+    if crate::WEB {
+        t("No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.")
+    } else {
+        t("No answer from the server. Check the address.")
+    }
+}
+
 #[derive(Debug)]
 enum Failure {
     SignIn,
@@ -168,7 +218,7 @@ async fn dav(
 ) -> Result<(Response, String), Failure> {
     let mut url = url.to_string();
     for _ in 0..6 {
-        let mut req = Request::new(method, &url);
+        let mut req = Request::new(method, &relayed(&url));
         req.follow = false;
         if !acc.user.is_empty() || !acc.password.is_empty() {
             req.header(
@@ -204,11 +254,7 @@ async fn dav(
             }
             401 | 403 if method == "PROPFIND" || method == "REPORT" => return Err(Failure::SignIn),
             401 => return Err(Failure::SignIn),
-            0 => {
-                return Err(Failure::Other(
-                    t("No answer from the server. Check the address.").into(),
-                ))
-            }
+            0 => return Err(Failure::Other(no_answer().into())),
             _ => return Ok((r, url)),
         }
     }

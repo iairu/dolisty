@@ -263,7 +263,10 @@ class AppState(val app: DolistyApp) {
         ticker = scope.launch {
             while (isActive) {
                 val changed = withContext(Dispatchers.IO) { core.tick() }
-                if (changed) changed()
+                if (changed) {
+                    changed()
+                    CalendarFeeds.refreshSynced(this@AppState)
+                }
                 Focus.check(this@AppState)
                 delay(1000)
             }
