@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Send to Dolisty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <form id="form">
+    <header>
+      <img src="icons/icon-32.png" alt="" width="20" height="20">
+      <h1>Send to Dolisty</h1>
+    </header>
+    <label for="title">Task</label>
+    <input id="title" name="title" autocomplete="off" required>
+    <label for="text">Notes</label>
+    <textarea id="text" name="text" rows="4" placeholder="Selected text, or a note"></textarea>
+    <p id="url" class="muted"></p>
+    <button id="send" type="submit">Send to the Inbox</button>
+    <p class="muted foot">
+      <span id="where"></span>
+      <a href="#" id="options">Change</a>
+    </p>
+  </form>
+  <script src="send.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

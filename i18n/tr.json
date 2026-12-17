@@ -1239,5 +1239,7 @@
   "Export selected to CSV": "Seçilenleri CSV olarak dışa aktar",
   "No tasks to export in this view.": "Bu görünümde dışa aktarılacak görev yok.",
   "Save the selected tasks as a CSV file": "Seçili görevleri CSV dosyası olarak kaydet",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Bu görünümün görevlerini, ya da yalnızca seçilenleri, gösterilen sırayla CSV dosyası olarak kaydet"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Bu görünümün görevlerini, ya da yalnızca seçilenleri, gösterilen sırayla CSV dosyası olarak kaydet",
+  "Added \"{title}\".": "\"{title}\" eklendi.",
+  "Open Dolisty once to see today's tasks here.": "Bugünün görevlerini burada görmek için Dolisty'yi bir kez açın."
 }

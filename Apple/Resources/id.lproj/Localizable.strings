@@ -109,6 +109,7 @@
 "search" = "Cari";
 "search_hint" = "Cari tugas";
 "settings" = "Pengaturan";
+"shortcut_added" = "\"%1$@\" ditambahkan.";
 "show_completed" = "Tampilkan tugas yang selesai";
 "sign_in_again" = "Masuk lagi";
 "sign_in_dropbox" = "Masuk dengan Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Tugas hari ini. Ketuk lingkaran untuk menyelesaikan, + untuk menambah.";
 "widget_empty" = "Tidak ada lagi untuk hari ini.";
 "widget_name" = "Dolisty: Hari ini";
+"widget_open_app" = "Buka Dolisty sekali untuk melihat tugas hari ini di sini.";

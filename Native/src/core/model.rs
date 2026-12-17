@@ -629,6 +629,51 @@ pub struct Settings {
     /// `default_group_by`, `show_completed` and `calendar_colour`.
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub view_prefs: std::collections::BTreeMap<String, ViewPrefs>,
+    /// Email to task: new mail in a folder of the person's mailbox becomes
+    /// tasks in the Inbox (see `cloud::imap`). Kept on this device, so one
+    /// computer reads the folder.
+    pub mail_inbox: MailInboxSettings,
+}
+
+/// A mail folder read over IMAP whose new messages become tasks.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct MailInboxSettings {
+    pub enabled: bool,
+    /// The IMAP server: `imap.gmail.com`, or `host:port` (993 when left out).
+    pub server: String,
+    pub user: String,
+    /// Best an app password, not the account's own.
+    pub password: String,
+    /// The folder (a Gmail label) whose new mail becomes tasks.
+    pub folder: String,
+    /// Minutes between looks at the folder.
+    pub every_minutes: u32,
+    /// Mark the messages read once they are tasks.
+    pub mark_read: bool,
+    /// Read dates, #project, @tag and p1–p4 in the subject, as quick add does.
+    pub read_subject: bool,
+    /// The folder's UIDVALIDITY and the highest message UID taken from it:
+    /// no message becomes a task twice.
+    pub uid_validity: u32,
+    pub last_uid: u32,
+}
+
+impl Default for MailInboxSettings {
+    fn default() -> Self {
+        MailInboxSettings {
+            enabled: false,
+            server: String::new(),
+            user: String::new(),
+            password: String::new(),
+            folder: "Dolisty".into(),
+            every_minutes: 5,
+            mark_read: true,
+            read_subject: true,
+            uid_validity: 0,
+            last_uid: 0,
+        }
+    }
 }
 
 /// One page's own view options; what is unset follows the defaults.
@@ -714,6 +759,12 @@ pub struct CalDavSettings {
     pub user: String,
     /// Best an app password, not the account's own.
     pub password: String,
+    /// Google, signed in with Google (the CalDAV API): the OAuth client
+    /// (empty: the one built into Dolisty) and the refresh token. Empty
+    /// token: an app password at Google's legacy address.
+    pub google_client_id: String,
+    pub google_client_secret: String,
+    pub google_refresh_token: String,
     /// The calendar collection the tasks go to; for a live file, its path.
     pub calendar_url: String,
     pub calendar_name: String,
@@ -744,6 +795,9 @@ impl Default for CalDavSettings {
             server: String::new(),
             user: String::new(),
             password: String::new(),
+            google_client_id: String::new(),
+            google_client_secret: String::new(),
+            google_refresh_token: String::new(),
             calendar_url: String::new(),
             calendar_name: String::new(),
             kind: "event".into(),
@@ -801,6 +855,11 @@ pub struct CloudSettings {
     pub webdav_user: String,
     /// Best an app password, not the account's own.
     pub webdav_password: String,
+    /// Keep a calendar feed of dated tasks in the storage, shared by a
+    /// public link calendar apps can subscribe to (see `cloud::feed`).
+    pub feed: bool,
+    /// The feed's public address, once the storage gave one.
+    pub feed_url: String,
 }
 
 /// A project shared with other people through one encrypted file in a
@@ -932,6 +991,7 @@ impl Default for Settings {
             calendar_send_delay: CALENDAR_SEND_DELAY,
             updated_at: None,
             view_prefs: Default::default(),
+            mail_inbox: MailInboxSettings::default(),
         }
     }
 }

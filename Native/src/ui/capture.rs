@@ -144,6 +144,9 @@ pub(crate) fn dropped_files(ctx: &egui::Context) -> Vec<(String, Vec<u8>)> {
     }
 }
 
+/// Where the browser extension is, and how to add it.
+const EXTENSION_PAGE: &str = "https://github.com/iairu/dolisty/tree/master/Extension#readme";
+
 impl App {
     /// Settings: how to send pages, emails and text from other apps.
     pub(crate) fn settings_capture(&mut self, ui: &mut egui::Ui) {
@@ -158,6 +161,15 @@ impl App {
             );
         };
         self.bookmark_button(ui);
+        ui.horizontal_wrapped(|ui| {
+            if ui
+                .button(t("Get the Send to Dolisty browser extension"))
+                .on_hover_text(t("For Chrome, Edge, Brave and Firefox: a toolbar button, a right-click menu for pages, links and selected text, and Alt+Shift+S."))
+                .clicked()
+            {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(EXTENSION_PAGE));
+            }
+        });
         muted(
             ui,
             t("Drop emails saved as .eml files on this window to add them as tasks: drag them out of Thunderbird or Apple Mail, or use Download message in Gmail or Outlook on the web.")
@@ -170,6 +182,7 @@ impl App {
                     .to_string(),
             );
         }
+        self.settings_mail(ui);
         if !crate::WEB {
             muted(
                 ui,

@@ -39,22 +39,28 @@ struct BoardView: View {
     #endif
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: 12) {
-                ForEach(columns, id: \.key) { column in
-                    BoardColumn(listId: listId, column: column, organize: $organize, open: open)
-                }
-                if listId.hasPrefix("project:") {
-                    Button {
-                        organize = .newSection(project: String(listId.dropFirst("project:".count)))
-                    } label: {
-                        Label(T("Add section"), systemImage: "plus")
-                            .frame(width: 200, height: 44)
+        // The columns fill the height under the controls, from the top. In
+        // a sideways scroll view alone they were centred, so on an iPhone
+        // they started halfway down the screen with an empty gap above.
+        GeometryReader { geo in
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(columns, id: \.key) { column in
+                        BoardColumn(listId: listId, column: column, organize: $organize, open: open)
                     }
-                    .buttonStyle(.bordered)
+                    if listId.hasPrefix("project:") {
+                        Button {
+                            organize = .newSection(project: String(listId.dropFirst("project:".count)))
+                        } label: {
+                            Label(T("Add section"), systemImage: "plus")
+                                .frame(width: 200, height: 44)
+                        }
+                        .buttonStyle(.bordered)
+                    }
                 }
+                .padding(12)
+                .frame(minWidth: geo.size.width, minHeight: geo.size.height, maxHeight: geo.size.height, alignment: .topLeading)
             }
-            .padding(12)
         }
         #if os(iOS)
         .background(

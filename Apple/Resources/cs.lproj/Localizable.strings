@@ -109,6 +109,7 @@
 "search" = "Hledat";
 "search_hint" = "Hledat úkoly";
 "settings" = "Nastavení";
+"shortcut_added" = "Přidáno: „%1$@“.";
 "show_completed" = "Zobrazit dokončené úkoly";
 "sign_in_again" = "Přihlásit se znovu";
 "sign_in_dropbox" = "Přihlásit se přes Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Dnešní úkoly. Klepnutím na kroužek úkol splníte, + přidá nový.";
 "widget_empty" = "Na dnešek už nic nezbývá.";
 "widget_name" = "Dolisty: Dnes";
+"widget_open_app" = "Otevřete jednou Dolisty a uvidíte tu dnešní úkoly.";
