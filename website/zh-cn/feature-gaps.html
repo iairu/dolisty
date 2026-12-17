@@ -182,8 +182,8 @@ html{scroll-padding-top:76px}
 <div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" stroke-dasharray="170 44" transform="rotate(-62 56 70)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Dolisty 功能调研 · 更新于 2026 年 12 月 17 日</div>
 <h1>Dolisty 如今在十一款待办和笔记应用中排名第一，而且它没有自己的云</h1>
 <p class="lede">Dolisty 覆盖了 57 项功能中的 98%，领先 TickTick（91%）和 Todoist（88%），没有一行完全缺失。但标为已有的行并不总是已经完善。有两项功能只是部分支持，57 项中有 13 项仍在完善中：它们能用，但有标着 <span class="bld">In progress</span> 的各行所写的不足。手机应用尚未上架应用商店，Google 日历登录还没有用真实的 Google 账户验证，网页版的日历同步需要你自己运行一个中继，翻译也还没有经过母语者审校。</p>
-<p>0.5.8 到 0.6.3 版让日常使用更顺手。任何视图，或只是选中的任务，都能按显示顺序导出为 CSV；Shift 点击可选中一段任务；每个页面各自记住排序、分组、已完成任务的显示和颜色。手机和 Mac 有了紧凑的单行列表；周视图可拖动任务边缘拉长任务，移动以 15 分钟为步长对齐；日历同步保持一段日期范围一致，不再丢失 Google 丢弃的优先级和标签；笔记中的网址点击即可打开；再次打开 Dolisty 会把托盘中运行的窗口调到前面。</p>
-<p>0.6.3 版还补齐了剩下的大部分部分支持的行。双向日历同步现在也能在 Android 和 iPhone 上运行，Google 日历改用你的 Google 账户登录，而不是应用专用密码。日历订阅源可以发布到你的 Dropbox 或 WebDAV 存储，生成一个 Google 日历可以订阅的链接。Send to Dolisty 浏览器扩展和邮件转任务负责收集，iPhone 有了“今天”小组件和快捷指令，Linux 有了托盘图标。</p>
+<p>0.5.8 到 0.7.0 版让日常使用更顺手。任何视图，或只是选中的任务，都能按显示顺序导出为 CSV；Shift 点击可选中一段任务；每个页面各自记住排序、分组、已完成任务的显示和颜色。手机和 Mac 有了紧凑的单行列表；周视图可拖动任务边缘拉长任务，移动以 15 分钟为步长对齐；日历同步保持一段日期范围一致，不再丢失 Google 丢弃的优先级和标签；笔记中的网址点击即可打开；再次打开 Dolisty 会把托盘中运行的窗口调到前面。</p>
+<p>0.7.0 版还补齐了剩下的大部分部分支持的行。双向日历同步现在也能在 Android 和 iPhone 上运行，Google 日历改用你的 Google 账户登录，而不是应用专用密码。日历订阅源可以发布到你的 Dropbox 或 WebDAV 存储，生成一个 Google 日历可以订阅的链接。Send to Dolisty 浏览器扩展和邮件转任务负责收集，iPhone 有了“今天”小组件和快捷指令，Linux 有了托盘图标。</p>
 <p>阿拉伯语和希伯来语加入了应用的语言，整个窗口会从右到左镜像显示。</p>
 <p>版本 0.5.7 新增了任何日历视图与 Google 日历或任何 CalDAV 日历之间的双向同步、适用于任何视图的实时 .ics 文件、终端能找到的 dolisty 命令、能编辑任务的助手、带 MCP 配置和 Webhook 的集成页面，以及位于 dolisty.app/docs 的文档。日历同步找回了 Todoist 放弃的功能：Todoist 于 2025 年 3 月 10 日停用了旧的 Google 日历同步，其帮助页面现在写着日历事件无法再变成任务，并且“没有实现此功能的计划”。</p>
 <div class="kp">
@@ -204,7 +204,7 @@ html{scroll-padding-top:76px}
 
 <section class="band" id="matrix"><div class="wrap">
 <h2>完整功能矩阵</h2>
-<p>Dolisty 依据 2026 年 12 月 17 日的版本 0.6.3 评估，包括 Mac、手机和浏览器应用。OneNote 只按它为待办清单提供的功能评分：To Do 标记、Outlook 任务旗标和检查清单，笔记功能不计入。Notion 和 Evernote 按其内置任务功能和自家日历应用评分，不计他人制作的模板。其他应用按截至 2026 年 12 月的当前付费方案评分；付费墙后的功能也计为“有”。</p>
+<p>Dolisty 依据 2026 年 12 月 17 日的版本 0.7.0 评估，包括 Mac、手机和浏览器应用。OneNote 只按它为待办清单提供的功能评分：To Do 标记、Outlook 任务旗标和检查清单，笔记功能不计入。Notion 和 Evernote 按其内置任务功能和自家日历应用评分，不计他人制作的模板。其他应用按截至 2026 年 12 月的当前付费方案评分；付费墙后的功能也计为“有”。</p>
 <div class="filters" id="flt" role="group" aria-label="筛选行">
 <button id="fAll" aria-pressed="true" data-f="all">全部功能</button>
 <button id="fMiss" aria-pressed="false" data-f="miss">Dolisty 缺失或部分支持</button>
