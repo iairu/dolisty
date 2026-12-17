@@ -56,6 +56,14 @@ pub fn send(_link: &str) -> bool {
 /// What a second Dolisty sends to ask the open window to show itself.
 pub const SHOW: &str = "dolisty:show";
 
+/// What `dolisty --quick-add` sends to ask the open window for quick add:
+/// the shortcut to bind in the desktop's own keyboard settings where
+/// Dolisty cannot take one itself (Wayland).
+pub const QUICK_ADD: &str = "dolisty:quick-add";
+
+/// The argument that opens quick add.
+pub const QUICK_ADD_ARG: &str = "--quick-add";
+
 /// Dolisty was started again while it already runs (its window open, or
 /// closed into the tray): bring that window forward instead of starting a
 /// second copy. False when no Dolisty is running.

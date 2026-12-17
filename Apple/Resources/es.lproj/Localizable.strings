@@ -109,6 +109,7 @@
 "search" = "Buscar";
 "search_hint" = "Buscar tareas";
 "settings" = "Ajustes";
+"shortcut_added" = "Se añadió «%1$@».";
 "show_completed" = "Mostrar tareas completadas";
 "sign_in_again" = "Volver a iniciar sesión";
 "sign_in_dropbox" = "Iniciar sesión con Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Las tareas de hoy. Toca el círculo para completar una, + para añadir otra.";
 "widget_empty" = "No queda nada para hoy.";
 "widget_name" = "Dolisty: Hoy";
+"widget_open_app" = "Abre Dolisty una vez para ver aquí las tareas de hoy.";

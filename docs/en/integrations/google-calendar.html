@@ -5,7 +5,7 @@ new: 0.5.7
 seo: Sync Dolisty with Google Calendar, free
 description: Two-way sync of any Dolisty calendar view with Google Calendar, iCloud, Fastmail or Nextcloud, timed and multi-day tasks included, with no paid API.
 -->
-<p>Dolisty 0.5.7 can keep any calendar view in step with a calendar in Google, iCloud, Fastmail, Nextcloud or any other CalDAV server. Open <span class="path">Upcoming</span> in the calendar view, sync it, and those tasks show in Google Calendar on your phone, on the web and in every app that reads it. Changes you make there come back to Dolisty. It talks to Google the way calendar apps always have (CalDAV, with an app password), not through Google's paid Calendar API, and needs no Dolisty server.</p>
+<p>Dolisty 0.5.7 can keep any calendar view in step with a calendar in Google, iCloud, Fastmail, Nextcloud or any other CalDAV server. Open <span class="path">Upcoming</span> in the calendar view, sync it, and those tasks show in Google Calendar on your phone, on the web and in every app that reads it. Changes you make there come back to Dolisty. It talks to Google's free CalDAV API, the one calendar apps use, after you sign in with Google in your browser, and needs no Dolisty server.</p>
 
 <div class="os">
 <div data-os="windows,mac,linux" data-label="Windows, Mac and Linux">
@@ -25,16 +25,26 @@ description: Two-way sync of any Dolisty calendar view with Google Calendar, iCl
 <p>Once a view syncs, its button reads <span class="path">Synced · N</span>. You can also start in <span class="path">Settings → Calendar sync</span> and pick the view there: Every task, Upcoming, Today, Inbox, Someday, any project, any saved filter or any tag.</p>
 
 <h2>Connect Google Calendar</h2>
-<p>Google lets calendar apps in with an <em>app password</em>, a separate password just for Dolisty that you can revoke at any time. It is free and needs no Google Cloud project.</p>
+<p>Google's CalDAV API only takes a Google sign-in (OAuth). Dolisty signs in through a Google Cloud app of your own, the same way it can use <a href="/docs/sync/cloud-sync">your own Dropbox app</a>: you make it once, for free, in about five minutes. Nothing is paid, and the sign-in stays between your computer and Google.</p>
+<h3>Make your Google Cloud app (once)</h3>
 <ol class="steps">
-<li>Turn on 2-Step Verification for your Google account, if it is not on already. Then click <span class="path">Make an app password</span> in Dolisty, which opens <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>, and create one named Dolisty.</li>
-<li>Fill in <span class="path">Gmail address</span> and <span class="path">App password</span>.</li>
-<li>Optional, for calendars other than your main one: open <span class="path">Choose calendars to sync</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), tick the calendars and click <span class="path">Save</span>. Then paste their IDs into <span class="path">Other calendars</span>, one per line. You find a calendar's ID in Google Calendar under <span class="path">Settings → the calendar → Integrate calendar → Calendar ID</span>. Your main calendar is found without this step.</li>
-<li>Click <span class="path">Find calendars</span>.</li>
+<li>Open <a href="https://console.cloud.google.com/projectcreate">console.cloud.google.com</a> and make a project, named Dolisty for example.</li>
+<li>Under <span class="path">APIs &amp; Services → Library</span>, find <a href="https://console.cloud.google.com/apis/library/caldav.googleapis.com">CalDAV API</a> and click <span class="path">Enable</span>.</li>
+<li>Under <span class="path">Google Auth Platform</span>, click <span class="path">Get started</span>: app name Dolisty, your email, audience <span class="path">External</span>, then <span class="path">Create</span>.</li>
+<li>Under <span class="path">Audience</span>, click <span class="path">Publish app</span> and confirm. Left in <em>Testing</em>, Google signs Dolisty out every seven days.</li>
+<li>Under <span class="path">Clients</span>, click <span class="path">Create client</span>, choose <span class="path">Desktop app</span>, then <span class="path">Create</span>. Keep the client ID and client secret it shows.</li>
+</ol>
+<h3>Sign in and pick calendars</h3>
+<ol class="steps">
+<li>In <span class="path">Settings → Calendar sync</span>, with <span class="path">Google Calendar</span> chosen, paste the <span class="path">Client ID</span> and <span class="path">Client secret</span>.</li>
+<li>Click <span class="path">Sign in with Google</span>. Your browser opens Google's sign-in page. Google warns that it hasn't verified the app: it is your own, so click <span class="path">Advanced → Go to Dolisty</span>, then allow calendar access. The browser says when you can close the tab.</li>
+<li>Optional, for calendars other than your main one: open <span class="path">Choose calendars to sync</span> (<a href="https://calendar.google.com/calendar/u/0/syncselect">calendar.google.com/calendar/u/0/syncselect</a>), tick the calendars and click <span class="path">Save</span>. Then paste their IDs into <span class="path">Other calendars</span>, one per line, and click <span class="path">Find calendars</span>. You find a calendar's ID in Google Calendar under <span class="path">Settings → the calendar → Integrate calendar → Calendar ID</span>. Your main calendar is found without this step.</li>
 <li>Pick the Google calendar for the chosen view and click <span class="path">Start calendar sync</span>.</li>
 </ol>
+<p>If the sign-in stops working (you removed Dolisty's access in your Google account, or the app was left in Testing), the sync says so and offers <span class="path">Sign in with Google again</span>.</p>
+<p><b>App password instead.</b> <span class="path">App password (Google's older address)</span> still offers the earlier way: your Gmail address and an <a href="https://myaccount.google.com/apppasswords">app password</a>, at the CalDAV address Google calls deprecated. Google may refuse it, and work and school accounts usually can't make app passwords.</p>
 <p>To sync several projects at once, each with its own Google calendar, use <span class="path">Projects and their Google calendars</span> instead: tick the projects, choose a calendar for each and click <span class="path">Start syncing the ticked projects</span>. <span class="path">New project for:</span> makes a Dolisty project for a Google calendar that has none yet.</p>
-<div class="callout warn"><p><b>Good to know.</b> Google calendars hold events only, no to-dos. New Google calendars have to be made in Google Calendar first. Work and school accounts often block app passwords; ask your administrator, or use a <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">live .ics file</a>. If Google ever refuses the connection, Dolisty says so and suggests the live file instead.</p></div>
+<div class="callout warn"><p><b>Good to know.</b> Google calendars hold events only, no to-dos. New Google calendars have to be made in Google Calendar first. Work and school accounts may not allow apps outside the organization; ask your administrator, or use a <a href="/docs/integrations/calendar-feeds#live-ics-file-of-a-calendar-view">live .ics file</a>.</p></div>
 
 <h2>iCloud, Fastmail, Nextcloud and other CalDAV servers</h2>
 <p>Choose the service under <span class="path">Sync with</span>, sign in with your account name and an app password (iCloud and Fastmail make one in their account settings; Nextcloud under <span class="path">Settings → Security</span>), click <span class="path">Find calendars</span>, pick one and click <span class="path">Start calendar sync</span>. <span class="path">Other CalDAV</span> asks for the server address as well.</p>
@@ -57,8 +67,8 @@ description: Two-way sync of any Dolisty calendar view with Google Calendar, iCl
 
 <h2>Questions</h2>
 <details class="faq"><summary>Does Google Calendar sync cost anything?</summary>
-<p>No. Dolisty uses the CalDAV access every Google account has, with an app password, not Google's paid Calendar API, and there is no Dolisty server in between.</p></details>
-<details class="faq"><summary>Why does Dolisty need an app password and not my Google password?</summary>
-<p>Google does not let apps sign in to calendars with your normal password. An app password only works for this, can be revoked at myaccount.google.com/apppasswords at any time, and is kept on your computer (and in your encrypted cloud sync file, if you use one).</p></details>
+<p>No. Google's CalDAV API and the Google Cloud project it needs are free at this size, and there is no Dolisty server in between.</p></details>
+<details class="faq"><summary>Why do I make my own Google Cloud app?</summary>
+<p>Google lets calendar apps in only through a Google sign-in, and an app that signs in other people needs Google's review first. Your own app signs in only you, so it needs none. Dolisty never sees your Google password: it keeps a sign-in token on your computer (and in your encrypted cloud sync file, if you use one), and you can take it back at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p></details>
 <details class="faq"><summary>Can I sync on my phone?</summary>
 <p>Calendar sync runs in the desktop app. The synced events show in Google Calendar on your phone like any other events, and your tasks reach the Dolisty phone app through <a href="/docs/sync">Dolisty's own sync</a>.</p></details>

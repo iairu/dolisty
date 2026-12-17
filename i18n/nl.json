@@ -1239,5 +1239,7 @@
   "Export selected to CSV": "Selectie naar CSV exporteren",
   "No tasks to export in this view.": "Er zijn geen taken om te exporteren in deze weergave.",
   "Save the selected tasks as a CSV file": "De geselecteerde taken opslaan als CSV-bestand",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "De taken van deze weergave, of alleen de geselecteerde, opslaan als CSV-bestand in de getoonde volgorde"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "De taken van deze weergave, of alleen de geselecteerde, opslaan als CSV-bestand in de getoonde volgorde",
+  "Added \"{title}\".": "\"{title}\" toegevoegd.",
+  "Open Dolisty once to see today's tasks here.": "Open Dolisty één keer om hier de taken van vandaag te zien."
 }

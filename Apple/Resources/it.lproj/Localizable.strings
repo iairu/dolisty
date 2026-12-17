@@ -109,6 +109,7 @@
 "search" = "Cerca";
 "search_hint" = "Cerca attività";
 "settings" = "Impostazioni";
+"shortcut_added" = "Aggiunta «%1$@».";
 "show_completed" = "Mostra attività completate";
 "sign_in_again" = "Accedi di nuovo";
 "sign_in_dropbox" = "Accedi con Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Le attività di oggi. Tocca il cerchio per completarne una, + per aggiungerne.";
 "widget_empty" = "Per oggi non resta nulla.";
 "widget_name" = "Dolisty: Oggi";
+"widget_open_app" = "Apri Dolisty una volta per vedere qui le attività di oggi.";

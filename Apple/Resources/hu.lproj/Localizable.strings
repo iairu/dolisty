@@ -109,6 +109,7 @@
 "search" = "Keresés";
 "search_hint" = "Feladatok keresése";
 "settings" = "Beállítások";
+"shortcut_added" = "Hozzáadva: „%1$@”.";
 "show_completed" = "Befejezett feladatok mutatása";
 "sign_in_again" = "Bejelentkezés újra";
 "sign_in_dropbox" = "Bejelentkezés Dropboxszal";
@@ -146,3 +147,4 @@
 "widget_description" = "A mai feladatok. Koppints a körre a teljesítéshez, a + gombbal újat adhatsz hozzá.";
 "widget_empty" = "Mára nem maradt semmi.";
 "widget_name" = "Dolisty: Ma";
+"widget_open_app" = "Nyisd meg egyszer a Dolistyt, és itt látod a mai feladatokat.";

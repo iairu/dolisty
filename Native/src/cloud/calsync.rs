@@ -8,9 +8,10 @@
 //! and take in is decided in `core::caldav`, the talking in `caldav`.
 
 use super::caldav::{self, Account, Found, Outcome, Status};
+use super::google::{self, GoogleAuth};
 use crate::core::caldav::{self as plan, Kind};
 use crate::core::model::{AppData, CalDavSettings, CalendarEvent};
-use crate::i18n::{mark, t};
+use crate::i18n::t;
 use chrono::{NaiveDate, NaiveDateTime};
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -72,7 +73,7 @@ impl Service {
     }
     pub fn help(self) -> &'static str {
         match self {
-            Service::Google => t("Your Gmail address and an app password: turn on 2-Step Verification, then make one at myaccount.google.com/apppasswords. Google's own sign-in page is not needed and nothing is paid. Dolisty uses Google's CalDAV address for calendar apps."),
+            Service::Google => t("Sign in with Google in your browser. Google's CalDAV API takes only a Google sign-in, through an OAuth client of your own: a free Google Cloud project, made once in about five minutes (the steps are below). Nothing is paid and there is no Dolisty server."),
             Service::ICloud => t("Your Apple Account email and an app-specific password, made at account.apple.com under Sign-In and Security."),
             Service::Fastmail => t("Your Fastmail address and an app password with calendar access, made under Settings → Privacy & Security."),
             Service::Nextcloud => t("Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security."),
@@ -82,102 +83,35 @@ impl Service {
     }
 }
 
-// Texts used through `Service::help` and the Google steps.
-const _: [&str; 3] = [
-    mark("Your main calendar is found by itself. For others, tick them at calendar.google.com/calendar/u/0/syncselect and paste their IDs here (Google Calendar → Settings → the calendar → Integrate calendar → Calendar ID)."),
-    mark("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead."),
-    mark("Google Calendar keeps all-day, timed and multi-day events, not to-dos."),
-];
-
-/// The CalDAV address of a Google calendar: Google's address for calendar
-/// apps, which takes an app password.
-pub fn google_address(calendar_id: &str) -> String {
-    let id: String = calendar_id
-        .trim()
-        .bytes()
-        .map(|b| {
-            if b.is_ascii_alphanumeric() || b"-_.@".contains(&b) {
-                (b as char).to_string()
-            } else {
-                format!("%{b:02X}")
-            }
-        })
-        .collect();
-    format!("https://www.google.com/calendar/dav/{id}/events/")
-}
-
-/// Google's calendars: the main one, the IDs pasted, and any Google lists
-/// for the account. Each is looked up at its own address.
-pub async fn google_find(user: String, password: String, ids: Vec<String>) -> Result<Found, String> {
-    let mut found = Found::default();
-    let mut first_error = None;
-    let account = |server: String| Account {
-        server,
-        user: user.clone(),
-        password: password.clone(),
-    };
-    let principal = google_address(&user).replace("/events/", "/user/");
-    if let Ok(f) = caldav::discover(account(principal)).await {
-        found
-            .calendars
-            .extend(f.calendars.into_iter().filter(|c| c.events));
-    }
-    let mut wanted = vec![user.clone()];
-    wanted.extend(ids);
-    for id in wanted {
-        let url = caldav::canonical(&google_address(&id));
-        if found
-            .calendars
-            .iter()
-            .any(|c| caldav::canonical(&c.url) == url)
-        {
-            continue;
-        }
-        match caldav::discover(account(google_address(&id))).await {
-            Ok(f) => {
-                for mut cal in f.calendars {
-                    if cal.name.is_empty() || cal.name == "events" {
-                        cal.name = id.clone();
-                    }
-                    found.calendars.push(cal);
-                }
-            }
-            Err(e) => {
-                first_error.get_or_insert(e);
-            }
-        }
-    }
-    if found.calendars.is_empty() {
-        return Err(first_error.unwrap_or_else(|| t("No calendars found at this address.").into()));
-    }
-    for cal in found.calendars.iter_mut() {
-        cal.todos = false;
-    }
-    Ok(found)
-}
-
-/// The calendar ID in a Google CalDAV address.
-pub fn google_id_of(url: &str) -> Option<String> {
-    let rest = url.split("/calendar/dav/").nth(1)?;
-    let id = rest.split('/').next()?;
-    Some(caldav::canonical(id).replace("%23", "#"))
-}
-
-
 /// Find the calendars of an account: Google's by their own addresses, any
 /// other server's from its address.
 pub async fn find(service: Service, account: Account, google_ids: Vec<String>) -> Result<Found, String> {
     if service == Service::Google {
-        return google_find(account.user, account.password, google_ids).await;
+        return google::find(account, google_ids).await;
     }
     caldav::discover(account).await
 }
 
-/// The account to sign in with for `service`: Google's address comes from
-/// the Gmail address.
-pub fn account_for(service: Service, server: &str, user: &str, password: &str) -> Account {
+/// The account to sign in with for `service`. Google's address comes from
+/// the Gmail address: the CalDAV API's with a Google sign-in (`google`),
+/// else the legacy one, which took an app password.
+pub fn account_for(
+    service: Service,
+    server: &str,
+    user: &str,
+    password: &str,
+    google: Option<GoogleAuth>,
+) -> Account {
+    if service == Service::Google && google.is_some() {
+        return Account {
+            server: google::address(user.trim(), true),
+            user: user.trim().to_string(),
+            password: String::new(),
+            google,
+        };
+    }
     let server = match service {
-        Service::Google => google_address(user.trim()),
+        Service::Google => google::address(user.trim(), false),
         _ if server.trim().is_empty() => service.address().to_string(),
         _ => server.trim().to_string(),
     };
@@ -185,7 +119,27 @@ pub fn account_for(service: Service, server: &str, user: &str, password: &str) -
         server,
         user: user.trim().to_string(),
         password: password.to_string(),
+        google: None,
     }
+}
+
+/// The Google sign-in a sync carries, if it was made with one.
+pub fn google_auth(c: &CalDavSettings) -> Option<GoogleAuth> {
+    (c.service == "google" && !c.google_refresh_token.is_empty()).then(|| GoogleAuth {
+        client_id: c.google_client_id.clone(),
+        client_secret: c.google_client_secret.clone(),
+        refresh_token: c.google_refresh_token.clone(),
+    })
+}
+
+/// The Google sign-in a sync of `user` already has, to add more of the
+/// account's calendars without signing in again.
+pub fn google_auth_of(data: &AppData, user: &str) -> Option<GoogleAuth> {
+    data.settings
+        .calendar_syncs
+        .iter()
+        .filter(|c| c.user.trim().eq_ignore_ascii_case(user.trim()))
+        .find_map(google_auth)
 }
 
 /// A new sync's id.
@@ -210,6 +164,7 @@ pub fn wanted(data: &AppData) -> Vec<(String, caldav::Config)> {
                         server: c.server.clone(),
                         user: c.user.clone(),
                         password: c.password.clone(),
+                        google: google_auth(c),
                     },
                     calendar_url: c.calendar_url.clone(),
                     calendar_name: c.calendar_name.clone(),
@@ -414,6 +369,9 @@ pub fn settings_for(
         only_dated: only_dated || kind == Kind::Event,
         links: Vec::new(),
         carries: Vec::new(),
+        google_client_id: account.google.as_ref().map(|g| g.client_id.clone()).unwrap_or_default(),
+        google_client_secret: account.google.as_ref().map(|g| g.client_secret.clone()).unwrap_or_default(),
+        google_refresh_token: account.google.as_ref().map(|g| g.refresh_token.clone()).unwrap_or_default(),
     }
 }
 
@@ -422,15 +380,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn google_addresses() {
-        assert_eq!(
-            google_address("me@gmail.com"),
-            "https://www.google.com/calendar/dav/me@gmail.com/events/"
-        );
-        assert_eq!(
-            google_address(" en.usa#holiday@group.v.calendar.google.com "),
-            "https://www.google.com/calendar/dav/en.usa%23holiday@group.v.calendar.google.com/events/"
-        );
+    fn services() {
         assert_eq!(Service::of("google"), Service::Google);
         assert_eq!(Service::of(""), Service::Other);
         assert_eq!(Service::of("file"), Service::File);
@@ -438,12 +388,25 @@ mod tests {
 
     #[test]
     fn accounts_and_wanted_syncs() {
-        let a = account_for(Service::Google, "", " me@gmail.com ", "pw");
-        assert_eq!(a.server, google_address("me@gmail.com"));
+        let a = account_for(Service::Google, "", " me@gmail.com ", "pw", None);
+        assert_eq!(a.server, google::address("me@gmail.com", false));
         assert_eq!(a.user, "me@gmail.com");
-        let a = account_for(Service::ICloud, "", "me@icloud.com", "pw");
+        let auth = GoogleAuth {
+            client_id: "id".into(),
+            client_secret: "s".into(),
+            refresh_token: "1//r".into(),
+        };
+        let g = account_for(Service::Google, "", "me@gmail.com", "", Some(auth.clone()));
+        assert_eq!(g.server, google::address("me@gmail.com", true));
+        let gs = settings_for(Service::Google, &g, &caldav::Calendar::default(), Kind::Event, "", true);
+        assert_eq!(google_auth(&gs), Some(auth.clone()));
+        let mut d = AppData::default();
+        d.settings.calendar_syncs.push(gs);
+        assert_eq!(google_auth_of(&d, "ME@gmail.com"), Some(auth));
+        assert_eq!(google_auth_of(&d, "you@gmail.com"), None);
+        let a = account_for(Service::ICloud, "", "me@icloud.com", "pw", None);
         assert_eq!(a.server, "https://caldav.icloud.com");
-        let a = account_for(Service::Other, "dav.example.com/cal", "u", "p");
+        let a = account_for(Service::Other, "dav.example.com/cal", "u", "p", None);
         assert_eq!(a.server, "dav.example.com/cal");
 
         let mut data = AppData::default();

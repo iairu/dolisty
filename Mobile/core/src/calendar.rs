@@ -164,8 +164,16 @@ impl State {
 
     fn calendar_account(&self, service: &str, server: &str, user: &str, password: &str) -> (Service, dav::Account) {
         let service = service_of(service);
-        let mut account = calsync::account_for(service, server, user, "");
-        account.password = self.calendar_password(service, &account.server, user, password);
+        // Google: the sign-in of a sync of the same account (made in the
+        // desktop app and brought here by cloud sync), else an app password
+        // for Google's legacy address.
+        let google = (service == Service::Google)
+            .then(|| calsync::google_auth_of(&self.data, user))
+            .flatten();
+        let mut account = calsync::account_for(service, server, user, "", google);
+        if account.google.is_none() {
+            account.password = self.calendar_password(service, &account.server, user, password);
+        }
         (service, account)
     }
 
@@ -230,7 +238,11 @@ impl Dolisty {
                 id: if s == Service::Other { "other".into() } else { s.id().into() },
                 name: s.name().into(),
                 address: s.address().into(),
-                help: text(s.help()).into(),
+                help: if s == Service::Google {
+                    text("Your Gmail address. Signing in with Google happens in the desktop app (Settings → Calendar sync); with cloud sync on, that sign-in comes to this phone too and is used here. Without it, Google's older address takes an app password, which Google may refuse.").into()
+                } else {
+                    text(s.help()).into()
+                },
             })
             .collect()
     }
