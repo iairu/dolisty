@@ -53,6 +53,40 @@ pub fn send(_link: &str) -> bool {
     false
 }
 
+/// What a second Dolisty sends to ask the open window to show itself.
+pub const SHOW: &str = "dolisty:show";
+
+/// Dolisty was started again while it already runs (its window open, or
+/// closed into the tray): bring that window forward instead of starting a
+/// second copy. False when no Dolisty is running.
+#[cfg(unix)]
+pub fn show_running() -> bool {
+    // The window shows itself after any message (see `ui::Window::desktop`);
+    // `SHOW` is no capture link, so nothing is added.
+    send(SHOW)
+}
+
+#[cfg(windows)]
+pub fn show_running() -> bool {
+    let Some(window) = crate::toast::running_window() else {
+        return false;
+    };
+    // An empty request asks the window to show itself and come forward
+    // (`App::open_requests`), which also marks it as no longer hidden in
+    // the tray. One already left (a task from a notification) says the same.
+    let file = crate::toast::open_request_file();
+    if !file.exists() {
+        let _ = std::fs::write(&file, "");
+    }
+    crate::toast::bring_forward(window);
+    true
+}
+
+#[cfg(not(any(unix, windows)))]
+pub fn show_running() -> bool {
+    false
+}
+
 /// Links left for this window by a second dolisty.exe.
 #[cfg(windows)]
 pub fn take_requests() -> Vec<String> {
