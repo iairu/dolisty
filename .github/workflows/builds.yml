@@ -122,6 +122,9 @@ jobs:
         with:
           name: dolisty-android
           path: installers
+      - name: Pack the browser extension
+        if: steps.gate.outputs.release == 'true'
+        run: Scripts/package_extension.sh "${{ steps.gate.outputs.version }}" installers
       - name: Create the release
         id: publish
         if: steps.gate.outputs.release == 'true'
