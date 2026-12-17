@@ -17,6 +17,7 @@
 //! and in the web app, where it runs on the page's event loop.
 
 pub mod caldav;
+pub mod google;
 pub(crate) mod http;
 pub mod shares;
 
@@ -155,7 +156,7 @@ pub fn key_for(passphrase: &str, salt: &[u8]) -> [u8; 32] {
     key
 }
 
-fn random<const N: usize>() -> [u8; N] {
+pub(crate) fn random<const N: usize>() -> [u8; N] {
     let mut out = [0u8; N];
     let _ = getrandom::fill(&mut out);
     out
@@ -269,7 +270,7 @@ pub fn query_value(query: &str, name: &str) -> Option<String> {
         .map(decode)
 }
 
-fn form(pairs: &[(&str, &str)]) -> String {
+pub(crate) fn form(pairs: &[(&str, &str)]) -> String {
     pairs
         .iter()
         .map(|(k, v)| format!("{k}={}", encode(v)))
@@ -277,7 +278,7 @@ fn form(pairs: &[(&str, &str)]) -> String {
         .join("&")
 }
 
-fn json_field(body: &[u8], field: &str) -> Option<String> {
+pub(crate) fn json_field(body: &[u8], field: &str) -> Option<String> {
     let v: serde_json::Value = serde_json::from_slice(body).ok()?;
     v.get(field)?.as_str().map(str::to_string)
 }

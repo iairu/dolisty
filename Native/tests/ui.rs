@@ -1180,6 +1180,65 @@ fn a_calendar_view_syncs_with_google_or_a_live_file() {
     t.steps();
     assert!(t.app().page == Page::Settings);
     assert_eq!(t.app().caldav_ui.view, "today");
+    // Sign in with Google first: the client of a Google Cloud app of one's
+    // own, with the steps to make one.
+    assert!(t.app().caldav_ui.google_oauth);
+    assert!(t.has("Client ID") && t.has("Client secret") && t.has("Other calendars"));
+    assert!(!t.has("Make an app password"));
+    t.click("How to get a client ID (once, about five minutes)");
+    t.steps();
+    assert!(t.has("2. Under APIs & Services → Library, find CalDAV API and click Enable."));
+    // Without a client ID there is nothing to sign in with, nor calendars
+    // to find.
+    assert!(!t.app().caldav_ui.google_signed.is_some());
+    t.app().caldav_ui.google_client_id = "not an id".into();
+    t.steps();
+    assert!(t.has("That does not look like a client ID: it ends in .apps.googleusercontent.com."));
+    t.app().caldav_ui.google_client_id = "123-abc.apps.googleusercontent.com".into();
+    t.steps();
+    assert!(!t.has("That does not look like a client ID: it ends in .apps.googleusercontent.com."));
+    // Signed in (the browser part is in tests/google.rs): a sync started
+    // now keeps the sign-in, not a password, at the CalDAV API's address.
+    t.app().caldav_ui.user = "someone@gmail.com".into();
+    t.app().caldav_ui.google_signed = Some(dolisty::cloud::google::GoogleAuth {
+        client_id: "123-abc.apps.googleusercontent.com".into(),
+        client_secret: "GOCSPX-x".into(),
+        refresh_token: "1//refresh".into(),
+    });
+    t.steps();
+    assert!(t.has("Signed in as someone@gmail.com."));
+    {
+        use dolisty::cloud::caldav::{Calendar, Found};
+        t.app().caldav_ui.found = Some(Found {
+            calendars: vec![Calendar {
+                url: dolisty::cloud::google::address("someone@gmail.com", true),
+                name: "someone@gmail.com".into(),
+                events: true,
+                todos: false,
+            }],
+            home: None,
+        });
+        t.app().caldav_ui.google_map.clear();
+    }
+    t.steps();
+    t.click("Start calendar sync");
+    t.steps();
+    let s = t.app().data.settings.calendar_syncs[0].clone();
+    assert_eq!(s.google_refresh_token, "1//refresh");
+    assert_eq!(s.google_client_id, "123-abc.apps.googleusercontent.com");
+    assert!(s.password.is_empty());
+    assert!(s
+        .calendar_url
+        .starts_with("https://apidata.googleusercontent.com/caldav/v2/"));
+    assert!(t.app().caldav_ui.google_signed.is_none());
+    t.app().fixed_now = Some(t.app().now());
+    t.app().data.settings.calendar_syncs.clear();
+    t.app().fixed_now = None;
+    t.steps();
+
+    // The app password at Google's older address is still offered.
+    t.click("App password (Google's older address)");
+    t.steps();
     assert!(t.has("Gmail address") && t.has("Other calendars"));
     assert!(t.has("Make an app password") && t.has("Choose calendars to sync"));
     // An address and an app password that cannot work here: the search fails
