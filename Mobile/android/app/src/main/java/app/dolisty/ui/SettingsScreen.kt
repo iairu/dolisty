@@ -89,6 +89,9 @@ fun SettingsScreen(state: AppState) {
             Toggle(stringResource(R.string.notifications), prefs.notifications) {
                 core.setPreferences(prefs.copy(notifications = it)); state.changed()
             }
+            Toggle(T("Skip reminders of tasks completed before their time"), prefs.skipDoneReminders) {
+                core.setPreferences(prefs.copy(skipDoneReminders = it)); state.changed()
+            }
             if (!Reminders.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 OutlinedButton(onClick = { notifyPermission.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
                     Text(stringResource(R.string.allow_notifications))

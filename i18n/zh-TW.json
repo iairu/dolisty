@@ -1298,5 +1298,7 @@
   "Tasks to sync": "要同步的任務",
   "To-dos with their tick": "含勾選狀態的待辦事項",
   "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "瀏覽器中仍在開發。多數行事曆伺服器（Google、iCloud、Fastmail）不允許網頁存取，因此網頁版會透過你自己執行的中繼：一個免費的 Cloudflare Worker，依 github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay 幾分鐘就能設定好。允許此頁面（CORS）的伺服器，例如為此設定的 Nextcloud，不需要中繼。若無法連線到某個行事曆，你會收到通知，其他功能照常可用。",
-  "{n} in the calendar": "行事曆中 {n} 項"
+  "{n} in the calendar": "行事曆中 {n} 項",
+  "Skip reminders of tasks completed before their time": "略過在時間之前已完成任務的提醒",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "提前完成的任務不會在其時間提醒你。關閉：仍然提醒。"
 }

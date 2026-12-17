@@ -27,7 +27,7 @@ enum WidgetFeedWriter {
         take(core.tasks(listId: "upcoming", showCompleted: false).flatMap { $0.tasks }
             .filter { ($0.dueDate ?? "") > today && ($0.dueDate ?? "") <= last })
         let counts = (1...limit).map { TN("{n} task", "{n} tasks", $0) }
-        if SharedBox.writeFeed(TodayFeed(day: today, tasks: out, counts: counts)) {
+        if SharedBox.writeFeed(TodayFeed(day: today, tasks: out, counts: counts, keepDoneReminders: !core.preferences().skipDoneReminders)) {
             WidgetCenter.shared.reloadAllTimelines()
         }
     }

@@ -294,6 +294,32 @@ fn sync(notes: &[Note], style: &Style, open: &HashSet<String>) -> windows::core:
     Ok(())
 }
 
+/// Take the reminders of these tasks out of Windows' schedule and the
+/// notification centre (tasks done or deleted outside the window).
+pub fn forget(tasks: &HashSet<String>) {
+    let result = (|| -> windows::core::Result<()> {
+        let notifier = notifier()?;
+        for scheduled in notifier.GetScheduledToastNotifications()? {
+            if task_of(&scheduled.Content()?).is_some_and(|id| tasks.contains(&id)) {
+                notifier.RemoveFromSchedule(&scheduled)?;
+            }
+        }
+        let history = ToastNotificationManager::History()?;
+        let aumid = HSTRING::from(AUMID);
+        if let Ok(shown) = history.GetHistoryWithId(&aumid) {
+            for toast in shown {
+                if task_of(&toast.Content()?).is_some_and(|id| tasks.contains(&id)) {
+                    let _ = history.RemoveGroupedTagWithId(&toast.Tag()?, &toast.Group()?, &aumid);
+                }
+            }
+        }
+        Ok(())
+    })();
+    if let Err(e) = result {
+        eprintln!("Windows notifications: {e}");
+    }
+}
+
 /// A request to the thread that talks to Windows.
 enum Job {
     Sync {

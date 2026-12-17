@@ -1298,5 +1298,7 @@
   "Tasks to sync": "Việc cần đồng bộ",
   "To-dos with their tick": "Việc cần làm kèm dấu tích",
   "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Vẫn đang phát triển trong trình duyệt. Hầu hết máy chủ lịch (Google, iCloud, Fastmail) không cho trang web truy cập, nên ứng dụng web đi qua một relay do bạn tự chạy: một Cloudflare Worker miễn phí, thiết lập trong vài phút theo github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Máy chủ cho phép trang này (CORS), như Nextcloud được thiết lập cho việc đó, hoạt động không cần relay. Nếu không kết nối được một lịch, bạn sẽ nhận thông báo, và mọi thứ khác vẫn hoạt động bình thường.",
-  "{n} in the calendar": "{n} trong lịch"
+  "{n} in the calendar": "{n} trong lịch",
+  "Skip reminders of tasks completed before their time": "Bỏ qua lời nhắc của việc đã xong trước giờ",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Việc bạn hoàn thành sớm sẽ không nhắc bạn vào giờ của nó. Tắt: vẫn nhắc bạn."
 }

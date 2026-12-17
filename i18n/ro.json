@@ -1418,5 +1418,7 @@
   "Tasks to sync": "Sarcini de sincronizat",
   "To-dos with their tick": "Sarcini cu bifa lor",
   "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Încă în lucru în browser. Majoritatea serverelor de calendar (Google, iCloud, Fastmail) nu permit accesul paginilor web, așa că aplicația web trece printr-un releu pe care îl rulați dvs.: un Cloudflare Worker gratuit, configurat în câteva minute după github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Serverele care permit această pagină (CORS), cum ar fi un Nextcloud configurat pentru asta, funcționează fără el. Dacă un calendar nu poate fi accesat, primiți o notificare, iar restul funcționează ca de obicei.",
-  "{n} in the calendar": "{n} în calendar"
+  "{n} in the calendar": "{n} în calendar",
+  "Skip reminders of tasks completed before their time": "Omite mementourile sarcinilor finalizate înainte de ora lor",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "O sarcină finalizată mai devreme nu vă mai amintește la ora ei. Dezactivat: vă amintește oricum."
 }

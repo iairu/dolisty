@@ -1385,5 +1385,7 @@
   "Tasks to sync": "Tareas que sincronizar",
   "To-dos with their tick": "Tareas con su marca",
   "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "En desarrollo en el navegador. La mayoría de servidores de calendario (Google, iCloud, Fastmail) no permiten que las páginas web se conecten, así que la app web pasa por un relay que ejecutas tú: un Cloudflare Worker gratuito, configurado en unos minutos desde github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Los servidores que permiten esta página (CORS), como un Nextcloud preparado para ello, funcionan sin él. Si no se puede conectar con un calendario, verás un aviso y todo lo demás funcionará como siempre.",
-  "{n} in the calendar": "{n} en el calendario"
+  "{n} in the calendar": "{n} en el calendario",
+  "Skip reminders of tasks completed before their time": "Omitir recordatorios de tareas completadas antes de su hora",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Una tarea que completas antes no te avisa a su hora. Desactivado: te avisa igualmente."
 }

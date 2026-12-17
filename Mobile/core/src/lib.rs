@@ -288,6 +288,8 @@ pub struct KarmaInfo {
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
 pub struct Preferences {
     pub notifications: bool,
+    /// Leave out the reminders of tasks completed before their time.
+    pub skip_done_reminders: bool,
     /// `HH:MM`, empty for off: when dated tasks without a time remind.
     pub default_reminder_time: String,
     pub show_completed: bool,
@@ -1294,6 +1296,7 @@ impl Dolisty {
         let st = &s.data.settings;
         Preferences {
             notifications: st.notifications,
+            skip_done_reminders: st.skip_done_reminders,
             default_reminder_time: st.default_reminder_time.clone(),
             show_completed: st.show_completed,
             game_mode: st.game_mode,
@@ -1305,6 +1308,7 @@ impl Dolisty {
         let mut s = self.lock();
         let st = &mut s.data.settings;
         st.notifications = prefs.notifications;
+        st.skip_done_reminders = prefs.skip_done_reminders;
         st.default_reminder_time = recurrence::parse_time(&prefs.default_reminder_time)
             .unwrap_or_default();
         st.show_completed = prefs.show_completed;

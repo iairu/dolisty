@@ -297,12 +297,14 @@ fn with_data(store: &Store, f: &mut Work) -> Done {
         return Err(note);
     }
     let mut tracker = Tracker::new(&data);
+    let reminding = data.reminding();
     let result = f(&mut data);
     if let Ok((_, true)) = &result {
         tracker.stamp(&mut data);
         store
             .save(&data)
             .map_err(|e| format!("Could not save Dolisty's data: {e}"))?;
+        crate::take_back_reminders(&reminding, &data);
     }
     result
 }

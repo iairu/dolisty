@@ -1298,5 +1298,7 @@
   "Tasks to sync": "동기화할 작업",
   "To-dos with their tick": "체크 표시가 있는 할 일",
   "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "브라우저에서는 아직 개발 중입니다. 대부분의 캘린더 서버(Google, iCloud, Fastmail)는 웹 페이지의 접근을 허용하지 않으므로, 웹 앱은 직접 운영하는 릴레이를 거칩니다. github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay에서 몇 분 만에 설정하는 무료 Cloudflare Worker입니다. 이 페이지를 허용(CORS)하는 서버, 예를 들어 그렇게 설정한 Nextcloud는 릴레이 없이 작동합니다. 캘린더에 연결할 수 없으면 알림이 표시되고, 나머지 기능은 평소처럼 작동합니다.",
-  "{n} in the calendar": "캘린더에 {n}개"
+  "{n} in the calendar": "캘린더에 {n}개",
+  "Skip reminders of tasks completed before their time": "시간 전에 완료한 작업의 알림 건너뛰기",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "일찍 완료한 작업은 해당 시간에 알리지 않습니다. 끄면: 그래도 알립니다."
 }

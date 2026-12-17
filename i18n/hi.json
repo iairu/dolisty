@@ -1385,5 +1385,7 @@
   "Tasks to sync": "सिंक करने वाले कार्य",
   "To-dos with their tick": "टिक के साथ टू-डू",
   "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "ब्राउज़र में अभी बन रहा है। ज़्यादातर कैलेंडर सर्वर (Google, iCloud, Fastmail) वेब पेजों को पहुँचने नहीं देते, इसलिए वेब ऐप आपके अपने चलाए रिले से होकर जाता है: एक मुफ़्त Cloudflare Worker, जो github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay से कुछ मिनटों में सेट होता है। जो सर्वर इस पेज की अनुमति देते हैं (CORS), जैसे इसके लिए सेट किया गया Nextcloud, वे रिले के बिना काम करते हैं। अगर किसी कैलेंडर तक नहीं पहुँच सके, तो आपको सूचना मिलेगी, और बाकी सब हमेशा की तरह काम करेगा।",
-  "{n} in the calendar": "कैलेंडर में {n}"
+  "{n} in the calendar": "कैलेंडर में {n}",
+  "Skip reminders of tasks completed before their time": "समय से पहले पूरे हुए कार्यों के रिमाइंडर छोड़ें",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "जल्दी पूरा किया गया कार्य अपने समय पर याद नहीं दिलाएगा। बंद: फिर भी याद दिलाएगा।"
 }
