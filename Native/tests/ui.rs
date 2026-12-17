@@ -1530,3 +1530,22 @@ fn export_without_a_selection_takes_the_whole_view_in_order() {
         "tomorrow's task is not in Today"
     );
 }
+
+#[test]
+fn email_to_task_is_set_up_with_the_browser_extension() {
+    let mut t = harness_sized(demo_app(), 1240.0, 4000.0);
+    t.app().page = Page::Integrations;
+    t.app().integration = dolisty::ui::connect::Integration::Capture;
+    t.steps();
+    assert!(t.has("Get the Send to Dolisty browser extension"));
+    assert!(!t.has("Check now"));
+    t.click("Turn new emails in a mail folder into tasks");
+    assert!(t.app().data.settings.mail_inbox.enabled);
+    assert!(t.has_text("IMAP server"));
+    assert!(t.has("Check now"));
+    t.click("Mark the emails read once they are tasks");
+    assert!(!t.app().data.settings.mail_inbox.mark_read);
+    // Demo data and tests never reach a mail server.
+    t.click("Check now");
+    assert!(t.app().mail_status().is_none());
+}

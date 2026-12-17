@@ -6,6 +6,7 @@ Each script explains its options in the comment at its top.
 | Script | What it does |
 |--------|--------------|
 | `version.sh` | Prints, checks or bumps the app version in every place it is written |
+| `package_extension.sh` | Packs the Send to Dolisty browser extension (`Extension/`) into a zip with the app's version |
 | `release_dolisty.sh` | Builds the Dolisty installers locally and publishes them as a GitHub release |
 | `build_web_app.sh` | Builds the WebAssembly app (`Native/`) into `website/app` |
 | `i18n.py` | Keeps the translation catalogs in `i18n/` in step with the code |

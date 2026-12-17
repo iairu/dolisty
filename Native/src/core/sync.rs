@@ -62,6 +62,8 @@ pub const DEVICE_ONLY: &[&str] = &[
     // Each page's sort, grouping, completed tasks and colours, as the
     // phones keep them: chosen on the device you look at.
     "viewPrefs",
+    // One computer reads the mail folder; the others would race it.
+    "mailInbox",
 ];
 
 fn is_address(path: &str) -> bool {

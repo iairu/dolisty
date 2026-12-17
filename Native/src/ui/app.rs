@@ -369,6 +369,8 @@ pub struct App {
     pub(crate) hook_seen: Option<crate::core::webhook::Snapshot>,
     /// The integration open on the Integrations page.
     pub integration: super::connect::Integration,
+    /// Email to task: the looks at the mail folder.
+    pub(crate) mail: super::mailbox::MailCheck,
 }
 
 impl App {
@@ -452,6 +454,7 @@ impl App {
             assistant: Default::default(),
             hook_seen: None,
             integration: Default::default(),
+            mail: Default::default(),
             data,
         }
     }
@@ -1494,6 +1497,7 @@ impl App {
         self.share_tick(ctx);
         self.files_tick();
         self.hooks_tick();
+        self.mail_tick(ctx);
         self.focus_tick(ctx);
         self.plan_day_tick();
         #[cfg(target_arch = "wasm32")]

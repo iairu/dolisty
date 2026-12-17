@@ -15,6 +15,7 @@ pub mod demo;
 mod detail;
 mod flow;
 mod integrations;
+mod mailbox;
 mod more;
 mod notify;
 mod pages;
@@ -404,6 +405,14 @@ pub fn open_page(app: &mut App, page: &str) {
         "integrations-ai" => {
             app.page = crate::ui::Page::Integrations;
             app.data.settings.mcp.enabled = true;
+        }
+        "integrations-email" => {
+            app.page = crate::ui::Page::Integrations;
+            app.integration = connect::Integration::Capture;
+            let m = &mut app.data.settings.mail_inbox;
+            m.enabled = true;
+            m.user = "you@gmail.com".into();
+            m.password = "abcd efgh ijkl mnop".into();
         }
         "integrations-webhooks" => {
             use crate::core::webhook::{self, Webhook};
