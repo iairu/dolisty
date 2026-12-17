@@ -4622,6 +4622,10 @@ public func FfiConverterTypePlace_lift(_ buf: RustBuffer) throws -> Place {
 public struct Preferences: Equatable, Hashable {
     public var notifications: Bool
     /**
+     * Leave out the reminders of tasks completed before their time.
+     */
+    public var skipDoneReminders: Bool
+    /**
      * `HH:MM`, empty for off: when dated tasks without a time remind.
      */
     public var defaultReminderTime: String
@@ -4636,12 +4640,16 @@ public struct Preferences: Equatable, Hashable {
     // declare one manually.
     public init(notifications: Bool, 
         /**
+         * Leave out the reminders of tasks completed before their time.
+         */skipDoneReminders: Bool, 
+        /**
          * `HH:MM`, empty for off: when dated tasks without a time remind.
          */defaultReminderTime: String, showCompleted: Bool, gameMode: Bool, 
         /**
          * 0 = Sunday, 1 = Monday.
          */firstDayOfWeek: UInt8) {
         self.notifications = notifications
+        self.skipDoneReminders = skipDoneReminders
         self.defaultReminderTime = defaultReminderTime
         self.showCompleted = showCompleted
         self.gameMode = gameMode
@@ -4665,6 +4673,7 @@ public struct FfiConverterTypePreferences: FfiConverterRustBuffer {
         return
             try Preferences(
                 notifications: FfiConverterBool.read(from: &buf), 
+                skipDoneReminders: FfiConverterBool.read(from: &buf), 
                 defaultReminderTime: FfiConverterString.read(from: &buf), 
                 showCompleted: FfiConverterBool.read(from: &buf), 
                 gameMode: FfiConverterBool.read(from: &buf), 
@@ -4674,6 +4683,7 @@ public struct FfiConverterTypePreferences: FfiConverterRustBuffer {
 
     public static func write(_ value: Preferences, into buf: inout [UInt8]) {
         FfiConverterBool.write(value.notifications, into: &buf)
+        FfiConverterBool.write(value.skipDoneReminders, into: &buf)
         FfiConverterString.write(value.defaultReminderTime, into: &buf)
         FfiConverterBool.write(value.showCompleted, into: &buf)
         FfiConverterBool.write(value.gameMode, into: &buf)

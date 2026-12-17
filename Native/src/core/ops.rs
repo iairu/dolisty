@@ -977,6 +977,22 @@ impl AppData {
 }
 
 impl AppData {
+    /// Whether a task's reminders still come: it is not a note, and it is
+    /// still open (or Settings want reminders of done tasks too).
+    pub fn reminds(&self, t: &Task) -> bool {
+        !t.is_note() && (!t.is_checked || !self.settings.skip_done_reminders)
+    }
+
+    /// The tasks whose reminders still come, by id. A reminder of any other
+    /// task, handed to the system before, is taken back.
+    pub fn reminding(&self) -> std::collections::HashSet<String> {
+        self.tasks
+            .iter()
+            .filter(|t| self.reminds(t))
+            .map(|t| t.id.clone())
+            .collect()
+    }
+
     /// Reminders whose time has come in the last 12 hours, as (task id, a
     /// key naming this one reminder). A task reminds at its due time, or at
     /// each of its own reminders before it; a task with a date but no time
@@ -1000,7 +1016,7 @@ impl AppData {
         let default_time = recurrence::parse_time(&self.settings.default_reminder_time)
             .and_then(|t| chrono::NaiveTime::parse_from_str(&t, "%H:%M").ok());
         let mut out = Vec::new();
-        for t in self.tasks.iter().filter(|t| !t.is_checked && !t.is_note()) {
+        for t in self.tasks.iter().filter(|t| self.reminds(t)) {
             let Some(date) = t.due_date else {
                 continue;
             };
@@ -1345,6 +1361,36 @@ mod tests {
         assert_eq!(parse_reminder("soon"), None);
         assert_eq!(describe_reminder(120), "2 hours before");
         assert_eq!(describe_reminder(1), "1 minute before");
+    }
+
+    #[test]
+    fn tasks_done_early_skip_their_reminders() {
+        let mut d = AppData::default();
+        let id = add(&mut d, "Meeting at 10:30am");
+        let later = at() + Duration::hours(2);
+        assert_eq!(d.reminder_times(at(), later).len(), 1);
+        assert!(d.reminding().contains(&id));
+        d.task_mut(&id).unwrap().is_checked = true;
+        assert!(
+            d.reminder_times(at(), later).is_empty(),
+            "done before 10:30"
+        );
+        assert!(
+            !d.reminding().contains(&id),
+            "handed-over ones are taken back"
+        );
+        d.settings.skip_done_reminders = false;
+        assert_eq!(
+            d.reminder_times(at(), later).len(),
+            1,
+            "Settings want it anyway"
+        );
+        assert!(d.reminding().contains(&id));
+        let old: Settings = serde_json::from_str("{}").unwrap();
+        assert!(
+            old.skip_done_reminders,
+            "on for data from before the setting"
+        );
     }
 
     #[test]

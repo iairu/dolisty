@@ -1241,5 +1241,7 @@
   "Save the selected tasks as a CSV file": "A kijelölt feladatok mentése CSV-fájlként",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "A nézet feladatainak, vagy csak a kijelölteknek a mentése CSV-fájlként, a megjelenített sorrendben",
   "Added \"{title}\".": "Hozzáadva: „{title}”.",
-  "Open Dolisty once to see today's tasks here.": "Nyisd meg egyszer a Dolistyt, és itt látod a mai feladatokat."
+  "Open Dolisty once to see today's tasks here.": "Nyisd meg egyszer a Dolistyt, és itt látod a mai feladatokat.",
+  "Skip reminders of tasks completed before their time": "Az idő előtt elvégzett feladatok emlékeztetőinek kihagyása",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "A korábban elvégzett feladat nem emlékeztet a saját idejében. Ki: akkor is emlékeztet."
 }

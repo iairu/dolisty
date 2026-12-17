@@ -68,10 +68,12 @@ object Reminders {
      */
     private fun clearDone(context: Context, core: Dolisty) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        val off = !core.preferences().notifications
+        val prefs = core.preferences()
+        val off = !prefs.notifications
         for (n in nm.activeNotifications) {
             val task = n.tag ?: continue
-            if (off || core.task(task)?.checked != false) nm.cancel(task, n.id)
+            val detail = core.task(task)
+            if (off || detail == null || (detail.checked && prefs.skipDoneReminders)) nm.cancel(task, n.id)
         }
     }
 
@@ -132,9 +134,10 @@ class ReminderReceiver : BroadcastReceiver() {
         val key = intent.getStringExtra(Reminders.EXTRA_KEY) ?: return
         val task = intent.getStringExtra(Reminders.EXTRA_TASK) ?: return
         val app = DolistyApp.of(context)
-        // Ticked off or deleted since it was scheduled: stay quiet.
+        // Deleted since it was scheduled, or ticked off before its time
+        // (unless Settings want those reminders too): stay quiet.
         val detail = app.core.task(task) ?: return
-        if (detail.checked) return
+        if (detail.checked && app.core.preferences().skipDoneReminders) return
         Reminders.show(
             context, DolistyApp.CHANNEL_REMINDERS, key.hashCode(), task,
             intent.getStringExtra(Reminders.EXTRA_TITLE) ?: detail.title,

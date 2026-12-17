@@ -1273,5 +1273,7 @@
   "Save the selected tasks as a CSV file": "Сохранить выбранные задачи в файл CSV",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Сохранить задачи этого вида, или только выбранные, в файл CSV в показанном порядке",
   "Added \"{title}\".": "Добавлено: «{title}».",
-  "Open Dolisty once to see today's tasks here.": "Откройте Dolisty один раз, чтобы видеть здесь задачи на сегодня."
+  "Open Dolisty once to see today's tasks here.": "Откройте Dolisty один раз, чтобы видеть здесь задачи на сегодня.",
+  "Skip reminders of tasks completed before their time": "Пропускать напоминания о задачах, выполненных раньше срока",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Задача, выполненная заранее, не напомнит о себе в своё время. Выключено: напомнит всё равно."
 }

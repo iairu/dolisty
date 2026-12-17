@@ -1241,5 +1241,7 @@
   "Save the selected tasks as a CSV file": "Salvar as tarefas selecionadas como arquivo CSV",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Salvar as tarefas desta visualização, ou só as selecionadas, como arquivo CSV na ordem exibida",
   "Added \"{title}\".": "\"{title}\" adicionada.",
-  "Open Dolisty once to see today's tasks here.": "Abra o Dolisty uma vez para ver aqui as tarefas de hoje."
+  "Open Dolisty once to see today's tasks here.": "Abra o Dolisty uma vez para ver aqui as tarefas de hoje.",
+  "Skip reminders of tasks completed before their time": "Pular lembretes de tarefas concluídas antes do horário",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Uma tarefa concluída antes não lembra você no horário. Desligado: ela lembra mesmo assim."
 }

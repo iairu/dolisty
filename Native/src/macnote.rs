@@ -375,6 +375,36 @@ fn sync(
     }
 }
 
+/// Take the reminders of these tasks out of what macOS will show and out
+/// of Notification Centre (tasks done or deleted outside the window).
+pub fn forget(tasks: &HashSet<String>) {
+    if !available() {
+        return;
+    }
+    let center = UNUserNotificationCenter::currentNotificationCenter();
+    let task_of_key = |key: &str| key.rsplit_once('@').map(|(id, _)| id.to_string());
+    let stale: Vec<String> = pending(&center)
+        .into_iter()
+        .filter(|id| {
+            let task = if let Some(key) = id.strip_prefix(AHEAD) {
+                task_of_key(key)
+            } else {
+                id.strip_prefix(SNOOZED).map(str::to_string)
+            };
+            task.is_some_and(|t| tasks.contains(&t))
+        })
+        .collect();
+    remove_pending(&center, &stale);
+    let done: Vec<Retained<NSString>> = delivered(&center)
+        .into_iter()
+        .filter(|(_, task)| tasks.contains(task))
+        .map(|(id, _)| ns(&id))
+        .collect();
+    if !done.is_empty() {
+        center.removeDeliveredNotificationsWithIdentifiers(&NSArray::from_retained_slice(&done));
+    }
+}
+
 /// A request to the thread that talks to Notification Centre.
 enum Job {
     Sync {

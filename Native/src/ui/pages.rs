@@ -980,6 +980,11 @@ impl App {
                             .on_hover_text(t("macOS shows them in the corner and keeps them in Notification Centre, with buttons to complete or snooze the task. Off: Dolisty shows its own window while it runs."));
                         }
                         ui.checkbox(&mut s.notification_sound, t("Play a sound with each reminder"));
+                        ui.checkbox(
+                            &mut s.skip_done_reminders,
+                            t("Skip reminders of tasks completed before their time"),
+                        )
+                        .on_hover_text(t("A task you complete early does not remind you at its time. Off: it still reminds you."));
                         if ui.button(t("Show a test reminder")).clicked() {
                             test_reminder = true;
                         }

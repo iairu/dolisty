@@ -1155,5 +1155,7 @@
   "Save the selected tasks as a CSV file": "Simpan tugas yang dipilih sebagai file CSV",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Simpan tugas di tampilan ini, atau hanya yang dipilih, sebagai file CSV sesuai urutan yang ditampilkan",
   "Added \"{title}\".": "\"{title}\" ditambahkan.",
-  "Open Dolisty once to see today's tasks here.": "Buka Dolisty sekali untuk melihat tugas hari ini di sini."
+  "Open Dolisty once to see today's tasks here.": "Buka Dolisty sekali untuk melihat tugas hari ini di sini.",
+  "Skip reminders of tasks completed before their time": "Lewati pengingat tugas yang selesai sebelum waktunya",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Tugas yang Anda selesaikan lebih awal tidak mengingatkan pada waktunya. Mati: tetap mengingatkan."
 }
