@@ -1401,5 +1401,22 @@
     "{n} minut",
     "{n} minute",
     "{n} de minute"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Un fișier .ics în timp real al aplicației desktop: ținut la zi acolo.",
+  "Add a calendar sync…": "Adăugați o sincronizare de calendar…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Sincronizarea calendarului în browser este încă în lucru: {calendar} nu a putut fi accesat prin releu. Verificați adresa releului în Setări → Sincronizare calendar. Restul funcționează ca de obicei.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Sincronizarea calendarului în browser este încă în lucru: {calendar} nu permite accesul paginilor web. Setați un releu în Setări → Sincronizare calendar sau sincronizați-l din aplicația desktop ori de pe telefon. Restul funcționează ca de obicei.",
+  "Events": "Evenimente",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Țineți orice vizualizare de calendar (Următoare, Azi, un proiect, o etichetă sau un filtru) sincronizată în ambele sensuri cu Google Calendar, iCloud, Fastmail, Nextcloud sau orice calendar CalDAV. Mutarea, redenumirea, bifarea sau ștergerea unei sarcini acolo o schimbă și aici. Dolisty vorbește direct cu calendarul: nu există un server Dolisty și nici un cont. Sincronizarea rulează cât timp Dolisty este deschis.",
+  "Make a calendar named Dolisty": "Creați un calendar numit Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Niciun răspuns de la serverul de calendar. În browser, serverul trebuie să permită această pagină (CORS) sau să fie accesat printr-un releu.",
+  "No calendar here yet: make one for Dolisty.": "Încă nu există niciun calendar aici: creați unul pentru Dolisty.",
+  "Other calendar IDs (optional)": "Alte ID-uri de calendar (opțional)",
+  "Relay": "Releu",
+  "Start syncing": "Începeți sincronizarea",
+  "synced": "sincronizat",
+  "Tasks to sync": "Sarcini de sincronizat",
+  "To-dos with their tick": "Sarcini cu bifa lor",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Încă în lucru în browser. Majoritatea serverelor de calendar (Google, iCloud, Fastmail) nu permit accesul paginilor web, așa că aplicația web trece printr-un releu pe care îl rulați dvs.: un Cloudflare Worker gratuit, configurat în câteva minute după github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Serverele care permit această pagină (CORS), cum ar fi un Nextcloud configurat pentru asta, funcționează fără el. Dacă un calendar nu poate fi accesat, primiți o notificare, iar restul funcționează ca de obicei.",
+  "{n} in the calendar": "{n} în calendar"
 }

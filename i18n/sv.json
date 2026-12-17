@@ -1368,5 +1368,22 @@
   "{n} minutes": [
     "{n} minut",
     "{n} minuter"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "En live-.ics-fil från datorappen: hålls uppdaterad där.",
+  "Add a calendar sync…": "Lägg till en kalendersynk…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Kalendersynk i webbläsaren är under arbete: {calendar} gick inte att nå via reläet. Kontrollera reläadressen under Inställningar → Kalendersynk. Allt annat fungerar som vanligt.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Kalendersynk i webbläsaren är under arbete: {calendar} släpper inte in webbsidor. Ange ett relä under Inställningar → Kalendersynk, eller synka från dator- eller telefonappen. Allt annat fungerar som vanligt.",
+  "Events": "Händelser",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Håll vilken kalendervy som helst (Kommande, I dag, ett projekt, en etikett eller ett filter) i takt med Google Kalender, iCloud, Fastmail, Nextcloud eller valfri CalDAV-kalender, åt båda hållen. Flyttar, byter namn på, bockar av eller tar bort du en uppgift där ändras den här också. Dolisty pratar själv med kalendern: det finns ingen Dolisty-server och inget konto. Synken körs medan Dolisty är öppet.",
+  "Make a calendar named Dolisty": "Skapa en kalender som heter Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Inget svar från kalenderservern. I webbläsaren måste servern tillåta den här sidan (CORS) eller nås via ett relä.",
+  "No calendar here yet: make one for Dolisty.": "Ingen kalender här ännu: skapa en för Dolisty.",
+  "Other calendar IDs (optional)": "Andra kalender-ID:n (valfritt)",
+  "Relay": "Relä",
+  "Start syncing": "Börja synka",
+  "synced": "synkad",
+  "Tasks to sync": "Uppgifter att synka",
+  "To-dos with their tick": "Att göra-poster med sin bock",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Under arbete i webbläsaren. De flesta kalenderservrar (Google, iCloud, Fastmail) släpper inte in webbsidor, så webbappen går via ett relä som du kör själv: en gratis Cloudflare Worker, uppsatt på några minuter från github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servrar som tillåter den här sidan (CORS), som en Nextcloud inställd för det, fungerar utan. Om en kalender inte går att nå får du ett meddelande, och allt annat fungerar som vanligt.",
+  "{n} in the calendar": "{n} i kalendern"
 }

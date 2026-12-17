@@ -1281,5 +1281,22 @@
   "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.": "你的任務只儲存在此裝置的此瀏覽器中，不會傳送到任何伺服器。清除網站資料會刪除它們，所以請不時匯出備份；桌面版可以匯入。",
   "{n} minutes": [
     "{n} 分鐘"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "桌面版的即時 .ics 檔案：在那裡保持最新。",
+  "Add a calendar sync…": "新增行事曆同步…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "瀏覽器中的行事曆同步仍在開發中：無法透過中繼連線到 {calendar}。請在「設定 → 行事曆同步」檢查中繼位址。其他功能照常可用。",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "瀏覽器中的行事曆同步仍在開發中：{calendar} 不允許網頁存取。請在「設定 → 行事曆同步」設定中繼，或從桌面版或手機 App 同步。其他功能照常可用。",
+  "Events": "活動",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "讓任何行事曆檢視（即將到來、今天、某個專案、標籤或篩選器）與 Google 日曆、iCloud、Fastmail、Nextcloud 或任何 CalDAV 行事曆雙向保持一致。在那邊移動、重新命名、勾選完成或刪除任務，這裡也會跟著改變。Dolisty 直接與行事曆溝通：沒有 Dolisty 伺服器，也不需要帳戶。Dolisty 開啟時會持續同步。",
+  "Make a calendar named Dolisty": "建立名為 Dolisty 的行事曆",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "行事曆伺服器沒有回應。在瀏覽器中，伺服器必須允許此頁面（CORS），或透過中繼連線。",
+  "No calendar here yet: make one for Dolisty.": "這裡還沒有行事曆：為 Dolisty 建立一個。",
+  "Other calendar IDs (optional)": "其他行事曆 ID（選用）",
+  "Relay": "中繼",
+  "Start syncing": "開始同步",
+  "synced": "已同步",
+  "Tasks to sync": "要同步的任務",
+  "To-dos with their tick": "含勾選狀態的待辦事項",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "瀏覽器中仍在開發。多數行事曆伺服器（Google、iCloud、Fastmail）不允許網頁存取，因此網頁版會透過你自己執行的中繼：一個免費的 Cloudflare Worker，依 github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay 幾分鐘就能設定好。允許此頁面（CORS）的伺服器，例如為此設定的 Nextcloud，不需要中繼。若無法連線到某個行事曆，你會收到通知，其他功能照常可用。",
+  "{n} in the calendar": "行事曆中 {n} 項"
 }

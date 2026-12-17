@@ -1368,5 +1368,22 @@
   "{n} minutes": [
     "{n} minute",
     "{n} minutes"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Un fichier .ics en direct de l’app de bureau : tenu à jour là-bas.",
+  "Add a calendar sync…": "Ajouter une synchronisation de calendrier…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "La synchronisation de calendrier dans le navigateur est en cours de développement : {calendar} n’a pas pu être joint via le relais. Vérifiez l’adresse du relais dans Paramètres → Synchronisation du calendrier. Tout le reste fonctionne normalement.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "La synchronisation de calendrier dans le navigateur est en cours de développement : {calendar} n’accepte pas les pages web. Définissez un relais dans Paramètres → Synchronisation du calendrier, ou synchronisez-le depuis l’app de bureau ou mobile. Tout le reste fonctionne normalement.",
+  "Events": "Événements",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Gardez n’importe quelle vue de calendrier (À venir, Aujourd’hui, un projet, une étiquette ou un filtre) synchronisée dans les deux sens avec Google Agenda, iCloud, Fastmail, Nextcloud ou tout calendrier CalDAV. Déplacer, renommer, cocher ou supprimer une tâche là-bas la modifie aussi ici. Dolisty parle directement au calendrier : il n’y a ni serveur Dolisty ni compte. La synchronisation a lieu tant que Dolisty est ouvert.",
+  "Make a calendar named Dolisty": "Créer un calendrier nommé Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Pas de réponse du serveur de calendrier. Dans le navigateur, le serveur doit autoriser cette page (CORS) ou être joint via un relais.",
+  "No calendar here yet: make one for Dolisty.": "Aucun calendrier ici pour l’instant : créez-en un pour Dolisty.",
+  "Other calendar IDs (optional)": "Autres ID de calendrier (facultatif)",
+  "Relay": "Relais",
+  "Start syncing": "Lancer la synchronisation",
+  "synced": "synchronisé",
+  "Tasks to sync": "Tâches à synchroniser",
+  "To-dos with their tick": "Tâches avec leur coche",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "En cours de développement dans le navigateur. La plupart des serveurs de calendrier (Google, iCloud, Fastmail) n’acceptent pas les pages web : l’app web passe donc par un relais que vous hébergez vous-même, un Cloudflare Worker gratuit installé en quelques minutes depuis github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Les serveurs qui autorisent cette page (CORS), comme un Nextcloud configuré pour cela, s’en passent. Si un calendrier est injoignable, un avis s’affiche et tout le reste fonctionne normalement.",
+  "{n} in the calendar": "{n} dans le calendrier"
 }

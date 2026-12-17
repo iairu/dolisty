@@ -1500,5 +1500,22 @@
   "Your calendar feed for Google Calendar and other apps: {address}": "موجز تقويمك لتقويم Google والتطبيقات الأخرى: {address}",
   "Your Gmail address and an app password, made at myaccount.google.com/apppasswords with 2-Step Verification on. Google calls this address deprecated and may refuse app passwords; work and school accounts usually can't use them.": "عنوان Gmail الخاص بك وكلمة مرور تطبيق أُنشئت في myaccount.google.com/apppasswords مع تفعيل التحقق بخطوتين. تعدّ Google هذا العنوان مُهمَلًا وقد ترفض كلمات مرور التطبيقات؛ وعادةً لا تستطيع حسابات العمل والمدرسة استخدامها.",
   "Added \"{title}\".": "أُضيفت المهمة «{title}».",
-  "Open Dolisty once to see today's tasks here.": "افتح Dolisty مرة واحدة لترى مهام اليوم هنا."
+  "Open Dolisty once to see today's tasks here.": "افتح Dolisty مرة واحدة لترى مهام اليوم هنا.",
+  "A live .ics file of the desktop app: kept up to date there.": "ملف .ics حيّ لتطبيق الحاسوب: يُحدَّث هناك.",
+  "Add a calendar sync…": "إضافة مزامنة تقويم…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "مزامنة التقويم في المتصفح ما زالت قيد التطوير: تعذّر الوصول إلى {calendar} عبر المُرحِّل. تحقّق من عنوان المُرحِّل في الإعدادات ← مزامنة التقويم. كل ما عدا ذلك يعمل كالمعتاد.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "مزامنة التقويم في المتصفح ما زالت قيد التطوير: لا يسمح {calendar} لصفحات الويب بالوصول إليه. اضبط مُرحِّلًا في الإعدادات ← مزامنة التقويم، أو زامنه من تطبيق الحاسوب أو الهاتف. كل ما عدا ذلك يعمل كالمعتاد.",
+  "Events": "الأحداث",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "أبقِ أي عرض تقويم (القادمة، اليوم، مشروع، وسم أو عامل تصفية) متوافقًا في الاتجاهين مع تقويم Google وiCloud وFastmail وNextcloud أو أي تقويم CalDAV. نقل مهمة هناك أو إعادة تسميتها أو إنجازها أو حذفها يغيّرها هنا أيضًا. يتحدث Dolisty مع التقويم مباشرة: لا يوجد خادم لـ Dolisty ولا حساب. تجري المزامنة ما دام Dolisty مفتوحًا.",
+  "Make a calendar named Dolisty": "إنشاء تقويم باسم Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "لا إجابة من خادم التقويم. في المتصفح يجب أن يسمح الخادم لهذه الصفحة (CORS) أو أن يُوصَل إليه عبر مُرحِّل.",
+  "No calendar here yet: make one for Dolisty.": "لا يوجد تقويم هنا بعد: أنشئ واحدًا لـ Dolisty.",
+  "Other calendar IDs (optional)": "معرّفات تقويمات أخرى (اختياري)",
+  "Relay": "المُرحِّل",
+  "Start syncing": "بدء المزامنة",
+  "synced": "تمت المزامنة",
+  "Tasks to sync": "المهام المراد مزامنتها",
+  "To-dos with their tick": "مهام مع علامة إنجازها",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "ما زال قيد التطوير في المتصفح. معظم خوادم التقويم (Google وiCloud وFastmail) لا تسمح لصفحات الويب بالوصول إليها، لذا يمر تطبيق الويب عبر مُرحِّل تشغّله بنفسك: Cloudflare Worker مجاني يُضبط في دقائق من github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. الخوادم التي تسمح لهذه الصفحة (CORS)، مثل Nextcloud مضبوط لذلك، تعمل من دونه. إن تعذّر الوصول إلى تقويم يظهر لك إشعار، وكل ما عدا ذلك يعمل كالمعتاد.",
+  "{n} in the calendar": "{n} في التقويم"
 }

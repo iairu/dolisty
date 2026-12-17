@@ -1368,5 +1368,22 @@
   "{n} minutes": [
     "{n} minuut",
     "{n} minuten"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Een live .ics-bestand van de desktop-app: daar bijgehouden.",
+  "Add a calendar sync…": "Agendasynchronisatie toevoegen…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Agendasynchronisatie in de browser is nog in ontwikkeling: {calendar} was niet bereikbaar via de relay. Controleer het relay-adres in Instellingen → Agendasynchronisatie. Al het andere werkt zoals gewoonlijk.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Agendasynchronisatie in de browser is nog in ontwikkeling: {calendar} laat geen webpagina’s toe. Stel een relay in onder Instellingen → Agendasynchronisatie, of synchroniseer vanuit de desktop- of telefoon-app. Al het andere werkt zoals gewoonlijk.",
+  "Events": "Afspraken",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Houd elke agendaweergave (Binnenkort, Vandaag, een project, een label of een filter) in beide richtingen gelijk met Google Agenda, iCloud, Fastmail, Nextcloud of elke CalDAV-agenda. Een taak daar verplaatsen, hernoemen, afvinken of verwijderen verandert hem hier ook. Dolisty praat zelf met de agenda: er is geen Dolisty-server en geen account. Er wordt gesynchroniseerd zolang Dolisty open is.",
+  "Make a calendar named Dolisty": "Een agenda met de naam Dolisty maken",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Geen antwoord van de agendaserver. In de browser moet de server deze pagina toestaan (CORS) of via een relay bereikt worden.",
+  "No calendar here yet: make one for Dolisty.": "Hier is nog geen agenda: maak er een voor Dolisty.",
+  "Other calendar IDs (optional)": "Andere agenda-ID’s (optioneel)",
+  "Relay": "Relay",
+  "Start syncing": "Synchronisatie starten",
+  "synced": "gesynchroniseerd",
+  "Tasks to sync": "Te synchroniseren taken",
+  "To-dos with their tick": "Taken met hun vinkje",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Nog in ontwikkeling in de browser. De meeste agendaservers (Google, iCloud, Fastmail) laten geen webpagina’s toe, dus de web-app gaat via een relay die je zelf draait: een gratis Cloudflare Worker, in een paar minuten opgezet vanaf github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers die deze pagina toestaan (CORS), zoals een daarvoor ingestelde Nextcloud, werken zonder. Is een agenda niet bereikbaar, dan krijg je een melding en werkt al het andere zoals gewoonlijk.",
+  "{n} in the calendar": "{n} in de agenda"
 }

@@ -1281,5 +1281,22 @@
   "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.": "작업은 이 기기의 이 브라우저에만 저장되며 서버로는 아무것도 보내지 않습니다. 사이트 데이터를 지우면 작업도 삭제되니 가끔 백업을 내보내세요. 데스크톱 앱에서 가져올 수 있습니다.",
   "{n} minutes": [
     "{n}분"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "데스크톱 앱의 실시간 .ics 파일: 그곳에서 최신 상태로 유지됩니다.",
+  "Add a calendar sync…": "캘린더 동기화 추가…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "브라우저의 캘린더 동기화는 아직 개발 중입니다. 릴레이를 통해 {calendar}에 연결할 수 없었습니다. 설정 → 캘린더 동기화에서 릴레이 주소를 확인하세요. 나머지 기능은 평소처럼 작동합니다.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "브라우저의 캘린더 동기화는 아직 개발 중입니다. {calendar}은(는) 웹 페이지의 접근을 허용하지 않습니다. 설정 → 캘린더 동기화에서 릴레이를 설정하거나 데스크톱 또는 휴대폰 앱에서 동기화하세요. 나머지 기능은 평소처럼 작동합니다.",
+  "Events": "일정",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "모든 캘린더 보기(예정, 오늘, 프로젝트, 태그 또는 필터)를 Google 캘린더, iCloud, Fastmail, Nextcloud 또는 모든 CalDAV 캘린더와 양방향으로 맞춰 둡니다. 그곳에서 작업을 옮기거나 이름을 바꾸거나 완료하거나 삭제하면 여기서도 바뀝니다. Dolisty는 캘린더와 직접 통신하며 Dolisty 서버도 계정도 없습니다. Dolisty가 열려 있는 동안 동기화됩니다.",
+  "Make a calendar named Dolisty": "Dolisty라는 캘린더 만들기",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "캘린더 서버에서 응답이 없습니다. 브라우저에서는 서버가 이 페이지를 허용(CORS)하거나 릴레이를 통해 연결해야 합니다.",
+  "No calendar here yet: make one for Dolisty.": "아직 캘린더가 없습니다. Dolisty용 캘린더를 만드세요.",
+  "Other calendar IDs (optional)": "다른 캘린더 ID(선택 사항)",
+  "Relay": "릴레이",
+  "Start syncing": "동기화 시작",
+  "synced": "동기화됨",
+  "Tasks to sync": "동기화할 작업",
+  "To-dos with their tick": "체크 표시가 있는 할 일",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "브라우저에서는 아직 개발 중입니다. 대부분의 캘린더 서버(Google, iCloud, Fastmail)는 웹 페이지의 접근을 허용하지 않으므로, 웹 앱은 직접 운영하는 릴레이를 거칩니다. github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay에서 몇 분 만에 설정하는 무료 Cloudflare Worker입니다. 이 페이지를 허용(CORS)하는 서버, 예를 들어 그렇게 설정한 Nextcloud는 릴레이 없이 작동합니다. 캘린더에 연결할 수 없으면 알림이 표시되고, 나머지 기능은 평소처럼 작동합니다.",
+  "{n} in the calendar": "캘린더에 {n}개"
 }

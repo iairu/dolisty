@@ -1368,5 +1368,22 @@
   "{n} minutes": [
     "{n} dakika",
     "{n} dakika"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Masaüstü uygulamasının canlı .ics dosyası: orada güncel tutulur.",
+  "Add a calendar sync…": "Takvim eşitleme ekle…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Tarayıcıda takvim eşitleme henüz geliştirme aşamasında: {calendar} aktarıcı üzerinden ulaşılamadı. Ayarlar → Takvim eşitleme bölümünde aktarıcı adresini kontrol edin. Diğer her şey her zamanki gibi çalışır.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Tarayıcıda takvim eşitleme henüz geliştirme aşamasında: {calendar} web sayfalarının erişmesine izin vermiyor. Ayarlar → Takvim eşitleme bölümünde bir aktarıcı ayarlayın ya da masaüstü veya telefon uygulamasından eşitleyin. Diğer her şey her zamanki gibi çalışır.",
+  "Events": "Etkinlikler",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Herhangi bir takvim görünümünü (Yaklaşan, Bugün, bir proje, bir etiket veya bir filtre) Google Takvim, iCloud, Fastmail, Nextcloud ya da herhangi bir CalDAV takvimiyle iki yönlü uyumlu tutun. Orada bir görevi taşımak, yeniden adlandırmak, işaretlemek veya silmek onu burada da değiştirir. Dolisty takvimle doğrudan konuşur: Dolisty sunucusu ve hesap yoktur. Eşitleme Dolisty açıkken çalışır.",
+  "Make a calendar named Dolisty": "Dolisty adlı bir takvim oluştur",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Takvim sunucusundan yanıt yok. Tarayıcıda sunucunun bu sayfaya izin vermesi (CORS) ya da bir aktarıcı üzerinden ulaşılması gerekir.",
+  "No calendar here yet: make one for Dolisty.": "Burada henüz takvim yok: Dolisty için bir tane oluşturun.",
+  "Other calendar IDs (optional)": "Diğer takvim kimlikleri (isteğe bağlı)",
+  "Relay": "Aktarıcı",
+  "Start syncing": "Eşitlemeyi başlat",
+  "synced": "eşitlendi",
+  "Tasks to sync": "Eşitlenecek görevler",
+  "To-dos with their tick": "İşaretleriyle yapılacaklar",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Tarayıcıda henüz geliştirme aşamasında. Çoğu takvim sunucusu (Google, iCloud, Fastmail) web sayfalarının erişmesine izin vermez; bu yüzden web uygulaması kendi çalıştırdığınız bir aktarıcıdan geçer: github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay adresinden birkaç dakikada kurulan ücretsiz bir Cloudflare Worker. Bu sayfaya izin veren (CORS) sunucular, örneğin buna göre ayarlanmış bir Nextcloud, aktarıcı olmadan çalışır. Bir takvime ulaşılamazsa bir bildirim alırsınız ve diğer her şey her zamanki gibi çalışır.",
+  "{n} in the calendar": "Takvimde: {n}"
 }

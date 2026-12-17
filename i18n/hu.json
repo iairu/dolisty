@@ -1368,5 +1368,22 @@
   "{n} minutes": [
     "{n} perc",
     "{n} perc"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Az asztali app élő .ics fájlja: ott naprakészen tartva.",
+  "Add a calendar sync…": "Naptárszinkron hozzáadása…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "A böngészős naptárszinkron még fejlesztés alatt áll: a(z) {calendar} nem volt elérhető a közvetítőn keresztül. Ellenőrizd a közvetítő címét a Beállítások → Naptárszinkron alatt. Minden más a megszokott módon működik.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "A böngészős naptárszinkron még fejlesztés alatt áll: a(z) {calendar} nem engedi be a weboldalakat. Állíts be közvetítőt a Beállítások → Naptárszinkron alatt, vagy szinkronizáld az asztali vagy a telefonos appból. Minden más a megszokott módon működik.",
+  "Events": "Események",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Tarts bármely naptárnézetet (Közelgő, Ma, egy projekt, egy címke vagy egy szűrő) mindkét irányban összhangban a Google Naptárral, az iCloud, Fastmail, Nextcloud naptárral vagy bármely CalDAV-naptárral. Ha ott áthelyezel, átnevezel, kipipálsz vagy törölsz egy feladatot, itt is megváltozik. A Dolisty közvetlenül a naptárral beszél: nincs Dolisty-szerver és nincs fiók. A szinkronizálás addig fut, amíg a Dolisty nyitva van.",
+  "Make a calendar named Dolisty": "Dolisty nevű naptár létrehozása",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Nincs válasz a naptárszervertől. Böngészőben a szervernek engedélyeznie kell ezt az oldalt (CORS), vagy közvetítőn keresztül kell elérni.",
+  "No calendar here yet: make one for Dolisty.": "Itt még nincs naptár: hozz létre egyet a Dolistynek.",
+  "Other calendar IDs (optional)": "További naptárazonosítók (nem kötelező)",
+  "Relay": "Közvetítő",
+  "Start syncing": "Szinkronizálás indítása",
+  "synced": "szinkronizálva",
+  "Tasks to sync": "Szinkronizálandó feladatok",
+  "To-dos with their tick": "Teendők a pipájukkal",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Böngészőben még fejlesztés alatt. A legtöbb naptárszerver (Google, iCloud, Fastmail) nem engedi be a weboldalakat, ezért a webapp egy általad futtatott közvetítőn keresztül csatlakozik: egy ingyenes Cloudflare Workeren, amelyet néhány perc alatt beállíthatsz a github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay alapján. Az ezt az oldalt engedélyező (CORS) szerverek, például egy erre beállított Nextcloud, nélküle is működnek. Ha egy naptár nem érhető el, értesítést kapsz, és minden más a megszokott módon működik.",
+  "{n} in the calendar": "A naptárban: {n}"
 }

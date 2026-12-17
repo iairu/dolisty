@@ -1401,5 +1401,22 @@
   "Your calendar feed for Google Calendar and other apps: {address}": "פיד לוח השנה שלך ל-Google Calendar ולאפליקציות אחרות: {address}",
   "Your Gmail address and an app password, made at myaccount.google.com/apppasswords with 2-Step Verification on. Google calls this address deprecated and may refuse app passwords; work and school accounts usually can't use them.": "כתובת ה-Gmail שלך וסיסמה לאפליקציה, שנוצרה ב-myaccount.google.com/apppasswords כשאימות דו-שלבי מופעל. Google מגדירה את הכתובת הזו כמיושנת ועלולה לדחות סיסמאות לאפליקציות; חשבונות עבודה ובית ספר בדרך כלל לא יכולים להשתמש בהן.",
   "Added \"{title}\".": "נוספה המשימה \"{title}\".",
-  "Open Dolisty once to see today's tasks here.": "יש לפתוח את Dolisty פעם אחת כדי לראות כאן את המשימות של היום."
+  "Open Dolisty once to see today's tasks here.": "יש לפתוח את Dolisty פעם אחת כדי לראות כאן את המשימות של היום.",
+  "A live .ics file of the desktop app: kept up to date there.": "קובץ .ics חי של אפליקציית המחשב: מתעדכן שם.",
+  "Add a calendar sync…": "הוספת סנכרון לוח שנה…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "סנכרון לוח שנה בדפדפן עדיין בפיתוח: לא ניתן היה להגיע אל {calendar} דרך הממסר. יש לבדוק את כתובת הממסר בהגדרות → סנכרון לוח שנה. כל השאר עובד כרגיל.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "סנכרון לוח שנה בדפדפן עדיין בפיתוח: {calendar} לא מאפשר לדפי אינטרנט לגשת אליו. אפשר להגדיר ממסר בהגדרות → סנכרון לוח שנה, או לסנכרן מאפליקציית המחשב או הטלפון. כל השאר עובד כרגיל.",
+  "Events": "אירועים",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "שומרים כל תצוגת לוח שנה (בקרוב, היום, פרויקט, תגית או מסנן) מתואמת בשני הכיוונים עם Google Calendar, iCloud, Fastmail, Nextcloud או כל לוח שנה של CalDAV. הזזה, שינוי שם, סימון או מחיקה של משימה שם משנים אותה גם כאן. Dolisty מדבר עם לוח השנה ישירות: אין שרת Dolisty ואין חשבון. הסנכרון פועל כל עוד Dolisty פתוח.",
+  "Make a calendar named Dolisty": "יצירת לוח שנה בשם Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "אין תשובה משרת לוח השנה. בדפדפן, השרת חייב לאפשר את הדף הזה (CORS) או להיות נגיש דרך ממסר.",
+  "No calendar here yet: make one for Dolisty.": "עדיין אין כאן לוח שנה: כדאי ליצור אחד עבור Dolisty.",
+  "Other calendar IDs (optional)": "מזהי לוחות שנה נוספים (אופציונלי)",
+  "Relay": "ממסר",
+  "Start syncing": "התחלת סנכרון",
+  "synced": "מסונכרן",
+  "Tasks to sync": "משימות לסנכרון",
+  "To-dos with their tick": "משימות עם הסימון שלהן",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "עדיין בפיתוח בדפדפן. רוב שרתי לוחות השנה (Google, iCloud, Fastmail) לא מאפשרים לדפי אינטרנט לגשת אליהם, ולכן אפליקציית הרשת עוברת דרך ממסר שמריצים בעצמך: Cloudflare Worker חינמי, שמוגדר בכמה דקות לפי github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. שרתים שמאפשרים את הדף הזה (CORS), כמו Nextcloud שהוגדר לכך, עובדים גם בלעדיו. אם אין גישה ללוח שנה, תופיע הודעה, וכל השאר עובד כרגיל.",
+  "{n} in the calendar": "{n} בלוח השנה"
 }

@@ -1401,5 +1401,22 @@
     "{n} хвилина",
     "{n} хвилини",
     "{n} хвилин"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Живий файл .ics настільного застосунку: оновлюється там.",
+  "Add a calendar sync…": "Додати синхронізацію календаря…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Синхронізація календаря в браузері ще в розробці: не вдалося зв’язатися з {calendar} через ретранслятор. Перевірте адресу ретранслятора в «Налаштування → Синхронізація календаря». Усе інше працює як звичайно.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Синхронізація календаря в браузері ще в розробці: {calendar} не пускає вебсторінки. Вкажіть ретранслятор у «Налаштування → Синхронізація календаря» або синхронізуйте з настільного чи мобільного застосунку. Усе інше працює як звичайно.",
+  "Events": "Події",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Тримайте будь-яке подання календаря («Майбутні», «Сьогодні», проєкт, мітку чи фільтр) узгодженим в обидва боки з Google Календарем, iCloud, Fastmail, Nextcloud або будь-яким календарем CalDAV. Якщо перемістити, перейменувати, позначити чи видалити завдання там, воно зміниться й тут. Dolisty говорить з календарем напряму: немає ні сервера Dolisty, ні облікового запису. Синхронізація триває, поки Dolisty відкритий.",
+  "Make a calendar named Dolisty": "Створити календар з назвою Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Сервер календаря не відповідає. У браузері сервер має дозволяти цю сторінку (CORS) або бути доступним через ретранслятор.",
+  "No calendar here yet: make one for Dolisty.": "Тут ще немає календаря: створіть його для Dolisty.",
+  "Other calendar IDs (optional)": "Інші ідентифікатори календарів (необов’язково)",
+  "Relay": "Ретранслятор",
+  "Start syncing": "Почати синхронізацію",
+  "synced": "синхронізовано",
+  "Tasks to sync": "Завдання для синхронізації",
+  "To-dos with their tick": "Завдання з позначкою виконання",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "У браузері ще в розробці. Більшість серверів календарів (Google, iCloud, Fastmail) не пускають вебсторінки, тож вебзастосунок працює через ретранслятор, який ви запускаєте самі: безкоштовний Cloudflare Worker, що налаштовується за кілька хвилин за github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Серверам, які дозволяють цю сторінку (CORS), як-от налаштованому для цього Nextcloud, він не потрібен. Якщо календар недоступний, ви побачите сповіщення, а все інше працює як звичайно.",
+  "{n} in the calendar": "У календарі: {n}"
 }

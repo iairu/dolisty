@@ -1401,5 +1401,22 @@
     "{n} minuta",
     "{n} minuty",
     "{n} minut"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Živý soubor .ics desktopové aplikace: tam udržovaný aktuální.",
+  "Add a calendar sync…": "Přidat synchronizaci kalendáře…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Synchronizace kalendáře v prohlížeči je zatím rozpracovaná: {calendar} nebyl přes relay dostupný. Zkontrolujte adresu relay v Nastavení → Synchronizace kalendáře. Vše ostatní funguje jako obvykle.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Synchronizace kalendáře v prohlížeči je zatím rozpracovaná: {calendar} nepouští webové stránky. Nastavte relay v Nastavení → Synchronizace kalendáře, nebo ho synchronizujte z desktopové či telefonní aplikace. Vše ostatní funguje jako obvykle.",
+  "Events": "Události",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Udržujte libovolné zobrazení kalendáře (Nadcházející, Dnes, projekt, štítek nebo filtr) v souladu s Kalendářem Google, iCloudem, Fastmailem, Nextcloudem nebo jakýmkoli kalendářem CalDAV, oběma směry. Přesunutí, přejmenování, odškrtnutí nebo smazání úkolu tam ho změní i tady. Dolisty mluví s kalendářem přímo: není žádný server Dolisty ani účet. Synchronizuje se, dokud je Dolisty otevřené.",
+  "Make a calendar named Dolisty": "Vytvořit kalendář s názvem Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Kalendářový server neodpovídá. V prohlížeči musí server tuto stránku povolit (CORS), nebo být dostupný přes relay.",
+  "No calendar here yet: make one for Dolisty.": "Zatím tu není žádný kalendář: vytvořte jeden pro Dolisty.",
+  "Other calendar IDs (optional)": "Další ID kalendářů (volitelné)",
+  "Relay": "Relay",
+  "Start syncing": "Spustit synchronizaci",
+  "synced": "synchronizováno",
+  "Tasks to sync": "Úkoly k synchronizaci",
+  "To-dos with their tick": "Úkoly s odškrtnutím",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "V prohlížeči zatím rozpracované. Většina kalendářových serverů (Google, iCloud, Fastmail) nepouští webové stránky, takže webová aplikace jde přes relay, který si provozujete sami: bezplatný Cloudflare Worker, nastavený za pár minut podle github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servery, které tuto stránku povolují (CORS), třeba takto nastavený Nextcloud, fungují i bez něj. Pokud kalendář není dostupný, dostanete upozornění a vše ostatní funguje jako obvykle.",
+  "{n} in the calendar": "V kalendáři: {n}"
 }

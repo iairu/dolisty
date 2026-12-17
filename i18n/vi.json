@@ -1281,5 +1281,22 @@
   "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.": "Các việc của bạn chỉ được lưu trong trình duyệt này, trên thiết bị này. Không có gì được gửi tới máy chủ. Xóa dữ liệu trang sẽ xóa chúng, nên thỉnh thoảng hãy xuất bản sao lưu; ứng dụng máy tính có thể nhập nó.",
   "{n} minutes": [
     "{n} phút"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "Tệp .ics trực tiếp của ứng dụng máy tính: được cập nhật ở đó.",
+  "Add a calendar sync…": "Thêm đồng bộ lịch…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Đồng bộ lịch trong trình duyệt vẫn đang được phát triển: không kết nối được {calendar} qua relay. Hãy kiểm tra địa chỉ relay trong Cài đặt → Đồng bộ lịch. Mọi thứ khác vẫn hoạt động bình thường.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Đồng bộ lịch trong trình duyệt vẫn đang được phát triển: {calendar} không cho trang web truy cập. Hãy đặt relay trong Cài đặt → Đồng bộ lịch, hoặc đồng bộ từ ứng dụng máy tính hay điện thoại. Mọi thứ khác vẫn hoạt động bình thường.",
+  "Events": "Sự kiện",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Giữ bất kỳ chế độ xem lịch nào (Sắp tới, Hôm nay, một dự án, một thẻ hoặc bộ lọc) khớp hai chiều với Google Lịch, iCloud, Fastmail, Nextcloud hoặc bất kỳ lịch CalDAV nào. Di chuyển, đổi tên, đánh dấu xong hoặc xóa một việc ở đó cũng thay đổi nó ở đây. Dolisty trực tiếp nói chuyện với lịch: không có máy chủ Dolisty và không cần tài khoản. Đồng bộ chạy khi Dolisty đang mở.",
+  "Make a calendar named Dolisty": "Tạo lịch tên Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Máy chủ lịch không phản hồi. Trong trình duyệt, máy chủ phải cho phép trang này (CORS) hoặc được truy cập qua relay.",
+  "No calendar here yet: make one for Dolisty.": "Chưa có lịch nào ở đây: hãy tạo một lịch cho Dolisty.",
+  "Other calendar IDs (optional)": "ID lịch khác (tùy chọn)",
+  "Relay": "Relay",
+  "Start syncing": "Bắt đầu đồng bộ",
+  "synced": "đã đồng bộ",
+  "Tasks to sync": "Việc cần đồng bộ",
+  "To-dos with their tick": "Việc cần làm kèm dấu tích",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Vẫn đang phát triển trong trình duyệt. Hầu hết máy chủ lịch (Google, iCloud, Fastmail) không cho trang web truy cập, nên ứng dụng web đi qua một relay do bạn tự chạy: một Cloudflare Worker miễn phí, thiết lập trong vài phút theo github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Máy chủ cho phép trang này (CORS), như Nextcloud được thiết lập cho việc đó, hoạt động không cần relay. Nếu không kết nối được một lịch, bạn sẽ nhận thông báo, và mọi thứ khác vẫn hoạt động bình thường.",
+  "{n} in the calendar": "{n} trong lịch"
 }

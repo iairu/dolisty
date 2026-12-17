@@ -1281,5 +1281,22 @@
   "Your tasks are kept only in this browser, on this device. Nothing is sent to a server. Clearing the site's data removes them, so export a backup now and then; the desktop app imports it.": "Tugas Anda hanya disimpan di browser ini, di perangkat ini. Tidak ada yang dikirim ke server. Menghapus data situs akan menghapusnya, jadi sesekali ekspor cadangan; aplikasi desktop dapat mengimpornya.",
   "{n} minutes": [
     "{n} menit"
-  ]
+  ],
+  "A live .ics file of the desktop app: kept up to date there.": "File .ics langsung dari aplikasi desktop: diperbarui di sana.",
+  "Add a calendar sync…": "Tambahkan sinkronisasi kalender…",
+  "Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.": "Sinkronisasi kalender di browser masih dalam pengembangan: {calendar} tidak dapat dijangkau melalui relay. Periksa alamat relay di Pengaturan → Sinkronisasi kalender. Semua yang lain berfungsi seperti biasa.",
+  "Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.": "Sinkronisasi kalender di browser masih dalam pengembangan: {calendar} tidak mengizinkan halaman web menjangkaunya. Atur relay di Pengaturan → Sinkronisasi kalender, atau sinkronkan dari aplikasi desktop atau ponsel. Semua yang lain berfungsi seperti biasa.",
+  "Events": "Acara",
+  "Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, both ways. Moving, renaming, ticking off or deleting a task there changes it here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account. It syncs while Dolisty is open.": "Jaga tampilan kalender apa pun (Mendatang, Hari ini, proyek, tag, atau filter) tetap selaras dua arah dengan Google Kalender, iCloud, Fastmail, Nextcloud, atau kalender CalDAV apa pun. Memindahkan, mengganti nama, mencentang, atau menghapus tugas di sana juga mengubahnya di sini. Dolisty berbicara langsung dengan kalender: tidak ada server Dolisty dan tidak ada akun. Sinkronisasi berjalan selama Dolisty terbuka.",
+  "Make a calendar named Dolisty": "Buat kalender bernama Dolisty",
+  "No answer from the calendar server. In the browser, the server has to allow this page (CORS) or be reached through a relay.": "Tidak ada jawaban dari server kalender. Di browser, server harus mengizinkan halaman ini (CORS) atau dijangkau melalui relay.",
+  "No calendar here yet: make one for Dolisty.": "Belum ada kalender di sini: buat satu untuk Dolisty.",
+  "Other calendar IDs (optional)": "ID kalender lain (opsional)",
+  "Relay": "Relay",
+  "Start syncing": "Mulai sinkronisasi",
+  "synced": "tersinkron",
+  "Tasks to sync": "Tugas yang disinkronkan",
+  "To-dos with their tick": "Tugas dengan centangnya",
+  "Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual.": "Masih dalam pengembangan di browser. Sebagian besar server kalender (Google, iCloud, Fastmail) tidak mengizinkan halaman web menjangkaunya, jadi aplikasi web melewati relay yang Anda jalankan sendiri: Cloudflare Worker gratis, disiapkan dalam beberapa menit dari github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Server yang mengizinkan halaman ini (CORS), seperti Nextcloud yang disiapkan untuk itu, berfungsi tanpa relay. Jika kalender tidak dapat dijangkau, Anda mendapat pemberitahuan, dan semua yang lain berfungsi seperti biasa.",
+  "{n} in the calendar": "{n} di kalender"
 }
