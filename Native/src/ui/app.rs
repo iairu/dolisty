@@ -2042,7 +2042,7 @@ impl App {
                 match self.quick_return.take() {
                     Some(true) => {
                         self.hidden = true;
-                        self.window_cmd.push(egui::ViewportCommand::Visible(false));
+                        self.window_cmd.push(crate::hotkey::hide_command());
                     }
                     Some(false) => self.window_cmd.push(egui::ViewportCommand::Minimized(true)),
                     None => {}

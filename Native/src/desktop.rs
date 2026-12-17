@@ -124,6 +124,12 @@ fn main() -> eframe::Result<()> {
         .ok()
         .filter(|v| !v.is_empty())
         .map(std::path::PathBuf::from);
+    // `dolisty --quick-add`, bound to a key in the desktop's settings:
+    // quick add in the window that is open, or in a new one.
+    let quick_add = args.first().is_some_and(|a| a == dolisty::links::QUICK_ADD_ARG);
+    if quick_add && !demo && screenshot.is_none() && dolisty::links::send(dolisty::links::QUICK_ADD) {
+        return Ok(());
+    }
     // One Dolisty at a time: started again (from the Start menu, the Dock,
     // a shortcut or `dolisty` in a terminal) while it runs, perhaps closed
     // into the tray, it brings that window forward and exits. Demo data and
@@ -151,6 +157,7 @@ fn main() -> eframe::Result<()> {
     let start = Start {
         open_task,
         capture,
+        quick_add,
     };
     let result = run(eframe::Renderer::Glow, demo, screenshot.clone(), start.clone());
     #[cfg(windows)]
@@ -177,6 +184,8 @@ struct Start {
     open_task: Option<String>,
     /// A `dolisty:add` link to add as a task.
     capture: Option<String>,
+    /// Started with `--quick-add`.
+    quick_add: bool,
 }
 
 /// What the window shows: the saved tasks, or the demo set.
@@ -207,6 +216,9 @@ fn load(demo: bool, start: Start) -> App {
     }
     if let Some(link) = start.capture.filter(|_| !demo) {
         app.capture_link(&link);
+    }
+    if start.quick_add {
+        app.open_quick_add();
     }
     app
 }

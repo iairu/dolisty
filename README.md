@@ -335,7 +335,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
 * **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
-* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
+* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and Linux and a menu bar icon on Mac. There is no iPhone widget yet.
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
@@ -385,7 +385,7 @@ Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four
 | Platform | State |
 | --- | --- |
 | Windows | ✅ Builds, installs and starts in CI. Tray icon and global quick-add hotkey not yet hand-tested on a real desktop (CI can't press global keys or click the tray). |
-| Linux | ✅ Builds and starts in CI (AppImage, `.deb`). |
+| Linux | ✅ Builds and starts in CI (AppImage, `.deb`). Tray icon checked against a stand-in tray in an X11 session; not yet hand-tested on a real desktop. |
 | Web app | ✅ Live at [dolisty.app/app](https://dolisty.app/app/). |
 | Android | 🧪 Built and tested on an emulator in CI; sideload the APK. Not in Google Play. |
 | iPhone | 🧪 Built and tested on a simulator in CI; sideload the unsigned `.ipa`. Not in the App Store or TestFlight. |
@@ -438,7 +438,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
 * **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux, Mac or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too, and which start Dolisty when it is closed). Emails saved as `.eml` files can be dropped on the window. On a Mac, an `.eml` can also be opened with Dolisty from Finder or dropped on its Dock icon, and *Save to Dolisty* in any app's Services menu (or right-click menu) saves the selected text. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
 * **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
-* **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
+* **Tray** on Windows and Linux: close Dolisty into the tray and keep getting reminders. On Linux the icon shows on KDE, Xfce, Cinnamon, MATE, LXQt and GNOME with the AppIndicator extension (Ubuntu has it on); under Wayland, closing minimises the window instead of hiding it, and `dolisty --quick-add` bound to a key in the system's keyboard settings stands in for the global shortcut.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
 * **Text size, animations and keyboard hints** on buttons can all be adjusted in Settings.
