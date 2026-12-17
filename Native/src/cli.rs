@@ -62,6 +62,7 @@ pub fn main(args: &[String]) -> i32 {
         eprintln!("{note}");
     }
     let mut tracker = Tracker::new(&data);
+    let reminding = data.reminding();
     match run(&mut data, args, ops::now()) {
         Ok(Outcome { text, changed }) => {
             if changed {
@@ -70,6 +71,7 @@ pub fn main(args: &[String]) -> i32 {
                     eprintln!("Could not save: {e}");
                     return 1;
                 }
+                crate::take_back_reminders(&reminding, &data);
             }
             print!("{text}");
             0

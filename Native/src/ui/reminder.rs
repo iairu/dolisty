@@ -103,7 +103,7 @@ impl App {
             .partition(|(_, until)| *until <= now);
         self.snoozed = later;
         for (id, _) in due {
-            let open = self.data.task(&id).is_some_and(|t| !t.is_checked);
+            let open = self.data.task(&id).is_some_and(|t| self.data.reminds(t));
             if open {
                 if let Some(r) = self.reminder_for(&id) {
                     self.remind(r);
@@ -115,6 +115,11 @@ impl App {
     /// Show the first queued reminder in its own window (or, where the
     /// platform has no extra windows, over the app).
     pub(crate) fn reminder_window(&mut self, ctx: &egui::Context) {
+        // Tasks completed (or deleted) while their reminder waited its turn.
+        let data = &self.data;
+        self.reminders.retain(|r| {
+            r.task_id.is_empty() || data.task(&r.task_id).is_some_and(|t| data.reminds(t))
+        });
         let Some(mut reminder) = self.reminders.front().cloned() else {
             return;
         };

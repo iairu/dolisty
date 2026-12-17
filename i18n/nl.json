@@ -1241,5 +1241,7 @@
   "Save the selected tasks as a CSV file": "De geselecteerde taken opslaan als CSV-bestand",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "De taken van deze weergave, of alleen de geselecteerde, opslaan als CSV-bestand in de getoonde volgorde",
   "Added \"{title}\".": "\"{title}\" toegevoegd.",
-  "Open Dolisty once to see today's tasks here.": "Open Dolisty één keer om hier de taken van vandaag te zien."
+  "Open Dolisty once to see today's tasks here.": "Open Dolisty één keer om hier de taken van vandaag te zien.",
+  "Skip reminders of tasks completed before their time": "Herinneringen overslaan voor taken die vóór hun tijd zijn voltooid",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Een taak die je eerder voltooit, herinnert je niet op haar tijd. Uit: ze herinnert je toch."
 }

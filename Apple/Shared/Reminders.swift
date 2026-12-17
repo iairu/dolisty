@@ -90,12 +90,13 @@ enum Reminders {
         #endif
 
         let center = UNUserNotificationCenter.current()
-        let notificationsOn = core.preferences().notifications
-        // A task still waiting to be done (snoozes and shown reminders of
-        // others go away).
+        let prefs = core.preferences()
+        // A task whose reminders still come: one still waiting to be done,
+        // or any task when Settings want reminders of done tasks too
+        // (snoozes and shown reminders of others go away).
         let isOpen: (Any?) -> Bool = { task in
-            guard notificationsOn, let id = task as? String else { return false }
-            return core.task(id: id)?.checked == false
+            guard prefs.notifications, let id = task as? String, let detail = core.task(id: id) else { return false }
+            return !detail.checked || !prefs.skipDoneReminders
         }
         center.getPendingNotificationRequests { pending in
             let wanted = Set(requests.map { $0.identifier })
@@ -156,6 +157,15 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        // A task completed before its time (with Dolisty open, so this can
+        // still be asked): stay quiet, as Settings say.
+        if let id = notification.request.content.userInfo["task"] as? String {
+            let core = AppModel.shared.core
+            if let detail = core.task(id: id), detail.checked, core.preferences().skipDoneReminders {
+                completionHandler([])
+                return
+            }
+        }
         completionHandler([.banner, .sound, .list])
     }
 

@@ -1,4 +1,5 @@
 import Foundation
+import UserNotifications
 #if canImport(AppIntents)
 import AppIntents
 #endif
@@ -33,6 +34,8 @@ struct TodayFeed: Codable {
     var tasks: [FeedTask]
     /// "1 task", "2 tasks", …: `counts[n - 1]`, in the app's language.
     var counts: [String]
+    /// Settings want reminders of tasks completed before their time too.
+    var keepDoneReminders: Bool? = nil
 
     /// The tasks to show on `date`: due that day or earlier, overdue first.
     func tasks(on date: Date) -> [FeedTask] {
@@ -111,9 +114,24 @@ enum SharedBox {
         if !ids.contains(id) { ids.append(id) }
         if let data = try? JSONEncoder().encode(ids) { try? data.write(to: url, options: .atomic) }
         // Gone from the widget at once.
-        if var feed = readFeed() {
+        let feed = readFeed()
+        if var feed {
             feed.tasks.removeAll { $0.id == id }
             writeFeed(feed)
+        }
+        // Its coming reminders too, unless Settings want them for done
+        // tasks (the app would take them back only the next time it runs).
+        if feed?.keepDoneReminders != true { cancelReminders(of: id) }
+    }
+
+    /// Take a task's coming reminders out of what iOS will show (the ids
+    /// `Reminders.schedule` gives them: `dolisty.<task>@<time>` and their
+    /// snoozes).
+    static func cancelReminders(of id: String) {
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { pending in
+            let ids = pending.filter { ($0.content.userInfo["task"] as? String) == id }.map { $0.identifier }
+            if !ids.isEmpty { center.removePendingNotificationRequests(withIdentifiers: ids) }
         }
     }
 

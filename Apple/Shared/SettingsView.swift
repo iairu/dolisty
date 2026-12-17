@@ -192,6 +192,10 @@ struct SettingsView: View {
                 get: { prefs.notifications },
                 set: { on in var p = prefs; p.notifications = on; model.core.setPreferences(prefs: p); model.changed() }
             ))
+            Toggle(T("Skip reminders of tasks completed before their time"), isOn: Binding(
+                get: { prefs.skipDoneReminders },
+                set: { on in var p = prefs; p.skipDoneReminders = on; model.core.setPreferences(prefs: p); model.changed() }
+            ))
             if !notificationsAllowed {
                 Button(L("allow_notifications")) { Platform.openSettings() }
             }

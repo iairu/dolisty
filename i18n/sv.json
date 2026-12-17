@@ -1241,5 +1241,7 @@
   "Save the selected tasks as a CSV file": "Spara de markerade uppgifterna som en CSV-fil",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Spara uppgifterna i den här vyn, eller bara de markerade, som en CSV-fil i den visade ordningen",
   "Added \"{title}\".": "La till \"{title}\".",
-  "Open Dolisty once to see today's tasks here.": "Öppna Dolisty en gång för att se dagens uppgifter här."
+  "Open Dolisty once to see today's tasks here.": "Öppna Dolisty en gång för att se dagens uppgifter här.",
+  "Skip reminders of tasks completed before their time": "Hoppa över påminnelser för uppgifter som klarats före sin tid",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "En uppgift du klarar tidigt påminner dig inte vid sin tid. Av: den påminner ändå."
 }

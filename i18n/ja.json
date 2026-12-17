@@ -1155,5 +1155,7 @@
   "Save the selected tasks as a CSV file": "選択したタスクを CSV ファイルとして保存",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "このビューのタスク（または選択したタスクのみ）を表示順に CSV ファイルとして保存",
   "Added \"{title}\".": "「{title}」を追加しました。",
-  "Open Dolisty once to see today's tasks here.": "Dolisty を一度開くと、ここに今日のタスクが表示されます。"
+  "Open Dolisty once to see today's tasks here.": "Dolisty を一度開くと、ここに今日のタスクが表示されます。",
+  "Skip reminders of tasks completed before their time": "時刻より前に完了したタスクのリマインダーを表示しない",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "早めに完了したタスクは、その時刻に通知しません。オフ：それでも通知します。"
 }

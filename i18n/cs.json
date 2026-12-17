@@ -1273,5 +1273,7 @@
   "Save the selected tasks as a CSV file": "Uložit vybrané úlohy jako soubor CSV",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Uložit úlohy tohoto zobrazení, nebo jen vybrané, jako soubor CSV v zobrazeném pořadí",
   "Added \"{title}\".": "Přidáno: „{title}“.",
-  "Open Dolisty once to see today's tasks here.": "Otevřete jednou Dolisty a uvidíte tu dnešní úkoly."
+  "Open Dolisty once to see today's tasks here.": "Otevřete jednou Dolisty a uvidíte tu dnešní úkoly.",
+  "Skip reminders of tasks completed before their time": "Přeskočit připomínky úkolů dokončených před jejich časem",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "Úkol dokončený dříve vám ve svůj čas nepřipomene. Vypnuto: připomene vám ho i tak."
 }

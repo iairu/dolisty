@@ -545,6 +545,10 @@ pub struct Settings {
     pub notification_mode: String,
     /// Play a tone when a reminder appears.
     pub notification_sound: bool,
+    /// Leave out the reminders of tasks completed before their time: they
+    /// do not come, and ones already handed to the system are taken back.
+    /// Off: a task reminds at its time even when it was done already.
+    pub skip_done_reminders: bool,
     /// Windows: reminders as Windows notifications, handed to Windows ahead
     /// of time so they come with Dolisty closed, instead of Dolisty's own
     /// window.
@@ -962,6 +966,7 @@ impl Default for Settings {
             notifications: true,
             notification_mode: "timeout".into(),
             notification_sound: true,
+            skip_done_reminders: true,
             system_notifications: true,
             completion_sound: false,
             default_view: "list".into(),

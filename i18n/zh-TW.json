@@ -1155,5 +1155,7 @@
   "Save the selected tasks as a CSV file": "將所選任務儲存為 CSV 檔案",
   "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "將此檢視中的任務（或僅所選任務）依顯示順序儲存為 CSV 檔案",
   "Added \"{title}\".": "已新增「{title}」。",
-  "Open Dolisty once to see today's tasks here.": "開啟一次 Dolisty，即可在此查看今天的工作。"
+  "Open Dolisty once to see today's tasks here.": "開啟一次 Dolisty，即可在此查看今天的工作。",
+  "Skip reminders of tasks completed before their time": "略過在時間之前已完成任務的提醒",
+  "A task you complete early does not remind you at its time. Off: it still reminds you.": "提前完成的任務不會在其時間提醒你。關閉：仍然提醒。"
 }

@@ -163,13 +163,8 @@ impl App {
             }
         }
         let style = Style::from_settings(&self.data.settings);
-        let open: HashSet<String> = self
-            .data
-            .tasks
-            .iter()
-            .filter(|t| !t.is_checked)
-            .map(|t| t.id.clone())
-            .collect();
+        // Reminders of the other tasks (done or deleted) are taken back.
+        let open = self.data.reminding();
         let restyle = match &self.system.last {
             Some((n, s, o)) if *n == notes && *s == style && *o == open => return,
             Some((_, s, _)) => *s != style,
