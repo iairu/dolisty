@@ -953,7 +953,7 @@ dependencies = [
 
 [[package]]
 name = "dolisty"
-version = "0.6.3"
+version = "0.7.0"
 dependencies = [
  "arboard",
  "block2 0.6.2",

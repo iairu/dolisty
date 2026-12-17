@@ -15,8 +15,8 @@ import re
 here = os.path.dirname(os.path.abspath(__file__))
 apple = os.path.dirname(here)
 
-VERSION = '0.6.3'
-BUILD = '603'
+VERSION = '0.7.0'
+BUILD = '700'
 IOS_MIN = '15.0'
 MAC_MIN = '12.0'
 
