@@ -381,7 +381,8 @@ Dolisty **0.5.3** is the latest release, and `master` carries the next one. Four
 | --- | --- |
 | [Dolisty](.github/workflows/dolisty.yml) (desktop) | `cargo test` (core logic and UI tests with `egui_kittest`) and `cargo clippy`; opens all 17 pages in light and dark in a real window and saves a screenshot of each; builds the AppImage and `.deb` and starts the packaged app; builds the Mac app for Apple silicon and Intel into a `.dmg`, runs the tests on a Mac and clicks tasks in the list and on the board in a real Mac window; cross-builds the Windows MSI, then installs it on a clean Windows runner, checks the icons and window, and uninstalls it; publishes everything on a `dolisty-v*` tag |
 | [Dolisty mobile](.github/workflows/mobile.yml) | Tests the shared Rust core; builds the Android APK and runs its tests on an emulator |
-| [Dolisty for Apple](.github/workflows/apple.yml) | Builds the native iPhone/iPad app, runs its tests on a simulator, packs an unsigned `.ipa`, and checks the sources against Xcode 14.2's Swift 5.7 |
+| [Dolisty for iPhone](.github/workflows/ios.yml) | Builds the native iPhone/iPad app, runs its tests on a simulator and packs an unsigned `.ipa`. Optional: a release never waits for it, and the `.ipa` is added to the release once built |
+| [Dolisty for Apple](.github/workflows/apple.yml) | Builds the Mac `.dmg` and checks the iPhone app's sources against Xcode 14.2's Swift 5.7 |
 | [Dolisty web app](.github/workflows/web-app.yml) | Builds the WebAssembly app that is served at [dolisty.app/app](https://dolisty.app/app/) |
 
 | Platform | State |
@@ -741,7 +742,7 @@ Next:
 | [`packaging/windows/`](packaging/windows/) | WiX MSI definition, wizard bitmaps and the Windows install test |
 | [`website/`](website/) | [dolisty.app](https://dolisty.app): the promo page, the [trust page](https://dolisty.app/trust), the [brand book](https://dolisty.app/brand), the comparison pages in `vs/` and the built web app in `app/`, plain files with no build step |
 | [`_Assets/`](_Assets/) | Logo, mark and app icons |
-| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages for Windows, Mac and Linux, Windows install test, Mac click check, release), `mobile.yml` (Android), `apple.yml` (iPhone and iPad), `web-app.yml` (WebAssembly), plus the legacy `web_deploy.yml` |
+| [`.github/workflows/`](.github/workflows/) | `dolisty.yml` (desktop tests, packages for Windows, Mac and Linux, Windows install test, Mac click check, release), `mobile.yml` (Android), `apple.yml` (Mac, Swift checks), `ios.yml` (iPhone and iPad, optional), `web-app.yml` (WebAssembly), plus the legacy `web_deploy.yml` |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability |
 | `Web/` | The legacy Svelte web app |
 | [`Scripts/`](Scripts/) | Version, release, website, web app and translation helpers |
