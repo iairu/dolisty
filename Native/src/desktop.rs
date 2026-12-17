@@ -117,6 +117,20 @@ fn main() -> eframe::Result<()> {
     };
     #[cfg(not(windows))]
     let open_task: Option<String> = None;
+    let demo = std::env::var(DEMO_ENV)
+        .map(|v| !v.is_empty() && v != "0")
+        .unwrap_or(false);
+    let screenshot = std::env::var(SHOT_ENV)
+        .ok()
+        .filter(|v| !v.is_empty())
+        .map(std::path::PathBuf::from);
+    // One Dolisty at a time: started again (from the Start menu, the Dock,
+    // a shortcut or `dolisty` in a terminal) while it runs, perhaps closed
+    // into the tray, it brings that window forward and exits. Demo data and
+    // screenshots run on their own.
+    if !demo && screenshot.is_none() && dolisty::links::show_running() {
+        return Ok(());
+    }
     // Answers to reminders reach Notification Centre's delegate, also the
     // one that started Dolisty: be it before the window opens.
     #[cfg(target_os = "macos")]
@@ -130,13 +144,6 @@ fn main() -> eframe::Result<()> {
     dolisty::win::refresh_shell_icons(
         &store::data_dir().join(format!(".icons-refreshed-{}", env!("CARGO_PKG_VERSION"))),
     );
-    let demo = std::env::var(DEMO_ENV)
-        .map(|v| !v.is_empty() && v != "0")
-        .unwrap_or(false);
-    let screenshot = std::env::var(SHOT_ENV)
-        .ok()
-        .filter(|v| !v.is_empty())
-        .map(std::path::PathBuf::from);
 
     // Windows machines without an OpenGL 2 driver (virtual machines, remote
     // desktop, old graphics drivers) cannot start the first renderer; the
