@@ -109,6 +109,7 @@
 "search" = "Căutare";
 "search_hint" = "Căutați sarcini";
 "settings" = "Setări";
+"shortcut_added" = "Adăugată „%1$@”.";
 "show_completed" = "Afișați sarcinile finalizate";
 "sign_in_again" = "Conectați-vă din nou";
 "sign_in_dropbox" = "Conectați-vă cu Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Sarcinile de azi. Atinge cercul pentru a finaliza una, + pentru a adăuga.";
 "widget_empty" = "Nu mai e nimic pentru azi.";
 "widget_name" = "Dolisty: Azi";
+"widget_open_app" = "Deschide Dolisty o dată ca să vezi aici sarcinile de azi.";

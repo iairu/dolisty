@@ -1170,7 +1170,14 @@ fn calendar_sync_finds_calendars_and_starts() {
 
 #[test]
 fn a_calendar_view_syncs_with_google_or_a_live_file() {
-    let mut t = harness_sized(demo_app(), 1240.0, 7000.0);
+    // The live file runs on the real clock, so the demo tasks are dated
+    // around today: dated around a fixed day, they would fall out of the
+    // Upcoming view once that day is past and the file would hold nothing.
+    let today = dolisty::core::ops::now();
+    let mut app = App::new(demo::data(today), None);
+    app.fixed_now = Some(today);
+    app.data.settings.theme = "light".into();
+    let mut t = harness_sized(app, 1240.0, 7000.0);
     // The calendar's Sync menu opens Settings for the view on screen.
     t.app().view = View::Today;
     t.app().mode = Mode::Calendar;

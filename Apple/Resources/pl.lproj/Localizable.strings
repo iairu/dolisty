@@ -109,6 +109,7 @@
 "search" = "Szukaj";
 "search_hint" = "Szukaj zadań";
 "settings" = "Ustawienia";
+"shortcut_added" = "Dodano „%1$@”.";
 "show_completed" = "Pokaż ukończone zadania";
 "sign_in_again" = "Zaloguj się ponownie";
 "sign_in_dropbox" = "Zaloguj się przez Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Dzisiejsze zadania. Stuknij kółko, aby ukończyć zadanie, + aby dodać nowe.";
 "widget_empty" = "Na dziś nic nie zostało.";
 "widget_name" = "Dolisty: Dziś";
+"widget_open_app" = "Otwórz raz Dolisty, aby zobaczyć tu dzisiejsze zadania.";

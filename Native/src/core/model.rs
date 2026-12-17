@@ -810,6 +810,11 @@ pub struct CloudSettings {
     pub webdav_user: String,
     /// Best an app password, not the account's own.
     pub webdav_password: String,
+    /// Keep a calendar feed of dated tasks in the storage, shared by a
+    /// public link calendar apps can subscribe to (see `cloud::feed`).
+    pub feed: bool,
+    /// The feed's public address, once the storage gave one.
+    pub feed_url: String,
 }
 
 /// A project shared with other people through one encrypted file in a

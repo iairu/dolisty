@@ -109,6 +109,7 @@
 "search" = "Zoeken";
 "search_hint" = "Taken zoeken";
 "settings" = "Instellingen";
+"shortcut_added" = "\"%1$@\" toegevoegd.";
 "show_completed" = "Voltooide taken tonen";
 "sign_in_again" = "Opnieuw aanmelden";
 "sign_in_dropbox" = "Aanmelden met Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "De taken van vandaag. Tik op het rondje om er een af te ronden, + om er een toe te voegen.";
 "widget_empty" = "Niets meer voor vandaag.";
 "widget_name" = "Dolisty: Vandaag";
+"widget_open_app" = "Open Dolisty één keer om hier de taken van vandaag te zien.";

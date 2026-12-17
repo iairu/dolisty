@@ -1,7 +1,7 @@
 <!--
 title: Phone apps
 seo: Dolisty for Android and iPhone
-description: Dolisty's native Android and iPhone apps: lists, quick add with voice, reminders with the app closed, location reminders, the Android widget and sync.
+description: Dolisty's native Android and iPhone apps: lists, quick add with voice, reminders with the app closed, location reminders, home screen widgets and sync.
 -->
 <p>The Android app (Kotlin and Jetpack Compose) and the iPhone and iPad app (SwiftUI) are native apps built on the desktop app's own Rust code. Quick add, repeat rules, reminders, translations and sync are the same code everywhere, so a task looks and behaves the same on every device. See <a href="/docs/getting-started/install">Install</a> to put them on your phone.</p>
 
@@ -24,11 +24,11 @@ description: Dolisty's native Android and iPhone apps: lists, quick add with voi
 <li><b>Location reminders</b> when you arrive at or leave a place. See <a href="/docs/tasks/reminders#location-reminders">Location reminders</a>.</li>
 <li><b>Focus, habits, karma and statistics</b>, the same as on the desktop.</li>
 <li><b>Themes</b> and all 23 languages.</li>
+<li><b>Home screen widget:</b> long-press the home screen and add the Dolisty widget (on Android under <span class="path">Widgets → Dolisty</span>, on iPhone and iPad with <span class="path">+</span> or <span class="path">Edit → Add Widget</span>). It shows today's and overdue tasks; tap a task to open it, a circle to complete it (on iPhone from iOS 17), or <span class="path">+</span> to add one.</li>
 </ul>
 
 <h2>Only on Android</h2>
 <ul>
-<li><b>Home screen widget:</b> long-press the home screen, choose <span class="path">Widgets → Dolisty</span>. It shows today's tasks; tap a circle to complete one, or <span class="path">+</span> to add one.</li>
 <li><b>Share to Dolisty:</b> share a web page, an email or a message from any app to Dolisty and it lands in the Inbox.</li>
 <li><b>Wi-Fi sync finds computers by itself.</b> Android does not have <a href="/docs/sync/cloud-sync">cloud sync</a> yet; use Wi-Fi sync, or the installed web app with cloud sync.</li>
 </ul>
@@ -37,6 +37,8 @@ description: Dolisty's native Android and iPhone apps: lists, quick add with voi
 <ul>
 <li><b>Cloud sync</b> through Dropbox or WebDAV.</li>
 <li><b>Liquid Glass</b> on iOS 26 and newer.</li>
+<li><b>Lock Screen widgets</b> (iOS 16 and newer): today's count, or the next tasks, under the clock.</li>
+<li><b>Shortcuts and Siri</b> (iOS 16 and newer): <span class="path">Add Task</span> (read like quick add), <span class="path">Get Today's Tasks</span>, <span class="path">Complete Task</span> and <span class="path">Show Today</span>. Say "Add a task in Dolisty" or "What's due today in Dolisty", or use them in your own shortcuts and automations. Links such as <code>dolisty://add?title=Call%20Anna%20tomorrow</code> add a task too.</li>
 <li>For <a href="/docs/sync/wifi-sync">Wi-Fi sync</a>, type the computer's address shown in the desktop's <span class="path">Settings → Sync between computers</span>; iOS does not let apps find each other on the network by themselves.</li>
 </ul>
 

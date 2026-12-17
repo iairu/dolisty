@@ -368,6 +368,18 @@ impl App {
             );
         }
         self.muted(ui, t("Subscribe Outlook, Thunderbird or Apple Calendar to the .ics copy, and follow Google, Outlook or iCloud calendars by their secret iCal address."));
+        let feed = self.data.settings.cloud.feed_url.trim().to_string();
+        if self.data.settings.cloud.feed && !feed.is_empty() {
+            self.muted(
+                ui,
+                &tf!(
+                    "Your calendar feed for Google Calendar and other apps: {address}",
+                    address = feed
+                ),
+            );
+        } else {
+            self.muted(ui, t("For Google Calendar, turn on the calendar feed under Cloud sync: it gives the .ics a link to subscribe to."));
+        }
         ui.horizontal_wrapped(|ui| {
             if ui.button(t("Open calendar settings")).clicked() {
                 self.open_settings_at(ui.ctx(), t("Calendars"));
