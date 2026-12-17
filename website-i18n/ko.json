@@ -281,7 +281,6 @@
   "Help docs and support": "도움말 문서와 지원",
   "Dolisty has documentation at dolisty.app/docs in English and {0} other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.": "Dolisty의 문서는 dolisty.app/docs에 영어와 {0}개 다른 언어로 있으며, 검색, 스크린샷, 플랫폼별 단계를 제공합니다. 질문은 문제, 아이디어, 질문 양식이 있는 GitHub Issues로 받으며, 모든 앱에 피드백 보내기가 있습니다. 다른 모든 앱에는 도움말 센터와 지원 연락처가 있습니다.",
   "Languages other than English": "영어 외의 언어",
-  "Dolisty speaks {0} languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.": "Dolisty는 데스크톱과 휴대폰에서 영어 외에 {0}개 언어를 지원합니다. 아랍어와 히브리어 같은 오른쪽에서 왼쪽으로 쓰는 언어는 지원하지 않으며, 빠른 추가 문법은 영어로 입력합니다.",
   "Other apps checked against their help pages and changelogs on {0} December {1}. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.": "다른 앱은 {1}년 12월 {0}일에 도움말 페이지와 변경 기록을 기준으로 확인했습니다. 제품은 자주 바뀌므로 각 칸은 참고용으로 봐 주세요. 이름은 각 소유자의 것이며 비교 목적으로만 사용했습니다.",
   "Questions": "질문",
   "Good to know.": "알아 두면 좋은 것.",
@@ -442,7 +441,6 @@
   "Not ironed out: the Integrations page is on desktop and web only, there is no HTTP API, and webhooks send only the changes made on that device. It is new in {0}.": "미완성: 연동 페이지는 데스크톱과 웹에만 있고, HTTP API는 없으며, 웹훅은 해당 기기에서 한 변경만 보냅니다. {0}의 새 기능입니다.",
   "Not ironed out: the PATH setup is new in {0}. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.": "미완성: PATH 설정은 {0}의 새 기능입니다. Windows 설치 프로그램 부분은 아직 자동 테스트로만 확인했고, Mac 부분은 Mac에서 실행해 보지 않았습니다.",
   "Not ironed out: the docs are new, and the {0} translations were made by AI and not yet reviewed by native speakers. Support is GitHub Issues only, with no email or chat.": "미완성: 문서는 새로 만들었고, {0}개 번역은 AI가 작성했으며 아직 원어민 검토를 거치지 않았습니다. 지원은 GitHub Issues로만 하며, 이메일이나 채팅은 없습니다.",
-  "Not ironed out: the translations were made by AI and not yet reviewed by native speakers, and there is no right-to-left support.": "미완성: 번역은 AI가 작성했으며 아직 원어민 검토를 거치지 않았고, 오른쪽에서 왼쪽으로 쓰는 언어는 지원하지 않습니다.",
   "{0} present, {1} partial": "{0}개 있음, {1}개 부분",
   "Research": "조사",
   "We don't want to be the best · An open letter from Dolisty": "저희는 최고가 되고 싶지 않습니다 · Dolisty의 공개서한",
@@ -509,5 +507,8 @@
   "Not ironed out: the browser extension is installed by hand from the release, not from the browser stores. Email to task reads the folder with an app password, so Outlook.com and Microsoft {0} are not supported, there is no Dolisty-hosted forwarding address, and the web app cannot do it.": "아직 다듬는 중: 브라우저 확장 프로그램은 브라우저 스토어가 아니라 릴리스에서 직접 설치합니다. 이메일로 작업 만들기는 앱 비밀번호로 폴더를 읽기 때문에 Outlook.com과 Microsoft {0}는 지원하지 않으며, Dolisty가 제공하는 전달 주소도 없고 웹 앱에서는 쓸 수 없습니다.",
   "Not ironed out: Google sign-in has not been confirmed with a real Google account yet, and it is made in the desktop app; the phones reuse it through cloud sync. The phones sync only while the app is open, and the web app needs a relay you run yourself.": "아직 다듬는 중: Google 로그인은 실제 Google 계정으로 아직 확인되지 않았고 데스크톱 앱에서 합니다. 휴대폰은 클라우드 동기화로 이를 이어받습니다. 휴대폰은 앱이 열려 있는 동안만 동기화하며, 웹 앱에는 직접 운영하는 릴레이가 필요합니다.",
   "Not ironed out: the published feed is not encrypted and updates about a minute after an edit. WebDAV servers other than Nextcloud and ownCloud show only the file's address for you to share, and the phones cannot publish it.": "아직 다듬는 중: 게시된 피드는 암호화되지 않으며 편집 후 약 1분 뒤에 업데이트됩니다. Nextcloud와 ownCloud가 아닌 WebDAV 서버는 파일 주소만 보여 주므로 직접 공유해야 하고, 휴대폰에서는 게시할 수 없습니다.",
-  "Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.": "아직 다듬는 중: iPhone 위젯과 Linux 트레이 아이콘은 새로 나왔으며 실제 iPhone이나 Linux 데스크톱에서 아직 직접 시험해 보지 않았습니다."
+  "Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.": "아직 다듬는 중: iPhone 위젯과 Linux 트레이 아이콘은 새로 나왔으며 실제 iPhone이나 Linux 데스크톱에서 아직 직접 시험해 보지 않았습니다.",
+  "Arabic and Hebrew join the app's languages, with the whole window mirrored right to left.": "아랍어와 히브리어가 앱 언어에 추가되어, 창 전체가 오른쪽에서 왼쪽으로 뒤집힙니다.",
+  "Dolisty speaks {0} languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick-add syntax is typed in English.": "Dolisty는 데스크톱과 휴대폰에서 영어 외에 {0}개 언어를 지원하며, 그중 아랍어와 히브리어는 창 전체를 오른쪽에서 왼쪽으로 뒤집습니다. 빠른 추가 구문은 영어로 입력합니다.",
+  "Not ironed out: the translations were made by AI and not yet reviewed by native speakers. Right-to-left is new, and the text cursor inside Arabic or Hebrew text still moves left to right.": "아직 다듬는 중: 번역은 AI가 했으며 아직 원어민의 검토를 받지 않았습니다. 오른쪽에서 왼쪽 레이아웃은 새로 생겼고, 아랍어나 히브리어 텍스트 안에서 커서는 여전히 왼쪽에서 오른쪽으로 움직입니다."
 }

@@ -342,7 +342,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Multi-select and bulk edit:** Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
 * **Help docs and support:** Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.
-* **Languages other than English:** Dolisty speaks 24 languages plus English on desktop and phone, Arabic and Hebrew right to left. Quick-add syntax is typed in English.
+* **Languages other than English:** Dolisty speaks 24 languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick-add syntax is typed in English.
 
 </details>
 <!--/GAPS-->

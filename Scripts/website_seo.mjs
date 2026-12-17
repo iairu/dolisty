@@ -155,7 +155,7 @@ const features = [
   "Focus (Pomodoro) timer", "Habit tracker", "Karma, levels, streaks and achievements", "Productivity statistics",
   "Encrypted sync over your network or your own Dropbox or WebDAV folder, no account", "Quick add from any app with a global shortcut",
   "Command line", "Import from Todoist, TickTick, Microsoft To Do, Outlook, CSV and .ics", "Calendar (.ics) feed export",
-  "Private AI assistant through local Ollama", "20 themes", "23 languages",
+  "Private AI assistant through local Ollama", "20 themes", "25 languages",
 ];
 // The two videos in the Watch section, for video results in search.
 const videos = [

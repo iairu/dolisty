@@ -281,7 +281,6 @@
   "Help docs and support": "帮助文档和支持",
   "Dolisty has documentation at dolisty.app/docs in English and {0} other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.": "Dolisty 的文档位于 dolisty.app/docs，提供英语和其他 {0} 种语言，带搜索、截图和各平台的操作步骤。问题请提交到 GitHub Issues，那里有问题、想法和提问的表单，每个应用中都有“发送反馈”。其他所有应用都有帮助中心和支持联系方式。",
   "Languages other than English": "英语以外的语言",
-  "Dolisty speaks {0} languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.": "Dolisty 在桌面和手机上支持英语以外的 {0} 种语言。阿拉伯语、希伯来语等从右到左书写的语言暂不支持，快速添加语法需要用英语输入。",
   "Other apps checked against their help pages and changelogs on {0} December {1}. Products change often, so treat a single cell as a guide. Names belong to their owners and are used only for comparison.": "其他应用于 {1} 年 12 月 {0} 日根据其帮助页面和更新日志核对。产品经常变化，请把单个单元格当作参考。各名称归其所有者所有，仅用于对比。",
   "Questions": "问题",
   "Good to know.": "值得了解。",
@@ -442,7 +441,6 @@
   "Not ironed out: the Integrations page is on desktop and web only, there is no HTTP API, and webhooks send only the changes made on that device. It is new in {0}.": "尚未完善：集成页面只在桌面版和网页版中提供，没有 HTTP API，Webhook 只发送在该设备上做出的更改。这是 {0} 新功能。",
   "Not ironed out: the PATH setup is new in {0}. The Windows installer part is checked only by automated tests so far, and the Mac part has not been run on a Mac.": "尚未完善：PATH 配置是 {0} 新功能。Windows 安装程序部分目前只经过自动测试，Mac 部分还没有在 Mac 上运行过。",
   "Not ironed out: the docs are new, and the {0} translations were made by AI and not yet reviewed by native speakers. Support is GitHub Issues only, with no email or chat.": "尚未完善：文档是新的，{0} 种翻译由 AI 完成，尚未经过母语者审校。支持仅通过 GitHub Issues，没有邮件或聊天。",
-  "Not ironed out: the translations were made by AI and not yet reviewed by native speakers, and there is no right-to-left support.": "尚未完善：翻译由 AI 完成，尚未经过母语者审校，也不支持从右到左书写的语言。",
   "{0} present, {1} partial": "{0} 项有，{1} 项部分",
   "Research": "调研",
   "We don't want to be the best · An open letter from Dolisty": "我们不想成为最好的 · Dolisty 的公开信",
@@ -509,5 +507,8 @@
   "Not ironed out: the browser extension is installed by hand from the release, not from the browser stores. Email to task reads the folder with an app password, so Outlook.com and Microsoft {0} are not supported, there is no Dolisty-hosted forwarding address, and the web app cannot do it.": "尚待打磨：浏览器扩展需要从发布版手动安装，而不是从浏览器商店安装。邮件转任务用应用专用密码读取文件夹，因此不支持 Outlook.com 和 Microsoft {0}，没有由 Dolisty 托管的转发地址，网页版也不能使用。",
   "Not ironed out: Google sign-in has not been confirmed with a real Google account yet, and it is made in the desktop app; the phones reuse it through cloud sync. The phones sync only while the app is open, and the web app needs a relay you run yourself.": "尚待打磨：Google 登录还没有用真实的 Google 账户验证，并且要在桌面应用中完成；手机通过云同步沿用它。手机只在应用打开时同步，网页版需要你自己运行的中继。",
   "Not ironed out: the published feed is not encrypted and updates about a minute after an edit. WebDAV servers other than Nextcloud and ownCloud show only the file's address for you to share, and the phones cannot publish it.": "尚待打磨：发布的订阅源没有加密，在编辑后约一分钟更新。除 Nextcloud 和 ownCloud 之外的 WebDAV 服务器只显示文件地址，需要你自己分享，手机也不能发布它。",
-  "Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.": "尚待打磨：iPhone 小组件和 Linux 托盘图标是新功能，还没有在真实的 iPhone 或 Linux 桌面上手动测试过。"
+  "Not ironed out: the iPhone widget and the Linux tray are new and have not been hand-tested on a real iPhone or Linux desktop yet.": "尚待打磨：iPhone 小组件和 Linux 托盘图标是新功能，还没有在真实的 iPhone 或 Linux 桌面上手动测试过。",
+  "Arabic and Hebrew join the app's languages, with the whole window mirrored right to left.": "阿拉伯语和希伯来语加入了应用的语言，整个窗口会从右到左镜像显示。",
+  "Dolisty speaks {0} languages plus English on desktop and phone, including Arabic and Hebrew, which mirror the whole window right to left. Quick-add syntax is typed in English.": "Dolisty 在桌面和手机上支持英语以及另外 {0} 种语言，其中包括会把整个窗口从右到左镜像显示的阿拉伯语和希伯来语。快速添加语法需用英语输入。",
+  "Not ironed out: the translations were made by AI and not yet reviewed by native speakers. Right-to-left is new, and the text cursor inside Arabic or Hebrew text still moves left to right.": "尚待打磨：翻译由 AI 完成，尚未经过母语者审校。从右到左布局是新功能，在阿拉伯语或希伯来语文本中，文本光标仍然从左向右移动。"
 }
