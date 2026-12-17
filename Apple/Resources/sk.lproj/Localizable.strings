@@ -109,6 +109,7 @@
 "search" = "Hľadať";
 "search_hint" = "Hľadať úlohy";
 "settings" = "Nastavenia";
+"shortcut_added" = "Pridané: „%1$@“.";
 "show_completed" = "Zobraziť dokončené úlohy";
 "sign_in_again" = "Prihlásiť sa znova";
 "sign_in_dropbox" = "Prihlásiť sa cez Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Dnešné úlohy. Ťuknutím na krúžok úlohu splníte, + pridá novú.";
 "widget_empty" = "Na dnes už nič nezostáva.";
 "widget_name" = "Dolisty: Dnes";
+"widget_open_app" = "Otvorte raz Dolisty a uvidíte tu dnešné úlohy.";

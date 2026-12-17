@@ -301,6 +301,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Tags:** Dolisty filters by several tags at once from the sidebar.
 * **Priorities:** To Do has only an Important star. Google Tasks has stars, OneNote an Important tag and Evernote a flag.
 * **Saved filters or custom smart lists:** Dolisty: queries such as (today \| overdue) & p1, pinned in the sidebar.
+* **Markdown notes:** Dolisty: web addresses and links in notes open with a click.
 * **Attachments with previews:** Dolisty previews pictures and text files.
 * **Comments:** Dolisty can search comments.
 * **Non-task notes in a list:** Dolisty: a title starting with ! drops the checkbox.
@@ -312,7 +313,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Location reminders:** Dolisty, on Android and iPhone.
 * **Today, upcoming and inbox views:** To Do: My Day and Planned.
 * **Kanban board:** Reminders shows lists as columns.
-* **Calendar, month and week:** Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
+* **Calendar, month and week:** Dolisty: in the week view, drag a task's bottom edge to change its length; moves snap to 15 minutes. Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
 * **External calendar sync:** New in 0.5.7: any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux and Mac (not yet on the phones or in the web app). Each project can have its own Google calendar, and an option turns every event into a task. Google works through its CalDAV address with an app password, which Google does not document, so some accounts may refuse it. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks.
 * **Calendar feed other apps subscribe to:** Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars.
 * **Eisenhower matrix:** TickTick can save several matrix views. Notion can build one from a database.
@@ -325,19 +326,20 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Points, levels, streaks, achievements:** Dolisty game mode, Todoist Karma, TickTick achievement score.
 * **Productivity statistics:** Dolisty: completed per day, focus minutes, by project, on-time rate. Notion only through database charts.
 * **AI assistant:** Dolisty answers with your own Ollama model, kept on your machine. It suggests tasks and can complete, reschedule, move, rename, sort, tag and add subtasks to them and edit their notes, on every platform, after you approve. OneNote has Copilot, Google Tasks has Gemini, Reminders has Apple Intelligence suggestions.
-* **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
+* **Sync across devices:** Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder on every platform, Android included, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.
 * **Mobile apps:** Dolisty has native Android, iPhone and iPad apps on the desktop's Rust core, shipped as APK and IPA files. They are not in the app stores yet. Things is iPhone and iPad only.
 * **Desktop on Windows, macOS and Linux:** Dolisty has Windows, Linux and a native Mac app (macOS 11+). Google Tasks has no desktop app, and Reminders and Things are Mac only. To Do, Any.do, OneNote, Notion and Evernote have no Linux app.
 * **Web app:** Dolisty runs at dolisty.app/app: the same app compiled to WebAssembly and installable as an offline web app. It has Dropbox or WebDAV sync, place reminders and voice capture.
 * **Works without an account, data stays local:** Reminders works on-device without iCloud.
-* **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export. To Do's export tool is promised before retirement.
+* **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export, and any view or selection exports to CSV in the order shown. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
 * **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
 * **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
-* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. There is no iPhone widget yet.
+* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray. There is no iPhone widget yet.
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
+* **Multi-select and bulk edit:** Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
 * **Help docs and support:** Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.
 * **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
@@ -437,7 +439,8 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
 * **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux, Mac or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too, and which start Dolisty when it is closed). Emails saved as `.eml` files can be dropped on the window. On a Mac, an `.eml` can also be opened with Dolisty from Finder or dropped on its Dock icon, and *Save to Dolisty* in any app's Services menu (or right-click menu) saves the selected text. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
-* **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
+* **Home screen widget** on Android and iPhone: today's tasks; tap the circle to complete one, + to add one. On iPhone also on the Lock Screen.
+* **Shortcuts and Siri** on iPhone: add a task, get today's tasks, complete a task or open Today from the Shortcuts app or by voice.
 * **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.

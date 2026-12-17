@@ -91,6 +91,7 @@
   "Add: 10m, 1h, 1d before": "Add: 10m, 1h, 1d before",
   "ADDED": "ADDED",
   "Added": "Added",
+  "Added \"{title}\".": "Added \"{title}\".",
   "Added {n} tasks from the pasted list. Ctrl+Z takes them back.": [
     "Added {n} task from the pasted list. Ctrl+Z takes it back.",
     "Added {n} tasks from the pasted list. Ctrl+Z takes them back."
@@ -759,6 +760,7 @@
   "Open calendar settings": "Open calendar settings",
   "Open data folder": "Open data folder",
   "Open Dolisty": "Open Dolisty",
+  "Open Dolisty once to see today's tasks here.": "Open Dolisty once to see today's tasks here.",
   "Open in a calendar app": "Open in a calendar app",
   "Open in its app": "Open in its app",
   "Open Integrations": "Open Integrations",

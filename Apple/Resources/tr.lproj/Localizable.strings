@@ -109,6 +109,7 @@
 "search" = "Ara";
 "search_hint" = "Görev ara";
 "settings" = "Ayarlar";
+"shortcut_added" = "\"%1$@\" eklendi.";
 "show_completed" = "Tamamlanan görevleri göster";
 "sign_in_again" = "Yeniden oturum aç";
 "sign_in_dropbox" = "Dropbox ile oturum aç";
@@ -146,3 +147,4 @@
 "widget_description" = "Bugünün görevleri. Tamamlamak için daireye, eklemek için +’ya dokunun.";
 "widget_empty" = "Bugün için bir şey kalmadı.";
 "widget_name" = "Dolisty: Bugün";
+"widget_open_app" = "Bugünün görevlerini burada görmek için Dolisty'yi bir kez açın.";

@@ -115,6 +115,7 @@
   "search": "Search",
   "search_hint": "Search tasks",
   "settings": "Settings",
+  "shortcut_added": "Added \"{title}\".",
   "show_completed": "Show completed tasks",
   "sign_in_again": "Sign in again",
   "sign_in_dropbox": "Sign in with Dropbox",
@@ -151,5 +152,6 @@
   "widget_complete": "Complete",
   "widget_description": "Today's tasks. Tap the circle to complete one, + to add one.",
   "widget_empty": "Nothing left for today.",
-  "widget_name": "Dolisty: Today"
+  "widget_name": "Dolisty: Today",
+  "widget_open_app": "Open Dolisty once to see today's tasks here."
 }

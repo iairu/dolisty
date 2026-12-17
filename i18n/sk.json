@@ -1283,5 +1283,7 @@
   "Export selected to CSV": "Exportovať vybrané do CSV",
   "No tasks to export in this view.": "V tomto zobrazení nie sú žiadne úlohy na export.",
   "Save the selected tasks as a CSV file": "Uložiť vybrané úlohy ako súbor CSV",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Uložiť úlohy tohto zobrazenia, alebo len vybrané, ako súbor CSV v zobrazenom poradí"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Uložiť úlohy tohto zobrazenia, alebo len vybrané, ako súbor CSV v zobrazenom poradí",
+  "Added \"{title}\".": "Pridané: „{title}“.",
+  "Open Dolisty once to see today's tasks here.": "Otvorte raz Dolisty a uvidíte tu dnešné úlohy."
 }

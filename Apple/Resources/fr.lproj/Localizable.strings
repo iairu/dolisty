@@ -109,6 +109,7 @@
 "search" = "Rechercher";
 "search_hint" = "Rechercher des tâches";
 "settings" = "Paramètres";
+"shortcut_added" = "« %1$@ » ajoutée.";
 "show_completed" = "Afficher les tâches terminées";
 "sign_in_again" = "Se reconnecter";
 "sign_in_dropbox" = "Se connecter avec Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Les tâches du jour. Touchez le cercle pour en terminer une, + pour en ajouter.";
 "widget_empty" = "Plus rien pour aujourd’hui.";
 "widget_name" = "Dolisty : Aujourd’hui";
+"widget_open_app" = "Ouvrez Dolisty une fois pour voir ici les tâches du jour.";
