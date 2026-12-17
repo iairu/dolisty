@@ -2,7 +2,8 @@
 //! Radicale, Baïkal, SOGo, Synology and others.
 //!
 //! Like cloud sync there is no Dolisty server: the app signs in to the
-//! person's own calendar account (with an app password) and talks to it
+//! person's own calendar account (with an app password, or for Google a
+//! Google sign-in, see `super::google`) and talks to it
 //! directly. What to do with each task and item is decided in
 //! `core::caldav`; this part finds the calendars, lists and reads the items
 //! and sends the changes, on a thread of its own, and hands what changed in
@@ -29,6 +30,9 @@ pub struct Account {
     pub server: String,
     pub user: String,
     pub password: String,
+    /// Google's CalDAV API: a Google sign-in, sent as a bearer token
+    /// instead of the user name and password.
+    pub google: Option<super::google::GoogleAuth>,
 }
 
 /// A calendar found in the account.
@@ -143,6 +147,8 @@ fn xml_escape(s: &str) -> String {
 #[derive(Debug)]
 enum Failure {
     SignIn,
+    /// The Google sign-in ran out or was taken back.
+    GoogleSignIn,
     Other(String),
 }
 
@@ -150,6 +156,7 @@ impl Failure {
     fn text(self) -> String {
         match self {
             Failure::SignIn => t("The server refused the user name or password.").into(),
+            Failure::GoogleSignIn => super::google::expired_text().into(),
             Failure::Other(e) => e,
         }
     }
@@ -167,10 +174,20 @@ async fn dav(
     headers: &[(&str, &str)],
 ) -> Result<(Response, String), Failure> {
     let mut url = url.to_string();
-    for _ in 0..6 {
-        let mut req = Request::new(method, &url);
+    let mut fresh = false;
+    let mut hops = 0;
+    while hops < 6 {
+        let mut req = Request::new(method, &super::google::api(&url));
         req.follow = false;
-        if !acc.user.is_empty() || !acc.password.is_empty() {
+        if let Some(g) = &acc.google {
+            let token = super::google::access_token(g, fresh)
+                .await
+                .map_err(|e| match e {
+                    super::google::TokenError::Expired => Failure::GoogleSignIn,
+                    super::google::TokenError::Other(e) => Failure::Other(e),
+                })?;
+            req.header("Authorization", &format!("Bearer {token}"));
+        } else if !acc.user.is_empty() || !acc.password.is_empty() {
             req.header(
                 "Authorization",
                 &format!(
@@ -195,12 +212,25 @@ async fn dav(
             req.body = b.clone().into_bytes();
         }
         let r = http::send(req).await.map_err(Failure::Other)?;
+        hops += 1;
         match r.status {
             301 | 302 | 303 | 307 | 308 => {
                 let Some(to) = r.header("location") else {
                     return Ok((r, url));
                 };
                 url = join(&url, &to);
+            }
+            // An access token Google no longer takes: one more try with a
+            // new one before the sign-in counts as refused.
+            401 if acc.google.is_some() && !fresh => {
+                fresh = true;
+                hops -= 1;
+            }
+            401 if acc.google.is_some() => return Err(Failure::GoogleSignIn),
+            // Google answers 403 when the CalDAV API is off for the
+            // project, or the sign-in lacks the calendar permission.
+            403 if acc.google.is_some() => {
+                return Err(Failure::Other(super::google::refused_text(&r)))
             }
             401 | 403 if method == "PROPFIND" || method == "REPORT" => return Err(Failure::SignIn),
             401 => return Err(Failure::SignIn),
@@ -386,7 +416,8 @@ async fn discover_inner(acc: &Account) -> Result<Found, Failure> {
     let start = with_scheme(&acc.server);
     let mut tries = vec![start.clone()];
     let well_known = format!("{}/.well-known/caldav", origin(&start));
-    if canonical(&start) != canonical(&well_known) {
+    // Google's addresses are whole already, and it has no well-known one.
+    if acc.google.is_none() && canonical(&start) != canonical(&well_known) {
         tries.push(well_known);
     }
     let mut principal = None;
@@ -418,6 +449,7 @@ async fn discover_inner(acc: &Account) -> Result<Found, Failure> {
                 }
             }
             Err(Failure::SignIn) => return Err(Failure::SignIn),
+            Err(Failure::GoogleSignIn) => return Err(Failure::GoogleSignIn),
             Err(e) => last_error = Some(e),
         }
     }
