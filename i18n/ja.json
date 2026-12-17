@@ -1147,5 +1147,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google カレンダーと CalDAV の同期では、この期間のタスクと予定だけを読み書きします。それ以外のカレンダーはそのままです。期間外に移したタスクも、そこで更新されます。",
   "Send edits after": "編集の送信",
   "seconds without edits": "秒間編集がなければ送信",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "続けて行った編集はカレンダーサーバーに一度だけ送られます。待っている編集は Dolisty を閉じるときに送られます。"
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "続けて行った編集はカレンダーサーバーに一度だけ送られます。待っている編集は Dolisty を閉じるときに送られます。",
+  "Export CSV": "CSV をエクスポート",
+  "Export view to CSV": "ビューを CSV にエクスポート",
+  "Export selected to CSV": "選択項目を CSV にエクスポート",
+  "No tasks to export in this view.": "このビューにはエクスポートするタスクがありません。",
+  "Save the selected tasks as a CSV file": "選択したタスクを CSV ファイルとして保存",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "このビューのタスク（または選択したタスクのみ）を表示順に CSV ファイルとして保存"
 }

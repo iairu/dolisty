@@ -103,6 +103,8 @@ pub enum Export {
     Csv,
     Ics,
     Outline,
+    /// The tasks of the open view (or only the selected ones) as CSV.
+    ViewCsv,
 }
 
 #[derive(Clone, Debug)]
@@ -126,6 +128,9 @@ pub enum Action {
     Duplicate(String),
     Collapse(String),
     Select(String),
+    /// Shift-click: select every task shown between the last one clicked
+    /// and this one.
+    SelectRange(String),
     ClearSelection,
     Undo,
     Redo,
@@ -251,6 +256,12 @@ pub struct App {
     pub quick: String,
     pub search: String,
     pub selected: BTreeSet<String>,
+    /// The task last clicked to select or deselect, where a shift-click
+    /// range starts.
+    pub select_anchor: Option<String>,
+    /// The tasks the list (or matrix or board) showed this frame, top to
+    /// bottom, for shift-click ranges.
+    pub shown_rows: Vec<String>,
     pub detail: Option<Detail>,
     pub dialog: Dialog,
     pub dialog_text: String,
@@ -374,6 +385,8 @@ impl App {
             quick: String::new(),
             search: String::new(),
             selected: BTreeSet::new(),
+            select_anchor: None,
+            shown_rows: Vec::new(),
             detail: None,
             dialog: Dialog::None,
             dialog_text: String::new(),
@@ -951,10 +964,28 @@ impl App {
             Action::Collapse(id) => self.edit_quietly(&id, |t| t.collapsed = !t.collapsed),
             Action::Select(id) => {
                 if !self.selected.remove(&id) {
-                    self.selected.insert(id);
+                    self.selected.insert(id.clone());
+                }
+                self.select_anchor = Some(id);
+            }
+            Action::SelectRange(id) => {
+                let range = self
+                    .select_anchor
+                    .as_deref()
+                    .filter(|_| !self.selected.is_empty())
+                    .and_then(|anchor| range_between(&self.shown_rows, anchor, &id));
+                match range {
+                    Some(ids) => self.selected.extend(ids),
+                    None => {
+                        self.selected.insert(id.clone());
+                        self.select_anchor = Some(id);
+                    }
                 }
             }
-            Action::ClearSelection => self.selected.clear(),
+            Action::ClearSelection => {
+                self.selected.clear();
+                self.select_anchor = None;
+            }
             Action::Undo => match self.history.undo(&mut self.data) {
                 Some(label) => {
                     self.touch();
@@ -1196,8 +1227,84 @@ impl App {
                 format!("dolisty_tasks_{}.txt", self.today()),
                 "txt",
             ),
+            Export::ViewCsv => {
+                let ids = self.export_ids();
+                if ids.is_empty() {
+                    self.toast(t("No tasks to export in this view."));
+                    return;
+                }
+                let tasks: Vec<&crate::core::model::Task> =
+                    ids.iter().filter_map(|id| self.data.task(id)).collect();
+                (
+                    store::export_csv_tasks(&self.data, &tasks),
+                    format!(
+                        "dolisty_{}_{}.csv",
+                        file_slug(&self.view_title()),
+                        self.today()
+                    ),
+                    "csv",
+                )
+            }
         };
         self.save_file(&name, filter, text.as_bytes());
+    }
+
+    /// The tasks the open view shows, in its order (by its grouping and
+    /// sort, each task followed by its subtasks, folded ones included).
+    pub fn view_task_ids(&self) -> Vec<String> {
+        let groups = self.data.grouped(
+            &self.view,
+            self.group(),
+            self.sort(),
+            self.today(),
+            self.show_completed(),
+        );
+        let mut out = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        fn walk(
+            app: &App,
+            id: &str,
+            depth: usize,
+            out: &mut Vec<String>,
+            seen: &mut std::collections::HashSet<String>,
+        ) {
+            if depth > 12 || app.data.task(id).is_none() || !seen.insert(id.to_string()) {
+                return;
+            }
+            out.push(id.to_string());
+            for child in app.data.children(id) {
+                if child.is_checked && !app.show_completed() {
+                    continue;
+                }
+                walk(app, &child.id, depth + 1, out, seen);
+            }
+        }
+        for group in &groups {
+            for id in &group.task_ids {
+                walk(self, id, 0, &mut out, &mut seen);
+            }
+        }
+        out
+    }
+
+    /// What "Export to CSV" writes: the selected tasks when some are
+    /// selected, otherwise every task in the view; in the view's order.
+    pub fn export_ids(&self) -> Vec<String> {
+        let all = self.view_task_ids();
+        if self.selected.is_empty() {
+            return all;
+        }
+        let mut out: Vec<String> = all
+            .into_iter()
+            .filter(|id| self.selected.contains(id))
+            .collect();
+        // Selected tasks the view no longer shows go last.
+        for id in &self.selected {
+            if !out.contains(id) && self.data.task(id).is_some() {
+                out.push(id.clone());
+            }
+        }
+        out
     }
 
     /// Ask where to keep a file and write it there. In the browser the file
@@ -1592,6 +1699,7 @@ impl App {
             )),
             C::Import => self.act(Action::Import),
             C::ExportJson => self.act(Action::Export(Export::Json)),
+            C::ExportViewCsv => self.act(Action::Export(Export::ViewCsv)),
             C::Undo if typing => return vec![key(Key::Z, false)],
             C::Undo => self.act(Action::Undo),
             C::Redo if typing => return vec![key(Key::Z, true)],
@@ -1662,6 +1770,7 @@ impl App {
         if let Some(rows) = &mut self.drawn_rows {
             rows.clear();
         }
+        self.shown_rows.clear();
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
@@ -2149,4 +2258,53 @@ pub(crate) fn pasted_outline(ctx: &egui::Context, id: Id) -> Option<String> {
             _ => None,
         }
     })
+}
+
+/// The ids from `anchor` to `to` (both included) in the order shown, or
+/// `None` when either is not shown.
+pub(crate) fn range_between(shown: &[String], anchor: &str, to: &str) -> Option<Vec<String>> {
+    let a = shown.iter().position(|id| id == anchor)?;
+    let b = shown.iter().position(|id| id == to)?;
+    let (lo, hi) = if a <= b { (a, b) } else { (b, a) };
+    Some(shown[lo..=hi].to_vec())
+}
+
+/// A view's name made safe for a file name.
+pub(crate) fn file_slug(name: &str) -> String {
+    let mut out = String::new();
+    for c in name.chars() {
+        if c.is_alphanumeric() {
+            out.extend(c.to_lowercase());
+        } else if !out.is_empty() && !out.ends_with('-') {
+            out.push('-');
+        }
+    }
+    let out = out.trim_end_matches('-').to_string();
+    if out.is_empty() {
+        "tasks".into()
+    } else {
+        out
+    }
+}
+
+#[cfg(test)]
+mod selection_tests {
+    use super::*;
+
+    #[test]
+    fn a_range_runs_either_way_and_needs_both_ends_shown() {
+        let shown: Vec<String> = ["a", "b", "c", "d"].iter().map(|s| s.to_string()).collect();
+        assert_eq!(range_between(&shown, "b", "d").unwrap(), ["b", "c", "d"]);
+        assert_eq!(range_between(&shown, "c", "a").unwrap(), ["a", "b", "c"]);
+        assert_eq!(range_between(&shown, "b", "b").unwrap(), ["b"]);
+        assert!(range_between(&shown, "x", "b").is_none());
+    }
+
+    #[test]
+    fn view_names_make_safe_file_names() {
+        assert_eq!(file_slug("Today"), "today");
+        assert_eq!(file_slug("@work / Q4!"), "work-q4");
+        assert_eq!(file_slug("Úlohy domov"), "úlohy-domov");
+        assert_eq!(file_slug("***"), "tasks");
+    }
 }

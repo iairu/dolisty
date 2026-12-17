@@ -1265,5 +1265,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Synchronizacje z Kalendarzem Google i CalDAV odczytują i wysyłają tylko zadania i wydarzenia z tych dni; reszta kalendarza pozostaje bez zmian. Zadanie przeniesione poza nie i tak zostanie tam zaktualizowane.",
   "Send edits after": "Wysyłaj zmiany po",
   "seconds without edits": "sekundach bez zmian",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Kilka zmian z rzędu trafia na serwer kalendarza jeden raz. To, co jeszcze czeka, zostanie wysłane przy zamykaniu Dolisty."
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Kilka zmian z rzędu trafia na serwer kalendarza jeden raz. To, co jeszcze czeka, zostanie wysłane przy zamykaniu Dolisty.",
+  "Export CSV": "Eksportuj CSV",
+  "Export view to CSV": "Eksportuj widok do CSV",
+  "Export selected to CSV": "Eksportuj zaznaczone do CSV",
+  "No tasks to export in this view.": "W tym widoku nie ma zadań do wyeksportowania.",
+  "Save the selected tasks as a CSV file": "Zapisz zaznaczone zadania jako plik CSV",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Zapisz zadania tego widoku, lub tylko zaznaczone, jako plik CSV w wyświetlanej kolejności"
 }

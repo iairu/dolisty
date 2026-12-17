@@ -43,6 +43,7 @@ pub enum MenuCommand {
     NewProject,
     Import,
     ExportJson,
+    ExportViewCsv,
     CloseWindow,
     Undo,
     Redo,

@@ -1411,3 +1411,56 @@ fn week_view_tasks_stretch_and_move_in_snapped_steps() {
         Some("13:00")
     );
 }
+
+#[test]
+fn shift_click_selects_every_task_shown_in_between() {
+    let mut t = start();
+    let shown = t.app().shown_rows.clone();
+    assert!(shown.len() >= 4, "Today shows several tasks: {shown:?}");
+    t.app().act(Action::Select(shown[1].clone()));
+    t.steps();
+    t.app().act(Action::SelectRange(shown[3].clone()));
+    t.steps();
+    let picked: Vec<String> = t.app().selected.iter().cloned().collect();
+    let mut want = shown[1..=3].to_vec();
+    want.sort();
+    assert_eq!(picked, want);
+    // Upwards from the same anchor adds the tasks above it too.
+    t.app().act(Action::SelectRange(shown[0].clone()));
+    t.steps();
+    assert_eq!(t.app().selected.len(), 4);
+    // Export follows the order shown, not the order of the ids.
+    let ids = t.app().export_ids();
+    assert_eq!(ids, shown[0..=3].to_vec());
+    t.app().act(Action::ClearSelection);
+    t.steps();
+    // A shift-click with nothing selected selects just that task.
+    t.app().act(Action::SelectRange(shown[2].clone()));
+    t.steps();
+    assert_eq!(t.app().selected.len(), 1);
+}
+
+#[test]
+fn export_without_a_selection_takes_the_whole_view_in_order() {
+    let mut t = start();
+    let shown = t.app().shown_rows.clone();
+    let ids = t.app().export_ids();
+    assert_eq!(ids, shown, "every open task of Today, as listed");
+    let tasks: Vec<&dolisty::core::model::Task> = ids
+        .iter()
+        .filter_map(|id| t.h.state().data.task(id))
+        .collect();
+    let csv = dolisty::core::store::export_csv_tasks(&t.h.state().data, &tasks);
+    let mut at = 0;
+    for id in &ids {
+        let found = csv[at..]
+            .find(&format!("\"{id}\","))
+            .expect("each task has a row");
+        at += found + 1;
+    }
+    assert!(csv.contains("Reply to Mira about the venue"));
+    assert!(
+        !csv.contains("Pay electricity bill"),
+        "tomorrow's task is not in Today"
+    );
+}

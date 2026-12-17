@@ -297,8 +297,6 @@ pub const CSV_HEADER: &str = "ID,ParentID,Title,Notes,IsChecked,CompletedAt,Prio
 
 /// Every task as a CSV row, parents before their subtasks.
 pub fn export_csv(data: &AppData) -> String {
-    let mut out = String::from(CSV_HEADER);
-    out.push('\n');
     let mut order: Vec<&Task> = Vec::with_capacity(data.tasks.len());
     let mut seen = std::collections::HashSet::new();
     fn visit<'a>(
@@ -327,7 +325,15 @@ pub fn export_csv(data: &AppData) -> String {
     {
         visit(data, t, &mut order, &mut seen);
     }
-    for t in order {
+    export_csv_tasks(data, &order)
+}
+
+/// The given tasks as CSV rows, in the given order, in the same format as
+/// `export_csv` (so the file can be imported again).
+pub fn export_csv_tasks(data: &AppData, tasks: &[&Task]) -> String {
+    let mut out = String::from(CSV_HEADER);
+    out.push('\n');
+    for &t in tasks {
         let section = t
             .section_id
             .as_deref()
