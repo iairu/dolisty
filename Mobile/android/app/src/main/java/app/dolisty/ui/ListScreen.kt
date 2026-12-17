@@ -223,7 +223,7 @@ fun ListScreen(state: AppState) {
 private fun TasksArea(state: AppState, listId: String, searching: String?) {
     val rev = state.rev
     val look = remember(rev, listId) { state.look(listId) }
-    val showCompleted = remember(rev) { state.core.preferences().showCompleted }
+    val showCompleted = look.showCompleted
     val id = if (searching != null) "search:$searching" else listId
     val isProject = listId.startsWith("project:")
     val mode = if (searching == null && listId != "logbook") look.mode else "list"
@@ -299,14 +299,16 @@ private fun Controls(state: AppState, listId: String, look: ListLook, mode: Stri
     val isProject = listId.startsWith("project:")
     val grouping = mode == "list" || (mode == "board" && !isProject)
     val sorting = mode == "list" || mode == "board"
-    val groupChoices = buildList {
+    // Group by and Sort by offer the same choices (None and Default aside).
+    val shared = buildList {
         add("date" to T("Date"))
-        add("priority" to T("Priority"))
         add("project" to T("Project"))
         if (isProject) add("section" to T("Section"))
-        add("none" to T("None"))
+        add("priority" to T("Priority"))
+        add("name" to T("Name"))
     }
-    val sortChoices = listOf("default" to T("Default"), "date" to T("Date"), "priority" to T("Priority"), "name" to T("Name"))
+    val groupChoices = shared + ("none" to T("None"))
+    val sortChoices = listOf("default" to T("Default")) + shared
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -388,17 +390,16 @@ private fun OptionsMenu(state: AppState, listId: String) {
     var open by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val notUnderstood = stringResource(R.string.not_understood)
-    val prefs = state.core.preferences()
+    val look = remember(state.rev, listId) { state.look(listId) }
     val undo = remember(state.rev) { state.core.undoInfo() }
     Box {
         IconButton(onClick = { open = true }) { Icon(Icons.Filled.MoreVert, T("More")) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text(T("Show completed")) },
-                leadingIcon = { Checkbox(checked = prefs.showCompleted, onCheckedChange = null) },
+                leadingIcon = { Checkbox(checked = look.showCompleted, onCheckedChange = null) },
                 onClick = {
-                    state.core.setPreferences(prefs.copy(showCompleted = !prefs.showCompleted))
-                    state.changed()
+                    state.saveLook(listId, look.copy(showCompleted = !look.showCompleted))
                     open = false
                 },
             )

@@ -208,16 +208,30 @@ class AppState(val app: DolistyApp) {
         var group = stored?.getOrNull(1) ?: ListLook.defaultGroup(list, prefs)
         if (group.isEmpty()) group = "none"
         val sort = stored?.getOrNull(2) ?: prefs.defaultSort
+        // Completed tasks and colours are the page's own once picked there;
+        // until then they follow the settings, as they all did before.
+        val showCompleted = when (stored?.getOrNull(3)) {
+            "1" -> true
+            "0" -> false
+            else -> core.preferences().showCompleted
+        }
+        val colour = lookColour(list)
         if (list.startsWith("project:")) {
             // A project's list or board choice is its own, and syncs.
             val style = data.project(list.removePrefix("project:"))?.viewStyle
             if (style == "board") mode = "board" else if (mode == "board") mode = "list"
         }
-        return ListLook(mode, group, sort)
+        return ListLook(mode, group, sort, showCompleted, colour)
     }
 
+    /** What colours a list's tasks, `project` or `priority`, read on its own (it is asked for every row). */
+    fun lookColour(list: String): String =
+        looks.getString(list, null)?.split("|")?.getOrNull(4)?.takeIf { it == "priority" || it == "project" }
+            ?: data.prefs.calendarColour
+
     fun saveLook(list: String, look: ListLook) {
-        looks.edit().putString(list, "${look.mode}|${look.group}|${look.sort}").apply()
+        val completed = if (look.showCompleted) "1" else "0"
+        looks.edit().putString(list, "${look.mode}|${look.group}|${look.sort}|$completed|${look.colour}").apply()
         if (list.startsWith("project:") && (look.mode == "list" || look.mode == "board")) {
             val id = list.removePrefix("project:")
             if ((data.project(id)?.viewStyle == "board") != (look.mode == "board")) {
@@ -265,10 +279,17 @@ class AppState(val app: DolistyApp) {
     }
 }
 
-/** List, board, calendar, matrix or timeline; grouping and sorting. */
-data class ListLook(val mode: String, val group: String, val sort: String) {
+/** List, board, calendar, matrix or timeline; grouping, sorting, completed tasks and colours: each list's own. */
+data class ListLook(
+    val mode: String,
+    val group: String,
+    val sort: String,
+    val showCompleted: Boolean = false,
+    /** `project` or `priority`. */
+    val colour: String = "project",
+) {
     /** What a board's columns are: a project's sections, otherwise the list's grouping (by priority when it has none). */
-    val boardGroup: String get() = if (group == "none" || group == "section") "priority" else group
+    val boardGroup: String get() = if (group == "none" || group == "section" || group == "name") "priority" else group
 
     companion object {
         val modes = listOf("list", "board", "calendar", "matrix", "timeline")

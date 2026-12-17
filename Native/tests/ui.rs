@@ -454,7 +454,24 @@ fn a_medium_window_switches_compact_mode_on_by_itself() {
     t.click("View options");
     assert!(t.has_text("Group by"));
     t.click_first("Priority");
-    assert_eq!(t.app().group, dolisty::core::ops::GroupBy::Priority);
+    assert_eq!(t.app().group(), dolisty::core::ops::GroupBy::Priority);
+    // Grouping is the page's own: another page keeps the default.
+    let first = t.app().view.clone();
+    let other = if first == View::Today {
+        View::Inbox
+    } else {
+        View::Today
+    };
+    t.app().view = other.clone();
+    let default = dolisty::core::ops::GroupBy::from_id(&t.app().data.settings.default_group_by);
+    assert_eq!(t.app().group(), default);
+    t.app().toggle_completed();
+    let shown = t.app().show_completed();
+    t.app().view = first;
+    assert_eq!(t.app().group(), dolisty::core::ops::GroupBy::Priority);
+    assert_ne!(t.app().show_completed(), shown);
+    t.app().view = other;
+    assert_eq!(t.app().show_completed(), shown);
 }
 
 #[test]

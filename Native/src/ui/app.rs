@@ -245,8 +245,9 @@ pub struct App {
     pub view: View,
     pub page: Page,
     pub mode: Mode,
-    pub group: GroupBy,
-    pub sort: SortBy,
+    /// Subtasks under a task's details show completed ones too, whatever
+    /// the page's choice.
+    pub completed_override: bool,
     pub quick: String,
     pub search: String,
     pub selected: BTreeSet<String>,
@@ -369,8 +370,7 @@ impl App {
             view: View::Inbox,
             page: Page::Tasks,
             mode: Mode::from_id(&settings.default_view),
-            group: GroupBy::from_id(&settings.default_group_by),
-            sort: SortBy::from_id(&settings.default_sort),
+            completed_override: false,
             quick: String::new(),
             search: String::new(),
             selected: BTreeSet::new(),
@@ -486,6 +486,42 @@ impl App {
         self.touch();
     }
     /// Settings changes are saved but are not undo steps.
+    /// The open page's grouping (its own, or the default one).
+    pub fn group(&self) -> GroupBy {
+        GroupBy::from_id(&self.data.settings.group_for(&self.view.sync_id()))
+    }
+    /// The open page's order (its own, or the default one).
+    pub fn sort(&self) -> SortBy {
+        SortBy::from_id(&self.data.settings.sort_for(&self.view.sync_id()))
+    }
+    /// Whether the open page shows completed tasks.
+    pub fn show_completed(&self) -> bool {
+        self.completed_override || self.data.settings.show_completed_for(&self.view.sync_id())
+    }
+    pub fn set_group(&mut self, group: GroupBy) {
+        if group != self.group() {
+            let key = self.view.sync_id();
+            self.data.settings.view_prefs_mut(&key).group_by = Some(group.id().into());
+            self.settings_changed();
+        }
+    }
+    pub fn set_sort(&mut self, sort: SortBy) {
+        if sort != self.sort() {
+            let key = self.view.sync_id();
+            self.data.settings.view_prefs_mut(&key).sort = Some(sort.id().into());
+            self.settings_changed();
+        }
+    }
+    pub fn set_show_completed(&mut self, show: bool) {
+        let key = self.view.sync_id();
+        self.data.settings.view_prefs_mut(&key).show_completed = Some(show);
+        self.settings_changed();
+    }
+    pub fn toggle_completed(&mut self) {
+        let show = self.show_completed();
+        self.set_show_completed(!show);
+    }
+
     pub fn settings_changed(&mut self) {
         self.data.settings.updated_at = Some(chrono::Utc::now());
         // Remember the last light and the last dark theme for the switch.
@@ -1156,7 +1192,7 @@ impl App {
                 "ics",
             ),
             Export::Outline => (
-                crate::core::outline::export(&self.data, self.data.settings.show_completed),
+                crate::core::outline::export(&self.data, self.show_completed()),
                 format!("dolisty_tasks_{}.txt", self.today()),
                 "txt",
             ),
@@ -1525,10 +1561,7 @@ impl App {
                     self.focus_search = true;
                 }
                 ',' => self.act(Action::GoPage(Page::Settings)),
-                'h' => {
-                    self.data.settings.show_completed = !self.data.settings.show_completed;
-                    self.settings_changed();
-                }
+                'h' => self.toggle_completed(),
                 'n' => self.focus_quick = true,
                 _ => {}
             }
@@ -1584,10 +1617,7 @@ impl App {
             C::Matrix => self.act(Action::SetMode(Mode::Matrix)),
             C::Timeline => self.act(Action::SetMode(Mode::Timeline)),
             C::Sidebar => self.toggle_sidebar(),
-            C::Completed => {
-                self.data.settings.show_completed = !self.data.settings.show_completed;
-                self.settings_changed();
-            }
+            C::Completed => self.toggle_completed(),
             C::Assistant => self.toggle_assistant(),
             C::Shortcuts => self.dialog = Dialog::Cheatsheet,
             C::Website => {

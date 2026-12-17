@@ -848,11 +848,11 @@ impl App {
             ui.painter().rect_filled(fill, 2.0, p.accent);
         }
         let mut rows = Vec::new();
-        let show_completed = std::mem::replace(&mut self.data.settings.show_completed, true);
+        let before = std::mem::replace(&mut self.completed_override, true);
         for child in &children {
             self.rows_under_public(child, &mut rows);
         }
-        self.data.settings.show_completed = show_completed;
+        self.completed_override = before;
         ui.scope(|ui| {
             ui.spacing_mut().item_spacing.y = 0.0;
             for row in &rows {

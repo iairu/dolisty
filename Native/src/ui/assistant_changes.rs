@@ -59,7 +59,7 @@ impl App {
                 return true;
             }
             Proposal::Sort(by) => {
-                self.sort = *by;
+                self.set_sort(*by);
                 return true;
             }
             Proposal::Change(refs, op) => (refs, op),
