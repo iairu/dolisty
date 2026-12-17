@@ -66,6 +66,9 @@ jobs:
         working-directory: Apple
         run: |
           device=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          # Xcode 27's simulators have two displays and simctl will not pick
+          # one; older ones have one and may not know --display.
+          shot() { xcrun simctl io "$device" screenshot --display=1 "$1" 2> /dev/null || xcrun simctl io "$device" screenshot "$1"; }
           xcrun simctl boot "$device" || true
           xcrun simctl bootstatus "$device" -b > /dev/null
           app=$(ls -d build/DerivedData/Build/Products/Debug-iphonesimulator/Dolisty.app)
@@ -76,19 +79,19 @@ jobs:
             sleep 2
             xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo > /dev/null
             sleep 8
-            xcrun simctl io "$device" screenshot "../screenshots/ios-$look.png"
+            shot "../screenshots/ios-$look.png"
           done
           xcrun simctl ui "$device" appearance light
           sleep 2
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask > /dev/null
           sleep 10
-          xcrun simctl io "$device" screenshot "../screenshots/ios-task.png"
+          shot "../screenshots/ios-task.png"
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyOpenTask -DolistyMindMap > /dev/null
           sleep 10
-          xcrun simctl io "$device" screenshot "../screenshots/ios-mindmap.png"
+          shot "../screenshots/ios-mindmap.png"
           xcrun simctl launch --terminate-running-process "$device" app.dolisty.ios -DolistyDemo -DolistyLists > /dev/null
           sleep 8
-          xcrun simctl io "$device" screenshot "../screenshots/ios-lists.png"
+          shot "../screenshots/ios-lists.png"
       - name: Dropbox sync in the iPhone app
         working-directory: Apple
         run: |
