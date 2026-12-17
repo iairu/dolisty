@@ -11,6 +11,8 @@
 "allow_notifications" = "Povolit oznámení";
 "always_explain" = "Aby vám Dolisty připomnělo příchod nebo odchod i tehdy, když je zavřené, musí mu telefon dovolit zjišťovat polohu na pozadí. Na další obrazovce zvolte „Povolit vždy“. Dolisty žádá systém sledovat jen místa, která nastavíte; vaše poloha nikdy neopustí telefon.";
 "always_title" = "Připomínat i tehdy, když je Dolisty zavřené?";
+"app_key" = "Klíč aplikace";
+"app_key_hint" = "Prázdné: vlastní aplikace Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Heslo aplikace";
 "back" = "Zpět";
@@ -79,6 +81,10 @@
 "notes_hint" = "Poznámky";
 "notifications" = "Oznámení";
 "ok" = "OK";
+"open_app_console" = "Otevřít Dropbox App Console";
+"own_dropbox_app" = "Použít vlastní aplikaci Dropbox";
+"own_dropbox_app_explain" = "Volitelné. Dropbox nechá novou aplikaci propojit jen s omezeným počtem lidí, dokud ji neschválí. Pokud přihlášení kvůli tomu selže, vytvořte si za pár minut vlastní aplikaci Dropbox; budete ji používat jen vy.";
+"own_dropbox_using" = "Přes vaši vlastní aplikaci Dropbox (%1$@).";
 "passphrase" = "Heslo";
 "passphrase_explain" = "Na každém zařízení použijte stejné heslo. Nikdo ho neumí obnovit: bez něj nelze kopii v cloudu přečíst, ale úkoly na vašich zařízeních zůstanou.";
 "passphrase_hint" = "Alespoň 8 znaků";

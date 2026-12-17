@@ -20,7 +20,7 @@
   <br>
   <a href="https://github.com/iairu/dolisty/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/iairu/dolisty?filter=dolisty-v*&label=release&color=E8321F"></a>
   <img alt="Windows, macOS, Linux, Android, iOS and web" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS%20%7C%20Web-1a1a1a">
-  <img alt="23 languages" src="https://img.shields.io/badge/languages-23-1a1a1a">
+  <img alt="25 languages" src="https://img.shields.io/badge/languages-25-1a1a1a">
   <img alt="Rust and egui" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20egui-1a1a1a">
   <a href="https://github.com/iairu/dolisty/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/iairu/dolisty?style=flat&logo=github&color=E8321F"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1a1a1a"></a>
@@ -88,7 +88,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
-* **Speaks 23 languages:** the whole interface, dates and plurals included, on desktop, web and phones.
+* **Speaks 25 languages:** the whole interface, dates and plurals included, on desktop, web and phones, with Arabic and Hebrew laid out right to left.
 * **On every screen you use:** Windows, Mac and Linux apps, native Android and iPhone apps, and a web app that installs to the Home Screen and works offline. All of them read the same quick-add syntax and the same data file.
 * **Catch tasks anywhere:** quick add from any app with a global shortcut on the desktop, by voice on the phone, and reminders that fire when you arrive at or leave a place.
 * **Yours:** one JSON file on disk, optional encrypted sync between computers and phones over your own Wi-Fi or LAN, or through your own Dropbox or WebDAV storage, no telemetry, import from Todoist, TickTick, Microsoft To Do, .ics and plain dashed lists, and a command line.
@@ -342,7 +342,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Multi-select and bulk edit:** Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board.
 * **Themes:** Dolisty has 20 themes, including retro styles with their own title bars.
 * **Help docs and support:** Dolisty has documentation at dolisty.app/docs in English and 22 other languages, with search, screenshots and steps for each platform. Questions go to GitHub Issues, with forms for problems, ideas and questions, and every app has Submit feedback. Every other app has a help center and a support contact.
-* **Languages other than English:** Dolisty speaks 22 languages plus English on desktop and phone. Right-to-left languages such as Arabic and Hebrew are not supported, and quick-add syntax is typed in English.
+* **Languages other than English:** Dolisty speaks 24 languages plus English on desktop and phone, Arabic and Hebrew right to left. Quick-add syntax is typed in English.
 
 </details>
 <!--/GAPS-->
@@ -602,7 +602,7 @@ Webhooks are kept with the device's other settings: they are not synced or expor
 
 ## Languages
 
-Dolisty speaks **22 languages**, on the desktop, in the web app and on the phones. The whole interface, including dates, plurals, the history log, karma, filters and repeats, goes through shared translation catalogs in [`i18n/`](i18n/). Choose a language under Settings → Appearance → Language, or let Dolisty follow the system. Languages other than English use 24-hour times.
+Dolisty speaks **24 languages** besides English, on the desktop, in the web app and on the phones. The whole interface, including dates, plurals, the history log, karma, filters and repeats, goes through shared translation catalogs in [`i18n/`](i18n/). Choose a language under Settings → Appearance → Language, or let Dolisty follow the system. Languages other than English use 24-hour times.
 
 | | | | |
 | --- | --- | --- | --- |
@@ -611,9 +611,10 @@ Dolisty speaks **22 languages**, on the desktop, in the web app and on the phone
 | Dutch (Nederlands) | Polish (polski) | Russian (русский) | Ukrainian (українська) |
 | Hungarian (magyar) | Romanian (română) | Swedish (svenska) | Turkish (Türkçe) |
 | Japanese (日本語) | Korean (한국어) | Chinese, Simplified (简体中文) | Chinese, Traditional (繁體中文) |
-| Hindi (हिन्दी) | Indonesian (Bahasa Indonesia) | Vietnamese (Tiếng Việt) | |
+| Hindi (हिन्दी) | Indonesian (Bahasa Indonesia) | Vietnamese (Tiếng Việt) | Arabic (العربية) |
+| Hebrew (עברית) | | | |
 
-A text that has no translation yet (usually one added in the last few days) shows in English. See [`i18n/README.md`](i18n/README.md) to add or improve a translation; `python3 Scripts/i18n.py` reports coverage.
+Arabic and Hebrew mirror the whole window: the sidebar sits on the right and text reads right to left, on the desktop, in the web app and on the phones. A text that has no translation yet (usually one added in the last few days) shows in English. See [`i18n/README.md`](i18n/README.md) to add or improve a translation; `python3 Scripts/i18n.py` reports coverage.
 
 ## Sync
 

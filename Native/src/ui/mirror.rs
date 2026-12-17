@@ -14,8 +14,7 @@
 //! With a left-to-right language the plugin does nothing.
 
 use eframe::egui::{
-    self, epaint, CursorIcon, Event, FullOutput, Key, Pos2, RawInput, Rect, Shape,
-    ViewportCommand,
+    self, epaint, CursorIcon, Event, FullOutput, Key, Pos2, RawInput, Rect, Shape, ViewportCommand,
 };
 use egui::viewport::ResizeDirection;
 
@@ -134,9 +133,7 @@ impl egui::Plugin for Mirror {
                 Some(z) => {
                     let dx = flip_rect(z, width).min.x - z.min.x;
                     clipped.clip_rect = clipped.clip_rect.translate(egui::vec2(dx, 0.0));
-                    clipped
-                        .shape
-                        .translate(egui::vec2(dx, 0.0));
+                    clipped.shape.translate(egui::vec2(dx, 0.0));
                 }
                 None => {
                     clipped.clip_rect = flip_rect(clipped.clip_rect, width);
@@ -300,7 +297,13 @@ mod tests {
         );
         let zone = Rect::from_min_max(Pos2::new(10.0, 0.0), Pos2::new(40.0, 20.0));
         // Inside the text field, positions move with it; elsewhere they flip.
-        assert_eq!(unflip_pos(Pos2::new(65.0, 10.0), 100.0, Some(zone)), Pos2::new(15.0, 10.0));
-        assert_eq!(unflip_pos(Pos2::new(20.0, 10.0), 100.0, Some(zone)), Pos2::new(80.0, 10.0));
+        assert_eq!(
+            unflip_pos(Pos2::new(65.0, 10.0), 100.0, Some(zone)),
+            Pos2::new(15.0, 10.0)
+        );
+        assert_eq!(
+            unflip_pos(Pos2::new(20.0, 10.0), 100.0, Some(zone)),
+            Pos2::new(80.0, 10.0)
+        );
     }
 }

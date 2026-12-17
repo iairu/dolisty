@@ -11,6 +11,8 @@
 "allow_notifications" = "Zezwól na powiadomienia";
 "always_explain" = "Aby przypominać Ci o przyjeździe lub wyjeździe, gdy Dolisty jest zamknięte, telefon musi pozwolić mu sprawdzać lokalizację w tle. Na następnym ekranie wybierz „Zezwalaj zawsze”. Dolisty prosi system tylko o obserwowanie ustawionych przez Ciebie miejsc; Twoja lokalizacja nigdy nie opuszcza telefonu.";
 "always_title" = "Przypominać nawet wtedy, gdy Dolisty jest zamknięte?";
+"app_key" = "Klucz aplikacji";
+"app_key_hint" = "Puste: własna aplikacja Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Hasło aplikacji";
 "back" = "Wstecz";
@@ -79,6 +81,10 @@
 "notes_hint" = "Notatki";
 "notifications" = "Powiadomienia";
 "ok" = "OK";
+"open_app_console" = "Otwórz Dropbox App Console";
+"own_dropbox_app" = "Użyj własnej aplikacji Dropbox";
+"own_dropbox_app_explain" = "Opcjonalne. Dropbox pozwala nowej aplikacji połączyć się tylko z ograniczoną liczbą osób, dopóki jej nie zatwierdzi. Jeśli logowanie nie powiedzie się z tego powodu, w kilka minut utwórz własną aplikację Dropbox; będziesz jej używać tylko Ty.";
+"own_dropbox_using" = "Przez Twoją własną aplikację Dropbox (%1$@).";
 "passphrase" = "Hasło";
 "passphrase_explain" = "Używaj tego samego hasła na każdym urządzeniu. Nikt nie może go odzyskać: bez niego kopii w chmurze nie da się odczytać, ale zadania na Twoich urządzeniach zostaną.";
 "passphrase_hint" = "Co najmniej 8 znaków";

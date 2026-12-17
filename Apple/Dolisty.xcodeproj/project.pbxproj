@@ -809,6 +809,13 @@
 			path = WidgetShared.swift;
 			sourceTree = "<group>";
 		};
+		D9DD3634F03084CF8E2A0CC7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = he;
+			path = he.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
 		DA6375B01FB8DD843C3B2050 = {
 			isa = PBXFileReference;
 			lastKnownFileType = folder.assetcatalog;
@@ -865,6 +872,13 @@
 			lastKnownFileType = text.plist.strings;
 			name = tr;
 			path = tr.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		F401A150ECECADDED7F6EF26 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.strings;
+			name = ar;
+			path = ar.lproj/Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXFileReference section */
@@ -1180,10 +1194,12 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ar,
 				cs,
 				de,
 				es,
 				fr,
+				he,
 				hi,
 				hu,
 				id,
@@ -1439,10 +1455,12 @@
 			isa = PBXVariantGroup;
 			children = (
 				B171EE6739A80BB7D0F8C25F,
+				F401A150ECECADDED7F6EF26,
 				7FEE2F70555CA484ADCB9CAE,
 				52E1EA0E628892A4BE18A9DA,
 				7D2F494298E264649DEA154C,
 				382B2C42FAAC86C68E244FC9,
+				D9DD3634F03084CF8E2A0CC7,
 				C6FE664D1DCA9834A0FD7957,
 				3B3ED0FF22C40312FDE67360,
 				47D086096A63CD11DB07C6EC,

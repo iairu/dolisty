@@ -11,6 +11,8 @@
 "allow_notifications" = "Povoliť upozornenia";
 "always_explain" = "Aby vám Dolisty pripomenulo príchod alebo odchod aj vtedy, keď je zatvorené, telefón mu musí dovoliť zisťovať polohu na pozadí. Na ďalšej obrazovke zvoľte „Povoliť vždy“. Dolisty žiada systém sledovať len miesta, ktoré nastavíte; vaša poloha nikdy neopustí telefón.";
 "always_title" = "Pripomínať aj vtedy, keď je Dolisty zatvorené?";
+"app_key" = "Kľúč aplikácie";
+"app_key_hint" = "Prázdne: vlastná aplikácia Dolisty";
 "app_name" = "Dolisty";
 "app_password" = "Heslo aplikácie";
 "back" = "Späť";
@@ -79,6 +81,10 @@
 "notes_hint" = "Poznámky";
 "notifications" = "Upozornenia";
 "ok" = "OK";
+"open_app_console" = "Otvoriť Dropbox App Console";
+"own_dropbox_app" = "Použiť vlastnú aplikáciu Dropbox";
+"own_dropbox_app_explain" = "Voliteľné. Dropbox nechá novú aplikáciu prepojiť len s obmedzeným počtom ľudí, kým ju neschváli. Ak prihlásenie pre to zlyhá, vytvorte si za pár minút vlastnú aplikáciu Dropbox; budete ju používať len vy.";
+"own_dropbox_using" = "Cez vašu vlastnú aplikáciu Dropbox (%1$@).";
 "passphrase" = "Heslo";
 "passphrase_explain" = "Na každom zariadení použite rovnaké heslo. Nikto ho nevie obnoviť: bez neho sa kópia v cloude nedá prečítať, ale úlohy na vašich zariadeniach zostanú.";
 "passphrase_hint" = "Aspoň 8 znakov";
@@ -114,7 +120,7 @@
 "sign_in_again" = "Prihlásiť sa znova";
 "sign_in_dropbox" = "Prihlásiť sa cez Dropbox";
 "sign_out_cloud" = "Vypnúť a odhlásiť";
-"someday_explain" = "Odložte ju mimo Schránky, kým ju nenaplánujete.";
+"someday_explain" = "Odložte ju mimo Doručených, kým ju nenaplánujete.";
 "storage" = "Úložisko";
 "subtasks" = "Podúlohy";
 "sync" = "Synchronizácia s vašimi počítačmi";

@@ -35,8 +35,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.outlined.Add
@@ -73,12 +73,14 @@ import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.dolisty.R
@@ -281,9 +283,9 @@ fun CalendarView(state: AppState, listId: String, showCompleted: Boolean) {
     }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { shift(-1) }) { Icon(Icons.Filled.ChevronLeft, T("Earlier")) }
+            IconButton(onClick = { shift(-1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, T("Earlier")) }
             TextButton(onClick = { anchor = today(); picked = anchor }) { Text(T("Today")) }
-            IconButton(onClick = { shift(1) }) { Icon(Icons.Filled.ChevronRight, T("Later")) }
+            IconButton(onClick = { shift(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, T("Later")) }
             Text(
                 if (week) dayLong(weekStart) + " – " + dayLong(addDays(weekStart, 6)) else monthTitle(anchor),
                 style = MaterialTheme.typography.titleSmall,
@@ -596,9 +598,9 @@ fun TimelineView(state: AppState, listId: String) {
     val now = today()
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { anchor = addDays(anchor, -7) }) { Icon(Icons.Filled.ChevronLeft, T("Earlier")) }
+            IconButton(onClick = { anchor = addDays(anchor, -7) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, T("Earlier")) }
             TextButton(onClick = { anchor = today() }) { Text(T("Today")) }
-            IconButton(onClick = { anchor = addDays(anchor, 7) }) { Icon(Icons.Filled.ChevronRight, T("Later")) }
+            IconButton(onClick = { anchor = addDays(anchor, 7) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, T("Later")) }
             Text(dayLong(start) + " – " + dayLong(addDays(start, (days - 1).toLong())), style = MaterialTheme.typography.titleSmall)
         }
         HorizontalDivider()
@@ -654,6 +656,8 @@ private fun TimelineBarView(state: AppState, bar: app.dolisty.core.TimelineBar, 
     var drag by remember(bar) { mutableStateOf(0f) }
     var part by remember(bar) { mutableStateOf("move") }
     val density = LocalDensity.current
+    // Days run right to left in right-to-left languages, so a drag to the right goes back in time.
+    val sign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val dayPx = with(density) { dayWidth.toPx() }
     val x = dayPx * from
     val width = dayPx * length - with(density) { 4.dp.toPx() }
@@ -671,7 +675,7 @@ private fun TimelineBarView(state: AppState, bar: app.dolisty.core.TimelineBar, 
             onDragCancel = { drag = 0f; part = "move" },
         ) { change, amount ->
             change.consume()
-            drag += amount
+            drag += sign * amount
         }
     }
     Row(
