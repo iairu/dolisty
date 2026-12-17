@@ -445,7 +445,6 @@
   "Partial: two-way sync is on Windows, Linux and Mac only, not on the phones or in the web app. The Google route has not been tested with a real Google account, and Google may refuse app passwords. It is new in {0}.": "部分：雙向同步只支援 Windows、Linux 和 Mac，手機和網頁應用程式不支援。Google 方式尚未在真實 Google 帳號上測試，Google 也可能拒絕應用程式專用密碼。這是 {0} 新功能。",
   "Partial: the feed is a file on your computer, not a web address, so Google Calendar can only read it if you host the file yourself. Desktop only, and new in {0}.": "部分：訂閱源是你電腦上的一個檔案，而不是網址，所以只有你自己託管該檔案，Google 日曆才能讀取。僅限桌面版，{0} 新功能。",
   "Not ironed out: you install and run Ollama yourself, and small models sometimes propose wrong edits, which is why each change waits for your approval. Editing notes, tags and subtasks is new in {0}.": "尚未完善：你需要自己安裝並執行 Ollama，小模型有時會提出錯誤的編輯，所以每項更改都要等你批准。編輯筆記、標籤和子任務是 {0} 新功能。",
-  "Not ironed out: the Android app syncs over Wi-Fi only and has no Dropbox or WebDAV sync yet.": "尚未完善：Android 應用程式只能透過 Wi-Fi 同步，還沒有 Dropbox 或 WebDAV 同步。",
   "Partial: neither app is in an app store. Android installs from an APK. The iPhone app must be sideloaded with your own Apple ID and refreshed every {0} days on a free one. Both are tested on an emulator or simulator in automated builds, not widely on real phones.": "部分：兩款應用程式都未上架應用程式商店。Android 透過 APK 安裝。iPhone 應用程式必須用你自己的 Apple ID 側載，使用免費 ID 時每 {0} 天需要重新整理一次。兩者都在自動建置中的模擬器上測試，尚未在真機上廣泛測試。",
   "Not ironed out: the Mac app is not notarized yet, so macOS warns when you first open it.": "尚未完善：Mac 應用程式還未經過公證，所以首次開啟時 macOS 會發出警告。",
   "Partial: sharing needs a WebDAV folder that every member can sign in to. There are no invitations, no accounts and no sharing through Dropbox.": "部分：共享需要一個每個成員都能登入的 WebDAV 資料夾。沒有邀請，沒有帳號，也不能透過 Dropbox 共享。",
@@ -502,5 +501,12 @@
   "Take what helps. Make it better. Build something people can keep.": "拿走有用的。把它做得更好。做出人們能一直留著用的東西。",
   "Browse the code": "瀏覽程式碼",
   "Read the license": "閱讀授權",
-  "You're free to take our code": "你可以自由拿走我們的程式碼"
+  "You're free to take our code": "你可以自由拿走我們的程式碼",
+  "Versions {0} to {1} smooth out daily use. Any view, or just the tasks you selected, exports to CSV in the order shown, Shift-click selects a range of tasks, and each page keeps its own sort, grouping, completed tasks and colours. The phones and the Mac get a compact one-line list, the week view stretches tasks by their edge and snaps moves to {2} minutes, calendar sync keeps a window of days in step and no longer loses the priorities and tags Google drops, web addresses in notes open with a click, and opening Dolisty a second time brings the running window forward from the tray.": "{0} 到 {1} 版讓日常使用更順手。任何檢視，或只是選取的任務，都能依顯示順序匯出為 CSV；Shift 點按可選取一段任務；每個頁面各自記住排序、分組、已完成任務的顯示和顏色。手機和 Mac 有了精簡的單行清單；週檢視可拖曳任務邊緣拉長任務，移動以 {2} 分鐘為間距對齊；行事曆同步讓一段日期範圍保持一致，不再遺失 Google 丟棄的優先順序和標籤；筆記中的網址點一下即可開啟；再次開啟 Dolisty 會把系統匣中執行的視窗帶到前面。",
+  "Dolisty: web addresses and links in notes open with a click.": "Dolisty：筆記中的網址和連結點一下即可開啟。",
+  "Dolisty: in the week view, drag a task's bottom edge to change its length; moves snap to {0} minutes. Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.": "Dolisty：在週檢視中拖曳任務的下緣即可改變時長；移動以 {0} 分鐘為間距對齊。Google Tasks 顯示在 Google 日曆中，提醒事項顯示在 Apple 行事曆中。",
+  "Dolisty syncs over Wi-Fi, or through your own Dropbox or WebDAV folder on every platform, Android included, end-to-end encrypted with a passphrase. It needs no Dolisty server or account. Things syncs through its own free Things Cloud.": "Dolisty 透過 Wi-Fi，或透過你自己的 Dropbox 或 WebDAV 資料夾在所有平台（包括 Android）上同步，並用密碼短語端到端加密。它不需要 Dolisty 伺服器或帳號。Things 透過其免費的 Things Cloud 同步。",
+  "Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export, and any view or selection exports to CSV in the order shown. To Do's export tool is promised before retirement.": "Dolisty 可匯出 JSON、完整 CSV、.ics 和短橫線文字清單，並支援定時自動匯出；任何檢視或選取都能依顯示順序匯出為 CSV。To Do 承諾在停用前提供匯出工具。",
+  "Dolisty has a Today widget on Android home screens, a tray icon on Windows and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray. There is no iPhone widget yet.": "Dolisty 有 Android 主螢幕上的「今天」小元件、Windows 上的系統匣圖示和 Mac 上的選單欄圖示。再次開啟 Dolisty 會把系統匣中執行的視窗帶到前面。暫無 iPhone 小元件。",
+  "Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board.": "Dolisty：在清單、矩陣和看板中，Ctrl 點按逐一選取任務，Shift 點按選取一段範圍。"
 }

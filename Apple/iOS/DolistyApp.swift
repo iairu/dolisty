@@ -39,6 +39,8 @@ struct RootView: View {
         .toasts(model)
         .sparkles(model)
         .confirmations(model)
+        // The widget's taps and dolisty:// links (iOS/WidgetFeed.swift).
+        .onOpenURL { DeepLink.open($0) }
         .sheet(isPresented: Binding(get: { model.planning }, set: { model.planning = $0 })) {
             PlanDaySheet().environmentObject(model).themed(model)
         }

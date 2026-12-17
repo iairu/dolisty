@@ -1153,5 +1153,7 @@
   "Export selected to CSV": "選択項目を CSV にエクスポート",
   "No tasks to export in this view.": "このビューにはエクスポートするタスクがありません。",
   "Save the selected tasks as a CSV file": "選択したタスクを CSV ファイルとして保存",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "このビューのタスク（または選択したタスクのみ）を表示順に CSV ファイルとして保存"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "このビューのタスク（または選択したタスクのみ）を表示順に CSV ファイルとして保存",
+  "Added \"{title}\".": "「{title}」を追加しました。",
+  "Open Dolisty once to see today's tasks here.": "Dolisty を一度開くと、ここに今日のタスクが表示されます。"
 }

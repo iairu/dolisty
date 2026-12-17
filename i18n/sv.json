@@ -1239,5 +1239,7 @@
   "Export selected to CSV": "Exportera markerade till CSV",
   "No tasks to export in this view.": "Det finns inga uppgifter att exportera i den här vyn.",
   "Save the selected tasks as a CSV file": "Spara de markerade uppgifterna som en CSV-fil",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Spara uppgifterna i den här vyn, eller bara de markerade, som en CSV-fil i den visade ordningen"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Spara uppgifterna i den här vyn, eller bara de markerade, som en CSV-fil i den visade ordningen",
+  "Added \"{title}\".": "La till \"{title}\".",
+  "Open Dolisty once to see today's tasks here.": "Öppna Dolisty en gång för att se dagens uppgifter här."
 }

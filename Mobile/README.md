@@ -93,6 +93,9 @@ Windows:
 
 With a free Apple ID the app has to be refreshed every 7 days (Sideloadly
 can do that over Wi-Fi), and at most 3 such apps can be installed at once.
+The app carries its Home Screen widget as an app extension, so a free
+Apple ID uses two of its app IDs for it; keep Sideloadly's options that
+remove app extensions off, or the widget is gone (the app still works).
 A paid Apple Developer account ($99 a year) lifts both limits and allows
 TestFlight; with one, add its signing secrets to the workflow.
 
