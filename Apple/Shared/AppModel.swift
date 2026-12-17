@@ -57,6 +57,9 @@ final class AppModel: ObservableObject {
         ThemeState.update(data.prefs)
     }
 
+    /// Redraw after a view choice kept on this device (a list's colours).
+    func lookChanged() { rev += 1 }
+
     /// Call after changing the data.
     func changed() {
         rev += 1

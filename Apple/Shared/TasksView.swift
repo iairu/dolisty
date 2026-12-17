@@ -23,7 +23,7 @@ struct TasksView: View {
     var body: some View {
         let _ = model.rev
         let current = look ?? ListLook.of(listId, model: model)
-        let showCompleted = model.core.preferences().showCompleted
+        let showCompleted = current.showCompleted
         let id = search.isEmpty ? listId : "search:" + search
         let mode = search.isEmpty && listId != "logbook" ? current.mode : "list"
         let board = mode == "board"
@@ -143,10 +143,7 @@ struct TasksView: View {
     private func optionsMenu(_ current: ListLook, showCompleted: Bool) -> some View {
         Menu {
             Toggle(T("Show completed"), isOn: Binding(get: { showCompleted }, set: { on in
-                var prefs = model.core.preferences()
-                prefs.showCompleted = on
-                model.core.setPreferences(prefs: prefs)
-                model.changed()
+                setLook { $0.showCompleted = on }
             }))
             if listId != "logbook", !listId.hasPrefix("page:") {
                 Divider()
@@ -281,7 +278,10 @@ struct TasksView: View {
                 }
             }
             dropdown(compact ? colourLabel : T("Color: {color}", ["color": colourLabel]), icon: "paintpalette", help: T("Color by"), iconOnly: iconsOnly) {
-                Picker(T("Color by"), selection: Binding(get: { model.colourByPriority }, set: { model.setColourByPriority($0) })) {
+                Picker(T("Color by"), selection: Binding(get: { model.colourByPriority }, set: { on in
+                    setLook { $0.colour = on ? "priority" : "project" }
+                    model.lookChanged()
+                })) {
                     Text(T("Project")).tag(false)
                     Text(T("Priority")).tag(true)
                 }
@@ -365,13 +365,18 @@ struct TasksView: View {
     }
 
     private var sortChoices: [(String, String)] {
-        [("default", T("Default")), ("date", T("Date")), ("priority", T("Priority")), ("name", T("Name"))]
+        [("default", T("Default"))] + sharedChoices
     }
 
     private var groupChoices: [(String, String)] {
-        var out = [("date", T("Date")), ("priority", T("Priority")), ("project", T("Project"))]
+        sharedChoices + [("none", T("None"))]
+    }
+
+    /// What Group by and Sort by both offer (None and Default aside).
+    private var sharedChoices: [(String, String)] {
+        var out = [("date", T("Date")), ("project", T("Project"))]
         if isProject { out.append(("section", T("Section"))) }
-        out.append(("none", T("None")))
+        out += [("priority", T("Priority")), ("name", T("Name"))]
         return out
     }
 

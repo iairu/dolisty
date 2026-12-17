@@ -59,6 +59,9 @@ pub const DEVICE_ONLY: &[&str] = &[
     // Each device posts only its own changes; synced webhooks would post
     // every change once per device.
     "webhooks",
+    // Each page's sort, grouping, completed tasks and colours, as the
+    // phones keep them: chosen on the device you look at.
+    "viewPrefs",
 ];
 
 fn is_address(path: &str) -> bool {

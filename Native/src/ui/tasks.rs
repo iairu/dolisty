@@ -90,7 +90,17 @@ impl App {
     /// Whether tasks are coloured by priority rather than by project, as
     /// chosen with the colour switch (shared by every task view).
     pub(crate) fn colour_by_priority(&self) -> bool {
-        self.data.settings.calendar_colour == "priority"
+        self.data.settings.colour_for(&self.view.sync_id()) == "priority"
+    }
+
+    /// Colour the open page's tasks by priority or by project.
+    pub(crate) fn set_colour_by_priority(&mut self, by_priority: bool) {
+        if by_priority != self.colour_by_priority() {
+            let key = self.view.sync_id();
+            self.data.settings.view_prefs_mut(&key).colour =
+                Some(if by_priority { "priority" } else { "project" }.into());
+            self.settings_changed();
+        }
     }
 
     /// A task's colour in the calendar and on the timeline: its project's
@@ -117,20 +127,14 @@ impl App {
         }
     }
 
-    /// Priority or Project: what colours the tasks in every view.
+    /// Priority or Project: what colours the open page's tasks.
     pub(crate) fn colour_switch(&mut self, ui: &mut Ui) {
-        let before = self.data.settings.calendar_colour.clone();
-        let colour = &mut self.data.settings.calendar_colour;
-        if colour != "priority" {
-            *colour = "project".into();
-        }
-        ui.selectable_value(colour, "priority".to_string(), t("Priority"))
+        let mut by_priority = self.colour_by_priority();
+        ui.selectable_value(&mut by_priority, true, t("Priority"))
             .on_hover_text(t("Color tasks by priority"));
-        ui.selectable_value(colour, "project".to_string(), t("Project"))
+        ui.selectable_value(&mut by_priority, false, t("Project"))
             .on_hover_text(t("Color tasks by project"));
-        if self.data.settings.calendar_colour != before {
-            self.settings_changed();
-        }
+        self.set_colour_by_priority(by_priority);
     }
 
     /// The colour switch as a small menu beside Sort and Group (the header
@@ -159,10 +163,7 @@ impl App {
                 t("Color tasks by project")
             })
             .widget_info(|| WidgetInfo::labeled(Role::Button, true, t("Color by")));
-        if pick != by_priority {
-            self.data.settings.calendar_colour = if pick { "priority" } else { "project" }.into();
-            self.settings_changed();
-        }
+        self.set_colour_by_priority(pick);
     }
 
     pub(crate) fn rows_under_public(&self, id: &str, out: &mut Vec<Row>) {
@@ -179,7 +180,7 @@ impl App {
             return;
         }
         for child in self.data.children(id) {
-            if child.is_checked && !self.data.settings.show_completed {
+            if child.is_checked && !self.show_completed() {
                 continue;
             }
             self.rows_under(&child.id, depth + 1, out);
@@ -310,14 +311,13 @@ impl App {
                                 {
                                     self.flip_theme();
                                 }
-                                let mut show = self.data.settings.show_completed;
+                                let mut show = self.show_completed();
                                 if ui
                                     .checkbox(&mut show, t("Completed"))
                                     .on_hover_text(t("Show completed tasks (H)"))
                                     .changed()
                                 {
-                                    self.data.settings.show_completed = show;
-                                    self.settings_changed();
+                                    self.set_show_completed(show);
                                 }
                                 if matches!(self.mode, Mode::List | Mode::Board) {
                                     self.sort_combo(ui);
@@ -465,12 +465,14 @@ impl App {
 
     fn sort_combo(&mut self, ui: &mut Ui) {
         egui::ComboBox::from_id_salt("sort-by")
-            .selected_text(tf!("Sort: {sort}", sort = self.sort.label()))
+            .selected_text(tf!("Sort: {sort}", sort = self.sort().label()))
             .width(118.0)
             .show_ui(ui, |ui| {
+                let mut sort = self.sort();
                 for s in SortBy::ALL {
-                    ui.selectable_value(&mut self.sort, s, s.label());
+                    ui.selectable_value(&mut sort, s, s.label());
                 }
+                self.set_sort(sort);
             })
             .response
             .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Sort by")));
@@ -478,12 +480,14 @@ impl App {
 
     fn group_combo(&mut self, ui: &mut Ui) {
         egui::ComboBox::from_id_salt("group-by")
-            .selected_text(tf!("Group: {group}", group = self.group.label()))
+            .selected_text(tf!("Group: {group}", group = self.group().label()))
             .width(128.0)
             .show_ui(ui, |ui| {
+                let mut group = self.group();
                 for g in GroupBy::ALL {
-                    ui.selectable_value(&mut self.group, g, g.label());
+                    ui.selectable_value(&mut group, g, g.label());
                 }
+                self.set_group(group);
             })
             .response
             .widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, t("Group by")));
@@ -519,18 +523,22 @@ impl App {
                         .font(theme::mono(10.5))
                         .color(p.muted),
                 );
+                let mut group = self.group();
                 for g in GroupBy::ALL {
-                    ui.selectable_value(&mut self.group, g, g.label());
+                    ui.selectable_value(&mut group, g, g.label());
                 }
+                self.set_group(group);
                 ui.separator();
                 ui.label(
                     egui::RichText::new(t("Sort by"))
                         .font(theme::mono(10.5))
                         .color(p.muted),
                 );
+                let mut sort = self.sort();
                 for s in SortBy::ALL {
-                    ui.selectable_value(&mut self.sort, s, s.label());
+                    ui.selectable_value(&mut sort, s, s.label());
                 }
+                self.set_sort(sort);
                 ui.separator();
             }
             if self.mode != Mode::Calendar {
@@ -542,10 +550,9 @@ impl App {
                 ui.horizontal(|ui| self.colour_switch(ui));
                 ui.separator();
             }
-            let mut show = self.data.settings.show_completed;
+            let mut show = self.show_completed();
             if ui.checkbox(&mut show, t("Show completed")).changed() {
-                self.data.settings.show_completed = show;
-                self.settings_changed();
+                self.set_show_completed(show);
             }
             let dark = p.dark;
             if ui
@@ -933,10 +940,10 @@ impl App {
         let today = self.today();
         let groups = self.data.grouped(
             &self.view,
-            self.group,
-            self.sort,
+            self.group(),
+            self.sort(),
             today,
-            self.data.settings.show_completed,
+            self.show_completed(),
         );
         let empty = groups.iter().all(|g| g.task_ids.is_empty());
         egui::ScrollArea::vertical()
@@ -1282,17 +1289,17 @@ impl App {
     fn board(&mut self, ui: &mut Ui) {
         let p = self.pal;
         let today = self.today();
-        let group_by = match (&self.view, self.group) {
+        let group_by = match (&self.view, self.group()) {
             (View::Project(_), _) => GroupBy::Section,
-            (_, GroupBy::None) | (_, GroupBy::Section) => GroupBy::Priority,
+            (_, GroupBy::None | GroupBy::Section | GroupBy::Name) => GroupBy::Priority,
             (_, g) => g,
         };
         let mut groups = self.data.grouped(
             &self.view,
             group_by,
-            self.sort,
+            self.sort(),
             today,
-            self.data.settings.show_completed,
+            self.show_completed(),
         );
         if group_by == GroupBy::Priority {
             // Every priority gets a column, so tasks can be dropped on an empty one.
@@ -1554,7 +1561,7 @@ impl App {
         };
         for t in tasks {
             let Some(due) = t.due_date else { continue };
-            if t.is_checked && !self.data.settings.show_completed {
+            if t.is_checked && !self.show_completed() {
                 continue;
             }
             if due >= from && due <= to {

@@ -123,10 +123,12 @@ private fun Color.blend(other: Color, amount: Float) = other.copy(alpha = amount
 
 // -- Colour by project or priority (one switch for every view) ---------------
 
-/** Tasks are coloured by priority rather than by project, as on the desktop. */
-val AppState.colourByPriority: Boolean get() = data.prefs.calendarColour == "priority"
+/** The open list's tasks are coloured by priority rather than by project, as on the desktop (each list keeps its own choice). */
+val AppState.colourByPriority: Boolean
+    // Reading rev redraws what uses this when a colour is picked.
+    get() = rev >= 0 && lookColour(listId) == "priority"
 
-fun AppState.setColourByPriority(on: Boolean) = patchSettings(mapOf("calendarColour" to if (on) "priority" else "project"))
+fun AppState.setColourByPriority(on: Boolean) = saveLook(listId, look(listId).copy(colour = if (on) "priority" else "project"))
 
 /** A task's colour in the calendar and on the timeline: its priority's, or its project's (grey outside any project). */
 @Composable

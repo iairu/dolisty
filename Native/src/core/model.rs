@@ -553,9 +553,10 @@ pub struct Settings {
     pub completion_sound: bool,
     /// `list`, `board` or `calendar`.
     pub default_view: String,
-    /// `default`, `priority`, `date`, `name`.
+    /// `default`, `date`, `project`, `section`, `priority`, `name`: the
+    /// order of pages that have not picked their own (see `view_prefs`).
     pub default_sort: String,
-    /// `date`, `project`, `section`, `priority`, `none`.
+    /// `date`, `project`, `section`, `priority`, `name`, `none`.
     pub default_group_by: String,
     /// 0 = Sunday, 1 = Monday.
     pub first_day_of_week: u8,
@@ -622,6 +623,68 @@ pub struct Settings {
     /// Addresses told about task changes made on this device (see
     /// `core::webhook`). Kept on this device, like the other settings.
     pub webhooks: Vec<crate::core::webhook::Webhook>,
+    /// Sort, grouping, completed tasks and colours each page keeps for
+    /// itself, by the page's `View::sync_id` (`search` for every search).
+    /// A page without its own choice uses `default_sort`,
+    /// `default_group_by`, `show_completed` and `calendar_colour`.
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub view_prefs: std::collections::BTreeMap<String, ViewPrefs>,
+}
+
+/// One page's own view options; what is unset follows the defaults.
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ViewPrefs {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub group_by: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub show_completed: Option<bool>,
+    /// `project` or `priority`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub colour: Option<String>,
+}
+
+impl Settings {
+    /// The key a page's view options are kept under.
+    pub fn view_key(sync_id: &str) -> &str {
+        if sync_id.starts_with("search:") {
+            "search"
+        } else {
+            sync_id
+        }
+    }
+    pub fn view_prefs(&self, sync_id: &str) -> ViewPrefs {
+        self.view_prefs
+            .get(Self::view_key(sync_id))
+            .cloned()
+            .unwrap_or_default()
+    }
+    pub fn view_prefs_mut(&mut self, sync_id: &str) -> &mut ViewPrefs {
+        let key = Self::view_key(sync_id).to_string();
+        self.view_prefs.entry(key).or_default()
+    }
+    pub fn sort_for(&self, sync_id: &str) -> String {
+        self.view_prefs(sync_id)
+            .sort
+            .unwrap_or_else(|| self.default_sort.clone())
+    }
+    pub fn group_for(&self, sync_id: &str) -> String {
+        self.view_prefs(sync_id)
+            .group_by
+            .unwrap_or_else(|| self.default_group_by.clone())
+    }
+    pub fn show_completed_for(&self, sync_id: &str) -> bool {
+        self.view_prefs(sync_id)
+            .show_completed
+            .unwrap_or(self.show_completed)
+    }
+    pub fn colour_for(&self, sync_id: &str) -> String {
+        self.view_prefs(sync_id)
+            .colour
+            .unwrap_or_else(|| self.calendar_colour.clone())
+    }
 }
 
 /// Calendar sync's window, by default: a day back and two weeks ahead.
@@ -868,6 +931,7 @@ impl Default for Settings {
             calendar_days_ahead: CALENDAR_DAYS_AHEAD,
             calendar_send_delay: CALENDAR_SEND_DELAY,
             updated_at: None,
+            view_prefs: Default::default(),
         }
     }
 }

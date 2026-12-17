@@ -295,7 +295,7 @@ fn proposed_changes_apply_to_the_referenced_tasks() {
     let t4 = app.data.task(&t4).unwrap().clone();
     assert_eq!(t4.due_date.unwrap().to_string(), "2026-12-24");
     assert_eq!(t4.due_time.as_deref(), Some("09:00"));
-    assert_eq!(app.sort, dolisty::core::ops::SortBy::Priority);
+    assert_eq!(app.sort(), dolisty::core::ops::SortBy::Priority);
     assert!(matches!(found[0].1, Proposal::Change(..)));
     // Edits, tags and subtasks, each one undo step.
     let more = "/notes t3 Bring the receipt\\nAsk about the boiler\n/tag t3 @errand @home\n/untag t3 @home\n/rename t3 Deep clean\n/subtask t3 Scrub the oven tomorrow p2\n";

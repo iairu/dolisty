@@ -266,13 +266,10 @@ extension AppModel {
 
     // MARK: Colour by project or priority (one switch for every view)
 
-    /// Tasks are coloured by priority rather than by project, as on the
-    /// desktop (its `calendarColour` setting).
-    var colourByPriority: Bool { data.prefs.calendarColour == "priority" }
-
-    func setColourByPriority(_ on: Bool) {
-        patchSettings(["calendarColour": on ? "priority" : "project"])
-    }
+    /// The open list's tasks are coloured by priority rather than by
+    /// project, as on the desktop. Each list keeps its own choice; one
+    /// never chosen follows the `calendarColour` setting.
+    var colourByPriority: Bool { ListLook.colour(selectedList ?? "", model: self) == "priority" }
 
     /// A task's colour in the calendar and on the timeline: its priority's,
     /// or its project's (grey outside any project).
@@ -311,12 +308,16 @@ func jsonText(_ fields: [String: Any]) -> String {
 }
 
 /// Per-list view choices, kept on this device: list, board, calendar,
-/// matrix or timeline, grouping and sorting. A project's list/board
-/// choice is its own (synced).
+/// matrix or timeline, grouping, sorting, completed tasks and colours. A
+/// project's list/board choice is its own (synced). Completed tasks and
+/// colours follow the settings until a list picks its own.
 struct ListLook: Equatable {
     var mode: String
     var group: String
     var sort: String
+    var showCompleted: Bool
+    /// `project` or `priority`.
+    var colour: String
 
     var board: Bool { mode == "board" }
 
@@ -339,11 +340,30 @@ struct ListLook: Equatable {
                 mode = "list"
             }
         }
-        return ListLook(mode: mode, group: group, sort: stored["sort"] ?? prefs.defaultSort ?? "default")
+        let showCompleted: Bool
+        switch stored["completed"] {
+        case "1": showCompleted = true
+        case "0": showCompleted = false
+        default: showCompleted = model.core.preferences().showCompleted
+        }
+        return ListLook(
+            mode: mode, group: group, sort: stored["sort"] ?? prefs.defaultSort ?? "default",
+            showCompleted: showCompleted, colour: colour(listId, model: model)
+        )
+    }
+
+    /// What colours a list's tasks, read on its own (it is asked for every row).
+    static func colour(_ listId: String, model: AppModel) -> String {
+        let stored = UserDefaults.standard.dictionary(forKey: "look." + listId) as? [String: String] ?? [:]
+        if let c = stored["colour"], c == "priority" || c == "project" { return c }
+        return model.data.prefs.calendarColour ?? "project"
     }
 
     func save(_ listId: String, model: AppModel) {
-        UserDefaults.standard.set(["mode": mode, "group": group, "sort": sort], forKey: "look." + listId)
+        UserDefaults.standard.set(
+            ["mode": mode, "group": group, "sort": sort, "completed": showCompleted ? "1" : "0", "colour": colour],
+            forKey: "look." + listId
+        )
         if listId.hasPrefix("project:"), mode == "list" || mode == "board" {
             let id = String(listId.dropFirst("project:".count))
             if (model.data.project(id)?.viewStyle == "board") != board {
@@ -364,7 +384,7 @@ struct ListLook: Equatable {
     /// list's grouping (by priority when it has none).
     var boardGroup: String {
         switch group {
-        case "none", "section": return "priority"
+        case "none", "section", "name": return "priority"
         default: return group
         }
     }
