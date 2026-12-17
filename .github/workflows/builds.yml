@@ -77,8 +77,12 @@ jobs:
     # Not the Apple builds: GitHub's Mac runners can take long to be handed
     # out, or never are. The .dmg and .ipa are added once they are built
     # (apple-files and ios-files below).
+    # Published as long as the desktop builds (Windows and Linux) or Android
+    # passed: whatever was built goes into the release, the rest is left out.
     needs: [desktop, mobile, web]
-    if: github.ref == 'refs/heads/master'
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/master' &&
+      (needs.desktop.result == 'success' || needs.mobile.result == 'success')
     outputs:
       tag: ${{ steps.publish.outputs.tag }}
     runs-on: ubuntu-latest
@@ -114,16 +118,22 @@ jobs:
           { echo "release=true"; echo "version=$version"; echo "tag=$tag"; echo "pr=$pr"; } >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v8
         if: steps.gate.outputs.release == 'true'
+        # Missing when that build failed; the release goes out without it.
+        continue-on-error: true
         with:
           name: dolisty-x86_64-unknown-linux-gnu
           path: installers
       - uses: actions/download-artifact@v8
         if: steps.gate.outputs.release == 'true'
+        # Missing when that build failed; the release goes out without it.
+        continue-on-error: true
         with:
           name: dolisty-windows-installer
           path: installers
       - uses: actions/download-artifact@v8
         if: steps.gate.outputs.release == 'true'
+        # Missing when that build failed; the release goes out without it.
+        continue-on-error: true
         with:
           name: dolisty-android
           path: installers
@@ -139,6 +149,11 @@ jobs:
           tag: ${{ steps.gate.outputs.tag }}
         run: |
           title="Dolisty $version"
+          mkdir -p installers
+          if ! ls installers/*.msi installers/*.apk > /dev/null 2>&1; then
+            echo "::error::Neither the Windows installer nor the Android app was built: nothing to release."
+            exit 1
+          fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           (cd installers && sha256sum -- * > SHA256SUMS.txt && ls -l)
           notes=()
