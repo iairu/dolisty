@@ -98,7 +98,7 @@ def group(key, name, children, path=None):
 
 refs = {}
 folder_groups = []
-for folder in ('Shared', 'Core', 'iOS', 'Widget', 'macOS', 'Tests'):
+for folder in ('Shared', 'Core', 'iOS', 'Widget', 'macOS', 'Tests', 'UITests'):
     names = sorted(n for n in os.listdir(os.path.join(apple, folder)) if not n.startswith('.'))
     children = []
     for n in names:
@@ -121,7 +121,8 @@ ios_app = add('product/ios', 'PBXFileReference', explicitFileType='wrapper.appli
 mac_app = add('product/mac', 'PBXFileReference', explicitFileType='wrapper.application', includeInIndex='0', path='Dolisty.app', sourceTree='BUILT_PRODUCTS_DIR')
 widget_appex = add('product/widget', 'PBXFileReference', explicitFileType='wrapper.app-extension', includeInIndex='0', path='DolistyWidget.appex', sourceTree='BUILT_PRODUCTS_DIR')
 tests_bundle = add('product/tests', 'PBXFileReference', explicitFileType='wrapper.cfbundle', includeInIndex='0', path='DolistyTests.xctest', sourceTree='BUILT_PRODUCTS_DIR')
-products = group('Products', 'Products', [ios_app, widget_appex, mac_app, tests_bundle])
+uitests_bundle = add('product/uitests', 'PBXFileReference', explicitFileType='wrapper.cfbundle', includeInIndex='0', path='DolistyUITests.xctest', sourceTree='BUILT_PRODUCTS_DIR')
+products = group('Products', 'Products', [ios_app, widget_appex, mac_app, tests_bundle, uitests_bundle])
 main_group = group('main', 'main', folder_groups + [products])
 del objects[main_group]['name']
 
@@ -273,6 +274,18 @@ test_settings = {
     'TARGETED_DEVICE_FAMILY': '1,2',
     'TEST_HOST': '$(BUILT_PRODUCTS_DIR)/Dolisty.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dolisty',
 }
+# Taps through the iPhone app on a simulator (XCUITest).
+uitest_settings = {
+    'CODE_SIGN_STYLE': 'Automatic',
+    'DEVELOPMENT_TEAM': '',
+    'GENERATE_INFOPLIST_FILE': 'YES',
+    'PRODUCT_BUNDLE_IDENTIFIER': 'app.dolisty.ios.uitests',
+    'PRODUCT_NAME': '$(TARGET_NAME)',
+    'SDKROOT': 'iphoneos',
+    'SUPPORTED_PLATFORMS': 'iphoneos iphonesimulator',
+    'TARGETED_DEVICE_FAMILY': '1,2',
+    'TEST_TARGET_NAME': 'Dolisty iOS',
+}
 
 
 def config_list(key, debug, release):
@@ -323,6 +336,15 @@ tests_target = add('target/tests', 'PBXNativeTarget', buildConfigurationList=con
                    buildRules=[], dependencies=[dep], name='DolistyTests', productName='DolistyTests',
                    productReference=tests_bundle, productType='com.apple.product-type.bundle.unit-test')
 
+uiproxy = add('proxy/uitests', 'PBXContainerItemProxy', containerPortal=project_id, proxyType='1',
+              remoteGlobalIDString=ios_target, remoteInfo='Dolisty iOS')
+uidep = add('dependency/uitests', 'PBXTargetDependency', target=ios_target, targetProxy=uiproxy)
+uitests_target = add('target/uitests', 'PBXNativeTarget', buildConfigurationList=config_list('uitests', uitest_settings, uitest_settings),
+                     buildPhases=[phase('uitests', 'PBXSourcesBuildPhase', swift('UITests')), phase('uitests', 'PBXFrameworksBuildPhase', []),
+                                  phase('uitests', 'PBXResourcesBuildPhase', [])],
+                     buildRules=[], dependencies=[uidep], name='DolistyUITests', productName='DolistyUITests',
+                     productReference=uitests_bundle, productType='com.apple.product-type.bundle.ui-testing')
+
 objects[project_id] = {
     'isa': 'PBXProject',
     'attributes': {
@@ -334,6 +356,7 @@ objects[project_id] = {
             widget_target: {'CreatedOnToolsVersion': '14.2'},
             mac_target: {'CreatedOnToolsVersion': '14.2'},
             tests_target: {'CreatedOnToolsVersion': '14.2', 'TestTargetID': ios_target},
+            uitests_target: {'CreatedOnToolsVersion': '14.2', 'TestTargetID': ios_target},
         },
     },
     'buildConfigurationList': config_list('project', project_debug, project_release),
@@ -345,7 +368,7 @@ objects[project_id] = {
     'productRefGroup': products,
     'projectDirPath': '',
     'projectRoot': '',
-    'targets': [ios_target, widget_target, mac_target, tests_target],
+    'targets': [ios_target, widget_target, mac_target, tests_target, uitests_target],
 }
 
 # ---------------------------------------------------------------- write
@@ -385,8 +408,10 @@ def scheme(target, name, tests):
     ref = buildable(target, name, 'Dolisty.app')
     testables = ''
     if tests:
-        testables = ('\n      <Testables>\n         <TestableReference\n            skipped = "NO">\n            %s\n'
-                     '         </TestableReference>\n      </Testables>') % buildable(tests_target, 'DolistyTests', 'DolistyTests.xctest')
+        testable = '         <TestableReference\n            skipped = "NO">\n            %s\n         </TestableReference>\n'
+        testables = '\n      <Testables>\n%s%s      </Testables>' % (
+            testable % buildable(tests_target, 'DolistyTests', 'DolistyTests.xctest'),
+            testable % buildable(uitests_target, 'DolistyUITests', 'DolistyUITests.xctest'))
     return '''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme
    LastUpgradeVersion = "1420"
