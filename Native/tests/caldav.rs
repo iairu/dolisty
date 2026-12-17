@@ -31,6 +31,7 @@ fn server() -> Option<(String, Account)> {
             server: base,
             user: user.into(),
             password: password.into(),
+            google: None,
         },
     ))
 }

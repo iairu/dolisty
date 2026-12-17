@@ -759,6 +759,12 @@ pub struct CalDavSettings {
     pub user: String,
     /// Best an app password, not the account's own.
     pub password: String,
+    /// Google, signed in with Google (the CalDAV API): the OAuth client
+    /// (empty: the one built into Dolisty) and the refresh token. Empty
+    /// token: an app password at Google's legacy address.
+    pub google_client_id: String,
+    pub google_client_secret: String,
+    pub google_refresh_token: String,
     /// The calendar collection the tasks go to; for a live file, its path.
     pub calendar_url: String,
     pub calendar_name: String,
@@ -789,6 +795,9 @@ impl Default for CalDavSettings {
             server: String::new(),
             user: String::new(),
             password: String::new(),
+            google_client_id: String::new(),
+            google_client_secret: String::new(),
+            google_refresh_token: String::new(),
             calendar_url: String::new(),
             calendar_name: String::new(),
             kind: "event".into(),

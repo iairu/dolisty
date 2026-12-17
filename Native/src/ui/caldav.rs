@@ -19,7 +19,9 @@ use crate::core::model::CalDavSettings;
 use crate::core::ops::View;
 use crate::i18n::{mark, t, tf, tn};
 use eframe::egui::{self, vec2, Id, Ui};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver};
+use std::sync::Arc;
 use std::time::Duration;
 use web_time::Instant;
 
@@ -79,7 +81,7 @@ impl Service {
     }
     fn help(self) -> &'static str {
         match self {
-            Service::Google => t("Your Gmail address and an app password: turn on 2-Step Verification, then make one at myaccount.google.com/apppasswords. Google's own sign-in page is not needed and nothing is paid. Dolisty uses Google's CalDAV address for calendar apps."),
+            Service::Google => t("Sign in with Google in your browser. Google's CalDAV API takes only a Google sign-in, through an OAuth client of your own: a free Google Cloud project, made once in about five minutes (the steps are below). Nothing is paid and there is no Dolisty server."),
             Service::ICloud => t("Your Apple Account email and an app-specific password, made at account.apple.com under Sign-In and Security."),
             Service::Fastmail => t("Your Fastmail address and an app password with calendar access, made under Settings → Privacy & Security."),
             Service::Nextcloud => t("Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security."),
@@ -96,79 +98,8 @@ const _: [&str; 3] = [
     mark("Google Calendar keeps all-day, timed and multi-day events, not to-dos."),
 ];
 
-/// The CalDAV address of a Google calendar: Google's address for calendar
-/// apps, which takes an app password.
-pub fn google_address(calendar_id: &str) -> String {
-    let id: String = calendar_id
-        .trim()
-        .bytes()
-        .map(|b| {
-            if b.is_ascii_alphanumeric() || b"-_.@".contains(&b) {
-                (b as char).to_string()
-            } else {
-                format!("%{b:02X}")
-            }
-        })
-        .collect();
-    format!("https://www.google.com/calendar/dav/{id}/events/")
-}
-
-/// Google's calendars: the main one, the IDs pasted, and any Google lists
-/// for the account. Each is looked up at its own address.
-async fn google_find(user: String, password: String, ids: Vec<String>) -> Result<Found, String> {
-    let mut found = Found::default();
-    let mut first_error = None;
-    let account = |server: String| Account {
-        server,
-        user: user.clone(),
-        password: password.clone(),
-    };
-    let principal = google_address(&user).replace("/events/", "/user/");
-    if let Ok(f) = caldav::discover(account(principal)).await {
-        found
-            .calendars
-            .extend(f.calendars.into_iter().filter(|c| c.events));
-    }
-    let mut wanted = vec![user.clone()];
-    wanted.extend(ids);
-    for id in wanted {
-        let url = caldav::canonical(&google_address(&id));
-        if found
-            .calendars
-            .iter()
-            .any(|c| caldav::canonical(&c.url) == url)
-        {
-            continue;
-        }
-        match caldav::discover(account(google_address(&id))).await {
-            Ok(f) => {
-                for mut cal in f.calendars {
-                    if cal.name.is_empty() || cal.name == "events" {
-                        cal.name = id.clone();
-                    }
-                    found.calendars.push(cal);
-                }
-            }
-            Err(e) => {
-                first_error.get_or_insert(e);
-            }
-        }
-    }
-    if found.calendars.is_empty() {
-        return Err(first_error.unwrap_or_else(|| t("No calendars found at this address.").into()));
-    }
-    for cal in found.calendars.iter_mut() {
-        cal.todos = false;
-    }
-    Ok(found)
-}
-
-/// The calendar ID in a Google CalDAV address.
-pub fn google_id_of(url: &str) -> Option<String> {
-    let rest = url.split("/calendar/dav/").nth(1)?;
-    let id = rest.split('/').next()?;
-    Some(caldav::canonical(id).replace("%23", "#"))
-}
+use crate::cloud::google::{self, GoogleAuth, Signed};
+use google::id_of as google_id_of;
 
 enum Answer {
     Found(Found),
@@ -187,6 +118,14 @@ pub struct LiveFile {
     poke: bool,
 }
 
+/// A Google sign-in waiting for the browser.
+struct GoogleSigning {
+    answer: Receiver<Result<Signed, String>>,
+    cancel: Arc<AtomicBool>,
+    /// The sync it is for; empty for the form.
+    sync: String,
+}
+
 /// What the "add a calendar sync" form holds.
 pub struct CalDavUi {
     pub service: Service,
@@ -195,6 +134,17 @@ pub struct CalDavUi {
     pub password: String,
     /// Google: the calendar's ID; empty for the main calendar.
     pub google_calendar: String,
+    /// Google: sign in with Google (the CalDAV API), not an app password.
+    pub google_oauth: bool,
+    /// Google: the person's own OAuth client (empty ID: the build's).
+    pub google_client_id: String,
+    pub google_client_secret: String,
+    /// Google: the sign-in just made, until a sync takes it.
+    pub google_signed: Option<GoogleAuth>,
+    /// Google: a sign-in under way in the browser, and the sync it is for
+    /// (empty: the form; otherwise a sync whose sign-in ran out).
+    google_signing: Option<GoogleSigning>,
+    pub google_steps_open: bool,
     /// A live file: where it goes.
     pub file: String,
     /// Google: which view (the Inbox or a project) syncs with which of the
@@ -220,6 +170,12 @@ impl Default for CalDavUi {
             user: String::new(),
             password: String::new(),
             google_calendar: String::new(),
+            google_oauth: true,
+            google_client_id: String::new(),
+            google_client_secret: String::new(),
+            google_signed: None,
+            google_signing: None,
+            google_steps_open: false,
             file: String::new(),
             google_map: Default::default(),
             found: None,
@@ -232,6 +188,27 @@ impl Default for CalDavUi {
             scroll_to: false,
         }
     }
+}
+
+/// How to make the Google Cloud app the sign-in goes through.
+fn google_steps() -> Vec<String> {
+    vec![
+        t("1. At console.cloud.google.com, make a project (any name, such as Dolisty).").to_string(),
+        t("2. Under APIs & Services → Library, find CalDAV API and click Enable.").to_string(),
+        t("3. Under Google Auth Platform, click Get started: app name Dolisty, your email, Audience External, then Create.").to_string(),
+        t("4. Under Audience, click Publish app and confirm. (Left in Testing, Google signs Dolisty out every seven days.)").to_string(),
+        t("5. Under Clients, click Create client, choose Desktop app, then Create. Copy its client ID and client secret here.").to_string(),
+        t("6. Click Sign in with Google. Google warns that it hasn't verified the app: it is your own, so click Advanced → Go to Dolisty, then allow calendar access.").to_string(),
+    ]
+}
+
+/// The Google sign-in a sync carries, if it was made with one.
+pub(crate) fn google_auth(c: &CalDavSettings) -> Option<GoogleAuth> {
+    (c.service == "google" && !c.google_refresh_token.is_empty()).then(|| GoogleAuth {
+        client_id: c.google_client_id.clone(),
+        client_secret: c.google_client_secret.clone(),
+        refresh_token: c.google_refresh_token.clone(),
+    })
 }
 
 fn new_id() -> String {
@@ -305,6 +282,7 @@ impl App {
                             server: c.server.clone(),
                             user: c.user.clone(),
                             password: c.password.clone(),
+                            google: google_auth(c),
                         },
                         calendar_url: c.calendar_url.clone(),
                         calendar_name: c.calendar_name.clone(),
@@ -330,6 +308,19 @@ impl App {
     /// Once per frame: start or stop syncs, take in what they read, keep
     /// live files up to date, and finish a search for calendars.
     pub(crate) fn caldav_tick(&mut self, ctx: &egui::Context) {
+        if let Some(signing) = &self.caldav_ui.google_signing {
+            match signing.answer.try_recv() {
+                Ok(result) => {
+                    let sync = signing.sync.clone();
+                    self.caldav_ui.google_signing = None;
+                    self.google_signed_in(sync, result);
+                }
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                    self.caldav_ui.google_signing = None;
+                }
+                Err(_) => ctx.request_repaint_after(Duration::from_millis(250)),
+            }
+        }
         if let Some(rx) = &self.caldav_ui.waiting {
             if let Ok(answer) = rx.try_recv() {
                 self.caldav_ui.waiting = None;
@@ -699,6 +690,21 @@ impl App {
                 server: account.server.clone(),
                 user: account.user.clone(),
                 password: account.password.clone(),
+                google_client_id: account
+                    .google
+                    .as_ref()
+                    .map(|g| g.client_id.clone())
+                    .unwrap_or_default(),
+                google_client_secret: account
+                    .google
+                    .as_ref()
+                    .map(|g| g.client_secret.clone())
+                    .unwrap_or_default(),
+                google_refresh_token: account
+                    .google
+                    .as_ref()
+                    .map(|g| g.refresh_token.clone())
+                    .unwrap_or_default(),
                 calendar_url: cal.url.clone(),
                 calendar_name: cal.name.clone(),
                 kind: "event".into(),
@@ -711,6 +717,7 @@ impl App {
         }
         self.caldav_ui.password.clear();
         self.caldav_ui.found = None;
+        self.caldav_ui.google_signed = None;
         self.caldav_ui.google_map.clear();
         self.settings_changed();
         self.toast(tn!(
@@ -858,15 +865,144 @@ impl App {
     }
 
     fn caldav_account(&self) -> Account {
+        let user = self.caldav_ui.user.trim().to_string();
+        if self.caldav_ui.service == Service::Google && self.caldav_ui.google_oauth {
+            return Account {
+                server: google::address(&user, true),
+                password: String::new(),
+                google: self.google_sign_in_for(&user),
+                user,
+            };
+        }
         let server = match self.caldav_ui.service {
-            Service::Google => google_address(self.caldav_ui.user.trim()),
+            Service::Google => google::address(&user, false),
             _ => self.caldav_ui.server.trim().to_string(),
         };
         Account {
             password: self.caldav_password(&server),
             server,
-            user: self.caldav_ui.user.trim().to_string(),
+            user,
+            google: None,
         }
+    }
+
+    /// The Google sign-in to use for `user`: the one just made, or the one
+    /// a sync of the same account already has.
+    fn google_sign_in_for(&self, user: &str) -> Option<GoogleAuth> {
+        if let Some(g) = &self.caldav_ui.google_signed {
+            return Some(g.clone());
+        }
+        self.data
+            .settings
+            .calendar_syncs
+            .iter()
+            .filter(|s| s.user.eq_ignore_ascii_case(user))
+            .find_map(google_auth)
+    }
+
+    /// Open Google's sign-in page in the browser and wait for it on a
+    /// thread of its own. `sync` is the sync whose sign-in ran out, or
+    /// empty for the form.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn google_sign_in(
+        &mut self,
+        sync: &str,
+        client_id: String,
+        client_secret: String,
+        hint: String,
+    ) {
+        if let Some(s) = self.caldav_ui.google_signing.take() {
+            s.cancel.store(true, Ordering::Relaxed);
+        }
+        let (tx, rx) = channel();
+        let cancel = Arc::new(AtomicBool::new(false));
+        let stop = cancel.clone();
+        self.caldav_ui.error = None;
+        std::thread::Builder::new()
+            .name("google-sign-in".into())
+            .spawn(move || {
+                let r = google::sign_in(&client_id, &client_secret, &hint, stop, |url| {
+                    open::that(url).map_err(|e| e.to_string())
+                });
+                let _ = tx.send(r);
+            })
+            .ok();
+        self.caldav_ui.google_signing = Some(GoogleSigning {
+            answer: rx,
+            cancel,
+            sync: sync.to_string(),
+        });
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    fn google_sign_in(&mut self, _: &str, _: String, _: String, _: String) {}
+
+    /// A sign-in that finished: for the form, find the calendars next; for
+    /// a sync whose sign-in ran out, give it (and the other syncs of the
+    /// same account) the new one.
+    fn google_signed_in(&mut self, sync: String, result: Result<Signed, String>) {
+        let signed = match result {
+            Ok(s) => s,
+            Err(e) => {
+                if sync.is_empty() {
+                    self.caldav_ui.error = Some(e);
+                } else {
+                    self.toast(e);
+                }
+                return;
+            }
+        };
+        if sync.is_empty() {
+            match &signed.email {
+                Some(email) => self.caldav_ui.user = email.clone(),
+                None if !self.caldav_ui.user.contains('@') => {
+                    self.caldav_ui.error =
+                        Some(t("Google did not say which account signed in. Try again.").into());
+                    return;
+                }
+                None => {}
+            }
+            self.caldav_ui.google_signed = Some(signed.auth);
+            if self.caldav_ui.user.contains('@') {
+                self.caldav_find();
+            }
+            return;
+        }
+        let Some(old) = self
+            .data
+            .settings
+            .calendar_syncs
+            .iter()
+            .find(|s| s.id == sync)
+            .cloned()
+        else {
+            return;
+        };
+        let same_account = signed
+            .email
+            .as_deref()
+            .is_none_or(|e| e.eq_ignore_ascii_case(old.user.trim()));
+        if !same_account {
+            self.toast(tf!(
+                "That was another Google account. Sign in as {user}.",
+                user = old.user
+            ));
+            return;
+        }
+        for s in self.data.settings.calendar_syncs.iter_mut() {
+            // Syncs at the legacy address keep their app password.
+            if s.service == "google"
+                && !s.google_refresh_token.is_empty()
+                && s.user.eq_ignore_ascii_case(old.user.trim())
+            {
+                s.google_client_id = signed.auth.client_id.clone();
+                s.google_client_secret = signed.auth.client_secret.clone();
+                s.google_refresh_token = signed.auth.refresh_token.clone();
+                s.password.clear();
+            }
+        }
+        self.settings_changed();
+        self.toast(t("Signed in to Google again."));
     }
 
     fn caldav_find(&mut self) {
@@ -885,11 +1021,7 @@ impl App {
                 .map(str::to_string)
                 .collect();
             crate::cloud::spawn(async move {
-                let _ = tx.send(
-                    google_find(account.user, account.password, ids)
-                        .await
-                        .map(Answer::Found),
-                );
+                let _ = tx.send(google::find(account, ids).await.map(Answer::Found));
             });
             return;
         }
@@ -925,6 +1057,17 @@ impl App {
             server: account.server,
             user: account.user,
             password: account.password,
+            google_client_id: account
+                .google
+                .as_ref()
+                .map(|g| g.client_id.clone())
+                .unwrap_or_default(),
+            google_client_secret: account
+                .google
+                .as_ref()
+                .map(|g| g.client_secret.clone())
+                .unwrap_or_default(),
+            google_refresh_token: account.google.map(|g| g.refresh_token).unwrap_or_default(),
             calendar_url: cal.url,
             calendar_name: cal.name,
             kind: match kind {
@@ -938,6 +1081,7 @@ impl App {
         });
         self.caldav_ui.password.clear();
         self.caldav_ui.found = None;
+        self.caldav_ui.google_signed = None;
         self.settings_changed();
         self.toast(t("Calendar sync is on."));
     }
@@ -993,6 +1137,10 @@ impl App {
             {
                 if self.caldav_ui.user.is_empty() {
                     self.caldav_ui.user = s.user.clone();
+                }
+                if self.caldav_ui.google_client_id.is_empty() {
+                    self.caldav_ui.google_client_id = s.google_client_id.clone();
+                    self.caldav_ui.google_client_secret = s.google_client_secret.clone();
                 }
             }
         }
@@ -1212,6 +1360,7 @@ impl App {
         // The syncs that are on.
         let syncs = self.data.settings.calendar_syncs.clone();
         let mut stop = None;
+        let mut resign: Option<CalDavSettings> = None;
         for c in syncs.iter().filter(|c| c.enabled) {
             let status = self.sync_status(&c.id);
             egui::Frame::group(ui.style()).show(ui, |ui| {
@@ -1246,7 +1395,9 @@ impl App {
                     Kind::Todo => tn!("{n} task in the to-do list", "{n} tasks in the to-do list", c.links.len() as i64),
                 };
                 super::widgets::link_label(ui, muted(&format!("{line} {what}.")));
-                let signin = status.error.as_deref() == Some(t("The server refused the user name or password."));
+                let oauth = google_auth(c).is_some();
+                let signin = !oauth && status.error.as_deref() == Some(t("The server refused the user name or password."));
+                let google_out = oauth && status.error.as_deref() == Some(google::expired_text());
                 if let Some(e) = &status.error {
                     let e = if signin && service == Service::Google {
                         t("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead.")
@@ -1273,6 +1424,14 @@ impl App {
                     }
                     if ui.button(t("Stop")).on_hover_text(t("Stopping leaves the calendar as it is.")).clicked() {
                         stop = Some(c.id.clone());
+                    }
+                    if google_out {
+                        let busy = self.caldav_ui.google_signing.as_ref().is_some_and(|s| s.sync == c.id);
+                        if busy {
+                            ui.spinner();
+                        } else if ui.button(t("Sign in with Google again")).clicked() {
+                            resign = Some(c.clone());
+                        }
                     }
                 });
                 if signin {
@@ -1301,6 +1460,9 @@ impl App {
         }
         if let Some(id) = stop {
             self.caldav_stop(&id);
+        }
+        if let Some(c) = resign {
+            self.google_sign_in(&c.id, c.google_client_id, c.google_client_secret, c.user);
         }
         if syncs.iter().any(|c| c.enabled) {
             ui.add_space(6.0);
@@ -1351,26 +1513,139 @@ impl App {
                         ui.end_row();
                     }
                     Service::Google => {
-                        ui.label(t("Gmail address"));
+                        ui.label(t("Sign in"));
                         ui.vertical(|ui| {
+                            ui.horizontal_wrapped(|ui| {
+                                let mut oauth = self.caldav_ui.google_oauth;
+                                ui.radio_value(&mut oauth, true, t("Sign in with Google"));
+                                ui.radio_value(&mut oauth, false, t("App password (Google's older address)"));
+                                if oauth != self.caldav_ui.google_oauth {
+                                    self.caldav_ui.google_oauth = oauth;
+                                    self.caldav_ui.found = None;
+                                    self.caldav_ui.error = None;
+                                }
+                            });
+                            super::widgets::link_label(ui, muted(if self.caldav_ui.google_oauth {
+                                service.help()
+                            } else {
+                                t("Your Gmail address and an app password, made at myaccount.google.com/apppasswords with 2-Step Verification on. Google calls this address deprecated and may refuse app passwords; work and school accounts usually can't use them.")
+                            }));
+                        });
+                        ui.end_row();
+                        if self.caldav_ui.google_oauth {
+                            let built_in = google::has_built_in();
+                            ui.label(t("Client ID"));
+                            ui.vertical(|ui| {
+                                ui.add(
+                                    egui::TextEdit::singleline(&mut self.caldav_ui.google_client_id)
+                                        .hint_text(if built_in { t("Optional: Dolisty's own is used") } else { "123-abc.apps.googleusercontent.com" })
+                                        .desired_width(360.0)
+                                        .id(Id::unique("caldav-google-client")),
+                                );
+                                if !self.caldav_ui.google_client_id.trim().is_empty()
+                                    && !google::client_id_ok(&self.caldav_ui.google_client_id)
+                                {
+                                    super::widgets::link_label(ui, egui::RichText::new(t("That does not look like a client ID: it ends in .apps.googleusercontent.com.")).color(p.accent_text));
+                                }
+                            });
+                            ui.end_row();
+                            ui.label(t("Client secret"));
+                            ui.add(
+                                egui::TextEdit::singleline(&mut self.caldav_ui.google_client_secret)
+                                    .password(true)
+                                    .desired_width(360.0)
+                                    .id(Id::unique("caldav-google-secret")),
+                            );
+                            ui.end_row();
+                            ui.label("");
+                            ui.vertical(|ui| {
+                                let open = self.caldav_ui.google_steps_open;
+                                if ui.link(if open { t("Hide the steps") } else { t("How to get a client ID (once, about five minutes)") }).clicked() {
+                                    self.caldav_ui.google_steps_open = !open;
+                                }
+                                if self.caldav_ui.google_steps_open {
+                                    for step in google_steps() {
+                                        super::widgets::link_label(ui, muted(&step));
+                                    }
+                                    ui.horizontal_wrapped(|ui| {
+                                        ui.hyperlink_to(t("Google Cloud console"), "https://console.cloud.google.com/projectcreate");
+                                        ui.hyperlink_to(t("CalDAV API"), "https://console.cloud.google.com/apis/library/caldav.googleapis.com");
+                                        ui.hyperlink_to(t("Clients"), "https://console.cloud.google.com/auth/clients");
+                                        ui.hyperlink_to(t("Audience"), "https://console.cloud.google.com/auth/audience");
+                                    });
+                                }
+                            });
+                            ui.end_row();
+                            ui.label(t("Google account"));
+                            ui.vertical(|ui| {
+                                let signing = self.caldav_ui.google_signing.as_ref().is_some_and(|s| s.sync.is_empty());
+                                ui.horizontal_wrapped(|ui| {
+                                    if signing {
+                                        ui.spinner();
+                                        ui.label(t("Finish signing in in your browser…"));
+                                        if ui.button(t("Cancel")).clicked() {
+                                            if let Some(s) = self.caldav_ui.google_signing.take() {
+                                                s.cancel.store(true, Ordering::Relaxed);
+                                            }
+                                        }
+                                    } else {
+                                        let can = google::client_id_ok(&self.caldav_ui.google_client_id)
+                                            && (!self.caldav_ui.google_client_id.trim().is_empty()
+                                                || built_in);
+                                        let label = if self.caldav_ui.google_signed.is_some() {
+                                            t("Sign in with another account")
+                                        } else {
+                                            t("Sign in with Google")
+                                        };
+                                        if ui.add_enabled(can && !waiting, egui::Button::new(label)).clicked() {
+                                            let (id, secret, hint) = (
+                                                self.caldav_ui.google_client_id.clone(),
+                                                self.caldav_ui.google_client_secret.clone(),
+                                                self.caldav_ui.user.clone(),
+                                            );
+                                            self.google_sign_in("", id, secret, hint);
+                                        }
+                                        if self.caldav_ui.google_signed.is_some() {
+                                            ui.label(tf!("Signed in as {user}.", user = self.caldav_ui.user));
+                                        }
+                                    }
+                                });
+                                if self.caldav_ui.google_signed.is_none() {
+                                    let prev = self
+                                        .data
+                                        .settings
+                                        .calendar_syncs
+                                        .iter()
+                                        .find(|s| google_auth(s).is_some())
+                                        .map(|s| s.user.clone());
+                                    if let Some(user) = prev.filter(|u| *u != self.caldav_ui.user) {
+                                        if ui.link(tf!("Or use {user}, signed in already", user = user)).clicked() {
+                                            self.caldav_ui.user = user;
+                                            self.caldav_ui.found = None;
+                                        }
+                                    }
+                                }
+                            });
+                            ui.end_row();
+                        } else {
+                            ui.label(t("Gmail address"));
                             ui.add(
                                 egui::TextEdit::singleline(&mut self.caldav_ui.user)
                                     .hint_text("name@gmail.com")
                                     .desired_width(260.0)
                                     .id(Id::unique("caldav-user")),
                             );
-                            super::widgets::link_label(ui, muted(service.help()));
-                        });
-                        ui.end_row();
-                        ui.label(t("App password"));
-                        let pass = ui.add(
-                            egui::TextEdit::singleline(&mut self.caldav_ui.password)
-                                .password(true)
-                                .desired_width(260.0)
-                                .id(Id::unique("caldav-pass")),
-                        );
-                        find |= pass.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                        ui.end_row();
+                            ui.end_row();
+                            ui.label(t("App password"));
+                            let pass = ui.add(
+                                egui::TextEdit::singleline(&mut self.caldav_ui.password)
+                                    .password(true)
+                                    .desired_width(260.0)
+                                    .id(Id::unique("caldav-pass")),
+                            );
+                            find |= pass.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                            ui.end_row();
+                        }
                         ui.label(t("Other calendars"));
                         ui.vertical(|ui| {
                             ui.add(
@@ -1382,7 +1657,9 @@ impl App {
                             );
                             super::widgets::link_label(ui, muted(t("Your main calendar is found by itself. For others, tick them at calendar.google.com/calendar/u/0/syncselect and paste their IDs here (Google Calendar → Settings → the calendar → Integrate calendar → Calendar ID).")));
                             ui.horizontal(|ui| {
-                                ui.hyperlink_to(t("Make an app password"), "https://myaccount.google.com/apppasswords");
+                                if !self.caldav_ui.google_oauth {
+                                    ui.hyperlink_to(t("Make an app password"), "https://myaccount.google.com/apppasswords");
+                                }
                                 ui.hyperlink_to(t("Choose calendars to sync"), "https://calendar.google.com/calendar/u/0/syncselect");
                             });
                         });
@@ -1468,6 +1745,12 @@ impl App {
 
         let ready = !waiting
             && match service {
+                Service::Google if self.caldav_ui.google_oauth => {
+                    self.caldav_ui.user.contains('@')
+                        && self
+                            .google_sign_in_for(self.caldav_ui.user.trim())
+                            .is_some()
+                }
                 Service::Google => self.caldav_ui.user.contains('@'),
                 _ => !self.caldav_ui.server.trim().is_empty(),
             };
@@ -1485,6 +1768,7 @@ impl App {
         }
         if let Some(e) = &self.caldav_ui.error {
             let e = if service == Service::Google
+                && !self.caldav_ui.google_oauth
                 && e == t("The server refused the user name or password.")
             {
                 t("Google refused the app password. Check that 2-Step Verification is on and make a new app password at myaccount.google.com/apppasswords. If your account cannot use app passwords (work or school accounts often can't), sync this view to a live .ics file instead.")
@@ -1603,17 +1887,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn google_addresses() {
-        assert_eq!(
-            google_address("me@gmail.com"),
-            "https://www.google.com/calendar/dav/me@gmail.com/events/"
-        );
-        assert_eq!(
-            google_address(" en.usa#holiday@group.v.calendar.google.com "),
-            "https://www.google.com/calendar/dav/en.usa%23holiday@group.v.calendar.google.com/events/"
-        );
+    fn services() {
         assert_eq!(Service::of("google"), Service::Google);
         assert_eq!(Service::of(""), Service::Other);
         assert_eq!(Service::of("file"), Service::File);
+    }
+
+    #[test]
+    fn google_sign_in_of_a_sync() {
+        let mut c = CalDavSettings {
+            service: "google".into(),
+            google_client_id: "x.apps.googleusercontent.com".into(),
+            ..CalDavSettings::default()
+        };
+        assert_eq!(google_auth(&c), None);
+        c.google_refresh_token = "1//r".into();
+        assert_eq!(google_auth(&c).unwrap().refresh_token, "1//r");
+        c.service = String::new();
+        assert_eq!(google_auth(&c), None);
     }
 }
