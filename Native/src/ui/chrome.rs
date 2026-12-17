@@ -141,14 +141,24 @@ impl App {
         } else {
             (p.muted, p.muted)
         };
-        widgets::paint_mark(&painter, mark, ring, tick, false);
         let mut job = LayoutJob::default();
         job.append("do", 0.0, TextFormat::simple(theme::display(16.0), text));
         job.append("listy", 0.0, TextFormat::simple(theme::body(16.0), text));
         let galley = painter.layout_job(job);
         let word_end = mark.right() + 6.0 + galley.size().x;
+        // Mirrored for right-to-left languages, the lockup still reads mark
+        // then wordmark: the word takes the mark's place, the mark goes after it.
+        let (mark, word_x) = if super::mirror::on() {
+            (
+                mark.translate(vec2(galley.size().x + 6.0, 0.0)),
+                mark.left(),
+            )
+        } else {
+            (mark, mark.right() + 6.0)
+        };
+        widgets::paint_mark(&painter, mark, ring, tick, false);
         painter.galley(
-            pos2(mark.right() + 6.0, bar.center().y - galley.size().y / 2.0),
+            pos2(word_x, bar.center().y - galley.size().y / 2.0),
             galley,
             text,
         );

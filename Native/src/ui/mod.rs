@@ -14,6 +14,7 @@ pub mod connect;
 pub mod demo;
 mod detail;
 mod flow;
+mod mirror;
 mod integrations;
 mod more;
 mod notify;

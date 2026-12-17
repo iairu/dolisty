@@ -19,7 +19,10 @@ use std::sync::Arc;
 pub fn paint_mark(painter: &Painter, rect: Rect, ring: Color32, tick: Color32, small: bool) {
     let s = rect.width().min(rect.height()) / 120.0;
     let o = rect.center() - vec2(60.0, 60.0) * s;
-    let at = |x: f32, y: f32| pos2(o.x + x * s, o.y + y * s);
+    // The logo is never mirrored: drawn flipped here when the whole
+    // interface is mirrored (right-to-left languages), it shows as it is.
+    let flip = super::mirror::on();
+    let at = |x: f32, y: f32| pos2(o.x + if flip { 120.0 - x } else { x } * s, o.y + y * s);
     let (width, radius, top) = if small {
         (15.0, 33.0, 14.0)
     } else {
@@ -36,7 +39,8 @@ pub fn paint_mark(painter: &Painter, rect: Rect, ring: Color32, tick: Color32, s
     let arc: Vec<Pos2> = (0..=steps)
         .map(|i| {
             let a = (from + (to - from) * i as f32 / steps as f32).to_radians();
-            centre + vec2(a.cos(), a.sin()) * radius * s
+            let dx = if flip { -a.cos() } else { a.cos() };
+            centre + vec2(dx, a.sin()) * radius * s
         })
         .collect();
     painter.line(arc, Stroke::new(width * s, ring));

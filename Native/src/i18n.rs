@@ -37,6 +37,11 @@ pub enum Plural {
     Polish,
     /// `[one, few, other]`: Romanian.
     Romanian,
+    /// `[zero, one, two, few, many, other]`: Arabic (few is 3 to 10, many
+    /// 11 to 99, counted in the last two digits).
+    Arabic,
+    /// `[one, two, other]`: Hebrew.
+    Hebrew,
 }
 
 impl Plural {
@@ -80,6 +85,19 @@ impl Plural {
                     2
                 }
             }
+            Plural::Arabic => match n {
+                0 => 0,
+                1 => 1,
+                2 => 2,
+                _ if (3..=10).contains(&m100) => 3,
+                _ if (11..=99).contains(&m100) => 4,
+                _ => 5,
+            },
+            Plural::Hebrew => match n {
+                1 => 0,
+                2 => 1,
+                _ => 2,
+            },
         }
     }
 }
@@ -94,6 +112,18 @@ pub enum Script {
     ChineseSimplified,
     ChineseTraditional,
     Devanagari,
+    /// Written right to left, like Hebrew.
+    Arabic,
+    /// Written right to left, like Arabic.
+    Hebrew,
+}
+
+impl Script {
+    /// Whether the script is written right to left, and the interface
+    /// mirrored for it.
+    pub fn is_rtl(self) -> bool {
+        matches!(self, Script::Arabic | Script::Hebrew)
+    }
 }
 
 pub struct Lang {
@@ -169,6 +199,8 @@ pub static LANGS: &[Lang] = &[
         None,
         ChineseTraditional
     ),
+    lang!("ar", "العربية", "Arabic", Arabic, Arabic),
+    lang!("he", "עברית", "Hebrew", Hebrew, Hebrew),
 ];
 
 /// A catalog entry: one text, or one per plural form.
@@ -281,8 +313,9 @@ pub fn matching(locale: &str) -> Option<&'static str> {
             }
         }
         "pt" => "pt-BR",
-        // Indonesian's old code.
+        // Indonesian's and Hebrew's old codes.
         "in" => "id",
+        "iw" => "he",
         other => other,
     };
     by_code(code).map(|l| l.code)
@@ -428,6 +461,8 @@ pub fn chrono_locale() -> chrono::Locale {
         "ko" => L::ko_KR,
         "zh-CN" => L::zh_CN,
         "zh-TW" => L::zh_TW,
+        "ar" => L::ar_SA,
+        "he" => L::he_IL,
         _ => L::en_US,
     }
 }
@@ -523,6 +558,16 @@ mod tests {
             .collect();
         assert_eq!(pl, [0, 1, 2, 2, 1, 2]);
         assert_eq!(Plural::ZeroOne.form(0), 0);
+        let ar: Vec<usize> = [0, 1, 2, 3, 10, 11, 99, 100, 101, 102, 103, 111]
+            .iter()
+            .map(|n| Plural::Arabic.form(*n))
+            .collect();
+        assert_eq!(ar, [0, 1, 2, 3, 3, 4, 4, 5, 5, 5, 3, 4]);
+        let he: Vec<usize> = [1, 2, 3, 10, 20]
+            .iter()
+            .map(|n| Plural::Hebrew.form(*n))
+            .collect();
+        assert_eq!(he, [0, 1, 2, 2, 2]);
         assert_eq!(Plural::One.form(0), 1);
     }
 
@@ -533,6 +578,9 @@ mod tests {
         assert_eq!(matching("zh-CN"), Some("zh-CN"));
         assert_eq!(matching("pt-PT"), Some("pt-BR"));
         assert_eq!(matching("en-US"), Some("en"));
+        assert_eq!(matching("ar-EG"), Some("ar"));
+        assert_eq!(matching("iw_IL"), Some("he"));
+        assert_eq!(matching("he"), Some("he"));
         assert_eq!(matching("xx"), None);
     }
 

@@ -134,3 +134,8 @@ opt-level = "z"
 lto = "fat"
 codegen-units = 1
 panic = "abort"
+
+# epaint (egui's text layout) with right-to-left text: Arabic and Hebrew
+# are laid out in visual order. See vendor/epaint/DOLISTY.md.
+[patch.crates-io]
+epaint = { path = "vendor/epaint" }

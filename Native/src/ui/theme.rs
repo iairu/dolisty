@@ -165,7 +165,8 @@ pub fn install_fonts(ctx: &egui::Context) {
 /// index inside a font collection.
 fn system_fonts(script: Script) -> &'static [(&'static str, u32)] {
     match script {
-        Script::Bundled => &[],
+        // Bundled, see `bundled_font`.
+        Script::Bundled | Script::Arabic | Script::Hebrew => &[],
         Script::Japanese => &[
             ("C:\\Windows\\Fonts\\YuGothM.ttc", 0),
             ("C:\\Windows\\Fonts\\meiryo.ttc", 0),
@@ -271,6 +272,17 @@ fn system_font(script: Script) -> Option<FontData> {
     found.map(|(blob, index)| FontData::from_blob(blob, index))
 }
 
+/// Arabic and Hebrew fonts ship with Dolisty, so that they look the same on
+/// every computer and in the web app, and their letters are complete.
+fn bundled_font(script: Script) -> Option<FontData> {
+    let bytes: &'static [u8] = match script {
+        Script::Arabic => include_bytes!("../../assets/fonts/NotoSansArabic-Regular.ttf"),
+        Script::Hebrew => include_bytes!("../../assets/fonts/NotoSansHebrew-Regular.ttf"),
+        _ => return None,
+    };
+    Some(FontData::from_static(bytes))
+}
+
 /// The scripts beyond the bundled fonts, `first` ahead of the others:
 /// Chinese, Japanese and Korean share characters drawn differently.
 pub fn scripts_for(first: Script, all: bool) -> Vec<Script> {
@@ -282,6 +294,8 @@ pub fn scripts_for(first: Script, all: bool) -> Vec<Script> {
             Script::ChineseSimplified,
             Script::ChineseTraditional,
             Script::Devanagari,
+            Script::Arabic,
+            Script::Hebrew,
         ]);
     }
     out.retain(|s| *s != Script::Bundled);
@@ -299,7 +313,7 @@ pub fn install_fonts_with(ctx: &egui::Context, scripts: &[Script]) {
     let mut fonts = FontDefinitions::default();
     let mut extra: Vec<String> = Vec::new();
     for script in scripts {
-        if let Some(data) = system_font(*script) {
+        if let Some(data) = system_font(*script).or_else(|| bundled_font(*script)) {
             let name = format!("system-{script:?}");
             fonts.font_data.insert(name.clone(), Arc::new(data));
             extra.push(name);
