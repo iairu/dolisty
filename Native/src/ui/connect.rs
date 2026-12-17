@@ -108,6 +108,7 @@ impl App {
             Integration::Wifi if !crate::net::AVAILABLE => State::NotInWeb,
             Integration::Wifi => on(s.sync.enabled),
             Integration::Assistant => on(s.assistant.open),
+            Integration::Capture if s.mail_inbox.enabled && !crate::WEB => State::On,
             Integration::Capture | Integration::Automation | Integration::Import => State::Ready,
         }
     }
