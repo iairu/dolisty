@@ -124,6 +124,9 @@ pub enum Action {
     Due(Vec<String>, Option<NaiveDate>),
     Move(Vec<String>, Option<String>, Option<String>),
     Drop(String, Target),
+    /// A task dropped outside any task in the list (on a heading or below
+    /// the rows): the drop's target, and out of its parent.
+    DropOut(String, Target),
     SetParent(String, Option<String>),
     Duplicate(String),
     Collapse(String),
@@ -954,6 +957,14 @@ impl App {
                 if target != Target::Nothing {
                     self.change(t("Move task"), |d| d.apply_target(&id, &target));
                 }
+            }
+            Action::DropOut(id, target) => {
+                self.change(t("Move task"), |d| {
+                    d.apply_target(&id, &target);
+                    if d.task(&id).is_some_and(|t| t.parent_id.is_some()) {
+                        d.set_parent(&id, None);
+                    }
+                });
             }
             Action::SetParent(id, parent) => {
                 let mut ok = false;

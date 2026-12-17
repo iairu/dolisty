@@ -944,17 +944,26 @@ impl AppData {
             Target::Nothing => {}
             Target::Date(date) => self.edit(id, "dueDate", |t| t.due_date = *date),
             Target::Priority(p) => self.edit(id, "priority", |t| t.priority = *p),
-            Target::Project(project) => {
-                if self.task(id).is_some_and(|t| t.project_id != *project) {
-                    self.move_task(id, project.clone(), None);
+            // A project or a section is a place: a subtask dropped there
+            // comes out of its parent as a task of its own, even when it
+            // already sits in that place.
+            Target::Project(project) => match self.task(id) {
+                Some(t) if t.project_id != *project => self.move_task(id, project.clone(), None),
+                Some(t) if t.parent_id.is_some() => {
+                    self.set_parent(id, None);
                 }
-            }
-            Target::Section(section) => {
-                let project = self.task(id).and_then(|t| t.project_id.clone());
-                if self.task(id).is_some_and(|t| t.section_id != *section) {
+                _ => {}
+            },
+            Target::Section(section) => match self.task(id) {
+                Some(t) if t.section_id != *section => {
+                    let project = t.project_id.clone();
                     self.move_task(id, project, section.clone());
                 }
-            }
+                Some(t) if t.parent_id.is_some() => {
+                    self.set_parent(id, None);
+                }
+                _ => {}
+            },
         }
     }
 
@@ -1161,6 +1170,55 @@ mod tests {
         assert!(d.task(&grandchild).unwrap().project_id.is_none());
         assert_eq!(d.delete_task(&parent), 3);
         assert!(d.tasks.is_empty());
+    }
+
+    #[test]
+    fn a_subtask_dropped_on_a_place_comes_out_of_its_parent() {
+        let mut d = AppData::default();
+        let parent = add(&mut d, "Plan trip #Travel");
+        let project = d.task(&parent).unwrap().project_id.clone();
+        let sub = |d: &mut AppData, text: &str| {
+            d.add_parsed(
+                parse(text, at()),
+                &AddContext {
+                    parent_id: Some(parent.clone()),
+                    ..Default::default()
+                },
+            )
+            .unwrap()
+        };
+        // Onto its own project (no section): out of the parent, still there.
+        let a = sub(&mut d, "Book flights");
+        d.apply_target(&a, &Target::Section(None));
+        let t = d.task(&a).unwrap();
+        assert!(t.parent_id.is_none());
+        assert_eq!(t.project_id, project);
+        // Grouped by project, onto the same project.
+        let b = sub(&mut d, "Pack");
+        let grandchild = d
+            .add_parsed(
+                parse("Charger", at()),
+                &AddContext {
+                    parent_id: Some(b.clone()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        d.apply_target(&b, &Target::Project(project.clone()));
+        assert!(d.task(&b).unwrap().parent_id.is_none());
+        // Its own subtasks come along.
+        assert_eq!(
+            d.task(&grandchild).unwrap().parent_id.as_deref(),
+            Some(b.as_str())
+        );
+        // A date or a priority is not a place: the subtask stays under its parent.
+        let c = sub(&mut d, "Visa");
+        d.apply_target(&c, &Target::Priority(1));
+        let t = d.task(&c).unwrap();
+        assert_eq!(
+            (t.priority, t.parent_id.as_deref()),
+            (1, Some(parent.as_str()))
+        );
     }
 
     #[test]

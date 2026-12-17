@@ -653,6 +653,7 @@
   "Make a new Dolisty calendar": "إنشاء تقويم Dolisty جديد",
   "Make a project": "إنشاء مشروع",
   "Make a top-level task": "جعلها مهمة رئيسية",
+  "Drop here to make it a task of its own": "أفلِتها هنا لتصبح مهمة مستقلة",
   "Make an app password": "إنشاء كلمة مرور تطبيق",
   "Make this change; Undo takes it back": "أجرِ هذا التغيير؛ التراجع يعيده",
   "Make: start a scenario with Webhooks → Custom webhook, and paste its address.": "Make: ابدأ سيناريو بـ Webhooks → Custom webhook، والصق عنوانه.",

@@ -295,6 +295,7 @@
   "Made {n} tasks from the template.": "已從範本建立 {n} 個任務。",
   "Make a project": "建立專案",
   "Make a top-level task": "設為最上層任務",
+  "Drop here to make it a task of its own": "拖放到這裡，使其成為獨立任務",
   "Mark as not done": "標示為未完成",
   "Mark today": "標示今天",
   "Master Achiever": "成就大師",

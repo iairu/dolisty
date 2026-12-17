@@ -1572,3 +1572,46 @@ fn hebrew_mirrors_the_window_and_clicks_land_where_they_show() {
     assert_eq!(t.app().view, View::Inbox);
     dolisty::i18n::set_thread("en");
 }
+
+impl T {
+    /// Drag the row of `title` with the mouse and let go at `to`.
+    fn drag_row(&mut self, title: &str, to: egui::Pos2) {
+        let from = self
+            .h
+            .get_by_role_and_label(Role::Button, title)
+            .rect()
+            .center();
+        self.h.hover_at(from);
+        self.h.run();
+        self.h.drag_at(from);
+        self.h.run();
+        for i in 1..=6 {
+            self.h.hover_at(from + (to - from) * (i as f32 / 6.0));
+            self.h.run();
+        }
+        self.h.drop_at(to);
+        self.steps();
+    }
+}
+
+#[test]
+fn a_subtask_dragged_out_of_its_parent_becomes_a_task_of_its_own() {
+    let mut t = start();
+    let parent = t.task("Pick the final red").parent_id;
+    assert!(parent.is_some(), "the demo's subtask has a parent");
+    // Below the rows: out of the parent, everything else kept.
+    let due = t.task("Pick the final red").due_date;
+    let x =
+        t.h.get_by_role_and_label(Role::Button, "Pick the final red")
+            .rect()
+            .center()
+            .x;
+    t.drag_row("Pick the final red", egui::pos2(x, 780.0));
+    let task = t.task("Pick the final red");
+    assert!(task.parent_id.is_none(), "no longer a subtask");
+    assert_eq!(task.due_date, due);
+    // Undo puts it back under its parent.
+    t.app().act(Action::Undo);
+    t.steps();
+    assert_eq!(t.task("Pick the final red").parent_id, parent);
+}

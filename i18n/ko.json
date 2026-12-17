@@ -295,6 +295,7 @@
   "Made {n} tasks from the template.": "템플릿에서 작업 {n}개를 만들었습니다.",
   "Make a project": "프로젝트 만들기",
   "Make a top-level task": "최상위 작업으로 만들기",
+  "Drop here to make it a task of its own": "여기에 놓으면 별도의 작업이 됩니다",
   "Mark as not done": "완료 안 함으로 표시",
   "Mark today": "오늘 표시",
   "Master Achiever": "업적 마스터",
