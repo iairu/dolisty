@@ -1233,5 +1233,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google Takvim ve CalDAV eşitlemeleri yalnızca bu günlerdeki görevleri ve etkinlikleri okur ve gönderir; takvimin geri kalanı olduğu gibi bırakılır. Bu günlerin dışına taşınan bir görev orada yine de güncellenir.",
   "Send edits after": "Düzenlemeleri gönder:",
   "seconds without edits": "saniye düzenleme olmadan",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Art arda yapılan düzenlemeler takvim sunucusuna bir kez gönderilir. Hâlâ bekleyenler Dolisty kapanırken gönderilir."
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Art arda yapılan düzenlemeler takvim sunucusuna bir kez gönderilir. Hâlâ bekleyenler Dolisty kapanırken gönderilir.",
+  "Export CSV": "CSV dışa aktar",
+  "Export view to CSV": "Görünümü CSV olarak dışa aktar",
+  "Export selected to CSV": "Seçilenleri CSV olarak dışa aktar",
+  "No tasks to export in this view.": "Bu görünümde dışa aktarılacak görev yok.",
+  "Save the selected tasks as a CSV file": "Seçili görevleri CSV dosyası olarak kaydet",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Bu görünümün görevlerini, ya da yalnızca seçilenleri, gösterilen sırayla CSV dosyası olarak kaydet"
 }

@@ -1147,5 +1147,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Sinkronisasi Google Kalender dan CalDAV hanya membaca dan mengirim tugas dan acara pada hari-hari ini; bagian kalender lainnya dibiarkan apa adanya. Tugas yang dipindah ke luar rentang ini tetap diperbarui di sana.",
   "Send edits after": "Kirim perubahan setelah",
   "seconds without edits": "detik tanpa perubahan",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Beberapa perubahan berturut-turut dikirim ke server kalender sekali saja. Yang masih menunggu dikirim saat Dolisty ditutup."
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Beberapa perubahan berturut-turut dikirim ke server kalender sekali saja. Yang masih menunggu dikirim saat Dolisty ditutup.",
+  "Export CSV": "Ekspor CSV",
+  "Export view to CSV": "Ekspor tampilan ke CSV",
+  "Export selected to CSV": "Ekspor yang dipilih ke CSV",
+  "No tasks to export in this view.": "Tidak ada tugas untuk diekspor di tampilan ini.",
+  "Save the selected tasks as a CSV file": "Simpan tugas yang dipilih sebagai file CSV",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Simpan tugas di tampilan ini, atau hanya yang dipilih, sebagai file CSV sesuai urutan yang ditampilkan"
 }

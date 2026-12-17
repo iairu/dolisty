@@ -1,7 +1,7 @@
 //! The task views: header and quick add, then the list, the board or the
 //! calendar, and the bar that appears when several tasks are selected.
 
-use super::app::{Action, App, Dialog, Layout, Mode, Prompt, TaskDrag};
+use super::app::{Action, App, Dialog, Export, Layout, Mode, Prompt, TaskDrag};
 use super::theme;
 use super::widgets;
 use crate::core::model::Task;
@@ -554,6 +554,21 @@ impl App {
             if ui.checkbox(&mut show, t("Show completed")).changed() {
                 self.set_show_completed(show);
             }
+            let export = if self.selected.is_empty() {
+                t("Export view to CSV")
+            } else {
+                t("Export selected to CSV")
+            };
+            if ui
+                .button(export)
+                .on_hover_text(t(
+                    "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown",
+                ))
+                .clicked()
+            {
+                self.act(Action::Export(Export::ViewCsv));
+                ui.close();
+            }
             let dark = p.dark;
             if ui
                 .button(if dark {
@@ -684,6 +699,21 @@ impl App {
             });
     }
 
+    /// A click on a task's line or card: Ctrl (Cmd) adds it to the
+    /// selection or takes it out, Shift selects every task shown between
+    /// the last one clicked and this one, and a plain click opens it (or,
+    /// while tasks are selected, adds it to them).
+    pub(crate) fn click_task(&mut self, ui: &Ui, id: &str) {
+        let (command, shift) = ui.input(|i| (i.modifiers.command, i.modifiers.shift));
+        if shift {
+            self.act(Action::SelectRange(id.to_string()));
+        } else if command || !self.selected.is_empty() {
+            self.act(Action::Select(id.to_string()));
+        } else {
+            self.act(Action::Open(id.to_string()));
+        }
+    }
+
     fn bulk_bar(&mut self, ui: &mut Ui) {
         let p = self.pal;
         let ids: Vec<String> = self.selected.iter().cloned().collect();
@@ -711,6 +741,13 @@ impl App {
                     ui.menu_button(t("Move to"), |ui| self.move_menu(ui, &ids));
                     if ui.button(t("Delete")).clicked() {
                         self.act(Action::AskDelete(ids.clone()));
+                    }
+                    if ui
+                        .button(t("Export CSV"))
+                        .on_hover_text(t("Save the selected tasks as a CSV file"))
+                        .clicked()
+                    {
+                        self.act(Action::Export(Export::ViewCsv));
                     }
                     if widgets::quiet_button(ui, &p, t("Clear")).clicked() {
                         self.act(Action::ClearSelection);
@@ -843,6 +880,15 @@ impl App {
         }
         if !row.checked && !row.note && ui.button(t("Focus on this")).clicked() {
             self.act(Action::FocusOn(row.id.clone()));
+            ui.close();
+        }
+        let export = if self.selected.is_empty() {
+            t("Export view to CSV")
+        } else {
+            t("Export selected to CSV")
+        };
+        if ui.button(export).clicked() {
+            self.act(Action::Export(Export::ViewCsv));
             ui.close();
         }
         if ui.button(t("Save as template")).clicked() {
@@ -1267,13 +1313,11 @@ impl App {
         if arrow.as_ref().is_some_and(|a| a.clicked()) {
             self.act(Action::Collapse(row.id.clone()));
         }
+        if switched {
+            self.shown_rows.push(row.id.clone());
+        }
         if response.clicked() {
-            let extend = ui.input(|i| i.modifiers.command || i.modifiers.shift);
-            if extend || !self.selected.is_empty() {
-                self.act(Action::Select(row.id.clone()));
-            } else {
-                self.act(Action::Open(row.id.clone()));
-            }
+            self.click_task(ui, &row.id);
         }
         if response.drag_started() {
             response.dnd_set_drag_payload(TaskDrag(row.id.clone()));
@@ -1536,8 +1580,9 @@ impl App {
         if check.as_ref().is_some_and(|c| c.clicked()) {
             self.act(Action::Toggle(row.id.clone(), Some(check_rect.center())));
         }
+        self.shown_rows.push(row.id.clone());
         if response.clicked() {
-            self.act(Action::Open(row.id.clone()));
+            self.click_task(ui, &row.id);
         }
         if response.drag_started() {
             response.dnd_set_drag_payload(TaskDrag(row.id.clone()));

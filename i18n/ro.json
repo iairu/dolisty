@@ -1265,5 +1265,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Sincronizările cu Google Calendar și CalDAV citesc și trimit doar sarcinile și evenimentele din aceste zile; restul calendarului rămâne neschimbat. O sarcină mutată în afara lor este totuși actualizată acolo.",
   "Send edits after": "Trimite modificările după",
   "seconds without edits": "secunde fără modificări",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Mai multe modificări la rând ajung o singură dată la serverul calendarului. Ce mai așteaptă se trimite la închiderea Dolisty."
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Mai multe modificări la rând ajung o singură dată la serverul calendarului. Ce mai așteaptă se trimite la închiderea Dolisty.",
+  "Export CSV": "Exportați CSV",
+  "Export view to CSV": "Exportați vizualizarea în CSV",
+  "Export selected to CSV": "Exportați selecția în CSV",
+  "No tasks to export in this view.": "Nu există sarcini de exportat în această vizualizare.",
+  "Save the selected tasks as a CSV file": "Salvați sarcinile selectate ca fișier CSV",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Salvați sarcinile acestei vizualizări, sau doar pe cele selectate, ca fișier CSV în ordinea afișată"
 }

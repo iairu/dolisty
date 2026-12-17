@@ -76,6 +76,7 @@ impl MenuBar {
             C::ExportJson,
             key(shift_cmd, Code::KeyE),
         );
+        let export_view = item(&dots(t("Export view to CSV")), C::ExportViewCsv, None);
         let close = item(t("Close window"), C::CloseWindow, key(cmd, Code::KeyW));
         let file = Submenu::with_items(
             t("File"),
@@ -86,6 +87,7 @@ impl MenuBar {
                 &PredefinedMenuItem::separator(),
                 &import,
                 &export,
+                &export_view,
                 &PredefinedMenuItem::separator(),
                 &close,
             ],

@@ -1233,5 +1233,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "A Google Naptár és CalDAV szinkron csak ezeknek a napoknak a feladatait és eseményeit olvassa és küldi; a naptár többi része változatlan marad. A kívülre áthelyezett feladat ott is frissül.",
   "Send edits after": "Módosítások küldése",
   "seconds without edits": "másodperc szünet után",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Több egymás utáni módosítás egyszer megy el a naptárszerverre. Ami még vár, a Dolisty bezárásakor elküldődik."
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Több egymás utáni módosítás egyszer megy el a naptárszerverre. Ami még vár, a Dolisty bezárásakor elküldődik.",
+  "Export CSV": "CSV exportálása",
+  "Export view to CSV": "Nézet exportálása CSV-be",
+  "Export selected to CSV": "Kijelöltek exportálása CSV-be",
+  "No tasks to export in this view.": "Ebben a nézetben nincs exportálható feladat.",
+  "Save the selected tasks as a CSV file": "A kijelölt feladatok mentése CSV-fájlként",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "A nézet feladatainak, vagy csak a kijelölteknek a mentése CSV-fájlként, a megjelenített sorrendben"
 }

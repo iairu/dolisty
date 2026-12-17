@@ -1147,5 +1147,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Google 日历和 CalDAV 同步只读取和发送这段日期内的任务和事件，日历的其余部分保持不变。移出该范围的任务仍会在那里更新。",
   "Send edits after": "发送编辑的时机",
   "seconds without edits": "秒内无编辑后",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "连续多次编辑只会向日历服务器发送一次。仍在等待的编辑会在 Dolisty 关闭时发送。"
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "连续多次编辑只会向日历服务器发送一次。仍在等待的编辑会在 Dolisty 关闭时发送。",
+  "Export CSV": "导出 CSV",
+  "Export view to CSV": "将视图导出为 CSV",
+  "Export selected to CSV": "将所选项导出为 CSV",
+  "No tasks to export in this view.": "此视图中没有可导出的任务。",
+  "Save the selected tasks as a CSV file": "将所选任务保存为 CSV 文件",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "将此视图中的任务（或仅所选任务）按显示顺序保存为 CSV 文件"
 }

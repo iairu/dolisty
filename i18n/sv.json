@@ -1233,5 +1233,11 @@
   "Google Calendar and CalDAV syncs only read and send tasks and events in these days; the rest of the calendar is left as it is. A task moved out of them is still updated there.": "Synkningar med Google Kalender och CalDAV läser och skickar bara uppgifter och händelser under dessa dagar; resten av kalendern lämnas som den är. En uppgift som flyttas utanför uppdateras ändå där.",
   "Send edits after": "Skicka ändringar efter",
   "seconds without edits": "sekunder utan ändringar",
-  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Flera ändringar i rad skickas en gång till kalenderservern. Det som fortfarande väntar skickas när Dolisty stängs."
+  "Several edits in a row go to the calendar server once. Whatever still waits is sent when Dolisty closes.": "Flera ändringar i rad skickas en gång till kalenderservern. Det som fortfarande väntar skickas när Dolisty stängs.",
+  "Export CSV": "Exportera CSV",
+  "Export view to CSV": "Exportera vyn till CSV",
+  "Export selected to CSV": "Exportera markerade till CSV",
+  "No tasks to export in this view.": "Det finns inga uppgifter att exportera i den här vyn.",
+  "Save the selected tasks as a CSV file": "Spara de markerade uppgifterna som en CSV-fil",
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Spara uppgifterna i den här vyn, eller bara de markerade, som en CSV-fil i den visade ordningen"
 }
