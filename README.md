@@ -191,7 +191,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | App | Score | | Has it | Partly |
 | --- | ---: | --- | ---: | ---: |
-| **Dolisty** | **96%** | `███████████████████░` | 52 | 5 |
+| **Dolisty** | **98%** | `████████████████████` | 55 | 2 |
 | TickTick | 91% | `██████████████████░░` | 50 | 4 |
 | Todoist | 88% | `██████████████████░░` | 49 | 2 |
 | Notion | 75% | `███████████████░░░░░` | 36 | 13 |
@@ -207,17 +207,17 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 
 | Category | Features | **Dolisty** | Todoist | TickTick | MS To Do | Things 3 | Any.do | OneNote | Google Tasks | Apple Reminders | Notion | Evernote |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Capture | 5 | **4.5** | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
+| Capture | 5 | **5** 🏆 | 5 🏆 | 5 🏆 | 1.5 | 4 | 4.5 | 3.5 | 2 | 4 | 3.5 | 3.5 |
 | Organize | 11 | **11** 🏆 | 11 🏆 | 11 🏆 | 5 | 6 | 7.5 | 8.5 | 2.5 | 7.5 | 11 🏆 | 7.5 |
 | Schedule | 8 | **8** 🏆 | 7 | 7 | 3.5 | 5.5 | 6 | 2 | 2.5 | 4.5 | 4.5 | 4.5 |
-| Views | 10 | **9** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
+| Views | 10 | **10** 🏆 | 6.5 | 8.5 | 4 | 4 | 5.5 | 0.5 | 3.5 | 5 | 5.5 | 3.5 |
 | Focus and motivation | 5 | **5** 🏆 | 3 | 4.5 | 0 | 0 | 1 | 1 | 1 | 0.5 | 2 | 1 |
 | Platforms and data | 11 | **10** | 10.5 🏆 | 9.5 | 7 | 5.5 | 8 | 7.5 | 6 | 6.5 | 9.5 | 8.5 |
 | Interface | 7 | **7** 🏆 | 7 🏆 | 6.5 | 5 | 6.5 | 5 | 6 | 4.5 | 6.5 | 6.5 | 6 |
 
 **Dolisty has, at most one other app does:** Eisenhower matrix · Mind map · Pomodoro or focus timer · Habit tracker · Points, levels, streaks, achievements · Works without an account, data stays local.
 
-**Dolisty missing or partial:** Capture from email, browser or chat apps (partly) · External calendar sync (partly) · Calendar feed other apps subscribe to (partly) · Mobile apps (partly) · Sharing and assignees (partly).
+**Dolisty missing or partial:** Mobile apps (partly) · Sharing and assignees (partly).
 
 <details>
 <summary><b>Full feature table</b> (● has it, ◐ partly, ○ missing)</summary>
@@ -227,7 +227,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | **Capture** | | | | | | | | | | | |
 | Quick add with natural language | ● | ● | ● | ◐ | ● | ● | ○ | ○ | ◐ | ◐ | ○ |
 | Global quick-add hotkey from any app | ● | ● | ● | ○ | ● | ◐ | ◐ | ○ | ◐ | ○ | ◐ |
-| Capture from email, browser or chat apps | ◐ | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Capture from email, browser or chat apps | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● |
 | Voice or AI capture | ● | ● | ● | ○ | ◐ | ● | ● | ● | ● | ● | ● |
 | Task and project templates | ● | ● | ● | ○ | ◐ | ● | ● | ○ | ● | ● | ● |
 | **Organize** | | | | | | | | | | | |
@@ -255,8 +255,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 | Today, upcoming and inbox views | ● | ● | ● | ● | ● | ● | ○ | ◐ | ● | ◐ | ● |
 | Kanban board | ● | ● | ● | ○ | ○ | ● | ○ | ○ | ● | ● | ○ |
 | Calendar, month and week | ● | ● | ● | ○ | ◐ | ● | ○ | ● | ● | ● | ◐ |
-| External calendar sync | ◐ | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
-| Calendar feed other apps subscribe to | ◐ | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| External calendar sync | ● | ● | ● | ● | ◐ | ● | ◐ | ● | ● | ● | ● |
+| Calendar feed other apps subscribe to | ● | ● | ● | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Eisenhower matrix | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ |
 | Timeline or Gantt | ● | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ |
 | Daily planning ritual | ● | ◐ | ◐ | ● | ● | ● | ○ | ○ | ○ | ○ | ○ |
@@ -292,8 +292,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 **Notes**
 
 * **Quick add with natural language:** Dolisty parses dates, times, p1–p4, #project, @tag, +assignee and repeats. Things parses dates only. Reminders and Notion (@today) read dates.
-* **Global quick-add hotkey from any app:** Dolisty: Ctrl+Alt+Space by default, and you can change it. Reminders adds from Control Center, the Action button or Siri. OneNote and Evernote have quick-note shortcuts.
-* **Capture from email, browser or chat apps:** Dolisty: a Send to Dolisty browser extension (Chrome, Edge, Brave, Firefox) and a Save to Dolisty bookmark for any browser (Windows, Linux, Mac and web apps), email to task from a folder of your own mailbox (any IMAP mailbox, so a filter on you+dolisty@gmail.com works as a forwarding address), a Save to Dolisty item in the Mac Services menu, sharing from other apps on Android and to the installed web app, and emails as .eml files dropped on the window or opened with the Mac app. It has no hosted forwarding address. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
+* **Global quick-add hotkey from any app:** Dolisty: Ctrl+Alt+Space by default, and you can change it. Under Wayland on Linux, bind dolisty --quick-add to a key instead. Reminders adds from Control Center, the Action button or Siri. OneNote and Evernote have quick-note shortcuts.
+* **Capture from email, browser or chat apps:** Dolisty: a Send to Dolisty extension for Chrome, Edge, Brave, Opera and Firefox (toolbar button, right-click menu, Alt+Shift+S), and email to task in the Windows, Linux and Mac apps, which turns new mail in one folder or Gmail label into tasks. A Gmail filter on an address such as name+dolisty@gmail.com then works as a forwarding address. There is also a Save to Dolisty bookmark, a Mac Services menu item, sharing from other apps on Android and to the installed web app, and .eml files dropped on the window. Others: forwarding address, browser extension, Outlook flags, Mail to Things, WhatsApp.
 * **Voice or AI capture:** Dolisty phones turn speech into tasks on the device, and the desktop assistant suggests tasks. Todoist has Ramble and Extract tasks, and TickTick has AI Voice Add. Things only works through Siri Shortcuts.
 * **Task and project templates:** Things duplicates projects or uses Shortcuts.
 * **Folders or groups of projects:** Dolisty project groups, Things areas, To Do list groups.
@@ -314,8 +314,8 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Today, upcoming and inbox views:** To Do: My Day and Planned.
 * **Kanban board:** Reminders shows lists as columns.
 * **Calendar, month and week:** Dolisty: in the week view, drag a task's bottom edge to change its length; moves snap to 15 minutes. Google Tasks shows in Google Calendar, and Reminders in Apple Calendar.
-* **External calendar sync:** New in 0.5.7: any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux and Mac (not yet on the phones or in the web app). Each project can have its own Google calendar, and an option turns every event into a task. Google signs in with Google (OAuth, through a free Google Cloud app of your own) to its CalDAV API; an app password at the older address is still offered. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks.
-* **Calendar feed other apps subscribe to:** Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars.
+* **External calendar sync:** Any calendar view, such as Upcoming, a project or a filter, syncs both ways with Google Calendar, iCloud, Fastmail, Nextcloud or any CalDAV calendar, on Windows, Linux, Mac, Android and iPhone. The web app reaches calendars through a relay you run yourself. Google signs in with your Google account through your own free Google Cloud client, with an app password as a fallback. Each project can have its own calendar, and an option turns every event into a task. Todoist shows Google or Outlook events read-only beside tasks; since its old integration retired in March 2025, events can no longer become tasks.
+* **Calendar feed other apps subscribe to:** Dolisty keeps a live .ics file for any calendar view, and edits other calendar apps make to that file come back as task changes. With cloud sync on, it can also publish the feed to your Dropbox or WebDAV storage as a link Google Calendar subscribes to. Todoist has a feed for all tasks or one project, and TickTick a subscription link. Google Tasks and Reminders show only in their own calendars.
 * **Eisenhower matrix:** TickTick can save several matrix views. Notion can build one from a database.
 * **Timeline or Gantt:** Dolisty: a five-week timeline; drag a bar to move its dates.
 * **Daily planning ritual:** To Do My Day suggestions, Things This Evening, Any.do Plan my Day.
@@ -334,9 +334,9 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export, and any view or selection exports to CSV in the order shown. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
 * **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
-* **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
+* **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. On iPhone, Shortcuts and Siri can add, list and complete tasks. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
-* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android home screens, a tray icon on Windows and Linux and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray. There is no iPhone widget yet.
+* **Widgets, tray or menu bar:** Dolisty has a Today widget on Android and iPhone home screens and the iPhone Lock Screen, a tray icon on Windows and Linux, and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray.
 * **Undo and redo:** Dolisty logs every change and can undo it.
 * **Keyboard shortcuts:** Dolisty shows key hints on buttons.
 * **Multi-select and bulk edit:** Dolisty: Ctrl-click picks single tasks and Shift-click a range, in the list, the matrix and the board.
@@ -463,7 +463,7 @@ The last four bring their own title bars and controls.
 * **Export** JSON, a CSV that imports back into Dolisty, or an outline (open tasks as a dashed, tab-indented list in the same format), at any time, with optional automatic export.
 * **Calendar feed:** write tasks with dates to an `.ics` file any calendar app can subscribe to.
 * **Follow calendars:** paste a Google, Outlook or iCloud calendar's secret iCal (`https://` or `webcal://`) address in Settings and its events show in the calendar views, read again every 10 minutes.
-* **Two-way calendar sync (CalDAV):** in Settings → Calendar sync, sign in to iCloud, Fastmail, Nextcloud or any CalDAV server with an app password and pick a calendar (or let Dolisty make one). Tasks show there as events, or as to-dos with their tick for Nextcloud Tasks, Thunderbird or Tasks.org; moving, renaming, ticking off or deleting them in the calendar changes them in Dolisty, and to-dos made there become tasks. Only Dolisty's own fields are rewritten, so alarms, places and notes added in the calendar app stay. A project and "only dated tasks" choose what goes. Other events in that calendar show in the week view. Desktop app (Windows, Mac, Linux); no Dolisty server.
+* **Two-way calendar sync (CalDAV):** in Settings → Calendar sync, sign in to iCloud, Fastmail, Nextcloud or any CalDAV server with an app password and pick a calendar (or let Dolisty make one). Tasks show there as events, or as to-dos with their tick for Nextcloud Tasks, Thunderbird or Tasks.org; moving, renaming, ticking off or deleting them in the calendar changes them in Dolisty, and to-dos made there become tasks. Only Dolisty's own fields are rewritten, so alarms, places and notes added in the calendar app stay. A project and "only dated tasks" choose what goes. Other events in that calendar show in the week view. Desktop app (Windows, Mac, Linux), Android and iPhone (they sync while the app is open, and use a Google sign-in made on the desktop that cloud sync brings over); in the web app a work in progress, through [a relay you run yourself](Native/web/calendar-relay/README.md). No Dolisty server.
 
 ## Quick add syntax
 
@@ -547,6 +547,7 @@ Native apps, Kotlin with Jetpack Compose on Android and SwiftUI on iPhone, on to
 * **Reminders** show in the app with a sound, and as system notifications while the tab is in the background once allowed (on iPhone, add it to the Home Screen first). **Location reminders** fire while the app is open, and the microphone button on quick add uses the browser's speech recognition where available.
 * **Assistant.** The Ollama pane works too: start Ollama with `OLLAMA_ORIGINS=https://dolisty.app` (Chrome and Edge).
 * **Cloud sync** through your Dropbox or WebDAV storage keeps it in step with your other devices; see [Cloud sync](#cloud-sync-dropbox-webdav).
+* **Calendar sync** (work in progress): most calendar servers block web pages, so it goes through [a free relay you run yourself](Native/web/calendar-relay/README.md). Without one, a calendar that cannot be reached shows a notice once and the rest of the app works as usual.
 * **Not in the browser:** network sync, the global shortcut, the tray, the command line and writing files to a folder.
 
 `?demo` opens the sample data without saving anything. Build it yourself with `Scripts/build_web_app.sh`; see [`Native/web/`](Native/web/README.md).

@@ -120,7 +120,10 @@ final class AppModel: ObservableObject {
             timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
                 DispatchQueue.global(qos: .utility).async {
                     if core.tick() {
-                        DispatchQueue.main.async { AppModel.shared.changed() }
+                        DispatchQueue.main.async {
+                            AppModel.shared.changed()
+                            CalendarFeeds.shared.refreshSynced()
+                        }
                     }
                 }
             }

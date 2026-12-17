@@ -4,14 +4,19 @@
 //! Google Calendar, Fastmail, Nextcloud…) or to a live .ics file. See
 //! `crate::cloud::caldav`, `crate::core::caldav` and `crate::core::livecal`.
 //!
-//! Not in the web app: calendar servers do not let web pages talk to them,
-//! and a web page cannot keep a file up to date.
+//! In the web app (a work in progress): no live files, since a web page
+//! cannot keep a file up to date, and most calendar servers do not let web
+//! pages talk to them (CORS), so those need a relay the person runs
+//! (Settings → Calendar sync → Relay). A server that cannot be reached is
+//! told once in a notice; the rest of the app works as usual.
 #![cfg_attr(target_arch = "wasm32", allow(dead_code))]
 
 use super::app::{App, Page};
 use super::pages::heading;
 use super::theme;
 use crate::cloud::caldav::{self, Account, Calendar, Found, Status};
+use crate::cloud::calsync::{self, new_id};
+pub use crate::cloud::calsync::{google_auth, Service};
 use crate::core::caldav::{self as plan, Kind, Snapshot};
 #[cfg(not(target_arch = "wasm32"))]
 use crate::core::livecal;
@@ -24,72 +29,6 @@ use std::sync::mpsc::{channel, Receiver};
 use std::sync::Arc;
 use std::time::Duration;
 use web_time::Instant;
-
-/// Where a view can be synced to.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Service {
-    Google,
-    ICloud,
-    Fastmail,
-    Nextcloud,
-    Other,
-    /// A live .ics file.
-    File,
-}
-
-impl Service {
-    pub const ALL: [Service; 6] = [
-        Service::Google,
-        Service::ICloud,
-        Service::Fastmail,
-        Service::Nextcloud,
-        Service::Other,
-        Service::File,
-    ];
-    pub fn name(self) -> &'static str {
-        match self {
-            Service::Google => "Google Calendar",
-            Service::ICloud => "iCloud",
-            Service::Fastmail => "Fastmail",
-            Service::Nextcloud => "Nextcloud",
-            Service::Other => t("Other CalDAV"),
-            Service::File => t("Live .ics file"),
-        }
-    }
-    fn id(self) -> &'static str {
-        match self {
-            Service::Google => "google",
-            Service::ICloud => "icloud",
-            Service::Fastmail => "fastmail",
-            Service::Nextcloud => "nextcloud",
-            Service::Other => "",
-            Service::File => "file",
-        }
-    }
-    pub fn of(id: &str) -> Service {
-        Service::ALL
-            .into_iter()
-            .find(|s| s.id() == id && !id.is_empty())
-            .unwrap_or(Service::Other)
-    }
-    fn address(self) -> &'static str {
-        match self {
-            Service::ICloud => "https://caldav.icloud.com",
-            Service::Fastmail => "https://caldav.fastmail.com",
-            _ => "",
-        }
-    }
-    fn help(self) -> &'static str {
-        match self {
-            Service::Google => t("Sign in with Google in your browser. Google's CalDAV API takes only a Google sign-in, through an OAuth client of your own: a free Google Cloud project, made once in about five minutes (the steps are below). Nothing is paid and there is no Dolisty server."),
-            Service::ICloud => t("Your Apple Account email and an app-specific password, made at account.apple.com under Sign-In and Security."),
-            Service::Fastmail => t("Your Fastmail address and an app password with calendar access, made under Settings → Privacy & Security."),
-            Service::Nextcloud => t("Your server's address, such as https://cloud.example.com/remote.php/dav, and an app password made under Settings → Security."),
-            Service::Other => t("The CalDAV address of your server (Radicale, Baïkal, Synology, mailbox.org, Zoho…) or of one calendar, and its user name and password."),
-            Service::File => t("Dolisty writes the view to an .ics file and keeps it up to date. Open the file in Thunderbird or Evolution as a calendar that can be changed, and changes made there come back here. In a Dropbox, OneDrive or iCloud Drive folder, other devices can follow it too."),
-        }
-    }
-}
 
 // Texts used through `Service::help` and the Google steps.
 const _: [&str; 3] = [
@@ -160,6 +99,8 @@ pub struct CalDavUi {
     pub error: Option<String>,
     /// Scroll Settings to the calendar sync section once.
     pub scroll_to: bool,
+    /// The web app: syncs whose server could not be reached, told once.
+    pub warned: std::collections::HashSet<String>,
 }
 
 impl Default for CalDavUi {
@@ -186,6 +127,7 @@ impl Default for CalDavUi {
             waiting: None,
             error: None,
             scroll_to: false,
+            warned: Default::default(),
         }
     }
 }
@@ -200,21 +142,6 @@ fn google_steps() -> Vec<String> {
         t("5. Under Clients, click Create client, choose Desktop app, then Create. Copy its client ID and client secret here.").to_string(),
         t("6. Click Sign in with Google. Google warns that it hasn't verified the app: it is your own, so click Advanced → Go to Dolisty, then allow calendar access.").to_string(),
     ]
-}
-
-/// The Google sign-in a sync carries, if it was made with one.
-pub(crate) fn google_auth(c: &CalDavSettings) -> Option<GoogleAuth> {
-    (c.service == "google" && !c.google_refresh_token.is_empty()).then(|| GoogleAuth {
-        client_id: c.google_client_id.clone(),
-        client_secret: c.google_client_secret.clone(),
-        refresh_token: c.google_refresh_token.clone(),
-    })
-}
-
-fn new_id() -> String {
-    let mut id = [0u8; 6];
-    let _ = getrandom::fill(&mut id);
-    id.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 impl App {
@@ -245,7 +172,7 @@ impl App {
 
     /// How long calendar edits wait before they are sent.
     fn send_delay(&self) -> Duration {
-        Duration::from_secs(self.data.settings.calendar_send_delay.max(1) as u64)
+        calsync::send_delay(&self.data)
     }
 
     /// The tasks as they are now, to every sync that is on.
@@ -266,31 +193,7 @@ impl App {
 
     /// The CalDAV syncs as they should run now.
     pub(crate) fn wanted_caldav(&self) -> Vec<(String, caldav::Config)> {
-        if crate::WEB {
-            return Vec::new();
-        }
-        self.data
-            .settings
-            .calendar_syncs
-            .iter()
-            .filter(|c| c.enabled && !c.calendar_url.trim().is_empty() && c.service != "file")
-            .map(|c| {
-                (
-                    c.id.clone(),
-                    caldav::Config {
-                        account: Account {
-                            server: c.server.clone(),
-                            user: c.user.clone(),
-                            password: c.password.clone(),
-                            google: google_auth(c),
-                        },
-                        calendar_url: c.calendar_url.clone(),
-                        calendar_name: c.calendar_name.clone(),
-                        kind: Kind::of(c),
-                    },
-                )
-            })
-            .collect()
+        calsync::wanted(&self.data)
     }
 
     /// How a sync is doing.
@@ -308,6 +211,10 @@ impl App {
     /// Once per frame: start or stop syncs, take in what they read, keep
     /// live files up to date, and finish a search for calendars.
     pub(crate) fn caldav_tick(&mut self, ctx: &egui::Context) {
+        if crate::WEB {
+            caldav::set_relay(&self.data.settings.calendar_relay);
+            self.caldav_web_notice();
+        }
         if let Some(signing) = &self.caldav_ui.google_signing {
             match signing.answer.try_recv() {
                 Ok(result) => {
@@ -397,6 +304,29 @@ impl App {
         }
         if !self.caldav.is_empty() || !self.live_files.is_empty() {
             ctx.request_repaint_after(Duration::from_secs(2));
+        }
+    }
+
+    /// The web app: tell once, in a notice, about a calendar the browser
+    /// cannot reach. Calendar sync in the browser is a work in progress;
+    /// everything else goes on as usual.
+    fn caldav_web_notice(&mut self) {
+        let unreachable: Vec<(String, String)> = self
+            .caldav
+            .iter()
+            .filter(|(id, s)| {
+                !self.caldav_ui.warned.contains(id)
+                    && s.status().error.as_deref() == Some(caldav::no_answer())
+            })
+            .map(|(id, s)| (id.clone(), s.config.calendar_name.clone()))
+            .collect();
+        for (id, name) in unreachable {
+            self.caldav_ui.warned.insert(id);
+            self.toast(if caldav::has_relay() {
+                tf!("Calendar sync in the browser is a work in progress: {calendar} could not be reached through the relay. Check the relay address in Settings → Calendar sync. Everything else works as usual.", calendar = name)
+            } else {
+                tf!("Calendar sync in the browser is a work in progress: {calendar} does not let web pages reach it. Set a relay in Settings → Calendar sync, or sync it from the desktop or phone app. Everything else works as usual.", calendar = name)
+            });
         }
     }
 
@@ -1186,9 +1116,6 @@ impl App {
 
     /// The Sync menu in the calendar's bar.
     pub(crate) fn calendar_sync_menu(&mut self, ui: &mut Ui) {
-        if crate::WEB {
-            return;
-        }
         let synced = self.view_syncs().len();
         let label = if synced > 0 {
             tf!("Synced · {n}", n = synced)
@@ -1231,6 +1158,41 @@ impl App {
         })
         .response
         .on_hover_text(t("Keep this view in step with Google Calendar, another calendar or an .ics file, both ways"));
+    }
+
+    /// The web app: calendar sync is a work in progress, and most servers
+    /// need a relay.
+    fn caldav_relay_ui(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        ui.add_space(4.0);
+        super::widgets::link_label(
+            ui,
+            egui::RichText::new(t("Work in progress in the browser. Most calendar servers (Google, iCloud, Fastmail) do not let web pages reach them, so the web app goes through a relay you run yourself: a free Cloudflare Worker, set up in a few minutes from github.com/iairu/dolisty/tree/develop/Native/web/calendar-relay. Servers that allow this page (CORS), such as a Nextcloud set up for it, work without one. If a calendar cannot be reached you get a notice, and everything else works as usual."))
+                .font(theme::body(12.0))
+                .color(p.muted),
+        );
+        let mut relay = self.data.settings.calendar_relay.clone();
+        let changed = ui
+            .horizontal(|ui| {
+                ui.label(t("Relay"));
+                ui.add(
+                    egui::TextEdit::singleline(&mut relay)
+                        .hint_text("https://dolisty-relay.example.workers.dev/")
+                        .desired_width(320.0)
+                        .id(Id::unique("caldav-relay")),
+                )
+                .changed()
+            })
+            .inner;
+        if changed {
+            self.data.settings.calendar_relay = relay.trim().to_string();
+            caldav::set_relay(&self.data.settings.calendar_relay);
+            self.caldav_ui.warned.clear();
+            self.settings_changed();
+            for (_, s) in &self.caldav {
+                s.poke();
+            }
+        }
     }
 
     /// Which view goes to the calendar.
@@ -1294,6 +1256,9 @@ impl App {
         super::widgets::link_label(ui, muted(t("Keep any calendar view (Upcoming, Today, a project, a tag or a filter) in step with Google Calendar, iCloud, Fastmail, Nextcloud, any CalDAV calendar or a live .ics file, both ways. All-day, timed and multi-day tasks show as such, and moving, renaming, ticking off or deleting them there changes them here too. Dolisty talks to the calendar itself: there is no Dolisty server and no account.")));
         if self.data.settings.cloud.enabled {
             super::widgets::link_label(ui, muted(t("Cloud sync is on: these calendar syncs, their sign-ins (in the encrypted file) and your other settings go to your other devices too.")));
+        }
+        if crate::WEB {
+            self.caldav_relay_ui(ui);
         }
         ui.add_space(4.0);
         let mut adopt = self.data.settings.calendar_events_as_tasks;
@@ -1484,6 +1449,9 @@ impl App {
                 ui.label(t("Sync with"));
                 ui.horizontal_wrapped(|ui| {
                     for service in Service::ALL {
+                        if crate::WEB && service == Service::File {
+                            continue;
+                        }
                         if ui.radio(self.caldav_ui.service == service, service.name()).clicked()
                             && self.caldav_ui.service != service
                         {

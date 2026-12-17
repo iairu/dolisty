@@ -313,7 +313,22 @@ object CalendarFeeds {
     }
 
     private var events by mutableStateOf(listOf<Event>())
+    /** Other apps' events in the calendars synced in Settings → Calendar sync. */
+    private var synced by mutableStateOf(listOf<Event>())
     private var loadedAt = 0L
+
+    private fun parse(json: String): List<Event> = runCatching {
+        val a = JSONArray(json)
+        (0 until a.length()).map { i ->
+            val o = a.getJSONObject(i)
+            Event(o.str("id") ?: "", o.str("title") ?: "", o.str("start") ?: "", o.str("end"), o.bool("allDay") ?: false)
+        }
+    }.getOrDefault(emptyList())
+
+    /** Read the synced calendars' events again (after sync brought something). */
+    fun refreshSynced(state: AppState) {
+        state.background({ parse(state.core.calendarSyncEvents()) }) { synced = it }
+    }
 
     fun folder(state: AppState): File = File(state.app.filesDir, "calendars").also { it.mkdirs() }
 
@@ -321,6 +336,7 @@ object CalendarFeeds {
         folder(state).listFiles()?.filter { it.name.lowercase().endsWith(".ics") }?.sortedBy { it.name } ?: emptyList()
 
     fun refreshIfOld(state: AppState) {
+        refreshSynced(state)
         if (System.currentTimeMillis() - loadedAt < 600_000) return
         reload(state)
     }
@@ -330,18 +346,13 @@ object CalendarFeeds {
         val files = files(state)
         state.background({
             files.flatMap { f ->
-                runCatching {
-                    val json = JSONArray(state.core.calendarEvents(f.readText(), f.path))
-                    (0 until json.length()).map { i ->
-                        val o = json.getJSONObject(i)
-                        Event(o.str("id") ?: "", o.str("title") ?: "", o.str("start") ?: "", o.str("end"), o.bool("allDay") ?: false)
-                    }
-                }.getOrDefault(emptyList())
+                runCatching { parse(state.core.calendarEvents(f.readText(), f.path)) }.getOrDefault(emptyList())
             }
         }) { events = it }
+        refreshSynced(state)
     }
 
-    fun on(day: String): List<Event> = events.filter { it.day == day }
+    fun on(day: String): List<Event> = events.filter { it.day == day } + synced.filter { it.day == day }
 
     fun add(state: AppState, name: String, text: String) {
         val safe = name.replace(Regex("[^A-Za-z0-9._ -]"), "_").let { if (it.lowercase().endsWith(".ics")) it else "$it.ics" }

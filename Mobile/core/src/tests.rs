@@ -822,3 +822,86 @@ fn organizing_follows_the_desktop_rules_and_undoes_in_one_step() {
     let data: serde_json::Value = serde_json::from_str(&app.data_json()).unwrap();
     assert!(data["filters"].as_array().unwrap().is_empty());
 }
+
+/// Calendar sync from the phone, end to end. Needs a CalDAV server, so it
+/// runs only when `DOLISTY_CALDAV_TEST` names one (see Native/tests/caldav.rs
+/// for starting Radicale), such as `http://tester:secret@127.0.0.1:5232/`.
+#[test]
+fn calendar_sync_both_ways() {
+    let Ok(url) = std::env::var("DOLISTY_CALDAV_TEST") else {
+        return;
+    };
+    let (scheme, rest) = url.split_once("://").unwrap();
+    let (auth, host) = rest.rsplit_once('@').unwrap();
+    let (user, password) = auth.split_once(':').unwrap();
+    let server = format!("{scheme}://{host}");
+    let (_dir, app) = open();
+    assert!(app.calendar_services().iter().any(|s| s.id == "google"));
+    assert!(app.calendar_views().iter().any(|v| v.id == "upcoming"));
+
+    // Sign in, make a calendar and sync Upcoming with it.
+    let found = app.calendar_find("other".into(), server.clone(), user.into(), password.into(), String::new());
+    assert!(found.error.is_none(), "{:?}", found.error);
+    let home = if found.home.is_empty() { server.clone() } else { found.home.clone() };
+    let made = app.calendar_make("other".into(), server.clone(), user.into(), password.into(), home, false);
+    assert!(made.error.is_none(), "{:?}", made.error);
+    let cal = made.calendars[0].clone();
+    let id = app.add("Dentist tomorrow 10am".into(), "inbox".into(), None).unwrap();
+    app.set_active(true);
+    assert_eq!(
+        app.calendar_add("other".into(), server.clone(), user.into(), password.into(), cal.clone(), "upcoming".into(), false, true),
+        None
+    );
+    assert!(app.calendar_add("other".into(), server.clone(), user.into(), String::new(), cal.clone(), "".into(), false, true).is_some());
+    let syncs = app.calendar_syncs();
+    assert_eq!(syncs.len(), 1);
+    assert_eq!(syncs[0].view_name, "Upcoming");
+    assert!(syncs[0].running);
+
+    // The task goes to the calendar.
+    let wait = |what: &dyn Fn() -> bool| {
+        let start = std::time::Instant::now();
+        while start.elapsed() < std::time::Duration::from_secs(20) {
+            app.tick();
+            if what() {
+                return true;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(200));
+        }
+        false
+    };
+    app.calendar_sync_now();
+    assert!(wait(&|| app.calendar_syncs()[0].linked == 1), "{:?}", app.calendar_syncs());
+
+    // An event made in the calendar comes back as a task.
+    let day = (Local::now() + Duration::days(2)).format("%Y%m%d").to_string();
+    let body = format!(
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nBEGIN:VEVENT\r\nUID:from-phone-test\r\nDTSTAMP:20260101T000000Z\r\nDTSTART;VALUE=DATE:{day}\r\nSUMMARY:Made in the calendar\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    );
+    let out = std::process::Command::new("curl")
+        .args(["-s", "-o", "/dev/null", "-w", "%{http_code}", "-u", &format!("{user}:{password}"), "-X", "PUT", "-H", "Content-Type: text/calendar", "--data-binary", &body])
+        .arg(format!("{}from-phone-test.ics", cal.url))
+        .output()
+        .unwrap();
+    assert!(String::from_utf8_lossy(&out.stdout).starts_with('2'));
+    // Shown beside the tasks first…
+    app.calendar_sync_now();
+    assert!(wait(&|| app.calendar_sync_events().contains("Made in the calendar")));
+    // …and a task once every event is one.
+    let mut o = app.calendar_options();
+    o.events_as_tasks = true;
+    app.set_calendar_options(o);
+    app.calendar_sync_now();
+    assert!(wait(&|| app
+        .tasks("upcoming".into(), false)
+        .iter()
+        .flat_map(|s| s.tasks.iter())
+        .any(|t| t.title == "Made in the calendar")));
+
+    // Off screen, sync stops; removing forgets it.
+    app.set_active(false);
+    assert!(!app.calendar_syncs()[0].running);
+    app.calendar_remove(syncs[0].id.clone());
+    assert!(app.calendar_syncs().is_empty());
+    assert!(app.task(id).is_some());
+}

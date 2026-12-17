@@ -26,6 +26,8 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
 
+mod calendar;
+pub use calendar::*;
 mod more;
 mod share;
 pub use share::*;
@@ -304,6 +306,8 @@ struct State {
     tracker: Tracker,
     sync: Option<net::Sync>,
     cloud: Option<cloud::Sync>,
+    /// Calendar sync (Google Calendar, CalDAV), while the app is on screen.
+    calendar: cloud::calsync::Syncs,
     /// Shared projects, while the app is on screen.
     shares: Shares,
     /// A Dropbox sign-in waiting for the code Dropbox shows.
@@ -331,6 +335,8 @@ impl State {
             cloud.publish(&self.data);
         }
         self.shares.publish(&self.data);
+        self.calendar
+            .publish(&self.data, Local::now().date_naive());
         if let Err(e) = self.store.save(&self.data) {
             self.note = Some(tf!("Could not save: {error}", error = e));
         }
@@ -426,11 +432,13 @@ impl State {
                 cloud.publish(&self.data);
             }
             self.shares.publish(&self.data);
+            self.calendar
+                .publish(&self.data, Local::now().date_naive());
             if let Err(e) = self.store.save(&self.data) {
                 self.note = Some(tf!("Could not save: {error}", error = e));
             }
         }
-        changed
+        changed | self.calendar_tick()
     }
 
     fn row(&self, t: &Task, depth: u32, list_project: Option<&str>, today: NaiveDate) -> TaskRow {
@@ -821,6 +829,7 @@ impl Dolisty {
             tracker,
             sync: None,
             cloud: None,
+            calendar: Default::default(),
             shares: Shares::default(),
             pkce: None,
             history: History::default(),

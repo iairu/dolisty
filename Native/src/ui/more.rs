@@ -1245,7 +1245,6 @@ impl App {
             export_ics = true;
         }
 
-        #[cfg(not(target_arch = "wasm32"))]
         self.settings_caldav(ui);
         let s = &mut self.data.settings;
 
