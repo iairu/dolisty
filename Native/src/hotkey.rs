@@ -489,7 +489,7 @@ mod linux_tray {
                 let (width, height) = img.dimensions();
                 let mut data = img.into_raw();
                 // RGBA to ARGB.
-                for px in data.chunks_exact_mut(4) {
+                for px in data.as_chunks_mut::<4>().0 {
                     px.rotate_right(1);
                 }
                 ksni::Icon {
