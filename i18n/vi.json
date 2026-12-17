@@ -1153,5 +1153,7 @@
   "Export selected to CSV": "Xuất mục đã chọn sang CSV",
   "No tasks to export in this view.": "Không có công việc nào để xuất trong chế độ xem này.",
   "Save the selected tasks as a CSV file": "Lưu các công việc đã chọn thành tệp CSV",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Lưu các công việc của chế độ xem này, hoặc chỉ những công việc đã chọn, thành tệp CSV theo thứ tự hiển thị"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Lưu các công việc của chế độ xem này, hoặc chỉ những công việc đã chọn, thành tệp CSV theo thứ tự hiển thị",
+  "Added \"{title}\".": "Đã thêm \"{title}\".",
+  "Open Dolisty once to see today's tasks here.": "Mở Dolisty một lần để xem việc hôm nay tại đây."
 }

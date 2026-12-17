@@ -109,6 +109,7 @@
 "search" = "Sök";
 "search_hint" = "Sök uppgifter";
 "settings" = "Inställningar";
+"shortcut_added" = "La till \"%1$@\".";
 "show_completed" = "Visa slutförda uppgifter";
 "sign_in_again" = "Logga in igen";
 "sign_in_dropbox" = "Logga in med Dropbox";
@@ -146,3 +147,4 @@
 "widget_description" = "Dagens uppgifter. Tryck på cirkeln för att slutföra en, + för att lägga till.";
 "widget_empty" = "Inget kvar för idag.";
 "widget_name" = "Dolisty: Idag";
+"widget_open_app" = "Öppna Dolisty en gång för att se dagens uppgifter här.";

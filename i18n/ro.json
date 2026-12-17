@@ -1271,5 +1271,7 @@
   "Export selected to CSV": "Exportați selecția în CSV",
   "No tasks to export in this view.": "Nu există sarcini de exportat în această vizualizare.",
   "Save the selected tasks as a CSV file": "Salvați sarcinile selectate ca fișier CSV",
-  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Salvați sarcinile acestei vizualizări, sau doar pe cele selectate, ca fișier CSV în ordinea afișată"
+  "Save the tasks of this view, or only the selected ones, as a CSV file in the order shown": "Salvați sarcinile acestei vizualizări, sau doar pe cele selectate, ca fișier CSV în ordinea afișată",
+  "Added \"{title}\".": "Adăugată „{title}”.",
+  "Open Dolisty once to see today's tasks here.": "Deschide Dolisty o dată ca să vezi aici sarcinile de azi."
 }

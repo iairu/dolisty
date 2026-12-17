@@ -109,6 +109,7 @@
 "search" = "搜尋";
 "search_hint" = "搜尋任務";
 "settings" = "設定";
+"shortcut_added" = "已新增「%1$@」。";
 "show_completed" = "顯示已完成的任務";
 "sign_in_again" = "重新登入";
 "sign_in_dropbox" = "使用 Dropbox 登入";
@@ -146,3 +147,4 @@
 "widget_description" = "今天的任務。點圓圈完成，點 + 新增。";
 "widget_empty" = "今天沒有剩下的任務。";
 "widget_name" = "Dolisty：今天";
+"widget_open_app" = "開啟一次 Dolisty，即可在此查看今天的工作。";

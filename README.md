@@ -439,7 +439,8 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Quick add from anywhere:** a global shortcut (Ctrl+Alt+Space by default) brings up quick add over whatever you are doing.
 * **Save from other apps:** Settings → Save from other apps copies a *Save to Dolisty* bookmark: click it in any browser and the page, its link and any selected text land in the Inbox of the Windows, Linux, Mac or web app (through `dolisty:add?title=…&url=…&text=…` links, which scripts can open too, and which start Dolisty when it is closed). Emails saved as `.eml` files can be dropped on the window. On a Mac, an `.eml` can also be opened with Dolisty from Finder or dropped on its Dock icon, and *Save to Dolisty* in any app's Services menu (or right-click menu) saves the selected text. On Android, share a page, an email or a message to Dolisty; the installed web app takes shares too.
-* **Android widget:** today's tasks on the home screen; tap the circle to complete one, + to add one.
+* **Home screen widget** on Android and iPhone: today's tasks; tap the circle to complete one, + to add one. On iPhone also on the Lock Screen.
+* **Shortcuts and Siri** on iPhone: add a task, get today's tasks, complete a task or open Today from the Shortcuts app or by voice.
 * **Tray** on Windows: close Dolisty into the tray and keep getting reminders.
 * **Own title bar** with minimize, maximize and close, rounded corners on Windows 11, and the app icon in every size.
 * **Fits any window:** below 1100 points wide Dolisty switches to compact mode and folds the view options into one menu, and below 760 points the sidebar becomes a drawer.
