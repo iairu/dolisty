@@ -25,6 +25,10 @@ pub struct ShareUi {
     pub password: String,
     pub passphrase: String,
     pub show: bool,
+    /// The invitation link pasted to join.
+    pub invitation: String,
+    /// The WebDAV form is open (invitations are the default).
+    pub webdav: bool,
     /// The server check under way, and the share it is for.
     pub checking: Option<(Receiver<Result<(), String>>, ShareSettings)>,
     pub error: Option<String>,
@@ -33,7 +37,7 @@ pub struct ShareUi {
 impl App {
     /// Open the Share dialog for a project, filled in from the cloud
     /// sync's WebDAV sign-in when there is one.
-    pub(crate) fn open_share(&mut self, project_id: &str) {
+    pub fn open_share(&mut self, project_id: &str) {
         let c = &self.data.settings.cloud;
         let existing = self
             .data
@@ -45,6 +49,7 @@ impl App {
         self.share_ui = match existing {
             Some(s) => ShareUi {
                 open: Some(project_id.into()),
+                webdav: !cloud::invite::is_invitation(&s),
                 address: s.webdav_url,
                 user: s.webdav_user,
                 password: s.webdav_password,
@@ -155,6 +160,8 @@ impl App {
         self.settings_changed();
         self.toast(if joining {
             t("Joined. The project appears once it has been read.")
+        } else if cloud::invite::is_invitation(&settings) {
+            t("Invitation link copied. Send it to the people you want in this project.")
         } else {
             t("Shared. Send the others the address and the passphrase.")
         });
@@ -204,6 +211,16 @@ impl App {
         let mut close = false;
         let mut go = false;
         let mut stop = false;
+        let mut invite = false;
+        let mut join_link = false;
+        let mut copied = false;
+        let invited = self
+            .data
+            .settings
+            .shares
+            .iter()
+            .find(|s| !joining && s.project_id == project_id && cloud::invite::is_invitation(s))
+            .cloned();
         let waiting = self.share_ui.checking.is_some();
         let muted = |text: &str| {
             egui::RichText::new(text.to_string())
@@ -213,52 +230,86 @@ impl App {
         let response = egui::Modal::new(Id::unique("share-project")).show(ctx, |ui| {
             ui.set_width(520.0_f32.min(ctx.content_rect().width() - 56.0).max(200.0));
             ui.label(egui::RichText::new(&title).font(theme::display(18.0)));
-            super::widgets::link_label(ui, muted(if joining {
-                t("Paste the address and the passphrase the person who shared it sent you. You need a sign-in to the same WebDAV server or shared folder.")
-            } else {
-                t("Everyone who opens this project's file sees its tasks and sections and can change them. The file is encrypted with the passphrase, kept in a WebDAV folder you all can reach (a shared Nextcloud folder, a NAS and others). Your other projects are not shared.")
-            }));
-            ui.add_space(6.0);
-            egui::Grid::new("share-form")
-                .num_columns(2)
-                .spacing(vec2(16.0, 8.0))
-                .show(ui, |ui| {
-                    ui.label(t("File address"));
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.share_ui.address)
-                            .hint_text("https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty")
-                            .desired_width(340.0)
-                            .id(Id::unique("share-address")),
+            let link = invited.as_ref().and_then(cloud::invite::link);
+            if let Some(link) = &link {
+                // Shared by invitation: the link to pass on.
+                super::widgets::link_label(ui, muted(t("Anyone with this link can open this project and change its tasks. Send it only to the people you want in it. The tasks are encrypted with the secret in the link; the relay on dolisty.app keeps only that encrypted copy.")));
+                ui.add_space(6.0);
+                let mut shown = link.clone();
+                ui.add(
+                    egui::TextEdit::singleline(&mut shown)
+                        .desired_width(f32::INFINITY)
+                        .font(egui::TextStyle::Monospace)
+                        .id(Id::unique("share-link")),
+                );
+            } else if joining && !self.share_ui.webdav {
+                super::widgets::link_label(ui, muted(t("Paste the invitation link someone sent you.")));
+                ui.add_space(6.0);
+                ui.add(
+                    egui::TextEdit::singleline(&mut self.share_ui.invitation)
+                        .hint_text("https://dolisty.app/join#…")
+                        .desired_width(f32::INFINITY)
+                        .id(Id::unique("share-invitation")),
+                );
+                if !self.share_ui.invitation.trim().is_empty()
+                    && cloud::invite::parse(&self.share_ui.invitation).is_none()
+                {
+                    ui.label(
+                        egui::RichText::new(t("That is not a Dolisty invitation link."))
+                            .color(p.accent_text),
                     );
-                    ui.end_row();
-                    ui.label(t("User name"));
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.share_ui.user)
-                            .desired_width(240.0)
-                            .id(Id::unique("share-user")),
-                    );
-                    ui.end_row();
-                    ui.label(t("App password"));
-                    ui.add(
-                        egui::TextEdit::singleline(&mut self.share_ui.password)
-                            .password(true)
-                            .desired_width(240.0)
-                            .id(Id::unique("share-password")),
-                    );
-                    ui.end_row();
-                    ui.label(t("Passphrase"));
-                    ui.horizontal(|ui| {
+                }
+            } else if !joining && !shared && !self.share_ui.webdav {
+                super::widgets::link_label(ui, muted(t("Create a link and send it to the people you want in this project. Whoever opens it sees its tasks and sections and can change them; your other projects are not shared. The tasks are encrypted on your device with a secret that only the link holds.")));
+            }
+            if self.share_ui.webdav {
+                super::widgets::link_label(ui, muted(if joining {
+                    t("Paste the address and the passphrase the person who shared it sent you. You need a sign-in to the same WebDAV server or shared folder.")
+                } else {
+                    t("Everyone who opens this project's file sees its tasks and sections and can change them. The file is encrypted with the passphrase, kept in a WebDAV folder you all can reach (a shared Nextcloud folder, a NAS and others). Your other projects are not shared.")
+                }));
+                ui.add_space(6.0);
+                egui::Grid::new("share-form")
+                    .num_columns(2)
+                    .spacing(vec2(16.0, 8.0))
+                    .show(ui, |ui| {
+                        ui.label(t("File address"));
                         ui.add(
-                            egui::TextEdit::singleline(&mut self.share_ui.passphrase)
-                                .password(!self.share_ui.show)
-                                .hint_text(t("At least 8 characters"))
-                                .desired_width(240.0)
-                                .id(Id::unique("share-passphrase")),
+                            egui::TextEdit::singleline(&mut self.share_ui.address)
+                                .hint_text("https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty")
+                                .desired_width(340.0)
+                                .id(Id::unique("share-address")),
                         );
-                        ui.checkbox(&mut self.share_ui.show, t("Show"));
+                        ui.end_row();
+                        ui.label(t("User name"));
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.share_ui.user)
+                                .desired_width(240.0)
+                                .id(Id::unique("share-user")),
+                        );
+                        ui.end_row();
+                        ui.label(t("App password"));
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.share_ui.password)
+                                .password(true)
+                                .desired_width(240.0)
+                                .id(Id::unique("share-password")),
+                        );
+                        ui.end_row();
+                        ui.label(t("Passphrase"));
+                        ui.horizontal(|ui| {
+                            ui.add(
+                                egui::TextEdit::singleline(&mut self.share_ui.passphrase)
+                                    .password(!self.share_ui.show)
+                                    .hint_text(t("At least 8 characters"))
+                                    .desired_width(240.0)
+                                    .id(Id::unique("share-passphrase")),
+                            );
+                            ui.checkbox(&mut self.share_ui.show, t("Show"));
+                        });
+                        ui.end_row();
                     });
-                    ui.end_row();
-                });
+            }
             if !joining && !members.is_empty() {
                 ui.add_space(4.0);
                 super::widgets::link_label(ui, muted(&tf!("Members: {names}", names = members.join(", "))));
@@ -287,13 +338,56 @@ impl App {
             }
             let pass_ok =
                 self.share_ui.passphrase.trim().chars().count() >= MIN_PASSPHRASE;
-            if !pass_ok && !self.share_ui.passphrase.is_empty() {
+            if self.share_ui.webdav && !pass_ok && !self.share_ui.passphrase.is_empty() {
                 ui.label(
                     egui::RichText::new(t("Use a passphrase of at least 8 characters."))
                         .color(p.accent_text),
                 );
             }
             ui.add_space(6.0);
+            if !self.share_ui.webdav {
+                ui.horizontal(|ui| {
+                    if let Some(link) = &link {
+                        if ui.button(t("Copy link")).clicked() {
+                            ui.ctx().copy_text(link.clone());
+                            copied = true;
+                        }
+                        if widgets::quiet_button(ui, &p, t("Stop sharing")).clicked() {
+                            stop = true;
+                        }
+                        if widgets::quiet_button(ui, &p, t("Close")).clicked() {
+                            close = true;
+                        }
+                    } else if joining {
+                        let ok = cloud::invite::parse(&self.share_ui.invitation).is_some();
+                        if ui.add_enabled(ok, egui::Button::new(t("Join"))).clicked() {
+                            join_link = true;
+                        }
+                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
+                            close = true;
+                        }
+                    } else {
+                        if ui.button(t("Create invitation link")).clicked() {
+                            invite = true;
+                        }
+                        if widgets::quiet_button(ui, &p, t("Cancel")).clicked() {
+                            close = true;
+                        }
+                    }
+                });
+                if link.is_none() && !shared {
+                    ui.add_space(4.0);
+                    let other = if joining {
+                        t("Join through a WebDAV folder instead…")
+                    } else {
+                        t("Use your own WebDAV folder instead…")
+                    };
+                    if widgets::quiet_button(ui, &p, other).clicked() {
+                        self.share_ui.webdav = true;
+                    }
+                }
+                return;
+            }
             ui.horizontal(|ui| {
                 let ready = pass_ok && !self.share_ui.address.trim().is_empty() && !waiting;
                 let label = if joining {
@@ -341,6 +435,33 @@ impl App {
             cloud::spawn(async move {
                 let _ = tx.send(cloud::webdav_check_file(folder, file, user, password).await);
             });
+        }
+        if invite {
+            let settings = cloud::invite::create(&project_id);
+            if let Some(link) = cloud::invite::link(&settings) {
+                ctx.copy_text(link);
+            }
+            self.add_share(settings);
+            // Keep the dialog open on the link.
+            self.open_share(&project_id);
+        }
+        if join_link {
+            if let Some(settings) = cloud::invite::parse(&self.share_ui.invitation) {
+                if self
+                    .data
+                    .settings
+                    .shares
+                    .iter()
+                    .any(|s| s.webdav_url == settings.webdav_url)
+                {
+                    self.share_ui.error = Some(t("You are already in this shared project.").into());
+                } else {
+                    self.add_share(settings);
+                }
+            }
+        }
+        if copied {
+            self.toast(t("Link copied."));
         }
         if stop {
             self.stop_share(&project_id);

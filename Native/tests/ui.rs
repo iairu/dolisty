@@ -1623,6 +1623,54 @@ fn a_subtask_dragged_out_of_its_parent_becomes_a_task_of_its_own() {
 }
 
 #[test]
+fn a_project_is_shared_and_joined_by_invitation_link() {
+    let mut t = start();
+    let id = t
+        .app()
+        .data
+        .tasks
+        .iter()
+        .find_map(|task| task.project_id.clone())
+        .unwrap();
+    t.app().open_share(&id);
+    t.steps();
+    assert!(t.has("Create invitation link"));
+    assert!(!t.has("File address"), "the WebDAV form waits behind a button");
+    t.click("Create invitation link");
+    let share = t.app().data.settings.shares[0].clone();
+    assert_eq!(share.project_id, id);
+    let link = dolisty::cloud::invite::link(&share).unwrap();
+    assert!(t.has("Copy link"), "the dialog stays open on the link");
+    t.click("Close");
+
+    // Someone else pastes it.
+    let mut other = start();
+    other.app().share_ui = dolisty::ui::share::ShareUi {
+        open: Some(String::new()),
+        ..Default::default()
+    };
+    other.steps();
+    assert!(other.has("Join"));
+    other.app().share_ui.invitation = format!("Join our project: {link}");
+    other.steps();
+    other.click("Join");
+    let joined = &other.app().data.settings.shares[0];
+    assert_eq!(joined.project_id, "", "the project is learnt from the file");
+    assert_eq!(joined.webdav_url, share.webdav_url);
+    assert_eq!(joined.passphrase, share.passphrase);
+
+    // The WebDAV way is still there.
+    t.app().open_share(&id);
+    t.steps();
+    t.click("Stop sharing");
+    assert!(t.app().data.settings.shares.is_empty());
+    t.app().open_share(&id);
+    t.steps();
+    t.click("Use your own WebDAV folder instead…");
+    assert!(t.has("File address"));
+}
+
+#[test]
 fn wont_do_closes_a_task_from_its_window_and_reopen_brings_it_back() {
     let mut t = start();
     t.click("Finish the brand book");

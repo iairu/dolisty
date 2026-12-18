@@ -58,7 +58,16 @@ class MainActivity : ComponentActivity() {
             state.drawerFirst = intent.getBooleanExtra(Demo.EXTRA_DRAWER, false)
             if (intent.getBooleanExtra(Demo.EXTRA_OPEN, false)) id?.let { state.openTask(it) }
         }
-        if (intent.action == Intent.ACTION_SEND) {
+        // An invitation link, opened or shared into Dolisty: the Join dialog.
+        val link = when (intent.action) {
+            Intent.ACTION_VIEW -> intent.dataString
+            Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)
+            else -> null
+        }
+        if (link != null && state.core.isInvitation(link)) {
+            state.invitation = link
+            state.sharing = ""
+        } else if (intent.action == Intent.ACTION_SEND) {
             val text = intent.getStringExtra(Intent.EXTRA_TEXT)
             val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)
             if (!subject.isNullOrBlank()) {

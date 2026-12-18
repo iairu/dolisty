@@ -1400,6 +1400,25 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func setReviewDay(day: UInt8) 
     
     /**
+     * Share a project by invitation: no WebDAV folder, only a link to send
+     * (kept, encrypted, by the relay on dolisty.app). Returns the link; an
+     * already shared project gives its current one.
+     */
+    func inviteToProject(projectId: String)  -> String?
+    
+    /**
+     * Whether some text holds a Dolisty invitation link (to enable Join).
+     */
+    func isInvitation(text: String)  -> Bool
+    
+    /**
+     * Join a shared project from an invitation link someone sent. The
+     * project appears once its file has been read. Returns an error, or
+     * `None`.
+     */
+    func joinInvitation(link: String)  -> String?
+    
+    /**
      * Everyone a task can be assigned to: you, the members of shared
      * projects and anyone assigned before.
      */
@@ -3490,6 +3509,49 @@ open func setReviewDay(day: UInt8)  {try! rustCall() {
 }
     
     /**
+     * Share a project by invitation: no WebDAV folder, only a link to send
+     * (kept, encrypted, by the relay on dolisty.app). Returns the link; an
+     * already shared project gives its current one.
+     */
+open func inviteToProject(projectId: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_invite_to_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(projectId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Whether some text holds a Dolisty invitation link (to enable Join).
+     */
+open func isInvitation(text: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_is_invitation(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Join a shared project from an invitation link someone sent. The
+     * project appears once its file has been read. Returns an error, or
+     * `None`.
+     */
+open func joinInvitation(link: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_join_invitation(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(link),uniffiCallStatus
+    )
+})
+}
+    
+    /**
      * Everyone a task can be assigned to: you, the members of shared
      * projects and anyone assigned before.
      */
@@ -5509,6 +5571,11 @@ public struct ShareInfo: Equatable, Hashable {
     public var address: String
     public var user: String
     public var members: [String]
+    /**
+     * The link to pass on, for a project shared by invitation; `None` for
+     * one shared through a WebDAV folder.
+     */
+    public var invitation: String?
     public var busy: Bool
     /**
      * "Last synced at 10:42:05."
@@ -5521,7 +5588,11 @@ public struct ShareInfo: Equatable, Hashable {
     public init(
         /**
          * Empty until a joined project has been read.
-         */projectId: String, projectName: String, address: String, user: String, members: [String], busy: Bool, 
+         */projectId: String, projectName: String, address: String, user: String, members: [String], 
+        /**
+         * The link to pass on, for a project shared by invitation; `None` for
+         * one shared through a WebDAV folder.
+         */invitation: String?, busy: Bool, 
         /**
          * "Last synced at 10:42:05."
          */lastSync: String?, error: String?) {
@@ -5530,6 +5601,7 @@ public struct ShareInfo: Equatable, Hashable {
         self.address = address
         self.user = user
         self.members = members
+        self.invitation = invitation
         self.busy = busy
         self.lastSync = lastSync
         self.error = error
@@ -5556,6 +5628,7 @@ public struct FfiConverterTypeShareInfo: FfiConverterRustBuffer {
                 address: FfiConverterString.read(from: &buf), 
                 user: FfiConverterString.read(from: &buf), 
                 members: FfiConverterSequenceString.read(from: &buf), 
+                invitation: FfiConverterOptionString.read(from: &buf), 
                 busy: FfiConverterBool.read(from: &buf), 
                 lastSync: FfiConverterOptionString.read(from: &buf), 
                 error: FfiConverterOptionString.read(from: &buf)
@@ -5568,6 +5641,7 @@ public struct FfiConverterTypeShareInfo: FfiConverterRustBuffer {
         FfiConverterString.write(value.address, into: &buf)
         FfiConverterString.write(value.user, into: &buf)
         FfiConverterSequenceString.write(value.members, into: &buf)
+        FfiConverterOptionString.write(value.invitation, into: &buf)
         FfiConverterBool.write(value.busy, into: &buf)
         FfiConverterOptionString.write(value.lastSync, into: &buf)
         FfiConverterOptionString.write(value.error, into: &buf)
@@ -8261,6 +8335,15 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_review_day() != 38918) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_invite_to_project() != 49890) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_is_invitation() != 15510) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_join_invitation() != 44146) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_people() != 61367) {

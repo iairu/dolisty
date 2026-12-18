@@ -14,6 +14,9 @@ pub struct ShareInfo {
     pub address: String,
     pub user: String,
     pub members: Vec<String>,
+    /// The link to pass on, for a project shared by invitation; `None` for
+    /// one shared through a WebDAV folder.
+    pub invitation: Option<String>,
     pub busy: bool,
     /// "Last synced at 10:42:05."
     pub last_sync: Option<String>,
@@ -71,6 +74,7 @@ impl Dolisty {
                     address: share.webdav_url.clone(),
                     user: share.webdav_user.clone(),
                     members: project.map(|p| p.members.clone()).unwrap_or_default(),
+                    invitation: cloud::invite::link(share),
                     busy: status.busy,
                     last_sync: status
                         .last_sync
@@ -134,6 +138,69 @@ impl Dolisty {
                 }
             }
         }
+        s.commit();
+        s.tick();
+        None
+    }
+
+    /// Share a project by invitation: no WebDAV folder, only a link to send
+    /// (kept, encrypted, by the relay on dolisty.app). Returns the link; an
+    /// already shared project gives its current one.
+    pub fn invite_to_project(&self, project_id: String) -> Option<String> {
+        let mut s = self.lock();
+        s.data.project(&project_id)?;
+        if let Some(existing) = s
+            .data
+            .settings
+            .shares
+            .iter()
+            .find(|x| x.project_id == project_id)
+        {
+            if let Some(link) = cloud::invite::link(existing) {
+                return Some(link);
+            }
+        }
+        let settings = cloud::invite::create(&project_id);
+        let link = cloud::invite::link(&settings);
+        let me = s.data.settings.your_name.trim().to_string();
+        let shares = &mut s.data.settings.shares;
+        shares.retain(|x| x.project_id != project_id);
+        shares.push(settings);
+        if !me.is_empty() {
+            if let Some(p) = s.data.projects.iter_mut().find(|p| p.id == project_id) {
+                if !p.members.iter().any(|m| m.eq_ignore_ascii_case(&me)) {
+                    p.members.push(me);
+                }
+            }
+        }
+        s.commit();
+        s.tick();
+        link
+    }
+
+    /// Whether some text holds a Dolisty invitation link (to enable Join).
+    pub fn is_invitation(&self, text: String) -> bool {
+        cloud::invite::parse(&text).is_some()
+    }
+
+    /// Join a shared project from an invitation link someone sent. The
+    /// project appears once its file has been read. Returns an error, or
+    /// `None`.
+    pub fn join_invitation(&self, link: String) -> Option<String> {
+        let Some(settings) = cloud::invite::parse(&link) else {
+            return Some(dolisty::i18n::t("That is not a Dolisty invitation link.").into());
+        };
+        let mut s = self.lock();
+        if s
+            .data
+            .settings
+            .shares
+            .iter()
+            .any(|x| x.webdav_url == settings.webdav_url)
+        {
+            return Some(dolisty::i18n::t("You are already in this shared project.").into());
+        }
+        s.data.settings.shares.push(settings);
         s.commit();
         s.tick();
         None

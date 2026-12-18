@@ -340,7 +340,7 @@ pub struct App {
     pub(crate) caldav_events:
         std::collections::HashMap<String, Vec<crate::core::model::CalendarEvent>>,
     pub(crate) shares: crate::cloud::shares::Shares,
-    pub(crate) share_ui: super::share::ShareUi,
+    pub share_ui: super::share::ShareUi,
     /// When the data file was last written by this window.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     pub(crate) file_written: Option<std::time::SystemTime>,

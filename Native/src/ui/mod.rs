@@ -26,7 +26,7 @@ mod planning;
 mod preview;
 pub mod reminder;
 mod review;
-mod share;
+pub mod share;
 mod sidebar;
 mod syncing;
 mod tasks;

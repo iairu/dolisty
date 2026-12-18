@@ -1,21 +1,30 @@
 <!--
 title: Shared projects
-seo: Share a project and assign tasks
-description: Share one Dolisty project with others through an encrypted file in a WebDAV folder you all reach. Assign tasks with +Name and see who commented.
+seo: Share a project by invitation and assign tasks
+description: Share one Dolisty project with others by sending a link. The tasks are encrypted on your devices; no account and no shared folder needed. Assign tasks with +Name.
 -->
-<p>A project can be shared with other people, each using their own Dolisty on any platform. There is still no Dolisty server and no account: the project lives in one encrypted file in a WebDAV folder every member can reach, such as a shared Nextcloud folder or a NAS. Your other projects are not shared.</p>
+<p>A project can be shared with other people, each using their own Dolisty on any platform. There is no account: you send an invitation link, and whoever opens it joins. The project's tasks are encrypted on each device with a secret that only the link holds, and kept by a small relay on dolisty.app that cannot read them. Your other projects are not shared. If you would rather keep the file on your own server, a WebDAV folder works too.</p>
 
-<h2>Share a project</h2>
+<h2>Invite people to a project</h2>
 <ol class="steps">
 <li>Set <span class="path">Settings → Shared projects → Your name</span>, so the others see who wrote a comment and who a task is for.</li>
-<li>Right-click the project in the sidebar and choose <span class="path">Share project…</span>.</li>
-<li>Type the <span class="path">File address</span> (for example <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; a folder address uses <code>dolisty.share</code> in it), your <span class="path">User name</span> and <span class="path">App password</span>, and a passphrase of at least 8 characters. Click <span class="path">Share</span>.</li>
-<li>Send the others the address and the passphrase, for example with <span class="path">Copy address</span>.</li>
+<li>Right-click the project in the sidebar (on a phone, open the project's menu) and choose <span class="path">Share project…</span>.</li>
+<li>Click <span class="path">Create invitation link</span>. The link is copied for you; on Android, <span class="path">Send link</span> opens the share sheet.</li>
+<li>Send it to the people you want in the project, in a chat or an email.</li>
 </ol>
+<p>Anyone in the project can pass the link on: <span class="path">Share project…</span> on a shared project shows it again. Keep it among the people you mean, since the link is the key.</p>
+
+<h2>Join with a link</h2>
+<ul>
+<li><b>Phone:</b> tap the link and choose <span class="path">Open in the Dolisty app</span>, or on Android open it with Dolisty. The Join window opens with the link filled in.</li>
+<li><b>Web app:</b> tap the link and choose <span class="path">Open in the web app</span>.</li>
+<li><b>Computer:</b> copy the link, then in <span class="path">Settings → Shared projects</span> click <span class="path">Join a shared project…</span>, paste it, and click <span class="path">Join</span>.</li>
+</ul>
+<p>The project appears once it has been read, usually within seconds.</p>
 <figure><img src="/assets/docs/settings-shared.webp" alt="Settings, Shared projects: Your name and Join a shared project" style="width:min(100%,820px)"></figure>
 
-<h2>Join a shared project</h2>
-<p>In <span class="path">Settings → Shared projects</span>, click <span class="path">Join a shared project…</span>, paste the address and the passphrase you were sent, sign in to the same WebDAV server, and click <span class="path">Join</span>. The project appears once it has been read.</p>
+<h2>Share through your own WebDAV folder</h2>
+<p>To keep the file on your own server instead (a shared Nextcloud folder or a NAS everyone can reach), choose <span class="path">Use your own WebDAV folder instead…</span> in the Share window. Type the <span class="path">File address</span> (for example <code>https://cloud.example.com/remote.php/dav/files/me/Shared/Party.dolisty</code>; a folder address uses <code>dolisty.share</code> in it), your <span class="path">User name</span> and <span class="path">App password</span>, and a passphrase of at least 8 characters, then send the others the address and the passphrase. They join with <span class="path">Join through a WebDAV folder instead…</span> and need a sign-in to the same server. Dropbox app folders cannot be shared.</p>
 
 <h2>Assign tasks</h2>
 <ul>
@@ -26,9 +35,10 @@ description: Share one Dolisty project with others through an encrypted file in 
 
 <h2>How it works</h2>
 <ul>
-<li>Only that project's tasks, sections and comments go into the file, encrypted like <a href="/docs/sync/cloud-sync">cloud sync</a>.</li>
+<li>Only that project's tasks, sections and comments go into the file, encrypted like <a href="/docs/sync/cloud-sync">cloud sync</a> (ChaCha20-Poly1305).</li>
+<li>An invitation link looks like <code>https://dolisty.app/join#…</code>. Browsers never send the part after <code>#</code> to a server, so the secret stays on the devices. The apps show the relay only a token made from the secret (SHA-256), which opens the file's storage but cannot decrypt it.</li>
+<li>The relay keeps one encrypted file per shared project and nothing else: no names, no list of members, no account.</li>
 <li>Each change is merged task by task (the newest edit wins). Deletions stay inside the project, and a task moved out of it leaves the others' copies.</li>
 <li>Sharing runs while the app is open, and on the phones while it is on screen.</li>
-<li><span class="path">Stop sharing</span> in the project's sharing settings leaves the shared file; the tasks stay on your device.</li>
-<li>Dropbox app folders cannot be shared, so sharing needs WebDAV.</li>
+<li><span class="path">Stop sharing</span> leaves the shared project on this device; the tasks stay. Anyone who still has the link can keep using it, so to shut others out, stop sharing and invite the people you want again with a new link.</li>
 </ul>

@@ -28,6 +28,8 @@ final class AppModel: ObservableObject {
     @Published var selectedTask: String?
     /// A task opened from a reminder, shown over everything on iOS.
     @Published var sheetTask: String?
+    /// An invitation link opened (dolisty://join#…), for the Join sheet.
+    @Published var joining: ShareTarget?
     /// A question before deleting (projects, many tasks).
     @Published var confirm: Confirm?
     /// "Plan my day" on screen.

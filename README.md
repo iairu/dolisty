@@ -333,7 +333,7 @@ This section is generated from `website/feature-gaps.html` by `node Scripts/webs
 * **Works without an account, data stays local:** Reminders works on-device without iCloud.
 * **Export and backups:** Dolisty exports JSON, full CSV, .ics and a dashed text list, with timed auto-export, and any view or selection exports to CSV in the order shown. To Do's export tool is promised before retirement.
 * **Import from other apps:** Dolisty imports Todoist, TickTick, any CSV (To Do and Outlook too), .ics, and pasted or saved dashed and indented lists.
-* **Sharing and assignees:** Dolisty shares a project through an encrypted file in a WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts or invitations, so every member needs a sign-in to that folder; Dropbox app folders cannot be shared.
+* **Sharing and assignees:** share a project by sending an invitation link (`dolisty.app/join#…`): members edit the same tasks, sections and comments, assign tasks with +Name and filter by "assigned to me". There are no accounts. The project is sealed on each device with the secret in the link, which never leaves the devices, and kept by a small relay on dolisty.app that holds only that encrypted file (`website/api/share.js`, on Vercel Blob; files unchanged for 12 months are deleted). A WebDAV folder everyone can reach (a shared Nextcloud folder, a NAS) still works instead of the relay.
 * **API, automation or integrations:** Dolisty has an Integrations page in the desktop and web app: one-click MCP setup for Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio, webhooks for Zapier, Make, n8n, IFTTT, Home Assistant, Slack and Discord, plus the command line and dolisty:add links. On iPhone, Shortcuts and Siri can add, list and complete tasks. Todoist and TickTick have APIs and MCP servers. Things has a URL scheme and Shortcuts.
 * **Command line:** Dolisty installs a dolisty command (add, list, done, import, export) that PowerShell, Terminal and Linux shells find, and Settings has a button that adds or repairs it. Todoist has the official td command and Notion a Notion CLI in beta. The others have only third-party tools.
 * **Widgets, tray or menu bar:** Dolisty has a Today widget on Android and iPhone home screens and the iPhone Lock Screen, a tray icon on Windows and Linux, and a menu bar icon on Mac. Opening Dolisty again brings the running window forward from the tray.
@@ -738,7 +738,6 @@ Next:
 * Publishing the first release (`dolisty-v0.3.0`) with desktop installers, the APK and the `.ipa`.
 * Signed phone builds: Google Play, and TestFlight or the App Store.
 * A notarized macOS `.dmg`, once there is a Developer ID.
-* Sharing by invitation, without a folder every member has to reach.
 
 ## Repository layout
 

@@ -1549,5 +1549,17 @@
     "{n} po termínu",
     "{n} po termínu",
     "{n} po termínu"
-  ]
+  ],
+  "Anyone with this link can open this project and change its tasks. Send it only to the people you want in it. The tasks are encrypted with the secret in the link; the relay on dolisty.app keeps only that encrypted copy.": "Kdokoli s tímto odkazem může otevřít tento projekt a měnit jeho úkoly. Pošlete ho jen lidem, které v něm chcete mít. Úkoly jsou šifrované tajemstvím v odkazu; prostředník na dolisty.app uchovává jen tuto šifrovanou kopii.",
+  "Create a link and send it to the people you want in this project. Whoever opens it sees its tasks and sections and can change them; your other projects are not shared. The tasks are encrypted on your device with a secret that only the link holds.": "Vytvořte odkaz a pošlete ho lidem, které chcete mít v tomto projektu. Kdo ho otevře, uvidí jeho úkoly a sekce a může je měnit; vaše ostatní projekty se nesdílejí. Úkoly se šifrují ve vašem zařízení tajemstvím, které má jen odkaz.",
+  "Create invitation link": "Vytvořit odkaz s pozvánkou",
+  "Invitation link": "Odkaz s pozvánkou",
+  "Invitation link copied. Send it to the people you want in this project.": "Odkaz s pozvánkou je zkopírovaný. Pošlete ho lidem, které chcete mít v tomto projektu.",
+  "Join through a WebDAV folder instead…": "Raději se připojit přes složku WebDAV…",
+  "Link copied.": "Odkaz je zkopírovaný.",
+  "Paste the invitation link someone sent you.": "Vložte odkaz s pozvánkou, který vám někdo poslal.",
+  "Send link": "Poslat odkaz",
+  "That is not a Dolisty invitation link.": "To není odkaz s pozvánkou do Dolisty.",
+  "Use your own WebDAV folder instead…": "Raději použít vlastní složku WebDAV…",
+  "You are already in this shared project.": "V tomto sdíleném projektu už jste."
 }

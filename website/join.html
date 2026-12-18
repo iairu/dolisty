@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a shared project · Dolisty</title>
+<meta name="description" content="Someone invited you to a shared project in Dolisty, the free, open-source to-do app.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8321F">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dolisty">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Join a shared project · Dolisty">
+<meta property="og:description" content="Someone invited you to a shared project in Dolisty, the free, open-source to-do app.">
+<meta property="og:image" content="https://dolisty.app/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dolisty: Finishing should feel like something. A free, open-source to-do list app shown on its Today view.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Join a shared project · Dolisty">
+<meta name="twitter:description" content="Someone invited you to a shared project in Dolisty, the free, open-source to-do app.">
+<meta name="twitter:image" content="https://dolisty.app/assets/og.png">
+<meta name="twitter:image:alt" content="Dolisty: Finishing should feel like something. A free, open-source to-do list app shown on its Today view.">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M64 66 L98 4.8" stroke="#000" stroke-width="23"/></mask><symbol id="mark" viewBox="0 0 120 120"><circle cx="56" cy="70" r="34" fill="none" stroke="var(--red)" stroke-width="12" mask="url(#gap)"/><path d="M40 63 L54 84 L94 12" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<header class="top"><div class="wrap"><a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="wm"><b>do</b>listy</span></a><nav aria-label="Site"><a href="/#features" class="opt">Features</a><a href="/#compare">Compare</a><a href="/docs">Docs</a><a href="/#faq">FAQ</a><a href="/feature-gaps" class="opt">Feature gaps</a><a href="https://github.com/iairu/dolisty" class="opt">GitHub</a></nav><a class="btn primary small" href="/#download">Download</a></div></header>
+<main><div class="wrap"><section class="hero" style="min-height:52vh;justify-content:center">
+  <div class="eyebrow">Invitation</div>
+  <h1>You're invited to a shared project.</h1>
+  <p class="lead" id="join-lead">On your phone, open it in the Dolisty app. On a computer, copy this page's link and paste it in Dolisty under <b>Settings → Shared projects → Join a shared project</b>, or open it in the web app.</p>
+  <div class="ctas"><a class="btn primary" id="join-app" href="dolisty://join">Open in the Dolisty app</a><a class="btn ghost" id="join-web" href="/app/">Open in the web app</a><button class="btn ghost" id="join-copy" type="button">Copy the invitation link</button><a class="btn ghost" href="/#download">Get Dolisty</a></div>
+  <p class="lead" style="font-size:15px">The tasks are encrypted on each device with the secret in this link. The relay on dolisty.app keeps only an encrypted copy it cannot read. Anyone with the link can join, so keep it among the people you mean.</p>
+</section></div></main>
+<script>
+(function () {
+  var code = location.hash.replace(/^#/, "");
+  var ok = /^[A-Za-z0-9_-]{16,86}\.[A-Za-z0-9_-]{32,86}$/.test(code);
+  if (!ok) {
+    document.getElementById("join-lead").textContent = "This invitation link is incomplete. Ask for the whole link again: it ends with a long code after the # sign.";
+    document.getElementById("join-web").style.display = "none";
+    document.getElementById("join-app").style.display = "none";
+    document.getElementById("join-copy").style.display = "none";
+    return;
+  }
+  document.getElementById("join-web").href = "/app/#join=" + code;
+  document.getElementById("join-app").href = "dolisty://join#" + code;
+  document.getElementById("join-copy").addEventListener("click", function () {
+    var b = this;
+    navigator.clipboard.writeText(location.href).then(function () { b.textContent = "Copied"; });
+  });
+})();
+</script>
+<footer><div class="wrap"><a class="lockup" href="/" aria-label="Dolisty home"><svg class="mark" aria-hidden="true" style="width:22px;height:22px;margin-top:-4px"><use href="#mark"/></svg><span class="wm" style="font-size:18px"><b>do</b>listy</span></a><span>Free and open source under the MIT license. Other apps are named only for comparison and belong to their owners.</span><nav aria-label="Footer"><a href="https://github.com/iairu/dolisty">GitHub</a><a href="https://github.com/iairu/dolisty/releases">Releases</a><a href="/docs">Docs</a><a href="https://github.com/iairu/dolisty/issues/new/choose">Get help</a><a href="/feature-gaps">Feature gaps</a><a href="/letters/not-the-best">Open letters</a><a href="/brand">Brand</a><a href="/trust">Privacy &amp; trust</a></nav><nav aria-label="Comparisons" class="vs-links"><span>Compare:</span><a href="/vs/todoist">vs Todoist</a><a href="/vs/ticktick">vs TickTick</a><a href="/vs/microsoft-to-do">vs Microsoft To Do</a><a href="/vs/things-3">vs Things 3</a><a href="/vs/any-do">vs Any.do</a></nav></div></footer>
+</body>
+</html>

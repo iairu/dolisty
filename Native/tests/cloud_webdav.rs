@@ -111,12 +111,6 @@ fn two_devices_meet_in_the_same_folder() {
 /// their tasks stay their own.
 #[test]
 fn two_people_share_a_project() {
-    use dolisty::cloud::shares::Shares;
-    use dolisty::core::model::ShareSettings;
-    use dolisty::core::ops::AddContext;
-    use dolisty::core::parser;
-    use std::sync::Arc;
-
     let Ok(folder) = std::env::var("DOLISTY_WEBDAV_TEST") else {
         return;
     };
@@ -124,6 +118,43 @@ fn two_people_share_a_project() {
     let _ = std::process::Command::new("curl")
         .args(["-s", "-o", "/dev/null", "-X", "DELETE", &address])
         .status();
+    share_party(|project_id| dolisty::core::model::ShareSettings {
+        project_id: project_id.into(),
+        webdav_url: address.clone(),
+        passphrase: "party passphrase".into(),
+        ..Default::default()
+    });
+}
+
+/// The same through an invitation link and the relay (`website/api/share.js`),
+/// run locally: `DOLISTY_RELAY_TEST=http://127.0.0.1:8098/api/share`
+/// (see `Scripts/test_share_relay.mjs`).
+#[test]
+fn two_people_share_by_invitation() {
+    use dolisty::cloud::invite;
+    let Ok(relay) = std::env::var("DOLISTY_RELAY_TEST") else {
+        return;
+    };
+    let mut made = invite::create("");
+    let link = invite::link(&made).unwrap();
+    made.webdav_url = made.webdav_url.replace(invite::RELAY, &relay);
+    share_party(|project_id| {
+        let mut s = if project_id.is_empty() {
+            invite::parse(&link).unwrap()
+        } else {
+            made.clone()
+        };
+        s.project_id = project_id.into();
+        s.webdav_url = s.webdav_url.replace(invite::RELAY, &relay);
+        s
+    });
+}
+
+fn share_party(share: impl Fn(&str) -> dolisty::core::model::ShareSettings) {
+    use dolisty::cloud::shares::Shares;
+    use dolisty::core::ops::AddContext;
+    use dolisty::core::parser;
+    use std::sync::Arc;
     let now = chrono::Local::now().naive_local();
     let add = |d: &mut AppData, text: &str| {
         d.add_parsed(parser::parse(text, now), &AddContext::default())
@@ -135,12 +166,6 @@ fn two_people_share_a_project() {
     add(&mut ondrej, "Book venue +Anna #Party");
     add(&mut ondrej, "Private errand #Home");
     let party = ondrej.project_by_name("Party").unwrap().id.clone();
-    let share = |project_id: &str| ShareSettings {
-        project_id: project_id.into(),
-        webdav_url: address.clone(),
-        passphrase: "party passphrase".into(),
-        ..Default::default()
-    };
     ondrej.settings.shares.push(share(&party));
     let mut anna = AppData::default();
     dolisty::core::store::normalise(&mut anna);
