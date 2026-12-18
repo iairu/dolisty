@@ -150,7 +150,9 @@ pub fn next_after(rule: &RecurrenceRule, from: NaiveDateTime) -> Option<NaiveDat
 /// The first day on or after `from` that the rule lands on: where a new
 /// repeating task starts ("every 2nd Tuesday" typed on a Monday).
 pub fn first_on_or_after(rule: &RecurrenceRule, from: NaiveDate) -> NaiveDate {
-    let start = (from - Duration::days(1)).and_hms_opt(12, 0, 0).unwrap_or_default();
+    let start = (from - Duration::days(1))
+        .and_hms_opt(12, 0, 0)
+        .unwrap_or_default();
     if is_monthly_pattern(rule) {
         return next_after(rule, start).map(|d| d.date()).unwrap_or(from);
     }
@@ -185,7 +187,11 @@ pub fn next_date(task: &Task, now: NaiveDateTime) -> Option<NaiveDateTime> {
     match due_moment(task).filter(|_| rule.from_due_date) {
         Some(due) => {
             let mut next = next_after(rule, due)?;
-            let floor = if is_hourly(rule) { now } else { now.date().and_hms_opt(0, 0, 0)? };
+            let floor = if is_hourly(rule) {
+                now
+            } else {
+                now.date().and_hms_opt(0, 0, 0)?
+            };
             for _ in 0..10_000 {
                 if next >= floor {
                     break;
@@ -202,10 +208,7 @@ pub fn next_date(task: &Task, now: NaiveDateTime) -> Option<NaiveDateTime> {
 /// this one. The deadline keeps its distance. Returns the new date, or
 /// `None` when the task does not repeat or the rule has ended.
 pub fn skip(task: &mut Task) -> Option<NaiveDate> {
-    let rule = task
-        .recurrence_rule
-        .clone()
-        .filter(|_| task.is_recurring)?;
+    let rule = task.recurrence_rule.clone().filter(|_| task.is_recurring)?;
     let due = due_moment(task)?;
     let next = next_after(&rule, due)?;
     if let (Some(deadline), Some(old)) = (task.deadline, task.due_date) {
@@ -402,13 +405,13 @@ fn parse_monthly(s: &str) -> Option<RecurrenceRule> {
         // "every 15th", "every last day".
         None | Some("day") => {
             let day = if n < 0 { 31 } else { n };
-            (1..=31).contains(&day).then(|| RecurrenceRule {
+            (1..=31).contains(&day).then_some(RecurrenceRule {
                 day_of_month: Some(day as u8),
                 ..monthly
             })
         }
         Some("workday" | "weekday" | "business day") => {
-            ((-1..=23).contains(&n) && n != 0).then(|| RecurrenceRule {
+            ((-1..=23).contains(&n) && n != 0).then_some(RecurrenceRule {
                 workday_of_month: Some(n),
                 ..monthly
             })
@@ -491,8 +494,28 @@ fn describe_day_in_month(rule: &RecurrenceRule) -> String {
         };
     }
     if let (Some(n), Some(&d)) = (rule.week_of_month, rule.days_of_week.first()) {
-        let mut day = DAY_FULL.get(d as usize).map(|s| t(s)).unwrap_or("").to_string();
-        if !matches!(crate::i18n::current().code, "en" | "de") {
+        let mut day = DAY_FULL
+            .get(d as usize)
+            .map(|s| t(s))
+            .unwrap_or("")
+            .to_string();
+        // Weekday names are written small inside a sentence in these.
+        if matches!(
+            crate::i18n::current().code,
+            "sk" | "cs"
+                | "pl"
+                | "ru"
+                | "uk"
+                | "es"
+                | "fr"
+                | "it"
+                | "pt-BR"
+                | "ro"
+                | "hu"
+                | "tr"
+                | "nl"
+                | "sv"
+        ) {
             day = day.to_lowercase();
         }
         return match n {
@@ -698,22 +721,45 @@ mod tests {
         assert_eq!(second_tue.week_of_month, Some(2));
         assert_eq!(second_tue.days_of_week, vec![2]);
         // 8 Dec 2026 is the 2nd Tuesday; from it, the next is 12 Jan 2027.
-        assert_eq!(next_after(&second_tue, noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 8));
-        assert_eq!(next_after(&second_tue, noon(2026, 12, 8)).unwrap().date(), day(2027, 1, 12));
+        assert_eq!(
+            next_after(&second_tue, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 8)
+        );
+        assert_eq!(
+            next_after(&second_tue, noon(2026, 12, 8)).unwrap().date(),
+            day(2027, 1, 12)
+        );
         let last_fri = rule("every last friday of the month");
-        assert_eq!(next_after(&last_fri, noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 25));
+        assert_eq!(
+            next_after(&last_fri, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 25)
+        );
         let last_workday = rule("every last workday");
         assert_eq!(last_workday.workday_of_month, Some(-1));
         // 31 Jan 2027 is a Sunday: the last workday is Friday the 29th.
-        assert_eq!(next_after(&last_workday, noon(2027, 1, 2)).unwrap().date(), day(2027, 1, 29));
+        assert_eq!(
+            next_after(&last_workday, noon(2027, 1, 2)).unwrap().date(),
+            day(2027, 1, 29)
+        );
         let first_workday = rule("every first workday");
         // 1 May 2027 is a Saturday: Monday the 3rd.
-        assert_eq!(next_after(&first_workday, noon(2027, 4, 20)).unwrap().date(), day(2027, 5, 3));
+        assert_eq!(
+            next_after(&first_workday, noon(2027, 4, 20))
+                .unwrap()
+                .date(),
+            day(2027, 5, 3)
+        );
         let fifteenth = rule("monthly on the 15th");
         assert_eq!(fifteenth.day_of_month, Some(15));
-        assert_eq!(next_after(&fifteenth, noon(2026, 12, 20)).unwrap().date(), day(2027, 1, 15));
+        assert_eq!(
+            next_after(&fifteenth, noon(2026, 12, 20)).unwrap().date(),
+            day(2027, 1, 15)
+        );
         let last_day = rule("every last day of the month");
-        assert_eq!(next_after(&last_day, noon(2027, 2, 1)).unwrap().date(), day(2027, 2, 28));
+        assert_eq!(
+            next_after(&last_day, noon(2027, 2, 1)).unwrap().date(),
+            day(2027, 2, 28)
+        );
         assert_eq!(rule("every month on the 3rd").day_of_month, Some(3));
         // Every other day, not a day of the month.
         assert_eq!(rule("every 2nd day").custom_unit, Some(Unit::Days));
@@ -721,13 +767,25 @@ mod tests {
         assert!(parse_recurrence("every 6th tuesday").is_none_or(|r| r.week_of_month.is_none()));
         // A fifth Tuesday only some months have.
         let fifth = rule("every 5th tuesday");
-        assert_eq!(next_after(&fifth, noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 29));
-        assert_eq!(next_after(&fifth, noon(2026, 12, 29)).unwrap().date(), day(2027, 3, 30));
+        assert_eq!(
+            next_after(&fifth, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 29)
+        );
+        assert_eq!(
+            next_after(&fifth, noon(2026, 12, 29)).unwrap().date(),
+            day(2027, 3, 30)
+        );
         assert_eq!(describe(&second_tue), "Monthly: 2nd Tuesday");
         assert_eq!(describe(&last_workday), "Monthly: last workday");
         assert_eq!(describe(&fifteenth), "Monthly: day 15");
-        assert_eq!(first_on_or_after(&second_tue, day(2026, 12, 8)), day(2026, 12, 8));
-        assert_eq!(first_on_or_after(&second_tue, day(2026, 12, 9)), day(2027, 1, 12));
+        assert_eq!(
+            first_on_or_after(&second_tue, day(2026, 12, 8)),
+            day(2026, 12, 8)
+        );
+        assert_eq!(
+            first_on_or_after(&second_tue, day(2026, 12, 9)),
+            day(2027, 1, 12)
+        );
     }
 
     #[test]
@@ -737,20 +795,38 @@ mod tests {
         t.recurrence_rule = Some(rule("monthly"));
         t.due_date = Some(day(2026, 12, 1));
         // Ticked off late: after completion, a month from then.
-        assert_eq!(next_date(&t, noon(2026, 12, 5)).unwrap().date(), day(2027, 1, 5));
+        assert_eq!(
+            next_date(&t, noon(2026, 12, 5)).unwrap().date(),
+            day(2027, 1, 5)
+        );
         t.recurrence_rule.as_mut().unwrap().from_due_date = true;
         // Fixed: a month from the due date.
-        assert_eq!(next_date(&t, noon(2026, 12, 5)).unwrap().date(), day(2027, 1, 1));
+        assert_eq!(
+            next_date(&t, noon(2026, 12, 5)).unwrap().date(),
+            day(2027, 1, 1)
+        );
         // Months behind: the first date that is not already past.
-        assert_eq!(next_date(&t, noon(2027, 3, 10)).unwrap().date(), day(2027, 4, 1));
+        assert_eq!(
+            next_date(&t, noon(2027, 3, 10)).unwrap().date(),
+            day(2027, 4, 1)
+        );
         // Done early: the schedule holds.
         let mut d = Task::new("Daily");
         d.is_recurring = true;
-        d.recurrence_rule = Some(RecurrenceRule { from_due_date: true, ..rule("daily") });
+        d.recurrence_rule = Some(RecurrenceRule {
+            from_due_date: true,
+            ..rule("daily")
+        });
         d.due_date = Some(day(2026, 12, 9));
-        assert_eq!(next_date(&d, noon(2026, 12, 7)).unwrap().date(), day(2026, 12, 10));
+        assert_eq!(
+            next_date(&d, noon(2026, 12, 7)).unwrap().date(),
+            day(2026, 12, 10)
+        );
         // Overdue since yesterday: today's is still to do.
-        assert_eq!(next_date(&d, noon(2026, 12, 10)).unwrap().date(), day(2026, 12, 10));
+        assert_eq!(
+            next_date(&d, noon(2026, 12, 10)).unwrap().date(),
+            day(2026, 12, 10)
+        );
     }
 
     #[test]

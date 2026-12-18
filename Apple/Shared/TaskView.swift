@@ -177,6 +177,23 @@ struct TaskView: View {
                 if repeatKey(task.repeat) == "custom" || customRepeatOpen {
                     RowWithIcon("") { CustomRepeatField(task: task) }
                 }
+                if task.repeat != nil {
+                    RowWithIcon("") {
+                        Toggle(T("Count from the due date, not from completion"), isOn: Binding(
+                            get: { task.repeatFromDue },
+                            set: { on in edit { _ = model.core.setRepeatFromDue(id: taskId, fromDue: on) } }
+                        ))
+                    }
+                    if task.dueDate != nil {
+                        RowWithIcon("forward.end") {
+                            Button(T("Skip this one")) {
+                                let next = model.core.skipOccurrence(id: taskId)
+                                model.changed()
+                                model.toast(next.map { T("Skipped. Next: {date}", ["date": $0]) } ?? T("This repeat has no next date."))
+                            }
+                        }
+                    }
+                }
                 RemindersRow(task: task)
                 DeadlineRows(task: task)
                 RowWithIcon("moon.zzz", tint: task.someday ? .indigo : nil) {

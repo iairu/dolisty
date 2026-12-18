@@ -464,13 +464,7 @@ pub static LEXICONS: &[Lexicon] = &[
         after_tomorrow: "i övermorgon|övermorgon",
         yesterday: "igår|i går",
         weekdays: [
-            "måndag",
-            "tisdag",
-            "onsdag",
-            "torsdag",
-            "fredag",
-            "lördag",
-            "söndag",
+            "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag",
         ],
         on: "på|nu på",
         next: "nästa|kommande",
@@ -632,13 +626,7 @@ pub static LEXICONS: &[Lexicon] = &[
         after_tomorrow: "après-demain|après demain|apres-demain",
         yesterday: "hier",
         weekdays: [
-            "lundi",
-            "mardi",
-            "mercredi",
-            "jeudi",
-            "vendredi",
-            "samedi",
-            "dimanche",
+            "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche",
         ],
         on: "le|ce",
         next: "",
@@ -874,18 +862,8 @@ pub static LEXICONS: &[Lexicon] = &[
         in_n: r"{n}\s+{u}\s+sonra",
         units: ["saat", "gün", "hafta", "ay", "yıl|sene"],
         months: [
-            "ocak",
-            "şubat",
-            "mart",
-            "nisan",
-            "mayıs",
-            "haziran",
-            "temmuz",
-            "ağustos",
-            "eylül",
-            "ekim",
-            "kasım",
-            "aralık",
+            "ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül",
+            "ekim", "kasım", "aralık",
         ],
         date: r"{d}\s+{m}",
         every_n: r"her\s+{n}\s+{u}",
@@ -1191,13 +1169,7 @@ pub static LEXICONS: &[Lexicon] = &[
         next_month: "来月",
         next_year: "来年",
         in_n: r"{n}\s*{u}後",
-        units: [
-            "時間",
-            "日",
-            "週間|週",
-            "ヶ月|か月|カ月|ヵ月",
-            "年",
-        ],
+        units: ["時間", "日", "週間|週", "ヶ月|か月|カ月|ヵ月", "年"],
         months: ["", "", "", "", "", "", "", "", "", "", "", ""],
         date: r"{mn}月{d}日",
         every_n: r"{n}\s*{u}(?:ごと|おき|毎)",
@@ -1341,10 +1313,7 @@ fn named(name: &str, alternation: &str) -> Option<String> {
 }
 
 fn group(names: &[(&str, &str)]) -> String {
-    let parts: Vec<String> = names
-        .iter()
-        .filter_map(|(n, a)| named(n, a))
-        .collect();
+    let parts: Vec<String> = names.iter().filter_map(|(n, a)| named(n, a)).collect();
     format!("(?:{})", parts.join("|"))
 }
 
@@ -1406,7 +1375,9 @@ impl Compiled {
                 .replace("{n}", num)
                 .replace("{u}", &unit_group(&lex.units)),
         );
-        let months = ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11"];
+        let months = [
+            "m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11",
+        ];
         let month_group = group(&months.iter().copied().zip(lex.months).collect::<Vec<_>>());
         let date = build(
             template(lex.date)
@@ -1508,7 +1479,9 @@ fn forward(today: NaiveDate, month: u32, day: u32) -> Option<NaiveDate> {
 }
 
 /// Of several matches, the one that starts first, and the longest of those.
-fn earliest<T>(found: impl IntoIterator<Item = Option<(Range<usize>, T)>>) -> Option<(Range<usize>, T)> {
+fn earliest<T>(
+    found: impl IntoIterator<Item = Option<(Range<usize>, T)>>,
+) -> Option<(Range<usize>, T)> {
     found
         .into_iter()
         .flatten()
@@ -1608,7 +1581,13 @@ pub fn find_repeat(text: &str, code: &str) -> Option<(Range<usize>, RecurrenceRu
     let every_n = c.every_n.as_ref().and_then(|re| {
         let m = re.captures(text)?;
         let n = number(m.name("n")?.as_str()).filter(|n| *n > 0)?;
-        let unit = [Unit::Hours, Unit::Days, Unit::Weeks, Unit::Months, Unit::Years][which(&m, "u", 5)?];
+        let unit = [
+            Unit::Hours,
+            Unit::Days,
+            Unit::Weeks,
+            Unit::Months,
+            Unit::Years,
+        ][which(&m, "u", 5)?];
         Some((
             m.get(0)?.range(),
             RecurrenceRule {
@@ -1660,7 +1639,11 @@ mod tests {
 
     #[test]
     fn every_language_compiles() {
-        for code in crate::i18n::LANGS.iter().map(|l| l.code).filter(|c| *c != "en") {
+        for code in crate::i18n::LANGS
+            .iter()
+            .map(|l| l.code)
+            .filter(|c| *c != "en")
+        {
             assert!(COMPILED.contains_key(code), "no words for {code}");
             assert!(lexicon(code).is_some());
         }
@@ -1677,6 +1660,7 @@ mod tests {
         let in3 = day(12, 10);
         let christmas = day(12, 24);
         #[rustfmt::skip]
+        #[allow(clippy::type_complexity)]
         let cases: &[(&str, &str, &str, &str, &str, &str, &str, &str, &str)] = &[
             ("sk", "zajtra", "pozajtra", "v piatok", "o 3 dni", "24. decembra", "každý deň", "každé 2 týždne", "každý pondelok"),
             ("cs", "zítra", "pozítří", "v pátek", "za 3 dny", "24. prosince", "každý den", "každé 2 týdny", "každé pondělí"),
@@ -1709,10 +1693,22 @@ mod tests {
             assert_eq!(date(code, fri), friday, "{code} {fri}");
             assert_eq!(date(code, in_3), in3, "{code} {in_3}");
             assert_eq!(date(code, xmas), christmas, "{code} {xmas}");
-            assert_eq!(repeat(code, daily).frequency, Frequency::Daily, "{code} {daily}");
+            assert_eq!(
+                repeat(code, daily).frequency,
+                Frequency::Daily,
+                "{code} {daily}"
+            );
             let r = repeat(code, fortnight);
-            assert_eq!((r.interval, r.custom_unit), (Some(2), Some(Unit::Weeks)), "{code} {fortnight}");
-            assert_eq!(repeat(code, monday).days_of_week, vec![1], "{code} {monday}");
+            assert_eq!(
+                (r.interval, r.custom_unit),
+                (Some(2), Some(Unit::Weeks)),
+                "{code} {fortnight}"
+            );
+            assert_eq!(
+                repeat(code, monday).days_of_week,
+                vec![1],
+                "{code} {monday}"
+            );
         }
     }
 
@@ -1733,7 +1729,10 @@ mod tests {
     fn words_inside_other_words_are_not_dates() {
         assert!(find_date("pozajtrajší", today(), "sk").is_none());
         assert!(find_date("Morgenrot", today(), "de").is_none());
-        assert_eq!(find_date("koupit mléko zítra", today(), "cs").unwrap().0, 14..20);
+        assert_eq!(
+            find_date("koupit mléko zítra", today(), "cs").unwrap().0,
+            14..20
+        );
         assert_eq!(number("٣"), Some(3));
         assert_eq!(number("３"), Some(3));
         assert_eq!(date("ar", "بعد ٣ أيام"), day(12, 10));

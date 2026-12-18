@@ -162,7 +162,13 @@ impl State {
             .unwrap_or_default()
     }
 
-    fn calendar_account(&self, service: &str, server: &str, user: &str, password: &str) -> (Service, dav::Account) {
+    fn calendar_account(
+        &self,
+        service: &str,
+        server: &str,
+        user: &str,
+        password: &str,
+    ) -> (Service, dav::Account) {
         let service = service_of(service);
         // Google: the sign-in of a sync of the same account (made in the
         // desktop app and brought here by cloud sync), else an app password
@@ -218,7 +224,11 @@ impl Dolisty {
                     only_dated: c.only_dated,
                     running,
                     busy: status.busy,
-                    linked: if running { status.linked } else { c.links.len() } as u32,
+                    linked: if running {
+                        status.linked
+                    } else {
+                        c.links.len()
+                    } as u32,
                     last_sync: status
                         .last_sync
                         .map(|at| tf!("Last synced at {time}.", time = at.format("%H:%M:%S"))),
@@ -263,8 +273,18 @@ impl Dolisty {
             .collect();
         projects.sort();
         ids.extend(projects.into_iter().map(|(_, id)| id));
-        ids.extend(s.data.filters.iter().map(|f| View::Filter(f.id.clone()).sync_id()));
-        ids.extend(s.data.tags().into_iter().map(|(tag, _)| View::Tag(tag).sync_id()));
+        ids.extend(
+            s.data
+                .filters
+                .iter()
+                .map(|f| View::Filter(f.id.clone()).sync_id()),
+        );
+        ids.extend(
+            s.data
+                .tags()
+                .into_iter()
+                .map(|(tag, _)| View::Tag(tag).sync_id()),
+        );
         ids.into_iter()
             .map(|id| SyncView {
                 name: s.sync_view_name(&id),
@@ -284,7 +304,9 @@ impl Dolisty {
         password: String,
         google_ids: String,
     ) -> CalendarFound {
-        let (service, account) = self.lock().calendar_account(&service, &server, &user, &password);
+        let (service, account) = self
+            .lock()
+            .calendar_account(&service, &server, &user, &password);
         if account.user.is_empty() && service == Service::Google {
             return CalendarFound {
                 calendars: Vec::new(),
@@ -312,7 +334,11 @@ impl Dolisty {
                             todos: c.todos,
                         })
                         .collect(),
-                    home: if service == Service::Google { String::new() } else { home.unwrap_or_default() },
+                    home: if service == Service::Google {
+                        String::new()
+                    } else {
+                        home.unwrap_or_default()
+                    },
                     error: None,
                 }
             }
@@ -335,9 +361,16 @@ impl Dolisty {
         home: String,
         todos: bool,
     ) -> CalendarFound {
-        let (_, account) = self.lock().calendar_account(&service, &server, &user, &password);
+        let (_, account) = self
+            .lock()
+            .calendar_account(&service, &server, &user, &password);
         let kind = if todos { Kind::Todo } else { Kind::Event };
-        match pollster::block_on(dav::make_calendar(account, home.clone(), "Dolisty".into(), kind)) {
+        match pollster::block_on(dav::make_calendar(
+            account,
+            home.clone(),
+            "Dolisty".into(),
+            kind,
+        )) {
             Ok(c) => CalendarFound {
                 calendars: vec![CalendarChoice {
                     url: c.url,
@@ -377,7 +410,11 @@ impl Dolisty {
             return Some(text("Another sync already uses this calendar.").into());
         }
         let (service, account) = s.calendar_account(&service, &server, &user, &password);
-        let kind = if todos && calendar.todos { Kind::Todo } else { Kind::Event };
+        let kind = if todos && calendar.todos {
+            Kind::Todo
+        } else {
+            Kind::Event
+        };
         let cal = Calendar {
             url: calendar.url,
             name: calendar.name,
@@ -395,7 +432,13 @@ impl Dolisty {
     /// Turn a sync on or off; its calendar and links are kept.
     pub fn calendar_set_enabled(&self, id: String, enabled: bool) {
         let mut s = self.lock();
-        if let Some(c) = s.data.settings.calendar_syncs.iter_mut().find(|c| c.id == id) {
+        if let Some(c) = s
+            .data
+            .settings
+            .calendar_syncs
+            .iter_mut()
+            .find(|c| c.id == id)
+        {
             c.enabled = enabled;
         }
         s.data.settings.updated_at = Some(chrono::Utc::now());

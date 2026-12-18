@@ -72,7 +72,9 @@ pub fn rrule(rule: &RecurrenceRule) -> Option<String> {
             out += &format!(";BYDAY=MO,TU,WE,TH,FR;BYSETPOS={n}");
         } else if let (Some(n), Some(d)) = (
             rule.week_of_month,
-            rule.days_of_week.first().and_then(|d| names.get(*d as usize)),
+            rule.days_of_week
+                .first()
+                .and_then(|d| names.get(*d as usize)),
         ) {
             out += &format!(";BYDAY={n}{d}");
         } else if let Some(n) = rule.day_of_month {
@@ -365,7 +367,7 @@ pub fn rule_from(rrule: &str) -> Option<RecurrenceRule> {
                 ..RecurrenceRule::default()
             })
         } else if let (1, Some(n)) = (days.len(), week_of_month.or(set_pos)) {
-            ((n == -1 || (1..=5).contains(&n))).then(|| RecurrenceRule {
+            (n == -1 || (1..=5).contains(&n)).then(|| RecurrenceRule {
                 week_of_month: Some(n),
                 days_of_week: days.clone(),
                 ..RecurrenceRule::default()
@@ -381,7 +383,11 @@ pub fn rule_from(rrule: &str) -> Option<RecurrenceRule> {
         if let Some(rule) = pattern {
             let custom = interval > 1;
             return Some(RecurrenceRule {
-                frequency: if custom { Frequency::Custom } else { Frequency::Monthly },
+                frequency: if custom {
+                    Frequency::Custom
+                } else {
+                    Frequency::Monthly
+                },
                 interval: Some(interval),
                 custom_unit: custom.then_some(Unit::Months),
                 end_date: until,
@@ -574,8 +580,14 @@ mod tests {
         for (phrase, rrule_text) in [
             ("every 2nd tuesday", "FREQ=MONTHLY;INTERVAL=1;BYDAY=2TU"),
             ("every last friday", "FREQ=MONTHLY;INTERVAL=1;BYDAY=-1FR"),
-            ("every last workday", "FREQ=MONTHLY;INTERVAL=1;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1"),
-            ("monthly on the 15th", "FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=15"),
+            (
+                "every last workday",
+                "FREQ=MONTHLY;INTERVAL=1;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+            ),
+            (
+                "monthly on the 15th",
+                "FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=15",
+            ),
             ("every last day", "FREQ=MONTHLY;INTERVAL=1;BYMONTHDAY=-1"),
         ] {
             let rule = parse_recurrence(phrase).unwrap();
@@ -583,7 +595,10 @@ mod tests {
             assert_eq!(rule_from(rrule_text), Some(rule), "{phrase}");
         }
         let fourth = rule_from("FREQ=MONTHLY;BYDAY=TH;BYSETPOS=4").unwrap();
-        assert_eq!((fourth.week_of_month, fourth.days_of_week), (Some(4), vec![4]));
+        assert_eq!(
+            (fourth.week_of_month, fourth.days_of_week),
+            (Some(4), vec![4])
+        );
     }
 
     const SAMPLE: &str = "BEGIN:VCALENDAR\r\nX-WR-CALNAME:Work\r\nBEGIN:VEVENT\r\nUID:e1\r\nDTSTART:20261208T090000\r\nDTEND:20261208T103000\r\nSUMMARY:Stand-up\\, team\r\nLOCATION:Room 2\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:e2\r\nDTSTART;VALUE=DATE:20261224\r\nSUMMARY:Christmas Eve\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:e3\r\nDTSTART;TZID=Europe/Bratislava:20261207T180000\r\nDURATION:PT1H\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nSUMMARY:Choir\r\nEND:VEVENT\r\nBEGIN:VTODO\r\nUID:t1\r\nSUMMARY:Pay invoice\r\nDUE;VALUE=DATE:20261210\r\nPRIORITY:1\r\nCATEGORIES:money,work\r\nDESCRIPTION:Line one\\nline two\r\nBEGIN:VALARM\r\nTRIGGER:-PT15M\r\nDESCRIPTION:ignored\r\nEND:VALARM\r\nEND:VTODO\r\nEND:VCALENDAR\r\n";

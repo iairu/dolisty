@@ -22,11 +22,15 @@ description: Give tasks a date and time, make them repeat every few hours, days,
 <tr><td>Chosen days of the week</td><td><code>every friday</code>, <code>every monday and thursday</code></td></tr>
 <tr><td>Every few weeks</td><td><code>weekly</code>, <code>every 2 weeks</code></td></tr>
 <tr><td>Every few months or years</td><td><code>monthly</code>, <code>every 3 months</code>, <code>yearly</code></td></tr>
+<tr><td>A day of the month</td><td><code>every 2nd tuesday</code>, <code>every last friday</code>, <code>every first workday</code>, <code>every last workday</code>, <code>monthly on the 15th</code>, <code>every last day</code></td></tr>
 <tr><td>At a set time</td><td>add the time: <code>every weekday at 10:30am</code></td></tr>
 </tbody>
 </table>
 <p>The task window's <span class="path">Repeat</span> field takes the same words and shows the rule in words on the task (<em>Every Fri at 4 PM</em>). <span class="path">Stop repeating</span> turns it into an ordinary task. On the phones, pick Daily, Weekdays, Weekly, Monthly or Yearly, or type a rule.</p>
 <div class="callout"><p>The next date is the rule's next date after the moment you tick the task off. A task set for every Friday comes back next Friday, whichever day you did it; <code>every 3 days</code> comes back three days after you ticked it. A deadline keeps the same distance from the new date. The completed copy stays in the <a href="/docs/organize/smart-views#logbook">Logbook</a>.</p></div>
+<p>To keep a fixed schedule instead, turn on <span class="path">Count from the due date, not from completion</span> in the task. Then the next date counts from the old due date: rent due on the 1st comes back on the next 1st, even if you paid on the 5th. If you are several dates behind, it comes back on the first one that is not already past.</p>
+<p><span class="path">Skip this one</span> moves a repeating task to its next date without ticking it off: nothing is logged and no karma is earned.</p>
+<p>The repeat words also work in the language Dolisty is set to, besides English: <code>každý pondelok</code>, <code>alle 2 Wochen</code>, <code>tous les jours</code>, <code>毎週月曜日</code>. The same goes for dates such as <code>zajtra</code>, <code>übermorgen</code> and <code>24 de diciembre</code>.</p>
 
 <h2>Deadlines</h2>
 <p>A deadline is when something must be done, apart from when you plan to do it. Type it in braces in quick add, <code>{friday}</code> or <code>{dec 15}</code>, or in the task window's <span class="path">Deadline</span> field. A task can have both: <em>plan it for Monday, due by Friday</em>. The deadline shows next to the task with a flag, turns red once it has passed, and can be used in <a href="/docs/organize/filters">filters</a> (<code>deadline before: friday</code>).</p>

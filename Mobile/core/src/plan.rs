@@ -31,7 +31,9 @@ fn timeline_span(t: &Task) -> Option<(NaiveDate, NaiveDate)> {
 }
 
 fn fit_duration(t: &mut Task, to: NaiveDate) {
-    let Some(from) = t.due_date.or(t.deadline) else { return };
+    let Some(from) = t.due_date.or(t.deadline) else {
+        return;
+    };
     let days = (to - from).num_days().max(0) + 1;
     let by_deadline = t.deadline.unwrap_or(from).max(from);
     let minutes = t.duration.unwrap_or(0) as i64;
@@ -49,13 +51,17 @@ fn fit_duration(t: &mut Task, to: NaiveDate) {
 }
 
 fn resize_start(t: &mut Task, days: i64) {
-    let Some((from, to)) = timeline_span(t) else { return };
+    let Some((from, to)) = timeline_span(t) else {
+        return;
+    };
     t.due_date = Some((from + Duration::days(days)).min(to));
     fit_duration(t, to);
 }
 
 fn resize_end(t: &mut Task, days: i64) {
-    let Some((from, to)) = timeline_span(t) else { return };
+    let Some((from, to)) = timeline_span(t) else {
+        return;
+    };
     let new_to = (to + Duration::days(days)).max(from);
     if let (Some(due), Some(deadline)) = (t.due_date, t.deadline) {
         if deadline > due {
@@ -66,7 +72,8 @@ fn resize_end(t: &mut Task, days: i64) {
 }
 
 fn urgent(t: &Task, today: NaiveDate) -> bool {
-    t.due_date.is_some_and(|d| d <= today + Duration::days(1)) || t.deadline.is_some_and(|d| d <= today + Duration::days(3))
+    t.due_date.is_some_and(|d| d <= today + Duration::days(1))
+        || t.deadline.is_some_and(|d| d <= today + Duration::days(3))
 }
 
 fn important(t: &Task) -> bool {
@@ -74,21 +81,31 @@ fn important(t: &Task) -> bool {
 }
 
 fn plan_candidates(data: &AppData, today: NaiveDate) -> Vec<String> {
-    let open = || data.tasks.iter().filter(|t| !t.is_checked && !t.is_note() && t.parent_id.is_none());
+    let open = || {
+        data.tasks
+            .iter()
+            .filter(|t| !t.is_checked && !t.is_note() && t.parent_id.is_none())
+    };
     let mut out: Vec<String> = Vec::new();
     let mut push = |id: &str| {
         if !out.iter().any(|x| x == id) {
             out.push(id.to_string());
         }
     };
-    let mut late: Vec<&Task> = open().filter(|t| t.due_date.is_some_and(|d| d < today)).collect();
+    let mut late: Vec<&Task> = open()
+        .filter(|t| t.due_date.is_some_and(|d| d < today))
+        .collect();
     late.sort_by_key(|t| (t.due_date, t.priority));
     late.iter().for_each(|t| push(&t.id));
     let mut now: Vec<&Task> = open().filter(|t| t.due_date == Some(today)).collect();
     now.sort_by_key(|t| (t.priority, t.due_time.clone()));
     now.iter().for_each(|t| push(&t.id));
-    open().filter(|t| t.deadline.is_some_and(|d| d <= today + Duration::days(3))).for_each(|t| push(&t.id));
-    open().filter(|t| t.due_date.is_none() && !t.someday && t.priority <= 2).for_each(|t| push(&t.id));
+    open()
+        .filter(|t| t.deadline.is_some_and(|d| d <= today + Duration::days(3)))
+        .for_each(|t| push(&t.id));
+    open()
+        .filter(|t| t.due_date.is_none() && !t.someday && t.priority <= 2)
+        .for_each(|t| push(&t.id));
     open()
         .filter(|t| t.due_date.is_none() && !t.someday && t.project_id.is_none())
         .take(15)
@@ -111,12 +128,23 @@ impl Dolisty {
     pub fn matrix(&self, list_id: String) -> Vec<Column> {
         let s = self.lock();
         let today = ops::today();
-        let Some(view) = view_of(&list_id) else { return Vec::new() };
-        let mut tasks: Vec<&Task> = s.data.view_tasks(&view, today, false).into_iter().filter(|t| !t.is_note()).collect();
+        let Some(view) = view_of(&list_id) else {
+            return Vec::new();
+        };
+        let mut tasks: Vec<&Task> = s
+            .data
+            .view_tasks(&view, today, false)
+            .into_iter()
+            .filter(|t| !t.is_note())
+            .collect();
         s.data.sort_tasks(&mut tasks, ops::SortBy::Date);
         let titles = [
             (text("Do first"), text("Important and urgent"), "matrix:1:1"),
-            (text("Schedule"), text("Important, not urgent"), "matrix:1:0"),
+            (
+                text("Schedule"),
+                text("Important, not urgent"),
+                "matrix:1:0",
+            ),
             (text("Fit in"), text("Urgent, less important"), "matrix:0:1"),
             (text("Later"), text("Neither"), "matrix:0:0"),
         ];
@@ -148,7 +176,9 @@ impl Dolisty {
     pub fn matrix_drop(&self, id: String, want_important: bool, want_urgent: bool) -> bool {
         let today = ops::today();
         let mut s = self.lock();
-        let Some(t) = s.data.task(&id).cloned() else { return false };
+        let Some(t) = s.data.task(&id).cloned() else {
+            return false;
+        };
         s.checkpoint(text("Move in matrix"));
         s.data.edit(&id, "priority", |task| {
             if want_important && !important(&t) {
@@ -171,8 +201,12 @@ impl Dolisty {
     pub fn timeline(&self, list_id: String, start: String, days: u32) -> Vec<TimelineBar> {
         let s = self.lock();
         let today = ops::today();
-        let Some(view) = view_of(&list_id) else { return Vec::new() };
-        let Some(start) = parse_day(&start) else { return Vec::new() };
+        let Some(view) = view_of(&list_id) else {
+            return Vec::new();
+        };
+        let Some(start) = parse_day(&start) else {
+            return Vec::new();
+        };
         let end = start + Duration::days(days.max(1) as i64 - 1);
         let mut out: Vec<TimelineBar> = s
             .data
@@ -186,7 +220,9 @@ impl Dolisty {
                     id: t.id.clone(),
                     title: t.display_title().to_string(),
                     project: project.map(|p| p.name.clone()).unwrap_or_default(),
-                    color: project.map(|p| p.color.clone()).unwrap_or_else(|| "#6B6163".into()),
+                    color: project
+                        .map(|p| p.color.clone())
+                        .unwrap_or_else(|| "#6B6163".into()),
                     from: from.format("%Y-%m-%d").to_string(),
                     to: to.format("%Y-%m-%d").to_string(),
                     has_deadline: t.deadline.is_some(),
@@ -209,7 +245,11 @@ impl Dolisty {
             return false;
         }
         let days = days as i64;
-        s.checkpoint(if part == "move" { text("Move on timeline") } else { text("Resize on timeline") });
+        s.checkpoint(if part == "move" {
+            text("Move on timeline")
+        } else {
+            text("Resize on timeline")
+        });
         s.data.edit(&id, "dueDate", |task| match part.as_str() {
             "start" => resize_start(task, days),
             "end" => resize_end(task, days),
@@ -224,14 +264,30 @@ impl Dolisty {
 
     /// A list's tasks dated from `from` to `to` (both included), for the
     /// calendar. Completed ones are in when `show_completed`.
-    pub fn calendar(&self, list_id: String, from: String, to: String, show_completed: bool) -> Vec<TaskRow> {
+    pub fn calendar(
+        &self,
+        list_id: String,
+        from: String,
+        to: String,
+        show_completed: bool,
+    ) -> Vec<TaskRow> {
         let s = self.lock();
         let today = ops::today();
-        let (Some(from), Some(to)) = (parse_day(&from), parse_day(&to)) else { return Vec::new() };
+        let (Some(from), Some(to)) = (parse_day(&from), parse_day(&to)) else {
+            return Vec::new();
+        };
         let view = view_of(&list_id).unwrap_or(View::Search(String::new()));
-        let tasks: Vec<&Task> = if list_id == "today" || list_id == "upcoming" || list_id == "inbox" || list_id.is_empty() {
+        let tasks: Vec<&Task> = if list_id == "today"
+            || list_id == "upcoming"
+            || list_id == "inbox"
+            || list_id.is_empty()
+        {
             // Every dated task: the calendar of the whole data.
-            s.data.tasks.iter().filter(|t| show_completed || !t.is_checked).collect()
+            s.data
+                .tasks
+                .iter()
+                .filter(|t| show_completed || !t.is_checked)
+                .collect()
         } else {
             s.data.view_tasks(&view, today, show_completed)
         };
@@ -240,14 +296,27 @@ impl Dolisty {
             .filter(|t| !t.is_note() && t.due_date.is_some_and(|d| d >= from && d <= to))
             .map(|t| s.row(t, 0, None, today))
             .collect();
-        out.sort_by(|a, b| (a.due_date.clone(), a.due_time.clone().unwrap_or_else(|| "99".into()), a.priority).cmp(&(b.due_date.clone(), b.due_time.clone().unwrap_or_else(|| "99".into()), b.priority)));
+        out.sort_by(|a, b| {
+            (
+                a.due_date.clone(),
+                a.due_time.clone().unwrap_or_else(|| "99".into()),
+                a.priority,
+            )
+                .cmp(&(
+                    b.due_date.clone(),
+                    b.due_time.clone().unwrap_or_else(|| "99".into()),
+                    b.priority,
+                ))
+        });
         out
     }
 
     /// The first day of the week holding `day`, by the first day of week setting.
     pub fn week_start(&self, day: String) -> String {
         let first = self.lock().data.settings.first_day_of_week;
-        parse_day(&day).map(|d| week_start(d, first).format("%Y-%m-%d").to_string()).unwrap_or(day)
+        parse_day(&day)
+            .map(|d| week_start(d, first).format("%Y-%m-%d").to_string())
+            .unwrap_or(day)
     }
 
     /// What "Plan my day" goes through: late, due today, deadlines close
@@ -255,7 +324,11 @@ impl Dolisty {
     pub fn plan_day(&self) -> Vec<TaskRow> {
         let s = self.lock();
         let today = ops::today();
-        plan_candidates(&s.data, today).iter().filter_map(|id| s.data.task(id)).map(|t| s.row(t, 0, None, today)).collect()
+        plan_candidates(&s.data, today)
+            .iter()
+            .filter_map(|id| s.data.task(id))
+            .map(|t| s.row(t, 0, None, today))
+            .collect()
     }
 
     /// One step of "Plan my day": today, tomorrow, next week, someday or done.
@@ -264,7 +337,9 @@ impl Dolisty {
         let day = match what.as_str() {
             "today" => Some(today),
             "tomorrow" => Some(today + Duration::days(1)),
-            "next week" => Some(today + Duration::days(7 - today.weekday().num_days_from_monday() as i64)),
+            "next week" => {
+                Some(today + Duration::days(7 - today.weekday().num_days_from_monday() as i64))
+            }
             _ => None,
         };
         if let Some(day) = day {

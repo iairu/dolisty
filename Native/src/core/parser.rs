@@ -3,7 +3,9 @@
 
 use super::datewords;
 use super::model::{Frequency, RecurrenceRule};
-use super::recurrence::{dow, first_on_or_after, is_hourly, is_monthly_pattern, parse_recurrence, parse_time};
+use super::recurrence::{
+    dow, first_on_or_after, is_hourly, is_monthly_pattern, parse_recurrence, parse_time,
+};
 use chrono::{Datelike, Duration, Months, NaiveDate, NaiveDateTime, Timelike, Weekday};
 use regex::Regex;
 use std::sync::LazyLock;
@@ -631,7 +633,10 @@ mod tests {
         assert_eq!(got.due_time.as_deref(), Some("10:00"));
         assert_eq!(sk("Zaplatiť nájom {pozajtra}").deadline, day(12, 9));
         let de = parse_lang("Steuer machen übermorgen", now(), &[], "de");
-        assert_eq!((de.title.as_str(), de.due_date), ("Steuer machen", day(12, 9)));
+        assert_eq!(
+            (de.title.as_str(), de.due_date),
+            ("Steuer machen", day(12, 9))
+        );
         let ja = parse_lang("明日 牛乳を買う", now(), &[], "ja");
         assert_eq!((ja.title.as_str(), ja.due_date), ("牛乳を買う", day(12, 8)));
         // English keeps working in every language.

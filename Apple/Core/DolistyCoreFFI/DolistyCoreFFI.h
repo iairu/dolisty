@@ -453,6 +453,11 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_project(uint64_t ptr, RustBuf
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_repeat(uint64_t ptr, RustBuffer id, RustBuffer text, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_repeat_from_due(uint64_t ptr, RustBuffer id, int8_t from_due, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_SOMEDAY
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_SOMEDAY
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_someday(uint64_t ptr, RustBuffer id, int8_t someday, RustCallStatus *_Nonnull out_status
@@ -471,6 +476,11 @@ int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_tags(uint64_t ptr, RustBuffer
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_TITLE
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SET_TITLE
 int8_t uniffi_dolisty_mobile_fn_method_dolisty_set_title(uint64_t ptr, RustBuffer id, RustBuffer title, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SKIP_OCCURRENCE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SKIP_OCCURRENCE
+RustBuffer uniffi_dolisty_mobile_fn_method_dolisty_skip_occurrence(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_FN_METHOD_DOLISTY_SYNC_INFO
@@ -1486,6 +1496,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_REPEAT_FROM_DUE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat_from_due(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_SOMEDAY
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_SOMEDAY
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_someday(void
@@ -1507,6 +1523,12 @@ uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_tags(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_TITLE
 #define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SET_TITLE
 uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_set_title(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SKIP_OCCURRENCE
+#define UNIFFI_FFIDEF_UNIFFI_DOLISTY_MOBILE_CHECKSUM_METHOD_DOLISTY_SKIP_OCCURRENCE
+uint16_t uniffi_dolisty_mobile_checksum_method_dolisty_skip_occurrence(void
     
 );
 #endif

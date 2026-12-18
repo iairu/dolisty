@@ -480,11 +480,16 @@ Press <kbd>Q</kbd> anywhere and write one line. Dolisty reads the details out of
 | `@errands` | tag |
 | `+Anna` | who the task is for (in a shared project) |
 | `every 3 days`, `every friday`, `every weekday at 10:30am` | repeat |
+| `every 2nd tuesday`, `every last friday`, `every last workday`, `monthly on the 15th` | repeat on a day of the month |
 | `{friday}` | deadline, apart from the due date |
 | `for 45 min`, `for 1h30m` | duration |
 | `!` at the start | a note without a checkbox |
 
 Example: `Draft the landing page copy friday 10am for 2h p2 #Website @writing {dec 15}`
+
+Dates and repeats also work in the language Dolisty is set to, in all 25 languages: `zajtra`, `übermorgen`, `vendredi prochain`, `o 3 dni`, `24. decembra`, `každý pondelok`, `alle 2 Wochen`, `明日`, `每周一`. English keeps working alongside.
+
+A repeating task comes back a set time after you tick it off. In the task, **Count from the due date, not from completion** keeps it on a fixed schedule instead (rent on the 1st stays on the 1st, however late you pay), and **Skip this one** moves it to its next date without ticking it off.
 
 ## Keyboard shortcuts
 
