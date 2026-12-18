@@ -404,6 +404,8 @@ impl AppData {
         self.tasks[index].completed_at = checked.then_some(stamp);
         let snapshot = self.tasks[index].clone();
         if checked {
+            // Finishing a task stops its timer.
+            super::timer::settle(&mut self.tasks[index], stamp);
             self.log("completed", Some(&snapshot), "");
             let next = recurrence::next_occurrence(&snapshot, now);
             let next_id = next.as_ref().map(|t| t.id.clone());
@@ -595,7 +597,16 @@ impl AppData {
         };
         let mut gone: HashSet<String> = self.descendants(id).into_iter().collect();
         gone.insert(id.to_string());
-        self.tasks.retain(|t| !gone.contains(&t.id));
+        let mut nested = Vec::new();
+        self.tasks.retain(|t| {
+            if !gone.contains(&t.id) {
+                return true;
+            }
+            if t.id != id {
+                nested.push(t.clone());
+            }
+            false
+        });
         let stamp = Utc::now();
         for t in self
             .tasks
@@ -607,6 +618,10 @@ impl AppData {
         }
         self.bury(gone.iter().cloned());
         self.log("deleted", Some(&task), "");
+        // A running timer stops with it, keeping the time.
+        let mut kept = task;
+        super::timer::settle(&mut kept, Utc::now());
+        self.to_trash(kept, nested);
         gone.len()
     }
 
@@ -622,6 +637,8 @@ impl AppData {
             updated_at: stamp,
             kanban_order: source.kanban_order + 0.5,
             comments: Vec::new(),
+            time_spent: 0,
+            timer_started: None,
             ..source
         };
         let new_id = copy.id.clone();
@@ -684,9 +701,14 @@ impl AppData {
         let Some(task) = self.task_mut(id) else {
             return;
         };
+        let old_title = task.display_title().to_string();
         change(task);
         task.updated_at = Utc::now();
         let snapshot = task.clone();
+        if snapshot.display_title() != old_title {
+            // `[[Old title]]` elsewhere follows the rename.
+            self.rename_links(id, &old_title, snapshot.display_title());
+        }
         self.log(
             if field == "title" {
                 "renamed"

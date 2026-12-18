@@ -42,6 +42,8 @@ pub use theme::*;
 mod voice;
 mod privacy;
 pub use privacy::*;
+mod tracking;
+pub use tracking::*;
 pub use more::*;
 pub use voice::normalise_spoken;
 
@@ -111,6 +113,11 @@ pub struct TaskRow {
     pub blocked_label: Option<String>,
     /// "Starts Friday", while its start date is ahead.
     pub start_label: Option<String>,
+    /// Time spent, "40m" or "40m of 1h" against the estimate.
+    pub spent_label: Option<String>,
+    /// More time spent than estimated.
+    pub over_estimate: bool,
+    pub timer_running: bool,
 }
 
 /// Another task named on a task's screen: one it waits on, or one that
@@ -220,6 +227,16 @@ pub struct TaskDetail {
     pub blocking: Vec<TaskLink>,
     /// Its project is archived.
     pub archived_project: bool,
+    /// The tasks its `[[links]]` name, and the tasks linking to it.
+    pub links: Vec<NoteLink>,
+    pub backlinks: Vec<NoteLink>,
+    /// Time spent, "40m" or "40m of 1h" against the estimate.
+    pub spent_label: Option<String>,
+    pub over_estimate: bool,
+    /// Minutes logged by hand or by the timer (without focus sessions).
+    pub logged_minutes: u32,
+    /// When its timer started (Unix seconds), while it runs.
+    pub timer_started: Option<i64>,
 }
 
 #[derive(uniffi::Record, Clone, Debug, PartialEq)]
@@ -525,6 +542,9 @@ impl State {
                 .start_date
                 .filter(|_| t.not_started(today))
                 .map(|day| tf!("Starts {day}", day = ops::day_label(day, today).to_lowercase())),
+            spent_label: d.spent_label(t, chrono::Utc::now()),
+            over_estimate: d.over_estimate(t, chrono::Utc::now()),
+            timer_running: t.timer_started.is_some(),
         }
     }
 
@@ -798,6 +818,12 @@ impl State {
                 .collect(),
             blocking: d.blocking(&t.id).into_iter().map(link).collect(),
             archived_project: d.is_archived(t.project_id.as_deref()),
+            links: self.links_of(&t.id),
+            backlinks: self.backlinks_of(&t.id),
+            spent_label: d.spent_label(t, chrono::Utc::now()),
+            over_estimate: d.over_estimate(t, chrono::Utc::now()),
+            logged_minutes: t.time_spent,
+            timer_started: t.timer_started.map(|at| at.timestamp()),
         })
     }
 }

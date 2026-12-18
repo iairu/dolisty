@@ -553,6 +553,7 @@ impl App {
                     "completed" => t("Completed"),
                     "uncompleted" => t("Reopened"),
                     "deleted" => t("Deleted"),
+                    "restored" => t("Restored"),
                     "updated" => t("Updated"),
                     "renamed" => t("Renamed"),
                     "moved" => t("Moved"),

@@ -11,7 +11,7 @@ use super::tasks::{file_label, subtask_context};
 use super::theme;
 use super::widgets;
 use crate::core::model::{Comment, NodeLayout, Task};
-use crate::core::{mindmap, ops, parser, recurrence};
+use crate::core::{mindmap, ops, parser, recurrence, tasklinks, timer};
 use chrono::{Duration, Local};
 use eframe::egui::accesskit::Role;
 use eframe::egui::{
@@ -224,6 +224,7 @@ impl App {
                         // Keep the scroll bar off the text.
                         ui.set_width(ui.available_width() - 10.0);
                         self.section_notes(ui, d, task);
+                        self.section_links(ui, task);
                         self.section_subtasks(ui, d, task);
                         let full = ui.available_width();
                         self.detail_blockers(ui, d, task, full.min(420.0));
@@ -792,6 +793,7 @@ impl App {
                 }
             }
         }
+        self.time_spent_field(ui, d, task, full);
         if let Some((from, to)) = super::planning::timeline_span(task).filter(|(f, t)| t > f) {
             ui.label(
                 egui::RichText::new(tf!(
@@ -1020,8 +1022,159 @@ impl App {
             let notes = d.notes.clone();
             self.edit_quietly(&task.id, |t| t.notes = notes);
         }
-        if edit.lost_focus() && !d.notes.trim().is_empty() {
+        // Typing `[[` offers the titles of other tasks to link to.
+        let mut picked = None;
+        if let Some(typed) = tasklinks::open_link(&d.notes).filter(|_| edit.has_focus()) {
+            let found = self.data.link_suggestions(typed, &task.id, 6);
+            if !found.is_empty() {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new(t("Link to"))
+                            .font(theme::body(12.0))
+                            .color(p.muted),
+                    );
+                    for title in found {
+                        if widgets::chip(ui, &title, p.p3, p.p3.gamma_multiply(0.14)).clicked() {
+                            picked = Some(title);
+                        }
+                    }
+                });
+            }
+        }
+        if let Some(title) = picked {
+            if let Some(start) = d.notes.rfind("[[") {
+                d.notes.truncate(start + 2);
+                d.notes.push_str(&title);
+                d.notes.push_str("]]");
+                let notes = d.notes.clone();
+                self.edit_quietly(&task.id, |t| t.notes = notes);
+                d.focus_notes = true;
+            }
+        } else if edit.lost_focus() && !d.notes.trim().is_empty() {
             d.preview = true;
+        }
+    }
+
+    /// The tasks this one links to with `[[Title]]`, and those linking here.
+    fn section_links(&mut self, ui: &mut Ui, task: &Task) {
+        let p = self.pal;
+        let links = self.data.links_of(&task.id);
+        let back: Vec<(String, String, bool)> = self
+            .data
+            .backlinks(&task.id)
+            .into_iter()
+            .map(|t| (t.id.clone(), t.display_title().to_string(), t.is_checked))
+            .collect();
+        if links.is_empty() && back.is_empty() {
+            return;
+        }
+        let link_row = |ui: &mut Ui, title: &str, done: bool, missing: bool| {
+            let colour = if missing { p.muted } else { p.accent_text };
+            let mut text = egui::RichText::new(title).font(theme::body(13.0)).color(colour);
+            if done {
+                text = text.strikethrough();
+            }
+            ui.add(egui::Label::new(text).sense(Sense::click()))
+                .on_hover_cursor(egui::CursorIcon::PointingHand)
+        };
+        if !links.is_empty() {
+            section_heading(ui, &p, t("Links"), Some(&links.len().to_string()), |_| {});
+            for link in links {
+                ui.horizontal(|ui| {
+                    match link.id.as_deref().and_then(|id| self.data.task(id)) {
+                        Some(target) => {
+                            let (id, done) = (target.id.clone(), target.is_checked);
+                            if link_row(ui, &link.title, done, false)
+                                .on_hover_text(t("Open this task"))
+                                .clicked()
+                            {
+                                self.act(Action::Open(id));
+                            }
+                        }
+                        None => {
+                            link_row(ui, &link.title, false, true)
+                                .on_hover_text(t("No task has this title"));
+                            if widgets::quiet_button(ui, &p, t("Create")).clicked() {
+                                let ctx = super::tasks::link_context(task);
+                                self.act(Action::Add(link.title.clone(), ctx));
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        if !back.is_empty() {
+            section_heading(ui, &p, t("Linked from"), Some(&back.len().to_string()), |_| {});
+            for (id, title, done) in back {
+                if link_row(ui, &title, done, false)
+                    .on_hover_text(t("Open this task"))
+                    .clicked()
+                {
+                    self.act(Action::Open(id));
+                }
+            }
+        }
+    }
+
+    /// Time spent on the task next to its estimate, a start/stop timer and
+    /// a field to log time by hand.
+    fn time_spent_field(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task, full: f32) {
+        let p = self.pal;
+        let now = chrono::Utc::now();
+        field_label(ui, &p, t("Time spent"));
+        ui.horizontal_wrapped(|ui| {
+            let spent = self
+                .data
+                .spent_label(task, now)
+                .unwrap_or_else(|| t("None yet").to_string());
+            let over = self.data.over_estimate(task, now);
+            ui.label(
+                egui::RichText::new(spent)
+                    .font(theme::body(13.0))
+                    .color(if over { p.accent_text } else { p.text }),
+            );
+            if let Some(seconds) = timer::running_seconds(task, now) {
+                ui.label(
+                    egui::RichText::new(timer::clock(seconds))
+                        .font(theme::semi(13.0))
+                        .color(p.accent_text),
+                );
+                ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+                if ui.button(t("Stop timer")).clicked() {
+                    self.act(Action::StopTimer(task.id.clone()));
+                }
+            } else if !task.is_checked && ui.button(t("Start timer")).clicked() {
+                self.act(Action::StartTimer(task.id.clone()));
+            }
+        });
+        let edit = ui.add(
+            egui::TextEdit::singleline(&mut d.spent_input)
+                .hint_text(t("Log time: 15m, 1h 30m"))
+                .desired_width(full)
+                .id(Id::unique("detail-spent")),
+        );
+        if edit.lost_focus()
+            && ui.input(|i| i.key_pressed(Key::Enter))
+            && !d.spent_input.trim().is_empty()
+        {
+            let typed = d.spent_input.trim().trim_start_matches('+').trim().to_string();
+            match parser::parse_duration(&typed) {
+                Some(minutes) => {
+                    self.change(t("Log time"), |data| data.add_time_spent(&task.id, minutes));
+                    d.spent_input.clear();
+                }
+                None => self.toast(tf!(
+                    "\"{text}\" is not a length. Try 45m or 1h 30m.",
+                    text = typed
+                )),
+            }
+        }
+        if task.time_spent > 0
+            && widgets::quiet_button(ui, &p, t("Clear logged time"))
+                .on_hover_text(t("Focus sessions for this task still count"))
+                .clicked()
+        {
+            self.change(t("Log time"), |data| data.set_time_spent(&task.id, 0));
         }
     }
 

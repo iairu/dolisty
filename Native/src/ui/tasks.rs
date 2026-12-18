@@ -42,6 +42,12 @@ pub(crate) struct Row {
     pub has_parent: bool,
     pub deadline: Option<NaiveDate>,
     pub duration: Option<u32>,
+    /// Time spent ("40m of 1h"), when any was.
+    pub spent: Option<String>,
+    /// More time spent than estimated.
+    pub over: bool,
+    /// Its timer runs.
+    pub timing: bool,
     /// The project's colour; `None` outside any project.
     pub project_colour: Option<Color32>,
     /// Closed as "won't do".
@@ -85,6 +91,9 @@ impl App {
             has_parent: t.parent_id.is_some(),
             deadline: t.deadline,
             duration: t.duration,
+            spent: self.data.spent_label(t, chrono::Utc::now()),
+            over: self.data.over_estimate(t, chrono::Utc::now()),
+            timing: t.timer_started.is_some(),
             project_colour: t
                 .project_id
                 .as_deref()
@@ -127,6 +136,16 @@ impl App {
     /// "Waits on: Get the quote, Sign the contract".
     pub(crate) fn blocked_hint(row: &Row) -> String {
         tf!("Waits on: {tasks}", tasks = row.blocked_by.join(", "))
+    }
+
+    /// Time spent shows in the accent colour while the timer runs or once
+    /// it is over the estimate.
+    fn spent_colour(&self, row: &Row) -> Color32 {
+        if row.timing || row.over {
+            self.pal.accent_text
+        } else {
+            self.pal.muted
+        }
     }
 
     /// Whether tasks are coloured by priority rather than by project, as
@@ -625,6 +644,14 @@ impl App {
                 .clicked()
             {
                 self.act(Action::Export(Export::ViewCsv));
+                ui.close();
+            }
+            if ui
+                .button(t("Print or save as PDF…"))
+                .on_hover_text(t("Print this list as it is shown, or save it as a PDF (Ctrl+P)"))
+                .clicked()
+            {
+                self.act(Action::Print);
                 ui.close();
             }
             let dark = p.dark;
@@ -1412,7 +1439,9 @@ impl App {
             if let Some(deadline) = self.deadline_chip(row) {
                 chips.push(deadline);
             }
-            if let Some(minutes) = row.duration {
+            if let Some(spent) = &row.spent {
+                chips.push((spent.clone(), self.spent_colour(row)));
+            } else if let Some(minutes) = row.duration {
                 chips.push((parser::format_duration(minutes), p.muted));
             }
             if let Some(repeat) = &row.repeat {
@@ -1651,7 +1680,9 @@ impl App {
         if let Some(deadline) = self.deadline_chip(row) {
             meta.push(deadline);
         }
-        if let Some(minutes) = row.duration {
+        if let Some(spent) = &row.spent {
+            meta.push((spent.clone(), self.spent_colour(row)));
+        } else if let Some(minutes) = row.duration {
             meta.push((parser::format_duration(minutes), p.muted));
         }
         if let Some(name) = &row.assignee {
@@ -2694,6 +2725,15 @@ pub fn week_start(day: NaiveDate, first_dow: u8) -> NaiveDate {
 pub fn subtask_context(parent: &str) -> AddContext {
     AddContext {
         parent_id: Some(parent.to_string()),
+        ..Default::default()
+    }
+}
+
+/// Where a task made from a `[[link]]` goes: next to the linking task.
+pub fn link_context(from: &Task) -> AddContext {
+    AddContext {
+        project_id: from.project_id.clone(),
+        section_id: from.section_id.clone(),
         ..Default::default()
     }
 }

@@ -30,6 +30,7 @@ pub mod share;
 mod sidebar;
 mod syncing;
 mod tasks;
+mod trash;
 #[cfg(not(target_arch = "wasm32"))]
 mod terminal;
 pub mod theme;
@@ -404,6 +405,7 @@ pub fn open_page(app: &mut App, page: &str) {
         "review" => app.page = crate::ui::Page::Review,
         "focus" => app.page = crate::ui::Page::Focus,
         "logbook" => app.page = crate::ui::Page::Logbook,
+        "trash" => app.page = crate::ui::Page::Trash,
         "templates" => app.page = crate::ui::Page::Templates,
         "integrations" => app.page = crate::ui::Page::Integrations,
         "integrations-ai" => {

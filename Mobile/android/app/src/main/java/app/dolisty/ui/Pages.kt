@@ -165,6 +165,7 @@ private fun what(type: String) = when (type) {
     "completed" -> T("Completed")
     "uncompleted" -> T("Reopened")
     "deleted" -> T("Deleted")
+    "restored" -> T("Restored")
     "updated" -> T("Updated")
     "renamed" -> T("Renamed")
     "moved" -> T("Moved")

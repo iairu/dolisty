@@ -23,6 +23,8 @@ pub enum Page {
     Labels,
     Settings,
     Logbook,
+    /// Deleted tasks, kept for 30 days.
+    Trash,
     Stats,
     Templates,
     Habits,
@@ -119,6 +121,16 @@ pub enum Action {
     Add(String, AddContext),
     Toggle(String, Option<Pos2>),
     Open(String),
+    /// Start or stop the timer of a task.
+    StartTimer(String),
+    StopTimer(String),
+    /// Bring a task back from the trash, or delete it for good.
+    Restore(String),
+    DeleteForever(String),
+    AskEmptyTrash,
+    EmptyTrash,
+    /// Print the open list (or save it as a PDF).
+    Print,
     AskDelete(Vec<String>),
     Delete(Vec<String>),
     Complete(Vec<String>),
@@ -231,6 +243,8 @@ pub struct Detail {
     /// Searches the tasks this one could wait on.
     pub blocker_input: String,
     pub duration_input: String,
+    /// Time to log on the task, such as 15m.
+    pub spent_input: String,
     pub reminder_input: String,
     pub month: NaiveDate,
     pub picker_open: bool,
@@ -646,6 +660,7 @@ impl App {
             (Page::Labels, _) => t("Tags").into(),
             (Page::Settings, _) => t("Settings").into(),
             (Page::Logbook, _) => t("Logbook").into(),
+            (Page::Trash, _) => t("Trash").into(),
             (Page::Stats, _) => t("Statistics").into(),
             (Page::Templates, _) => t("Templates").into(),
             (Page::Habits, _) => t("Habits").into(),
@@ -695,6 +710,7 @@ impl App {
                 .duration
                 .map(crate::core::parser::format_duration)
                 .unwrap_or_default(),
+            spent_input: String::new(),
             reminder_input: String::new(),
             month: widgets::first_of_month(task.due_date.unwrap_or_else(|| self.today())),
             picker_open: false,
@@ -973,6 +989,47 @@ impl App {
                     action: Box::new(Action::Delete(ids)),
                 };
             }
+            Action::StartTimer(id) => {
+                self.change(t("Start timer"), |d| {
+                    d.start_timer(&id);
+                });
+            }
+            Action::StopTimer(id) => {
+                let mut added = None;
+                self.change(t("Stop timer"), |d| added = d.stop_timer(&id));
+                if let Some(minutes) = added {
+                    self.toast(tf!(
+                        "Logged {time}",
+                        time = crate::core::parser::format_duration(minutes)
+                    ));
+                }
+            }
+            Action::Restore(id) => {
+                let mut back = 0;
+                self.change(t("Restore task"), |d| back = d.restore(&id));
+                if back > 0 {
+                    self.toast(t("Restored from the trash"));
+                }
+            }
+            Action::DeleteForever(id) => {
+                self.change(t("Delete for good"), |d| {
+                    d.delete_forever(&id);
+                });
+            }
+            Action::AskEmptyTrash => {
+                self.dialog = Dialog::Confirm {
+                    title: t("Empty the trash?").to_string(),
+                    body: t("The tasks in it will be gone for good.").to_string(),
+                    confirm: t("Empty trash").to_string(),
+                    action: Box::new(Action::EmptyTrash),
+                };
+            }
+            Action::EmptyTrash => {
+                self.change(t("Empty trash"), |d| {
+                    d.empty_trash();
+                });
+            }
+            Action::Print => self.print_list(),
             Action::Delete(ids) => {
                 let mut removed = 0;
                 self.change(t("Delete task"), |d| {
@@ -1707,6 +1764,13 @@ impl App {
         if command && (y || (z && shift)) {
             return self.act(Action::Redo);
         }
+        if command
+            && self.page == Page::Tasks
+            && self.detail.is_none()
+            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::P))
+        {
+            return self.act(Action::Print);
+        }
         if !matches!(self.dialog, Dialog::None) || self.detail.is_some() || command {
             return;
         }
@@ -1983,6 +2047,7 @@ impl App {
             Page::Labels => self.labels_page(ui),
             Page::Settings => self.settings_page(ui),
             Page::Logbook => self.logbook_page(ui),
+            Page::Trash => self.trash_page(ui),
             Page::Stats => self.stats_page(ui),
             Page::Templates => self.templates_page(ui),
             Page::Habits => self.habits_page(ui),

@@ -253,6 +253,8 @@ pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
         original_task_id: Some(task.id.clone()),
         parent_id: None,
         comments: Vec::new(),
+        time_spent: 0,
+        timer_started: None,
         ..task.clone()
     };
     let stamp = chrono::Utc::now();
