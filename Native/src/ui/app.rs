@@ -120,6 +120,10 @@ pub enum Action {
     AskDelete(Vec<String>),
     Delete(Vec<String>),
     Complete(Vec<String>),
+    /// Close tasks without doing them ("won't do").
+    Cancel(Vec<String>),
+    /// Put a finished project away, or bring it back.
+    ArchiveProject(String, bool),
     Priority(Vec<String>, u8),
     Due(Vec<String>, Option<NaiveDate>),
     Move(Vec<String>, Option<String>, Option<String>),
@@ -221,6 +225,9 @@ pub struct Detail {
     pub time_input: String,
     pub repeat_input: String,
     pub deadline_input: String,
+    pub start_input: String,
+    /// Searches the tasks this one could wait on.
+    pub blocker_input: String,
     pub duration_input: String,
     pub reminder_input: String,
     pub month: NaiveDate,
@@ -256,6 +263,8 @@ pub struct App {
     /// Subtasks under a task's details show completed ones too, whatever
     /// the page's choice.
     pub completed_override: bool,
+    /// The sidebar lists the archived projects.
+    pub show_archived: bool,
     pub quick: String,
     pub search: String,
     pub selected: BTreeSet<String>,
@@ -389,6 +398,7 @@ impl App {
             page: Page::Tasks,
             mode: Mode::from_id(&settings.default_view),
             completed_override: false,
+            show_archived: false,
             quick: String::new(),
             search: String::new(),
             selected: BTreeSet::new(),
@@ -669,6 +679,8 @@ impl App {
             time_input: task.due_time.clone().unwrap_or_default(),
             repeat_input: String::new(),
             deadline_input: String::new(),
+            start_input: String::new(),
+            blocker_input: String::new(),
             duration_input: task
                 .duration
                 .map(crate::core::parser::format_duration)
@@ -872,6 +884,47 @@ impl App {
                 });
                 self.after_completion(before, None);
                 self.selected.clear();
+            }
+            Action::Cancel(ids) => {
+                let open: Vec<String> = ids
+                    .into_iter()
+                    .filter(|id| self.data.task(id).is_some_and(|t| !t.is_checked))
+                    .collect();
+                if open.is_empty() {
+                    return;
+                }
+                self.change(t("Won't do"), |d| {
+                    for id in &open {
+                        d.cancel(id, now);
+                    }
+                });
+                self.selected.clear();
+                self.toast(tn!(
+                    "{n} task marked as won't do. Ctrl+Z brings it back.",
+                    "{n} tasks marked as won't do. Ctrl+Z brings them back.",
+                    open.len()
+                ));
+            }
+            Action::ArchiveProject(id, archived) => {
+                let Some(name) = self.data.project(&id).map(|p| p.name.clone()) else {
+                    return;
+                };
+                self.change(
+                    if archived {
+                        t("Archive project")
+                    } else {
+                        t("Unarchive project")
+                    },
+                    |d| d.archive_project(&id, archived),
+                );
+                self.toast(if archived {
+                    tf!(
+                        "\"{name}\" is archived. Find it under Archived projects.",
+                        name = name
+                    )
+                } else {
+                    tf!("\"{name}\" is back in the sidebar.", name = name)
+                });
             }
             Action::Open(id) => self.open_detail(&id),
             Action::AskDelete(ids) => {

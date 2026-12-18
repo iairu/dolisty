@@ -146,6 +146,28 @@ impl App {
                         if widgets::quiet_button(ui, &p, t("Duplicate")).clicked() {
                             self.act(Action::Duplicate(task.id.clone()));
                         }
+                        if task.cancelled {
+                            if widgets::quiet_button(ui, &p, t("Reopen"))
+                                .on_hover_text(t("Mark as not done"))
+                                .clicked()
+                            {
+                                self.act(Action::Toggle(task.id.clone(), None));
+                            }
+                            ui.label(
+                                egui::RichText::new(t("Won't do"))
+                                    .font(theme::body(12.0))
+                                    .color(p.muted),
+                            );
+                        } else if !task.is_checked
+                            && !task.is_note()
+                            && widgets::quiet_button(ui, &p, t("Won't do"))
+                                .on_hover_text(t(
+                                    "Close it without doing it: no karma, not counted as done",
+                                ))
+                                .clicked()
+                        {
+                            self.act(Action::Cancel(vec![task.id.clone()]));
+                        }
                     });
                 });
             });
@@ -542,6 +564,109 @@ impl App {
         });
     }
 
+    /// The tasks this one waits on, a search to add one, and the tasks
+    /// that wait on this one.
+    fn detail_blockers(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task, full: f32) {
+        let p = self.pal;
+        field_label(ui, &p, t("Blocked by"));
+        let mut open: Option<String> = None;
+        let mut remove: Option<String> = None;
+        let mut add: Option<String> = None;
+        ui.horizontal_wrapped(|ui| {
+            for id in &task.blocked_by {
+                let Some(b) = self.data.task(id) else {
+                    continue;
+                };
+                let colour = if b.is_checked { p.muted } else { p.p2 };
+                let chip = widgets::chip(
+                    ui,
+                    &format!(
+                        "{}{}",
+                        if b.is_checked { "✓ " } else { "" },
+                        b.display_title()
+                    ),
+                    colour,
+                    colour.gamma_multiply(0.14),
+                )
+                .on_hover_text(t("Open"));
+                if chip.clicked() {
+                    open = Some(id.clone());
+                }
+                if ui
+                    .small_button("×")
+                    .on_hover_text(t("It no longer waits on this task"))
+                    .clicked()
+                {
+                    remove = Some(id.clone());
+                }
+            }
+        });
+        ui.add(
+            egui::TextEdit::singleline(&mut d.blocker_input)
+                .hint_text(t("Search a task it waits on"))
+                .desired_width(full)
+                .id(Id::unique("detail-blocker")),
+        );
+        if !d.blocker_input.trim().is_empty() {
+            let found: Vec<(String, String)> = self
+                .data
+                .blocker_candidates(&task.id, &d.blocker_input, 6)
+                .into_iter()
+                .map(|t| (t.id.clone(), t.display_title().to_string()))
+                .collect();
+            if found.is_empty() {
+                ui.label(
+                    egui::RichText::new(t("No open task matches."))
+                        .font(theme::body(12.0))
+                        .color(p.muted),
+                );
+            }
+            for (id, title) in found {
+                if ui
+                    .add(egui::Button::new(title).min_size(vec2(full, 22.0)))
+                    .clicked()
+                {
+                    add = Some(id);
+                }
+            }
+        }
+        let waiting: Vec<(String, String)> = self
+            .data
+            .blocking(&task.id)
+            .into_iter()
+            .map(|t| (t.id.clone(), t.display_title().to_string()))
+            .collect();
+        if !waiting.is_empty() {
+            field_label(ui, &p, t("Blocks"));
+            ui.horizontal_wrapped(|ui| {
+                for (id, title) in waiting {
+                    if widgets::chip(ui, &title, p.p3, p.p3.gamma_multiply(0.14))
+                        .on_hover_text(t("Open"))
+                        .clicked()
+                    {
+                        open = Some(id);
+                    }
+                }
+            });
+        }
+        if let Some(blocker) = add {
+            self.checkpoint(&tf!("Edit {field}", field = "blockedBy"));
+            if self.data.add_blocker(&task.id, &blocker) {
+                self.touch();
+            }
+            d.blocker_input.clear();
+        }
+        if let Some(blocker) = remove {
+            self.checkpoint(&tf!("Edit {field}", field = "blockedBy"));
+            if self.data.remove_blocker(&task.id, &blocker) {
+                self.touch();
+            }
+        }
+        if let Some(id) = open {
+            self.act(Action::Open(id));
+        }
+    }
+
     /// Deadline, duration, reminders and Someday.
     fn detail_planning(&mut self, ui: &mut Ui, d: &mut Detail, task: &Task, full: f32) {
         let p = self.pal;
@@ -583,6 +708,43 @@ impl App {
                 }
             }
         });
+        field_label(ui, &p, t("Starts"));
+        ui.horizontal_wrapped(|ui| {
+            if let Some(start) = task.start_date {
+                widgets::chip(
+                    ui,
+                    &format!("{}  ×", ops::day_label(start, today)),
+                    p.p3,
+                    p.p3.gamma_multiply(0.14),
+                )
+                .on_hover_text(t("Remove the start date"))
+                .clicked()
+                .then(|| self.edit_task(&task.id, "startDate", |t| t.start_date = None));
+            } else {
+                let edit = ui.add(
+                    egui::TextEdit::singleline(&mut d.start_input)
+                        .hint_text(t("Hidden from the lists until then"))
+                        .desired_width(full)
+                        .id(Id::unique("detail-start")),
+                );
+                if edit.lost_focus()
+                    && ui.input(|i| i.key_pressed(Key::Enter))
+                    && !d.start_input.trim().is_empty()
+                {
+                    match crate::core::parser::find_date(d.start_input.trim(), today) {
+                        Some((_, date)) => {
+                            self.edit_task(&task.id, "startDate", |t| t.start_date = Some(date));
+                            d.start_input.clear();
+                        }
+                        None => self.toast(tf!(
+                            "\"{text}\" is not a date. Try \"friday\" or \"20.12.\".",
+                            text = d.start_input.trim()
+                        )),
+                    }
+                }
+            }
+        });
+        self.detail_blockers(ui, d, task, full);
         field_label(ui, &p, t("Duration"));
         // The timeline changes the duration too: show the saved one unless
         // the field is being typed in.

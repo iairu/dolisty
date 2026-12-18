@@ -290,6 +290,86 @@ impl App {
         response.on_hover_cursor(egui::CursorIcon::PointingHand)
     }
 
+    /// "Archived projects": folded until clicked, then each archived
+    /// project, to open, bring back or delete.
+    fn sidebar_archived(&mut self, ui: &mut Ui, on_tasks: bool) {
+        let p = self.pal;
+        let archived: Vec<(String, String, Color32)> = self
+            .data
+            .archived_projects()
+            .into_iter()
+            .map(|pr| {
+                (
+                    pr.id.clone(),
+                    pr.name.clone(),
+                    theme::parse_hex(&pr.color).unwrap_or(p.muted),
+                )
+            })
+            .collect();
+        if archived.is_empty() {
+            return;
+        }
+        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click());
+        let label = t("Archived projects");
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
+        let painter = ui.painter();
+        if response.hovered() {
+            painter.rect_filled(rect, CornerRadius::same(6), p.hover);
+        }
+        widgets::paint_arrow(
+            painter,
+            pos2(rect.left() + 13.0, rect.center().y),
+            !self.show_archived,
+            p.muted,
+        );
+        painter.text(
+            pos2(rect.left() + 26.0, rect.center().y),
+            Align2::LEFT_CENTER,
+            label.to_uppercase(),
+            theme::semi(11.0),
+            p.muted,
+        );
+        painter.text(
+            pos2(rect.right() - 8.0, rect.center().y),
+            Align2::RIGHT_CENTER,
+            archived.len().to_string(),
+            theme::body(11.5),
+            p.muted,
+        );
+        if response.clicked() {
+            self.show_archived = !self.show_archived;
+        }
+        if !self.show_archived {
+            return;
+        }
+        for (id, name, colour) in archived {
+            let active = on_tasks && self.view == View::Project(id.clone());
+            let response = self.nav_row(
+                ui,
+                &name,
+                Glyph::Dot(colour.gamma_multiply(0.5)),
+                None,
+                None,
+                active,
+                14.0,
+            );
+            if response.clicked() {
+                self.act(Action::Go(View::Project(id.clone())));
+            }
+            response.context_menu(|ui| {
+                if ui.button(t("Unarchive project")).clicked() {
+                    self.act(Action::ArchiveProject(id.clone(), false));
+                    ui.close();
+                }
+                ui.separator();
+                if ui.button(t("Delete project")).clicked() {
+                    self.act(Action::AskDeleteProject(id.clone()));
+                    ui.close();
+                }
+            });
+        }
+    }
+
     fn section_label(&self, ui: &mut Ui, text: &str) {
         ui.add_space(10.0);
         ui.horizontal(|ui| {
@@ -742,6 +822,16 @@ impl App {
                                 self.open_share(&id);
                                 ui.close();
                             }
+                            if ui
+                                .button(t("Archive project"))
+                                .on_hover_text(t(
+                                    "Put it away: out of the sidebar and the other lists",
+                                ))
+                                .clicked()
+                            {
+                                self.act(Action::ArchiveProject(id.clone(), true));
+                                ui.close();
+                            }
                             ui.separator();
                             if ui.button(t("Delete project")).clicked() {
                                 self.act(Action::AskDeleteProject(id.clone()));
@@ -750,6 +840,7 @@ impl App {
                         });
                     }
                 }
+                self.sidebar_archived(ui, on_tasks);
                 self.section_label(ui, t("PLAN"));
                 let focus_label = self.focus_badge().unwrap_or_else(|| t("Focus").into());
                 for (label, glyph, page) in [
