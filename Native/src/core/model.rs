@@ -110,6 +110,18 @@ pub struct RecurrenceRule {
     /// `HH:MM`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time: Option<String>,
+    /// Monthly, with one day in `days_of_week`: which of that weekday in the
+    /// month, 1 to 5, or -1 for the last ("2nd Tuesday", "last Friday").
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub week_of_month: Option<i8>,
+    /// Monthly: the nth workday (Monday to Friday) of the month, 1 to 23, or
+    /// -1 for the last ("last workday").
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub workday_of_month: Option<i8>,
+    /// Count the next date from the due date, a fixed schedule, rather than
+    /// from the day the task is ticked off.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub from_due_date: bool,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
