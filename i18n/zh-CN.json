@@ -1322,5 +1322,29 @@
   "Skipped. Next: {date}": "已跳过。下一次：{date}",
   "This repeat has no next date.": "此重复已没有下一个日期。",
   "Count from the due date, not from completion": "从截止日期算起，而不是从完成时算起",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "开启：固定日程，例如每月1日交房租。关闭：下一次在勾选完成后的固定时间到来。"
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "开启：固定日程，例如每月1日交房租。关闭：下一次在勾选完成后的固定时间到来。",
+  "\"{name}\" is archived. Find it under Archived projects.": "“{name}”已归档。可在“已归档的项目”中找到。",
+  "\"{name}\" is back in the sidebar.": "“{name}”已回到侧边栏。",
+  "Archive project": "归档项目",
+  "Archived projects": "已归档的项目",
+  "Blocked": "被阻塞",
+  "Blocked by": "前置任务",
+  "Blocks": "阻塞",
+  "Close it without doing it: no karma, not counted as done": "不做就关闭：没有业力，不算完成",
+  "Hidden from the lists until then": "在此之前不在列表中显示",
+  "It no longer waits on this task": "不再等待此任务",
+  "No open task matches.": "没有匹配的未完成任务。",
+  "Put it away: out of the sidebar and the other lists": "收起：移出侧边栏和其他列表",
+  "Remove the start date": "删除开始日期",
+  "Search a task it waits on": "搜索它等待的任务",
+  "Starts": "开始",
+  "Starts {day}": "{day}开始",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "此项目已归档：其任务不出现在其他列表中，也不会提醒。",
+  "Unarchive project": "取消归档",
+  "Waits on: {tasks}": "等待：{tasks}",
+  "WON'T DO": "不做了",
+  "Won't do": "不做了",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} 个任务已标为不做。按 Ctrl+Z 可恢复。"
+  ]
 }

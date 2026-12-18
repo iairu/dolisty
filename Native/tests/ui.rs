@@ -926,7 +926,13 @@ fn settings_offer_the_terminal_command() {
 fn a_place_can_be_set_on_a_task_by_its_coordinates() {
     let mut t = start();
     t.click("Finish the brand book");
+    // The button sits low in the properties pane.
+    t.h.get_by_label("Remind me at a place").scroll_to_me();
+    t.steps();
     t.click("Remind me at a place");
+    t.h.get_by(|n| n.role() == Role::TextInput && n.placeholder() == Some("Latitude"))
+        .scroll_to_me();
+    t.steps();
     assert!(t.has_text("When arriving"));
     for (hint, value) in [("Latitude", "48.1486"), ("Longitude", "17.1077")] {
         t.h.get_by(|n| n.role() == Role::TextInput && n.placeholder() == Some(hint))
@@ -1662,4 +1668,39 @@ fn a_project_is_shared_and_joined_by_invitation_link() {
     t.steps();
     t.click("Use your own WebDAV folder instead…");
     assert!(t.has("File address"));
+}
+
+#[test]
+fn wont_do_closes_a_task_from_its_window_and_reopen_brings_it_back() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    t.click("Won't do");
+    let task = t.task("Finish the brand book");
+    assert!(task.is_checked && task.cancelled);
+    t.click("Reopen");
+    let task = t.task("Finish the brand book");
+    assert!(!task.is_checked && !task.cancelled);
+}
+
+#[test]
+fn a_task_waits_on_another_picked_in_its_window() {
+    let mut t = start();
+    t.click("Finish the brand book");
+    t.h.get_by(|n| {
+        n.role() == Role::TextInput && n.placeholder() == Some("Search a task it waits on")
+    })
+    .focus();
+    t.steps();
+    t.h.get_by(|n| n.is_focused() && n.role() == Role::TextInput)
+        .type_text("dentist");
+    t.steps();
+    // The pick under the search box, not the row in the list behind.
+    t.h.get_all_by_label("Book dentist appointment")
+        .last()
+        .expect("a match")
+        .click();
+    t.steps();
+    let dentist = t.task("Book dentist appointment").id.clone();
+    assert_eq!(t.task("Finish the brand book").blocked_by, vec![dentist]);
+    assert!(t.has_text("Book dentist appointment"));
 }

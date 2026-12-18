@@ -1322,5 +1322,29 @@
   "Skipped. Next: {date}": "スキップしました。次回: {date}",
   "This repeat has no next date.": "この繰り返しには次の日付がありません。",
   "Count from the due date, not from completion": "完了日ではなく期日から数える",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "オン: 毎月1日の家賃のような固定スケジュール。オフ: 完了にしてから決まった期間後に次が来ます。"
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "オン: 毎月1日の家賃のような固定スケジュール。オフ: 完了にしてから決まった期間後に次が来ます。",
+  "\"{name}\" is archived. Find it under Archived projects.": "「{name}」をアーカイブしました。アーカイブ済みプロジェクトにあります。",
+  "\"{name}\" is back in the sidebar.": "「{name}」がサイドバーに戻りました。",
+  "Archive project": "プロジェクトをアーカイブ",
+  "Archived projects": "アーカイブ済みプロジェクト",
+  "Blocked": "ブロック中",
+  "Blocked by": "先に必要なタスク",
+  "Blocks": "ブロックしているタスク",
+  "Close it without doing it: no karma, not counted as done": "やらずに閉じる：カルマなし、完了に数えない",
+  "Hidden from the lists until then": "その日までリストに表示しない",
+  "It no longer waits on this task": "このタスクを待たない",
+  "No open task matches.": "一致する未完了のタスクはありません。",
+  "Put it away: out of the sidebar and the other lists": "しまう：サイドバーとほかのリストから外す",
+  "Remove the start date": "開始日を削除",
+  "Search a task it waits on": "待っているタスクを検索",
+  "Starts": "開始",
+  "Starts {day}": "{day}に開始",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "このプロジェクトはアーカイブ済みです：タスクはほかのリストに出ず、リマインドもしません。",
+  "Unarchive project": "アーカイブを解除",
+  "Waits on: {tasks}": "待ち：{tasks}",
+  "WON'T DO": "やらない",
+  "Won't do": "やらない",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n}件のタスクを「やらない」にしました。Ctrl+Zで戻せます。"
+  ]
 }

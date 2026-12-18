@@ -522,6 +522,11 @@ fun StatsPage(state: AppState) {
                     Tile(T("OPEN"), T("{open} ({late} late)", "open" to s.open.toString(), "late" to s.overdue.toString()), Modifier.weight(1f))
                     Tile(T("FOCUS"), hoursMinutes(s.focusMinutes.toInt()), Modifier.weight(1f))
                 }
+                if (s.cancelled > 0u) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Tile(T("WON'T DO"), s.cancelled.toString(), Modifier.weight(1f))
+                    }
+                }
             }
         }
         item {

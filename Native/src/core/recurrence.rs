@@ -214,6 +214,9 @@ pub fn skip(task: &mut Task) -> Option<NaiveDate> {
     if let (Some(deadline), Some(old)) = (task.deadline, task.due_date) {
         task.deadline = Some(next.date() + (deadline - old));
     }
+    if let (Some(start), Some(old)) = (task.start_date, task.due_date) {
+        task.start_date = Some(next.date() - (old - start));
+    }
     task.due_date = Some(next.date());
     if is_hourly(&rule) {
         task.due_time = Some(next.format("%H:%M").to_string());
@@ -239,6 +242,13 @@ pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
             (Some(deadline), Some(due)) => Some(next.date() + (deadline - due)),
             (deadline, _) => deadline,
         },
+        // So does a start date: it hides the next copy until as many days
+        // before its due date.
+        start_date: match (task.start_date, task.due_date) {
+            (Some(start), Some(due)) => Some(next.date() - (due - start)),
+            _ => None,
+        },
+        cancelled: false,
         someday: false,
         original_task_id: Some(task.id.clone()),
         parent_id: None,

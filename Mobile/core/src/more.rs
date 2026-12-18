@@ -52,6 +52,8 @@ pub struct StatsInfo {
     pub focus_per_day: Vec<DayCount>,
     pub per_project: Vec<NameCount>,
     pub completed: u32,
+    /// Closed as "won't do"; not counted in `completed`.
+    pub cancelled: u32,
     pub created: u32,
     pub on_time: u32,
     pub with_due: u32,
@@ -516,7 +518,8 @@ impl Dolisty {
         true
     }
 
-    /// One change to many tasks, undone as one: `complete`, `delete`,
+    /// One change to many tasks, undone as one: `complete`, `cancel`
+    /// (won't do), `delete`,
     /// `someday`, `priority:N`, or a drop target (`project:<id>`,
     /// `section:<id>`, `date:YYYY-MM-DD`), or `move:<project>/<section>`.
     /// Returns how many changed.
@@ -524,6 +527,7 @@ impl Dolisty {
         let mut s = self.lock();
         let label = match action.as_str() {
             "complete" => text("Complete task").to_string(),
+            "cancel" => text("Won't do").to_string(),
             "delete" => text("Delete the selected tasks").to_string(),
             "someday" => text("Move to Someday").to_string(),
             a if a.starts_with("priority:") => text("Priority").to_string(),
@@ -540,6 +544,12 @@ impl Dolisty {
                 "complete" => {
                     if !checked {
                         s.data.toggle(id, now);
+                        n += 1;
+                    }
+                }
+                "cancel" => {
+                    if !checked {
+                        s.data.cancel(id, now);
                         n += 1;
                     }
                 }
@@ -746,6 +756,7 @@ impl Dolisty {
                 .map(|(n, c)| NameCount { name: n, count: c })
                 .collect(),
             completed: st.completed,
+            cancelled: st.cancelled,
             created: st.created,
             on_time: st.on_time.0,
             with_due: st.on_time.1,

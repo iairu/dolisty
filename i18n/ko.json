@@ -1322,5 +1322,29 @@
   "Skipped. Next: {date}": "건너뛰었습니다. 다음: {date}",
   "This repeat has no next date.": "이 반복에는 다음 날짜가 없습니다.",
   "Count from the due date, not from completion": "완료일이 아닌 마감일부터 계산",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "켜짐: 매월 1일 월세처럼 고정된 일정. 꺼짐: 완료로 표시한 뒤 정해진 기간이 지나면 다음이 옵니다."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "켜짐: 매월 1일 월세처럼 고정된 일정. 꺼짐: 완료로 표시한 뒤 정해진 기간이 지나면 다음이 옵니다.",
+  "\"{name}\" is archived. Find it under Archived projects.": "“{name}” 프로젝트를 보관했습니다. 보관된 프로젝트에서 찾을 수 있습니다.",
+  "\"{name}\" is back in the sidebar.": "“{name}” 프로젝트가 사이드바로 돌아왔습니다.",
+  "Archive project": "프로젝트 보관",
+  "Archived projects": "보관된 프로젝트",
+  "Blocked": "막힘",
+  "Blocked by": "선행 작업",
+  "Blocks": "막고 있는 작업",
+  "Close it without doing it: no karma, not counted as done": "하지 않고 닫기: 카르마 없음, 완료로 세지 않음",
+  "Hidden from the lists until then": "그날까지 목록에서 숨김",
+  "It no longer waits on this task": "이 작업을 더 이상 기다리지 않음",
+  "No open task matches.": "일치하는 열린 작업이 없습니다.",
+  "Put it away: out of the sidebar and the other lists": "치워 두기: 사이드바와 다른 목록에서 빼기",
+  "Remove the start date": "시작일 삭제",
+  "Search a task it waits on": "기다리는 작업 검색",
+  "Starts": "시작",
+  "Starts {day}": "{day} 시작",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "보관된 프로젝트입니다. 작업이 다른 목록에 나오지 않고 알림도 오지 않습니다.",
+  "Unarchive project": "보관 해제",
+  "Waits on: {tasks}": "대기 중: {tasks}",
+  "WON'T DO": "하지 않음",
+  "Won't do": "하지 않음",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "작업 {n}개를 하지 않음으로 표시했습니다. Ctrl+Z로 되돌릴 수 있습니다."
+  ]
 }

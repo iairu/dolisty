@@ -589,3 +589,112 @@ struct ParentPicker: View {
         dismiss()
     }
 }
+
+/// The day a task starts: until then the lists leave it out (Upcoming
+/// shows it).
+struct StartRow: View {
+    @EnvironmentObject private var model: AppModel
+    let task: TaskDetail
+
+    var body: some View {
+        RowWithIcon("hourglass.bottomhalf.filled", tint: task.startDate == nil ? nil : .brand) {
+            HStack {
+                Text(T("Starts")).foregroundColor(task.startDate == nil ? .secondary : .primary)
+                Spacer()
+                if task.startDate != nil {
+                    DatePicker(
+                        T("Starts"),
+                        selection: Binding(
+                            get: { dayDate(task.startDate) ?? Date() },
+                            set: { day in if model.core.setStart(id: task.id, date: dayString(day)) { model.changed() } }
+                        ),
+                        displayedComponents: .date
+                    )
+                    .labelsHidden()
+                    .compactPicker()
+                    ClearButton(label: L("clear")) {
+                        if model.core.setStart(id: task.id, date: nil) { model.changed() }
+                    }
+                } else {
+                    Button(T("Add")) {
+                        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+                        if model.core.setStart(id: task.id, date: dayString(tomorrow)) { model.changed() }
+                    }
+                    .buttonStyle(.borderless)
+                    .help(T("Hidden from the lists until then"))
+                }
+            }
+        }
+    }
+}
+
+/// The tasks this one waits on, a search to add one, and the tasks that
+/// wait on it.
+struct BlockerRows: View {
+    @EnvironmentObject private var model: AppModel
+    let task: TaskDetail
+    @State private var query = ""
+
+    var body: some View {
+        ForEach(task.blockedBy, id: \.id) { b in
+            HStack {
+                Image(systemName: b.done ? "checkmark.circle" : "lock")
+                    .foregroundColor(b.done ? .secondary : .orange)
+                Button { model.open(task: b.id) } label: {
+                    Text(b.title).strikethrough(b.done).foregroundColor(.primary)
+                }
+                .buttonStyle(.borderless)
+                Spacer()
+                ClearButton(label: T("It no longer waits on this task")) {
+                    if model.core.removeBlocker(id: task.id, blocker: b.id) { model.changed() }
+                }
+            }
+        }
+        RowWithIcon("magnifyingglass") {
+            TextField(T("Search a task it waits on"), text: $query, prompt: Text(T("Search a task it waits on")))
+                .labelsHidden()
+        }
+        if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+            let found = Array(model.core.blockerCandidates(id: task.id, query: query).prefix(6))
+            if found.isEmpty {
+                Text(T("No open task matches.")).font(.footnote).foregroundColor(.secondary)
+            }
+            ForEach(found, id: \.id) { c in
+                Button {
+                    if model.core.addBlocker(id: task.id, blocker: c.id) { model.changed() }
+                    query = ""
+                } label: { Label(c.title, systemImage: "plus") }
+            }
+        }
+        if !task.blocking.isEmpty {
+            Text(T("Blocks")).font(.footnote).foregroundColor(.secondary)
+            ForEach(task.blocking, id: \.id) { b in
+                Button { model.open(task: b.id) } label: {
+                    Label(b.title, systemImage: "arrow.turn.down.right")
+                }
+                .buttonStyle(.borderless)
+            }
+        }
+    }
+}
+
+/// "Won't do": close the task without doing it, or say it was and reopen it.
+struct WontDoRow: View {
+    @EnvironmentObject private var model: AppModel
+    let task: TaskDetail
+
+    var body: some View {
+        if task.title.hasPrefix("!") {
+            EmptyView()
+        } else if task.cancelled {
+            HStack {
+                Label(T("Won't do"), systemImage: "nosign").foregroundColor(.secondary)
+                Spacer()
+                Button(T("Reopen")) { model.toggle(task.id) }.buttonStyle(.borderless)
+            }
+        } else if !task.checked {
+            Button { model.cancel(task.id) } label: { Label(T("Won't do"), systemImage: "nosign") }
+                .buttonStyle(.borderless)
+        }
+    }
+}

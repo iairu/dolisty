@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Hoppade över. Nästa: {date}",
   "This repeat has no next date.": "Den här upprepningen har inget nästa datum.",
   "Count from the due date, not from completion": "Räkna från förfallodatum, inte från när den blev klar",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "På: ett fast schema, som hyran den 1:a. Av: nästa kommer en viss tid efter att du bockat av."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "På: ett fast schema, som hyran den 1:a. Av: nästa kommer en viss tid efter att du bockat av.",
+  "\"{name}\" is archived. Find it under Archived projects.": "”{name}” är arkiverat. Du hittar det under Arkiverade projekt.",
+  "\"{name}\" is back in the sidebar.": "”{name}” är tillbaka i sidofältet.",
+  "Archive project": "Arkivera projekt",
+  "Archived projects": "Arkiverade projekt",
+  "Blocked": "Blockerad",
+  "Blocked by": "Blockerad av",
+  "Blocks": "Blockerar",
+  "Close it without doing it: no karma, not counted as done": "Stäng utan att göra den: ingen karma, räknas inte som gjord",
+  "Hidden from the lists until then": "Dold i listorna tills dess",
+  "It no longer waits on this task": "Väntar inte längre på den här uppgiften",
+  "No open task matches.": "Ingen öppen uppgift matchar.",
+  "Put it away: out of the sidebar and the other lists": "Lägg undan: bort från sidofältet och de andra listorna",
+  "Remove the start date": "Ta bort startdatumet",
+  "Search a task it waits on": "Sök en uppgift den väntar på",
+  "Starts": "Börjar",
+  "Starts {day}": "Börjar {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Det här projektet är arkiverat: dess uppgifter hålls utanför de andra listorna och påminner inte.",
+  "Unarchive project": "Avarkivera projekt",
+  "Waits on: {tasks}": "Väntar på: {tasks}",
+  "WON'T DO": "BLIR INTE GJORD",
+  "Won't do": "Blir inte gjord",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} uppgift markerad som blir inte gjord. Ctrl+Z tar tillbaka den.",
+    "{n} uppgifter markerade som blir inte gjorda. Ctrl+Z tar tillbaka dem."
+  ]
 }

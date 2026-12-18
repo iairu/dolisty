@@ -1322,5 +1322,29 @@
   "Skipped. Next: {date}": "已跳過。下一次：{date}",
   "This repeat has no next date.": "此重複已沒有下一個日期。",
   "Count from the due date, not from completion": "從到期日算起，而不是從完成時算起",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "開啟：固定排程，例如每月1日繳房租。關閉：下一次在勾選完成後的固定時間到來。"
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "開啟：固定排程，例如每月1日繳房租。關閉：下一次在勾選完成後的固定時間到來。",
+  "\"{name}\" is archived. Find it under Archived projects.": "「{name}」已封存。可在「已封存的專案」中找到。",
+  "\"{name}\" is back in the sidebar.": "「{name}」已回到側邊欄。",
+  "Archive project": "封存專案",
+  "Archived projects": "已封存的專案",
+  "Blocked": "被阻擋",
+  "Blocked by": "前置任務",
+  "Blocks": "阻擋",
+  "Close it without doing it: no karma, not counted as done": "不做就關閉：沒有業力，不算完成",
+  "Hidden from the lists until then": "在此之前不在清單中顯示",
+  "It no longer waits on this task": "不再等待此任務",
+  "No open task matches.": "沒有符合的未完成任務。",
+  "Put it away: out of the sidebar and the other lists": "收起：移出側邊欄和其他清單",
+  "Remove the start date": "移除開始日期",
+  "Search a task it waits on": "搜尋它等待的任務",
+  "Starts": "開始",
+  "Starts {day}": "{day}開始",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "此專案已封存：其任務不會出現在其他清單中，也不會提醒。",
+  "Unarchive project": "取消封存",
+  "Waits on: {tasks}": "等待：{tasks}",
+  "WON'T DO": "不做了",
+  "Won't do": "不做了",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} 個任務已標為不做。按 Ctrl+Z 可復原。"
+  ]
 }

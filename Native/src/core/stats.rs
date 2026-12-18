@@ -14,6 +14,8 @@ pub struct Stats {
     /// Completed tasks per project over the period, most first.
     pub per_project: Vec<(String, u32)>,
     pub completed: u32,
+    /// Closed as "won't do" over the period; not counted as completed.
+    pub cancelled: u32,
     pub created: u32,
     /// Completed on or before their due date, of those that had one.
     pub on_time: (u32, u32),
@@ -33,6 +35,7 @@ pub fn stats(data: &AppData, today: NaiveDate, days: i64) -> Stats {
     let mut per_project: BTreeMap<String, u32> = BTreeMap::new();
     let mut weekdays = [0u32; 7];
     let mut created = 0;
+    let mut cancelled = 0;
     for log in &data.action_logs {
         let day = local(log.timestamp);
         if day < from || day > today {
@@ -51,6 +54,7 @@ pub fn stats(data: &AppData, today: NaiveDate, days: i64) -> Stats {
                 weekdays[day.weekday().num_days_from_sunday() as usize] += 1;
             }
             "created" if log.task_id.is_some() => created += 1,
+            "cancelled" => cancelled += 1,
             _ => {}
         }
     }
@@ -61,7 +65,7 @@ pub fn stats(data: &AppData, today: NaiveDate, days: i64) -> Stats {
         }
     }
     let mut on_time = (0, 0);
-    for t in data.tasks.iter().filter(|t| t.is_checked) {
+    for t in data.tasks.iter().filter(|t| t.is_checked && !t.cancelled) {
         let (Some(done), Some(due)) = (t.completed_at, t.due_date) else {
             continue;
         };
@@ -91,6 +95,7 @@ pub fn stats(data: &AppData, today: NaiveDate, days: i64) -> Stats {
         focus_per_day: focus.into_iter().collect(),
         per_project,
         completed,
+        cancelled,
         created,
         on_time,
         open,
@@ -123,6 +128,13 @@ mod tests {
             &AddContext::default(),
         );
         d.toggle(&a, now);
+        let c = d
+            .add_parsed(
+                crate::core::parser::parse("Three today", now),
+                &AddContext::default(),
+            )
+            .unwrap();
+        d.cancel(&c, now);
         d.focus_sessions.push(FocusSession {
             minutes: 25,
             ..FocusSession::default()
@@ -130,7 +142,8 @@ mod tests {
         let s = stats(&d, now.date(), 14);
         assert_eq!(s.per_day.len(), 14);
         assert_eq!(s.completed, 1);
-        assert_eq!(s.created, 2);
+        assert_eq!(s.created, 3);
+        assert_eq!(s.cancelled, 1);
         assert_eq!(s.per_project, vec![("Work".to_string(), 1)]);
         assert_eq!(s.on_time, (1, 1));
         assert_eq!(s.open, 1);

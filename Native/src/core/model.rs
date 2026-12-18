@@ -259,6 +259,21 @@ pub struct Task {
     /// Who it is for, by name, in a shared project (typed as `+Anna`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub assignee: Option<String>,
+    /// The day it starts: until then it stays out of the lists (typed as
+    /// `start:monday`).
+    #[serde(deserialize_with = "flex_day", skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<NaiveDate>,
+    /// Tasks that must be done first, by id.
+    #[serde(
+        deserialize_with = "null_default",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub blocked_by: Vec<String>,
+    /// Closed without doing it ("won't do"). A cancelled task is also
+    /// ticked off, so it leaves the lists, but it earns no karma and does
+    /// not count as completed in Statistics.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub cancelled: bool,
 }
 
 /// A place a task reminds you at.
@@ -346,6 +361,9 @@ impl Default for Task {
             someday: false,
             location: None,
             assignee: None,
+            start_date: None,
+            blocked_by: Vec::new(),
+            cancelled: false,
         }
     }
 }
@@ -366,6 +384,10 @@ impl Task {
             .strip_prefix('!')
             .map(str::trim_start)
             .unwrap_or(&self.title)
+    }
+    /// Whether its start date is still ahead, so the lists leave it out.
+    pub fn not_started(&self, today: NaiveDate) -> bool {
+        !self.is_checked && self.start_date.is_some_and(|d| d > today)
     }
 }
 
@@ -391,6 +413,10 @@ pub struct Project {
         skip_serializing_if = "Vec::is_empty"
     )]
     pub members: Vec<String>,
+    /// Put away when finished: out of the sidebar and of every list but
+    /// its own, and its tasks no longer remind.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub archived: bool,
 }
 
 impl Default for Project {
@@ -406,6 +432,7 @@ impl Default for Project {
             sort_order: now.timestamp_millis() as f64,
             updated_at: now,
             members: Vec::new(),
+            archived: false,
         }
     }
 }

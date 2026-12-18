@@ -106,6 +106,23 @@ struct ListsView: View {
                 }
             }
         }
+        let archived = lists.filter { $0.kind == "archived" }
+        if !archived.isEmpty {
+            Section {
+                DisclosureGroup(T("Archived projects") + " (\(archived.count))") {
+                    ForEach(archived, id: \.id) { item in
+                        row(item)
+                            .opacity(0.6)
+                            .contextMenu {
+                                let pid = String(item.id.dropFirst("project:".count))
+                                Button { model.archiveProject(pid, false) } label: { Label(T("Unarchive project"), systemImage: "archivebox") }
+                                Divider()
+                                Button(role: .destructive) { model.deleteProject(pid) } label: { Label(T("Delete project"), systemImage: "trash") }
+                            }
+                    }
+                }
+            }
+        }
         Section {
             ForEach(data.orderedFilters) { f in
                 let id = "filter:" + f.id
@@ -193,6 +210,7 @@ struct ListsView: View {
             }
         } label: { Label(T("Save as template"), systemImage: "square.on.square") }
         Button { sharing = ShareTarget(id: p.id) } label: { Label(T("Share project…"), systemImage: "person.2") }
+        Button { model.archiveProject(p.id, true) } label: { Label(T("Archive project"), systemImage: "archivebox") }
         Divider()
         Button(role: .destructive) { model.deleteProject(p.id) } label: { Label(T("Delete project"), systemImage: "trash") }
     }

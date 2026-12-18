@@ -122,6 +122,12 @@ struct TaskView: View {
                         }
                     priorityMenu(task)
                 }
+                WontDoRow(task: task)
+                if task.archivedProject {
+                    Label(T("This project is archived: its tasks stay out of the other lists and do not remind."), systemImage: "archivebox")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                }
                 // `task.notes` (what is saved), not the typed text, so the first
                 // letter typed into empty notes neither swaps the editor out
                 // nor goes unsaved.
@@ -196,6 +202,7 @@ struct TaskView: View {
                 }
                 RemindersRow(task: task)
                 DeadlineRows(task: task)
+                StartRow(task: task)
                 RowWithIcon("moon.zzz", tint: task.someday ? .indigo : nil) {
                     Toggle(L("list_someday"), isOn: Binding(
                         get: { task.someday },
@@ -204,6 +211,11 @@ struct TaskView: View {
                 }
             } footer: {
                 Text(L("someday_explain"))
+            }
+
+            // What it waits on, and what waits on it.
+            Section(T("Blocked by")) {
+                BlockerRows(task: task)
             }
 
             // Where it belongs: project and section, parent task, tags,

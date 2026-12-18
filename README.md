@@ -84,7 +84,7 @@ Dolisty was formerly **2DoListy**. Version 0.3 is a ground-up rewrite in Rust wi
 * **Type it the way you'd say it.** `Weekly review every friday 16:00 p2 #Work @planning` becomes a task with a date, time, priority, project, tag and repeat. No forms.
 * **Subtasks all the way down**, each with its own notes, files, comments and a mind map.
 * **Six ways to look at one list:** list, board, calendar (month and week timetable), Eisenhower priority matrix, five-week timeline, and the task window.
-* **Planning built in:** deadlines apart from due dates, durations, multiple reminders, Someday, saved filters with a query language, and "Plan my day".
+* **Planning built in:** deadlines apart from due dates, start dates that keep a task hidden until its day, dependencies ("blocked by"), "won't do" kept apart from done in karma and statistics, archived projects, durations, multiple reminders, Someday, saved filters with a query language, and "Plan my day".
 * **Game mode:** karma, levels, daily streaks and 12 achievements. Uncheck a task and the points go back. One switch turns it off.
 * **20 themes**, including Retro 98, Retro XP, Classic 2012 and Ponyhoof with their own title bars and controls.
 * **A local AI assistant:** a chat pane answered by your own [Ollama](https://ollama.com) model that suggests tasks you add with one click. Nothing leaves your computer.
@@ -416,7 +416,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Projects → sections → tasks**, with projects grouped into project groups. Drag tasks, sections and whole projects between them.
 * **Smart views:** Inbox, Today (with overdue), Upcoming and Someday.
-* **Tags** with sidebar multi-tag filtering, and **saved filters** with a query language: `(today | overdue) & p1`, `@work & !#Errands`. Conditions cover dates, deadlines, priorities, projects, sections, tags, assignees (`assigned to me`, `+Anna`, `unassigned`), repeats, notes, files and more.
+* **Tags** with sidebar multi-tag filtering, and **saved filters** with a query language: `(today | overdue) & p1`, `@work & !#Errands`. Conditions cover dates, deadlines, priorities, projects, sections, tags, assignees (`assigned to me`, `+Anna`, `unassigned`), repeats, notes, files, `blocked`, `not started`, `won't do` and more.
 * **List, Board and Calendar** for every project and view, switched with two keys. The calendar has a month view and an hourly **week timetable** with an all-day row; drop a task on an hour to move it, or double-click a slot to add one there. Tasks with a duration fill their length, and events from subscribed `.ics` files show alongside.
 * **Eisenhower matrix** and a **five-week timeline**.
 * **Group** by date, project, section, priority or none, and **sort** manually or automatically.
@@ -482,6 +482,7 @@ Press <kbd>Q</kbd> anywhere and write one line. Dolisty reads the details out of
 | `every 3 days`, `every friday`, `every weekday at 10:30am` | repeat |
 | `every 2nd tuesday`, `every last friday`, `every last workday`, `monthly on the 15th` | repeat on a day of the month |
 | `{friday}` | deadline, apart from the due date |
+| `start:monday`, `start:2027-01-04`, `start:next-week` | start date: the task stays out of the lists (Upcoming shows it) until then |
 | `for 45 min`, `for 1h30m` | duration |
 | `!` at the start | a note without a checkbox |
 

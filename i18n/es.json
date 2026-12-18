@@ -1409,5 +1409,30 @@
   "Skipped. Next: {date}": "Saltada. Siguiente: {date}",
   "This repeat has no next date.": "Esta repetición no tiene más fechas.",
   "Count from the due date, not from completion": "Contar desde la fecha de vencimiento, no desde que se completa",
-  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Activado: un calendario fijo, como el alquiler el día 1. Desactivado: la siguiente llega un tiempo fijo después de marcarla."
+  "On: a fixed schedule, such as rent on the 1st. Off: the next one comes a set time after you tick it off.": "Activado: un calendario fijo, como el alquiler el día 1. Desactivado: la siguiente llega un tiempo fijo después de marcarla.",
+  "\"{name}\" is archived. Find it under Archived projects.": "«{name}» está archivado. Lo encontrarás en Proyectos archivados.",
+  "\"{name}\" is back in the sidebar.": "«{name}» vuelve a estar en la barra lateral.",
+  "Archive project": "Archivar proyecto",
+  "Archived projects": "Proyectos archivados",
+  "Blocked": "Bloqueada",
+  "Blocked by": "Bloqueada por",
+  "Blocks": "Bloquea",
+  "Close it without doing it: no karma, not counted as done": "Cerrarla sin hacerla: sin karma, no cuenta como hecha",
+  "Hidden from the lists until then": "Oculta en las listas hasta entonces",
+  "It no longer waits on this task": "Ya no espera a esta tarea",
+  "No open task matches.": "Ninguna tarea abierta coincide.",
+  "Put it away: out of the sidebar and the other lists": "Guardarlo: fuera de la barra lateral y de las otras listas",
+  "Remove the start date": "Quitar la fecha de inicio",
+  "Search a task it waits on": "Busca una tarea a la que espera",
+  "Starts": "Empieza",
+  "Starts {day}": "Empieza {day}",
+  "This project is archived: its tasks stay out of the other lists and do not remind.": "Este proyecto está archivado: sus tareas no aparecen en otras listas ni avisan.",
+  "Unarchive project": "Desarchivar proyecto",
+  "Waits on: {tasks}": "Espera a: {tasks}",
+  "WON'T DO": "NO SE HARÁ",
+  "Won't do": "No se hará",
+  "{n} tasks marked as won't do. Ctrl+Z brings them back.": [
+    "{n} tarea marcada como no se hará. Ctrl+Z la recupera.",
+    "{n} tareas marcadas como no se hará. Ctrl+Z las recupera."
+  ]
 }

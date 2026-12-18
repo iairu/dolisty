@@ -61,6 +61,8 @@ class AppState(val app: DolistyApp) {
     /** An invitation link to join with, filled into the Join dialog. */
     var invitation by mutableStateOf("")
     var planning by mutableStateOf(false)
+    /** The drawer lists the archived projects. */
+    var showArchived by mutableStateOf(false)
     /** A task opened on its mind map (for the store screenshots). */
     var mindMapFirst = false
     /** Start with the lists drawer open (for the store screenshots). */
@@ -167,6 +169,21 @@ class AppState(val app: DolistyApp) {
             if (prefs.completionSound) Sounds.done()
         }
         changed()
+    }
+
+    /** Close a task without doing it ("won't do"): no karma, not counted as done. */
+    fun cancel(id: String) {
+        val got = core.cancel(id)
+        toast(got.nextDue?.let { T("Won't do") + " · " + app.getString(R.string.toast_repeat, it) } ?: T("Won't do"))
+        changed()
+    }
+
+    /** Put a finished project away, or bring it back. */
+    fun archiveProject(id: String, archived: Boolean) {
+        if (core.archiveProject(id, archived)) {
+            toast(if (archived) T("Archive project") else T("Unarchive project"))
+            changed()
+        }
     }
 
     /** Delete a task, asking first when Settings say so. */

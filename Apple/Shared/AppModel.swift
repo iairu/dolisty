@@ -134,6 +134,13 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Close a task without doing it ("won't do"): no karma, not counted as done.
+    func cancel(_ id: String) {
+        let got = core.cancel(id: id)
+        toast(got.nextDue.map { T("Won't do") + " · " + L("toast_repeat", $0) } ?? T("Won't do"))
+        changed()
+    }
+
     /// Mark a task done (or not), with the toast that says what happened.
     func toggle(_ id: String) {
         let got = core.toggle(id: id)
