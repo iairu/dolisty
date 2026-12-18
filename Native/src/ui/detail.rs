@@ -793,7 +793,6 @@ impl App {
                 }
             }
         }
-        self.time_spent_field(ui, d, task, full);
         if let Some((from, to)) = super::planning::timeline_span(task).filter(|(f, t)| t > f) {
             ui.label(
                 egui::RichText::new(tf!(
@@ -890,6 +889,7 @@ impl App {
         {
             self.edit_task(&task.id, "someday", |t| t.someday = someday);
         }
+        self.time_spent_field(ui, d, task, full);
     }
 
     /// Quick dates, a typed date and a month calendar, stacked to fit the pane.

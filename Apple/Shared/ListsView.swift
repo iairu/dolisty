@@ -170,6 +170,7 @@ struct ListsView: View {
         out.append(("page:templates", T("Templates")))
         out.append(("page:assistant", T("Assistant")))
         out.append(("page:history", T("History Log")))
+        out.append(("page:trash", T("Trash")))
         return out
     }
 
@@ -272,6 +273,7 @@ struct ListDestination: View {
         switch id {
         case "page:tags": TagsView()
         case "page:history": HistoryView()
+        case "page:trash": TrashView()
         case "page:focus": FocusView()
         case "page:habits": HabitsView()
         case "page:review": ReviewView()
@@ -311,6 +313,7 @@ private struct ListRow: View {
         case "logbook": Image(systemName: "checkmark.circle").foregroundColor(.green)
         case "page:tags": Image(systemName: "tag.circle").foregroundColor(.secondary)
         case "page:history": Image(systemName: "clock.arrow.circlepath").foregroundColor(.secondary)
+        case "page:trash": Image(systemName: "trash").foregroundColor(.secondary)
         case "page:focus": Image(systemName: "timer").foregroundColor(.brand)
         case "page:habits": Image(systemName: "repeat.circle").foregroundColor(.green)
         case "page:review": Image(systemName: "checklist").foregroundColor(.brand)

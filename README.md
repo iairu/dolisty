@@ -409,6 +409,9 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 * **Notes without a checkbox:** start a line with `!`.
 * **Bulk actions:** multi-select to move tasks between projects and sections or delete them, subtasks included.
 * **Undo and redo** for every change, from a tick to a deleted project, and a History Log of what happened.
+* **Trash:** deleted tasks wait in the Trash for 30 days, subtasks included, and come back with one click, even after a restart.
+* **Links between tasks:** write `[[Task title]]` in a task's notes to link to another task (typing `[[` suggests titles). The linked task lists it under *Linked from*, and renaming a task updates the links to it.
+* **Print or save as PDF:** print any list as it is shown, with subtasks, dates, tags and notes (Ctrl+P on the desktop, the list menu on phones).
 * **Templates** for projects and tasks, and a **Logbook** of everything you have finished.
 * **Shared projects and assignees:** share a project with other people through an encrypted file in a WebDAV folder you all reach, assign tasks with `+Anna`, see who wrote each comment, and filter with `assigned to me`. See [Shared projects](#shared-projects).
 
@@ -425,6 +428,7 @@ Found a problem or have a question? [Open a new issue](https://github.com/iairu/
 
 * **Repeats** every few hours, days, weeks or months, on chosen weekdays, at a set time, until an end date. Tick one and the next is ready.
 * **Deadlines** separate from the due date, and **durations** that size the task in the week view.
+* **Time tracking:** a start/stop timer on each task, time logged by hand (`15m`, `1h 30m`) and focus sessions add up to the time spent, shown next to the duration as the estimate ("1h 10m of 2h").
 * **Reminders in their own window** in the corner of the screen: complete the task, open it, or snooze for 10, 30 or 60 minutes. Several reminders per task, a default reminder time, optional sound, and a choice of closing after 8 seconds or staying until closed.
 * **Location reminders:** "remind me when I arrive at / leave a place", fired by the phone apps and by the web app while it is open. The desktop keeps and shows them.
 * **Plan my day** walks through overdue and unscheduled tasks and lets you send each one to today, tomorrow, next week or Someday in one click.

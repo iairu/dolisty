@@ -742,6 +742,43 @@ fn task_properties_sit_in_a_side_pane_or_their_own_tab() {
 }
 
 #[test]
+fn a_deleted_task_waits_in_the_trash_and_comes_back() {
+    let mut t = start();
+    let id = t.task("Finish the brand book").id;
+    let count = t.app().data.tasks.len();
+    t.app().act(Action::Delete(vec![id.clone()]));
+    t.steps();
+    assert_eq!(t.app().data.tasks.len(), count - 4);
+    t.app().act(Action::GoPage(Page::Trash));
+    t.steps();
+    assert!(t.has_text("Finish the brand book"));
+    assert!(t.has_text("3 subtasks"));
+    t.click("Restore");
+    assert_eq!(t.app().data.tasks.len(), count);
+    assert!(t.app().data.trash.is_empty());
+    assert!(t.has_text("The trash is empty."));
+}
+
+#[test]
+fn a_task_shows_its_links_and_its_timer() {
+    let mut t = start();
+    let target = t.task("Finish the brand book").id;
+    let from = t.app().data.tasks.iter().find(|x| x.id != target && x.parent_id.is_none()).unwrap().id.clone();
+    t.app().data.edit(&from, "notes", |x| x.notes = "See [[Finish the brand book]]".into());
+    t.app().act(Action::Open(target.clone()));
+    t.steps();
+    assert!(t.has_text("Linked from"));
+    t.h.get_by_label("Start timer").scroll_to_me();
+    t.steps();
+    t.click("Start timer");
+    assert!(t.task("Finish the brand book").timer_started.is_some());
+    t.h.get_by_label("Stop timer").scroll_to_me();
+    t.steps();
+    t.click("Stop timer");
+    assert!(t.task("Finish the brand book").timer_started.is_none());
+}
+
+#[test]
 fn matrix_and_timeline_show_the_tasks() {
     let mut t = start();
     t.app().act(Action::SetMode(Mode::Matrix));

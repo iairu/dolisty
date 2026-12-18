@@ -110,7 +110,10 @@ impl Dolisty {
                 id: e.id.clone(),
                 title: e.title().to_string(),
                 subtasks: e.tasks.len().saturating_sub(1) as u32,
-                deleted_label: ops::day_label(e.deleted_at.with_timezone(&Local).date_naive(), today),
+                deleted_label: ops::day_label(
+                    e.deleted_at.with_timezone(&Local).date_naive(),
+                    today,
+                ),
                 days_left: e.days_left(now) as u32,
             })
             .collect()

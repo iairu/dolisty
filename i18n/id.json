@@ -1421,5 +1421,45 @@
   ],
   "{n} overdue": [
     "{n} terlambat"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Izinkan pop-up agar Dolisty bisa mencetak.",
+  "Clear logged time": "Hapus waktu yang dicatat",
+  "Could not open the browser to print.": "Browser untuk mencetak tidak bisa dibuka.",
+  "Create": "Buat",
+  "Delete for good": "Hapus permanen",
+  "Deleted tasks stay here for {days} days, then go for good.": "Tugas yang dihapus tetap di sini selama {days} hari, lalu hilang permanen.",
+  "Empty the trash?": "Kosongkan sampah?",
+  "Empty trash": "Kosongkan sampah",
+  "Focus sessions for this task still count": "Sesi fokus untuk tugas ini tetap dihitung",
+  "It cannot be brought back": "Tidak bisa dikembalikan",
+  "Link to": "Tautkan ke",
+  "Linked from": "Ditautkan dari",
+  "Log time": "Catat waktu",
+  "Log time: 15m, 1h 30m": "Catat waktu: 15m, 1h 30m",
+  "Logged {time}": "{time} dicatat",
+  "No task has this title": "Tidak ada tugas dengan judul ini",
+  "Nothing to print": "Tidak ada yang bisa dicetak",
+  "Open this task": "Buka tugas ini",
+  "Opened in your browser: print it or save it as a PDF.": "Dibuka di browser: cetak atau simpan sebagai PDF.",
+  "Print or save as PDF…": "Cetak atau simpan sebagai PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Cetak daftar ini seperti yang ditampilkan, atau simpan sebagai PDF (Ctrl+P)",
+  "Printed {date}": "Dicetak {date}",
+  "Put it back where it was": "Kembalikan ke tempat semula",
+  "Restore": "Pulihkan",
+  "Restore task": "Pulihkan tugas",
+  "Restored": "Dipulihkan",
+  "Restored from the trash": "Dipulihkan dari sampah",
+  "Start timer": "Mulai pengatur waktu",
+  "Stop timer": "Hentikan pengatur waktu",
+  "The tasks in it will be gone for good.": "Tugas di dalamnya akan hilang permanen.",
+  "The trash is empty.": "Sampah kosong.",
+  "Time spent": "Waktu yang dipakai",
+  "Trash": "Sampah",
+  "{spent} of {estimate}": "{spent} dari {estimate}",
+  "{n} days left": [
+    "{n} hari lagi"
+  ],
+  "{n} subtasks": [
+    "{n} subtugas"
   ]
 }

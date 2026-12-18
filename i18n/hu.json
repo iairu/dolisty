@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} lejárt",
     "{n} lejárt"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Engedélyezd a felugró ablakokat, hogy a Dolisty nyomtathasson.",
+  "Clear logged time": "Rögzített idő törlése",
+  "Could not open the browser to print.": "Nem sikerült megnyitni a böngészőt a nyomtatáshoz.",
+  "Create": "Létrehozás",
+  "Delete for good": "Végleges törlés",
+  "Deleted tasks stay here for {days} days, then go for good.": "A törölt feladatok {days} napig maradnak itt, aztán végleg eltűnnek.",
+  "Empty the trash?": "Üríted a kukát?",
+  "Empty trash": "Kuka ürítése",
+  "Focus sessions for this task still count": "A feladathoz tartozó fókuszidők továbbra is számítanak",
+  "It cannot be brought back": "Nem lehet visszahozni",
+  "Link to": "Hivatkozás erre",
+  "Linked from": "Hivatkozik rá",
+  "Log time": "Idő rögzítése",
+  "Log time: 15m, 1h 30m": "Idő rögzítése: 15m, 1h 30m",
+  "Logged {time}": "{time} rögzítve",
+  "No task has this title": "Egyik feladatnak sincs ilyen címe",
+  "Nothing to print": "Nincs mit nyomtatni",
+  "Open this task": "Feladat megnyitása",
+  "Opened in your browser: print it or save it as a PDF.": "Megnyitva a böngészőben: nyomtasd ki, vagy mentsd PDF-ként.",
+  "Print or save as PDF…": "Nyomtatás vagy mentés PDF-ként…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "A lista nyomtatása úgy, ahogy látszik, vagy mentése PDF-ként (Ctrl+P)",
+  "Printed {date}": "Nyomtatva: {date}",
+  "Put it back where it was": "Visszarakás oda, ahol volt",
+  "Restore": "Visszaállítás",
+  "Restore task": "Feladat visszaállítása",
+  "Restored": "Visszaállítva",
+  "Restored from the trash": "Visszaállítva a kukából",
+  "Start timer": "Időzítő indítása",
+  "Stop timer": "Időzítő leállítása",
+  "The tasks in it will be gone for good.": "A benne lévő feladatok végleg eltűnnek.",
+  "The trash is empty.": "A kuka üres.",
+  "Time spent": "Ráfordított idő",
+  "Trash": "Kuka",
+  "{spent} of {estimate}": "{spent} / {estimate}",
+  "{n} days left": [
+    "{n} nap van hátra",
+    "{n} nap van hátra"
+  ],
+  "{n} subtasks": [
+    "{n} részfeladat",
+    "{n} részfeladat"
   ]
 }

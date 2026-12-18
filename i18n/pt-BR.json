@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} atrasada",
     "{n} atrasadas"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Permita pop-ups para o Dolisty poder imprimir.",
+  "Clear logged time": "Limpar tempo registrado",
+  "Could not open the browser to print.": "Não foi possível abrir o navegador para imprimir.",
+  "Create": "Criar",
+  "Delete for good": "Excluir para sempre",
+  "Deleted tasks stay here for {days} days, then go for good.": "Tarefas excluídas ficam aqui por {days} dias e depois somem para sempre.",
+  "Empty the trash?": "Esvaziar a lixeira?",
+  "Empty trash": "Esvaziar lixeira",
+  "Focus sessions for this task still count": "Sessões de foco desta tarefa continuam contando",
+  "It cannot be brought back": "Não dá para recuperar depois",
+  "Link to": "Vincular a",
+  "Linked from": "Vinculada de",
+  "Log time": "Registrar tempo",
+  "Log time: 15m, 1h 30m": "Registrar tempo: 15m, 1h 30m",
+  "Logged {time}": "{time} registrado",
+  "No task has this title": "Nenhuma tarefa tem este título",
+  "Nothing to print": "Nada para imprimir",
+  "Open this task": "Abrir esta tarefa",
+  "Opened in your browser: print it or save it as a PDF.": "Aberto no navegador: imprima ou salve como PDF.",
+  "Print or save as PDF…": "Imprimir ou salvar como PDF…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Imprima esta lista como está na tela ou salve como PDF (Ctrl+P)",
+  "Printed {date}": "Impresso em {date}",
+  "Put it back where it was": "Devolver para onde estava",
+  "Restore": "Restaurar",
+  "Restore task": "Restaurar tarefa",
+  "Restored": "Restaurada",
+  "Restored from the trash": "Restaurada da lixeira",
+  "Start timer": "Iniciar cronômetro",
+  "Stop timer": "Parar cronômetro",
+  "The tasks in it will be gone for good.": "As tarefas nela vão sumir para sempre.",
+  "The trash is empty.": "A lixeira está vazia.",
+  "Time spent": "Tempo gasto",
+  "Trash": "Lixeira",
+  "{spent} of {estimate}": "{spent} de {estimate}",
+  "{n} days left": [
+    "{n} dia restante",
+    "{n} dias restantes"
+  ],
+  "{n} subtasks": [
+    "{n} subtarefa",
+    "{n} subtarefas"
   ]
 }

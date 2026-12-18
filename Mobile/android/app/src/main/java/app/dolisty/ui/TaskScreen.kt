@@ -183,9 +183,11 @@ fun TaskScreen(state: AppState, id: String) {
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+            if (!preview) LinkSuggestions(state, id, notes) { notes = it }
             if (notes.isNotBlank()) {
                 FilterChip(selected = preview, onClick = { preview = !preview }, label = { Text(T("Preview")) })
             }
+            TaskLinks(state, task)
 
             Field(Icons.Outlined.CalendarMonth, stringResource(R.string.date)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -228,6 +230,10 @@ fun TaskScreen(state: AppState, id: String) {
 
             Field(Icons.Outlined.Lock, T("Blocked by")) {
                 BlockersField(state, task)
+            }
+
+            Field(Icons.Outlined.Timer, T("Time spent")) {
+                TimeSpentField(state, task)
             }
 
             Field(Icons.Outlined.Repeat, stringResource(R.string.repeat)) {

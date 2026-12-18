@@ -83,6 +83,7 @@ fun PageContent(state: AppState, id: String) {
         "page:stats" -> StatsPage(state)
         "page:templates" -> TemplatesPage(state)
         "page:assistant" -> AssistantPage(state)
+        "page:trash" -> TrashPage(state)
     }
 }
 

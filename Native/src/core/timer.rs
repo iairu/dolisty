@@ -19,7 +19,8 @@ pub fn running_minutes(t: &Task, now: DateTime<Utc>) -> u32 {
 
 /// Seconds the timer of `t` has run, for a ticking clock.
 pub fn running_seconds(t: &Task, now: DateTime<Utc>) -> Option<i64> {
-    t.timer_started.map(|start| (now - start).num_seconds().max(0))
+    t.timer_started
+        .map(|start| (now - start).num_seconds().max(0))
 }
 
 /// Stop the timer of `t`, if it runs, adding its time. Returns the minutes

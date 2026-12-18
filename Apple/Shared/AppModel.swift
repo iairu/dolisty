@@ -260,6 +260,7 @@ final class AppModel: ObservableObject {
         case "logbook": return L("list_logbook")
         case "page:tags": return T("Tags")
         case "page:history": return T("History Log")
+        case "page:trash": return T("Trash")
         case "page:focus": return T("Focus")
         case "page:habits": return T("Habits")
         case "page:karma": return T("Karma & Activity")

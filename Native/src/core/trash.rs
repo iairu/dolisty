@@ -46,13 +46,15 @@ impl Trashed {
     }
     /// Whole days left before it goes, at least 0.
     pub fn days_left(&self, now: DateTime<Utc>) -> i64 {
-        ((self.expires() - now).num_hours() as f64 / 24.0).ceil().max(0.0) as i64
+        ((self.expires() - now).num_hours() as f64 / 24.0)
+            .ceil()
+            .max(0.0) as i64
     }
 }
 
 impl AppData {
     /// Put a deleted task and its subtasks in the trash.
-    pub(crate) fn to_trash(&mut self, root: Task, mut nested: Vec<Task>) {
+    pub(crate) fn put_in_trash(&mut self, root: Task, mut nested: Vec<Task>) {
         let mut tasks = vec![root];
         tasks.append(&mut nested);
         let id = tasks[0].id.clone();
@@ -85,23 +87,20 @@ impl AppData {
             }
             t.updated_at = now;
             // Its parent, project or section may have gone since.
-            if t
-                .parent_id
+            if t.parent_id
                 .as_ref()
                 .is_some_and(|p| !have.contains(p) && !back.contains(p))
             {
                 t.parent_id = None;
             }
-            if t
-                .project_id
+            if t.project_id
                 .as_ref()
                 .is_some_and(|p| self.project(p).is_none())
             {
                 t.project_id = None;
                 t.section_id = None;
             }
-            if t
-                .section_id
+            if t.section_id
                 .as_ref()
                 .is_some_and(|s| !self.sections.iter().any(|x| x.id == *s))
             {

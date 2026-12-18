@@ -1459,6 +1459,65 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func yourName()  -> String
     
+    /**
+     * Forget the minutes logged by hand or by the timer (focus sessions
+     * for the task still count).
+     */
+    func clearLoggedTime(id: String)  -> Bool
+    
+    /**
+     * Make the task a `[[link]]` names, next to the linking task. Returns
+     * its id.
+     */
+    func createLinked(fromId: String, title: String)  -> String?
+    
+    func deleteForever(id: String)  -> Bool
+    
+    func emptyTrash()  -> UInt32
+    
+    /**
+     * Titles to finish a `[[` typed at the end of `text` with. Empty when
+     * the text does not end in an open `[[`.
+     */
+    func linkSuggestions(text: String, exceptId: String)  -> [String]
+    
+    /**
+     * Add minutes spent on a task by hand.
+     */
+    func logTime(id: String, minutes: UInt32)  -> Bool
+    
+    /**
+     * A list as a printable HTML page, for the system's print dialog
+     * (which can also save a PDF). `title` heads the page.
+     */
+    func printHtml(listId: String, showCompleted: Bool, title: String)  -> String
+    
+    /**
+     * Bring a deleted task back. Returns how many tasks came back.
+     */
+    func restore(id: String)  -> UInt32
+    
+    /**
+     * The id of the task whose timer runs, if any.
+     */
+    func runningTimer()  -> String?
+    
+    /**
+     * Start the task's timer (stopping any other).
+     */
+    func startTimer(id: String)  -> Bool
+    
+    /**
+     * Stop the task's timer. Returns the minutes it added, or `None` when
+     * it was not running.
+     */
+    func stopTimer(id: String)  -> UInt32?
+    
+    /**
+     * Deleted tasks, newest first. They stay for 30 days.
+     */
+    func trash()  -> [TrashItem]
+    
 }
 /**
  * The open data, shared by every screen of the app.
@@ -3654,6 +3713,163 @@ open func yourName() -> String  {
 })
 }
     
+    /**
+     * Forget the minutes logged by hand or by the timer (focus sessions
+     * for the task still count).
+     */
+open func clearLoggedTime(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_clear_logged_time(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Make the task a `[[link]]` names, next to the linking task. Returns
+     * its id.
+     */
+open func createLinked(fromId: String, title: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_create_linked(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(fromId),
+        FfiConverterString.lower(title),uniffiCallStatus
+    )
+})
+}
+    
+open func deleteForever(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_delete_forever(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+open func emptyTrash() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_empty_trash(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Titles to finish a `[[` typed at the end of `text` with. Empty when
+     * the text does not end in an open `[[`.
+     */
+open func linkSuggestions(text: String, exceptId: String) -> [String]  {
+    return try!  FfiConverterSequenceString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_link_suggestions(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),
+        FfiConverterString.lower(exceptId),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Add minutes spent on a task by hand.
+     */
+open func logTime(id: String, minutes: UInt32) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_log_time(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterUInt32.lower(minutes),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * A list as a printable HTML page, for the system's print dialog
+     * (which can also save a PDF). `title` heads the page.
+     */
+open func printHtml(listId: String, showCompleted: Bool, title: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_print_html(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(listId),
+        FfiConverterBool.lower(showCompleted),
+        FfiConverterString.lower(title),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Bring a deleted task back. Returns how many tasks came back.
+     */
+open func restore(id: String) -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_restore(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The id of the task whose timer runs, if any.
+     */
+open func runningTimer() -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_running_timer(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Start the task's timer (stopping any other).
+     */
+open func startTimer(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_start_timer(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Stop the task's timer. Returns the minutes it added, or `None` when
+     * it was not running.
+     */
+open func stopTimer(id: String) -> UInt32?  {
+    return try!  FfiConverterOptionUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_stop_timer(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Deleted tasks, newest first. They stay for 30 days.
+     */
+open func trash() -> [TrashItem]  {
+    return try!  FfiConverterSequenceTypeTrashItem.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_trash(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 
     
 }
@@ -4944,6 +5160,79 @@ public func FfiConverterTypeNameCount_lift(_ buf: RustBuffer) throws -> NameCoun
 
 
 /**
+ * A `[[link]]` in a task's notes, or a task whose notes link to it.
+ */
+public struct NoteLink: Equatable, Hashable {
+    /**
+     * The title as written (or, for a backlink, the linking task's title).
+     */
+    public var title: String
+    /**
+     * The task it names; `None` when no task has that title yet.
+     */
+    public var id: String?
+    public var checked: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The title as written (or, for a backlink, the linking task's title).
+         */title: String, 
+        /**
+         * The task it names; `None` when no task has that title yet.
+         */id: String?, checked: Bool) {
+        self.title = title
+        self.id = id
+        self.checked = checked
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension NoteLink: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeNoteLink: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> NoteLink {
+        return
+            try NoteLink(
+                title: FfiConverterString.read(from: &buf), 
+                id: FfiConverterOptionString.read(from: &buf), 
+                checked: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: NoteLink, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterOptionString.write(value.id, into: &buf)
+        FfiConverterBool.write(value.checked, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeNoteLink_lift(_ buf: RustBuffer) throws -> NoteLink {
+    return try FfiConverterTypeNoteLink.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeNoteLink_lower(_ value: NoteLink) -> RustBuffer {
+    return FfiConverterTypeNoteLink.lower(value)
+}
+
+
+/**
  * A place a task reminds you at.
  */
 public struct Place: Equatable, Hashable {
@@ -6077,6 +6366,24 @@ public struct TaskDetail: Equatable, Hashable {
      * Its project is archived.
      */
     public var archivedProject: Bool
+    /**
+     * The tasks its `[[links]]` name, and the tasks linking to it.
+     */
+    public var links: [NoteLink]
+    public var backlinks: [NoteLink]
+    /**
+     * Time spent, "40m" or "40m of 1h" against the estimate.
+     */
+    public var spentLabel: String?
+    public var overEstimate: Bool
+    /**
+     * Minutes logged by hand or by the timer (without focus sessions).
+     */
+    public var loggedMinutes: UInt32
+    /**
+     * When its timer started (Unix seconds), while it runs.
+     */
+    public var timerStarted: Int64?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -6114,7 +6421,19 @@ public struct TaskDetail: Equatable, Hashable {
          */blocking: [TaskLink], 
         /**
          * Its project is archived.
-         */archivedProject: Bool) {
+         */archivedProject: Bool, 
+        /**
+         * The tasks its `[[links]]` name, and the tasks linking to it.
+         */links: [NoteLink], backlinks: [NoteLink], 
+        /**
+         * Time spent, "40m" or "40m of 1h" against the estimate.
+         */spentLabel: String?, overEstimate: Bool, 
+        /**
+         * Minutes logged by hand or by the timer (without focus sessions).
+         */loggedMinutes: UInt32, 
+        /**
+         * When its timer started (Unix seconds), while it runs.
+         */timerStarted: Int64?) {
         self.id = id
         self.title = title
         self.notes = notes
@@ -6143,6 +6462,12 @@ public struct TaskDetail: Equatable, Hashable {
         self.blockedBy = blockedBy
         self.blocking = blocking
         self.archivedProject = archivedProject
+        self.links = links
+        self.backlinks = backlinks
+        self.spentLabel = spentLabel
+        self.overEstimate = overEstimate
+        self.loggedMinutes = loggedMinutes
+        self.timerStarted = timerStarted
     }
 
     
@@ -6188,7 +6513,13 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
                 startLabel: FfiConverterOptionString.read(from: &buf), 
                 blockedBy: FfiConverterSequenceTypeTaskLink.read(from: &buf), 
                 blocking: FfiConverterSequenceTypeTaskLink.read(from: &buf), 
-                archivedProject: FfiConverterBool.read(from: &buf)
+                archivedProject: FfiConverterBool.read(from: &buf), 
+                links: FfiConverterSequenceTypeNoteLink.read(from: &buf), 
+                backlinks: FfiConverterSequenceTypeNoteLink.read(from: &buf), 
+                spentLabel: FfiConverterOptionString.read(from: &buf), 
+                overEstimate: FfiConverterBool.read(from: &buf), 
+                loggedMinutes: FfiConverterUInt32.read(from: &buf), 
+                timerStarted: FfiConverterOptionInt64.read(from: &buf)
         )
     }
 
@@ -6221,6 +6552,12 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
         FfiConverterSequenceTypeTaskLink.write(value.blockedBy, into: &buf)
         FfiConverterSequenceTypeTaskLink.write(value.blocking, into: &buf)
         FfiConverterBool.write(value.archivedProject, into: &buf)
+        FfiConverterSequenceTypeNoteLink.write(value.links, into: &buf)
+        FfiConverterSequenceTypeNoteLink.write(value.backlinks, into: &buf)
+        FfiConverterOptionString.write(value.spentLabel, into: &buf)
+        FfiConverterBool.write(value.overEstimate, into: &buf)
+        FfiConverterUInt32.write(value.loggedMinutes, into: &buf)
+        FfiConverterOptionInt64.write(value.timerStarted, into: &buf)
     }
 }
 
@@ -6369,6 +6706,15 @@ public struct TaskRow: Equatable, Hashable {
      * "Starts Friday", while its start date is ahead.
      */
     public var startLabel: String?
+    /**
+     * Time spent, "40m" or "40m of 1h" against the estimate.
+     */
+    public var spentLabel: String?
+    /**
+     * More time spent than estimated.
+     */
+    public var overEstimate: Bool
+    public var timerRunning: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -6405,7 +6751,13 @@ public struct TaskRow: Equatable, Hashable {
          */blockedLabel: String?, 
         /**
          * "Starts Friday", while its start date is ahead.
-         */startLabel: String?) {
+         */startLabel: String?, 
+        /**
+         * Time spent, "40m" or "40m of 1h" against the estimate.
+         */spentLabel: String?, 
+        /**
+         * More time spent than estimated.
+         */overEstimate: Bool, timerRunning: Bool) {
         self.id = id
         self.title = title
         self.isNote = isNote
@@ -6436,6 +6788,9 @@ public struct TaskRow: Equatable, Hashable {
         self.cancelled = cancelled
         self.blockedLabel = blockedLabel
         self.startLabel = startLabel
+        self.spentLabel = spentLabel
+        self.overEstimate = overEstimate
+        self.timerRunning = timerRunning
     }
 
     
@@ -6483,7 +6838,10 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
                 parentId: FfiConverterOptionString.read(from: &buf), 
                 cancelled: FfiConverterBool.read(from: &buf), 
                 blockedLabel: FfiConverterOptionString.read(from: &buf), 
-                startLabel: FfiConverterOptionString.read(from: &buf)
+                startLabel: FfiConverterOptionString.read(from: &buf), 
+                spentLabel: FfiConverterOptionString.read(from: &buf), 
+                overEstimate: FfiConverterBool.read(from: &buf), 
+                timerRunning: FfiConverterBool.read(from: &buf)
         )
     }
 
@@ -6518,6 +6876,9 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
         FfiConverterBool.write(value.cancelled, into: &buf)
         FfiConverterOptionString.write(value.blockedLabel, into: &buf)
         FfiConverterOptionString.write(value.startLabel, into: &buf)
+        FfiConverterOptionString.write(value.spentLabel, into: &buf)
+        FfiConverterBool.write(value.overEstimate, into: &buf)
+        FfiConverterBool.write(value.timerRunning, into: &buf)
     }
 }
 
@@ -6894,6 +7255,93 @@ public func FfiConverterTypeToggled_lift(_ buf: RustBuffer) throws -> Toggled {
 }
 
 
+/**
+ * One deletion in the trash.
+ */
+public struct TrashItem: Equatable, Hashable {
+    /**
+     * The deleted task's id: pass it to `restore` or `delete_forever`.
+     */
+    public var id: String
+    public var title: String
+    /**
+     * How many subtasks went with it.
+     */
+    public var subtasks: UInt32
+    /**
+     * "Today", "Yesterday", "Mon 14 Dec".
+     */
+    public var deletedLabel: String
+    public var daysLeft: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The deleted task's id: pass it to `restore` or `delete_forever`.
+         */id: String, title: String, 
+        /**
+         * How many subtasks went with it.
+         */subtasks: UInt32, 
+        /**
+         * "Today", "Yesterday", "Mon 14 Dec".
+         */deletedLabel: String, daysLeft: UInt32) {
+        self.id = id
+        self.title = title
+        self.subtasks = subtasks
+        self.deletedLabel = deletedLabel
+        self.daysLeft = daysLeft
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension TrashItem: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrashItem: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrashItem {
+        return
+            try TrashItem(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                subtasks: FfiConverterUInt32.read(from: &buf), 
+                deletedLabel: FfiConverterString.read(from: &buf), 
+                daysLeft: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrashItem, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterUInt32.write(value.subtasks, into: &buf)
+        FfiConverterString.write(value.deletedLabel, into: &buf)
+        FfiConverterUInt32.write(value.daysLeft, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrashItem_lift(_ buf: RustBuffer) throws -> TrashItem {
+    return try FfiConverterTypeTrashItem.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrashItem_lower(_ value: TrashItem) -> RustBuffer {
+    return FfiConverterTypeTrashItem.lower(value)
+}
+
+
 public struct UndoInfo: Equatable, Hashable {
     public var canUndo: Bool
     public var canRedo: Bool
@@ -6990,6 +7438,30 @@ fileprivate struct FfiConverterOptionUInt32: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterUInt32.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionInt64: FfiConverterRustBuffer {
+    typealias SwiftType = Int64?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterInt64.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterInt64.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -7444,6 +7916,31 @@ fileprivate struct FfiConverterSequenceTypeNameCount: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeNoteLink: FfiConverterRustBuffer {
+    typealias SwiftType = [NoteLink]
+
+    public static func write(_ value: [NoteLink], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeNoteLink.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [NoteLink] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [NoteLink]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeNoteLink.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypePlace: FfiConverterRustBuffer {
     typealias SwiftType = [Place]
 
@@ -7786,6 +8283,31 @@ fileprivate struct FfiConverterSequenceTypeTimelineBar: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeTimelineBar.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeTrashItem: FfiConverterRustBuffer {
+    typealias SwiftType = [TrashItem]
+
+    public static func write(_ value: [TrashItem], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrashItem.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrashItem] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrashItem]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrashItem.read(from: &buf))
         }
         return seq
     }
@@ -8368,6 +8890,42 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_your_name() != 3399) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_clear_logged_time() != 46427) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_create_linked() != 48282) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_delete_forever() != 57774) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_empty_trash() != 51343) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_link_suggestions() != 19014) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_log_time() != 56462) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_print_html() != 7186) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_restore() != 32559) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_running_timer() != 34934) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_start_timer() != 21865) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_stop_timer() != 27352) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_trash() != 17479) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_constructor_dolisty_open() != 19563) {

@@ -108,7 +108,10 @@ pub fn html(data: &AppData, title: &str, sections: &[Section], auto_print: bool)
                 meta.push(due);
             }
             if let Some(day) = t.deadline {
-                meta.push(crate::tf!("Deadline {date}", date = ops::day_label(day, today)));
+                meta.push(crate::tf!(
+                    "Deadline {date}",
+                    date = ops::day_label(day, today)
+                ));
             }
             if t.priority >= 1 && t.priority <= 3 {
                 meta.push(format!("P{}", t.priority));
@@ -220,7 +223,14 @@ mod tests {
         b.parent_id = Some(a.id.clone());
         d.tasks = vec![a, b];
         let today = ops::today();
-        let sections = view_sections(&d, &View::Inbox, GroupBy::None, SortBy::Default, today, false);
+        let sections = view_sections(
+            &d,
+            &View::Inbox,
+            GroupBy::None,
+            SortBy::Default,
+            today,
+            false,
+        );
         assert_eq!(sections.len(), 1);
         assert_eq!(sections[0].tasks.len(), 2);
         assert_eq!(sections[0].tasks[1].0, 1);

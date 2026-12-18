@@ -231,7 +231,11 @@ mod tests {
     fn data() -> AppData {
         let mut d = AppData::default();
         for (id, title, notes) in [
-            ("a", "Plan trip", "Needs [[Book flights]] and [[book hotel]]. [[Nowhere]]"),
+            (
+                "a",
+                "Plan trip",
+                "Needs [[Book flights]] and [[book hotel]]. [[Nowhere]]",
+            ),
             ("b", "Book flights", ""),
             ("c", "Book hotel", "After [[Book flights]]"),
         ] {
@@ -245,7 +249,10 @@ mod tests {
 
     #[test]
     fn reads_link_titles() {
-        assert_eq!(titles("a [[One]] b [[two ]] [[one]] [[]] [[x"), ["One", "two"]);
+        assert_eq!(
+            titles("a [[One]] b [[two ]] [[one]] [[]] [[x"),
+            ["One", "two"]
+        );
         assert_eq!(titles("[[a [[b]]"), ["b"]);
         let s = "see [[One]] and [[Two]]";
         let found = spans(s);
@@ -272,7 +279,11 @@ mod tests {
         let mut d = data();
         d.task_mut("b").unwrap().title = "Book cheap flights".into();
         assert_eq!(d.rename_links("b", "Book flights", "Book cheap flights"), 2);
-        assert!(d.task("a").unwrap().notes.contains("[[Book cheap flights]] and [[book hotel]]"));
+        assert!(d
+            .task("a")
+            .unwrap()
+            .notes
+            .contains("[[Book cheap flights]] and [[book hotel]]"));
         assert_eq!(d.task("c").unwrap().notes, "After [[Book cheap flights]]");
         assert_eq!(d.backlinks("b").len(), 2);
     }
@@ -280,7 +291,10 @@ mod tests {
     #[test]
     fn suggests_titles_for_a_link_being_typed() {
         let d = data();
-        assert_eq!(d.link_suggestions("book", "a", 5), ["Book hotel", "Book flights"]);
+        assert_eq!(
+            d.link_suggestions("book", "a", 5),
+            ["Book hotel", "Book flights"]
+        );
         assert_eq!(d.link_suggestions("hot", "c", 5), Vec::<String>::new());
     }
 }

@@ -621,7 +621,7 @@ impl AppData {
         // A running timer stops with it, keeping the time.
         let mut kept = task;
         super::timer::settle(&mut kept, Utc::now());
-        self.to_trash(kept, nested);
+        self.put_in_trash(kept, nested);
         gone.len()
     }
 

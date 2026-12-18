@@ -1512,5 +1512,47 @@
   "{n} overdue": [
     "{n} achterstallig",
     "{n} achterstallig"
+  ],
+  "Allow pop-ups for Dolisty to print.": "Sta pop-ups toe voor Dolisty om te kunnen afdrukken.",
+  "Clear logged time": "Gelogde tijd wissen",
+  "Could not open the browser to print.": "De browser kon niet worden geopend om af te drukken.",
+  "Create": "Maken",
+  "Delete for good": "Definitief verwijderen",
+  "Deleted tasks stay here for {days} days, then go for good.": "Verwijderde taken blijven hier {days} dagen en zijn daarna definitief weg.",
+  "Empty the trash?": "Prullenbak legen?",
+  "Empty trash": "Prullenbak legen",
+  "Focus sessions for this task still count": "Focussessies voor deze taak tellen nog steeds mee",
+  "It cannot be brought back": "Dit kan niet worden teruggehaald",
+  "Link to": "Koppelen aan",
+  "Linked from": "Gekoppeld vanuit",
+  "Log time": "Tijd loggen",
+  "Log time: 15m, 1h 30m": "Tijd loggen: 15m, 1h 30m",
+  "Logged {time}": "{time} gelogd",
+  "No task has this title": "Geen taak heeft deze titel",
+  "Nothing to print": "Niets om af te drukken",
+  "Open this task": "Deze taak openen",
+  "Opened in your browser: print it or save it as a PDF.": "Geopend in je browser: druk af of sla op als pdf.",
+  "Print or save as PDF…": "Afdrukken of opslaan als pdf…",
+  "Print this list as it is shown, or save it as a PDF (Ctrl+P)": "Druk deze lijst af zoals hij wordt getoond, of sla hem op als pdf (Ctrl+P)",
+  "Printed {date}": "Afgedrukt op {date}",
+  "Put it back where it was": "Terugzetten waar hij stond",
+  "Restore": "Herstellen",
+  "Restore task": "Taak herstellen",
+  "Restored": "Hersteld",
+  "Restored from the trash": "Hersteld uit de prullenbak",
+  "Start timer": "Timer starten",
+  "Stop timer": "Timer stoppen",
+  "The tasks in it will be gone for good.": "De taken erin zijn dan definitief weg.",
+  "The trash is empty.": "De prullenbak is leeg.",
+  "Time spent": "Bestede tijd",
+  "Trash": "Prullenbak",
+  "{spent} of {estimate}": "{spent} van {estimate}",
+  "{n} days left": [
+    "nog {n} dag",
+    "nog {n} dagen"
+  ],
+  "{n} subtasks": [
+    "{n} subtaak",
+    "{n} subtaken"
   ]
 }
