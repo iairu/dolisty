@@ -107,6 +107,16 @@ for Android is no longer supported by Microsoft, so to try it on a computer
 use the emulator of [Android Studio](https://developer.android.com/studio)
 instead: drag the APK onto the running emulator.
 
+#### Wear OS
+
+`Dolisty-wear-os.apk` is the watch app: today's tasks from the phone app,
+a tap to complete one, and the microphone chip to add one by voice. It has
+no data of its own and needs the Android app on the paired phone (it talks
+to it over the Wear OS Data Layer, through Google Play services on both).
+Install it on the watch with `adb install` over Wi-Fi debugging (Settings →
+Developer options on the watch). Both apps must be signed with the same
+key, so install the phone and watch APKs of the same release.
+
 CI builds are signed with a throwaway key, so a new build may need the old
 one uninstalled first. Set `DOLISTY_KEYSTORE`, `DOLISTY_KEYSTORE_PASSWORD`,
 `DOLISTY_KEY_ALIAS` and `DOLISTY_KEY_PASSWORD` to sign with your own.
@@ -120,8 +130,9 @@ or:
 
 ```sh
 cd Mobile/android
-./gradlew assembleDebug          # builds the Rust core first
-DOLISTY_ABIS=x86_64 ./gradlew connectedDebugAndroidTest   # on an emulator
+./gradlew :app:assembleDebug     # builds the Rust core first
+./gradlew :wear:assembleDebug    # the Wear OS app (no Rust core)
+DOLISTY_ABIS=x86_64 ./gradlew :app:connectedDebugAndroidTest   # on an emulator
 ```
 
 iPhone, iPad and Mac: open `Apple/Dolisty.xcodeproj` (see [`Apple/README.md`](../Apple/README.md)).

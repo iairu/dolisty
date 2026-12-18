@@ -40,6 +40,8 @@ class AppState(val app: DolistyApp) {
 
     init {
         Texts.core = app.core
+        // A task ticked off or dictated on the watch (WearLink.kt).
+        app.onOutsideChange = { rev++ }
     }
 
     var rev by mutableIntStateOf(0)

@@ -13,11 +13,16 @@ class DolistyApp : Application() {
     lateinit var core: Dolisty
         private set
 
+    /** Set by the open screens: the data changed outside them (from the watch). */
+    var onOutsideChange: (() -> Unit)? = null
+
     override fun onCreate() {
         super.onCreate()
         core = Dolisty.open(filesDir.absolutePath, deviceName(), true)
         app.dolisty.ui.Texts.core = core
         createChannels()
+        // The watch gets today's tasks from the start.
+        WearLink.update(this)
     }
 
     /** After any change: hand the coming reminders and the watched places to the system, and redraw the widget. */
@@ -25,6 +30,7 @@ class DolistyApp : Application() {
         Reminders.schedule(this, core)
         Places.register(this, core)
         runCatching { TodayWidget.refresh(this) }
+        WearLink.update(this)
     }
 
     private fun deviceName(): String {

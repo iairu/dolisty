@@ -11,7 +11,18 @@ enum WidgetFeedWriter {
     private static let limit = 60
 
     static func update(_ core: Dolisty) {
+        let feed = feed(core)
+        // The Apple Watch app gets the same tasks (iOS/WatchLink.swift).
+        WatchLink.shared.update(feed)
         guard SharedBox.folder != nil else { return }
+        if SharedBox.writeFeed(feed) {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
+    /// Today's and the next few days' open tasks, as the widget and the
+    /// watch show them.
+    static func feed(_ core: Dolisty) -> TodayFeed {
         let now = Date()
         let today = TodayFeed.dayString(now)
         let last = TodayFeed.dayString(Calendar.current.date(byAdding: .day, value: daysAhead, to: now) ?? now)
@@ -27,9 +38,7 @@ enum WidgetFeedWriter {
         take(core.tasks(listId: "upcoming", showCompleted: false).flatMap { $0.tasks }
             .filter { ($0.dueDate ?? "") > today && ($0.dueDate ?? "") <= last })
         let counts = (1...limit).map { TN("{n} task", "{n} tasks", $0) }
-        if SharedBox.writeFeed(TodayFeed(day: today, tasks: out, counts: counts, keepDoneReminders: !core.preferences().skipDoneReminders)) {
-            WidgetCenter.shared.reloadAllTimelines()
-        }
+        return TodayFeed(day: today, tasks: out, counts: counts, keepDoneReminders: !core.preferences().skipDoneReminders)
     }
 
     /// The circle tapped in the widget (CompleteFromWidgetIntent, run in

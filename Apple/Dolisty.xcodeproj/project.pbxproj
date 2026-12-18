@@ -124,6 +124,10 @@
 			isa = PBXBuildFile;
 			fileRef = A01D11BC81ACD39F2EF10171;
 		};
+		52286AEB020B0F1C315524CE = {
+			isa = PBXBuildFile;
+			fileRef = 74754E50F44A6320DC214CFB;
+		};
 		5347C9ABD7FABCB00CD301DC = {
 			isa = PBXBuildFile;
 			fileRef = 6618B8A2E4EEC7F84141DEBE;
@@ -156,6 +160,10 @@
 			isa = PBXBuildFile;
 			fileRef = DA6375B01FB8DD843C3B2050;
 		};
+		6C368EF52FD8A742F44F1E97 = {
+			isa = PBXBuildFile;
+			fileRef = 17545F579E38E38ED3BC8297;
+		};
 		6CEB4461EB170CD9427918FC = {
 			isa = PBXBuildFile;
 			fileRef = 11D7359DC7140F71399EF718;
@@ -171,6 +179,10 @@
 		6FC350349E4A19E05193C7FF = {
 			isa = PBXBuildFile;
 			fileRef = 47C4C1DC5CBDB8C6A8D10FE0;
+		};
+		72248013CBB3C2AFB0F06206 = {
+			isa = PBXBuildFile;
+			fileRef = A7C4B1BBF8E8A45052F52C04;
 		};
 		73601D481A9D38E78BCE1494 = {
 			isa = PBXBuildFile;
@@ -240,6 +252,10 @@
 			isa = PBXBuildFile;
 			fileRef = D9BB814B807BF2D6E86A32D9;
 		};
+		C074D4C5CA038448BD4E9F06 = {
+			isa = PBXBuildFile;
+			fileRef = 9774971BCC2A98A5B81E050B;
+		};
 		C14D2673780AC0489ACDE36A = {
 			isa = PBXBuildFile;
 			fileRef = 387995EEF934C1557B00B2F4;
@@ -291,6 +307,10 @@
 		D5784C8037154839C37A56A7 = {
 			isa = PBXBuildFile;
 			fileRef = 9E78E91DBEDCE3C7C1A4D1B3;
+		};
+		D58BD1C1AAA5D1E22720391B = {
+			isa = PBXBuildFile;
+			fileRef = ABEB0AB7FDAEDA29B57FCAA6;
 		};
 		E0E0BC88B2199A26E048EB38 = {
 			isa = PBXBuildFile;
@@ -380,6 +400,13 @@
 			path = ro.lproj/Localizable.strings;
 			sourceTree = "<group>";
 		};
+		0C32385FEB5256D2935912E0 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = DolistyWatch.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		0D08117EA75D5BDD4C5547FA = {
 			isa = PBXFileReference;
 			lastKnownFileType = folder.assetcatalog;
@@ -390,6 +417,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = Platform.swift;
+			sourceTree = "<group>";
+		};
+		17545F579E38E38ED3BC8297 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchLink.swift;
+			sourceTree = "<group>";
+		};
+		1F43992A6771E8BFE857A285 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
 			sourceTree = "<group>";
 		};
 		20EFFA53D963249AE8282F3B = {
@@ -652,6 +691,12 @@
 			path = module.modulemap;
 			sourceTree = "<group>";
 		};
+		9774971BCC2A98A5B81E050B = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
 		978F5E5D5954351E3999AD42 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -713,6 +758,18 @@
 			lastKnownFileType = text.plist.strings;
 			name = it;
 			path = it.lproj/Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A7C4B1BBF8E8A45052F52C04 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchApp.swift;
+			sourceTree = "<group>";
+		};
+		ABEB0AB7FDAEDA29B57FCAA6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WatchStore.swift;
 			sourceTree = "<group>";
 		};
 		B147B3EC3D8DFA823113BBBF = {
@@ -898,6 +955,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0004D596151A53915CC5B3A3 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0019DAAAD564286B04611E2E = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -941,6 +1005,7 @@
 			children = (
 				E314DF78F87502B983B3E5FF,
 				78D3744F69CDF987DA11C08B,
+				0C32385FEB5256D2935912E0,
 				7C0C74234C0AE10ED8F6B181,
 				D5400806AFA697D620185B72,
 				CD6749884181E581AEB17724,
@@ -965,6 +1030,7 @@
 				20EFFA53D963249AE8282F3B,
 				C93B951091B30D522894F18C,
 				532E7D803284978ACD199967,
+				17545F579E38E38ED3BC8297,
 				C3A4875EDC1833394320E3C1,
 			);
 			sourceTree = "<group>";
@@ -977,6 +1043,7 @@
 				647E7164A06FF71518326D10,
 				4BB4DDA056F6DB57003A27FE,
 				C1EF8ABC2ECA40E85960094B,
+				5690409276424FF9A601359B,
 				9873A5EBF3CF38A74E7816EB,
 				3184AC997C8F88876EF76A8C,
 				E804F12295B1D384706FDA79,
@@ -984,6 +1051,17 @@
 				2AC8BA37DAC32D5437812408,
 			);
 			sourceTree = "<group>";
+		};
+		5690409276424FF9A601359B = {
+			isa = PBXGroup;
+			children = (
+				9774971BCC2A98A5B81E050B,
+				1F43992A6771E8BFE857A285,
+				A7C4B1BBF8E8A45052F52C04,
+				ABEB0AB7FDAEDA29B57FCAA6,
+			);
+			sourceTree = "<group>";
+			path = Watch;
 		};
 		647E7164A06FF71518326D10 = {
 			isa = PBXGroup;
@@ -1083,6 +1161,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		030CBC20C8C5A3C694A97DE8 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 298BA6F84C1BFC5B54F630C3;
+			buildPhases = (
+				EC9267EEF12A258EED54A73A,
+				0004D596151A53915CC5B3A3,
+				1FF1A9D2FFA74407810F52F0,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Dolisty Watch";
+			productName = DolistyWatch;
+			productReference = 0C32385FEB5256D2935912E0;
+			productType = "com.apple.product-type.application";
+		};
 		281C7BC06802FDCD5911DFEE = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7BAC74D761AF598C70FFF9A8;
@@ -1190,6 +1285,9 @@
 					896E5781BEABC736F8C5A7A4 = {
 						CreatedOnToolsVersion = 14.2;
 					};
+					030CBC20C8C5A3C694A97DE8 = {
+						CreatedOnToolsVersion = 14.2;
+					};
 					F99436A044F18CCEA78D0A6A = {
 						CreatedOnToolsVersion = 14.2;
 					};
@@ -1242,6 +1340,7 @@
 			targets = (
 				340A7F84F369FCE4DE659AFB,
 				896E5781BEABC736F8C5A7A4,
+				030CBC20C8C5A3C694A97DE8,
 				F99436A044F18CCEA78D0A6A,
 				EAD339D2F2744DEFF36925C1,
 				281C7BC06802FDCD5911DFEE,
@@ -1254,6 +1353,15 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1FF1A9D2FFA74407810F52F0 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C074D4C5CA038448BD4E9F06,
+				52286AEB020B0F1C315524CE,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1393,6 +1501,7 @@
 				FA616B06D53524BC4D0FAEED,
 				EF78C475D70931C93F8964CF,
 				78AA6C73644E176DEFB7B567,
+				6C368EF52FD8A742F44F1E97,
 				14D35AD8C3B69DC1F8F05FE7,
 				BE6DE1615C250D4931EC4A78,
 			);
@@ -1444,6 +1553,15 @@
 				A90CC3950BA293DEC081C81E,
 				D52843C86B862B5E8B2EFFD6,
 				335722245BAF4DDF565A657D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC9267EEF12A258EED54A73A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72248013CBB3C2AFB0F06206,
+				D58BD1C1AAA5D1E22720391B,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1595,6 +1713,28 @@
 			};
 			name = Release;
 		};
+		3CCB68739EAFB7B1AFDED178 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Watch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios.watchkitapp;
+				PRODUCT_NAME = DolistyWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
 		48BC085BBF9BBAAE51532390 = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1636,6 +1776,7 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 				MARKETING_VERSION = 0.7.0;
 				MTL_FAST_MATH = YES;
 				SWIFT_INCLUDE_PATHS = (
@@ -1684,6 +1825,28 @@
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		944611B5E3C673D6224A4923 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Watch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.dolisty.ios.watchkitapp;
+				PRODUCT_NAME = DolistyWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Release;
 		};
@@ -1761,6 +1924,7 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 				MARKETING_VERSION = 0.7.0;
 				MTL_FAST_MATH = YES;
 				SWIFT_INCLUDE_PATHS = (
@@ -1851,6 +2015,15 @@
 			buildConfigurations = (
 				037C484E8EFCB1680471A26F,
 				EF6FB3682BC56A02239D1BF8,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		298BA6F84C1BFC5B54F630C3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3CCB68739EAFB7B1AFDED178,
+				944611B5E3C673D6224A4923,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

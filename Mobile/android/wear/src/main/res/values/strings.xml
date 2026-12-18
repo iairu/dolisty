@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown until the phone app has sent its texts, in its own language. -->
+<resources>
+    <string name="app_name">Dolisty</string>
+    <string name="today">Today</string>
+    <string name="add">Add a task</string>
+    <string name="empty">Nothing left for today.</string>
+    <string name="open_phone">Open Dolisty on your phone to see today\'s tasks here.</string>
+    <string name="sent">Sent to your phone</string>
+</resources>

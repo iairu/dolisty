@@ -104,6 +104,10 @@ dependencies {
     // UniFFI's Kotlin bindings call the Rust library through JNA.
     implementation("net.java.dev.jna:jna:5.17.0@aar")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    // The Wear OS app's link to the phone (WearLink.kt).
+    implementation("com.google.android.gms:play-services-wearable:19.0.0")
+    // Play services bring an old Fragment, which breaks the activity results.
+    implementation("androidx.fragment:fragment:1.8.9")
 
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
