@@ -1077,3 +1077,46 @@ fn wont_do_blockers_start_dates_and_archived_projects() {
     assert!(app.task(moving).unwrap().archived_project);
     assert!(app.archive_project(project, false));
 }
+
+#[test]
+fn app_lock_encrypts_the_file_and_opens_with_the_passcode() {
+    let (dir, app) = open();
+    let path: String = dir.path().to_string_lossy().into();
+    app.add("Secret plan".into(), "inbox".into(), None).unwrap();
+    assert!(!app.lock_enabled());
+    assert!(app.set_passcode(None, Some("12".into())).is_some());
+    assert_eq!(app.set_passcode(None, Some("2468".into())), None);
+    assert!(app.lock_enabled());
+    assert!(app.check_passcode("2468".into()));
+    assert!(!app.check_passcode("0000".into()));
+    let raw = std::fs::read(dir.path().join("data.json")).unwrap();
+    assert!(!String::from_utf8_lossy(&raw).contains("Secret plan"));
+    assert!(data_locked(path.clone()));
+    drop(app);
+    assert!(open_locked(path.clone(), "Test".into(), false, "1111".into()).is_none());
+    let app = open_locked(path.clone(), "Test".into(), false, "2468".into()).unwrap();
+    assert!(app.data_json().contains("Secret plan"));
+    // Turning it off needs the passcode.
+    assert!(app.set_passcode(Some("0000".into()), None).is_some());
+    assert_eq!(app.set_passcode(Some("2468".into()), None), None);
+    assert!(!data_locked(path));
+}
+
+#[test]
+fn weekly_review_lists_its_steps_and_finishes() {
+    let (_dir, app) = open();
+    app.add("Call Anna".into(), "inbox".into(), None).unwrap();
+    app.add("Pay bill yesterday #Home".into(), "inbox".into(), None).unwrap();
+    let info = app.review();
+    assert!(info.due);
+    assert_eq!(info.steps.len(), 7);
+    assert_eq!(info.steps[0].id, "inbox");
+    assert_eq!(info.steps[0].tasks[0].title, "Call Anna");
+    assert_eq!(info.steps[2].tasks[0].title, "Pay bill");
+    let projects = &info.steps[4].projects;
+    assert_eq!(projects.iter().find(|p| p.name == "Home").unwrap().overdue, 1);
+    app.finish_review();
+    assert!(!app.review().due);
+    app.set_review_day(1);
+    assert_eq!(app.review().review_day, 1);
+}

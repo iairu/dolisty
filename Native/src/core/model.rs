@@ -630,6 +630,14 @@ pub struct Settings {
     pub plan_day_prompt: bool,
     /// The day "Plan my day" was last offered.
     pub plan_day_last: String,
+    /// The weekly review's day: 0 = Sunday … 6 = Saturday.
+    pub review_day: u8,
+    /// `YYYY-MM-DD`: when the weekly review was last finished. Empty: never.
+    pub last_review: String,
+    /// App lock: minutes away (the window hidden or left alone, the phone
+    /// app in the background) before the passcode is asked for again.
+    /// 0 is at once. Kept on this device.
+    pub lock_after_minutes: u32,
     pub sync: SyncSettings,
     pub assistant: AssistantSettings,
     pub cloud: CloudSettings,
@@ -1026,6 +1034,9 @@ impl Default for Settings {
             calendar_files: Vec::new(),
             plan_day_prompt: false,
             plan_day_last: String::new(),
+            review_day: 5,
+            last_review: String::new(),
+            lock_after_minutes: 5,
             sync: SyncSettings::default(),
             cloud: CloudSettings::default(),
             your_name: String::new(),

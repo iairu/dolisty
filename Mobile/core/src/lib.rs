@@ -40,6 +40,8 @@ pub use organize::*;
 mod theme;
 pub use theme::*;
 mod voice;
+mod privacy;
+pub use privacy::*;
 pub use more::*;
 pub use voice::normalise_spoken;
 
@@ -869,35 +871,12 @@ pub struct Dolisty {
 }
 
 impl Dolisty {
-    fn lock(&self) -> MutexGuard<'_, State> {
-        // A panic in another call must not lock the app out of its data.
-        self.state.lock().unwrap_or_else(|e| e.into_inner())
-    }
-
-    /// Change one task, then save. Returns whether the task was there.
-    fn edit(&self, id: &str, field: &str, change: impl FnOnce(&mut Task)) -> bool {
-        let mut s = self.lock();
-        if s.data.task(id).is_none() {
-            return false;
-        }
-        s.checkpoint(&tf!("Edit {field}", field = field));
-        s.data.edit(id, field, change);
-        s.commit();
-        true
-    }
-}
-
-#[uniffi::export]
-impl Dolisty {
-    /// Open (or start) the data in `dir`, the app's private files folder.
-    /// `device_name` is how other computers see this phone; `discovery`
-    /// turns on finding computers by broadcast.
-    #[uniffi::constructor]
-    pub fn open(dir: String, device_name: String, discovery: bool) -> Arc<Dolisty> {
+    /// Open the data of a store (unlocked, when it is locked).
+    pub(crate) fn open_store(store: Store, device_name: String, discovery: bool) -> Arc<Dolisty> {
         // The phone's language, when Dolisty has it (see `set_language`).
         dolisty::i18n::set("system");
-        let store = Store::new(PathBuf::from(dir));
         let (mut data, note) = store.load();
+
         let fresh = !store.file().exists();
         if fresh || data.settings.sync.device_name == "This computer" {
             data.settings.sync.device_name = device_name;
@@ -928,6 +907,34 @@ impl Dolisty {
         Arc::new(Dolisty {
             state: Mutex::new(state),
         })
+    }
+
+    fn lock(&self) -> MutexGuard<'_, State> {
+        // A panic in another call must not lock the app out of its data.
+        self.state.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Change one task, then save. Returns whether the task was there.
+    fn edit(&self, id: &str, field: &str, change: impl FnOnce(&mut Task)) -> bool {
+        let mut s = self.lock();
+        if s.data.task(id).is_none() {
+            return false;
+        }
+        s.checkpoint(&tf!("Edit {field}", field = field));
+        s.data.edit(id, field, change);
+        s.commit();
+        true
+    }
+}
+
+#[uniffi::export]
+impl Dolisty {
+    /// Open (or start) the data in `dir`, the app's private files folder.
+    /// `device_name` is how other computers see this phone; `discovery`
+    /// turns on finding computers by broadcast.
+    #[uniffi::constructor]
+    pub fn open(dir: String, device_name: String, discovery: bool) -> Arc<Dolisty> {
+        Dolisty::open_store(Store::new(PathBuf::from(dir)), device_name, discovery)
     }
 
     /// Use the language of `locale` ("sk-SK", "pt_BR", "system") for the

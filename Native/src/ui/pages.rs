@@ -1104,6 +1104,7 @@ impl App {
                 ),
             };
 
+            self.settings_lock(ui);
             self.settings_capture(ui);
 
             heading(ui, t("Help"));

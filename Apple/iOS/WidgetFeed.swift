@@ -34,9 +34,12 @@ enum WidgetFeedWriter {
                                     day: row.dueDate, time: row.dueTime, dueLabel: row.dueLabel, project: row.projectName))
             }
         }
-        take(core.tasks(listId: "today", showCompleted: false).flatMap { $0.tasks })
-        take(core.tasks(listId: "upcoming", showCompleted: false).flatMap { $0.tasks }
-            .filter { ($0.dueDate ?? "") > today && ($0.dueDate ?? "") <= last })
+        // With app lock on, the Home and Lock Screen show no tasks.
+        if !core.lockEnabled() {
+            take(core.tasks(listId: "today", showCompleted: false).flatMap { $0.tasks })
+            take(core.tasks(listId: "upcoming", showCompleted: false).flatMap { $0.tasks }
+                .filter { ($0.dueDate ?? "") > today && ($0.dueDate ?? "") <= last })
+        }
         let counts = (1...limit).map { TN("{n} task", "{n} tasks", $0) }
         return TodayFeed(day: today, tasks: out, counts: counts, keepDoneReminders: !core.preferences().skipDoneReminders)
     }

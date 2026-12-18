@@ -66,6 +66,7 @@ import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.LibraryAddCheck
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.TaskAlt
@@ -663,6 +664,7 @@ private fun Drawer(state: AppState, lists: List<ListItem>, pick: (String) -> Uni
         }
         val pages = buildList {
             add(Triple("page:focus", if (Focus.active) T("Focus") + " " + mmss(Focus.left(state)) else T("Focus"), Icons.Outlined.Timer))
+            add(Triple("page:review", if (state.core.reviewDue()) T("Weekly review") + " •" else T("Weekly review"), Icons.Outlined.Checklist))
             add(Triple("page:habits", T("Habits"), Icons.Outlined.Repeat))
             if (data.prefs.gameMode) add(Triple("page:karma", T("Karma & Activity"), Icons.Outlined.EmojiEvents))
             add(Triple("page:stats", T("Statistics"), Icons.Outlined.BarChart))

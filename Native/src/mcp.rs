@@ -265,6 +265,14 @@ pub fn codex_command(command: &str) -> String {
 /// Run the server until Claude closes standard input. Returns the exit code.
 pub fn main() -> i32 {
     let store = Store::new(store::data_dir());
+    if store.needs_passcode() {
+        eprintln!(
+            "{} {}",
+            crate::i18n::t(store::LOCKED_NOTE),
+            crate::i18n::tf!("Set {name} to the passcode to use it from here.", name = store::PASSCODE_ENV)
+        );
+        return 1;
+    }
     let (data, note) = store.load();
     if let Some(note) = note {
         eprintln!("{note}");
