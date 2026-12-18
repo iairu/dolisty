@@ -239,6 +239,13 @@ pub fn next_occurrence(task: &Task, now: NaiveDateTime) -> Option<Task> {
             (Some(deadline), Some(due)) => Some(next.date() + (deadline - due)),
             (deadline, _) => deadline,
         },
+        // So does a start date: it hides the next copy until as many days
+        // before its due date.
+        start_date: match (task.start_date, task.due_date) {
+            (Some(start), Some(due)) => Some(next.date() - (due - start)),
+            _ => None,
+        },
+        cancelled: false,
         someday: false,
         original_task_id: Some(task.id.clone()),
         parent_id: None,

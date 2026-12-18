@@ -26,6 +26,8 @@ pub struct Parsed {
     pub duration: Option<u32>,
     /// `+Anna`: who the task is for in a shared project.
     pub assignee: Option<String>,
+    /// `start:monday`: the day it shows up in the lists.
+    pub start_date: Option<NaiveDate>,
 }
 
 fn re(p: &str) -> Regex {
@@ -58,6 +60,9 @@ static RECUR_WORD: LazyLock<Regex> = LazyLock::new(|| {
 });
 
 static DEADLINE: LazyLock<Regex> = LazyLock::new(|| re(r"\{([^{}]+)\}"));
+/// `start:friday`, `start:2027-01-04`, `start:next-week` (a dash or an
+/// underscore stands for a space).
+static START: LazyLock<Regex> = LazyLock::new(|| re(r"(?i)(?:^|\s)starts?:(\S+)"));
 static DURATION: LazyLock<Regex> = LazyLock::new(|| {
     re(
         r"(?i)\bfor\s+(?:(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hours?))?\s*(?:(\d+)\s*(?:m|min|mins|minutes?))?\b",
@@ -348,6 +353,17 @@ pub fn parse_lang(input: &str, now: NaiveDateTime, projects: &[String], code: &s
             cut(&mut title, range);
         }
     }
+    if let Some(c) = START.captures(&title) {
+        let phrase = c[1].replace(['-', '_'], " ");
+        let date = NaiveDate::parse_from_str(&c[1], "%Y-%m-%d")
+            .ok()
+            .or_else(|| find_date(&phrase, today).map(|(_, d)| d));
+        if let Some(date) = date {
+            out.start_date = Some(date);
+            let range = c.get(0).map(|m| m.range()).unwrap_or(0..0);
+            cut(&mut title, range);
+        }
+    }
     for c in DURATION.captures_iter(&title.clone()) {
         if c.get(1).is_none() && c.get(2).is_none() {
             continue;
@@ -439,6 +455,17 @@ mod tests {
     }
     fn p(s: &str) -> Parsed {
         parse(s, now())
+    }
+
+    #[test]
+    fn start_date_after_start_colon() {
+        let got = p("File taxes start:friday {2026-12-31} #Home");
+        assert_eq!(got.start_date, day(12, 11));
+        assert_eq!(got.deadline, day(12, 31));
+        assert_eq!(got.title, "File taxes");
+        assert_eq!(p("Plan start:2027-01-04").start_date, NaiveDate::from_ymd_opt(2027, 1, 4));
+        assert_eq!(p("Plan start:next-week").start_date, day(12, 14));
+        assert_eq!(p("Plan the start: of it").start_date, None);
     }
 
     #[test]
