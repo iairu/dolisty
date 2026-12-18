@@ -478,7 +478,10 @@ impl AppData {
     }
     /// Whether an open task waits on another open task.
     pub fn is_blocked(&self, t: &Task) -> bool {
-        !t.is_checked && t.blocked_by.iter().any(|id| self.task(id).is_some_and(|b| !b.is_checked))
+        !t.is_checked
+            && t.blocked_by
+                .iter()
+                .any(|id| self.task(id).is_some_and(|b| !b.is_checked))
     }
     /// The tasks that wait on this one, open or not.
     pub fn blocking(&self, id: &str) -> Vec<&Task> {
@@ -511,7 +514,9 @@ impl AppData {
     /// Make `blocker` a task `id` waits on. Refuses loops.
     pub fn add_blocker(&mut self, id: &str, blocker: &str) -> bool {
         if !self.can_block(id, blocker)
-            || self.task(id).is_some_and(|t| t.blocked_by.iter().any(|b| b == blocker))
+            || self
+                .task(id)
+                .is_some_and(|t| t.blocked_by.iter().any(|b| b == blocker))
         {
             return false;
         }
@@ -520,7 +525,10 @@ impl AppData {
         true
     }
     pub fn remove_blocker(&mut self, id: &str, blocker: &str) -> bool {
-        if !self.task(id).is_some_and(|t| t.blocked_by.iter().any(|b| b == blocker)) {
+        if !self
+            .task(id)
+            .is_some_and(|t| t.blocked_by.iter().any(|b| b == blocker))
+        {
             return false;
         }
         self.edit(id, "blockedBy", |t| t.blocked_by.retain(|b| b != blocker));
@@ -540,7 +548,12 @@ impl AppData {
             .filter(|t| self.can_block(id, &t.id))
             .collect();
         // Tasks of the same project first, then by title.
-        out.sort_by_key(|t| (t.project_id != task.project_id, t.display_title().to_lowercase()));
+        out.sort_by_key(|t| {
+            (
+                t.project_id != task.project_id,
+                t.display_title().to_lowercase(),
+            )
+        });
         out.truncate(limit);
         out
     }
@@ -556,7 +569,11 @@ impl AppData {
         project.archived = archived;
         project.updated_at = Utc::now();
         let name = project.name.clone();
-        self.log_plain(if archived { "archived" } else { "unarchived" }, &name, "project");
+        self.log_plain(
+            if archived { "archived" } else { "unarchived" },
+            &name,
+            "project",
+        );
     }
     /// Whether a project is archived.
     pub fn is_archived(&self, project_id: Option<&str>) -> bool {
@@ -977,9 +994,7 @@ impl AppData {
         for &t in &tasks {
             let (key, label, overdue, target) = match group {
                 GroupBy::None => ("all".to_string(), String::new(), false, Target::Nothing),
-                GroupBy::Date => match t
-                    .due_date
-                    .or(t.start_date.filter(|_| t.not_started(today)))
+                GroupBy::Date => match t.due_date.or(t.start_date.filter(|_| t.not_started(today)))
                 {
                     Some(d) if d < today && !t.is_checked => (
                         "0".into(),
@@ -1322,7 +1337,10 @@ mod tests {
         assert!(t.is_checked && t.cancelled && !t.is_recurring);
         assert!(!d.task(&next).unwrap().cancelled);
         assert_eq!(crate::core::karma::karma(&d, at().date()).completed, 0);
-        assert!(!d.view_tasks(&View::Today, at().date(), false).iter().any(|t| t.id == id));
+        assert!(!d
+            .view_tasks(&View::Today, at().date(), false)
+            .iter()
+            .any(|t| t.id == id));
         // Ticking it again reopens it.
         d.toggle(&id, at());
         let t = d.task(&id).unwrap();
@@ -1364,13 +1382,22 @@ mod tests {
         let id = add(&mut d, "Renew passport start:friday");
         let today = at().date();
         let ids = |d: &AppData, v: &View| -> Vec<String> {
-            d.view_tasks(v, today, false).iter().map(|t| t.id.clone()).collect()
+            d.view_tasks(v, today, false)
+                .iter()
+                .map(|t| t.id.clone())
+                .collect()
         };
         assert!(!ids(&d, &View::Inbox).contains(&id));
         assert_eq!(d.count(&View::Inbox, today), 0);
         assert!(ids(&d, &View::Upcoming).contains(&id));
         assert!(ids(&d, &View::Search("passport".into())).contains(&id));
-        let groups = d.grouped(&View::Upcoming, GroupBy::Date, SortBy::Default, today, false);
+        let groups = d.grouped(
+            &View::Upcoming,
+            GroupBy::Date,
+            SortBy::Default,
+            today,
+            false,
+        );
         assert_eq!(groups[0].key, "120261211");
         // On its start date it shows again.
         let friday = NaiveDate::from_ymd_opt(2026, 12, 11).unwrap();
@@ -1388,7 +1415,11 @@ mod tests {
         d.archive_project(&project, true);
         let today = at().date();
         assert!(d.view_tasks(&View::Today, today, false).is_empty());
-        assert_eq!(d.view_tasks(&View::Project(project.clone()), today, false).len(), 1);
+        assert_eq!(
+            d.view_tasks(&View::Project(project.clone()), today, false)
+                .len(),
+            1
+        );
         assert!(d.projects_in(DEFAULT_GROUP).is_empty());
         assert_eq!(d.archived_projects().len(), 1);
         assert!(!d.reminds(d.task(&id).unwrap()));

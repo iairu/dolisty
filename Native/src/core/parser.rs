@@ -463,7 +463,10 @@ mod tests {
         assert_eq!(got.start_date, day(12, 11));
         assert_eq!(got.deadline, day(12, 31));
         assert_eq!(got.title, "File taxes");
-        assert_eq!(p("Plan start:2027-01-04").start_date, NaiveDate::from_ymd_opt(2027, 1, 4));
+        assert_eq!(
+            p("Plan start:2027-01-04").start_date,
+            NaiveDate::from_ymd_opt(2027, 1, 4)
+        );
         assert_eq!(p("Plan start:next-week").start_date, day(12, 14));
         assert_eq!(p("Plan the start: of it").start_date, None);
     }

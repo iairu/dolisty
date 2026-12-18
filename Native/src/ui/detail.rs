@@ -225,6 +225,8 @@ impl App {
                         ui.set_width(ui.available_width() - 10.0);
                         self.section_notes(ui, d, task);
                         self.section_subtasks(ui, d, task);
+                        let full = ui.available_width();
+                        self.detail_blockers(ui, d, task, full.min(420.0));
                         self.section_files(ui, task);
                         self.section_comments(ui, d, task);
                         ui.add_space(8.0);
@@ -744,7 +746,6 @@ impl App {
                 }
             }
         });
-        self.detail_blockers(ui, d, task, full);
         field_label(ui, &p, t("Duration"));
         // The timeline changes the duration too: show the saved one unless
         // the field is being typed in.

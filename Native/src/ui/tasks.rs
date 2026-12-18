@@ -916,7 +916,9 @@ impl App {
             && !row.checked
             && ui
                 .button(t("Won't do"))
-                .on_hover_text(t("Close it without doing it: no karma, not counted as done"))
+                .on_hover_text(t(
+                    "Close it without doing it: no karma, not counted as done",
+                ))
                 .clicked()
         {
             self.act(Action::Cancel(ids.clone()));

@@ -309,7 +309,8 @@ impl App {
         if archived.is_empty() {
             return;
         }
-        let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click());
+        let (rect, response) =
+            ui.allocate_exact_size(vec2(ui.available_width(), 24.0), Sense::click());
         let label = t("Archived projects");
         response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
         let painter = ui.painter();
