@@ -57,6 +57,14 @@ pub fn wants(args: &[String]) -> bool {
 /// Run a command against the data file. Prints and returns the exit code.
 pub fn main(args: &[String]) -> i32 {
     let store = Store::new(store::data_dir());
+    if store.needs_passcode() {
+        eprintln!(
+            "{} {}",
+            crate::i18n::t(store::LOCKED_NOTE),
+            crate::i18n::tf!("Set {name} to the passcode to use it from here.", name = store::PASSCODE_ENV)
+        );
+        return 1;
+    }
     let (mut data, note) = store.load();
     if let Some(note) = note {
         eprintln!("{note}");

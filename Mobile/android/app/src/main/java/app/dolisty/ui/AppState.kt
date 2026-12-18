@@ -330,6 +330,7 @@ fun pageName(id: String): String? = when (id) {
     "page:history" -> T("History Log")
     "page:focus" -> T("Focus")
     "page:habits" -> T("Habits")
+    "page:review" -> T("Weekly review")
     "page:karma" -> T("Karma & Activity")
     "page:stats" -> T("Statistics")
     "page:templates" -> T("Templates")

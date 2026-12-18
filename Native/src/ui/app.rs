@@ -29,6 +29,8 @@ pub enum Page {
     Focus,
     /// AI apps, webhooks, calendars, sync and the other connections.
     Integrations,
+    /// The guided weekly review.
+    Review,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -383,6 +385,10 @@ pub struct App {
     pub integration: super::connect::Integration,
     /// Email to task: the looks at the mail folder.
     pub(crate) mail: super::mailbox::MailCheck,
+    /// App lock: whether the passcode is being asked for, and its forms.
+    pub(crate) lock: super::lock::LockState,
+    /// The weekly review's open step.
+    pub(crate) review_step: usize,
 }
 
 impl App {
@@ -390,6 +396,7 @@ impl App {
         let today = ops::today();
         let settings = data.settings.clone();
         crate::i18n::set(&settings.language);
+        let store_locked = store.as_ref().is_some_and(|s| s.needs_passcode());
         App {
             store,
             history: History::default(),
@@ -468,6 +475,8 @@ impl App {
             hook_seen: None,
             integration: Default::default(),
             mail: Default::default(),
+            lock: super::lock::LockState::new(store_locked),
+            review_step: 0,
             data,
         }
     }
@@ -642,6 +651,7 @@ impl App {
             (Page::Habits, _) => t("Habits").into(),
             (Page::Focus, _) => t("Focus").into(),
             (Page::Integrations, _) => t("Integrations").into(),
+            (Page::Review, _) => t("Weekly review").into(),
             (_, View::Inbox) => t("Inbox").into(),
             (_, View::Today) => t("Today").into(),
             (_, View::Upcoming) => t("Upcoming").into(),
@@ -1543,6 +1553,12 @@ impl App {
 
     /// Background work once per frame: theme, saving, due reminders, auto export.
     fn tick(&mut self, ctx: &egui::Context) {
+        self.looks_tick(ctx);
+        self.work_tick(ctx);
+    }
+
+    /// The theme, text size and language as Settings want them.
+    pub(crate) fn looks_tick(&mut self, ctx: &egui::Context) {
         let system_dark = ctx
             .system_theme()
             .map(|t| t == egui::Theme::Dark)
@@ -1562,6 +1578,11 @@ impl App {
             self.applied_theme = Some((pal, size));
         }
         self.lang_tick(ctx);
+    }
+
+    /// Saving, sync, reminders and the other work that goes on in the
+    /// background (also while the app is locked).
+    pub(crate) fn work_tick(&mut self, ctx: &egui::Context) {
         self.sync_tick(ctx);
         self.cloud_tick(ctx);
         self.caldav_tick(ctx);
@@ -1715,6 +1736,7 @@ impl App {
                         ('g', 'k') => Some(Action::GoPage(Page::Karma)),
                         ('g', 'h') => Some(Action::GoPage(Page::History)),
                         ('g', 'l') => Some(Action::GoPage(Page::Labels)),
+                        ('g', 'w') => Some(Action::GoPage(Page::Review)),
                         ('v', 'l') => Some(Action::SetMode(Mode::List)),
                         ('v', 'b') => Some(Action::SetMode(Mode::Board)),
                         ('v', 'c') => Some(Action::SetMode(Mode::Calendar)),
@@ -1850,6 +1872,9 @@ impl App {
             rows.clear();
         }
         self.shown_rows.clear();
+        if self.lock_gate(ui) {
+            return;
+        }
         self.tick(&ctx);
         self.keys(&ctx);
         let p = self.pal;
@@ -1963,6 +1988,7 @@ impl App {
             Page::Habits => self.habits_page(ui),
             Page::Focus => self.focus_page(ui),
             Page::Integrations => self.integrations_page(ui),
+            Page::Review => self.review_page(ui),
         }
     }
 
@@ -2271,7 +2297,7 @@ impl App {
     }
 }
 
-pub const SHORTCUTS: [(&str, &str); 25] = [
+pub const SHORTCUTS: [(&str, &str); 27] = [
     ("Q", mark("Quick add from anywhere")),
     ("N", mark("Type in the add field")),
     ("/", mark("Search")),
@@ -2281,6 +2307,8 @@ pub const SHORTCUTS: [(&str, &str); 25] = [
     ("G K", mark("Karma & Activity")),
     ("G H", mark("History Log")),
     ("G L", mark("Tags")),
+    ("G W", mark("Weekly review")),
+    ("Ctrl+Shift+L", mark("Lock Dolisty (with app lock on)")),
     ("V L", mark("List view")),
     ("V B", mark("Board view")),
     ("V C", mark("Calendar view")),

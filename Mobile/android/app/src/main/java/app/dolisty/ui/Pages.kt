@@ -78,6 +78,7 @@ fun PageContent(state: AppState, id: String) {
         "page:history" -> HistoryPage(state)
         "page:focus" -> FocusPage(state)
         "page:habits" -> HabitsPage(state)
+        "page:review" -> ReviewPage(state)
         "page:karma" -> KarmaPage(state)
         "page:stats" -> StatsPage(state)
         "page:templates" -> TemplatesPage(state)

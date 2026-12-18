@@ -63,6 +63,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Dolisty uses Face ID to unlock your tasks when app lock is on.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Dolisty syncs your tasks with Dolisty on your own devices over your Wi-Fi.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

@@ -32,6 +32,7 @@ enum Glyph {
     Stats,
     Templates,
     Integrations,
+    Review,
 }
 
 fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color32) {
@@ -165,6 +166,20 @@ fn paint_glyph(ui: &Ui, p: &Pal, glyph: Glyph, centre: egui::Pos2, colour: Color
                 painter.vline(centre.x + dx, (body.top() - 3.5)..=body.top(), stroke);
             }
             painter.vline(centre.x, body.bottom()..=(body.bottom() + 3.5), stroke);
+        }
+        Glyph::Review => {
+            // A clipboard with a tick.
+            let r = Rect::from_center_size(centre + vec2(0.0, 0.5), vec2(11.0, 13.0));
+            painter.rect_stroke(r, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            painter.hline((r.center().x - 2.5)..=(r.center().x + 2.5), r.top(), Stroke::new(2.5, colour));
+            painter.line(
+                vec![
+                    centre + vec2(-2.8, 1.0),
+                    centre + vec2(-0.6, 3.2),
+                    centre + vec2(3.0, -1.2),
+                ],
+                stroke,
+            );
         }
         Glyph::Templates => {
             let r = Rect::from_center_size(centre + vec2(1.5, 1.5), vec2(10.0, 10.0));
@@ -844,8 +859,14 @@ impl App {
                 self.sidebar_archived(ui, on_tasks);
                 self.section_label(ui, t("PLAN"));
                 let focus_label = self.focus_badge().unwrap_or_else(|| t("Focus").into());
+                let review_label = if crate::core::review::due(&self.data, self.today()) {
+                    format!("{} •", t("Weekly review"))
+                } else {
+                    t("Weekly review").to_string()
+                };
                 for (label, glyph, page) in [
                     (focus_label.as_str(), Glyph::Focus, Page::Focus),
+                    (review_label.as_str(), Glyph::Review, Page::Review),
                     (t("Habits"), Glyph::Habits, Page::Habits),
                     (t("Logbook"), Glyph::Logbook, Page::Logbook),
                     (t("Statistics"), Glyph::Stats, Page::Stats),

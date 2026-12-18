@@ -162,7 +162,9 @@ struct ListsView: View {
 
     /// The pages under the lists, as in the desktop's sidebar.
     private var pages: [(String, String)] {
-        var out = [("page:focus", FocusClock.shared.active ? T("Focus") + " " + mmss(FocusClock.shared.left) : T("Focus")), ("page:habits", T("Habits"))]
+        var out = [("page:focus", FocusClock.shared.active ? T("Focus") + " " + mmss(FocusClock.shared.left) : T("Focus")),
+                   ("page:review", model.core.reviewDue() ? T("Weekly review") + " •" : T("Weekly review")),
+                   ("page:habits", T("Habits"))]
         if model.data.prefs.gameMode ?? true { out.append(("page:karma", T("Karma & Activity"))) }
         out.append(("page:stats", T("Statistics")))
         out.append(("page:templates", T("Templates")))
@@ -272,6 +274,7 @@ struct ListDestination: View {
         case "page:history": HistoryView()
         case "page:focus": FocusView()
         case "page:habits": HabitsView()
+        case "page:review": ReviewView()
         case "page:karma": KarmaView()
         case "page:stats": StatsView()
         case "page:templates": TemplatesView()
@@ -310,6 +313,7 @@ private struct ListRow: View {
         case "page:history": Image(systemName: "clock.arrow.circlepath").foregroundColor(.secondary)
         case "page:focus": Image(systemName: "timer").foregroundColor(.brand)
         case "page:habits": Image(systemName: "repeat.circle").foregroundColor(.green)
+        case "page:review": Image(systemName: "checklist").foregroundColor(.brand)
         case "page:karma": Image(systemName: "rosette").foregroundColor(.orange)
         case "page:stats": Image(systemName: "chart.bar").foregroundColor(.blue)
         case "page:templates": Image(systemName: "square.on.square").foregroundColor(.secondary)
