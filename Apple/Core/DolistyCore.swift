@@ -699,6 +699,11 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func add(text: String, listId: String, parentId: String?)  -> String?
     
+    /**
+     * Make `id` wait on `blocker`. Refuses itself and loops.
+     */
+    func addBlocker(id: String, blocker: String)  -> Bool
+    
     func addProject(name: String)  -> String?
     
     /**
@@ -714,6 +719,23 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      * (iOS keeps 64 pending notifications per app).
      */
     func alarms(hours: UInt32, limit: UInt32)  -> [Alarm]
+    
+    /**
+     * Put a finished project away (out of the drawer and the other lists,
+     * no reminders), or bring it back.
+     */
+    func archiveProject(id: String, archived: Bool)  -> Bool
+    
+    /**
+     * Open tasks `id` could wait on, matching `query` (all when empty).
+     */
+    func blockerCandidates(id: String, query: String)  -> [TaskLink]
+    
+    /**
+     * Close a task without doing it ("won't do"): it leaves the lists but
+     * earns no karma. Toggling it reopens it.
+     */
+    func cancel(id: String)  -> Toggled
     
     /**
      * Text, a web page or an email shared from another app, added to the
@@ -796,12 +818,19 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func preview(text: String)  -> [String]
     
+    /**
+     * Whether a project is archived.
+     */
+    func projectArchived(id: String)  -> Bool
+    
     func projects()  -> [ProjectItem]
     
     /**
      * Places the user picked before, newest first, for picking again.
      */
     func recentPlaces()  -> [Place]
+    
+    func removeBlocker(id: String, blocker: String)  -> Bool
     
     func removeReminder(id: String, minutes: Int32)  -> Bool
     
@@ -866,26 +895,19 @@ public protocol DolistyProtocol: AnyObject, Sendable {
      */
     func setRepeat(id: String, text: String?)  -> Bool
     
-    /**
-     * Whether the repeat counts from the due date (a fixed schedule, such
-     * as rent on the 1st) or from when the task is ticked off.
-     */
-    func setRepeatFromDue(id: String, fromDue: Bool)  -> Bool
-    
     func setSomeday(id: String, someday: Bool)  -> Bool
+    
+    /**
+     * The day the task starts (`YYYY-MM-DD`); until then the lists leave
+     * it out. `None` clears it.
+     */
+    func setStart(id: String, date: String?)  -> Bool
     
     func setSync(enabled: Bool, code: String, deviceName: String, peers: [String]) 
     
     func setTags(id: String, tags: [String])  -> Bool
     
     func setTitle(id: String, title: String)  -> Bool
-    
-    /**
-     * Move a repeating task on to its next date without ticking it off.
-     * Returns the new date in words ("Monday"), or `None` when it does not
-     * repeat or its repeat has ended.
-     */
-    func skipOccurrence(id: String)  -> String?
     
     func syncInfo()  -> SyncInfo
     
@@ -1043,7 +1065,8 @@ public protocol DolistyProtocol: AnyObject, Sendable {
     func attachmentPath(stored: String)  -> String
     
     /**
-     * One change to many tasks, undone as one: `complete`, `delete`,
+     * One change to many tasks, undone as one: `complete`, `cancel`
+     * (won't do), `delete`,
      * `someday`, `priority:N`, or a drop target (`project:<id>`,
      * `section:<id>`, `date:YYYY-MM-DD`), or `move:<project>/<section>`.
      * Returns how many changed.
@@ -1451,6 +1474,20 @@ open func add(text: String, listId: String, parentId: String?) -> String?  {
 })
 }
     
+    /**
+     * Make `id` wait on `blocker`. Refuses itself and loops.
+     */
+open func addBlocker(id: String, blocker: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_add_blocker(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(blocker),uniffiCallStatus
+    )
+})
+}
+    
 open func addProject(name: String) -> String?  {
     return try!  FfiConverterOptionString.lift(try! rustCall() {
         uniffiCallStatus in
@@ -1498,6 +1535,49 @@ open func alarms(hours: UInt32, limit: UInt32) -> [Alarm]  {
             self.uniffiCloneHandle(),
         FfiConverterUInt32.lower(hours),
         FfiConverterUInt32.lower(limit),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Put a finished project away (out of the drawer and the other lists,
+     * no reminders), or bring it back.
+     */
+open func archiveProject(id: String, archived: Bool) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_archive_project(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterBool.lower(archived),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Open tasks `id` could wait on, matching `query` (all when empty).
+     */
+open func blockerCandidates(id: String, query: String) -> [TaskLink]  {
+    return try!  FfiConverterSequenceTypeTaskLink.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_blocker_candidates(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(query),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Close a task without doing it ("won't do"): it leaves the lists but
+     * earns no karma. Toggling it reopens it.
+     */
+open func cancel(id: String) -> Toggled  {
+    return try!  FfiConverterTypeToggled_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_cancel(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
     )
 })
 }
@@ -1717,6 +1797,19 @@ open func preview(text: String) -> [String]  {
 })
 }
     
+    /**
+     * Whether a project is archived.
+     */
+open func projectArchived(id: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_project_archived(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),uniffiCallStatus
+    )
+})
+}
+    
 open func projects() -> [ProjectItem]  {
     return try!  FfiConverterSequenceTypeProjectItem.lift(try! rustCall() {
         uniffiCallStatus in
@@ -1734,6 +1827,17 @@ open func recentPlaces() -> [Place]  {
         uniffiCallStatus in
     uniffi_dolisty_mobile_fn_method_dolisty_recent_places(
             self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func removeBlocker(id: String, blocker: String) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_remove_blocker(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterString.lower(blocker),uniffiCallStatus
     )
 })
 }
@@ -1920,21 +2024,6 @@ open func setRepeat(id: String, text: String?) -> Bool  {
 })
 }
     
-    /**
-     * Whether the repeat counts from the due date (a fixed schedule, such
-     * as rent on the 1st) or from when the task is ticked off.
-     */
-open func setRepeatFromDue(id: String, fromDue: Bool) -> Bool  {
-    return try!  FfiConverterBool.lift(try! rustCall() {
-        uniffiCallStatus in
-    uniffi_dolisty_mobile_fn_method_dolisty_set_repeat_from_due(
-            self.uniffiCloneHandle(),
-        FfiConverterString.lower(id),
-        FfiConverterBool.lower(fromDue),uniffiCallStatus
-    )
-})
-}
-    
 open func setSomeday(id: String, someday: Bool) -> Bool  {
     return try!  FfiConverterBool.lift(try! rustCall() {
         uniffiCallStatus in
@@ -1942,6 +2031,21 @@ open func setSomeday(id: String, someday: Bool) -> Bool  {
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),
         FfiConverterBool.lower(someday),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * The day the task starts (`YYYY-MM-DD`); until then the lists leave
+     * it out. `None` clears it.
+     */
+open func setStart(id: String, date: String?) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_dolisty_mobile_fn_method_dolisty_set_start(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(id),
+        FfiConverterOptionString.lower(date),uniffiCallStatus
     )
 })
 }
@@ -1976,21 +2080,6 @@ open func setTitle(id: String, title: String) -> Bool  {
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),
         FfiConverterString.lower(title),uniffiCallStatus
-    )
-})
-}
-    
-    /**
-     * Move a repeating task on to its next date without ticking it off.
-     * Returns the new date in words ("Monday"), or `None` when it does not
-     * repeat or its repeat has ended.
-     */
-open func skipOccurrence(id: String) -> String?  {
-    return try!  FfiConverterOptionString.lift(try! rustCall() {
-        uniffiCallStatus in
-    uniffi_dolisty_mobile_fn_method_dolisty_skip_occurrence(
-            self.uniffiCloneHandle(),
-        FfiConverterString.lower(id),uniffiCallStatus
     )
 })
 }
@@ -2417,7 +2506,8 @@ open func attachmentPath(stored: String) -> String  {
 }
     
     /**
-     * One change to many tasks, undone as one: `complete`, `delete`,
+     * One change to many tasks, undone as one: `complete`, `cancel`
+     * (won't do), `delete`,
      * `someday`, `priority:N`, or a drop target (`project:<id>`,
      * `section:<id>`, `date:YYYY-MM-DD`), or `move:<project>/<section>`.
      * Returns how many changed.
@@ -4449,7 +4539,8 @@ public struct ListItem: Equatable, Hashable {
     public var id: String
     public var name: String
     /**
-     * `smart`, `project`, `filter` or `tag`.
+     * `smart`, `project`, `archived` (an archived project), `filter` or
+     * `tag`.
      */
     public var kind: String
     /**
@@ -4469,7 +4560,8 @@ public struct ListItem: Equatable, Hashable {
          * `filter:<id>` or `tag:<name>`.
          */id: String, name: String, 
         /**
-         * `smart`, `project`, `filter` or `tag`.
+         * `smart`, `project`, `archived` (an archived project), `filter` or
+         * `tag`.
          */kind: String, 
         /**
          * `#RRGGBB`, empty for smart lists.
@@ -5028,6 +5120,10 @@ public struct StatsInfo: Equatable, Hashable {
     public var focusPerDay: [DayCount]
     public var perProject: [NameCount]
     public var completed: UInt32
+    /**
+     * Closed as "won't do"; not counted in `completed`.
+     */
+    public var cancelled: UInt32
     public var created: UInt32
     public var onTime: UInt32
     public var withDue: UInt32
@@ -5044,7 +5140,10 @@ public struct StatsInfo: Equatable, Hashable {
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(perDay: [DayCount], focusPerDay: [DayCount], perProject: [NameCount], completed: UInt32, created: UInt32, onTime: UInt32, withDue: UInt32, `open`: UInt32, overdue: UInt32, focusMinutes: UInt32, 
+    public init(perDay: [DayCount], focusPerDay: [DayCount], perProject: [NameCount], completed: UInt32, 
+        /**
+         * Closed as "won't do"; not counted in `completed`.
+         */cancelled: UInt32, created: UInt32, onTime: UInt32, withDue: UInt32, `open`: UInt32, overdue: UInt32, focusMinutes: UInt32, 
         /**
          * 0 = Sunday; `None` before anything is done.
          */bestWeekday: UInt32?, week: UInt32, dailyGoal: UInt32, weeklyGoal: UInt32) {
@@ -5052,6 +5151,7 @@ public struct StatsInfo: Equatable, Hashable {
         self.focusPerDay = focusPerDay
         self.perProject = perProject
         self.completed = completed
+        self.cancelled = cancelled
         self.created = created
         self.onTime = onTime
         self.withDue = withDue
@@ -5084,6 +5184,7 @@ public struct FfiConverterTypeStatsInfo: FfiConverterRustBuffer {
                 focusPerDay: FfiConverterSequenceTypeDayCount.read(from: &buf), 
                 perProject: FfiConverterSequenceTypeNameCount.read(from: &buf), 
                 completed: FfiConverterUInt32.read(from: &buf), 
+                cancelled: FfiConverterUInt32.read(from: &buf), 
                 created: FfiConverterUInt32.read(from: &buf), 
                 onTime: FfiConverterUInt32.read(from: &buf), 
                 withDue: FfiConverterUInt32.read(from: &buf), 
@@ -5102,6 +5203,7 @@ public struct FfiConverterTypeStatsInfo: FfiConverterRustBuffer {
         FfiConverterSequenceTypeDayCount.write(value.focusPerDay, into: &buf)
         FfiConverterSequenceTypeNameCount.write(value.perProject, into: &buf)
         FfiConverterUInt32.write(value.completed, into: &buf)
+        FfiConverterUInt32.write(value.cancelled, into: &buf)
         FfiConverterUInt32.write(value.created, into: &buf)
         FfiConverterUInt32.write(value.onTime, into: &buf)
         FfiConverterUInt32.write(value.withDue, into: &buf)
@@ -5395,16 +5497,32 @@ public struct TaskDetail: Equatable, Hashable {
      * "Every week", "Every Monday and Friday".
      */
     public var `repeat`: String?
-    /**
-     * The repeat counts from the due date (a fixed schedule), not from
-     * when it is ticked off.
-     */
-    public var repeatFromDue: Bool
     public var location: Place?
     public var locationLabel: String?
     public var someday: Bool
     public var parentId: String?
     public var subtasks: [TaskRow]
+    /**
+     * Closed as "won't do".
+     */
+    public var cancelled: Bool
+    /**
+     * `YYYY-MM-DD`: hidden from the lists until then.
+     */
+    public var startDate: String?
+    public var startLabel: String?
+    /**
+     * The tasks it waits on.
+     */
+    public var blockedBy: [TaskLink]
+    /**
+     * The tasks that wait on it.
+     */
+    public var blocking: [TaskLink]
+    /**
+     * Its project is archived.
+     */
+    public var archivedProject: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -5423,11 +5541,22 @@ public struct TaskDetail: Equatable, Hashable {
          */assignee: String?, reminders: [ReminderItem], 
         /**
          * "Every week", "Every Monday and Friday".
-         */`repeat`: String?, 
+         */`repeat`: String?, location: Place?, locationLabel: String?, someday: Bool, parentId: String?, subtasks: [TaskRow], 
         /**
-         * The repeat counts from the due date (a fixed schedule), not from
-         * when it is ticked off.
-         */repeatFromDue: Bool, location: Place?, locationLabel: String?, someday: Bool, parentId: String?, subtasks: [TaskRow]) {
+         * Closed as "won't do".
+         */cancelled: Bool, 
+        /**
+         * `YYYY-MM-DD`: hidden from the lists until then.
+         */startDate: String?, startLabel: String?, 
+        /**
+         * The tasks it waits on.
+         */blockedBy: [TaskLink], 
+        /**
+         * The tasks that wait on it.
+         */blocking: [TaskLink], 
+        /**
+         * Its project is archived.
+         */archivedProject: Bool) {
         self.id = id
         self.title = title
         self.notes = notes
@@ -5444,12 +5573,17 @@ public struct TaskDetail: Equatable, Hashable {
         self.assignee = assignee
         self.reminders = reminders
         self.`repeat` = `repeat`
-        self.repeatFromDue = repeatFromDue
         self.location = location
         self.locationLabel = locationLabel
         self.someday = someday
         self.parentId = parentId
         self.subtasks = subtasks
+        self.cancelled = cancelled
+        self.startDate = startDate
+        self.startLabel = startLabel
+        self.blockedBy = blockedBy
+        self.blocking = blocking
+        self.archivedProject = archivedProject
     }
 
     
@@ -5484,12 +5618,17 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
                 assignee: FfiConverterOptionString.read(from: &buf), 
                 reminders: FfiConverterSequenceTypeReminderItem.read(from: &buf), 
                 repeat: FfiConverterOptionString.read(from: &buf), 
-                repeatFromDue: FfiConverterBool.read(from: &buf), 
                 location: FfiConverterOptionTypePlace.read(from: &buf), 
                 locationLabel: FfiConverterOptionString.read(from: &buf), 
                 someday: FfiConverterBool.read(from: &buf), 
                 parentId: FfiConverterOptionString.read(from: &buf), 
-                subtasks: FfiConverterSequenceTypeTaskRow.read(from: &buf)
+                subtasks: FfiConverterSequenceTypeTaskRow.read(from: &buf), 
+                cancelled: FfiConverterBool.read(from: &buf), 
+                startDate: FfiConverterOptionString.read(from: &buf), 
+                startLabel: FfiConverterOptionString.read(from: &buf), 
+                blockedBy: FfiConverterSequenceTypeTaskLink.read(from: &buf), 
+                blocking: FfiConverterSequenceTypeTaskLink.read(from: &buf), 
+                archivedProject: FfiConverterBool.read(from: &buf)
         )
     }
 
@@ -5510,12 +5649,17 @@ public struct FfiConverterTypeTaskDetail: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.assignee, into: &buf)
         FfiConverterSequenceTypeReminderItem.write(value.reminders, into: &buf)
         FfiConverterOptionString.write(value.`repeat`, into: &buf)
-        FfiConverterBool.write(value.repeatFromDue, into: &buf)
         FfiConverterOptionTypePlace.write(value.location, into: &buf)
         FfiConverterOptionString.write(value.locationLabel, into: &buf)
         FfiConverterBool.write(value.someday, into: &buf)
         FfiConverterOptionString.write(value.parentId, into: &buf)
         FfiConverterSequenceTypeTaskRow.write(value.subtasks, into: &buf)
+        FfiConverterBool.write(value.cancelled, into: &buf)
+        FfiConverterOptionString.write(value.startDate, into: &buf)
+        FfiConverterOptionString.write(value.startLabel, into: &buf)
+        FfiConverterSequenceTypeTaskLink.write(value.blockedBy, into: &buf)
+        FfiConverterSequenceTypeTaskLink.write(value.blocking, into: &buf)
+        FfiConverterBool.write(value.archivedProject, into: &buf)
     }
 }
 
@@ -5532,6 +5676,68 @@ public func FfiConverterTypeTaskDetail_lift(_ buf: RustBuffer) throws -> TaskDet
 #endif
 @Sendable public func FfiConverterTypeTaskDetail_lower(_ value: TaskDetail) -> RustBuffer {
     return FfiConverterTypeTaskDetail.lower(value)
+}
+
+
+/**
+ * Another task named on a task's screen: one it waits on, or one that
+ * waits on it.
+ */
+public struct TaskLink: Equatable, Hashable {
+    public var id: String
+    public var title: String
+    public var done: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(id: String, title: String, done: Bool) {
+        self.id = id
+        self.title = title
+        self.done = done
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension TaskLink: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTaskLink: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TaskLink {
+        return
+            try TaskLink(
+                id: FfiConverterString.read(from: &buf), 
+                title: FfiConverterString.read(from: &buf), 
+                done: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TaskLink, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.id, into: &buf)
+        FfiConverterString.write(value.title, into: &buf)
+        FfiConverterBool.write(value.done, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTaskLink_lift(_ buf: RustBuffer) throws -> TaskLink {
+    return try FfiConverterTypeTaskLink.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTaskLink_lower(_ value: TaskLink) -> RustBuffer {
+    return FfiConverterTypeTaskLink.lower(value)
 }
 
 
@@ -5590,6 +5796,18 @@ public struct TaskRow: Equatable, Hashable {
     public var projectId: String?
     public var sectionId: String?
     public var parentId: String?
+    /**
+     * Closed as "won't do".
+     */
+    public var cancelled: Bool
+    /**
+     * "Waits on: Get the quote", while an open task blocks it.
+     */
+    public var blockedLabel: String?
+    /**
+     * "Starts Friday", while its start date is ahead.
+     */
+    public var startLabel: String?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -5617,7 +5835,16 @@ public struct TaskRow: Equatable, Hashable {
          */dueDate: String?, dueTime: String?, deadline: String?, 
         /**
          * Minutes.
-         */duration: UInt32?, projectId: String?, sectionId: String?, parentId: String?) {
+         */duration: UInt32?, projectId: String?, sectionId: String?, parentId: String?, 
+        /**
+         * Closed as "won't do".
+         */cancelled: Bool, 
+        /**
+         * "Waits on: Get the quote", while an open task blocks it.
+         */blockedLabel: String?, 
+        /**
+         * "Starts Friday", while its start date is ahead.
+         */startLabel: String?) {
         self.id = id
         self.title = title
         self.isNote = isNote
@@ -5645,6 +5872,9 @@ public struct TaskRow: Equatable, Hashable {
         self.projectId = projectId
         self.sectionId = sectionId
         self.parentId = parentId
+        self.cancelled = cancelled
+        self.blockedLabel = blockedLabel
+        self.startLabel = startLabel
     }
 
     
@@ -5689,7 +5919,10 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
                 duration: FfiConverterOptionUInt32.read(from: &buf), 
                 projectId: FfiConverterOptionString.read(from: &buf), 
                 sectionId: FfiConverterOptionString.read(from: &buf), 
-                parentId: FfiConverterOptionString.read(from: &buf)
+                parentId: FfiConverterOptionString.read(from: &buf), 
+                cancelled: FfiConverterBool.read(from: &buf), 
+                blockedLabel: FfiConverterOptionString.read(from: &buf), 
+                startLabel: FfiConverterOptionString.read(from: &buf)
         )
     }
 
@@ -5721,6 +5954,9 @@ public struct FfiConverterTypeTaskRow: FfiConverterRustBuffer {
         FfiConverterOptionString.write(value.projectId, into: &buf)
         FfiConverterOptionString.write(value.sectionId, into: &buf)
         FfiConverterOptionString.write(value.parentId, into: &buf)
+        FfiConverterBool.write(value.cancelled, into: &buf)
+        FfiConverterOptionString.write(value.blockedLabel, into: &buf)
+        FfiConverterOptionString.write(value.startLabel, into: &buf)
     }
 }
 
@@ -6773,6 +7009,31 @@ fileprivate struct FfiConverterSequenceTypeSyncView: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeTaskLink: FfiConverterRustBuffer {
+    typealias SwiftType = [TaskLink]
+
+    public static func write(_ value: [TaskLink], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTaskLink.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TaskLink] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TaskLink]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTaskLink.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTaskRow: FfiConverterRustBuffer {
     typealias SwiftType = [TaskRow]
 
@@ -6935,6 +7196,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_add() != 5204) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_add_blocker() != 61101) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_add_project() != 21861) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -6945,6 +7209,15 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_alarms() != 61720) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_archive_project() != 58143) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_blocker_candidates() != 11887) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_cancel() != 7030) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_capture() != 61035) {
@@ -7001,10 +7274,16 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_preview() != 4402) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_project_archived() != 44137) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_projects() != 11119) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_recent_places() != 37360) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_remove_blocker() != 13961) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_remove_reminder() != 40191) {
@@ -7049,10 +7328,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat() != 19740) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_repeat_from_due() != 64289) {
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_someday() != 3815) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_someday() != 3815) {
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_set_start() != 62540) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_sync() != 45652) {
@@ -7062,9 +7341,6 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_set_title() != 56558) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_dolisty_mobile_checksum_method_dolisty_skip_occurrence() != 21196) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_sync_info() != 59663) {
@@ -7163,7 +7439,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_dolisty_mobile_checksum_method_dolisty_attachment_path() != 63795) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_dolisty_mobile_checksum_method_dolisty_bulk() != 48397) {
+    if (uniffi_dolisty_mobile_checksum_method_dolisty_bulk() != 49643) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_dolisty_mobile_checksum_method_dolisty_calendar_events() != 51684) {
