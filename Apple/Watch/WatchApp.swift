@@ -28,7 +28,7 @@ struct TodayView: View {
 
     var body: some View {
         // Redrawn each minute, so that a new day shows its tasks.
-        TimelineView(.everyMinute) { context in
+        SwiftUI.TimelineView(.everyMinute) { context in
             let tasks = store.tasks(on: context.date)
             List {
                 TextField(text: $newTask) {
